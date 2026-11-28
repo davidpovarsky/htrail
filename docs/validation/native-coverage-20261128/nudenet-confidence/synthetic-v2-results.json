@@ -1,0 +1,1456 @@
+{
+  "modelDescriptions" : {
+    "all" : {
+      "inputs" : {
+        "confidenceThreshold" : "confidenceThreshold : Double",
+        "image" : "image : Image (Color, 320 x 320)",
+        "iouThreshold" : "iouThreshold : Double"
+      },
+      "outputs" : {
+        "confidence" : "confidence : MultiArray (Float32, 0 × 80)",
+        "coordinates" : "coordinates : MultiArray (Float32, 0 × 4)"
+      }
+    },
+    "cpuOnly" : {
+      "inputs" : {
+        "confidenceThreshold" : "confidenceThreshold : Double",
+        "image" : "image : Image (Color, 320 x 320)",
+        "iouThreshold" : "iouThreshold : Double"
+      },
+      "outputs" : {
+        "confidence" : "confidence : MultiArray (Float32, 0 × 80)",
+        "coordinates" : "coordinates : MultiArray (Float32, 0 × 4)"
+      }
+    }
+  },
+  "modelKind" : "synthetic-v2",
+  "platform" : "Version 27.0 (Build 26A428)",
+  "results" : [
+    {
+      "kind" : "direct",
+      "seconds" : 0.0099080801010131836,
+      "tag" : "synthetic-v2-cpuOnly-golden320",
+      "tensors" : {
+        "confidence" : {
+          "count" : 160,
+          "dtype" : "float32-little-endian",
+          "file" : "synthetic-v2-cpuOnly-golden320-confidence.f32",
+          "maximum" : 0.80000001192092896,
+          "minimum" : 0,
+          "sha256" : "da0f29af83b3cd167715ad5bc0aead160f64b9358d9a97790aa77b3b5da39f39",
+          "shape" : [
+            2,
+            80
+          ],
+          "strides" : [
+            80,
+            1
+          ]
+        },
+        "coordinates" : {
+          "count" : 8,
+          "dtype" : "float32-little-endian",
+          "file" : "synthetic-v2-cpuOnly-golden320-coordinates.f32",
+          "maximum" : 0.5,
+          "minimum" : 0.019999999552965164,
+          "sha256" : "1efe8287d9cde4d3a3e6187c1040dda55838d42d3bff760da7d083342ef324c2",
+          "shape" : [
+            2,
+            4
+          ],
+          "strides" : [
+            4,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "count" : 2,
+      "firstLabelMaxima" : {
+        "FACE_FEMALE" : 0.8571428656578064
+      },
+      "kind" : "vision",
+      "observations" : [
+        {
+          "box" : [
+            0.39999999850988388,
+            0.39999999850988388,
+            0.20000000298023224,
+            0.20000000298023224
+          ],
+          "confidence" : 1.5,
+          "labels" : [
+            {
+              "confidence" : 0.53333336114883423,
+              "identifier" : "FACE_FEMALE"
+            },
+            {
+              "confidence" : 0.46666666865348816,
+              "identifier" : "FACE_MALE"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "18"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "19"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "20"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "21"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "22"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "23"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "24"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "25"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "26"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "27"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "28"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "29"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "30"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "31"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "32"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "33"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "34"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "35"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "36"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "37"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "38"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "39"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "40"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "41"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "42"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "43"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "44"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "45"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "46"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "47"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "48"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "49"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "50"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "51"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "52"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "53"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "54"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "55"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "56"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "57"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "58"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "59"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "60"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "61"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "62"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "63"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "64"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "65"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "66"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "67"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "68"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "69"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "70"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "71"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "72"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "73"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "74"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "75"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "76"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "77"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "78"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "79"
+            }
+          ]
+        },
+        {
+          "box" : [
+            -0.039999999105930328,
+            0.79999999701976776,
+            0.11999999731779099,
+            0.20000000298023224
+          ],
+          "confidence" : 0.70000004768371582,
+          "labels" : [
+            {
+              "confidence" : 0.8571428656578064,
+              "identifier" : "FACE_FEMALE"
+            },
+            {
+              "confidence" : 0.1428571343421936,
+              "identifier" : "FACE_MALE"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "18"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "19"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "20"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "21"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "22"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "23"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "24"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "25"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "26"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "27"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "28"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "29"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "30"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "31"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "32"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "33"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "34"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "35"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "36"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "37"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "38"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "39"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "40"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "41"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "42"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "43"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "44"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "45"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "46"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "47"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "48"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "49"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "50"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "51"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "52"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "53"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "54"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "55"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "56"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "57"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "58"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "59"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "60"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "61"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "62"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "63"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "64"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "65"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "66"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "67"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "68"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "69"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "70"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "71"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "72"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "73"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "74"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "75"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "76"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "77"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "78"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "79"
+            }
+          ]
+        }
+      ],
+      "seconds" : 0.018876075744628906,
+      "tag" : "synthetic-v2-cpuOnly-golden320"
+    },
+    {
+      "kind" : "direct",
+      "seconds" : 0.0010989904403686523,
+      "tag" : "synthetic-v2-all-golden320",
+      "tensors" : {
+        "confidence" : {
+          "count" : 160,
+          "dtype" : "float32-little-endian",
+          "file" : "synthetic-v2-all-golden320-confidence.f32",
+          "maximum" : 0.80000001192092896,
+          "minimum" : 0,
+          "sha256" : "da0f29af83b3cd167715ad5bc0aead160f64b9358d9a97790aa77b3b5da39f39",
+          "shape" : [
+            2,
+            80
+          ],
+          "strides" : [
+            80,
+            1
+          ]
+        },
+        "coordinates" : {
+          "count" : 8,
+          "dtype" : "float32-little-endian",
+          "file" : "synthetic-v2-all-golden320-coordinates.f32",
+          "maximum" : 0.5,
+          "minimum" : 0.019999999552965164,
+          "sha256" : "1efe8287d9cde4d3a3e6187c1040dda55838d42d3bff760da7d083342ef324c2",
+          "shape" : [
+            2,
+            4
+          ],
+          "strides" : [
+            4,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "count" : 2,
+      "firstLabelMaxima" : {
+        "FACE_FEMALE" : 0.8571428656578064
+      },
+      "kind" : "vision",
+      "observations" : [
+        {
+          "box" : [
+            0.39999999850988388,
+            0.39999999850988388,
+            0.20000000298023224,
+            0.20000000298023224
+          ],
+          "confidence" : 1.5,
+          "labels" : [
+            {
+              "confidence" : 0.53333336114883423,
+              "identifier" : "FACE_FEMALE"
+            },
+            {
+              "confidence" : 0.46666666865348816,
+              "identifier" : "FACE_MALE"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "18"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "19"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "20"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "21"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "22"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "23"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "24"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "25"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "26"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "27"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "28"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "29"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "30"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "31"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "32"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "33"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "34"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "35"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "36"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "37"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "38"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "39"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "40"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "41"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "42"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "43"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "44"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "45"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "46"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "47"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "48"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "49"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "50"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "51"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "52"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "53"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "54"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "55"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "56"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "57"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "58"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "59"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "60"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "61"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "62"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "63"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "64"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "65"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "66"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "67"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "68"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "69"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "70"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "71"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "72"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "73"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "74"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "75"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "76"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "77"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "78"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "79"
+            }
+          ]
+        },
+        {
+          "box" : [
+            -0.039999999105930328,
+            0.79999999701976776,
+            0.11999999731779099,
+            0.20000000298023224
+          ],
+          "confidence" : 0.70000004768371582,
+          "labels" : [
+            {
+              "confidence" : 0.8571428656578064,
+              "identifier" : "FACE_FEMALE"
+            },
+            {
+              "confidence" : 0.1428571343421936,
+              "identifier" : "FACE_MALE"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_BREAST_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEET_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ARMPITS_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BELLY_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "MALE_GENITALIA_EXPOSED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "ANUS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "FEMALE_BREAST_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "BUTTOCKS_COVERED"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "18"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "19"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "20"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "21"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "22"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "23"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "24"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "25"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "26"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "27"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "28"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "29"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "30"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "31"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "32"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "33"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "34"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "35"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "36"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "37"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "38"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "39"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "40"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "41"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "42"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "43"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "44"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "45"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "46"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "47"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "48"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "49"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "50"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "51"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "52"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "53"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "54"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "55"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "56"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "57"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "58"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "59"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "60"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "61"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "62"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "63"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "64"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "65"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "66"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "67"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "68"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "69"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "70"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "71"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "72"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "73"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "74"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "75"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "76"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "77"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "78"
+            },
+            {
+              "confidence" : 0,
+              "identifier" : "79"
+            }
+          ]
+        }
+      ],
+      "seconds" : 0.00088202953338623047,
+      "tag" : "synthetic-v2-all-golden320"
+    }
+  ],
+  "schema" : 1,
+  "seconds" : 0.18903899192810059
+}

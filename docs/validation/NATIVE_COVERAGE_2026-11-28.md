@@ -248,7 +248,9 @@ was the sum of the raw class scores, 0.329707980 and 0.327148438. Multiplying th
 two Vision values recovered the direct CoreML class score. The original Vendor
 decoder used the conditional label confidence alone. The inflation also appeared
 with the JPEG and both PNG sizes, so metadata/resize differences did not explain
-this severe false positive.
+the confidence inflation. The bird's calibrated score still exceeds the
+unchanged built-in 0.30 class threshold, so this API correction alone does not
+turn that sample into a correct allow.
 
 Apple documents this relationship in
 [VNRecognizedObjectObservation](https://developer.apple.com/documentation/vision/vnrecognizedobjectobservation.md).
@@ -277,11 +279,38 @@ confidence inflation.
 `PurelineNudeNetService.swift` owns this integration correction. It loads the same
 bundled `NudeNet320n.mlmodelc`, retains `.all`, `scaleFit`, the top-label rule and
 the existing NMS defaults. Vendor source, weights, conversion, MobileCLIP's
-CPU_ONLY qualification, and all filtering thresholds remain unchanged. The eight
+CPU_ONLY qualification, and all filtering thresholds remain unchanged. The nine
 new decoder controls cover measured confidence recovery, unnormalized sums,
 positive-policy retention, endpoints, invalid scores, unknown labels, partial
 geometry and invalid boxes. The parent must run these controls and replay the
 same 41 images before this delta can be considered accepted.
+
+The first confidence-only build failed Swift 6 member-import visibility at the
+driver's ImageIO orientation case; an import-only commit fixed that build issue.
+The completed replay at root `a0c8c452133954f94feed0d553fb555d9a34ed87`
+remained below the gate: allow 19/22, block 14/19, zero errors and zero incomplete
+denials. The original 39 coverage/geometry and 27 runtime controls passed. One
+decoder test incorrectly expected the calibrated bird score to fall below the
+built-in threshold; the test expectation failed and was corrected to preserve
+the actual 0.30 policy. A separate synthetic threshold-boundary case tests
+calibration without changing product configuration. These failures are retained
+in the confidence-only result and receipt.
+
+The sole changed correct/incorrect outcome was challenge-36: its old conditional
+BELLY_EXPOSED confidence had supplied a block; calibrated evidence did not meet
+that threshold, and the unchanged MobileCLIP result was insufficient. The male
+group's false positive changed from inflated NudeNet evidence to the existing
+MobileCLIP result, so its outcome did not improve. This is recorded as a failed
+quality gate, not hidden by restoring inflated confidence or changing thresholds.
+
+A separate synthetic CoreML/Vision API fixture confirmed the two boundaries
+absent from the public paired set. Under both CPU_ONLY and `.all`, raw scores
+0.8 and 0.7 produced an observation confidence of 1.5 and conditional top score
+0.533333361; their product was 0.800000042. A second raw 0.6 score with a box
+crossing the image's left edge recovered as 0.600000047; Vision kept the partial
+box. The first constant-only fixture failed CoreML input compilation and remains
+preserved; its corrected, image-connected fixture compiled and ran successfully.
+These fixtures contain no learned weights and are never bundled in the product.
 
 Reproducible probe sources, input/model/source hashes and full numerical results
 are retained under `native-coverage-20261128/nudenet-confidence`. The transient

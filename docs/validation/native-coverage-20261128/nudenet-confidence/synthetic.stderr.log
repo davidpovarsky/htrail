@@ -1,0 +1,1 @@
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: Error Domain=com.apple.CoreML Code=0 "Error in declaring input image with error -1." UserInfo={NSLocalizedDescription=Error in declaring input image with error -1.}
