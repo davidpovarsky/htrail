@@ -1,0 +1,11 @@
+{
+  "ad_hoc_signature_exit": 0,
+  "compile_exit": 0,
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 405237476  30529300    93% 6249393 305293000    2%   /System/Volumes/Data",
+  "elapsed_s": 3.190594583,
+  "error_excerpt": null,
+  "plist_sha256": "040e100d6c822eb90546c5502e97db7b130b0942c1747f1cb7259b94e222b4a6",
+  "schema": 1,
+  "sdk": "27.0",
+  "source_sha256": "144fcadc12df54908d76c2911fce84c5178ac5986268c0bda593bf61b2bad8b9"
+}

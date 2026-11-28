@@ -1,0 +1,59 @@
+# Isolated native WebKit browsing probe
+
+This tool uses AppKit and **the installed macOS WKWebView engine** in an owned off-screen window. It complements the Chromium and aioquic protocol controls. It does not test physical iPad Network Extension behavior, Safari's complete application policy, or browser HTTP/3.
+
+The browser's nonpersistent `WKWebsiteDataStore` uses a per-store HTTP CONNECT proxy with `allowFailover = false`. Point it at the already-running, isolated Mac WireGuard netstack client. No system route, proxy setting, Keychain trust, signing identity, user browser profile, or root app test workspace is modified. Apple documents HTTP CONNECT proxying as TCP-only; an H2 result here must not be reported as a WebKit H3 fallback test.
+
+## Build and local controls
+
+Run from the Oracle worktree through its existing pinned `scaleway-mac` SSH alias:
+
+```sh
+python3 tools/wireguard-lab/webkit-lab/run_webkit_lab.py \
+  --action build --output /absolute/evidence/webkit-build.json
+
+/srv/pureline-poc/.venv/bin/python tools/wireguard-lab/webkit-lab/run_webkit_lab.py \
+  --action controls --tag controls1 \
+  --output /absolute/evidence/webkit-local-controls.json
+```
+
+Build output is isolated under `/Users/m1/builds/pureline-network-protocols-20261128/webkit-lab/`, with a separate module cache under `/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/`. The app uses a local ad hoc signature and does not touch the product distribution identity or entitlements.
+
+Local controls generate new keys in memory and transfer **public certificates only**. They test a valid chain, wrong hostname, expired certificate, future certificate, and an untrusted root using the same trust evaluator as the browser. The evaluator supplies the explicit lab CA and calls `SecTrustEvaluateWithError` with server-auth, current validity, signature, and hostname checks intact. Certificate network fetching is disabled for this complete isolated chain, so trust evaluation cannot make hidden direct AIA/OCSP requests outside the lab proxy. There is no accept-all challenge path. Normal browser challenge evaluation runs off the UI run loop.
+
+The offline browser control tests injected observation, JavaScript, a data-URI image, and actual scrolling without any filtering claim. The closed-loopback-proxy control requests the fixed public example page and requires a navigation failure with no successful content: a direct fallback would fail that control. Neither control contacts the filtering lab or invokes a model.
+
+## Filtered browsing — coordinate the model slot first
+
+Do not run this phase while another acceptance owner has the shared Oracle inference slot. The parent acceptance owner supplies the exact frozen runtime manifest, matching **public** CA, and active isolated client port. This runner never starts or changes that client or server.
+
+```sh
+/srv/pureline-poc/.venv/bin/python tools/wireguard-lab/webkit-lab/run_webkit_lab.py \
+  --action browse --tag final1 \
+  --ca /absolute/isolated-lab/mitmproxy-ca-cert.pem \
+  --manifest EXACT_64_LOWERCASE_HEX_RUNTIME_MANIFEST \
+  --proxy-port 18720 \
+  --tests example,neverssl,wikipedia,google_images,google_images_query,commons \
+  --repeats 1 --timeout 50 \
+  --output /absolute/evidence/webkit-filtered.json
+```
+
+Before public navigation, the **same WKWebView** must reach the fixed tunnel-only health endpoint, validate its fresh nonce, `ready`, timestamp, and exact runtime manifest, and receive HTTP 200. This checks routing through the scoped proxy and the selected candidate. The nonce is neither included in the receipt nor intentionally logged.
+
+Only fixed public test cases are accepted. Google Images uses the fixed public query `nature`. CAPTCHA and consent screens are explicitly classified and fail the content acceptance criterion; they are not silently counted as successful image-search loads. The runner does not solve CAPTCHA, click consent, authenticate, submit arbitrary forms, or record page text or screenshots.
+
+The receipt records main-document status; DOM/JavaScript availability; script, stylesheet and image counts; resource-type timing aggregates; available `nextHopProtocol` values; page errors; scroll position; and before/after-scroll image completion. It records native FCP only when the engine supplies a paint timing entry. `firstDOMContentObservedMs` and `firstImageObservedMs` are separately labelled instrumentation observations, sampled at up to 50 ms intervals, not a substitute for native paint timing.
+
+The second optional repetition intentionally uses the same nonpersistent store's in-memory cache. A single default repetition is a fresh browser profile, but it does **not** imply an empty server filter cache: the acceptance owner must document that state separately. Cross-origin resource timing restrictions may hide protocol, transfer, or status details; `unknown` or absent values remain unknown. Aggregate resource completion is not a universal proof that every third-party page feature works.
+
+Receipts contain fixed labels and aggregate counts/timings, not URLs, DOM text, query strings, cookies, headers, raw error messages, IP-address screenshots, keys, or certificate bodies. Framework diagnostics stay in the owned private Mac directory and are not committed as evidence.
+
+## Primary API references
+
+- [WKWebsiteDataStore](https://developer.apple.com/documentation/webkit/wkwebsitedatastore): nonpersistent browsing state and per-store proxy configurations.
+- [ProxyConfiguration](https://developer.apple.com/documentation/network/proxyconfiguration): scoped proxy behavior and disabled failover.
+- [HTTP CONNECT proxy initializer](https://developer.apple.com/documentation/network/proxyconfiguration/init(httpconnectproxy:tlsoptions:)): TCP-only transport scope.
+- [SecTrustSetAnchorCertificates](https://developer.apple.com/documentation/security/sectrustsetanchorcertificates(_:_:)): explicit per-trust anchors, with no global Keychain modification.
+- [SecTrustEvaluateWithError](https://developer.apple.com/documentation/security/sectrustevaluatewitherror(_:_:)): policy, chain, hostname and validity evaluation.
+
+The actual MacOSX27.0 SDK was inspected and the harness compiled against its public `WKWebsiteDataStore.proxyConfigurations` and `Network.ProxyConfiguration` APIs, available since macOS 14.
