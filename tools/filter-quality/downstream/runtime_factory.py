@@ -1,4 +1,6 @@
 """Build the pinned real-model pipeline in the process that will execute it."""
+import hashlib
+
 from runtime_contract import RUNTIME, prepare_runtime
 
 prepare_runtime()
@@ -9,6 +11,9 @@ from downstream.face_fallback import FaceFallbackPersonDetector
 from downstream.strong_blur import StrongBlurPipeline
 from downstream.svg_pipeline import SVGInspectingPipeline
 from downstream.inference_memo import RequestInferenceMemo, RequestMemoPipeline
+from downstream.coverage_pipeline import (
+    AspectPreservingClassifier, CoverageCheckedPipeline, COVERAGE_REVISION,
+)
 
 
 def build_verified_runtime(settings):
@@ -23,11 +28,21 @@ def build_verified_runtime(settings):
         raise RuntimeError("Correct decoded YOLOX model not selected")
     if settings.section("proxy").get("fail_action") != "replace":
         raise RuntimeError("Bounded format inspection requires fail-closed replacement")
+    processing = settings.section("processing")
     runtime.pipeline.person_detector = FaceFallbackPersonDetector(
         runtime.pipeline.person_detector,
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
         score_threshold=0.65,
+        inspect_uncovered_faces=True,
+        maximum_person_crops=int(processing["maximum_person_crops"]),
+        horizontal_crop_padding=float(processing["horizontal_crop_padding"]),
+        vertical_crop_padding=float(processing["vertical_crop_padding"]),
     )
+    runtime.pipeline.mobileclip = AspectPreservingClassifier(runtime.pipeline.mobileclip)
+    runtime.pipeline.cache.namespace = hashlib.sha256(
+        (runtime.pipeline.cache.namespace + ":" + COVERAGE_REVISION).encode()
+    ).hexdigest()[:24]
+    runtime.pipeline.runtime_info["inputCoverageRevision"] = COVERAGE_REVISION
     # The same full image often reappears as an expanded person crop. Reuse
     # only byte-identical ONNX inputs inside this one request; decoding, IDs,
     # score thresholds and policy evaluation still run unchanged for each crop.
@@ -35,7 +50,9 @@ def build_verified_runtime(settings):
     runtime.pipeline.nudenet.detector.session = memo.wrap(
         "nudenet", runtime.pipeline.nudenet.detector.session
     )
-    processing = settings.section("processing")
+    runtime.pipeline = CoverageCheckedPipeline(
+        runtime.pipeline, maximum_person_crops=int(processing["maximum_person_crops"])
+    )
     runtime.pipeline = SVGInspectingPipeline(AnimationInspectingPipeline(
         StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),
         maximum_bytes=int(settings.section("proxy").get("max_body_bytes", 4_194_304)),
