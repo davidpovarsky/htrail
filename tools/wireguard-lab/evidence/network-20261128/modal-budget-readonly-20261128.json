@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "Read-only review of the existing Modal profile before any new GPU benchmark",
+  "live_cli_observed_at_utc": "2026-11-28T19:23:34.593033+00:00",
+  "host": "torah-social",
+  "account": "chatgpt-agent",
+  "cli": "/srv/pureline-poc/modal-client/.venv/bin/modal",
+  "profile": {"name": "pureline-trial", "workspace": "davidpovarski1", "active": true},
+  "commands": [
+    {"args": ["profile", "list", "--json"], "exit": 0},
+    {"args": ["billing", "summary", "--for", "2026-11", "--json"], "exit": 0},
+    {"args": ["app", "list", "--limit", "20", "--json"], "exit": 0},
+    {"args": ["container", "list", "--json"], "exit": 0},
+    {"args": ["environment", "list", "--json"], "exit": 0}
+  ],
+  "billing_summary_usd": {
+    "cycle": "2026-11",
+    "metered_cost": "0.09002797",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "credits": "-0.09000000",
+      "network_egress_allowance": "-0.00002797",
+      "free_storage": "-0E-8",
+      "plan_cost": "0E-8",
+      "reservation_adjustment": "-0E-8"
+    }
+  },
+  "listed_apps": 0,
+  "listed_containers": 0,
+  "listed_environments": [{"name": "main", "active": "True"}],
+  "public_sdk_metadata": {
+    "version": "1.6.3",
+    "inspection_only_no_rpc": true,
+    "Workspace.billing": ["rates", "report", "summary"],
+    "Environment.billing": ["report", "summary"]
+  },
+  "prior_evidence": {
+    "budget_asana_task": "1220465992561672",
+    "benchmark_asana_task": "1220461357904448",
+    "EnvironmentGetBudget": "Prior task records PERMISSION_DENIED; this review did not repeat or circumvent it",
+    "owner_reported_caps_usd": {"usage": 30, "spend": 0, "independently_verified": false}
+  },
+  "unverified": [
+    "Current saved workspace usage budget",
+    "Current saved workspace net spend limit",
+    "Current remaining credits and their expiry or restrictions"
+  ],
+  "mutations": {"gpu_started": false, "paid_resources_created": false, "budget_changed": false, "credentials_printed": false},
+  "conclusion": "The current conditional authorization does not establish the missing budget conditions. Do not launch a new GPU benchmark until current caps and applicable credits are verified through authorized access, or the owner explicitly authorizes an enforceable bounded cost."
+}
