@@ -23,8 +23,15 @@ final class PurelineWireGuardTunnel {
         completion(Self.failure("An iOS Simulator cannot run a packet-tunnel VPN. Use the isolated Mac test route or a physical device."))
         #else
         do {
-            guard let proto = provider.protocolConfiguration as? NETunnelProviderProtocol,
-                  let reference = proto.passwordReference else {
+            guard let proto = provider.protocolConfiguration as? NETunnelProviderProtocol else {
+                throw Self.failure("The remote WireGuard protocol configuration is missing.")
+            }
+            // Settings/on-demand may start a profile saved by an older build,
+            // without the app coordinator first migrating its safety flags.
+            // Reject it before reading the key or starting the WireGuard backend.
+            try PurelineWGContainment.validate(includeAllNetworks: proto.includeAllNetworks,
+                                               excludeLocalNetworks: proto.excludeLocalNetworks)
+            guard let reference = proto.passwordReference else {
                 throw Self.failure("The secure WireGuard profile reference is missing.")
             }
             let profile = try PurelineWGProfile.parse(PurelineWGKeychain.load(reference))

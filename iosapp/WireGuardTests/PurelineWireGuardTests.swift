@@ -19,6 +19,54 @@ final class PurelineWireGuardTests: XCTestCase {
         """
     }
 
+    @MainActor
+    private func remoteProtocol(includeAll: Bool, excludeLocal: Bool) -> NETunnelProviderProtocol {
+        let proto = NETunnelProviderProtocol()
+        proto.providerBundleIdentifier = PurelineWGContract.providerID
+        proto.providerConfiguration = [PurelineWGContract.modeKey: PurelineWGContract.remoteMode]
+        proto.includeAllNetworks = includeAll
+        proto.excludeLocalNetworks = excludeLocal
+        return proto
+    }
+
+    @MainActor
+    func testRemoteContainmentAcceptsRequiredPersistedFlags() throws {
+        try PurelineWGContainment.validate(includeAllNetworks: true, excludeLocalNetworks: false)
+        try PurelineVPNSystem.verifyRemoteContainment(remoteProtocol(includeAll: true, excludeLocal: false))
+    }
+
+    @MainActor
+    func testRemoteContainmentRejectsStaleIPv4OnlyProtocol() {
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(remoteProtocol(includeAll: false, excludeLocal: false))) { error in
+            XCTAssertTrue(error.localizedDescription.contains("Open Pureline"))
+            XCTAssertFalse(error.localizedDescription.contains("192.0.2"))
+        }
+        XCTAssertThrowsError(try PurelineWGContainment.validate(includeAllNetworks: false, excludeLocalNetworks: false))
+    }
+
+    @MainActor
+    func testRemoteContainmentRejectsLocalNetworkExclusion() {
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(remoteProtocol(includeAll: true, excludeLocal: true)))
+        XCTAssertThrowsError(try PurelineWGContainment.validate(includeAllNetworks: true, excludeLocalNetworks: true))
+    }
+
+    @MainActor
+    func testRemoteContainmentRejectsBothUnsafeFlags() {
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(remoteProtocol(includeAll: false, excludeLocal: true)))
+        XCTAssertThrowsError(try PurelineWGContainment.validate(includeAllNetworks: false, excludeLocalNetworks: true))
+    }
+
+    @MainActor
+    func testRemoteContainmentVerificationRejectsWrongModeOrProvider() {
+        let proto = remoteProtocol(includeAll: true, excludeLocal: false)
+        proto.providerConfiguration = [:]
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(proto))
+        proto.providerConfiguration = [PurelineWGContract.modeKey: PurelineWGContract.remoteMode]
+        proto.providerBundleIdentifier = "example.unrelated.provider"
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(proto))
+        XCTAssertThrowsError(try PurelineVPNSystem.verifyRemoteContainment(nil))
+    }
+
     func testAcceptsFullIPv4ProfileAndReportsIPv6Gap() throws {
         let parsed = try PurelineWGProfile.parse(profile)
         XCTAssertEqual(parsed.endpoint, "192.0.2.1:51820")

@@ -160,7 +160,9 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         guard whileCurrent() else { throw CancellationError() }
         try await manager.loadFromPreferences()
         guard whileCurrent() else { throw CancellationError() }
-        // Enabling on-demand may itself begin the connection.
+        if mode == .remote { try Self.verifyRemoteContainment(manager.protocolConfiguration) }
+        // Enabling on-demand may itself begin the connection. The extension also
+        // validates the persisted flags, so an unsafe profile cannot start early.
         if [.invalid, .disconnected].contains(manager.connection.status) {
             try manager.connection.startVPNTunnel()
         }
@@ -193,6 +195,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         do {
             try await manager.saveToPreferences(); persisted = true
             try await manager.loadFromPreferences()
+            try Self.verifyRemoteContainment(manager.protocolConfiguration)
             _ = try await load()
             if let oldReference { PurelineWGKeychain.delete(oldReference) }
         } catch {
@@ -200,6 +203,18 @@ final class PurelineVPNSystem: PurelineVPNManaging {
             managers = []; indexed = [:]; selected = [:]
             throw error
         }
+    }
+
+    /// Check values returned by the system, not the object submitted to save.
+    /// Remote callers only; the advanced/local proxy mode has a different scope.
+    static func verifyRemoteContainment(_ configuration: NEVPNProtocol?) throws {
+        guard let proto = configuration as? NETunnelProviderProtocol,
+              proto.providerBundleIdentifier == PurelineWGContract.providerID,
+              proto.providerConfiguration?[PurelineWGContract.modeKey] as? String == PurelineWGContract.remoteMode else {
+            throw PurelineWGContainment.Failure.migrationRequired
+        }
+        try PurelineWGContainment.validate(includeAllNetworks: proto.includeAllNetworks,
+                                           excludeLocalNetworks: proto.excludeLocalNetworks)
     }
 
     func installLocal(port: Int) async throws {

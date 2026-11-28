@@ -180,6 +180,22 @@ struct PurelineWGStatistics: Codable, Equatable {
     }
 }
 
+/// A persisted protocol, not just an imported IPv4 route, must request system
+/// containment. Used before remote backend startup and after preference reload.
+/// This does not claim a working public IPv6 route or override iOS exceptions.
+enum PurelineWGContainment {
+    enum Failure: LocalizedError {
+        case migrationRequired
+        var errorDescription: String? {
+            "Remote VPN safety settings need an update. Open Pureline, select Remote, and connect again before using this profile from Settings."
+        }
+    }
+
+    static func validate(includeAllNetworks: Bool, excludeLocalNetworks: Bool) throws {
+        guard includeAllNetworks && !excludeLocalNetworks else { throw Failure.migrationRequired }
+    }
+}
+
 enum PurelineWGContract {
     static let modeKey = "purelineTransport"
     static let remoteMode = "wireguardRemote"
