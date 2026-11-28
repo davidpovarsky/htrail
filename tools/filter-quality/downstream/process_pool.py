@@ -43,6 +43,14 @@ class _SharedInspection:
     subscribers: int = 0
 
 
+@dataclass
+class _DrainLease:
+    worker: object
+    exchange: asyncio.Task
+    retained_charge: int
+    released: bool = False
+
+
 class _Worker:
     def __init__(self, command, slot):
         self.command = command
@@ -236,6 +244,8 @@ class BoundedProcessPool:
             raise ValueError("invalid-cancel-ack-bound")
         self.cancel_ack_timeout = cancel_ack_timeout
         self._draining = {}
+        self._drain_leases = {}
+        self._exchanges = set()
         if not 0 <= result_cache_bytes <= 64 * 1024 * 1024:
             raise ValueError("invalid-result-cache-bound")
         if not 0 <= result_cache_entries <= 1024 or not 0 <= result_cache_seconds <= 3600:
@@ -463,6 +473,8 @@ class BoundedProcessPool:
                 exchange = asyncio.create_task(worker.exchange({
                     "body": base64.b64encode(content).decode("ascii"), "mime": mime_type,
                 }), context=contextvars.Context())
+                self._exchanges.add(exchange)
+                exchange.add_done_callback(self._exchange_finished)
                 result = await asyncio.shield(exchange)
                 worker_ms = round((asyncio.get_running_loop().time() - acquired) * 1000, 3)
                 result["pureline_timings"] = {"pool_wait_ms": queue_ms, "worker_ms": worker_ms}
@@ -509,6 +521,11 @@ class BoundedProcessPool:
             exchange.cancel()
             await asyncio.gather(exchange, return_exceptions=True)
 
+    def _exchange_finished(self, task):
+        self._exchanges.discard(task)
+        if not task.cancelled():
+            task.exception()  # Also observe readers whose owner was cancelled before starting.
+
     def _release_inspection(self, worker, retained_charge):
         if worker is not None:
             self.metrics["active"] -= 1
@@ -528,14 +545,28 @@ class BoundedProcessPool:
         # The aggregate task terminates immediately; this separate owner retains
         # its worker, admission and bytes. A lone subscriber never reaches here
         # while another subscriber still needs the shared inspection.
-        task = asyncio.create_task(self._drain_cancel(worker, exchange, retained_charge),
+        lease = _DrainLease(worker, exchange, retained_charge)
+        self._drain_leases[worker.slot] = lease
+        task = asyncio.create_task(self._drain_cancel(lease),
                                    context=contextvars.Context())
         self._draining[worker.slot] = task
         self.metrics["draining"] = len(self._draining)
         self.metrics["peak_draining"] = max(self.metrics["peak_draining"], len(self._draining))
         return True
 
-    async def _drain_cancel(self, worker, exchange, retained_charge):
+    def _release_drain(self, lease):
+        if lease.released:
+            return
+        lease.released = True
+        slot = lease.worker.slot
+        if self._drain_leases.get(slot) is lease:
+            self._drain_leases.pop(slot, None)
+            self._draining.pop(slot, None)
+        self.metrics["draining"] = len(self._draining)
+        self._release_inspection(lease.worker, lease.retained_charge)
+
+    async def _drain_cancel(self, lease):
+        worker, exchange = lease.worker, lease.exchange
         started = time.monotonic()
         try:
             if not exchange.done():
@@ -558,20 +589,25 @@ class BoundedProcessPool:
             await self._abort_exchange(worker, exchange)
         finally:
             self.metrics["cancel_drain_ms_total"] += round((time.monotonic() - started) * 1000, 3)
-            self._draining.pop(worker.slot, None)
-            self.metrics["draining"] = len(self._draining)
-            self._release_inspection(worker, retained_charge)
+            self._release_drain(lease)
 
     async def close(self):
         self.closed = True
         for worker in self.workers:
             worker.closed = True
-        tasks = (set(self._recoveries.values()) | set(self._draining.values()) | self._inspection_tasks | self._warming_tasks
+        tasks = (set(self._recoveries.values()) | set(self._draining.values()) | self._exchanges | self._inspection_tasks | self._warming_tasks
                  | {shared.task for shared in tuple(self.inflight.values())})
         tasks.discard(asyncio.current_task())
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+        # Cancelling a Task before its first instruction skips its coroutine's
+        # finally. Explicit leases outlive scheduling and close owns those too.
+        for lease in tuple(self._drain_leases.values()):
+            try:
+                await self._abort_exchange(lease.worker, lease.exchange)
+            finally:
+                self._release_drain(lease)
         self._recoveries.clear()
         self._unavailable.clear()
         self._retry_after.clear()
@@ -585,7 +621,7 @@ class BoundedProcessPool:
     def close_now(self):
         # mitmproxy calls done() after its event loop has terminated.
         self.closed = True
-        for task in (set(self._recoveries.values()) | set(self._draining.values()) | self._inspection_tasks | self._warming_tasks
+        for task in (set(self._recoveries.values()) | set(self._draining.values()) | self._exchanges | self._inspection_tasks | self._warming_tasks
                      | {shared.task for shared in tuple(self.inflight.values())}):
             try:
                 task.cancel()

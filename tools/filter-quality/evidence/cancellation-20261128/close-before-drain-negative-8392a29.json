@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "sourceCommit": "8392a295e6d34c34af71fab0979ad43c06650b21",
+  "expectedFailure": true,
+  "admitted": 1,
+  "active": 1,
+  "retainedBytes": 534,
+  "drainingTasks": 1,
+  "allWorkerProcessesReaped": true
+}

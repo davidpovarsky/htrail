@@ -64,6 +64,16 @@ spawns, exchanges, drains and recoveries. Added metrics expose draining count,
 peak draining, retained/peak request bytes, cancel requests/ACKs/fallbacks and
 aggregate drain duration without URLs or input content.
 
+A peer-reviewed close-before-first-step race was reproduced on checkpoint
+`8392a295e6d34c34af71fab0979ad43c06650b21`: a newly scheduled drain cancelled
+before running its coroutine skipped finally, leaving one admission/active
+charge and534 retained bytes plus an unobserved pipe-reader EOF. The negative
+receipt is retained. Drain leases now exist independently of task scheduling,
+release idempotently, and close explicitly reaps/releases never-started leases.
+All exchange readers are separately tracked and observed. A forced scheduling
+control verifies zero remaining admissions, active counts, byte charges,
+drains, lease records or exchange readers after that exact race.
+
 ## Rejection is a narrow whitelist
 
 Only validated input-size/encoding rejection, exact downstream bounded

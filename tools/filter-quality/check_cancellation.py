@@ -52,6 +52,7 @@ async def fixture(**options):
             await pool.close()
             assert pool.admitted == 0 and pool.metrics["retained_request_bytes"] == 0
             assert not pool._draining and not pool._inspection_tasks
+            assert not pool._drain_leases and not pool._exchanges
             assert all(not running(event["pid"]) for event in trace(root) if event["kind"] == "spawn")
 
 
@@ -191,6 +192,25 @@ async def main():
         await pool.close()
         assert pool.metrics["draining"] == 0 and pool.metrics["retained_request_bytes"] == 0
         rows.append({"id": "shutdown-owns-all-drains-with-worker-count-bound", "peak_draining": 2, "leaked_bytes": 0})
+
+    async with fixture(workers=1, queued=0, timeout=2) as (root, pool):
+        closings = []
+        original = pool._defer_cancel
+        def close_before_drain_step(*args):
+            # Queue close first, then create the drain task. close cancels the
+            # latter before its coroutine can execute even one instruction.
+            closings.append(asyncio.create_task(pool.close()))
+            return original(*args)
+        pool._defer_cancel = close_before_drain_step
+        task = asyncio.create_task(pool.inspect(b"run:30", "image/png"))
+        await until(lambda: any(e["kind"] == "call" for e in trace(root)))
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        await asyncio.gather(*closings)
+        assert pool.admitted == 0 and pool.metrics["active"] == 0
+        assert pool.metrics["retained_request_bytes"] == 0
+        assert not pool._draining and not pool._drain_leases and not pool._exchanges
+        rows.append({"id": "close-before-drain-first-step-releases-explicit-lease-and-reader", "leaked_bytes": 0})
 
     report = {"schema": 1, "created_utc": datetime.now(timezone.utc).isoformat(), "passed": True,
         "actual_processes": True, "actual_models": False, "cases": len(rows), "rows": rows,
