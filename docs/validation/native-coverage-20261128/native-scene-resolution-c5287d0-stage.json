@@ -1,0 +1,11 @@
+{
+  "source_commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+  "prior_commit": "001f81f94c004db5b6729c611547bd45e9b3c0b8",
+  "verified_prior_files": 72,
+  "new_source_path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+  "new_source_sha256": "1a58f6d6853269c9b794ab977ed0c4e67a7e0d7f75ef9e863411c1046c6bf841",
+  "free_before": 4659019776,
+  "incremental_estimate_bytes": 268435456,
+  "immediate_OS_margin_bytes": 1073741824,
+  "at": "2026-11-28T21:45:11.958576+00:00"
+}

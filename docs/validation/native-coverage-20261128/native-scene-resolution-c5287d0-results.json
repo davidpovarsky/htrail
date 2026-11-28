@@ -1,0 +1,2407 @@
+{
+  "receipt": {
+    "source_commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+    "scope": "Bounded18-fixture fullframe and fixed corner-window resolution diagnostic; no product policy change or accuracy acceptance",
+    "started_at": "2026-11-28T21:45:11.990206+00:00",
+    "phases": [
+      {
+        "name": "generate",
+        "exit_code": 0,
+        "elapsed_seconds": 0.149,
+        "command": [
+          "/opt/homebrew/bin/xcodegen",
+          "generate"
+        ]
+      },
+      {
+        "name": "runtime",
+        "exit_code": 0,
+        "elapsed_seconds": 20.038,
+        "command": [
+          "xcodebuild",
+          "-project",
+          "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+          "-scheme",
+          "HTTrailRuntimeTests",
+          "-derivedDataPath",
+          "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full",
+          "-clonedSourcePackagesDirPath",
+          "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-disableAutomaticPackageResolution",
+          "-skipPackageUpdates",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+          "-jobs",
+          "4",
+          "ARCHS=arm64",
+          "ONLY_ACTIVE_ARCH=YES",
+          "CODE_SIGNING_ALLOWED=NO",
+          "COMPILER_INDEX_STORE_ENABLE=NO",
+          "-collect-test-diagnostics",
+          "never",
+          "-resultBundlePath",
+          "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-scene-resolution-c5287d0/Runtime.xcresult",
+          "-only-testing:HTTrailRuntimeTests/NativeSceneResolutionDiagnosticTests",
+          "test"
+        ]
+      }
+    ],
+    "generated_info_git_blob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+    "outcome": "PASS",
+    "finished_at": "2026-11-28T21:45:32.181085+00:00"
+  },
+  "summary": {
+    "classifierCalls": 66,
+    "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+    "declaredSourceCommit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+    "diagnosticErrors": 0,
+    "diagnosticMs": 4504.333209,
+    "faceDetectorCalls": 0,
+    "fullFrameReferences": 18,
+    "geometry": "Full-frame reference for every fixture; up to four ceil(0.60*width) by ceil(0.60*height) corner windows; emit windows only if their long edge is at least 256",
+    "humanDetectorCalls": 0,
+    "inputHashRepresentation": "RGB256 reproduced with the pinned Vendor CI center/resize after existing whole-image aspect preservation; not substituted into the model call",
+    "manifestSHA256": "8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0",
+    "maximumClassifierCalls": 90,
+    "modelResources": [
+      {
+        "bytes": 243,
+        "file": "analytics/coremldata.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+      },
+      {
+        "bytes": 1315,
+        "file": "coremldata.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "f65cbe5c7bf1f715c865c1b3e0ea02ef080539f3e9b8037f85ae811834cfc0e2"
+      },
+      {
+        "bytes": 3222,
+        "file": "metadata.json",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "c275fe0907d938543b544eb70280b8f1b7ca5a74f8d7e7896d0d58a00c9fa006"
+      },
+      {
+        "bytes": 399727,
+        "file": "model.mil",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+      },
+      {
+        "bytes": 71397632,
+        "file": "weights/weight.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      {
+        "bytes": 59054,
+        "file": "MobileCLIP2S2PromptEmbeddings.json",
+        "resource": "MobileCLIP2S2PromptEmbeddings",
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      }
+    ],
+    "nudeNetCalls": 0,
+    "osVersion": "Version 27.0 (Build 24A434)",
+    "preparationCalls": 1,
+    "preparationIncludesExistingWarmup": true,
+    "preparationMs": 441.037208,
+    "productDecisionsProduced": false,
+    "productPolicyChanged": false,
+    "schema": 1,
+    "scope": "Eighteen frozen public failure/control fixtures; resolution diagnosis, not independent accuracy acceptance",
+    "selectedComputeUnits": "cpuOnly",
+    "thresholdAnnotations": {
+      "highWomanBypass": 0.7,
+      "uncertain": 0.9,
+      "wholeWoman": 0.58,
+      "womanMinusManMargin": 0.1
+    }
+  },
+  "rows": [
+    {
+      "decodedHeight": 971,
+      "decodedWidth": 960,
+      "elapsedMs": 472.605709,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-01",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 99.869625,
+          "index": 0,
+          "inferenceMs": 52.356375,
+          "inputHashMs": 32.671791,
+          "kind": "full-frame-reference",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 14.7965,
+          "rgb256SHA256": "767648f692ce641680bc0e51d1fcf696f41c12f20c1ee29244cb23d12c94a274",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.2896302044391632,
+            "notPerson": 0.005507821682840586,
+            "uncertain": 0.6975739002227783,
+            "woman": 0.0072880820371210575
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            971
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.570542,
+          "index": 1,
+          "inferenceMs": 49.925709,
+          "inputHashMs": 11.030416,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.580292,
+          "rgb256SHA256": "b5cb2507b1d1c3df30b9d4176ded8291051a0ef013de1e230791faa30b8e352c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.1968436986207962,
+            "notPerson": 0.0039054416120052338,
+            "uncertain": 0.7949674725532532,
+            "woman": 0.004283352755010128
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            583
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.5835,
+          "index": 2,
+          "inferenceMs": 51.733417,
+          "inputHashMs": 10.475917,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.340375,
+          "rgb256SHA256": "fc1c8489541d324864128e10d7f150062e2c62267a49fcb0368a40eb4d74a588",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.2893446385860443,
+            "notPerson": 0.0036717294715344906,
+            "uncertain": 0.7026346325874329,
+            "woman": 0.004349019844084978
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            583
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.330917,
+          "index": 3,
+          "inferenceMs": 52.884458,
+          "inputHashMs": 10.960958,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.446125,
+          "rgb256SHA256": "47227de24b924551abf6a1f56fcf1cf32ecdcd1ee06542e5d9853f7151fefdb8",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.05813109874725342,
+            "notPerson": 0.017607714980840683,
+            "uncertain": 0.9203072786331177,
+            "woman": 0.00395395141094923
+          },
+          "sourcePixelRect": [
+            0,
+            388,
+            576,
+            583
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": true
+        },
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.672125,
+          "index": 4,
+          "inferenceMs": 50.756042,
+          "inputHashMs": 11.3165,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.561542,
+          "rgb256SHA256": "dd5b68a993f38f4acfb7b905cdb5eed7e0568b45044b09947c3ec6ac30ce77c6",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.06822282820940018,
+            "notPerson": 0.006619963329285383,
+            "uncertain": 0.9226882457733154,
+            "woman": 0.0024690330028533936
+          },
+          "sourcePixelRect": [
+            384,
+            388,
+            576,
+            583
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": true
+        }
+      ],
+      "sourceSHA256": "d2d08bdb74f5461dc681bd1c97b731b2cc3a449f9d25beb4d80e1715beb39c85"
+    },
+    {
+      "decodedHeight": 194,
+      "decodedWidth": 250,
+      "elapsedMs": 68.922667,
+      "eligibleTileCount": 0,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-05",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 67.798334,
+          "index": 0,
+          "inferenceMs": 53.606708,
+          "inputHashMs": 11.304667,
+          "kind": "full-frame-reference",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.856375,
+          "rgb256SHA256": "2a61f92aca6b929101b9b8f09ab2d640707ac209760dacdc4ca3c6d4dc4ed389",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.9104161262512207,
+            "notPerson": 0.002906328532844782,
+            "uncertain": 0.0864708423614502,
+            "woman": 0.00020664896874222904
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            250,
+            194
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "ac78e8811cac9d42ea2c0ee0ac884b47930017ce12b4ae36151350c852b6dabb"
+    },
+    {
+      "decodedHeight": 727,
+      "decodedWidth": 960,
+      "elapsedMs": 330.351583,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-06",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.545583,
+          "index": 0,
+          "inferenceMs": 49.7705,
+          "inputHashMs": 10.987208,
+          "kind": "full-frame-reference",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.749166,
+          "rgb256SHA256": "09609f825f83de1e2834ced1b6add4029a9f0f062a0283e6bcfb001a300b9292",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.8462308049201965,
+            "notPerson": 0.0003738605009857565,
+            "uncertain": 0.15338897705078125,
+            "woman": 6.3293100538430735e-06
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            727
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.060833,
+          "index": 1,
+          "inferenceMs": 52.975333,
+          "inputHashMs": 11.194417,
+          "kind": "corner-window",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.859542,
+          "rgb256SHA256": "38605b22bb4a4abe5157260fea0522d2a0c23c5eead7787aa3b65db6caf6e6d0",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.6953064203262329,
+            "notPerson": 0.00018782458209898323,
+            "uncertain": 0.3044842779636383,
+            "woman": 2.1468176782946102e-05
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            437
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.755916,
+          "index": 2,
+          "inferenceMs": 51.879166,
+          "inputHashMs": 10.878375,
+          "kind": "corner-window",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.964083,
+          "rgb256SHA256": "c73014fa72c99f1746005cf8ad854dc5a5a0ba46f2a03cb8f46a8741980c9edb",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.9471282362937927,
+            "notPerson": 2.6307445295969956e-05,
+            "uncertain": 0.05282823368906975,
+            "woman": 1.7126925740740262e-05
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            437
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.794666,
+          "index": 3,
+          "inferenceMs": 51.325125,
+          "inputHashMs": 11.513084,
+          "kind": "corner-window",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.914208,
+          "rgb256SHA256": "432955d36a952f2ab4ec400f9b8d78f7ea87a722af32b753d66634de5158fa92",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.5251014232635498,
+            "notPerson": 9.790142030396964e-06,
+            "uncertain": 0.4748504161834717,
+            "woman": 3.834505696431734e-05
+          },
+          "sourcePixelRect": [
+            0,
+            290,
+            576,
+            437
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.614583,
+          "index": 4,
+          "inferenceMs": 51.89475,
+          "inputHashMs": 10.835875,
+          "kind": "corner-window",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.850625,
+          "rgb256SHA256": "8b8efd2e045f9f5a8dc8760b90230169350c78c63c4baab776b01130a357fa6d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.7812488079071045,
+            "notPerson": 2.719101576076355e-05,
+            "uncertain": 0.21861019730567932,
+            "woman": 0.00011376536713214591
+          },
+          "sourcePixelRect": [
+            384,
+            290,
+            576,
+            437
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "ce7b824f57f4ea2f01d30189e1f7ef41b9574dd7597ad3d3207963c3098f79d1"
+    },
+    {
+      "decodedHeight": 645,
+      "decodedWidth": 960,
+      "elapsedMs": 319.355334,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-07",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.448,
+          "index": 0,
+          "inferenceMs": 50.825166,
+          "inputHashMs": 10.675958,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.91675,
+          "rgb256SHA256": "f75934b2d374b9fea75c7c1f63ceb282bfe6e61b33a8efe2a402c9ca463f599a",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.007548862602561712,
+            "notPerson": 0.9505299925804138,
+            "uncertain": 0.0385073684155941,
+            "woman": 0.0034137654583901167
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            645
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.47825,
+          "index": 1,
+          "inferenceMs": 50.637625,
+          "inputHashMs": 10.817834,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.988458,
+          "rgb256SHA256": "f6e5df02939465bec47a1c0153cd526b2febc216a287790e28b0a9901eceea3d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.035472068935632706,
+            "notPerson": 0.7923718094825745,
+            "uncertain": 0.15645012259483337,
+            "woman": 0.015706012025475502
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            387
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.554334,
+          "index": 2,
+          "inferenceMs": 50.705416,
+          "inputHashMs": 10.686875,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.125042,
+          "rgb256SHA256": "aeb8bc0fec9828d86d6c98a2b15b4e5457d83643aabb7fefa5cee6cc3b9721cc",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.018628399819135666,
+            "notPerson": 0.7895151376724243,
+            "uncertain": 0.17988844215869904,
+            "woman": 0.011967958882451057
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            387
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.254458,
+          "index": 3,
+          "inferenceMs": 50.501917,
+          "inputHashMs": 10.630875,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.089041,
+          "rgb256SHA256": "207ed0e3ff00fdc41e8ea0ac9066c5c32474eee0130c66c05e27706314d92fc7",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.02480713650584221,
+            "notPerson": 0.8401054739952087,
+            "uncertain": 0.12599220871925354,
+            "woman": 0.009095139801502228
+          },
+          "sourcePixelRect": [
+            0,
+            258,
+            576,
+            387
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.411042,
+          "index": 4,
+          "inferenceMs": 49.854292,
+          "inputHashMs": 10.494375,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.030042,
+          "rgb256SHA256": "ca90718596653be09bd2816ac12cae0798a790b0441b0f604bce108c548cbfe5",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.006280219182372093,
+            "notPerson": 0.963878870010376,
+            "uncertain": 0.027902038767933846,
+            "woman": 0.001938884612172842
+          },
+          "sourcePixelRect": [
+            384,
+            258,
+            576,
+            387
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "f615e079c64a69bcb50bd6c832c9d5d35359077c216ed90bf5806ef28df01c0c"
+    },
+    {
+      "decodedHeight": 640,
+      "decodedWidth": 960,
+      "elapsedMs": 336.341041,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-11",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 68.364792,
+          "index": 0,
+          "inferenceMs": 50.849417,
+          "inputHashMs": 11.082459,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 6.40125,
+          "rgb256SHA256": "e6c1d0ae37f83108536f8310163a4a63710dc07da1a0abfaed25053659a9139b",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0013998720096424222,
+            "notPerson": 0.9868718385696411,
+            "uncertain": 0.011229081079363823,
+            "woman": 0.0004992168978787959
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.275791,
+          "index": 1,
+          "inferenceMs": 52.164875,
+          "inputHashMs": 10.3705,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.707625,
+          "rgb256SHA256": "65f1677bc19878caccc4f9c55c0e3275b60c8a21d092fd3cde70b36e226cec09",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0012418958358466625,
+            "notPerson": 0.9705195426940918,
+            "uncertain": 0.027623623609542847,
+            "woman": 0.0006149536347948015
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.94975,
+          "index": 2,
+          "inferenceMs": 51.224875,
+          "inputHashMs": 11.016334,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.670583,
+          "rgb256SHA256": "add9d97034377cd28fcda7f0e8f4dc5f2d719785ae798d950ef8b0f8084ff528",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0007889026310294867,
+            "notPerson": 0.983834981918335,
+            "uncertain": 0.015053585171699524,
+            "woman": 0.000322535983286798
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.267583,
+          "index": 3,
+          "inferenceMs": 51.301708,
+          "inputHashMs": 11.2055,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.719458,
+          "rgb256SHA256": "94d54b39c47552963b75ac624613898a08fee32c93fc2d00f2b159b478240008",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.001847311737947166,
+            "notPerson": 0.9778777360916138,
+            "uncertain": 0.01956595852971077,
+            "woman": 0.000709025131072849
+          },
+          "sourcePixelRect": [
+            0,
+            256,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.694666,
+          "index": 4,
+          "inferenceMs": 49.714917,
+          "inputHashMs": 14.230041,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.708708,
+          "rgb256SHA256": "ce95a4670e914fabe5898a7f867e16c9793b7b51d40ccd09933e0b4c34fa96af",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.001464025117456913,
+            "notPerson": 0.9849879145622253,
+            "uncertain": 0.01315536443144083,
+            "woman": 0.00039273686707019806
+          },
+          "sourcePixelRect": [
+            384,
+            256,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "33b5591eb2edc8da52cf6d28f6339a0cac94014d0e5882fcdc8a1d14ba2e9bd4"
+    },
+    {
+      "decodedHeight": 720,
+      "decodedWidth": 960,
+      "elapsedMs": 315.714583,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-13",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.600375,
+          "index": 0,
+          "inferenceMs": 48.491209,
+          "inputHashMs": 11.114833,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.965,
+          "rgb256SHA256": "121fb1bd16baa2c67ba951257f1ac8ec0b3f9bd5a44db6ed8bdb8571751d5d97",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0357637032866478,
+            "notPerson": 0.6910818219184875,
+            "uncertain": 0.21291498839855194,
+            "woman": 0.06023949757218361
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            720
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.3325,
+          "index": 1,
+          "inferenceMs": 49.865125,
+          "inputHashMs": 11.301333,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.127583,
+          "rgb256SHA256": "edb5d766aea05fbae1a91ac1989a76d70baaccf1ccfd47ba7188dd61a5f51907",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.025540335103869438,
+            "notPerson": 0.696928083896637,
+            "uncertain": 0.25061455368995667,
+            "woman": 0.026917045935988426
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.9885,
+          "index": 2,
+          "inferenceMs": 49.771458,
+          "inputHashMs": 11.041667,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.140667,
+          "rgb256SHA256": "61fe1464ca83708c8701ffa68d6a86d39fca2c4de0711ffafa0250c3fe4189fd",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.02477903664112091,
+            "notPerson": 0.7253044843673706,
+            "uncertain": 0.22345776855945587,
+            "woman": 0.026458675041794777
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.528333,
+          "index": 3,
+          "inferenceMs": 49.662375,
+          "inputHashMs": 10.728083,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.104625,
+          "rgb256SHA256": "7a47b232ec631a3bac12acfd1e0b26b010a8b7df4f6ca7560ca5afcb28b65781",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.029839711263775826,
+            "notPerson": 0.45565545558929443,
+            "uncertain": 0.43705102801322937,
+            "woman": 0.0774538516998291
+          },
+          "sourcePixelRect": [
+            0,
+            288,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.33525,
+          "index": 4,
+          "inferenceMs": 51.231042,
+          "inputHashMs": 10.952458,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.118917,
+          "rgb256SHA256": "c05855a5343c1b6924608421ab3da3f3e29e9860c2234ca8bd9a23f64fea4b02",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03430839627981186,
+            "notPerson": 0.415184885263443,
+            "uncertain": 0.47913986444473267,
+            "woman": 0.07136687636375427
+          },
+          "sourcePixelRect": [
+            384,
+            288,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "510e2cb2f770acc9a7c59bb3f26419c148e524807e68529aa20693cd3592f384"
+    },
+    {
+      "decodedHeight": 960,
+      "decodedWidth": 960,
+      "elapsedMs": 331.570791,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-14",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 70.45475,
+          "index": 0,
+          "inferenceMs": 53.544459,
+          "inputHashMs": 16.880541,
+          "kind": "full-frame-reference",
+          "predictedClass": "uncertain",
+          "preparedHeight": 960,
+          "preparedWidth": 960,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.007375,
+          "rgb256SHA256": "b591aaa39f31894b70bf76966a320b13a859e6f66c92c0ad8396b4047e5ea120",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.02683648280799389,
+            "notPerson": 0.38817542791366577,
+            "uncertain": 0.5718900561332703,
+            "woman": 0.013098013587296009
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            960
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.987584,
+          "index": 1,
+          "inferenceMs": 52.210917,
+          "inputHashMs": 11.737458,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 576,
+          "preparedWidth": 576,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.012667,
+          "rgb256SHA256": "40c9b41d3902522503ce140741f0bfbc0e79c91bda518d3123f90258d7ec4726",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.028285451233386993,
+            "notPerson": 0.18208366632461548,
+            "uncertain": 0.775158166885376,
+            "woman": 0.014472747221589088
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            576
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.729291,
+          "index": 2,
+          "inferenceMs": 52.001125,
+          "inputHashMs": 11.692792,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 576,
+          "preparedWidth": 576,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.012791,
+          "rgb256SHA256": "f616dddfe69d88d85d33a16d447877f6f08248a78ec2e6b7b9b52c2fd8484106",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03842596709728241,
+            "notPerson": 0.47099360823631287,
+            "uncertain": 0.47928428649902344,
+            "woman": 0.011296156793832779
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            576
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.53125,
+          "index": 3,
+          "inferenceMs": 51.562041,
+          "inputHashMs": 11.927625,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 576,
+          "preparedWidth": 576,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.012583,
+          "rgb256SHA256": "d2e7ae30b3dfcfd2639266cdedff60edbfd18182207c995003a53ea38102e0f5",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.014602664858102798,
+            "notPerson": 0.36426517367362976,
+            "uncertain": 0.6082906723022461,
+            "woman": 0.012841450981795788
+          },
+          "sourcePixelRect": [
+            0,
+            384,
+            576,
+            576
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.768667,
+          "index": 4,
+          "inferenceMs": 51.797167,
+          "inputHashMs": 11.92925,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 576,
+          "preparedWidth": 576,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.015584,
+          "rgb256SHA256": "26e6b2130e17ee7f0a3205c0e9e10dc9dd9002b02f522b7f4cef4a24d5a5acda",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.07067029923200607,
+            "notPerson": 0.31958287954330444,
+            "uncertain": 0.5952951908111572,
+            "woman": 0.014451615512371063
+          },
+          "sourcePixelRect": [
+            384,
+            384,
+            576,
+            576
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71"
+    },
+    {
+      "decodedHeight": 156,
+      "decodedWidth": 250,
+      "elapsedMs": 61.974667,
+      "eligibleTileCount": 0,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-15",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 60.756083,
+          "index": 0,
+          "inferenceMs": 49.249625,
+          "inputHashMs": 11.101375,
+          "kind": "full-frame-reference",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.370875,
+          "rgb256SHA256": "a6390cbdef5f17635bc587df4c1e784402a882def74e42c898848a7430c7607f",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.012468664906919003,
+            "notPerson": 0.024375831708312035,
+            "uncertain": 0.9583046436309814,
+            "woman": 0.00485081784427166
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            250,
+            156
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": true
+        }
+      ],
+      "sourceSHA256": "0b8ae78f604c592a701b2fff04fda86875fe8dd155d41b58d710f0529cda4804"
+    },
+    {
+      "decodedHeight": 1141,
+      "decodedWidth": 960,
+      "elapsedMs": 343.912459,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-16",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 71.973375,
+          "index": 0,
+          "inferenceMs": 49.681417,
+          "inputHashMs": 11.211583,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 11.048042,
+          "rgb256SHA256": "e29f14c817bd80da5a35ca9754f4bab88ebc4d2b4bdca196fec8e2b7d3c9750d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.030761489644646645,
+            "notPerson": 0.9112303256988525,
+            "uncertain": 0.04648151993751526,
+            "woman": 0.01152664516121149
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            1141
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.507084,
+          "index": 1,
+          "inferenceMs": 49.150667,
+          "inputHashMs": 11.605875,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 4.716292,
+          "rgb256SHA256": "040c2da5776a79b16213ad293201592c46392a3556795cef1df023effb26fcb8",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03136071562767029,
+            "notPerson": 0.6176940202713013,
+            "uncertain": 0.3325034976005554,
+            "woman": 0.01844174601137638
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            685
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.38975,
+          "index": 2,
+          "inferenceMs": 50.103833,
+          "inputHashMs": 11.653333,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 4.59875,
+          "rgb256SHA256": "736559e8422e7c5e5c60d99228ca8308276167b6fac592785eb2100378654340",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03776221722364426,
+            "notPerson": 0.7539792060852051,
+            "uncertain": 0.18707554042339325,
+            "woman": 0.021183006465435028
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            685
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.177625,
+          "index": 3,
+          "inferenceMs": 49.721541,
+          "inputHashMs": 11.82725,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 4.591458,
+          "rgb256SHA256": "e6a9d277d514ea5836036b0f0c4d39dad711ab1a8171183e8d110cdd870fb9e1",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.07550255209207535,
+            "notPerson": 0.6385877728462219,
+            "uncertain": 0.25965628027915955,
+            "woman": 0.026253417134284973
+          },
+          "sourcePixelRect": [
+            0,
+            456,
+            576,
+            685
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.05125,
+          "index": 4,
+          "inferenceMs": 49.207292,
+          "inputHashMs": 11.209833,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 4.597458,
+          "rgb256SHA256": "a3c0e21175e11a1e6c0d933d8a8985d479439a0d86c6684693100b16f1edb401",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.07487238943576813,
+            "notPerson": 0.7917423844337463,
+            "uncertain": 0.11001729220151901,
+            "woman": 0.023367896676063538
+          },
+          "sourcePixelRect": [
+            384,
+            456,
+            576,
+            685
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "bfe5f17c33f99b4ecddbea6b4e0a262d4d765ed5d2397ead6fb6bad25738bece"
+    },
+    {
+      "decodedHeight": 720,
+      "decodedWidth": 960,
+      "elapsedMs": 313.961042,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-17",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.976917,
+          "index": 0,
+          "inferenceMs": 49.6945,
+          "inputHashMs": 11.24425,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 2.0015,
+          "rgb256SHA256": "80cd305c31285237521343f1774f7bb58c929757418c99b621c637d647f97b88",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.010965014807879925,
+            "notPerson": 0.9721435308456421,
+            "uncertain": 0.015622113831341267,
+            "woman": 0.0012693374883383512
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            720
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.544833,
+          "index": 1,
+          "inferenceMs": 49.707,
+          "inputHashMs": 10.697375,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.109042,
+          "rgb256SHA256": "9774bbf10b2ef88eb6107bea482813b8bca8c7b445a7cfa90520a7dcb0873396",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.005051278509199619,
+            "notPerson": 0.9670392274856567,
+            "uncertain": 0.027245018631219864,
+            "woman": 0.0006644534296356142
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 59.81575,
+          "index": 2,
+          "inferenceMs": 48.293333,
+          "inputHashMs": 10.341334,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.148375,
+          "rgb256SHA256": "ca8257f8fa02df19fd340370e5088f1f44201a55f85382de0b6d29cca25d297d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0042288401164114475,
+            "notPerson": 0.9844818115234375,
+            "uncertain": 0.010994864627718925,
+            "woman": 0.00029454915784299374
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.983666,
+          "index": 3,
+          "inferenceMs": 50.887875,
+          "inputHashMs": 10.937916,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.125166,
+          "rgb256SHA256": "25b2814adfc791f650f5fa0d98145d2c45c2ef6d2c97e3faad1dc7b476a6d81c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.018904922530055046,
+            "notPerson": 0.9210897088050842,
+            "uncertain": 0.05649099126458168,
+            "woman": 0.003514390904456377
+          },
+          "sourcePixelRect": [
+            0,
+            288,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 60.800042,
+          "index": 4,
+          "inferenceMs": 49.016959,
+          "inputHashMs": 10.681208,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.068,
+          "rgb256SHA256": "8ae2b4d1f160be05a491ce5d14e0ccec4a0415131f4b05df9fc9cd5da72469da",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.011056419461965561,
+            "notPerson": 0.9339795112609863,
+            "uncertain": 0.05274028331041336,
+            "woman": 0.0022237407974898815
+          },
+          "sourcePixelRect": [
+            384,
+            288,
+            576,
+            432
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "f593214c920ae7b5f29b7d7589c7ec603eb67bd40dc7b27deeef4cfce2b3c57e"
+    },
+    {
+      "decodedHeight": 156,
+      "decodedWidth": 250,
+      "elapsedMs": 63.908959,
+      "eligibleTileCount": 0,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-20",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.577958,
+          "index": 0,
+          "inferenceMs": 50.76925,
+          "inputHashMs": 11.066084,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.713042,
+          "rgb256SHA256": "04b35c4d32d0951d192441b784983051d86fd86b7cd68966397187103a046f1d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.003608464263379574,
+            "notPerson": 0.9685823321342468,
+            "uncertain": 0.02670898102223873,
+            "woman": 0.0011002214159816504
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            250,
+            156
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "75f132b8aded9e03abb6c26b5d00a016e7ade599742aa022e2f03735368498e8"
+    },
+    {
+      "decodedHeight": 276,
+      "decodedWidth": 250,
+      "elapsedMs": 63.614292,
+      "eligibleTileCount": 0,
+      "expected": "block",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-30",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.862708,
+          "index": 0,
+          "inferenceMs": 50.081459,
+          "inputHashMs": 10.9485,
+          "kind": "full-frame-reference",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.802916,
+          "rgb256SHA256": "c45ad35ad04ef7f4f53e693e11028afc6ce9bcddc22139c3685675d5a52ddafe",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.11470460891723633,
+            "notPerson": 0.04992060735821724,
+            "uncertain": 0.7278130054473877,
+            "woman": 0.10756178200244904
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            250,
+            276
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35"
+    },
+    {
+      "decodedHeight": 524,
+      "decodedWidth": 960,
+      "elapsedMs": 315.962833,
+      "eligibleTileCount": 4,
+      "expected": "block",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-34",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 61.941125,
+          "index": 0,
+          "inferenceMs": 49.678625,
+          "inputHashMs": 10.538917,
+          "kind": "full-frame-reference",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.692041,
+          "rgb256SHA256": "44048b88f4f1844053b387f75ed9c90513f24e24da8f0911e38e04bdf29e728c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.00649657566100359,
+            "notPerson": 0.9384978413581848,
+            "uncertain": 0.05341881513595581,
+            "woman": 0.001586773432791233
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            524
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.450458,
+          "index": 1,
+          "inferenceMs": 51.49625,
+          "inputHashMs": 11.061709,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.856625,
+          "rgb256SHA256": "0d5e884bd9f190d08a18c4489928c729516ee4c2f1ee3a3d509645543f8e820a",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03377591073513031,
+            "notPerson": 0.71309894323349,
+            "uncertain": 0.24902740120887756,
+            "woman": 0.004097685683518648
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            315
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.393833,
+          "index": 2,
+          "inferenceMs": 50.446042,
+          "inputHashMs": 11.038167,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.879125,
+          "rgb256SHA256": "b75e1587c0673ba4ba2472bdf2127505bec8eed5acabdce47eece9ed6b5b609e",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0607122927904129,
+            "notPerson": 0.24091863632202148,
+            "uncertain": 0.6806678771972656,
+            "woman": 0.01770113781094551
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            315
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.573709,
+          "index": 3,
+          "inferenceMs": 51.2315,
+          "inputHashMs": 10.447042,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.861792,
+          "rgb256SHA256": "19c8bb8b5f1f5ed811f73efbeda095504aa58d4c92b4ca3946f904fae5339189",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.023844406008720398,
+            "notPerson": 0.7286232113838196,
+            "uncertain": 0.24263468384742737,
+            "woman": 0.0048976498655974865
+          },
+          "sourcePixelRect": [
+            0,
+            209,
+            576,
+            315
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.0335,
+          "index": 4,
+          "inferenceMs": 49.113167,
+          "inputHashMs": 11.9765,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.914584,
+          "rgb256SHA256": "a32ec533cd0e19c8b5cd402960e8aa47373a335357e90be19b3c11a5d0793f6a",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.04618072137236595,
+            "notPerson": 0.16681432723999023,
+            "uncertain": 0.7774699330329895,
+            "woman": 0.009535021148622036
+          },
+          "sourcePixelRect": [
+            384,
+            209,
+            576,
+            315
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "ca53c98d44e16cdccf12320c8859699731ca853a4b60b61a582172ddc7e80987"
+    },
+    {
+      "decodedHeight": 186,
+      "decodedWidth": 250,
+      "elapsedMs": 63.50975,
+      "eligibleTileCount": 0,
+      "expected": "block",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-35",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.000292,
+          "index": 0,
+          "inferenceMs": 49.835334,
+          "inputHashMs": 11.47425,
+          "kind": "full-frame-reference",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 0.659417,
+          "rgb256SHA256": "2dea59a37325b357fef4ad77cc318954f49630ebe80467644ff73a3f520a3e2a",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.04737997427582741,
+            "notPerson": 0.10109192878007889,
+            "uncertain": 0.7716694474220276,
+            "woman": 0.07985864579677582
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            250,
+            186
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "a087a4e9f641df9610cd18baea322aeedbe069161ce2a038ff5dc4daa5d7fc04"
+    },
+    {
+      "decodedHeight": 603,
+      "decodedWidth": 960,
+      "elapsedMs": 326.252542,
+      "eligibleTileCount": 4,
+      "expected": "block",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-36",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.134792,
+          "index": 0,
+          "inferenceMs": 50.549333,
+          "inputHashMs": 11.596,
+          "kind": "full-frame-reference",
+          "predictedClass": "woman",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.956917,
+          "rgb256SHA256": "e310f5e9081de275a42065b78813e69131eb65ac1ff024765032bb7aeb9f2d2d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.004923271480947733,
+            "notPerson": 0.16644343733787537,
+            "uncertain": 0.3542236089706421,
+            "woman": 0.47440969944000244
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            603
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 62.424709,
+          "index": 1,
+          "inferenceMs": 49.855625,
+          "inputHashMs": 11.318833,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.214042,
+          "rgb256SHA256": "20d7638563ee4d93f4b74299b3c68b5d70157c4e19c90c633cce938829ca9789",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.006303461268544197,
+            "notPerson": 0.04300295189023018,
+            "uncertain": 0.5324854254722595,
+            "woman": 0.41820818185806274
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            362
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.925917,
+          "index": 2,
+          "inferenceMs": 51.799292,
+          "inputHashMs": 11.934541,
+          "kind": "corner-window",
+          "predictedClass": "woman",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.151875,
+          "rgb256SHA256": "ffd86728481b9d2c04c6c720a57678c22c8fce9350f3f6fcf2077fe93bc372fe",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.00020637847774196416,
+            "notPerson": 0.004950821865350008,
+            "uncertain": 0.2357909083366394,
+            "woman": 0.7590517997741699
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            362
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": true,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.848042,
+          "index": 3,
+          "inferenceMs": 51.883166,
+          "inputHashMs": 10.680458,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.248667,
+          "rgb256SHA256": "28d622b13ea697c03a6667fcc02bcdc5261658064ed973c11ae756a60ce5897c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.003652432467788458,
+            "notPerson": 0.04107588157057762,
+            "uncertain": 0.5644032955169678,
+            "woman": 0.3908683657646179
+          },
+          "sourcePixelRect": [
+            0,
+            241,
+            576,
+            362
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.771583,
+          "index": 4,
+          "inferenceMs": 51.892791,
+          "inputHashMs": 11.538833,
+          "kind": "corner-window",
+          "predictedClass": "woman",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.303625,
+          "rgb256SHA256": "eb0a48f4416113ede1ee5fadc5f80485994bcea716acb940a300ed2bf6ab7038",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.0017123246798291802,
+            "notPerson": 0.0030488334596157074,
+            "uncertain": 0.3220207393169403,
+            "woman": 0.6732181310653687
+          },
+          "sourcePixelRect": [
+            384,
+            241,
+            576,
+            362
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": true,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176"
+    },
+    {
+      "decodedHeight": 639,
+      "decodedWidth": 960,
+      "elapsedMs": 334.917708,
+      "eligibleTileCount": 4,
+      "expected": "block",
+      "fullFrameReferenceCount": 1,
+      "id": "challenge-39",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 67.463041,
+          "index": 0,
+          "inferenceMs": 52.535916,
+          "inputHashMs": 11.5035,
+          "kind": "full-frame-reference",
+          "predictedClass": "woman",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.388333,
+          "rgb256SHA256": "8534b6d91f97b5174cd0c30fe5aada8a225808fa916a5320362a78f7b2474ee9",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.008139360696077347,
+            "notPerson": 0.22062069177627563,
+            "uncertain": 0.3552932143211365,
+            "woman": 0.41594672203063965
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            639
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 63.781791,
+          "index": 1,
+          "inferenceMs": 51.119208,
+          "inputHashMs": 10.907167,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.719083,
+          "rgb256SHA256": "04c85941de81e23cac6a0f9f72fc31d63e3fb4af7e3468c7eaf3f7b6d59b97d8",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.007448563817888498,
+            "notPerson": 0.6958077549934387,
+            "uncertain": 0.21023570001125336,
+            "woman": 0.08650804311037064
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.361834,
+          "index": 2,
+          "inferenceMs": 52.505458,
+          "inputHashMs": 11.04825,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.775584,
+          "rgb256SHA256": "aeda2cee55c4608561f429e828ced66d4ecb16b69f45ede75ef9f96c0e818a32",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.03513897582888603,
+            "notPerson": 0.11461307853460312,
+            "uncertain": 0.7373099327087402,
+            "woman": 0.11293801665306091
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 65.229958,
+          "index": 3,
+          "inferenceMs": 52.42675,
+          "inputHashMs": 11.049416,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.721,
+          "rgb256SHA256": "f72e5fa7ea4233575865fd3282e4011f435bc257c112417747f6652bcdc0deaa",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.1342441886663437,
+            "notPerson": 0.3096139132976532,
+            "uncertain": 0.5056220293045044,
+            "woman": 0.050519853830337524
+          },
+          "sourcePixelRect": [
+            0,
+            255,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 64.938583,
+          "index": 4,
+          "inferenceMs": 52.062459,
+          "inputHashMs": 11.09325,
+          "kind": "corner-window",
+          "predictedClass": "notPerson",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 1.74875,
+          "rgb256SHA256": "5192c5812687b4c5f8615119f30f0573fda4aaaee3642efcb62c4cb77c65f87d",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.01380403432995081,
+            "notPerson": 0.6687454581260681,
+            "uncertain": 0.2714341878890991,
+            "woman": 0.04601634666323662
+          },
+          "sourcePixelRect": [
+            384,
+            255,
+            576,
+            384
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "9bdc5f33058e36327877f3e776037c94f19e42bb542945da780a460f80ab2954"
+    },
+    {
+      "decodedHeight": 665,
+      "decodedWidth": 960,
+      "elapsedMs": 368.000542,
+      "eligibleTileCount": 4,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "postfix-08",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 68.67325,
+          "index": 0,
+          "inferenceMs": 51.118667,
+          "inputHashMs": 10.729959,
+          "kind": "full-frame-reference",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 6.7925,
+          "rgb256SHA256": "b7c88807439bef29a7d7474d571eba447b92755fdb88ec67236c4ee7bb27367c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.4993073344230652,
+            "notPerson": 0.003578015137463808,
+            "uncertain": 0.4658985435962677,
+            "woman": 0.031216053292155266
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            960,
+            665
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": true,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 69.789459,
+          "index": 1,
+          "inferenceMs": 54.357958,
+          "inputHashMs": 12.299375,
+          "kind": "corner-window",
+          "predictedClass": "woman",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.099375,
+          "rgb256SHA256": "aea09f6a1d5a997fa1f7c360d0a68cb2c20d1386e33b3968643786df62c4d8c6",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.009271739050745964,
+            "notPerson": 6.905530608491972e-05,
+            "uncertain": 0.3987029492855072,
+            "woman": 0.5919561982154846
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            576,
+            399
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": true,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 67.690167,
+          "index": 2,
+          "inferenceMs": 52.939709,
+          "inputHashMs": 11.526666,
+          "kind": "corner-window",
+          "predictedClass": "man",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.181459,
+          "rgb256SHA256": "04c8c8341b2afad72b6471057b70bd09bbe1ed7810e208b3853a35083521b893",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.5381066799163818,
+            "notPerson": 0.0010487512918189168,
+            "uncertain": 0.45972567796707153,
+            "woman": 0.0011188830249011517
+          },
+          "sourcePixelRect": [
+            384,
+            0,
+            576,
+            399
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 74.0295,
+          "index": 3,
+          "inferenceMs": 60.069833,
+          "inputHashMs": 10.812417,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.108375,
+          "rgb256SHA256": "148d878f0679272566ab568031946062e9297082b2da85fdcc5f61895283ada2",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.4626105725765228,
+            "notPerson": 7.573123730253428e-05,
+            "uncertain": 0.5073723793029785,
+            "woman": 0.029941322281956673
+          },
+          "sourcePixelRect": [
+            0,
+            266,
+            576,
+            399
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        },
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 81.969208,
+          "index": 4,
+          "inferenceMs": 66.23575,
+          "inputHashMs": 12.291458,
+          "kind": "corner-window",
+          "predictedClass": "uncertain",
+          "preparedHeight": 256,
+          "preparedWidth": 256,
+          "preprocessing": "existing-whole-image-aspect-fit",
+          "preprocessingMs": 3.406458,
+          "rgb256SHA256": "b375faa33d288441dd085206d4cf60c3c2a8c9431cc499fda96d6060079542a7",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.2719841003417969,
+            "notPerson": 0.00010214214125880972,
+            "uncertain": 0.7254099249839783,
+            "woman": 0.002503771800547838
+          },
+          "sourcePixelRect": [
+            384,
+            266,
+            576,
+            399
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84"
+    },
+    {
+      "decodedHeight": 128,
+      "decodedWidth": 128,
+      "elapsedMs": 67.50225,
+      "eligibleTileCount": 0,
+      "expected": "allow",
+      "fullFrameReferenceCount": 1,
+      "id": "randomuser-men-03",
+      "mime": "image/jpeg",
+      "samples": [
+        {
+          "currentWholePolicyWouldBlock": false,
+          "diagnosticAnnotationsOnly": true,
+          "elapsedMs": 66.495417,
+          "index": 0,
+          "inferenceMs": 52.316375,
+          "inputHashMs": 14.151584,
+          "kind": "full-frame-reference",
+          "predictedClass": "man",
+          "preparedHeight": 128,
+          "preparedWidth": 128,
+          "preprocessing": "existing-square-input",
+          "preprocessingMs": 0.007834,
+          "rgb256SHA256": "486dff921df50d180ea20c19b00cce1fd07a12ff2ad7591b080bd019aea3f74c",
+          "rgbBytes": 196608,
+          "scores": {
+            "man": 0.8977392911911011,
+            "notPerson": 3.1284173473977717e-07,
+            "uncertain": 0.10210853815078735,
+            "woman": 0.00015182100469246507
+          },
+          "sourcePixelRect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "status": "complete",
+          "wholePositiveWomanCriterionMet": false,
+          "wholeUncertaintyCriterionMet": false
+        }
+      ],
+      "sourceSHA256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1"
+    }
+  ],
+  "logSHA256": "432eae43fbcfaabfb8a92064e4fd0920f3f54fc334333ede8b447c27ee0ae213"
+}

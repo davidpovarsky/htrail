@@ -141,3 +141,12 @@ source-preparation owner.
 At this source-preparation checkpoint, Swift compilation and actual-model
 execution remain pending the parent-owned focused run. No diagnostic or
 quality improvement is claimed.
+
+## Subsequent execution
+
+The parent ran integrated source `c5287d0fbc938d861b9b5a5ba1333607ba547a38`
+on 28 November. Compilation and all three focused tests passed, with 18 full
+references, 48 windows and zero diagnostic errors. The
+[complete result analysis](NATIVE_SCENE_RESOLUTION_RESULTS_2026-11-28.md)
+retains all 66 score vectors and both favorable and unfavorable observations.
+The result does not support shipping generic tiling; the product is unchanged.
