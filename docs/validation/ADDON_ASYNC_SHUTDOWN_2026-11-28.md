@@ -1,0 +1,11 @@
+# Awaited addon shutdown — 2026-11-28
+
+Source `a0a47eb8a5532819ddfb75f568e937a543149018` changes `PurelineVerifiedFilter.done` to await `pool.close()` on the live event loop used by the pinned mitmproxy DoneHook. Admission closes first. Normal shutdown now awaits owned readers/workers and releases retained drain leases. On an interrupted or failed close, the existing synchronous emergency path runs, then the original exception is rethrown. If emergency cleanup also fails, a bounded exception-class note is attached; the original failure remains authoritative.
+
+Eight focused controls passed on Oracle at 23:50:40.769–23:50:41.043 UTC. They call the actual addon hook and use real synthetic-worker subprocesses: admission closure with no pool; waiting for delayed close; preserving a close failure; preserving that failure when emergency cleanup also fails; cancellation propagation; active plus queued inspection cleanup; overlapping last-subscriber cancellation; and the forced race where the hook closes before the newly created drain coroutine executes. The latter protects the independently qualified explicit lease/reader ownership fix. All retained charges, admission/active counters, drain leases, readers and worker processes are checked at completion.
+
+There are no model sessions, image forwards, HTTP requests or WireGuard traffic in this control. The existing actual ORT primitive evidence remains separate and unchanged. Integrated full-model WireGuard shutdown still requires its own actual receipt.
+
+The isolated unit ran under UID 1002, CPU 50%, MemoryMax 384 MiB, no swap, TasksMax 32, RuntimeMax 30s, KillMode control-group and OOMScoreAdjust 700. Wrapper interval was 23:50:39.676–23:50:41.362 UTC, exit 0. Recorded memory peak was 120,053,760 bytes; all memory.events counters were zero. The deliberate CPU quota produced 12 throttled periods and 426,016 microseconds of throttling, retained in the raw receipt; this run makes no throughput claim.
+
+Raw test, wrapper, log and final unit state are in `tools/filter-quality/evidence/cancellation-20261128/addon-async-shutdown-a0a47eb-01/`. The test receipt pins the addon, pool, admission, cancellation, worker protocol/service, test worker and control source hashes.
