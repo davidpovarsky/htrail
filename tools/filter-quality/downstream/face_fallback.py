@@ -49,6 +49,7 @@ class FaceFallbackPersonDetector:
         maximum_person_crops: int = 12,
         horizontal_crop_padding: float = 0.15,
         vertical_crop_padding: float = 0.20,
+        geometry=None,
     ) -> None:
         import cv2
         self.primary = primary
@@ -63,12 +64,17 @@ class FaceFallbackPersonDetector:
         self.maximum_person_crops = maximum_person_crops
         self.horizontal_crop_padding = horizontal_crop_padding
         self.vertical_crop_padding = vertical_crop_padding
+        self.geometry = geometry
         self._total_face_fallbacks = 0
 
     def detect(self, image: Image.Image) -> list[PersonDetection]:
         detected = self.primary.detect(image)
+        if self.geometry is not None:
+            self.geometry.record_people(detected, image.size, self.horizontal_crop_padding, self.vertical_crop_padding, self.maximum_person_crops)
         if self.inspect_uncovered_faces and len(detected) > self.maximum_person_crops:
-            raise PersonCoverageLimitError("person-inspection-capacity")
+            # Preserve the overflow witness. The bounded first crops may prove
+            # a block; an incomplete allow is rejected at the output guard.
+            return detected
         if detected and not self.inspect_uncovered_faces:
             return detected
 
@@ -88,6 +94,10 @@ class FaceFallbackPersonDetector:
             _, raw = self._face.detect(bgr)
         if raw is None or len(raw) == 0:
             return detected
+        if len(raw) > 100:
+            raise PersonCoverageLimitError("face-detector-output-capacity")
+        if self.geometry is not None:
+            self.geometry.record_faces([BoundingBox(float(row[0])/target_w, float(row[1])/target_h, float(row[2])/target_w, float(row[3])/target_h).clamped() for row in raw if row[2] > 0 and row[3] > 0], image.size)
         results: list[PersonDetection] = []
         candidates = sorted(raw, key=lambda row: row[2] * row[3], reverse=True)
         if not self.inspect_uncovered_faces:
@@ -102,14 +112,9 @@ class FaceFallbackPersonDetector:
                 _crop_contains_face(person, face, image.size,
                                     self.horizontal_crop_padding,
                                     self.vertical_crop_padding)
-                for person in detected
+                for person in detected[:self.maximum_person_crops]
             ):
                 continue
-            if self.inspect_uncovered_faces and (
-                len(detected) + len(results) >= self.maximum_person_crops or
-                len(results) >= self.max_faces
-            ):
-                raise PersonCoverageLimitError("uncovered-face-inspection-capacity")
             # Same face-to-person expansion as the established fallback.
             box = BoundingBox(
                 x=(x - 0.75 * w) / target_w,
@@ -127,5 +132,10 @@ class FaceFallbackPersonDetector:
                     bounding_box=box,
                 )
             )
+            if self.inspect_uncovered_faces and (len(detected) + len(results) > self.maximum_person_crops or len(results) > self.max_faces):
+                break  # One extra known person is enough to reject an allow.
         self._total_face_fallbacks += len(results)
-        return detected + results
+        combined = detected + results
+        if self.geometry is not None:
+            self.geometry.record_people(combined, image.size, self.horizontal_crop_padding, self.vertical_crop_padding, self.maximum_person_crops)
+        return combined

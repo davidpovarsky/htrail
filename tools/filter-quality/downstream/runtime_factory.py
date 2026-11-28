@@ -12,7 +12,7 @@ from downstream.strong_blur import StrongBlurPipeline
 from downstream.svg_pipeline import SVGInspectingPipeline
 from downstream.inference_memo import RequestInferenceMemo, RequestMemoPipeline
 from downstream.coverage_pipeline import (
-    AspectPreservingClassifier, CoverageCheckedPipeline, COVERAGE_REVISION,
+    AspectPreservingClassifier, CoverageCheckedPipeline, FrameGeometry, COVERAGE_REVISION,
 )
 
 
@@ -29,6 +29,7 @@ def build_verified_runtime(settings):
     if settings.section("proxy").get("fail_action") != "replace":
         raise RuntimeError("Bounded format inspection requires fail-closed replacement")
     processing = settings.section("processing")
+    geometry = FrameGeometry()
     runtime.pipeline.person_detector = FaceFallbackPersonDetector(
         runtime.pipeline.person_detector,
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
@@ -37,8 +38,11 @@ def build_verified_runtime(settings):
         maximum_person_crops=int(processing["maximum_person_crops"]),
         horizontal_crop_padding=float(processing["horizontal_crop_padding"]),
         vertical_crop_padding=float(processing["vertical_crop_padding"]),
+        geometry=geometry,
     )
-    runtime.pipeline.mobileclip = AspectPreservingClassifier(runtime.pipeline.mobileclip)
+    runtime.pipeline.mobileclip = AspectPreservingClassifier(
+        runtime.pipeline.mobileclip, geometry=geometry, nudenet=runtime.pipeline.nudenet
+    )
     runtime.pipeline.cache.namespace = hashlib.sha256(
         (runtime.pipeline.cache.namespace + ":" + COVERAGE_REVISION).encode()
     ).hexdigest()[:24]
@@ -51,7 +55,7 @@ def build_verified_runtime(settings):
         "nudenet", runtime.pipeline.nudenet.detector.session
     )
     runtime.pipeline = CoverageCheckedPipeline(
-        runtime.pipeline, maximum_person_crops=int(processing["maximum_person_crops"])
+        runtime.pipeline, maximum_person_crops=int(processing["maximum_person_crops"]), geometry=geometry
     )
     runtime.pipeline = SVGInspectingPipeline(AnimationInspectingPipeline(
         StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),

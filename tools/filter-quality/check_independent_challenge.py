@@ -85,6 +85,7 @@ def main():
                 semantic=semantic,
                 stages_ms={k: v.get("durationMs", 0) for k, v in outcome.response.get("pipeline", {}).get("modules", {}).items()},
                 inference_reuse=outcome.response.get("pipeline", {}).get("inferenceReuse"),
+                input_coverage=outcome.response.get("pipeline", {}).get("inputCoverage"),
                 replacement_sha256=hashlib.sha256(outcome.replacement_bytes).hexdigest() if outcome.replacement_bytes else None,
                 protected_output_valid=True,
             )

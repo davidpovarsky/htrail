@@ -21,9 +21,9 @@ sys.path.insert(0, str(HERE))
 from runtime_contract import prepare_runtime
 prepare_runtime()
 from local_image_filter.config import load_settings
-from local_image_filter.domain.models import BoundingBox, PersonDetection, FilterAction, FilterDecision, FilterOutcome
+from local_image_filter.domain.models import BoundingBox, PersonDetection, PersonClassification, FilterAction, FilterDecision, FilterOutcome
 from local_image_filter.runtime.container import build_runtime
-from downstream.coverage_pipeline import AspectPreservingClassifier, CoverageCheckedPipeline, coverage_failures, COVERAGE_REVISION
+from downstream.coverage_pipeline import AspectPreservingClassifier, CoverageCheckedPipeline, coverage_failures, FrameGeometry, blocking_evidence_sufficient, COVERAGE_REVISION
 from downstream.face_fallback import FaceFallbackPersonDetector, PersonCoverageLimitError, _crop_contains_face
 
 
@@ -74,6 +74,7 @@ def fake_face_detector(primary_people, raw, enabled=True, maximum=12):
     detector.inspect_uncovered_faces = enabled
     detector.horizontal_crop_padding = 0.15
     detector.vertical_crop_padding = 0.20
+    detector.geometry = None
     detector._total_face_fallbacks = 0
     return detector, calls
 
@@ -105,7 +106,9 @@ def main():
             image.paste((255, 0, 0), (0, 0, 25, size[1]))
             image.paste((0, 0, 255), (size[0] - 25, 0, size[0], size[1]))
         recorder = Recorder()
-        assert AspectPreservingClassifier(recorder).classify(image, "p", "c") == "unchanged-classifier-result"
+        face = BoundingBox(0, 0, 1, .1) if size[1] > size[0] else BoundingBox(0, 0, .1, 1)
+        nude = SimpleNamespace(detect=lambda *args, **kwargs: [SimpleNamespace(raw_label="FACE_FEMALE", bounding_box=face)])
+        assert AspectPreservingClassifier(recorder, nudenet=nude).classify(image, "p", "c") == "unchanged-classifier-result"
         assert len(recorder.calls) == 1
         padded = np.asarray(recorder.calls[0][0])
         old = np.asarray(ImageOps.fit(image, (256, 256)))
@@ -150,22 +153,14 @@ def main():
 
     def primary_limit():
         detector, calls = fake_face_detector([person(i) for i in range(13)], [])
-        try:
-            detector.detect(Image.new("RGB", (400, 400)))
-            assert False
-        except PersonCoverageLimitError:
-            pass
+        assert len(detector.detect(Image.new("RGB", (400, 400)))) == 13
         assert not calls
-    check("primary-person-overflow-fails-before-extra-face-inference", primary_limit)
+    check("primary-person-overflow-preserved-for-bounded-positive-or-failclosed-allow", primary_limit)
 
     def face_limit():
         raw = [[10 + (i % 6) * 60, 10 + (i // 6) * 60, 20, 20, 0.9] for i in range(13)]
         detector, calls = fake_face_detector([], raw)
-        try:
-            detector.detect(Image.new("RGB", (400, 400)))
-            assert False
-        except PersonCoverageLimitError:
-            pass
+        assert len(detector.detect(Image.new("RGB", (400, 400)))) == 13
         assert len(calls) == 1
     check("known-uncovered-face-overflow-never-silently-truncates", face_limit)
 
@@ -212,7 +207,7 @@ def main():
     check("identity-and-crop-correspondence-required", identities)
 
     def invalid_scores():
-        for value in (float("nan"), float("inf"), -0.1, 1.1, None):
+        for value in (float("nan"), float("inf"), -0.1, 1.1, None, True):
             response = complete_response()
             response["people"][0]["mobileCLIP2"]["scores"]["woman"] = value
             assert "unclassified-detected-person" in coverage_failures(response, 12)
@@ -266,6 +261,106 @@ def main():
         assert not guarded.decision.model_evidence_complete
     check("reproduce-upstream-crop-cap-complete-bit-bug-and-guard", lambda: real_pipeline_defect())
     check("reproduce-upstream-crop-stage-complete-bit-bug-and-guard", lambda: real_pipeline_defect(True))
+
+
+    def faceless_crop():
+        image = Image.new("RGB", (23, 74), "gray")
+        calls = []
+        nude = SimpleNamespace(detect=lambda *args, **kwargs: calls.append(kwargs) or [])
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        assert AspectPreservingClassifier(inner, nudenet=nude).classify(image, "p", "c") is image
+        assert len(calls) == 1
+    check("faceless-edge-crop-retains-exact-original-center-preprocessing", faceless_crop)
+
+    def centered_face():
+        image = Image.new("RGB", (60, 240), "gray")
+        nude = SimpleNamespace(detect=lambda *args, **kwargs: [
+            SimpleNamespace(raw_label="FACE_MALE", bounding_box=BoundingBox(.2, .45, .6, .1))
+        ])
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        assert AspectPreservingClassifier(inner, nudenet=nude).classify(image, "p", "c") is image
+    check("face-already-visible-in-center-square-retains-original-preprocessing", centered_face)
+
+    def frame_geometry():
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (60, 240), "gray")
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        def unexpected(*args, **kwargs):
+            raise AssertionError("Known clipped face needs no early NudeNet call")
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("p", "yoloPersonDetector", .9, BoundingBox(0, 0, .2, .8))],
+                                   (300, 300), 0, 0, 12)
+            geometry.record_faces([BoundingBox(.03, .01, .08, .08)], (300, 300))
+            padded = AspectPreservingClassifier(inner, geometry=geometry,
+                                                nudenet=SimpleNamespace(detect=unexpected)).classify(image, "p", "c")
+            assert padded.size == (256, 256) and frame.padded_crops == 1
+            assert frame.early_nude_calls == 0
+        assert not frame.faces and not frame.crops and geometry._frame.get() is None
+    check("clipped-yunet-face-preserved-without-extra-nudenet-and-scope-cleared", frame_geometry)
+
+    def exceptional_scope():
+        geometry = FrameGeometry()
+        try:
+            with geometry.inspection() as frame:
+                geometry.record_faces([BoundingBox(.1, .1, .1, .1)], (100, 100))
+                raise ValueError("cancelled-or-failed-frame")
+        except ValueError:
+            pass
+        assert not frame.faces and not frame.crops and geometry._frame.get() is None
+    check("frame-geometry-cleared-on-exception", exceptional_scope)
+
+    def bounded_positive(positive_index=0, crop_failure=False):
+        settings = load_settings(HERE / "candidate.toml")
+        settings.data["runtime"]["mock_models"] = True
+        runtime = build_runtime(settings)
+        pipeline = runtime.pipeline
+        pipeline.person_detector = SimpleNamespace(detect=lambda image: [person(i) for i in range(13)])
+        original = pipeline.mobileclip
+        calls = []
+        def classify(image, person_id, crop_id):
+            calls.append(person_id)
+            if person_id == "person-" + str(positive_index):
+                return PersonClassification(person_id, crop_id, "woman", .9,
+                    {"woman": .9, "man": .01, "uncertain": .09, "notPerson": 0}, 512, 1.0, True)
+            return original.classify(image, person_id, crop_id)
+        pipeline.mobileclip = SimpleNamespace(classify=classify)
+        if crop_failure:
+            def detect(image, *, source, **kwargs):
+                if source == "personCrop":
+                    raise ValueError("synthetic-crop-failure")
+                return []
+            pipeline.nudenet = SimpleNamespace(detect=detect)
+        guarded = CoverageCheckedPipeline(pipeline, maximum_person_crops=12).filter_bytes(body, "image/png")
+        assert len(calls) == 12
+        coverage = guarded.response["pipeline"]["inputCoverage"]
+        assert not coverage["complete"] and not coverage["allowEvidenceComplete"]
+        if positive_index < 12:
+            assert guarded.decision.action == FilterAction.BLUR and guarded.decision.model_evidence_complete
+            assert coverage["blockEvidenceSufficient"] is True
+            assert guarded.replacement_bytes and guarded.replacement_bytes != body
+        else:
+            assert guarded.decision.action == FilterAction.REPLACE and not guarded.decision.model_evidence_complete
+            assert coverage["blockEvidenceSufficient"] is False
+    check("bounded-positive-block-retained-with-honest-partial-coverage", lambda: bounded_positive())
+    check("uninspected-thirteenth-only-positive-cannot-produce-allow", lambda: bounded_positive(12))
+    check("valid-positive-person-proof-survives-unrelated-crop-model-failure", lambda: bounded_positive(0, True))
+
+    def recorded_proofs():
+        from local_image_filter.policy.engine import PolicyEngine
+        settings = load_settings(HERE / "candidate.toml")
+        policy = PolicyEngine(settings.section("policy"), "replace")
+        evaluated = 0
+        for name in ("independent-challenge-20261128.json", "coverage-postfix-challenge-20261128.json"):
+            receipt = json.loads((HERE / "evidence" / name).read_text())
+            for row in receipt["rows"]:
+                response = row["semantic"]
+                decision = policy.evaluate(response)
+                if decision.action == FilterAction.BLUR:
+                    outcome = FilterOutcome("public-fixture", response, decision)
+                    assert blocking_evidence_sufficient(outcome, policy), row["id"]
+                    evaluated += 1
+        assert evaluated > 20
+    check("actual-recorded-public-model-proofs-validate-without-new-inference", recorded_proofs)
 
     report = {
         "schema": 1, "created_utc": datetime.now(timezone.utc).isoformat(),

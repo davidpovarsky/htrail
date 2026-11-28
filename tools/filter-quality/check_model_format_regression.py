@@ -103,6 +103,7 @@ def main():
                 stages_ms={k:v.get("durationMs",0) for k,v in modules.items()},
                 distinct_input_tensors={k:len(v) for k,v in seen.items()},
                 inference_reuse=outcome.response.get("pipeline",{}).get("inferenceReuse"),
+                input_coverage=outcome.response.get("pipeline",{}).get("inputCoverage"),
                 replacement_sha256=hashlib.sha256(replacement).hexdigest() if replacement else None)
             if replacement:
                 with Image.open(io.BytesIO(replacement)) as image:image.verify()
