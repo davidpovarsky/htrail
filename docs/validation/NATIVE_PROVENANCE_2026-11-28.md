@@ -125,3 +125,11 @@ a MIME declaration by itself does not prove that a PNG has one frame.
 This replay is additional native evidence. It neither inherits the prior server
 98.33% result nor cancels the failed 41-image challenge gate. No run is claimed
 or scheduled by this plan; the parent owns resource coordination and execution.
+
+## Executed native diagnostic
+
+The opt-in source748a92a diagnostic passed on the owned iPad simulator from21:10:31.055 to21:10:53.804 UTC. The test itself took4.224 seconds, made38 classifier calls, and recorded zero diagnostic errors. All14 RGB inputs were retained;6 PNG attachments were omitted under the fixed4MiB attachment cap while their hashes remained. The opt-in marker was removed after the run. This is a diagnostic pass, not an accuracy pass.
+
+The coffee false positive is whole-scene uncertainty(.958305) without detected humans, faces or NudeNet evidence. Nighthawks has no detected human/face/NudeNet and scene notPerson=.938498; Jatte scene woman=.415947 is below the existing.58 criterion. Three further missed blocks have actual-person/face woman scores.302454,.263048 and.202169. The male group is a real-person classifier false positive(woman=.875758); the bird has a calibrated NudeNet positive above the unchanged.30 threshold. The trace did not reveal an ignored full-image NudeNet face that would justify another geometry supplement. Thresholds remain unchanged.
+
+Before staging this test, all70 existing tracked iOS blobs were checked against Git. Two differing build-workspace files were preserved under source-pretrace-drift-20261128 and restored to canonical source: generated Info.plist and an alternate validation scheme with old test-target omissions. XcodeGen then reproduced the previous generated Info.plist Git blob99c00a0d6185fcb47b85fc8a90b4e839e46e0908 exactly. The selected full runtime scheme does not use that alternate validation scheme.

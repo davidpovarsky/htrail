@@ -119,6 +119,8 @@ def main():
     argv = ['systemd-run', '--quiet', '--collect', '--unit', unit,
             '--uid=chatgpt-agent', '--gid=chatgpt-agent',
             '--property=CPUQuota=150%', '--property=MemoryMax=2G', '--property=TasksMax=128',
+            '--property=MemoryHigh=1536M', '--property=OOMScoreAdjust=700',
+            '--property=OOMPolicy=stop',
             '--property=LimitNOFILE=4096', '--property=KillMode=control-group',
             '--property=TimeoutStopSec=20', '--property=StandardOutput=null',
             '--property=StandardError=append:'+str(phase/'private-stderr.log'), '--property=NoNewPrivileges=yes',
@@ -149,7 +151,9 @@ def main():
                'http3_mode':args.http3_mode if args.kind == 'candidate' else 'unchanged',
                'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
                'source': subprocess.check_output(['runuser','-u','ubuntu','--','git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-               'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+               'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,
+               'memory_high_bytes':1536*1024**2,'oom_score_adjust':700,'oom_policy':'stop',
+               'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
     (phase/'start.json').write_text(json.dumps(receipt,indent=2)+'\n')
     (LAB/'phase-current.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt))

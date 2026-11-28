@@ -23,7 +23,7 @@ def utc():
 
 
 def resource_snapshot(unit):
-    fields = 'MainPID,ActiveState,MemoryCurrent,MemoryPeak,CPUUsageNSec,TasksCurrent,NRestarts,ControlGroup,Result'
+    fields = 'MainPID,ActiveState,MemoryCurrent,MemoryPeak,MemoryHigh,MemoryMax,OOMPolicy,OOMScoreAdjust,CPUUsageNSec,TasksCurrent,NRestarts,ControlGroup,Result'
     p = subprocess.run(['systemctl', 'show', unit, '--property=' + fields],
                        capture_output=True, text=True, timeout=5, check=True)
     values = dict(line.split('=', 1) for line in p.stdout.splitlines() if '=' in line)
