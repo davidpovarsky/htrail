@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-28T22:42:33.015591+00:00",
+  "unit_state": "MainPID=0\nResult=exit-code\nExecMainStartTimestamp=Sat 2026-11-28 22:16:07 UTC\nExecMainExitTimestamp=Sat 2026-11-28 22:28:00 UTC\nMemoryPeak=700014592\nCPUUsageNSec=620543086000\nActiveState=failed\nSubState=failed\n",
+  "cgroup_exists": false,
+  "model_process_ended_before_harvest": true,
+  "no_completed_phase_rerun": true
+}
