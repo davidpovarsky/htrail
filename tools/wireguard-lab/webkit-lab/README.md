@@ -44,7 +44,7 @@ Before public navigation, the **same WKWebView** must reach the fixed tunnel-onl
 
 Only fixed public test cases are accepted. Google Images uses the fixed public query `nature`. CAPTCHA and consent screens are explicitly classified and fail the content acceptance criterion; they are not silently counted as successful image-search loads. The runner does not solve CAPTCHA, click consent, authenticate, submit arbitrary forms, or record page text or screenshots.
 
-The receipt records main-document status; DOM/JavaScript availability; script, stylesheet and image counts; resource-type timing aggregates; available `nextHopProtocol` values; page errors; scroll position; and before/after-scroll image completion. It records native FCP only when the engine supplies a paint timing entry. `firstDOMContentObservedMs` and `firstImageObservedMs` are separately labelled instrumentation observations, sampled at up to 50 ms intervals, not a substitute for native paint timing.
+The receipt records main-document status; DOM/JavaScript availability; script, stylesheet and image counts; resource-type timing aggregates; available `nextHopProtocol` values; page errors; scroll position; and before/after-scroll image completion. It records native FCP only when the engine supplies a paint timing entry. `firstDOMContentObservedMs` and `firstActiveImageObservedMs` are separately labelled instrumentation observations, sampled at up to 50 ms intervals, not a substitute for native paint timing.
 
 The second optional repetition intentionally uses the same nonpersistent store's in-memory cache. A single default repetition is a fresh browser profile, but it does **not** imply an empty server filter cache: the acceptance owner must document that state separately. Cross-origin resource timing restrictions may hide protocol, transfer, or status details; `unknown` or absent values remain unknown. Aggregate resource completion is not a universal proof that every third-party page feature works.
 
@@ -59,3 +59,24 @@ Receipts contain fixed labels and aggregate counts/timings, not URLs, DOM text, 
 - [SecTrustEvaluateWithError](https://developer.apple.com/documentation/security/sectrustevaluatewitherror(_:_:)): policy, chain, hostname and validity evaluation.
 
 The actual MacOSX27.0 SDK was inspected and the harness compiled against its public `WKWebsiteDataStore.proxyConfigurations` and `Network.ProxyConfiguration` APIs, available since macOS 14.
+
+## Strict active-image and full-current-page gallery audit
+
+The v2 harness bundles `WebAudit.js` and hashes it in the build receipt. Run
+`node check_web_audit.cjs` for deterministic instrumentation checks, then rebuild
+before native controls. Controls now include a six-empty/two-decoded/one-failed
+DOM audit, a 180-image lazy gallery, and an explicit 201-image cap.
+
+Public `commons` collection scrolls overlapping viewports until the current
+`.gallerybox img` gallery is fully decoded and stable at the page bottom for two
+seconds. At most 200 relevant elements are retained. More images, detached
+unresolved images, time exhaustion or load failures are explicit incomplete
+outcomes. `--gallery-timeout` is bounded to 10–180 seconds (default120). This is
+current-page completion only; it does not follow category pagination.
+
+The Google Images homepage target is now `https://images.google.com/`; older
+`www.google.com/imghp?hl=en` results are a different page variant. It requires a
+visible search control and critical content, and reports actual requested/active
+images separately from empty DOM elements. CAPTCHA/consent remains explicit.
+See `docs/validation/WEBKIT_STRICT_GALLERY_PLAN_2026-11-28.md` for the exact gate,
+privacy limits, trust requirements and staged full-model shutdown acceptance.

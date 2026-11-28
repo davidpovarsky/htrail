@@ -17,6 +17,7 @@ struct Options {
     let timeout: Double
     let labels: [String]
     let repeats: Int
+    let galleryTimeout: Double
 
     init() throws {
         var values: [String: String] = [:]
@@ -26,11 +27,11 @@ struct Options {
             guard key.hasPrefix("--"), !args.isEmpty, values[key] == nil else { throw LabFailure(code: "invalid_arguments") }
             values[key] = args.removeFirst()
         }
-        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats"]
+        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats", "--gallery-timeout"]
         guard Set(values.keys).isSubset(of: allowed), let output = values["--receipt"], output.hasPrefix("/") else { throw LabFailure(code: "receipt_required") }
         receipt = URL(fileURLWithPath: output)
         mode = values["--mode"] ?? "browse"
-        guard ["browse", "offline", "proxy-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
+        guard ["browse", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "proxy-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
         ca = values["--ca"].map { URL(fileURLWithPath: $0) }
         manifest = values["--manifest"]
         trustPlan = values["--trust-plan"].map { URL(fileURLWithPath: $0) }
@@ -38,6 +39,8 @@ struct Options {
         port = proxyPort
         timeout = Double(values["--timeout"] ?? "50") ?? 50
         guard (5...120).contains(timeout) else { throw LabFailure(code: "invalid_timeout") }
+        galleryTimeout = Double(values["--gallery-timeout"] ?? "120") ?? 0
+        guard (10...180).contains(galleryTimeout) else { throw LabFailure(code: "invalid_gallery_timeout") }
         labels = (values["--tests"] ?? "example,neverssl,wikipedia,google_images,google_images_query,commons").split(separator: ",").map(String.init)
         guard !labels.isEmpty, labels.count <= 10, labels.allSatisfy({ testURLs[$0] != nil }) else { throw LabFailure(code: "invalid_test_labels") }
         repeats = Int(values["--repeats"] ?? "1") ?? 0
@@ -53,7 +56,7 @@ let testURLs: [String: String] = [
     "example": "https://example.com/",
     "neverssl": "http://neverssl.com/",
     "wikipedia": "https://en.wikipedia.org/wiki/Nature",
-    "google_images": "https://www.google.com/imghp?hl=en",
+    "google_images": "https://images.google.com/",
     "google_images_query": "https://www.google.com/search?tbm=isch&q=nature&hl=en",
     "commons": "https://commons.wikimedia.org/wiki/Category:Landscapes"
 ]
@@ -117,89 +120,15 @@ func runTrustControls(_ options: Options) throws -> Bool {
     return passed
 }
 
-// Aggregate numbers only; this code never exports DOM text, URLs, or cookies.
-let observationScript = #"""
-(() => {
-  const s = {started: performance.now(), errors: 0, rejectedPromises: 0,
-    firstDOMContentMs: null, firstVisibleImageMs: null, firstImageMs: null,
-    observedImages: new WeakSet(), paintSupported: false};
-  window.__purelineLab = s;
-  addEventListener('error', () => s.errors++, true);
-  addEventListener('unhandledrejection', () => s.rejectedPromises++);
-  const check = () => {
-    if (s.firstDOMContentMs === null && document.body && document.body.innerText.trim().length > 20)
-      s.firstDOMContentMs = performance.now();
-    for (const img of document.images) {
-      const loaded = () => {
-        if (!img.naturalWidth) return;
-        const now = performance.now(), r = img.getBoundingClientRect();
-        if (s.firstImageMs === null) s.firstImageMs = now;
-        if (s.firstVisibleImageMs === null && r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0)
-          s.firstVisibleImageMs = now;
-      };
-      if (img.complete) loaded();
-      if (!s.observedImages.has(img)) { s.observedImages.add(img); img.addEventListener('load', loaded, {once: true}); }
-    }
-  };
-  let scheduled = false;
-  const schedule = () => { if (!scheduled) { scheduled = true; setTimeout(() => { scheduled = false; check(); }, 50); } };
-  new MutationObserver(schedule).observe(document, {childList: true, subtree: true});
-  addEventListener('DOMContentLoaded', schedule); addEventListener('load', schedule); addEventListener('scroll', schedule);
-  try { s.paintSupported = PerformanceObserver.supportedEntryTypes.includes('paint'); } catch (_) {}
-  performance.setResourceTimingBufferSize(3000);
-})();
-"""#
+// The checked source is bundled with this isolated harness and hashed in build receipts.
+func readObservationScript() throws -> String {
+    guard let url = Bundle.main.url(forResource: "WebAudit", withExtension: "js") else { throw LabFailure(code: "audit_script_missing") }
+    let data = try Data(contentsOf: url)
+    guard data.count <= 40_000, let value = String(data: data, encoding: .utf8) else { throw LabFailure(code: "audit_script_invalid") }
+    return value
+}
 
-let collectScript = #"""
-(() => {
-  const s = window.__purelineLab || {}, n = performance.getEntriesByType('navigation')[0];
-  const resources = performance.getEntriesByType('resource'), types = {}, protocols = {}, status = {};
-  const allowedTypes = new Set(['script','css','img','fetch','xmlhttprequest','link','iframe','other']);
-  for (const r of resources) {
-    const type = allowedTypes.has(r.initiatorType) ? r.initiatorType : 'other';
-    if (!types[type]) types[type] = {count: 0, durationSumMs: 0, maxDurationMs: 0, transferBytes: 0};
-    types[type].count++; types[type].durationSumMs += r.duration;
-    types[type].maxDurationMs = Math.max(types[type].maxDurationMs, r.duration);
-    types[type].transferBytes += r.transferSize || 0;
-    const p = ['h2','http/1.1','h3'].includes(r.nextHopProtocol) ? r.nextHopProtocol : 'unknown';
-    protocols[p] = (protocols[p] || 0) + 1;
-    if (typeof r.responseStatus === 'number') {
-      const bucket = r.responseStatus === 0 ? 'unknown' : String(Math.floor(r.responseStatus / 100)) + 'xx';
-      status[bucket] = (status[bucket] || 0) + 1;
-    }
-  }
-  const images = [...document.images], complete = images.filter(i => i.complete && i.naturalWidth > 0);
-  const visible = images.filter(i => { const r=i.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; });
-  const body = document.body ? document.body.innerText : '';
-  const captcha = /our systems have detected unusual traffic|not a robot|verify you are human|unusual traffic from your computer/i.test(body)
-    || !!document.querySelector('iframe[src*="recaptcha"],#captcha-form,form[action*="sorry"]');
-  const consent = /before you continue to google/i.test(body);
-  const fcp = performance.getEntriesByName('first-contentful-paint')[0];
-  const finite = x => typeof x === 'number' && Number.isFinite(x) ? x : null;
-  return {
-    javascriptEvaluated: true, readyState: document.readyState,
-    bodyCharacters: body.length, linkCount: document.links.length,
-    inlineScriptCount: [...document.scripts].filter(x => !x.src).length,
-    externalScriptElements: [...document.scripts].filter(x => !!x.src).length,
-    stylesheetCount: document.styleSheets.length, captchaDetected: captcha, consentDetected: consent,
-    imageCount: images.length, imagesComplete: complete.length,
-    imagesFailed: images.filter(i => i.complete && !i.naturalWidth).length,
-    imagesPending: images.filter(i => !i.complete).length,
-    visibleImages: visible.length, visibleImagesComplete: visible.filter(i => i.complete && i.naturalWidth > 0).length,
-    firstDOMContentObservedMs: finite(s.firstDOMContentMs), firstImageObservedMs: finite(s.firstImageMs),
-    firstVisibleImageObservedMs: finite(s.firstVisibleImageMs), firstContentfulPaintMs: fcp ? finite(fcp.startTime) : null,
-    paintTimingSupported: s.paintSupported === true,
-    errorEvents: s.errors || 0, unhandledRejections: s.rejectedPromises || 0,
-    scrollY, scrollHeight: document.documentElement.scrollHeight, viewportHeight: innerHeight,
-    resourceCount: resources.length, resourceTypes: types, resourceProtocols: protocols, resourceStatusClasses: status,
-    navigation: n ? {responseStartMs: finite(n.responseStart), domInteractiveMs: finite(n.domInteractive),
-      domContentLoadedMs: finite(n.domContentLoadedEventEnd), loadEventMs: finite(n.loadEventEnd),
-      responseEndMs: finite(n.responseEnd), nextHopProtocol: ['h2','http/1.1','h3'].includes(n.nextHopProtocol) ? n.nextHopProtocol : 'unknown',
-      transferBytes: n.transferSize || 0} : null,
-    offlineMarker: window.purelineOfflineMarker === 42
-  };
-})();
-"""#
+let offlineImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII="
 
 @MainActor
 final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
@@ -219,6 +148,10 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var currentDocumentCommitted = false
     var currentStarted = Date()
     var collecting = false
+    var currentDocumentToken: String?
+    var navigationIdentityLost = false
+    var collectionGeneration = 0
+    var scrollSteps = 0
     var rows: [[String: Any]] = []
     var trustCounts = ["accepted": 0, "rejected": 0, "other_challenge_rejected": 0]
     var pageTrustBefore = [String: Int]()
@@ -240,7 +173,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let configuration = WKWebViewConfiguration()
         let store = WKWebsiteDataStore.nonPersistent()
-        if options.mode != "offline" {
+        if !["offline", "image-audit-control", "gallery-control", "gallery-limit-control"].contains(options.mode) {
             var proxy = ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: options.port)!))
             proxy.allowFailover = false
             proxy.excludedDomains = []
@@ -248,7 +181,10 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         configuration.websiteDataStore = store
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
-        configuration.userContentController.addUserScript(WKUserScript(source: observationScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        do {
+            let observationScript = try readObservationScript()
+            configuration.userContentController.addUserScript(WKUserScript(source: observationScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        } catch { finish(passed: false, failure: "audit_script_unavailable"); return }
         webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 1180, height: 820), configuration: configuration)
         webView.navigationDelegate = self
         // An owned off-screen window supports layout/scroll without disturbing the app test UI.
@@ -260,6 +196,17 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             phase = "page"; currentLabel = "offline"; currentRepeat = 1; currentStarted = Date(); currentStatus = 200
             setDeadline()
             currentNavigation = webView.loadHTMLString("<!doctype html><meta charset=utf-8><title>Pureline offline control</title><style>body{min-height:4000px;background:#fff}</style><h1>Isolated WebKit control</h1><p>Fixed public-free offline fixture.</p><img width=16 height=16 src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII='><script>window.purelineOfflineMarker=42;</script>", baseURL: nil)
+        } else if ["image-audit-control", "gallery-control", "gallery-limit-control"].contains(options.mode) {
+            phase = "page"; currentLabel = options.mode; currentRepeat = 1; currentStarted = Date(); currentStatus = 200
+            let count = options.mode == "gallery-limit-control" ? 201 : 180
+            let images: String
+            if options.mode == "image-audit-control" {
+                images = "<img width=32 height=32 src='\(offlineImage)'><img width=32 height=32 src='\(offlineImage)'>" + String(repeating: "<img>", count: 6) + "<img width=32 height=32 src='data:image/png;base64,invalid'>"
+            } else {
+                images = (0..<count).map { _ in "<div class='gallerybox'><img loading=lazy width=64 height=64 src='\(offlineImage)'></div>" }.joined()
+            }
+            let html = "<!doctype html><meta charset=utf-8><style>body{background:#fff}.gallerybox{display:inline-block;width:90px;height:140px}</style><h1>Owned offline image control</h1>" + images
+            setDeadline(); currentNavigation = webView.loadHTMLString(html, baseURL: nil)
         } else if options.mode == "stale-navigation" {
             phase = "stale-seed"; serial += 1; currentLabel = "stale_seed"; currentStarted = Date()
             setDeadline()
@@ -304,7 +251,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         serial += 1; phase = "page"; collecting = false
         (currentLabel, currentRepeat) = pending.removeFirst()
-        currentStarted = Date(); currentStatus = nil; currentDocumentCommitted = false; pageTrustBefore = trustCounts
+        currentStarted = Date(); currentStatus = nil; currentDocumentCommitted = false; currentDocumentToken = nil; navigationIdentityLost = false; scrollSteps = 0; pageTrustBefore = trustCounts
         setDeadline()
         // Repetition 2 intentionally permits the in-memory WebKit cache.
         let policy: URLRequest.CachePolicy = currentRepeat == 1 ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
@@ -340,6 +287,18 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 completionHandler(accepted ? .useCredential : .cancelAuthenticationChallenge, accepted ? URLCredential(trust: trust) : nil)
             }
         }
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        guard let navigation, !didComplete else { return }
+        if navigation === currentNavigation { currentDocumentCommitted = false; currentDocumentToken = nil; return }
+        // JS-initiated top-level navigation is not silently attributed to the original target.
+        // Ordinary HTTP redirects retain the WKNavigation identity. A new identity needs a new case.
+        guard phase == "page" else { return }
+        navigationIdentityLost = true; currentDocumentCommitted = false; currentDocumentToken = nil
+        webView.stopLoading()
+        if collecting { recordPage(before: [:], after: [:], timedOut: false, error: nil, collectionFailure: "navigation_identity_changed") }
+        else { collect(timedOut: false, error: nil) }
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -410,94 +369,151 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         else { collect(timedOut: false, error: err) }
     }
 
+    var galleryMode: Bool { currentLabel == "commons" || ["gallery-control", "gallery-limit-control"].contains(options.mode) }
+
+    func evaluateSnapshot(_ completion: @escaping ([String: Any]?, String?) -> Void) {
+        let expected = serial
+        guard currentDocumentCommitted, !navigationIdentityLost else { completion(nil, "navigation_not_committed"); return }
+        let script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"))"
+        webView.evaluateJavaScript(script) { value, error in
+            guard self.serial == expected, !self.didComplete, self.currentDocumentCommitted, !self.navigationIdentityLost else { completion(nil, "navigation_identity_changed"); return }
+            guard error == nil, var result = value as? [String: Any], let token = result.removeValue(forKey: "documentToken") as? String else { completion(nil, "metrics_evaluation_failed"); return }
+            if let previous = self.currentDocumentToken, previous != token { completion(nil, "document_token_changed"); return }
+            self.currentDocumentToken = token
+            completion(result, nil)
+        }
+    }
+
     func collect(timedOut: Bool, error: NSError?) {
         guard !collecting, !didComplete else { return }
-        collecting = true; timer?.invalidate()
-        // Failed provisional navigation leaves the previous document in WKWebView.
-        // Never evaluate, scroll, or classify that document as the new target.
-        guard currentDocumentCommitted else {
-            let negativeControl = ["proxy-negative", "stale-navigation"].contains(options.mode)
-            let passed = negativeControl && !timedOut && error != nil && currentStatus == nil && trustCounts["accepted", default: 0] == 0
-            var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "passed": passed,
-                "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
-                "navigation_committed": false, "stale_document_not_inspected": true,
-                "elapsed_ms": Date().timeIntervalSince(currentStarted) * 1000,
-                "before_scroll": [:] as [String: Any], "after_scroll": [:] as [String: Any],
-                "captcha": false, "consent_interstitial": false,
-                "classification": passed ? "negative_control_passed" : "navigation_not_committed"]
-            if let error { row["navigation_error"] = ["domain": safeDomain(error), "code": error.code] }
-            rows.append(row)
-            webView.stopLoading()
-            startNextPage()
+        collecting = true; timer?.invalidate(); collectionGeneration += 1
+        let expected = serial, generation = collectionGeneration
+        guard currentDocumentCommitted, !navigationIdentityLost else {
+            recordPage(before: [:], after: [:], timedOut: timedOut, error: error,
+                       collectionFailure: navigationIdentityLost ? "navigation_identity_changed" : "navigation_not_committed")
             return
         }
-        let expected = serial
-        DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
-            guard self.serial == expected, self.collecting, !self.didComplete else { return }
-            self.finish(passed: false, failure: "metrics_collection_timeout")
+        evaluateSnapshot { before, failure in
+            guard self.serial == expected, self.collectionGeneration == generation, self.collecting, !self.didComplete else { return }
+            guard let before, failure == nil else { self.recordPage(before: [:], after: [:], timedOut: timedOut, error: error, collectionFailure: failure); return }
+            if timedOut || error != nil || before["captchaDetected"] as? Bool == true || before["consentDetected"] as? Bool == true {
+                self.recordPage(before: before, after: before, timedOut: timedOut, error: error, collectionFailure: nil); return
+            }
+            let budget = self.galleryMode ? self.options.galleryTimeout : 10.0
+            let deadline = Date().addingTimeInterval(budget)
+            DispatchQueue.main.asyncAfter(deadline: .now() + budget + 2) {
+                guard self.serial == expected, self.collectionGeneration == generation, self.collecting, !self.didComplete else { return }
+                self.recordPage(before: before, after: [:], timedOut: false, error: nil, collectionFailure: "metrics_collection_timeout")
+            }
+            self.auditStep(before: before, last: before, deadline: deadline, expected: expected, generation: generation)
         }
-        webView.evaluateJavaScript(collectScript) { beforeValue, beforeError in
-            guard self.serial == expected, !self.didComplete else { return }
-            let before = beforeValue as? [String: Any] ?? [:]
-            let scrollScript = "(() => { const maximum = Math.max(0, document.documentElement.scrollHeight - innerHeight); const next = scrollY >= maximum - 1 ? 0 : Math.min(maximum, scrollY + Math.max(600, innerHeight * 2)); window.scrollTo(0, next); return true; })();"
-            self.webView.evaluateJavaScript(scrollScript) { _, _ in
-                DispatchQueue.main.asyncAfter(deadline: .now() + (error == nil ? 3 : 0.1)) {
-                    guard self.serial == expected, !self.didComplete else { return }
-                    self.webView.evaluateJavaScript(collectScript) { afterValue, afterError in
-                        guard self.serial == expected, !self.didComplete else { return }
-                        let after = afterValue as? [String: Any] ?? [:]
-                        let captcha = after["captchaDetected"] as? Bool == true
-                        let consent = after["consentDetected"] as? Bool == true
-                        let js = after["javascriptEvaluated"] as? Bool == true
-                        let body = after["bodyCharacters"] as? Int ?? 0
-                        let successfulStatus = (200..<400).contains(self.currentStatus ?? 0)
-                        let trustRejected = self.trustCounts["rejected", default: 0] - self.pageTrustBefore["rejected", default: 0]
-                        let imagePage = ["wikipedia", "google_images", "google_images_query", "commons"].contains(self.currentLabel)
-                        let someImageLoaded = (after["imagesComplete"] as? Int ?? 0) > 0
-                        let stylesPresent = (after["stylesheetCount"] as? Int ?? 0) > 0
-                        let scrollNeeded = (before["scrollHeight"] as? Double ?? 0) > (before["viewportHeight"] as? Double ?? 0)
-                        let scrolled = abs((after["scrollY"] as? Double ?? 0) - (before["scrollY"] as? Double ?? 0)) > 0.5
-                        let criticalContent = !imagePage || (someImageLoaded && stylesPresent)
-                        var passed = !timedOut && error == nil && beforeError == nil && afterError == nil && successfulStatus && js && body > 20 && !captcha && !consent && trustRejected == 0 && criticalContent && (!scrollNeeded || scrolled)
-                        if self.options.mode == "offline" {
-                            passed = passed && after["offlineMarker"] as? Bool == true && (after["imagesComplete"] as? Int ?? 0) == 1 && (after["scrollY"] as? Double ?? 0) > 0
-                        }
-                        if self.options.mode == "proxy-negative" {
-                            // A closed scoped proxy must fail rather than silently fetch the reachable public page directly.
-                            passed = error != nil && !successfulStatus && body == 0 && self.trustCounts["accepted", default: 0] == 0
-                        }
-                        var row: [String: Any] = ["label": self.currentLabel, "repeat": self.currentRepeat, "passed": passed,
-                            "navigation_status": self.currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
-                            "navigation_committed": true, "stale_document_not_inspected": false,
-                            "elapsed_ms": Date().timeIntervalSince(self.currentStarted) * 1000,
-                            "before_scroll": before, "after_scroll": after,
-                            "captcha": captcha, "consent_interstitial": consent, "trust_rejections": trustRejected,
-                            "content_checks": ["image_page": imagePage, "some_image_loaded": someImageLoaded,
-                                "stylesheet_present": stylesPresent, "scroll_needed": scrollNeeded, "scroll_moved": scrolled],
-                            "classification": captcha ? "captcha" : consent ? "consent_interstitial" : passed ? "content_checks_passed" : "content_checks_failed"]
-                        if let error { row["navigation_error"] = ["domain": safeDomain(error), "code": error.code] }
-                        if beforeError != nil || afterError != nil { row["metrics_evaluation_failed"] = true }
-                        self.rows.append(row)
-                        self.webView.stopLoading()
-                        self.startNextPage()
-                    }
+    }
+
+    func auditStep(before: [String: Any], last: [String: Any], deadline: Date, expected: Int, generation: Int) {
+        guard serial == expected, collectionGeneration == generation, collecting, !didComplete else { return }
+        let gallery = last["gallery"] as? [String: Any] ?? [:]
+        if galleryMode && (gallery["complete"] as? Bool == true || gallery["exceededLimit"] as? Bool == true) {
+            recordPage(before: before, after: last, timedOut: false, error: nil, collectionFailure: nil); return
+        }
+        if Date() >= deadline {
+            recordPage(before: before, after: last, timedOut: false, error: nil, collectionFailure: galleryMode ? "gallery_time_budget" : "active_image_time_budget"); return
+        }
+        let shouldScroll = galleryMode ? last["atDocumentBottom"] as? Bool != true : scrollSteps == 0
+        if shouldScroll {
+            // Overlapping viewports visit all lazy-load regions; never jump straight to the bottom.
+            let script = "(() => { const maxY=Math.max(0,Math.max(document.documentElement.scrollHeight,document.body ? document.body.scrollHeight:0)-innerHeight); const y=Math.min(maxY,scrollY+Math.max(200,innerHeight*0.8)); scrollTo(0,y); return true; })()"
+            webView.evaluateJavaScript(script) { _, _ in }
+            scrollSteps += 1
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (self.galleryMode ? 0.75 : 1.0)) {
+            guard self.serial == expected, self.collectionGeneration == generation, self.collecting, !self.didComplete else { return }
+            self.evaluateSnapshot { after, failure in
+                guard self.serial == expected, self.collectionGeneration == generation, self.collecting, !self.didComplete else { return }
+                guard let after, failure == nil else { self.recordPage(before: before, after: [:], timedOut: false, error: nil, collectionFailure: failure); return }
+                if after["captchaDetected"] as? Bool == true || after["consentDetected"] as? Bool == true {
+                    self.recordPage(before: before, after: after, timedOut: false, error: nil, collectionFailure: nil); return
                 }
+                if !self.galleryMode && (after["displayedActiveImagesPending"] as? Int ?? 0) == 0 {
+                    self.recordPage(before: before, after: after, timedOut: false, error: nil, collectionFailure: nil); return
+                }
+                self.auditStep(before: before, last: after, deadline: deadline, expected: expected, generation: generation)
             }
         }
+    }
+
+    func recordPage(before: [String: Any], after: [String: Any], timedOut: Bool, error: NSError?, collectionFailure: String?) {
+        guard collecting, !didComplete else { return }
+        collecting = false; collectionGeneration += 1
+        let committed = currentDocumentCommitted && !navigationIdentityLost
+        let captcha = after["captchaDetected"] as? Bool == true, consent = after["consentDetected"] as? Bool == true
+        let successfulStatus = (200..<400).contains(currentStatus ?? 0)
+        let trustRejected = trustCounts["rejected", default: 0] - pageTrustBefore["rejected", default: 0]
+        let otherRejected = trustCounts["other_challenge_rejected", default: 0] - pageTrustBefore["other_challenge_rejected", default: 0]
+        let styles = (after["stylesheetCount"] as? Int ?? 0) > 0
+        let imagePage = ["wikipedia", "google_images_query", "commons"].contains(currentLabel)
+        let someImage = (after["activeImagesLoaded"] as? Int ?? 0) > 0
+        let search = after["searchControlVisible"] as? Bool == true
+        let imageFailures = (after["displayedActiveImagesFailed"] as? Int ?? 0) > 0
+        let pendingImages = (after["displayedActiveImagesPending"] as? Int ?? 0) > 0
+        let resourceErrors = after["resourceErrorEvents"] as? [String: Int] ?? [:]
+        let criticalErrors = resourceErrors["script", default: 0] + resourceErrors["stylesheet", default: 0]
+        let scrollNeeded = (before["scrollHeight"] as? Double ?? 0) > (before["viewportHeight"] as? Double ?? 0)
+        let scrolled = abs((after["scrollY"] as? Double ?? 0) - (before["scrollY"] as? Double ?? 0)) > 0.5
+        let gallery = after["gallery"] as? [String: Any] ?? [:]
+        let galleryComplete = gallery["complete"] as? Bool == true
+        let criticalContent = (!imagePage || (someImage && styles)) && (currentLabel != "google_images" || (search && styles))
+        let transportPassed = committed && successfulStatus && trustRejected == 0 && otherRejected == 0 && error == nil && !timedOut
+        var passed = transportPassed && collectionFailure == nil && after["javascriptEvaluated"] as? Bool == true
+            && (after["bodyCharacters"] as? Int ?? 0) > 20 && !captcha && !consent && criticalContent
+            && !imageFailures && !pendingImages && criticalErrors == 0 && (!scrollNeeded || scrolled) && (!galleryMode || galleryComplete)
+        if options.mode == "offline" { passed = passed && after["offlineMarker"] as? Bool == true && after["activeImagesLoaded"] as? Int == 1 }
+        if options.mode == "image-audit-control" {
+            passed = transportPassed && collectionFailure == nil && after["imageCount"] as? Int == 9
+                && after["emptySourceImages"] as? Int == 6 && after["activeImages"] as? Int == 3
+                && after["activeImagesLoaded"] as? Int == 2 && after["activeImagesFailed"] as? Int == 1
+        }
+        if options.mode == "gallery-control" { passed = passed && gallery["discovered"] as? Int == 180 }
+        if options.mode == "gallery-limit-control" {
+            passed = transportPassed && collectionFailure == nil && gallery["exceededLimit"] as? Bool == true && !galleryComplete
+                && gallery["stopReason"] as? String == "image_limit" && gallery["discovered"] as? Int == 200
+        }
+        if ["proxy-negative", "stale-navigation"].contains(options.mode) {
+            passed = !committed && !timedOut && error != nil && currentStatus == nil && trustCounts["accepted", default: 0] == 0 && before.isEmpty && after.isEmpty
+        }
+        let classification = captcha ? "captcha" : consent ? "consent_interstitial" : collectionFailure ?? (gallery["exceededLimit"] as? Bool == true ? "image_limit" : passed ? "content_checks_passed" : "content_checks_failed")
+        var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "passed": passed,
+            "transport_passed": transportPassed, "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
+            "navigation_committed": committed, "stale_document_not_inspected": !committed,
+            "started_utc": ISO8601DateFormatter().string(from: currentStarted), "finished_utc": ISO8601DateFormatter().string(from: Date()),
+            "elapsed_ms": Date().timeIntervalSince(currentStarted) * 1000, "before_scroll": committed ? before : [:], "after_scroll": committed ? after : [:],
+            "captcha": committed && captcha, "consent_interstitial": committed && consent, "trust_rejections": trustRejected,
+            "content_checks": ["image_page": imagePage, "some_active_image_loaded": someImage, "stylesheet_present": styles,
+                "search_control_visible": search, "displayed_image_failure": imageFailures, "displayed_image_pending": pendingImages,
+                "critical_resource_errors": criticalErrors, "scroll_needed": scrollNeeded, "scroll_moved": scrolled,
+                "gallery_required": galleryMode, "gallery_complete": galleryComplete, "scroll_steps": scrollSteps], "classification": classification]
+        if let error { row["navigation_error"] = ["domain": safeDomain(error), "code": error.code] }
+        if let collectionFailure { row["collection_failure"] = collectionFailure }
+        rows.append(row)
+        // Preserve every completed row even if the process/host is interrupted later.
+        do { try writeReceipt(["schema": 2, "complete": false, "passed": false, "mode": options.mode, "health": health, "results": rows], to: options.receipt) }
+        catch { finish(passed: false, failure: "partial_receipt_write_failed"); return }
+        webView.stopLoading(); startNextPage()
     }
 
     func finish(passed: Bool, failure: String?) {
         guard !didComplete else { return }
         didComplete = true; phase = "finished"; timer?.invalidate(); webView?.stopLoading()
         var receipt: [String: Any] = [
-            "schema": 1, "mode": options.mode, "passed": passed, "timestamp": ISO8601DateFormatter().string(from: Date()),
+            "schema": 2, "complete": true, "mode": options.mode, "passed": passed, "timestamp": ISO8601DateFormatter().string(from: Date()),
             "engine": "Native macOS WKWebView", "os": ProcessInfo.processInfo.operatingSystemVersionString,
             "transport_scope": options.mode == "browse" ? "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only" : "Local harness control",
             "not_physical_ipad_or_safari": true, "http3_browser_coverage": false,
             "persistent_store": false, "proxy_failover": false, "global_trust_modified": false,
             "lab_ca_sha256": anchorHash.map { $0 as Any } ?? NSNull(), "health": health,
             "trust_challenges": trustCounts, "trust_error_codes": trustErrorCodes, "results": rows,
-            "privacy": "Only fixed public test labels and aggregate timings/counts; no URLs, DOM text, cookies, or raw errors recorded"
+            "gallery_limit": 200, "gallery_budget_seconds": options.galleryTimeout,
+            "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+            "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors"
         ]
         if let failure { receipt["failure"] = failure }
         do { try writeReceipt(receipt, to: options.receipt) }

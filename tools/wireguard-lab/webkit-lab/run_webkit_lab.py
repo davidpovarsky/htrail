@@ -42,13 +42,15 @@ r=pathlib.Path({MAC_ROOT!r});r.mkdir(parents=True,exist_ok=True);r.chmod(0o700)
 (r/'PurelineWebKitLab.app/Contents/MacOS').mkdir(parents=True,exist_ok=True)
 print(json.dumps({{'ready':True}}))
 """)
-    for name in ["WebKitLab.swift", "Info.plist"]:
+    for name in ["WebKitLab.swift", "Info.plist", "WebAudit.js"]:
         transfer(source / name, name)
     return ssh_python(f"""import pathlib,subprocess,json,hashlib,shutil,time
 r=pathlib.Path({MAC_ROOT!r});dest=r/'PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab'
 cache=pathlib.Path('/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache');cache.mkdir(parents=True,exist_ok=True)
 disk=subprocess.check_output(['df','-k','/System/Volumes/Data'],text=True).strip()
 shutil.copyfile(r/'Info.plist',r/'PurelineWebKitLab.app/Contents/Info.plist')
+resources=r/'PurelineWebKitLab.app/Contents/Resources';resources.mkdir(exist_ok=True)
+shutil.copyfile(r/'WebAudit.js',resources/'WebAudit.js')
 started=time.monotonic()
 cmd=['xcrun','swiftc','-swift-version','5','-O','-module-cache-path',str(cache),'-framework','AppKit','-framework','WebKit','-framework','Network','-framework','Security','-framework','CryptoKit',str(r/'WebKitLab.swift'),'-o',str(dest)]
 p=subprocess.run(cmd,text=True,capture_output=True,timeout=90)
@@ -56,7 +58,7 @@ p=subprocess.run(cmd,text=True,capture_output=True,timeout=90)
 sign=None
 if p.returncode==0:
  s=subprocess.run(['codesign','--force','--sign','-',str(r/'PurelineWebKitLab.app')],text=True,capture_output=True,timeout=15);sign=s.returncode
-result={{'schema':1,'compile_exit':p.returncode,'ad_hoc_signature_exit':sign,'elapsed_s':time.monotonic()-started,'sdk':subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip(),'source_sha256':hashlib.sha256((r/'WebKitLab.swift').read_bytes()).hexdigest(),'plist_sha256':hashlib.sha256((r/'Info.plist').read_bytes()).hexdigest(),'disk':disk,'error_excerpt':(p.stdout+p.stderr)[-10000:] if p.returncode else None}}
+result={{'schema':1,'compile_exit':p.returncode,'ad_hoc_signature_exit':sign,'elapsed_s':time.monotonic()-started,'sdk':subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip(),'source_sha256':hashlib.sha256((r/'WebKitLab.swift').read_bytes()).hexdigest(),'plist_sha256':hashlib.sha256((r/'Info.plist').read_bytes()).hexdigest(),'audit_script_sha256':hashlib.sha256((r/'WebAudit.js').read_bytes()).hexdigest(),'disk':disk,'error_excerpt':(p.stdout+p.stderr)[-10000:] if p.returncode else None}}
 (r/'build-receipt.json').write_text(json.dumps(result,indent=2)+'\\n')
 print(json.dumps(result))
 """, timeout=120)
@@ -132,11 +134,11 @@ def run(mode: str, args: argparse.Namespace) -> dict:
             raise ValueError("only a bounded public CA certificate may be transferred")
         transfer(pathlib.Path(args.ca), "filter-public-ca.pem")
         extra = ["--ca", f"{MAC_ROOT}/filter-public-ca.pem", "--manifest", args.manifest,
-                 "--proxy-port", str(args.proxy_port), "--tests", args.tests, "--repeats", str(args.repeats), "--timeout", str(args.timeout)]
+                 "--proxy-port", str(args.proxy_port), "--tests", args.tests, "--repeats", str(args.repeats), "--timeout", str(args.timeout), "--gallery-timeout", str(args.gallery_timeout)]
     else:
         extra = []
     command = [f"{MAC_ROOT}/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab", "--mode", mode, "--receipt", f"{MAC_ROOT}/{receipt_name}", *extra]
-    limit = 30 if mode != "browse" else (args.timeout + 20) * len(args.tests.split(",")) * args.repeats + 60
+    limit = 60 if mode != "browse" else (args.timeout + args.gallery_timeout + 20) * len(args.tests.split(",")) * args.repeats + 60
     return ssh_python(f"""import subprocess,pathlib,json
 r=pathlib.Path({MAC_ROOT!r});receipt=r/{receipt_name!r}
 try:
@@ -160,6 +162,7 @@ def main() -> None:
     p.add_argument("--tests", default="example,neverssl,wikipedia,google_images,google_images_query,commons")
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--timeout", type=int, default=50)
+    p.add_argument("--gallery-timeout", type=int, default=120)
     args = p.parse_args()
     if not args.tag.isalnum() or len(args.tag) > 40:
         p.error("tag must contain 1–40 alphanumeric characters")
@@ -168,7 +171,7 @@ def main() -> None:
         passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0
     elif args.action == "controls":
         trust_fixtures()
-        rows = {mode: run(mode, args) for mode in ["trust", "offline", "proxy-negative", "stale-navigation"]}
+        rows = {mode: run(mode, args) for mode in ["trust", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "proxy-negative", "stale-navigation"]}
         passed = all(value["exit"] == 0 and value.get("receipt", {}).get("passed") for value in rows.values())
         result = {"schema": 1, "passed": passed, "controls": rows}
     else:
