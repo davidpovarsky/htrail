@@ -68,10 +68,11 @@ MobileCLIP.
   here before the first adapter model run; failure cannot be cured by widening
   it without a separate causal review and preserved negative evidence.
 - The full-pipeline allowed/risk/triggered-class/person-count/coverage outcome
-  must match the reference. Every runtime error or omitted result fails parity.
+  must match the reference; finite decision confidence must also be within
+  absolute 0.00001. Every runtime error or omitted result fails parity.
 - Exactly one adapter load, one smoke test, 14 classification calls, zero
   Vendor Mobile loads and zero budget failures are required. Classification
-  capacity is bounded at 256 calls; retained per-image samples at 24; the
+  capacity is bounded at 14 calls; retained per-image samples at 24; the
   XCTest execution allowance is 120 seconds.
 
 Runtime context must be arm64 iOS Simulator27.0 build24A434, Xcode27A266a and

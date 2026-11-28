@@ -38,7 +38,7 @@ final class NativePromptBankParityTests: XCTestCase {
         guard vendorBefore.state == .notLoaded, !vendorBefore.imageEncoderLoaded, vendorBefore.modelLoadCount == 0 else {
             throw NativePromptExperiment.Failure.duplicateModel
         }
-        let classifier = NativePromptTestClassifier(bank: bank, maximumCalls: 256)
+        let classifier = NativePromptTestClassifier(bank: bank, maximumCalls: 14)
         // Replace both closures before analyzer construction/model preparation.
         // All detector, crop, face and NudeNet closures retain their live values.
         var driver = PurelineNativeInferenceDriver.live()
@@ -81,7 +81,15 @@ final class NativePromptBankParityTests: XCTestCase {
                     || decision.coverage.complete != expected.coverageComplete || decision.coverage.reasons != expected.coverageReasons {
                     mismatches.append("full-pipeline-decision")
                 }
+                let confidenceDifference = abs(decision.confidence - expected.confidence)
+                if !decision.confidence.isFinite || !confidenceDifference.isFinite
+                    || confidenceDifference > NativePromptExperiment.maximumScoreDifference {
+                    mismatches.append("decision-confidence")
+                }
                 row.merge(["allowed": decision.allowed, "risk": decision.risk, "personCount": decision.personCount,
+                    "confidence": decision.confidence.isFinite ? decision.confidence as Any : NSNull(),
+                    "referenceConfidence": expected.confidence,
+                    "decisionConfidenceDifference": confidenceDifference.isFinite ? confidenceDifference as Any : NSNull(),
                     "coverageComplete": decision.coverage.complete, "coverageReasons": decision.coverage.reasons,
                     "samples": try JSONSerialization.jsonObject(with: JSONEncoder().encode(samples))]) { _, new in new }
             } catch {
