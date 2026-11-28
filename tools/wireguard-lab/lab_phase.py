@@ -66,7 +66,7 @@ def stage_candidate(destination):
             shutil.copy2(p, destination / rel)
     # Existing exact SVG dependency tree is immutable and already verified.
     os.symlink(V6 / '.vendor-svg', destination / '.vendor-svg')
-    for name in ['network_policy.py', 'pureline_quic_fallback.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
+    for name in ['network_policy.py', 'pureline_quic_fallback.py', 'transport_diagnostics_v3.py', 'pureline_health.py', 'wireguard_lifecycle.py']:
         shutil.copy2(ROOT / 'deploy/pureline-wireguard-20261128' / name, destination / name)
     files = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in destination.rglob('*') if p.is_file() and not p.is_symlink()}
@@ -129,6 +129,7 @@ def main():
             '--setenv=PURELINE_ACCEPTANCE_FIXTURES='+str(LAB/'fixtures-private.json'),
             '--setenv=PURELINE_RUNTIME_MANIFEST_ID='+identity,
             '--setenv=PURELINE_TRANSPORT_DIAGNOSTICS_PATH='+str(phase/'diagnostics/transport.json'),
+            '--setenv=PURELINE_TRANSPORT_LIFECYCLE_PATH='+str(phase/'diagnostics/transport-lifecycle.json'),
             MITM, '--mode', 'wireguard:'+str(LAB/'wireguard.json')+'@127.0.0.1:'+str(BASE_PORT+1),
             '--mode', 'regular@127.0.0.1:'+str(BASE_PORT+2), '--set', 'confdir='+str(LAB/'ca'),
             '--set', 'flow_detail=0', '--set', 'connection_strategy=lazy',
@@ -140,7 +141,7 @@ def main():
     if args.kind == 'candidate':
         argv += ['--set', 'pureline_http3_mode='+args.http3_mode,
                  '--set', 'pureline_quic_fast_reject=true']
-        for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
+        for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py', 'wireguard_lifecycle.py']:
             argv += ['-s', str(package/name)]
     else:
         argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
