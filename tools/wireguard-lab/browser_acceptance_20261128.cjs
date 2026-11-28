@@ -27,6 +27,7 @@ const pages = [
   {id:'example', url:'https://example.com/'},
   {id:'neverssl', url:'http://neverssl.com/'},
   {id:'google-search', url:'https://www.google.com/search?q=mountain+lake+nature'},
+  {id:'google-images-home', url:'https://images.google.com/'},
   {id:'google-images', url:'https://www.google.com/search?tbm=isch&q=mountain+lake+nature'},
   {id:'wikipedia', url:'https://en.wikipedia.org/wiki/Nature'},
   {id:'commons-gallery', url:'https://commons.wikimedia.org/wiki/Category:Mountain_lakes'},

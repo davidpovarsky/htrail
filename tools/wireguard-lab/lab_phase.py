@@ -66,7 +66,7 @@ def stage_candidate(destination):
             shutil.copy2(p, destination / rel)
     # Existing exact SVG dependency tree is immutable and already verified.
     os.symlink(V6 / '.vendor-svg', destination / '.vendor-svg')
-    for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
+    for name in ['network_policy.py', 'pureline_quic_fallback.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
         shutil.copy2(ROOT / 'deploy/pureline-wireguard-20261128' / name, destination / name)
     files = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in destination.rglob('*') if p.is_file() and not p.is_symlink()}
@@ -81,6 +81,7 @@ def main():
     ap.add_argument('generation')
     ap.add_argument('--lab-root', default=str(LAB))
     ap.add_argument('--base-port',type=int,default=BASE_PORT)
+    ap.add_argument('--http3-mode', choices=['tcp', 'auto'], default='tcp')
     args = ap.parse_args()
     LAB=Path(args.lab_root)
     assert str(LAB) in ['/mnt/development/projects/pureline-acceptance-lab-20261128',
@@ -135,6 +136,8 @@ def main():
                  '-s',str(package/'downstream/pureline_addon_candidate.py')]
     argv += ['-s',str(ROOT/'tools/wireguard-lab/acceptance_fixtures.py')]
     if args.kind == 'candidate':
+        argv += ['--set', 'pureline_http3_mode='+args.http3_mode,
+                 '--set', 'pureline_quic_fast_reject=true']
         for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
             argv += ['-s', str(package/name)]
     else:
@@ -143,6 +146,7 @@ def main():
     receipt = {'schema': 1, 'kind': args.kind, 'generation': args.generation, 'unit': unit,
                'phase': str(phase), 'runtime': str(package) if package else None, 'runtime_manifest': identity,
                'base_port':BASE_PORT,
+               'http3_mode':args.http3_mode if args.kind == 'candidate' else 'unchanged',
                'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
                'source': subprocess.check_output(['runuser','-u','ubuntu','--','git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}

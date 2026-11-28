@@ -60,7 +60,7 @@ function get(client,fixture,requestIndex,control){
 (async()=>{
   const result={schema:1,run,phase,source,started_at:new Date().toISOString(),certificate_verification:true,
     harness_sha256:sha(fs.readFileSync(__filename)),proxy_port:proxyPort,
-    scope:'HTTP/2 multiplexed requests through real encrypted WireGuard lab. Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
+    scope:(proxyPort===18822?'HTTP/2 direct regular-proxy control without WireGuard. ':'HTTP/2 multiplexed requests through real encrypted WireGuard lab. ')+'Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
   try{
     for(const n of counts){
       for(const kind of [fresh?'distinct-cold':'distinct-first-pass','distinct-warm','duplicate']){
