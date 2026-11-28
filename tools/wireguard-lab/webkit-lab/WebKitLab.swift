@@ -338,11 +338,20 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         if phase == "health" {
             webView.evaluateJavaScript("document.body.innerText") { value, error in
-                guard error == nil, let text = value as? String, text.utf8.count <= 512,
-                      let data = text.data(using: .utf8), let result = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                let text = value as? String
+                let data = text?.data(using: .utf8)
+                let result = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+                let timestamp = result?["timestamp"] as? Double
+                let age = timestamp.map { Date().timeIntervalSince1970 - $0 }
+                self.health["diagnostics"] = ["http_status": self.currentStatus.map { $0 as Any } ?? NSNull(),
+                    "javascript_error": error != nil, "body_bytes": data?.count ?? 0, "json_object": result != nil,
+                    "schema_matches": result?["schema"] as? Int == 1, "nonce_matches": result?["nonce"] as? String == self.nonce,
+                    "ready": result?["ready"] as? Bool == true, "manifest_matches": result?["runtime_manifest"] as? String == self.options.manifest,
+                    "timestamp_age_seconds": age.map { $0 as Any } ?? NSNull()]
+                guard error == nil, let data, data.count <= 512, let result,
                       result["schema"] as? Int == 1, result["nonce"] as? String == self.nonce,
                       result["ready"] as? Bool == true, result["runtime_manifest"] as? String == self.options.manifest,
-                      let timestamp = result["timestamp"] as? Double, abs(Date().timeIntervalSince1970 - timestamp) < 120,
+                      let timestamp, let age, abs(age) < 120,
                       self.currentStatus == 200 else { self.finish(passed: false, failure: "health_validation_failed"); return }
                 self.timer?.invalidate()
                 self.health = ["verified": true, "runtime_manifest": self.options.manifest!, "schema": 1,
