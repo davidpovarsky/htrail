@@ -85,4 +85,34 @@ test('javascript-and-stylesheet-errors-are-distinct-from-empty-images', () => {
   const f = fixture(); f.listeners.error({target: {tagName: 'SCRIPT'}}); f.listeners.error({target: {tagName: 'LINK', rel: 'stylesheet'}});
   const r = f.snap(false); assert.equal(r.resourceErrorEvents.script, 1); assert.equal(r.resourceErrorEvents.stylesheet, 1); assert.equal(r.activeImagesFailed, 0);
 });
+test('source-free-rendered-gallery-decorations-are-not-pending-downloads', () => {
+  const f = fixture(); f.document.images = [image({src: 'data:image/png,1', loaded: true, gallery: true}), image({gallery: true})];
+  f.snap(true); f.now(2200); const g = f.snap(true).gallery; assert.equal(g.discovered, 1); assert.equal(g.currentCandidates, 1); assert.equal(g.complete, true);
+});
+test('one-virtualized-element-cannot-escape-the-200-image-version-limit', () => {
+  const f = fixture(), i = image({src: 'data:image/png,0', loaded: true, gallery: true}); f.document.images = [i];
+  for (let n = 0; n <= 200; n++) { i.setSource('data:image/png,' + n); f.snap(true); }
+  const g = f.snap(true).gallery; assert.equal(g.discovered, 200); assert.equal(g.exceededLimit, true); assert.equal(g.complete, false);
+});
+test('replacing-a-pending-source-retains-unresolved-retired-image', () => {
+  const f = fixture(), i = image({src: 'data:image/png,old', pending: true, gallery: true}); f.document.images = [i]; f.snap(true);
+  i.setSource('data:image/png,new'); i.complete = true; i.naturalWidth = i.naturalHeight = 32; f.now(4000);
+  const g = f.snap(true).gallery; assert.equal(g.discovered, 2); assert.equal(g.pending, 1); assert.equal(g.detachedUnresolved, 1); assert.equal(g.complete, false);
+});
+test('new-image-version-must-enter-a-viewport-itself', () => {
+  const f = fixture(), i = image({src: 'data:image/png,old', loaded: true, gallery: true}); f.document.images = [i]; f.snap(true);
+  i.setSource('data:image/png,new'); i.getBoundingClientRect = () => ({top: -100, bottom: -68, left: 0, right: 32, width: 32, height: 32});
+  f.snap(true); f.now(4000); const g = f.snap(true).gallery; assert.equal(g.unvisited, 1); assert.equal(g.complete, false);
+});
+test('deferred-first-source-is-one-image-and-normalized-uri-is-stable', () => {
+  const f = fixture(), i = image({srcset: 'https://public-fixture.invalid/one 1x', gallery: true}); f.document.images = [i];
+  assert.equal(f.snap(true).gallery.pending, 1); i.setSource('https://public-fixture.invalid/one'); i.complete = true; i.naturalWidth = i.naturalHeight = 32;
+  f.snap(true); f.now(2200); assert.equal(f.snap(true).gallery.discovered, 1); assert.equal(f.snap(true).gallery.complete, true);
+  const g = fixture(), relative = image({src: 'one.png', loaded: true, gallery: true}); relative.currentSrc = ''; relative.src = 'https://public-fixture.invalid/one.png'; g.document.images = [relative];
+  g.snap(true); relative.currentSrc = relative.src; assert.equal(g.snap(true).gallery.discovered, 1);
+});
+test('removing-entire-gallery-cannot-be-called-current-gallery-completion', () => {
+  const f = fixture(); f.document.images = [image({src: 'data:image/png,1', loaded: true, gallery: true})]; f.snap(true); f.document.images = []; f.now(5000);
+  assert.equal(f.snap(true).gallery.complete, false);
+});
 console.log(JSON.stringify({schema: 1, scope: 'Deterministic JavaScript instrumentation controls only; native WebKit and public browsing remain pending', passed: true, count: rows.length, rows}, null, 2));

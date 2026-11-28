@@ -69,7 +69,10 @@ DOM audit, a 180-image lazy gallery, and an explicit 201-image cap.
 
 Public `commons` collection scrolls overlapping viewports until the current
 `.gallerybox img` gallery is fully decoded and stable at the page bottom for two
-seconds. At most 200 relevant elements are retained. More images, detached
+seconds. At most 200 observed image source versions are retained, including
+replacements within reused DOM elements. Every replacement must itself enter a
+viewport; unresolved retired versions remain incomplete. Deferred first sources
+count once, and source-free decorations are excluded. More source versions, detached
 unresolved images, time exhaustion or load failures are explicit incomplete
 outcomes. `--gallery-timeout` is bounded to 10–180 seconds (default120). This is
 current-page completion only; it does not follow category pagination.
@@ -80,3 +83,7 @@ visible search control and critical content, and reports actual requested/active
 images separately from empty DOM elements. CAPTCHA/consent remains explicit.
 See `docs/validation/WEBKIT_STRICT_GALLERY_PLAN_2026-11-28.md` for the exact gate,
 privacy limits, trust requirements and staged full-model shutdown acceptance.
+
+The source-version follow-up has nineteen deterministic controls; its separate
+receipt preserves the original thirteen-control and native compiler evidence.
+The cap covers observed snapshots, not unobserved requests between snapshots.

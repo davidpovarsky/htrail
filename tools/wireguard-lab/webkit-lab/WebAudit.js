@@ -5,11 +5,11 @@
   const s = {documentToken: String(performance.timeOrigin) + ':' + Math.random().toString(36).slice(2),
     errors: 0, resourceErrors: {img: 0, script: 0, stylesheet: 0, other: 0}, rejectedPromises: 0,
     firstDOMContentMs: null, firstActiveImageMs: null, firstVisibleImageMs: null,
-    imageIDs: new WeakMap(), observed: new WeakSet(), nextImageID: 0, gallery: new Map(),
+    imageIDs: new WeakMap(), observed: new WeakSet(), nextImageID: 0, gallery: new Map(), galleryCurrent: new Map(),
     paintSupported: false, galleryOverflow: false, galleryLastSignature: null, galleryStableSince: null};
   window.__purelineLab = s;
   const finite = x => typeof x === 'number' && Number.isFinite(x) ? x : null;
-  const source = i => (i.currentSrc || i.getAttribute('src') || '').trim();
+  const source = i => (i.currentSrc || ((i.getAttribute('src') || '').trim() ? i.src : '') || '').trim();
   const sourceKind = value => !value ? 'empty' : /^https?:/i.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value) ? 'http' : /^data:/i.test(value) ? 'data' : /^blob:/i.test(value) ? 'blob' : 'other';
   const rendered = i => {
     const r = i.getBoundingClientRect(), style = getComputedStyle(i);
@@ -17,9 +17,9 @@
   };
   const visible = i => { const r = i.getBoundingClientRect(); return rendered(i) && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0; };
   const identifier = i => { if (!s.imageIDs.has(i)) s.imageIDs.set(i, ++s.nextImageID); return s.imageIDs.get(i); };
-  const imageState = (i, resources) => {
+  const imageState = (i, imageResources) => {
     const selected = source(i), kind = sourceKind(selected), active = !!selected && ['http', 'data', 'blob'].includes(kind);
-    const matches = active ? resources.filter(r => r.initiatorType === 'img' && r.name === (i.currentSrc || i.src)) : [];
+    const matches = active ? (imageResources.get(i.currentSrc || i.src) || []) : [];
     const last = matches[matches.length - 1], hasSourceSet = !!(i.getAttribute('srcset') || '').trim();
     return {id: identifier(i), hasSrc: !!(i.getAttribute('src') || '').trim(), hasCurrentSrc: !!i.currentSrc,
       hasSrcset: hasSourceSet, hasDeferredSrc: !!(i.getAttribute('data-src') || i.getAttribute('data-original') || '').trim(),
@@ -58,9 +58,10 @@
   performance.setResourceTimingBufferSize(3000);
   s.snapshot = (galleryMode = false) => {
     check();
-    const resources = performance.getEntriesByType('resource'), types = {}, protocols = {}, status = {};
+    const resources = performance.getEntriesByType('resource'), types = {}, protocols = {}, status = {}, imageResources = new Map();
     const allowedTypes = new Set(['script', 'css', 'img', 'fetch', 'xmlhttprequest', 'link', 'iframe', 'other']);
     for (const r of resources) {
+      if (r.initiatorType === 'img') { if (!imageResources.has(r.name)) imageResources.set(r.name, []); imageResources.get(r.name).push(r); }
       const type = allowedTypes.has(r.initiatorType) ? r.initiatorType : 'other';
       if (!types[type]) types[type] = {count: 0, durationSumMs: 0, maxDurationMs: 0, transferBytes: 0};
       types[type].count++; types[type].durationSumMs += r.duration;
@@ -68,7 +69,7 @@
       const p = ['h2', 'http/1.1', 'h3'].includes(r.nextHopProtocol) ? r.nextHopProtocol : 'unknown'; protocols[p] = (protocols[p] || 0) + 1;
       if (typeof r.responseStatus === 'number') { const b = r.responseStatus === 0 ? 'unknown' : String(Math.floor(r.responseStatus / 100)) + 'xx'; status[b] = (status[b] || 0) + 1; }
     }
-    const images = [...document.images], states = images.map(i => imageState(i, resources));
+    const images = [...document.images], states = images.map(i => imageState(i, imageResources));
     const active = states.filter(i => i.active), onScreen = active.filter(i => i.visible), displayed = active.filter(i => i.rendered);
     const body = document.body ? document.body.innerText : '', n = performance.getEntriesByType('navigation')[0];
     const captcha = /our systems have detected unusual traffic|not a robot|verify you are human|unusual traffic from your computer/i.test(body)
@@ -98,27 +99,37 @@
         nextHopProtocol: ['h2', 'http/1.1', 'h3'].includes(n.nextHopProtocol) ? n.nextHopProtocol : 'unknown', transferBytes: n.transferSize || 0} : null,
       offlineMarker: window.purelineOfflineMarker === 42};
     if (galleryMode) {
-      const candidates = [...document.querySelectorAll('.gallerybox img')].filter(i => rendered(i));
+      // A source-free DOM decoration is not a downloaded gallery image. Deferred
+      // src/srcset elements remain pending until an actual source is selected.
+      const candidates = [...document.querySelectorAll('.gallerybox img')].filter(i => rendered(i)
+        && (source(i) || (i.getAttribute('srcset') || '').trim() || (i.getAttribute('data-src') || i.getAttribute('data-original') || '').trim()));
       const current = new Set();
       for (const i of candidates) {
-        const state = imageState(i, resources); current.add(state.id);
-        if (!s.gallery.has(state.id) && s.gallery.size >= MAX_IMAGES) { s.galleryOverflow = true; continue; }
-        const previous = s.gallery.get(state.id), selected = source(i);
-        s.gallery.set(state.id, {state, selected, versions: (previous ? previous.versions : 0) + (previous && previous.selected === selected ? 0 : 1),
-          seenInViewport: state.visible || !!(previous && previous.seenInViewport)});
+        const state = imageState(i, imageResources), selected = source(i);
+        const previousKey = s.galleryCurrent.get(state.id), previous = s.gallery.get(previousKey);
+        // Keep each requested source version. Virtualized pages may reuse one
+        // element for many images; an unresolved retired version cannot disappear.
+        const changed = previous && previous.selected !== '' && previous.selected !== selected;
+        const version = previous ? previous.versions + (changed ? 1 : 0) : 1;
+        const key = String(state.id) + ':' + version;
+        if (!s.gallery.has(key) && s.gallery.size >= MAX_IMAGES) { s.galleryOverflow = true; continue; }
+        current.add(key); s.galleryCurrent.set(state.id, key);
+        s.gallery.set(key, {state, selected, versions: version,
+          seenInViewport: state.visible || !!(!changed && previous && previous.seenInViewport)});
       }
       const ledger = [...s.gallery.values()];
       const pending = ledger.filter(x => !x.state.loaded && !x.state.failed).length;
       const failed = ledger.filter(x => x.state.failed).length;
-      const detachedUnresolved = ledger.filter(x => !current.has(x.state.id) && !x.state.loaded).length;
+      const detachedUnresolved = [...s.gallery.entries()].filter(([key, x]) => !current.has(key) && !x.state.loaded).length;
       const unvisited = ledger.filter(x => !x.seenInViewport).length;
       const signature = JSON.stringify([height, ledger.map(x => [x.state.id, x.versions, x.state.loaded, x.state.failed, x.seenInViewport]),
         resources.filter(r => ['img', 'script', 'css', 'link'].includes(r.initiatorType)).length]);
       if (!bottom || signature !== s.galleryLastSignature) { s.galleryStableSince = bottom ? performance.now() : null; }
       s.galleryLastSignature = signature;
       const stableMs = s.galleryStableSince === null ? 0 : Math.max(0, performance.now() - s.galleryStableSince);
-      const complete = !s.galleryOverflow && ledger.length > 0 && bottom && pending === 0 && failed === 0 && detachedUnresolved === 0 && unvisited === 0 && stableMs >= 2000;
-      result.gallery = {scope: 'Current document .gallerybox images; no next-page navigation', limit: MAX_IMAGES,
+      const complete = !s.galleryOverflow && ledger.length > 0 && candidates.length > 0 && bottom && pending === 0 && failed === 0 && detachedUnresolved === 0 && unvisited === 0 && stableMs >= 2000;
+      result.gallery = {scope: 'Observed source versions of current-document gallery images; no next-page navigation', limit: MAX_IMAGES,
+        countingUnit: 'observed_image_version',
         discovered: ledger.length, currentCandidates: candidates.length, exceededLimit: s.galleryOverflow,
         loaded: ledger.filter(x => x.state.loaded).length, failed, pending, detachedUnresolved, unvisited,
         bottomReached: bottom, stableBottomMs: stableMs, complete,
