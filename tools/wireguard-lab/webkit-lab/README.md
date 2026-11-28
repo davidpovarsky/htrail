@@ -46,7 +46,7 @@ The receipt records main-document status; DOM/JavaScript availability; script, s
 
 The second optional repetition intentionally uses the same nonpersistent store's in-memory cache. A single default repetition is a fresh browser profile, but it does **not** imply an empty server filter cache: the acceptance owner must document that state separately. Cross-origin resource timing restrictions may hide protocol, transfer, or status details; `unknown` or absent values remain unknown. Aggregate resource completion is not a universal proof that every third-party page feature works.
 
-Receipts contain fixed labels and aggregate counts/timings, not URLs, DOM text, query strings, cookies, headers, raw error messages, IP-address screenshots, keys, or certificate bodies. Framework diagnostics stay in the owned private Mac directory and are not committed as evidence.
+Receipts contain fixed labels and aggregate counts/timings, not URLs, DOM text, query strings, cookies, headers, raw error messages, IP-address screenshots, keys, or certificate bodies. The runner discards captured framework diagnostics; its local process summary contains only the exit code, the harness's fixed completion line, and the number of discarded stderr bytes.
 
 ## Primary API references
 

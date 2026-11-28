@@ -141,7 +141,7 @@ def run(mode: str, args: argparse.Namespace) -> dict:
 r=pathlib.Path({MAC_ROOT!r});receipt=r/{receipt_name!r}
 try:
  p=subprocess.run({command!r},capture_output=True,text=True,timeout={limit})
- (r/{('private-' + receipt_name + '.log')!r}).write_text(p.stdout+p.stderr)
+ (r/{('process-' + receipt_name)!r}).write_text(json.dumps({{'exit':p.returncode,'stdout_summary':p.stdout[-300:],'discarded_framework_stderr_bytes':len(p.stderr.encode())}}))
  result={{'exit':p.returncode,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'stdout_summary':p.stdout[-300:]}}
 except subprocess.TimeoutExpired:
  result={{'exit':124,'receipt':None,'failure':'harness_process_timeout'}}
