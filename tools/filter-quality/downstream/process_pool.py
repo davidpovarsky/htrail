@@ -1,4 +1,4 @@
-"""Bounded Linux model workers with queue-inclusive deadlines and hard cancel."""
+"""Bounded workers with deadline-preserving cancel ACKs and hard-kill fallback."""
 from __future__ import annotations
 import asyncio
 import base64
@@ -9,10 +9,12 @@ import json
 import os
 import signal
 import time
+import uuid
 from collections import Counter, OrderedDict
 from dataclasses import dataclass
 
-from downstream.worker_protocol import encode_message, read_async_message
+from downstream.worker_protocol import (encode_message, read_async_message, PROTOCOL_VERSION,
+                                        MAX_INPUT_BYTES, REJECTION_CATEGORIES)
 
 
 class InspectionFailure(RuntimeError):
@@ -25,6 +27,14 @@ class InspectionTimeout(InspectionFailure):
 
 class QueueCapacityExceeded(InspectionFailure):
     reason = "inspection-queue-full"
+
+
+class InspectionRejected(InspectionFailure):
+    reason = "inspection-input-rejected"
+
+
+class _CancellationAcknowledged(InspectionFailure):
+    pass
 
 
 @dataclass
@@ -44,6 +54,16 @@ class _Worker:
         self.closed = False
         self._start_lock = asyncio.Lock()
         self._spawning = None
+        self._control_write = None
+        self.generation = None
+        self.request_sequence = 0
+        self.active_identity = None
+        self.supports_cancel = False
+
+    def _close_control(self):
+        if self._control_write is not None:
+            os.close(self._control_write)
+            self._control_write = None
 
     async def start(self):
         async with self._start_lock:
@@ -63,12 +83,21 @@ class _Worker:
         if self.closed:
             raise InspectionFailure("worker-slot-closed")
         self.ready_info = None
+        self._close_control()
+        self.supports_cancel = False
+        self.generation = uuid.uuid4().hex
+        self.request_sequence = 0
+        self.active_identity = None
+        control_read, self._control_write = os.pipe2(os.O_CLOEXEC)
+        os.set_blocking(self._control_write, False)
         environment = os.environ.copy()
         environment.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
-                           PYTHONDONTWRITEBYTECODE="1", PURELINE_WORKER_SLOT=str(self.slot))
+                           PYTHONDONTWRITEBYTECODE="1", PURELINE_WORKER_SLOT=str(self.slot),
+                           PURELINE_WORKER_GENERATION=self.generation, PURELINE_CANCEL_FD=str(control_read))
         spawning = asyncio.create_task(asyncio.create_subprocess_exec(
             *self.command, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL, start_new_session=True, env=environment,
+            pass_fds=(control_read,),
         ))
         self._spawning = spawning
         try:
@@ -80,27 +109,71 @@ class _Worker:
             raise
         finally:
             self._spawning = None
+            os.close(control_read)
         if self.closed:
             self.kill_now()
             raise InspectionFailure("worker-slot-closed")
         self.poisoned = False
         self.spawn_count += 1
         message = await read_async_message(self.process.stdout)
-        if not message.get("ready"):
+        if not isinstance(message, dict) or not message.get("ready"):
             raise InspectionFailure("worker-not-ready")
+        if "protocol" in message:
+            if (type(message["protocol"]) is not int or message["protocol"] != PROTOCOL_VERSION or message.get("generation") != self.generation
+                    or message.get("cancel_ack") is not True):
+                raise InspectionFailure("worker-protocol-mismatch")
+            self.supports_cancel = True
         self.ready_info = message
 
     async def exchange(self, request):
         await self.start()
-        self.process.stdin.write(encode_message(request))
-        await self.process.stdin.drain()
-        result = await read_async_message(self.process.stdout)
-        if not result.get("ok"):
-            raise InspectionFailure("worker-pipeline-failure")
-        return result["outcome"]
+        if self.active_identity is not None:
+            raise InspectionFailure("worker-overlapping-request")
+        self.request_sequence += 1
+        identity = {"generation": self.generation, "id": self.request_sequence}
+        self.active_identity = identity
+        if self.supports_cancel:
+            request = {**request, **identity, "type": "inspect"}
+        try:
+            self.process.stdin.write(encode_message(request))
+            await self.process.stdin.drain()
+            del request
+            result = await read_async_message(self.process.stdout)
+            if not isinstance(result, dict):
+                raise InspectionFailure("worker-invalid-response")
+            if self.supports_cancel:
+                if (result.get("generation") != identity["generation"] or type(result.get("id")) is not int
+                        or result["id"] != identity["id"]):
+                    raise InspectionFailure("worker-stale-response")
+                if result.get("type") == "cancelled" and result.get("ok") is False:
+                    raise _CancellationAcknowledged()
+                if (result.get("type") == "rejected" and result.get("ok") is False
+                        and result.get("category") in REJECTION_CATEGORIES):
+                    raise InspectionRejected()
+                if result.get("type") != "result":
+                    raise InspectionFailure("worker-pipeline-failure")
+            if result.get("ok") is not True or not isinstance(result.get("outcome"), dict):
+                raise InspectionFailure("worker-pipeline-failure")
+            return result["outcome"]
+        finally:
+            self.active_identity = None
+
+    def request_cancel(self):
+        if not self.supports_cancel or self.active_identity is None or self._control_write is None:
+            return False
+        payload = encode_message({"type": "cancel", **self.active_identity})
+        # A single atomic nonblocking write is bounded well below PIPE_BUF.
+        # A full/broken control pipe goes directly to hard-kill fallback.
+        if len(payload) > 256:
+            return False
+        try:
+            return os.write(self._control_write, payload) == len(payload)
+        except OSError:
+            return False
 
     def kill_now(self):
         self.ready_info = None
+        self._close_control()
         if self.process is not None and self.process.returncode is None:
             self.poisoned = True
             try:
@@ -135,7 +208,7 @@ class BoundedProcessPool:
                  coalesce=True, result_cache_bytes=16 * 1024 * 1024,
                  result_cache_entries=512, result_cache_seconds=300.0,
                  recovery_timeout=60.0, recovery_attempts=2,
-                 recovery_backoff=1.0, recovery_cooldown=30.0):
+                 recovery_backoff=1.0, recovery_cooldown=30.0, cancel_ack_timeout=2.0):
         if workers < 1 or queued < 0 or not 0 < timeout <= 120:
             raise ValueError("invalid-worker-pool-bounds")
         self.workers = [_Worker(tuple(command), slot) for slot in range(workers)]
@@ -159,6 +232,10 @@ class BoundedProcessPool:
         self._retry_after = {}
         self._inspection_tasks = set()
         self._warming_tasks = set()
+        if not 0.01 <= cancel_ack_timeout <= 5:
+            raise ValueError("invalid-cancel-ack-bound")
+        self.cancel_ack_timeout = cancel_ack_timeout
+        self._draining = {}
         if not 0 <= result_cache_bytes <= 64 * 1024 * 1024:
             raise ValueError("invalid-result-cache-bound")
         if not 0 <= result_cache_entries <= 1024 or not 0 <= result_cache_seconds <= 3600:
@@ -354,16 +431,27 @@ class BoundedProcessPool:
         if deadline_seconds <= 0:
             self.metrics["timed_out"] += 1
             raise InspectionTimeout()
+        if not 0 < len(content) <= MAX_INPUT_BYTES:
+            self.metrics["bounded_input_rejections"] += 1
+            raise InspectionRejected()
         if self.admitted >= self.capacity:
             self.metrics["capacity_rejections"] += 1
             raise QueueCapacityExceeded()
         # Admission is atomic on the event loop: do not await before incrementing.
         self.admitted += 1
+        # Conservatively retain raw body + base64 + serialized wire-body charges
+        # through a cancellation ACK, even after individual copies are released.
+        retained_charge = len(content) + 8 * ((len(content) + 2) // 3) + 512
+        self.metrics["retained_request_bytes"] += retained_charge
+        self.metrics["peak_retained_request_bytes"] = max(
+            self.metrics["peak_retained_request_bytes"], self.metrics["retained_request_bytes"])
         inspection_task = asyncio.current_task()
         self._inspection_tasks.add(inspection_task)
         self.metrics["admitted"] += 1
         self.metrics["peak_admitted"] = max(self.metrics["peak_admitted"], self.admitted)
         worker = None
+        exchange = None
+        deferred = False
         started = asyncio.get_running_loop().time()
         try:
             async with asyncio.timeout(deadline_seconds):
@@ -372,9 +460,10 @@ class BoundedProcessPool:
                 queue_ms = round((acquired - started) * 1000, 3)
                 self.metrics["active"] += 1
                 self.metrics["peak_active"] = max(self.metrics["peak_active"], self.metrics["active"])
-                result = await worker.exchange({
+                exchange = asyncio.create_task(worker.exchange({
                     "body": base64.b64encode(content).decode("ascii"), "mime": mime_type,
-                })
+                }), context=contextvars.Context())
+                result = await asyncio.shield(exchange)
                 worker_ms = round((asyncio.get_running_loop().time() - acquired) * 1000, 3)
                 result["pureline_timings"] = {"pool_wait_ms": queue_ms, "worker_ms": worker_ms}
                 self.metrics["pool_wait_ms_total"] += queue_ms
@@ -384,39 +473,100 @@ class BoundedProcessPool:
         except asyncio.TimeoutError as error:
             self.metrics["timed_out"] += 1
             if worker is not None:
-                await worker.stop()
+                deferred = self._defer_cancel(worker, exchange, retained_charge)
+                if not deferred:
+                    await self._abort_exchange(worker, exchange)
             raise InspectionTimeout() from error
         except asyncio.CancelledError:
             self.metrics["cancelled"] += 1
             if worker is not None:
-                await worker.stop()
+                deferred = self._defer_cancel(worker, exchange, retained_charge)
+                if not deferred:
+                    await self._abort_exchange(worker, exchange)
+            raise
+        except InspectionRejected:
+            self.metrics["bounded_input_rejections"] += 1
             raise
         except Exception as error:
             self.metrics["failed"] += 1
             if worker is not None:
-                await worker.stop()
+                await self._abort_exchange(worker, exchange)
             if isinstance(error, InspectionFailure):
                 raise
             raise InspectionFailure("worker-transport-failure") from error
         finally:
-            if worker is not None:
-                self.metrics["active"] -= 1
-                if not self.closed:
-                    if worker.process is not None and worker.process.returncode is None and not worker.poisoned and worker.ready_info:
-                        self.available.put_nowait(worker)
-                    else:
-                        self._schedule_recovery(worker)
-            self.admitted -= 1
+            if not deferred:
+                self._release_inspection(worker, retained_charge)
             self._inspection_tasks.discard(inspection_task)
             self.metrics["last_elapsed_ms"] = round(
                 (asyncio.get_running_loop().time() - started) * 1000
             )
 
+    @staticmethod
+    async def _abort_exchange(worker, exchange):
+        await worker.stop()
+        if exchange is not None:
+            exchange.cancel()
+            await asyncio.gather(exchange, return_exceptions=True)
+
+    def _release_inspection(self, worker, retained_charge):
+        if worker is not None:
+            self.metrics["active"] -= 1
+            if not self.closed:
+                if worker.process is not None and worker.process.returncode is None and not worker.poisoned and worker.ready_info:
+                    self.available.put_nowait(worker)
+                else:
+                    self._schedule_recovery(worker)
+        self.admitted -= 1
+        self.metrics["retained_request_bytes"] -= retained_charge
+
+    def _defer_cancel(self, worker, exchange, retained_charge):
+        if self.closed or not worker.supports_cancel or exchange is None:
+            return False
+        if worker.slot in self._draining or len(self._draining) >= len(self.workers):
+            raise InspectionFailure("worker-drain-ownership")
+        # The aggregate task terminates immediately; this separate owner retains
+        # its worker, admission and bytes. A lone subscriber never reaches here
+        # while another subscriber still needs the shared inspection.
+        task = asyncio.create_task(self._drain_cancel(worker, exchange, retained_charge),
+                                   context=contextvars.Context())
+        self._draining[worker.slot] = task
+        self.metrics["draining"] = len(self._draining)
+        self.metrics["peak_draining"] = max(self.metrics["peak_draining"], len(self._draining))
+        return True
+
+    async def _drain_cancel(self, worker, exchange, retained_charge):
+        started = time.monotonic()
+        try:
+            if not exchange.done():
+                if not worker.request_cancel():
+                    raise InspectionFailure("worker-cancel-control-unavailable")
+                self.metrics["cancel_requests"] += 1
+            try:
+                async with asyncio.timeout(self.cancel_ack_timeout):
+                    # A completed result racing cancellation is also terminal
+                    # proof. It is discarded and never published to parent cache.
+                    await asyncio.shield(exchange)
+            except (_CancellationAcknowledged, InspectionRejected):
+                pass
+            self.metrics["cancel_terminal_acks"] += 1
+        except asyncio.CancelledError:
+            await self._abort_exchange(worker, exchange)
+            raise
+        except Exception:
+            self.metrics["cancel_hard_fallbacks"] += 1
+            await self._abort_exchange(worker, exchange)
+        finally:
+            self.metrics["cancel_drain_ms_total"] += round((time.monotonic() - started) * 1000, 3)
+            self._draining.pop(worker.slot, None)
+            self.metrics["draining"] = len(self._draining)
+            self._release_inspection(worker, retained_charge)
+
     async def close(self):
         self.closed = True
         for worker in self.workers:
             worker.closed = True
-        tasks = (set(self._recoveries.values()) | self._inspection_tasks | self._warming_tasks
+        tasks = (set(self._recoveries.values()) | set(self._draining.values()) | self._inspection_tasks | self._warming_tasks
                  | {shared.task for shared in tuple(self.inflight.values())})
         tasks.discard(asyncio.current_task())
         for task in tasks:
@@ -435,7 +585,7 @@ class BoundedProcessPool:
     def close_now(self):
         # mitmproxy calls done() after its event loop has terminated.
         self.closed = True
-        for task in (set(self._recoveries.values()) | self._inspection_tasks | self._warming_tasks
+        for task in (set(self._recoveries.values()) | set(self._draining.values()) | self._inspection_tasks | self._warming_tasks
                      | {shared.task for shared in tuple(self.inflight.values())}):
             try:
                 task.cancel()

@@ -12,6 +12,8 @@ from downstream.strong_blur import StrongBlurPipeline
 from downstream.scene_evidence import SceneEvidencePolicy
 from downstream.svg_pipeline import SVGInspectingPipeline
 from downstream.inference_memo import RequestInferenceMemo, RequestMemoPipeline
+from downstream.cancellation import (install_ort_cancellation, CancellationCheckedPipeline,
+                                     CancellationCheckedDetector)
 from downstream.coverage_pipeline import (
     AspectPreservingClassifier, CoverageCheckedPipeline, FrameGeometry, COVERAGE_REVISION,
 )
@@ -29,10 +31,11 @@ def build_verified_runtime(settings):
         raise RuntimeError("Correct decoded YOLOX model not selected")
     if settings.section("proxy").get("fail_action") != "replace":
         raise RuntimeError("Bounded format inspection requires fail-closed replacement")
+    install_ort_cancellation(runtime.pipeline)
     runtime.pipeline.policy = SceneEvidencePolicy(runtime.pipeline.policy)
     processing = settings.section("processing")
     geometry = FrameGeometry()
-    runtime.pipeline.person_detector = FaceFallbackPersonDetector(
+    runtime.pipeline.person_detector = CancellationCheckedDetector(FaceFallbackPersonDetector(
         runtime.pipeline.person_detector,
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
         score_threshold=0.65,
@@ -42,7 +45,7 @@ def build_verified_runtime(settings):
         horizontal_crop_padding=float(processing["horizontal_crop_padding"]),
         vertical_crop_padding=float(processing["vertical_crop_padding"]),
         geometry=geometry,
-    )
+    ))
     runtime.pipeline.mobileclip = AspectPreservingClassifier(
         runtime.pipeline.mobileclip, geometry=geometry, nudenet=runtime.pipeline.nudenet
     )
@@ -67,4 +70,5 @@ def build_verified_runtime(settings):
         maximum_seconds=float(settings.section("proxy").get("request_timeout_seconds", 18)),
     ))
     runtime.pipeline = RequestMemoPipeline(runtime.pipeline, memo)
+    runtime.pipeline = CancellationCheckedPipeline(runtime.pipeline)
     return runtime

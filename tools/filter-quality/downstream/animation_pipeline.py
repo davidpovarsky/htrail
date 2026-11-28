@@ -13,6 +13,7 @@ from dataclasses import replace
 
 from PIL import Image, UnidentifiedImageError
 from local_image_filter.domain.models import FilterAction
+from downstream.cancellation import checkpoint
 
 
 class AnimationInspectionError(RuntimeError):
@@ -228,6 +229,7 @@ class AnimationInspectingPipeline:
             raise AnimationInspectionError("animation-frame-pixel-limit")
 
     def _check_time(self, started):
+        checkpoint()
         if time.monotonic() - started >= self.maximum_seconds:
             raise AnimationInspectionError("animation-deadline")
 

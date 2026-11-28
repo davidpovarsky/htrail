@@ -1,14 +1,35 @@
 #!/usr/bin/env python3
 """Private model worker. Its parent owns deadlines, capacity and cancellation."""
 from __future__ import annotations
-import base64
 import os
 import sys
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE))
-from downstream.worker_protocol import encode_message, read_message, encode_outcome
+from downstream.worker_service import serve_worker
+
+
+def bounded_rejection(error):
+    from downstream.animation_pipeline import AnimationInspectionError
+    from downstream.svg_pipeline import SVGInspectionError
+    # Exact downstream exception classes and fixed known input-limit codes.
+    # Provider/model errors and unknown messages remain fatal.
+    animation_codes = {
+        "animation-truncated-gif", "animation-has-no-frames", "animation-frame-limit",
+        "animation-invalid-gif-block", "animation-invalid-png-control-crc",
+        "animation-invalid-apng-declaration", "animation-invalid-apng-control",
+        "animation-invalid-apng-frame-data", "animation-invalid-png-end",
+        "animation-apng-frame-count-mismatch", "animation-truncated-png",
+        "animation-byte-limit", "animation-decoder-frame-count-mismatch",
+        "animation-decoded-pixel-limit", "animation-decode-failed",
+        "animation-invalid-dimensions", "animation-frame-pixel-limit", "animation-deadline",
+    }
+    if type(error) is AnimationInspectionError and error.args in [(code,) for code in animation_codes]:
+        return "animation-bounds"
+    if type(error) is SVGInspectionError and error.args == ("SVG exceeds inspection bounds",):
+        return "svg-size"
+    return None
 
 
 def main():
@@ -33,24 +54,8 @@ def main():
         )
     runtime = build_verified_runtime(settings)
     maximum_bytes = int(settings.section("proxy").get("max_body_bytes", 4_194_304))
-    protocol_out.write(encode_message({"ready": True, "providers": runtime.selected_providers}))
-    protocol_out.flush()
-    while True:
-        request = read_message(sys.stdin.buffer)
-        if request is None:
-            return
-        try:
-            content = base64.b64decode(request["body"], validate=True)
-            if not 0 < len(content) <= maximum_bytes:
-                raise ValueError("worker-input-limit")
-            outcome = runtime.pipeline.filter_bytes(content, str(request["mime"]), None)
-            result = {"ok": True, "outcome": encode_outcome(outcome)}
-        except Exception as error:
-            # A sanitized class is sufficient; never transmit URLs or image bytes
-            # in error diagnostics, and never serialize executable Python objects.
-            result = {"ok": False, "error": error.__class__.__name__}
-        protocol_out.write(encode_message(result))
-        protocol_out.flush()
+    serve_worker(runtime, sys.stdin.buffer, protocol_out, maximum_bytes=maximum_bytes,
+                 rejection_classifier=bounded_rejection)
 
 
 if __name__ == "__main__":

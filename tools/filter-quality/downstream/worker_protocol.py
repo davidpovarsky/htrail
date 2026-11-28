@@ -4,6 +4,15 @@ import json
 import struct
 
 MAX_MESSAGE_BYTES = 32 * 1024 * 1024
+PROTOCOL_VERSION = 2
+MAX_INPUT_BYTES = 4 * 1024 * 1024
+REJECTION_CATEGORIES = frozenset({"input-size", "input-encoding", "animation-bounds", "svg-size"})
+
+
+def valid_identity(generation, request_id):
+    return (isinstance(generation, str) and len(generation) == 32
+            and all(c in "0123456789abcdef" for c in generation)
+            and type(request_id) is int and 1 <= request_id < 2 ** 63)
 
 
 def encode_message(value):
@@ -13,14 +22,14 @@ def encode_message(value):
     return struct.pack("!I", len(body)) + body
 
 
-def read_message(stream):
+def read_message(stream, *, maximum_bytes=MAX_MESSAGE_BYTES):
     prefix = stream.read(4)
     if not prefix:
         return None
     if len(prefix) != 4:
         raise ValueError("worker-message-truncated")
     length = struct.unpack("!I", prefix)[0]
-    if length < 2 or length > MAX_MESSAGE_BYTES:
+    if length < 2 or length > maximum_bytes:
         raise ValueError("worker-message-limit")
     body = stream.read(length)
     if len(body) != length:
