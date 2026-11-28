@@ -14,7 +14,9 @@ def bounded_rejection(error):
     from downstream.animation_pipeline import AnimationInspectionError
     from downstream.svg_pipeline import SVGInspectionError
     # Exact downstream exception classes and fixed known input-limit codes.
-    # Provider/model errors and unknown messages remain fatal.
+    # Provider/model errors and unknown messages remain fatal. The generic
+    # animation-decode-failed wrapper can also contain inner pipeline errors;
+    # it is deliberately excluded from reusable input-rejection ACKs.
     animation_codes = {
         "animation-truncated-gif", "animation-has-no-frames", "animation-frame-limit",
         "animation-invalid-gif-block", "animation-invalid-png-control-crc",
@@ -22,7 +24,7 @@ def bounded_rejection(error):
         "animation-invalid-apng-frame-data", "animation-invalid-png-end",
         "animation-apng-frame-count-mismatch", "animation-truncated-png",
         "animation-byte-limit", "animation-decoder-frame-count-mismatch",
-        "animation-decoded-pixel-limit", "animation-decode-failed",
+        "animation-decoded-pixel-limit",
         "animation-invalid-dimensions", "animation-frame-pixel-limit", "animation-deadline",
     }
     if type(error) is AnimationInspectionError and error.args in [(code,) for code in animation_codes]:
