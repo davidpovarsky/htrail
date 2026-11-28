@@ -317,6 +317,10 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
+      - path: RuntimeFixtures/NativePromptExperiment20261128
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: ../Vendor/AI-Image-Classifier/Screenshots/ClassificationImageSelected.png
         buildPhase: resources
     dependencies:
