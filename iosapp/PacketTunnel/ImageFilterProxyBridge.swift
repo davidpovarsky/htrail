@@ -159,6 +159,7 @@ enum ImageFilterProxyBridge {
                 "mobileClassifiedPersons": String(decision.coverage.mobileClassifiedPersonCount),
                 "nudeClassifiedPersons": String(decision.coverage.nudeClassifiedPersonCount),
                 "facePreservingCrops": String(decision.coverage.facePreservingCropCount),
+                "faceShiftedCrops": String(decision.coverage.faceShiftedCropCount),
                 "uncoveredFaces": String(decision.coverage.uncoveredFaceCount),
                 "supplementalFaceRegions": String(decision.coverage.supplementalFaceRegionCount),
                 "wholeImagePreservingCrops": String(decision.coverage.wholeImagePreservingCropCount),

@@ -348,3 +348,37 @@ identity, the exclusion of faceless actual-person crops, and the actual analyzer
 full-frame model input/source/counter. The confidence-only replay must finish
 first, followed by a separate replay of the same 41 fixtures for this geometry
 delta. Neither pending replay is marked passed here.
+
+## Separate minimum-shift face geometry candidate
+
+This candidate changes only actual human/face crop preprocessing after the
+whole-frame rule has been frozen. When the original center square would remove
+part of a known, fully contained face, it first seeks a square of the same short
+side that retains every fully contained known face. The allowed horizontal
+origin is the intersection of the crop bounds and
+`[max(faceRight)-side, min(faceLeft)]`; the vertical constraint is analogous.
+The original center origin is clamped into the feasible pixel-aligned interval,
+giving the smallest required movement. All known contained faces participate,
+including faces already visible in the old center square.
+
+If no such square can retain the faces together, the existing bounded aspect-fit
+path remains. A whole-image fallback always retains its full-frame aspect fit;
+it never substitutes a face-focused square. Faceless, square, and already-covered
+actual-person crops remain the original CGImage. A shifted crop uses original
+source pixels and the existing Vendor encoder performs its usual resize. The
+original detection identity, source, confidence and source/crop metadata remain
+linked to the evidence ledger; NudeNet still sees the original person crop.
+
+The prepared result explicitly distinguishes unchanged input, a shifted face
+square, face aspect fit, and whole-frame aspect fit. `facePreservingCropCount`
+counts either face correction; the additive `faceShiftedCropCount` identifies
+the shift subset without storing source coordinates. No detector, classification
+call, model, threshold or uncertainty rule changes in this candidate.
+
+Four additional geometry controls cover exact portrait/landscape source pixels,
+simultaneous face retention, the impossible-union fallback, and independence of
+the whole-frame rule. Existing tests now explicitly distinguish shifting from
+padding, and the actual analyzer control verifies that both NudeNet face labels
+use identical geometry with exactly one original NudeNet crop call. The native
+quality replay remains a separate acceptance gate; this source-level geometry
+argument is not evidence of improved classification.

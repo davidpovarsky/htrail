@@ -395,8 +395,9 @@ final class PurelineNativeCoverageTests: XCTestCase {
             let result = try await classify(driver, configuration: configuration, width: 80, height: 240)
             XCTAssertTrue(result.allowed, "Face labels supply geometry, not a new block policy")
             XCTAssertEqual(result.coverage.facePreservingCropCount, 1)
+            XCTAssertEqual(result.coverage.faceShiftedCropCount, 1)
             let mobile = await calls.mobileSizes, nude = await calls.nudeSizes
-            XCTAssertEqual(mobile, [[256, 256]])
+            XCTAssertEqual(mobile, [[80, 80]], "The unchanged encoder does its usual resize after the smallest necessary source shift")
             XCTAssertEqual(nude, [[80, 240]], "NudeNet must receive the unchanged crop exactly once")
         }
     }

@@ -12,6 +12,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
     public let mobileClassifiedPersonCount: Int
     public let nudeClassifiedPersonCount: Int
     public let facePreservingCropCount: Int
+    public let faceShiftedCropCount: Int
     public let wholeImagePreservingCropCount: Int
     public let uncoveredFaceCount: Int
     public let supplementalFaceRegionCount: Int
@@ -24,7 +25,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
         complete: false, allowEvidenceComplete: false, blockEvidenceSufficient: false,
         personCount: 0, selectedPersonCount: 0, validCropCount: 0,
         mobileClassifiedPersonCount: 0, nudeClassifiedPersonCount: 0,
-        facePreservingCropCount: 0, wholeImagePreservingCropCount: 0,
+        facePreservingCropCount: 0, faceShiftedCropCount: 0, wholeImagePreservingCropCount: 0,
         uncoveredFaceCount: 0, supplementalFaceRegionCount: 0,
         fullImageNudeNetComplete: false,
         personDetectionComplete: false, faceGeometryComplete: false,
@@ -69,6 +70,7 @@ nonisolated struct PurelineInspectionEvidence {
     private(set) var faceGeometryComplete = true
     private(set) var fullImageNudeNetComplete = false
     private(set) var facePreservingCropCount = 0
+    private(set) var faceShiftedCropCount = 0
     private(set) var wholeImagePreservingCropCount = 0
     private(set) var uncoveredFaceCount = 0
     private(set) var supplementalFaceRegionCount = 0
@@ -95,9 +97,12 @@ nonisolated struct PurelineInspectionEvidence {
         if !complete { issues.insert(.faceGeometryFailed) }
     }
 
-    mutating func recordPaddedCrop(wholeImage: Bool = false) {
+    mutating func recordPreservedCrop(wholeImage: Bool = false, shifted: Bool = false) {
         if wholeImage { wholeImagePreservingCropCount += 1 }
-        else { facePreservingCropCount += 1 }
+        else {
+            facePreservingCropCount += 1
+            if shifted { faceShiftedCropCount += 1 }
+        }
     }
 
     mutating func recordUncoveredFaces(_ count: Int) {
@@ -200,6 +205,7 @@ nonisolated struct PurelineInspectionEvidence {
             personCount: personCount, selectedPersonCount: selected.count, validCropCount: crops.count,
             mobileClassifiedPersonCount: mobile.count, nudeClassifiedPersonCount: nude.count,
             facePreservingCropCount: facePreservingCropCount,
+            faceShiftedCropCount: faceShiftedCropCount,
             wholeImagePreservingCropCount: wholeImagePreservingCropCount, uncoveredFaceCount: uncoveredFaceCount,
             supplementalFaceRegionCount: supplementalFaceRegionCount,
             fullImageNudeNetComplete: fullImageNudeNetComplete,

@@ -37,13 +37,16 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         XCTAssertFalse(output.padded)
     }
 
-    func testAnyFacePixelLostFromCenterSquareTriggersFixedSizePadding() throws {
+    func testSingleFaceUsesNearestContainingSquareAndPreservesSourceMetadata() throws {
         let crop = try makeCrop(width: 40, height: 120)
         let output = try PurelinePersonCropPreprocessor.prepare(crop,
             sourceFaceRects: [CGRect(x: 10, y: 39, width: 20, height: 20)], cropFaceRects: [])
-        XCTAssertTrue(output.padded)
-        XCTAssertEqual(output.crop.image.width, 256)
-        XCTAssertEqual(output.crop.image.height, 256)
+        XCTAssertTrue(output.shifted)
+        XCTAssertFalse(output.padded)
+        XCTAssertEqual(output.crop.image.width, 40)
+        XCTAssertEqual(output.crop.image.height, 40)
+        XCTAssertEqual(PurelinePersonCropPreprocessor.minimumFacePreservingSquare(cropRect: crop.pixelRect,
+            faceRects: [CGRect(x: 10, y: 39, width: 20, height: 20)]), CGRect(x: 0, y: 39, width: 40, height: 40))
         XCTAssertEqual(output.crop.id, crop.id)
         XCTAssertEqual(output.crop.sourceBoundingBox, crop.sourceBoundingBox)
         XCTAssertEqual(output.crop.pixelRect, crop.pixelRect)
@@ -53,8 +56,10 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
     func testPaddedPortraitKeepsBothImageEndsAndBlackSideMargins() throws {
         let crop = try makeCrop(width: 40, height: 120, coloredEnds: true)
         let output = try PurelinePersonCropPreprocessor.prepare(crop,
-            sourceFaceRects: [CGRect(x: 10, y: 5, width: 20, height: 20)], cropFaceRects: [])
+            sourceFaceRects: [CGRect(x: 10, y: 5, width: 20, height: 20),
+                CGRect(x: 10, y: 95, width: 20, height: 20)], cropFaceRects: [])
         XCTAssertTrue(output.padded)
+        XCTAssertFalse(output.shifted, "No square of the original short side can contain both faces")
         // The source has different colors at its two ends. Both survive with
         // their original ordering; a center crop would remove both markers.
         let topSource = try pixel(crop.image, x: 20, y: 5)
@@ -77,7 +82,7 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         XCTAssertEqual(face.maxX, 30, accuracy: 1)
         XCTAssertLessThanOrEqual(face.minY, 40)
         XCTAssertGreaterThanOrEqual(face.maxY, 79)
-        XCTAssertTrue(PurelinePersonCropPreprocessor.needsPadding(
+        XCTAssertTrue(PurelinePersonCropPreprocessor.needsFacePreservation(
             cropRect: CGRect(x: 0, y: 0, width: 100, height: 400), faceRects: [face]))
     }
 
@@ -96,10 +101,62 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         let crop = try makeCrop(width: 40, height: 120, origin: CGPoint(x: 300, y: 200))
         let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [],
             cropFaceRects: [CGRect(x: 5, y: 5, width: 20, height: 20)])
-        XCTAssertTrue(output.padded)
+        XCTAssertTrue(output.shifted)
+        XCTAssertFalse(output.padded)
         let centered = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [],
             cropFaceRects: [CGRect(x: 5, y: 50, width: 20, height: 20)])
         XCTAssertFalse(centered.padded)
+    }
+
+    func testPortraitAndLandscapeShiftsKeepExactSourcePixels() throws {
+        for dimensions in [(40, 120), (120, 40)] {
+            let crop = try makeCrop(width: dimensions.0, height: dimensions.1, coloredEnds: true)
+            let portrait = dimensions.1 > dimensions.0
+            let face = portrait ? CGRect(x: 10, y: 5, width: 20, height: 20)
+                : CGRect(x: 95, y: 10, width: 20, height: 20)
+            let square = try XCTUnwrap(PurelinePersonCropPreprocessor.minimumFacePreservingSquare(
+                cropRect: crop.pixelRect, faceRects: [face]))
+            XCTAssertEqual(square, portrait ? CGRect(x: 0, y: 5, width: 40, height: 40)
+                : CGRect(x: 75, y: 0, width: 40, height: 40))
+            let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [face], cropFaceRects: [])
+            XCTAssertTrue(output.shifted)
+            XCTAssertFalse(output.padded)
+            for point in [(1, 1), (20, 20), (38, 38)] {
+                let actual = try pixel(output.crop.image, x: point.0, y: point.1)
+                let expected = try pixel(crop.image, x: Int(square.minX) + point.0, y: Int(square.minY) + point.1)
+                XCTAssertEqual(Array(actual.prefix(3)), Array(expected.prefix(3)))
+            }
+        }
+    }
+
+    func testShiftRetainsAllKnownFacesIncludingThosePreviouslyCentered() throws {
+        let crop = try makeCrop(width: 40, height: 120)
+        let faces = [CGRect(x: 10, y: 20, width: 20, height: 10), CGRect(x: 10, y: 50, width: 20, height: 10)]
+        let square = try XCTUnwrap(PurelinePersonCropPreprocessor.minimumFacePreservingSquare(cropRect: crop.pixelRect, faceRects: faces))
+        XCTAssertEqual(square, CGRect(x: 0, y: 20, width: 40, height: 40))
+        XCTAssertTrue(faces.allSatisfy { square.contains($0) })
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: faces, cropFaceRects: [])
+        XCTAssertTrue(output.shifted)
+    }
+
+    func testMovingToOneFaceCannotDiscardAnotherAlreadyVisibleFace() throws {
+        let crop = try makeCrop(width: 40, height: 120)
+        let faces = [CGRect(x: 10, y: 10, width: 20, height: 10), CGRect(x: 10, y: 45, width: 20, height: 10)]
+        XCTAssertNil(PurelinePersonCropPreprocessor.minimumFacePreservingSquare(cropRect: crop.pixelRect, faceRects: faces))
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: faces, cropFaceRects: [])
+        XCTAssertTrue(output.padded)
+        XCTAssertFalse(output.shifted)
+    }
+
+    func testWholeImageFallbackNeverTradesItsFrameForAFaceShift() throws {
+        let crop = try makeCrop(width: 40, height: 120, source: .wholeImageFallback)
+        let output = try PurelinePersonCropPreprocessor.prepare(crop,
+            sourceFaceRects: [CGRect(x: 10, y: 5, width: 20, height: 20)], cropFaceRects: [])
+        XCTAssertEqual(output.adjustment, .wholeImageAspectFit)
+        XCTAssertTrue(output.padded)
+        XCTAssertFalse(output.shifted)
+        XCTAssertEqual(output.crop.image.width, 256)
+        XCTAssertEqual(output.crop.image.height, 256)
     }
 
     func testWholeImageFallbackRetainsBothEndsWithoutARecognizedFace() throws {
@@ -165,10 +222,19 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
     }
 
     private func pixel(_ image: CGImage, x: Int, y: Int) throws -> [UInt8] {
-        let data = try XCTUnwrap(image.dataProvider?.data)
+        // Cropped CGImages may share a provider with a larger source. Render
+        // their visible pixels before reading, so this checks image content
+        // rather than assumptions about the provider's storage layout.
+        let context = try XCTUnwrap(CGContext(data: nil, width: image.width, height: image.height,
+            bitsPerComponent: 8, bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        context.interpolationQuality = .none
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        let rendered = try XCTUnwrap(context.makeImage())
+        let data = try XCTUnwrap(rendered.dataProvider?.data)
         let bytes = try XCTUnwrap(CFDataGetBytePtr(data))
-        let offset = y * image.bytesPerRow + x * 4
-        XCTAssertEqual(image.bitsPerPixel, 32)
+        let offset = y * rendered.bytesPerRow + x * 4
+        XCTAssertEqual(rendered.bitsPerPixel, 32)
         return (0..<4).map { bytes[offset + $0] }
     }
 }
