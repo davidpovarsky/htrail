@@ -122,8 +122,9 @@ statements are identical. The 37 local results remain local, fake-provider
 process evidence; they are not reported as Oracle or real-model passes.
 
 The actual Oracle failure and the local passes are preserved side by side.
-The integration owner must release the isolated process-comparison lane after
-the host incident check before a fixed-source Oracle rerun and baseline /
-candidate / baseline 250 ms diagnostic. The separate four-forward ORT protocol
+After the host incident check, the integration owner released the isolated
+process lane. The fixed Oracle 37-case rerun and unchanged 250 ms comparison
+passed; exact results and the unresolved original failure are recorded in
+`CANCELLATION_PROCESS_RESULTS_2026-11-28.md`. The separate four-forward ORT protocol
 and five no-model receipt-failure controls are documented in
 `REAL_ORT_CANCELLATION_PROTOCOL_2026-11-28.md`.

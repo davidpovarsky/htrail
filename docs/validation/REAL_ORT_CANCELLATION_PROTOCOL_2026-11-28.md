@@ -82,8 +82,9 @@ the failed request into a pass. The first Oracle negative is preserved.
 The local candidate diagnostic at 23:07:28 UTC completed the unchanged recovery
 request in 31.626 ms; cold ready took 30.719 ms after spawn. This local x86_64
 receipt is not an explanation or substitute for the earlier Oracle ARM64
-failure. Oracle mutation and model work are currently held by the integration
-owner while its control connection is checked.
+failure. The subsequent isolated Oracle comparison is separately documented
+in `CANCELLATION_PROCESS_RESULTS_2026-11-28.md`; actual-model qualification still
+requires its own reviewed plan and exclusive execution grant.
 
 ## Remaining gates
 
