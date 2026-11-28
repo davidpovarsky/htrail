@@ -12,6 +12,8 @@ const ca=fs.readFileSync(path.join(root,'mitmproxy-ca-cert.pem'));
 const counts=(process.env.PURELINE_LOAD_COUNTS||'10,25,50,100,200').split(',').map(Number);
 if(!counts.length||counts.some(n=>![10,25,50,100,200].includes(n)))throw new Error('Allowed burst sizes required');
 const fresh=process.env.PURELINE_LOAD_CACHE_FRESH==='true';
+const requestDeadline=Number(process.env.PURELINE_LOAD_DEADLINE_MS||95000);
+if(![95000,180000].includes(requestDeadline))throw new Error('Declared observation deadline required');
 if(fresh&&counts.length!==1)throw new Error('A fresh-cache claim requires one burst size per server/cache generation');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const prefix='/pureline-acceptance-20261128/';
@@ -49,21 +51,21 @@ function get(client,fixture,requestIndex,control){
         queue_ms:headers['x-pureline-queue-ms']||null,inspection_ms:headers['x-pureline-inspection-ms']||null,
         origin_headers_ms:headers['x-pureline-origin-headers-ms']||null,body_ms:headers['x-pureline-body-ms']||null,
         worker_ms:headers['x-pureline-worker-ms']||null,cache:headers['x-pureline-cache']||null,
-        expected_action:expected,output_matches_baseline:fixture?hash===expectedHash&&(action===expected):null,original_before_verdict:fixture?original&&action!=='allow':false,
+        expected_action:expected,output_matches_baseline:fixture?hash===expectedHash&&(action===expected):null,original_before_verdict:fixture?original&&(action!=='allow'||fixture.action!=='allow'):false,
         placeholder:!!placeholder,error:error||null});
     };
-    const timer=setTimeout(()=>{stream.close(http2.constants.NGHTTP2_CANCEL);finish('request_deadline');},95000);
+    const timer=setTimeout(()=>{stream.close(http2.constants.NGHTTP2_CANCEL);finish('request_deadline');},requestDeadline);
     stream.on('response',h=>{headers=h;});stream.on('data',d=>{size+=d.length;if(size>4*1024*1024+65536){stream.close(http2.constants.NGHTTP2_CANCEL);finish('response_bound');}else chunks.push(d);});
     stream.once('end',()=>finish(null));stream.once('error',e=>finish(e.code||'stream_error'));stream.once('aborted',()=>finish('aborted'));stream.end();
   });
 }
 (async()=>{
   const result={schema:1,run,phase,source,started_at:new Date().toISOString(),certificate_verification:true,
-    harness_sha256:sha(fs.readFileSync(__filename)),proxy_port:proxyPort,
+    harness_sha256:sha(fs.readFileSync(__filename)),proxy_port:proxyPort,request_deadline_ms:requestDeadline,
     scope:(proxyPort===18822?'HTTP/2 direct regular-proxy control without WireGuard. ':'HTTP/2 multiplexed requests through real encrypted WireGuard lab. ')+'Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
   try{
     for(const n of counts){
-      for(const kind of [fresh?'distinct-cold':'distinct-first-pass','distinct-warm','duplicate']){
+      for(const kind of [fresh?'distinct-cold':'distinct-first-pass','distinct-warm','distinct-second-repeat','duplicate']){
         const client=await session(),critical=await session();
         const began=performance.now();
         const requests=[];
