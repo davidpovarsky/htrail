@@ -9,9 +9,10 @@ final class PurelineWGController: ObservableObject {
     let coordinator: PurelineVPNCoordinator
     private var observation: AnyCancellable?
 
-    init(coordinator: PurelineVPNCoordinator = .shared) {
-        self.coordinator = coordinator
-        observation = coordinator.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+    init(coordinator: PurelineVPNCoordinator? = nil) {
+        let owner = coordinator ?? .shared
+        self.coordinator = owner
+        observation = owner.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
     }
 
     static var supportsTunnel: Bool { PurelineVPNCoordinator.supportsTunnel }

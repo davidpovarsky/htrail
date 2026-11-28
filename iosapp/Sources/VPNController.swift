@@ -12,10 +12,11 @@ final class VPNController: ObservableObject {
     let coordinator: PurelineVPNCoordinator
     private var observation: AnyCancellable?
 
-    init(coordinator: PurelineVPNCoordinator = .shared) {
-        self.coordinator = coordinator
-        observation = coordinator.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
-        Task { await coordinator.refresh() }
+    init(coordinator: PurelineVPNCoordinator? = nil) {
+        let owner = coordinator ?? .shared
+        self.coordinator = owner
+        observation = owner.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+        Task { await owner.refresh() }
     }
 
     var status: NEVPNStatus { coordinator.system.status(.local) }

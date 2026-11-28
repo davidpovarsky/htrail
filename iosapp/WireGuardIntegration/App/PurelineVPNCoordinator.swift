@@ -75,13 +75,13 @@ final class PurelineVPNCoordinator: ObservableObject {
     private var localEvidence: PurelineFilteringState = .localPending("Waiting for the local extension's status.")
 
     init(backend: PurelineVPNManaging? = nil,
-         supportsTunnel: Bool = PurelineVPNCoordinator.supportsTunnel,
+         supportsTunnel: Bool? = nil,
          operationTimeout: TimeInterval = 45,
          healthLoader: @escaping () async throws -> PurelineRemoteHealth = { try await PurelineRemoteHealth.fetch() },
          initialMode: PurelineVPNMode? = nil,
          useLaunchPreview: Bool = true) {
         self.backend = backend ?? PurelineVPNSystem()
-        self.tunnelSupported = supportsTunnel
+        self.tunnelSupported = supportsTunnel ?? Self.supportsTunnel
         self.operationTimeout = operationTimeout
         self.healthLoader = healthLoader
         selectedMode = initialMode ?? PurelineVPNMode(rawValue: UserDefaults.standard.string(forKey: "purelineSelectedMode") ?? "remote") ?? .remote

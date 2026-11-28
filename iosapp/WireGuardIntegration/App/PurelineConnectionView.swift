@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 /// Shared product surface used by the full app and the focused validation host.
 /// Local setup remains in the full app's existing AppModel/certificate pipeline.
+@MainActor
 struct PurelineConnectionView: View {
     @ObservedObject var coordinator: PurelineVPNCoordinator
     var onLocalConnect: (() -> Void)?
@@ -16,11 +17,11 @@ struct PurelineConnectionView: View {
     @State private var importing = false
     @State private var importError: String?
 
-    init(coordinator: PurelineVPNCoordinator = .shared,
+    init(coordinator: PurelineVPNCoordinator? = nil,
          onLocalConnect: (() -> Void)? = nil, onLocalSetup: (() -> Void)? = nil,
          onLocalSettings: (() -> Void)? = nil, onDisconnect: (() -> Void)? = nil,
          onAdvanced: (() -> Void)? = nil, localPreflightBusy: Bool = false) {
-        self.coordinator = coordinator
+        self.coordinator = coordinator ?? .shared
         self.onLocalConnect = onLocalConnect; self.onLocalSetup = onLocalSetup
         self.onLocalSettings = onLocalSettings; self.onDisconnect = onDisconnect
         self.onAdvanced = onAdvanced; self.localPreflightBusy = localPreflightBusy
