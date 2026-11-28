@@ -1,0 +1,14 @@
+{
+  "source_commit": "168dfed8b72bce5a0d9b969759a9ea035a7f8627",
+  "previous_source_commit": "3cc9b555320c94730b56c06addf647626e3b1daf",
+  "verified_ios_blobs": 76,
+  "files": [
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "sha256": "d1c98df8f6f7e3008f7efffadef10c035ab4240c94a71ba5ba9ba335367ff45b"
+    }
+  ],
+  "parity_report_sha256": "b9bd05f2020d30d4e09c3bde49e0761f29f9dba138c0be5761ed3aec689697a6",
+  "free_before": 16488157184,
+  "at": "2026-11-28T22:19:54.450880+00:00"
+}
