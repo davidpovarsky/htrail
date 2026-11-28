@@ -142,7 +142,6 @@ final class PurelineVPNSystem: PurelineVPNManaging {
               profile.status != .disconnecting else {
             throw PurelineVPNFailure.message("The previous VPN is still changing state. Refresh its status before connecting.")
         }
-        if [.connected, .connecting, .reasserting].contains(profile.status) { return }
         try await manager.loadFromPreferences()
         guard whileCurrent() else { throw CancellationError() }
         if let proto = manager.protocolConfiguration as? NETunnelProviderProtocol {
@@ -151,6 +150,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
                 proto.includeAllNetworks = true
                 proto.excludeLocalNetworks = false
             }
+            manager.protocolConfiguration = proto
         }
         manager.isEnabled = true
         manager.isOnDemandEnabled = true

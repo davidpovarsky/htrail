@@ -1,0 +1,177 @@
+import SwiftUI
+import UIKit
+import HTTrailCore
+
+/// Product home. The existing Capture/API workspace is retained as an advanced
+/// sheet, while certificate checks and local target preparation stay in AppModel.
+struct RootTabView: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var vpn: VPNController
+    @Environment(\.openURL) private var openURL
+    @ObservedObject private var coordinator = PurelineVPNCoordinator.shared
+    @State private var presented: Destination?
+    @State private var localReadiness: CaptureStartReadiness?
+    @State private var checkingLocal = false
+    @State private var localSetupMessage: String?
+
+    private enum Destination: String, Identifiable {
+        case advanced, localSetup
+        var id: String { rawValue }
+    }
+
+    var body: some View {
+        NavigationStack {
+            PurelineConnectionView(
+                coordinator: coordinator,
+                onLocalConnect: { Task { await connectLocal() } },
+                onLocalSetup: { Task { await checkLocalSetup() } },
+                onLocalSettings: { openAdvanced(tab: 5) },
+                onDisconnect: stopCapturePresentation,
+                onAdvanced: { openAdvanced(tab: 0) },
+                localPreflightBusy: checkingLocal
+            )
+        }
+        .sheet(item: $presented) { destination in
+            switch destination {
+            case .advanced:
+                PurelineAdvancedToolsSheet()
+            case .localSetup:
+                if let readiness = localReadiness {
+                    CaptureSetupGateSheet(
+                        readiness: readiness, targetLabel: "On this device",
+                        isChecking: checkingLocal,
+                        onInstallProfile: {
+                            if let url = model.captureProfileInstallURL() { openURL(url) }
+                        },
+                        onRecheck: { Task { await connectLocal() } },
+                        onOpenSettings: {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                    )
+                }
+            }
+        }
+        .alert("Local filtering setup", isPresented: Binding(
+            get: { localSetupMessage != nil }, set: { if !$0 { localSetupMessage = nil } })) {
+                Button("Open filter settings") { localSetupMessage = nil; openAdvanced(tab: 5) }
+                Button("Close", role: .cancel) { localSetupMessage = nil }
+        } message: { Text(localSetupMessage ?? "") }
+        .task {
+            while !Task.isCancelled {
+                refreshLocalEvidence()
+                do { try await Task.sleep(nanoseconds: 1_500_000_000) } catch { return }
+            }
+        }
+        .onChange(of: coordinator.system.status(.local)) { _, status in
+            if status == .disconnected || status == .invalid { stopCapturePresentation() }
+        }
+        .onAppear {
+            #if DEBUG
+            let tab = UserDefaults.standard.integer(forKey: "htInitialTab")
+            if tab > 0 { openAdvanced(tab: tab) }
+            #endif
+        }
+    }
+
+    private func openAdvanced(tab: Int) {
+        model.selectedTab = tab
+        presented = .advanced
+    }
+
+    private func stopCapturePresentation() {
+        model.endCaptureSession()
+        model.stopCaptureMonitor()
+    }
+
+    @MainActor
+    private func checkLocalSetup() async {
+        guard !checkingLocal else { return }
+        checkingLocal = true
+        defer { checkingLocal = false }
+        await vpn.reload()
+        await model.checkCATrust()
+        localReadiness = CaptureStartReadiness.evaluate(
+            vpnConfigurationInstalled: vpn.hasConfiguration,
+            certificateTrusted: model.caTrusted)
+        presented = .localSetup
+    }
+
+    @MainActor
+    private func connectLocal() async {
+        #if PURELINE_REMOTE_BUILD
+        localSetupMessage = "Local models are unavailable in this Remote edition."
+        #else
+        guard !checkingLocal else { return }
+        checkingLocal = true
+        defer { checkingLocal = false }
+        await vpn.reload()
+        await model.checkCATrust()
+        let readiness = CaptureStartReadiness.evaluate(
+            vpnConfigurationInstalled: vpn.hasConfiguration,
+            certificateTrusted: model.caTrusted)
+        guard readiness.canStart else {
+            localReadiness = readiness
+            presented = .localSetup
+            return
+        }
+        do {
+            let snapshot = try PurelineFilterConfigurationStore.shared.loadActive()
+            guard snapshot.configuration.enabled else {
+                localSetupMessage = "The active policy disables local image filtering. Review it in Local filter settings before connecting."
+                return
+            }
+        } catch {
+            localSetupMessage = "The active local filtering policy could not be loaded. Review the configuration before connecting."
+            return
+        }
+        // This explicit product action opts into the existing Direct switch.
+        // Starting Advanced Capture still preserves its prior opt-in behavior.
+        DirectImageFilterSettings.isEnabled = true
+        model.captureTarget = .thisDevice
+        _ = await model.applyCaptureTargetForStart()
+        presented = nil
+        if await vpn.startCapture(port: model.proxyPort) {
+            model.startCaptureMonitor(remote: nil)
+            refreshLocalEvidence()
+        }
+        #endif
+    }
+
+    @MainActor
+    private func refreshLocalEvidence() {
+        #if !PURELINE_REMOTE_BUILD
+        model.refreshCaptureStatus()
+        let store = PurelineFilterConfigurationStore.shared
+        let snapshot = try? store.loadActive()
+        let acknowledgement = store.loadAcknowledgement()
+        let matching = snapshot != nil && acknowledgement != nil
+            && acknowledgement?.hash == snapshot?.revision.hash
+            && acknowledgement?.sequence == snapshot?.revision.sequence
+        coordinator.setLocalEvidence(
+            enabled: DirectImageFilterSettings.isEnabled && snapshot?.configuration.enabled == true,
+            isLocalTarget: SharedConfigStore().load()?.remoteProxyHost == nil,
+            revisionMatches: matching,
+            acknowledgementAt: acknowledgement?.appliedAt,
+            engineHeartbeat: model.captureEngineStatus?.updatedAt
+        )
+        #endif
+    }
+}
+
+private struct PurelineAdvancedToolsSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Label("Advanced tools", systemImage: "wrench.and.screwdriver").font(.headline)
+                Spacer()
+                Button("Done") { dismiss() }
+                    .accessibilityIdentifier("pureline.advanced.done")
+            }
+            .padding()
+            Divider()
+            AdvancedToolsTabView()
+        }
+        .presentationDragIndicator(.visible)
+    }
+}

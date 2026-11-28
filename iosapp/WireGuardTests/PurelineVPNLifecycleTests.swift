@@ -1,0 +1,321 @@
+import XCTest
+import NetworkExtension
+@testable import PurelineWireGuardValidation
+
+@MainActor
+private final class VPNFixture: PurelineVPNManaging {
+    var onChange: (() -> Void)?
+    var state = PurelineVPNSystemState(profiles: PurelineVPNMode.allCases.map {
+        PurelineVPNProfileState(id: $0.rawValue, mode: $0, status: .disconnected,
+                                selected: true, endpoint: "192.0.2.1:51820")
+    })
+    var loadError = false
+    var onDemandError = false
+    var onDemandSaves = 0
+    var starts: [PurelineVPNMode] = []
+    var stops: [String] = []
+    var installs = 0
+    var startGate: (() async -> Void)?
+    var statisticsReply: ((Data?) -> Void)?
+
+    func load() async throws -> PurelineVPNSystemState {
+        if loadError { throw PurelineVPNFailure.message("Fixture preference read failed") }
+        return state
+    }
+    func disableOnDemand() async throws {
+        onDemandSaves += 1
+        if onDemandError { throw PurelineVPNFailure.message("Fixture on-demand save failed") }
+    }
+    func stop(profileIDs: [String]) {
+        for id in profileIDs {
+            guard let p = state.profiles.first(where: { $0.id == id }), p.status != .disconnecting else { continue }
+            stops.append(id); emit(id: id, status: .disconnecting)
+        }
+    }
+    func start(_ mode: PurelineVPNMode, whileCurrent: () -> Bool) async throws {
+        if let startGate { await startGate() }
+        guard whileCurrent() else { throw CancellationError() }
+        XCTAssertTrue(state.active.allSatisfy { $0.mode == mode && $0.selected }, "Competing profile was started")
+        starts.append(mode)
+        if state.status(mode) != .connected { emit(mode, .connecting) }
+    }
+    func installRemote(_ source: String) async throws { installs += 1 }
+    func installLocal(port: Int) async throws { installs += 1 }
+    func requestStatistics(_ reply: @escaping (Data?) -> Void) throws { statisticsReply = reply }
+
+    func emit(_ mode: PurelineVPNMode, _ status: NEVPNStatus) { emit(id: mode.rawValue, status: status) }
+    func emit(id: String, status: NEVPNStatus) {
+        state.profiles = state.profiles.map {
+            $0.id == id ? PurelineVPNProfileState(id: $0.id, mode: $0.mode, status: status,
+                selected: $0.selected, endpoint: $0.endpoint, routesIPv6: $0.routesIPv6) : $0
+        }
+        onChange?()
+    }
+}
+
+@MainActor
+final class PurelineVPNLifecycleTests: XCTestCase {
+    private func coordinator(_ fixture: VPNFixture, timeout: TimeInterval = 5,
+                             initial: PurelineVPNMode = .remote) -> PurelineVPNCoordinator {
+        PurelineVPNCoordinator(backend: fixture, supportsTunnel: true, operationTimeout: timeout,
+            healthLoader: { throw PurelineVPNFailure.message("Fixture server unavailable") },
+            initialMode: initial, useLaunchPreview: false)
+    }
+
+    private func eventually(_ predicate: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async {
+        for _ in 0..<200 {
+            if predicate() { return }
+            try? await Task.sleep(nanoseconds: 5_000_000)
+        }
+        XCTFail("Expected lifecycle event did not arrive", file: file, line: line)
+    }
+
+    func testAllNEStatusesAreProjectedWithoutPretendingTheyAreConnected() async {
+        let fixture = VPNFixture()
+        let subject = coordinator(fixture)
+        let cases: [(NEVPNStatus, PurelineConnectionPhase)] = [
+            (.invalid, .disconnected), (.disconnected, .disconnected), (.connecting, .connecting),
+            (.reasserting, .reconnecting), (.disconnecting, .disconnecting), (.connected, .connected)
+        ]
+        for (status, phase) in cases {
+            fixture.emit(.remote, status)
+            await subject.refresh()
+            XCTAssertEqual(subject.phase, phase)
+        }
+    }
+
+    func testLocalToRemoteWaitsForTerminalSystemEventAndClearsError() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture)
+        subject.requestConnection(.remote)
+        await eventually { fixture.stops == ["local"] }
+        XCTAssertEqual(subject.phase, .disconnecting)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        fixture.emit(.local, .disconnected)
+        await eventually { fixture.starts == [.remote] }
+        fixture.emit(.remote, .connected)
+        await eventually { subject.phase == .connected && !subject.busy }
+        XCTAssertNil(subject.error)
+        XCTAssertEqual(subject.system.status(.local), .disconnected)
+    }
+
+    func testRemoteToLocalHandlesEveryActiveRemoteStatus() async {
+        for initial in [NEVPNStatus.connecting, .connected, .reasserting, .disconnecting] {
+            let fixture = VPNFixture(); fixture.emit(.remote, initial)
+            let subject = coordinator(fixture)
+            subject.requestConnection(.local)
+            await eventually { subject.phase == .disconnecting && fixture.onDemandSaves > 0 }
+            XCTAssertTrue(fixture.starts.isEmpty)
+            fixture.emit(.remote, .disconnected)
+            await eventually { fixture.starts == [.local] }
+            fixture.emit(.local, .connected)
+            await eventually { subject.phase == .connected && !subject.busy }
+            XCTAssertNil(subject.error)
+        }
+    }
+
+    func testDisconnectingCanOutliveLegacyThreeSecondsWithoutCompetingStart() async throws {
+        let fixture = VPNFixture(); fixture.emit(.local, .disconnecting)
+        let subject = coordinator(fixture, timeout: 6)
+        subject.requestConnection(.remote)
+        await eventually { fixture.onDemandSaves > 0 }
+        try await Task.sleep(nanoseconds: 3_150_000_000)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertNil(subject.error)
+        fixture.emit(.local, .disconnected)
+        await eventually { fixture.starts == [.remote] }
+        fixture.emit(.remote, .connected)
+        await eventually { subject.phase == .connected }
+    }
+
+    func testOnDemandSaveFailurePreventsStartAndRetryClearsError() async {
+        let fixture = VPNFixture(); fixture.onDemandError = true
+        let subject = coordinator(fixture)
+        subject.requestConnection(.remote)
+        await eventually { subject.phase == .failed }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertNotNil(subject.error)
+        fixture.onDemandError = false
+        subject.requestConnection(.remote)
+        XCTAssertNil(subject.error)
+        await eventually { fixture.starts == [.remote] }
+        fixture.emit(.remote, .connected)
+        await eventually { subject.phase == .connected }
+        XCTAssertNil(subject.error)
+    }
+
+    func testRepeatedTapsKeepOnlyLatestIntent() async {
+        let fixture = VPNFixture()
+        let owner = coordinator(fixture)
+        owner.requestConnection(.remote)
+        owner.requestDisconnect()
+        owner.requestConnection(.local)
+        await eventually { fixture.starts == [.local] }
+        XCTAssertFalse(fixture.starts.contains(.remote))
+        fixture.emit(.local, .connected)
+        await eventually { owner.phase == .connected }
+    }
+
+    func testCancellationDuringAsyncStartCannotIssueStaleStart() async {
+        let fixture = VPNFixture()
+        let subject = coordinator(fixture)
+        var resume: CheckedContinuation<Void, Never>?
+        fixture.startGate = { await withCheckedContinuation { resume = $0 } }
+        subject.requestConnection(.remote)
+        await eventually { resume != nil }
+        subject.requestDisconnect()
+        resume?.resume(); resume = nil
+        await eventually { subject.phase == .disconnected && !subject.busy }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertNil(subject.error)
+    }
+
+    func testForegroundRefreshAdoptsRunningTunnelWithoutStartingAnother() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        XCTAssertEqual(subject.selectedMode, .remote)
+        XCTAssertEqual(subject.phase, .connected)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertEqual(fixture.onDemandSaves, 0)
+        fixture.emit(.remote, .reasserting)
+        await subject.refresh()
+        XCTAssertEqual(subject.phase, .reconnecting)
+        fixture.emit(.remote, .connected)
+        await subject.refresh()
+        XCTAssertEqual(subject.phase, .connected)
+    }
+
+    func testRepeatedPreferenceRefreshDoesNotDuplicateConnectingStart() async {
+        let fixture = VPNFixture()
+        let owner = coordinator(fixture)
+        owner.requestConnection(.remote)
+        await eventually { fixture.starts.count == 1 }
+        for _ in 0..<5 { await owner.refresh() }
+        XCTAssertEqual(fixture.starts, [.remote])
+        fixture.emit(.remote, .connected)
+        await eventually { owner.phase == .connected }
+    }
+
+    func testPreferenceFailureClearsStaleProfileAndStatistics() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = coordinator(fixture)
+        await subject.refresh()
+        XCTAssertNotNil(subject.remoteProfile)
+        fixture.loadError = true
+        await subject.refresh()
+        await eventually { subject.phase == .failed }
+        XCTAssertNil(subject.remoteProfile)
+        XCTAssertEqual(subject.system.status(.remote), .invalid)
+        XCTAssertNil(subject.statisticsAt)
+    }
+
+    func testWatchdogDoesNotStartOverDisconnectingAndLateSuccessClearsError() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .disconnecting)
+        let subject = coordinator(fixture, timeout: 0.05)
+        subject.requestConnection(.remote)
+        await eventually { subject.phase == .failed }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertEqual(subject.system.status(.local), .disconnecting)
+        fixture.emit(.local, .disconnected)
+        fixture.emit(.remote, .connected)
+        await subject.refresh()
+        XCTAssertEqual(subject.phase, .connected)
+        XCTAssertNil(subject.error)
+    }
+
+    func testLateStatisticsCannotReturnAfterDisconnect() async throws {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = coordinator(fixture)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        let oldReply = fixture.statisticsReply
+        subject.requestDisconnect()
+        oldReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
+        fixture.emit(.remote, .disconnected)
+        await eventually { subject.phase == .disconnected && !subject.busy }
+        XCTAssertNil(subject.statisticsAt)
+        XCTAssertEqual(subject.statistics, PurelineWGStatistics())
+    }
+
+    func testConnectedTunnelDoesNotImplyAvailableFilterServer() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = coordinator(fixture)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        await eventually { if case .unavailable = subject.filtering { return true }; return false }
+        XCTAssertEqual(subject.phase, .connected)
+        XCTAssertNil(subject.error)
+    }
+
+    func testLocalReadinessRequiresEnabledMatchingPolicyFreshEngineAndLocalTarget() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        for evidence in [(false, true, true), (true, false, true), (true, true, false)] {
+            subject.setLocalEvidence(enabled: evidence.0, isLocalTarget: evidence.1,
+                revisionMatches: evidence.2, acknowledgementAt: Date(), engineHeartbeat: Date())
+            if case .localPending = subject.filtering {} else { XCTFail("Incomplete local evidence reported as ready") }
+        }
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: Date(), engineHeartbeat: Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Matching current policy not shown") }
+        XCTAssertTrue(subject.filtering.detail.contains("does not certify model readiness"))
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: Date(), engineHeartbeat: Date().addingTimeInterval(-10))
+        if case .localPending = subject.filtering {} else { XCTFail("Stale heartbeat accepted") }
+    }
+
+    func testActiveProfileCannotBeReplaced() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = coordinator(fixture)
+        await subject.refresh()
+        await subject.installRemote("No keys in this fixture")
+        XCTAssertEqual(fixture.installs, 0)
+        XCTAssertNotNil(subject.error)
+    }
+
+    func testDuplicateOwnedProfileStopsBeforeSelectedProfileIsAccepted() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        fixture.state.profiles.append(PurelineVPNProfileState(id: "duplicate", mode: .remote,
+                                                            status: .connecting, selected: false))
+        let subject = coordinator(fixture)
+        subject.requestConnection(.remote)
+        await eventually { fixture.stops.contains("duplicate") }
+        XCTAssertTrue(subject.busy)
+        fixture.emit(id: "duplicate", status: .disconnected)
+        await eventually { subject.phase == .connected && !subject.busy }
+        XCTAssertNil(subject.error)
+    }
+}
+
+final class PurelineRemoteHealthTests: XCTestCase {
+    private let nonce = String(repeating: "a", count: 32)
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func body(_ changes: [String: Any] = [:]) throws -> Data {
+        var value: [String: Any] = ["schema": 1, "nonce": nonce, "ready": true,
+            "runtime_manifest": String(repeating: "b", count: 64), "timestamp": 1_800_000_000,
+            "coverage": ["ipv4": "filtered", "ipv6": "unsupported"]]
+        value.merge(changes) { _, new in new }
+        return try JSONSerialization.data(withJSONObject: value)
+    }
+
+    func testFreshNonceBoundHealthIncludesCoverageWithoutInventingIPv6() throws {
+        let value = try PurelineRemoteHealth.validate(data: body(), status: 200, nonce: nonce, now: now)
+        XCTAssertTrue(value.ready)
+        XCTAssertEqual(value.coverage.ipv6, "unsupported")
+    }
+
+    func testRejectsReplayStaleFutureMissingManifestAndUnready() throws {
+        let cases: [[String: Any]] = [["nonce": String(repeating: "c", count: 32)],
+            ["timestamp": 1_799_999_000], ["timestamp": 1_800_001_000], ["runtime_manifest": NSNull()],
+            ["runtime_manifest": String(repeating: "Z", count: 64)], ["ready": false], ["schema": 2],
+            ["coverage": ["ipv4": "unknown", "ipv6": "unsupported"]]]
+        for changes in cases {
+            XCTAssertThrowsError(try PurelineRemoteHealth.validate(data: body(changes), status: 200, nonce: nonce, now: now))
+        }
+        XCTAssertThrowsError(try PurelineRemoteHealth.validate(data: body(), status: 503, nonce: nonce, now: now))
+        XCTAssertThrowsError(try PurelineRemoteHealth.validate(data: Data(repeating: 32, count: 513), status: 200, nonce: nonce, now: now))
+    }
+}

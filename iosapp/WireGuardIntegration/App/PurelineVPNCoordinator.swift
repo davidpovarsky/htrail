@@ -227,6 +227,13 @@ final class PurelineVPNCoordinator: ObservableObject {
                     let chosen = fresh.selected(target)
                     let conflicts = fresh.active.filter { $0.id != chosen?.id }
                     if conflicts.isEmpty, chosen?.status == .connected {
+                        if preparedGeneration == current.generation,
+                           startedGeneration != current.generation {
+                            try await backend.start(target, whileCurrent: { self.intent?.generation == current.generation })
+                            guard intent?.generation == current.generation else { continue }
+                            startedGeneration = current.generation
+                            continue
+                        }
                         phase = .connected; error = nil
                         finish(current, success: true)
                         refreshTelemetry()
@@ -358,6 +365,9 @@ final class PurelineVPNCoordinator: ObservableObject {
     }
 
     private func installProfile(_ operation: () async throws -> Void) async {
+        // Join an in-flight read before taking the preference mutation lease.
+        // refresh() completes after that serialized read has been published.
+        await refresh()
         guard !busy, !profileMutation, !anyActive else {
             error = "Disconnect before changing a VPN profile."; return
         }

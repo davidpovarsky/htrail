@@ -189,7 +189,7 @@ extension View {
 
 /// Mobile-idiomatic layout that exposes the **same feature set** as the macOS
 /// app: Capture, Compose, Rules, Realtime, Setup, plus the downstream classifier.
-struct RootTabView: View {
+struct AdvancedToolsTabView: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         TabView(selection: $model.selectedTab) {
