@@ -194,10 +194,16 @@ and its preference-failure case now targets the owning backend. New suites:
   central control, stale-error cleanup after retry, connected-without-filter
   verification, stale counters and the local-policy qualification. Attachments
   explicitly identify UI previews.
+- `PurelineFullAppConnectionUITests`: one integration case opens Advanced tools,
+  verifies Capture/Compose remain available, returns to the product home, and
+  checks that only one primary connection control is present. It explicitly
+  skips if run in the small validation host instead of the full app.
 
 The focused validation target uses `project.wireguard-validation.yml`; the
 full app includes the same connection components through the existing source
-directory declarations. Root owns `xcodegen`, builds and XCTest execution so
+directory declarations. `HTTrailUITests` explicitly includes the new UI test
+file, allowing the integration owner to select those two classes against the
+actual full app without rerunning unrelated legacy journeys. Root owns `xcodegen`, builds and XCTest execution so
 there is no duplicate Mac build owner.
 
 DEBUG-only launch arguments:

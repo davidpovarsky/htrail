@@ -82,3 +82,29 @@ final class PurelineConnectionUITests: XCTestCase {
         app.terminate()
     }
 }
+
+final class PurelineFullAppConnectionUITests: XCTestCase {
+    @MainActor
+    func testAdvancedCaptureRemainsSeparateFromPrimaryConnection() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-purelineConnectionPreview", "disconnected", "-purelinePreviewMode", "remote"]
+        app.launch()
+        defer { app.terminate() }
+        XCTAssertTrue(app.staticTexts["pureline.connection.preview"].waitForExistence(timeout: 20))
+        let advanced = app.buttons["pureline.connection.advanced"]
+        for _ in 0..<5 where !advanced.isHittable { app.swipeUp() }
+        guard advanced.exists else { throw XCTSkip("This assertion requires the full application host.") }
+        advanced.tap()
+        let done = app.buttons["pureline.advanced.done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Capture"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Compose"].firstMatch.exists)
+        let tools = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        tools.name = "Pureline-full-app-advanced-tools"; tools.lifetime = .keepAlways; add(tools)
+        done.tap()
+        let toggle = app.buttons["pureline.connection.toggle"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeDown() }
+        XCTAssertTrue(toggle.isHittable)
+        XCTAssertEqual(app.buttons.matching(identifier: "pureline.connection.toggle").count, 1)
+    }
+}
