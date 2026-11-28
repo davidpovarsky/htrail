@@ -53,7 +53,7 @@ def scene_input_failures(response):
     if not isinstance(scene, dict):
         return ["invalid-scene-evidence"]
     failures = []
-    if (scene.get("schema") != 1 or scene.get("source") != SCENE_SOURCE
+    if (not _count(scene.get("schema"), 1) or scene.get("source") != SCENE_SOURCE
             or scene.get("independentlyDetectedPerson") is not False
             or scene.get("probeCount") != 1
             or isinstance(scene.get("probeCount"), bool)

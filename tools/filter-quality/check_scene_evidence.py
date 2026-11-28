@@ -189,6 +189,14 @@ def main():
         assert geometry._frame.get() is None
     check("actual-pipeline-mock-scene-keeps-full-aspect-and-truthful-person-ledger",real_pipeline_integration)
     check("actual-pipeline-mock-scene-model-failure-is-fail-closed",lambda:real_pipeline_integration(True))
+    def boolean_schema():
+        response=fixture();policy=engine()
+        assert policy.evaluate(response).action==FilterAction.ALLOW
+        response["sceneEvidence"]["schema"]=True
+        decision=policy.evaluate(response)
+        assert decision.action==FilterAction.REPLACE and not decision.model_evidence_complete
+        assert "invalid-scene-provenance" in scene_input_failures(response)
+    check("boolean-schema-cannot-impersonate-integer-scene-schema",boolean_schema)
     report={"schema":1,"created_utc":datetime.now(timezone.utc).isoformat(),"passed":True,"cases":len(rows),
         "actual_model_inference":False,"new_independent_accuracy_samples":0,"coverage_revision":COVERAGE_REVISION,
         "policy_and_model_settings_unchanged":True,"rows":rows,

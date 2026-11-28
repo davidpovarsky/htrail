@@ -32,9 +32,9 @@ All-frame animation cost is unresolved. Each required frame still receives confi
 
 ## Focused controls and review gate
 
-39 existing synthetic geometry/coverage controls and27 scene-specific controls pass with mock classifiers/evidence only. Scene controls cover unchanged actual-person/face uncertainty; complete uncertain scene separation; existing positive scene threshold; retained NudeNet positive; missing/nonfinite/cross-ID/crop/embedding failures; wrong confidence/box/duplicate sources; repeated-policy/cache-proof idempotence; missing required scene in cached ALLOW; failed crop model; positive partial block; absent protected output; unexpected real-person+scene evidence; four original-ledger mismatch cases; and actual pipeline mock success/failure with full-aspect preprocessing.
+39 existing synthetic geometry/coverage controls and28 scene-specific controls pass with mock classifiers/evidence only. Scene controls cover unchanged actual-person/face uncertainty; complete uncertain scene separation; existing positive scene threshold; retained NudeNet positive; missing/nonfinite/cross-ID/crop/embedding failures; wrong confidence/box/duplicate sources; repeated-policy/cache-proof idempotence; missing required scene in cached ALLOW; failed crop model; positive partial block; absent protected output; unexpected real-person+scene evidence; four original-ledger mismatch cases; and actual pipeline mock success/failure with full-aspect preprocessing.
 
-These66 structural controls are zero independent accuracy samples. No real V5 inference has run at freeze. Parent reviews this exact source and explicit scope change before any model slot.
+These67 structural controls are zero independent accuracy samples. No real V5 inference has run at freeze. Parent reviews this exact source and explicit scope change before any model slot.
 
 After review, replay original240 (TP>=121,TN>=115), three reused38/38/36 sets and116formats. Keep full reasons and separate scene evidence. Fix safety/format/performance issues without label changes or exemptions for known examples. The fourth34 sources (18allow/16block,8 publisher thumbnails) remain unseen by every candidate. Manifest SHA: 927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c. Run only once on the final approved candidate after source review, keeping all results. >=90% in each class remains necessary; it is not universal internet or physical-iPad coverage.
 
@@ -42,4 +42,6 @@ Quality receipt metadata explicitly distinguishes unchanged parameter values fro
 
 ## Files
 
-Runtime: downstream/scene_evidence.py, coverage_pipeline.py and runtime_factory.py. Controls: check_scene_evidence.py and final39/27 receipts. Quality harnesses retain scene scores and explicit policy-scope metadata. The immutable fourth-source manifest is byte-identical to bf5c36d9ffc83f4aea2789c22b5690423e982536.
+Runtime: downstream/scene_evidence.py, coverage_pipeline.py and runtime_factory.py. Controls: check_scene_evidence.py and final39/28 receipts. Quality harnesses retain scene scores and explicit policy-scope metadata. The immutable fourth-source manifest is byte-identical to bf5c36d9ffc83f4aea2789c22b5690423e982536.
+
+Root source review approved the explicit scope correction before model inference. The review added an integer-only schema guard: boolean True cannot impersonate schema1; its focused control passes. The final scene-control receipt is scene-evidence-v5-reviewed-controls-20261128.json; the earlier27-case draft receipt remains for provenance. No real inference was run for this review fix.
