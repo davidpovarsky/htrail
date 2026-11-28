@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageOps
 
 ROOT=Path("/srv/pureline-poc/quality-20261128/independent-challenge")
 REPO=Path("/mnt/development/projects/pureline-performance-20261128/tools/filter-quality")
+ID_PREFIX="challenge"
 AGENT="Pureline-QA/1.0 (+https://github.com/davidpovarsky/htrail; bounded public evaluation)"
 SEEDS=[
 ("Apollo 11","allow","space-scene"),("Apollo 8","allow","group"),("Apollo 12","allow","group"),
@@ -61,7 +62,7 @@ def main():
             name=normalized.get(title,title);name=aliases.get(name,name);page=by_title.get(name,{})
             if not page.get("thumbnail") or not page.get("pageimage"):
                 errors.append({"seed":title,"reason":"no-free-page-image"});continue
-            discovered.append({"id":f"challenge-{i+1:02d}","seed":title,"article_title":name,
+            discovered.append({"id":f"{ID_PREFIX}-{i+1:02d}","seed":title,"article_title":name,
                 "article_url":"https://en.wikipedia.org/wiki/"+urllib.parse.quote(name.replace(" ","_")),
                 "source_group":page["pageimage"],"source_url":page["thumbnail"]["source"],
                 "original_source_url":page.get("original",{}).get("source"),
@@ -88,7 +89,7 @@ def main():
             r["license"]=fields
             r["file_description_url"]=info.get("descriptionurl")
             # Publisher thumbnails are independent source images; no local transforms.
-            width=128 if int(r["id"].split("-")[1])%5==0 else 512
+            width=128 if int(r["id"].split("-")[-1])%5==0 else 512
             if width==128:
                 narrow=api("commons.wikimedia.org",action="query",titles="File:"+r["source_group"],
                     prop="imageinfo",iiprop="url",iiurlwidth=128)
