@@ -146,7 +146,8 @@ struct RootTabView: View {
         let acknowledgement = store.loadAcknowledgement()
         let matching = snapshot != nil && acknowledgement != nil
             && acknowledgement?.hash == snapshot?.revision.hash
-            && acknowledgement?.sequence == snapshot?.revision.sequence
+        // The extension reapplies on content-hash changes. Reimporting identical
+        // content increments the document sequence without changing that policy.
         coordinator.setLocalEvidence(
             enabled: DirectImageFilterSettings.isEnabled && snapshot?.configuration.enabled == true,
             isLocalTarget: SharedConfigStore().load()?.remoteProxyHost == nil,

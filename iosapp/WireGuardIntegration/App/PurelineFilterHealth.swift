@@ -82,4 +82,12 @@ enum PurelineFilteringState: Equatable {
         case .localPolicyApplied: return "The extension acknowledged the current policy. Models load as images arrive; this status does not certify model readiness or every app's coverage."
         }
     }
+    var symbol: String {
+        switch self {
+        case .off: return "shield.slash"
+        case .checking: return "hourglass"
+        case .remoteReady, .localPolicyApplied: return "checkmark.shield"
+        case .unavailable, .localPending: return "exclamationmark.shield"
+        }
+    }
 }

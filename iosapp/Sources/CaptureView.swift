@@ -34,7 +34,7 @@ struct CaptureView: View {
                     .padding()
                     #else
                     controlBar
-                    if !vpn.isActive { capturePrivacyNotice }
+                    if !vpn.isActive || model.activeSessionID == nil { capturePrivacyNotice }
                     discoveredMacsBar
                     #endif
                     Divider().overlay(Theme.color.hairline)
@@ -102,8 +102,17 @@ struct CaptureView: View {
         HStack {
             if vpn.isActive {
                 Button { stopCapture() } label: {
-                    Label("Stop", systemImage: "stop.circle.fill").font(.headline)
+                    Label(model.activeSessionID == nil ? "Stop VPN" : "Stop", systemImage: "stop.circle.fill").font(.headline)
                 }.tint(Theme.color.red)
+                if case .thisDevice = model.captureTarget, model.activeSessionID == nil, vpn.status == .connected {
+                    Button {
+                        model.beginCaptureSession()
+                        model.startCaptureMonitor(remote: nil)
+                    } label: {
+                        Label("Record session", systemImage: "record.circle").font(.headline)
+                    }
+                    .accessibilityIdentifier("pureline.capture.record-session")
+                }
             } else {
                 Button { model.captureTarget = .thisDevice; startCapture() } label: {
                     Label(checkingStartReadiness ? "Checking…" : "Start (\(localDeviceTitle))",
@@ -118,7 +127,7 @@ struct CaptureView: View {
                 .accessibilityLabel("Manual proxy")
             }
             Spacer()
-            if vpn.isActive {
+            if vpn.isActive && model.activeSessionID != nil {
                 HStack(spacing: 6) {
                     ConnectionDot(status: .error)
                     Text("REC").font(Theme.mono(11, .bold)).foregroundStyle(Theme.color.red)

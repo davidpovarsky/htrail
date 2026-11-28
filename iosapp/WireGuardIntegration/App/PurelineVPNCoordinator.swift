@@ -53,6 +53,7 @@ final class PurelineVPNCoordinator: ObservableObject {
     private let backend: PurelineVPNManaging
     private let tunnelSupported: Bool
     private let operationTimeout: TimeInterval
+    private let statisticsTimeout: TimeInterval
     private let healthLoader: () async throws -> PurelineRemoteHealth
     private var generation: UInt64 = 0
     private var intent: Intent?
@@ -70,6 +71,7 @@ final class PurelineVPNCoordinator: ObservableObject {
     private var lastCompletion: (UInt64, Bool)?
     private var connectionEpoch: UInt64 = 0
     private var statisticsPending = false
+    private var statisticsSequence: UInt64 = 0
     private var statisticsWatchdog: Task<Void, Never>?
     private var healthTask: Task<Void, Never>?
     private var localEvidence: PurelineFilteringState = .localPending("Waiting for the local extension's status.")
@@ -77,12 +79,14 @@ final class PurelineVPNCoordinator: ObservableObject {
     init(backend: PurelineVPNManaging? = nil,
          supportsTunnel: Bool? = nil,
          operationTimeout: TimeInterval = 45,
+         statisticsTimeout: TimeInterval = 5,
          healthLoader: @escaping () async throws -> PurelineRemoteHealth = { try await PurelineRemoteHealth.fetch() },
          initialMode: PurelineVPNMode? = nil,
          useLaunchPreview: Bool = true) {
         self.backend = backend ?? PurelineVPNSystem()
         self.tunnelSupported = supportsTunnel ?? Self.supportsTunnel
         self.operationTimeout = operationTimeout
+        self.statisticsTimeout = max(0.01, min(statisticsTimeout, 30))
         self.healthLoader = healthLoader
         selectedMode = initialMode ?? PurelineVPNMode(rawValue: UserDefaults.standard.string(forKey: "purelineSelectedMode") ?? "remote") ?? .remote
         self.backend.onChange = { [weak self] in self?.systemChanged() }
@@ -390,6 +394,7 @@ final class PurelineVPNCoordinator: ObservableObject {
         connectionEpoch &+= 1
         statistics = PurelineWGStatistics(); statisticsAt = nil
         statisticsMessage = nil; statisticsPending = false
+        statisticsSequence &+= 1
         statisticsWatchdog?.cancel(); statisticsWatchdog = nil
         healthTask?.cancel(); healthTask = nil
         remoteHealth = nil
@@ -425,9 +430,12 @@ final class PurelineVPNCoordinator: ObservableObject {
         let epoch = connectionEpoch
         if !statisticsPending {
             statisticsPending = true
+            statisticsSequence &+= 1
+            let request = statisticsSequence
             statisticsWatchdog = Task { [weak self] in
-                do { try await Task.sleep(nanoseconds: 5_000_000_000) } catch { return }
-                guard let self, self.connectionEpoch == epoch else { return }
+                guard let self else { return }
+                do { try await Task.sleep(nanoseconds: UInt64(self.statisticsTimeout * 1_000_000_000)) } catch { return }
+                guard self.connectionEpoch == epoch, self.statisticsSequence == request else { return }
                 self.statisticsPending = false
                 self.statisticsMessage = "Tunnel counters are delayed; the displayed sample may be stale."
             }
@@ -435,6 +443,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                 try backend.requestStatistics { [weak self] data in
                     Task { @MainActor in
                         guard let self, self.connectionEpoch == epoch,
+                              self.statisticsSequence == request,
                               self.system.status(.remote) == .connected else { return }
                         self.statisticsWatchdog?.cancel()
                         self.statisticsPending = false

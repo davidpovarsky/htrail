@@ -248,6 +248,25 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         XCTAssertNil(subject.error)
     }
 
+    func testOlderProviderReplyCannotOverwriteNewerTrafficSample() async throws {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = PurelineVPNCoordinator(backend: fixture, supportsTunnel: true,
+            statisticsTimeout: 0.03,
+            healthLoader: { throw PurelineVPNFailure.message("Fixture server unavailable") },
+            initialMode: .remote, useLaunchPreview: false)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        let oldReply = fixture.statisticsReply
+        await eventually { subject.statisticsMessage != nil }
+        subject.refreshTelemetry()
+        fixture.statisticsReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 7, sentBytes: 3, latestHandshake: 1)))
+        await eventually { subject.statistics.receivedBytes == 7 }
+        oldReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
+        await Task.yield()
+        XCTAssertEqual(subject.statistics.receivedBytes, 7)
+        XCTAssertTrue(subject.isStatisticsFresh)
+    }
+
     func testLocalReadinessRequiresEnabledMatchingPolicyFreshEngineAndLocalTarget() async {
         let fixture = VPNFixture(); fixture.emit(.local, .connected)
         let subject = coordinator(fixture, initial: .local)

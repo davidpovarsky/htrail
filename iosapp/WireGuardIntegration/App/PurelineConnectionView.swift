@@ -172,6 +172,10 @@ struct PurelineConnectionView: View {
                 .disabled(primaryDisabled)
                 .accessibilityIdentifier("pureline.connection.toggle")
                 if localPreflightBusy { ProgressView("Checking local setup…") }
+                if coordinator.selectedMode == .remote, coordinator.remoteProfile == nil {
+                    Text("Import your WireGuard profile in Profiles and certificates to get started.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
@@ -205,7 +209,7 @@ struct PurelineConnectionView: View {
 
     private var filteringSection: some View {
         Section("Filtering status") {
-            Label(coordinator.filtering.title, systemImage: "checkmark.shield")
+            Label(coordinator.filtering.title, systemImage: coordinator.filtering.symbol)
                 .accessibilityIdentifier("pureline.connection.filter")
             Text(coordinator.filtering.detail).font(.footnote).foregroundStyle(.secondary)
             switch coordinator.filtering {
