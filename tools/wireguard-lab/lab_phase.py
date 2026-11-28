@@ -1,0 +1,154 @@
+"""Start a uniquely identified, resource-limited isolated acceptance phase.
+
+Run as Oracle root. Never touches production service, peer or CA material.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import shutil
+import signal
+import subprocess
+import time
+
+ROOT = Path('/mnt/development/projects/pureline-integration-20261128')
+LAB = Path('/mnt/development/projects/pureline-acceptance-lab-20261128')
+BASE_PORT = 18720
+V6 = Path('/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6')
+PYTHON = '/srv/pureline-poc/.venv/bin/python'
+MITM = '/srv/pureline-poc/.venv/bin/mitmdump'
+
+def own_tree(path):
+    user = pwd.getpwnam('chatgpt-agent')
+    for entry in [path, *path.rglob('*')]:
+        os.chown(entry, user.pw_uid, user.pw_gid, follow_symlinks=False)
+
+def stop_owned():
+    receipt = LAB / 'phase-current.json'
+    if receipt.exists():
+        previous = json.loads(receipt.read_text())
+        unit = previous['unit']
+        assert re.fullmatch(r'pureline-acceptance-[a-z0-9-]+\.service', unit)
+        loaded = subprocess.check_output(['systemctl', 'show', unit, '--property=LoadState', '--value'], text=True).strip()
+        if loaded != 'not-found':
+            subprocess.run(['systemctl', 'stop', unit], check=True, timeout=30)
+    # The initial unfiltered fixture control predates transient service use.
+    legacy = LAB / 'no-inference-fixtures-start.json'
+    if not receipt.exists() and legacy.exists():
+        old = json.loads(legacy.read_text())
+        pid = old.get('pid')
+        proc = Path('/proc') / str(pid)
+        if pid and proc.exists():
+            cmd = (proc / 'cmdline').read_bytes().replace(b'\x00', b' ').decode()
+            if str(LAB / 'wireguard.json') not in cmd or MITM not in cmd:
+                raise RuntimeError('Refusing non-owned process')
+            os.kill(pid, signal.SIGINT)
+            for _ in range(100):
+                if not proc.exists() or (proc/'stat').read_text().split()[2] == 'Z':
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError('Owned legacy proxy did not stop')
+
+def stage_candidate(destination):
+    source = ROOT / 'tools/filter-quality'
+    destination.mkdir()
+    for rel in ['downstream', 'runtime-contract.json', 'runtime_contract.py',
+                'approved-ui-rasters.json', 'requirements-svg.lock']:
+        p = source / rel
+        if p.is_dir():
+            shutil.copytree(p, destination / rel, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        else:
+            shutil.copy2(p, destination / rel)
+    # Existing exact SVG dependency tree is immutable and already verified.
+    os.symlink(V6 / '.vendor-svg', destination / '.vendor-svg')
+    for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
+        shutil.copy2(ROOT / 'deploy/pureline-wireguard-20261128' / name, destination / name)
+    files = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in destination.rglob('*') if p.is_file() and not p.is_symlink()}
+    identity = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    (destination / 'runtime-manifest.json').write_text(json.dumps({'schema': 1, 'files': files, 'identity': identity}, indent=2)+'\n')
+    return identity
+
+def main():
+    global LAB, BASE_PORT
+    ap = argparse.ArgumentParser()
+    ap.add_argument('kind', choices=['v6', 'candidate', 'none'])
+    ap.add_argument('generation')
+    ap.add_argument('--lab-root', default=str(LAB))
+    ap.add_argument('--base-port',type=int,default=BASE_PORT)
+    args = ap.parse_args()
+    LAB=Path(args.lab_root)
+    assert str(LAB) in ['/mnt/development/projects/pureline-acceptance-lab-20261128',
+                        '/mnt/development/projects/pureline-throughput-lab-20261128']
+    BASE_PORT=args.base_port
+    assert BASE_PORT in [18720,18820]
+    if not re.fullmatch(r'[a-z0-9-]{1,60}', args.generation):
+        raise SystemExit('Invalid generation')
+    phase = LAB / 'phases' / args.generation
+    if phase.exists():
+        raise SystemExit('Fresh phase directory required')
+    phase.mkdir(parents=True, mode=0o700)
+    for name in ['cache', 'diagnostics']:
+        (phase/name).mkdir()
+    if args.kind == 'candidate':
+        package = phase / 'runtime'
+        identity = stage_candidate(package)
+    elif args.kind == 'v6':
+        package = V6
+        manifest = package / 'runtime-candidate-20261127-header-bounded-v6.json'
+        identity = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    else:
+        package = None
+        identity = hashlib.sha256(b'pureline isolated unfiltered negative control v1').hexdigest()
+    config = (V6 / 'production.toml').read_text()
+    config = config.replace('/srv/pureline-poc/cache/20261127-wireguard-header-bounded-v6/decisions.sqlite3', str(phase/'cache/decisions.sqlite3'))
+    config = config.replace('/srv/pureline-poc/diagnostics/20261127-wireguard-header-bounded-v6', str(phase/'diagnostics'))
+    if args.kind == 'candidate':
+        # Strict transport policy must never tunnel around image inspection.
+        config = config.replace('ignore_hosts = ["localhost","127.0.0.1","::1"]', 'ignore_hosts = []')
+    (phase/'config.toml').write_text(config)
+    own_tree(phase)
+    stop_owned()
+    unit = 'pureline-acceptance-' + args.generation + '.service'
+    argv = ['systemd-run', '--quiet', '--collect', '--unit', unit,
+            '--uid=chatgpt-agent', '--gid=chatgpt-agent',
+            '--property=CPUQuota=150%', '--property=MemoryMax=2G', '--property=TasksMax=128',
+            '--property=LimitNOFILE=4096', '--property=KillMode=control-group',
+            '--property=TimeoutStopSec=20', '--property=StandardOutput=null',
+            '--property=StandardError=append:'+str(phase/'private-stderr.log'), '--property=NoNewPrivileges=yes',
+            '--property=PrivateTmp=yes', '--property=PrivateDevices=yes',
+            '--setenv=PYTHONDONTWRITEBYTECODE=1',
+            '--setenv=PURELINE_ACCEPTANCE_FIXTURES='+str(LAB/'fixtures-private.json'),
+            '--setenv=PURELINE_RUNTIME_MANIFEST_ID='+identity,
+            '--setenv=PURELINE_TRANSPORT_DIAGNOSTICS_PATH='+str(phase/'diagnostics/transport.json'),
+            MITM, '--mode', 'wireguard:'+str(LAB/'wireguard.json')+'@127.0.0.1:'+str(BASE_PORT+1),
+            '--mode', 'regular@127.0.0.1:'+str(BASE_PORT+2), '--set', 'confdir='+str(LAB/'ca'),
+            '--set', 'flow_detail=0', '--set', 'connection_strategy=lazy',
+            '--set', 'ssl_insecure=false', '-q']
+    if package is not None:
+        argv += ['--set','local_image_filter_config='+str(phase/'config.toml'),
+                 '-s',str(package/'downstream/pureline_addon_candidate.py')]
+    argv += ['-s',str(ROOT/'tools/wireguard-lab/acceptance_fixtures.py')]
+    if args.kind == 'candidate':
+        for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py']:
+            argv += ['-s', str(package/name)]
+    else:
+        argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
+    subprocess.run(argv, check=True, timeout=20)
+    receipt = {'schema': 1, 'kind': args.kind, 'generation': args.generation, 'unit': unit,
+               'phase': str(phase), 'runtime': str(package) if package else None, 'runtime_manifest': identity,
+               'base_port':BASE_PORT,
+               'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
+               'source': subprocess.check_output(['runuser','-u','ubuntu','--','git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+               'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    (phase/'start.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    (LAB/'phase-current.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt))
+
+if __name__ == '__main__':
+    main()
