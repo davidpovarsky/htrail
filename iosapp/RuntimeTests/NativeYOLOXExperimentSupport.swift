@@ -13,6 +13,7 @@ nonisolated enum NativeYOLOXExperiment {
     struct Event: Codable, Sendable {
         let stage: String
         let visionCount: Int?
+        let faceCount: Int?
         let supplementalCalled: Bool
         let backend: String
         let policySourceCategory: String
@@ -37,52 +38,77 @@ nonisolated enum NativeYOLOXExperiment {
     }
 
     static func driver(base: PurelineNativeInferenceDriver, model: NativeYOLOXExperimentalModel, trace: Trace) -> PurelineNativeInferenceDriver {
-        replacingEmptyVision(in: base, trace: trace) { input in
+        addingSupplementalDetector(to: base, trace: trace) { input in
             let (prepared, detections) = try model.detect(input.image)
             let hash = prepared.tensor.withUnsafeBytes { NativeYOLOXCore.sha256(Data($0)) }
             return SupplementalResult(detections: detections, inputTensorSHA256: hash)
         }
     }
 
-    static func replacingEmptyVision(in base: PurelineNativeInferenceDriver, trace: Trace,
+    static func addingSupplementalDetector(to base: PurelineNativeInferenceDriver, trace: Trace,
         supplemental: @escaping @Sendable (PurelineInferenceImage) throws -> SupplementalResult) -> PurelineNativeInferenceDriver {
         var result = base
-        let primary = base.detectPeople
+        let primary = base.detectPeople, nativeFaces = base.detectFaces
+        // These wrappers record the existing native passes without changing
+        // their return values or calling another detector. Ordering belongs to
+        // DirectImageSafetyAnalyzer's per-inspection state, not this adapter.
         result.detectPeople = { input in
             let started = ProcessInfo.processInfo.systemUptime
-            let people: [HumanDetection]
-            do { people = try primary(input) }
-            catch {
-                trace.append(Event(stage: "vision_failed", visionCount: nil, supplementalCalled: false, backend: "Vision",
-                    policySourceCategory: "unchanged", inputTensorSHA256: nil, detections: [],
-                    elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
-                throw error // A Vision failure must remain failed inspection evidence.
-            }
-            guard people.isEmpty else {
-                trace.append(Event(stage: "vision_nonempty", visionCount: people.count, supplementalCalled: false, backend: "Vision",
+            do {
+                let people = try primary(input)
+                trace.append(Event(stage: people.isEmpty ? "vision_empty" : "vision_nonempty",
+                    visionCount: people.count, faceCount: nil, supplementalCalled: false, backend: "Vision",
                     policySourceCategory: "unchanged", inputTensorSHA256: nil, detections: [],
                     elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
                 return people
+            } catch {
+                trace.append(Event(stage: "vision_failed", visionCount: nil, faceCount: nil,
+                    supplementalCalled: false, backend: "Vision", policySourceCategory: "unchanged",
+                    inputTensorSHA256: nil, detections: [],
+                    elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
+                throw error
             }
+        }
+        result.detectFaces = { input in
+            let started = ProcessInfo.processInfo.systemUptime
+            do {
+                let faces = try nativeFaces(input)
+                trace.append(Event(stage: faces.isEmpty ? "vision_faces_empty" : "vision_faces_nonempty",
+                    visionCount: nil, faceCount: faces.count, supplementalCalled: false, backend: "Vision",
+                    policySourceCategory: "unchanged", inputTensorSHA256: nil, detections: [],
+                    elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
+                return faces
+            } catch {
+                trace.append(Event(stage: "vision_faces_failed", visionCount: nil, faceCount: nil,
+                    supplementalCalled: false, backend: "Vision", policySourceCategory: "unchanged",
+                    inputTensorSHA256: nil, detections: [],
+                    elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
+                throw error
+            }
+        }
+        result.detectSupplementalPeople = { input in
+            let started = ProcessInfo.processInfo.systemUptime
             var supplementalCalled = false
             do {
                 try Task.checkCancellation()
                 supplementalCalled = true
                 let extra = try supplemental(input)
                 try Task.checkCancellation()
-                trace.append(Event(stage: "supplemental_complete", visionCount: 0, supplementalCalled: true, backend: "experimentalYOLOXNano",
+                trace.append(Event(stage: "supplemental_complete", visionCount: 0, faceCount: 0,
+                    supplementalCalled: true, backend: "experimentalYOLOXNano",
                     policySourceCategory: "humanRectangle", inputTensorSHA256: extra.inputTensorSHA256, detections: extra.detections,
                     elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
                 return extra.detections.map { HumanDetection(id: UUID(), confidence: Float($0.confidence),
                     boundingBox: $0.visionBox, source: .humanRectangle) }
             } catch {
-                trace.append(Event(stage: supplementalCalled ? "supplemental_failed" : "cancelled_before_supplemental", visionCount: 0, supplementalCalled: supplementalCalled, backend: "experimentalYOLOXNano",
+                trace.append(Event(stage: supplementalCalled ? "supplemental_failed" : "cancelled_before_supplemental",
+                    visionCount: 0, faceCount: 0, supplementalCalled: supplementalCalled, backend: "experimentalYOLOXNano",
                     policySourceCategory: "humanRectangle", inputTensorSHA256: nil, detections: [],
                     elapsedMilliseconds: (ProcessInfo.processInfo.systemUptime - started) * 1000))
-                throw error // No fallback-to-allow, and no swallowed model/cancellation failure.
+                throw error // The analyzer retains incomplete evidence; no failure becomes empty success.
             }
         }
-        // detectFaces, crop, model preparation, MobileCLIP and NudeNet are copied unchanged.
+        // Crop, model preparation, MobileCLIP and NudeNet remain copied unchanged.
         return result
     }
 }

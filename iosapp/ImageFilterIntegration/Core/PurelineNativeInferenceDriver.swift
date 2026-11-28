@@ -13,6 +13,10 @@ nonisolated struct PurelineInferenceImage: @unchecked Sendable {
 nonisolated struct PurelineNativeInferenceDriver: Sendable {
     var detectPeople: @Sendable (PurelineInferenceImage) throws -> [HumanDetection]
     var detectFaces: @Sendable (PurelineInferenceImage) throws -> [PurelineFaceObservation]
+    /// Optional experiment seam. The analyzer invokes it only after both native
+    /// body and configured face fallback passes succeed with no detections.
+    /// Production construction leaves it nil; it must not replace either pass.
+    var detectSupplementalPeople: (@Sendable (PurelineInferenceImage) throws -> [HumanDetection])? = nil
     var crop: @Sendable (PurelineInferenceImage, HumanDetection, PurelineFilterConfiguration.PersonDetection) -> PersonCrop?
     var prepareMobile: @Sendable () async throws -> Void
     var classifyMobile: @Sendable (PersonCrop) async throws -> PersonClassification

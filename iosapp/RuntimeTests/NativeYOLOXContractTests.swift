@@ -70,7 +70,7 @@ final class NativeYOLOXContractTests: XCTestCase {
         let person = HumanDetection(id: UUID(), confidence: 0.8, boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .humanRectangle)
         var base = PurelineNativeInferenceDriver.live(); base.detectPeople = { _ in [person] }
         let trace = NativeYOLOXExperiment.Trace()
-        let driver = NativeYOLOXExperiment.replacingEmptyVision(in: base, trace: trace) { _ in XCTFail("Unexpected supplemental invocation"); throw TestFailure.unexpected }
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in XCTFail("Unexpected supplemental invocation"); throw TestFailure.unexpected }
         let actual = try driver.detectPeople(input())
         XCTAssertEqual(actual.map(\.id), [person.id]); XCTAssertEqual(trace.take().events.first?.stage, "vision_nonempty")
     }
@@ -78,17 +78,20 @@ final class NativeYOLOXContractTests: XCTestCase {
     func testVisionThrowDoesNotBecomeEmptySuccess() throws {
         var base = PurelineNativeInferenceDriver.live(); base.detectPeople = { _ in throw TestFailure.primary }
         let trace = NativeYOLOXExperiment.Trace()
-        let driver = NativeYOLOXExperiment.replacingEmptyVision(in: base, trace: trace) { _ in XCTFail("Fallback after primary failure"); throw TestFailure.unexpected }
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in XCTFail("Fallback after primary failure"); throw TestFailure.unexpected }
         XCTAssertThrowsError(try driver.detectPeople(input())) { XCTAssertEqual($0 as? TestFailure, .primary) }
         XCTAssertEqual(trace.take().events.first?.supplementalCalled, false)
     }
 
-    func testOnlySuccessfulEmptyVisionMapsSupplementalGeometry() throws {
+    func testSupplementalSeamMapsGeometryWithoutReplacingNativePasses() throws {
         var base = PurelineNativeInferenceDriver.live(); base.detectPeople = { _ in [] }
         let trace = NativeYOLOXExperiment.Trace()
         let d = NativeYOLOXCore.Detection(row: 42, confidence: 0.75, x: 0.1, y: 0.2, width: 0.3, height: 0.4)
-        let driver = NativeYOLOXExperiment.replacingEmptyVision(in: base, trace: trace) { _ in .init(detections: [d], inputTensorSHA256: nil) }
-        let actual = try driver.detectPeople(input())
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in .init(detections: [d], inputTensorSHA256: nil) }
+        XCTAssertTrue(try driver.detectPeople(input()).isEmpty)
+        XCTAssertEqual(trace.take().events.first?.stage, "vision_empty")
+        let supplemental = try XCTUnwrap(driver.detectSupplementalPeople)
+        let actual = try supplemental(input())
         XCTAssertEqual(actual.count, 1); XCTAssertEqual(actual[0].boundingBox.minY, 0.4, accuracy: 1e-12)
         XCTAssertEqual(actual[0].source, .humanRectangle)
         let event = try XCTUnwrap(trace.take().events.first)
@@ -98,9 +101,37 @@ final class NativeYOLOXContractTests: XCTestCase {
     func testSupplementalFailurePropagatesUnchanged() throws {
         var base = PurelineNativeInferenceDriver.live(); base.detectPeople = { _ in [] }
         let trace = NativeYOLOXExperiment.Trace()
-        let driver = NativeYOLOXExperiment.replacingEmptyVision(in: base, trace: trace) { _ in throw TestFailure.secondary }
-        XCTAssertThrowsError(try driver.detectPeople(input())) { XCTAssertEqual($0 as? TestFailure, .secondary) }
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in throw TestFailure.secondary }
+        let supplemental = try XCTUnwrap(driver.detectSupplementalPeople)
+        XCTAssertThrowsError(try supplemental(input())) { XCTAssertEqual($0 as? TestFailure, .secondary) }
         XCTAssertEqual(trace.take().events.first?.stage, "supplemental_failed")
+    }
+
+    func testNativeFaceResultIsPreservedAndTracedWithoutSupplemental() throws {
+        let face = PurelineFaceObservation(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0.2, y: 0.3, width: 0.1, height: 0.1))
+        var base = PurelineNativeInferenceDriver.live(); base.detectFaces = { _ in [face] }
+        let trace = NativeYOLOXExperiment.Trace()
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in
+            XCTFail("Native face pass must not run the supplemental detector"); throw TestFailure.unexpected
+        }
+        let actual = try driver.detectFaces(input())
+        XCTAssertEqual(actual.map(\.id), [face.id])
+        let event = try XCTUnwrap(trace.take().events.first)
+        XCTAssertEqual(event.stage, "vision_faces_nonempty"); XCTAssertEqual(event.faceCount, 1)
+        XCTAssertFalse(event.supplementalCalled)
+    }
+
+    func testNativeFaceFailureIsPreservedAndProductHasNoSupplementalModel() throws {
+        var base = PurelineNativeInferenceDriver.live()
+        XCTAssertNil(base.detectSupplementalPeople)
+        base.detectFaces = { _ in throw TestFailure.primary }
+        let trace = NativeYOLOXExperiment.Trace()
+        let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in
+            XCTFail("Native face failure must not run the supplemental detector"); throw TestFailure.unexpected
+        }
+        XCTAssertThrowsError(try driver.detectFaces(input())) { XCTAssertEqual($0 as? TestFailure, .primary) }
+        XCTAssertEqual(trace.take().events.first?.stage, "vision_faces_failed")
     }
 
     private enum TestFailure: Error, Equatable { case primary, secondary, unexpected }

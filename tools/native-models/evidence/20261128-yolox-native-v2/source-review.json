@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T23:28:01.073862+00:00",
+  "scope": "Source-only supplemental ordering revision; no model/browser execution",
+  "base_commit": "b1ab1b87ca9e4d7e86cc52de13c0a4ee29b4d095",
+  "source_sha256": {
+    "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift": "0c5147bc2519ec088d728b96cb2d149efc46126b7e7131ee0c0b04124bbe59e2",
+    "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift": "7f71367ab2ae3cb2ca6f848e94af815872d3b0307ab9247814e26e10d3a49f53",
+    "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+    "iosapp/RuntimeTests/NativeYOLOXContractTests.swift": "0830edc82b6b3b96a98d3280209e2321ee035f9da8da2b11d4c7ef4ac3faad54",
+    "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+    "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+    "docs/validation/YOLOX_NATIVE_FALLBACK_ORDER_V2_2026-11-28.md": "49fd0d8f6007f1ff76084be47bce8172a881fe1aab30aef6d521805eabe9baaa"
+  },
+  "source_checks": {
+    "diff_check": true,
+    "model_decoder_preprocessor_parity_and_project_unchanged": true,
+    "product_driver_default_nil": true
+  },
+  "peer_review": {
+    "reviewer": "queue_backpressure",
+    "concrete_ordering_or_swift_ownership_blocker_found": false,
+    "native_compilation_and_quality_established": false
+  },
+  "pending": [
+    "Mac compile and deterministic controls",
+    "Full frozen 41 and original 240 V2 replay",
+    "Fresh independent quality gate",
+    "Release and physical iPad performance"
+  ],
+  "product_activated": false
+}

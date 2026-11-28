@@ -251,6 +251,21 @@ public actor DirectImageSafetyAnalyzer {
                 detections = faces.map(\.personFallback)
                 detectionComplete = detectionComplete && facePassSucceeded
             }
+            // Supplemental detection cannot preempt native face fallback or
+            // turn a failed/disabled native pass into an apparent empty result.
+            // Reuse the per-inspection face pass; never run Vision faces twice.
+            if detections.isEmpty, detectionComplete, facePassSucceeded, faces.isEmpty,
+               let supplemental = driver.detectSupplementalPeople {
+                do {
+                    try Task.checkCancellation()
+                    detections = try supplemental(input)
+                    try Task.checkCancellation()
+                } catch is CancellationError {
+                    proof.record(.cancelled); detectionComplete = false
+                } catch {
+                    proof.record(.personDetectionFailed); detectionComplete = false
+                }
+            }
             if detections.isEmpty && config.personDetection.useWholeImageFallback {
                 detections = [HumanDetection(id: UUID(), confidence: 0,
                     boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]

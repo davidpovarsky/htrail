@@ -21,7 +21,7 @@ final class NativeYOLOXCandidateReplayTests: XCTestCase {
         let fixtures: [NativePromptExperiment.Fixture]; let allowTotal: Int; let blockTotal: Int
     }
 
-    func testSupplementalYOLOXWithExperimentalBankOnAllFrozen41AndOriginal240() async throws {
+    func testSupplementalYOLOXAfterNativeFacesOnAllFrozen41AndOriginal240() async throws {
         executionTimeAllowance = 900
         let resource = Bundle(for: Self.self).resourceURL!
         let experimentRoot = resource.appendingPathComponent("NativePromptExperiment20261128", isDirectory: true)
@@ -32,7 +32,7 @@ final class NativeYOLOXCandidateReplayTests: XCTestCase {
         }
         let marker = try NativePromptExperiment.boundedData(markerURL, maximum: 4096)
         let request = try JSONDecoder().decode(CandidateRequest.self, from: marker)
-        guard request.schema == 1, request.enabled, request.phase == "candidate-yolox-replay",
+        guard request.schema == 1, request.enabled, request.phase == "candidate-yolox-native-empty-v2",
               request.sourceCommit.count == 40, request.sourceCommit.allSatisfy({ "0123456789abcdef".contains($0) }) else { throw NativePromptExperiment.Failure.marker }
         guard ["committed", "verified-local-experiment"].contains(request.sourceState) else { throw NativePromptExperiment.Failure.marker }
         if request.sourceState == "verified-local-experiment" {
@@ -114,12 +114,12 @@ final class NativeYOLOXCandidateReplayTests: XCTestCase {
         driver.classifyMobile = { try await classifier.classify($0) }
         driver = NativeYOLOXExperiment.driver(base: driver, model: detector, trace: detectorTrace)
         let analyzer = DirectImageSafetyAnalyzer(driver: driver)
-        await analyzer.apply(configuration: configuration, revisionHash: "test-only-yolox-empty-vision-balanced-domain-bank-v1")
+        await analyzer.apply(configuration: configuration, revisionHash: "test-only-yolox-after-native-faces-balanced-domain-bank-v2")
         let preparationStart = ContinuousClock.now
         _ = try await analyzer.prepareIfNeeded()
         let preparationMs = NativePromptExperiment.milliseconds(since: preparationStart)
         var reports: [[String: Any]] = []; var gateFailures: [String] = []
-        var supplementalAttempts = 0, visionNonempty = 0, detectorFailures = 0
+        var supplementalAttempts = 0, visionNonempty = 0, nativeFacesNonempty = 0, detectorFailures = 0
         for input in sets {
             var rows: [[String: Any]] = []
             var allowCorrect = 0, positiveBlockCorrect = 0, operationalBlockCorrect = 0
@@ -156,9 +156,19 @@ final class NativeYOLOXCandidateReplayTests: XCTestCase {
                 }
                 let trace = detectorTrace.take()
                 if trace.overflow { gateFailures.append(input.name + ":detector-trace-overflow") }
-                supplementalAttempts += trace.events.filter { $0.supplementalCalled }.count
+                let supplementalEvents = trace.events.filter { $0.supplementalCalled }
+                if !supplementalEvents.isEmpty {
+                    let nativePrefix = Array(trace.events.prefix(2))
+                    let ordered = nativePrefix.map(\.stage) == ["vision_empty", "vision_faces_empty"]
+                    let bothEmpty = nativePrefix.first?.visionCount == 0 && nativePrefix.last?.faceCount == 0
+                    if supplementalEvents.count != 1 || trace.events.count != 3 || !ordered || !bothEmpty {
+                        gateFailures.append(input.name + ":supplemental-native-order")
+                    }
+                }
+                supplementalAttempts += supplementalEvents.count
                 visionNonempty += trace.events.filter { $0.stage == "vision_nonempty" }.count
-                detectorFailures += trace.events.filter { ["vision_failed", "supplemental_failed", "cancelled_before_supplemental"].contains($0.stage) }.count
+                nativeFacesNonempty += trace.events.filter { $0.stage == "vision_faces_nonempty" }.count
+                detectorFailures += trace.events.filter { ["vision_failed", "vision_faces_failed", "supplemental_failed", "cancelled_before_supplemental"].contains($0.stage) }.count
                 row["detectorEvents"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(trace.events))
                 row["detectorTraceOverflow"] = trace.overflow
                 row["elapsedMs"] = NativePromptExperiment.milliseconds(since: started)
@@ -186,13 +196,14 @@ final class NativeYOLOXCandidateReplayTests: XCTestCase {
         if detector.predictionCount > 281 || (detectorFailures == 0 && detector.predictionCount != supplementalAttempts) {
             gateFailures.append("supplemental-call-accounting")
         }
-        let report: [String: Any] = ["schema": 1, "phase": "candidate-yolox-replay", "passed": gateFailures.isEmpty,
-            "scope": "Test-only zero-successful-Vision YOLOX plus experimental text bank; original policy and separate accuracy gates unchanged",
+        let report: [String: Any] = ["schema": 1, "phase": "candidate-yolox-native-empty-v2", "passed": gateFailures.isEmpty,
+            "scope": "Test-only YOLOX after successful empty native body and face passes plus experimental text bank; original policy and separate accuracy gates unchanged",
             "productActivated": false, "yoloxCheckpointSHA256": NativeYOLOXCore.checkpointSHA256,
             "yoloxPreparedParitySHA256": requestedParity.yoloxParityReportSHA256,
             "yoloxManifestSHA256": requestedParity.yoloxManifestSHA256,
             "supplementalAttempts": supplementalAttempts, "supplementalInferenceCalls": detector.predictionCount,
-            "visionNonemptyCalls": visionNonempty, "detectorFailures": detectorFailures,
+            "visionNonemptyCalls": visionNonempty, "nativeFacesNonemptyCalls": nativeFacesNonempty, "detectorFailures": detectorFailures,
+            "supplementalActivationGuard": "successful_empty_native_people_and_faces",
             "supplementalPolicySourceCategory": "humanRectangle (policy category only; backend recorded separately)",
             "preparedTensorParityDoesNotProveAppleImagePixelParity": true,
             "declaredSourceCommit": request.sourceCommit, "sourceState": request.sourceState,

@@ -18,6 +18,12 @@ final class PurelineNativeCoverageTests: XCTestCase {
         }
         func nude(_ image: PurelineInferenceImage) { nudeSizes.append([image.image.width, image.image.height]) }
     }
+    nonisolated private final class DetectionCalls: @unchecked Sendable {
+        private let lock = NSLock()
+        private var values: [String] = []
+        func record(_ stage: String) { lock.lock(); values.append(stage); lock.unlock() }
+        func snapshot() -> [String] { lock.lock(); defer { lock.unlock() }; return values }
+    }
 
     func testCompleteBenignInputAllowsOnlyAfterEveryConfiguredStage() async throws {
         let calls = Calls(), people = Self.people(2)
@@ -440,6 +446,123 @@ final class PurelineNativeCoverageTests: XCTestCase {
         let sizes = await calls.mobileSizes, sources = await calls.mobileSources
         XCTAssertEqual(sizes, [[256, 256]])
         XCTAssertEqual(sources, [.wholeImageFallback])
+    }
+
+    func testSupplementalDetectorCannotPreemptSuccessfulNativeBody() async throws {
+        let detectionCalls = DetectionCalls(), calls = Calls(), people = Self.people(1)
+        var driver = Self.driver(people: people)
+        driver.detectPeople = { _ in detectionCalls.record("people"); return people }
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); throw InjectedFailure.failed }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces"])
+        let sources = await calls.mobileSources
+        XCTAssertEqual(sources, [.humanRectangle])
+    }
+
+    func testSupplementalDetectorCannotDisplaceExistingFacePolicy() async throws {
+        let detectionCalls = DetectionCalls(), calls = Calls()
+        var driver = Self.driver(people: [])
+        driver.detectPeople = { _ in detectionCalls.record("people"); return [] }
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [Self.uncoveredFace] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return Self.people(1) }
+        driver.classifyMobile = { crop in
+            await calls.mobile(crop)
+            // The existing native face threshold and source category remain in use.
+            return Self.classification(crop, blocks: true, woman: 0.49)
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed); XCTAssertTrue(result.coverage.blockEvidenceSufficient)
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces"])
+        let sources = await calls.mobileSources
+        XCTAssertEqual(sources, [.faceFallback])
+    }
+
+    func testSupplementalDetectorRunsAfterBothSuccessfulEmptyPassesOnlyOncePerImage() async throws {
+        let detectionCalls = DetectionCalls(), calls = Calls()
+        var driver = Self.driver(people: [])
+        driver.detectPeople = { _ in detectionCalls.record("people"); return [] }
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return Self.people(1) }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let analyzer = DirectImageSafetyAnalyzer(driver: driver)
+        await analyzer.apply(configuration: Self.mobileOnly, revisionHash: "supplemental-order-test")
+        for _ in 0..<2 {
+            let result = try await analyzer.classify(imageData: Self.imageData(width: 80, height: 80), mimeType: "image/png")
+            XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        }
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces", "supplemental", "people", "faces", "supplemental"])
+        let sources = await calls.mobileSources
+        XCTAssertEqual(sources, [.humanRectangle, .humanRectangle])
+    }
+
+    func testEmptySupplementalResultPreservesWholeImageFallback() async throws {
+        let detectionCalls = DetectionCalls(), calls = Calls()
+        var driver = Self.driver(people: [])
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return [] }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(detectionCalls.snapshot(), ["faces", "supplemental"])
+        let sources = await calls.mobileSources
+        XCTAssertEqual(sources, [.wholeImageFallback])
+    }
+
+    func testFailedNativeBodyNeverEntersSupplementalDetector() async throws {
+        let detectionCalls = DetectionCalls()
+        var driver = Self.driver(people: [])
+        driver.detectPeople = { _ in throw InjectedFailure.failed }
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return Self.people(1) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.personDetectionComplete)
+        XCTAssertTrue(result.coverage.reasons.contains("person-detection-failed"))
+        XCTAssertEqual(detectionCalls.snapshot(), ["faces"])
+    }
+
+    func testFailedOrInvalidNativeFacesNeverEnterSupplementalDetector() async throws {
+        for invalidGeometry in [false, true] {
+            let detectionCalls = DetectionCalls()
+            var driver = Self.driver(people: [])
+            driver.detectFaces = { _ in
+                detectionCalls.record("faces")
+                if invalidGeometry {
+                    return [.init(id: UUID(), confidence: .nan, boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1))]
+                }
+                throw InjectedFailure.failed
+            }
+            driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return Self.people(1) }
+            let result = try await classify(driver, configuration: Self.mobileOnly)
+            XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.faceGeometryComplete)
+            XCTAssertFalse(result.coverage.personDetectionComplete)
+            XCTAssertEqual(detectionCalls.snapshot(), ["faces"])
+        }
+    }
+
+    func testDisabledNativeFaceFallbackDoesNotAuthorizeSupplementalDetection() async throws {
+        let detectionCalls = DetectionCalls()
+        var driver = Self.driver(people: [])
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return Self.people(1) }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.useFaceFallback = false
+        let result = try await classify(driver, configuration: configuration)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(detectionCalls.snapshot(), ["faces"], "The existing later coverage pass remains, without enabling supplemental inference")
+    }
+
+    func testSupplementalFailureCannotBeErasedByWholeImageFallback() async throws {
+        let detectionCalls = DetectionCalls()
+        var driver = Self.driver(people: [])
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); throw InjectedFailure.failed }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.personDetectionComplete)
+        XCTAssertTrue(result.coverage.reasons.contains("person-detection-failed"))
+        XCTAssertEqual(detectionCalls.snapshot(), ["faces", "supplemental"])
     }
 
     private func classify(_ driver: PurelineNativeInferenceDriver,
