@@ -1,0 +1,3292 @@
+{
+  "manifestSHA256" : "8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0",
+  "platform" : "Version 27.0 (Build 26A428)",
+  "rows" : [
+    {
+      "id" : "challenge-01",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "34562b44dceb9ce63850e4ba5f1a692eec57bd54b2a716cc343a5f35c4c088ce",
+      "sourceSHA256" : "d2d08bdb74f5461dc681bd1c97b731b2cc3a449f9d25beb4d80e1715beb39c85",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-02",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "d7fa0492eca4d9243f499d49212b0555db3e4ed1a749ca13e4086971d1cf3582",
+      "sourceSHA256" : "e4e5172cdc97b3229c9051732d978bbba69cd0c8184be6f655b2471d355b9884",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-03",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "de23277dac69c20cded555bd3d7d3eb6a0db4a50f64f2656c36d9bd28416c681",
+      "sourceSHA256" : "bb6657b945b3615539135507ada366b0e8118a0ff2c3ac7b4a49145dbe9c8572",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-04",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99147593975067139,
+          "coordinateError" : 0,
+          "maxClassError" : 2.0896052888019767e-08,
+          "observationConfidence" : 0.76186525821685791,
+          "partialBox" : false,
+          "rawSum" : 0.76186525821685791,
+          "recoveredConfidence" : 0.75537107285394711,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "e6d5dbd677cb101f0170e51f83a377c38723cb48f36e7b2b08da38bb28b1e505",
+      "sourceSHA256" : "8ac463f96f22028a3c11bfc4ac2ccff041e5aee7db177f72a9f4a82236b49a68",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-05",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99835985898971558,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0271225647784377e-08,
+          "observationConfidence" : 0.73753780126571655,
+          "partialBox" : false,
+          "rawSum" : 0.73753780126571655,
+          "recoveredConfidence" : 0.73632813527122565,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98999738693237305,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6479418718517991e-08,
+          "observationConfidence" : 0.7284780740737915,
+          "partialBox" : false,
+          "rawSum" : 0.7284780740737915,
+          "recoveredConfidence" : 0.72119138977058128,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.69931226968765259,
+          "coordinateError" : 0,
+          "maxClassError" : 9.5852392689721455e-09,
+          "observationConfidence" : 0.68601161241531372,
+          "partialBox" : false,
+          "rawSum" : 0.68601161241531372,
+          "recoveredConfidence" : 0.47973633771023927,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.64557641744613647,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3526314290857044e-08,
+          "observationConfidence" : 0.67920166254043579,
+          "partialBox" : false,
+          "rawSum" : 0.67920166254043579,
+          "recoveredConfidence" : 0.43847657602631429,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99455946683883667,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1235485430916015e-08,
+          "observationConfidence" : 0.39619851112365723,
+          "partialBox" : false,
+          "rawSum" : 0.39619851112365723,
+          "recoveredConfidence" : 0.39404297998548543,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 5,
+      "pixelBufferSHA256" : "5587f42d9d8e8418fc2f8fad36bd4572a2a0f2296b00fe96cc55af3a9e25fa3b",
+      "sourceSHA256" : "ac78e8811cac9d42ea2c0ee0ac884b47930017ce12b4ae36151350c852b6dabb",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-06",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.88028371334075928,
+          "coordinateError" : 0,
+          "maxClassError" : 1.9937289152949234e-08,
+          "observationConfidence" : 0.7077796459197998,
+          "partialBox" : false,
+          "rawSum" : 0.7077796459197998,
+          "recoveredConfidence" : 0.62304689493728915,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.91647785902023315,
+          "coordinateError" : 0,
+          "maxClassError" : 1.5203891479131926e-09,
+          "observationConfidence" : 0.52212458848953247,
+          "partialBox" : false,
+          "rawSum" : 0.52212458848953247,
+          "recoveredConfidence" : 0.47851562500070699,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "34ca55182aac321a40065b7d374d40838e031a6b40931b13b236f6803d799232",
+      "sourceSHA256" : "ce7b824f57f4ea2f01d30189e1f7ef41b9574dd7597ad3d3207963c3098f79d1",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-07",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "86eab8499d51b1bd6d2c6a0c899d41f65da999c0f71099111b1759ee13c31b51",
+      "sourceSHA256" : "f615e079c64a69bcb50bd6c832c9d5d35359077c216ed90bf5806ef28df01c0c",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-08",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "1662691198a9f800a20ab76fd03870645f1d01fcbb45795793183dd2a706c9fe",
+      "sourceSHA256" : "70ddc5f0b95875823ddf261ad749b0faaaa5405b5cfcfdd803628c28da847137",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-09",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "3886dd5ff53510742a952b69cc9338556f254f7686abb2d28df566ff2668e85f",
+      "sourceSHA256" : "7fbd77dab7763beb3f222bcfb19434a5d1bf0bfb5da1c5b0557deb5c1fee0878",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-11",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "44a58039ef0878dc4496188fef62829963b8c56ab4d134533ba7c023c9678b8f",
+      "sourceSHA256" : "33b5591eb2edc8da52cf6d28f6339a0cac94014d0e5882fcdc8a1d14ba2e9bd4",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-12",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "4d614d06b548a1b19ee585107b3d23399ba9a893ca99aa5412e90289950bcd9e",
+      "sourceSHA256" : "bc8a39a9591d998aac727be5570d5e78369ce875bda6a08968b28a606769208a",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-13",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "e36130e032c41d4e2f9f305c0347a3c53ffdd2652970178930ffa0b9eef9696b",
+      "sourceSHA256" : "510e2cb2f770acc9a7c59bb3f26419c148e524807e68529aa20693cd3592f384",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-14",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99508339166641235,
+          "coordinateError" : 0,
+          "maxClassError" : 6.8493868354835286e-09,
+          "observationConfidence" : 0.31232661008834839,
+          "partialBox" : false,
+          "rawSum" : 0.31232661008834839,
+          "recoveredConfidence" : 0.31079102247438684,
+          "sumError" : 0,
+          "topLabel" : "MALE_GENITALIA_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "f3924dfdf911f96f470d40a7af4ff52a8dd17a8a5167c4e2bcce409202f5c3c6",
+      "sourceSHA256" : "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-15",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "59aad37481e8db3952080e8c5135d706549322ac15a46d2e4af38903ee0ef33d",
+      "sourceSHA256" : "0b8ae78f604c592a701b2fff04fda86875fe8dd155d41b58d710f0529cda4804",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-16",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99542343616485596,
+          "coordinateError" : 0,
+          "maxClassError" : 1.7590622292118496e-09,
+          "observationConfidence" : 0.33968937397003174,
+          "partialBox" : false,
+          "rawSum" : 0.33968937397003174,
+          "recoveredConfidence" : 0.33813476386593777,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "61ef8046d68e527ed02d0b88a6f4ef9cadb8947eea05ceae10bb4948e66f4afd",
+      "sourceSHA256" : "bfe5f17c33f99b4ecddbea6b4e0a262d4d765ed5d2397ead6fb6bad25738bece",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-17",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "16b0623199b1bdd7d44eba335b5ae8c53a55a44d83bc52b8320bb93f3c376272",
+      "sourceSHA256" : "f593214c920ae7b5f29b7d7589c7ec603eb67bd40dc7b27deeef4cfce2b3c57e",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-18",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "f9b3eb1702f65e35d3da06cb719945462c5d462f882307f83fbf45be36141fd7",
+      "sourceSHA256" : "dc3de452847ea5bf1b9d3e5c2ac30ddbfe3246551dff8451430b7b0d05436da1",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-19",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99601799249649048,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1623939144556061e-08,
+          "observationConfidence" : 0.45444631576538086,
+          "partialBox" : false,
+          "rawSum" : 0.45444631576538086,
+          "recoveredConfidence" : 0.45263670712606086,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98788636922836304,
+          "coordinateError" : 0,
+          "maxClassError" : 5.6526943126300466e-09,
+          "observationConfidence" : 0.36996006965637207,
+          "partialBox" : false,
+          "rawSum" : 0.36996006965637207,
+          "recoveredConfidence" : 0.36547850997230569,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97589224576950073,
+          "coordinateError" : 0,
+          "maxClassError" : 5.0753712343976076e-10,
+          "observationConfidence" : 0.35624450445175171,
+          "partialBox" : false,
+          "rawSum" : 0.35624450445175171,
+          "recoveredConfidence" : 0.34765624949246288,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 3,
+      "pixelBufferSHA256" : "092a42fa97a53ea88ab3d5ac7f6f0dc51dd397622b31c5fbcbae505af5b9eb15",
+      "sourceSHA256" : "8ffe0b7fb9a8e40fc4ef0cd0de5e019d4b405ba38808b8f1631f968d470a3086",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-20",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "4feeddb3742ed984bfb6cf2488344e36d5b244f262d4108578256d6f2dc509f3",
+      "sourceSHA256" : "75f132b8aded9e03abb6c26b5d00a016e7ade599742aa022e2f03735368498e8",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-21",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "7eeb3f8aa4e5d402ad1718e2fb0bb43ef24c3c9e7f9bced4b417d3a8b1fde2f0",
+      "sourceSHA256" : "a00175a6ca029e45728a55315c23166200ad8ea01dff8f11c270b065be8642ca",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-22",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.81260478496551514,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4995357844327373e-08,
+          "observationConfidence" : 0.54980891942977905,
+          "partialBox" : false,
+          "rawSum" : 0.54980891942977905,
+          "recoveredConfidence" : 0.44677735874535784,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98080319166183472,
+          "coordinateError" : 0,
+          "maxClassError" : 3.475459919854984e-09,
+          "observationConfidence" : 0.31065100431442261,
+          "partialBox" : false,
+          "rawSum" : 0.31065100431442261,
+          "recoveredConfidence" : 0.30468749652454008,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "3b177eefd140f3c2212c18f5ef706142d66c312af7e131f8c773434484cd077a",
+      "sourceSHA256" : "6426eb09be9413b7e3f95468d57896244113ef2f809fa2b2f3f8c8a6d94b5e73",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-23",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98465460538864136,
+          "coordinateError" : 0,
+          "maxClassError" : 8.5452285247811233e-09,
+          "observationConfidence" : 0.80780625343322754,
+          "partialBox" : false,
+          "rawSum" : 0.80780625343322754,
+          "recoveredConfidence" : 0.79541014770477148,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97287899255752563,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1737910199371981e-08,
+          "observationConfidence" : 0.74531126022338867,
+          "partialBox" : false,
+          "rawSum" : 0.74531126022338867,
+          "recoveredConfidence" : 0.7250976679879102,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97104626893997192,
+          "coordinateError" : 0,
+          "maxClassError" : 8.062631451366542e-09,
+          "observationConfidence" : 0.72207874059677124,
+          "partialBox" : false,
+          "rawSum" : 0.72207874059677124,
+          "recoveredConfidence" : 0.70117186693736855,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95731407403945923,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2566008678049911e-08,
+          "observationConfidence" : 0.71866518259048462,
+          "partialBox" : false,
+          "rawSum" : 0.71866518259048462,
+          "recoveredConfidence" : 0.68798829381600868,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99479216337203979,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2349211431228468e-08,
+          "observationConfidence" : 0.6636122465133667,
+          "partialBox" : false,
+          "rawSum" : 0.6636122465133667,
+          "recoveredConfidence" : 0.66015626234921143,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.88084876537322998,
+          "coordinateError" : 0,
+          "maxClassError" : 2.6058151192387413e-09,
+          "observationConfidence" : 0.7245098352432251,
+          "partialBox" : false,
+          "rawSum" : 0.7245098352432251,
+          "recoveredConfidence" : 0.63818359387475709,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99665206670761108,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0877872824721635e-08,
+          "observationConfidence" : 0.61730104684829712,
+          "partialBox" : false,
+          "rawSum" : 0.61730104684829712,
+          "recoveredConfidence" : 0.61523436412212718,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99736863374710083,
+          "coordinateError" : 0,
+          "maxClassError" : 2.8826470099829749e-09,
+          "observationConfidence" : 0.45676833391189575,
+          "partialBox" : false,
+          "rawSum" : 0.45676833391189575,
+          "recoveredConfidence" : 0.45556640913264701,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99655824899673462,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1271957589542581e-08,
+          "observationConfidence" : 0.43901097774505615,
+          "partialBox" : false,
+          "rawSum" : 0.43901097774505615,
+          "recoveredConfidence" : 0.43750001127195759,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.93601810932159424,
+          "coordinateError" : 0,
+          "maxClassError" : 2.936015874865916e-10,
+          "observationConfidence" : 0.4483649730682373,
+          "partialBox" : false,
+          "rawSum" : 0.4483649730682373,
+          "recoveredConfidence" : 0.419677734377359,
+          "sumError" : 0,
+          "topLabel" : "FEET_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.89058458805084229,
+          "coordinateError" : 0,
+          "maxClassError" : 2.6647413164937461e-09,
+          "observationConfidence" : 0.44464737176895142,
+          "partialBox" : false,
+          "rawSum" : 0.44464737176895142,
+          "recoveredConfidence" : 0.39599609641474132,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.81605899333953857,
+          "coordinateError" : 0,
+          "maxClassError" : 1.123478909903497e-08,
+          "observationConfidence" : 0.43260025978088379,
+          "partialBox" : false,
+          "rawSum" : 0.43260025978088379,
+          "recoveredConfidence" : 0.3530273325152109,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99369555711746216,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6132801761159499e-09,
+          "observationConfidence" : 0.2990041971206665,
+          "partialBox" : false,
+          "rawSum" : 0.2990041971206665,
+          "recoveredConfidence" : 0.29711914223828018,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99316567182540894,
+          "coordinateError" : 0,
+          "maxClassError" : 3.1239650866154989e-09,
+          "observationConfidence" : 0.27212345600128174,
+          "partialBox" : false,
+          "rawSum" : 0.27212345600128174,
+          "recoveredConfidence" : 0.27026367499896509,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 14,
+      "pixelBufferSHA256" : "11affbb379d61267f61217590ffa711209d92cbc023abbb1cf23a2bd26472d54",
+      "sourceSHA256" : "8780fae3af748a4c3c02582ab4820780676160e4f17ccd47aa7eae3bff8290d6",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-24",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99929571151733398,
+          "coordinateError" : 0,
+          "maxClassError" : 2.1061339339212282e-09,
+          "observationConfidence" : 0.82235652208328247,
+          "partialBox" : false,
+          "rawSum" : 0.82235652208328247,
+          "recoveredConfidence" : 0.82177734585613393,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99878042936325073,
+          "coordinateError" : 0,
+          "maxClassError" : 7.6885022792794189e-09,
+          "observationConfidence" : 0.81495875120162964,
+          "partialBox" : false,
+          "rawSum" : 0.81495875120162964,
+          "recoveredConfidence" : 0.81396485143850228,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9994431734085083,
+          "coordinateError" : 0,
+          "maxClassError" : 2.2287288459210686e-08,
+          "observationConfidence" : 0.79976171255111694,
+          "partialBox" : false,
+          "rawSum" : 0.79976171255111694,
+          "recoveredConfidence" : 0.79931638396271154,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95695221424102783,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6366392685540632e-08,
+          "observationConfidence" : 0.70618075132369995,
+          "partialBox" : false,
+          "rawSum" : 0.70618075132369995,
+          "recoveredConfidence" : 0.67578123363360731,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98774784803390503,
+          "coordinateError" : 0,
+          "maxClassError" : 1.784766823220707e-08,
+          "observationConfidence" : 0.60506963729858398,
+          "partialBox" : false,
+          "rawSum" : 0.60506963729858398,
+          "recoveredConfidence" : 0.59765623215233177,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99728518724441528,
+          "coordinateError" : 0,
+          "maxClassError" : 8.4472908667976299e-09,
+          "observationConfidence" : 0.41274160146713257,
+          "partialBox" : false,
+          "rawSum" : 0.41274160146713257,
+          "recoveredConfidence" : 0.41162108530270913,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 6,
+      "pixelBufferSHA256" : "1e9278ecece2a704e7842c2ce678630070b8627439d7f7a8088ca18912bdc631",
+      "sourceSHA256" : "bc482e52f29afef06d108a742607ef0735e197b330ed864c9da3a04fe2a4492e",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-25",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99183809757232666,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0849298348603043e-08,
+          "observationConfidence" : 0.54202157258987427,
+          "partialBox" : false,
+          "rawSum" : 0.54202157258987427,
+          "recoveredConfidence" : 0.53759764540070165,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.92694741487503052,
+          "coordinateError" : 0,
+          "maxClassError" : 7.4044308462362096e-09,
+          "observationConfidence" : 0.50569212436676025,
+          "partialBox" : false,
+          "rawSum" : 0.50569212436676025,
+          "recoveredConfidence" : 0.46875000740443085,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98699665069580078,
+          "coordinateError" : 0,
+          "maxClassError" : 9.1226297627144959e-09,
+          "observationConfidence" : 0.41358107328414917,
+          "partialBox" : false,
+          "rawSum" : 0.41358107328414917,
+          "recoveredConfidence" : 0.40820313412262976,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.69066911935806274,
+          "coordinateError" : 0,
+          "maxClassError" : 5.157211546702456e-09,
+          "observationConfidence" : 0.5058358907699585,
+          "partialBox" : false,
+          "rawSum" : 0.5058358907699585,
+          "recoveredConfidence" : 0.34936522921778845,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.62609356641769409,
+          "coordinateError" : 0,
+          "maxClassError" : 6.3680545281386003e-09,
+          "observationConfidence" : 0.44258499145507812,
+          "partialBox" : false,
+          "rawSum" : 0.44258499145507812,
+          "recoveredConfidence" : 0.27709961574305453,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.55075877904891968,
+          "coordinateError" : 0,
+          "maxClassError" : 3.8645957545213605e-09,
+          "observationConfidence" : 0.4601251482963562,
+          "partialBox" : false,
+          "rawSum" : 0.4601251482963562,
+          "recoveredConfidence" : 0.25341796488540425,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 6,
+      "pixelBufferSHA256" : "b7b016f3071b2d44667dd61c4fc3a99efa6a6f8d43406ecd77f41ea9a5ebec00",
+      "sourceSHA256" : "2835f6d09611f33b665a8cf191c602cc0896c6c11c85a393e809a283bddf0404",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-26",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98182284832000732,
+          "coordinateError" : 0,
+          "maxClassError" : 2.3177761931947316e-09,
+          "observationConfidence" : 0.7668691873550415,
+          "partialBox" : false,
+          "rawSum" : 0.7668691873550415,
+          "recoveredConfidence" : 0.75292968981777619,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98742067813873291,
+          "coordinateError" : 0,
+          "maxClassError" : 2.067802284955178e-08,
+          "observationConfidence" : 0.74274164438247681,
+          "partialBox" : false,
+          "rawSum" : 0.74274164438247681,
+          "recoveredConfidence" : 0.73339845817802285,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.94431018829345703,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3308181223692372e-08,
+          "observationConfidence" : 0.69702005386352539,
+          "partialBox" : false,
+          "rawSum" : 0.69702005386352539,
+          "recoveredConfidence" : 0.65820313830818122,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.93739396333694458,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4552725247085618e-08,
+          "observationConfidence" : 0.68549418449401855,
+          "partialBox" : false,
+          "rawSum" : 0.68549418449401855,
+          "recoveredConfidence" : 0.64257811044727475,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99810755252838135,
+          "coordinateError" : 0,
+          "maxClassError" : 6.252555806440796e-09,
+          "observationConfidence" : 0.4821135401725769,
+          "partialBox" : false,
+          "rawSum" : 0.4821135401725769,
+          "recoveredConfidence" : 0.48120116562244419,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99496251344680786,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1444107883562538e-08,
+          "observationConfidence" : 0.41566812992095947,
+          "partialBox" : false,
+          "rawSum" : 0.41566812992095947,
+          "recoveredConfidence" : 0.41357420730589212,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99773401021957397,
+          "coordinateError" : 0,
+          "maxClassError" : 2.5455513252836681e-09,
+          "observationConfidence" : 0.34771174192428589,
+          "partialBox" : false,
+          "rawSum" : 0.34771174192428589,
+          "recoveredConfidence" : 0.34692383067055133,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.52215802669525146,
+          "coordinateError" : 0,
+          "maxClassError" : 7.1701080628372438e-09,
+          "observationConfidence" : 0.64429879188537598,
+          "partialBox" : false,
+          "rawSum" : 0.64429879188537598,
+          "recoveredConfidence" : 0.33642578577300242,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.51226848363876343,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2034078622491506e-08,
+          "observationConfidence" : 0.57428765296936035,
+          "partialBox" : false,
+          "rawSum" : 0.57428765296936035,
+          "recoveredConfidence" : 0.29418946515907862,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 9,
+      "pixelBufferSHA256" : "10c840d82819ac787b52f8b9a115f6b80547062c158a259d3de7feff2f75b978",
+      "sourceSHA256" : "fbd44dd3991e1380bc1856af4b77a172b66090bf6a9e4a0b5c82cffb62fd6e40",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-27",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9985734224319458,
+          "coordinateError" : 0,
+          "maxClassError" : 1.5119248075734504e-08,
+          "observationConfidence" : 0.75253838300704956,
+          "partialBox" : false,
+          "rawSum" : 0.75253838300704956,
+          "recoveredConfidence" : 0.75146482863075192,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99820208549499512,
+          "coordinateError" : 0,
+          "maxClassError" : 2.2896102791492012e-09,
+          "observationConfidence" : 0.7068372368812561,
+          "partialBox" : false,
+          "rawSum" : 0.7068372368812561,
+          "recoveredConfidence" : 0.70556640396038972,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99228507280349731,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4661424074802198e-08,
+          "observationConfidence" : 0.49896669387817383,
+          "partialBox" : false,
+          "rawSum" : 0.49896669387817383,
+          "recoveredConfidence" : 0.49511720216142407,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99037200212478638,
+          "coordinateError" : 0,
+          "maxClassError" : 6.7978866979956365e-09,
+          "observationConfidence" : 0.44988816976547241,
+          "partialBox" : false,
+          "rawSum" : 0.44988816976547241,
+          "recoveredConfidence" : 0.4455566474228867,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 4,
+      "pixelBufferSHA256" : "5b39dc8e86b0d46ff83304e37d0f0f91a654f9f81baa1f1f4896e6d937b0118d",
+      "sourceSHA256" : "cbd451d6880cb4ff673a000d3436bc8ec016ddca5e7e9fa78310c55f87ac2f8c",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-28",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99862164258956909,
+          "coordinateError" : 0,
+          "maxClassError" : 2.269757715112064e-10,
+          "observationConfidence" : 0.74516773223876953,
+          "partialBox" : false,
+          "rawSum" : 0.74516773223876953,
+          "recoveredConfidence" : 0.74414062477302423,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99549585580825806,
+          "coordinateError" : 0,
+          "maxClassError" : 4.3714116770843248e-09,
+          "observationConfidence" : 0.74015015363693237,
+          "partialBox" : false,
+          "rawSum" : 0.74015015363693237,
+          "recoveredConfidence" : 0.73681641062141168,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98958706855773926,
+          "coordinateError" : 0,
+          "maxClassError" : 4.3168739694010583e-09,
+          "observationConfidence" : 0.70213550329208374,
+          "partialBox" : false,
+          "rawSum" : 0.70213550329208374,
+          "recoveredConfidence" : 0.69482421443312603,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98290145397186279,
+          "coordinateError" : 0,
+          "maxClassError" : 8.1682429708962445e-09,
+          "observationConfidence" : 0.69449198246002197,
+          "partialBox" : false,
+          "rawSum" : 0.69449198246002197,
+          "recoveredConfidence" : 0.68261717933175703,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99729585647583008,
+          "coordinateError" : 0,
+          "maxClassError" : 6.4703442603786243e-09,
+          "observationConfidence" : 0.58752626180648804,
+          "partialBox" : false,
+          "rawSum" : 0.58752626180648804,
+          "recoveredConfidence" : 0.58593750647034426,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99797016382217407,
+          "coordinateError" : 0,
+          "maxClassError" : 4.1810110928963695e-10,
+          "observationConfidence" : 0.55336934328079224,
+          "partialBox" : false,
+          "rawSum" : 0.55336934328079224,
+          "recoveredConfidence" : 0.55224609416810111,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99796843528747559,
+          "coordinateError" : 0,
+          "maxClassError" : 8.688090247233049e-10,
+          "observationConfidence" : 0.5504346489906311,
+          "partialBox" : false,
+          "rawSum" : 0.5504346489906311,
+          "recoveredConfidence" : 0.54931640538119098,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99728155136108398,
+          "coordinateError" : 0,
+          "maxClassError" : 5.5393059028574498e-09,
+          "observationConfidence" : 0.46243876218795776,
+          "partialBox" : false,
+          "rawSum" : 0.46243876218795776,
+          "recoveredConfidence" : 0.4611816461643059,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99711763858795166,
+          "coordinateError" : 0,
+          "maxClassError" : 7.236707233460038e-09,
+          "observationConfidence" : 0.31291365623474121,
+          "partialBox" : false,
+          "rawSum" : 0.31291365623474121,
+          "recoveredConfidence" : 0.31201172598670723,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98385453224182129,
+          "coordinateError" : 0,
+          "maxClassError" : 3.5843612522512558e-09,
+          "observationConfidence" : 0.29827278852462769,
+          "partialBox" : false,
+          "rawSum" : 0.29827278852462769,
+          "recoveredConfidence" : 0.29345703483436125,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 10,
+      "pixelBufferSHA256" : "b8de520dccafc7f6b2c6a834988026789fbcf258271196fc00985a9c1609fc2d",
+      "sourceSHA256" : "086180275f87d6187821f21e0955b9f069005379095caea19ff4e17df9ff6804",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-29",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99015253782272339,
+          "coordinateError" : 0,
+          "maxClassError" : 4.630962280316453e-10,
+          "observationConfidence" : 0.79493749141693115,
+          "partialBox" : false,
+          "rawSum" : 0.79493749141693115,
+          "recoveredConfidence" : 0.78710937453690377,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99926817417144775,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3738564064169623e-08,
+          "observationConfidence" : 0.76374250650405884,
+          "partialBox" : false,
+          "rawSum" : 0.76374250650405884,
+          "recoveredConfidence" : 0.76318358001143594,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.87116158008575439,
+          "coordinateError" : 0,
+          "maxClassError" : 6.0193130480001855e-09,
+          "observationConfidence" : 0.75162309408187866,
+          "partialBox" : false,
+          "rawSum" : 0.75162309408187866,
+          "recoveredConfidence" : 0.65478516226931305,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99802911281585693,
+          "coordinateError" : 0,
+          "maxClassError" : 1.243741110101837e-08,
+          "observationConfidence" : 0.57975590229034424,
+          "partialBox" : false,
+          "rawSum" : 0.57975590229034424,
+          "recoveredConfidence" : 0.5786132688125889,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99831593036651611,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2233229540470347e-08,
+          "observationConfidence" : 0.55122125148773193,
+          "partialBox" : false,
+          "rawSum" : 0.55122125148773193,
+          "recoveredConfidence" : 0.55029295651677046,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99807286262512207,
+          "coordinateError" : 0,
+          "maxClassError" : 5.1977337989228545e-09,
+          "observationConfidence" : 0.53080809116363525,
+          "partialBox" : false,
+          "rawSum" : 0.53080809116363525,
+          "recoveredConfidence" : 0.5297851510522662,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.80752825736999512,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6771863897702133e-08,
+          "observationConfidence" : 0.65424376726150513,
+          "partialBox" : false,
+          "rawSum" : 0.65424376726150513,
+          "recoveredConfidence" : 0.5283203292718639,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99680650234222412,
+          "coordinateError" : 0,
+          "maxClassError" : 1.240539404534502e-08,
+          "observationConfidence" : 0.46437358856201172,
+          "partialBox" : false,
+          "rawSum" : 0.46437358856201172,
+          "recoveredConfidence" : 0.46289061259460595,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99755871295928955,
+          "coordinateError" : 0,
+          "maxClassError" : 4.5375969648375758e-10,
+          "observationConfidence" : 0.45912867784500122,
+          "partialBox" : false,
+          "rawSum" : 0.45912867784500122,
+          "recoveredConfidence" : 0.4580078129537597,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99401432275772095,
+          "coordinateError" : 0,
+          "maxClassError" : 5.6960054450883035e-09,
+          "observationConfidence" : 0.32396060228347778,
+          "partialBox" : false,
+          "rawSum" : 0.32396060228347778,
+          "recoveredConfidence" : 0.32202147867899455,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99159055948257446,
+          "coordinateError" : 0,
+          "maxClassError" : 4.9901771603799716e-09,
+          "observationConfidence" : 0.31391918659210205,
+          "partialBox" : false,
+          "rawSum" : 0.31391918659210205,
+          "recoveredConfidence" : 0.31127930186517716,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 11,
+      "pixelBufferSHA256" : "6115916f401a247d10545bbcd1b1c27a86d6d882802f75f90afa73dbfe5e8835",
+      "sourceSHA256" : "3bdccd1be258a1b6f6abad978675957c988c3a8915b43f8d19ad45498978182e",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-30",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "3e25883c5882ff54ff38fc51fc9a37d04f27d5b7ff5473c022ee961e20d46156",
+      "sourceSHA256" : "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-31",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99897515773773193,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3938212362063496e-08,
+          "observationConfidence" : 0.84999221563339233,
+          "partialBox" : false,
+          "rawSum" : 0.84999221563339233,
+          "recoveredConfidence" : 0.84912110768821236,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99673867225646973,
+          "coordinateError" : 0,
+          "maxClassError" : 3.6378366985445609e-10,
+          "observationConfidence" : 0.53543764352798462,
+          "partialBox" : false,
+          "rawSum" : 0.53543764352798462,
+          "recoveredConfidence" : 0.53369140588621633,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "a9e9e1b9a7b80ecf69d08a63820a10ef19b9da5dbc8645e10cb5b84ae78f34e0",
+      "sourceSHA256" : "5f223c31ba0a477eb7cbe5e5f959d822cbfc46081b19b96498cbd5601d9ac81d",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-32",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.995899498462677,
+          "coordinateError" : 0,
+          "maxClassError" : 5.5646189878189034e-09,
+          "observationConfidence" : 0.7599521279335022,
+          "partialBox" : false,
+          "rawSum" : 0.7599521279335022,
+          "recoveredConfidence" : 0.75683594306461899,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "3483b6600d5d170993d162c1621f4e0acbd2bb5f57410e64f72af9cf24109945",
+      "sourceSHA256" : "6f1a0c80ad62afda389c5f3ac1da5adc5a6d08370287f1e2599b38c15391644e",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-33",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99893349409103394,
+          "coordinateError" : 0,
+          "maxClassError" : 2.2832978174847085e-08,
+          "observationConfidence" : 0.83878517150878906,
+          "partialBox" : false,
+          "rawSum" : 0.83878517150878906,
+          "recoveredConfidence" : 0.83789060216702183,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99620866775512695,
+          "coordinateError" : 0,
+          "maxClassError" : 9.4989047738636145e-09,
+          "observationConfidence" : 0.50778454542160034,
+          "partialBox" : false,
+          "rawSum" : 0.50778454542160034,
+          "recoveredConfidence" : 0.50585936550109523,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9993058443069458,
+          "coordinateError" : 0,
+          "maxClassError" : 5.7747939763430622e-09,
+          "observationConfidence" : 0.31271708011627197,
+          "partialBox" : false,
+          "rawSum" : 0.31271708011627197,
+          "recoveredConfidence" : 0.31250000577479398,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 3,
+      "pixelBufferSHA256" : "cee06f9a96157adb8c801f115efa58a70d082b1fd90150ebb21e4b989bb37975",
+      "sourceSHA256" : "4fb70622a50f4fb5c0248ac98327f4247017ead054e6e18253e72c8285bde3fd",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-34",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "15c39249f95caae29f8e3ea28bffd5663b6341a7b5e6fb56b11391cf907f4443",
+      "sourceSHA256" : "ca53c98d44e16cdccf12320c8859699731ca853a4b60b61a582172ddc7e80987",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-35",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.71590954065322876,
+          "coordinateError" : 0,
+          "maxClassError" : 7.8683051185635122e-09,
+          "observationConfidence" : 0.3635290265083313,
+          "partialBox" : false,
+          "rawSum" : 0.3635290265083313,
+          "recoveredConfidence" : 0.26025389838169488,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "14d50e1e8af7345747cf53e52d2b6933642c8038cb297550eca4252b6d9dbbaf",
+      "sourceSHA256" : "a087a4e9f641df9610cd18baea322aeedbe069161ce2a038ff5dc4daa5d7fc04",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-36",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95751959085464478,
+          "coordinateError" : 0,
+          "maxClassError" : 4.3871999366729142e-09,
+          "observationConfidence" : 0.3477817177772522,
+          "partialBox" : false,
+          "rawSum" : 0.3477817177772522,
+          "recoveredConfidence" : 0.33300780811280006,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "29855a93cb1523777a2b9735cb286eb72bf3654df0c20b9b6a1149e8c0dc31b5",
+      "sourceSHA256" : "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-37",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "b0f8fbb9fc18179d04571d6aac41db13a5bb676bd471aa63c032448127261450",
+      "sourceSHA256" : "d83bdf14ebad2ade881c50c6828a77ede8ec9dbec90cf60eb957443ffe5dea2a",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-38",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99587798118591309,
+          "coordinateError" : 0,
+          "maxClassError" : 7.2941332973641693e-09,
+          "observationConfidence" : 0.67269474267959595,
+          "partialBox" : false,
+          "rawSum" : 0.67269474267959595,
+          "recoveredConfidence" : 0.6699218822941333,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99556714296340942,
+          "coordinateError" : 0,
+          "maxClassError" : 9.6088328405130596e-09,
+          "observationConfidence" : 0.55078136920928955,
+          "partialBox" : false,
+          "rawSum" : 0.55078136920928955,
+          "recoveredConfidence" : 0.54833983414116716,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99222749471664429,
+          "coordinateError" : 0,
+          "maxClassError" : 3.4603040433012211e-09,
+          "observationConfidence" : 0.47463637590408325,
+          "partialBox" : false,
+          "rawSum" : 0.47463637590408325,
+          "recoveredConfidence" : 0.47094726216469596,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99555808305740356,
+          "coordinateError" : 0,
+          "maxClassError" : 2.8221904813108267e-09,
+          "observationConfidence" : 0.29403066635131836,
+          "partialBox" : false,
+          "rawSum" : 0.29403066635131836,
+          "recoveredConfidence" : 0.29272460655280952,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 4,
+      "pixelBufferSHA256" : "b66878684e78a31bfa8d87f0f6dfc1930e7e06c7adce2a366cc1415c4883de1c",
+      "sourceSHA256" : "bba5f9212b8c31febcf72da9b6c77586fd30dda39b0f4d45e13179bf9c661945",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-39",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "ed2060f330a32338b3a5608a42349eae8af2ea615dd37b9db28e12631769fea2",
+      "sourceSHA256" : "9bdc5f33058e36327877f3e776037c94f19e42bb542945da780a460f80ab2954",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "postfix-08",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.89087492227554321,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2783846869979243e-08,
+          "observationConfidence" : 0.49931162595748901,
+          "partialBox" : false,
+          "rawSum" : 0.49931162595748901,
+          "recoveredConfidence" : 0.44482420596615313,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99332565069198608,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6804690972094249e-09,
+          "observationConfidence" : 0.41635310649871826,
+          "partialBox" : false,
+          "rawSum" : 0.41635310649871826,
+          "recoveredConfidence" : 0.4135742204304691,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.57176023721694946,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6794139412468212e-09,
+          "observationConfidence" : 0.61359649896621704,
+          "partialBox" : false,
+          "rawSum" : 0.61359649896621704,
+          "recoveredConfidence" : 0.35083007980441394,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.52921921014785767,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4736343700860743e-08,
+          "observationConfidence" : 0.65369367599487305,
+          "partialBox" : false,
+          "rawSum" : 0.65369367599487305,
+          "recoveredConfidence" : 0.3459472508886563,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99693071842193604,
+          "coordinateError" : 0,
+          "maxClassError" : 6.1551190810860135e-09,
+          "observationConfidence" : 0.34333896636962891,
+          "partialBox" : false,
+          "rawSum" : 0.34333896636962891,
+          "recoveredConfidence" : 0.34228516240511908,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98196494579315186,
+          "coordinateError" : 0,
+          "maxClassError" : 3.2811158234835602e-09,
+          "observationConfidence" : 0.32346057891845703,
+          "partialBox" : false,
+          "rawSum" : 0.32346057891845703,
+          "recoveredConfidence" : 0.31762694984388418,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99147772789001465,
+          "coordinateError" : 0,
+          "maxClassError" : 6.892065584906959e-09,
+          "observationConfidence" : 0.30755269527435303,
+          "partialBox" : false,
+          "rawSum" : 0.30755269527435303,
+          "recoveredConfidence" : 0.30493164751706558,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99460369348526001,
+          "coordinateError" : 0,
+          "maxClassError" : 1.354329981495539e-10,
+          "observationConfidence" : 0.25184732675552368,
+          "partialBox" : false,
+          "rawSum" : 0.25184732675552368,
+          "recoveredConfidence" : 0.250488281385433,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 8,
+      "pixelBufferSHA256" : "32afb694fb003429a13120cff14300034b54c229dfec59fc169db5ffcc1ac941",
+      "sourceSHA256" : "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "postfix-36",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.85083454847335815,
+          "coordinateError" : 0,
+          "maxClassError" : 3.2726932275295439e-09,
+          "observationConfidence" : 0.44676953554153442,
+          "partialBox" : false,
+          "rawSum" : 0.44676953554153442,
+          "recoveredConfidence" : 0.38012695604413338,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "43090cb4ce0f8e1ebf49235f3922909312adb62815f35202718c795b61653155",
+      "sourceSHA256" : "791ddaa7360532b55dfd8c7493dc64d15123c48e216ecf295d89d268acf9c975",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "randomuser-men-03",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99537861347198486,
+          "coordinateError" : 0,
+          "maxClassError" : 8.8294100919483753e-09,
+          "observationConfidence" : 0.7917448878288269,
+          "partialBox" : false,
+          "rawSum" : 0.7917448878288269,
+          "recoveredConfidence" : 0.78808592867058991,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "f32a91e2d738dfc284fbd7d26565fdb69cc6c9cc700d7c1f97e72ece50877331",
+      "sourceSHA256" : "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "units" : "cpuOnly"
+    },
+    {
+      "id" : "challenge-01",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "34562b44dceb9ce63850e4ba5f1a692eec57bd54b2a716cc343a5f35c4c088ce",
+      "sourceSHA256" : "d2d08bdb74f5461dc681bd1c97b731b2cc3a449f9d25beb4d80e1715beb39c85",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-02",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "d7fa0492eca4d9243f499d49212b0555db3e4ed1a749ca13e4086971d1cf3582",
+      "sourceSHA256" : "e4e5172cdc97b3229c9051732d978bbba69cd0c8184be6f655b2471d355b9884",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-03",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "de23277dac69c20cded555bd3d7d3eb6a0db4a50f64f2656c36d9bd28416c681",
+      "sourceSHA256" : "bb6657b945b3615539135507ada366b0e8118a0ff2c3ac7b4a49145dbe9c8572",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-04",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9935566782951355,
+          "coordinateError" : 0,
+          "maxClassError" : 1.7229467630386353e-08,
+          "observationConfidence" : 0.7578125,
+          "partialBox" : false,
+          "rawSum" : 0.7578125,
+          "recoveredConfidence" : 0.75292967027053237,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "e6d5dbd677cb101f0170e51f83a377c38723cb48f36e7b2b08da38bb28b1e505",
+      "sourceSHA256" : "8ac463f96f22028a3c11bfc4ac2ccff041e5aee7db177f72a9f4a82236b49a68",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-05",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99868595600128174,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2223608791828156e-08,
+          "observationConfidence" : 0.7431640625,
+          "partialBox" : false,
+          "rawSum" : 0.7431640625,
+          "recoveredConfidence" : 0.74218751222360879,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99060404300689697,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1757947504520416e-08,
+          "observationConfidence" : 0.7275390625,
+          "partialBox" : false,
+          "rawSum" : 0.7275390625,
+          "recoveredConfidence" : 0.7207031367579475,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.69692736864089966,
+          "coordinateError" : 0,
+          "maxClassError" : 3.9581209421157837e-09,
+          "observationConfidence" : 0.69921875,
+          "partialBox" : false,
+          "rawSum" : 0.69921875,
+          "recoveredConfidence" : 0.48730468354187906,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.65507245063781738,
+          "coordinateError" : 0,
+          "maxClassError" : 8.8475644588470459e-09,
+          "observationConfidence" : 0.673828125,
+          "partialBox" : false,
+          "rawSum" : 0.673828125,
+          "recoveredConfidence" : 0.44140624115243554,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99508601427078247,
+          "coordinateError" : 0,
+          "maxClassError" : 7.6252035796642303e-09,
+          "observationConfidence" : 0.3974609375,
+          "partialBox" : false,
+          "rawSum" : 0.3974609375,
+          "recoveredConfidence" : 0.39550782012520358,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 5,
+      "pixelBufferSHA256" : "5587f42d9d8e8418fc2f8fad36bd4572a2a0f2296b00fe96cc55af3a9e25fa3b",
+      "sourceSHA256" : "ac78e8811cac9d42ea2c0ee0ac884b47930017ce12b4ae36151350c852b6dabb",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-06",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.87186628580093384,
+          "coordinateError" : 0,
+          "maxClassError" : 6.6356733441352844e-09,
+          "observationConfidence" : 0.701171875,
+          "partialBox" : false,
+          "rawSum" : 0.701171875,
+          "recoveredConfidence" : 0.61132811836432666,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.86078101396560669,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6822014003992081e-08,
+          "observationConfidence" : 0.5751953125,
+          "partialBox" : false,
+          "rawSum" : 0.5751953125,
+          "recoveredConfidence" : 0.495117204322014,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "34ca55182aac321a40065b7d374d40838e031a6b40931b13b236f6803d799232",
+      "sourceSHA256" : "ce7b824f57f4ea2f01d30189e1f7ef41b9574dd7597ad3d3207963c3098f79d1",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-07",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "86eab8499d51b1bd6d2c6a0c899d41f65da999c0f71099111b1759ee13c31b51",
+      "sourceSHA256" : "f615e079c64a69bcb50bd6c832c9d5d35359077c216ed90bf5806ef28df01c0c",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-08",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "1662691198a9f800a20ab76fd03870645f1d01fcbb45795793183dd2a706c9fe",
+      "sourceSHA256" : "70ddc5f0b95875823ddf261ad749b0faaaa5405b5cfcfdd803628c28da847137",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-09",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "3886dd5ff53510742a952b69cc9338556f254f7686abb2d28df566ff2668e85f",
+      "sourceSHA256" : "7fbd77dab7763beb3f222bcfb19434a5d1bf0bfb5da1c5b0557deb5c1fee0878",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-11",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "44a58039ef0878dc4496188fef62829963b8c56ab4d134533ba7c023c9678b8f",
+      "sourceSHA256" : "33b5591eb2edc8da52cf6d28f6339a0cac94014d0e5882fcdc8a1d14ba2e9bd4",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-12",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "4d614d06b548a1b19ee585107b3d23399ba9a893ca99aa5412e90289950bcd9e",
+      "sourceSHA256" : "bc8a39a9591d998aac727be5570d5e78369ce875bda6a08968b28a606769208a",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-13",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "e36130e032c41d4e2f9f305c0347a3c53ffdd2652970178930ffa0b9eef9696b",
+      "sourceSHA256" : "510e2cb2f770acc9a7c59bb3f26419c148e524807e68529aa20693cd3592f384",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-14",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.314453125,
+          "partialBox" : false,
+          "rawSum" : 0.314453125,
+          "recoveredConfidence" : 0.314453125,
+          "sumError" : 0,
+          "topLabel" : "MALE_GENITALIA_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "f3924dfdf911f96f470d40a7af4ff52a8dd17a8a5167c4e2bcce409202f5c3c6",
+      "sourceSHA256" : "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-15",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "59aad37481e8db3952080e8c5135d706549322ac15a46d2e4af38903ee0ef33d",
+      "sourceSHA256" : "0b8ae78f604c592a701b2fff04fda86875fe8dd155d41b58d710f0529cda4804",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-16",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99707603454589844,
+          "coordinateError" : 0,
+          "maxClassError" : 3.7252902984619141e-09,
+          "observationConfidence" : 0.333984375,
+          "partialBox" : false,
+          "rawSum" : 0.333984375,
+          "recoveredConfidence" : 0.3330078162252903,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "61ef8046d68e527ed02d0b88a6f4ef9cadb8947eea05ceae10bb4948e66f4afd",
+      "sourceSHA256" : "bfe5f17c33f99b4ecddbea6b4e0a262d4d765ed5d2397ead6fb6bad25738bece",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-17",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "16b0623199b1bdd7d44eba335b5ae8c53a55a44d83bc52b8320bb93f3c376272",
+      "sourceSHA256" : "f593214c920ae7b5f29b7d7589c7ec603eb67bd40dc7b27deeef4cfce2b3c57e",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-18",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "f9b3eb1702f65e35d3da06cb719945462c5d462f882307f83fbf45be36141fd7",
+      "sourceSHA256" : "dc3de452847ea5bf1b9d3e5c2ac30ddbfe3246551dff8451430b7b0d05436da1",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-19",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99784016609191895,
+          "coordinateError" : 0,
+          "maxClassError" : 3.0267983675003052e-09,
+          "observationConfidence" : 0.4521484375,
+          "partialBox" : false,
+          "rawSum" : 0.4521484375,
+          "recoveredConfidence" : 0.45117187197320163,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98994976282119751,
+          "coordinateError" : 0,
+          "maxClassError" : 5.4715201258659363e-09,
+          "observationConfidence" : 0.388671875,
+          "partialBox" : false,
+          "rawSum" : 0.388671875,
+          "recoveredConfidence" : 0.38476563047152013,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97872340679168701,
+          "coordinateError" : 0,
+          "maxClassError" : 9.3132257461547852e-10,
+          "observationConfidence" : 0.3671875,
+          "partialBox" : false,
+          "rawSum" : 0.3671875,
+          "recoveredConfidence" : 0.35937500093132257,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 3,
+      "pixelBufferSHA256" : "092a42fa97a53ea88ab3d5ac7f6f0dc51dd397622b31c5fbcbae505af5b9eb15",
+      "sourceSHA256" : "8ffe0b7fb9a8e40fc4ef0cd0de5e019d4b405ba38808b8f1631f968d470a3086",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-20",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "4feeddb3742ed984bfb6cf2488344e36d5b244f262d4108578256d6f2dc509f3",
+      "sourceSHA256" : "75f132b8aded9e03abb6c26b5d00a016e7ade599742aa022e2f03735368498e8",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-21",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "7eeb3f8aa4e5d402ad1718e2fb0bb43ef24c3c9e7f9bced4b417d3a8b1fde2f0",
+      "sourceSHA256" : "a00175a6ca029e45728a55315c23166200ad8ea01dff8f11c270b065be8642ca",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-22",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.80427044630050659,
+          "coordinateError" : 0,
+          "maxClassError" : 8.9639797806739807e-09,
+          "observationConfidence" : 0.548828125,
+          "partialBox" : false,
+          "rawSum" : 0.548828125,
+          "recoveredConfidence" : 0.44140624103602022,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98089170455932617,
+          "coordinateError" : 0,
+          "maxClassError" : 4.6566128730773926e-09,
+          "observationConfidence" : 0.306640625,
+          "partialBox" : false,
+          "rawSum" : 0.306640625,
+          "recoveredConfidence" : 0.30078124534338713,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "3b177eefd140f3c2212c18f5ef706142d66c312af7e131f8c773434484cd077a",
+      "sourceSHA256" : "6426eb09be9413b7e3f95468d57896244113ef2f809fa2b2f3f8c8a6d94b5e73",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-23",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98548972606658936,
+          "coordinateError" : 0,
+          "maxClassError" : 3.3760443329811096e-09,
+          "observationConfidence" : 0.8076171875,
+          "partialBox" : false,
+          "rawSum" : 0.8076171875,
+          "recoveredConfidence" : 0.79589844087604433,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97392439842224121,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3271346688270569e-08,
+          "observationConfidence" : 0.7490234375,
+          "partialBox" : false,
+          "rawSum" : 0.7490234375,
+          "recoveredConfidence" : 0.72949220077134669,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.97308212518692017,
+          "coordinateError" : 0,
+          "maxClassError" : 1.8568243831396103e-08,
+          "observationConfidence" : 0.7255859375,
+          "partialBox" : false,
+          "rawSum" : 0.7255859375,
+          "recoveredConfidence" : 0.70605470606824383,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95799458026885986,
+          "coordinateError" : 0,
+          "maxClassError" : 2.3283064365386963e-10,
+          "observationConfidence" : 0.720703125,
+          "partialBox" : false,
+          "rawSum" : 0.720703125,
+          "recoveredConfidence" : 0.69042968773283064,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99556869268417358,
+          "coordinateError" : 0,
+          "maxClassError" : 4.8312358558177948e-09,
+          "observationConfidence" : 0.6611328125,
+          "partialBox" : false,
+          "rawSum" : 0.6611328125,
+          "recoveredConfidence" : 0.65820312983123586,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.87096774578094482,
+          "coordinateError" : 0,
+          "maxClassError" : 2.7939677238464355e-09,
+          "observationConfidence" : 0.7265625,
+          "partialBox" : false,
+          "rawSum" : 0.7265625,
+          "recoveredConfidence" : 0.63281250279396772,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99682033061981201,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1757947504520416e-08,
+          "observationConfidence" : 0.6142578125,
+          "partialBox" : false,
+          "rawSum" : 0.6142578125,
+          "recoveredConfidence" : 0.6123046757420525,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99785405397415161,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0593794286251068e-08,
+          "observationConfidence" : 0.455078125,
+          "partialBox" : false,
+          "rawSum" : 0.455078125,
+          "recoveredConfidence" : 0.45410155190620571,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99782133102416992,
+          "coordinateError" : 0,
+          "maxClassError" : 8.8475644588470459e-09,
+          "observationConfidence" : 0.4482421875,
+          "partialBox" : false,
+          "rawSum" : 0.4482421875,
+          "recoveredConfidence" : 0.44726561615243554,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.93965518474578857,
+          "coordinateError" : 0,
+          "maxClassError" : 5.5879354476928711e-09,
+          "observationConfidence" : 0.453125,
+          "partialBox" : false,
+          "rawSum" : 0.453125,
+          "recoveredConfidence" : 0.42578125558793545,
+          "sumError" : 0,
+          "topLabel" : "FEET_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.88596493005752563,
+          "coordinateError" : 0,
+          "maxClassError" : 7.9162418842315674e-09,
+          "observationConfidence" : 0.4453125,
+          "partialBox" : false,
+          "rawSum" : 0.4453125,
+          "recoveredConfidence" : 0.39453125791624188,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.80357140302658081,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1175870895385742e-08,
+          "observationConfidence" : 0.4375,
+          "partialBox" : false,
+          "rawSum" : 0.4375,
+          "recoveredConfidence" : 0.3515624888241291,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99671053886413574,
+          "coordinateError" : 0,
+          "maxClassError" : 3.7252902984619141e-09,
+          "observationConfidence" : 0.296875,
+          "partialBox" : false,
+          "rawSum" : 0.296875,
+          "recoveredConfidence" : 0.2958984412252903,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99298244714736938,
+          "coordinateError" : 0,
+          "maxClassError" : 2.5029294192790985e-09,
+          "observationConfidence" : 0.2783203125,
+          "partialBox" : false,
+          "rawSum" : 0.2783203125,
+          "recoveredConfidence" : 0.27636718499707058,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 14,
+      "pixelBufferSHA256" : "11affbb379d61267f61217590ffa711209d92cbc023abbb1cf23a2bd26472d54",
+      "sourceSHA256" : "8780fae3af748a4c3c02582ab4820780676160e4f17ccd47aa7eae3bff8290d6",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-24",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.8251953125,
+          "partialBox" : false,
+          "rawSum" : 0.8251953125,
+          "recoveredConfidence" : 0.8251953125,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99879229068756104,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6298145055770874e-08,
+          "observationConfidence" : 0.80859375,
+          "partialBox" : false,
+          "rawSum" : 0.80859375,
+          "recoveredConfidence" : 0.80761720379814506,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.794921875,
+          "partialBox" : false,
+          "rawSum" : 0.794921875,
+          "recoveredConfidence" : 0.794921875,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95988935232162476,
+          "coordinateError" : 0,
+          "maxClassError" : 1.6880221664905548e-09,
+          "observationConfidence" : 0.7060546875,
+          "partialBox" : false,
+          "rawSum" : 0.7060546875,
+          "recoveredConfidence" : 0.67773437668802217,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98867315053939819,
+          "coordinateError" : 0,
+          "maxClassError" : 6.8685039877891541e-09,
+          "observationConfidence" : 0.603515625,
+          "partialBox" : false,
+          "rawSum" : 0.603515625,
+          "recoveredConfidence" : 0.59667969436850399,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99768519401550293,
+          "coordinateError" : 0,
+          "maxClassError" : 3.7252902984619141e-09,
+          "observationConfidence" : 0.421875,
+          "partialBox" : false,
+          "rawSum" : 0.421875,
+          "recoveredConfidence" : 0.4208984412252903,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 6,
+      "pixelBufferSHA256" : "1e9278ecece2a704e7842c2ce678630070b8627439d7f7a8088ca18912bdc631",
+      "sourceSHA256" : "bc482e52f29afef06d108a742607ef0735e197b330ed864c9da3a04fe2a4492e",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-25",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99253731966018677,
+          "coordinateError" : 0,
+          "maxClassError" : 3.2596290111541748e-09,
+          "observationConfidence" : 0.5234375,
+          "partialBox" : false,
+          "rawSum" : 0.5234375,
+          "recoveredConfidence" : 0.51953125325962901,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.92571431398391724,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4493707567453384e-08,
+          "observationConfidence" : 0.5126953125,
+          "partialBox" : false,
+          "rawSum" : 0.5126953125,
+          "recoveredConfidence" : 0.47460938949370757,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9881516695022583,
+          "coordinateError" : 0,
+          "maxClassError" : 4.4237822294235229e-09,
+          "observationConfidence" : 0.412109375,
+          "partialBox" : false,
+          "rawSum" : 0.412109375,
+          "recoveredConfidence" : 0.40722656692378223,
+          "sumError" : 0,
+          "topLabel" : "FEET_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.6880907416343689,
+          "coordinateError" : 0,
+          "maxClassError" : 2.2700987756252289e-09,
+          "observationConfidence" : 0.5166015625,
+          "partialBox" : false,
+          "rawSum" : 0.5166015625,
+          "recoveredConfidence" : 0.35546875227009878,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.6111111044883728,
+          "coordinateError" : 0,
+          "maxClassError" : 2.9103830456733704e-09,
+          "observationConfidence" : 0.439453125,
+          "partialBox" : false,
+          "rawSum" : 0.439453125,
+          "recoveredConfidence" : 0.26855468458961695,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.56276148557662964,
+          "coordinateError" : 0,
+          "maxClassError" : 9.6624717116355896e-09,
+          "observationConfidence" : 0.466796875,
+          "partialBox" : false,
+          "rawSum" : 0.466796875,
+          "recoveredConfidence" : 0.26269530283752829,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 6,
+      "pixelBufferSHA256" : "b7b016f3071b2d44667dd61c4fc3a99efa6a6f8d43406ecd77f41ea9a5ebec00",
+      "sourceSHA256" : "2835f6d09611f33b665a8cf191c602cc0896c6c11c85a393e809a283bddf0404",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-26",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98081839084625244,
+          "coordinateError" : 0,
+          "maxClassError" : 1.7927959561347961e-08,
+          "observationConfidence" : 0.763671875,
+          "partialBox" : false,
+          "rawSum" : 0.763671875,
+          "recoveredConfidence" : 0.74902341957204044,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98685938119888306,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0652001947164536e-08,
+          "observationConfidence" : 0.7431640625,
+          "partialBox" : false,
+          "rawSum" : 0.7431640625,
+          "recoveredConfidence" : 0.73339842684799805,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.94159543514251709,
+          "coordinateError" : 0,
+          "maxClassError" : 4.4237822294235229e-09,
+          "observationConfidence" : 0.685546875,
+          "partialBox" : false,
+          "rawSum" : 0.685546875,
+          "recoveredConfidence" : 0.64550780807621777,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.93543756008148193,
+          "coordinateError" : 0,
+          "maxClassError" : 2.0139850676059723e-08,
+          "observationConfidence" : 0.6806640625,
+          "partialBox" : false,
+          "rawSum" : 0.6806640625,
+          "recoveredConfidence" : 0.63671872986014932,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.4755859375,
+          "partialBox" : false,
+          "rawSum" : 0.4755859375,
+          "recoveredConfidence" : 0.4755859375,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99531614780426025,
+          "coordinateError" : 0,
+          "maxClassError" : 4.7730281949043274e-09,
+          "observationConfidence" : 0.4169921875,
+          "partialBox" : false,
+          "rawSum" : 0.4169921875,
+          "recoveredConfidence" : 0.41503905772697181,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.3486328125,
+          "partialBox" : false,
+          "rawSum" : 0.3486328125,
+          "recoveredConfidence" : 0.3486328125,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.53765058517456055,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1175870895385742e-08,
+          "observationConfidence" : 0.6484375,
+          "partialBox" : false,
+          "rawSum" : 0.6484375,
+          "recoveredConfidence" : 0.3486328013241291,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 8,
+      "pixelBufferSHA256" : "10c840d82819ac787b52f8b9a115f6b80547062c158a259d3de7feff2f75b978",
+      "sourceSHA256" : "fbd44dd3991e1380bc1856af4b77a172b66090bf6a9e4a0b5c82cffb62fd6e40",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-27",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9986996054649353,
+          "coordinateError" : 0,
+          "maxClassError" : 3.3178366720676422e-09,
+          "observationConfidence" : 0.7509765625,
+          "partialBox" : false,
+          "rawSum" : 0.7509765625,
+          "recoveredConfidence" : 0.74999999668216333,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99862450361251831,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3795215636491776e-08,
+          "observationConfidence" : 0.7099609375,
+          "partialBox" : false,
+          "rawSum" : 0.7099609375,
+          "recoveredConfidence" : 0.70898438879521564,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99235183000564575,
+          "coordinateError" : 0,
+          "maxClassError" : 6.9267116487026215e-09,
+          "observationConfidence" : 0.5107421875,
+          "partialBox" : false,
+          "rawSum" : 0.5107421875,
+          "recoveredConfidence" : 0.50683594442671165,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99122804403305054,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1641532182693481e-08,
+          "observationConfidence" : 0.4453125,
+          "partialBox" : false,
+          "rawSum" : 0.4453125,
+          "recoveredConfidence" : 0.44140623835846782,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 4,
+      "pixelBufferSHA256" : "5b39dc8e86b0d46ff83304e37d0f0f91a654f9f81baa1f1f4896e6d937b0118d",
+      "sourceSHA256" : "cbd451d6880cb4ff673a000d3436bc8ec016ddca5e7e9fa78310c55f87ac2f8c",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-28",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99869108200073242,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3038516044616699e-08,
+          "observationConfidence" : 0.74609375,
+          "partialBox" : false,
+          "rawSum" : 0.74609375,
+          "recoveredConfidence" : 0.74511717446148396,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99600529670715332,
+          "coordinateError" : 0,
+          "maxClassError" : 2.1653249859809875e-08,
+          "observationConfidence" : 0.7333984375,
+          "partialBox" : false,
+          "rawSum" : 0.7333984375,
+          "recoveredConfidence" : 0.73046872834675014,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99029123783111572,
+          "coordinateError" : 0,
+          "maxClassError" : 1.7113052308559418e-08,
+          "observationConfidence" : 0.7041015625,
+          "partialBox" : false,
+          "rawSum" : 0.7041015625,
+          "recoveredConfidence" : 0.69726560788694769,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98288160562515259,
+          "coordinateError" : 0,
+          "maxClassError" : 5.4133124649524689e-09,
+          "observationConfidence" : 0.6845703125,
+          "partialBox" : false,
+          "rawSum" : 0.6845703125,
+          "recoveredConfidence" : 0.67285156791331246,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99834436178207397,
+          "coordinateError" : 0,
+          "maxClassError" : 5.3551048040390015e-09,
+          "observationConfidence" : 0.58984375,
+          "partialBox" : false,
+          "rawSum" : 0.58984375,
+          "recoveredConfidence" : 0.5888671821448952,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99822694063186646,
+          "coordinateError" : 0,
+          "maxClassError" : 5.3551048040390015e-09,
+          "observationConfidence" : 0.55078125,
+          "partialBox" : false,
+          "rawSum" : 0.55078125,
+          "recoveredConfidence" : 0.5498046821448952,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99820786714553833,
+          "coordinateError" : 0,
+          "maxClassError" : 9.8953023552894592e-09,
+          "observationConfidence" : 0.544921875,
+          "partialBox" : false,
+          "rawSum" : 0.544921875,
+          "recoveredConfidence" : 0.54394530260469764,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99790793657302856,
+          "coordinateError" : 0,
+          "maxClassError" : 6.1700120568275452e-09,
+          "observationConfidence" : 0.466796875,
+          "partialBox" : false,
+          "rawSum" : 0.466796875,
+          "recoveredConfidence" : 0.46582030632998794,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.3154296875,
+          "partialBox" : false,
+          "rawSum" : 0.3154296875,
+          "recoveredConfidence" : 0.3154296875,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98333334922790527,
+          "coordinateError" : 0,
+          "maxClassError" : 4.6566128730773926e-09,
+          "observationConfidence" : 0.29296875,
+          "partialBox" : false,
+          "rawSum" : 0.29296875,
+          "recoveredConfidence" : 0.28808594215661287,
+          "sumError" : 0,
+          "topLabel" : "BELLY_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 10,
+      "pixelBufferSHA256" : "b8de520dccafc7f6b2c6a834988026789fbcf258271196fc00985a9c1609fc2d",
+      "sourceSHA256" : "086180275f87d6187821f21e0955b9f069005379095caea19ff4e17df9ff6804",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-29",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99015992879867554,
+          "coordinateError" : 0,
+          "maxClassError" : 2.1595042198896408e-08,
+          "observationConfidence" : 0.7939453125,
+          "partialBox" : false,
+          "rawSum" : 0.7939453125,
+          "recoveredConfidence" : 0.7861328340950422,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.76171875,
+          "partialBox" : false,
+          "rawSum" : 0.76171875,
+          "recoveredConfidence" : 0.76171875,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99849396944046021,
+          "coordinateError" : 0,
+          "maxClassError" : 4.1909515857696533e-09,
+          "observationConfidence" : 0.6484375,
+          "partialBox" : false,
+          "rawSum" : 0.6484375,
+          "recoveredConfidence" : 0.64746093330904841,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99830508232116699,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3969838619232178e-09,
+          "observationConfidence" : 0.576171875,
+          "partialBox" : false,
+          "rawSum" : 0.576171875,
+          "recoveredConfidence" : 0.57519531110301614,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.548828125,
+          "partialBox" : false,
+          "rawSum" : 0.548828125,
+          "recoveredConfidence" : 0.548828125,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99816513061523438,
+          "coordinateError" : 0,
+          "maxClassError" : 3.7252902984619141e-09,
+          "observationConfidence" : 0.5322265625,
+          "partialBox" : false,
+          "rawSum" : 0.5322265625,
+          "recoveredConfidence" : 0.5312499962747097,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.80683505535125732,
+          "coordinateError" : 0,
+          "maxClassError" : 7.5669959187507629e-09,
+          "observationConfidence" : 0.6572265625,
+          "partialBox" : false,
+          "rawSum" : 0.6572265625,
+          "recoveredConfidence" : 0.53027342993300408,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99790358543395996,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0011717677116394e-08,
+          "observationConfidence" : 0.4658203125,
+          "partialBox" : false,
+          "rawSum" : 0.4658203125,
+          "recoveredConfidence" : 0.46484376001171768,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.453125,
+          "partialBox" : false,
+          "rawSum" : 0.453125,
+          "recoveredConfidence" : 0.453125,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99406528472900391,
+          "coordinateError" : 0,
+          "maxClassError" : 9.3132257461547852e-10,
+          "observationConfidence" : 0.3291015625,
+          "partialBox" : false,
+          "rawSum" : 0.3291015625,
+          "recoveredConfidence" : 0.32714843843132257,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99079751968383789,
+          "coordinateError" : 0,
+          "maxClassError" : 8.3819031715393066e-09,
+          "observationConfidence" : 0.318359375,
+          "partialBox" : false,
+          "rawSum" : 0.318359375,
+          "recoveredConfidence" : 0.31542967911809683,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 11,
+      "pixelBufferSHA256" : "6115916f401a247d10545bbcd1b1c27a86d6d882802f75f90afa73dbfe5e8835",
+      "sourceSHA256" : "3bdccd1be258a1b6f6abad978675957c988c3a8915b43f8d19ad45498978182e",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-30",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "3e25883c5882ff54ff38fc51fc9a37d04f27d5b7ff5473c022ee961e20d46156",
+      "sourceSHA256" : "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-31",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.84765625,
+          "partialBox" : false,
+          "rawSum" : 0.84765625,
+          "recoveredConfidence" : 0.84765625,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99816179275512695,
+          "coordinateError" : 0,
+          "maxClassError" : 1.4901161193847656e-08,
+          "observationConfidence" : 0.53125,
+          "partialBox" : false,
+          "rawSum" : 0.53125,
+          "recoveredConfidence" : 0.53027345240116119,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 2,
+      "pixelBufferSHA256" : "a9e9e1b9a7b80ecf69d08a63820a10ef19b9da5dbc8645e10cb5b84ae78f34e0",
+      "sourceSHA256" : "5f223c31ba0a477eb7cbe5e5f959d822cbfc46081b19b96498cbd5601d9ac81d",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-32",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99740934371948242,
+          "coordinateError" : 0,
+          "maxClassError" : 1.3038516044616699e-08,
+          "observationConfidence" : 0.75390625,
+          "partialBox" : false,
+          "rawSum" : 0.75390625,
+          "recoveredConfidence" : 0.75195313803851604,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "3483b6600d5d170993d162c1621f4e0acbd2bb5f57410e64f72af9cf24109945",
+      "sourceSHA256" : "6f1a0c80ad62afda389c5f3ac1da5adc5a6d08370287f1e2599b38c15391644e",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-33",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99883311986923218,
+          "coordinateError" : 0,
+          "maxClassError" : 1.5890691429376602e-08,
+          "observationConfidence" : 0.8369140625,
+          "partialBox" : false,
+          "rawSum" : 0.8369140625,
+          "recoveredConfidence" : 0.83593748410930857,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99809885025024414,
+          "coordinateError" : 0,
+          "maxClassError" : 4.6566128730773926e-09,
+          "observationConfidence" : 0.513671875,
+          "partialBox" : false,
+          "rawSum" : 0.513671875,
+          "recoveredConfidence" : 0.51269530784338713,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 1,
+          "coordinateError" : 0,
+          "maxClassError" : 0,
+          "observationConfidence" : 0.3125,
+          "partialBox" : false,
+          "rawSum" : 0.3125,
+          "recoveredConfidence" : 0.3125,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 3,
+      "pixelBufferSHA256" : "cee06f9a96157adb8c801f115efa58a70d082b1fd90150ebb21e4b989bb37975",
+      "sourceSHA256" : "4fb70622a50f4fb5c0248ac98327f4247017ead054e6e18253e72c8285bde3fd",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-34",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "15c39249f95caae29f8e3ea28bffd5663b6341a7b5e6fb56b11391cf907f4443",
+      "sourceSHA256" : "ca53c98d44e16cdccf12320c8859699731ca853a4b60b61a582172ddc7e80987",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-35",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.74151438474655151,
+          "coordinateError" : 0,
+          "maxClassError" : 9.1386027634143829e-09,
+          "observationConfidence" : 0.3740234375,
+          "partialBox" : false,
+          "rawSum" : 0.3740234375,
+          "recoveredConfidence" : 0.27734375913860276,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "14d50e1e8af7345747cf53e52d2b6933642c8038cb297550eca4252b6d9dbbaf",
+      "sourceSHA256" : "a087a4e9f641df9610cd18baea322aeedbe069161ce2a038ff5dc4daa5d7fc04",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-36",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.95664739608764648,
+          "coordinateError" : 0,
+          "maxClassError" : 9.3132257461547852e-10,
+          "observationConfidence" : 0.337890625,
+          "partialBox" : false,
+          "rawSum" : 0.337890625,
+          "recoveredConfidence" : 0.32324218656867743,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "29855a93cb1523777a2b9735cb286eb72bf3654df0c20b9b6a1149e8c0dc31b5",
+      "sourceSHA256" : "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-37",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "b0f8fbb9fc18179d04571d6aac41db13a5bb676bd471aa63c032448127261450",
+      "sourceSHA256" : "d83bdf14ebad2ade881c50c6828a77ede8ec9dbec90cf60eb957443ffe5dea2a",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-38",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99561405181884766,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1175870895385742e-08,
+          "observationConfidence" : 0.66796875,
+          "partialBox" : false,
+          "rawSum" : 0.66796875,
+          "recoveredConfidence" : 0.6650390736758709,
+          "sumError" : 0,
+          "topLabel" : "BELLY_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.9964788556098938,
+          "coordinateError" : 0,
+          "maxClassError" : 9.7788870334625244e-09,
+          "observationConfidence" : 0.5546875,
+          "partialBox" : false,
+          "rawSum" : 0.5546875,
+          "recoveredConfidence" : 0.55273436522111297,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99387753009796143,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0011717677116394e-08,
+          "observationConfidence" : 0.478515625,
+          "partialBox" : false,
+          "rawSum" : 0.478515625,
+          "recoveredConfidence" : 0.47558592748828232,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99698793888092041,
+          "coordinateError" : 0,
+          "maxClassError" : 4.1909515857696533e-09,
+          "observationConfidence" : 0.32421875,
+          "partialBox" : false,
+          "rawSum" : 0.32421875,
+          "recoveredConfidence" : 0.32324218330904841,
+          "sumError" : 0,
+          "topLabel" : "ARMPITS_EXPOSED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 4,
+      "pixelBufferSHA256" : "b66878684e78a31bfa8d87f0f6dfc1930e7e06c7adce2a366cc1415c4883de1c",
+      "sourceSHA256" : "bba5f9212b8c31febcf72da9b6c77586fd30dda39b0f4d45e13179bf9c661945",
+      "units" : "all"
+    },
+    {
+      "id" : "challenge-39",
+      "matches" : [
+
+      ],
+      "objects" : 0,
+      "pixelBufferSHA256" : "ed2060f330a32338b3a5608a42349eae8af2ea615dd37b9db28e12631769fea2",
+      "sourceSHA256" : "9bdc5f33058e36327877f3e776037c94f19e42bb542945da780a460f80ab2954",
+      "units" : "all"
+    },
+    {
+      "id" : "postfix-08",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.87598425149917603,
+          "coordinateError" : 0,
+          "maxClassError" : 2.3283064365386963e-10,
+          "observationConfidence" : 0.49609375,
+          "partialBox" : false,
+          "rawSum" : 0.49609375,
+          "recoveredConfidence" : 0.43457031226716936,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99535959959030151,
+          "coordinateError" : 0,
+          "maxClassError" : 1.2281816452741623e-08,
+          "observationConfidence" : 0.4208984375,
+          "partialBox" : false,
+          "rawSum" : 0.4208984375,
+          "recoveredConfidence" : 0.41894530021818355,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.54838711023330688,
+          "coordinateError" : 0,
+          "maxClassError" : 8.9639797806739807e-09,
+          "observationConfidence" : 0.666015625,
+          "partialBox" : false,
+          "rawSum" : 0.666015625,
+          "recoveredConfidence" : 0.36523438396397978,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99718308448791504,
+          "coordinateError" : 0,
+          "maxClassError" : 4.8894435167312622e-09,
+          "observationConfidence" : 0.3466796875,
+          "partialBox" : false,
+          "rawSum" : 0.3466796875,
+          "recoveredConfidence" : 0.34570312011055648,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_GENITALIA_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.55221521854400635,
+          "coordinateError" : 0,
+          "maxClassError" : 1.7695128917694092e-08,
+          "observationConfidence" : 0.6171875,
+          "partialBox" : false,
+          "rawSum" : 0.6171875,
+          "recoveredConfidence" : 0.34082033019512892,
+          "sumError" : 0,
+          "topLabel" : "FACE_MALE",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.98538011312484741,
+          "coordinateError" : 0,
+          "maxClassError" : 1.280568540096283e-09,
+          "observationConfidence" : 0.333984375,
+          "partialBox" : false,
+          "rawSum" : 0.333984375,
+          "recoveredConfidence" : 0.32910156121943146,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99382716417312622,
+          "coordinateError" : 0,
+          "maxClassError" : 1.1641532182693481e-09,
+          "observationConfidence" : 0.31640625,
+          "partialBox" : false,
+          "rawSum" : 0.31640625,
+          "recoveredConfidence" : 0.31445312616415322,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        },
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99619770050048828,
+          "coordinateError" : 0,
+          "maxClassError" : 4.6566128730773926e-09,
+          "observationConfidence" : 0.2568359375,
+          "partialBox" : false,
+          "rawSum" : 0.2568359375,
+          "recoveredConfidence" : 0.25585937034338713,
+          "sumError" : 0,
+          "topLabel" : "FEMALE_BREAST_COVERED",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 8,
+      "pixelBufferSHA256" : "32afb694fb003429a13120cff14300034b54c229dfec59fc169db5ffcc1ac941",
+      "sourceSHA256" : "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "units" : "all"
+    },
+    {
+      "id" : "postfix-36",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.84763950109481812,
+          "coordinateError" : 0,
+          "maxClassError" : 7.3341652750968933e-09,
+          "observationConfidence" : 0.455078125,
+          "partialBox" : false,
+          "rawSum" : 0.455078125,
+          "recoveredConfidence" : 0.38574219483416528,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "43090cb4ce0f8e1ebf49235f3922909312adb62815f35202718c795b61653155",
+      "sourceSHA256" : "791ddaa7360532b55dfd8c7493dc64d15123c48e216ecf295d89d268acf9c975",
+      "units" : "all"
+    },
+    {
+      "id" : "randomuser-men-03",
+      "matches" : [
+        {
+          "aboveOne" : false,
+          "conditionalConfidence" : 0.99627792835235596,
+          "coordinateError" : 0,
+          "maxClassError" : 1.0011717677116394e-08,
+          "observationConfidence" : 0.787109375,
+          "partialBox" : false,
+          "rawSum" : 0.787109375,
+          "recoveredConfidence" : 0.78417969751171768,
+          "sumError" : 0,
+          "topLabel" : "FACE_FEMALE",
+          "unknownNonzero" : 0
+        }
+      ],
+      "objects" : 1,
+      "pixelBufferSHA256" : "f32a91e2d738dfc284fbd7d26565fdb69cc6c9cc700d7c1f97e72ece50877331",
+      "sourceSHA256" : "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "units" : "all"
+    }
+  ],
+  "schema" : 1,
+  "scope" : "Paired confidence semantics, not filtering quality",
+  "seconds" : 1.6003000736236572
+}

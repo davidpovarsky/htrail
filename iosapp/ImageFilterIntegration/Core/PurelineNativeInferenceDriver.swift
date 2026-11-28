@@ -1,6 +1,5 @@
 import CoreGraphics
 import Foundation
-import UIKit
 
 /// CGImage is immutable here. The wrapper makes the ownership at the actor seam
 /// explicit; no mutable bitmap or image buffer is shared with a caller.
@@ -21,7 +20,7 @@ nonisolated struct PurelineNativeInferenceDriver: Sendable {
 
     static func live() -> Self {
         let detector = PurelineHumanDetectionService()
-        let mobile = MobileCLIPService.shared, nude = NudeNetService.shared
+        let mobile = MobileCLIPService.shared, nude = PurelineNudeNetService.shared
         return Self(
             detectPeople: { try detector.detect(in: $0.image, orientation: .up) },
             detectFaces: { try detector.detectFaceObservations(in: $0.image, orientation: .up) },
@@ -33,7 +32,7 @@ nonisolated struct PurelineNativeInferenceDriver: Sendable {
             prepareMobile: { try await mobile.loadIfNeeded() },
             classifyMobile: { try await mobile.classify($0) },
             prepareNude: { try await nude.warmUp() },
-            classifyNude: { try await nude.detect(image: UIImage(cgImage: $0.image)) }
+            classifyNude: { try await nude.detect(image: $0) }
         )
     }
 }

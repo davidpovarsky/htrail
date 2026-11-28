@@ -222,3 +222,69 @@ quality still failed. Beatles-05 now denied solely because valid raw faces were
 outside the two primary crops. This supplied the concrete reason for adding
 bounded supplemental face inspection, with new controls proving real inference,
 capacity exhaustion, failure handling and respect for disabled face fallback.
+
+The supplemental-face replay at root
+`478ab6030bb8677266d6764c5567b9d8b950eeb8` passed all 39 coverage/geometry
+controls and 27 existing runtime tests. The same quality gate still failed:
+allow 19/22, block 15/19, zero errors, zero incomplete denials. Beatles became a
+complete allow and American Gothic became a real policy-positive block. Galette,
+previously denied as incomplete evidence, remained an actual classification miss
+after its additional observed faces were inspected. The remaining incorrect
+outcomes are preserved without re-labeling in `supplemental-face-results.json`.
+
+## NudeNet confidence interpretation correction
+
+The bird false positive supplied a concrete cause investigation. The unchanged
+CoreML package and unchanged public JPEG were run through a standalone macOS
+diagnostic, with separate stripped-metadata 960-pixel PNG, exact Pillow BILINEAR
+320-pixel PNG, and exact RGB-byte inputs. This is a macOS API/runtime experiment,
+not an iOS Simulator quality result or a physical iPad test.
+
+For the exact 320 input, the direct CoreML score for the reported class was
+0.327392578 with CPU_ONLY and 0.325195313 with the existing `.all` setting. The
+unchanged ONNX reference was 0.322314322. Vision reported conditional label
+confidences 0.992977440 and 0.994029880, respectively. Its observation confidence
+was the sum of the raw class scores, 0.329707980 and 0.327148438. Multiplying the
+two Vision values recovered the direct CoreML class score. The original Vendor
+decoder used the conditional label confidence alone. The inflation also appeared
+with the JPEG and both PNG sizes, so metadata/resize differences did not explain
+this severe false positive.
+
+Apple documents this relationship in
+[VNRecognizedObjectObservation](https://developer.apple.com/documentation/vision/vnrecognizedobjectobservation.md).
+Its [confidence documentation](https://developer.apple.com/documentation/vision/vnobservation/confidence.md)
+also distinguishes unnormalized values forwarded from VNCoreMLRequest. The owned
+adapter therefore permits a finite positive observation confidence above one
+when the recovered class score remains in [0, 1]. It rejects nonfinite or invalid
+scores, unknown top labels, entirely outside/degenerate boxes, and an excessive
+observation count. A partial box is intersected with the visible image. These
+errors reach the existing incomplete-evidence denial path.
+
+The independent paired API check used every frozen public fixture with identical
+320-pixel buffers in direct CoreML and Vision, under both CPU_ONLY and `.all`:
+82 image/compute-unit pairs, 193 matched objects across ten top classes. All
+recovered class scores matched within 2.2833e-8; box-coordinate and raw-sum errors
+were zero. This set contained no row sums above one and no partial boxes, so
+those conditions also have explicit deterministic decoder controls. This check
+does not classify the sample or replace the unchanged native quality replay.
+
+The package declares 80 output columns although the trained model has 18 class
+names. The extra 62 columns were zero in these observations; the raw first-model
+diagnostic also preserves all 2,100 rows for independent comparison. This export
+schema anomaly is recorded separately and is not claimed to cause the observed
+confidence inflation.
+
+`PurelineNudeNetService.swift` owns this integration correction. It loads the same
+bundled `NudeNet320n.mlmodelc`, retains `.all`, `scaleFit`, the top-label rule and
+the existing NMS defaults. Vendor source, weights, conversion, MobileCLIP's
+CPU_ONLY qualification, and all filtering thresholds remain unchanged. The eight
+new decoder controls cover measured confidence recovery, unnormalized sums,
+positive-policy retention, endpoints, invalid scores, unknown labels, partial
+geometry and invalid boxes. The parent must run these controls and replay the
+same 41 images before this delta can be considered accepted.
+
+Reproducible probe sources, input/model/source hashes and full numerical results
+are retained under `native-coverage-20261128/nudenet-confidence`. The transient
+raw tensors remain in the owned diagnostic evidence directories recorded by the
+receipts; no browsing image, URL, credential or model tensor is added to product
+telemetry.
