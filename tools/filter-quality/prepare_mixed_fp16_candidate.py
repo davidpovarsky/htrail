@@ -45,18 +45,52 @@ def stable_topological_order(graph):
     graph.node.extend(ordered)
 
 
+def deduplicate_identical_casts(graph):
+    """Repair repeated identical Cast outputs emitted by the pinned converter.
+
+    Only an exact input/output/type-equivalent Cast is removable. Conflicting
+    writers and every other duplicate operation remain a hard failure.
+    """
+    writers = {}
+    kept = []
+    removed = 0
+    for node in graph.node:
+        duplicate = [writers[name] for name in node.output if name in writers]
+        if duplicate:
+            previous = duplicate[0]
+            same = (len(node.output) == 1 and len(duplicate) == 1
+                    and node.op_type == previous.op_type == "Cast"
+                    and node.domain == previous.domain
+                    and list(node.input) == list(previous.input)
+                    and list(node.output) == list(previous.output)
+                    and sorted(a.SerializeToString() for a in node.attribute)
+                        == sorted(a.SerializeToString() for a in previous.attribute))
+            if not same:
+                raise ValueError("conflicting-or-non-Cast-duplicate-output")
+            removed += 1
+            continue
+        kept.append(node)
+        for name in node.output:
+            writers[name] = node
+    del graph.node[:]
+    graph.node.extend(kept)
+    return removed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--attempt", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     assert len(args.source_commit) == 40 and all(c in "0123456789abcdef" for c in args.source_commit)
     assert os.getuid() == 1002
     output = ROOT / "official-image-mixed-fp16-v1.onnx"
-    receipt = ROOT / "conversion-receipt.json"
+    receipt = ROOT / ("conversion-receipt.json" if args.attempt == 1 else "conversion-receipt-02.json")
     assert not output.exists() and not receipt.exists()
     record = {
         "schema": 1,
         "source_commit": args.source_commit,
+        "attempt": args.attempt,
         "script_sha256": sha(Path(__file__)),
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "One fixed mixed-precision graph preparation, not model qualification",
@@ -106,6 +140,7 @@ def main():
             disable_shape_infer=False, op_block_list=block,
             force_fp16_initializers=False,
         )
+        record["identical_cast_duplicates_removed"] = deduplicate_identical_casts(candidate.graph)
         stable_topological_order(candidate.graph)
         onnx.checker.check_model(candidate)
         assert len(candidate.graph.input) == len(candidate.graph.output) == 1
