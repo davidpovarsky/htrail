@@ -256,10 +256,23 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             if connection_id == client.id:
                 task.cancel()
 
-    def done(self):
+    async def done(self):
         self.admission.close()
         if self.pool is not None:
-            self.pool.close_now()
+            try:
+                # The pinned mitmproxy awaits DoneHook on its live event loop.
+                # Reap owned readers/workers and release retained drain leases
+                # before normal shutdown returns.
+                await self.pool.close()
+            except BaseException as error:
+                # Preserve cancellation/failure for shutdown evidence. This
+                # synchronous path is emergency cleanup, never success proof.
+                try:
+                    self.pool.close_now()
+                except BaseException as cleanup_error:
+                    error.add_note("Pureline emergency worker cleanup also failed: "
+                                   + type(cleanup_error).__name__)
+                raise
 
 
 addons = [PurelineVerifiedFilter()]
