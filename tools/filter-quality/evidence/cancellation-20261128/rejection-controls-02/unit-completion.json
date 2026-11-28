@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source_commit": "be048ee3e8e329de35fab7f80b84c826e9c62f5c",
+  "service": "pureline-cancel-rejection-20261128-02.service",
+  "uid": 1002,
+  "launched_limits": {
+    "CPUQuota": "100%",
+    "MemoryMax": 134217728,
+    "MemorySwapMax": 0,
+    "TasksMax": 32,
+    "RuntimeMaxSec": 30,
+    "OOMScoreAdjust": 700,
+    "KillMode": "control-group"
+  },
+  "owned_unit_journal": "2026-11-28T23:35:20+00:00 torah-social systemd[1]: Started pureline-cancel-rejection-20261128-02.service - /srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/check_cancellation_rejections.py.\n2026-11-28T23:35:20+00:00 torah-social systemd[1]: pureline-cancel-rejection-20261128-02.service: Deactivated successfully.\n",
+  "subsequent_unit_state": "Result=success\nLoadState=not-found\nActiveState=inactive\n",
+  "resource_measurement": null,
+  "resource_note": "The transient unit was already garbage-collected at the final read. Default systemctl properties are not resource observations. The journal confirms successful deactivation; six test rows are recorded separately.",
+  "actual_model_calls": 0
+}
