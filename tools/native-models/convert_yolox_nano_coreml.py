@@ -7,6 +7,7 @@ changes filtering policy, thresholds, server models or production services.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -67,11 +68,12 @@ def main():
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--fixture-root", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--attempt", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     root = args.work_dir.resolve()
     assert os.getuid() == 501 and root.name == "pureline-yolox-coreml-20261128"
     assert len(args.source_commit) == 40 and all(c in "0123456789abcdef" for c in args.source_commit)
-    out = root / "conversion-v1"
+    out = root / f"conversion-v{args.attempt}"
     assert not out.exists()
     out.mkdir()
     report = {"schema": 1, "source_commit": args.source_commit, "script_sha256": sha(Path(__file__)),
@@ -125,17 +127,44 @@ def main():
         weights = torch.load(checkpoint, map_location="cpu", weights_only=True)
         model.load_state_dict(weights["model"], strict=True)
         model.head.decode_in_inference = True
+        # Core ML 9 cannot lower the upstream decoder's in-place slice writes.
+        # Keep an independent, unchanged decoded reference; export the exact
+        # same arithmetic as a functional concat over the model's raw output.
+        raw_model = copy.deepcopy(model)
+        raw_model.head.decode_in_inference = False
+        class FunctionalDecoded(torch.nn.Module):
+            def __init__(self, raw):
+                super().__init__()
+                self.raw = raw
+                grids, strides = [], []
+                for stride in (8, 16, 32):
+                    side = 416 // stride
+                    y, x = torch.meshgrid(torch.arange(side), torch.arange(side), indexing="ij")
+                    grids.append(torch.stack((x, y), 2).reshape(1, -1, 2).float())
+                    strides.append(torch.full((1, side*side, 1), float(stride)))
+                self.register_buffer("grid", torch.cat(grids, dim=1))
+                self.register_buffer("stride", torch.cat(strides, dim=1))
+
+            def forward(self, image):
+                raw = self.raw(image)
+                return torch.cat(((raw[..., :2]+self.grid)*self.stride,
+                                  torch.exp(raw[..., 2:4])*self.stride, raw[..., 4:]), dim=-1)
+        functional = FunctionalDecoded(raw_model).eval()
         zero = torch.zeros(1, 3, 416, 416, dtype=torch.float32)
-        calls = {"synthetic": 0}
-        hook = model.register_forward_pre_hook(lambda *_: calls.__setitem__("synthetic", calls["synthetic"] + 1))
+        calls = {"reference": 0, "functional": 0}
+        hook = model.register_forward_pre_hook(lambda *_: calls.__setitem__("reference", calls["reference"] + 1))
+        functional_hook = functional.register_forward_pre_hook(lambda *_: calls.__setitem__("functional", calls["functional"] + 1))
         with torch.inference_mode():
             warmed = model(zero)
             assert tuple(warmed.shape) == (1, 3549, 85) and bool(torch.isfinite(warmed).all())
-            traced = torch.jit.trace(model, zero, strict=True, check_trace=True)
+            assert torch.equal(warmed, functional(zero))
+            traced = torch.jit.trace(functional, zero, strict=True, check_trace=True)
         hook.remove()
+        functional_hook.remove()
         report.update(checkpoint_sha256=CHECKPOINT_SHA, upstream_source_commit=head,
                       torch_version=torch.__version__, coremltools_version=ct.__version__,
-                      numpy_version=np.__version__, synthetic_torch_forwards=calls["synthetic"],
+                      numpy_version=np.__version__, synthetic_torch_forwards=calls,
+                      export_only_functional_decoder=True, zero_decoder_parity="EXACT",
                       compute_precision="FLOAT32", compute_units="CPU_ONLY",
                       input={"name": "images", "shape": [1, 3, 416, 416], "dtype": "float32",
                              "channels": "BGR", "range": [0, 255], "letterbox": "top-left,114",
@@ -170,8 +199,14 @@ def main():
                 tensor = np.ascontiguousarray(canvas.transpose(2, 0, 1), dtype=np.float32)[None]
             started = time.perf_counter()
             with torch.inference_mode():
-                reference = model(torch.from_numpy(tensor)).detach().cpu().numpy()
+                reference_tensor = model(torch.from_numpy(tensor))
             torch_ms = (time.perf_counter()-started)*1000
+            started = time.perf_counter()
+            with torch.inference_mode():
+                functional_tensor = functional(torch.from_numpy(tensor))
+                assert torch.equal(reference_tensor, functional_tensor), "Functional decoder changed original Torch output"
+                reference = reference_tensor.detach().cpu().numpy()
+            functional_parity_ms = (time.perf_counter()-started)*1000
             started = time.perf_counter()
             actual = np.asarray(tested.predict({"images": tensor})["output"], dtype=np.float32)
             coreml_ms = (time.perf_counter()-started)*1000
@@ -190,8 +225,9 @@ def main():
             if not passed:
                 failures.append(fixture_id)
             row = {"id": fixture_id, "source_sha256": fixture["sha256"], "width": width, "height": height,
+                   "functional_decoder_torch_parity": "EXACT",
                    "scale": scale, "resized": list(target), "tensor_sha256": hashlib.sha256(tensor.tobytes()).hexdigest(),
-                   "torch_ms": torch_ms, "coreml_ms": coreml_ms,
+                   "torch_ms": torch_ms, "functional_parity_ms": functional_parity_ms, "coreml_ms": coreml_ms,
                    "max_coordinate_difference": float(np.max(np.abs(actual[..., :4]-reference[..., :4]))),
                    "max_probability_difference": float(np.max(np.abs(actual[..., 4:]-reference[..., 4:]))),
                    "coordinate_pass": coordinate_pass, "probability_pass": probability_pass,
@@ -204,7 +240,8 @@ def main():
             save()
         batch = out / "reference-batch.npz"
         np.savez_compressed(batch, **tensors)
-        report.update(public_image_torch_forwards=10, public_image_coreml_forwards=10,
+        report.update(public_image_torch_forwards=10, public_image_functional_torch_forwards=10,
+                      public_image_coreml_forwards=10,
                       full_tensor_archive_sha256=sha(batch), full_tensor_archive_bytes=batch.stat().st_size,
                       failures=failures, numerical_passed=not failures,
                       package_files=[{"path": str(p.relative_to(package)), "bytes": p.stat().st_size, "sha256": sha(p)}
