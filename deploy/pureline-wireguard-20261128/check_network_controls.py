@@ -12,7 +12,7 @@ from mitmproxy import connection, ctx, dns, http, options, exceptions
 from mitmproxy.net.dns import https_records, types
 from mitmproxy.proxy import layer
 from mitmproxy.proxy.context import Context
-from mitmproxy.proxy.layers import UDPLayer, RawQuicLayer, DNSLayer, HttpLayer
+from mitmproxy.proxy.layers import TCPLayer, UDPLayer, RawQuicLayer, DNSLayer, HttpLayer
 from mitmproxy.proxy.layers.http import HTTPMode
 from mitmproxy.proxy.mode_specs import ProxyMode
 
@@ -49,7 +49,7 @@ def environment(candidate=None, http3="auto", ipv6="unchanged"):
     os.environ["PURELINE_RUNTIME_MANIFEST_ID"] = "b"*64
     ctx.master = NS(addons=NS(get=lambda name: candidate if name == "purelineverifiedfilter" else None), shutdown=lambda:None)
     ctx.options = NS(pureline_http3_mode=http3, pureline_ipv6_dns=ipv6,
-                     ssl_insecure=False, ignore_hosts=[], allow_hosts=[], udp_hosts=[], http3=http3 != "tcp",
+                     ssl_insecure=False, ignore_hosts=[], allow_hosts=[], udp_hosts=[], tcp_hosts=[], http3=http3 != "tcp",
                      pureline_quic_fast_reject=True)
     try: yield
     finally:
@@ -215,6 +215,27 @@ class ProtocolPolicyTests(unittest.TestCase):
                 policy.next_layer(selection)
                 self.assertIsInstance(selection.layer,policy_module.DeniedDatagramLayer)
             self.assertEqual(policy.counts["unsupported_datagram_denied"],2)
+
+    def test_unknown_tcp_denied_before_any_stream_forwarding(self):
+        with environment():
+            policy=policy_module.PurelineNetworkPolicy()
+            context=Context(client(transport="tcp"),options.Options())
+            selection=layer.NextLayer(context)
+            selection.layer=TCPLayer(context)
+            policy.next_layer(selection)
+            self.assertIsInstance(selection.layer,policy_module.DeniedStreamLayer)
+            self.assertEqual(policy.counts["unsupported_stream_denied"],1)
+            for event in [policy_module.events.Start(),policy_module.events.DataReceived(context.client,b"private-payload")]:
+                commands=list(selection.layer.handle_event(event))
+                self.assertTrue(commands)
+                self.assertTrue(all(isinstance(x,policy_module.commands.CloseConnection) for x in commands))
+
+    def test_tcp_hosts_bypass_refused_at_start_and_runtime(self):
+        with environment():
+            policy=policy_module.PurelineNetworkPolicy()
+            ctx.options.tcp_hosts=[".*"]
+            with self.assertRaises(exceptions.OptionsError):policy.running()
+            with self.assertRaises(exceptions.OptionsError):policy.configure({"tcp_hosts"})
 
     def test_http_and_dns_layers_preserved(self):
         with environment():

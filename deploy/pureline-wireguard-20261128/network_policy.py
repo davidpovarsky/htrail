@@ -1,6 +1,6 @@
 """Explicit transport coverage policy for Pureline's image-filtering tunnel.
 
-Unknown UDP/QUIC protocols are denied before forwarding; they cannot silently
+Unknown TCP/UDP/QUIC protocols are denied before forwarding; they cannot silently
 bypass image inspection. HTTP/3 remains an explicit deployment choice. TCP mode
 uses mitmproxy's native QUIC suppression and removes future H3 advertisements.
 It does not disable TLS validation, forward pinned connections, or alter images.
@@ -13,7 +13,7 @@ from pathlib import Path
 import struct
 from mitmproxy import ctx, exceptions
 from mitmproxy.proxy import commands, events, layer
-from mitmproxy.proxy.layers import UDPLayer, RawQuicLayer
+from mitmproxy.proxy.layers import TCPLayer, UDPLayer, RawQuicLayer
 from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
@@ -42,6 +42,10 @@ class DeniedDatagramLayer(layer.Layer):
                 yield commands.CloseConnection(self.context.server)
 
 
+class DeniedStreamLayer(DeniedDatagramLayer):
+    """Reject raw TCP before its selected forwarding layer consumes any bytes."""
+
+
 class PurelineNetworkPolicy:
     def __init__(self):
         self.counts = Counter()
@@ -61,7 +65,7 @@ class PurelineNetworkPolicy:
     def configure(self, updated):
         if "pureline_http3_mode" in updated:
             ctx.options.update(http3=ctx.options.pureline_http3_mode == "auto")
-        if updated & {"ssl_insecure", "ignore_hosts", "allow_hosts", "udp_hosts", "http3", "pureline_http3_mode"}:
+        if updated & {"ssl_insecure", "ignore_hosts", "allow_hosts", "udp_hosts", "tcp_hosts", "http3", "pureline_http3_mode"}:
             self._validate()
 
     def running(self):
@@ -75,7 +79,7 @@ class PurelineNetworkPolicy:
     def _validate():
         if ctx.options.ssl_insecure:
             raise exceptions.OptionsError("Pureline requires upstream certificate verification")
-        if ctx.options.ignore_hosts or ctx.options.allow_hosts or ctx.options.udp_hosts:
+        if ctx.options.ignore_hosts or ctx.options.allow_hosts or ctx.options.udp_hosts or ctx.options.tcp_hosts:
             raise exceptions.OptionsError("Pureline filtering must not allow transport bypass options")
         if ctx.options.pureline_http3_mode == "tcp" and ctx.options.http3:
             raise exceptions.OptionsError("Pureline TCP mode requires http3=false")
@@ -99,6 +103,13 @@ class PurelineNetworkPolicy:
             self.counts["quic_tcp_fallback_selected"] += 1
             return
         # A selected layer has not consumed any bytes until all hooks return.
+        if isinstance(nextlayer.layer, TCPLayer):
+            nextlayer.layer = DeniedStreamLayer(nextlayer.context)
+            self.counts["unsupported_stream_denied"] += 1
+            telemetry = ctx.master.addons.get("transportdiagnostics")
+            if telemetry is not None:
+                telemetry.mark("policy_decision", transport="tcp", stage="connect", category="unsupported_stream_denied")
+            return
         if isinstance(nextlayer.layer, (UDPLayer, RawQuicLayer)):
             nextlayer.layer = DeniedDatagramLayer(nextlayer.context)
             self.counts["unsupported_datagram_denied"] += 1
