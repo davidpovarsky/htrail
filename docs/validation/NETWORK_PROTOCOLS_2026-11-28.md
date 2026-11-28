@@ -4,7 +4,7 @@
 
 This change adds transport diagnostics, a strict datagram policy, a bounded synthetic readiness endpoint, and reproducible protocol probes. It does not change production keys, the production CA, routing, firewall rules, the live service, the model thresholds, or the queue implementation. The work started from `2e5eeb99cc5a246fa7d65b2f2e7b78864396f377` in `codex/pureline-network-20261128`. WireGuard's pinned upstream gitlink is `2fec12a6e1f6e3460b6ee483aa00ad29cddadab1`.
 
-**Keep inspected HTTP/3 enabled by default until a browser-specific failure is demonstrated.** Both native mitmproxy and the new strict policy passed all 15 requests across HTTP/1.1, HTTP/2 and HTTP/3 to example.com, Google and Cloudflare through fresh, real WireGuard encryption over direct loopback UDP. This is protocol evidence, not a physical iPad acceptance result, an inference benchmark, or proof of public UDP reachability. The browser and full-filter integrations remain separate gates.
+**Initial server-protocol evidence alone did not justify disabling HTTP/3.** Both native mitmproxy and the new strict policy passed all 15 requests across HTTP/1.1, HTTP/2 and HTTP/3 to example.com, Google and Cloudflare through fresh, real WireGuard encryption over direct loopback UDP. Later ordinary-browser controls demonstrated a CA compatibility issue and justified explicit TCP compatibility with fast QUIC refusal; see `NETWORK_BROWSER_FALLBACK_2026-11-28.md`. This is protocol evidence, not a physical iPad acceptance result, an inference benchmark, or proof of public UDP reachability.
 
 The independently tested security issue was unknown UDP forwarding. Native mitmproxy forwarded a fixed test datagram to an isolated UDP origin; the policy prevented the origin receiving it. Unsupported UDP and non-HTTP QUIC are deliberately unavailable on this filtering route. This limitation must be presented honestly; allowing these protocols through uninspected could create a filtering bypass.
 
@@ -102,9 +102,9 @@ Pinned WireGuardKit is not categorically incompatible with IPv6-only access netw
 
 ## Integration and remaining gates
 
-Load the three additive addons alongside the queue/model candidate using `-s`, set a dedicated v3 diagnostics path and the exact runtime-manifest digest, retain upstream certificate verification, and keep `pureline_http3_mode=auto` unless browser evidence warrants the reviewed compatibility mode. No integration patch is needed in the queue candidate: its worker readiness contract is preserved. The queue owner separately verified real H2 multiplexing and reset/cancellation.
+Load the three additive addons alongside the queue/model candidate using `-s`, include the `pureline_quic_fallback.py` dependency from the browser supplement, set a dedicated v3 diagnostics path and the exact runtime-manifest digest, and retain upstream certificate verification. The browser supplement recommends explicit TCP compatibility with fast QUIC refusal for deployment; isolated H3 protocol tests use `auto`. No integration patch is needed in the queue candidate: its worker readiness contract is preserved. The queue owner separately verified real H2 multiplexing and reset/cancellation.
 
-Pending separate evidence: real Chromium H3 and normal browser fallback, full-filter H3 multiplexing/cancellation, integrated gallery timing and accuracy/soak tests, production deployment and rollback, iOS lifecycle integration, actual device IPv6 containment/NAT64, and TestFlight. Nothing in this report marks those gates complete.
+Real Chromium H3 and ordinary browser fallback controls are documented in the browser supplement. Pending separate evidence: full-filter H3 multiplexing/cancellation, integrated gallery timing and accuracy/soak tests, production deployment and rollback, iOS lifecycle integration, actual device IPv6 containment/NAT64, and TestFlight. Nothing in this report marks those remaining gates complete.
 
 ## Primary technical references
 

@@ -49,7 +49,8 @@ def environment(candidate=None, http3="auto", ipv6="unchanged"):
     os.environ["PURELINE_RUNTIME_MANIFEST_ID"] = "b"*64
     ctx.master = NS(addons=NS(get=lambda name: candidate if name == "purelineverifiedfilter" else None), shutdown=lambda:None)
     ctx.options = NS(pureline_http3_mode=http3, pureline_ipv6_dns=ipv6,
-                     ssl_insecure=False, ignore_hosts=[], allow_hosts=[], udp_hosts=[], http3=http3 != "tcp")
+                     ssl_insecure=False, ignore_hosts=[], allow_hosts=[], udp_hosts=[], http3=http3 != "tcp",
+                     pureline_quic_fast_reject=True)
     try: yield
     finally:
         ctx.master, ctx.options = old_master, old_options
@@ -67,6 +68,18 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(telemetry.error_category("unknown error (0x12a)"), "certificate_rejected")
         self.assertEqual(telemetry.error_category("unknown error (0x130)"), "unknown_ca")
         self.assertEqual(telemetry.error_category("unknown error (0x178)"), "alpn_mismatch")
+
+    def test_explicit_browser_quic_root_policy_is_not_generic_ca_failure(self):
+        self.assertEqual(telemetry.error_category("Failed to verify certificate chain: net::ERR_QUIC_CERT_ROOT_NOT_KNOWN"), "quic_untrusted_root")
+        self.assertEqual(telemetry.error_category("certificate verify failed"), "certificate_verification")
+
+    def test_failed_handshake_has_connection_duration_bucket(self):
+        with tempfile.TemporaryDirectory() as directory:
+            diagnostic=telemetry.TransportDiagnostics(Path(directory)/'metrics.json',clock=lambda:100.4)
+            conn=NS(timestamp_start=100.0,timestamp_tls_setup=None,error='certificate verify failed',transport_protocol='udp',
+                    tls_version='QUICv1',alpn=None,peername=('10.0.0.1',443))
+            diagnostic.tls_failed_client(NS(conn=conn))
+            self.assertTrue(any(key.endswith('|le_500ms') for key in diagnostic.counts))
 
     def test_local_failures_separate_from_tls(self):
         for message, expected in [("pureline-image-body-limit", "local_body_limit"),
@@ -212,6 +225,20 @@ class ProtocolPolicyTests(unittest.TestCase):
                 policy.next_layer(selection)
                 self.assertIs(selection.layer,selected)
 
+    def test_fast_refusal_only_for_selected_quic_in_tcp_mode(self):
+        for mode,enabled in [('auto',True),('tcp',False),('tcp',True)]:
+            with environment(http3=mode):
+                ctx.options.pureline_quic_fast_reject=enabled
+                ctx.master.event_loop=NS(time=lambda:0)
+                for kind in [policy_module.ClientQuicLayer,policy_module.ServerQuicLayer]:
+                    context=Context(client(transport='udp'),options.Options())
+                    selected=kind(context)
+                    if kind is policy_module.ServerQuicLayer:selected.child_layer=policy_module.ClientQuicLayer(context)
+                    selection=layer.NextLayer(context);selection.layer=selected
+                    policy_module.PurelineNetworkPolicy().next_layer(selection)
+                    if mode=='tcp' and enabled:self.assertIsInstance(selection.layer,policy_module.RefuseQuicLayer)
+                    else:self.assertIs(selection.layer,selected)
+
     def test_tcp_mode_clears_cached_alternatives_auto_preserves(self):
         for mode,expected in [("tcp","clear"),("auto",'h3=":443"')]:
             with environment(http3=mode):
@@ -243,6 +270,18 @@ class ProtocolPolicyTests(unittest.TestCase):
             with self.assertRaises(exceptions.OptionsError):policy.running()
             ctx.options.ssl_insecure=False;ctx.options.ignore_hosts=[".*"]
             with self.assertRaises(exceptions.OptionsError):policy.running()
+
+    def test_protocol_mode_cannot_silently_disagree_with_native_http3(self):
+        with environment():
+            policy=policy_module.PurelineNetworkPolicy()
+            ctx.options.http3=False
+            with self.assertRaises(exceptions.OptionsError):policy.running()
+            ctx.options.update=lambda **values: [setattr(ctx.options,k,v) for k,v in values.items()]
+            policy.configure({"pureline_http3_mode"})
+            self.assertTrue(ctx.options.http3)
+            ctx.options.pureline_http3_mode="tcp"
+            policy.configure({"pureline_http3_mode"})
+            self.assertFalse(ctx.options.http3)
 
 
 if __name__=="__main__":

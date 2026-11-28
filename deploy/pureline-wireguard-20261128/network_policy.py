@@ -14,7 +14,9 @@ import struct
 from mitmproxy import ctx, exceptions
 from mitmproxy.proxy import commands, events, layer
 from mitmproxy.proxy.layers import UDPLayer, RawQuicLayer
+from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
+from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
 
 EXPECTED_SOURCES = {
     "addons/next_layer.py": "b1d73d92b4c43c93956131bbf0ef0c05a36b668809dbe5035d76a9421394530d",
@@ -45,7 +47,7 @@ class PurelineNetworkPolicy:
         self.counts = Counter()
 
     def load(self, loader):
-        if not verify_transport_source():
+        if not verify_transport_source() or not verify_fallback_source():
             raise SystemExit(78)
         loader.add_option("pureline_http3_mode", str, os.environ.get("PURELINE_HTTP3_MODE", "auto"),
                           "auto inspects supported HTTP/3; tcp suppresses QUIC and clears H3 advertisements.",
@@ -53,10 +55,12 @@ class PurelineNetworkPolicy:
         loader.add_option("pureline_ipv6_dns", str, "unchanged",
                           "blocked removes IPv6 DNS answers only when client containment is separately enforced.",
                           choices=["unchanged", "blocked"])
+        loader.add_option("pureline_quic_fast_reject", bool, True,
+                          "In TCP mode, reject valid QUIC-v1 Initial packets immediately with CONNECTION_REFUSED.")
 
     def configure(self, updated):
-        if "pureline_http3_mode" in updated and ctx.options.pureline_http3_mode == "tcp":
-            ctx.options.update(http3=False)
+        if "pureline_http3_mode" in updated:
+            ctx.options.update(http3=ctx.options.pureline_http3_mode == "auto")
         if updated & {"ssl_insecure", "ignore_hosts", "allow_hosts", "udp_hosts", "http3", "pureline_http3_mode"}:
             self._validate()
 
@@ -75,6 +79,8 @@ class PurelineNetworkPolicy:
             raise exceptions.OptionsError("Pureline filtering must not allow transport bypass options")
         if ctx.options.pureline_http3_mode == "tcp" and ctx.options.http3:
             raise exceptions.OptionsError("Pureline TCP mode requires http3=false")
+        if ctx.options.pureline_http3_mode == "auto" and not ctx.options.http3:
+            raise exceptions.OptionsError("Pureline automatic mode requires http3=true")
 
     def next_layer(self, nextlayer):
         # ScriptLoader precedes the built-in NextLayer in 12.2.3. Invoke that
@@ -87,6 +93,11 @@ class PurelineNetworkPolicy:
                 self.counts["selector_unavailable_denied"] += 1
                 return
             selector.next_layer(nextlayer)
+        if (ctx.options.pureline_http3_mode == "tcp" and ctx.options.pureline_quic_fast_reject
+                and isinstance(nextlayer.layer, (ClientQuicLayer, ServerQuicLayer))):
+            nextlayer.layer = RefuseQuicLayer(nextlayer.context)
+            self.counts["quic_tcp_fallback_selected"] += 1
+            return
         # A selected layer has not consumed any bytes until all hooks return.
         if isinstance(nextlayer.layer, (UDPLayer, RawQuicLayer)):
             nextlayer.layer = DeniedDatagramLayer(nextlayer.context)

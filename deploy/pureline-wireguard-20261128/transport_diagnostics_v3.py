@@ -27,13 +27,15 @@ ALERTS = {
 CATEGORIES = frozenset(ALERTS.values()) | {
     "certificate_verification", "hostname_mismatch", "self_signed", "signature_or_cipher",
     "timeout", "reset", "connection_closed", "network_unreachable", "local_capacity",
-    "local_body_limit", "local_deadline", "local_cancel", "quic_protocol", "other",
+    "local_body_limit", "local_deadline", "local_cancel", "quic_protocol", "quic_untrusted_root", "other",
 }
 
 
 def error_category(value):
     """Never return any substring of an untrusted error message."""
     text = str(value or "").lower()[:8192]
+    if "quic_cert_root_not_known" in text:
+        return "quic_untrusted_root"
     # QUIC CRYPTO_ERROR is 0x100 + TLS alert. mitmproxy 12.2.3 serializes
     # unknown numeric codes as 'unknown error (0x...)'. Decode only this form.
     match = re.search(r"unknown error \(0x([0-9a-f]{1,4})\)", text)
@@ -152,6 +154,8 @@ class TransportDiagnostics:
     def _tls(self, data, side, failed):
         conn = data.conn
         start, end = getattr(conn, "timestamp_start", None), getattr(conn, "timestamp_tls_setup", None)
+        if failed and isinstance(start, (float, int)):
+            end = self.clock()
         elapsed = end - start if isinstance(start, (float, int)) and isinstance(end, (float, int)) else None
         self.mark("tls_failed" if failed else "tls_established", side=side,
                   transport=transport_of(conn, data), stage="handshake",

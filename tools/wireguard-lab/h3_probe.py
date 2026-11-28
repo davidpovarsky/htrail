@@ -70,8 +70,18 @@ async def fetch(args):
     cfg = QuicConfiguration(is_client=True, alpn_protocols=["h3"], server_name=args.server_name,
                             verify_mode=ssl.CERT_REQUIRED, idle_timeout=args.timeout)
     cfg.load_verify_locations(cafile=args.ca)
-    async with connect(args.host, args.port, configuration=cfg, create_protocol=Client) as client:
-        return await client.get(args.server_name, args.path)
+    created = []
+    def factory(*positional, **keywords):
+        client = Client(*positional, **keywords)
+        created.append(client)
+        return client
+    try:
+        async with connect(args.host, args.port, configuration=cfg, create_protocol=factory) as client:
+            return await client.get(args.server_name, args.path)
+    except Exception as error:
+        if created:
+            error.quic_close_code = created[0].close_code
+        raise
 
 
 def main():
@@ -90,7 +100,7 @@ def main():
         result = asyncio.run(asyncio.wait_for(fetch(args), args.timeout + 1))
         result["ok"] = 200 <= result["status"] < 400
     except Exception as error:
-        result = {"ok": False, "error_class": type(error).__name__}
+        result = {"ok": False, "error_class": type(error).__name__, "close_code": getattr(error,"quic_close_code",None)}
     result["total_ms"] = round((time.monotonic() - start) * 1000, 2)
     result["certificate_verification"] = "required"
     print(json.dumps(result, sort_keys=True))
