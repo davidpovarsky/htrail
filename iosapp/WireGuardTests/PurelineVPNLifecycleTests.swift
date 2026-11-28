@@ -294,6 +294,25 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         XCTAssertNotNil(subject.error)
     }
 
+    func testPreviewCannotMutateProfilesEvenWithPhysicalCapability() async {
+        #if DEBUG
+        let fixture = VPNFixture()
+        let subject = PurelineVPNCoordinator(backend: fixture, supportsTunnel: true,
+            useLaunchPreview: false, previewStateForTesting: "disconnected")
+        await subject.installRemote("No keys in this fixture")
+        _ = await subject.installLocal(port: 9090)
+        subject.requestConnection(.remote)
+        subject.requestDisconnect()
+        await subject.refresh()
+        subject.refreshTelemetry()
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
+        XCTAssertEqual(fixture.installs, 0)
+        XCTAssertEqual(fixture.onDemandSaves, 0)
+        XCTAssertNil(fixture.statisticsReply)
+        #endif
+    }
+
     func testDuplicateOwnedProfileStopsBeforeSelectedProfileIsAccepted() async {
         let fixture = VPNFixture(); fixture.emit(.remote, .connected)
         fixture.state.profiles.append(PurelineVPNProfileState(id: "duplicate", mode: .remote,

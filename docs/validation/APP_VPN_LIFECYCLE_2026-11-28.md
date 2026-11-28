@@ -181,12 +181,12 @@ this change adds no ATS exception and does not disable upstream TLS validation.
 The existing `PurelineWireGuardTests` suite retains parser/statistics controls,
 and its preference-failure case now targets the owning backend. New suites:
 
-- `PurelineVPNLifecycleTests`: 17 cases for all NE states, both switch
+- `PurelineVPNLifecycleTests`: 18 cases for all NE states, both switch
   directions, existing disconnecting state, a hold longer than the former
   three-second limit, on-demand failure, repeated taps, asynchronous
   cancellation, foreground adoption, duplicate-start prevention, stale
-  preference/counter data, watchdog recovery, filtering evidence, and duplicate
-  owned profiles.
+  preference/counter data, watchdog recovery, filtering evidence, duplicate
+  owned profiles, and a preview mutation refusal even with physical capability.
 - `PurelineRemoteHealthTests`: two cases covering valid readiness and rejection
   of wrong nonce/schema/manifest, stale/future time, unready status, unsupported
   coverage and oversized data.

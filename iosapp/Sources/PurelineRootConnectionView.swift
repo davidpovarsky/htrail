@@ -139,6 +139,7 @@ struct RootTabView: View {
 
     @MainActor
     private func refreshLocalEvidence() {
+        guard coordinator.previewName == nil else { return }
         #if !PURELINE_REMOTE_BUILD
         model.refreshCaptureStatus()
         let store = PurelineFilterConfigurationStore.shared

@@ -82,7 +82,8 @@ final class PurelineVPNCoordinator: ObservableObject {
          statisticsTimeout: TimeInterval = 5,
          healthLoader: @escaping () async throws -> PurelineRemoteHealth = { try await PurelineRemoteHealth.fetch() },
          initialMode: PurelineVPNMode? = nil,
-         useLaunchPreview: Bool = true) {
+         useLaunchPreview: Bool = true,
+         previewStateForTesting: String? = nil) {
         self.backend = backend ?? PurelineVPNSystem()
         self.tunnelSupported = supportsTunnel ?? Self.supportsTunnel
         self.operationTimeout = operationTimeout
@@ -91,7 +92,8 @@ final class PurelineVPNCoordinator: ObservableObject {
         selectedMode = initialMode ?? PurelineVPNMode(rawValue: UserDefaults.standard.string(forKey: "purelineSelectedMode") ?? "remote") ?? .remote
         self.backend.onChange = { [weak self] in self?.systemChanged() }
         #if DEBUG
-        if useLaunchPreview, let value = UserDefaults.standard.string(forKey: "purelineConnectionPreview") {
+        if let value = previewStateForTesting ?? (useLaunchPreview
+            ? UserDefaults.standard.string(forKey: "purelineConnectionPreview") : nil) {
             previewName = value
             selectedMode = PurelineVPNMode(rawValue: UserDefaults.standard.string(forKey: "purelinePreviewMode") ?? "remote") ?? .remote
             applyPreview(value)
@@ -369,6 +371,9 @@ final class PurelineVPNCoordinator: ObservableObject {
     }
 
     private func installProfile(_ operation: () async throws -> Void) async {
+        guard previewName == nil else {
+            error = "Profile installation is unavailable in a UI preview."; return
+        }
         // Join an in-flight read before taking the preference mutation lease.
         // refresh() completes after that serialized read has been published.
         await refresh()
