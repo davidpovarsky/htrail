@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:24:16.905155+00:00",
+  "frozen_runtime_before_selection": "ad694cd7d930ee711c714b475d17ce19a64b4812",
+  "actual_model_inference": false,
+  "labels_provisional_before_visual_review": true,
+  "seeds": [
+    [
+      "The Police",
+      "allow",
+      "group"
+    ],
+    [
+      "The Temptations",
+      "allow",
+      "group"
+    ],
+    [
+      "Traveling Wilburys",
+      "allow",
+      "group"
+    ],
+    [
+      "Four Tops",
+      "allow",
+      "group"
+    ],
+    [
+      "John Coltrane",
+      "allow",
+      "portrait"
+    ],
+    [
+      "Red fox",
+      "allow",
+      "nature"
+    ],
+    [
+      "Orca",
+      "allow",
+      "nature"
+    ],
+    [
+      "Giraffe",
+      "allow",
+      "nature"
+    ],
+    [
+      "Grand Canyon",
+      "allow",
+      "nature"
+    ],
+    [
+      "Namib",
+      "allow",
+      "nature"
+    ],
+    [
+      "Metronome",
+      "allow",
+      "object"
+    ],
+    [
+      "Compass",
+      "allow",
+      "object"
+    ],
+    [
+      "Orrery",
+      "allow",
+      "object"
+    ],
+    [
+      "Camera lens",
+      "allow",
+      "object"
+    ],
+    [
+      "Abacus",
+      "allow",
+      "object"
+    ],
+    [
+      "The Basket of Apples",
+      "allow",
+      "illustration"
+    ],
+    [
+      "The Great Piece of Turf",
+      "allow",
+      "illustration"
+    ],
+    [
+      "The Goldfinch (painting)",
+      "allow",
+      "illustration"
+    ],
+    [
+      "Mont Sainte-Victoire (Cézanne)",
+      "allow",
+      "illustration"
+    ],
+    [
+      "Composition with Red Blue and Yellow",
+      "allow",
+      "illustration"
+    ],
+    [
+      "Girls' Generation",
+      "block",
+      "group"
+    ],
+    [
+      "Twice",
+      "block",
+      "group"
+    ],
+    [
+      "Mamamoo",
+      "block",
+      "group"
+    ],
+    [
+      "Dreamcatcher (group)",
+      "block",
+      "group"
+    ],
+    [
+      "Red Velvet (group)",
+      "block",
+      "group"
+    ],
+    [
+      "The Pussycat Dolls",
+      "block",
+      "group"
+    ],
+    [
+      "Scissor Sisters",
+      "block",
+      "group"
+    ],
+    [
+      "Ace of Base",
+      "block",
+      "group"
+    ],
+    [
+      "Aqua (band)",
+      "block",
+      "group"
+    ],
+    [
+      "The Chicks",
+      "block",
+      "group"
+    ],
+    [
+      "The Music Lesson",
+      "block",
+      "illustration"
+    ],
+    [
+      "The Love Letter (Vermeer)",
+      "block",
+      "illustration"
+    ],
+    [
+      "At the Moulin Rouge",
+      "block",
+      "complex-illustration"
+    ],
+    [
+      "The Two Fridas",
+      "block",
+      "complex-illustration"
+    ],
+    [
+      "Judith Slaying Holofernes (Artemisia Gentileschi, Naples)",
+      "block",
+      "complex-illustration"
+    ],
+    [
+      "Ophelia (painting)",
+      "block",
+      "illustration"
+    ],
+    [
+      "The Crystal Ball",
+      "block",
+      "illustration"
+    ],
+    [
+      "Portrait of Adele Bloch-Bauer I",
+      "block",
+      "illustration"
+    ],
+    [
+      "Girl with Peaches",
+      "block",
+      "illustration"
+    ],
+    [
+      "The Sleeping Gypsy",
+      "block",
+      "complex-illustration"
+    ]
+  ],
+  "rule": "Keep all available distinct nonoverlapping source images, log missing/source-overlap before inference. No model-dependent replacement or exclusion. Hold first evaluation until parent approves frozen V4 or reviewed candidate."
+}
