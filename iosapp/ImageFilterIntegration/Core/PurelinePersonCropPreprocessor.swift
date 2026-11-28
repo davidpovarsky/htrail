@@ -1,8 +1,9 @@
 import CoreGraphics
 import Foundation
 
-/// Protect only a face that the unchanged center crop would demonstrably remove.
-/// Faceless, square and already-covered crops keep the exact vendor input image.
+/// A whole-image fallback must retain its full source frame. For actual person
+/// or face crops, protect only a detected face that center cropping would remove;
+/// faceless, square and already-covered person crops retain the vendor input.
 nonisolated enum PurelinePersonCropPreprocessor {
     enum Failure: Error { case invalidGeometry, allocationFailed }
 
@@ -37,7 +38,10 @@ nonisolated enum PurelinePersonCropPreprocessor {
     /// of a tall source image. NudeNet retains the unmodified original crop.
     static func prepare(_ crop: PersonCrop, sourceFaceRects: [CGRect], cropFaceRects: [CGRect]) throws -> (crop: PersonCrop, padded: Bool) {
         let localFaces = cropFaceRects.map { $0.offsetBy(dx: crop.pixelRect.minX, dy: crop.pixelRect.minY) }
-        guard needsPadding(cropRect: crop.pixelRect, faceRects: sourceFaceRects + localFaces) else { return (crop, false) }
+        let wholeFrameRequiresFit = crop.detectionSource == .wholeImageFallback
+            && crop.image.width != crop.image.height
+        guard wholeFrameRequiresFit || needsPadding(cropRect: crop.pixelRect, faceRects: sourceFaceRects + localFaces)
+        else { return (crop, false) }
         guard crop.image.width > 0, crop.image.height > 0 else { throw Failure.invalidGeometry }
         let size = 256
         guard let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8,

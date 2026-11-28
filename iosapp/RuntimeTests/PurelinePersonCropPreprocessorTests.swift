@@ -102,22 +102,66 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         XCTAssertFalse(centered.padded)
     }
 
-    private func makeCrop(width: Int, height: Int, origin: CGPoint = .zero, coloredEnds: Bool = false) throws -> PersonCrop {
+    func testWholeImageFallbackRetainsBothEndsWithoutARecognizedFace() throws {
+        for dimensions in [(40, 120), (120, 40)] {
+            let crop = try makeCrop(width: dimensions.0, height: dimensions.1,
+                coloredEnds: true, source: .wholeImageFallback)
+            let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
+            XCTAssertTrue(output.padded)
+            XCTAssertEqual(output.crop.image.width, 256)
+            XCTAssertEqual(output.crop.image.height, 256)
+            XCTAssertEqual(output.crop.id, crop.id)
+            XCTAssertEqual(output.crop.detectionSource, .wholeImageFallback)
+            XCTAssertEqual(output.crop.pixelRect, crop.pixelRect)
+            XCTAssertEqual(output.crop.sourceBoundingBox, crop.sourceBoundingBox)
+            let portrait = dimensions.1 > dimensions.0
+            let firstSource = try pixel(crop.image, x: portrait ? 20 : 5, y: portrait ? 5 : 20)
+            let lastSource = try pixel(crop.image, x: portrait ? 20 : 114, y: portrait ? 114 : 20)
+            let firstOutput = try pixel(output.crop.image, x: portrait ? 128 : 10, y: portrait ? 10 : 128)
+            let lastOutput = try pixel(output.crop.image, x: portrait ? 128 : 244, y: portrait ? 244 : 128)
+            for channel in 0..<3 {
+                XCTAssertEqual(Double(firstOutput[channel]), Double(firstSource[channel]), accuracy: 2)
+                XCTAssertEqual(Double(lastOutput[channel]), Double(lastSource[channel]), accuracy: 2)
+            }
+            XCTAssertNotEqual(Array(firstSource.prefix(3)), Array(lastSource.prefix(3)))
+        }
+    }
+
+    func testSquareWholeImageFallbackPreservesExactInput() throws {
+        let crop = try makeCrop(width: 80, height: 80, source: .wholeImageFallback)
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
+        XCTAssertFalse(output.padded)
+        XCTAssertTrue(output.crop.image === crop.image)
+    }
+
+    func testWholeImageRuleDoesNotApplyToFacelessHumanOrFaceCrops() throws {
+        for source in [DetectionSource.humanRectangle, .faceFallback] {
+            let crop = try makeCrop(width: 120, height: 40, source: source)
+            let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
+            XCTAssertFalse(output.padded)
+            XCTAssertTrue(output.crop.image === crop.image)
+        }
+    }
+
+    private func makeCrop(width: Int, height: Int, origin: CGPoint = .zero, coloredEnds: Bool = false,
+                          source: DetectionSource = .humanRectangle) throws -> PersonCrop {
         let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
             bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
         context.setFillColor(CGColor(gray: 0.5, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         if coloredEnds {
             context.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
-            context.fill(CGRect(x: 0, y: 0, width: width, height: 20))
+            context.fill(width > height ? CGRect(x: 0, y: 0, width: 20, height: height)
+                : CGRect(x: 0, y: 0, width: width, height: 20))
             context.setFillColor(CGColor(red: 0, green: 0, blue: 1, alpha: 1))
-            context.fill(CGRect(x: 0, y: height - 20, width: width, height: 20))
+            context.fill(width > height ? CGRect(x: width - 20, y: 0, width: 20, height: height)
+                : CGRect(x: 0, y: height - 20, width: width, height: 20))
         }
         return PersonCrop(id: UUID(), image: try XCTUnwrap(context.makeImage()),
             sourceBoundingBox: CGRect(x: 0, y: 0, width: 1, height: 1),
             expandedBoundingBox: CGRect(x: 0, y: 0, width: 1, height: 1),
             pixelRect: CGRect(x: origin.x, y: origin.y, width: CGFloat(width), height: CGFloat(height)),
-            detectionConfidence: 0.9, detectionSource: .humanRectangle)
+            detectionConfidence: 0.9, detectionSource: source)
     }
 
     private func pixel(_ image: CGImage, x: Int, y: Int) throws -> [UInt8] {

@@ -427,6 +427,20 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertTrue(result.coverage.reasons.contains("inspection-cancelled"))
     }
 
+    func testWholeImageFallbackPassesTheFullFrameAndReportsItsOwnCounter() async throws {
+        let calls = Calls()
+        var driver = Self.driver(people: [])
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 120, height: 40)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.wholeImagePreservingCropCount, 1)
+        XCTAssertEqual(result.coverage.facePreservingCropCount, 0)
+        let sizes = await calls.mobileSizes, sources = await calls.mobileSources
+        XCTAssertEqual(sizes, [[256, 256]])
+        XCTAssertEqual(sources, [.wholeImageFallback])
+    }
+
     private func classify(_ driver: PurelineNativeInferenceDriver,
                           configuration: PurelineFilterConfiguration = .builtIn,
                           width: Int = 80, height: Int = 80) async throws -> DirectImageSafetyDecision {

@@ -350,7 +350,7 @@ public actor DirectImageSafetyAnalyzer {
                 do {
                     let value = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: sourceFaces, cropFaceRects: cropFaces)
                     prepared = value.crop
-                    if value.padded { proof.recordPaddedCrop() }
+                    if value.padded { proof.recordPaddedCrop(wholeImage: crop.detectionSource == .wholeImageFallback) }
                 } catch { proof.record(.preprocessingFailed); continue }
                 if !modelsRun.contains("MobileCLIP2-S2") { modelsRun.append("MobileCLIP2-S2") }
                 do {

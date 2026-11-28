@@ -288,3 +288,34 @@ are retained under `native-coverage-20261128/nudenet-confidence`. The transient
 raw tensors remain in the owned diagnostic evidence directories recorded by the
 receipts; no browsing image, URL, credential or model tensor is added to product
 telemetry.
+
+## Separate whole-image fallback coverage correction
+
+This geometry delta follows the independently frozen confidence decoder. A
+`.wholeImageFallback` detection explicitly represents the entire decoded frame,
+but passing a rectangular frame unchanged to Vendor MobileCLIP invokes its
+center-square transform. With no recognized face to trigger the earlier
+conditional preservation rule, that discards parts of the fallback's stated
+input. For example, the unchanged Nighthawks fixture is 960x524 and its center
+square contains only 54.58% of the source area. The La Grande Jatte fixture is
+960x639 and retains 66.56%; the allow-class object fixture is 250x156 and retains
+62.4%. These measurements demonstrate lost spatial coverage; they do not prove
+that a particular classification will improve.
+
+The new rule applies only to a nonsquare `.wholeImageFallback`: fit the full
+aspect ratio into the existing fixed 256x256 destination with black margins.
+Square fallback images are unchanged. Actual human and face-fallback crops keep
+the existing conditional face-preservation rule, including exact unchanged input
+for faceless crops and the men-03 edge-crop control. No new crop, detector,
+inference call, threshold, source-specific policy, Vendor edit or full-size
+square allocation is introduced.
+
+`wholeImagePreservingCropCount` and the corresponding bounded bridge diagnostic
+distinguish this source rule from `facePreservingCropCount`. The original frozen
+quality harness remains unchanged; its allow-list therefore still reports the
+older face counter, while the new dedicated control checks the new counter.
+Four added controls verify landscape/portrait endpoint retention, square input
+identity, the exclusion of faceless actual-person crops, and the actual analyzer's
+full-frame model input/source/counter. The confidence-only replay must finish
+first, followed by a separate replay of the same 41 fixtures for this geometry
+delta. Neither pending replay is marked passed here.

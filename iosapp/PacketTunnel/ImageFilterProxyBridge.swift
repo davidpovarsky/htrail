@@ -161,6 +161,7 @@ enum ImageFilterProxyBridge {
                 "facePreservingCrops": String(decision.coverage.facePreservingCropCount),
                 "uncoveredFaces": String(decision.coverage.uncoveredFaceCount),
                 "supplementalFaceRegions": String(decision.coverage.supplementalFaceRegionCount),
+                "wholeImagePreservingCrops": String(decision.coverage.wholeImagePreservingCropCount),
                 "coverageReasons": decision.coverage.reasons.joined(separator: ","),
                 "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
             ])
