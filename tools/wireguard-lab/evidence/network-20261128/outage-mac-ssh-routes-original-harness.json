@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "captured_at": "2026-11-28T21:10:13.340377+00:00",
+  "probes": [
+    {
+      "route": "existing-tailnet",
+      "tcp_connected": false,
+      "error_class": "timeout",
+      "elapsed_ms": 5007.9
+    },
+    {
+      "route": "OCI-verified-public",
+      "tcp_connected": false,
+      "error_class": "timeout",
+      "elapsed_ms": 3076.1
+    }
+  ]
+}

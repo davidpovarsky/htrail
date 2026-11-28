@@ -1,0 +1,1711 @@
+{
+  "engine" : "Native macOS WKWebView",
+  "global_trust_modified" : false,
+  "health" : {
+    "coverage" : {
+      "ipv4" : "filtered",
+      "ipv6" : "unsupported"
+    },
+    "ready" : true,
+    "runtime_manifest" : "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120",
+    "schema" : 1,
+    "timestamp" : 1795899365,
+    "verified" : true
+  },
+  "http3_browser_coverage" : false,
+  "lab_ca_sha256" : "2741003628b170f6f44723078914efb226b570d8f48e1e731023ed973906b596",
+  "mode" : "browse",
+  "not_physical_ipad_or_safari" : true,
+  "os" : "Version 27.0 (Build 26A428)",
+  "passed" : false,
+  "persistent_store" : false,
+  "privacy" : "Only fixed public test labels and aggregate timings/counts; no URLs, DOM text, cookies, or raw errors recorded",
+  "proxy_failover" : false,
+  "results" : [
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 917,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 587,
+        "firstDOMContentObservedMs" : 436,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 0,
+        "javascriptEvaluated" : true,
+        "linkCount" : 1,
+        "navigation" : {
+          "domContentLoadedMs" : 570,
+          "domInteractiveMs" : 570,
+          "loadEventMs" : 573,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 372,
+          "responseStartMs" : 372,
+          "transferBytes" : 652
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 1,
+        "resourceProtocols" : {
+          "h2" : 1
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "script" : {
+            "count" : 1,
+            "durationSumMs" : 176,
+            "maxDurationMs" : 176,
+            "transferBytes" : 1697
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 2,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 917,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 587,
+        "firstDOMContentObservedMs" : 436,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 0,
+        "javascriptEvaluated" : true,
+        "linkCount" : 1,
+        "navigation" : {
+          "domContentLoadedMs" : 570,
+          "domInteractiveMs" : 570,
+          "loadEventMs" : 573,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 372,
+          "responseStartMs" : 372,
+          "transferBytes" : 652
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 1,
+        "resourceProtocols" : {
+          "h2" : 1
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "script" : {
+            "count" : 1,
+            "durationSumMs" : 176,
+            "maxDurationMs" : 176,
+            "transferBytes" : 1697
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 2,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_passed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : false,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 6140.5230760574341,
+      "label" : "example",
+      "navigation_status" : 200,
+      "passed" : true,
+      "repeat" : 1,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 917,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 176,
+        "firstDOMContentObservedMs" : 222,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 0,
+        "javascriptEvaluated" : true,
+        "linkCount" : 1,
+        "navigation" : {
+          "domContentLoadedMs" : 172,
+          "domInteractiveMs" : 172,
+          "loadEventMs" : 173,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 168,
+          "responseStartMs" : 96,
+          "transferBytes" : 652
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 1,
+        "resourceProtocols" : {
+          "unknown" : 1
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "script" : {
+            "count" : 1,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 2,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 917,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 176,
+        "firstDOMContentObservedMs" : 222,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 0,
+        "javascriptEvaluated" : true,
+        "linkCount" : 1,
+        "navigation" : {
+          "domContentLoadedMs" : 172,
+          "domInteractiveMs" : 172,
+          "loadEventMs" : 173,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 168,
+          "responseStartMs" : 96,
+          "transferBytes" : 652
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 1,
+        "resourceProtocols" : {
+          "unknown" : 1
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "script" : {
+            "count" : 1,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 2,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_passed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : false,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 5518.8219547271729,
+      "label" : "example",
+      "navigation_status" : 200,
+      "passed" : true,
+      "repeat" : 2,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 0,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 0,
+        "firstContentfulPaintMs" : null,
+        "firstDOMContentObservedMs" : null,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 0,
+        "navigation" : {
+          "domContentLoadedMs" : 9,
+          "domInteractiveMs" : 9,
+          "loadEventMs" : 0,
+          "nextHopProtocol" : "http/1.1",
+          "responseEndMs" : 4,
+          "responseStartMs" : 0,
+          "transferBytes" : 2200
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 0,
+        "resourceProtocols" : {
+
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 1,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 0,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 0,
+        "firstContentfulPaintMs" : null,
+        "firstDOMContentObservedMs" : null,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 0,
+        "navigation" : {
+          "domContentLoadedMs" : 9,
+          "domInteractiveMs" : 9,
+          "loadEventMs" : 0,
+          "nextHopProtocol" : "http/1.1",
+          "responseEndMs" : 4,
+          "responseStartMs" : 0,
+          "transferBytes" : 2200
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 0,
+        "resourceProtocols" : {
+
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 1,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_failed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : false,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 6661.4559888839722,
+      "label" : "neverssl",
+      "navigation_status" : 200,
+      "passed" : false,
+      "repeat" : 1,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 0,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 0,
+        "firstContentfulPaintMs" : null,
+        "firstDOMContentObservedMs" : null,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 0,
+        "navigation" : {
+          "domContentLoadedMs" : 9,
+          "domInteractiveMs" : 9,
+          "loadEventMs" : 0,
+          "nextHopProtocol" : "http/1.1",
+          "responseEndMs" : 4,
+          "responseStartMs" : 0,
+          "transferBytes" : 2200
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 0,
+        "resourceProtocols" : {
+
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 1,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 0,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 0,
+        "firstContentfulPaintMs" : null,
+        "firstDOMContentObservedMs" : null,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 0,
+        "navigation" : {
+          "domContentLoadedMs" : 9,
+          "domInteractiveMs" : 9,
+          "loadEventMs" : 0,
+          "nextHopProtocol" : "http/1.1",
+          "responseEndMs" : 4,
+          "responseStartMs" : 0,
+          "transferBytes" : 2200
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 0,
+        "resourceProtocols" : {
+
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 1,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_failed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : false,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 53212.716937065125,
+      "label" : "neverssl",
+      "navigation_status" : null,
+      "passed" : false,
+      "repeat" : 2,
+      "timed_out" : true,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 90868,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 1572,
+        "firstDOMContentObservedMs" : 1008,
+        "firstImageObservedMs" : 1596,
+        "firstVisibleImageObservedMs" : 1599,
+        "imageCount" : 62,
+        "imagesComplete" : 6,
+        "imagesFailed" : 0,
+        "imagesPending" : 56,
+        "inlineScriptCount" : 4,
+        "javascriptEvaluated" : true,
+        "linkCount" : 2545,
+        "navigation" : {
+          "domContentLoadedMs" : 1426,
+          "domInteractiveMs" : 1426,
+          "loadEventMs" : 2817,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 1276,
+          "responseStartMs" : 876,
+          "transferBytes" : 169685
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 25,
+        "resourceProtocols" : {
+          "h2" : 22,
+          "unknown" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 11,
+            "durationSumMs" : 10781,
+            "maxDurationMs" : 1318,
+            "transferBytes" : 3954
+          },
+          "img" : {
+            "count" : 6,
+            "durationSumMs" : 2300,
+            "maxDurationMs" : 1029,
+            "transferBytes" : 22758
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 923,
+            "maxDurationMs" : 462,
+            "transferBytes" : 27912
+          },
+          "script" : {
+            "count" : 6,
+            "durationSumMs" : 1580,
+            "maxDurationMs" : 461,
+            "transferBytes" : 284549
+          }
+        },
+        "scrollHeight" : 37620,
+        "scrollY" : 1640,
+        "stylesheetCount" : 17,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 90868,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 1572,
+        "firstDOMContentObservedMs" : 1008,
+        "firstImageObservedMs" : 1596,
+        "firstVisibleImageObservedMs" : 1599,
+        "imageCount" : 62,
+        "imagesComplete" : 5,
+        "imagesFailed" : 0,
+        "imagesPending" : 57,
+        "inlineScriptCount" : 4,
+        "javascriptEvaluated" : true,
+        "linkCount" : 2545,
+        "navigation" : {
+          "domContentLoadedMs" : 1426,
+          "domInteractiveMs" : 1426,
+          "loadEventMs" : 2817,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 1276,
+          "responseStartMs" : 876,
+          "transferBytes" : 169685
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 24,
+        "resourceProtocols" : {
+          "h2" : 22,
+          "unknown" : 2
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 11,
+            "durationSumMs" : 10781,
+            "maxDurationMs" : 1318,
+            "transferBytes" : 3954
+          },
+          "img" : {
+            "count" : 5,
+            "durationSumMs" : 2300,
+            "maxDurationMs" : 1029,
+            "transferBytes" : 22758
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 923,
+            "maxDurationMs" : 462,
+            "transferBytes" : 27912
+          },
+          "script" : {
+            "count" : 6,
+            "durationSumMs" : 1580,
+            "maxDurationMs" : 461,
+            "transferBytes" : 284549
+          }
+        },
+        "scrollHeight" : 37620,
+        "scrollY" : 0,
+        "stylesheetCount" : 17,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 4,
+        "visibleImagesComplete" : 4
+      },
+      "captcha" : false,
+      "classification" : "content_checks_passed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : true,
+        "scroll_needed" : true,
+        "some_image_loaded" : true,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 8218.5870409011841,
+      "label" : "wikipedia",
+      "navigation_status" : 200,
+      "passed" : true,
+      "repeat" : 1,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 90868,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 278,
+        "firstDOMContentObservedMs" : 294,
+        "firstImageObservedMs" : 294,
+        "firstVisibleImageObservedMs" : 294,
+        "imageCount" : 62,
+        "imagesComplete" : 6,
+        "imagesFailed" : 0,
+        "imagesPending" : 56,
+        "inlineScriptCount" : 4,
+        "javascriptEvaluated" : true,
+        "linkCount" : 2545,
+        "navigation" : {
+          "domContentLoadedMs" : 598,
+          "domInteractiveMs" : 598,
+          "loadEventMs" : 1024,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 581,
+          "responseStartMs" : 160,
+          "transferBytes" : 169685
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 25,
+        "resourceProtocols" : {
+          "h2" : 6,
+          "unknown" : 19
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 11,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "img" : {
+            "count" : 6,
+            "durationSumMs" : 394,
+            "maxDurationMs" : 394,
+            "transferBytes" : 13314
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "script" : {
+            "count" : 6,
+            "durationSumMs" : 1239,
+            "maxDurationMs" : 388,
+            "transferBytes" : 170692
+          }
+        },
+        "scrollHeight" : 37620,
+        "scrollY" : 1640,
+        "stylesheetCount" : 17,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 90868,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 1,
+        "firstContentfulPaintMs" : 278,
+        "firstDOMContentObservedMs" : 294,
+        "firstImageObservedMs" : 294,
+        "firstVisibleImageObservedMs" : 294,
+        "imageCount" : 62,
+        "imagesComplete" : 5,
+        "imagesFailed" : 0,
+        "imagesPending" : 57,
+        "inlineScriptCount" : 4,
+        "javascriptEvaluated" : true,
+        "linkCount" : 2545,
+        "navigation" : {
+          "domContentLoadedMs" : 598,
+          "domInteractiveMs" : 598,
+          "loadEventMs" : 1024,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 581,
+          "responseStartMs" : 160,
+          "transferBytes" : 169685
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 24,
+        "resourceProtocols" : {
+          "h2" : 6,
+          "unknown" : 18
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 11,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "img" : {
+            "count" : 5,
+            "durationSumMs" : 394,
+            "maxDurationMs" : 394,
+            "transferBytes" : 13314
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "script" : {
+            "count" : 6,
+            "durationSumMs" : 1239,
+            "maxDurationMs" : 388,
+            "transferBytes" : 170692
+          }
+        },
+        "scrollHeight" : 37620,
+        "scrollY" : 0,
+        "stylesheetCount" : 17,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 4,
+        "visibleImagesComplete" : 4
+      },
+      "captcha" : false,
+      "classification" : "content_checks_passed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : true,
+        "scroll_needed" : true,
+        "some_image_loaded" : true,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 6667.6499843597412,
+      "label" : "wikipedia",
+      "navigation_status" : 200,
+      "passed" : true,
+      "repeat" : 2,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 94,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 1377,
+        "firstDOMContentObservedMs" : 736,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 9,
+        "javascriptEvaluated" : true,
+        "linkCount" : 7,
+        "navigation" : {
+          "domContentLoadedMs" : 1348,
+          "domInteractiveMs" : 1348,
+          "loadEventMs" : 1694,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 756,
+          "responseStartMs" : 607,
+          "transferBytes" : 32469
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 10,
+        "resourceProtocols" : {
+          "h2" : 6,
+          "unknown" : 4
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 2,
+            "durationSumMs" : 1843,
+            "maxDurationMs" : 957,
+            "transferBytes" : 15377
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 722,
+            "maxDurationMs" : 642,
+            "transferBytes" : 300
+          },
+          "other" : {
+            "count" : 2,
+            "durationSumMs" : 926,
+            "maxDurationMs" : 504,
+            "transferBytes" : 600
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 829,
+            "maxDurationMs" : 573,
+            "transferBytes" : 101610
+          },
+          "xmlhttprequest" : {
+            "count" : 2,
+            "durationSumMs" : 1682,
+            "maxDurationMs" : 927,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 3,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 94,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 1377,
+        "firstDOMContentObservedMs" : 736,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 9,
+        "javascriptEvaluated" : true,
+        "linkCount" : 7,
+        "navigation" : {
+          "domContentLoadedMs" : 1348,
+          "domInteractiveMs" : 1348,
+          "loadEventMs" : 1694,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 756,
+          "responseStartMs" : 607,
+          "transferBytes" : 32469
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 9,
+        "resourceProtocols" : {
+          "h2" : 6,
+          "unknown" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 2,
+            "durationSumMs" : 1843,
+            "maxDurationMs" : 957,
+            "transferBytes" : 15377
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 722,
+            "maxDurationMs" : 642,
+            "transferBytes" : 300
+          },
+          "other" : {
+            "count" : 2,
+            "durationSumMs" : 926,
+            "maxDurationMs" : 504,
+            "transferBytes" : 600
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 829,
+            "maxDurationMs" : 573,
+            "transferBytes" : 101610
+          },
+          "xmlhttprequest" : {
+            "count" : 1,
+            "durationSumMs" : 927,
+            "maxDurationMs" : 927,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 3,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_failed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 7106.8370342254639,
+      "label" : "google_images",
+      "navigation_status" : 200,
+      "passed" : false,
+      "repeat" : 1,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 94,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 317,
+        "firstDOMContentObservedMs" : 341,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 9,
+        "javascriptEvaluated" : true,
+        "linkCount" : 7,
+        "navigation" : {
+          "domContentLoadedMs" : 374,
+          "domInteractiveMs" : 374,
+          "loadEventMs" : 404,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 373,
+          "responseStartMs" : 277,
+          "transferBytes" : 32477
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 9,
+        "resourceProtocols" : {
+          "h2" : 1,
+          "unknown" : 8
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "other" : {
+            "count" : 1,
+            "durationSumMs" : 446,
+            "maxDurationMs" : 446,
+            "transferBytes" : 300
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "xmlhttprequest" : {
+            "count" : 2,
+            "durationSumMs" : 522,
+            "maxDurationMs" : 276,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 3,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 94,
+        "captchaDetected" : false,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 317,
+        "firstDOMContentObservedMs" : 341,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 9,
+        "javascriptEvaluated" : true,
+        "linkCount" : 7,
+        "navigation" : {
+          "domContentLoadedMs" : 374,
+          "domInteractiveMs" : 374,
+          "loadEventMs" : 404,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 373,
+          "responseStartMs" : 277,
+          "transferBytes" : 32477
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 9,
+        "resourceProtocols" : {
+          "h2" : 1,
+          "unknown" : 8
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "css" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "link" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "other" : {
+            "count" : 1,
+            "durationSumMs" : 446,
+            "maxDurationMs" : 446,
+            "transferBytes" : 300
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 0,
+            "maxDurationMs" : 0,
+            "transferBytes" : 0
+          },
+          "xmlhttprequest" : {
+            "count" : 2,
+            "durationSumMs" : 522,
+            "maxDurationMs" : 276,
+            "transferBytes" : 0
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 3,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : false,
+      "classification" : "content_checks_failed",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : true
+      },
+      "elapsed_ms" : 5642.11106300354,
+      "label" : "google_images",
+      "navigation_status" : 200,
+      "passed" : false,
+      "repeat" : 2,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 335,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 0,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 0,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "interactive",
+        "resourceCount" : 1,
+        "resourceProtocols" : {
+          "h2" : 1
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "script" : {
+            "count" : 1,
+            "durationSumMs" : 259,
+            "maxDurationMs" : 259,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : true,
+      "classification" : "captcha",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : false
+      },
+      "elapsed_ms" : 5804.3420314788818,
+      "label" : "google_images_query",
+      "navigation_status" : 429,
+      "passed" : false,
+      "repeat" : 1,
+      "timed_out" : false,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : true,
+      "classification" : "captcha",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : false
+      },
+      "elapsed_ms" : 53235.440015792847,
+      "label" : "google_images_query",
+      "navigation_status" : null,
+      "passed" : false,
+      "repeat" : 2,
+      "timed_out" : true,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : true,
+      "classification" : "captcha",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : false
+      },
+      "elapsed_ms" : 53216.907978057861,
+      "label" : "commons",
+      "navigation_status" : null,
+      "passed" : false,
+      "repeat" : 1,
+      "timed_out" : true,
+      "trust_rejections" : 0
+    },
+    {
+      "after_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "before_scroll" : {
+        "bodyCharacters" : 336,
+        "captchaDetected" : true,
+        "consentDetected" : false,
+        "errorEvents" : 1,
+        "externalScriptElements" : 2,
+        "firstContentfulPaintMs" : 988,
+        "firstDOMContentObservedMs" : 1029,
+        "firstImageObservedMs" : null,
+        "firstVisibleImageObservedMs" : null,
+        "imageCount" : 0,
+        "imagesComplete" : 0,
+        "imagesFailed" : 0,
+        "imagesPending" : 0,
+        "inlineScriptCount" : 1,
+        "javascriptEvaluated" : true,
+        "linkCount" : 3,
+        "navigation" : {
+          "domContentLoadedMs" : 979,
+          "domInteractiveMs" : 979,
+          "loadEventMs" : 4680,
+          "nextHopProtocol" : "h2",
+          "responseEndMs" : 975,
+          "responseStartMs" : 881,
+          "transferBytes" : 3703
+        },
+        "offlineMarker" : false,
+        "paintTimingSupported" : true,
+        "readyState" : "complete",
+        "resourceCount" : 3,
+        "resourceProtocols" : {
+          "h2" : 3
+        },
+        "resourceStatusClasses" : {
+
+        },
+        "resourceTypes" : {
+          "iframe" : {
+            "count" : 1,
+            "durationSumMs" : 293,
+            "maxDurationMs" : 293,
+            "transferBytes" : 27545
+          },
+          "script" : {
+            "count" : 2,
+            "durationSumMs" : 933,
+            "maxDurationMs" : 674,
+            "transferBytes" : 964
+          }
+        },
+        "scrollHeight" : 820,
+        "scrollY" : 0,
+        "stylesheetCount" : 0,
+        "unhandledRejections" : 0,
+        "viewportHeight" : 820,
+        "visibleImages" : 0,
+        "visibleImagesComplete" : 0
+      },
+      "captcha" : true,
+      "classification" : "captcha",
+      "consent_interstitial" : false,
+      "content_checks" : {
+        "image_page" : true,
+        "scroll_moved" : false,
+        "scroll_needed" : false,
+        "some_image_loaded" : false,
+        "stylesheet_present" : false
+      },
+      "elapsed_ms" : 53218.230962753296,
+      "label" : "commons",
+      "navigation_status" : null,
+      "passed" : false,
+      "repeat" : 2,
+      "timed_out" : true,
+      "trust_rejections" : 0
+    }
+  ],
+  "schema" : 1,
+  "timestamp" : "2026-11-28T21:00:30Z",
+  "transport_scope" : "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only",
+  "trust_challenges" : {
+    "accepted" : 9,
+    "other_challenge_rejected" : 0,
+    "rejected" : 0
+  },
+  "trust_error_codes" : {
+
+  }
+}

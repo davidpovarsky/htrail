@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "files": {
+    "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+    "pureline_quic_fallback.py": "c1c4e6a9054a8812a655ebd21eb7a5cb99379c74a2322bbef237f8e4d492248f",
+    "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "requirements-svg.lock": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+    "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+    "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "network_policy.py": "6cfce6e6ea73898bd1f89c96d78c11d5ab84d191a41d34329d729b5eeb86615b",
+    "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463",
+    "downstream/animation_pipeline.py": "13eb1d0fb5cfc478c6701c4abfeb1454228e87609c5832e794d722a61e317866",
+    "downstream/coverage_pipeline.py": "8b0f29e331c8703716a56d38dff252e9471b389b3ec3274bfa8efddcf6e82c8e",
+    "downstream/pureline_addon_candidate.py": "a2ed900bb90163cd50f981782b99e4b6bbcb8e363bbbf0d678b5845973dc51ae",
+    "downstream/pureline_addon_v2.py": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+    "downstream/worker_protocol.py": "ad5665429f3dd69586e8595603d67738078dec1116653a0b48ccb213741a8ecb",
+    "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "downstream/runtime_factory.py": "00b03cc35e43d6ce8c6e49da5a96414c77963689d5a58de67582be9f5affeef2",
+    "downstream/http_input.py": "089f3f7f86fbca039f4d01bfc277382f9b02887d4ebe30f5277be7249e99cde4",
+    "downstream/http-serialization.patch": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+    "downstream/process_pool.py": "56adab819c7f506797d774e1d6b8946358d589b1ae26a08c1132e312ca846141",
+    "downstream/http_body_bounds.py": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+    "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+    "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+    "downstream/face_fallback.py": "1f1fd06aa389d6b4766a32c221ba6263d55b237f7d5f7b9556891a5d7e8e25f2",
+    "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+    "downstream/pipeline_worker.py": "393f5c98fbef9f0f9cb9b7ea15de7060c0dbb693ac7568fb71bc5ccc06b50b5c",
+    "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97"
+  },
+  "identity": "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120"
+}

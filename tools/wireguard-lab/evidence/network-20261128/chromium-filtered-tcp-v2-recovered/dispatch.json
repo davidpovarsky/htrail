@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "started_at": "2026-11-28T20:52:12.963463+00:00",
+  "runtime_manifest": "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120",
+  "source": "54070a8b68aae0ff709d0cc74414c9f93d55cafb",
+  "harness_sha256": "8d20676b2fd81d11ba0100c750d4de8446c3c7d821d08cac48d0b33d5073cc6f",
+  "route": "actual encrypted WireGuard, interhost frames over pinned SSH/TCP carrier; not native UDP WAN timing",
+  "cache_state": "new phase; one cache seed and one post-recovery public fixture completed before browser; two cancel/recovery controls completed; no public-site cache intentionally warmed",
+  "exit": 0,
+  "finished_at": "2026-11-28T20:55:07.899629+00:00"
+}

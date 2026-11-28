@@ -30,7 +30,7 @@ struct Options {
         guard Set(values.keys).isSubset(of: allowed), let output = values["--receipt"], output.hasPrefix("/") else { throw LabFailure(code: "receipt_required") }
         receipt = URL(fileURLWithPath: output)
         mode = values["--mode"] ?? "browse"
-        guard ["browse", "offline", "proxy-negative", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
+        guard ["browse", "offline", "proxy-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
         ca = values["--ca"].map { URL(fileURLWithPath: $0) }
         manifest = values["--manifest"]
         trustPlan = values["--trust-plan"].map { URL(fileURLWithPath: $0) }
@@ -215,6 +215,8 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var currentLabel = ""
     var currentRepeat = 0
     var currentStatus: Int?
+    var currentNavigation: WKNavigation?
+    var currentDocumentCommitted = false
     var currentStarted = Date()
     var collecting = false
     var rows: [[String: Any]] = []
@@ -257,7 +259,11 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         if options.mode == "offline" {
             phase = "page"; currentLabel = "offline"; currentRepeat = 1; currentStarted = Date(); currentStatus = 200
             setDeadline()
-            webView.loadHTMLString("<!doctype html><meta charset=utf-8><title>Pureline offline control</title><style>body{min-height:4000px;background:#fff}</style><h1>Isolated WebKit control</h1><p>Fixed public-free offline fixture.</p><img width=16 height=16 src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII='><script>window.purelineOfflineMarker=42;</script>", baseURL: nil)
+            currentNavigation = webView.loadHTMLString("<!doctype html><meta charset=utf-8><title>Pureline offline control</title><style>body{min-height:4000px;background:#fff}</style><h1>Isolated WebKit control</h1><p>Fixed public-free offline fixture.</p><img width=16 height=16 src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII='><script>window.purelineOfflineMarker=42;</script>", baseURL: nil)
+        } else if options.mode == "stale-navigation" {
+            phase = "stale-seed"; serial += 1; currentLabel = "stale_seed"; currentStarted = Date()
+            setDeadline()
+            currentNavigation = webView.loadHTMLString("<!doctype html><h1>Verify you are human</h1><p>Local stale-document negative control.</p><script>window.purelineStaleSeed=true;</script>", baseURL: nil)
         } else if options.mode == "proxy-negative" {
             pending = [("example", 1)]
             startNextPage()
@@ -286,7 +292,8 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let url = URL(string: "http://192.0.2.2/.well-known/pureline/health?nonce=\(nonce)")!
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
         request.timeoutInterval = options.timeout
-        webView.load(request)
+        currentDocumentCommitted = false
+        currentNavigation = webView.load(request)
     }
 
     func startNextPage() {
@@ -297,13 +304,13 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         serial += 1; phase = "page"; collecting = false
         (currentLabel, currentRepeat) = pending.removeFirst()
-        currentStarted = Date(); currentStatus = nil; pageTrustBefore = trustCounts
+        currentStarted = Date(); currentStatus = nil; currentDocumentCommitted = false; pageTrustBefore = trustCounts
         setDeadline()
         // Repetition 2 intentionally permits the in-memory WebKit cache.
         let policy: URLRequest.CachePolicy = currentRepeat == 1 ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
         var request = URLRequest(url: URL(string: testURLs[currentLabel]!)!, cachePolicy: policy)
         request.timeoutInterval = options.timeout
-        webView.load(request)
+        currentNavigation = webView.load(request)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
@@ -335,8 +342,23 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
     }
 
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        guard let navigation, navigation === currentNavigation, !didComplete else { return }
+        currentDocumentCommitted = true
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        if phase == "health" {
+        guard let navigation, navigation === currentNavigation, !didComplete else { return }
+        if phase == "stale-seed" {
+            let expected = serial
+            webView.evaluateJavaScript("window.purelineStaleSeed === true && /verify you are human/i.test(document.body.innerText)") { value, error in
+                guard self.serial == expected, !self.didComplete else { return }
+                guard error == nil, value as? Bool == true, self.currentDocumentCommitted else { self.finish(passed: false, failure: "stale_seed_failed"); return }
+                self.timer?.invalidate()
+                self.pending = [("example", 1)]
+                self.startNextPage()
+            }
+        } else if phase == "health" {
             webView.evaluateJavaScript("document.body.innerText") { value, error in
                 let text = value as? String
                 let data = text?.data(using: .utf8)
@@ -368,8 +390,14 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
     }
 
-    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
-    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        guard let navigation, navigation === currentNavigation else { return }
+        failed(error)
+    }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        guard let navigation, navigation === currentNavigation else { return }
+        failed(error)
+    }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         if phase == "health" { finish(passed: false, failure: "web_process_terminated") }
         else { collect(timedOut: false, error: NSError(domain: "WKErrorDomain", code: 2)) }
@@ -385,6 +413,24 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func collect(timedOut: Bool, error: NSError?) {
         guard !collecting, !didComplete else { return }
         collecting = true; timer?.invalidate()
+        // Failed provisional navigation leaves the previous document in WKWebView.
+        // Never evaluate, scroll, or classify that document as the new target.
+        guard currentDocumentCommitted else {
+            let negativeControl = ["proxy-negative", "stale-navigation"].contains(options.mode)
+            let passed = negativeControl && !timedOut && error != nil && currentStatus == nil && trustCounts["accepted", default: 0] == 0
+            var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "passed": passed,
+                "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
+                "navigation_committed": false, "stale_document_not_inspected": true,
+                "elapsed_ms": Date().timeIntervalSince(currentStarted) * 1000,
+                "before_scroll": [:] as [String: Any], "after_scroll": [:] as [String: Any],
+                "captcha": false, "consent_interstitial": false,
+                "classification": passed ? "negative_control_passed" : "navigation_not_committed"]
+            if let error { row["navigation_error"] = ["domain": safeDomain(error), "code": error.code] }
+            rows.append(row)
+            webView.stopLoading()
+            startNextPage()
+            return
+        }
         let expected = serial
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
             guard self.serial == expected, self.collecting, !self.didComplete else { return }
@@ -422,6 +468,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                         }
                         var row: [String: Any] = ["label": self.currentLabel, "repeat": self.currentRepeat, "passed": passed,
                             "navigation_status": self.currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
+                            "navigation_committed": true, "stale_document_not_inspected": false,
                             "elapsed_ms": Date().timeIntervalSince(self.currentStarted) * 1000,
                             "before_scroll": before, "after_scroll": after,
                             "captcha": captcha, "consent_interstitial": consent, "trust_rejections": trustRejected,

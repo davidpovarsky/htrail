@@ -23,6 +23,8 @@ Local controls generate new keys in memory and transfer **public certificates on
 
 The offline browser control tests injected observation, JavaScript, a data-URI image, and actual scrolling without any filtering claim. The closed-loopback-proxy control requests the fixed public example page and requires a navigation failure with no successful content: a direct fallback would fail that control. Neither control contacts the filtering lab or invokes a model.
 
+The stale-navigation control first loads a local, synthetic CAPTCHA-like document, then navigates through the closed scoped proxy. It requires a provisional navigation failure and an empty metrics record, proving that a previous document is not attributed to the failed target. Public navigation callbacks are matched to the current `WKNavigation`; DOM collection requires that navigation to have committed. A timeout before commit records `navigation_not_committed` and never classifies an earlier page's CAPTCHA, content, or images as the new target.
+
 ## Filtered browsing — coordinate the model slot first
 
 Do not run this phase while another acceptance owner has the shared Oracle inference slot. The parent acceptance owner supplies the exact frozen runtime manifest, matching **public** CA, and active isolated client port. This runner never starts or changes that client or server.

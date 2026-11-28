@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "captured_at": "2026-11-28T21:06:31.533639+00:00",
+  "status_exit": 0,
+  "backend_state": "Running",
+  "oracle_peers": [
+    {
+      "HostName": "torah-social",
+      "Online": true,
+      "Active": false,
+      "LastSeen": "2026-11-26T01:40:00.1Z",
+      "LastHandshake": "0001-01-01T00:00:00Z",
+      "RxBytes": 0,
+      "TxBytes": 0,
+      "Relay": "fra",
+      "OS": "linux"
+    }
+  ],
+  "bounded_tailnet_probe": {
+    "exit": 1,
+    "pong": false,
+    "timeout": true,
+    "raw_output_retained": false
+  }
+}

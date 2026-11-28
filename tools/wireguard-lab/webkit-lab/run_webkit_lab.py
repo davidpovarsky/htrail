@@ -119,7 +119,7 @@ def run(mode: str, args: argparse.Namespace) -> dict:
     receipt_name = f"{mode}-{args.tag}.json"
     if mode == "trust":
         extra = ["--trust-plan", f"{MAC_ROOT}/trust-plan.json"]
-    elif mode == "proxy-negative":
+    elif mode in {"proxy-negative", "stale-navigation"}:
         extra = ["--proxy-port", "18698", "--timeout", "10"]
         check = ssh_python("import socket,json\ns=socket.socket();s.settimeout(1);c=s.connect_ex(('127.0.0.1',18698));s.close();print(json.dumps({'closed':c!=0}))\n")
         if not check["closed"]:
@@ -168,7 +168,7 @@ def main() -> None:
         passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0
     elif args.action == "controls":
         trust_fixtures()
-        rows = {mode: run(mode, args) for mode in ["trust", "offline", "proxy-negative"]}
+        rows = {mode: run(mode, args) for mode in ["trust", "offline", "proxy-negative", "stale-navigation"]}
         passed = all(value["exit"] == 0 and value.get("receipt", {}).get("passed") for value in rows.values())
         result = {"schema": 1, "passed": passed, "controls": rows}
     else:

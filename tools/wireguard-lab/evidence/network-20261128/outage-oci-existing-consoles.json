@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-11-28T21:12:50.976232+00:00",
+  "console_connections": {
+    "count": 0,
+    "error": null,
+    "items": []
+  },
+  "console_histories": {
+    "count": 0,
+    "error": null,
+    "items": []
+  },
+  "requests": [
+    {
+      "operation": "instances",
+      "service": "iaas",
+      "status": 200
+    },
+    {
+      "operation": "instanceConsoleConnections",
+      "service": "iaas",
+      "status": 200
+    },
+    {
+      "operation": "instanceConsoleHistories",
+      "service": "iaas",
+      "status": 200
+    }
+  ],
+  "schema": 1,
+  "scope": "GET-only metadata for already existing console connections/history; no capture, connection creation, reboot or log content fetch"
+}
