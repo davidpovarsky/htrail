@@ -133,3 +133,50 @@ accuracy separately from incomplete-evidence denials, plus errors, latency,
 input/bank/model/configuration hashes and all new false positives/negatives.
 No candidate execution or production activation follows automatically from a
 successful identity/parity test.
+
+## Separate candidate source checkpoint, held for parity review
+
+`NativePromptBankCandidateReplayTests` is an additive test-only entrypoint.
+It does not run with the baseline marker. Its source preparation may precede
+the first parity result; execution remains held until that result passes and
+the integration owner separately stages/reviews the candidate phase.
+
+The owner stages the complete successful parity attachment, byte-for-byte, as
+`parity-pass.json`. A new marker has `phase: "candidate-replay"` and an added
+`parityReportSHA256` field containing the SHA256 of those exact bytes. The test
+requires not only the hash but all recorded pass conditions: original bank,
+fixed reference/configuration/manifest, tolerance, 12 fixtures/14 crops,
+one adapter model, zero Vendor Mobile models, zero budget failures and the
+same current model resources and runtime context. The qualification source
+commit is retained. Root source attestation must confirm the helper remains
+the exact adapter that passed parity.
+
+The only candidate selector is
+`-only-testing:HTTrailRuntimeTests/NativePromptBankCandidateReplayTests/testExperimentalBankOnAllFrozen41AndOriginal240`.
+It runs in a fresh test process with no prior Vendor Mobile preparation. Both
+full input sets are hash/length/label/membership checked before any model load.
+The41 preserve lexical replay order; original240 preserve the original
+manifest order and ordered-ID hash. All original240 bytes still sum to
+11,272,063. No fresh34 or other holdout enters this native experiment.
+
+One experimental CPU_ONLY encoder serves both sets serially. The source
+detector/crop/face/NudeNet, complete Direct pipeline, configuration and policy
+remain unchanged. At most 3,500 Mobile calls are allowed (the complete281
+entries have at most12 selected crops each), with at most24 retained sample
+records per image; the XCTest allowance is600 seconds. The per-row evidence
+contains every computed four-score vector, input hash, crop provenance,
+decision and coverage. Early valid-positive blocks retain their explicit
+partial-coverage fields and do not claim that remaining people were inferred.
+
+Each set independently requires at least90% correct allowed images and90%
+valid policy-positive block recognition, with zero runtime errors or
+incomplete-evidence denials. An incomplete safe denial is reported separately
+and cannot become a true-positive recognition. All rows and failures are
+attached before the final assertion. The two sets overlap and are never
+combined into a single purported independent accuracy figure. These gates
+qualify the experiment; passing them does not itself authorize activation.
+
+Logs use `PURELINE_NATIVE_PROMPT_CANDIDATE_ROW` and
+`PURELINE_NATIVE_PROMPT_CANDIDATE_SUMMARY`. The complete attachment is named
+`Pureline native experimental-bank full replay`. Timing includes test input
+hashing and is explicitly distinct from a product browsing benchmark.
