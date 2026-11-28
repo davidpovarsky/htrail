@@ -85,6 +85,9 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineFilterConfiguration.swift
       - path: ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift
       - path: ImageFilterIntegration/Core/PurelineHumanDetectionService.swift
+      - path: ImageFilterIntegration/Core/PurelineInspectionEvidence.swift
+      - path: ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore

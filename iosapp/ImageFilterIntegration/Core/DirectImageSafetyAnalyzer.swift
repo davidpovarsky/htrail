@@ -91,12 +91,15 @@ public nonisolated struct DirectImageSafetyDecision: Sendable {
     public let highestWomanScore: Float?
     public let modelsRun: [String]
     public let modelsPrepared: [String]
+    public let coverage: PurelineImageSafetyCoverage
 
     public init(allowed: Bool, risk: String, confidence: Double, triggeredClass: String?, personCount: Int,
-                highestWomanScore: Float?, modelsRun: [String] = [], modelsPrepared: [String] = []) {
+                 highestWomanScore: Float?, modelsRun: [String] = [], modelsPrepared: [String] = [],
+                 coverage: PurelineImageSafetyCoverage? = nil) {
         self.allowed = allowed; self.risk = risk; self.confidence = confidence
         self.triggeredClass = triggeredClass; self.personCount = personCount
         self.highestWomanScore = highestWomanScore; self.modelsRun = modelsRun; self.modelsPrepared = modelsPrepared
+        self.coverage = coverage ?? .disabled
     }
 }
 
@@ -145,20 +148,23 @@ public actor DirectImageSafetyAnalyzer {
     public nonisolated static let packetTunnelUsesMobileCLIP = true
     public nonisolated static let packetTunnelUsesNudeNet = true
 
-    private let humanDetector = PurelineHumanDetectionService()
-    private let mobileCLIP: MobileCLIPService
-    private let nudeNet: NudeNetService
+    private let driver: PurelineNativeInferenceDriver
     private let mobileLifecycle: PurelineModelLifecycle
     private let nudeLifecycle: PurelineModelLifecycle
     private var configuration = PurelineFilterConfiguration.builtIn
     private var revisionHash = "built-in"
 
     public init() {
-        let mobile = MobileCLIPService.shared
-        let nude = NudeNetService.shared
-        mobileCLIP = mobile; nudeNet = nude
-        mobileLifecycle = PurelineModelLifecycle { try await mobile.loadIfNeeded() }
-        nudeLifecycle = PurelineModelLifecycle { try await nude.warmUp() }
+        let driver = PurelineNativeInferenceDriver.live()
+        self.driver = driver
+        mobileLifecycle = PurelineModelLifecycle(operation: driver.prepareMobile)
+        nudeLifecycle = PurelineModelLifecycle(operation: driver.prepareNude)
+    }
+
+    init(driver: PurelineNativeInferenceDriver) {
+        self.driver = driver
+        mobileLifecycle = PurelineModelLifecycle(operation: driver.prepareMobile)
+        nudeLifecycle = PurelineModelLifecycle(operation: driver.prepareNude)
     }
 
     public func apply(configuration: PurelineFilterConfiguration, revisionHash: String) {
@@ -200,6 +206,12 @@ public actor DirectImageSafetyAnalyzer {
             return DirectImageSafetyDecision(allowed: true, risk: "disabled", confidence: 0,
                                              triggeredClass: nil, personCount: 0, highestWomanScore: nil)
         }
+        var proof = PurelineInspectionEvidence(configuration: config)
+        guard PurelineFilterConfigurationValidator.validate(config).isEmpty else {
+            proof.record(.invalidConfiguration)
+            return decision(mobileEvidence: [], nudeEvidence: [], proof: proof,
+                            modelsRun: [], modelsPrepared: [], config: config)
+        }
         guard imageData.count <= config.pipeline.maximumImageBytes else { throw DirectImageSafetyError.invalidImage }
         // The local runtime has no all-frame classifier. Approving frame zero
         // would expose uninspected animation frames to the browser.
@@ -208,87 +220,159 @@ public actor DirectImageSafetyAnalyzer {
             throw DirectImageSafetyError.invalidImage
         }
 
-        var detections: [HumanDetection] = []
+        let input = PurelineInferenceImage(image: decoded)
+        var faces: [PurelineFaceObservation] = []
+        var facePassAttempted = false, facePassSucceeded = false
+        func loadFaceGeometry() {
+            guard !facePassAttempted else { return }
+            facePassAttempted = true
+            do {
+                let observations = try driver.detectFaces(input)
+                if observations.count > 256 { proof.record(.faceGeometryLimit) }
+                faces = Array(observations.prefix(256)).filter {
+                    $0.confidence.isFinite && (0...1).contains($0.confidence)
+                        && PurelineInspectionEvidence.validNormalizedRect($0.boundingBox)
+                }
+                facePassSucceeded = observations.count <= 256 && faces.count == observations.count
+                proof.recordFaceGeometry(complete: facePassSucceeded)
+            } catch { proof.recordFaceGeometry(complete: false) }
+        }
+
         var crops: [PersonCrop] = []
         if config.personDetection.enabled && (config.models.mobileCLIP2 || (config.models.nudeNet && config.nudeNet.runPersonCrops)) {
-            detections = try humanDetector.detect(in: decoded, orientation: .up)
+            var detections: [HumanDetection] = []
+            var detectionComplete = true
+            do { detections = try driver.detectPeople(input) }
+            catch { proof.record(.personDetectionFailed); detectionComplete = false }
             if detections.isEmpty && config.personDetection.useFaceFallback {
-                detections = try humanDetector.detectFaces(in: decoded, orientation: .up)
+                loadFaceGeometry()
+                detections = faces.map(\.personFallback)
+                detectionComplete = detectionComplete && facePassSucceeded
             }
             if detections.isEmpty && config.personDetection.useWholeImageFallback {
-                detections = [HumanDetection(id: UUID(), confidence: 0, boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]
+                detections = [HumanDetection(id: UUID(), confidence: 0,
+                    boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]
             }
-            let selected = detections.sorted {
+            let valid = detections.filter(PurelineInspectionEvidence.validDetection)
+            if valid.count != detections.count { proof.record(.invalidDetection) }
+            let selected = Array(valid.sorted {
                 ($0.boundingBox.width * $0.boundingBox.height) > ($1.boundingBox.width * $1.boundingBox.height)
-            }.prefix(config.personDetection.maximumPersonCrops)
-            let cropper = PersonCropService(
-                horizontalPaddingFraction: CGFloat(config.personDetection.horizontalCropPadding),
-                verticalPaddingFraction: CGFloat(config.personDetection.verticalCropPadding)
-            )
-            crops = selected.compactMap { cropper.crop(image: decoded, detection: $0) }
+            }.prefix(config.personDetection.maximumPersonCrops))
+            proof.recordDetections(total: detections.count, selected: selected, complete: detectionComplete)
+            let imageBounds = CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height)
+            for detection in selected {
+                guard let crop = driver.crop(input, detection, config.personDetection),
+                      imageBounds.contains(crop.pixelRect),
+                      crop.pixelRect.width == CGFloat(crop.image.width),
+                      crop.pixelRect.height == CGFloat(crop.image.height) else {
+                    proof.record(.cropFailed); continue
+                }
+                if proof.recordCrop(crop) { crops.append(crop) }
+            }
+        }
+        // One face pass is shared by fallback and geometry; it is not one call
+        // per person. Square crops do not require additional face geometry.
+        if config.models.mobileCLIP2, crops.contains(where: { $0.image.width != $0.image.height }) {
+            loadFaceGeometry()
+        }
+        let sourceFaces = faces.compactMap {
+            PurelinePersonCropPreprocessor.pixelFace(visionBox: $0.boundingBox, width: decoded.width, height: decoded.height)
         }
 
         var modelsRun: [String] = [], modelsPrepared: [String] = []
-        var mobileEvidence: [PurelineMobileCLIPEvidence] = []
-        if config.models.mobileCLIP2 {
+        var mobileEvidence: [PurelineMobileCLIPEvidence] = [], nudeEvidence: [PurelineNudeNetEvidence] = []
+        var mobileReady = false, nudeReady = false
+        if Task.isCancelled { proof.record(.cancelled) }
+        if config.models.mobileCLIP2, !Task.isCancelled {
             do {
                 if try await mobileLifecycle.prepareIfNeeded() { modelsPrepared.append("MobileCLIP2-S2") }
-            } catch { throw DirectImageSafetyError.modelUnavailable("MobileCLIP2-S2") }
-            modelsRun.append("MobileCLIP2-S2")
-            for crop in crops {
-                let result = try await mobileCLIP.classify(crop)
-                let evidence = PurelineMobileCLIPEvidence(
-                    source: result.detectionSource.rawValue, woman: Double(result.scores.woman),
-                    man: Double(result.scores.man), uncertain: Double(result.scores.uncertain)
-                )
-                mobileEvidence.append(evidence)
+                mobileReady = true
+            } catch { proof.record(.mobileUnavailable) }
+        }
+        if config.models.nudeNet, !Task.isCancelled {
+            do {
+                if try await nudeLifecycle.prepareIfNeeded() { modelsPrepared.append("NudeNet320n") }
+                nudeReady = true
+            } catch { proof.record(.nudeUnavailable) }
+        }
+
+        for crop in crops {
+            if Task.isCancelled { proof.record(.cancelled); break }
+            var cropFaces: [CGRect] = []
+            // Run the configured NudeNet crop stage exactly once. Its face
+            // rectangles can protect painted faces missed by native Vision.
+            // Policy evidence is retained, so no repeated NudeNet call follows.
+            if nudeReady && config.nudeNet.runPersonCrops {
+                if !modelsRun.contains("NudeNet320n") { modelsRun.append("NudeNet320n") }
+                do {
+                    let batch = try await driver.classifyNude(PurelineInferenceImage(image: crop.image))
+                    let valid = proof.recordNude(batch, cropID: crop.id)
+                    nudeEvidence.append(contentsOf: valid.map { .init(label: $0.label, confidence: $0.confidence) })
+                    cropFaces = valid.filter { $0.label == "FACE_FEMALE" || $0.label == "FACE_MALE" }.compactMap {
+                        let box = $0.boundingBox
+                        return PurelinePersonCropPreprocessor.pixelFace(
+                            visionBox: CGRect(x: box.x, y: box.y, width: box.width, height: box.height),
+                            width: crop.image.width, height: crop.image.height)
+                    }
+                } catch { proof.record(.nudeCropFailed) }
                 if config.pipeline.shortCircuitOnBlock,
-                   PurelineImageSafetyPolicy.mobileCLIPBlocks(evidence, policy: config.mobileCLIP2Policy) {
-                    return decision(mobileEvidence: mobileEvidence, nudeEvidence: [], people: detections.count,
+                   nudeEvidence.contains(where: { PurelineImageSafetyPolicy.nudeNetBlocks($0, thresholds: config.nudeNet.thresholds) }) {
+                    return decision(mobileEvidence: mobileEvidence, nudeEvidence: nudeEvidence, proof: proof,
                                     modelsRun: modelsRun, modelsPrepared: modelsPrepared, config: config)
                 }
             }
-        }
-
-        var nudeEvidence: [PurelineNudeNetEvidence] = []
-        if config.models.nudeNet {
-            do {
-                if try await nudeLifecycle.prepareIfNeeded() { modelsPrepared.append("NudeNet320n") }
-            } catch { throw DirectImageSafetyError.modelUnavailable("NudeNet320n") }
-            modelsRun.append("NudeNet320n")
-            if config.nudeNet.runFullImage {
-                let batch = try await nudeNet.detect(image: UIImage(cgImage: decoded))
-                nudeEvidence.append(contentsOf: batch.detections.map { .init(label: $0.label, confidence: $0.confidence) })
-            }
-            if !config.pipeline.shortCircuitOnBlock || !nudeEvidence.contains(where: { PurelineImageSafetyPolicy.nudeNetBlocks($0, thresholds: config.nudeNet.thresholds) }) {
-                if config.nudeNet.runPersonCrops {
-                    for crop in crops {
-                        let batch = try await nudeNet.detect(image: UIImage(cgImage: crop.image))
-                        nudeEvidence.append(contentsOf: batch.detections.map { .init(label: $0.label, confidence: $0.confidence) })
+            if mobileReady, !Task.isCancelled {
+                let prepared: PersonCrop
+                do {
+                    let value = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: sourceFaces, cropFaceRects: cropFaces)
+                    prepared = value.crop
+                    if value.padded { proof.recordPaddedCrop() }
+                } catch { proof.record(.preprocessingFailed); continue }
+                if !modelsRun.contains("MobileCLIP2-S2") { modelsRun.append("MobileCLIP2-S2") }
+                do {
+                    let result = try await driver.classifyMobile(prepared)
+                    if proof.recordMobile(result, crop: crop) {
+                        let evidence = PurelineMobileCLIPEvidence(source: result.detectionSource.rawValue,
+                            woman: Double(result.scores.woman), man: Double(result.scores.man), uncertain: Double(result.scores.uncertain))
+                        mobileEvidence.append(evidence)
                         if config.pipeline.shortCircuitOnBlock,
-                           nudeEvidence.contains(where: { PurelineImageSafetyPolicy.nudeNetBlocks($0, thresholds: config.nudeNet.thresholds) }) { break }
+                           PurelineImageSafetyPolicy.mobileCLIPBlocks(evidence, policy: config.mobileCLIP2Policy) {
+                            return decision(mobileEvidence: mobileEvidence, nudeEvidence: nudeEvidence, proof: proof,
+                                            modelsRun: modelsRun, modelsPrepared: modelsPrepared, config: config)
+                        }
                     }
-                }
+                } catch { proof.record(.mobileInferenceFailed) }
             }
         }
-        return decision(mobileEvidence: mobileEvidence, nudeEvidence: nudeEvidence, people: detections.count,
+        if Task.isCancelled { proof.record(.cancelled) }
+        if nudeReady && config.nudeNet.runFullImage && !Task.isCancelled {
+            if !modelsRun.contains("NudeNet320n") { modelsRun.append("NudeNet320n") }
+            do {
+                let batch = try await driver.classifyNude(input)
+                let valid = proof.recordNude(batch, cropID: nil)
+                nudeEvidence.append(contentsOf: valid.map { .init(label: $0.label, confidence: $0.confidence) })
+            } catch { proof.record(.nudeFullImageFailed) }
+        }
+        return decision(mobileEvidence: mobileEvidence, nudeEvidence: nudeEvidence, proof: proof,
                         modelsRun: modelsRun, modelsPrepared: modelsPrepared, config: config)
     }
 
     private func decision(mobileEvidence: [PurelineMobileCLIPEvidence], nudeEvidence: [PurelineNudeNetEvidence],
-                          people: Int, modelsRun: [String], modelsPrepared: [String],
+                          proof: PurelineInspectionEvidence, modelsRun: [String], modelsPrepared: [String],
                           config: PurelineFilterConfiguration) -> DirectImageSafetyDecision {
         let mobileTrigger = mobileEvidence.first { PurelineImageSafetyPolicy.mobileCLIPBlocks($0, policy: config.mobileCLIP2Policy) }
         let nudeTrigger = nudeEvidence.filter { PurelineImageSafetyPolicy.nudeNetBlocks($0, thresholds: config.nudeNet.thresholds) }
             .max { $0.confidence < $1.confidence }
         let blocked = mobileTrigger != nil || nudeTrigger != nil
+        let coverage = proof.snapshot(blockEvidenceSufficient: blocked)
         let woman = mobileEvidence.map(\.woman).max()
         return DirectImageSafetyDecision(
-            allowed: !blocked, risk: nudeTrigger != nil ? "nudity" : (mobileTrigger != nil ? "person-policy" : "none"),
+            allowed: !blocked && coverage.allowEvidenceComplete,
+            risk: nudeTrigger != nil ? "nudity" : (mobileTrigger != nil ? "person-policy" : (coverage.complete ? "none" : "incomplete-evidence")),
             confidence: nudeTrigger?.confidence ?? mobileTrigger?.woman ?? 0,
             triggeredClass: nudeTrigger?.label ?? (mobileTrigger == nil ? nil : "MobileCLIP2"),
-            personCount: people, highestWomanScore: woman.map(Float.init),
-            modelsRun: modelsRun, modelsPrepared: modelsPrepared
+            personCount: proof.personCount, highestWomanScore: woman.map(Float.init),
+            modelsRun: modelsRun, modelsPrepared: modelsPrepared, coverage: coverage
         )
     }
 

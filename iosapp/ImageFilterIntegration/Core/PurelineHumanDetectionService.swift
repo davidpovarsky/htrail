@@ -4,6 +4,25 @@ import Foundation
 import ImageIO
 import Vision
 
+/// Raw face geometry is retained separately from the expanded person fallback.
+/// The expansion is unsuitable as proof that an actual face would be cropped.
+nonisolated struct PurelineFaceObservation: Sendable {
+    let id: UUID
+    let confidence: Float
+    let boundingBox: CGRect
+
+    var personFallback: HumanDetection {
+        let face = boundingBox
+        let expanded = CGRect(
+            x: face.minX - face.width * 0.75,
+            y: face.minY - face.height * 3.5,
+            width: face.width * 2.5,
+            height: face.height * 5
+        ).clampedToUnitSquare
+        return HumanDetection(id: id, confidence: confidence, boundingBox: expanded, source: .faceFallback)
+    }
+}
+
 /// Downstream compute-device policy; the vendor detector and UI keep their
 /// defaults. On iOS 27 the same image fails Vision's automatic inference
 /// context but succeeds with its advertised CPU device. Request revisions,
@@ -55,19 +74,14 @@ nonisolated struct PurelineHumanDetectionService: Sendable {
     }
 
     func detectFaces(in image: CGImage, orientation: CGImagePropertyOrientation) throws -> [HumanDetection] {
-        guard #available(iOS 27.0, *) else { return try upstream.detectFaces(in: image, orientation: orientation) }
+        try detectFaceObservations(in: image, orientation: orientation).map(\.personFallback)
+    }
+
+    func detectFaceObservations(in image: CGImage, orientation: CGImagePropertyOrientation) throws -> [PurelineFaceObservation] {
         let request = try makeFaceRequest()
         try VNImageRequestHandler(cgImage: image, orientation: orientation).perform([request])
-        return (request.results ?? []).map { observation in
-            let face = observation.boundingBox
-            let expanded = CGRect(
-                x: face.minX - face.width * 0.75,
-                y: face.minY - face.height * 3.5,
-                width: face.width * 2.5,
-                height: face.height * 5
-            ).clampedToUnitSquare
-            return HumanDetection(id: UUID(), confidence: observation.confidence,
-                                  boundingBox: expanded, source: .faceFallback)
+        return (request.results ?? []).map {
+            PurelineFaceObservation(id: UUID(), confidence: $0.confidence, boundingBox: $0.boundingBox)
         }
     }
 }

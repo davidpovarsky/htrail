@@ -1,0 +1,179 @@
+import CoreGraphics
+import Foundation
+
+/// Aggregate proof metadata only. It contains no images, source addresses or IDs.
+public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
+    public let complete: Bool
+    public let allowEvidenceComplete: Bool
+    public let blockEvidenceSufficient: Bool
+    public let personCount: Int
+    public let selectedPersonCount: Int
+    public let validCropCount: Int
+    public let mobileClassifiedPersonCount: Int
+    public let nudeClassifiedPersonCount: Int
+    public let facePreservingCropCount: Int
+    public let fullImageNudeNetComplete: Bool
+    public let personDetectionComplete: Bool
+    public let faceGeometryComplete: Bool
+    public let reasons: [String]
+
+    static let disabled = Self(
+        complete: false, allowEvidenceComplete: false, blockEvidenceSufficient: false,
+        personCount: 0, selectedPersonCount: 0, validCropCount: 0,
+        mobileClassifiedPersonCount: 0, nudeClassifiedPersonCount: 0,
+        facePreservingCropCount: 0, fullImageNudeNetComplete: false,
+        personDetectionComplete: false, faceGeometryComplete: false,
+        reasons: ["filter-disabled"]
+    )
+}
+
+/// A bounded ledger for one decoded image. Only the selected (at most 24) crop
+/// identities are retained. An overflow count is evidence of incomplete input;
+/// it must never become an ALLOW, but valid policy-positive evidence can deny it.
+nonisolated struct PurelineInspectionEvidence {
+    enum Issue: String, Sendable {
+        case invalidConfiguration = "invalid-configuration"
+        case personDetectionFailed = "person-detection-failed"
+        case invalidDetection = "invalid-detection"
+        case personLimitExceeded = "person-limit-exceeded"
+        case cropFailed = "crop-failed"
+        case cropIdentityMismatch = "crop-identity-mismatch"
+        case faceGeometryFailed = "face-geometry-failed"
+        case faceGeometryLimit = "face-geometry-limit"
+        case preprocessingFailed = "preprocessing-failed"
+        case mobileUnavailable = "mobileclip-unavailable"
+        case mobileInferenceFailed = "mobileclip-inference-failed"
+        case mobileEvidenceInvalid = "mobileclip-evidence-invalid"
+        case nudeUnavailable = "nudenet-unavailable"
+        case nudeFullImageFailed = "nudenet-full-image-failed"
+        case nudeCropFailed = "nudenet-crop-failed"
+        case nudeEvidenceInvalid = "nudenet-evidence-invalid"
+        case nudeEvidenceLimit = "nudenet-evidence-limit"
+        case cancelled = "inspection-cancelled"
+    }
+
+    private let configuration: PurelineFilterConfiguration
+    private var selected: [UUID: HumanDetection] = [:]
+    private var crops: Set<UUID> = []
+    private var mobile: Set<UUID> = []
+    private var nude: Set<UUID> = []
+    private var issues: Set<Issue> = []
+    private(set) var personCount = 0
+    private(set) var personDetectionComplete: Bool
+    private(set) var faceGeometryComplete = true
+    private(set) var fullImageNudeNetComplete = false
+    private(set) var facePreservingCropCount = 0
+
+    init(configuration: PurelineFilterConfiguration) {
+        self.configuration = configuration
+        personDetectionComplete = !(configuration.models.mobileCLIP2
+            || (configuration.models.nudeNet && configuration.nudeNet.runPersonCrops))
+    }
+
+    mutating func record(_ issue: Issue) { issues.insert(issue) }
+
+    mutating func recordDetections(total: Int, selected values: [HumanDetection], complete: Bool) {
+        personCount = max(0, total)
+        personDetectionComplete = complete
+        if total > values.count { issues.insert(.personLimitExceeded) }
+        for value in values {
+            if selected.updateValue(value, forKey: value.id) != nil { issues.insert(.invalidDetection) }
+        }
+    }
+
+    mutating func recordFaceGeometry(complete: Bool) {
+        faceGeometryComplete = complete
+        if !complete { issues.insert(.faceGeometryFailed) }
+    }
+
+    mutating func recordPaddedCrop() { facePreservingCropCount += 1 }
+
+    mutating func recordCrop(_ crop: PersonCrop) -> Bool {
+        guard let detection = selected[crop.id], crop.detectionSource == detection.source,
+              crop.image.width > 0, crop.image.height > 0,
+              Self.validPixelRect(crop.pixelRect), Self.validNormalizedRect(crop.sourceBoundingBox),
+              Self.validNormalizedRect(crop.expandedBoundingBox) else {
+            issues.insert(.cropIdentityMismatch); return false
+        }
+        guard crops.insert(crop.id).inserted else {
+            issues.insert(.cropIdentityMismatch); return false
+        }
+        return true
+    }
+
+    mutating func recordMobile(_ result: PersonClassification, crop: PersonCrop) -> Bool {
+        let scores = [result.scores.woman, result.scores.man, result.scores.uncertain, result.scores.notPerson]
+        guard crops.contains(crop.id), result.id == crop.id, result.detectionSource == crop.detectionSource,
+              scores.allSatisfy({ $0.isFinite && (0...1).contains($0) }),
+              result.confidence.isFinite, (0...1).contains(result.confidence),
+              result.personDetectionConfidence.isFinite,
+              Self.validBox(result.boundingBox) else {
+            issues.insert(.mobileEvidenceInvalid); return false
+        }
+        guard mobile.insert(crop.id).inserted else {
+            issues.insert(.mobileEvidenceInvalid); return false
+        }
+        return true
+    }
+
+    /// Keep valid individual policy-positive detections even if another row is
+    /// malformed. The entire stage is complete only when every row is valid.
+    mutating func recordNude(_ batch: NudeDetectionBatch, cropID: UUID?) -> [NudeDetection] {
+        if let cropID, !crops.contains(cropID) {
+            issues.insert(.nudeEvidenceInvalid); return []
+        }
+        let withinLimit = batch.detections.count <= 512
+        if !withinLimit { issues.insert(.nudeEvidenceLimit) }
+        let valid = batch.detections.prefix(512).filter {
+            NudeNetLabels.all.indices.contains($0.classId)
+                && NudeNetLabels.all[$0.classId] == $0.label
+                && $0.confidence.isFinite && (0...1).contains($0.confidence)
+                && Self.validBox($0.boundingBox)
+        }
+        if withinLimit && valid.count == batch.detections.count {
+            if let cropID { nude.insert(cropID) } else { fullImageNudeNetComplete = true }
+        } else { issues.insert(.nudeEvidenceInvalid) }
+        return valid
+    }
+
+    func snapshot(blockEvidenceSufficient: Bool) -> PurelineImageSafetyCoverage {
+        let requiresCrops = configuration.models.mobileCLIP2
+            || (configuration.models.nudeNet && configuration.nudeNet.runPersonCrops)
+        let allCrops = !requiresCrops || crops.count == personCount
+        let allMobile = !configuration.models.mobileCLIP2 || mobile.count == personCount
+        let allNudeCrops = !configuration.models.nudeNet || !configuration.nudeNet.runPersonCrops || nude.count == personCount
+        let allNudeFull = !configuration.models.nudeNet || !configuration.nudeNet.runFullImage || fullImageNudeNetComplete
+        let complete = issues.isEmpty && personDetectionComplete && faceGeometryComplete
+            && allCrops && allMobile && allNudeCrops && allNudeFull
+        var reasons = Set(issues.map(\.rawValue))
+        if !allCrops { reasons.insert("person-crops-incomplete") }
+        if !allMobile { reasons.insert("mobileclip-incomplete") }
+        if !allNudeCrops { reasons.insert("nudenet-person-crops-incomplete") }
+        if !allNudeFull { reasons.insert("nudenet-full-image-incomplete") }
+        return PurelineImageSafetyCoverage(
+            complete: complete, allowEvidenceComplete: complete, blockEvidenceSufficient: blockEvidenceSufficient,
+            personCount: personCount, selectedPersonCount: selected.count, validCropCount: crops.count,
+            mobileClassifiedPersonCount: mobile.count, nudeClassifiedPersonCount: nude.count,
+            facePreservingCropCount: facePreservingCropCount, fullImageNudeNetComplete: fullImageNudeNetComplete,
+            personDetectionComplete: personDetectionComplete, faceGeometryComplete: faceGeometryComplete,
+            reasons: reasons.sorted()
+        )
+    }
+
+    static func validDetection(_ value: HumanDetection) -> Bool {
+        value.confidence.isFinite && (0...1).contains(value.confidence) && validNormalizedRect(value.boundingBox)
+    }
+
+    static func validNormalizedRect(_ rect: CGRect) -> Bool {
+        validPixelRect(rect) && rect.minX >= 0 && rect.minY >= 0 && rect.maxX <= 1.000001 && rect.maxY <= 1.000001
+    }
+
+    private static func validPixelRect(_ rect: CGRect) -> Bool {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].allSatisfy(\.isFinite)
+            && rect.width > 0 && rect.height > 0
+    }
+
+    private static func validBox(_ box: NormalizedBoundingBox) -> Bool {
+        validNormalizedRect(CGRect(x: box.x, y: box.y, width: box.width, height: box.height))
+    }
+}

@@ -151,6 +151,15 @@ enum ImageFilterProxyBridge {
             diagnostics.record(category: "image-filter", event: "inference end", details: [
                 "host": request.host, "durationMs": String(milliseconds(since: started)),
                 "modelsRun": decision.modelsRun.joined(separator: ","),
+                "inputCoverageComplete": String(decision.coverage.complete),
+                "allowEvidenceComplete": String(decision.coverage.allowEvidenceComplete),
+                "blockEvidenceSufficient": String(decision.coverage.blockEvidenceSufficient),
+                "knownPersons": String(decision.coverage.personCount),
+                "validPersonCrops": String(decision.coverage.validCropCount),
+                "mobileClassifiedPersons": String(decision.coverage.mobileClassifiedPersonCount),
+                "nudeClassifiedPersons": String(decision.coverage.nudeClassifiedPersonCount),
+                "facePreservingCrops": String(decision.coverage.facePreservingCropCount),
+                "coverageReasons": decision.coverage.reasons.joined(separator: ","),
                 "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
             ])
             guard !decision.allowed else {

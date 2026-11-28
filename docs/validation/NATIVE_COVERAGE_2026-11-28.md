@@ -63,3 +63,86 @@ qualification is numerical conversion parity, not native filtering accuracy.
 The server's 240-image result is not a substitute for this native replay. Physical
 PacketTunnel memory, device networking and local Safari filtering remain separate
 acceptance gates owned by the parent integration task.
+
+## Downstream production correction
+
+The correction is a separate commit after the baseline-only checkpoint. Vendor
+source, model resources, prompts, policy thresholds, numerical conversion
+qualification and the iOS 27 CPU_ONLY policy are unchanged.
+
+`PurelineInspectionEvidence` records the known person count and only the selected
+crop identities (maximum 24 under the existing configuration validator). An
+ALLOW requires successful detection, a valid crop and matching finite MobileCLIP
+evidence for every required person, plus every configured full-image and
+person-crop NudeNet stage. The original largest-crop budget remains unchanged.
+Known people beyond it, failed crops, mismatched IDs, invalid probabilities,
+failed model preparation, failed inference or cancellation cannot produce ALLOW.
+
+A valid result that satisfies the existing policy is sufficient to deny the
+entire image even when another part of the inspection is incomplete. Its
+`coverage.blockEvidenceSufficient` is true while `coverage.complete` and
+`coverage.allowEvidenceComplete` remain false. Incomplete evidence without a
+valid positive returns `allowed=false`, risk `incomplete-evidence`; it does not
+throw into the legacy configurable fail-open error path. Explicit filtering OFF
+still skips decoding and all model work.
+
+`PurelineNativeInferenceDriver` is an internal deterministic test seam. Normal
+product construction always uses the existing vendor model singletons and native
+Vision wrapper. The actor retains the existing model lifecycle gate. Model
+failures are captured as bounded reason enums so other available evidence can
+still provide a valid denial; failed or missing evidence can never authorize the
+original image.
+
+### Conditional geometry adaptation
+
+`PurelinePersonCropPreprocessor` retains the exact original CGImage object for
+square crops, crops with no detected face, and crops whose detected face is
+already fully inside the center square. A face elsewhere in the source image or
+only partly inside the person crop does not trigger padding. A change is made
+only when an actual face rectangle is fully inside the actual crop but any part
+would fall outside the unchanged center square.
+
+Raw native Vision face geometry is reused for face fallback and preprocessing;
+at most one face pass is performed for a decoded input. Both existing NudeNet
+FACE labels are also used identically as geometry, without a new confidence or
+demographic policy. The configured NudeNet person-crop stage runs once before
+that crop's MobileCLIP call, and its typed evidence is retained for the final
+policy decision. NudeNet receives the original crop. This also supports painted
+faces that only the crop model detects.
+
+The triggered MobileCLIP crop is rendered with CoreGraphics high interpolation
+quality, centered aspect fit and black padding into a fixed 256-by-256 RGB
+destination. The unchanged vendor preprocessing then sees a square and removes
+no additional source region. It does not allocate a square at the full source
+resolution. CoreGraphics resampling is a native implementation; no byte-equivalence
+with the server's Pillow bicubic renderer is claimed.
+
+Geometry metadata is bounded to 256 Vision face observations and 512 detections
+per NudeNet batch. Exceeding either bound makes evidence incomplete. These are
+metadata safety bounds, not expanded person-inference or memory budgets. Padded
+images are created one at a time and are not cached. Normalized coordinates are
+validated before their conservative floor/ceil conversion into source pixels.
+
+This transformation changes model input only on its explicit geometry condition.
+It therefore needs the identical native before/after quality replay, including
+allow controls; source review and synthetic pixel retention are not accuracy
+evidence. A head not detected by either native detector remains a limitation.
+
+### Tests and diagnostics
+
+The added `PurelineNativeCoverageTests` execute the actual analyzer with a
+deterministic driver and real image decoding/cropping. They cover complete benign
+input, the uninspected thirteenth person, valid positive evidence with partial
+coverage, missing crops, zero crop budgets, mismatched/nonfinite classifications,
+model failures, detection/geometry failures, both FACE labels, cancellation and
+filtering OFF. `PurelinePersonCropPreprocessorTests` cover exact input retention,
+the spurious edge-crop regression, partial containment, pixel-coordinate mapping,
+fixed output size, black margins and both ends of a marked portrait.
+
+The PacketTunnel bridge logs only additive aggregate coverage counts, flags and
+bounded reason enums. No image, crop, model embedding, source URL, cookie or
+credential is added to these fields. Existing transport/error policy outside
+this known-evidence correction is unchanged.
+
+These new tests and the native replay require the parent's actual Mac run; no
+Linux source check is described as CoreML or simulator acceptance.

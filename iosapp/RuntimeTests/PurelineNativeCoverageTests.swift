@@ -1,0 +1,305 @@
+import CoreGraphics
+import Foundation
+import ImageIO
+@testable import ImageFilterCore
+import XCTest
+
+@MainActor
+final class PurelineNativeCoverageTests: XCTestCase {
+    nonisolated private enum InjectedFailure: Error { case failed }
+    private actor Calls {
+        var mobileIDs: [UUID] = []
+        var mobileSizes: [[Int]] = []
+        var nudeSizes: [[Int]] = []
+        func mobile(_ crop: PersonCrop) { mobileIDs.append(crop.id); mobileSizes.append([crop.image.width, crop.image.height]) }
+        func nude(_ image: PurelineInferenceImage) { nudeSizes.append([image.image.width, image.image.height]) }
+    }
+
+    func testCompleteBenignInputAllowsOnlyAfterEveryConfiguredStage() async throws {
+        let calls = Calls(), people = Self.people(2)
+        var driver = Self.driver(people: people)
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        driver.classifyNude = { image in await calls.nude(image); return Self.emptyNude }
+        let result = try await classify(driver)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.complete)
+        XCTAssertTrue(result.coverage.allowEvidenceComplete)
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 2)
+        XCTAssertEqual(result.coverage.nudeClassifiedPersonCount, 2)
+        XCTAssertTrue(result.coverage.fullImageNudeNetComplete)
+        XCTAssertTrue(result.coverage.reasons.isEmpty)
+        let count = await calls.nudeSizes.count
+        XCTAssertEqual(count, 3, "Two original crops plus one full-image stage, with no repeated geometry inference")
+    }
+
+    func testThirteenthUninspectedPersonCannotBecomeAllow() async throws {
+        let people = Self.people(13), calls = Calls()
+        let thirteenth = people[12].id
+        var driver = Self.driver(people: people)
+        driver.classifyMobile = { crop in
+            await calls.mobile(crop)
+            return Self.classification(crop, blocks: crop.id == thirteenth)
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertEqual(result.coverage.personCount, 13)
+        XCTAssertEqual(result.coverage.selectedPersonCount, 12)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 12)
+        XCTAssertFalse(result.coverage.allowEvidenceComplete)
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+        XCTAssertTrue(result.coverage.reasons.contains("person-limit-exceeded"))
+        let ids = await calls.mobileIDs
+        XCTAssertEqual(ids.count, 12)
+        XCTAssertFalse(ids.contains(thirteenth))
+    }
+
+    func testValidPositiveCanDenyAnOverflowWithoutClaimingCompleteCoverage() async throws {
+        var driver = Self.driver(people: Self.people(13))
+        driver.classifyMobile = { Self.classification($0, blocks: true) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "person-policy")
+        XCTAssertFalse(result.coverage.complete)
+        XCTAssertTrue(result.coverage.blockEvidenceSufficient)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+    }
+
+    func testMissingCropCannotAllowEvenWithConfiguredFailOpen() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.crop = { _, _, _ in nil }
+        var configuration = PurelineFilterConfiguration.builtIn
+        configuration.failurePolicy.classifierError = .failOpen
+        let result = try await classify(driver, configuration: configuration)
+        XCTAssertFalse(result.allowed, "Return an incomplete denied result, not an error routed to configurable failOpen")
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertEqual(result.coverage.validCropCount, 0)
+        XCTAssertTrue(result.coverage.reasons.contains("crop-failed"))
+    }
+
+    func testZeroConfiguredCropBudgetDoesNotApproveKnownPeople() async throws {
+        var configuration = Self.mobileOnly
+        configuration.personDetection.maximumPersonCrops = 0
+        let result = try await classify(Self.driver(people: Self.people(1)), configuration: configuration)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.personCount, 1)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 0)
+    }
+
+    func testMismatchedClassificationIdentityIsNotPositiveProof() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { crop in Self.classification(crop, blocks: true, id: UUID()) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+        XCTAssertTrue(result.coverage.reasons.contains("mobileclip-evidence-invalid"))
+    }
+
+    func testNonFiniteScoresCannotBecomeAllowOrPositiveProof() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { crop in Self.classification(crop, woman: .nan) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertNil(result.highestWomanScore)
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+    }
+
+    func testPerCropModelFailureDeniesWithoutThrowingThroughFailOpen() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { _ in throw InjectedFailure.failed }
+        var configuration = Self.mobileOnly
+        configuration.failurePolicy.classifierError = .failOpen
+        let result = try await classify(driver, configuration: configuration)
+        XCTAssertFalse(result.allowed)
+        XCTAssertTrue(result.coverage.reasons.contains("mobileclip-inference-failed"))
+    }
+
+    func testUnavailableModelDoesNotAllowAZeroEvidenceDecision() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.prepareMobile = { throw InjectedFailure.failed }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 0)
+        XCTAssertTrue(result.coverage.reasons.contains("mobileclip-unavailable"))
+    }
+
+    func testRequiredNudeCropFailurePreventsAllow() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyNude = { _ in throw InjectedFailure.failed }
+        let result = try await classify(driver)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertTrue(result.coverage.reasons.contains("nudenet-crop-failed"))
+        XCTAssertTrue(result.coverage.reasons.contains("nudenet-full-image-failed"))
+    }
+
+    func testValidMobilePositiveSurvivesOtherModelFailureAsPartialBlock() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { Self.classification($0, blocks: true) }
+        driver.classifyNude = { _ in throw InjectedFailure.failed }
+        var configuration = PurelineFilterConfiguration.builtIn
+        configuration.pipeline.shortCircuitOnBlock = false
+        let result = try await classify(driver, configuration: configuration)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "person-policy")
+        XCTAssertFalse(result.coverage.complete)
+        XCTAssertTrue(result.coverage.blockEvidenceSufficient)
+    }
+
+    func testValidNudePositiveSurvivesMissingPersonCrop() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.crop = { _, _, _ in nil }
+        driver.classifyNude = { _ in Self.nudeBatch(label: "FEMALE_BREAST_EXPOSED", confidence: 0.9) }
+        let result = try await classify(driver)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "nudity")
+        XCTAssertFalse(result.coverage.complete)
+        XCTAssertTrue(result.coverage.blockEvidenceSufficient)
+    }
+
+    func testInvalidNudeDetectionCannotSupplyPositiveProof() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyNude = { _ in Self.nudeBatch(label: "FEMALE_BREAST_EXPOSED", confidence: .nan) }
+        let result = try await classify(driver)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+        XCTAssertTrue(result.coverage.reasons.contains("nudenet-evidence-invalid"))
+    }
+
+    func testDetectionFailureCannotBeErasedByWholeImageFallback() async throws {
+        var driver = Self.driver(people: [])
+        driver.detectPeople = { _ in throw InjectedFailure.failed }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertFalse(result.coverage.personDetectionComplete)
+        XCTAssertTrue(result.coverage.reasons.contains("person-detection-failed"))
+    }
+
+    func testFaceGeometryFailureCannotApproveATallCrop() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.detectFaces = { _ in throw InjectedFailure.failed }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 80, height: 240)
+        XCTAssertFalse(result.allowed)
+        XCTAssertFalse(result.coverage.faceGeometryComplete)
+        XCTAssertTrue(result.coverage.reasons.contains("face-geometry-failed"))
+    }
+
+    func testBothNudeNetFaceLabelsTriggerSameGeometryWithoutExtraInference() async throws {
+        for label in ["FACE_MALE", "FACE_FEMALE"] {
+            let calls = Calls()
+            var driver = Self.driver(people: Self.people(1))
+            driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+            driver.classifyNude = { image in
+                await calls.nude(image)
+                return Self.nudeBatch(label: label, confidence: 0.8,
+                    box: NormalizedBoundingBox(x: 0.2, y: 0.8, width: 0.5, height: 0.15))
+            }
+            var configuration = PurelineFilterConfiguration.builtIn
+            configuration.nudeNet.runFullImage = false
+            let result = try await classify(driver, configuration: configuration, width: 80, height: 240)
+            XCTAssertTrue(result.allowed, "Face labels supply geometry, not a new block policy")
+            XCTAssertEqual(result.coverage.facePreservingCropCount, 1)
+            let mobile = await calls.mobileSizes, nude = await calls.nudeSizes
+            XCTAssertEqual(mobile, [[256, 256]])
+            XCTAssertEqual(nude, [[80, 240]], "NudeNet must receive the unchanged crop exactly once")
+        }
+    }
+
+    func testOffSemanticsSkipAllDecodeAndInference() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.prepareMobile = { throw InjectedFailure.failed }
+        driver.prepareNude = { throw InjectedFailure.failed }
+        let analyzer = DirectImageSafetyAnalyzer(driver: driver)
+        var configuration = PurelineFilterConfiguration.builtIn
+        configuration.enabled = false
+        await analyzer.apply(configuration: configuration, revisionHash: "test-off")
+        let result = try await analyzer.classify(imageData: Data([0]), mimeType: "image/jpeg")
+        XCTAssertTrue(result.allowed)
+        XCTAssertEqual(result.risk, "disabled")
+        XCTAssertEqual(result.coverage.reasons, ["filter-disabled"])
+        let attempts = await analyzer.preparationAttemptCount()
+        XCTAssertEqual(attempts, 0)
+    }
+
+    func testCancelledInspectionProducesAnIncompleteDenial() async throws {
+        let analyzer = DirectImageSafetyAnalyzer(driver: Self.driver(people: Self.people(1)))
+        let data = try Self.imageData(width: 80, height: 80)
+        let task = Task { try await analyzer.classify(imageData: data, mimeType: "image/png") }
+        task.cancel()
+        let result = try await task.value
+        XCTAssertFalse(result.allowed)
+        XCTAssertTrue(result.coverage.reasons.contains("inspection-cancelled"))
+    }
+
+    private func classify(_ driver: PurelineNativeInferenceDriver,
+                          configuration: PurelineFilterConfiguration = .builtIn,
+                          width: Int = 80, height: Int = 80) async throws -> DirectImageSafetyDecision {
+        let analyzer = DirectImageSafetyAnalyzer(driver: driver)
+        await analyzer.apply(configuration: configuration, revisionHash: "native-coverage-test")
+        return try await analyzer.classify(imageData: Self.imageData(width: width, height: height), mimeType: "image/png")
+    }
+
+    nonisolated private static var mobileOnly: PurelineFilterConfiguration {
+        var configuration = PurelineFilterConfiguration.builtIn
+        configuration.models.nudeNet = false
+        return configuration
+    }
+
+    nonisolated private static var emptyNude: NudeDetectionBatch { .init(detections: [], inferenceDurationMs: 0) }
+
+    nonisolated private static func people(_ count: Int) -> [HumanDetection] {
+        (0..<count).map { index in
+            // Strictly decreasing area makes selection deterministic: the 13th
+            // detection is definitely outside the existing largest-12 budget.
+            let inset = Double(index) * 0.001
+            return HumanDetection(id: UUID(), confidence: 0.9,
+                boundingBox: CGRect(x: inset, y: inset, width: 1 - 2 * inset, height: 1 - 2 * inset), source: .humanRectangle)
+        }
+    }
+
+    nonisolated private static func driver(people: [HumanDetection]) -> PurelineNativeInferenceDriver {
+        PurelineNativeInferenceDriver(
+            detectPeople: { _ in people }, detectFaces: { _ in [] },
+            crop: { image, detection, configuration in
+                PersonCropService(horizontalPaddingFraction: CGFloat(configuration.horizontalCropPadding),
+                    verticalPaddingFraction: CGFloat(configuration.verticalCropPadding))
+                    .crop(image: image.image, detection: detection)
+            }, prepareMobile: {}, classifyMobile: { classification($0) },
+            prepareNude: {}, classifyNude: { _ in emptyNude }
+        )
+    }
+
+    nonisolated private static func classification(_ crop: PersonCrop, blocks: Bool = false,
+                                                   id: UUID? = nil, woman: Float? = nil) -> PersonClassification {
+        PersonClassification(id: id ?? crop.id, detectionSource: crop.detectionSource,
+            personDetectionConfidence: crop.detectionConfidence,
+            boundingBox: NormalizedBoundingBox(x: Double(crop.sourceBoundingBox.minX), y: Double(crop.sourceBoundingBox.minY),
+                width: Double(crop.sourceBoundingBox.width), height: Double(crop.sourceBoundingBox.height)),
+            predictedClass: blocks ? .woman : .man, confidence: 0.95,
+            scores: PersonScores(woman: woman ?? (blocks ? 0.95 : 0.01), man: blocks ? 0.01 : 0.95,
+                uncertain: 0.02, notPerson: 0.02))
+    }
+
+    nonisolated private static func nudeBatch(label: String, confidence: Double,
+                                             box: NormalizedBoundingBox = .init(x: 0.1, y: 0.1, width: 0.5, height: 0.5)) -> NudeDetectionBatch {
+        NudeDetectionBatch(detections: [NudeDetection(classId: NudeNetLabels.classId(for: label)!,
+            label: label, confidence: confidence, boundingBox: box)], inferenceDurationMs: 0)
+    }
+
+    nonisolated private static func imageData(width: Int, height: Int) throws -> Data {
+        let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+            bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        context.setFillColor(CGColor(gray: 0.5, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        let image = try XCTUnwrap(context.makeImage())
+        let data = NSMutableData()
+        let destination = try XCTUnwrap(CGImageDestinationCreateWithData(data, "public.png" as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, image, nil)
+        XCTAssertTrue(CGImageDestinationFinalize(destination))
+        return data as Data
+    }
+}
