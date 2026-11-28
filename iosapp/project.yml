@@ -303,6 +303,12 @@ targets:
     sources:
       - path: RuntimeTests
       - path: PurelineIntegration
+      # Optional public corpus, staged only for the explicit native quality replay.
+      # No private browsing images are collected or bundled by this target.
+      - path: RuntimeFixtures/NativeCoverage20261128
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: ../Vendor/AI-Image-Classifier/Screenshots/ClassificationImageSelected.png
         buildPhase: resources
     dependencies:
