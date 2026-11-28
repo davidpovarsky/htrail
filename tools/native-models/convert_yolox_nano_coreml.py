@@ -54,7 +54,7 @@ def decode_people(output, width, height, scale, np):
             a, b, c, d = previous["box"]
             intersection = max(0, min(x+w, a+c)-max(x, a))*max(0, min(y+h, b+d)-max(y, b))
             union = w*h+c*d-intersection
-            if union > 0 and intersection / union > 0.50:
+            if union > 0 and intersection / union >= 0.50:
                 suppress = True
                 break
         if not suppress:
@@ -93,6 +93,15 @@ def main():
 
         assert torch.__version__.split("+")[0] == "2.7.0" and ct.__version__ == "9.0"
         assert np.__version__ == "1.26.4"
+        boundary = np.zeros((1, 3549, 85), dtype=np.float32)
+        boundary[0, 0, :6] = [50, 50, 100, 100, 1, 0.9]
+        boundary[0, 1, :6] = [25, 50, 50, 100, 1, 0.8]
+        assert len(decode_people(boundary, 100, 100, 1, np)) == 1
+        boundary[0, 1, :] = 0
+        boundary[0, 1, :5] = [50, 50, 100, 100, 1]
+        boundary[0, 1, 6] = 0.99
+        assert len(decode_people(boundary, 100, 100, 1, np)) == 1
+        report["nms_boundary_and_class_isolation_controls"] = "PASS"
         torch.set_num_threads(2)
         torch.set_num_interop_threads(1)
         source = root / "yolox-source"
