@@ -11,8 +11,9 @@ from PIL import Image, ImageOps
 from local_image_filter.domain.models import FilterAction
 from local_image_filter.geometry import expanded_box
 from local_image_filter.image.rewrite import create_failure_placeholder
+from downstream.scene_evidence import scene_coverage_failures, scene_positive_proof
 
-COVERAGE_REVISION = "face-preserving-input-and-whole-aspect-v4"
+COVERAGE_REVISION = "face-preserving-input-and-scoped-scene-v5"
 _FACE_LABELS = {"FACE_MALE", "FACE_FEMALE"}
 
 
@@ -199,6 +200,10 @@ class AspectPreservingClassifier:
 
 
 def _whole_image_fallback_count(response):
+    scene = response.get("sceneEvidence") if isinstance(response, dict) else None
+    if isinstance(scene, dict):
+        count = scene.get("probeCount")
+        return count if isinstance(count, int) and not isinstance(count, bool) and 0 <= count <= 12 else 0
     people = response.get("people") if isinstance(response, dict) else None
     if not isinstance(people, list):
         return 0
@@ -229,7 +234,7 @@ def _valid_classification(person):
     return isinstance(embedding, dict) and embedding.get("finite") is True
 
 
-def coverage_failures(response, maximum_person_crops):
+def coverage_failures(response, maximum_person_crops, *, require_scene_for_empty=False):
     failures = []
     people = response.get("people")
     summary = response.get("summary", {})
@@ -260,6 +265,7 @@ def coverage_failures(response, maximum_person_crops):
         permitted = {"success"} if people else {"success", "skipped"}
         if statuses.get(stage) not in permitted:
             failures.append(stage + "-incomplete")
+    failures.extend(scene_coverage_failures(response, require_scene_for_empty=require_scene_for_empty))
     return failures
 
 
@@ -279,6 +285,9 @@ def blocking_evidence_sufficient(outcome, policy):
         return False
     if checked.action != FilterAction.BLUR or not ids:
         return False
+    scene_proof = scene_positive_proof(response, getattr(policy, "policy", {}))
+    if scene_proof is not None and scene_proof[0] in ids:
+        return True
     people = response.get("people", [])
     if not isinstance(people, list):
         return False
@@ -310,8 +319,9 @@ def blocking_evidence_sufficient(outcome, policy):
 
 
 class CoverageCheckedPipeline:
-    def __init__(self, inner, *, maximum_person_crops, geometry=None):
+    def __init__(self, inner, *, maximum_person_crops, geometry=None, require_scene_for_empty=False):
         self.inner = inner
+        self.require_scene_for_empty = require_scene_for_empty
         self.maximum_person_crops = maximum_person_crops
         self.geometry = geometry or FrameGeometry()
 
@@ -321,7 +331,8 @@ class CoverageCheckedPipeline:
     def _checked(self, outcome, content, frame, require_replacement):
         if not isinstance(outcome.response, dict):
             outcome.response = {}
-        failures = coverage_failures(outcome.response, self.maximum_person_crops)
+        failures = coverage_failures(outcome.response, self.maximum_person_crops,
+                                     require_scene_for_empty=self.require_scene_for_empty)
         block_proof = blocking_evidence_sufficient(outcome, getattr(self.inner, "policy", None))
         if require_replacement and block_proof and (
             not outcome.replacement_bytes or outcome.replacement_bytes == content or
@@ -344,6 +355,8 @@ class CoverageCheckedPipeline:
             "facePreservingShiftedCrops": frame.shifted_crops,
             "wholeImageFallbackCount": _whole_image_fallback_count(outcome.response),
             "wholeImageAspectPaddedCrops": frame.whole_image_padded_crops,
+            "sceneEvidenceRequiredForNoPersonInput": self.require_scene_for_empty,
+            "sceneEvidenceSeparateFromPeople": isinstance(outcome.response.get("sceneEvidence"), dict),
             "earlyCropNudeNetCalls": frame.early_nude_calls,
             "earlyCropNudeNetMs": round(frame.early_nude_ms, 3),
             "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof",

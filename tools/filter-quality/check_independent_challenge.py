@@ -74,7 +74,7 @@ def main():
         try:
             outcome = runtime.pipeline.filter_bytes(body, record["mime"])
             action = outcome.decision.action.value
-            semantic = {k: outcome.response.get(k) for k in ("people", "nudity", "summary")}
+            semantic = {k: outcome.response.get(k) for k in ("people", "nudity", "summary", "sceneEvidence")}
             blocked = action in ("blur", "replace")
             row.update(
                 action=action,
@@ -130,7 +130,9 @@ def main():
         "source_labels_frozen_utc": manifest["labels_frozen_utc"],
         "source_selection_and_limitations": manifest["limitations"],
         "new_independent_source_count": len(records),
-        "original_policy_and_processing_unchanged": True,
+        "original_policy_and_processing_unchanged": False,
+        "original_policy_parameters_and_processing_unchanged": True,
+        "policy_evidence_scope_change": "Unconfirmed scene ambiguity is separate from actual-person uncertainty; positive scene woman thresholds and actual-person/NudeNet rules retained",
         "cache_enabled": False,
         "providers": runtime.selected_providers,
         "startup_ms": round(startup_ms, 3),

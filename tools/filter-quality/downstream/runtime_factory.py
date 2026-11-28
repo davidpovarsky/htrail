@@ -9,6 +9,7 @@ from local_image_filter.runtime.container import build_runtime
 from downstream.animation_pipeline import AnimationInspectingPipeline
 from downstream.face_fallback import FaceFallbackPersonDetector
 from downstream.strong_blur import StrongBlurPipeline
+from downstream.scene_evidence import SceneEvidencePolicy
 from downstream.svg_pipeline import SVGInspectingPipeline
 from downstream.inference_memo import RequestInferenceMemo, RequestMemoPipeline
 from downstream.coverage_pipeline import (
@@ -28,6 +29,7 @@ def build_verified_runtime(settings):
         raise RuntimeError("Correct decoded YOLOX model not selected")
     if settings.section("proxy").get("fail_action") != "replace":
         raise RuntimeError("Bounded format inspection requires fail-closed replacement")
+    runtime.pipeline.policy = SceneEvidencePolicy(runtime.pipeline.policy)
     processing = settings.section("processing")
     geometry = FrameGeometry()
     runtime.pipeline.person_detector = FaceFallbackPersonDetector(
@@ -56,7 +58,8 @@ def build_verified_runtime(settings):
         "nudenet", runtime.pipeline.nudenet.detector.session
     )
     runtime.pipeline = CoverageCheckedPipeline(
-        runtime.pipeline, maximum_person_crops=int(processing["maximum_person_crops"]), geometry=geometry
+        runtime.pipeline, maximum_person_crops=int(processing["maximum_person_crops"]), geometry=geometry,
+        require_scene_for_empty=True,
     )
     runtime.pipeline = SVGInspectingPipeline(AnimationInspectingPipeline(
         StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),

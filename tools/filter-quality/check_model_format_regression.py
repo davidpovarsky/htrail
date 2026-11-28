@@ -93,7 +93,7 @@ def main():
             outcome=runtime.pipeline.filter_bytes(source,record["mime"])
             replacement=outcome.replacement_bytes
             modules=outcome.response.get("pipeline",{}).get("modules",{})
-            semantic={k:outcome.response.get(k) for k in ("people","nudity","summary")}
+            semantic={k:outcome.response.get(k) for k in ("people", "nudity", "summary", "sceneEvidence")}
             # Module timings and request IDs are intentionally excluded; numerical output remains exact.
             signature=hashlib.sha256(json.dumps(semantic,sort_keys=True,separators=(",",":")).encode()).hexdigest()
             row.update(action=outcome.decision.action.value,reasons=outcome.decision.reasons,
@@ -122,7 +122,8 @@ def main():
         "all_240_fixture_hashes_verified":True,
         "original_manifest_sha256":digest(a.data/"manifest.json"),
         "original_receipt_sha256":digest(receipt_path),"original_results_sha256":digest(prior_path),
-        "policy_matches_original":True,"processing_matches_original":True,
+        "policy_matches_original":False,"policy_parameters_match_original":True,"processing_matches_original":True,
+        "policy_evidence_scope_change":"Unconfirmed scene ambiguity is separate from actual-person uncertainty; all policy parameter values retained",
         "startup_ms":round(startup_ms,3),"providers":runtime.selected_providers,
         "summary":summarize(rows),"onnx_profile":{k:dict(v) for k,v in totals.items()},
         "source_sha256":{str(p.relative_to(HERE)):digest(p) for p in sorted((HERE/"downstream").glob("*.py"))},

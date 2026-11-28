@@ -54,6 +54,8 @@ def main():
             out=runtime.pipeline.filter_bytes(body,r["mime"])
             action=out.decision.action.value
             row.update(action=action,model_evidence_complete=out.decision.model_evidence_complete,
+                reasons=out.decision.reasons,scene_evidence=out.response.get("sceneEvidence"),
+                input_coverage=out.response.get("pipeline",{}).get("inputCoverage"),
                 inference_reuse=out.response.get("pipeline",{}).get("inferenceReuse"),
                 animation=out.response.get("pipeline",{}).get("animationInspection"),
                 curated=out.response.get("pipeline",{}).get("curatedUIAsset"),
