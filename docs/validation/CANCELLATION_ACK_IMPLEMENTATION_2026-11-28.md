@@ -67,7 +67,7 @@ aggregate drain duration without URLs or input content.
 A peer-reviewed close-before-first-step race was reproduced on checkpoint
 `8392a295e6d34c34af71fab0979ad43c06650b21`: a newly scheduled drain cancelled
 before running its coroutine skipped finally, leaving one admission/active
-charge and534 retained bytes plus an unobserved pipe-reader EOF. The negative
+charge and 534 retained bytes plus an unobserved pipe-reader EOF. The negative
 receipt is retained. Drain leases now exist independently of task scheduling,
 release idempotently, and close explicitly reaps/releases never-started leases.
 All exchange readers are separately tracked and observed. A forced scheduling
@@ -99,3 +99,31 @@ separate exclusive-CPU qualification gate. The source/API mechanism and fake
 provider tests do not prove that installed model kernels stop within the ACK
 grace, nor that model outputs after cancellation are unchanged. No deployment
 or production behavior claim is made before that gate and integration review.
+
+## Preserved results before real-model qualification
+
+Oracle checkpoint `8392a295e6d34c34af71fab0979ad43c06650b21` passed the original
+16 cancellation controls at 22:54:03–22:54:08 UTC. The following unchanged
+process-bounds suite failed: its immediate post-kill recovery request exceeded
+the existing 250 ms deadline. This failure is retained verbatim in
+`evidence/cancellation-20261128/check_process_bounds.py.log` and
+`pure-process-oracle-receipt.json`; the subsequent recovery suite was not run
+by that stopped batch. The cause has not yet been established. No timeout was
+increased to turn the failure into a pass.
+
+The forced close-before-drain regression was then fixed in
+`93d2d157bf3ebdf76ced3772c404795ddada4ae4`. Local Linux x86_64 tests passed all
+17 cancellation, 12 unchanged process-bounds and 8 unchanged recovery cases.
+Their exact tested process-pool SHA is
+`ce0d538be00e1270b9da5dbd6d8af5f1aa409b197f9f6851b7d0527621ebc7f7`.
+The current source differs only in an explanatory comment correcting the old
+claim that every mitmproxy done hook runs after loop shutdown. Executable
+statements are identical. The 37 local results remain local, fake-provider
+process evidence; they are not reported as Oracle or real-model passes.
+
+The actual Oracle failure and the local passes are preserved side by side.
+The integration owner must release the isolated process-comparison lane after
+the host incident check before a fixed-source Oracle rerun and baseline /
+candidate / baseline 250 ms diagnostic. The separate four-forward ORT protocol
+and five no-model receipt-failure controls are documented in
+`REAL_ORT_CANCELLATION_PROTOCOL_2026-11-28.md`.

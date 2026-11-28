@@ -619,7 +619,8 @@ class BoundedProcessPool:
         await asyncio.gather(*(worker.stop() for worker in self.workers))
 
     def close_now(self):
-        # mitmproxy calls done() after its event loop has terminated.
+        # Emergency synchronous fallback, including a caller after loop shutdown.
+        # Normal async shutdown awaits close() while its event loop is still live.
         self.closed = True
         for task in (set(self._recoveries.values()) | set(self._draining.values()) | self._exchanges | self._inspection_tasks | self._warming_tasks
                      | {shared.task for shared in tuple(self.inflight.values())}):
