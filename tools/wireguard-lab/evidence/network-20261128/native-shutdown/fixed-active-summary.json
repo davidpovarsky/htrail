@@ -1,0 +1,1280 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T22:16:13.602293+00:00",
+  "finished_utc": "2026-11-28T22:18:23.968735+00:00",
+  "scope": "Only synthetic fixtures in a fresh network namespace; no Internet, model, global route, production key or trust-store changes",
+  "active_shutdown_trial": true,
+  "lifecycle_controls": true,
+  "drain_all": false,
+  "namespace_initial_interfaces": [
+    "lo"
+  ],
+  "phases": [
+    {
+      "label": "idle_sigterm",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2148250,
+      "stop_signal": "SIGTERM",
+      "idle_only": true,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:16:13.614679+00:00",
+      "udp_listener_ready": true,
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:16:20.670617+00:00",
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 0,
+        "elapsed_ms": 3,
+        "epoch_id": "43ac01962f3844a09c4a8f505e4ba8e9",
+        "handler_tasks_cancelled": 0,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 0,
+        "native_waits_completed": 1,
+        "native_waits_requested": 1,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2148250,
+        "schema": 1,
+        "started_unix": 1795904180.2130766,
+        "success": true,
+        "utc": "2026-11-28T22:16:21.254861+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {},
+        "policy": {},
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:16:22.391792+00:00"
+    },
+    {
+      "label": "idle_sigint",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2148524,
+      "stop_signal": "SIGINT",
+      "idle_only": true,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:16:22.392850+00:00",
+      "udp_listener_ready": true,
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:16:30.464695+00:00",
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 0,
+        "elapsed_ms": 3,
+        "epoch_id": "01c96b5e5e6f4f6fbfc7512fb3196e45",
+        "handler_tasks_cancelled": 0,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 0,
+        "native_waits_completed": 1,
+        "native_waits_requested": 1,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2148524,
+        "schema": 1,
+        "started_unix": 1795904189.9300559,
+        "success": true,
+        "utc": "2026-11-28T22:16:30.939915+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {},
+        "policy": {},
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:16:32.273327+00:00"
+    },
+    {
+      "label": "active_sigterm_1",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2149138,
+      "stop_signal": "SIGTERM",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:16:32.276661+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 85,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 914,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 6,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 168,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 101,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 16,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 188,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 110,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 90
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 7,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 86,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 901
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 2
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 2
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:16:42.93090854Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904198",
+          "rx_bytes": "26863",
+          "tx_bytes": "24260"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:16:43.062994+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9602,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 11,
+        "epoch_id": "9bb1b782d5b94f479551860ad7cdbb5a",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2149138,
+        "schema": 1,
+        "started_unix": 1795904198.5291634,
+        "success": true,
+        "utc": "2026-11-28T22:16:43.074721+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:16:52.705264+00:00"
+    },
+    {
+      "label": "active_sigint_1",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2149988,
+      "stop_signal": "SIGINT",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:16:52.708654+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 75,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 710,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 75,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 97,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 100,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 94,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 104,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 108,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 91
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 8,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 87,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 7
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 10
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:17:02.039430306Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904218",
+          "rx_bytes": "26791",
+          "tx_bytes": "23652"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:17:02.122015+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8703,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 24,
+        "epoch_id": "f27dae287a6e447d90c139ae81e1919f",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2149988,
+        "schema": 1,
+        "started_unix": 1795904217.8363438,
+        "success": true,
+        "utc": "2026-11-28T22:17:02.146982+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:17:10.904759+00:00"
+    },
+    {
+      "label": "active_sigterm_2",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2150937,
+      "stop_signal": "SIGTERM",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:17:10.907679+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 81,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 796,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 4,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 97,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 183,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 13,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 114,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 179,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 18
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 72,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 9,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 902
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 5
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 3
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:17:19.536314025Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904235",
+          "rx_bytes": "27139",
+          "tx_bytes": "23812"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:17:19.664079+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9551,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 52,
+        "epoch_id": "95e5bae007b64faa97202150d711dfbb",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2150937,
+        "schema": 1,
+        "started_unix": 1795904235.4393644,
+        "success": true,
+        "utc": "2026-11-28T22:17:19.717196+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:17:29.251044+00:00"
+    },
+    {
+      "label": "active_sigint_2",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2151727,
+      "stop_signal": "SIGINT",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:17:29.252013+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 62,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 719,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 11,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 167,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 102,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 92,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 108,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 116,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 79
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 10,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 4,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 8
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 5
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:17:37.851651362Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904254",
+          "rx_bytes": "26679",
+          "tx_bytes": "24100"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:17:37.964830+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9530,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 13,
+        "epoch_id": "a135ee6ce00046eaa539d0acff5b3739",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2151727,
+        "schema": 1,
+        "started_unix": 1795904253.7515996,
+        "success": true,
+        "utc": "2026-11-28T22:17:37.979274+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:17:47.537779+00:00"
+    },
+    {
+      "label": "active_sigterm_3",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2152650,
+      "stop_signal": "SIGTERM",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:17:47.540671+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 63,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 709,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 79,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 107,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 100,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 95,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 106,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 113,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 86
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 11,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 6,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 902
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 2
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 4
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:17:56.652303492Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904273",
+          "rx_bytes": "26719",
+          "tx_bytes": "23780"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:17:56.763070+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8688,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 68,
+        "epoch_id": "808031a2944545d9a4fb29e77a1973d4",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2152650,
+        "schema": 1,
+        "started_unix": 1795904272.538379,
+        "success": true,
+        "utc": "2026-11-28T22:17:56.832187+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:18:05.534073+00:00"
+    },
+    {
+      "label": "active_sigint_3",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "server_pid": 2153473,
+      "stop_signal": "SIGINT",
+      "idle_only": false,
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T22:18:05.537678+00:00",
+      "udp_listener_ready": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 74,
+          "tls_verification_disabled": false
+        }
+      },
+      "client": {
+        "disconnect_drain_ms": 500,
+        "hold_traffic_ms": 8000,
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": true,
+            "duration_ms": 799,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": true,
+            "duration_ms": 80,
+            "status": 200,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_ipv4_literal",
+            "success": true,
+            "duration_ms": 109,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_literal",
+            "success": true,
+            "duration_ms": 108,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv4_h1",
+            "success": true,
+            "duration_ms": 96,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/1.1"
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 187,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 113,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_untrusted_ca_rejected",
+            "success": true,
+            "error": "certificate_validation",
+            "duration_ms": 87
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 7,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 6,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 902
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 4
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "transport_failure",
+            "duration_ms": 8
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T22:18:14.947646953Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795904291",
+          "rx_bytes": "26883",
+          "tx_bytes": "24084"
+        }
+      },
+      "alive_before_stop": true,
+      "stop_started_utc": "2026-11-28T22:18:15.072798+00:00",
+      "client_exit": 0,
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8732,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 49,
+        "epoch_id": "b68c258c34d94fb9b2130e4b9de8bc4d",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2153473,
+        "schema": 1,
+        "started_unix": 1795904290.7281973,
+        "success": true,
+        "utc": "2026-11-28T22:18:15.127367+00:00",
+        "wait_errors": 0
+      },
+      "server_exit": 0,
+      "server_reaped_before_namespace_teardown": true,
+      "echo_delta": {},
+      "server_counters": {
+        "fixture": {
+          "http_ipv4": 4,
+          "http_ipv6": 4,
+          "dns_queries": 10
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      },
+      "finished_utc": "2026-11-28T22:18:23.870324+00:00"
+    }
+  ]
+}

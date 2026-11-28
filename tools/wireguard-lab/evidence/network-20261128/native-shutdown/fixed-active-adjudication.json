@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "passed": true,
+  "problems": [],
+  "process_stops": 8,
+  "active_stops": 6,
+  "traffic_observations": 84,
+  "native_close_acknowledgements": 74,
+  "scope": "No-inference, real WG namespace lifecycle controls; full-model integration remains separate"
+}

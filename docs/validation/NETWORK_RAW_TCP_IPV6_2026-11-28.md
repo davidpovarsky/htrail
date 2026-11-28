@@ -90,3 +90,9 @@ independent image quality remain separate acceptance gates.
 
 Upstream mitmproxy itself documents limited WireGuard IPv6 support:
 https://docs.mitmproxy.org/stable/concepts/modes/#wireguard
+
+## Follow-up
+
+The shutdown defect was subsequently repaired and independently exercised with
+active traffic. See [the native shutdown report](WIREGUARD_NATIVE_SHUTDOWN_2026-11-28.md).
+The original failed receipts above remain unchanged.

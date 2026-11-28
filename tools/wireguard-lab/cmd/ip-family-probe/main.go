@@ -73,7 +73,12 @@ func main() {
 	allowed6 := flag.Bool("allowed6", false, "include IPv6 only in this synthetic probe")
 	caPath := flag.String("ca", "", "public synthetic CA")
 	output := flag.String("output", "", "new receipt path")
+	holdTraffic := flag.Int("hold-traffic-ms", 0, "bounded verified HTTP and DNS traffic during server stop")
+	disconnectDrain := flag.Int("disconnect-drain-ms", 0, "bounded FIN flush while isolated WG device stays up")
 	flag.Parse()
+	if *disconnectDrain < 0 || *disconnectDrain > 2000 || *holdTraffic < 0 || *holdTraffic > 10000 {
+		panic("bounded drain required")
+	}
 	if *family != "ipv4" && *family != "ipv6" && *family != "dual" {
 		panic("invalid family")
 	}
@@ -230,6 +235,11 @@ func main() {
 		r.DurationMS = time.Since(start).Milliseconds()
 		rows = append(rows, r)
 	}
+	h1Transport.CloseIdleConnections()
+	transport.CloseIdleConnections()
+	if *disconnectDrain > 0 {
+		time.Sleep(time.Duration(*disconnectDrain) * time.Millisecond)
+	}
 	ipc, _ := dev.IpcGet()
 	safe := map[string]string{}
 	for _, line := range strings.Split(ipc, "\n") {
@@ -238,7 +248,7 @@ func main() {
 			safe[v[0]] = v[1]
 		}
 	}
-	receipt := map[string]any{"schema": 1, "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64", "time": time.Now().UTC().Format(time.RFC3339Nano), "interface_family": *family, "peer_allows_ipv6": *allowed6, "outer_ipv6": endpoint.Addr().Is6(), "tls_verification_disabled": false, "host_fallback_dialer": false, "wireguard": safe, "results": rows}
+	receipt := map[string]any{"schema": 1, "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64", "time": time.Now().UTC().Format(time.RFC3339Nano), "interface_family": *family, "peer_allows_ipv6": *allowed6, "outer_ipv6": endpoint.Addr().Is6(), "tls_verification_disabled": false, "host_fallback_dialer": false, "disconnect_drain_ms": *disconnectDrain, "hold_traffic_ms": *holdTraffic, "wireguard": safe, "results": rows}
 	data, _ := json.MarshalIndent(receipt, "", "  ")
 	f, err := os.OpenFile(*output, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 	if err != nil {
@@ -246,5 +256,37 @@ func main() {
 	}
 	f.Write(append(data, '\n'))
 	f.Close()
+	if *holdTraffic > 0 {
+		began := time.Now()
+		until := began.Add(time.Duration(*holdTraffic) * time.Millisecond)
+		counts := map[string]int{"cycles": 0, "http_success": 0, "http_failure": 0, "dns_success": 0, "dns_failure": 0}
+		for time.Now().Before(until) {
+			resp, err := client.Get("https://192.0.2.1/probe")
+			if err == nil {
+				body, e := io.ReadAll(io.LimitReader(resp.Body, 1025))
+				resp.Body.Close()
+				if e == nil && resp.StatusCode == 200 && string(body) == "PURELINE_SYNTHETIC_NETWORK_OK" && resp.TLS != nil && len(resp.TLS.VerifiedChains) > 0 {
+					counts["http_success"]++
+				} else {
+					counts["http_failure"]++
+				}
+			} else {
+				counts["http_failure"]++
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
+			_, err = tnet.LookupContextHost(ctx, "dual.pureline.invalid")
+			cancel()
+			if err == nil {
+				counts["dns_success"]++
+			} else {
+				counts["dns_failure"]++
+			}
+			counts["cycles"]++
+			progress, _ := json.Marshal(map[string]any{"counts": counts, "elapsed_ms": time.Since(began).Milliseconds(), "tls_verification_disabled": false})
+			os.WriteFile(*output+".hold-progress.new", progress, 0600)
+			os.Rename(*output+".hold-progress.new", *output+".hold-progress.json")
+			time.Sleep(150 * time.Millisecond)
+		}
+	}
 	fmt.Printf("synthetic_ip_family_probe_complete cases=%d\n", len(rows))
 }

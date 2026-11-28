@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "at_utc": "2026-11-28T22:04:35.900581+00:00",
+  "rows": [
+    {
+      "label": "idle_sigterm",
+      "pid": 2113091,
+      "idle_only": true,
+      "client_exit": null,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 0
+      },
+      "alive_before_stop": true,
+      "signal": "SIGTERM",
+      "exit": 0,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {},
+        "policy": {},
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      }
+    },
+    {
+      "label": "idle_sigint",
+      "pid": 2113371,
+      "idle_only": true,
+      "client_exit": null,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 0
+      },
+      "alive_before_stop": true,
+      "signal": "SIGINT",
+      "exit": 0,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {},
+        "policy": {},
+        "active_tcp_clients": 0,
+        "active_udp_clients": 0
+      }
+    },
+    {
+      "label": "drained_sigterm_1",
+      "pid": 2113687,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGTERM",
+      "exit": -7,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    },
+    {
+      "label": "drained_sigint_1",
+      "pid": 2114088,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGINT",
+      "exit": 0,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    },
+    {
+      "label": "drained_sigterm_2",
+      "pid": 2115025,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGTERM",
+      "exit": -7,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    },
+    {
+      "label": "drained_sigint_2",
+      "pid": 2115769,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGINT",
+      "exit": -7,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    },
+    {
+      "label": "drained_sigterm_3",
+      "pid": 2116180,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGTERM",
+      "exit": 0,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    },
+    {
+      "label": "drained_sigint_3",
+      "pid": 2116551,
+      "idle_only": false,
+      "client_exit": 0,
+      "drain": {
+        "elapsed_ms": 200,
+        "tcp_clients": 0,
+        "udp_clients": 8
+      },
+      "alive_before_stop": true,
+      "signal": "SIGINT",
+      "exit": -7,
+      "forced": false,
+      "reaped": true,
+      "counters": {
+        "fixture": {
+          "http_ipv4": 3,
+          "http_ipv6": 4,
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2,
+          "unsupported_stream_denied": 2
+        },
+        "active_tcp_clients": 0,
+        "active_udp_clients": 8
+      }
+    }
+  ],
+  "owned_processes_remaining": [],
+  "runtime_core_files": [],
+  "candidate_apport_files": []
+}

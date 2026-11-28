@@ -7,6 +7,7 @@ from pathlib import Path
 from mitmproxy import ctx, dns, http
 from mitmproxy.net.dns import types
 from network_policy import PurelineNetworkPolicy
+from wireguard_lifecycle import PurelineWireGuardLifecycle
 
 policy = PurelineNetworkPolicy()
 
@@ -14,6 +15,28 @@ policy = PurelineNetworkPolicy()
 class Fixture:
     def __init__(self):
         self.counts = Counter()
+        self.active_tcp = set()
+        self.active_udp = set()
+
+    def snapshot(self):
+        target = Path(os.environ["PURELINE_IP_AUDIT_COUNTERS"])
+        temporary = target.with_suffix(".new")
+        temporary.write_text(json.dumps({"fixture": dict(self.counts), "policy": dict(policy.counts),
+                                         "active_tcp_clients": len(self.active_tcp),
+                                         "active_udp_clients": len(self.active_udp)}))
+        temporary.replace(target)
+
+    def running(self):
+        self.snapshot()
+
+    def client_connected(self, client):
+        (self.active_tcp if client.transport_protocol == "tcp" else self.active_udp).add(client.id)
+        self.snapshot()
+
+    def client_disconnected(self, client):
+        self.active_tcp.discard(client.id)
+        self.active_udp.discard(client.id)
+        self.snapshot()
 
     def requestheaders(self, flow):
         if flow.request.path != "/probe":
@@ -38,9 +61,12 @@ class Fixture:
         flow.response = flow.request.succeed(answers)
 
     def done(self):
-        Path(os.environ["PURELINE_IP_AUDIT_COUNTERS"]).write_text(json.dumps({"fixture": dict(self.counts), "policy": dict(policy.counts)}))
+        self.snapshot()
 
 
 addons = [Fixture()]
 if os.environ.get("PURELINE_IP_AUDIT_STRICT") == "1":
     addons.append(policy)
+
+if os.environ.get("PURELINE_IP_AUDIT_SHUTDOWN") == "1":
+    addons.append(PurelineWireGuardLifecycle())
