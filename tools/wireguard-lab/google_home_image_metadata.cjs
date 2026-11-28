@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const http = require('node:http');
 const {chromium} = require('playwright');
+const {strictBrowserContext}=require('./strict_browser_context.cjs');
 const ca = process.env.PURELINE_PUBLIC_CA;
 const proxy = process.env.PURELINE_LAB_PROXY;
 const output = process.env.PURELINE_IMAGE_RECEIPT;
@@ -13,12 +14,9 @@ if (!['full','none'].includes(mode)) throw Error('Explicit full or isolated none
 if (!ca || !proxy || !output || !/^[a-f0-9]{64}$/.test(runtime || '')) throw Error('Explicit isolated lab inputs required');
 if (fs.existsSync(output)) throw Error('Fresh receipt required');
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
-const cert = new crypto.X509Certificate(fs.readFileSync(ca));
-const pin = hash(cert.publicKey.export({type:'spki',format:'der'}));
-const spki = Buffer.from(pin, 'hex').toString('base64');
 const allowedHeaders = ['x-local-image-filter','x-local-image-filter-reason','x-pureline-cache','x-pureline-inspection-ms'];
 const errorClass = text => {
-  for (const value of ['filter_not_ready','health_invalid','health_transport','health_timeout','ERR_CERT_AUTHORITY_INVALID','ERR_CONNECTION_RESET','ERR_CONNECTION_CLOSED','ERR_TIMED_OUT','ERR_ABORTED','ERR_HTTP2_PROTOCOL_ERROR']) if (String(text).includes(value)) return value;
+  for (const value of ['scoped_browser_trust_profile_required','scoped_browser_trust_profile_private_owned_directory_required','filter_not_ready','health_invalid','health_transport','health_timeout','ERR_CERT_AUTHORITY_INVALID','ERR_CONNECTION_RESET','ERR_CONNECTION_CLOSED','ERR_TIMED_OUT','ERR_ABORTED','ERR_HTTP2_PROTOCOL_ERROR']) if (String(text).includes(value)) return value;
   return 'other';
 };
 async function health() {
@@ -38,8 +36,8 @@ async function health() {
   });
 }
 (async () => {
-  const browser = await chromium.launch({headless:true,args:['--ignore-certificate-errors-spki-list='+spki]});
-  const context = await browser.newContext({proxy:{server:proxy},ignoreHTTPSErrors:false,viewport:{width:1180,height:820},acceptDownloads:false});
+  const session=await strictBrowserContext(chromium,{proxy,ca});
+  const context=session.context;
   const page = await context.newPage();
   await page.addInitScript(() => {
     window.purelineFirstActiveImageMs=null;
@@ -95,7 +93,7 @@ async function health() {
     await Promise.allSettled(pending);
     const images=observed.images;
     const receipt={schema:1,started,finished:new Date().toISOString(),runtime_manifest:runtime,
-      mode,health_before:healthBefore,health_after:await health(),
+      mode,tls:session.trust,health_before:healthBefore,health_after:await health(),
       scope:'Fixed public Google Images home, isolated TCP path, fresh browser memory state; full mode uses the previously warmed acceptance phase, none mode is an explicit isolated unfiltered control',
       timings:observed.timings,
       document_status:status,challenge:observed.challenge,images,resources,failures,
@@ -113,5 +111,5 @@ async function health() {
     fs.writeFileSync(output,JSON.stringify(receipt,null,2)+'\n',{mode:0o600});
     console.log(JSON.stringify({document_status:status,challenge:receipt.challenge,timings:receipt.timings,...receipt.summary}));
   } catch(e) { failure=errorClass(e);fs.writeFileSync(output,JSON.stringify({schema:1,started,runtime_manifest:runtime,failure})+'\n',{mode:0o600});process.exitCode=1; }
-  finally { await context.close();await browser.close(); }
-})();
+  finally { await session.close(); }
+})().catch(e=>{if(!fs.existsSync(output))fs.writeFileSync(output,JSON.stringify({schema:1,started:new Date().toISOString(),runtime_manifest:runtime,phase:'browser_setup',failure:errorClass(e)})+'\n',{mode:0o600});process.stderr.write('strict_browser_setup_failed\n');process.exitCode=1;});

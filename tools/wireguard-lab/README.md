@@ -1,5 +1,16 @@
 # Pureline isolated WireGuard laboratory
 
+## Current TLS acceptance correction (2026-11-28)
+
+Historical Chromium recipes below used an SPKI exception that bypasses ordinary
+certificate verification for the matching chain. They remain provenance, not a
+supported way to rerun TLS acceptance. See
+[the evidence adjudication](../../docs/validation/TLS_BROWSER_EVIDENCE_ADJUDICATION_2026-11-28.md).
+Use the native WebKit SecTrust harness or a separately validated private
+Chromium trust profile. No global trust-store change or bypass flag is allowed
+in new acceptance runs.
+
+
 Owner: WireGuard transport lane. Run ID: pureline-wg-lab-20261127.
 
 This tool drives real encrypted WireGuard traffic through the existing Pureline
@@ -80,9 +91,10 @@ runtime; no user's normal browser profile or cookies are used.
 
 The browser proxy is explicit: `http://127.0.0.1:18520`. Only localhost is
 excluded, to load local gallery HTML on port18524. Every external gallery image
-and every public-page request uses the WireGuard route. TLS errors are not
-globally ignored: `ignoreHTTPSErrors:false`, with
-`--ignore-certificate-errors-spki-list` restricted to the public lab CA key.
+and every public-page request uses the WireGuard route. Historical runs used
+`ignoreHTTPSErrors:false` together with an SPKI exception for the public CA.
+That exception bypasses the standard verifier for a matching chain; these
+receipts are functional rendering controls, not full browser TLS acceptance.
 No system keychain, system proxy, default route or firewall is changed.
 The CA private key is never copied to the Mac or this repository.
 
@@ -168,7 +180,8 @@ The final v3 pass is `evidence/chromium-frozen-v3/`. SVG5/5 and highres4/4
 rendered with the expected actions. Public pages retain explicit coverage
 failures and an unresolved original browser completion, with a later
 successful single-request retry recorded separately. The negative TLS control
-confirms an untrusted fresh browser rejects the lab CA without its SPKI pin.
+confirms an untrusted fresh browser rejects the lab CA without its SPKI
+exception. It does not establish full verification in the exception-enabled run.
 
 See `../../docs/validation/BROWSER_WIREGUARD_2026-11-27.md` for the complete
 results, known gaps, runtime hashes and evidence interpretation.

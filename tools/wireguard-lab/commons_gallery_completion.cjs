@@ -2,13 +2,14 @@
 // Fixed public gallery, bounded scrolling and privacy-preserving image accounting.
 const fs=require('node:fs'),crypto=require('node:crypto'),http=require('node:http');
 const {chromium}=require('playwright');
+const {strictBrowserContext}=require('./strict_browser_context.cjs');
 const mode=process.env.PURELINE_GALLERY_MODE,proxy=process.env.PURELINE_LAB_PROXY,ca=process.env.PURELINE_PUBLIC_CA;
 const runtime=process.env.PURELINE_RUNTIME_MANIFEST,output=process.env.PURELINE_GALLERY_RECEIPT;
 if(!['full','none','direct'].includes(mode)||!output||fs.existsSync(output))throw Error('explicit_fresh_isolated_run_required');
 if(mode!=='direct'&&(!proxy||!ca||!/^[a-f0-9]{64}$/.test(runtime||'')))throw Error('explicit_lab_identity_required');
 const budgetMs=180000,maxImages=200,maxSteps=120;
 const hash=text=>crypto.createHash('sha256').update(text).digest('hex');
-const category=e=>{const s=String(e);for(const v of ['ERR_CERT_AUTHORITY_INVALID','ERR_CONNECTION_CLOSED','ERR_CONNECTION_RESET','ERR_TIMED_OUT','ERR_ABORTED','ERR_HTTP2_PROTOCOL_ERROR','health_invalid','filter_not_ready'])if(s.includes(v))return v;return 'other';};
+const category=e=>{const s=String(e);for(const v of ['scoped_browser_trust_profile_required','scoped_browser_trust_profile_private_owned_directory_required','ERR_CERT_AUTHORITY_INVALID','ERR_CONNECTION_CLOSED','ERR_CONNECTION_RESET','ERR_TIMED_OUT','ERR_ABORTED','ERR_HTTP2_PROTOCOL_ERROR','health_invalid','filter_not_ready'])if(s.includes(v))return v;return 'other';};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function health(){
  if(mode==='direct')return null;
@@ -22,15 +23,13 @@ async function health(){
  const receipt={schema:1,started_at:new Date().toISOString(),mode,runtime_manifest:runtime||null,site:'Commons Mountain_lakes',harness_sha256:hash(fs.readFileSync(__filename)),budget_ms:budgetMs,max_active_images:maxImages,max_scroll_steps:maxSteps,
   cache_scope:'Fresh Chromium profile; full mode reuses the previously warmed acceptance phase. No claim of pristine cold server cache.',transport_scope:mode==='direct'?'Direct Mac public browsing':'Actual WireGuard through scoped HTTP proxy and pinned interhost SSH/TCP carrier; not native UDP WAN timing',steps:[],resources:[],failures:[],gallery_complete:false};
  const save=()=>fs.writeFileSync(output,JSON.stringify(receipt,null,2)+'\n',{mode:0o600});
- let browser,context,page;const pending=new Map(),resources=new Map(),headers=[];let lastImageActivity=0;
+ let session,context,page;const pending=new Map(),resources=new Map(),headers=[];let lastImageActivity=0;
  try{
   receipt.health_before=await health();
   for(let i=0;mode==='full'&&!receipt.health_before.ready&&i<30;i++){await sleep(1000);receipt.health_before=await health();}
   if(mode==='full'&&!receipt.health_before.ready)throw Error('filter_not_ready');
-  const args=[];
-  if(mode!=='direct'){const cert=new crypto.X509Certificate(fs.readFileSync(ca));const spki=crypto.createHash('sha256').update(cert.publicKey.export({type:'spki',format:'der'})).digest('base64');args.push('--ignore-certificate-errors-spki-list='+spki);}
-  browser=await chromium.launch({headless:true,args});
-  context=await browser.newContext({...(mode==='direct'?{}:{proxy:{server:proxy}}),ignoreHTTPSErrors:false,viewport:{width:1180,height:820},acceptDownloads:false});page=await context.newPage();
+  session=await strictBrowserContext(chromium,mode==='direct'?{}:{proxy,ca});
+  context=session.context;receipt.tls=session.trust;page=await context.newPage();
   await page.addInitScript(()=>{window.purelineFirstVisibleImageMs=null;document.addEventListener('load',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.naturalWidth||window.purelineFirstVisibleImageMs!==null)return;const r=im.getBoundingClientRect(),s=getComputedStyle(im);if((im.currentSrc||im.getAttribute('src'))&&r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0&&s.display!=='none'&&s.visibility!=='hidden')window.purelineFirstVisibleImageMs=performance.now();},true);});
   page.on('request',request=>{if(request.resourceType()!=='image')return;const id=hash(request.url());pending.set(request,{id,start:performance.now()});lastImageActivity=performance.now();if(!resources.has(id)&&resources.size<256)resources.set(id,{id,requested_at_ms:performance.now(),finished:false,status:null,action:null,reason:null});});
   page.on('response',response=>{if(response.request().resourceType()!=='image')return;const row=resources.get(hash(response.url()));if(!row)return;row.status=response.status();headers.push((async()=>{const all=await response.allHeaders();row.mime=(all['content-type']||'').split(';')[0].replace(/[^A-Za-z0-9.+/-]/g,'').slice(0,80);for(const [name,key]of[['x-local-image-filter','action'],['x-local-image-filter-reason','reason'],['x-pureline-cache','cache']]){const v=all[name];if(v&&/^[A-Za-z0-9_. -]{1,100}$/.test(v))row[key]=v;}})());});
@@ -68,7 +67,7 @@ async function health(){
   receipt.output_quality_note='Loaded/decoded is a transport completion measure. Blur and placeholders are reported separately and are not independently relabeled as correct policy decisions.';
  }catch(e){receipt.failure=category(e);}
  finally{
-  if(context)await context.close();if(browser)await browser.close();
+  if(session)await session.close();
   try{receipt.health_after=await health();}catch{receipt.health_after={failure:'health_invalid'};}
   receipt.finished_at=new Date().toISOString();save();console.log(JSON.stringify({gallery_complete:receipt.gallery_complete,stop_reason:receipt.stop_reason,failure:receipt.failure,elapsed_ms:receipt.elapsed_ms,summary:receipt.summary}));
  }
