@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "command": [
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-network-20261128/deploy/pureline-wireguard-20261128/check_network_controls.py"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_missing_closed_dead_poisoned_or_unwarmed_pool_not_ready (__main__.HealthTests.test_missing_closed_dead_poisoned_or_unwarmed_pool_not_ready) ... ok\ntest_missing_manifest_runtime_not_ready (__main__.HealthTests.test_missing_manifest_runtime_not_ready) ... ok\ntest_only_wireguard_or_loopback_regular_mode (__main__.HealthTests.test_only_wireguard_or_loopback_regular_mode) ... ok\ntest_ready_requires_live_warmed_workers_and_manifest (__main__.HealthTests.test_ready_requires_live_warmed_workers_and_manifest) ... ok\ntest_reject_invalid_nonce_method_path_port_and_query (__main__.HealthTests.test_reject_invalid_nonce_method_path_port_and_query) ... ok\ntest_unrelated_request_unchanged_and_body_request_rejected (__main__.HealthTests.test_unrelated_request_unchanged_and_body_request_rejected) ... ok\ntest_dns_h3_only_no_default_or_missing_mandatory_removed (__main__.ProtocolPolicyTests.test_dns_h3_only_no_default_or_missing_mandatory_removed) ... ok\ntest_dns_h3_removed_h2_kept_and_ad_cleared (__main__.ProtocolPolicyTests.test_dns_h3_removed_h2_kept_and_ad_cleared) ... ok\ntest_http_and_dns_layers_preserved (__main__.ProtocolPolicyTests.test_http_and_dns_layers_preserved) ... ok\ntest_installed_transport_sources_match_reviewed_seam (__main__.ProtocolPolicyTests.test_installed_transport_sources_match_reviewed_seam) ... ok\ntest_native_selector_precedes_policy_with_scriptloader_order (__main__.ProtocolPolicyTests.test_native_selector_precedes_policy_with_scriptloader_order) ... ok\ntest_raw_udp_and_non_http_quic_denied_before_forwarding (__main__.ProtocolPolicyTests.test_raw_udp_and_non_http_quic_denied_before_forwarding) ... ok\ntest_startup_refuses_certificate_or_datagram_bypass (__main__.ProtocolPolicyTests.test_startup_refuses_certificate_or_datagram_bypass) ... ok\ntest_tcp_mode_clears_cached_alternatives_auto_preserves (__main__.ProtocolPolicyTests.test_tcp_mode_clears_cached_alternatives_auto_preserves) ... ok\ntest_epoch_prevents_stale_writer_overwrite (__main__.TelemetryTests.test_epoch_prevents_stale_writer_overwrite) ... ok\ntest_local_failures_separate_from_tls (__main__.TelemetryTests.test_local_failures_separate_from_tls) ... ok\ntest_no_private_error_network_or_identity_fields_persist (__main__.TelemetryTests.test_no_private_error_network_or_identity_fields_persist) ... ok\ntest_numeric_quic_tls_alerts_are_not_other (__main__.TelemetryTests.test_numeric_quic_tls_alerts_are_not_other) ... ok\ntest_rolling_window_and_recent_errors_bounded (__main__.TelemetryTests.test_rolling_window_and_recent_errors_bounded) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.022s\n\nOK\n",
+  "utc": "2026-11-28T18:35:33.063278+00:00",
+  "source_sha256": {
+    "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+    "check_network_controls.py": "d3346945d36f7849abbdbb62af9bc2a1c0f7a3496e118aa8d69e49036381966f",
+    "network_policy.py": "0bf5cd3f9ee6fd3477bec8ea74e01b3037fcd42818e508c4cb7251cc227d706f",
+    "transport_diagnostics_v3.py": "06805b35e5f5413ea43e1ebce463053ac294f7e2ec4cee0ede2d29510b787fe8"
+  }
+}
