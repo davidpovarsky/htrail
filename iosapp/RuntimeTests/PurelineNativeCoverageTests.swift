@@ -87,6 +87,45 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 0)
     }
 
+    func testFiniteVisionEdgeBoxUsesVisibleCropAndPreservesIdentity() async throws {
+        let detection = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: -0.02, y: -0.03, width: 1.04, height: 1.06), source: .humanRectangle)
+        let calls = Calls()
+        var driver = Self.driver(people: [detection])
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.validCropCount, 1)
+        let ids = await calls.mobileIDs
+        XCTAssertEqual(ids, [detection.id])
+        XCTAssertFalse(result.coverage.reasons.contains("invalid-detection"))
+    }
+
+    func testEntirelyOutsideDegenerateAndNonFiniteBoxesRemainIncomplete() async throws {
+        let boxes = [CGRect(x: 1.1, y: 0.1, width: 0.2, height: 0.2),
+                     CGRect(x: 0.1, y: 0.1, width: 0, height: 0.2),
+                     CGRect(x: CGFloat.nan, y: 0.1, width: 0.2, height: 0.2),
+                     CGRect(x: 0, y: 0, width: CGFloat.infinity, height: 0.2)]
+        for box in boxes {
+            let detection = HumanDetection(id: UUID(), confidence: 0.9, boundingBox: box, source: .humanRectangle)
+            let result = try await classify(Self.driver(people: [detection]), configuration: Self.mobileOnly)
+            XCTAssertFalse(result.allowed)
+            XCTAssertEqual(result.coverage.validCropCount, 0)
+            XCTAssertTrue(result.coverage.reasons.contains("invalid-detection"))
+        }
+    }
+
+    func testPartiallyOffImageFaceUsesItsVisibleSourceRegion() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.detectFaces = { _ in [PurelineFaceObservation(id: UUID(), confidence: 0.8,
+            boundingBox: CGRect(x: -0.1, y: 0.3, width: 0.3, height: 0.3))] }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.faceGeometryComplete)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+    }
+
     func testMismatchedClassificationIdentityIsNotPositiveProof() async throws {
         var driver = Self.driver(people: Self.people(1))
         driver.classifyMobile = { crop in Self.classification(crop, blocks: true, id: UUID()) }

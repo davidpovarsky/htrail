@@ -81,6 +81,17 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
             cropRect: CGRect(x: 0, y: 0, width: 100, height: 400), faceRects: [face]))
     }
 
+    func testEdgeFacePixelMappingClipsOnlyPixelsOutsideTheSourceImage() throws {
+        let face = try XCTUnwrap(PurelinePersonCropPreprocessor.pixelFace(
+            visionBox: CGRect(x: -0.1, y: 0.25, width: 0.3, height: 0.5), width: 100, height: 100))
+        XCTAssertEqual(face.minX, 0)
+        XCTAssertEqual(face.maxX, 20, accuracy: 1)
+        XCTAssertEqual(face.minY, 25)
+        XCTAssertEqual(face.maxY, 75)
+        XCTAssertNil(PurelinePersonCropPreprocessor.pixelFace(
+            visionBox: CGRect(x: -1, y: 0.25, width: 0.2, height: 0.5), width: 100, height: 100))
+    }
+
     func testCropLocalFacesUseActualSourceCropOffset() throws {
         let crop = try makeCrop(width: 40, height: 120, origin: CGPoint(x: 300, y: 200))
         let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [],

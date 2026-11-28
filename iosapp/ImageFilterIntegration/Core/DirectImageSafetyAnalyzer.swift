@@ -231,7 +231,7 @@ public actor DirectImageSafetyAnalyzer {
                 if observations.count > 256 { proof.record(.faceGeometryLimit) }
                 faces = Array(observations.prefix(256)).filter {
                     $0.confidence.isFinite && (0...1).contains($0.confidence)
-                        && PurelineInspectionEvidence.validNormalizedRect($0.boundingBox)
+                        && PurelineInspectionEvidence.visibleImageRect($0.boundingBox) != nil
                 }
                 facePassSucceeded = observations.count <= 256 && faces.count == observations.count
                 proof.recordFaceGeometry(complete: facePassSucceeded)

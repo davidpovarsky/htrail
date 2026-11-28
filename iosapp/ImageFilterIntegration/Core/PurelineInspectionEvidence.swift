@@ -78,7 +78,7 @@ nonisolated struct PurelineInspectionEvidence {
     mutating func recordDetections(total: Int, selected values: [HumanDetection], complete: Bool) {
         personCount = max(0, total)
         personDetectionComplete = complete
-        if total > values.count { issues.insert(.personLimitExceeded) }
+        if total > configuration.personDetection.maximumPersonCrops { issues.insert(.personLimitExceeded) }
         for value in values {
             if selected.updateValue(value, forKey: value.id) != nil { issues.insert(.invalidDetection) }
         }
@@ -183,7 +183,17 @@ nonisolated struct PurelineInspectionEvidence {
     }
 
     static func validDetection(_ value: HumanDetection) -> Bool {
-        value.confidence.isFinite && (0...1).contains(value.confidence) && validNormalizedRect(value.boundingBox)
+        value.confidence.isFinite && (0...1).contains(value.confidence) && visibleImageRect(value.boundingBox) != nil
+    }
+
+    /// Vision can return a valid person or face that extends beyond the image.
+    /// Preserve that observation's identity/raw box; only its visible source
+    /// region is cropped, exactly as the existing PersonCropService does.
+    static func visibleImageRect(_ rect: CGRect) -> CGRect? {
+        guard validPixelRect(rect) else { return nil }
+        let visible = rect.intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+        guard !visible.isNull, validNormalizedRect(visible) else { return nil }
+        return visible
     }
 
     static func validNormalizedRect(_ rect: CGRect) -> Bool {

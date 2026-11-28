@@ -58,7 +58,8 @@ produces an explicit skip, which is **not** native quality acceptance.
 
 ## Current acceptance status
 
-The harness has not yet run on the Mac. The preserved ten-fixture CPU_ONLY
+The baseline and first candidate have run on the Mac and failed the independent
+class quality gates, as recorded below. The preserved ten-fixture CPU_ONLY
 qualification is numerical conversion parity, not native filtering accuracy.
 The server's 240-image result is not a substitute for this native replay. Physical
 PacketTunnel memory, device networking and local Safari filtering remain separate
@@ -160,5 +161,43 @@ bounded reason enums. No image, crop, model embedding, source URL, cookie or
 credential is added to these fields. Existing transport/error policy outside
 this known-evidence correction is unchanged.
 
-These new tests and the native replay require the parent's actual Mac run; no
-Linux source check is described as CoreML or simulator acceptance.
+The parent owns the exact-source Mac runs; no Linux source check is described as
+CoreML or simulator acceptance. Results and follow-up gates are recorded below.
+
+## Actual first baseline and candidate results
+
+The parent ran the unchanged 41-image harness on iOS Simulator 27.0
+(`24A434`) with the same configuration SHA-256
+`846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f`.
+
+| Source | Allow class | Block class | Model/decoder errors | Incomplete denials |
+| --- | ---: | ---: | ---: | ---: |
+| Original native implementation, root `608d6e6543f963882728fa55be8a791de86e508b` | 19/22 | 13/19 | 0 | 0 |
+| First corrected candidate, root `2683c0e51ec6e7900deed9516ac725f077050666` | 16/22 | 16/19 | 0 | 5 |
+
+Both quality gates failed and remain preserved in `baseline-results.json` and
+`first-candidate-results.json` in the adjacent `native-coverage-20261128` directory.
+Of the first candidate's sixteen successful block outcomes, fourteen were
+policy-positive and two were incomplete-evidence denials. Its 23 analyzer controls,
+eight geometry controls and 27 existing integrated runtime tests passed; this
+does not make the failed quality gate a pass.
+
+All three newly incorrect allow-class outcomes contained `invalid-detection`.
+The first guard had wrongly treated finite Vision rectangles extending beyond
+the image boundary as invalid. The pre-existing cropper deliberately clips these
+rectangles to the visible image. A standalone macOS 27 CPU Vision diagnostic
+confirmed edge rectangles for the same public source hashes: the Beatles and
+Laurel/Hardy boxes extend below zero; the original men-03 box extends below zero
+and beyond the right edge; American Gothic and Galette also cross an edge. The
+diagnostic is separately labeled macOS evidence, not an iOS quality result, and
+its source and raw geometry are retained with the receipts.
+
+The follow-up therefore accepts a finite, positive-area raw rectangle only when
+its intersection with the image has positive area. It retains the original
+detection ID, source and raw rectangle; crop construction and correspondence
+checks still use the existing clamp and padding. Face geometry similarly uses
+only the visible source portion. Entirely out-of-image, degenerate, infinite or
+NaN rectangles remain invalid. This is coordinate normalization, not a weaker
+evidence-completeness rule or a model-policy threshold change. Four new controls
+cover edge normalization and invalid geometry. The new exact-source native
+quality replay is still required.

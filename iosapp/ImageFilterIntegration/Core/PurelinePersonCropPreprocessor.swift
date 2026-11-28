@@ -14,11 +14,11 @@ nonisolated enum PurelinePersonCropPreprocessor {
     /// Vision uses a lower-left normalized origin; CGImage crop rectangles use
     /// source pixels with the top-left mapping used by the existing cropper.
     static func pixelFace(visionBox: CGRect, width: Int, height: Int) -> CGRect? {
-        guard width > 0, height > 0, PurelineInspectionEvidence.validNormalizedRect(visionBox) else { return nil }
-        let left = floor(visionBox.minX * CGFloat(width))
-        let top = floor((1 - visionBox.maxY) * CGFloat(height))
-        let right = ceil(visionBox.maxX * CGFloat(width))
-        let bottom = ceil((1 - visionBox.minY) * CGFloat(height))
+        guard width > 0, height > 0, let visible = PurelineInspectionEvidence.visibleImageRect(visionBox) else { return nil }
+        let left = floor(visible.minX * CGFloat(width))
+        let top = floor((1 - visible.maxY) * CGFloat(height))
+        let right = ceil(visible.maxX * CGFloat(width))
+        let bottom = ceil((1 - visible.minY) * CGFloat(height))
         let rect = CGRect(x: left, y: top, width: right - left, height: bottom - top)
         return rect.isEmpty ? nil : rect
     }
