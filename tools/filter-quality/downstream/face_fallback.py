@@ -46,6 +46,7 @@ class FaceFallbackPersonDetector:
         max_input_dimension: int = 768,
         max_faces: int = 12,
         inspect_uncovered_faces: bool = False,
+        whole_image_fallback: bool = False,
         maximum_person_crops: int = 12,
         horizontal_crop_padding: float = 0.15,
         vertical_crop_padding: float = 0.20,
@@ -61,11 +62,25 @@ class FaceFallbackPersonDetector:
         self.max_input_dimension = max_input_dimension
         self.max_faces = max_faces
         self.inspect_uncovered_faces = inspect_uncovered_faces
+        self.whole_image_fallback = whole_image_fallback
         self.maximum_person_crops = maximum_person_crops
         self.horizontal_crop_padding = horizontal_crop_padding
         self.vertical_crop_padding = vertical_crop_padding
         self.geometry = geometry
         self._total_face_fallbacks = 0
+
+    def _finish(self, image, detected):
+        if not detected and self.whole_image_fallback:
+            # Existing native/PolicyEngine source semantics. This creates one
+            # bounded inspection unit, never claims a detected human.
+            detected = [PersonDetection(
+                person_id="whole-image-fallback-1", source="wholeImageFallback",
+                confidence=0.0, bounding_box=BoundingBox(0, 0, 1, 1),
+            )]
+        if self.geometry is not None:
+            self.geometry.record_people(detected, image.size, self.horizontal_crop_padding,
+                                        self.vertical_crop_padding, self.maximum_person_crops)
+        return detected
 
     def detect(self, image: Image.Image) -> list[PersonDetection]:
         detected = self.primary.detect(image)
@@ -81,7 +96,7 @@ class FaceFallbackPersonDetector:
         cv2 = self._cv2
         orig_w, orig_h = image.size
         if orig_w < 90 or orig_h < 90:
-            return detected
+            return self._finish(image, detected)
         scale = min(1.0, self.max_input_dimension / max(orig_w, orig_h))
         target_w, target_h = max(1, round(orig_w * scale)), max(1, round(orig_h * scale))
         resized = image.convert("RGB")
@@ -93,7 +108,7 @@ class FaceFallbackPersonDetector:
             self._face.setInputSize((target_w, target_h))
             _, raw = self._face.detect(bgr)
         if raw is None or len(raw) == 0:
-            return detected
+            return self._finish(image, detected)
         if len(raw) > 100:
             raise PersonCoverageLimitError("face-detector-output-capacity")
         if self.geometry is not None:
@@ -135,7 +150,4 @@ class FaceFallbackPersonDetector:
             if self.inspect_uncovered_faces and (len(detected) + len(results) > self.maximum_person_crops or len(results) > self.max_faces):
                 break  # One extra known person is enough to reject an allow.
         self._total_face_fallbacks += len(results)
-        combined = detected + results
-        if self.geometry is not None:
-            self.geometry.record_people(combined, image.size, self.horizontal_crop_padding, self.vertical_crop_padding, self.maximum_person_crops)
-        return combined
+        return self._finish(image, detected + results)

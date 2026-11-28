@@ -35,6 +35,7 @@ def build_verified_runtime(settings):
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
         score_threshold=0.65,
         inspect_uncovered_faces=True,
+        whole_image_fallback=True,
         maximum_person_crops=int(processing["maximum_person_crops"]),
         horizontal_crop_padding=float(processing["horizontal_crop_padding"]),
         vertical_crop_padding=float(processing["vertical_crop_padding"]),

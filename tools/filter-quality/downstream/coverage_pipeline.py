@@ -12,7 +12,7 @@ from local_image_filter.domain.models import FilterAction
 from local_image_filter.geometry import expanded_box
 from local_image_filter.image.rewrite import create_failure_placeholder
 
-COVERAGE_REVISION = "face-preserving-input-and-decision-proof-v2"
+COVERAGE_REVISION = "face-preserving-input-and-whole-image-v3"
 _FACE_LABELS = {"FACE_MALE", "FACE_FEMALE"}
 
 
@@ -39,6 +39,7 @@ class _GeometryFrame:
     faces: list = field(default_factory=list)
     crops: dict = field(default_factory=dict)
     padded_crops: int = 0
+    shifted_crops: int = 0
     early_nude_calls: int = 0
     early_nude_ms: float = 0.0
 
@@ -81,14 +82,58 @@ class FrameGeometry:
                 round((box.y + box.height) * height),
             )
 
+    def faces_in_crop(self, person_id):
+        frame = self._frame.get()
+        if frame is None or person_id not in frame.crops:
+            return []
+        crop = frame.crops[person_id]
+        return [(face[0] - crop[0], face[1] - crop[1],
+                 face[2] - crop[0], face[3] - crop[1])
+                for face in frame.faces if _contains(crop, face)]
+
     def loses_face(self, person_id):
         frame = self._frame.get()
         if frame is None or person_id not in frame.crops:
             return False
         crop = frame.crops[person_id]
-        visible = _center_square(crop)
-        return any(_contains(crop, face) and not _contains(visible, face)
-                   for face in frame.faces)
+        visible = _center_square((0, 0, crop[2] - crop[0], crop[3] - crop[1]))
+        return any(not _contains(visible, face) for face in self.faces_in_crop(person_id))
+
+
+def _face_preserving_input(image, faces, size):
+    """Move the existing square minimally; pad only when all faces cannot fit."""
+    width, height = image.size
+    crop = (0, 0, width, height)
+    contained = []
+    seen = set()
+    for face in faces:
+        face = tuple(face)
+        if _contains(crop, face) and face[2] > face[0] and face[3] > face[1] and face not in seen:
+            seen.add(face)
+            contained.append(face)
+            if len(contained) > 100:
+                raise ValueError("face-geometry-output-capacity")
+    square = _center_square(crop)
+    if width == height or not contained or all(_contains(square, face) for face in contained):
+        return image, "unchanged"
+    side = min(width, height)
+    low_x = max(0, max(face[2] for face in contained) - side)
+    high_x = min(width - side, min(face[0] for face in contained))
+    low_y = max(0, max(face[3] for face in contained) - side)
+    high_y = min(height - side, min(face[1] for face in contained))
+    if low_x <= high_x and low_y <= high_y:
+        x = min(max(square[0], low_x), high_x)
+        y = min(max(square[1], low_y), high_y)
+        shifted = (x, y, x + side, y + side)
+        if not all(_contains(shifted, face) for face in contained):
+            raise ValueError("face-preserving-square-invariant")
+        center = (x / (width - side) if width > side else 0.5,
+                  y / (height - side) if height > side else 0.5)
+        return ImageOps.fit(image.convert("RGB"), (size, size),
+                            method=Image.Resampling.BICUBIC, centering=center), "shifted"
+    return ImageOps.pad(image.convert("RGB"), (size, size),
+                        method=Image.Resampling.BICUBIC, color=(0, 0, 0),
+                        centering=(0.5, 0.5)), "padded"
 
 
 class AspectPreservingClassifier:
@@ -102,14 +147,14 @@ class AspectPreservingClassifier:
 
     def classify(self, image, person_id, crop_id):
         frame = self.geometry._frame.get() if self.geometry else None
-        preserve = False
+        faces = self.geometry.faces_in_crop(person_id) if self.geometry else []
         if image.width != image.height:
-            preserve = bool(self.geometry and self.geometry.loses_face(person_id))
+            crop = (0, 0, image.width, image.height)
+            visible = _center_square(crop)
+            preserve = any(not _contains(visible, face) for face in faces)
             if not preserve and self.nudenet is not None:
-                # This same crop already receives NudeNet later in the pinned
-                # pipeline. Make its face geometry available before CLIP. The
-                # byte-bounded request tensor memo reuses the later execution
-                # when retained; no unbounded per-crop result store is added.
+                # Existing crop work is made available before CLIP and reused
+                # later by the same bounded request tensor memo.
                 started = time.perf_counter()
                 detections = self.nudenet.detect(
                     image, source="personCrop", id_prefix="geometry",
@@ -118,24 +163,26 @@ class AspectPreservingClassifier:
                 if frame is not None:
                     frame.early_nude_calls += 1
                     frame.early_nude_ms += (time.perf_counter() - started) * 1000
-                crop = (0, 0, image.width, image.height)
-                visible = _center_square(crop)
-                preserve = any(
-                    detection.raw_label in _FACE_LABELS and
-                    _contains(crop, _pixel_bounds(detection.bounding_box, image.width, image.height)) and
-                    not _contains(visible, _pixel_bounds(detection.bounding_box, image.width, image.height))
-                    for detection in detections
-                )
-            if preserve:
-                image = ImageOps.pad(
-                    image.convert("RGB"),
-                    (self.inner.input_size, self.inner.input_size),
-                    method=Image.Resampling.BICUBIC,
-                    color=(0, 0, 0), centering=(0.5, 0.5),
-                )
-                if frame is not None:
-                    frame.padded_crops += 1
+                for detection in detections:
+                    if detection.raw_label in _FACE_LABELS:
+                        face = _pixel_bounds(detection.bounding_box, image.width, image.height)
+                        if _contains(crop, face):
+                            faces.append(face)
+                            if len(faces) > 200:  # 100 YuNet plus bounded crop witnesses.
+                                raise ValueError("face-geometry-output-capacity")
+            image, transform = _face_preserving_input(image, faces, self.inner.input_size)
+            if frame is not None:
+                frame.padded_crops += transform == "padded"
+                frame.shifted_crops += transform == "shifted"
         return self.inner.classify(image, person_id, crop_id)
+
+
+def _whole_image_fallback_count(response):
+    people = response.get("people") if isinstance(response, dict) else None
+    if not isinstance(people, list):
+        return 0
+    return sum(isinstance(person, dict) and isinstance(person.get("detection"), dict)
+               and person["detection"].get("source") == "wholeImageFallback" for person in people)
 
 
 def _finite_score(value):
@@ -273,6 +320,8 @@ class CoverageCheckedPipeline:
             "maximumPersonCrops": self.maximum_person_crops,
             "failureCategories": failures,
             "conditionalPaddedCrops": frame.padded_crops,
+            "facePreservingShiftedCrops": frame.shifted_crops,
+            "wholeImageFallbackCount": _whole_image_fallback_count(outcome.response),
             "earlyCropNudeNetCalls": frame.early_nude_calls,
             "earlyCropNudeNetMs": round(frame.early_nude_ms, 3),
             "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof",

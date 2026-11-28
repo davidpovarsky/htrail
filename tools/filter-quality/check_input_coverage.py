@@ -23,7 +23,7 @@ prepare_runtime()
 from local_image_filter.config import load_settings
 from local_image_filter.domain.models import BoundingBox, PersonDetection, PersonClassification, FilterAction, FilterDecision, FilterOutcome
 from local_image_filter.runtime.container import build_runtime
-from downstream.coverage_pipeline import AspectPreservingClassifier, CoverageCheckedPipeline, coverage_failures, FrameGeometry, blocking_evidence_sufficient, COVERAGE_REVISION
+from downstream.coverage_pipeline import AspectPreservingClassifier, CoverageCheckedPipeline, coverage_failures, FrameGeometry, blocking_evidence_sufficient, COVERAGE_REVISION, _face_preserving_input
 from downstream.face_fallback import FaceFallbackPersonDetector, PersonCoverageLimitError, _crop_contains_face
 
 
@@ -58,7 +58,7 @@ def complete_response(count=1):
     }
 
 
-def fake_face_detector(primary_people, raw, enabled=True, maximum=12):
+def fake_face_detector(primary_people, raw, enabled=True, maximum=12, whole=False):
     detector = FaceFallbackPersonDetector.__new__(FaceFallbackPersonDetector)
     detector.primary = SimpleNamespace(detect=lambda image: primary_people)
     calls = []
@@ -72,6 +72,7 @@ def fake_face_detector(primary_people, raw, enabled=True, maximum=12):
     detector.max_faces = 12
     detector.maximum_person_crops = maximum
     detector.inspect_uncovered_faces = enabled
+    detector.whole_image_fallback = whole
     detector.horizontal_crop_padding = 0.15
     detector.vertical_crop_padding = 0.20
     detector.geometry = None
@@ -107,7 +108,11 @@ def main():
             image.paste((0, 0, 255), (size[0] - 25, 0, size[0], size[1]))
         recorder = Recorder()
         face = BoundingBox(0, 0, 1, .1) if size[1] > size[0] else BoundingBox(0, 0, .1, 1)
-        nude = SimpleNamespace(detect=lambda *args, **kwargs: [SimpleNamespace(raw_label="FACE_FEMALE", bounding_box=face)])
+        other = BoundingBox(0, .9, 1, .1) if size[1] > size[0] else BoundingBox(.9, 0, .1, 1)
+        nude = SimpleNamespace(detect=lambda *args, **kwargs: [
+            SimpleNamespace(raw_label="FACE_FEMALE", bounding_box=face),
+            SimpleNamespace(raw_label="FACE_MALE", bounding_box=other),
+        ])
         assert AspectPreservingClassifier(recorder, nudenet=nude).classify(image, "p", "c") == "unchanged-classifier-result"
         assert len(recorder.calls) == 1
         padded = np.asarray(recorder.calls[0][0])
@@ -118,8 +123,9 @@ def main():
         assert recorder.calls[0][0].size == (256, 256)
         assert recorder.calls[0][1:] == ("p", "c")
 
-    check("tall-person-head-and-feet-retained-one-classifier-call", lambda: crop_case((60, 240)))
-    check("wide-crop-side-figures-retained-one-classifier-call", lambda: crop_case((240, 60)))
+    check("distant-tall-crop-faces-require-padding-one-classifier-call", lambda: crop_case((60, 240)))
+    check("distant-wide-crop-faces-require-padding-one-classifier-call", lambda: crop_case((240, 60)))
+
 
     def square():
         image = Image.new("RGB", (128, 128), "purple")
@@ -235,7 +241,7 @@ def main():
     check("cached-unsafe-allow-becomes-valid-fail-closed-placeholder", cached_guard)
 
     def bad_structure():
-        for response in ({}, {"people": [], "summary": None}, {"people": [], "summary": {"moduleStatuses": None}}):
+        for response in ({}, {"people": None, "summary": None}, {"people": [], "summary": None}, {"people": [], "summary": {"moduleStatuses": None}}):
             outcome = FilterOutcome("stub", response, FilterDecision(FilterAction.ALLOW, ()))
             wrapper = CoverageCheckedPipeline(SimpleNamespace(filter_bytes=lambda *args: outcome),
                                               maximum_person_crops=12)
@@ -293,7 +299,7 @@ def main():
             geometry.record_faces([BoundingBox(.03, .01, .08, .08)], (300, 300))
             padded = AspectPreservingClassifier(inner, geometry=geometry,
                                                 nudenet=SimpleNamespace(detect=unexpected)).classify(image, "p", "c")
-            assert padded.size == (256, 256) and frame.padded_crops == 1
+            assert padded.size == (256, 256) and frame.shifted_crops == 1 and frame.padded_crops == 0
             assert frame.early_nude_calls == 0
         assert not frame.faces and not frame.crops and geometry._frame.get() is None
     check("clipped-yunet-face-preserved-without-extra-nudenet-and-scope-cleared", frame_geometry)
@@ -361,6 +367,101 @@ def main():
                     evaluated += 1
         assert evaluated > 20
     check("actual-recorded-public-model-proofs-validate-without-new-inference", recorded_proofs)
+
+    def shifted_single_face():
+        image = Image.new("RGB", (60, 240), "green")
+        image.paste("red", (0, 0, 60, 25))
+        seen = []
+        inner = SimpleNamespace(input_size=256,
+                                classify=lambda actual, p, c: seen.append(actual) or "result")
+        nude = SimpleNamespace(detect=lambda *a, **k: [
+            SimpleNamespace(raw_label="FACE_MALE", bounding_box=BoundingBox(.1, .01, .8, .08))
+        ])
+        assert AspectPreservingClassifier(inner, nudenet=nude).classify(image, "p", "c") == "result"
+        assert len(seen) == 1 and seen[0].size == (256, 256)
+        pixels = np.asarray(seen[0])
+        # A translated 60-pixel square preserves head scale; whole-body padding
+        # would shrink the 25-pixel marker to roughly27 pixels.
+        assert np.sum(np.all(pixels[:, 128] == (255, 0, 0), axis=1)) > 70
+    check("single-clipped-face-retained-at-square-scale-one-clip-call", shifted_single_face)
+
+    def all_faces_shifted():
+        image = Image.new("RGB", (60, 240), "green")
+        image.paste("red", (5, 2, 55, 12))
+        image.paste("blue", (5, 45, 55, 57))
+        shifted, mode = _face_preserving_input(image, [(5, 2, 55, 12), (5, 45, 55, 57)], 256)
+        assert mode == "shifted"
+        pixels = np.asarray(shifted)
+        for color in [(255, 0, 0), (0, 0, 255)]:
+            assert np.any(np.all(pixels == color, axis=-1))
+    check("minimum-shift-retains-every-contained-face-not-only-first", all_faces_shifted)
+
+    def geometry_bound():
+        image = Image.new("RGB", (120, 240))
+        try:
+            _face_preserving_input(image, [(i, 0, i + 1, 1) for i in range(101)], 256)
+        except ValueError as error:
+            assert str(error) == "face-geometry-output-capacity"
+        else:
+            raise AssertionError("Geometry budget must not silently drop known faces")
+    check("geometry-overflow-fails-instead-of-dropping-known-face", geometry_bound)
+
+    def whole_fallback():
+        detector, calls = fake_face_detector([], [], whole=True)
+        result = detector.detect(Image.new("RGB", (400, 400)))
+        assert len(result) == 1 and result[0].source == "wholeImageFallback"
+        assert result[0].confidence == 0 and result[0].bounding_box == BoundingBox(0, 0, 1, 1)
+        assert len(calls) == 1
+        tiny, tiny_calls = fake_face_detector([], [], whole=True)
+        assert tiny.detect(Image.new("RGB", (64, 32)))[0].source == "wholeImageFallback"
+        assert not tiny_calls
+    check("empty-detectors-create-one-bounded-whole-image-unit-including-small-image", whole_fallback)
+
+    def no_extra_whole():
+        for primary, raw in [([person(1)], []), ([], [[100, 60, 30, 30, .9]])]:
+            detector, _ = fake_face_detector(primary, raw, whole=True)
+            result = detector.detect(Image.new("RGB", (400, 400)))
+            assert result and all(p.source != "wholeImageFallback" for p in result)
+        legacy, _ = fake_face_detector([], [], whole=False)
+        assert legacy.detect(Image.new("RGB", (400, 400))) == []
+    check("whole-fallback-only-when-both-detectors-empty-and-legacy-default-preserved", no_extra_whole)
+
+    def exact_whole_policy():
+        from local_image_filter.policy.engine import PolicyEngine
+        settings = load_settings(HERE / "candidate.toml")
+        engine = PolicyEngine(settings.section("policy"), "replace")
+        response = complete_response(1)
+        response["people"][0]["detection"] = {"source": "wholeImageFallback"}
+        scores = response["people"][0]["mobileCLIP2"]["scores"]
+        scores.update(woman=.4, man=.01, uncertain=.1, notPerson=.49)
+        assert engine.evaluate(response).action == FilterAction.ALLOW
+        scores.update(woman=.6, man=.1, uncertain=.2, notPerson=.1)
+        assert engine.evaluate(response).action == FilterAction.BLUR
+        scores.update(woman=.01, man=.01, uncertain=.95, notPerson=.03)
+        assert engine.evaluate(response).action == FilterAction.BLUR
+        scores.update(woman=.001, man=.001, uncertain=.008, notPerson=.99)
+        assert engine.evaluate(response).action == FilterAction.ALLOW
+        response["nudity"] = {"mergedDetections": [{"rawLabel": "MALE_GENITALIA_EXPOSED",
+            "confidence": .322314, "mergedDetectionId": "existing-positive"}]}
+        assert engine.evaluate(response).action == FilterAction.BLUR
+    check("whole-source-keeps-existing-woman-margin-uncertainty-and-nudity-rules", exact_whole_policy)
+
+    def whole_failed_model():
+        settings = load_settings(HERE / "candidate.toml")
+        settings.data["runtime"]["mock_models"] = True
+        runtime = build_runtime(settings)
+        detector, _ = fake_face_detector([], [], whole=True)
+        runtime.pipeline.person_detector = detector
+        def failed(*args, **kwargs):
+            raise ValueError("synthetic-whole-image-classifier-failure")
+        runtime.pipeline.mobileclip = SimpleNamespace(classify=failed)
+        guarded = CoverageCheckedPipeline(runtime.pipeline, maximum_person_crops=12).filter_bytes(body, "image/png")
+        assert guarded.decision.action == FilterAction.REPLACE
+        assert not guarded.decision.model_evidence_complete
+        assert guarded.replacement_bytes and guarded.replacement_bytes != body
+        assert guarded.response["pipeline"]["inputCoverage"]["wholeImageFallbackCount"] == 1
+    check("whole-image-model-failure-cannot-produce-allow", whole_failed_model)
+
 
     report = {
         "schema": 1, "created_utc": datetime.now(timezone.utc).isoformat(),
