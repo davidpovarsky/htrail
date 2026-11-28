@@ -14,6 +14,7 @@ struct PurelineConnectionView: View {
     var onAdvanced: (() -> Void)?
     var localPreflightBusy = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
     @State private var importing = false
     @State private var importError: String?
 
@@ -109,6 +110,7 @@ struct PurelineConnectionView: View {
             #endif
         }
         .navigationTitle("Pureline")
+        .toolbarColorScheme(colorScheme, for: .navigationBar)
         .task {
             while !Task.isCancelled {
                 await coordinator.refresh()
