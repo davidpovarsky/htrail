@@ -10,11 +10,22 @@ final class PurelineNudeNetDecoderTests: XCTestCase {
         let value = try decode(0.3297079801559448, labelConfidence: 0.9929774403572083)
         XCTAssertEqual(value.confidence, 0.327392578125, accuracy: 0.00000002)
         let rawPolicy = PurelineNudeNetEvidence(label: value.label, confidence: value.confidence)
-        XCTAssertFalse(PurelineImageSafetyPolicy.nudeNetBlocks(rawPolicy,
-            thresholds: PurelineFilterConfiguration.builtIn.nudeNet.thresholds))
+        XCTAssertEqual(PurelineFilterConfiguration.builtIn.nudeNet.thresholds[value.label], 0.30)
+        XCTAssertTrue(PurelineImageSafetyPolicy.nudeNetBlocks(rawPolicy,
+            thresholds: PurelineFilterConfiguration.builtIn.nudeNet.thresholds),
+            "Correct calibration does not excuse this fixture from the unchanged 0.30 policy threshold")
         XCTAssertTrue(PurelineImageSafetyPolicy.nudeNetBlocks(.init(label: value.label, confidence: 0.9929774403572083),
             thresholds: PurelineFilterConfiguration.builtIn.nudeNet.thresholds),
-            "The old conditional-label interpretation creates the observed false positive")
+            "The prior score was inflated, but this fixture remains a false positive under the unchanged policy")
+    }
+
+    func testConditionalLabelAloneCannotCrossAnExplicitBoundaryFixture() throws {
+        let value = try decode(0.3, labelConfidence: 1)
+        let fixtureThresholds = [value.label: 0.5]
+        XCTAssertFalse(PurelineImageSafetyPolicy.nudeNetBlocks(.init(label: value.label, confidence: value.confidence),
+            thresholds: fixtureThresholds))
+        XCTAssertTrue(PurelineImageSafetyPolicy.nudeNetBlocks(.init(label: value.label, confidence: 1),
+            thresholds: fixtureThresholds))
     }
 
     func testUnnormalizedObservationAboveOneIsNotClippedOrRejected() throws {
