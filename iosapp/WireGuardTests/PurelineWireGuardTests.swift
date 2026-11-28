@@ -76,30 +76,26 @@ final class PurelineWireGuardTests: XCTestCase {
         ]
         saved.protocolConfiguration = proto
         var failRead = false
-        let controller = PurelineWGController(preferenceLoader: {
+        let backend = PurelineVPNSystem(preferenceLoader: {
             if failRead { throw ReadFailure.unavailable }
             return [saved]
         })
 
-        try await controller.loadPreferences()
-        XCTAssertTrue(controller.hasProfile)
-        XCTAssertEqual(controller.endpoint, "192.0.2.1:51820")
-        XCTAssertTrue(controller.routesIPv6)
+        let first = try await backend.load()
+        XCTAssertNotNil(first.selected(.remote))
+        XCTAssertEqual(first.selected(.remote)?.endpoint, "192.0.2.1:51820")
+        XCTAssertTrue(first.selected(.remote)?.routesIPv6 == true)
 
         failRead = true
         do {
-            try await controller.loadPreferences()
+            _ = try await backend.load()
             XCTFail("A mutation-time preference failure must propagate.")
         } catch ReadFailure.unavailable {
             // Expected: the caller must stop before any preference/key mutation.
         } catch {
             XCTFail("Unexpected preference error type.")
         }
-        XCTAssertFalse(controller.hasProfile)
-        XCTAssertEqual(controller.endpoint, "")
-        XCTAssertFalse(controller.routesIPv6)
-        XCTAssertEqual(controller.status, .invalid)
-        XCTAssertEqual(controller.statistics, PurelineWGStatistics())
+        XCTAssertTrue(backend.managers.isEmpty)
         #if targetEnvironment(simulator)
         XCTAssertFalse(PurelineWGController.supportsTunnel)
         #endif
