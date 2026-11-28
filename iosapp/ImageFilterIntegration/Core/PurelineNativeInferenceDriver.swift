@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import ImageIO
 
 /// CGImage is immutable here. The wrapper makes the ownership at the actor seam
 /// explicit; no mutable bitmap or image buffer is shared with a caller.
