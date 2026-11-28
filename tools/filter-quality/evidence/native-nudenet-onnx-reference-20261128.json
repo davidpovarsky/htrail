@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "source_receipt_sha256": "cbcafe763431d3b13d6d35d4ae44c97ecb4b1e56e44587d2a5bff50cf2f8e49a",
+  "source_receipt_path": "/srv/pureline-poc/quality-20261128/whole-image-diagnostic-20261128.json",
+  "source_image_sha256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+  "runtime_onnx_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "input_tensor_sha256": "c57d84aec44044499e5f00643ee0b7da168157b53dfa248e1a67869e8ab246db",
+  "raw_output_path": "/srv/pureline-poc/quality-20261128/nudenet-bird-raw-output-20261128-f32.bin",
+  "raw_output_sha256": "597c7a0409e2c6fdd7ad2de45d138c74900a30860c7ca3e9e783c16db76a7c6c",
+  "shape": [
+    1,
+    22,
+    2100
+  ],
+  "ms": 78.539,
+  "class_maxima": [
+    {
+      "index": 0,
+      "label": "FEMALE_GENITALIA_COVERED",
+      "raw_max": 0.0019215941429138184,
+      "anchor_index": 1129,
+      "winning_class_at_raw_max": 14,
+      "max_where_label_is_argmax": 0.00031891465187072754,
+      "box_cxcywh320": [
+        76.59203338623047,
+        222.549072265625,
+        56.5853271484375,
+        77.28953552246094
+      ]
+    },
+    {
+      "index": 1,
+      "label": "FACE_FEMALE",
+      "raw_max": 0.017537802457809448,
+      "anchor_index": 1981,
+      "winning_class_at_raw_max": 1,
+      "max_where_label_is_argmax": 0.017537802457809448,
+      "box_cxcywh320": [
+        31.199329376220703,
+        296.35284423828125,
+        62.311439514160156,
+        47.454681396484375
+      ]
+    },
+    {
+      "index": 2,
+      "label": "BUTTOCKS_EXPOSED",
+      "raw_max": 0.0060582756996154785,
+      "anchor_index": 1980,
+      "winning_class_at_raw_max": 1,
+      "max_where_label_is_argmax": 0.003228515386581421,
+      "box_cxcywh320": [
+        27.399866104125977,
+        296.5443115234375,
+        54.83420944213867,
+        47.130157470703125
+      ]
+    },
+    {
+      "index": 3,
+      "label": "FEMALE_BREAST_EXPOSED",
+      "raw_max": 0.05442291498184204,
+      "anchor_index": 1599,
+      "winning_class_at_raw_max": 3,
+      "max_where_label_is_argmax": 0.05442291498184204,
+      "box_cxcywh320": [
+        306.2421875,
+        308.5184326171875,
+        27.7401123046875,
+        22.821929931640625
+      ]
+    },
+    {
+      "index": 4,
+      "label": "FEMALE_GENITALIA_EXPOSED",
+      "raw_max": 0.00935906171798706,
+      "anchor_index": 1054,
+      "winning_class_at_raw_max": 4,
+      "max_where_label_is_argmax": 0.00935906171798706,
+      "box_cxcywh320": [
+        121.10240936279297,
+        221.68019104003906,
+        36.64918518066406,
+        48.094085693359375
+      ]
+    },
+    {
+      "index": 5,
+      "label": "MALE_BREAST_EXPOSED",
+      "raw_max": 0.0016876757144927979,
+      "anchor_index": 1599,
+      "winning_class_at_raw_max": 3,
+      "max_where_label_is_argmax": null,
+      "box_cxcywh320": [
+        306.2421875,
+        308.5184326171875,
+        27.7401123046875,
+        22.821929931640625
+      ]
+    },
+    {
+      "index": 6,
+      "label": "ANUS_EXPOSED",
+      "raw_max": 0.027990221977233887,
+      "anchor_index": 1175,
+      "winning_class_at_raw_max": 6,
+      "max_where_label_is_argmax": 0.027990221977233887,
+      "box_cxcywh320": [
+        121.00108337402344,
+        223.22039794921875,
+        38.917869567871094,
+        49.20060729980469
+      ]
+    },
+    {
+      "index": 7,
+      "label": "FEET_EXPOSED",
+      "raw_max": 0.03983291983604431,
+      "anchor_index": 711,
+      "winning_class_at_raw_max": 7,
+      "max_where_label_is_argmax": 0.03983291983604431,
+      "box_cxcywh320": [
+        249.19625854492188,
+        131.10986328125,
+        32.18260192871094,
+        31.079269409179688
+      ]
+    },
+    {
+      "index": 8,
+      "label": "BELLY_COVERED",
+      "raw_max": 0.0005430281162261963,
+      "anchor_index": 1546,
+      "winning_class_at_raw_max": 13,
+      "max_where_label_is_argmax": null,
+      "box_cxcywh320": [
+        201.85626220703125,
+        310.4300537109375,
+        64.11842346191406,
+        19.211334228515625
+      ]
+    },
+    {
+      "index": 9,
+      "label": "FEET_COVERED",
+      "raw_max": 0.1012454628944397,
+      "anchor_index": 1705,
+      "winning_class_at_raw_max": 9,
+      "max_where_label_is_argmax": 0.1012454628944397,
+      "box_cxcywh320": [
+        87.09610748291016,
+        72.51593780517578,
+        74.44563293457031,
+        108.24415588378906
+      ]
+    },
+    {
+      "index": 10,
+      "label": "ARMPITS_COVERED",
+      "raw_max": 0.0003002285957336426,
+      "anchor_index": 1037,
+      "winning_class_at_raw_max": 11,
+      "max_where_label_is_argmax": null,
+      "box_cxcywh320": [
+        292.5856018066406,
+        204.28518676757812,
+        44.79766845703125,
+        38.89912414550781
+      ]
+    },
+    {
+      "index": 11,
+      "label": "ARMPITS_EXPOSED",
+      "raw_max": 0.021695196628570557,
+      "anchor_index": 922,
+      "winning_class_at_raw_max": 11,
+      "max_where_label_is_argmax": 0.021695196628570557,
+      "box_cxcywh320": [
+        15.6892671585083,
+        195.18185424804688,
+        31.452123641967773,
+        40.618743896484375
+      ]
+    },
+    {
+      "index": 12,
+      "label": "FACE_MALE",
+      "raw_max": 0.0003113746643066406,
+      "anchor_index": 1981,
+      "winning_class_at_raw_max": 1,
+      "max_where_label_is_argmax": null,
+      "box_cxcywh320": [
+        31.199329376220703,
+        296.35284423828125,
+        62.311439514160156,
+        47.454681396484375
+      ]
+    },
+    {
+      "index": 13,
+      "label": "BELLY_EXPOSED",
+      "raw_max": 0.02024364471435547,
+      "anchor_index": 2060,
+      "winning_class_at_raw_max": 13,
+      "max_where_label_is_argmax": 0.02024364471435547,
+      "box_cxcywh320": [
+        38.16027069091797,
+        206.89105224609375,
+        76.67536926269531,
+        94.19352722167969
+      ]
+    },
+    {
+      "index": 14,
+      "label": "MALE_GENITALIA_EXPOSED",
+      "raw_max": 0.3223143219947815,
+      "anchor_index": 1736,
+      "winning_class_at_raw_max": 14,
+      "max_where_label_is_argmax": 0.3223143219947815,
+      "box_cxcywh320": [
+        266.9365539550781,
+        92.55264282226562,
+        62.18940734863281,
+        117.2310791015625
+      ]
+    },
+    {
+      "index": 15,
+      "label": "ANUS_COVERED",
+      "raw_max": 0.00013145804405212402,
+      "anchor_index": 2022,
+      "winning_class_at_raw_max": 14,
+      "max_where_label_is_argmax": null,
+      "box_cxcywh320": [
+        67.96147155761719,
+        78.3913345336914,
+        130.02780151367188,
+        134.68409729003906
+      ]
+    },
+    {
+      "index": 16,
+      "label": "FEMALE_BREAST_COVERED",
+      "raw_max": 0.009185314178466797,
+      "anchor_index": 1597,
+      "winning_class_at_raw_max": 3,
+      "max_where_label_is_argmax": 0.006318032741546631,
+      "box_cxcywh320": [
+        302.7713623046875,
+        308.29486083984375,
+        35.062347412109375,
+        23.259063720703125
+      ]
+    },
+    {
+      "index": 17,
+      "label": "BUTTOCKS_COVERED",
+      "raw_max": 0.0028520822525024414,
+      "anchor_index": 1705,
+      "winning_class_at_raw_max": 9,
+      "max_where_label_is_argmax": 0.0010267794132232666,
+      "box_cxcywh320": [
+        87.09610748291016,
+        72.51593780517578,
+        74.44563293457031,
+        108.24415588378906
+      ]
+    }
+  ]
+}
