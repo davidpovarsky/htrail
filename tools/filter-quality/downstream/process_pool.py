@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import copy
+import contextvars
 import hashlib
 import json
 import os
@@ -40,8 +41,17 @@ class _Worker:
         self.poisoned = False
         self.spawn_count = 0
         self.ready_info = None
+        self.closed = False
+        self._start_lock = asyncio.Lock()
+        self._spawning = None
 
     async def start(self):
+        async with self._start_lock:
+            await self._start_owned()
+
+    async def _start_owned(self):
+        if self.closed:
+            raise InspectionFailure("worker-slot-closed")
         if self.process is not None:
             if self.poisoned:
                 # Never exceed the slot's process limit while an old process is
@@ -50,6 +60,9 @@ class _Worker:
                 self.process = None
             elif self.process.returncode is None:
                 return
+        if self.closed:
+            raise InspectionFailure("worker-slot-closed")
+        self.ready_info = None
         environment = os.environ.copy()
         environment.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                            PYTHONDONTWRITEBYTECODE="1", PURELINE_WORKER_SLOT=str(self.slot))
@@ -57,6 +70,7 @@ class _Worker:
             *self.command, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL, start_new_session=True, env=environment,
         ))
+        self._spawning = spawning
         try:
             self.process = await asyncio.shield(spawning)
         except asyncio.CancelledError:
@@ -64,6 +78,11 @@ class _Worker:
             self.process = await spawning
             self.kill_now()
             raise
+        finally:
+            self._spawning = None
+        if self.closed:
+            self.kill_now()
+            raise InspectionFailure("worker-slot-closed")
         self.poisoned = False
         self.spawn_count += 1
         message = await read_async_message(self.process.stdout)
@@ -81,6 +100,7 @@ class _Worker:
         return result["outcome"]
 
     def kill_now(self):
+        self.ready_info = None
         if self.process is not None and self.process.returncode is None:
             self.poisoned = True
             try:
@@ -100,11 +120,22 @@ class _Worker:
             self.process = None
             self.poisoned = False
 
+    def close_now(self):
+        self.closed = True
+        if self._spawning is not None and self._spawning.done() and not self._spawning.cancelled():
+            try:
+                self.process = self._spawning.result()
+            except Exception:
+                pass
+        self.kill_now()
+
 
 class BoundedProcessPool:
     def __init__(self, command, *, workers=2, queued=8, timeout=18.0,
                  coalesce=True, result_cache_bytes=16 * 1024 * 1024,
-                 result_cache_entries=512, result_cache_seconds=300.0):
+                 result_cache_entries=512, result_cache_seconds=300.0,
+                 recovery_timeout=60.0, recovery_attempts=2,
+                 recovery_backoff=1.0, recovery_cooldown=30.0):
         if workers < 1 or queued < 0 or not 0 < timeout <= 120:
             raise ValueError("invalid-worker-pool-bounds")
         self.workers = [_Worker(tuple(command), slot) for slot in range(workers)]
@@ -116,6 +147,18 @@ class BoundedProcessPool:
         self.admitted = 0
         self.closed = False
         self.metrics = Counter()
+        if (not 0 < recovery_timeout <= 120 or not isinstance(recovery_attempts, int) or not 1 <= recovery_attempts <= 3
+                or not 0.01 <= recovery_backoff <= 60 or not 0.01 <= recovery_cooldown <= 300):
+            raise ValueError("invalid-worker-recovery-bounds")
+        self.recovery_timeout = recovery_timeout
+        self.recovery_attempts = recovery_attempts
+        self.recovery_backoff = recovery_backoff
+        self.recovery_cooldown = recovery_cooldown
+        self._recoveries = {}
+        self._unavailable = {}
+        self._retry_after = {}
+        self._inspection_tasks = set()
+        self._warming_tasks = set()
         if not 0 <= result_cache_bytes <= 64 * 1024 * 1024:
             raise ValueError("invalid-result-cache-bound")
         if not 0 <= result_cache_entries <= 1024 or not 0 <= result_cache_seconds <= 3600:
@@ -129,7 +172,10 @@ class BoundedProcessPool:
         self.cache_seconds = result_cache_seconds
 
     async def warm_up(self, timeout=60.0):
+        if self.closed:
+            raise InspectionFailure("worker-pool-closed")
         starts = [asyncio.create_task(worker.start()) for worker in self.workers]
+        self._warming_tasks.update(starts)
         try:
             async with asyncio.timeout(timeout):
                 await asyncio.gather(*starts)
@@ -139,16 +185,91 @@ class BoundedProcessPool:
             await asyncio.gather(*starts, return_exceptions=True)
             await self.close()
             raise
+        finally:
+            self._warming_tasks.difference_update(starts)
+
+    def _schedule_recovery(self, worker):
+        if self.closed or worker.slot in self._recoveries:
+            return
+        self._unavailable[worker.slot] = worker
+        # This owned task carries only a worker slot, never an inspection body
+        # or a request context. The slot is unavailable until its real ready ACK.
+        task = asyncio.create_task(self._recover_worker(worker), context=contextvars.Context())
+        self._recoveries[worker.slot] = task
+        self.metrics["recovering"] = len(self._recoveries)
+        self.metrics["peak_recovering"] = max(self.metrics["peak_recovering"], len(self._recoveries))
+        self.metrics["unavailable_workers"] = len(self._unavailable)
+        task.add_done_callback(lambda done, slot=worker.slot: self._recovery_finished(slot, done))
+
+    def _recovery_finished(self, slot, task):
+        if self._recoveries.get(slot) is task:
+            self._recoveries.pop(slot, None)
+        if not task.cancelled() and task.exception() is not None:
+            self.metrics["recovery_unexpected_failures"] += 1
+            self._retry_after[slot] = time.monotonic() + self.recovery_cooldown
+        self.metrics["recovering"] = len(self._recoveries)
+
+    async def _recover_worker(self, worker):
+        try:
+            for attempt in range(self.recovery_attempts):
+                if self.closed:
+                    return
+                if attempt:
+                    await asyncio.sleep(min(60.0, self.recovery_backoff * 2 ** (attempt - 1)))
+                if self.closed:
+                    return
+                self.metrics["recovery_attempts"] += 1
+                try:
+                    async with asyncio.timeout(self.recovery_timeout):
+                        await worker.start()
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    self.metrics["recovery_failures"] += 1
+                    await worker.stop()
+                    continue
+                if self.closed:
+                    return
+                if not worker.ready_info or worker.process is None or worker.process.returncode is not None or worker.poisoned:
+                    self.metrics["recovery_failures"] += 1
+                    await worker.stop()
+                    continue
+                self._unavailable.pop(worker.slot, None)
+                self._retry_after.pop(worker.slot, None)
+                self.available.put_nowait(worker)
+                self.metrics["recovery_successes"] += 1
+                self.metrics["unavailable_workers"] = len(self._unavailable)
+                return
+            self.metrics["recovery_exhausted"] += 1
+            self._retry_after[worker.slot] = time.monotonic() + self.recovery_cooldown
+        except asyncio.CancelledError:
+            self.metrics["recovery_cancelled"] += 1
+            await worker.stop()
+            if not self.closed:
+                self._retry_after[worker.slot] = time.monotonic() + self.recovery_cooldown
+            raise
+        finally:
+            if self.closed:
+                await worker.stop()
+
+    def _retry_unavailable(self):
+        # Exhaustion is truthful unavailability, not a busy retry loop. A later
+        # bounded request (including a verified cache hit) may retry after cooldown.
+        now = time.monotonic()
+        for slot, worker in tuple(self._unavailable.items()):
+            if slot not in self._recoveries and now >= self._retry_after.get(slot, 0):
+                self._schedule_recovery(worker)
 
     async def inspect(self, content, mime_type, *, timeout=None):
-        if not self.coalesce:
-            return await self._inspect_once(content, mime_type, timeout=timeout)
         if self.closed:
             raise InspectionFailure("worker-pool-closed")
         deadline_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
         if deadline_seconds <= 0:
             self.metrics["timed_out"] += 1
             raise InspectionTimeout()
+        self._retry_unavailable()
+        if not self.coalesce:
+            return await self._inspect_once(content, mime_type, timeout=timeout)
         # Content identity, MIME and this immutable pool/runtime instance form
         # the key. URLs, validators and client-supplied hashes are never trusted.
         key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
@@ -238,6 +359,8 @@ class BoundedProcessPool:
             raise QueueCapacityExceeded()
         # Admission is atomic on the event loop: do not await before incrementing.
         self.admitted += 1
+        inspection_task = asyncio.current_task()
+        self._inspection_tasks.add(inspection_task)
         self.metrics["admitted"] += 1
         self.metrics["peak_admitted"] = max(self.metrics["peak_admitted"], self.admitted)
         worker = None
@@ -279,18 +402,31 @@ class BoundedProcessPool:
             if worker is not None:
                 self.metrics["active"] -= 1
                 if not self.closed:
-                    self.available.put_nowait(worker)
+                    if worker.process is not None and worker.process.returncode is None and not worker.poisoned and worker.ready_info:
+                        self.available.put_nowait(worker)
+                    else:
+                        self._schedule_recovery(worker)
             self.admitted -= 1
+            self._inspection_tasks.discard(inspection_task)
             self.metrics["last_elapsed_ms"] = round(
                 (asyncio.get_running_loop().time() - started) * 1000
             )
 
     async def close(self):
         self.closed = True
-        for shared in tuple(self.inflight.values()):
-            shared.task.cancel()
-        await asyncio.gather(*(shared.task for shared in tuple(self.inflight.values())),
-                             return_exceptions=True)
+        for worker in self.workers:
+            worker.closed = True
+        tasks = (set(self._recoveries.values()) | self._inspection_tasks | self._warming_tasks
+                 | {shared.task for shared in tuple(self.inflight.values())})
+        tasks.discard(asyncio.current_task())
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        self._recoveries.clear()
+        self._unavailable.clear()
+        self._retry_after.clear()
+        self.metrics["recovering"] = 0
+        self.metrics["unavailable_workers"] = 0
         self.cache.clear()
         self.cache_bytes = 0
         self.metrics["parent_cache_bytes"] = 0
@@ -299,8 +435,14 @@ class BoundedProcessPool:
     def close_now(self):
         # mitmproxy calls done() after its event loop has terminated.
         self.closed = True
+        for task in (set(self._recoveries.values()) | self._inspection_tasks | self._warming_tasks
+                     | {shared.task for shared in tuple(self.inflight.values())}):
+            try:
+                task.cancel()
+            except RuntimeError:
+                pass  # done() may run after the event loop has already closed.
         self.cache.clear()
         self.cache_bytes = 0
         self.metrics["parent_cache_bytes"] = 0
         for worker in self.workers:
-            worker.kill_now()
+            worker.close_now()

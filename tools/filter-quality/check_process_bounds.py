@@ -170,6 +170,9 @@ async def main():
     task.cancel()
     result = await asyncio.gather(task, return_exceptions=True)
     assert isinstance(result[0], asyncio.CancelledError)
+    # Proactive recovery may already own a replacement; shutdown must own and
+    # reap both the cancelled spawn and any replacement before this assertion.
+    await pool.close()
     assert pool.admitted == 0 and pool.workers[0].process is None
     rows.append({"id": "cancel-during-spawn-retains-ownership", "reaped": True})
     await pool.close()

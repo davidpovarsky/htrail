@@ -140,10 +140,13 @@ async def main():
     a = asyncio.create_task(pool.inspect(b"sleep:30", "image/png"))
     b = asyncio.create_task(pool.inspect(b"sleep:30", "image/png"))
     await wait_until(lambda: pool.metrics["active"] == 1 and pool.metrics["coalesced"] == 1)
+    cancelled_pid = pool.workers[0].process.pid
     a.cancel(); b.cancel()
     results = await asyncio.gather(a, b, return_exceptions=True)
     assert all(isinstance(x, asyncio.CancelledError) for x in results)
-    assert pool.workers[0].process is None and not pool.inflight and pool.admitted == 0
+    # A different process may now be warming proactively; the cancelled one
+    # must still have been reaped and no inspection lease may survive.
+    assert not Path(f"/proc/{cancelled_pid}").exists() and not pool.inflight and pool.admitted == 0
     assert not pool.cache
     rows.append({"id": "last-subscriber-cancel-reaps-worker", "passed": True})
     await pool.close()
