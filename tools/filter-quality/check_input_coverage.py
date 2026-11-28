@@ -301,7 +301,7 @@ def main():
                                                 nudenet=SimpleNamespace(detect=unexpected)).classify(image, "p", "c")
             assert padded.size == (256, 256) and frame.shifted_crops == 1 and frame.padded_crops == 0
             assert frame.early_nude_calls == 0
-        assert not frame.faces and not frame.crops and geometry._frame.get() is None
+        assert not frame.faces and not frame.crops and not frame.crop_sources and geometry._frame.get() is None
     check("clipped-yunet-face-preserved-without-extra-nudenet-and-scope-cleared", frame_geometry)
 
     def exceptional_scope():
@@ -312,7 +312,7 @@ def main():
                 raise ValueError("cancelled-or-failed-frame")
         except ValueError:
             pass
-        assert not frame.faces and not frame.crops and geometry._frame.get() is None
+        assert not frame.faces and not frame.crops and not frame.crop_sources and geometry._frame.get() is None
     check("frame-geometry-cleared-on-exception", exceptional_scope)
 
     def bounded_positive(positive_index=0, crop_failure=False):
@@ -461,6 +461,79 @@ def main():
         assert guarded.replacement_bytes and guarded.replacement_bytes != body
         assert guarded.response["pipeline"]["inputCoverage"]["wholeImageFallbackCount"] == 1
     check("whole-image-model-failure-cannot-produce-allow", whole_failed_model)
+
+
+    def whole_aspect_context(size):
+        geometry = FrameGeometry()
+        image = Image.new("RGB", size, "green")
+        width, height = size
+        markers = [(0, 0, 16, 16), (width - 16, 0, width, 16),
+                   (0, height - 16, 16, height),
+                   (width - 16, height - 16, width, height)]
+        colors = [(255, 0, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255)]
+        for box, color in zip(markers, colors):
+            image.paste(color, box)
+        calls = []
+        inner = SimpleNamespace(input_size=256,
+                                classify=lambda actual, p, c: calls.append(actual) or actual)
+        def unexpected(*args, **kwargs):
+            raise AssertionError("Whole-source padding needs no preflight NudeNet inference")
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("arbitrary-source-key", "wholeImageFallback", 0,
+                                                    BoundingBox(0, 0, 1, 1))], size, .15, .20, 12)
+            result = AspectPreservingClassifier(inner, geometry=geometry,
+                        nudenet=SimpleNamespace(detect=unexpected)).classify(image, "arbitrary-source-key", "c")
+            assert len(calls) == 1 and result.size == (256, 256)
+            pixels = np.asarray(result)
+            for color in colors:
+                assert np.any(np.all(pixels == color, axis=-1))
+            assert frame.whole_image_padded_crops == 1
+            assert frame.padded_crops == 0 and frame.shifted_crops == 0 and frame.early_nude_calls == 0
+        assert not frame.crop_sources and geometry._frame.get() is None
+    check("whole-fallback-wide-raster-retains-all-four-corners-one-call", lambda: whole_aspect_context((240, 60)))
+    check("whole-fallback-tall-raster-retains-all-four-corners-one-call", lambda: whole_aspect_context((60, 240)))
+
+    def whole_square_unchanged():
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (100, 100))
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("p", "wholeImageFallback", 0, BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+            assert AspectPreservingClassifier(inner, geometry=geometry).classify(image, "p", "c") is image
+            assert frame.whole_image_padded_crops == 0
+    check("square-whole-fallback-retains-original-preprocessing", whole_square_unchanged)
+
+    def source_not_id():
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (23, 74), "gray")
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("whole-image-fallback-1", "yoloPersonDetector", .8,
+                                                    BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+            result = AspectPreservingClassifier(inner, geometry=geometry,
+                         nudenet=SimpleNamespace(detect=lambda *a, **k: [])).classify(image, "whole-image-fallback-1", "c")
+            assert result is image and frame.whole_image_padded_crops == 0
+            assert frame.early_nude_calls == 1
+    check("actual-faceless-person-not-padded-by-fallback-like-identifier", source_not_id)
+
+    def whole_metadata():
+        settings = load_settings(HERE / "candidate.toml")
+        settings.data["runtime"]["mock_models"] = True
+        runtime = build_runtime(settings)
+        geometry = FrameGeometry()
+        detector, _ = fake_face_detector([], [], whole=True)
+        detector.geometry = geometry
+        runtime.pipeline.person_detector = detector
+        original = runtime.pipeline.mobileclip
+        runtime.pipeline.mobileclip = AspectPreservingClassifier(
+            SimpleNamespace(input_size=256, classify=original.classify),
+            geometry=geometry, nudenet=runtime.pipeline.nudenet)
+        wrapper = CoverageCheckedPipeline(runtime.pipeline, maximum_person_crops=12, geometry=geometry)
+        result = wrapper.filter_bytes(body, "image/png")
+        proof = result.response["pipeline"]["inputCoverage"]
+        assert proof["wholeImageFallbackCount"] == 1 and proof["wholeImageAspectPaddedCrops"] == 1
+        assert proof["complete"] and result.decision.model_evidence_complete
+    check("whole-source-padding-counter-propagates-through-complete-proof", whole_metadata)
 
 
     report = {

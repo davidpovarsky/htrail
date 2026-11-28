@@ -12,7 +12,7 @@ from local_image_filter.domain.models import FilterAction
 from local_image_filter.geometry import expanded_box
 from local_image_filter.image.rewrite import create_failure_placeholder
 
-COVERAGE_REVISION = "face-preserving-input-and-whole-image-v3"
+COVERAGE_REVISION = "face-preserving-input-and-whole-aspect-v4"
 _FACE_LABELS = {"FACE_MALE", "FACE_FEMALE"}
 
 
@@ -38,6 +38,8 @@ def _center_square(rect):
 class _GeometryFrame:
     faces: list = field(default_factory=list)
     crops: dict = field(default_factory=dict)
+    crop_sources: dict = field(default_factory=dict)
+    whole_image_padded_crops: int = 0
     padded_crops: int = 0
     shifted_crops: int = 0
     early_nude_calls: int = 0
@@ -58,6 +60,7 @@ class FrameGeometry:
         finally:
             frame.faces.clear()
             frame.crops.clear()
+            frame.crop_sources.clear()
             self._frame.reset(token)
 
     def record_faces(self, faces, image_size):
@@ -74,13 +77,19 @@ class FrameGeometry:
             return
         width, height = image_size
         frame.crops.clear()
+        frame.crop_sources.clear()
         for person in people[:maximum]:
+            frame.crop_sources[person.person_id] = person.source
             box = expanded_box(person.bounding_box, horizontal, vertical)
             frame.crops[person.person_id] = (
                 round(box.x * width), round(box.y * height),
                 round((box.x + box.width) * width),
                 round((box.y + box.height) * height),
             )
+
+    def is_whole_image_fallback(self, person_id):
+        frame = self._frame.get()
+        return frame is not None and frame.crop_sources.get(person_id) == "wholeImageFallback"
 
     def faces_in_crop(self, person_id):
         frame = self._frame.get()
@@ -148,7 +157,19 @@ class AspectPreservingClassifier:
     def classify(self, image, person_id, crop_id):
         frame = self.geometry._frame.get() if self.geometry else None
         faces = self.geometry.faces_in_crop(person_id) if self.geometry else []
-        if image.width != image.height:
+        if (image.width != image.height and self.geometry is not None and
+                self.geometry.is_whole_image_fallback(person_id)):
+            # This source explicitly represents the entire raster. With no
+            # person/face geometry, a centered square would discard unknown
+            # content at its edges. Retain the full source only for this
+            # existing fallback; actual faceless people keep trained geometry.
+            image = ImageOps.pad(image.convert("RGB"),
+                                 (self.inner.input_size, self.inner.input_size),
+                                 method=Image.Resampling.BICUBIC,
+                                 color=(0, 0, 0), centering=(0.5, 0.5))
+            if frame is not None:
+                frame.whole_image_padded_crops += 1
+        elif image.width != image.height:
             crop = (0, 0, image.width, image.height)
             visible = _center_square(crop)
             preserve = any(not _contains(visible, face) for face in faces)
@@ -322,6 +343,7 @@ class CoverageCheckedPipeline:
             "conditionalPaddedCrops": frame.padded_crops,
             "facePreservingShiftedCrops": frame.shifted_crops,
             "wholeImageFallbackCount": _whole_image_fallback_count(outcome.response),
+            "wholeImageAspectPaddedCrops": frame.whole_image_padded_crops,
             "earlyCropNudeNetCalls": frame.early_nude_calls,
             "earlyCropNudeNetMs": round(frame.early_nude_ms, 3),
             "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof",
