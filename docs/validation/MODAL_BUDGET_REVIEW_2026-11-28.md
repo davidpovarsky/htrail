@@ -39,3 +39,13 @@ Modal's official [budget documentation](https://modal.com/docs/guide/budgets) di
 A useful future authorized experiment would compare a frozen representative set of unique images through the complete filtered route, recording end-to-end p50/p95/p99, queue time, network time, inference time, output correctness, and bounded resource/cost usage. It should use the already described one-container, short-timeout design, with no permanent minimum capacity, only after the budget condition above is satisfied.
 
 No GPU, app, container, paid resource, budget, or account setting was created or changed in this review. No token, credential, or private key was printed.
+
+## Independent browser verification attempt at 19:48 UTC
+
+After completing the CLI review, the parent requested a separate read-only inspection of the existing authorized Modal console session. The `browser:control-browser` skill was read and its supported connected-extension bootstrap was invoked. Before any tab or account could be inspected, the Browser connector returned:
+
+> Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.
+
+This is an unavailable originating browser context, not evidence of any particular Modal account, permission, saved cap, or credit balance. No tab, logged-in session, Usage budget, net Spend limit, or remaining credits was observed. The task required the existing authorized session, so a different browser or a new login would not have been an appropriate substitute. No such substitution was attempted.
+
+The browser portion stopped after that response. There was no navigation, login, credential access, screenshot, budget change, GPU run, or paid resource creation. The exact sanitized blocker is recorded in [modal-browser-context-blocker.json](../../tools/wireguard-lab/evidence/network-20261128/modal-browser-context-blocker.json). A future authorized originating browser context is needed for this UI read; historical cost summaries remain insufficient to establish the budget condition.
