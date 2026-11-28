@@ -69,12 +69,14 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('label')
     ap.add_argument('--counts',default='10,25,50,100,200')
+    ap.add_argument('--deadline-ms',type=int,choices=[95000,180000],default=95000)
     args=ap.parse_args()
     counts=[int(n) for n in args.counts.split(',')]
     assert all(n in [10,25,50,100,200] for n in counts)
     report=LAB/('matrix-'+args.label+'.json')
     if report.exists():raise RuntimeError('Unique matrix label required')
-    result={'schema':1,'started_at':utc(),'transport':'Native encrypted WireGuard over loopback UDP; shared two-core Oracle host, not physical WAN/iPad','phases':[]}
+    subprocess.run(['/srv/pureline-poc/.venv/bin/python',str(ROOT/'tools/wireguard-lab/prepare_failure_placeholder_manifest.py')],check=True,timeout=45,capture_output=True)
+    result={'schema':1,'started_at':utc(),'request_deadline_ms':args.deadline_ms,'transport':'Native encrypted WireGuard over loopback UDP; shared two-core Oracle host, not physical WAN/iPad','phases':[]}
     try:
         for n in counts:
             generation=args.label+'-'+str(n)
@@ -84,9 +86,9 @@ def main():
             restart_client(generation)
             samples=[];done=threading.Event()
             sampler=threading.Thread(target=sample,args=(phase['unit'],samples,done),daemon=True);sampler.start()
-            env=os.environ.copy();env.update({'PURELINE_ACCEPTANCE_ROOT':str(LAB),'PURELINE_LOAD_RUN':generation,'PURELINE_LOAD_PHASE':'candidate-v2-full-filter','PURELINE_ACCEPTANCE_SOURCE':phase['source']+'; runtime='+phase['runtime_manifest'],'PURELINE_LOAD_COUNTS':str(n),'PURELINE_LOAD_CACHE_FRESH':'true','PURELINE_LOAD_PROXY_PORT':'18820'})
+            env=os.environ.copy();env.update({'PURELINE_ACCEPTANCE_ROOT':str(LAB),'PURELINE_LOAD_RUN':generation,'PURELINE_LOAD_PHASE':'candidate-full-filter','PURELINE_ACCEPTANCE_SOURCE':phase['source']+'; runtime='+phase['runtime_manifest'],'PURELINE_LOAD_COUNTS':str(n),'PURELINE_LOAD_CACHE_FRESH':'true','PURELINE_LOAD_PROXY_PORT':'18820','PURELINE_LOAD_DEADLINE_MS':str(args.deadline_ms)})
             try:
-                p=subprocess.run(['/usr/local/bin/node',str(ROOT/'tools/wireguard-lab/h2_load_acceptance.cjs')],env=env,text=True,capture_output=True,timeout=330)
+                p=subprocess.run(['/usr/local/bin/node',str(ROOT/'tools/wireguard-lab/h2_load_acceptance.cjs')],env=env,text=True,capture_output=True,timeout=args.deadline_ms/1000*4+30)
             finally:
                 done.set();sampler.join(7)
             path=LAB/'evidence'/generation/'summary.json'

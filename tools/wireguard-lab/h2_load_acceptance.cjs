@@ -16,6 +16,11 @@ const requestDeadline=Number(process.env.PURELINE_LOAD_DEADLINE_MS||95000);
 if(![95000,180000].includes(requestDeadline))throw new Error('Declared observation deadline required');
 if(fresh&&counts.length!==1)throw new Error('A fresh-cache claim requires one burst size per server/cache generation');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const placeholderManifestBytes=fs.readFileSync(path.join(root,'failure-placeholders.json'));
+const placeholderManifest=JSON.parse(placeholderManifestBytes);
+if(placeholderManifest.fixture_manifest_sha256!==sha(fs.readFileSync(path.join(root,'fixtures-public.json'))))throw new Error('Matching safe replacement manifest required');
+const fixedPlaceholders=new Set(Object.values(placeholderManifest.fixed));
+const dimensionPlaceholders=new Map(placeholderManifest.rows.map(row=>[row.index,row.sha256]));
 const prefix='/pureline-acceptance-20261128/';
 const percent=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.ceil(a.length*p)-1)]:null;
 async function health(){try{return await(await fetch('http://127.0.0.1:'+proxyPort+'/__pureline_lab_health',{signal:AbortSignal.timeout(3000)})).json();}catch{return{unavailable:true};}}
@@ -44,14 +49,16 @@ function get(client,fixture,requestIndex,control){
       const body=Buffer.concat(chunks),hash=sha(body),action=headers['x-local-image-filter']||null;
       const expected=fixture?(fixture.action==='allow'?'allow':'blur'):null;
       const original=fixture&&hash===fixture.sha256;
-      const placeholder=['replace','error','fail'].includes(action)||!!headers['x-local-image-filter-reason']&&headers['x-local-image-filter-reason']!=='policy'&&action!=='allow'&&action!=='blur';
+      const placeholder=fixture&&headers[':status']===200&&!error&&['replace','error','fail'].includes(action)
+        &&String(headers['content-type']||'').split(';')[0].trim()==='image/png'
+        &&(fixedPlaceholders.has(hash)||dimensionPlaceholders.get(fixture.index)===hash);
       const expectedHash=fixture?(fixture.action==='allow'?fixture.sha256:fixture.replacement_sha256):null;
       resolve({index:requestIndex,fixture:fixture?.index??null,control:control||null,status:headers[':status']||null,
         elapsed_ms:+(performance.now()-start).toFixed(2),bytes:size,sha256:hash,action,reason:headers['x-local-image-filter-reason']||null,
         queue_ms:headers['x-pureline-queue-ms']||null,inspection_ms:headers['x-pureline-inspection-ms']||null,
         origin_headers_ms:headers['x-pureline-origin-headers-ms']||null,body_ms:headers['x-pureline-body-ms']||null,
         worker_ms:headers['x-pureline-worker-ms']||null,cache:headers['x-pureline-cache']||null,
-        expected_action:expected,output_matches_baseline:fixture?hash===expectedHash&&(action===expected):null,original_before_verdict:fixture?original&&(action!=='allow'||fixture.action!=='allow'):false,
+        expected_action:expected,output_matches_baseline:fixture?headers[':status']===200&&!error&&hash===expectedHash&&(action===expected):null,original_before_verdict:fixture?original&&(action!=='allow'||fixture.action!=='allow'):false,
         placeholder:!!placeholder,error:error||null});
     };
     const timer=setTimeout(()=>{stream.close(http2.constants.NGHTTP2_CANCEL);finish('request_deadline');},requestDeadline);
@@ -61,7 +68,7 @@ function get(client,fixture,requestIndex,control){
 }
 (async()=>{
   const result={schema:1,run,phase,source,started_at:new Date().toISOString(),certificate_verification:true,
-    harness_sha256:sha(fs.readFileSync(__filename)),proxy_port:proxyPort,request_deadline_ms:requestDeadline,
+    harness_sha256:sha(fs.readFileSync(__filename)),fixture_manifest_sha256:sha(fs.readFileSync(path.join(root,'fixtures-public.json'))),placeholder_manifest_sha256:sha(placeholderManifestBytes),proxy_port:proxyPort,request_deadline_ms:requestDeadline,
     scope:(proxyPort===18822?'HTTP/2 direct regular-proxy control without WireGuard. ':'HTTP/2 multiplexed requests through real encrypted WireGuard lab. ')+'Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
   try{
     for(const n of counts){
@@ -76,7 +83,7 @@ function get(client,fixture,requestIndex,control){
         const row={count:n,kind,elapsed_ms:+(performance.now()-began).toFixed(2),
           successful_http:rows.filter(r=>r.status===200&&!r.error).length,transport_errors:rows.filter(r=>r.error).length,
           correct_outputs:rows.filter(r=>r.output_matches_baseline).length,unsafe_originals:rows.filter(r=>r.original_before_verdict).length,
-          placeholders:rows.filter(r=>r.placeholder).length,p50_ms:percent(rows.map(r=>r.elapsed_ms),.5),p95_ms:percent(rows.map(r=>r.elapsed_ms),.95),
+          placeholders:rows.filter(r=>r.placeholder).length,incorrect_outputs:rows.filter(r=>!r.error&&!r.output_matches_baseline&&!r.placeholder).length,p50_ms:percent(rows.map(r=>r.elapsed_ms),.5),p95_ms:percent(rows.map(r=>r.elapsed_ms),.95),
           controls,rows};
         result.bursts.push(row);fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(result,null,2)+'\n');
         console.log(JSON.stringify({count:n,kind,elapsed_ms:row.elapsed_ms,http:row.successful_http,errors:row.transport_errors,correct:row.correct_outputs,unsafe:row.unsafe_originals,p95:row.p95_ms}));
