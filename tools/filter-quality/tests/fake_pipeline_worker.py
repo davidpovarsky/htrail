@@ -37,10 +37,17 @@ while True:
         time.sleep(30)
     if body.startswith(b"sleep:"):
         time.sleep(float(body.split(b":", 1)[1].split(b"|", 1)[0]))
+    replacement = None
+    if body.startswith(b"cache-output:"):
+        # Serialized-output byte-pressure fixture; never a production model.
+        size = int(body.split(b":", 1)[1].split(b"|", 1)[0])
+        assert 0 <= size <= 2 * 1024 * 1024
+        replacement = base64.b64encode(b"x" * size).decode("ascii")
     send({"ok": True, "outcome": {
         "pid": os.getpid(), "content_hash": hashlib.sha256(body).hexdigest(),
         "response": {"pipeline": {}}, "decision": {
-            "action": "allow", "reasons": ["test-fixture"],
+            "action": "replace" if replacement else "allow", "reasons": ["test-fixture"],
             "evidenceIds": [], "modelEvidenceComplete": True,
-        }, "cache_hit": False, "replacement": None, "replacement_mime_type": None,
+        }, "cache_hit": False, "replacement": replacement,
+        "replacement_mime_type": "image/png" if replacement else None,
     }})

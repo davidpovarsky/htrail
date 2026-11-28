@@ -104,7 +104,7 @@ class _Worker:
 class BoundedProcessPool:
     def __init__(self, command, *, workers=2, queued=8, timeout=18.0,
                  coalesce=True, result_cache_bytes=16 * 1024 * 1024,
-                 result_cache_entries=128, result_cache_seconds=300.0):
+                 result_cache_entries=512, result_cache_seconds=300.0):
         if workers < 1 or queued < 0 or not 0 < timeout <= 120:
             raise ValueError("invalid-worker-pool-bounds")
         self.workers = [_Worker(tuple(command), slot) for slot in range(workers)]

@@ -140,21 +140,30 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             self._count("image_runtime_not_ready")
             return
         self.request_waiters[flow.id] = flow.client_conn.id
+        admission_started = time.monotonic()
         try:
             wait_ms = await self.admission.acquire(
                 flow.id, flow.client_conn.id, timeout=self.queue_timeout)
             flow.metadata["pureline_admission_wait_ms"] = wait_ms
             self._reserve(flow)
         except AdmissionFailure as error:
+            flow.metadata["pureline_admission_wait_ms"] = round(
+                max(0.0, time.monotonic() - admission_started) * 1000, 3)
             self._replace(flow, error.reason)
             flow.request.stream = False
             self._count(error.reason.replace("-", "_"))
         except asyncio.CancelledError:
+            flow.metadata["pureline_admission_wait_ms"] = round(
+                max(0.0, time.monotonic() - admission_started) * 1000, 3)
             # Complete the hook so mitmproxy can drain its protocol-error event;
             # cancelling the hook itself leaves its layer permanently paused.
             self._replace(flow, "image-admission-cancelled")
             flow.request.stream = False
         finally:
+            # A timeout/cancel has real queue cost too. Keep the successful
+            # scheduler measurement, but never report a 54-second wait as zero.
+            flow.metadata.setdefault("pureline_admission_wait_ms", round(
+                max(0.0, time.monotonic() - admission_started) * 1000, 3))
             self.request_waiters.pop(flow.id, None)
 
     def responseheaders(self, flow):
