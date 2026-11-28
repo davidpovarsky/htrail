@@ -65,10 +65,25 @@ final class PurelineConnectionUITests: XCTestCase {
     @MainActor
     func testDelayedStatisticsAreMarkedStale() {
         let app = launch("stale-statistics")
-        let delayed = app.staticTexts["Waiting or stale"]
-        for _ in 0..<3 where !delayed.isHittable { app.swipeUp() }
-        XCTAssertTrue(delayed.exists)
+        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "VPN connected")
+        let rows = app.descendants(matching: .any).matching(identifier: "pureline.connection.traffic-freshness")
+        let row = rows.firstMatch
+        for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        // LabeledContent may expose its value on the row or as a child. Query
+        // the identified field and require the actual stale wording in either
+        // representation; existence alone does not prove the displayed state.
+        let fieldText = rows.allElementsBoundByIndex.flatMap { element in
+            [element.label, element.value as? String ?? ""] + element.staticTexts.allElementsBoundByIndex.map(\.label)
+        }.joined(separator: " | ")
+        let accessibility = XCTAttachment(string: "Traffic field: \(fieldText)\n\(app.debugDescription)")
+        accessibility.name = "Pureline-stale-traffic-accessibility"
+        accessibility.lifetime = .keepAlways
+        add(accessibility)
         screenshot("Pureline-delayed-counters-UI-preview")
+        XCTAssertTrue(row.exists, "The identified traffic freshness field must be present")
+        XCTAssertTrue(fieldText.contains("Waiting or stale"), "The traffic field must explicitly mark the counters stale: \(fieldText)")
+        XCTAssertFalse(fieldText.contains("Current"), "Stale counters must not be labeled current")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Tunnel counters are delayed")).firstMatch.exists)
         app.terminate()
     }
 
