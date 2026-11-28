@@ -382,3 +382,36 @@ padding, and the actual analyzer control verifies that both NudeNet face labels
 use identical geometry with exactly one original NudeNet crop call. The native
 quality replay remains a separate acceptance gate; this source-level geometry
 argument is not evidence of improved classification.
+
+## Completed geometry replay receipts
+
+The whole-frame delta completed on the parent's unchanged simulator and frozen
+41-fixture harness at source `027d8be4f0f7dd412c65344dd3d1d34407d34470`.
+Its 79 non-quality test methods passed. The quality method failed both retained
+90% class assertions: allow 19/22 (86.36%), block 14/19 (73.68%), with zero
+errors and zero incomplete-evidence denials.
+
+The subsequent minimum-shift delta completed at source
+`5fa67b0944cb06df85b564d307abdc1f4f20a646`, from 20:48:00.531 to
+20:48:29.371 UTC on 2026-11-28. Its 83 non-quality methods passed: 27 existing
+runtime, 31 coverage, 9 decoder, and 16 geometry tests. The same quality method
+again failed both class assertions at 19/22 and 14/19. No fixture outcome
+changed; zero errors and zero incomplete-evidence denials remained.
+
+The two complete per-image reports and original execution receipts are retained
+as `native-coverage-20261128/native-whole-027d8be-results.json` and
+`native-coverage-20261128/native-shift-5fa67b0-results.json`. Both attest the same
+manifest `8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0`
+and normalized built-in configuration
+`846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f`.
+The quality failure remains an open gate; passing the geometry and completeness
+controls is not a claim that classification accuracy passed.
+
+The minimum shift changed the highest woman scores for manuscript challenge-30
+from 0.236818 to 0.302454, Galette challenge-35 from 0.136433 to 0.263048,
+and challenge-36 from 0.257302 to 0.202169. All three remained allowed below the
+unchanged source policy. Nighthawks challenge-34 remained at 0.001587,
+La Grande Jatte challenge-39 at 0.415947, and the male group postfix-08 at
+0.875758. These are observed scores, not a justification to tune thresholds.
+The additive opt-in provenance diagnostic records the actual detector/crop
+inputs and all available class scores to investigate the remaining failures.
