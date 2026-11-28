@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:38:30.252331+00:00",
+  "runtime_commit": "ad694cd7d930ee711c714b475d17ce19a64b4812",
+  "runtime_files_unchanged_during_runs": true,
+  "new_independent_accuracy_samples": 0,
+  "scope": "Original240 and three previously evaluated challenge sets are reused regression;116format cases are not new independent samples",
+  "cpu_released_after_process_end_utc": "2026-11-28T20:35:27.465846Z",
+  "runs": [
+    {
+      "name": "holdout",
+      "wall_seconds": 242.09,
+      "user_seconds": 227.92,
+      "system_seconds": 1.9,
+      "max_rss_kib": 420692
+    },
+    {
+      "name": "challenge",
+      "wall_seconds": 94.74,
+      "user_seconds": 85.89,
+      "system_seconds": 0.86,
+      "max_rss_kib": 449104
+    },
+    {
+      "name": "postfix-challenge",
+      "wall_seconds": 106.26,
+      "user_seconds": 86.83,
+      "system_seconds": 1.8,
+      "max_rss_kib": 452988
+    },
+    {
+      "name": "final-challenge",
+      "wall_seconds": 91.45,
+      "user_seconds": 80.01,
+      "system_seconds": 0.91,
+      "max_rss_kib": 458148
+    },
+    {
+      "name": "format-replay",
+      "wall_seconds": 143.91,
+      "user_seconds": 132.48,
+      "system_seconds": 2.48,
+      "max_rss_kib": 428172
+    }
+  ],
+  "preflight_failures": "Three initial expanded-set commands supplied images/images path; all failed before model construction. Exact logs preserved; corrected root runs are the only actual expanded-set V3 measurements.",
+  "artifacts_sha256": {
+    "coverage-v3-holdout-20261128.json": "b93956b3761fb37dbc8292aaf93437469c821f0a1ed2a8b482fdc3442cb01abf",
+    "coverage-v3-challenge-20261128.json": "29b28720698613b06504d9245f16237f1f2d9dde0e305e3a9f1c8438ca285fd2",
+    "coverage-v3-postfix-challenge-20261128.json": "cbcf3a923ac5eb730becd5e30c962f49a763e1c05e5c1d26412ad729fdb1ccee",
+    "coverage-v3-final-challenge-20261128.json": "6e99a5e6fb0afe305570e33dd2998dc6a9fc5a53d8fe7a00472528fb4fa3aed5",
+    "coverage-v3-format-replay-20261128.json": "84db9ed2ad8e1955eb1a5a063ae0432595e334a34f8e8e362059561fe9715d0c",
+    "coverage-v3-regressions-job-progress-20261128.json": "ee6b974875ae31ec4d55abe3da6191dbfd7849db878ad3f23805450604c2fef3",
+    "coverage-v3-corrected-corpus-root-progress-20261128.json": "d4ef09c069f9d032d850bc36e5438591e02a5b6a4329737fa4c3fe89c40b917c",
+    "coverage-v3-challenge-20261128.log": "71ed0b8d2c38212a8cebacbe2e4fdc4db380fef93063c727e87cba4ba7e85cbc",
+    "coverage-v3-postfix-challenge-20261128.log": "1c0fa7421502173b5a5447d97af8f5689883f9cb5e860965c72bb902cc2f9e58",
+    "coverage-v3-final-challenge-20261128.log": "17fc7accb3f7d7c8e93ae25ec942482179e5409edd00690a563043f84977b7ae"
+  }
+}
