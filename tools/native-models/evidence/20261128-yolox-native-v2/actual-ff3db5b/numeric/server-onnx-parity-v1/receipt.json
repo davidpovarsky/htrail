@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "source_commit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "script_sha256": "b74fe20a9cc2e5ccc9ca858c72bc0f9268ce87d20b12b35c201a00675db9c48c",
+  "started_utc": "2026-11-28T23:30:37.695730+00:00",
+  "scope": "Same server ONNX weights vs frozen Torch/CoreML prepared tensors and actual server decoder",
+  "product_activated": false,
+  "quality_samples_added": 0,
+  "apple_image_pixel_parity": false,
+  "threshold_changes": false,
+  "model_loads": 1,
+  "actual_forwards": 10,
+  "decoder_replays": 10,
+  "maximum_actual_forwards": 10,
+  "rows": [
+    {
+      "id": "challenge-02",
+      "input_sha256": "91755706e8bff0b96d88a1dec6dbe335317238c2ca4e221c0a95db78982addff",
+      "inference_ms": 150.44199395924807,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0149078369140625,
+          "max_probability_difference": 2.804398536682129e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.02130126953125,
+          "max_probability_difference": 3.466010093688965e-05
+        }
+      ],
+      "actual_server_people": [],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-06",
+      "input_sha256": "78ea5ed147e3bfd1df3d08e75e9a2db4c5818421b6c53de439e6bb0b22f37890",
+      "inference_ms": 174.0295309573412,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0147705078125,
+          "max_probability_difference": 1.6123056411743164e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0158233642578125,
+          "max_probability_difference": 2.3126602172851562e-05
+        }
+      ],
+      "actual_server_people": [
+        {
+          "confidence": 0.8827148222128471,
+          "box": [
+            0.4025690005375789,
+            0.0978150053410767,
+            0.5065060395460863,
+            0.8916069033183491
+          ]
+        },
+        {
+          "confidence": 0.8920816301868371,
+          "box": [
+            0.04903582426217887,
+            0.09519479146345287,
+            0.4149858401371882,
+            0.9013337153579152
+          ]
+        }
+      ],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-13",
+      "input_sha256": "07cde07d3bdcd0370b5892d17290441cd509eea77a5186cfb043f31e5c960666",
+      "inference_ms": 120.90054154396057,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.004974365234375,
+          "max_probability_difference": 1.5139579772949219e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.021575927734375,
+          "max_probability_difference": 6.654858589172363e-05
+        }
+      ],
+      "actual_server_people": [],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-14",
+      "input_sha256": "b872983025a82ea76e1d9b346fe35fdd7a27782d1c8a4aa47b2ec9dac29ba2bf",
+      "inference_ms": 146.7698523774743,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.00168609619140625,
+          "max_probability_difference": 1.7702579498291016e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.001953125,
+          "max_probability_difference": 1.1861324310302734e-05
+        }
+      ],
+      "actual_server_people": [],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-15",
+      "input_sha256": "06d2ed37f6574759039bea24b5d7f838c89035c9f103b5a313aea1982c2a1cd2",
+      "inference_ms": 83.24132300913334,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.00885009765625,
+          "max_probability_difference": 2.288818359375e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.051788330078125,
+          "max_probability_difference": 6.525218486785889e-05
+        }
+      ],
+      "actual_server_people": [],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-16",
+      "input_sha256": "e5da581db86b3a867e63df00d9c823f567917b671390c07dfbad5902a8305aeb",
+      "inference_ms": 130.2739977836609,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.00201416015625,
+          "max_probability_difference": 2.1278858184814453e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0050506591796875,
+          "max_probability_difference": 8.180737495422363e-05
+        }
+      ],
+      "actual_server_people": [],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-30",
+      "input_sha256": "e44e356571bac89a2570da2dd99f5cc1968d29a52068e90935301d451578ca82",
+      "inference_ms": 153.6815334111452,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.001190185546875,
+          "max_probability_difference": 1.379847526550293e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0027618408203125,
+          "max_probability_difference": 6.139278411865234e-06
+        }
+      ],
+      "actual_server_people": [
+        {
+          "confidence": 0.443547226504279,
+          "box": [
+            0.3076869902977577,
+            0.1753393686734713,
+            0.25707810445932244,
+            0.3314037322998047
+          ]
+        }
+      ],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-34",
+      "input_sha256": "8dbe3541103818709598a5faafca912a99c41955baa182639dd6220b71d1d546",
+      "inference_ms": 266.97283051908016,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.01611328125,
+          "max_probability_difference": 2.5138258934020996e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0639801025390625,
+          "max_probability_difference": 4.7326087951660156e-05
+        }
+      ],
+      "actual_server_people": [
+        {
+          "confidence": 0.7468868903143999,
+          "box": [
+            0.5154564128472255,
+            0.49154136577075325,
+            0.06955639674113345,
+            0.22113409171157627
+          ]
+        },
+        {
+          "confidence": 0.33312745743703687,
+          "box": [
+            0.7969938998038952,
+            0.532272051028903,
+            0.07652740753613996,
+            0.12976306505365642
+          ]
+        },
+        {
+          "confidence": 0.6216356537336338,
+          "box": [
+            0.669340058014943,
+            0.4852908412218793,
+            0.058603291328136686,
+            0.13970360781120267
+          ]
+        },
+        {
+          "confidence": 0.5608733853235748,
+          "box": [
+            0.7253540593844193,
+            0.4908280588218344,
+            0.05116651149896467,
+            0.14091426739605878
+          ]
+        }
+      ],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-35",
+      "input_sha256": "cdb8eee51dc45752446ce84ea7049a082457a4a4cf0004d682d6b9c43ba2bc8f",
+      "inference_ms": 325.77289268374443,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0054931640625,
+          "max_probability_difference": 1.6808509826660156e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0123748779296875,
+          "max_probability_difference": 5.65648078918457e-05
+        }
+      ],
+      "actual_server_people": [
+        {
+          "confidence": 0.37069132434576346,
+          "box": [
+            0.36490997901329625,
+            0.47095614193489566,
+            0.2527074080247146,
+            0.5200346508136557
+          ]
+        },
+        {
+          "confidence": 0.40896263822073564,
+          "box": [
+            0.3661584762426523,
+            0.3486937782407497,
+            0.17894922769986665,
+            0.31248511510806404
+          ]
+        },
+        {
+          "confidence": 0.6088081260927041,
+          "box": [
+            0.7104354454920843,
+            0.2258685105491809,
+            0.11887561357938325,
+            0.40422787934517057
+          ]
+        },
+        {
+          "confidence": 0.4739200145420064,
+          "box": [
+            0.8853813776603112,
+            0.4198715103076844,
+            0.1138681815220759,
+            0.3156679242578196
+          ]
+        },
+        {
+          "confidence": 0.4699223167769446,
+          "box": [
+            0.7939856327497044,
+            0.18472312599100094,
+            0.12910701678349412,
+            0.27611089995126276
+          ]
+        },
+        {
+          "confidence": 0.35100892642286396,
+          "box": [
+            0.5221062531838051,
+            0.4124385793905203,
+            0.13760476845961356,
+            0.2582700810617805
+          ]
+        },
+        {
+          "confidence": 0.30124502082322024,
+          "box": [
+            0.004551639923682579,
+            0.23021113290778855,
+            0.08644525821392353,
+            0.3293178809191986
+          ]
+        },
+        {
+          "confidence": 0.44202945154029294,
+          "box": [
+            0.8228773658092206,
+            0.3966762198210749,
+            0.10271308055290818,
+            0.2208411496369872
+          ]
+        },
+        {
+          "confidence": 0.30660520466611807,
+          "box": [
+            0.47745923812572777,
+            0.23625943905267957,
+            0.10084168727581322,
+            0.2139814389057649
+          ]
+        },
+        {
+          "confidence": 0.3421034739158877,
+          "box": [
+            0.9058659489338216,
+            0.20454196618350703,
+            0.0926650395760168,
+            0.23120227581809824
+          ]
+        }
+      ],
+      "decoder_passed": true,
+      "passed": true
+    },
+    {
+      "id": "challenge-39",
+      "input_sha256": "01b4cf49c2a64987aa5d63028f48ffea96fa5fb0c6921b22dc33a4aa44da102a",
+      "inference_ms": 201.34740974754095,
+      "comparisons": [
+        {
+          "reference": "torch",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.0125732421875,
+          "max_probability_difference": 2.4199485778808594e-05
+        },
+        {
+          "reference": "coreml",
+          "coordinate_passed": true,
+          "probability_passed": true,
+          "max_coordinate_difference": 0.044891357421875,
+          "max_probability_difference": 4.29302453994751e-05
+        }
+      ],
+      "actual_server_people": [
+        {
+          "confidence": 0.656937891003146,
+          "box": [
+            0.722055985377385,
+            0.12302389038130018,
+            0.22371299450214088,
+            0.7907566829638688
+          ]
+        },
+        {
+          "confidence": 0.3615672784683248,
+          "box": [
+            0.720078665476579,
+            0.1336004795172276,
+            0.13877403736114502,
+            0.5829858142746704
+          ]
+        },
+        {
+          "confidence": 0.4452504033560558,
+          "box": [
+            0.16951058919613177,
+            0.6703436146491957,
+            0.1396256135060237,
+            0.22213271483052455
+          ]
+        },
+        {
+          "confidence": 0.5146879704878842,
+          "box": [
+            0.5742901471944956,
+            0.43196084741307916,
+            0.12739471288827742,
+            0.2378421175906098
+          ]
+        },
+        {
+          "confidence": 0.38145568129515794,
+          "box": [
+            0.1474422445664039,
+            0.5499378065203621,
+            0.13579673950488755,
+            0.2230676807363613
+          ]
+        },
+        {
+          "confidence": 0.5865066253290934,
+          "box": [
+            0.28843518862357503,
+            0.529878450326861,
+            0.08530634183150076,
+            0.28362236973523836
+          ]
+        },
+        {
+          "confidence": 0.32638675015476437,
+          "box": [
+            0.467235824236503,
+            0.26101537713422457,
+            0.06956041317719686,
+            0.3024131358853743
+          ]
+        },
+        {
+          "confidence": 0.5860921939044204,
+          "box": [
+            0.07919670985295221,
+            0.2970378706282164,
+            0.05319435779864973,
+            0.2951461995883554
+          ]
+        },
+        {
+          "confidence": 0.3706723839125843,
+          "box": [
+            0.19713211976564846,
+            0.35866475268880915,
+            0.061521438451913685,
+            0.24272319425870115
+          ]
+        },
+        {
+          "confidence": 0.33720466855913145,
+          "box": [
+            0.26919910082450277,
+            0.35761116471433513,
+            0.08274264519031233,
+            0.17483556602095046
+          ]
+        },
+        {
+          "confidence": 0.5036955736335003,
+          "box": [
+            0.15472567998445952,
+            0.38278912413029853,
+            0.048694904033954295,
+            0.1825002971303381
+          ]
+        },
+        {
+          "confidence": 0.5975263037421712,
+          "box": [
+            0.3349025960151966,
+            0.21737254712072768,
+            0.0399612692686227,
+            0.19421072891362096
+          ]
+        },
+        {
+          "confidence": 0.3018789533096111,
+          "box": [
+            0.6973393467756418,
+            0.27354733958576677,
+            0.033342957496643066,
+            0.13439601403619028
+          ]
+        },
+        {
+          "confidence": 0.4651524921257675,
+          "box": [
+            0.6575287248079593,
+            0.21070171754340392,
+            0.031519387777035,
+            0.13529416928441143
+          ]
+        }
+      ],
+      "decoder_passed": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "tolerances": {
+    "coordinate_atol": 0.05,
+    "coordinate_rtol": 0.0005,
+    "probability_atol": 0.0001,
+    "probability_rtol": 0.0001,
+    "confidence_and_normalized_box_atol": 0.001
+  },
+  "archive_sha256": "160caa4dee4b3772bc3c95e71ee7dfe3159309b3a9896dc59e24f2dfedf182bd",
+  "conversion_sha256": "5e97e51ee7123c8520c80b2d5623f50f59159d8334a5a982980356b4ac3f9f57",
+  "model_sha256": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+  "pinned_source": {
+    "inference/yolox_decoder.py": "4b84be76d31bae17f7d604193d899f09ca2fdad11481b8c58578a695f00f1900",
+    "inference/detection_utils.py": "f5f5c8c0c9270e28c9e0ee08f39c4016ea0ac07a44a0bda0dfdc89edb2639aad",
+    "inference/person_detector.py": "edc50b0c2c6a6fa8d5c4614fc82778fe447e3c9c3b971020b66bc4612def982d",
+    "inference/onnx_session.py": "a31512b78666ab7ce6cd3cc5dd5417e6be539edd5e2e131fd682f24726c8467c"
+  },
+  "ort_version": "1.27.0",
+  "numpy_version": "2.3.5",
+  "session": {
+    "file": "person_detector_official_decoded.onnx",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          416,
+          416
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "shape": [
+          1,
+          3549,
+          85
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  },
+  "outputs_sha256": "8ab358c1e9e4f42b43b35d6cd84cb3abcd0f337d29dda4628f7d8f9c3b1b1f6d",
+  "finished_utc": "2026-11-28T23:30:43.909979+00:00"
+}

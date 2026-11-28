@@ -1,0 +1,32 @@
+{
+  "source_commit": "97e8f20e0c2a08c1286af355e1f790fbb72dc10f",
+  "staged_utc": "2026-11-28T23:20:40.306239+00:00",
+  "verified_ios_files": 81,
+  "files": [
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "sha256": "878b63bc0bdfbfae914f92247d32e21c63e5edaa1cde7fbdbeeab0273926ce63",
+      "old_blob": "eb93ace7298691a8a8ae35004f24363396ee4db4",
+      "new_blob": "472ec739bf56f7d2ed917c3f9ea97568d0ca9df0"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2",
+      "old_blob": "9d00df82b4e6db5f82b03617ca72476834deb321",
+      "new_blob": "964e6c1c91571773bc36fd3db55d3e377494a2ab"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38",
+      "old_blob": "9046852f0af96344733ad2e6aad0ad67808a5875",
+      "new_blob": "b554ad7c3b3e307297f9e80aff15f2127d430d75"
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d",
+      "old_blob": "1048e710b3bc97e39d620bc738ad9eb806cdf38e",
+      "new_blob": "f615dc2726b832aa7bc338210e810f3a939840c8"
+    }
+  ],
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 412237892  23528884    95% 6374606 235288840    3%   /System/Volumes/Data\n"
+}
