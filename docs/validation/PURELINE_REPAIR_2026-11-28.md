@@ -1,10 +1,25 @@
 # Pureline Build 602 repair — integration and acceptance record
 
-Status at 2026-11-28 20:45 UTC: **work in progress; release gates are open**.
+Status at 2026-11-28 22:05 UTC (29.11 00:05 Israel): **work in progress; release gates are open**.
 
 This is an integration index, not a completion certificate. The live Oracle service
 has not been replaced. No new signed build has been uploaded in this repair turn.
 Do not interpret simulator previews as a physical Network Extension test.
+
+## Latest checkpoint after the 20:45 snapshot
+
+The detailed sections below retain their earlier checkpoint unless superseded here. Production remains v6. App Store Connect readback at21:50:12 UTC showed602 as the newest VALID build, with David Internal access to all builds;702 is reserved only. GitHub run46172629599 was observed completed/cancelled; this lane did not cancel it.
+
+- Native original240 passed238/240:118/118allows,120/122valid positive blocks, zero errors and incomplete denials. The separate41 challenge still fails19/22allows and14/19blocks. See NATIVE_ORIGINAL240_2026-11-28.md.
+- All66 observations of the18-fixture scene-resolution diagnostic are preserved. Tiles helped one blocked fixture and produced unfavorable allowed-control scores; they were not adopted. Established native uncertainty behavior was not silently changed. See NATIVE_SCENE_RESOLUTION_RESULTS_2026-11-28.md and NATIVE_WHOLE_SCENE_POLICY_HISTORY_2026-11-28.md.
+- Remote V5 passes four reused quality sets(237/240,36/38,37/38,33/36), but the format gate remains115/116 FAIL. Pangea's38-frame GIF reaches the18-second deadline after14frames, and all38normalized scene inputs are distinct. See REMOTE_V5_REGRESSION_2026-11-28.md. The fresh34 remains unseen.
+- Original-bank text-encoder parity passed against official and native references(worst absolute difference2.143e-7, minimum cosine0.99999999999965). One uniform108-prompt bank is experimental only, with no active runtime or image-test change.
+- Raw TCP forwarding was discovered by a real encrypted-WireGuard namespace audit. The reviewed guard closes unknown streams before payload forwarding and rejects tcp_hosts bypass. The corrected7-phase audit matched98expected traffic outcomes with full TLS validation. Five abnormal intentional shutdowns are preserved and under lifecycle diagnosis, not counted as stability success. See NETWORK_RAW_TCP_IPV6_2026-11-28.md.
+- Inner IPv6 traffic works in the isolated WG path with coherent routes. Partial IPv4-only AllowedIPs plus advertised AAAA can timeout. Oracle has no public IPv6 prefix/route; native public IPv6 needs a non-reversible shared-VCN enablement and subnet/VNIC/routing/security/guest changes. No shared network mutation was made. Physical containment remains open.
+- Earlier Chromium runs used a CA-SPKI verifier exception and are functional browser controls, NOT full TLS-validation acceptance. Matching-chain hostname/expiry/chain checks can be bypassed despite ignoreHTTPSErrors=false. The root harness now has no verifier bypass and requires separately verified trust for intercepted HTTPS. Strict native WebKit SecTrust and protocol negative-certificate controls remain separate valid evidence. Upstream verification remains enabled.
+- A separate global OOM at21:15:07UTC caused one automatic production restart. The187lab was stopped and tests received lower OOM priority with explicit memory limits. The original user's no-OOM observation is unchanged. See ORACLE_MEMORY_PRESSURE_INCIDENT_2026-11-28.md. Latest root observation was productionPID1979963/NRestarts1, active.
+
+The final200-image matrix, final-runtime browser/gallery checks,30-minute full-filter soak, production cutover and signed TestFlight delivery remain open. Historical failures are retained.
 
 ## Starting evidence and scope
 

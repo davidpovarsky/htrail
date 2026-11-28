@@ -15,7 +15,7 @@ if (!root || !run || !source || !/^[a-zA-Z0-9_-]+$/.test(run) ||
     !['direct', 'wireguard-no-inference', 'wireguard-full'].includes(mode)) {
   throw new Error('Explicit run, evidence root, source and mode required');
 }
-if (mode !== 'direct' && !proxy) throw new Error('WireGuard proxy required');
+if (mode !== 'direct' && (!proxy || !caPath)) throw new Error('WireGuard proxy and documented lab CA required');
 const out = path.join(root, 'evidence', run);
 const profile = path.join(root, 'profiles', run);
 if (fs.existsSync(out) || fs.existsSync(profile)) throw new Error('Run already exists');
@@ -50,19 +50,17 @@ function stats(a) {return {count:a.length,p50_ms:percentile(a,.5),p95_ms:percent
 (async()=>{
   const summary={schema:1,run,mode,source,started_at:new Date().toISOString(),
     evidence_scope:'Isolated Mac Chromium public browsing. WireGuard route, if enabled, uses encrypted netstack with documented carrier; this is not physical iPad Network Extension acceptance.',
-    trust:{ignoreHTTPSErrors:false,system_trust_modified:false},health_before:await health(),pages:[]};
+    trust:{ignoreHTTPSErrors:false,certificate_verifier_bypass:false,system_trust_modified:false,
+      scope:'Default browser certificate verifier. This harness does not install CA trust; intercepted HTTPS requires a separately verified trust setup.'},health_before:await health(),pages:[]};
   let context;
   try {
-    const args=[];
     if(proxy){
       const cert=new crypto.X509Certificate(fs.readFileSync(caPath));
-      const pin=crypto.createHash('sha256').update(cert.publicKey.export({type:'spki',format:'der'})).digest('base64');
-      args.push('--ignore-certificate-errors-spki-list='+pin);
-      summary.trust.lab_ca_spki=pin;
+      summary.trust.lab_ca_sha256=digest(cert.raw);
     }
     context=await chromium.launchPersistentContext(profile,{headless:true,
       ...(proxy?{proxy:{server:proxy,bypass:'127.0.0.1,localhost'}}:{}),
-      args,ignoreHTTPSErrors:false,viewport:{width:1180,height:820},acceptDownloads:false,
+      ignoreHTTPSErrors:false,viewport:{width:1180,height:820},acceptDownloads:false,
       serviceWorkers:'allow'});
     summary.browser=context.browser().version();
     summary.playwright=require('playwright/package.json').version;
