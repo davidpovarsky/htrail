@@ -10,8 +10,12 @@ final class PurelineNativeCoverageTests: XCTestCase {
     private actor Calls {
         var mobileIDs: [UUID] = []
         var mobileSizes: [[Int]] = []
+        var mobileSources: [DetectionSource] = []
         var nudeSizes: [[Int]] = []
-        func mobile(_ crop: PersonCrop) { mobileIDs.append(crop.id); mobileSizes.append([crop.image.width, crop.image.height]) }
+        func mobile(_ crop: PersonCrop) {
+            mobileIDs.append(crop.id); mobileSizes.append([crop.image.width, crop.image.height])
+            mobileSources.append(crop.detectionSource)
+        }
         func nude(_ image: PurelineInferenceImage) { nudeSizes.append([image.image.width, image.image.height]) }
     }
 
@@ -235,11 +239,84 @@ final class PurelineNativeCoverageTests: XCTestCase {
         var configuration = Self.mobileOnly
         configuration.personDetection.horizontalCropPadding = 0
         configuration.personDetection.verticalCropPadding = 0
+        configuration.personDetection.maximumPersonCrops = 1
         let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
-        XCTAssertFalse(result.allowed, "Square crops still require bounded face coverage discovery")
+        XCTAssertFalse(result.allowed, "Square crops still require face discovery; a full crop budget cannot authorize an omitted face")
         XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
         XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
         XCTAssertTrue(result.coverage.reasons.contains("known-face-outside-inspected-crops"))
+        XCTAssertTrue(result.coverage.reasons.contains("person-limit-exceeded"))
+        XCTAssertEqual(result.coverage.selectedPersonCount, 1)
+    }
+
+    func testUncoveredFaceIsActuallyInspectedWithinTheExistingCropBudget() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        let calls = Calls()
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.horizontalCropPadding = 0
+        configuration.personDetection.verticalCropPadding = 0
+        let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.personCount, 2)
+        XCTAssertEqual(result.coverage.selectedPersonCount, 2)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 2)
+        XCTAssertEqual(result.coverage.supplementalFaceRegionCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        let sources = await calls.mobileSources
+        XCTAssertEqual(sources, [.humanRectangle, .faceFallback], "The existing source-specific face policy remains in use")
+    }
+
+    func testSupplementalFaceCropFailureStillPreventsAllow() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        let original = driver.crop
+        driver.crop = { input, detection, configuration in
+            detection.source == .faceFallback ? nil : original(input, detection, configuration)
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 200, height: 200)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.validCropCount, 1)
+        XCTAssertEqual(result.coverage.personCount, 2)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
+        XCTAssertTrue(result.coverage.reasons.contains("crop-failed"))
+    }
+
+    func testDisabledFaceFallbackKeepsIncompleteGuardWithoutForcingExtraInference() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.useFaceFallback = false
+        let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.supplementalFaceRegionCount, 0)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
+    }
+
+    func testSupplementalFaceModelFailureCannotBeHiddenByItsSuccessfulCrop() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        driver.classifyMobile = { crop in
+            if crop.detectionSource == .faceFallback { throw InjectedFailure.failed }
+            return Self.classification(crop)
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 200, height: 200)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.validCropCount, 2)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        XCTAssertTrue(result.coverage.reasons.contains("mobileclip-inference-failed"))
     }
 
     func testUncoveredFaceDoesNotInvalidateARealPositiveDenial() async throws {
@@ -253,7 +330,8 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertEqual(result.risk, "person-policy")
         XCTAssertFalse(result.coverage.complete)
         XCTAssertTrue(result.coverage.blockEvidenceSufficient)
-        XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        XCTAssertEqual(result.coverage.supplementalFaceRegionCount, 1)
     }
 
     func testFaceCoveredByAnotherInspectedCropDoesNotForcePaddingOrDenial() async throws {

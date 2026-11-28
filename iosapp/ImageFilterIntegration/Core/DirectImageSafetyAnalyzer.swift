@@ -279,10 +279,26 @@ public actor DirectImageSafetyAnalyzer {
             || crops.contains(where: { $0.image.width != $0.image.height })) {
             loadFaceGeometry()
         }
-        let sourceFaces = faces.compactMap {
-            PurelinePersonCropPreprocessor.pixelFace(visionBox: $0.boundingBox, width: decoded.width, height: decoded.height)
+        let faceGeometry = faces.compactMap { face -> (PurelineFaceObservation, CGRect)? in
+            guard let rect = PurelinePersonCropPreprocessor.pixelFace(visionBox: face.boundingBox,
+                width: decoded.width, height: decoded.height) else { return nil }
+            return (face, rect)
         }
+        let sourceFaces = faceGeometry.map { $0.1 }
         if sourceFaces.count != faces.count { proof.recordFaceGeometry(complete: false) }
+        let imageBounds = CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height)
+        for (face, rect) in faceGeometry where config.personDetection.useFaceFallback
+            && !crops.contains(where: { $0.pixelRect.contains(rect) }) {
+            let detection = face.personFallback
+            guard proof.selectSupplementalFace(detection) else { continue }
+            guard let crop = driver.crop(input, detection, config.personDetection),
+                  imageBounds.contains(crop.pixelRect),
+                  crop.pixelRect.width == CGFloat(crop.image.width),
+                  crop.pixelRect.height == CGFloat(crop.image.height) else {
+                proof.record(.cropFailed); continue
+            }
+            if proof.recordCrop(crop, imageWidth: decoded.width, imageHeight: decoded.height) { crops.append(crop) }
+        }
         proof.recordUncoveredFaces(sourceFaces.filter { face in
             !crops.contains(where: { $0.pixelRect.contains(face) })
         }.count)

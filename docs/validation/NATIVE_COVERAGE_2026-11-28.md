@@ -112,8 +112,12 @@ policy decision. NudeNet receives the original crop. This also supports painted
 faces that only the crop model detects.
 
 Coverage discovery also runs when all selected person crops are square. A known
-face outside every valid inspected crop records an uncovered-face count and
-makes ALLOW evidence incomplete; a policy-positive denial remains valid. A face
+face outside every valid primary crop becomes an additional required inspection
+region. When the existing face fallback is enabled and the unchanged total crop
+budget has room, the analyzer creates and actually classifies that face-derived
+region with the existing expansion and face-specific policy. It does not merely
+mark it inspected. A remaining uncovered face records a count and makes ALLOW
+evidence incomplete; a policy-positive denial remains valid. A face
 outside one spurious edge crop but inside another inspected crop does not cause
 a new denial or padding of the edge crop. Existing person overflow already
 proves incomplete ALLOW evidence, so its face pass is needed only for nonsquare
@@ -126,6 +130,14 @@ decoder copies `VNRecognizedObjectObservation.boundingBox` without changing its
 lower-left origin. The face adapter therefore applies the same Vision-to-top-left
 conversion to both raw Vision and NudeNet face boxes. PersonCropService's stored
 source and expanded boxes are already top-left coordinates.
+
+Supplemental face regions share the same total 12-default/24-maximum crop budget
+with primary people. Exhaustion, disabled face fallback, crop failure or model
+failure preserve the incomplete-evidence denial. `personCount` is the legacy
+count of required person/fallback inspection regions, not a guarantee of unique
+physical individuals; `supplementalFaceRegionCount` records the additional regions
+explicitly. Images remain outside the result and no new source image cache is
+introduced.
 
 The triggered MobileCLIP crop is rendered with CoreGraphics high interpolation
 quality, centered aspect fit and black padding into a fixed 256-by-256 RGB
@@ -201,3 +213,12 @@ NaN rectangles remain invalid. This is coordinate normalization, not a weaker
 evidence-completeness rule or a model-policy threshold change. Four new controls
 cover edge normalization and invalid geometry. The new exact-source native
 quality replay is still required.
+
+The clamping replay at root `b3c03d56f5c502346022d9ab130d9ba0b298a035`
+restored the Laurel/Hardy and men-03 allow controls, with no remaining invalid
+detection reason: allow 18/22, block 16/19, zero model/decoder errors, three
+incomplete denials. All 35 controls and 27 prior runtime regressions passed;
+quality still failed. Beatles-05 now denied solely because valid raw faces were
+outside the two primary crops. This supplied the concrete reason for adding
+bounded supplemental face inspection, with new controls proving real inference,
+capacity exhaustion, failure handling and respect for disabled face fallback.

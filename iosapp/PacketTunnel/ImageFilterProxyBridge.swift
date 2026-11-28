@@ -160,6 +160,7 @@ enum ImageFilterProxyBridge {
                 "nudeClassifiedPersons": String(decision.coverage.nudeClassifiedPersonCount),
                 "facePreservingCrops": String(decision.coverage.facePreservingCropCount),
                 "uncoveredFaces": String(decision.coverage.uncoveredFaceCount),
+                "supplementalFaceRegions": String(decision.coverage.supplementalFaceRegionCount),
                 "coverageReasons": decision.coverage.reasons.joined(separator: ","),
                 "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
             ])

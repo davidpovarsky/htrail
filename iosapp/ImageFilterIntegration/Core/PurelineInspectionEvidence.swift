@@ -13,6 +13,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
     public let nudeClassifiedPersonCount: Int
     public let facePreservingCropCount: Int
     public let uncoveredFaceCount: Int
+    public let supplementalFaceRegionCount: Int
     public let fullImageNudeNetComplete: Bool
     public let personDetectionComplete: Bool
     public let faceGeometryComplete: Bool
@@ -22,7 +23,8 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
         complete: false, allowEvidenceComplete: false, blockEvidenceSufficient: false,
         personCount: 0, selectedPersonCount: 0, validCropCount: 0,
         mobileClassifiedPersonCount: 0, nudeClassifiedPersonCount: 0,
-        facePreservingCropCount: 0, uncoveredFaceCount: 0, fullImageNudeNetComplete: false,
+        facePreservingCropCount: 0, uncoveredFaceCount: 0, supplementalFaceRegionCount: 0,
+        fullImageNudeNetComplete: false,
         personDetectionComplete: false, faceGeometryComplete: false,
         reasons: ["filter-disabled"]
     )
@@ -66,6 +68,7 @@ nonisolated struct PurelineInspectionEvidence {
     private(set) var fullImageNudeNetComplete = false
     private(set) var facePreservingCropCount = 0
     private(set) var uncoveredFaceCount = 0
+    private(set) var supplementalFaceRegionCount = 0
 
     init(configuration: PurelineFilterConfiguration) {
         self.configuration = configuration
@@ -94,6 +97,21 @@ nonisolated struct PurelineInspectionEvidence {
     mutating func recordUncoveredFaces(_ count: Int) {
         uncoveredFaceCount = min(256, max(0, count))
         if uncoveredFaceCount > 0 { issues.insert(.uncoveredFace) }
+    }
+
+    /// A face outside every actual primary crop is an additional required
+    /// inspection region. It uses the existing total person-crop budget; an
+    /// overflow remains a witness that ALLOW evidence cannot be complete.
+    mutating func selectSupplementalFace(_ detection: HumanDetection) -> Bool {
+        guard selected[detection.id] == nil else { return false }
+        personCount += 1
+        supplementalFaceRegionCount += 1
+        guard Self.validDetection(detection) else { issues.insert(.invalidDetection); return false }
+        guard selected.count < configuration.personDetection.maximumPersonCrops else {
+            issues.insert(.personLimitExceeded); return false
+        }
+        selected[detection.id] = detection
+        return true
     }
 
     mutating func recordCrop(_ crop: PersonCrop, imageWidth: Int, imageHeight: Int) -> Bool {
@@ -176,6 +194,7 @@ nonisolated struct PurelineInspectionEvidence {
             personCount: personCount, selectedPersonCount: selected.count, validCropCount: crops.count,
             mobileClassifiedPersonCount: mobile.count, nudeClassifiedPersonCount: nude.count,
             facePreservingCropCount: facePreservingCropCount, uncoveredFaceCount: uncoveredFaceCount,
+            supplementalFaceRegionCount: supplementalFaceRegionCount,
             fullImageNudeNetComplete: fullImageNudeNetComplete,
             personDetectionComplete: personDetectionComplete, faceGeometryComplete: faceGeometryComplete,
             reasons: reasons.sorted()
