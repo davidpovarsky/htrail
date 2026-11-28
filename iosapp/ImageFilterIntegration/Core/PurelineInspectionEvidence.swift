@@ -12,6 +12,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
     public let mobileClassifiedPersonCount: Int
     public let nudeClassifiedPersonCount: Int
     public let facePreservingCropCount: Int
+    public let uncoveredFaceCount: Int
     public let fullImageNudeNetComplete: Bool
     public let personDetectionComplete: Bool
     public let faceGeometryComplete: Bool
@@ -21,7 +22,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
         complete: false, allowEvidenceComplete: false, blockEvidenceSufficient: false,
         personCount: 0, selectedPersonCount: 0, validCropCount: 0,
         mobileClassifiedPersonCount: 0, nudeClassifiedPersonCount: 0,
-        facePreservingCropCount: 0, fullImageNudeNetComplete: false,
+        facePreservingCropCount: 0, uncoveredFaceCount: 0, fullImageNudeNetComplete: false,
         personDetectionComplete: false, faceGeometryComplete: false,
         reasons: ["filter-disabled"]
     )
@@ -40,6 +41,7 @@ nonisolated struct PurelineInspectionEvidence {
         case cropIdentityMismatch = "crop-identity-mismatch"
         case faceGeometryFailed = "face-geometry-failed"
         case faceGeometryLimit = "face-geometry-limit"
+        case uncoveredFace = "known-face-outside-inspected-crops"
         case preprocessingFailed = "preprocessing-failed"
         case mobileUnavailable = "mobileclip-unavailable"
         case mobileInferenceFailed = "mobileclip-inference-failed"
@@ -63,6 +65,7 @@ nonisolated struct PurelineInspectionEvidence {
     private(set) var faceGeometryComplete = true
     private(set) var fullImageNudeNetComplete = false
     private(set) var facePreservingCropCount = 0
+    private(set) var uncoveredFaceCount = 0
 
     init(configuration: PurelineFilterConfiguration) {
         self.configuration = configuration
@@ -88,11 +91,28 @@ nonisolated struct PurelineInspectionEvidence {
 
     mutating func recordPaddedCrop() { facePreservingCropCount += 1 }
 
-    mutating func recordCrop(_ crop: PersonCrop) -> Bool {
+    mutating func recordUncoveredFaces(_ count: Int) {
+        uncoveredFaceCount = min(256, max(0, count))
+        if uncoveredFaceCount > 0 { issues.insert(.uncoveredFace) }
+    }
+
+    mutating func recordCrop(_ crop: PersonCrop, imageWidth: Int, imageHeight: Int) -> Bool {
         guard let detection = selected[crop.id], crop.detectionSource == detection.source,
               crop.image.width > 0, crop.image.height > 0,
               Self.validPixelRect(crop.pixelRect), Self.validNormalizedRect(crop.sourceBoundingBox),
               Self.validNormalizedRect(crop.expandedBoundingBox) else {
+            issues.insert(.cropIdentityMismatch); return false
+        }
+        let box = detection.boundingBox.clampedToUnitSquare
+        let horizontal = CGFloat(configuration.personDetection.horizontalCropPadding)
+        let vertical = CGFloat(configuration.personDetection.verticalCropPadding)
+        let expanded = CGRect(x: box.minX - box.width * horizontal, y: box.minY - box.height * vertical,
+            width: box.width * (1 + 2 * horizontal), height: box.height * (1 + 2 * vertical)).clampedToUnitSquare
+        guard Self.sameRect(crop.sourceBoundingBox, PersonCropService.topLeftBox(fromVisionBox: box)),
+              Self.sameRect(crop.expandedBoundingBox, PersonCropService.topLeftBox(fromVisionBox: expanded)),
+              Self.sameRect(crop.pixelRect, PersonCropService.pixelRect(forVisionBox: expanded,
+                  imageWidth: imageWidth, imageHeight: imageHeight)),
+              crop.detectionConfidence == detection.confidence else {
             issues.insert(.cropIdentityMismatch); return false
         }
         guard crops.insert(crop.id).inserted else {
@@ -107,7 +127,8 @@ nonisolated struct PurelineInspectionEvidence {
               scores.allSatisfy({ $0.isFinite && (0...1).contains($0) }),
               result.confidence.isFinite, (0...1).contains(result.confidence),
               result.personDetectionConfidence.isFinite,
-              Self.validBox(result.boundingBox) else {
+              result.personDetectionConfidence == crop.detectionConfidence,
+              Self.validBox(result.boundingBox), Self.sameRect(Self.rect(result.boundingBox), crop.sourceBoundingBox) else {
             issues.insert(.mobileEvidenceInvalid); return false
         }
         guard mobile.insert(crop.id).inserted else {
@@ -154,7 +175,8 @@ nonisolated struct PurelineInspectionEvidence {
             complete: complete, allowEvidenceComplete: complete, blockEvidenceSufficient: blockEvidenceSufficient,
             personCount: personCount, selectedPersonCount: selected.count, validCropCount: crops.count,
             mobileClassifiedPersonCount: mobile.count, nudeClassifiedPersonCount: nude.count,
-            facePreservingCropCount: facePreservingCropCount, fullImageNudeNetComplete: fullImageNudeNetComplete,
+            facePreservingCropCount: facePreservingCropCount, uncoveredFaceCount: uncoveredFaceCount,
+            fullImageNudeNetComplete: fullImageNudeNetComplete,
             personDetectionComplete: personDetectionComplete, faceGeometryComplete: faceGeometryComplete,
             reasons: reasons.sorted()
         )
@@ -174,6 +196,15 @@ nonisolated struct PurelineInspectionEvidence {
     }
 
     private static func validBox(_ box: NormalizedBoundingBox) -> Bool {
-        validNormalizedRect(CGRect(x: box.x, y: box.y, width: box.width, height: box.height))
+        validNormalizedRect(rect(box))
+    }
+
+    private static func rect(_ box: NormalizedBoundingBox) -> CGRect {
+        CGRect(x: box.x, y: box.y, width: box.width, height: box.height)
+    }
+
+    private static func sameRect(_ left: CGRect, _ right: CGRect) -> Bool {
+        abs(left.minX - right.minX) <= 0.000001 && abs(left.minY - right.minY) <= 0.000001
+            && abs(left.width - right.width) <= 0.000001 && abs(left.height - right.height) <= 0.000001
     }
 }

@@ -110,6 +110,22 @@ that crop's MobileCLIP call, and its typed evidence is retained for the final
 policy decision. NudeNet receives the original crop. This also supports painted
 faces that only the crop model detects.
 
+Coverage discovery also runs when all selected person crops are square. A known
+face outside every valid inspected crop records an uncovered-face count and
+makes ALLOW evidence incomplete; a policy-positive denial remains valid. A face
+outside one spurious edge crop but inside another inspected crop does not cause
+a new denial or padding of the edge crop. Existing person overflow already
+proves incomplete ALLOW evidence, so its face pass is needed only for nonsquare
+crop geometry. Crop metadata must match its selected detection, configured
+padding and integral source-pixel rectangle; a classifier result must match the
+linked crop's source box and detector confidence as well as its ID/source.
+
+Read-only cross-check with the server lane confirmed the vendor Native NudeNet
+decoder copies `VNRecognizedObjectObservation.boundingBox` without changing its
+lower-left origin. The face adapter therefore applies the same Vision-to-top-left
+conversion to both raw Vision and NudeNet face boxes. PersonCropService's stored
+source and expanded boxes are already top-left coordinates.
+
 The triggered MobileCLIP crop is rendered with CoreGraphics high interpolation
 quality, centered aspect fit and black padding into a fixed 256-by-256 RGB
 destination. The unchanged vendor preprocessing then sees a square and removes

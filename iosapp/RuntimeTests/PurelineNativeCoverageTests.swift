@@ -188,6 +188,81 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertTrue(result.coverage.reasons.contains("face-geometry-failed"))
     }
 
+    func testUncoveredFaceCannotBeHiddenByAnOtherwiseValidSquarePersonCrop() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.horizontalCropPadding = 0
+        configuration.personDetection.verticalCropPadding = 0
+        let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
+        XCTAssertFalse(result.allowed, "Square crops still require bounded face coverage discovery")
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertTrue(result.coverage.reasons.contains("known-face-outside-inspected-crops"))
+    }
+
+    func testUncoveredFaceDoesNotInvalidateARealPositiveDenial() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.25, height: 0.25), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        driver.classifyMobile = { Self.classification($0, blocks: true) }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 200, height: 200)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "person-policy")
+        XCTAssertFalse(result.coverage.complete)
+        XCTAssertTrue(result.coverage.blockEvidenceSufficient)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
+    }
+
+    func testFaceCoveredByAnotherInspectedCropDoesNotForcePaddingOrDenial() async throws {
+        let edge = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.1, height: 0.3), source: .humanRectangle)
+        var driver = Self.driver(people: Self.people(1) + [edge])
+        driver.detectFaces = { _ in [Self.uncoveredFace] }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.horizontalCropPadding = 0
+        configuration.personDetection.verticalCropPadding = 0
+        let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
+        XCTAssertTrue(result.allowed)
+        XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        XCTAssertEqual(result.coverage.facePreservingCropCount, 0)
+    }
+
+    func testCropMetadataMustCorrespondToTheSelectedDetection() async throws {
+        let person = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0.2, y: 0.2, width: 0.4, height: 0.4), source: .humanRectangle)
+        var driver = Self.driver(people: [person])
+        let original = driver.crop
+        driver.crop = { input, detection, configuration in
+            guard let crop = original(input, detection, configuration) else { return nil }
+            return PersonCrop(id: crop.id, image: crop.image,
+                sourceBoundingBox: CGRect(x: 0, y: 0, width: 1, height: 1),
+                expandedBoundingBox: crop.expandedBoundingBox, pixelRect: crop.pixelRect,
+                detectionConfidence: crop.detectionConfidence, detectionSource: crop.detectionSource)
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.validCropCount, 0)
+        XCTAssertTrue(result.coverage.reasons.contains("crop-identity-mismatch"))
+    }
+
+    func testClassificationBoxMustCorrespondToItsLinkedCrop() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { crop in
+            Self.classification(crop, blocks: true,
+                box: NormalizedBoundingBox(x: 0.1, y: 0.1, width: 0.5, height: 0.5))
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.risk, "incomplete-evidence")
+        XCTAssertFalse(result.coverage.blockEvidenceSufficient)
+        XCTAssertTrue(result.coverage.reasons.contains("mobileclip-evidence-invalid"))
+    }
+
     func testBothNudeNetFaceLabelsTriggerSameGeometryWithoutExtraInference() async throws {
         for label in ["FACE_MALE", "FACE_FEMALE"] {
             let calls = Calls()
@@ -251,6 +326,10 @@ final class PurelineNativeCoverageTests: XCTestCase {
 
     nonisolated private static var emptyNude: NudeDetectionBatch { .init(detections: [], inferenceDurationMs: 0) }
 
+    nonisolated private static var uncoveredFace: PurelineFaceObservation {
+        .init(id: UUID(), confidence: 0.9, boundingBox: CGRect(x: 0.7, y: 0.7, width: 0.1, height: 0.1))
+    }
+
     nonisolated private static func people(_ count: Int) -> [HumanDetection] {
         (0..<count).map { index in
             // Strictly decreasing area makes selection deterministic: the 13th
@@ -274,10 +353,11 @@ final class PurelineNativeCoverageTests: XCTestCase {
     }
 
     nonisolated private static func classification(_ crop: PersonCrop, blocks: Bool = false,
-                                                   id: UUID? = nil, woman: Float? = nil) -> PersonClassification {
+                                                   id: UUID? = nil, woman: Float? = nil,
+                                                   box: NormalizedBoundingBox? = nil) -> PersonClassification {
         PersonClassification(id: id ?? crop.id, detectionSource: crop.detectionSource,
             personDetectionConfidence: crop.detectionConfidence,
-            boundingBox: NormalizedBoundingBox(x: Double(crop.sourceBoundingBox.minX), y: Double(crop.sourceBoundingBox.minY),
+            boundingBox: box ?? NormalizedBoundingBox(x: Double(crop.sourceBoundingBox.minX), y: Double(crop.sourceBoundingBox.minY),
                 width: Double(crop.sourceBoundingBox.width), height: Double(crop.sourceBoundingBox.height)),
             predictedClass: blocks ? .woman : .man, confidence: 0.95,
             scores: PersonScores(woman: woman ?? (blocks ? 0.95 : 0.01), man: blocks ? 0.01 : 0.95,

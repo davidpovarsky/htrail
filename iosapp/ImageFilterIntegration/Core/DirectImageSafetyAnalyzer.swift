@@ -239,7 +239,9 @@ public actor DirectImageSafetyAnalyzer {
         }
 
         var crops: [PersonCrop] = []
-        if config.personDetection.enabled && (config.models.mobileCLIP2 || (config.models.nudeNet && config.nudeNet.runPersonCrops)) {
+        let requiresPersonCrops = config.personDetection.enabled
+            && (config.models.mobileCLIP2 || (config.models.nudeNet && config.nudeNet.runPersonCrops))
+        if requiresPersonCrops {
             var detections: [HumanDetection] = []
             var detectionComplete = true
             do { detections = try driver.detectPeople(input) }
@@ -267,17 +269,23 @@ public actor DirectImageSafetyAnalyzer {
                       crop.pixelRect.height == CGFloat(crop.image.height) else {
                     proof.record(.cropFailed); continue
                 }
-                if proof.recordCrop(crop) { crops.append(crop) }
+                if proof.recordCrop(crop, imageWidth: decoded.width, imageHeight: decoded.height) { crops.append(crop) }
             }
         }
-        // One face pass is shared by fallback and geometry; it is not one call
-        // per person. Square crops do not require additional face geometry.
-        if config.models.mobileCLIP2, crops.contains(where: { $0.image.width != $0.image.height }) {
+        // Coverage discovery is distinct from padding. Even a square person
+        // crop can omit a different face elsewhere in the image. Existing person
+        // overflow already denies ALLOW; only its nonsquare crops need geometry.
+        if requiresPersonCrops && (proof.personCount <= config.personDetection.maximumPersonCrops
+            || crops.contains(where: { $0.image.width != $0.image.height })) {
             loadFaceGeometry()
         }
         let sourceFaces = faces.compactMap {
             PurelinePersonCropPreprocessor.pixelFace(visionBox: $0.boundingBox, width: decoded.width, height: decoded.height)
         }
+        if sourceFaces.count != faces.count { proof.recordFaceGeometry(complete: false) }
+        proof.recordUncoveredFaces(sourceFaces.filter { face in
+            !crops.contains(where: { $0.pixelRect.contains(face) })
+        }.count)
 
         var modelsRun: [String] = [], modelsPrepared: [String] = []
         var mobileEvidence: [PurelineMobileCLIPEvidence] = [], nudeEvidence: [PurelineNudeNetEvidence] = []
