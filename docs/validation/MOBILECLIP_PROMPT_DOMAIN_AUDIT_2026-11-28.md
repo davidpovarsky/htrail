@@ -1,5 +1,9 @@
 # MobileCLIP prompt and export contract audit — 28 November 2026
 
+## Subsequent original-bank qualification
+
+After this source-only audit, a separately authorized text-only test freshly verified the existing text graph, external weights and tokenizer and reproduced all four original category means against the exact native JSON and official remote NPZ. See `EXISTING_TEXT_ENCODER_QUALIFICATION_2026-11-28.md`. That later result qualifies reproduction of the existing27-prompt bank; it makes no new-domain or image-accuracy claim and changes no prompt or production asset. The earlier audit observations below retain their original scope.
+
 ## Finding
 
 The pinned native and official remote pipelines use the same 27 English templates and four category prototypes. The bank is strongly oriented toward photographs of people. It has no explicit positive templates for paintings, drawings, cartoons or group scenes. This supports a **domain-coverage hypothesis** for residual art/small-face misses; source inspection alone does not prove that prompts caused a particular error or that adding templates would repair it.
