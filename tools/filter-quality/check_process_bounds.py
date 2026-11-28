@@ -40,26 +40,26 @@ async def main():
     pool = BoundedProcessPool(COMMAND, workers=2, queued=8, timeout=3)
     await pool.warm_up(timeout=5)
     latencies = []
-    async def one():
+    async def one(index):
         started = time.monotonic()
         try:
-            await pool.inspect(b"sleep:0.02", "image/png")
+            await pool.inspect(b"sleep:0.02|" + str(index).encode(), "image/png")
             return "allow"
         except QueueCapacityExceeded:
             return "capacity"
         finally:
             latencies.append(time.monotonic() - started)
-    results = await asyncio.gather(*(one() for _ in range(100)))
+    results = await asyncio.gather(*(one(i) for i in range(100)))
     assert results.count("allow") == 10 and results.count("capacity") == 90
     assert pool.metrics["peak_active"] == 2 and pool.metrics["peak_admitted"] == 10
-    rows.append({"id": "100-image-burst", "completed": 10, "bounded_rejections": 90,
+    rows.append({"id": "100-distinct-direct-pool-burst", "completed": 10, "bounded_rejections": 90,
                  "maximum_latency_ms": round(max(latencies)*1000), "metrics": dict(pool.metrics)})
     gate = asyncio.Semaphore(10)
-    async def sustained():
+    async def sustained(index):
         async with gate:
-            return await pool.inspect(b"sleep:0.01", "image/png")
+            return await pool.inspect(b"sleep:0.01|" + str(index).encode(), "image/png")
     started = time.monotonic()
-    answers = await asyncio.gather(*(sustained() for _ in range(100)))
+    answers = await asyncio.gather(*(sustained(i) for i in range(100)))
     assert len(answers) == 100 and pool.admitted == 0
     rows.append({"id": "100-image-bounded-sustained", "completed": len(answers),
                  "elapsed_ms": round((time.monotonic()-started)*1000),
@@ -202,8 +202,9 @@ async def main():
               "actual_models": False, "accuracy_samples_added": 0,
               "source_sha256": hashlib.sha256((HERE/"downstream/process_pool.py").read_bytes()).hexdigest(),
               "rows": rows}
-    (HERE/"evidence").mkdir(exist_ok=True)
-    (HERE/"evidence/process-bounds-v6-regression.json").write_text(json.dumps(report,indent=2)+"\n")
+    evidence = Path(os.environ.get("PURELINE_EVIDENCE_DIR", HERE / "evidence"))
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence/"process-bounds-v7-regression.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
 
 

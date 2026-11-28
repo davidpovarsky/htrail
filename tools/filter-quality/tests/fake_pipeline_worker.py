@@ -36,7 +36,7 @@ while True:
         Path(sys.argv[1]).write_text(json.dumps({"child": child.pid}))
         time.sleep(30)
     if body.startswith(b"sleep:"):
-        time.sleep(float(body.split(b":", 1)[1]))
+        time.sleep(float(body.split(b":", 1)[1].split(b"|", 1)[0]))
     send({"ok": True, "outcome": {
         "pid": os.getpid(), "content_hash": hashlib.sha256(body).hexdigest(),
         "response": {"pipeline": {}}, "decision": {

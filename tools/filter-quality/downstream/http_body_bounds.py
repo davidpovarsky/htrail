@@ -13,6 +13,7 @@ import time
 import weakref
 
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
+from downstream.fair_admission import BODYLESS_KEY, TERMINAL_KEY
 
 EXPECTED_VERSION = "12.2.3"
 EXPECTED_SOURCES = {
@@ -40,7 +41,7 @@ def install_http_body_bounds():
     verify_transport_source()
     if _installed is not None:
         return _installed
-    from mitmproxy import flow as flow_module
+    from mitmproxy import http
     from mitmproxy.proxy import commands, events
     from mitmproxy.proxy.layers import http as transport
     from mitmproxy.net.http.http1 import expected_http_body_size
@@ -51,6 +52,9 @@ def install_http_body_bounds():
         peak_buffer_bytes = 0
         size_aborts = 0
         body_timeouts = 0
+        safe_replacements = 0
+        cancel_flow = None
+        replace_flow = None
         weak_streams = weakref.WeakSet()
         weak_parents = weakref.WeakSet()
 
@@ -60,31 +64,40 @@ def install_http_body_bounds():
     original_check = stream_class.check_body_size
     original_consume = stream_class.state_consume_response_body
     original_headers = stream_class.state_wait_for_response_headers
+    original_request_headers = stream_class.state_wait_for_request_headers
+    original_handle = stream_class.handle_event
     original_event = stream_class._handle_event
     original_parent_event = parent_class._handle_event
     original_child = parent_class.event_to_child
+    original_protocol_error = stream_class.handle_protocol_error
 
     def limit(stream):
         configured = human.parse_size(stream.context.options.body_size_limit)
         return min(bounds.maximum_bytes, configured) if configured is not None else bounds.maximum_bytes
 
-    def abort(stream, reason, *, timeout=False):
+    def abort(stream, reason, *, timeout=False, capacity=False):
+        if not stream.flow.live:
+            return
         stream.response_body_buf.clear()
-        if stream.flow.response is not None:
-            stream.flow.response.raw_content = None
+        stream._pureline_body_complete = True
         if timeout:
             bounds.body_timeouts += 1
-        else:
+        elif not capacity:
             bounds.size_aborts += 1
-        code = transport.ErrorCode.RESPONSE_TOO_LARGE
-        stream.flow.error = flow_module.Error(reason)
-        yield transport.HttpErrorHook(stream.flow)
-        yield transport.SendHttp(transport.ResponseProtocolError(stream.stream_id, reason, code),
-                                 stream.context.client)
-        yield transport.SendHttp(transport.RequestProtocolError(stream.stream_id, reason, code),
-                                 stream.context.server)
-        stream.client_state = stream.server_state = stream.state_errored
-        stream.flow.live = False
+        bounds.safe_replacements += 1
+        if bounds.replace_flow is not None:
+            bounds.replace_flow(stream.flow, reason)
+        else:
+            stream.flow.metadata[TERMINAL_KEY] = reason
+            stream.flow.response = http.Response.make(
+                503, b"Image temporarily unavailable", {"content-type": "text/plain", "cache-control": "no-store"})
+        # Stop only this origin transfer. The client receives a complete HTTP
+        # image response, so browsers do not retry a reset/broken image stream.
+        if stream.context.server.connected:
+            yield transport.SendHttp(transport.RequestProtocolError(
+                stream.stream_id, reason, transport.ErrorCode.CANCEL), stream.context.server)
+        stream.client_state = stream.state_done
+        yield from stream.send_response()
 
     def check_size(stream, request):
         if request or not image_response(stream.flow):
@@ -118,18 +131,56 @@ def install_http_body_bounds():
 
     def headers(stream, event):
         yield from original_headers(stream, event)
+        if stream.flow.metadata.get(TERMINAL_KEY) and stream.flow.live:
+            yield from abort(stream, stream.flow.metadata[TERMINAL_KEY], capacity=True)
+            return
+        if stream.flow.live and image_response(stream.flow):
+            yield from schedule_deadline(stream)
+
+    def schedule_deadline(stream):
         deadline = stream.flow.metadata.get(DEADLINE_KEY)
-        if deadline is not None and stream.flow.live and image_response(stream.flow):
+        if deadline is not None and not hasattr(stream, "_pureline_wakeup"):
             bounds.weak_streams.add(stream)
             wakeup = commands.RequestWakeup(max(0.0, deadline - time.monotonic()))
             wakeup._pureline_stream = weakref.ref(stream)
             stream._pureline_wakeup = wakeup
             yield wakeup
 
+    def request_headers(stream, event):
+        generator = original_request_headers(stream, event)
+        reply = None
+        while True:
+            try:
+                command = generator.send(reply)
+            except StopIteration:
+                if stream.flow.live:
+                    yield from schedule_deadline(stream)
+                return
+            if isinstance(command, transport.HttpRequestHeadersHook):
+                stream.flow.metadata[BODYLESS_KEY] = bool(event.end_stream)
+            reply = yield command
+
+    def protocol_error(stream, event):
+        if (isinstance(event, transport.ResponseProtocolError)
+                and stream.flow.metadata.get(TERMINAL_KEY) == "pureline-origin-timeout"):
+            yield from abort(stream, "pureline-origin-timeout", timeout=True)
+            return
+        yield from original_protocol_error(stream, event)
+
+    def handle(stream, event):
+        if (isinstance(event, (transport.RequestProtocolError, transport.ResponseProtocolError))
+                and hasattr(stream, "flow") and bounds.cancel_flow is not None):
+            # A reset may arrive while an async hook owns this stream. Notify
+            # admission immediately rather than waiting for the hook's timeout.
+            bounds.cancel_flow(stream.flow.id)
+        yield from original_handle(stream, event)
+
     def stream_event(stream, event):
         if isinstance(event, events.Wakeup) and event.command is getattr(stream, "_pureline_wakeup", None):
-            if stream.flow.live and not getattr(stream, "_pureline_body_complete", False):
-                yield from abort(stream, "pureline-image-body-timeout", timeout=True)
+            if (stream.flow.live and stream.flow.metadata.get(DEADLINE_KEY) is not None
+                    and not getattr(stream, "_pureline_body_complete", False)):
+                reason = "pureline-image-body-timeout" if stream.flow.response is not None else "pureline-origin-timeout"
+                yield from abort(stream, reason, timeout=True)
             return
         if isinstance(event, (transport.RequestProtocolError, transport.ResponseProtocolError)):
             if hasattr(stream, "flow") and image_response(stream.flow):
@@ -153,6 +204,25 @@ def install_http_body_bounds():
             if event.command._pureline_owner() is parent:
                 stream = event.command._pureline_stream()
                 if stream is not None:
+                    # Origin connect/TLS may still be awaiting GetHttpConnection.
+                    # Remove only this subscriber from the pending connection,
+                    # close it only if nobody else owns it, and complete the
+                    # exact suspended command with a sanitized timeout.
+                    paused = getattr(stream, "_paused", None)
+                    if (paused and isinstance(paused.command, transport.GetHttpConnection)
+                            and stream.flow.metadata.get(DEADLINE_KEY) is not None
+                            and stream.flow.live):
+                        pending = paused.command
+                        for connection, waiting in tuple(parent.waiting_for_establishment.items()):
+                            if pending in waiting:
+                                waiting.remove(pending)
+                                if not waiting:
+                                    yield commands.CloseConnection(connection)
+                        if parent.command_sources.pop(pending, None) is not None:
+                            stream.flow.metadata[TERMINAL_KEY] = "pureline-origin-timeout"
+                            yield from parent.event_to_child(stream, transport.GetHttpConnectionCompleted(
+                                pending, (None, "pureline-origin-timeout")))
+                            return
                     yield from parent.event_to_child(stream, event)
                 return
         yield from original_parent_event(parent, event)
@@ -160,6 +230,9 @@ def install_http_body_bounds():
     stream_class.check_body_size = check_size
     stream_class.state_consume_response_body = consume
     stream_class.state_wait_for_response_headers = headers
+    stream_class.state_wait_for_request_headers = request_headers
+    stream_class.handle_event = handle
+    stream_class.handle_protocol_error = protocol_error
     stream_class._handle_event = stream_event
     parent_class.event_to_child = child_event
     parent_class._handle_event = parent_event

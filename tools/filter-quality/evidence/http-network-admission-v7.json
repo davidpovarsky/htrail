@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T18:34:05.705316+00:00",
+  "passed": true,
+  "cases": 40,
+  "actual_mitmproxy": true,
+  "real_loopback_sockets": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "test_deadline_seconds": 0.8,
+  "runtime_default_deadline_seconds": 18,
+  "raw_body_limit_bytes": 4194304,
+  "rows": [
+    {
+      "id": "image-during-warmup-valid-placeholder",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "gzip-svg-allow-unchanged",
+      "passed": true,
+      "elapsed_ms": 12
+    },
+    {
+      "id": "brotli-gif-allow-unchanged",
+      "passed": true,
+      "elapsed_ms": 11
+    },
+    {
+      "id": "brotli-large-svg-allow-unchanged",
+      "passed": true,
+      "elapsed_ms": 21
+    },
+    {
+      "id": "deflate-gif-allow-unchanged",
+      "passed": true,
+      "elapsed_ms": 12
+    },
+    {
+      "id": "oversize-known-placeholder-before-origin-bytes",
+      "passed": true,
+      "status": 200,
+      "elapsed_ms": 23
+    },
+    {
+      "id": "oversize-chunked-placeholder-before-origin-bytes",
+      "passed": true,
+      "status": 200,
+      "elapsed_ms": 57
+    },
+    {
+      "id": "ambiguous-chunked-placeholder-before-origin-bytes",
+      "passed": true,
+      "status": 200,
+      "elapsed_ms": 42
+    },
+    {
+      "id": "gzip-bomb-safe-replacement",
+      "passed": true,
+      "reason": "image-decoded-too-large",
+      "elapsed_ms": 38
+    },
+    {
+      "id": "brotli-bomb-safe-replacement",
+      "passed": true,
+      "reason": "image-decoded-too-large",
+      "elapsed_ms": 40
+    },
+    {
+      "id": "malformed-gzip-safe-replacement",
+      "passed": true,
+      "reason": "image-decode-error",
+      "elapsed_ms": 20
+    },
+    {
+      "id": "silent-body-deadline",
+      "passed": true,
+      "status": 200,
+      "elapsed_ms": 816,
+      "origin_connection_aborted": true
+    },
+    {
+      "id": "silent-origin-headers-release-lease",
+      "passed": true,
+      "elapsed_ms": 819
+    },
+    {
+      "id": "body-and-worker-share-deadline",
+      "passed": true,
+      "elapsed_ms": 818
+    },
+    {
+      "id": "request-backpressure-does-not-download-overflow",
+      "passed": true,
+      "peak_reserved": 10
+    },
+    {
+      "id": "unexpected-image-gets-valid-capacity-placeholder",
+      "passed": true
+    },
+    {
+      "id": "critical-html-not-starved-by-image-queue",
+      "passed": true
+    },
+    {
+      "id": "queued-image-resumes-after-slot-release",
+      "passed": true
+    },
+    {
+      "id": "body-disconnect-releases-reservations",
+      "passed": true
+    },
+    {
+      "id": "fair-request-burst-10",
+      "passed": true,
+      "count": 10,
+      "elapsed_ms": 693,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 10,
+        "peak_waiting": 1,
+        "admitted": 34,
+        "wait_ms_total": 143,
+        "wait_ms_max": 143,
+        "released": 34
+      }
+    },
+    {
+      "id": "fair-request-burst-25",
+      "passed": true,
+      "count": 25,
+      "elapsed_ms": 135,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 10,
+        "peak_waiting": 15,
+        "admitted": 59,
+        "wait_ms_total": 959,
+        "wait_ms_max": 143,
+        "released": 59
+      }
+    },
+    {
+      "id": "fair-request-burst-50",
+      "passed": true,
+      "count": 50,
+      "elapsed_ms": 330,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 10,
+        "peak_waiting": 40,
+        "admitted": 109,
+        "wait_ms_total": 6574,
+        "wait_ms_max": 238,
+        "released": 109
+      }
+    },
+    {
+      "id": "fair-request-burst-100",
+      "passed": true,
+      "count": 100,
+      "elapsed_ms": 544,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 10,
+        "peak_waiting": 90,
+        "admitted": 209,
+        "wait_ms_total": 27587,
+        "wait_ms_max": 393,
+        "released": 209
+      }
+    },
+    {
+      "id": "fair-request-burst-200",
+      "passed": true,
+      "count": 200,
+      "elapsed_ms": 1235,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 10,
+        "peak_waiting": 190,
+        "admitted": 409,
+        "wait_ms_total": 130572,
+        "wait_ms_max": 961,
+        "released": 409
+      }
+    },
+    {
+      "id": "inspection-disconnect-kills-worker",
+      "passed": true
+    },
+    {
+      "id": "large-upload-streamed-and-preserved",
+      "passed": true,
+      "bytes": 8388625,
+      "parent_body_buffer_bytes": 0,
+      "elapsed_ms": 55
+    },
+    {
+      "id": "large-nonimage-preserved",
+      "passed": true,
+      "bytes": 8388625,
+      "elapsed_ms": 60
+    },
+    {
+      "id": "sse-first-event-streams",
+      "passed": true,
+      "first_event_ms": 11
+    },
+    {
+      "id": "https-connect-allow-unchanged",
+      "passed": true,
+      "scoped_ca_verification": true,
+      "elapsed_ms": 13
+    },
+    {
+      "id": "https-completion-weak-routing",
+      "passed": true,
+      "retained_bytes": 0
+    },
+    {
+      "id": "https-connect-silent-body-deadline",
+      "passed": true,
+      "status": 200,
+      "elapsed_ms": 821,
+      "origin_connection_aborted": true
+    },
+    {
+      "id": "stalled-upstream-tls-cancel-is-owned",
+      "passed": true,
+      "elapsed_ms": 812
+    },
+    {
+      "id": "http2-fifty-multiplexed-images",
+      "passed": true,
+      "completed": 50
+    },
+    {
+      "id": "http2-queued-reset-releases-waiter",
+      "passed": true
+    },
+    {
+      "id": "http2-active-reset-preserves-other-streams",
+      "passed": true
+    },
+    {
+      "id": "http2-connection-reused-after-resets",
+      "passed": true
+    },
+    {
+      "id": "completed-image-not-retained-by-wakeup",
+      "passed": true,
+      "retained_bytes": 0,
+      "strong_wakeup_routes": 0,
+      "measured_before_deadline": true
+    },
+    {
+      "id": "completion-and-late-wakeup-safe",
+      "passed": true
+    },
+    {
+      "id": "raw-buffer-ceiling",
+      "passed": true,
+      "metrics": {
+        "ready": true,
+        "reserved": 0,
+        "peak_reserved": 10,
+        "counts": {
+          "image_runtime_not_ready": 1,
+          "streamed_nonimage": 37,
+          "image_allow": 460,
+          "image_pipeline_failure": 4,
+          "image_replace": 1,
+          "image_unanticipated_capacity_placeholders": 1,
+          "transport_errors": 13,
+          "image_admission_cancelled": 1
+        },
+        "admission": {
+          "active": 0,
+          "waiting": 0,
+          "peak_active": 10,
+          "peak_waiting": 190,
+          "admitted": 485,
+          "wait_ms_total": 144680,
+          "wait_ms_max": 961,
+          "released": 485,
+          "cancelled": 1
+        },
+        "waiting": 0,
+        "pool": {
+          "admitted": 443,
+          "peak_admitted": 10,
+          "active": 0,
+          "peak_active": 2,
+          "pool_wait_ms_total": 4692.391,
+          "worker_ms_total": 4385.944999999999,
+          "completed": 441,
+          "last_elapsed_ms": 63,
+          "parent_cache_bytes": 45220,
+          "peak_parent_cache_bytes": 45270,
+          "parent_cache_hits": 19,
+          "subscriber_timeouts": 1,
+          "cancelled": 2,
+          "parent_cache_evictions": 313
+        },
+        "workers": [
+          1568741,
+          1568505
+        ],
+        "peak_buffer_bytes": 4194304,
+        "size_aborts": 3,
+        "body_timeouts": 4,
+        "safe_replacements": 8,
+        "upload_streamed": true,
+        "upload_buffered_bytes": 0,
+        "finished_image_bytes_retained": 0,
+        "strong_image_wakeup_routes": 0
+      }
+    },
+    {
+      "id": "unverified-source-startup-fatal",
+      "passed": true,
+      "returncode": 78
+    }
+  ],
+  "source_sha256": {
+    "downstream/animation_pipeline.py": "13eb1d0fb5cfc478c6701c4abfeb1454228e87609c5832e794d722a61e317866",
+    "downstream/face_fallback.py": "291365c7e1745ac1cecfcf9bd8a2a74955ca9d3bc3ecb93ed4318dd8a11b1399",
+    "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+    "downstream/http_body_bounds.py": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+    "downstream/http_input.py": "089f3f7f86fbca039f4d01bfc277382f9b02887d4ebe30f5277be7249e99cde4",
+    "downstream/pipeline_worker.py": "393f5c98fbef9f0f9cb9b7ea15de7060c0dbb693ac7568fb71bc5ccc06b50b5c",
+    "downstream/process_pool.py": "2fd272e86bb3025baf91e0619229e4175946b2a4f5f42e19e463cf02c8b91ba2",
+    "downstream/pureline_addon_candidate.py": "afde618b33e08815e644b7ca94c354bd42b6b6cafe8dc5c0a3d936595e270a3b",
+    "downstream/pureline_addon_v2.py": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+    "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "downstream/runtime_factory.py": "0d80bf3fb391ba408a7f9c67fe1ef43158e87f190501e4752a6342feecf29e56",
+    "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+    "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+    "downstream/worker_protocol.py": "ad5665429f3dd69586e8595603d67738078dec1116653a0b48ccb213741a8ecb"
+  }
+}

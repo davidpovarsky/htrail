@@ -33,7 +33,8 @@ def traced_work():
             yield directory
         except BaseException:
             for path in Path(directory).glob("*.log"):
-                print(path.name + "\n" + path.read_text(errors="replace")[-12_000:], flush=True)
+                lines = path.read_text(errors="replace").splitlines()
+                print(path.name + "\n" + "\n".join(line[:500] for line in lines[-100:]), flush=True)
             raise
 
 
@@ -69,10 +70,13 @@ async def read_response(reader):
 async def main():
     rows = []
     hold_release = asyncio.Event()
+    h2_hold_release = asyncio.Event()
     origin_writers = set()
     origin_tasks = set()
     tls_server = None
-    origin_state = {"stalled_connection_aborted": False}
+    tls_blackhole_server = None
+    origin_state = {"stalled_connection_aborted": False, "holds_started": 0,
+                    "stalled_headers_aborted": False, "stalled_tls_aborted": False}
     compressed = {
         "/gzip-svg": (gzip.compress(SVG, mtime=0), "image/svg+xml", "gzip"),
         "/brotli-gif": (brotli.compress(GIF), "image/gif", "br"),
@@ -141,10 +145,18 @@ async def main():
                     origin_state["stalled_connection_aborted"] = await asyncio.wait_for(reader.read(1), DEADLINE * 2) == b""
                 except asyncio.TimeoutError:
                     writer.write(GIF[6:])
+            elif path == "/stalled-headers":
+                origin_state["stalled_headers_aborted"] = await asyncio.wait_for(reader.read(1), DEADLINE * 2) == b""
+            elif path.startswith("/h2hold/"):
+                await head("image/gif", size=len(GIF))
+                writer.write(GIF[:6]); await writer.drain()
+                await h2_hold_release.wait()
+                writer.write(GIF[6:])
             elif path == "/large-allowed-image":
                 body = GIF + b"X" * (3 * 1024 * 1024)
                 await head("image/gif", size=len(body)); writer.write(body)
             elif path.startswith("/hold"):
+                origin_state["holds_started"] += 1
                 await head("image/png", chunked=True)
                 await chunk(MARKER)
                 await hold_release.wait()
@@ -157,6 +169,9 @@ async def main():
             elif path == "/disconnect-worker":
                 body = b"sleep:3"
                 await head("image/png", size=len(body)); writer.write(body)
+            elif path.startswith("/burst/"):
+                body = GIF + path.encode()
+                await head("image/gif", size=len(body)); writer.write(body)
             else:
                 await head("image/gif", size=len(GIF)); writer.write(GIF)
             await writer.drain()
@@ -174,10 +189,12 @@ async def main():
     origin_port = server.sockets[0].getsockname()[1]
     proxy_port = free_port()
 
-    async def connect(path, *, body=b"", method="GET"):
+    async def connect(path, *, body=b"", method="GET", critical=False):
         reader, writer = await asyncio.open_connection("127.0.0.1", proxy_port)
         headers = (f"{method} http://127.0.0.1:{origin_port}{path} HTTP/1.1\r\n"
                    f"Host: 127.0.0.1:{origin_port}\r\nConnection: close\r\n")
+        if critical or path == "/__pureline_boundary_metrics":
+            headers += "Accept: application/json\r\n"
         if body:
             headers += f"Content-Length: {len(body)}\r\nContent-Type: application/octet-stream\r\n"
         writer.write((headers + "\r\n").encode() + body)
@@ -268,7 +285,8 @@ async def main():
             except (ConnectionError, asyncio.IncompleteReadError):
                 status, headers, body = 0, {}, b""
             writer.close()
-            record("image-during-warmup-refused", body != GIF and status != 200, status=status)
+            record("image-during-warmup-valid-placeholder", body != GIF and status == 200
+                   and headers.get("x-local-image-filter") == "replace", status=status)
             while not (await metrics())["ready"]:
                 await asyncio.sleep(0.02)
 
@@ -279,8 +297,9 @@ async def main():
                        headers.get("x-local-image-filter") == "allow", elapsed_ms=round(elapsed * 1000))
 
             for path in ("/oversize-known", "/oversize-chunked", "/ambiguous-chunked"):
-                status, _, body, elapsed = await fetch(path)
-                record(path[1:] + "-refused-before-origin-bytes", status != 200 and MARKER not in body,
+                status, headers, body, elapsed = await fetch(path)
+                record(path[1:] + "-placeholder-before-origin-bytes", status == 200
+                       and headers.get("x-local-image-filter") == "replace" and MARKER not in body,
                        status=status, elapsed_ms=round(elapsed * 1000))
 
             for path in ("/gzip-bomb", "/brotli-bomb", "/malformed-gzip"):
@@ -291,11 +310,18 @@ async def main():
                        headers.get("x-local-image-filter-reason") == ("image-decode-error" if path == "/malformed-gzip" else "image-decoded-too-large"),
                        reason=headers.get("x-local-image-filter-reason"), elapsed_ms=round(elapsed * 1000))
 
-            status, _, body, elapsed = await fetch("/stalled-image")
+            status, headers, body, elapsed = await fetch("/stalled-image")
             await asyncio.sleep(0.02)
-            record("silent-body-deadline", status != 200 and GIF[:6] not in body and elapsed < 1.5,
+            record("silent-body-deadline", status == 200 and headers.get("x-local-image-filter") == "replace"
+                   and GIF[:6] not in body and elapsed < 1.5,
                    status=status, elapsed_ms=round(elapsed * 1000), origin_connection_aborted=origin_state["stalled_connection_aborted"])
             assert origin_state["stalled_connection_aborted"]
+            status, headers, body, elapsed = await fetch("/stalled-headers")
+            await asyncio.sleep(0.02)
+            record("silent-origin-headers-release-lease", status == 200
+                   and headers.get("x-local-image-filter-reason") == "pureline-origin-timeout"
+                   and elapsed < 1.5 and origin_state["stalled_headers_aborted"]
+                   and (await metrics())["reserved"] == 0, elapsed_ms=round(elapsed * 1000))
             status, headers, _, elapsed = await fetch("/body-then-worker-timeout")
             record("body-and-worker-share-deadline", headers.get("x-local-image-filter-reason") == "inspection-timeout"
                    and elapsed < 1.5, elapsed_ms=round(elapsed * 1000))
@@ -304,16 +330,38 @@ async def main():
             async with asyncio.timeout(0.5):
                 while (await metrics())["reserved"] < 10:
                     await asyncio.sleep(0.01)
-            status, _, body, elapsed = await fetch("/hold-overflow")
-            record("header-admission-bounded", status != 200 and MARKER not in body and elapsed < 0.5,
-                   status=status, peak_reserved=(await metrics())["peak_reserved"])
+            queued = asyncio.create_task(fetch("/hold-overflow"))
+            async with asyncio.timeout(0.5):
+                while (await metrics())["waiting"] != 1:
+                    await asyncio.sleep(0.01)
+            record("request-backpressure-does-not-download-overflow", origin_state["holds_started"] == 10
+                   and not queued.done(), peak_reserved=(await metrics())["peak_reserved"])
+            status, headers, body, elapsed = await fetch("/image", critical=True)
+            record("unexpected-image-gets-valid-capacity-placeholder", status == 200 and body != GIF
+                   and headers.get("x-local-image-filter") == "replace" and elapsed < 0.5)
+            status, _, body, elapsed = await fetch("/large-html", critical=True)
+            record("critical-html-not-starved-by-image-queue", status == 200
+                   and len(body) == MAXIMUM * 2 + 17 and elapsed < 0.5)
             for _, writer in held:
                 writer.close()
+            hold_release.set()
+            status, headers, body, _ = await queued
+            record("queued-image-resumes-after-slot-release", status == 200 and body == MARKER
+                   and headers.get("x-local-image-filter") == "allow")
             async with asyncio.timeout(0.5):
                 while (await metrics())["reserved"]:
                     await asyncio.sleep(0.01)
             record("body-disconnect-releases-reservations", (await metrics())["reserved"] == 0)
-            hold_release.set()
+
+            for count in [10, 25, 50, 100, 200]:
+                began = time.monotonic()
+                answers = await asyncio.gather(*(fetch(f"/burst/{count}/{index}") for index in range(count)))
+                record(f"fair-request-burst-{count}", all(answer[0] == 200
+                       and answer[1].get("x-local-image-filter") == "allow"
+                       and answer[2] == GIF + f"/burst/{count}/{index}".encode()
+                       for index, answer in enumerate(answers)),
+                       count=count, elapsed_ms=round((time.monotonic() - began) * 1000),
+                       metrics=(await metrics())["admission"])
 
             reader, writer = await connect("/disconnect-worker")
             async with asyncio.timeout(0.5):
@@ -342,16 +390,17 @@ async def main():
             record("sse-first-event-streams", b"text/event-stream" in prefix and elapsed < 0.5,
                    first_event_ms=round(elapsed * 1000))
 
-            async def fetch_https(path):
+            async def fetch_https(path, port=None):
+                port = port or tls_port
                 reader, writer = await asyncio.open_connection("127.0.0.1", proxy_port)
-                writer.write((f"CONNECT 127.0.0.1:{tls_port} HTTP/1.1\r\nHost: 127.0.0.1:{tls_port}\r\n\r\n").encode())
+                writer.write((f"CONNECT 127.0.0.1:{port} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n").encode())
                 await writer.drain()
                 connect_head = await reader.readuntil(b"\r\n\r\n")
                 assert connect_head.startswith(b"HTTP/1.1 200")
                 trust = ssl.create_default_context(cafile=str(work / "confdir/mitmproxy-ca-cert.pem"))
                 await writer.start_tls(trust, server_hostname="127.0.0.1")
                 began = time.monotonic()
-                writer.write((f"GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{tls_port}\r\nConnection: close\r\n\r\n").encode())
+                writer.write((f"GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n").encode())
                 await writer.drain()
                 try:
                     status, headers, body = await asyncio.wait_for(read_response(reader), 3)
@@ -372,11 +421,115 @@ async def main():
                    retained_https["strong_image_wakeup_routes"] == 0,
                    retained_bytes=retained_https["finished_image_bytes_retained"])
             origin_state["stalled_connection_aborted"] = False
-            status, _, body, elapsed = await fetch_https("/stalled-image")
+            status, headers, body, elapsed = await fetch_https("/stalled-image")
             await asyncio.sleep(0.02)
-            record("https-connect-silent-body-deadline", status != 200 and GIF[:6] not in body and elapsed < 1.5 and
+            record("https-connect-silent-body-deadline", status == 200
+                   and headers.get("x-local-image-filter") == "replace" and GIF[:6] not in body and elapsed < 1.5 and
                    origin_state["stalled_connection_aborted"], status=status, elapsed_ms=round(elapsed * 1000),
                    origin_connection_aborted=origin_state["stalled_connection_aborted"])
+
+            async def tls_blackhole(reader, writer):
+                origin_writers.add(writer)
+                task = asyncio.current_task(); origin_tasks.add(task)
+                try:
+                    while await reader.read(65536):
+                        pass
+                    origin_state["stalled_tls_aborted"] = True
+                except (ConnectionError, asyncio.CancelledError):
+                    pass
+                finally:
+                    writer.close()
+                    origin_writers.discard(writer); origin_tasks.discard(task)
+            tls_blackhole_server = await asyncio.start_server(tls_blackhole, "127.0.0.1", 0)
+            port = tls_blackhole_server.sockets[0].getsockname()[1]
+            status, headers, body, elapsed = await fetch_https("/image", port)
+            await asyncio.sleep(0.02)
+            record("stalled-upstream-tls-cancel-is-owned", status == 200
+                   and headers.get("x-local-image-filter-reason") == "pureline-origin-timeout"
+                   and elapsed < 1.5 and origin_state["stalled_tls_aborted"]
+                   and (await metrics())["reserved"] == 0, elapsed_ms=round(elapsed * 1000))
+
+            from h2.config import H2Configuration
+            from h2.connection import H2Connection
+            from h2.events import ResponseReceived, DataReceived, StreamEnded, StreamReset, ConnectionTerminated
+
+            async def open_h2():
+                reader, writer = await asyncio.open_connection("127.0.0.1", proxy_port)
+                writer.write((f"CONNECT 127.0.0.1:{tls_port} HTTP/1.1\r\nHost: 127.0.0.1:{tls_port}\r\n\r\n").encode())
+                await writer.drain()
+                assert (await reader.readuntil(b"\r\n\r\n")).startswith(b"HTTP/1.1 200")
+                trust = ssl.create_default_context(cafile=str(work / "confdir/mitmproxy-ca-cert.pem"))
+                trust.set_alpn_protocols(["h2"])
+                await writer.start_tls(trust, server_hostname="127.0.0.1")
+                assert writer.get_extra_info("ssl_object").selected_alpn_protocol() == "h2"
+                connection = H2Connection(H2Configuration(client_side=True, header_encoding="utf-8"))
+                connection.initiate_connection()
+                writer.write(connection.data_to_send()); await writer.drain()
+                return reader, writer, connection
+
+            def h2_send(connection, path):
+                stream_id = connection.get_next_available_stream_id()
+                connection.send_headers(stream_id, [(":method", "GET"), (":scheme", "https"),
+                    (":authority", f"127.0.0.1:{tls_port}"), (":path", path),
+                    ("sec-fetch-dest", "image"), ("accept", "image/gif")], end_stream=True)
+                return stream_id
+
+            async def h2_collect(reader, writer, connection, ids):
+                result = {key: {"headers": {}, "body": b""} for key in ids}
+                remaining = set(ids)
+                async with asyncio.timeout(8):
+                    while remaining:
+                        data = await reader.read(65536)
+                        assert data, "HTTP2 connection ended while responses pending"
+                        for event in connection.receive_data(data):
+                            if isinstance(event, ConnectionTerminated):
+                                raise AssertionError("HTTP2 connection terminated")
+                            if isinstance(event, StreamReset) and event.stream_id in remaining:
+                                raise AssertionError(f"unexpected HTTP2 stream reset: {event.error_code}")
+                            if isinstance(event, ResponseReceived) and event.stream_id in result:
+                                result[event.stream_id]["headers"] = dict(event.headers)
+                            if isinstance(event, DataReceived):
+                                connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
+                                if event.stream_id in result:
+                                    result[event.stream_id]["body"] += event.data
+                            if isinstance(event, StreamEnded):
+                                remaining.discard(event.stream_id)
+                        writer.write(connection.data_to_send()); await writer.drain()
+                return result
+
+            reader, writer, h2 = await open_h2()
+            ids = [h2_send(h2, f"/burst/h2/{index}") for index in range(50)]
+            writer.write(h2.data_to_send()); await writer.drain()
+            answers = await h2_collect(reader, writer, h2, ids)
+            record("http2-fifty-multiplexed-images", all(answers[key]["headers"].get(":status") == "200"
+                   and answers[key]["headers"].get("x-local-image-filter") == "allow"
+                   and answers[key]["body"] == GIF + f"/burst/h2/{index}".encode()
+                   for index, key in enumerate(ids)), completed=len(answers))
+            ids = [h2_send(h2, f"/h2hold/{index}") for index in range(18)]
+            writer.write(h2.data_to_send()); await writer.drain()
+            async with asyncio.timeout(0.5):
+                while (await metrics())["waiting"] != 8:
+                    await asyncio.sleep(0.005)
+            h2.reset_stream(ids[-1], error_code=8)
+            writer.write(h2.data_to_send()); await writer.drain()
+            async with asyncio.timeout(0.5):
+                while (await metrics())["waiting"] != 7:
+                    await asyncio.sleep(0.005)
+            record("http2-queued-reset-releases-waiter", (await metrics())["waiting"] == 7)
+            h2.reset_stream(ids[0], error_code=8)
+            writer.write(h2.data_to_send()); await writer.drain()
+            h2_hold_release.set()
+            answers = await h2_collect(reader, writer, h2, ids[1:-1])
+            record("http2-active-reset-preserves-other-streams", len(answers) == 16
+                   and all(item["headers"].get("x-local-image-filter") == "allow"
+                           and item["body"] == GIF for item in answers.values()))
+            final_id = h2_send(h2, "/image")
+            writer.write(h2.data_to_send()); await writer.drain()
+            answer = (await h2_collect(reader, writer, h2, [final_id]))[final_id]
+            record("http2-connection-reused-after-resets", answer["body"] == GIF
+                   and answer["headers"].get("x-local-image-filter") == "allow"
+                   and (await metrics())["reserved"] == 0)
+            writer.close(); await writer.wait_closed()
 
             status, headers, body, elapsed = await fetch("/large-allowed-image")
             retained = await metrics()
@@ -391,6 +544,12 @@ async def main():
             final_metrics = await metrics()
             record("completion-and-late-wakeup-safe", status == 200 and body == GIF and
                    headers.get("x-local-image-filter") == "allow" and final_metrics["reserved"] == 0)
+            timing_headers = ["x-pureline-queue-ms", "x-pureline-inspection-ms",
+                              "x-pureline-origin-headers-ms", "x-pureline-body-ms",
+                              "x-pureline-worker-ms"]
+            assert all(name in headers and float(headers[name]) >= 0 for name in timing_headers)
+            assert headers["x-pureline-cache"] == "parent-hit"
+            assert float(headers["x-pureline-worker-ms"]) == 0
             record("raw-buffer-ceiling", final_metrics["peak_buffer_bytes"] <= MAXIMUM and
                    final_metrics["peak_reserved"] <= 10, metrics=final_metrics)
             os.killpg(process.pid, signal.SIGTERM)
@@ -421,7 +580,9 @@ async def main():
                       "runtime_default_deadline_seconds": 18, "raw_body_limit_bytes": MAXIMUM,
                       "rows": rows, "source_sha256": {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest()
                                                        for p in sorted((HERE / "downstream").glob("*.py"))}}
-            (HERE / "evidence/http-network-bounds.json").write_text(json.dumps(report, indent=2) + "\n")
+            evidence = Path(os.environ.get("PURELINE_EVIDENCE_DIR", HERE / "evidence"))
+            evidence.mkdir(parents=True, exist_ok=True)
+            (evidence / "http-network-admission-v7.json").write_text(json.dumps(report, indent=2) + "\n")
             print(json.dumps({key: value for key, value in report.items() if key not in {"rows", "source_sha256"}}))
     finally:
         for process in processes:
@@ -436,6 +597,8 @@ async def main():
         server.close(); await server.wait_closed()
         if tls_server is not None:
             tls_server.close(); await tls_server.wait_closed()
+        if tls_blackhole_server is not None:
+            tls_blackhole_server.close(); await tls_blackhole_server.wait_closed()
         for writer in tuple(origin_writers):
             writer.close()
         for task in tuple(origin_tasks):
