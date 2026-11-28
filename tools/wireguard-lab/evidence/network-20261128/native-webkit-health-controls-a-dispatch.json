@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-11-28T23:41:29.962116+00:00",
+  "finished_utc": "2026-11-28T23:41:47.074033+00:00",
+  "exit": 0,
+  "stdout": "{\"action\": \"controls\", \"passed\": true, \"receipt\": \"/mnt/development/projects/pureline-network-20261128/tools/wireguard-lab/evidence/network-20261128/native-webkit-health-controls-a.json\"}\n",
+  "stderr": ""
+}

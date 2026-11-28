@@ -55,6 +55,15 @@ test('bottom-plus-all-loaded-and-two-seconds-quiescence-is-complete', () => {
   const f = fixture(); f.document.images = [image({src: 'data:image/png,1', loaded: true, gallery: true})];
   assert.equal(f.snap(true).gallery.complete, false); f.now(2099); assert.equal(f.snap(true).gallery.complete, false); f.now(2100); assert.equal(f.snap(true).gallery.complete, true);
 });
+test('entering-bottom-with-unchanged-image-ledger-starts-the-quiet-timer', () => {
+  const f = fixture(); f.document.body.scrollHeight = f.document.documentElement.scrollHeight = 900;
+  f.document.images = [image({src: 'data:image/png,1', loaded: true, gallery: true})];
+  assert.equal(f.snap(true).gallery.bottomReached, false);
+  f.now(1000); f.context.scrollY = 100;
+  assert.equal(f.snap(true).gallery.complete, false);
+  f.now(2999); assert.equal(f.snap(true).gallery.complete, false);
+  f.now(3000); assert.equal(f.snap(true).gallery.complete, true);
+});
 test('failed-gallery-image-never-passes', () => {
   const f = fixture(); f.document.images = [image({src: 'data:image/png,bad', gallery: true})]; f.snap(true); f.now(9000);
   const g = f.snap(true).gallery; assert.equal(g.failed, 1); assert.equal(g.complete, false);

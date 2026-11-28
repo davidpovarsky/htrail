@@ -87,3 +87,19 @@ privacy limits, trust requirements and staged full-model shutdown acceptance.
 The source-version follow-up has nineteen deterministic controls; its separate
 receipt preserves the original thirteen-control and native compiler evidence.
 The cap covers observed snapshots, not unobserved requests between snapshots.
+
+## Native offline acceptance, 28 November 2026
+
+The final offline pass has20 deterministic audit controls and24 selected native
+invocations, including five normal SecTrust cases, twelve actual WK health-body
+cases and full180-image lazy gallery completion. See
+docs/validation/NATIVE_WEBKIT_OFFLINE_ACCEPTANCE_2026-11-28.md for exact source
+attempts, retained failures and cleanup. OfflineControls.js is bundled alongside
+the audit script and is executed only in the owned local version-control
+mode. The fixed .invalid proxy fixture has no upstream forwarding. Public
+browsing and models remain separately scheduled; this pass changes neither.
+
+Use a fresh alphanumeric --tag for each build/run. Source snapshots, build logs
+and process receipts are retained by tag. --control-modes and --health-cases
+permit focused reruns after a concrete correction. Local gallery controls honor
+--gallery-timeout; their process deadline is larger than that collection budget.

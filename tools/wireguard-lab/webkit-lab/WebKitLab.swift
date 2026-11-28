@@ -18,6 +18,7 @@ struct Options {
     let labels: [String]
     let repeats: Int
     let galleryTimeout: Double
+    let healthCase: String
 
     init() throws {
         var values: [String: String] = [:]
@@ -27,13 +28,15 @@ struct Options {
             guard key.hasPrefix("--"), !args.isEmpty, values[key] == nil else { throw LabFailure(code: "invalid_arguments") }
             values[key] = args.removeFirst()
         }
-        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats", "--gallery-timeout"]
+        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats", "--gallery-timeout", "--health-case"]
         guard Set(values.keys).isSubset(of: allowed), let output = values["--receipt"], output.hasPrefix("/") else { throw LabFailure(code: "receipt_required") }
         receipt = URL(fileURLWithPath: output)
         mode = values["--mode"] ?? "browse"
-        guard ["browse", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "proxy-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
+        guard ["browse", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "health-control", "proxy-health-control", "proxy-negative", "origin-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
         ca = values["--ca"].map { URL(fileURLWithPath: $0) }
-        manifest = values["--manifest"]
+        manifest = values["--manifest"] ?? (["health-control", "proxy-health-control"].contains(mode) ? String(repeating: "a", count: 64) : nil)
+        healthCase = values["--health-case"] ?? "valid"
+        guard ["valid", "wrong_nonce", "wrong_manifest", "not_ready", "stale", "future", "wrong_schema", "boolean_schema", "number_ready", "boolean_timestamp", "oversized", "http_error"].contains(healthCase) else { throw LabFailure(code: "invalid_health_case") }
         trustPlan = values["--trust-plan"].map { URL(fileURLWithPath: $0) }
         guard let proxyPort = UInt16(values["--proxy-port"] ?? "18720"), proxyPort > 1024 else { throw LabFailure(code: "invalid_proxy_port") }
         port = proxyPort
@@ -98,6 +101,31 @@ func writeReceipt(_ value: [String: Any], to url: URL) throws {
     try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
 }
 
+struct HealthValidation {
+    let accepted: Bool
+    let value: [String: Any]?
+    let diagnostics: [String: Any]
+}
+
+func validateHealthDocument(_ data: Data?, status: Int?, nonce: String, manifest: String?, now: Double) -> HealthValidation {
+    let bounded = data.flatMap { $0.count <= 512 ? $0 : nil }
+    let value = bounded.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+    let schema = value?["schema"] as? NSNumber, ready = value?["ready"] as? NSNumber
+    let timestamp = value?["timestamp"] as? NSNumber
+    let schemaMatches = schema.map { CFGetTypeID($0) != CFBooleanGetTypeID() && $0.doubleValue == 1 } ?? false
+    let readyMatches = ready.map { CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue } ?? false
+    let timeValue = timestamp.flatMap { CFGetTypeID($0) != CFBooleanGetTypeID() && $0.doubleValue.isFinite ? $0.doubleValue : nil }
+    let age = timeValue.map { now - $0 }
+    let nonceMatches = nonce.range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil && value?["nonce"] as? String == nonce
+    let manifestMatches = manifest != nil && value?["runtime_manifest"] as? String == manifest
+    let accepted = status == 200 && schemaMatches && readyMatches && nonceMatches && manifestMatches && age.map { abs($0) < 120 } == true
+    return HealthValidation(accepted: accepted, value: value, diagnostics: [
+        "http_status": status.map { $0 as Any } ?? NSNull(), "body_bytes": data?.count ?? 0,
+        "json_object": value != nil, "schema_matches": schemaMatches, "nonce_matches": nonceMatches,
+        "ready": readyMatches, "manifest_matches": manifestMatches,
+        "timestamp_age_seconds": age.map { $0 as Any } ?? NSNull()])
+}
+
 func runTrustControls(_ options: Options) throws -> Bool {
     guard let planURL = options.trustPlan,
           let plan = try JSONSerialization.jsonObject(with: Data(contentsOf: planURL)) as? [[String: Any]],
@@ -159,6 +187,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var health: [String: Any] = [:]
     var nonce = ""
     var didComplete = false
+    var localControlStarted = false
 
     init(options: Options) throws {
         self.options = options
@@ -173,7 +202,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let configuration = WKWebViewConfiguration()
         let store = WKWebsiteDataStore.nonPersistent()
-        if !["offline", "image-audit-control", "gallery-control", "gallery-limit-control"].contains(options.mode) {
+        if ["browse", "proxy-negative", "proxy-health-control"].contains(options.mode) {
             var proxy = ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: options.port)!))
             proxy.allowFailover = false
             proxy.excludedDomains = []
@@ -207,12 +236,18 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             }
             let html = "<!doctype html><meta charset=utf-8><style>body{background:#fff}.gallerybox{display:inline-block;width:90px;height:140px}</style><h1>Owned offline image control</h1>" + images
             setDeadline(); currentNavigation = webView.loadHTMLString(html, baseURL: nil)
+        } else if ["gallery-version-control", "document-token-control", "navigation-replacement-control"].contains(options.mode) {
+            phase = "page"; currentLabel = options.mode; currentRepeat = 1; currentStarted = Date(); currentStatus = 200
+            let html = "<!doctype html><style>body{background:white}.gallerybox{width:80px;height:80px}</style><h1>Owned native observation control</h1><div class='gallerybox'><img id='version-slot' width=64 height=64></div>"
+            setDeadline(); currentNavigation = webView.loadHTMLString(html, baseURL: nil)
+        } else if ["health-control", "proxy-health-control"].contains(options.mode) {
+            startHealth()
         } else if options.mode == "stale-navigation" {
             phase = "stale-seed"; serial += 1; currentLabel = "stale_seed"; currentStarted = Date()
             setDeadline()
             currentNavigation = webView.loadHTMLString("<!doctype html><h1>Verify you are human</h1><p>Local stale-document negative control.</p><script>window.purelineStaleSeed=true;</script>", baseURL: nil)
-        } else if options.mode == "proxy-negative" {
-            pending = [("example", 1)]
+        } else if ["proxy-negative", "origin-negative"].contains(options.mode) {
+            pending = [(options.mode == "origin-negative" ? "local_closed_fixture" : "local_proxy_fixture", 1)]
             startNextPage()
         } else {
             for label in options.labels { for repetition in 1...options.repeats { pending.append((label, repetition)) } }
@@ -236,10 +271,11 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         phase = "health"; serial += 1
         nonce = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         setDeadline()
-        let url = URL(string: "http://192.0.2.2/.well-known/pureline/health?nonce=\(nonce)")!
+        let base = options.mode == "health-control" ? "http://127.0.0.1:18697/health" : options.mode == "proxy-health-control" ? "http://pureline.invalid/health" : "http://192.0.2.2/.well-known/pureline/health"
+        let url = URL(string: "\(base)?nonce=\(nonce)")!
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
         request.timeoutInterval = options.timeout
-        currentDocumentCommitted = false
+        currentDocumentCommitted = false; currentStatus = nil; navigationIdentityLost = false
         currentNavigation = webView.load(request)
     }
 
@@ -255,13 +291,22 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         setDeadline()
         // Repetition 2 intentionally permits the in-memory WebKit cache.
         let policy: URLRequest.CachePolicy = currentRepeat == 1 ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
-        var request = URLRequest(url: URL(string: testURLs[currentLabel]!)!, cachePolicy: policy)
+        let target = currentLabel == "local_proxy_fixture" ? "http://pureline.invalid/negative" : currentLabel == "local_closed_fixture" ? "http://127.0.0.1:18699/negative" : currentLabel == "local_fixture" ? "http://127.0.0.1:18697/negative" : testURLs[currentLabel]!
+        var request = URLRequest(url: URL(string: target)!, cachePolicy: policy)
         request.timeoutInterval = options.timeout
         currentNavigation = webView.load(request)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         let scheme = navigationAction.request.url?.scheme ?? ""
+        if options.mode != "browse", ["http", "https"].contains(scheme) {
+            let url = navigationAction.request.url
+            let loopback = url?.host == "127.0.0.1" && [18697, 18699].contains(url?.port ?? 0)
+            let ownedProxy = url?.host == "pureline.invalid" && (url?.port == nil || url?.port == 80)
+                && ["proxy-negative", "proxy-health-control"].contains(options.mode)
+            decisionHandler(loopback || ownedProxy ? .allow : .cancel)
+            return
+        }
         decisionHandler(["http", "https", "about", "data"].contains(scheme) ? .allow : .cancel)
     }
 
@@ -294,8 +339,9 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         if navigation === currentNavigation { currentDocumentCommitted = false; currentDocumentToken = nil; return }
         // JS-initiated top-level navigation is not silently attributed to the original target.
         // Ordinary HTTP redirects retain the WKNavigation identity. A new identity needs a new case.
+        if phase == "health" { finish(passed: false, failure: "health_navigation_identity_changed"); return }
         guard phase == "page" else { return }
-        navigationIdentityLost = true; currentDocumentCommitted = false; currentDocumentToken = nil
+        navigationIdentityLost = true; currentDocumentCommitted = false; currentDocumentToken = nil; currentStatus = nil
         webView.stopLoading()
         if collecting { recordPage(before: [:], after: [:], timedOut: false, error: nil, collectionFailure: "navigation_identity_changed") }
         else { collect(timedOut: false, error: nil) }
@@ -314,26 +360,33 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 guard self.serial == expected, !self.didComplete else { return }
                 guard error == nil, value as? Bool == true, self.currentDocumentCommitted else { self.finish(passed: false, failure: "stale_seed_failed"); return }
                 self.timer?.invalidate()
-                self.pending = [("example", 1)]
+                self.pending = [("local_closed_fixture", 1)]
                 self.startNextPage()
             }
         } else if phase == "health" {
+            let expected = serial
             webView.evaluateJavaScript("document.body.innerText") { value, error in
+                guard self.serial == expected, !self.didComplete, self.currentDocumentCommitted,
+                      navigation === self.currentNavigation, !self.navigationIdentityLost else { return }
                 let text = value as? String
                 let data = text?.data(using: .utf8)
-                let result = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
-                let timestamp = result?["timestamp"] as? Double
-                let age = timestamp.map { Date().timeIntervalSince1970 - $0 }
-                self.health["diagnostics"] = ["http_status": self.currentStatus.map { $0 as Any } ?? NSNull(),
-                    "javascript_error": error != nil, "body_bytes": data?.count ?? 0, "json_object": result != nil,
-                    "schema_matches": result?["schema"] as? Int == 1, "nonce_matches": result?["nonce"] as? String == self.nonce,
-                    "ready": result?["ready"] as? Bool == true, "manifest_matches": result?["runtime_manifest"] as? String == self.options.manifest,
-                    "timestamp_age_seconds": age.map { $0 as Any } ?? NSNull()]
-                guard error == nil, let data, data.count <= 512, let result,
-                      result["schema"] as? Int == 1, result["nonce"] as? String == self.nonce,
-                      result["ready"] as? Bool == true, result["runtime_manifest"] as? String == self.options.manifest,
-                      let timestamp, let age, abs(age) < 120,
-                      self.currentStatus == 200 else { self.finish(passed: false, failure: "health_validation_failed"); return }
+                let validation = validateHealthDocument(data, status: self.currentStatus, nonce: self.nonce,
+                    manifest: self.options.manifest, now: Date().timeIntervalSince1970)
+                self.health["diagnostics"] = validation.diagnostics
+                self.health["javascript_error"] = error != nil
+                if ["health-control", "proxy-health-control"].contains(self.options.mode) {
+                    let accepted = validation.accepted && error == nil
+                    let expectedAcceptance = self.options.healthCase == "valid"
+                    self.health["synthetic_owned_fixture"] = true
+                    self.health["via_owned_proxy"] = self.options.mode == "proxy-health-control"
+                    self.health["case"] = self.options.healthCase
+                    self.health["accepted"] = accepted
+                    self.nonce = ""
+                    self.finish(passed: accepted == expectedAcceptance, failure: accepted == expectedAcceptance ? nil : "health_control_mismatch")
+                    return
+                }
+                guard error == nil, validation.accepted, let result = validation.value,
+                      let timestamp = result["timestamp"] as? Double else { self.finish(passed: false, failure: "health_validation_failed"); return }
                 self.timer?.invalidate()
                 self.health = ["verified": true, "runtime_manifest": self.options.manifest!, "schema": 1,
                                "ready": true, "timestamp": timestamp, "coverage": result["coverage"] ?? [:]]
@@ -341,6 +394,13 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 self.startNextPage()
             }
         } else if phase == "page" && !collecting {
+            if options.mode == "gallery-version-control" { runGalleryVersionControl(); return }
+            if options.mode == "document-token-control" { runDocumentTokenControl(); return }
+            if options.mode == "navigation-replacement-control" {
+                guard !localControlStarted else { return }; localControlStarted = true
+                webView.evaluateJavaScript("location.href='http://127.0.0.1:18697/replacement';true") { _, _ in }
+                return
+            }
             let expected = serial
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                 guard self.serial == expected, !self.collecting else { return }
@@ -369,12 +429,82 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         else { collect(timedOut: false, error: err) }
     }
 
-    var galleryMode: Bool { currentLabel == "commons" || ["gallery-control", "gallery-limit-control"].contains(options.mode) }
+    var galleryMode: Bool { currentLabel == "commons" || ["gallery-control", "gallery-limit-control", "gallery-version-control"].contains(options.mode) }
+
+    func beginLocalControl() -> Bool {
+        guard !localControlStarted else { return false }
+        localControlStarted = true; collecting = true; timer?.invalidate()
+        let expected = serial
+        DispatchQueue.main.asyncAfter(deadline: .now() + 18) {
+            guard self.serial == expected, !self.didComplete else { return }
+            self.finish(passed: false, failure: "local_control_deadline")
+        }
+        return true
+    }
+
+    func runDocumentTokenControl() {
+        guard beginLocalControl() else { return }
+        evaluateSnapshot { before, failure in
+            guard before != nil, failure == nil else { self.finish(passed: false, failure: failure ?? "initial_snapshot_failed"); return }
+            self.webView.evaluateJavaScript("window.__purelineLab.documentToken='owned-control-replacement';true") { _, error in
+                guard error == nil else { self.finish(passed: false, failure: "control_mutation_failed"); return }
+                self.evaluateSnapshot { after, rejected in
+                    let passed = after == nil && rejected == "document_token_changed"
+                    self.rows.append(["label": "document-token-control", "passed": passed,
+                        "first_snapshot_valid": true, "replacement_snapshot_rejected": after == nil,
+                        "rejection": rejected.map { $0 as Any } ?? NSNull()])
+                    self.finish(passed: passed, failure: passed ? nil : "document_token_control_mismatch")
+                }
+            }
+        }
+    }
+
+    func runGalleryVersionControl() {
+        guard beginLocalControl() else { return }
+        evaluateSnapshot { before, failure in
+            guard before != nil, failure == nil else { self.finish(passed: false, failure: failure ?? "initial_snapshot_failed"); return }
+            guard let url = Bundle.main.url(forResource: "OfflineControls", withExtension: "js"),
+                  let data = try? Data(contentsOf: url), data.count < 20_000,
+                  let script = String(data: data, encoding: .utf8) else { self.finish(passed: false, failure: "offline_control_script_missing"); return }
+            self.webView.evaluateJavaScript(script) { _, error in
+                guard error == nil else { self.finish(passed: false, failure: "offline_control_script_start_failed"); return }
+                self.pollGalleryVersionControl(expected: self.serial, deadline: Date().addingTimeInterval(15))
+            }
+        }
+    }
+
+    func pollGalleryVersionControl(expected: Int, deadline: Date) {
+        guard serial == expected, !didComplete else { return }
+        guard Date() < deadline else { finish(passed: false, failure: "offline_version_control_timeout"); return }
+        webView.evaluateJavaScript("window.__purelineOfflineControl") { value, error in
+            guard self.serial == expected, !self.didComplete else { return }
+            guard error == nil, let result = value as? [String: Any] else { self.finish(passed: false, failure: "offline_version_control_read_failed"); return }
+            if result["finished"] as? Bool != true {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.pollGalleryVersionControl(expected: expected, deadline: deadline) }
+                return
+            }
+            self.evaluateSnapshot { after, failure in
+                let gallery = after?["gallery"] as? [String: Any] ?? [:]
+                let checks = result["checks"] as? [[String: Any]] ?? []
+                let passed = failure == nil && checks.count == 4 && checks.allSatisfy { $0["passed"] as? Bool == true }
+                    && result["passed"] as? Bool == true && gallery["discovered"] as? Int == 200
+                    && gallery["exceededLimit"] as? Bool == true && gallery["complete"] as? Bool == false
+                self.rows.append(["label": "gallery-version-control", "passed": passed, "control": result,
+                    "final_gallery": gallery, "same_document_verified": failure == nil])
+                self.finish(passed: passed, failure: passed ? nil : "gallery_version_control_mismatch")
+            }
+        }
+    }
 
     func evaluateSnapshot(_ completion: @escaping ([String: Any]?, String?) -> Void) {
         let expected = serial
         guard currentDocumentCommitted, !navigationIdentityLost else { completion(nil, "navigation_not_committed"); return }
-        let script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"))"
+        let script: String
+        if options.mode == "gallery-control" {
+            script = "(() => { const s=window.__purelineLab; const old=s.galleryLastSignature ? JSON.parse(s.galleryLastSignature) : null; const r=s.snapshot(true); const now=JSON.parse(s.galleryLastSignature); r.localStabilityDiagnostic={now:performance.now(),since:s.galleryStableSince,changed:old===null || JSON.stringify(old)!==JSON.stringify(now),heightChanged:old!==null && old[0]!==now[0],resourcesChanged:old!==null && old[2]!==now[2],imageRowsChanged:old===null ? -1 : now[1].filter((x,i)=>JSON.stringify(x)!==JSON.stringify(old[1][i])).length};return r;})()"
+        } else {
+            script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"))"
+        }
         webView.evaluateJavaScript(script) { value, error in
             guard self.serial == expected, !self.didComplete, self.currentDocumentCommitted, !self.navigationIdentityLost else { completion(nil, "navigation_identity_changed"); return }
             guard error == nil, var result = value as? [String: Any], let token = result.removeValue(forKey: "documentToken") as? String else { completion(nil, "metrics_evaluation_failed"); return }
@@ -412,6 +542,17 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func auditStep(before: [String: Any], last: [String: Any], deadline: Date, expected: Int, generation: Int) {
         guard serial == expected, collectionGeneration == generation, collecting, !didComplete else { return }
         let gallery = last["gallery"] as? [String: Any] ?? [:]
+        if galleryMode {
+            let progress: [String: Any] = ["label": currentLabel, "gallery": gallery,
+                "scrollY": last["scrollY"] ?? NSNull(), "scrollHeight": last["scrollHeight"] ?? NSNull(),
+                "viewportHeight": last["viewportHeight"] ?? NSNull(), "scrollSteps": scrollSteps,
+                "activeImagesLoaded": last["activeImagesLoaded"] ?? NSNull(),
+                "activeImagesPending": last["activeImagesPending"] ?? NSNull(),
+                "localStabilityDiagnostic": last["localStabilityDiagnostic"] ?? NSNull()]
+            do { try writeReceipt(["schema": 2, "complete": false, "passed": false,
+                "mode": options.mode, "health": health, "results": rows, "active_page": progress], to: options.receipt) }
+            catch { finish(passed: false, failure: "progress_receipt_write_failed"); return }
+        }
         if galleryMode && (gallery["complete"] as? Bool == true || gallery["exceededLimit"] as? Bool == true) {
             recordPage(before: before, after: last, timedOut: false, error: nil, collectionFailure: nil); return
         }
@@ -477,8 +618,12 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             passed = transportPassed && collectionFailure == nil && gallery["exceededLimit"] as? Bool == true && !galleryComplete
                 && gallery["stopReason"] as? String == "image_limit" && gallery["discovered"] as? Int == 200
         }
-        if ["proxy-negative", "stale-navigation"].contains(options.mode) {
+        if ["proxy-negative", "origin-negative", "stale-navigation"].contains(options.mode) {
             passed = !committed && !timedOut && error != nil && currentStatus == nil && trustCounts["accepted", default: 0] == 0 && before.isEmpty && after.isEmpty
+        }
+        if options.mode == "navigation-replacement-control" {
+            passed = navigationIdentityLost && !committed && !timedOut && currentStatus == nil
+                && before.isEmpty && after.isEmpty && collectionFailure == "navigation_identity_changed"
         }
         let classification = captcha ? "captcha" : consent ? "consent_interstitial" : collectionFailure ?? (gallery["exceededLimit"] as? Bool == true ? "image_limit" : passed ? "content_checks_passed" : "content_checks_failed")
         var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "passed": passed,
@@ -509,6 +654,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             "transport_scope": options.mode == "browse" ? "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only" : "Local harness control",
             "not_physical_ipad_or_safari": true, "http3_browser_coverage": false,
             "persistent_store": false, "proxy_failover": false, "global_trust_modified": false,
+            "proxy_configured": ["browse", "proxy-negative", "proxy-health-control"].contains(options.mode),
             "lab_ca_sha256": anchorHash.map { $0 as Any } ?? NSNull(), "health": health,
             "trust_challenges": trustCounts, "trust_error_codes": trustErrorCodes, "results": rows,
             "gallery_limit": 200, "gallery_budget_seconds": options.galleryTimeout,

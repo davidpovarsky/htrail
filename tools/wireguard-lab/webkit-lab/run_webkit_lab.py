@@ -35,31 +35,40 @@ def transfer(source: pathlib.Path, name: str) -> None:
     )
 
 
-def build() -> dict:
+def build(tag: str) -> dict:
     source = pathlib.Path(__file__).resolve().parent
     ssh_python(f"""import pathlib,json
 r=pathlib.Path({MAC_ROOT!r});r.mkdir(parents=True,exist_ok=True);r.chmod(0o700)
 (r/'PurelineWebKitLab.app/Contents/MacOS').mkdir(parents=True,exist_ok=True)
 print(json.dumps({{'ready':True}}))
 """)
-    for name in ["WebKitLab.swift", "Info.plist", "WebAudit.js"]:
+    for name in ["WebKitLab.swift", "Info.plist", "WebAudit.js", "OfflineControls.js", "offline_fixture.py", "check_web_audit.cjs"]:
         transfer(source / name, name)
     return ssh_python(f"""import pathlib,subprocess,json,hashlib,shutil,time
 r=pathlib.Path({MAC_ROOT!r});dest=r/'PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab'
 cache=pathlib.Path('/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache');cache.mkdir(parents=True,exist_ok=True)
+snapshot=r/'source-snapshots'/{tag!r};snapshot.mkdir(parents=True,exist_ok=False)
+for name in ['WebKitLab.swift','Info.plist','WebAudit.js','OfflineControls.js','offline_fixture.py','check_web_audit.cjs']:shutil.copyfile(r/name,snapshot/name)
 disk=subprocess.check_output(['df','-k','/System/Volumes/Data'],text=True).strip()
 shutil.copyfile(r/'Info.plist',r/'PurelineWebKitLab.app/Contents/Info.plist')
 resources=r/'PurelineWebKitLab.app/Contents/Resources';resources.mkdir(exist_ok=True)
-shutil.copyfile(r/'WebAudit.js',resources/'WebAudit.js')
+for name in ['WebAudit.js','OfflineControls.js']:shutil.copyfile(r/name,resources/name)
 started=time.monotonic()
 cmd=['xcrun','swiftc','-swift-version','5','-O','-module-cache-path',str(cache),'-framework','AppKit','-framework','WebKit','-framework','Network','-framework','Security','-framework','CryptoKit',str(r/'WebKitLab.swift'),'-o',str(dest)]
 p=subprocess.run(cmd,text=True,capture_output=True,timeout=90)
-(r/'build.log').write_text(p.stdout+p.stderr)
-sign=None
+(r/{('build-' + tag + '.log')!r}).write_text(p.stdout+p.stderr)
+sign=None;verify=None
 if p.returncode==0:
  s=subprocess.run(['codesign','--force','--sign','-',str(r/'PurelineWebKitLab.app')],text=True,capture_output=True,timeout=15);sign=s.returncode
-result={{'schema':1,'compile_exit':p.returncode,'ad_hoc_signature_exit':sign,'elapsed_s':time.monotonic()-started,'sdk':subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip(),'source_sha256':hashlib.sha256((r/'WebKitLab.swift').read_bytes()).hexdigest(),'plist_sha256':hashlib.sha256((r/'Info.plist').read_bytes()).hexdigest(),'audit_script_sha256':hashlib.sha256((r/'WebAudit.js').read_bytes()).hexdigest(),'disk':disk,'error_excerpt':(p.stdout+p.stderr)[-10000:] if p.returncode else None}}
-(r/'build-receipt.json').write_text(json.dumps(result,indent=2)+'\\n')
+ if sign==0:verify=subprocess.run(['codesign','--verify','--deep','--strict',str(r/'PurelineWebKitLab.app')],capture_output=True,timeout=15).returncode
+node=shutil.which('node') or '/opt/homebrew/bin/node'
+control=subprocess.run([node,str(r/'check_web_audit.cjs')],cwd=r,text=True,capture_output=True,timeout=15)
+(r/{('source-controls-' + tag + '.json')!r}).write_text(control.stdout)
+parsed=json.loads(control.stdout) if control.returncode==0 else {{}}
+bundled={{name:hashlib.sha256((resources/name).read_bytes()).hexdigest() for name in ['WebAudit.js','OfflineControls.js']}}
+source_hashes={{name:hashlib.sha256((snapshot/name).read_bytes()).hexdigest() for name in ['WebKitLab.swift','Info.plist','WebAudit.js','OfflineControls.js','offline_fixture.py','check_web_audit.cjs']}}
+result={{'schema':1,'compile_exit':p.returncode,'ad_hoc_signature_exit':sign,'signature_verification_exit':verify,'source_controls_exit':control.returncode,'source_controls_count':parsed.get('count'),'source_controls_passed':parsed.get('passed'),'bundled_script_sha256':bundled,'snapshot_source_sha256':source_hashes,'bundled_scripts_match':all(bundled[n]==source_hashes[n] for n in bundled),'elapsed_s':time.monotonic()-started,'sdk':subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-version'],text=True).strip(),'source_sha256':hashlib.sha256((r/'WebKitLab.swift').read_bytes()).hexdigest(),'plist_sha256':hashlib.sha256((r/'Info.plist').read_bytes()).hexdigest(),'audit_script_sha256':hashlib.sha256((r/'WebAudit.js').read_bytes()).hexdigest(),'disk':disk,'error_excerpt':(p.stdout+p.stderr)[-10000:] if p.returncode else None}}
+(r/{('build-' + tag + '-receipt.json')!r}).write_text(json.dumps(result,indent=2)+'\\n')
 print(json.dumps(result))
 """, timeout=120)
 
@@ -117,15 +126,29 @@ def trust_fixtures() -> None:
         transfer(path, path.name)
 
 
-def run(mode: str, args: argparse.Namespace) -> dict:
-    receipt_name = f"{mode}-{args.tag}.json"
+def run(mode: str, args: argparse.Namespace, *, health_case: str | None = None) -> dict:
+    case_suffix = f"{health_case}-" if health_case else ""
+    receipt_name = f"{mode}-{case_suffix}{args.tag}.json"
     if mode == "trust":
         extra = ["--trust-plan", f"{MAC_ROOT}/trust-plan.json"]
-    elif mode in {"proxy-negative", "stale-navigation"}:
+    elif mode == "proxy-negative":
         extra = ["--proxy-port", "18698", "--timeout", "10"]
         check = ssh_python("import socket,json\ns=socket.socket();s.settimeout(1);c=s.connect_ex(('127.0.0.1',18698));s.close();print(json.dumps({'closed':c!=0}))\n")
         if not check["closed"]:
             raise RuntimeError("negative_proxy_port_is_in_use")
+    elif mode in {"origin-negative", "stale-navigation"}:
+        extra = ["--timeout", "10"]
+        check = ssh_python("import socket,json\ns=socket.socket();s.settimeout(1);c=s.connect_ex(('127.0.0.1',18699));s.close();print(json.dumps({'closed':c!=0}))\n")
+        if not check["closed"]:
+            raise RuntimeError("negative_origin_port_is_in_use")
+    elif mode == "proxy-health-control":
+        extra = ["--proxy-port", "18696", "--timeout", "10"]
+    elif mode == "health-control":
+        extra = ["--health-case", health_case or "valid", "--timeout", "10"]
+    elif mode in {"gallery-version-control", "document-token-control", "navigation-replacement-control"}:
+        extra = ["--timeout", "20"]
+    elif mode in {"gallery-control", "gallery-limit-control"}:
+        extra = ["--timeout", "20", "--gallery-timeout", str(args.gallery_timeout)]
     elif mode == "browse":
         if not args.ca or not args.manifest:
             raise ValueError("browse requires --ca and --manifest after acceptance-owner handoff")
@@ -138,17 +161,39 @@ def run(mode: str, args: argparse.Namespace) -> dict:
     else:
         extra = []
     command = [f"{MAC_ROOT}/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab", "--mode", mode, "--receipt", f"{MAC_ROOT}/{receipt_name}", *extra]
-    limit = 60 if mode != "browse" else (args.timeout + args.gallery_timeout + 20) * len(args.tests.split(",")) * args.repeats + 60
-    return ssh_python(f"""import subprocess,pathlib,json
+    limit = (args.timeout + args.gallery_timeout + 20) * len(args.tests.split(",")) * args.repeats + 60 if mode == "browse" else max(60, args.gallery_timeout + 30) if mode in {"gallery-control", "gallery-limit-control"} else 60
+    fixture_needed = mode in {"proxy-health-control", "health-control", "gallery-version-control", "navigation-replacement-control"}
+    return ssh_python(f"""import subprocess,pathlib,json,sys,time,datetime,socket,os
 r=pathlib.Path({MAC_ROOT!r});receipt=r/{receipt_name!r}
-try:
- p=subprocess.run({command!r},capture_output=True,text=True,timeout={limit})
- (r/{('process-' + receipt_name)!r}).write_text(json.dumps({{'exit':p.returncode,'stdout_summary':p.stdout[-300:],'discarded_framework_stderr_bytes':len(p.stderr.encode())}}))
- result={{'exit':p.returncode,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'stdout_summary':p.stdout[-300:]}}
-except subprocess.TimeoutExpired:
- result={{'exit':124,'receipt':None,'failure':'harness_process_timeout'}}
+assert not receipt.exists(), 'receipt_tag_already_exists'
+sys.path.insert(0,str(r));from offline_fixture import context
+started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+fixture=None
+with context({fixture_needed!r},{(health_case or 'valid')!r},{(mode == 'proxy-health-control')!r}) as fixture:
+ try:
+  process=subprocess.Popen({command!r},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+  stdout,stderr=process.communicate(timeout={limit})
+  summary='\\n'.join(line for line in stdout.splitlines() if line.startswith('webkit_lab_complete '))[-300:]
+  result={{'exit':process.returncode,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'stdout_summary':summary,'discarded_framework_stderr_bytes':len(stderr.encode())}}
+ except subprocess.TimeoutExpired:
+  process.kill();stdout,stderr=process.communicate(timeout=5)
+  result={{'exit':124,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'failure':'harness_process_timeout','discarded_framework_stderr_bytes':len(stderr.encode())}}
+result['started_utc']=started;result['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+try:os.kill(process.pid,0);result['owned_process_reaped']=False
+except ProcessLookupError:result['owned_process_reaped']=True
+if fixture is not None:
+ result['fixture_counts']=fixture.snapshot()
+ sock=socket.socket();sock.settimeout(0.5);result['owned_fixture_port_closed']=sock.connect_ex(('127.0.0.1',fixture.port))!=0;sock.close()
+ if {mode!r}=='proxy-health-control':
+  result['proxy_path_proved']=result['fixture_counts']['proxy_connect']>0 and result['fixture_counts']['proxy_get']>0 and result['fixture_counts']['health']>0
+  if not result['proxy_path_proved']:result['exit']=1
+ if {mode!r} in ['proxy-negative','stale-navigation'] and result['fixture_counts']['other']!=0:
+  result['fixture_direct_fallback_detected']=True
+  result['exit']=1
+(r/{('process-' + receipt_name)!r}).write_text(json.dumps(result,indent=2)+'\\n')
 print(json.dumps(result))
 """, timeout=limit + 20)
+
 
 
 def main() -> None:
@@ -163,17 +208,30 @@ def main() -> None:
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--timeout", type=int, default=50)
     p.add_argument("--gallery-timeout", type=int, default=120)
+    p.add_argument("--control-modes", default="trust,offline,image-audit-control,gallery-control,gallery-limit-control,gallery-version-control,document-token-control,navigation-replacement-control,proxy-health-control,proxy-negative,origin-negative,stale-navigation,health-control")
+    p.add_argument("--health-cases", default="valid,wrong_nonce,wrong_manifest,not_ready,stale,future,wrong_schema,boolean_schema,number_ready,boolean_timestamp,oversized,http_error")
     args = p.parse_args()
     if not args.tag.isalnum() or len(args.tag) > 40:
         p.error("tag must contain 1–40 alphanumeric characters")
     if args.action == "build":
-        result = build()
-        passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0
+        result = build(args.tag)
+        passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0 and result["signature_verification_exit"] == 0 and result["bundled_scripts_match"] and result["source_controls_count"] == 20 and result["source_controls_passed"]
     elif args.action == "controls":
-        trust_fixtures()
-        rows = {mode: run(mode, args) for mode in ["trust", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "proxy-negative", "stale-navigation"]}
-        passed = all(value["exit"] == 0 and value.get("receipt", {}).get("passed") for value in rows.values())
-        result = {"schema": 1, "passed": passed, "controls": rows}
+        modes = args.control_modes.split(",")
+        allowed = {"trust", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "proxy-negative", "origin-negative", "stale-navigation", "proxy-health-control", "health-control"}
+        if not modes or not set(modes).issubset(allowed) or len(modes) != len(set(modes)):
+            p.error("invalid or repeated local control modes")
+        if "trust" in modes: trust_fixtures()
+        rows = {}
+        for mode in modes:
+            cases = args.health_cases.split(",") if mode == "health-control" else [None]
+            for case in cases:
+                name = mode if case is None else mode + "-" + case
+                rows[name] = run(mode, args, health_case=case)
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps({"schema": 2, "complete": False, "passed": False, "controls": rows}, indent=2) + "\n")
+        passed = all(value["exit"] == 0 and value.get("receipt", {}).get("passed") and value.get("owned_process_reaped") and value.get("owned_fixture_port_closed", True) for value in rows.values())
+        result = {"schema": 2, "complete": True, "passed": passed, "controls": rows}
     else:
         result = run("browse", args)
         passed = result["exit"] == 0 and result.get("receipt", {}).get("passed") is True

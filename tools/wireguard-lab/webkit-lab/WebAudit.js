@@ -124,7 +124,7 @@
       const unvisited = ledger.filter(x => !x.seenInViewport).length;
       const signature = JSON.stringify([height, ledger.map(x => [x.state.id, x.versions, x.state.loaded, x.state.failed, x.seenInViewport]),
         resources.filter(r => ['img', 'script', 'css', 'link'].includes(r.initiatorType)).length]);
-      if (!bottom || signature !== s.galleryLastSignature) { s.galleryStableSince = bottom ? performance.now() : null; }
+      if (!bottom || signature !== s.galleryLastSignature || s.galleryStableSince === null) { s.galleryStableSince = bottom ? performance.now() : null; }
       s.galleryLastSignature = signature;
       const stableMs = s.galleryStableSince === null ? 0 : Math.max(0, performance.now() - s.galleryStableSince);
       const complete = !s.galleryOverflow && ledger.length > 0 && candidates.length > 0 && bottom && pending === 0 && failed === 0 && detachedUnresolved === 0 && unvisited === 0 && stableMs >= 2000;
