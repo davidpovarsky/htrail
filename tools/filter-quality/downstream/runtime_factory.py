@@ -8,6 +8,7 @@ from downstream.animation_pipeline import AnimationInspectingPipeline
 from downstream.face_fallback import FaceFallbackPersonDetector
 from downstream.strong_blur import StrongBlurPipeline
 from downstream.svg_pipeline import SVGInspectingPipeline
+from downstream.inference_memo import RequestInferenceMemo, RequestMemoPipeline
 
 
 def build_verified_runtime(settings):
@@ -27,10 +28,18 @@ def build_verified_runtime(settings):
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
         score_threshold=0.65,
     )
+    # The same full image often reappears as an expanded person crop. Reuse
+    # only byte-identical ONNX inputs inside this one request; decoding, IDs,
+    # score thresholds and policy evaluation still run unchanged for each crop.
+    memo = RequestInferenceMemo()
+    runtime.pipeline.nudenet.detector.session = memo.wrap(
+        "nudenet", runtime.pipeline.nudenet.detector.session
+    )
     processing = settings.section("processing")
     runtime.pipeline = SVGInspectingPipeline(AnimationInspectingPipeline(
         StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),
         maximum_bytes=int(settings.section("proxy").get("max_body_bytes", 4_194_304)),
         maximum_seconds=float(settings.section("proxy").get("request_timeout_seconds", 18)),
     ))
+    runtime.pipeline = RequestMemoPipeline(runtime.pipeline, memo)
     return runtime
