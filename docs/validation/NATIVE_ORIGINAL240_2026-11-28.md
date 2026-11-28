@@ -113,6 +113,70 @@ execution. Log prefixes are `PURELINE_NATIVE_ORIGINAL240_ROW`,
 `PURELINE_NATIVE_ORIGINAL240_SUMMARY` and, on input failure,
 `PURELINE_NATIVE_ORIGINAL240_PREFLIGHT`.
 
-Only source preparation and exact asset recovery are complete at this commit.
-Native compilation, ImageIO verification and actual-model accuracy remain
-pending the parent's focused run; none is marked passed here.
+At source-preparation commit `14632774edb4a8bc6a55d2560246f37915b238cc`,
+native compilation, ImageIO verification and actual-model accuracy were still
+pending. The following receipt records the subsequent actual run.
+
+## Actual native result on 28 November
+
+The parent integrated the harness as
+`001f81f94c004db5b6729c611547bd45e9b3c0b8` and ran the focused method on the
+Scaleway Mac's arm64 iOS 27 simulator, build `24A434`. The job started at
+21:34:56.041825 UTC and finished at 21:35:59.457071 UTC. Compilation, the full
+input preflight and the single XCTest method passed. The XCTest method took
+44.641 seconds; the encompassing xcodebuild phase took 63.31 seconds.
+
+| Frozen class | Correct under unchanged policy | Success |
+| --- | ---: | ---: |
+| Allow | 118 / 118 | 100.00% |
+| Block, valid positive proof | 120 / 122 | 98.36% |
+| Combined | 238 / 240 | 99.17% |
+
+All 240 original source hashes and ImageIO single-frame checks passed again
+inside the test bundle. There were zero thrown errors and zero
+`incomplete-evidence` denials. The 120 valid positive blocks used the existing
+early-stop policy, so their `coverageComplete` values are false while
+`blockEvidenceSufficient` is true. Zero incomplete denials therefore does not
+mean that every model inspected every region of every blocked image.
+
+The two remaining false negatives are preserved, with no label or threshold
+change:
+
+| Original ID | Source format | Highest reported woman score | Outcome |
+| --- | --- | ---: | --- |
+| `wikipedia-2319320` | PNG | 0.40174829959869385 | Allow, complete evidence |
+| `wikipedia-1502866` | JPEG | 0.3530888855457306 | Allow, complete evidence |
+
+Each had one reported person and ran both NudeNet320n and MobileCLIP2-S2.
+These aggregate row fields do not establish a more specific classifier
+root cause; crop-level provenance was not part of this replay.
+
+Model preparation took 860.062 ms. Serial per-image elapsed time had median
+177.067 ms, nearest-rank P95 203.106 ms and maximum 1,121.137 ms. Their sum
+was 43,503.409 ms. These are simulator inference-pipeline measurements on
+this fixed small-image corpus, not page-loading, network or physical-iPad
+latencies.
+
+The Mac artifact directory is
+`/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-original240-001f81f`.
+The runtime log and `Runtime.xcresult` remain there. Exact received-byte copies
+of the nonsecret JSON evidence are retained in this repository:
+
+| Evidence | SHA256 |
+| --- | --- |
+| [All 240 results and summary](native-coverage-20261128/native-original240-001f81f-results.json) | `067cbd53db5c31f9d108a97a475c0f4d14e2c7592f277565267ebf7a45661f8a` |
+| [Source and asset staging receipt](native-coverage-20261128/native-original240-001f81f-stage.json) | `787eb2ed4b90e7b16cbe479834d06d714d472110958882e1655c843c252d9878` |
+| [Runner receipt and exact command](native-coverage-20261128/native-original240-001f81f-runner.json) | `ddd102b91357b9ac0c5fcf03da3f054cf55feb4e4dd322591b232955a3dfe326` |
+| Original runtime log, retained on Mac | `25a67afdf19734463d762d14023f4e7259e53da1bc469c560adb68d50ab9bcfa` |
+
+The staging receipt verifies all prior app source blobs, the two changed
+harness/configuration files and the original assets. Project generation
+reproduced the existing derived Info.plist Git blob
+`99c00a0d6185fcb47b85fc8a90b4e839e46e0908`. The native configuration digest
+remained `846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f`.
+
+This passes the separate original-240 native regression gate. The unchanged
+41-image challenge still has only 19/22 correct allows and 14/19 correct
+blocks, so its two 90% class gates remain failed. The successful portrait-heavy
+regression does not replace those challenge failures, establish universal
+coverage, or satisfy a physical Network Extension acceptance gate.

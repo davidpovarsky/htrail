@@ -1,0 +1,379 @@
+{
+  "source_commit": "001f81f94c004db5b6729c611547bd45e9b3c0b8",
+  "prior_commit": "748a92a4259ed07b246f2be8a9a541abb097245f",
+  "verified_prior_files": [
+    {
+      "path": "iosapp/CLAUDE.md",
+      "blob": "3f18ecd602da52cf049c0a0f36733746810cd2a9",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/HTTrailiOS.entitlements",
+      "blob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "blob": "cf976ed3b65eaeb9a4b6a1664bda01026fedea69",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift",
+      "blob": "c9f61d5569ba16d596504f0eb3bf709f3d8187e5",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "blob": "23712b845ab474c0709c6feba2ff6649c7796953",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift",
+      "blob": "6974e3d36415a9c048be900c82fb9585773b1b86",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "blob": "8a9c0ede9721323b2e590b3bafb002bf00df018e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "blob": "b1e16e86cca9f942caa4323a3642f9720e50f46e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "blob": "203c2efa1443c756de61bf2bdbd57859a72f3869",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "blob": "f00c604c05ae2e9dd73cd9e4a1461b043f0635b1",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift",
+      "blob": "9ad8e186384672dc40adabde6f7bdbf00d310c5e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "blob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+      "generatedPlist": true
+    },
+    {
+      "path": "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+      "blob": "55beb1eb97ab81dcc4b4ced53bd971d2066847be",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PacketTunnel/Info.plist",
+      "blob": "dff72c99a31b11ed3119cd388c63305a73e9bda2",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnel.entitlements",
+      "blob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnelProvider.swift",
+      "blob": "5521ee162257e0b8b4e0d79214bd11c652c02cad",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "blob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift",
+      "blob": "ea26c19f955ca0f2c6ab6308d3d15e0cfa50fdb7",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift",
+      "blob": "9a9b2a8eeda5297577d8a001170f03485664e811",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json",
+      "blob": "8157cb7e7fcda64616def52b3e12a5ea73552edd",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift",
+      "blob": "049faa5b8e86c73b1c63ef87deb8105d76120db6",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift",
+      "blob": "8761a750a507647f6b05da7e94c8eaf34522b0e0",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift",
+      "blob": "4dd2e46cc4b8278587605a0cbff26e3741395dea",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift",
+      "blob": "d461c70727b41861066d12a9e82a13eb5a8a4523",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "blob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "blob": "02295207fbd4ecbc8cbbb5da7881c07c4fb4c514",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "blob": "243865897f1911659ea51b9fc3f7066dd3d2e66f",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift",
+      "blob": "226817e59fc4aa302d4969ab618ae95ab1bde5bf",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RemoteIntegration/App/ImageFilterTabHostView.swift",
+      "blob": "4e23323519bb3fc8e3d22a7b0a00bbe973ea12b2",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RemoteIntegration/Extension/PacketTunnelProvider.swift",
+      "blob": "f7d8f6025a6844f7a7b6d08a7fcfb5b99f0cb563",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeHost/RuntimeHostApp.swift",
+      "blob": "bb0e01110fd20d571f4caa5077fdd848dd06105c",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "blob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeCorpusReplayTests.swift",
+      "blob": "50a1aa51df5131a401937fbfb237d4071ce50643",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeFailureProvenanceTests.swift",
+      "blob": "adb04f551fc1e7326645596c11092564a3940e19",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "blob": "deea2a17ccc4116858a7c4b50dc91176b0f61481",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNudeNetDecoderTests.swift",
+      "blob": "7b3790e174f92587034fe72e528513ef011ac258",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "blob": "843e432602a643a214e6a5e05a86424791faca1c",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/App.swift",
+      "blob": "07154ee41b0fce6b2b1113278798b8dd7eebdc6e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "blob": "df8b22adf57978d55591d18b9e01e0026e4fa1ae",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "blob": "9221102b4862d5175f926a526b38b620f986d018",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/Contents.json",
+      "blob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/CaptureSetupGateView.swift",
+      "blob": "abd703bba46a209bac4a5e13cbdcc9d55751e2fa",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/CaptureView.swift",
+      "blob": "3a9a6d9457c210b6b9e590e509f7566440fa3a2c",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/ComposeView.swift",
+      "blob": "f8e3b761c5289eeeb139e79cca932c02b050cc7e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/ImageFilterTabHostView.swift",
+      "blob": "08f6ab55e5183d75c7119b4eba643fda080421ff",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/PurelineRootConnectionView.swift",
+      "blob": "156474a2c300ddf8574822f9fe2890febb7efc66",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/RealtimeView.swift",
+      "blob": "a43db3dc6912972b4ea9bc89df352fb5bf97c7d9",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/RulesView.swift",
+      "blob": "37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/SetupView.swift",
+      "blob": "05e390906fca195070781c58d51a116bb4493538",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/VPNController.swift",
+      "blob": "cbb5566f99619ab3cad5d91ae2a7b59719826448",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/Sources/WebPreview.swift",
+      "blob": "2946ca532c3fa42b8802d4ae04ab06a94b75a96b",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/UITests/HTTrailFullStackUITests.swift",
+      "blob": "91671fde524fc9cc038cfd9cca87952dab00cf76",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "blob": "3c64dd1a98a3972428cbb3bdb74a0fbb502a4a16",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "blob": "df8c5ce917c6dc5f371ee83e6a822c23e86be083",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "blob": "fdf1a56c059c0c1a9a2748d842744993d1bc870b",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "blob": "be5ecd24d3bee92b1cd52b24f40342f71f8170e6",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "blob": "eb93ace7298691a8a8ae35004f24363396ee4db4",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "blob": "d5da56f37b07dfe84d0bbc4331c513d031e5fd57",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "blob": "1415441a34f6a0b0295a4fe3733e1961aa2966eb",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "blob": "9d00df82b4e6db5f82b03617ca72476834deb321",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "blob": "db7f04b2d9806fb4e855407e977ec8cded0b5d8f",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "blob": "9046852f0af96344733ad2e6aad0ad67808a5875",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "blob": "c98e106489490a8888edab39abe26060ab970082",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "blob": "1048e710b3bc97e39d620bc738ad9eb806cdf38e",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "blob": "96985a0efc72215887ace110c832c4f57b937b76",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "blob": "f23e4bf0c875263ace50b172413a5fe92fb3ba42",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "blob": "ceb2b898802827d7f87246f99e97772ee3672e61",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "blob": "645554d05030564eaa5f1c7dbdf076d6bab510cf",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/project.remote.yml",
+      "blob": "a0802e1e53b52ec9137524a082a41e8d67502afc",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "blob": "044dbd71a4e1b38d78c4e04f50797d52ed36f5ed",
+      "generatedPlist": false
+    },
+    {
+      "path": "iosapp/project.yml",
+      "blob": "674fbd9472c7d95bf55cca9fb8363ccfc815b058",
+      "generatedPlist": false
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "iosapp/RuntimeTests/NativeOriginal240ReplayTests.swift",
+      "sha256": "fd84b8ceb2460973dfce20d3a3af97efa7ad77a640ab251f135feb2f10ae4dc0"
+    },
+    {
+      "path": "iosapp/project.yml",
+      "sha256": "978dbf5a41c8d4b19b8155e0c555577a8017b24feee2b576f7ffeba1e6e8375d"
+    }
+  ],
+  "originals": 240,
+  "source_bytes": 11272063,
+  "all_hashes_verified": true,
+  "free_before": 4885266432,
+  "incremental_estimate_bytes": 536870912,
+  "immediate_OS_margin_bytes": 1073741824,
+  "phase": "staged",
+  "at": "2026-11-28T21:34:56.010164+00:00"
+}
