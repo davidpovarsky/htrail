@@ -1,6 +1,7 @@
 # Frozen zero-input numerical diagnosis
 
-Status: **source prepared for review; no diagnostic model session has run**.
+Status: **the first setup attempt stopped before any session; a narrow bootstrap
+correction is prepared for one authorized continuation**.
 This follows the preserved v2 `nonfinite-or-zero-output` warm-up failure in
 `CPU_MIXED_FP16_GELU_V2_RESULT_2026-11-28.md`. The goal is to establish the
 failure category and an observed precision boundary. It is not a qualification
@@ -92,11 +93,12 @@ OOM-kill increment stops subsequent work. Soft-limit events remain recorded.
 No concurrent Oracle model owner is allowed. The root agent must review and
 grant the exact source/plan before launch.
 
-Fourteen local pure controls cover finite/zero/nonfinite distinctions,
+Sixteen local pure controls cover finite/zero/nonfinite distinctions,
 JSON-safe summaries, strict shape/type/count/byte bounds, entire normalization
 chain selection including casts, shared producers, terminal priority and
 restoration of the graph's output declarations on hashing errors. These
-controls contain no actual model or ONNX Runtime session. The real graph
+controls also pin the dependency inventory scope and reject importable
+symlinks. They contain no actual model or ONNX Runtime session. The real graph
 audit and diagnostic calls remain pending.
 
 Receipts retain input hashes, source hashes, model identities, optimized and
@@ -106,3 +108,35 @@ in a separate owned output directory. Both previously rejected candidates
 and their qualification receipts remain unchanged. No follow-up precision
 repair, qualification run, fresh34, full pipeline or activation is included
 in this protocol.
+
+## Preserved setup failure and narrow continuation
+
+The first unit, from `1881ba1`, started on 29 November 2026 at 00:00:46.925 UTC
+and stopped at 00:00:51.010 UTC with `ModuleNotFoundError: onnx`. It parsed no
+graph, opened no session and attempted no forward. Peak cgroup memory was
+85,630,976 bytes; all recorded memory events were zero. The diagnostic had
+omitted the process-local package path used by the previously successful
+converter. No numerical conclusion follows from this setup failure.
+
+The correction reuses exactly
+`/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps`.
+It installs nothing and changes no active runtime environment. The frozen
+inventory SHA256 is
+`18869d2e92c7c6e905ce9e1f25445f63b0c4d8d2928c00a5a3938bc2f0d301ca`:
+1,061 importable Python/native files and distribution records, 13,436,462 bytes.
+Bundled backend test-model data is excluded and is never read by this program.
+The ONNX entry-point SHA256 is
+`d2a331a929d3697ab293c03c6e12a5483703965cff6dcfb435fb89981b3e9850`;
+the distribution METADATA SHA256 is
+`b1a48597a3dad5c3e62a70a914a9ceb10020366af0e54ccc4c1c3a282b615f57`.
+Both source and distribution must identify ONNX 1.17.0.
+
+Before adding that path, the diagnostic loads the existing NumPy and ORT
+modules and captures their entry paths, hashes and versions. The tooling root
+must contain only `bin`, `onnx`, and `onnx-1.17.0.dist-info`; its full importable
+inventory must still match. NumPy and ORT identities must remain unchanged
+after the ONNX import. The child environment already disables bytecode writes.
+All computation options, graphs, input tensor, boundary selection and budgets
+remain the same. An approved opt-in copy and separate `...-02` unit/output
+identity preserve the first attempt. The root grant permits this setup-only
+continuation once; another failure must stop and retain its receipts.

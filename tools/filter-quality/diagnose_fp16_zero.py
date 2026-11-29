@@ -24,6 +24,7 @@ MODEL_HASHES = {
 PHASES = ("static", "fp32", "candidate", "instrumented")
 MAX_OUTPUT_BYTES = 16 * 1024 * 1024
 MAX_OUTPUTS = 16
+TOOLING_ROOT = Path("/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps")
 
 
 def require(condition, reason):
@@ -47,6 +48,62 @@ def write_json(path, value):
     with Path(path).open("x") as handle:
         json.dump(value, handle, indent=2, allow_nan=False)
         handle.write("\n")
+
+
+def dependency_inventory(root):
+    """Pin importable files and distribution metadata; never traverse test models."""
+    result = []
+    for base, directories, names in os.walk(root):
+        relative = Path(base).relative_to(root)
+        if relative.parts == ("onnx", "backend", "test"):
+            directories[:] = [name for name in directories if name != "data"]
+        for name in sorted(names):
+            path = Path(base) / name
+            if not (path.suffix in {".py", ".pyi", ".pyc", ".so", ".pyd", ".dll", ".dylib"}
+                    or relative.parts and relative.parts[0] == "onnx-1.17.0.dist-info"):
+                continue
+            require(not path.is_symlink() and path.resolve().is_relative_to(root.resolve()), "dependency-symlink")
+            result.append({"path": str(path.relative_to(root)), "bytes": path.stat().st_size, "sha256": sha(path)})
+    return sorted(result, key=lambda row: row["path"])
+
+
+def bootstrap_graph_tooling(plan):
+    """Expose the converter's existing ONNX package only in this diagnostic process."""
+    import importlib.metadata
+    import numpy as np
+    import onnxruntime as ort
+    def identity(module):
+        path = Path(module.__file__).resolve()
+        require(not path.is_relative_to(TOOLING_ROOT.resolve()), "runtime-module-shadowed")
+        return {"path": str(path), "sha256": sha(path), "version": module.__version__}
+    before = {"numpy": identity(np), "onnxruntime": identity(ort)}
+    require(ort.__version__ == "1.27.0", "onnxruntime-version-changed")
+    proof = plan["dependency_manifest"]
+    path = Path(proof["path"])
+    require(path.stat().st_size == proof["bytes"] and sha(path) == proof["sha256"], "dependency-manifest-changed")
+    inventory = json.loads(path.read_text())
+    require(inventory["root"] == str(TOOLING_ROOT), "tooling-directory-changed")
+    expected_top = ["bin", "onnx", "onnx-1.17.0.dist-info"]
+    require(inventory["top_level_entries"] == expected_top and
+            sorted(p.name for p in TOOLING_ROOT.iterdir()) == expected_top, "unexpected-shadowing-tooling-entry")
+    require(dependency_inventory(TOOLING_ROOT) == inventory["files"], "tooling-source-inventory-changed")
+    if str(TOOLING_ROOT) not in sys.path:
+        sys.path.insert(0, str(TOOLING_ROOT))
+    import onnx
+    require(Path(onnx.__file__).resolve() == TOOLING_ROOT / "onnx/__init__.py", "unexpected-onnx-source")
+    distribution = importlib.metadata.distribution("onnx")
+    metadata = Path(distribution.locate_file("onnx-1.17.0.dist-info/METADATA")).resolve()
+    require(metadata == TOOLING_ROOT / "onnx-1.17.0.dist-info/METADATA", "unexpected-onnx-distribution")
+    require(onnx.__version__ == distribution.version == "1.17.0", "onnx-version-changed")
+    require(sys.modules["numpy"] is np and sys.modules["onnxruntime"] is ort, "runtime-module-object-replaced")
+    after = {"numpy": identity(np), "onnxruntime": identity(ort)}
+    require(before == after, "numpy-or-ort-shadowed-by-tooling")
+    return {"dependency_manifest_sha256": proof["sha256"], "importable_files_verified": len(inventory["files"]),
+            "onnx_path": str(Path(onnx.__file__).resolve()), "onnx_source_sha256": sha(onnx.__file__),
+            "onnx_version": onnx.__version__, "distribution_metadata_path": str(metadata),
+            "distribution_metadata_sha256": sha(metadata), "runtime_modules_before": before,
+            "runtime_modules_after": after, "runtime_modules_unchanged": True,
+            "package_install_or_active_environment_mutation": False}
 
 
 def verify(plan):
@@ -338,6 +395,7 @@ def run_phase(plan, phase, out):
         verify(plan)
         from runtime_contract import prepare_runtime
         prepare_runtime()
+        record["tooling"] = bootstrap_graph_tooling(plan)
         if phase == "static":
             record.update(static_graph_audit(plan, out))
         else:

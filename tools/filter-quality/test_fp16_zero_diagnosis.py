@@ -1,10 +1,12 @@
 import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
 
 from diagnose_fp16_zero import (
-    MAX_OUTPUT_BYTES, bounded_outputs, choose_boundaries, graph_core_sha, output_summary,
+    MAX_OUTPUT_BYTES, bounded_outputs, choose_boundaries, dependency_inventory, graph_core_sha, output_summary,
 )
 
 
@@ -178,6 +180,31 @@ class CoreIdentityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             graph_core_sha(model)
         self.assertEqual([x.data for x in model.graph.output], [b"embedding"])
+
+
+class DependencyInventoryTests(unittest.TestCase):
+    def test_code_and_metadata_pinned_bundled_test_models_excluded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = ["onnx/__init__.py", "onnx/native.so", "onnx/__pycache__/cache.pyc",
+                     "onnx-1.17.0.dist-info/METADATA", "onnx-1.17.0.dist-info/RECORD",
+                     "onnx/backend/test/data/irrelevant.py", "onnx/backend/test/data/fixture.onnx"]
+            for name in paths:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(name.encode())
+            actual = dependency_inventory(root)
+            self.assertEqual({x["path"] for x in actual}, set(paths[:5]))
+            self.assertEqual(actual, sorted(actual, key=lambda x: x["path"]))
+
+    def test_importable_symlink_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "onnx").mkdir()
+            (root / "source").write_text("test")
+            (root / "onnx/alias.py").symlink_to(root / "source")
+            with self.assertRaisesRegex(RuntimeError, "dependency-symlink"):
+                dependency_inventory(root)
 
 
 if __name__ == "__main__":

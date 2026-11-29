@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "phase": "static",
+  "started_utc": "2026-11-29T00:00:47.008497+00:00",
+  "complete": false,
+  "model_session_attempts": 0,
+  "model_sessions": 0,
+  "forward_attempts": 0,
+  "forward_returns": 0,
+  "image_calls": 0,
+  "source_script_sha256": "fb00af525e4699e46f7f92d916e3e2e72959475668cf5de755abaf53d04023e8",
+  "plan_sha256": "31aa3c24ddd2ca88ccf1d0dc21faa2b8f840558a86b1c88ef7ae7fdd62c74c7a",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-zero-diagnostic-20261128-01.service"
+  },
+  "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'onnx'",
+  "finished_utc": "2026-11-29T00:00:50.980747+00:00",
+  "wall_seconds": 3.972002347931266,
+  "peak_rss_kib": 20736,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}
