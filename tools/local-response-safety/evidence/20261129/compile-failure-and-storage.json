@@ -1,0 +1,222 @@
+{
+  "free_bytes": 3442278400,
+  "errors": [
+    "error: SwiftCompile normal arm64 /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca",
+    "error: Build failed",
+    "error: fatalError"
+  ],
+  "owned_sizes": [
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build",
+      "blocks_1k": 762684
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/artifacts",
+      "blocks_1k": 0
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out",
+      "blocks_1k": 597172
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts",
+      "blocks_1k": 86572
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/repositories",
+      "blocks_1k": 74164
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/debug",
+      "blocks_1k": 0
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out",
+      "blocks_1k": 597172
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/SDKStatCaches.noindex",
+      "blocks_1k": 14936
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/PCH",
+      "blocks_1k": 0
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex",
+      "blocks_1k": 245360
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products",
+      "blocks_1k": 57300
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/SDKExplicitPrecompiledModules",
+      "blocks_1k": 99420
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/v5",
+      "blocks_1k": 95516
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/ModuleCache.noindex",
+      "blocks_1k": 84612
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/CompilationCache.noindex",
+      "blocks_1k": 28
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build",
+      "blocks_1k": 618860
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build/Intermediates.noindex",
+      "blocks_1k": 332028
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build/Products",
+      "blocks_1k": 276512
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build/ProfileData",
+      "blocks_1k": 10320
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex",
+      "blocks_1k": 82488
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/106OIJIR29MPE",
+      "blocks_1k": 72
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/2EVDPOSVTMZ2Q",
+      "blocks_1k": 5744
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1ALKVIOHLB8AP",
+      "blocks_1k": 2704
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3PV53V56TDA4M",
+      "blocks_1k": 916
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1USP2EFS4OHI3",
+      "blocks_1k": 2168
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/2WZPMT7CDBN7Q",
+      "blocks_1k": 2668
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/D5YV181IFFKE",
+      "blocks_1k": 2704
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/38QMIKG5FXEDX",
+      "blocks_1k": 1040
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1O6DKLQF8F9J5",
+      "blocks_1k": 6232
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/7C68VJLS1FGU",
+      "blocks_1k": 2056
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1PNLIPY5BPN84",
+      "blocks_1k": 1012
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/2OGUKLQUEXF40",
+      "blocks_1k": 5624
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3IZG5H2UC20VO",
+      "blocks_1k": 72
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/16F03NZ5G8PEX",
+      "blocks_1k": 2360
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3FKKQKTWOQ1QN",
+      "blocks_1k": 72
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1T5RHTABPEZAK",
+      "blocks_1k": 2360
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3D7NJGF916WV5",
+      "blocks_1k": 4468
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/UJMUZE0036DT",
+      "blocks_1k": 892
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1G121YIHV8ACG",
+      "blocks_1k": 2360
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/2ATU8LJ531I87",
+      "blocks_1k": 5204
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1L8QMDKHKOW73",
+      "blocks_1k": 2440
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/IKCMTGTX58YH",
+      "blocks_1k": 72
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3TC0HT2EAQO5B",
+      "blocks_1k": 4400
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/IYWSQGQA0PH4",
+      "blocks_1k": 72
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/352NWHH09URGD",
+      "blocks_1k": 1096
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/27GCPKEBGMDDR",
+      "blocks_1k": 2860
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/HLHOMV54VAQW",
+      "blocks_1k": 2412
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/38RLRWRWSV467",
+      "blocks_1k": 2140
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1N0AFX3CT9MMT",
+      "blocks_1k": 2716
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/1KLPBR6M05SID",
+      "blocks_1k": 4688
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/3DNIU1N99LF7M",
+      "blocks_1k": 2040
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/237DA3RSHFCPA",
+      "blocks_1k": 2860
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex/2COKHJ8GETAMA",
+      "blocks_1k": 3960
+    }
+  ]
+}

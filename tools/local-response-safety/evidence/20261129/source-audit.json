@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "base": "794af151fe028283699309e1967f383e642da7e5",
+  "head": "9e5901cac459336634b8637e81139f17be6d4198",
+  "unchanged_trees_or_files": {
+    "iosapp/ImageFilterIntegration": true,
+    "iosapp/project.yml": true,
+    "iosapp/PacketTunnel/PacketTunnelProvider.swift": true,
+    "Vendor/AI-Image-Classifier": true
+  },
+  "packet_tunnel_upstream_certificate_verification": true,
+  "runtime_files": {
+    "Sources/HTTrailCore/Proxy/ProxyServer.swift": "f5b9f7c31c5a23cad1e1ef04398fa8ba604d42b74b2d3aae6329027efffd1b32",
+    "Sources/HTTrailCore/Proxy/ProxyHandlers.swift": "f6d39a878e740164f9169ad9c187d83594e7fb395240674bf9656d27ffd35ce6",
+    "Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift": "947a5d34e7e136d9cb38fb294b90bdbc8670d6b8b064d8d3a442006885e2f8c3",
+    "Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift": "c02b8b8b1c678ca6c08d38da297236b0f3ec65ba72acbff9dc78303ce6ada34c",
+    "Sources/HTTrailCore/Proxy/InterceptEngine.swift": "5afd7a4f9151f0ae9aea9c14e1c26fefa88f9987d6f200b51e0a303484d89f22",
+    "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift": "0f15ec98d5f82146a1d139911c059a6db9de36fce0638e379c299c1d54a23310",
+    "iosapp/PacketTunnel/ImageFilterProxyBridge.swift": "43da7ef6e13992002f42d7dcfc66f29f34325e4dc8b5b2ea9608157fa5078647"
+  },
+  "model_calls": 0
+}
