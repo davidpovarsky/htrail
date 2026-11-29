@@ -36,7 +36,15 @@ def main():
     })
     destination.mkdir(parents=True)
     inventory = []
-    for source, relative in sources.items():
+    copies = list(sources.items())
+    # Compile the same downstream policy into the real loopback test target.
+    # The repository's ordinary Core tests do not depend on ImageFilterCore;
+    # these additional cases are enabled only in this exact-source lab.
+    copies.extend((source, "Tests/HTTrailCoreTests/ProductPolicy/" + pathlib.Path(source).name)
+                  for source in [
+                      "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+                      "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift"])
+    for source, relative in copies:
         original = repository / source
         if not original.is_file() or original.is_symlink():
             raise SystemExit("missing or linked input: " + source)
@@ -66,7 +74,8 @@ let package = Package(name: "PurelineResponseSafetyLab", platforms: [.macOS(.v14
             .product(name: "SwiftASN1", package: "swift-asn1")
         ], path: "Sources/HTTrailCore", swiftSettings: [.swiftLanguageMode(.v5)]),
         .target(name: "ImageFilterCore", path: "Configuration"),
-        .testTarget(name: "HTTrailCoreTests", dependencies: ["HTTrailCore"], path: "Tests/HTTrailCoreTests"),
+        .testTarget(name: "HTTrailCoreTests", dependencies: ["HTTrailCore", "ImageFilterCore"], path: "Tests/HTTrailCoreTests",
+                    swiftSettings: [.define("PURELINE_IMAGE_POLICY_TESTS")]),
         .testTarget(name: "LocalPolicyTests", dependencies: ["HTTrailCore", "ImageFilterCore"], path: "PolicyTests")
     ])
 '''

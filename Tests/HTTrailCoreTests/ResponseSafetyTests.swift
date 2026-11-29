@@ -4,6 +4,9 @@ import NIOCore
 import NIOPosix
 import NIOHTTP1
 @testable import HTTrailCore
+#if PURELINE_IMAGE_POLICY_TESTS
+import ImageFilterCore
+#endif
 
 /// Real loopback HTTP, fake inspection only. A gated origin proves that the
 /// response head and first body chunk are delivered before the remaining body
@@ -282,6 +285,128 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+    #if PURELINE_IMAGE_POLICY_TESTS
+    func testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes() async throws {
+        let intentCases: [(String, [HeaderPair])] = [
+            ("text/plain", [HeaderPair(name: "Sec-Fetch-Dest", value: "image")]),
+            ("text/html", [HeaderPair(name: "Sec-Fetch-Dest", value: "image")]),
+            ("application/javascript", [HeaderPair(name: "Sec-Fetch-Dest", value: "image")]),
+            ("text/plain", [HeaderPair(name: "Accept", value: "image/avif,image/webp,image/*,*/*;q=.8")])
+        ]
+        for (type, headers) in intentCases {
+            let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: type)],
+                              prefix: Data([0xff, 0xd8, 0xff]) + Data("UNCHECKED".utf8),
+                              suffix: Data("-COMPLETE-IMAGE".utf8), chunked: true, configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                server.streamingResponseInspector = { request, response in
+                    calls.increment()
+                    defer { admission.release(id: PurelineImageResponsePolicy.inspectionID(request)) }
+                    XCTAssertTrue(response.body.starts(with: [0xff, 0xd8, 0xff]))
+                    return PurelineImageResponsePolicy.placeholder(response: response, reason: "fake-inspector-blocked")
+                }
+            }) { lab in
+                try await lab.request(headers: headers)
+                await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+                XCTAssertTrue(lab.client.events.isEmpty, "No uninspected head or image prefix may be relayed")
+                XCTAssertEqual(calls.value, 0)
+                try await lab.gate.release()
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(calls.value, 1)
+                XCTAssertEqual(lab.client.values("X-HTTrail-Image-Filter"), ["fake-inspector-blocked"])
+                XCTAssertNil(lab.client.bytes.range(of: Data("UNCHECKED".utf8)))
+                XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+                XCTAssertNil(lab.client.failure)
+            }
+        }
+    }
+
+    func testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection() async throws {
+        let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+        try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/plain"),
+                                    HeaderPair(name: "X-Origin-Preserved", value: "exact")],
+                          prefix: Data([0xff, 0xd8, 0xff]), suffix: Data("FAKE-JPEG-FIXTURE".utf8), configure: { server, _ in
+            Self.configureProductPolicy(server, admission: admission)
+            server.streamingResponseInspector = { request, response in
+                calls.increment()
+                defer { admission.release(id: PurelineImageResponsePolicy.inspectionID(request)) }
+                return PurelineImageResponsePolicy.correctedAllowedRasterResponse(response)
+            }
+        }) { lab in
+            try await lab.request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+            await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+            XCTAssertTrue(lab.client.events.isEmpty)
+            try await lab.gate.release()
+            await self.fulfillment(of: [lab.client.completed], timeout: 5)
+            XCTAssertEqual(calls.value, 1)
+            XCTAssertEqual(lab.client.values("Content-Type"), ["image/jpeg"])
+            XCTAssertEqual(lab.client.values("X-Origin-Preserved"), ["exact"])
+            XCTAssertEqual(lab.client.bytes, lab.gate.allBytes)
+            XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+        }
+    }
+
+    func testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages() async throws {
+        let cases: [(String, [HeaderPair], Bool)] = [
+            ("text/css", [HeaderPair(name: "Sec-Fetch-Dest", value: "style"), HeaderPair(name: "Accept", value: "image/*,*/*")], false),
+            ("application/javascript", [HeaderPair(name: "Sec-Fetch-Dest", value: "script"), HeaderPair(name: "Accept", value: "image/png")], false),
+            ("text/html", [HeaderPair(name: "Accept", value: "text/html,application/xhtml+xml,image/avif,image/webp,*/*;q=.8")], true)
+        ]
+        for (type, headers, document) in cases {
+            let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: type)], configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                server.streamingResponseInspector = { _, response in calls.increment(); return response }
+            }) { lab in
+                try await lab.request(headers: headers)
+                await self.fulfillment(of: [lab.client.firstBodyArrived], timeout: 5)
+                XCTAssertFalse(lab.gate.released)
+                XCTAssertEqual(lab.client.bytes, lab.gate.prefix)
+                XCTAssertEqual(lab.client.values("X-Pureline-Embedded-Images"), document ? ["contained-local"] : [])
+                XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+                try await lab.gate.release()
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(calls.value, 0)
+                XCTAssertEqual(lab.client.bytes, lab.gate.allBytes)
+            }
+        }
+    }
+
+    func testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff() async throws {
+        for flags in [(false, true), (true, false)] {
+            let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/html")],
+                              prefix: Data([0xff, 0xd8, 0xff]), configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission, enabled: flags.0, configurationEnabled: flags.1)
+                server.streamingResponseInspector = { _, response in calls.increment(); return response }
+            }) { lab in
+                try await lab.request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+                await self.fulfillment(of: [lab.client.firstBodyArrived], timeout: 5)
+                XCTAssertFalse(lab.gate.released)
+                XCTAssertEqual(lab.client.values("Content-Type"), ["text/html"])
+                XCTAssertTrue(lab.client.values("X-Pureline-Embedded-Images").isEmpty)
+                try await lab.gate.release()
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(lab.client.bytes, lab.gate.allBytes)
+                XCTAssertEqual(calls.value, 0); XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            }
+        }
+    }
+
+    private static func configureProductPolicy(_ server: ProxyServer, admission: PurelineInspectionAdmissionController,
+                                               enabled: Bool = true, configurationEnabled: Bool = true) {
+        var config = PurelineFilterConfiguration.builtIn; config.enabled = configurationEnabled
+        let configuration = config
+        server.streamingResponseDispositionPolicy = { request, metadata in
+            PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: configuration,
+                enabled: enabled, availableMemoryBytes: .max, admission: admission).disposition
+        }
+        server.streamingResponseFallbackPolicy = { _, cause in
+            PurelineImageResponsePolicy.safetyFallback(configuration: configuration, enabled: enabled, cause: cause)
+        }
+    }
+    #endif
+
     private static func fallback(_ cause: StreamingResponseSafetyFailure) -> CapturedResponse {
         CapturedResponse(statusCode: 409, reasonPhrase: "Conflict", httpVersion: "HTTP/1.1",
             headers: [HeaderPair(name: "Content-Type", value: "text/plain"),
@@ -428,12 +553,13 @@ private final class SafetyLab: @unchecked Sendable {
         }.connect(host: "127.0.0.1", port: proxy.boundPort).get()
         let result = Client(channel: channel, collector: collector); clients.append(result); return result
     }
-    func request(using selected: Client? = nil, method: HTTPMethod = .GET) async throws {
+    func request(using selected: Client? = nil, method: HTTPMethod = .GET, headers: [HeaderPair] = []) async throws {
         let connection = selected ?? clients[0]
         let port = origin!.localAddress!.port!
         let body = method == .POST ? Data("upload".utf8) : Data()
         let head = HTTPRequestHead(version: .http1_1, method: method, uri: "http://127.0.0.1:\(port)/fixture",
-            headers: HTTPHeaders([("Host", "127.0.0.1:\(port)"), ("Content-Length", String(body.count)), ("Connection", "close")]))
+            headers: HTTPHeaders([("Host", "127.0.0.1:\(port)"), ("Content-Length", String(body.count)), ("Connection", "close")]
+                + headers.map { ($0.name, $0.value) }))
         connection.channel.write(NIOAny(HTTPClientRequestPart.head(head)), promise: nil)
         if !body.isEmpty {
             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)

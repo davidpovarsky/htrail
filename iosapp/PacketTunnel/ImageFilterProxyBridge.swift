@@ -119,11 +119,12 @@ enum ImageFilterProxyBridge {
     ) async -> BreakpointEdit? {
         let config = withStateLock { currentSnapshot?.configuration } ?? .builtIn
         guard DirectImageFilterSettings.isEnabled, config.enabled else { return nil }
-        let contentType = response.contentType?.split(separator: ";", maxSplits: 1).first
+        let declaredContentType = response.contentType?.split(separator: ";", maxSplits: 1).first
             .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
         guard !response.body.isEmpty, response.body.count <= config.pipeline.maximumImageBytes else {
             return failureEdit(action: config.failurePolicy.imageTooLarge, response: response, reason: "image-size")
         }
+        let contentType = PurelineImageResponsePolicy.rasterMediaType(response.body) ?? declaredContentType
         guard ImageSniffer.isRaster(data: response.body, contentType: contentType) else {
             return failureEdit(action: config.failurePolicy.classifierError, response: response, reason: "invalid-image")
         }
@@ -181,6 +182,9 @@ enum ImageFilterProxyBridge {
                 logger.debug(
                     "Allowed image people=\(decision.personCount, privacy: .public) womanScore=\(decision.highestWomanScore ?? -1, privacy: .public)"
                 )
+                if let corrected = PurelineImageResponsePolicy.correctedAllowedRasterResponse(response) {
+                    return BreakpointEdit(response: corrected)
+                }
                 return nil
             }
 

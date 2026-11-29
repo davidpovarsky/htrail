@@ -91,10 +91,103 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         }
     }
 
-    private func request(method: String = "GET") -> CapturedRequest {
+    func testImageDestinationOverridesMisdeclaredTextAndDocumentTypes() {
+        for type in ["text/plain", "text/html", "application/xhtml+xml", "application/javascript", "text/css", "application/octet-stream", ""] {
+            let admission = PurelineInspectionAdmissionController()
+            let request = request(headers: [HeaderPair(name: "sEc-FeTcH-DeSt", value: " Image ")])
+            let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
+                headers: [HeaderPair(name: "Content-Type", value: type), HeaderPair(name: "Content-Length", value: "23")])
+            let result = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: .builtIn,
+                enabled: true, availableMemoryBytes: .max, admission: admission)
+            guard case .inspect(let maximum, let fallback) = result.disposition else {
+                XCTFail("Image destination must inspect even when declared \(type)"); continue
+            }
+            XCTAssertEqual(maximum, PurelineFilterConfiguration.builtIn.pipeline.maximumImageBytes)
+            XCTAssertNotNil(fallback); XCTAssertEqual(admission.snapshot().inFlightBytes, 23)
+            admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
+            XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+        }
+    }
+
+    func testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination() {
+        for accept in ["image/avif,image/webp,image/*,*/*;q=0.8", "IMAGE/PNG", "image/jpeg; q=1, text/html;q=0"] {
+            XCTAssertTrue(PurelineImageResponsePolicy.requestsImage(request(headers: [HeaderPair(name: "Accept", value: accept)])))
+        }
+        for accept in ["*/*", "image/png;q=0", "text/html,application/xhtml+xml,image/avif,image/webp,*/*;q=.8", "image/png,text/css", "image/jpeg,application/json", "image/", ""] {
+            XCTAssertFalse(PurelineImageResponsePolicy.requestsImage(request(headers: [HeaderPair(name: "Accept", value: accept)])))
+        }
+        for destination in ["document", "style", "script", "empty", ""] {
+            XCTAssertFalse(PurelineImageResponsePolicy.requestsImage(request(headers: [
+                HeaderPair(name: "Sec-Fetch-Dest", value: destination),
+                HeaderPair(name: "Accept", value: "image/png,image/*,*/*")
+            ])), "A present destination must not be replaced by Accept")
+        }
+        XCTAssertFalse(PurelineImageResponsePolicy.requestsImage(request(headers: [
+            HeaderPair(name: "Accept", value: "image/png"), HeaderPair(name: "Accept", value: "text/html")
+        ])), "Every Accept field participates")
+    }
+
+    func testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded() {
+        let request = request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+        let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
+            headers: [HeaderPair(name: "Content-Type", value: "text/html"), HeaderPair(name: "Content-Length", value: "23")])
+        for flags in [(false, true), (true, false)] {
+            var config = PurelineFilterConfiguration.builtIn; config.enabled = flags.1
+            let admission = PurelineInspectionAdmissionController()
+            let result = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: config,
+                enabled: flags.0, availableMemoryBytes: .max, admission: admission)
+            guard case .stream = result.disposition else { XCTFail("OFF must remain transparent"); continue }
+            XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+        }
+        let admission = PurelineInspectionAdmissionController()
+        let result = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: .builtIn,
+            enabled: true, availableMemoryBytes: 0, admission: admission)
+        guard case .respond(let safe) = result.disposition else { return XCTFail("Image intent cannot bypass memory protection") }
+        XCTAssertEqual(safe.header("X-HTTrail-Image-Filter"), "memory-pressure")
+        XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+    }
+
+    func testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage() {
+        let samples: [(Data, String)] = [
+            (Data([0xff, 0xd8, 0xff, 0xe0]), "image/jpeg"),
+            (Data([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), "image/png"),
+            (Data("GIF89a".utf8), "image/gif"),
+            (Data("RIFF0000WEBP".utf8), "image/webp"),
+            (Data([0x49, 0x49, 0x2a, 0x00]), "image/tiff"),
+            (Data([0, 0, 0, 16]) + Data("ftypheic".utf8), "image/heic"),
+            (Data([0, 0, 0, 16]) + Data("ftypavif".utf8), "image/avif")
+        ]
+        for (bytes, expected) in samples {
+            XCTAssertEqual(PurelineImageResponsePolicy.rasterMediaType(bytes), expected)
+            XCTAssertEqual(PurelineImageResponsePolicy.rasterMediaType(bytes + Data(repeating: 1, count: 1024)), expected)
+        }
+        for bytes in [Data(), Data([0xff, 0xd8]), Data("<svg></svg>".utf8), Data("0000ftypisom".utf8), Data("unknown".utf8)] {
+            XCTAssertNil(PurelineImageResponsePolicy.rasterMediaType(bytes))
+        }
+    }
+
+    func testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders() {
+        let bytes = Data([0xff, 0xd8, 0xff]) + Data("FAKE-FIXTURE-NOT-A-DECODER-TEST".utf8)
+        let original = CapturedResponse(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
+            headers: [HeaderPair(name: "Content-Type", value: "text/plain"),
+                      HeaderPair(name: "content-type", value: "application/octet-stream"),
+                      HeaderPair(name: "Content-Length", value: String(bytes.count)),
+                      HeaderPair(name: "Content-Security-Policy", value: "default-src 'none'"),
+                      HeaderPair(name: "ETag", value: "fixture")], body: bytes, timestamp: Date())
+        let corrected = PurelineImageResponsePolicy.correctedAllowedRasterResponse(original)
+        XCTAssertEqual(corrected?.body, original.body)
+        XCTAssertEqual(corrected?.headers.filter { $0.name.caseInsensitiveCompare("Content-Type") == .orderedSame }.map(\.value), ["image/jpeg"])
+        XCTAssertEqual(corrected?.header("Content-Length"), String(bytes.count))
+        XCTAssertEqual(corrected?.header("Content-Security-Policy"), "default-src 'none'")
+        XCTAssertEqual(corrected?.header("ETag"), "fixture")
+        XCTAssertEqual(original.contentType, "text/plain")
+        XCTAssertNil(corrected.flatMap(PurelineImageResponsePolicy.correctedAllowedRasterResponse))
+    }
+
+    private func request(method: String = "GET", headers: [HeaderPair] = []) -> CapturedRequest {
         CapturedRequest(method: method, url: "https://fixture.invalid/document", scheme: "https",
             host: "fixture.invalid", port: 443, path: "/document", httpVersion: "HTTP/1.1",
-            headers: [], body: Data(), timestamp: Date())
+            headers: headers, body: Data(), timestamp: Date())
     }
     private func decide(_ metadata: StreamingResponseMetadata, method: String = "GET",
                         config: PurelineFilterConfiguration = .builtIn, enabled: Bool = true,

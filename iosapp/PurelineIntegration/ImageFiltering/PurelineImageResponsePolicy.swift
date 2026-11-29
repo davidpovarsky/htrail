@@ -38,7 +38,7 @@ public enum PurelineImageResponsePolicy {
         guard enabled, configuration.enabled else {
             return Decision(disposition: .stream, reason: nil, failsOpen: false)
         }
-        if isDocument(metadata) {
+        if isDocument(metadata), !requestsImage(request) {
             // A separate enforced policy intersects with every origin policy;
             // never replace CSP or report-only headers. Local containment blocks
             // data/blob image URLs without buffering or rewriting the document.
@@ -109,6 +109,78 @@ public enum PurelineImageResponsePolicy {
                                     httpVersion: response.httpVersion, headers: response.headers), reason: reason)
     }
 
+    /// Request intent is an additional required-inspection signal. In
+    /// particular, an image response labelled as text must not become a plain
+    /// stream. Accept is only a fallback for clients without Fetch Metadata;
+    /// ordinary navigation Accept values also list image types and must not
+    /// turn HTML, stylesheets, or scripts into image inspection buffers.
+    public static func requestsImage(_ request: CapturedRequest) -> Bool {
+        let destinations = request.headers.filter {
+            $0.name.caseInsensitiveCompare("Sec-Fetch-Dest") == .orderedSame
+        }
+        if !destinations.isEmpty {
+            return destinations.contains {
+                $0.value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "image"
+            }
+        }
+        var hasImage = false
+        for header in request.headers where header.name.caseInsensitiveCompare("Accept") == .orderedSame {
+            for range in header.value.split(separator: ",") {
+                let parts = range.split(separator: ";", omittingEmptySubsequences: false)
+                guard let first = parts.first else { continue }
+                let media = first.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                let excluded = parts.dropFirst().contains { parameter in
+                    let pair = parameter.split(separator: "=", maxSplits: 1)
+                    return pair.count == 2
+                        && pair[0].trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "q"
+                        && Double(pair[1].trimmingCharacters(in: .whitespacesAndNewlines)) == 0
+                }
+                if excluded || media.isEmpty { continue }
+                if media.hasPrefix("image/"), media.count > "image/".count { hasImage = true }
+                else if media != "*/*" { return false }
+            }
+        }
+        return hasImage
+    }
+
+    /// A bounded signature hint, never a decoding or safety verdict. The
+    /// classifier still validates the complete bytes and configured evidence.
+    public static func rasterMediaType(_ body: Data) -> String? {
+        let prefix = Array(body.prefix(16))
+        if prefix.starts(with: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]) { return "image/png" }
+        if prefix.starts(with: [0xff, 0xd8, 0xff]) { return "image/jpeg" }
+        if prefix.starts(with: Array("GIF87a".utf8)) || prefix.starts(with: Array("GIF89a".utf8)) { return "image/gif" }
+        if prefix.count >= 12, prefix[0..<4].elementsEqual("RIFF".utf8),
+           prefix[8..<12].elementsEqual("WEBP".utf8) { return "image/webp" }
+        if prefix.starts(with: [0x42, 0x4d]) { return "image/bmp" }
+        if prefix.starts(with: [0x49, 0x49, 0x2a, 0x00]) || prefix.starts(with: [0x4d, 0x4d, 0x00, 0x2a]) { return "image/tiff" }
+        if prefix.starts(with: [0x00, 0x00, 0x01, 0x00]) { return "image/x-icon" }
+        if prefix.count >= 12, prefix[4..<8].elementsEqual("ftyp".utf8) {
+            switch String(bytes: prefix[8..<12], encoding: .ascii) {
+            case "heic", "heix", "hevc", "hevx": return "image/heic"
+            case "mif1", "msf1": return "image/heif"
+            case "avif", "avis": return "image/avif"
+            default: break // A generic ISO media container can be a video.
+            }
+        }
+        return nil
+    }
+
+    /// Call only after an allow verdict. Correcting a proven raster's MIME
+    /// preserves its body and all other headers; it never admits unchecked
+    /// bytes or converts an unsupported representation into an allow verdict.
+    public static func correctedAllowedRasterResponse(_ response: CapturedResponse) -> CapturedResponse? {
+        guard let actual = rasterMediaType(response.body) else { return nil }
+        let types = response.headers.filter { $0.name.caseInsensitiveCompare("Content-Type") == .orderedSame }
+        if types.count == 1,
+           types[0].value.split(separator: ";", maxSplits: 1).first?
+            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == actual { return nil }
+        var result = response
+        result.headers.removeAll { $0.name.caseInsensitiveCompare("Content-Type") == .orderedSame }
+        result.headers.append(HeaderPair(name: "Content-Type", value: actual))
+        return result
+    }
+
     private static func failure(_ action: PurelineFilterConfiguration.FailureAction,
                                 metadata: StreamingResponseMetadata, reason: String) -> Decision {
         Decision(disposition: action == .block ? .respond(placeholder(metadata: metadata, reason: reason)) : .stream,
@@ -116,6 +188,7 @@ public enum PurelineImageResponsePolicy {
     }
 
     private static func isPlausibleImage(request: CapturedRequest, metadata: StreamingResponseMetadata) -> Bool {
+        if requestsImage(request) { return true }
         if let contentType = metadata.header("Content-Type")?.lowercased() {
             if contentType.hasPrefix("image/") { return true }
             if !contentType.isEmpty && !contentType.hasPrefix("application/octet-stream") { return false }
