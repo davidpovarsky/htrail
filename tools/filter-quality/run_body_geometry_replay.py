@@ -150,6 +150,34 @@ def resource_snapshot(cgroup_path):
     return result
 
 
+def final_observation_failures(snapshot, remaining, expected_pid):
+    failures = []
+    if remaining != [str(expected_pid)]:
+        failures.append("final-process-ownership")
+    try:
+        for key in ("memory.peak", "memory.current", "pids.current"):
+            if not isinstance(snapshot[key], str) or int(snapshot[key]) < 0:
+                raise ValueError(key)
+        if int(snapshot["pids.current"]) != 1:
+            failures.append("final-task-ownership")
+        for key in ("memory.events", "cpu.stat"):
+            if not isinstance(snapshot[key], str):
+                raise ValueError(key)
+            values = dict(line.split() for line in snapshot[key].splitlines())
+            if any(int(value) < 0 for value in values.values()):
+                raise ValueError(key)
+            if key == "memory.events":
+                if any(name not in values for name in ("high", "max", "oom", "oom_kill")):
+                    raise ValueError(key)
+                if any(int(values[name]) for name in ("max", "oom", "oom_kill")):
+                    failures.append("unit-memory-limit-or-oom-event")
+            elif "usage_usec" not in values:
+                raise ValueError(key)
+    except (KeyError, TypeError, ValueError):
+        failures.append("final-resource-observation-unavailable")
+    return failures
+
+
 def generated_animation(source, format_name):
     from PIL import Image
     with Image.open(source) as opened:
@@ -531,16 +559,23 @@ def supervise(plan, plan_path):
                PURELINE_CLASSIFIER_SOURCE="/srv/pureline-poc/source", PURELINE_RUNTIME_ROOT="/srv/pureline-poc")
 
     def stop():
-        if child is not None and child.poll() is None:
-            try:
-                os.killpg(child.pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
-            try:
-                child.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                os.killpg(child.pid, signal.SIGKILL)
-                child.wait()
+        try:
+            if child is not None and child.poll() is None:
+                try:
+                    os.killpg(child.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                try:
+                    child.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(child.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    child.wait(timeout=5)
+            return None
+        except BaseException as error:
+            return {"type": type(error).__name__, "detail": str(error)[:160]}
 
     def signal_stop(number, frame):
         stop()
@@ -584,15 +619,24 @@ def supervise(plan, plan_path):
     except BaseException as error:
         failure = {"type": type(error).__name__, "detail": str(error)[:240]}
     finally:
-        stop()
+        cleanup_error = stop()
+        resources_after = resource_snapshot(observed["path"])
+        try:
+            remaining = (Path(observed["path"]) / "cgroup.procs").read_text().split()
+        except OSError:
+            remaining = None
+        final_failures = final_observation_failures(resources_after, remaining, os.getpid())
+        if failure is None and (cleanup_error or final_failures):
+            failure = {"type": "FinalObservationFailure", "detail": ",".join(final_failures), "cleanup_error": cleanup_error}
         receipt = {"schema": 1, "started_utc": started, "finished_utc": utc(), "observed_cgroup": observed,
                    "plan_sha256": sha(plan_path), "runtime_identity": plan["runtime_identity"],
                    "passed": failure is None and len(records) == 6 and all(r["passed"] for r in records),
                    "phases": records, "infrastructure_error": failure, "new_independent_accuracy_samples": 0,
                    "production_or_release_authorized": False,
-                   "resources_before": resources_before, "resources_after": resource_snapshot(observed["path"]),
+                   "resources_before": resources_before, "resources_after": resources_after,
+                   "cleanup_error": cleanup_error, "final_observation_failures": final_failures,
                    "phase_process_reaped": child is None or child.poll() is not None,
-                   "remaining_cgroup_processes": (Path(observed["path"]) / "cgroup.procs").read_text().split()}
+                   "remaining_cgroup_processes": remaining}
         write_json(output / "runner-summary.json", receipt)
     return 0 if receipt["passed"] else 1
 

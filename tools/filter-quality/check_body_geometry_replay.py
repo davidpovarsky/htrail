@@ -220,6 +220,16 @@ def main():
             rejects(lambda: ledger.call("person"), "out-of-case")
             assert ledger.calls == Counter(person=1)
         check("one-out-of-case-warmup-per-model", warmup)
+        def final_ownership():
+            snapshot = {"memory.peak": "100", "memory.current": "90", "pids.current": "1",
+                        "memory.events": "low 0\nhigh 3\nmax 0\noom 0\noom_kill 0\n", "cpu.stat": "usage_usec 200\n"}
+            assert not replay.final_observation_failures(snapshot, ["7"], 7)
+            assert "final-process-ownership" in replay.final_observation_failures(snapshot, ["7", "8"], 7)
+            assert "final-resource-observation-unavailable" in replay.final_observation_failures(
+                dict(snapshot, **{"memory.peak": {"unavailable": "FileNotFoundError"}}), ["7"], 7)
+            assert "unit-memory-limit-or-oom-event" in replay.final_observation_failures(
+                dict(snapshot, **{"memory.events": "high 0\nmax 1\noom 0\noom_kill 0\n"}), ["7"], 7)
+        check("final-resource-and-process-observations-are-mandatory", final_ownership)
         for mode in ("identity", "wrong-body", "extra-load"):
             child = root / mode
             child.mkdir()

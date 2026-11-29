@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import base64
 from datetime import datetime, timezone
 import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
+import subprocess
 
 
 HERE = Path(__file__).resolve().parent
@@ -50,19 +51,38 @@ def canonical(value):
 
 
 def json_write(path, value):
-    with path.open("x") as stream:
-        json.dump(value, stream, ensure_ascii=False, indent=2, allow_nan=False)
-        stream.write("\n")
+    write_owned(path, (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode())
+
+
+def owner_command(source, payload=None):
+    result = subprocess.run(["runuser", "-u", "ubuntu", "--", "/usr/bin/python3", "-c", source],
+                            input=json.dumps(payload), text=True, capture_output=True, timeout=20)
+    if result.returncode:
+        raise RuntimeError("owned-stage-writer-failed: " + result.stderr[-600:])
+
+
+def write_owned(path, data):
+    relative = str(path.relative_to(STAGE))
+    payload = {"root": str(STAGE), "relative": relative, "base64": base64.b64encode(data).decode(),
+               "sha256": hashlib.sha256(data).hexdigest()}
+    owner_command("""import base64,hashlib,json,os,pathlib,sys
+p=json.load(sys.stdin);root=pathlib.Path(p['root']);target=root/p['relative']
+assert os.getuid()==1001 and target.resolve().is_relative_to(root.resolve()) and not target.exists()
+data=base64.b64decode(p['base64'],validate=True);assert hashlib.sha256(data).hexdigest()==p['sha256']
+target.parent.mkdir(parents=True,exist_ok=True)
+with target.open('xb') as stream:stream.write(data)
+target.chmod(0o644)
+assert hashlib.sha256(target.read_bytes()).hexdigest()==p['sha256']
+""", payload)
 
 
 def copy_checked(source, relative, expected=None):
     if source.is_symlink() or (expected and sha(source) != expected):
         raise RuntimeError("source-byte-mismatch: " + str(source))
     target = STAGE / relative
-    target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
         raise RuntimeError("stage-file-already-exists")
-    shutil.copyfile(source, target)
+    write_owned(target, source.read_bytes())
     if sha(source) != sha(target):
         raise RuntimeError("copy-byte-mismatch")
     return sha(target)
@@ -99,8 +119,8 @@ def static_rows(records, data):
 def main():
     parser = argparse.ArgumentParser()
     parser.parse_args()
-    if os.getuid() != 1001:
-        raise RuntimeError("stage-as-existing-ubuntu-owner")
+    if os.getuid() != 0:
+        raise RuntimeError("authorized-reader-with-separate-existing-owner-writer-required")
     if STAGE.exists():
         raise RuntimeError("stage-must-be-new")
     if sha(BASE / "runtime-manifest.json") != BASE_MANIFEST_SHA or sha(BASE.parent / "config.toml") != BASE_CONFIG_SHA:
@@ -110,7 +130,7 @@ def main():
         raise RuntimeError("qualified-base-identity")
     if sha(HERE / "downstream/coverage_pipeline.py") != COVERAGE_SHA:
         raise RuntimeError("candidate-coverage-not-frozen")
-    STAGE.mkdir()
+    owner_command("import json,pathlib,sys,os;p=json.load(sys.stdin);assert os.getuid()==1001;pathlib.Path(p).mkdir()", str(STAGE))
     product = {}
     for relative, expected in old["files"].items():
         source = BASE / relative
@@ -132,7 +152,7 @@ def main():
     auxiliary += ["corpus/" + values[0] for values in CHALLENGES.values()]
     for relative in auxiliary:
         copy_checked(HERE / relative, relative)
-    (STAGE / "candidate.toml").write_text(owned_config((BASE.parent / "config.toml").read_text()))
+    write_owned(STAGE / "candidate.toml", owned_config((BASE.parent / "config.toml").read_text()).encode())
     baselines = {}
     for name, expected in BASELINES.items():
         if name == "fourth34_reused":
@@ -144,8 +164,7 @@ def main():
         if hashlib.sha256(data).hexdigest() != expected:
             raise RuntimeError("qualified-baseline-byte-mismatch")
         target = STAGE / "baselines" / (name + ".json")
-        target.parent.mkdir(exist_ok=True)
-        target.write_bytes(data)
+        write_owned(target, data)
         baselines[name] = json.loads(data)
     main_manifest = json.loads((STAGE / "corpus/main.json").read_text())
     excluded = {row["id"] for row in json.loads((STAGE / "composition-audit.json").read_text())["excluded"]}
@@ -185,7 +204,8 @@ def main():
         raise RuntimeError("existing-svg-runtime-missing")
     svg_files = {str(path.relative_to(svg_root)): sha(path) for path in sorted(svg_root.rglob("*"))
                  if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"}
-    (STAGE / ".vendor-svg").symlink_to(svg_root, target_is_directory=True)
+    owner_command("import json,pathlib,sys,os;p=json.load(sys.stdin);assert os.getuid()==1001;pathlib.Path(p[0]).symlink_to(p[1],target_is_directory=True)",
+                  [str(STAGE / ".vendor-svg"), str(svg_root)])
     contract = json.loads((STAGE / "runtime-contract.json").read_text())
     external = {str(Path("/srv/pureline-poc/source") / name): digest for name, digest in contract["classifier_files"].items()}
     external.update({str(Path("/srv/pureline-poc") / name): digest for name, digest in contract["external_files"].items()})
@@ -237,12 +257,15 @@ def main():
                "source_manifest_identity": identity, "review_plan_sha256": sha(STAGE / "review-plan.json"),
                "product_files": len(product), "stage_files": len(stage_files), "changed_product_files": changed,
                "corpus_rows": {name: len(suite["rows"]) for name, suite in suites.items()},
-               "svg_dependency_files": len(svg_files), "actual_model_sessions": 0, "actual_model_forwards": 0}
+               "svg_dependency_files": len(svg_files), "reader_uid": os.getuid(), "writer_uid": 1001,
+               "source_permissions_modified": False, "actual_model_sessions": 0, "actual_model_forwards": 0}
     json_write(STAGE / "preparation-receipt.json", receipt)
-    for path in sorted(STAGE.rglob("*"), reverse=True):
-        if not path.is_symlink():
-            path.chmod(0o555 if path.is_dir() else 0o444)
-    STAGE.chmod(0o555)
+    owner_command("""import json,os,pathlib,sys
+root=pathlib.Path(json.load(sys.stdin));assert os.getuid()==1001
+for path in sorted(root.rglob('*'),reverse=True):
+ if not path.is_symlink():path.chmod(0o555 if path.is_dir() else 0o444)
+root.chmod(0o555)
+""", str(STAGE))
     print(json.dumps(receipt))
 
 
