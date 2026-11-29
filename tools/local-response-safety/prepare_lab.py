@@ -24,10 +24,11 @@ def main():
     destination = pathlib.Path(args.destination).resolve()
     if destination.exists():
         raise SystemExit("destination must be new; prior evidence is retained")
-    tracked = subprocess.check_output(["git", "-C", str(repository), "ls-files", "Sources/HTTrailCore"], text=True).splitlines()
+    tracked = subprocess.check_output(["git", "-C", str(repository), "ls-files", "Sources/HTTrailCore", "Sources/CZlib"], text=True).splitlines()
     sources = {name: name for name in tracked}
     sources.update({
         "Tests/HTTrailCoreTests/ResponseSafetyTests.swift": "Tests/HTTrailCoreTests/ResponseSafetyTests.swift",
+        "Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift": "Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift",
         "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift": "Configuration/PurelineFilterConfiguration.swift",
         "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift": "PolicyTests/PurelineInspectionAdmissionController.swift",
         "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift": "PolicyTests/PurelineImageResponsePolicy.swift",
@@ -62,7 +63,8 @@ import PackageDescription
 let package = Package(name: "PurelineResponseSafetyLab", platforms: [.macOS(.v14)],
 ''' + dependencies + '''
     targets: [
-        .target(name: "HTTrailCore", dependencies: [
+        .systemLibrary(name: "CZlib"),
+        .target(name: "HTTrailCore", dependencies: ["CZlib",
             .product(name: "NIOCore", package: "swift-nio"),
             .product(name: "NIOPosix", package: "swift-nio"),
             .product(name: "NIOHTTP1", package: "swift-nio"),

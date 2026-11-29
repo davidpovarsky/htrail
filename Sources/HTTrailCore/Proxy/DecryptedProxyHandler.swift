@@ -576,6 +576,62 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             var output = response
             output.headers.append(contentsOf: additions)
             return output
+        case .probeImage(let failureResponse, let additions, let requiresImage):
+            if request.method.caseInsensitiveCompare("HEAD") == .orderedSame
+                || response.statusCode == 204 || response.statusCode == 304
+                || (100..<200).contains(response.statusCode) {
+                var output = response; output.headers.append(contentsOf: additions); return output
+            }
+            do {
+                let prefix = try RequiredImagePrefix(headers: response.headers)
+                defer { prefix.release() }
+                var offset = 0
+                var kind = RequiredImagePrefixKind.pending
+                repeat {
+                    let size = min(4096, min(response.body.count - offset, prefix.remainingEncodedBytes))
+                    let end = offset + size
+                    kind = try prefix.append(Data(response.body[offset..<end]), final: end == response.body.count)
+                    offset = end
+                } while kind == .pending
+                if kind == .nonImage {
+                    guard !requiresImage else { return failureResponse }
+                    var output = response; output.headers.append(contentsOf: additions); return output
+                }
+                guard case .image(let mime) = kind else { return failureResponse }
+                let headers = RequiredImagePrefix.inspectionHeaders(response.headers, mime: mime)
+                let actualMetadata = StreamingResponseMetadata(statusCode: response.statusCode,
+                    reasonPhrase: response.reasonPhrase, httpVersion: response.httpVersion, headers: headers)
+                let imageDisposition = responseDispositionPolicy?(request, actualMetadata) ?? .respond(failureResponse)
+                switch imageDisposition {
+                case .respond(let output): return output
+                case .inspect(let maximumBytes, let inspectionFailure):
+                    let fallback = inspectionFailure ?? failureResponse
+                    guard response.bodyTruncated != true, let inspector = responseInspector else { return fallback }
+                    var body = try prefix.startImage(maximumBytes: maximumBytes)
+                    while offset < response.body.count {
+                        let end = min(response.body.count, offset + 16384)
+                        body.append(try prefix.appendImage(Data(response.body[offset..<end]),
+                                                          remainingOutputBytes: maximumBytes - body.count))
+                        offset = end
+                    }
+                    body.append(try prefix.finishImage(remainingOutputBytes: maximumBytes - body.count))
+                    var output = response; output.headers = headers; output.body = body
+                    do { return try await inspector(request, output) ?? fallback }
+                    catch { return fallback }
+                case .stream, .streamAppendingHeaders, .probeImage:
+                    return responseFallbackPolicy?(request, .inspectionUnavailable) == nil ? response : failureResponse
+                }
+            } catch {
+                let cause: StreamingResponseSafetyFailure
+                switch error as? RequiredImagePrefixFailure {
+                case .capacity: cause = .prefixCapacity
+                case .deadline: cause = .prefixDeadline
+                case .unsupportedEncoding, .invalidEncoding, .incompleteEncoding: cause = .prefixEncoding
+                default: cause = .prefixLimit
+                }
+                _ = responseFallbackPolicy?(request, cause)
+                return failureResponse
+            }
         case .respond(let replacement):
             return replacement
         case .inspect(let maximumBytes, let failureResponse):
@@ -587,7 +643,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             guard let inspector = responseInspector else {
                 return failureResponse ?? responseFallbackPolicy?(request, .inspectionUnavailable) ?? response
             }
-            do { return try await inspector(request, response) ?? response }
+            do { return try await inspector(request, response) ?? failureResponse ?? responseFallbackPolicy?(request, .inspectionUnavailable) ?? response }
             catch { return failureResponse ?? responseFallbackPolicy?(request, .inspectionFailed) ?? response }
         }
     }

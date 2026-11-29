@@ -81,6 +81,14 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private var inspectionLimit: Int?
     private var inspectionFailureResponse: CapturedResponse?
     private var inspectionBuffer = Data()
+    private var imagePrefix: RequiredImagePrefix?
+    private var prefixFailureResponse: CapturedResponse?
+    private var prefixNonImageHeaders: [HeaderPair] = []
+    private var prefixRequiresImage = false
+    private var prefixDeadline: Scheduled<Void>?
+    private var prefixIsDecodingImage = false
+    private var requiredAtHead = false
+    private var nonImagePrefixVerified = false
     private var upstreamHead: HTTPResponseHead?
     private var requestSent = false
     private var responseBytes = 0
@@ -127,8 +135,14 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     }
 
     func handlerAdded(context: ChannelHandlerContext) {
+        clientChannel.closeFuture.hop(to: context.eventLoop).whenComplete { [weak self] _ in
+            guard let self, !self.completed else { return }
+            self.finish(context: context, success: false)
+        }
         if context.channel.isActive { sendRequest(context: context) }
     }
+
+    func handlerRemoved(context: ChannelHandlerContext) { clearPrefix() }
 
     func channelActive(context: ChannelHandlerContext) { sendRequest(context: context) }
 
@@ -137,7 +151,13 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private func sendRequest(context: ChannelHandlerContext) {
         guard !requestSent else { return }
         requestSent = true
-        context.write(wrapOutboundOut(.head(requestHead)), promise: nil)
+        var outboundHead = requestHead
+        let request = capturedRequestProvider?() ?? captured
+        if responseFallbackPolicy?(request, .inspectionUnavailable) != nil {
+            let headers = outboundHead.headers.map { HeaderPair(name: $0.name, value: $0.value) }
+            outboundHead.headers.replaceOrAdd(name: "Accept-Encoding", value: RequiredImageAcceptEncoding.supported(headers))
+        }
+        context.write(wrapOutboundOut(.head(outboundHead)), promise: nil)
         if requestBody.readableBytes > 0 {
             context.write(wrapOutboundOut(.body(.byteBuffer(requestBody))), promise: nil)
         }
@@ -171,6 +191,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                 httpVersion: "HTTP/\(head.version.major).\(head.version.minor)", headers: capturedHeaders
             )
             let request = capturedRequestProvider?() ?? captured
+            requiredAtHead = responseFallbackPolicy?(request, .inspectionUnavailable) != nil
             let disposition: StreamingResponseDisposition
             if let policy = responseDispositionPolicy { disposition = policy(request, metadata) }
             else if let limit = responseInspectionPolicy?(request, metadata) { disposition = .inspect(maximumBytes: limit) }
@@ -187,6 +208,21 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                 // Keep upstreamHead unchanged for origin framing/reuse checks.
                 // The next body part follows the normal bounded streaming path.
                 sendHead(clientHead)
+            case .probeImage(let fallback, let additions, let requiresImage):
+                if isHeadRequest || head.status.code == 204 || head.status.code == 304 || (100..<200).contains(Int(head.status.code)) {
+                    var clientHead = head
+                    for header in additions { clientHead.headers.add(name: header.name, value: header.value) }
+                    sendHead(clientHead)
+                } else {
+                    prefixFailureResponse = fallback; prefixNonImageHeaders = additions; prefixRequiresImage = requiresImage
+                    do {
+                        imagePrefix = try RequiredImagePrefix(headers: capturedHeaders)
+                        prefixDeadline = context.eventLoop.scheduleTask(in: .seconds(18)) { [weak self] in
+                            guard let self, self.imagePrefix != nil, !self.prefixIsDecodingImage, !self.completed else { return }
+                            self.failPrefix(.deadline, context: context)
+                        }
+                    } catch { failPrefix(error, context: context) }
+                }
             case .respond(let response):
                 finishReplacement(response, context: context)
             case .inspect(let limit, let failureResponse):
@@ -204,11 +240,27 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             }
 
         case .body(var chunk):
-            let available = chunk.readableBytes
-            responseBytes += available
+            responseBytes += chunk.readableBytes
+            if headSent, !requiredAtHead, !nonImagePrefixVerified,
+               responseFallbackPolicy?(capturedRequestProvider?() ?? captured, .inspectionIncomplete) != nil {
+                // Bytes sent while OFF cannot be recalled. Once ON, do not
+                // continue a body whose prefix was never checked.
+                finish(context: context, success: false); return
+            }
+            if imagePrefix != nil && !prefixIsDecodingImage {
+                resolvePrefix(chunk: &chunk, final: false, context: context)
+                if completed || (imagePrefix != nil && !prefixIsDecodingImage) { return }
+            }
+            if let limit = inspectionLimit, prefixIsDecodingImage, let imagePrefix {
+                do {
+                    let bytes = Data(chunk.readBytes(length: chunk.readableBytes) ?? [])
+                    inspectionBuffer.append(try imagePrefix.appendImage(bytes, remainingOutputBytes: limit - inspectionBuffer.count))
+                } catch { failPrefix(error, context: context) }
+                return
+            }
             if let limit = inspectionLimit {
-                if available <= limit - inspectionBuffer.count {
-                    if let bytes = chunk.readBytes(length: available) { inspectionBuffer.append(contentsOf: bytes) }
+                if chunk.readableBytes <= limit - inspectionBuffer.count {
+                    if let bytes = chunk.readBytes(length: chunk.readableBytes) { inspectionBuffer.append(contentsOf: bytes) }
                     break
                 }
                 if let failureResponse = inspectionFailureResponse ?? responseFallbackPolicy?(capturedRequestProvider?() ?? captured, .inspectionIncomplete) {
@@ -226,6 +278,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                     inspectionBuffer.removeAll(keepingCapacity: false)
                 }
             }
+            let available = chunk.readableBytes
             if capturedBytes < captureCap, available > 0 {
                 let room = captureCap - capturedBytes
                 let take = min(room, available)
@@ -241,9 +294,106 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
 
         case .end:
             responseEnded = true
+            if imagePrefix != nil && !prefixIsDecodingImage {
+                var empty = context.channel.allocator.buffer(capacity: 0)
+                resolvePrefix(chunk: &empty, final: true, context: context)
+                if completed { return }
+            }
+            if prefixIsDecodingImage, let imagePrefix, let limit = inspectionLimit {
+                do { inspectionBuffer.append(try imagePrefix.finishImage(remainingOutputBytes: limit - inspectionBuffer.count)) }
+                catch { failPrefix(error, context: context); return }
+            }
             if inspectionLimit != nil { finishInspection(context: context) }
             else { finish(context: context, success: true) }
         }
+    }
+
+    private func resolvePrefix(chunk: inout ByteBuffer, final: Bool, context: ChannelHandlerContext) {
+        guard let prefix = imagePrefix, let originalHead = upstreamHead else { return }
+        do {
+            repeat {
+                let count = min(chunk.readableBytes, min(4096, prefix.remainingEncodedBytes))
+                let input = Data(chunk.readBytes(length: count) ?? [])
+                let result = try prefix.append(input, final: final && chunk.readableBytes == 0)
+                switch result {
+                case .pending:
+                    if chunk.readableBytes == 0 { return }
+                case .nonImage:
+                    guard !prefixRequiresImage else {
+                        failPrefix(RequiredImagePrefixFailure.undecidedLimit, context: context); return
+                    }
+                    let bytes = prefix.takeNonImageBytes()
+                    var head = originalHead
+                    for field in prefixNonImageHeaders { head.headers.add(name: field.name, value: field.value) }
+                    capturedHeaders = head.headers.map { HeaderPair(name: $0.name, value: $0.value) }
+                    clearPrefix(); nonImagePrefixVerified = true
+                    sendHead(head); forwardPrefix(bytes)
+                    return
+                case .image(let mime):
+                    prefixDeadline?.cancel(); prefixDeadline = nil
+                    let request = capturedRequestProvider?() ?? captured
+                    let headers = RequiredImagePrefix.inspectionHeaders(capturedHeaders, mime: mime)
+                    let metadata = StreamingResponseMetadata(statusCode: Int(status.code), reasonPhrase: status.reasonPhrase,
+                        httpVersion: "HTTP/\(version.major).\(version.minor)", headers: headers)
+                    let disposition = responseDispositionPolicy?(request, metadata)
+                        ?? .respond(prefixFailureResponse!)
+                    switch disposition {
+                    case .respond(let response): finishReplacement(response, context: context)
+                    case .inspect(let limit, let failure):
+                        guard limit > 0, responseInspector != nil else {
+                            failPrefix(RequiredImagePrefixFailure.imageSize, context: context); return
+                        }
+                        inspectionLimit = limit
+                        inspectionFailureResponse = failure ?? prefixFailureResponse
+                        capturedHeaders = headers
+                        inspectionBuffer = try prefix.startImage(maximumBytes: limit)
+                        prefixIsDecodingImage = true
+                    case .stream, .streamAppendingHeaders, .probeImage:
+                        if responseFallbackPolicy?(request, .inspectionUnavailable) == nil {
+                            // The explicit product OFF state can stop filtering
+                            // while this prefix is in flight. Preserve bytes.
+                            let bytes = prefix.takeOriginalBytes()
+                            clearPrefix(); requiredAtHead = false
+                            sendHead(originalHead); forwardPrefix(bytes)
+                        } else {
+                            failPrefix(RequiredImagePrefixFailure.undecidedLimit, context: context)
+                        }
+                    }
+                    return
+                }
+            } while !completed
+        } catch { failPrefix(error, context: context) }
+    }
+
+    private func forwardPrefix(_ bytes: Data) {
+        guard !bytes.isEmpty else { return }
+        let room = max(0, captureCap - capturedBytes)
+        captureBuffer.append(bytes.prefix(room)); capturedBytes += bytes.count
+        if bytes.count > room { truncated = true }
+        var buffer = clientChannel.allocator.buffer(capacity: bytes.count)
+        buffer.writeBytes(bytes)
+        lastWrite = clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))))
+    }
+
+    private func failPrefix(_ error: Error, context: ChannelHandlerContext) {
+        let cause: StreamingResponseSafetyFailure
+        switch error as? RequiredImagePrefixFailure {
+        case .capacity: cause = .prefixCapacity
+        case .deadline: cause = .prefixDeadline
+        case .unsupportedEncoding, .invalidEncoding, .incompleteEncoding: cause = .prefixEncoding
+        default: cause = .prefixLimit
+        }
+        let currentFallback = responseFallbackPolicy?(capturedRequestProvider?() ?? captured, cause)
+        guard let response = inspectionFailureResponse ?? prefixFailureResponse ?? currentFallback else {
+            clearPrefix(); finish(context: context, success: false); return
+        }
+        finishReplacement(response, context: context)
+    }
+
+    private func clearPrefix() {
+        prefixDeadline?.cancel(); prefixDeadline = nil
+        imagePrefix?.release(); imagePrefix = nil
+        prefixNonImageHeaders = []; prefixIsDecodingImage = false; prefixRequiresImage = false
     }
 
     func channelReadComplete(context: ChannelHandlerContext) {
@@ -288,8 +438,17 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
 
     private func finish(context: ChannelHandlerContext, success: Bool) {
         guard !completed else { return }
+        if imagePrefix != nil && !prefixIsDecodingImage {
+            failPrefix(RequiredImagePrefixFailure.incompleteEncoding, context: context); return
+        }
         if inspectionLimit != nil {
-            if success { finishInspection(context: context); return }
+            if success {
+                if prefixIsDecodingImage, let imagePrefix, let limit = inspectionLimit {
+                    do { inspectionBuffer.append(try imagePrefix.finishImage(remainingOutputBytes: limit - inspectionBuffer.count)) }
+                    catch { failPrefix(error, context: context); return }
+                }
+                finishInspection(context: context); return
+            }
             if let failureResponse = inspectionFailureResponse ?? responseFallbackPolicy?(capturedRequestProvider?() ?? captured, .inspectionIncomplete) {
                 finishReplacement(failureResponse, context: context)
                 return
@@ -327,10 +486,12 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         }
         completed = true
         inspectionLimit = nil
+        clearPrefix()
         let original = CapturedResponse(
             statusCode: Int(head.status.code), reasonPhrase: head.status.reasonPhrase,
             httpVersion: "HTTP/\(head.version.major).\(head.version.minor)",
-            headers: capturedHeaders, body: inspectionBuffer, timestamp: Date()
+            headers: capturedHeaders.filter { $0.name.caseInsensitiveCompare("Content-Length") != .orderedSame },
+            body: inspectionBuffer, timestamp: Date()
         )
         let request = capturedRequestProvider?() ?? captured
         let upstreamChannel = context.channel
@@ -339,7 +500,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         inspectionBuffer.removeAll(keepingCapacity: false)
         Task {
             let output: CapturedResponse
-            do { output = try await inspector(request, original) ?? original }
+            do { output = try await inspector(request, original) ?? failureResponse ?? self.responseFallbackPolicy?(request, .inspectionUnavailable) ?? original }
             catch { output = failureResponse ?? self.responseFallbackPolicy?(request, .inspectionFailed) ?? original }
             self.sink.record(Flow(id: self.flowID, request: request, response: self.captureVersion(output),
                                   state: .completed, startedAt: self.startedAt, endedAt: Date(), secure: self.secure))
@@ -356,6 +517,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         guard !completed else { return }
         completed = true
         inspectionLimit = nil
+        clearPrefix()
         inspectionBuffer.removeAll(keepingCapacity: false)
         let request = capturedRequestProvider?() ?? captured
         let preview = captureVersion(response)

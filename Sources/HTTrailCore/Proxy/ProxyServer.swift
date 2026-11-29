@@ -51,6 +51,10 @@ public enum StreamingResponseDisposition: Sendable {
     /// original body byte. Existing fields (including duplicate policies) are
     /// preserved. This does not reserve an inspection buffer or call an inspector.
     case streamAppendingHeaders([HeaderPair])
+    /// Required filtering: withhold the head while a bounded decoded prefix
+    /// distinguishes a nonimage stream from an image that needs inspection.
+    /// These additions are applied only after a nonimage decision.
+    case probeImage(failureResponse: CapturedResponse, nonImageHeaders: [HeaderPair] = [], requiresImage: Bool = false)
     case inspect(maximumBytes: Int, failureResponse: CapturedResponse? = nil)
     case respond(CapturedResponse)
 }
@@ -62,6 +66,10 @@ public enum StreamingResponseSafetyFailure: String, Sendable {
     case inspectionUnavailable = "inspection-unavailable"
     case inspectionIncomplete = "inspection-incomplete"
     case inspectionFailed = "inspection-failed"
+    case prefixCapacity = "prefix-capacity"
+    case prefixLimit = "prefix-limit"
+    case prefixEncoding = "prefix-encoding"
+    case prefixDeadline = "prefix-deadline"
 }
 /// Returning a response requires safety for this request at the time of the
 /// call. Nil preserves Capture's existing editing/fail-open behavior.

@@ -14,9 +14,10 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
                       HeaderPair(name: "Content-Encoding", value: "gzip")]
         let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1", headers: origin)
         let decision = decide(metadata, admission: admission)
-        guard case .streamAppendingHeaders(let additions) = decision.disposition else {
-            return XCTFail("HTML must use the pre-body header-only streaming path")
+        guard case .probeImage(_, let additions, let requiresImage) = decision.disposition else {
+            return XCTFail("HTML must verify its bounded prefix before its header-only streaming path")
         }
+        XCTAssertFalse(requiresImage)
         XCTAssertEqual(additions.map(\.name), ["Content-Security-Policy", "Cache-Control", "X-Pureline-Embedded-Images"])
         XCTAssertEqual(additions.map(\.value), ["img-src http: https:", "no-store", "contained-local"])
         XCTAssertEqual(metadata.headers.map(\.name), origin.map(\.name))
@@ -59,7 +60,8 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         for type in ["text/css", "application/javascript", "text/javascript", "application/json", "text/plain", "text/html-other", ""] {
             let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
                 headers: type.isEmpty ? [] : [HeaderPair(name: "Content-Type", value: type)])
-            guard case .stream = decide(metadata).disposition else { XCTFail("Non-document \(type) must be unchanged"); continue }
+            guard case .probeImage(_, let additions, let requiresImage) = decide(metadata).disposition else { XCTFail("Non-document \(type) needs bounded prefix verification"); continue }
+            XCTAssertTrue(additions.isEmpty); XCTAssertFalse(requiresImage)
         }
     }
 
@@ -213,7 +215,7 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         }
         let apiError = StreamingResponseMetadata(statusCode: 404, reasonPhrase: "Not Found", httpVersion: "HTTP/1.1",
             headers: [HeaderPair(name: "Content-Type", value: "application/json")])
-        guard case .stream = decide(apiError).disposition else { return XCTFail("Ordinary API errors remain unchanged") }
+        guard case .probeImage = decide(apiError).disposition else { return XCTFail("Ordinary API errors need prefix verification before unchanged streaming") }
     }
 
     func testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults() throws {
@@ -253,7 +255,7 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         let request = request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
         let fixtures: [(Int, [HeaderPair], UInt64)] = [
             (206, [HeaderPair(name: "Content-Type", value: "image/png")], .max),
-            (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Encoding", value: "gzip")], .max),
+            (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Encoding", value: "identity"), HeaderPair(name: "Content-Length", value: "-1")], .max),
             (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Length", value: String(config.pipeline.maximumImageBytes + 1))], .max),
             (200, [HeaderPair(name: "Content-Type", value: "image/png")], 0)
         ]

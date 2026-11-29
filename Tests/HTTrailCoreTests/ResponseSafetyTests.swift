@@ -440,6 +440,189 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+
+    func testHeaderlessImagePrefixWithholdsHeadForAbsentEmptyAndWildcardIntent() async throws {
+        let cases: [[HeaderPair]] = [[], [HeaderPair(name: "Accept", value: "*/*")],
+            [HeaderPair(name: "Sec-Fetch-Dest", value: "empty")],
+            [HeaderPair(name: "Sec-Fetch-Dest", value: ""), HeaderPair(name: "Accept", value: "*/*")]]
+        for headers in cases {
+            let admission = PurelineInspectionAdmissionController(), calls = SafetyCount()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/plain")],
+                              prefix: Data([0xff,0xd8]), suffix: Data([0xff]) + Data("UNCHECKED".utf8),
+                              chunked: true, configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                server.streamingResponseInspector = { request, response in
+                    calls.increment(); admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
+                    XCTAssertEqual(response.contentType, "image/jpeg")
+                    return PurelineImageResponsePolicy.placeholder(response: response, reason: "fake-prefix-block")
+                }
+            }) { lab in
+                try await lab.request(headers: headers)
+                await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+                XCTAssertTrue(lab.client.events.isEmpty); XCTAssertEqual(calls.value, 0)
+                try await lab.gate.release()
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(lab.client.values("X-HTTrail-Image-Filter"), ["fake-prefix-block"])
+                XCTAssertNil(lab.client.bytes.range(of: Data("UNCHECKED".utf8))); XCTAssertEqual(calls.value, 1)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.bytes, 0)
+                XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            }
+        }
+    }
+
+    func testEncodedNonImageStreamsExactBytesBeforeCompletionAndPreservesPolicies() async throws {
+        let raw = Self.prefixFixture("text", "gzip")
+        let admission = PurelineInspectionAdmissionController(), calls = SafetyCount()
+        try await withLab(headers: originHeaders + [HeaderPair(name: "Content-Encoding", value: "gzip")],
+                          prefix: Data(raw.dropLast(8)), suffix: Data(raw.suffix(8)), chunked: true,
+                          configure: { server, _ in
+            Self.configureProductPolicy(server, admission: admission)
+            server.streamingResponseInspector = { _, response in calls.increment(); return response }
+        }) { lab in
+            try await lab.request(headers: [HeaderPair(name: "Accept-Encoding", value: "gzip, br, deflate;q=0.5")])
+            await self.fulfillment(of: [lab.client.firstBodyArrived], timeout: 5)
+            XCTAssertFalse(lab.gate.released)
+            XCTAssertEqual(lab.client.bytes, Data(raw.dropLast(8)))
+            XCTAssertEqual(lab.client.values("Content-Encoding"), ["gzip"])
+            XCTAssertEqual(lab.client.values("Content-Security-Policy"), ["default-src 'self'", "script-src 'none'", "img-src http: https:"])
+            XCTAssertEqual(lab.gate.requestHeader("Accept-Encoding"), ["gzip, deflate;q=0.5, identity"])
+            try await lab.gate.release(); await self.fulfillment(of: [lab.client.completed], timeout: 5)
+            XCTAssertEqual(lab.client.bytes, raw); XCTAssertEqual(calls.value, 0)
+            XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+        }
+    }
+
+    func testCompressedMisdeclaredAndDeclaredImageInspectExactDecodedBytes() async throws {
+        for type in ["text/plain", "image/jpeg"] {
+            let raw = Self.prefixFixture("image", "gzip"), expected = Self.prefixFixture("image", "raw")
+            let admission = PurelineInspectionAdmissionController(), calls = SafetyCount()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: type), HeaderPair(name: "Content-Encoding", value: "gzip")],
+                              prefix: Data(raw.prefix(16)), suffix: Data(raw.dropFirst(16)), chunked: true,
+                              configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                server.streamingResponseInspector = { request, response in
+                    calls.increment(); admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
+                    XCTAssertEqual(response.body, expected); XCTAssertNil(response.header("Content-Encoding"))
+                    return PurelineImageResponsePolicy.placeholder(response: response, reason: "fake-decoded-block")
+                }
+            }) { lab in
+                try await lab.request(); await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+                XCTAssertTrue(lab.client.events.isEmpty)
+                try await lab.gate.release(); await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(calls.value, 1)
+                XCTAssertEqual(lab.client.values("X-HTTrail-Image-Filter"), ["fake-decoded-block"])
+                XCTAssertNil(lab.client.bytes.range(of: expected)); XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+            }
+        }
+    }
+
+    func testSyntheticHeaderlessImageCannotBypassCommonFinalPrefixPolicy() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("pureline-prefix-synthetic-\(UUID().uuidString)")
+        let original = Data([0xff,0xd8,0xff]) + Data("UNCHECKED".utf8)
+        try original.write(to: file); defer { try? FileManager.default.removeItem(at: file) }
+        let admission = PurelineInspectionAdmissionController(), calls = SafetyCount()
+        try await withLab(configure: { server, engine in
+            var rule = InterceptRule(); rule.kind = .mapLocal; rule.urlPattern = "*"
+            rule.localFilePath = file.path; rule.localContentType = "text/plain"; engine.setRules([rule])
+            Self.configureProductPolicy(server, admission: admission)
+            server.streamingResponseFallbackPolicy = { _, cause in cause == .advancedResponseEditing ? nil : Self.fallback(cause) }
+            server.streamingResponseInspector = { request, response in
+                calls.increment(); admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
+                XCTAssertEqual(response.body, original)
+                return PurelineImageResponsePolicy.placeholder(response: response, reason: "synthetic-prefix-block")
+            }
+        }) { lab in
+            try await lab.request(); await self.fulfillment(of: [lab.client.completed], timeout: 5)
+            XCTAssertEqual(calls.value, 1); XCTAssertEqual(lab.gate.requests.value, 0)
+            XCTAssertEqual(lab.client.values("X-HTTrail-Image-Filter"), ["synthetic-prefix-block"])
+            XCTAssertNil(lab.client.bytes.range(of: Data("UNCHECKED".utf8)))
+            XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+        }
+    }
+
+    func testThirtyTwoCriticalResourcesStreamBeforeOriginCompletion() async throws {
+        let admission = PurelineInspectionAdmissionController(), calls = SafetyCount()
+        try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/css")],
+                          prefix: Data("body { color: blue; }".utf8), suffix: Data(" /* end */".utf8), chunked: true,
+                          configure: { server, _ in
+            Self.configureProductPolicy(server, admission: admission)
+            server.streamingResponseInspector = { _, response in calls.increment(); return response }
+        }) { lab in
+            lab.gate.prefixSent.expectedFulfillmentCount = 32
+            var clients: [SafetyLab.Client] = []
+            for _ in 0..<32 { clients.append(try await lab.newClient()) }
+            for client in clients { try await lab.request(using: client) }
+            await self.fulfillment(of: [lab.gate.prefixSent] + clients.map(\.collector.firstBodyArrived), timeout: 10)
+            XCTAssertFalse(lab.gate.released)
+            for client in clients { XCTAssertEqual(client.collector.bytes, lab.gate.prefix); XCTAssertEqual(client.collector.status, 200) }
+            XCTAssertEqual(calls.value, 0); XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+            try await lab.gate.release()
+            await self.fulfillment(of: clients.map(\.collector.completed), timeout: 10)
+            for client in clients { XCTAssertEqual(client.collector.bytes, lab.gate.allBytes) }
+        }
+    }
+
+    func testPendingPrefixDisconnectAndStalledOriginReleaseOwners() async throws {
+        for disconnect in [true, false] {
+            let admission = PurelineInspectionAdmissionController()
+            let observed = XCTestExpectation(description: "prefix terminal observed")
+            try await withLab(prefix: Data("     ".utf8), suffix: Data("more".utf8), chunked: true, configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                if !disconnect { server.upstreamIdleTimeout = .milliseconds(100) }
+                server.streamingResponseObserver = { _, _ in observed.fulfill() }
+            }) { lab in
+                let client = try await lab.newClient()
+                try await lab.request(using: client); await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+                XCTAssertTrue(client.collector.events.isEmpty)
+                if disconnect { try await client.channel.close().get() }
+                await self.fulfillment(of: [observed], timeout: 5)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.bytes, 0)
+                if !disconnect {
+                    await self.fulfillment(of: [client.collector.completed], timeout: 5)
+                    XCTAssertNil(client.collector.bytes.range(of: Data("more".utf8)))
+                }
+            }
+        }
+    }
+
+    func testRequiredPrefixMissingInspectorAndUnknownEncodingAreSafe() async throws {
+        for encoding in ["identity", "br"] {
+            let admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/plain"), HeaderPair(name: "Content-Encoding", value: encoding)],
+                              prefix: Data([0xff,0xd8,0xff]) + Data("UNCHECKED".utf8), configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+            }) { lab in
+                try await lab.request(); await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertNil(lab.client.bytes.range(of: Data("UNCHECKED".utf8)))
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.owners, 0)
+                XCTAssertEqual(RequiredImagePrefixBudget.shared.snapshot.bytes, 0)
+            }
+        }
+    }
+
+    func testDisabledCapturePreservesExactAcceptEncodingAndBody() async throws {
+        let admission = PurelineInspectionAdmissionController()
+        try await withLab(configure: { server, _ in Self.configureProductPolicy(server, admission: admission, enabled: false) }) { lab in
+            try await lab.request(headers: [HeaderPair(name: "Accept-Encoding", value: "br;q=0.7, zstd, identity;q=0")])
+            await self.fulfillment(of: [lab.client.firstBodyArrived], timeout: 5)
+            XCTAssertEqual(lab.gate.requestHeader("Accept-Encoding"), ["br;q=0.7, zstd, identity;q=0"])
+            try await lab.gate.release(); await self.fulfillment(of: [lab.client.completed], timeout: 5)
+            XCTAssertEqual(lab.client.bytes, lab.gate.allBytes)
+        }
+    }
+
+    private static func prefixFixture(_ name: String, _ encoding: String) -> Data {
+        Data(base64Encoded: prefixFixtures[name]![encoding]!)!
+    }
+    private static let prefixFixtures: [String: [String: String]] = [
+        "text": ["raw": "Ym9keSB7IGNvbG9yOiBibHVlOyB9Cm5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQgbm9ybWFsLWNzcy1jb250ZW50IG5vcm1hbC1jc3MtY29udGVudCBub3JtYWwtY3NzLWNvbnRlbnQg", "gzip": "H4sIAAAAAAACA0vKT6lUqFZIzs/JL7JSSMopTbVWqOXKyy/KTczRTS4u1k3OzytJzStRGBUaFRoVGhUaFRqGQgCqZ7Q0BgYAAA==", "deflate": "eJxLyk+pVKhWSM7PyS+yUkjKKU21Vqjlyssvyk3M0U0uLtZNzs8rSc0rURgVGhUaFRoVGhUahkIA+eFNuw=="],
+        "image": ["raw": "/9j/UkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkVSRVFVSVJFRC1JTUFHRS1GSVhUVVJFUkVRVUlSRUQtSU1BR0UtRklYVFVSRVJFUVVJUkVELUlNQUdFLUZJWFRVUkU=", "gzip": "H4sIAAAAAAACA/t/43+Qa2CoZ5Cri66nr6O7q66bZ0RIaJDrqOio6KjoqOio6KjoqOio6KjoqOjwFAUA0ulX9AMLAAA=", "deflate": "eJz7f+N/kGtgqGeQq4uup6+ju6uum2dESGiQ66joqOio6KjoqOio6KjoqOio6Kjo8BQFAIZAJYQ="]
+    ]
+
     private static func configureProductPolicy(_ server: ProxyServer, admission: PurelineInspectionAdmissionController,
                                                enabled: Bool = true, configurationEnabled: Bool = true) {
         var config = PurelineFilterConfiguration.builtIn; config.enabled = configurationEnabled
@@ -450,6 +633,9 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
         }
         server.streamingResponseFallbackPolicy = { _, cause in
             PurelineImageResponsePolicy.safetyFallback(configuration: configuration, enabled: enabled, cause: cause)
+        }
+        server.streamingResponseObserver = { request, _ in
+            admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
         }
     }
     #endif
@@ -534,31 +720,37 @@ private final class SafetyOriginGate: @unchecked Sendable {
     let prefixSent = XCTestExpectation(description: "origin prefix flushed")
     let requests = SafetyCount()
     let headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool, status: HTTPResponseStatus
-    private let lock = NSLock(); private var channel: Channel?, didRelease = false
+    private let lock = NSLock(); private var channels: [Channel] = [], didRelease = false
+    private var observedRequestHeaders: [HeaderPair] = []
     init(headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool, status: HTTPResponseStatus) {
         self.headers = headers; self.prefix = prefix; self.suffix = suffix; self.chunked = chunked; self.status = status
     }
     var allBytes: Data { prefix + suffix }
     var released: Bool { lock.lock(); defer { lock.unlock() }; return didRelease }
-    func store(_ channel: Channel) { lock.lock(); defer { lock.unlock() }; self.channel = channel }
-    private func takeForRelease() -> Channel? {
-        lock.lock(); defer { lock.unlock() }; guard !didRelease else { return nil }
-        didRelease = true; return channel
+    func store(_ channel: Channel) { lock.lock(); defer { lock.unlock() }; self.channels.append(channel) }
+    func storeRequestHeaders(_ headers: HTTPHeaders) { lock.lock(); defer { lock.unlock() }; observedRequestHeaders = headers.map { HeaderPair(name: $0.name, value: $0.value) } }
+    func requestHeader(_ name: String) -> [String] { lock.lock(); defer { lock.unlock() }; return observedRequestHeaders.filter { $0.name.caseInsensitiveCompare(name) == .orderedSame }.map(\.value) }
+    private func takeForRelease() -> [Channel] {
+        lock.lock(); defer { lock.unlock() }; guard !didRelease else { return [] }
+        didRelease = true; return channels
     }
     func release() async throws {
-        guard let channel = takeForRelease(), channel.isActive else { return }
+        for channel in takeForRelease() where channel.isActive {
         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+        }
     }
-    func ownedChannel() -> Channel? { lock.lock(); defer { lock.unlock() }; return channel }
+    func ownedChannels() -> [Channel] { lock.lock(); defer { lock.unlock() }; return channels }
 }
 private final class SafetyOriginHandler: ChannelInboundHandler {
     typealias InboundIn = HTTPServerRequestPart
     private let gate: SafetyOriginGate
     init(_ gate: SafetyOriginGate) { self.gate = gate }
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
-        guard case .end = unwrapInboundIn(data) else { return }
+        let part = unwrapInboundIn(data)
+        if case .head(let head) = part { gate.storeRequestHeaders(head.headers) }
+        guard case .end = part else { return }
         gate.requests.increment(); gate.store(context.channel)
         var headers = HTTPHeaders(gate.headers.map { ($0.name, $0.value) })
         if gate.chunked { headers.add(name: "Transfer-Encoding", value: "chunked") }
@@ -616,7 +808,7 @@ private final class SafetyLab: @unchecked Sendable {
     }
     func close() async {
         for item in clients where item.channel.isActive { try? await item.channel.close().get() }
-        if let channel = gate.ownedChannel(), channel.isActive { try? await channel.close().get() }
+        for channel in gate.ownedChannels() where channel.isActive { try? await channel.close().get() }
         if let origin, origin.isActive { try? await origin.close().get() }
         try? await proxy.stop(); try? await group.shutdownGracefully(); closed = true
     }
