@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "prepared_utc": "2026-11-29T03:49:06.886366+00:00",
+  "review_plan_sha256": "4f965360a135f54f0a7afe9d5643732ebcd3cb65c023768b806ea025461907cb",
+  "approved_plan_sha256": "922e963bf1a6d4b5f5143846c2a6df529b7c22b616fa538bbb01f9e21cb7edb2",
+  "changed_fields": [
+    "prepared_for_review_only"
+  ],
+  "source_commit": "079f3adf277f123d00b2cdf5c18ffc3ef3cd7134",
+  "runtime_identity": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867",
+  "authorized_scope": "One frozen 10/25/50/100/200 matrix after root explicitly releases Oracle CPU; no automatic retry or soak execution in this invocation.",
+  "authority": "Root reviewed the exact schema2 plan and directed matrix start after its two-page browser slot.",
+  "execution_not_started": true
+}

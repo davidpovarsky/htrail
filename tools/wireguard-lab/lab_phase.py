@@ -91,7 +91,8 @@ def main():
     args = ap.parse_args()
     ROOT = Path(args.source_root).resolve()
     assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
-                              '/mnt/development/projects/pureline-acceptance-final-20261128']
+                              '/mnt/development/projects/pureline-acceptance-final-20261128',
+                              '/mnt/development/projects/pureline-service-budget-acceptance-20261129']
     LAB=Path(args.lab_root)
     assert str(LAB) in ['/mnt/development/projects/pureline-acceptance-lab-20261128',
                         '/mnt/development/projects/pureline-throughput-lab-20261128']
