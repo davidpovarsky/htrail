@@ -438,7 +438,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                     handlers.append(HTTPRequestEncoder())
                     handlers.append(ByteToMessageHandler(HTTPResponseDecoder(leftOverBytesStrategy: .dropBytes)))
                     handlers.append(UpstreamCollector(head: head, body: bodyBuffer, promise: promise,
-                        responseFallback: { [responseFallbackPolicy] in
+                        responseFallback: { [responseFallbackPolicy = self.responseFallbackPolicy] in
                             responseFallbackPolicy?(request, .advancedResponseEditing)
                         }))
                     return channel.pipeline.addHandlers(handlers)

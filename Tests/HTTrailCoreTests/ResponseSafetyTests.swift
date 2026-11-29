@@ -256,6 +256,32 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+    func testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy() async throws {
+        for synthetic in [false, true] {
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent("pureline-document-\(UUID().uuidString)")
+            try Data("<html>SYNTHETIC</html>".utf8).write(to: file)
+            defer { try? FileManager.default.removeItem(at: file) }
+            try await withLab(headers: originHeaders, configure: { server, engine in
+                var rule = InterceptRule(); rule.kind = synthetic ? .mapLocal : .rewriteResponse
+                rule.urlPattern = "*"; rule.localFilePath = file.path; rule.localContentType = "text/html"
+                rule.findText = "ORIGINAL"; rule.replaceText = "EDITED"; engine.setRules([rule])
+                server.streamingResponseDispositionPolicy = { _, _ in .streamAppendingHeaders(Self.additions) }
+            }) { lab in
+                try await lab.request()
+                if !synthetic {
+                    await self.fulfillment(of: [lab.gate.prefixSent], timeout: 5)
+                    try await lab.gate.release()
+                }
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(lab.client.values("Content-Security-Policy"),
+                    synthetic ? ["img-src http: https:"] : ["default-src 'self'", "script-src 'none'", "img-src http: https:"])
+                XCTAssertEqual(lab.client.values("X-Pureline-Embedded-Images"), ["contained-local"])
+                XCTAssertEqual(lab.client.bytes, Data((synthetic ? "<html>SYNTHETIC</html>" : "EDITED-PREFIX-SUFFIX").utf8))
+                XCTAssertNil(lab.client.failure)
+            }
+        }
+    }
+
     private static func fallback(_ cause: StreamingResponseSafetyFailure) -> CapturedResponse {
         CapturedResponse(statusCode: 409, reasonPhrase: "Conflict", httpVersion: "HTTP/1.1",
             headers: [HeaderPair(name: "Content-Type", value: "text/plain"),
