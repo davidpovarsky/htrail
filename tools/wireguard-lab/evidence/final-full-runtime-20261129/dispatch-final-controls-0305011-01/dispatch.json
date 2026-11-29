@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source": "03050115a4730e51eed20892411cc8b66b26ea6e",
+  "approved_plan_sha256": "27efa00a2b91edff75fa0f0a327369fd1fabf22e5c04661f083b7787cdfcb565",
+  "unit": "pureline-final-controls-0305011-01.service",
+  "mode": "controls",
+  "started_utc": "2026-11-29T00:46:55.842394+00:00",
+  "dispatch_returncode": 0,
+  "one_attempt_only": true,
+  "matrix_or_soak_authorized": false
+}

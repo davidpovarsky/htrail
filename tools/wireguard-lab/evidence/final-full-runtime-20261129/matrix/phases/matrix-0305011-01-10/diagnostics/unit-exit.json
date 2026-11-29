@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-29T00:51:54.012984+00:00",
+  "unit": "pureline-acceptance-matrix-0305011-01-10.service",
+  "runtime_manifest": "7dbb1d6c0f86bf8f37cd94c97ccf5970c0236af1314cc4d76bea648126d2db47",
+  "observed_parent_pid": 2567725,
+  "service_result": "success",
+  "exit_code": "exited",
+  "exit_status": "0",
+  "recorder_sha256": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946"
+}

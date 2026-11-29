@@ -1,0 +1,7 @@
+{
+  "image_allow": 10,
+  "image_blur": 72,
+  "image_pipeline_failure": 3,
+  "image_replace": 3,
+  "streamed_nonimage": 12
+}
