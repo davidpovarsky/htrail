@@ -28,6 +28,19 @@ PERFORMANCE_GATES = {
     "gallery_transport_errors_allowed": 0,
 }
 
+OWNERSHIP_PROTOCOL = {
+    "schema": 1, "active_fixture_indices": [16, 24],
+    "queued_fixture_indices": list(range(8)), "waiting_fixture_indices": [8, 9],
+    "shared_fixture_index": 239, "header_capacity": 10, "observed_waiters": 2,
+    "race_image_request_limit": 14, "active_stop_image_request_limit": 10,
+    "total_image_request_limit": 24, "request_deadline_ms": 30000,
+    "matching_cancelled_ack_limit_ms": 2000,
+}
+
+
+def explicit_zero(row, names):
+    return all(type(row.get(name)) is int and row[name] == 0 for name in names)
+
 
 def finite_duration(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
@@ -198,14 +211,103 @@ def assess_cancel(before: dict, after: dict, observer: dict) -> dict:
         problems.append("hard-fallback-in-ack-control")
     if metrics.get("cancel_terminal_acks", 0) - old_metrics.get("cancel_terminal_acks", 0) < len(acknowledgements):
         problems.append("terminal-not-accepted-by-pool")
-    if any(new.get(key, -1) != 0 for key in ("admitted", "drain_leases", "exchanges", "inspection_tasks", "inflight")):
+    if not explicit_zero(new, ("admitted", "drain_leases", "exchanges", "inspection_tasks", "inflight", "owned_inspections")):
         problems.append("retained-inspection-ownership")
+    if not explicit_zero(after.get("admission", {}), ("active", "pending", "reserved_images",
+            "request_waiters", "active_inspections", "inspection_releases", "release_requested")):
+        problems.append("retained-header-inspection-release")
     if any(type(metrics.get(name)) is not int or metrics[name] != 0
            for name in ("active", "retained_request_bytes")):
         problems.append("retained-inspection-charge")
     if observer.get("observation_errors", 0):
         problems.append("observer-error")
     return {"passed": not problems, "problems": problems, "matching_cancelled_acks": acknowledgements}
+
+
+def assess_ownership(detail: dict) -> dict:
+    """Prove the full-capacity last-subscriber race, not merely eventual idle."""
+    before, after = detail.get("before", {}), detail.get("after", {})
+    observed = detail.get("observer", {})
+    ack = assess_cancel(before, after, observed)
+    problems = list(ack["problems"])
+    if (detail.get("mode") != "lease-race" or type(detail.get("requests_scheduled")) is not int or
+            detail["requests_scheduled"] != 14 or
+            detail.get("protocol") != OWNERSHIP_PROTOCOL):
+        problems.append("frozen-ownership-workload-required")
+    full = detail.get("full_before_cancel", {})
+    pool, admission = full.get("pool", {}), full.get("admission", {})
+    exact = [(pool, "admitted", 10), (pool, "owned_inspections", 10), (pool, "exchanges", 2),
+             (pool.get("metrics", {}), "active", 2), (admission, "active", 10),
+             (admission, "pending", 2), (admission, "inspection_releases", 10),
+             (admission, "reserved_images", 10), (admission, "request_waiters", 2)]
+    if (any(type(row.get(name)) is not int or row[name] != expected for row, name, expected in exact) or
+            not finite_duration(full.get("monotonic")) or
+            full.get("monotonic", -1) <= before.get("monotonic", float("inf"))):
+        problems.append("full-ten-plus-two-waiters-not-observed")
+    keys = lambda s: {(w.get("slot"), w.get("pid"), w.get("generation")) for w in s.get("pool", {}).get("workers", [])}
+    if keys(full) != keys(before):
+        problems.append("worker-changed-before-full-capacity")
+    if (not protocol_ready(full, expected_manifest=before.get("runtime_manifest", "")) or
+            full.get("observation_errors") != 0 or
+            pool.get("metrics", {}).get("completed") != 0):
+        problems.append("fresh-full-capacity-runtime-not-proven")
+    start = full.get("monotonic", float("inf"))
+    requests = [e for e in observed.get("cancel_requests", []) if e.get("monotonic", -1) >= start]
+    terminals = [e for e in observed.get("cancelled_acks", []) if e.get("monotonic", -1) >= start]
+    if (len(requests) != 2 or len(terminals) != 2 or len(ack["matching_cancelled_acks"]) != 2 or
+            {e.get("slot") for e in terminals} != {0, 1}):
+        problems.append("two-active-owned-terminal-acks-required")
+    fields = ("header_active", "header_pending", "pool_admitted", "owned_inspections",
+              "drain_leases", "inspection_releases", "release_requested")
+    for event in requests + terminals:
+        counts = event.get("ownership", {})
+        if (not all(type(counts.get(name)) is int and counts[name] >= 0 for name in fields) or
+                not (1 <= counts.get("pool_admitted", -1) <= counts.get("header_active", -1) <= 10) or
+                counts.get("owned_inspections", -1) < counts.get("pool_admitted", 0) or
+                not (1 <= counts.get("drain_leases", -1) <= 2) or
+                counts.get("inspection_releases", -1) < counts.get("drain_leases", 0) or
+                counts.get("release_requested", 0) < 1):
+            problems.append("header-permit-not-owned-through-terminal")
+            break
+    old_metrics = before.get("pool", {}).get("metrics", {})
+    metrics = after.get("pool", {}).get("metrics", {})
+    if old_metrics.get("completed") != 0 or metrics.get("completed") != 10:
+        problems.append("ten-distinct-inspections-not-proven")
+    for name in ("capacity_rejections", "failed", "timed_out", "subscriber_timeouts", "recovery_attempts"):
+        if (type(old_metrics.get(name)) is not int or type(metrics.get(name)) is not int or
+                metrics[name] != old_metrics[name]):
+            problems.append("unexpected-race-" + name)
+    rows = detail.get("remaining_rows", [])
+    if (len(rows) != 10 or {r.get("fixture") for r in rows} != set(range(10)) or
+            any(r.get("correct") is not True or r.get("requested_cancel") is not False or
+                r.get("unverified_bytes") != 0 or r.get("unsafe_original") is not False for r in rows)):
+        problems.append("ten-surviving-requests-not-correct")
+    cancelled = detail.get("cancelled_requests", [])
+    if (len(cancelled) != 2 or {r.get("fixture") for r in cancelled} != {16, 24} or
+            any(r.get("requested_cancel") is not True or r.get("unverified_bytes") != 0 or
+                r.get("unsafe_original") is not False or r.get("error") == "deadline" for r in cancelled)):
+        problems.append("two-intentional-cancellations-not-proven")
+    shared_before, shared_after = detail.get("shared_before", {}), detail.get("shared_after", {})
+    shared_old = shared_before.get("pool", {}).get("metrics", {})
+    shared_new = shared_after.get("pool", {}).get("metrics", {})
+    shared = detail.get("shared_rows", [])
+    if (len(shared) != 2 or any(r.get("fixture") != 239 for r in shared) or
+            shared[0].get("requested_cancel") is not True or shared[1].get("requested_cancel") is not False or
+            shared[1].get("correct") is not True or
+            any(r.get("unsafe_original") is not False or r.get("unverified_bytes") != 0 for r in shared) or
+            type(shared_new.get("completed")) is not int or type(shared_old.get("completed")) is not int or
+            shared_new["completed"] - shared_old["completed"] != 1 or keys(shared_before) != keys(shared_after) or
+            type(shared_new.get("coalesced")) is not int or type(shared_old.get("coalesced")) is not int or
+            shared_new["coalesced"] - shared_old["coalesced"] != 1 or
+            any(type(shared_new.get(n)) is not int or shared_new.get(n) != shared_old.get(n)
+                for n in ("cancel_requests", "cancel_hard_fallbacks", "capacity_rejections", "recovery_attempts")) or
+            not explicit_zero(shared_after.get("pool", {}),
+                ("admitted", "owned_inspections", "inflight", "exchanges", "inspection_tasks", "drain_leases")) or
+            not explicit_zero(shared_after.get("admission", {}), ("active", "pending", "reserved_images",
+                "request_waiters", "active_inspections", "inspection_releases", "release_requested"))):
+        problems.append("duplicate-survivor-ownership-not-proven")
+    return {"passed": not problems, "problems": problems, "cancel_ack_assessment": ack,
+            "interpretation": "Two real terminal ACKs retain header permits; ten survivors and one shared result must match the qualified V5 byte oracle."}
 
 
 def assess_shutdown(snapshot: dict, lifecycle: dict, unit: dict, exit_proof: dict | None = None) -> dict:
@@ -216,8 +318,8 @@ def assess_shutdown(snapshot: dict, lifecycle: dict, unit: dict, exit_proof: dic
     workers = pool.get("workers", [])
     if len(workers) != 2 or {row.get("slot") for row in workers} != {0, 1}:
         problems.append("worker-slots-not-observed")
-    for key in ("admitted", "drain_leases", "exchanges", "inspection_tasks", "warming_tasks", "recoveries", "inflight", "cache_bytes"):
-        if pool.get(key, -1) != 0:
+    for key in ("admitted", "drain_leases", "exchanges", "inspection_tasks", "warming_tasks", "recoveries", "inflight", "cache_bytes", "owned_inspections"):
+        if not explicit_zero(pool, (key,)):
             problems.append("retained-pool-" + key)
     if any(row.get("pid") is not None for row in workers):
         problems.append("worker-not-reaped")
@@ -225,8 +327,8 @@ def assess_shutdown(snapshot: dict, lifecycle: dict, unit: dict, exit_proof: dic
            for name in ("active", "retained_request_bytes")):
         problems.append("retained-pool-charge")
     admission = snapshot.get("admission", {})
-    if not admission.get("closed") or any(admission.get(name, -1) != 0 for name in
-            ("active", "pending", "reserved_images", "request_waiters", "active_inspections")):
+    if not admission.get("closed") or not explicit_zero(admission,
+            ("active", "pending", "reserved_images", "request_waiters", "active_inspections", "inspection_releases", "release_requested")):
         problems.append("retained-addon-admission")
     if snapshot.get("observation_errors", 0):
         problems.append("observer-error")

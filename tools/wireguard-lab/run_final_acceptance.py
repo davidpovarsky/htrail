@@ -19,8 +19,8 @@ import threading
 import time
 import tomllib
 
-from final_acceptance_contract import (PERFORMANCE_GATES, assess_matrix, assess_matrix_critical_samples,
-                                       assess_cancel, assess_shutdown, protocol_ready,
+from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, assess_matrix, assess_matrix_critical_samples,
+                                       assess_cancel, assess_ownership, assess_shutdown, protocol_ready,
                                        sha, staged_recipe, verify_staged_runtime)
 from lab_host_guard import GuardPolicy, HostGuard, OwnedUnit, host_snapshot, unit_snapshot, validate_phase
 from prepare_load_expectations import expectation_contract
@@ -61,16 +61,19 @@ def configuration_contract():
             proxy.get('max_queued_images') != 8 or proxy.get('max_body_bytes') != 4194304 or
             proxy.get('fail_action') != 'replace' or
             proxy.get('image_queue_wait_seconds', proxy['request_timeout_seconds'] * 3) != 54 or
+            proxy.get('max_waiting_image_requests', 256) != 256 or
             runtime.get('process_workers') != 2 or runtime.get('mock_models') is not False):
         raise RuntimeError('unchanged-bounded-runtime-configuration-required')
     return {'path': str(BASE_CONFIG), 'sha256': hashlib.sha256(raw).hexdigest(),
             'inspection_seconds': 18, 'queue_wait_seconds': 54, 'workers': 2,
-            'body_bytes': 4194304, 'header_capacity': 10}
+            'body_bytes': 4194304, 'header_capacity': 10, 'payload_free_waiters': 256}
 
 
-def prepare_plan(path, expectations):
+def prepare_plan(path, expectations, *, cpu_weight):
     if ROOT not in ALLOWED_SOURCES or path.exists():
         raise RuntimeError('owned-source-and-fresh-plan-required')
+    if type(cpu_weight) is not int or cpu_weight != 1000:
+        raise RuntimeError('explicit-reviewed-cpu-weight-required')
     recipe = staged_recipe(ROOT)
     selected = expectation_contract(expectations, ROOT)
     plan = {'schema': 1, 'prepared_for_review_only': True, 'prepared_utc': utc(),
@@ -78,6 +81,9 @@ def prepare_plan(path, expectations):
             'runtime_recipe': recipe, 'fixture_manifest_sha256': selected['public_sha256'],
             'placeholder_manifest_sha256': selected['placeholder_sha256'], 'expectations': selected,
             'lab_root': str(LAB), 'base_port': 18820, 'http3_mode': 'tcp',
+            'cpu_weight': cpu_weight, 'cpu_quota_percent': 150,
+            'memory_high_bytes': 1536 * 1024**2, 'memory_max_bytes': 2 * 1024**3,
+            'ownership_protocol': OWNERSHIP_PROTOCOL,
             'inspection_deadline_seconds': 18, 'header_queue_deadline_seconds': 54,
             'client_observation_deadline_ms': 180000, 'counts': [10, 25, 50, 100, 200],
             'soak_seconds': 1800, 'host_guard': asdict(GuardPolicy()),
@@ -94,6 +100,10 @@ def verify_plan(plan):
             or plan.get('source_worktree') != str(ROOT) or plan.get('source_commit') != source_head()
             or plan.get('runtime_recipe') != staged_recipe(ROOT) or plan.get('lab_root') != str(LAB)
             or plan.get('base_port') != 18820 or plan.get('http3_mode') != 'tcp'
+            or type(plan.get('cpu_weight')) is not int or plan['cpu_weight'] != 1000
+            or plan.get('cpu_quota_percent') != 150
+            or plan.get('memory_high_bytes') != 1536 * 1024**2 or plan.get('memory_max_bytes') != 2 * 1024**3
+            or plan.get('ownership_protocol') != OWNERSHIP_PROTOCOL
             or plan.get('counts') != [10, 25, 50, 100, 200] or plan.get('soak_seconds') != 1800
             or plan.get('client_observation_deadline_ms') != 180000
             or plan.get('inspection_deadline_seconds') != 18 or plan.get('header_queue_deadline_seconds') != 54
@@ -230,6 +240,28 @@ def cleanup_started_phase(plan, generation):
     return lease.stop()
 
 
+def resource_contract(phase, plan, *, cgroup_root=Path('/sys/fs/cgroup')):
+    """Read the owned cgroup's effective controls; weight is not a reservation."""
+    state = unit_snapshot(phase['unit'])
+    group = '/system.slice/' + phase['unit']
+    if state.get('ControlGroup') != group:
+        raise RuntimeError('owned-resource-cgroup-mismatch')
+    directory = cgroup_root / group.lstrip('/')
+    weight = (directory / 'cpu.weight').read_text().strip()
+    quota = (directory / 'cpu.max').read_text().split()
+    if (weight != str(plan['cpu_weight']) or len(quota) != 2 or
+            not all(value.isdigit() for value in quota) or int(quota[1]) <= 0 or
+            int(quota[0]) * 100 != plan['cpu_quota_percent'] * int(quota[1]) or
+            str(state.get('MemoryHigh')) != str(plan['memory_high_bytes']) or
+            str(state.get('MemoryMax')) != str(plan['memory_max_bytes']) or
+            any(phase.get(name) != plan[name] for name in
+                ('cpu_weight', 'cpu_quota_percent', 'memory_high_bytes', 'memory_max_bytes'))):
+        raise RuntimeError('effective-resource-contract-mismatch')
+    return {'cpu_weight': int(weight), 'cpu_max': ' '.join(quota),
+            'memory_high_bytes': int(state['MemoryHigh']), 'memory_max_bytes': int(state['MemoryMax']),
+            'interpretation': 'CPUWeight is relative priority; CPUQuota remains a cap. No CPU reservation is claimed.'}
+
+
 def start_phase(plan, generation, directory):
     # Host admission is checked before any model process is launched.
     first = host_snapshot()
@@ -249,7 +281,7 @@ def start_phase(plan, generation, directory):
                '--source-root', str(ROOT), '--lab-root', str(LAB), '--base-port', '18820',
                '--http3-mode', 'tcp', '--expected-source', plan['source_commit'],
                '--expected-manifest', expected, '--expected-config-sha256', plan['base_configuration']['sha256'],
-               '--cancellation-observer']
+               '--cancellation-observer', '--cpu-weight', str(plan['cpu_weight'])]
     process, attempt = None, {'started_utc': utc(), 'host_before_start': first, 'passed': False}
     try:
         process = subprocess.Popen(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -261,6 +293,7 @@ def start_phase(plan, generation, directory):
         phase = json.loads((Path(wanted['phase']) / 'start.json').read_text())
         validate_phase(phase, expected_manifest=expected, expected_source=plan['source_commit'])
         phase['verified_runtime'] = verify_staged_runtime(Path(phase['runtime']), plan['runtime_recipe'])
+        phase['effective_resource_contract'] = resource_contract(phase, plan)
         if (phase.get('cancellation_observer_sha256') != plan['harness_sha256']['lab_cancellation_observer.py'] or
                 phase.get('exit_recorder_sha256') != plan['harness_sha256']['lab_unit_exit.py']):
             raise RuntimeError('observational-hook-source-mismatch')
@@ -368,7 +401,7 @@ def execute(plan, mode, label, output, *, plan_digest=None, approved_slot=None):
               'approved_cpu_slot': approved_slot,
               'source_commit': plan['source_commit'], 'runtime_manifest': plan['runtime_recipe']['identity'],
               'passed': False, 'phases': []}
-    phases = [('controls', None)] if mode == 'controls' else [(str(n), n) for n in plan['counts']] if mode == 'matrix' else [('soak', None)]
+    phases = [(mode, None)] if mode in {'controls', 'ownership'} else [(str(n), n) for n in plan['counts']] if mode == 'matrix' else [('soak', None)]
     try:
         for suffix, count in phases:
             generation = label + '-' + suffix
@@ -386,12 +419,14 @@ def execute(plan, mode, label, output, *, plan_digest=None, approved_slot=None):
                 record['ready'] = await_ready(phase, plan, watch)
                 restart_client(generation)
                 watch.check()
-                if mode == 'controls':
+                if mode in {'controls', 'ownership'}:
+                    control_mode = 'lease-race' if mode == 'ownership' else 'cancel'
                     record['cancel'] = run_traffic(phase, plan, watch, generation + '-cancel',
                         'final_cancellation_control.cjs', {'PURELINE_FINAL_CONTROL_RUN': generation + '-cancel',
-                            'PURELINE_FINAL_CONTROL_MODE': 'cancel'}, 120)
+                            'PURELINE_FINAL_CONTROL_MODE': control_mode}, 120)
                     detail = record['cancel'].get('detail', {})
-                    record['cancel_assessment'] = assess_cancel(detail.get('before', {}), detail.get('after', {}), detail.get('observer', {}))
+                    record['cancel_assessment'] = (assess_ownership(detail) if mode == 'ownership' else
+                        assess_cancel(detail.get('before', {}), detail.get('after', {}), detail.get('observer', {})))
                     if not record['cancel']['passed'] or not detail.get('passed') or not record['cancel_assessment']['passed']:
                         raise RuntimeError('actual-cancel-ack-or-survivor-gate-failed')
                     record['active_stop'] = run_traffic(phase, plan, watch, generation + '-stop',
@@ -460,15 +495,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare-plan', type=Path)
     parser.add_argument('--expectations', type=Path)
+    parser.add_argument('--cpu-weight', type=int, choices=[1000])
     parser.add_argument('--plan', type=Path)
-    parser.add_argument('--mode', choices=['controls', 'matrix', 'soak'])
+    parser.add_argument('--mode', choices=['controls', 'ownership', 'matrix', 'soak'])
     parser.add_argument('--label')
     parser.add_argument('--approved-cpu-slot')
     args = parser.parse_args()
     if args.prepare_plan:
-        if not args.expectations:
-            raise SystemExit('explicit-versioned-expectations-required')
-        prepare_plan(args.prepare_plan, args.expectations)
+        if not args.expectations or args.cpu_weight is None:
+            raise SystemExit('explicit-versioned-expectations-and-cpu-weight-required')
+        prepare_plan(args.prepare_plan, args.expectations, cpu_weight=args.cpu_weight)
         return 0
     if (not args.plan or not args.mode or not args.approved_cpu_slot or os.getuid() != 0 or
             not re.fullmatch(r'[a-z0-9-]{1,45}', args.label or '')):

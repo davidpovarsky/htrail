@@ -18,7 +18,8 @@ import time
 METRICS = frozenset({"active", "retained_request_bytes", "cancelled", "cancel_requests",
     "cancel_terminal_acks", "cancel_hard_fallbacks", "cancel_drain_ms_total", "completed",
     "failed", "timed_out", "coalesced", "parent_cache_hits", "parent_cache_evictions",
-    "recovery_attempts", "recovery_failures", "recovering", "unavailable_workers"})
+    "recovery_attempts", "recovery_failures", "recovering", "unavailable_workers",
+    "capacity_rejections", "subscriber_timeouts"})
 
 
 def pool_snapshot(candidate) -> dict | None:
@@ -36,10 +37,23 @@ def pool_snapshot(candidate) -> dict | None:
                         "poisoned": worker.poisoned, "spawn_count": worker.spawn_count})
     return {"closed": pool.closed, "workers": workers, "admitted": pool.admitted,
             "inflight": len(pool.inflight), "drain_leases": len(pool._drain_leases),
+            "owned_inspections": len(pool._owned_inspections),
             "exchanges": len(pool._exchanges), "inspection_tasks": len(pool._inspection_tasks),
             "warming_tasks": len(pool._warming_tasks), "recoveries": len(pool._recoveries),
             "cache_bytes": pool.cache_bytes,
             "metrics": {name: pool.metrics[name] for name in sorted(METRICS)}}
+
+
+def ownership_counts(candidate) -> dict:
+    """Bounded counts at a validated IPC boundary; no flow or payload identity."""
+    pool = candidate.pool
+    return {"header_active": len(candidate.admission.active),
+            "header_pending": len(candidate.admission.pending),
+            "pool_admitted": pool.admitted,
+            "owned_inspections": len(pool._owned_inspections),
+            "drain_leases": len(pool._drain_leases),
+            "inspection_releases": len(candidate.inspection_releases),
+            "release_requested": len(candidate.release_requested)}
 
 
 class Ledger:
@@ -73,6 +87,7 @@ class Ledger:
                     if (not re.fullmatch(r"[a-f0-9]{32}", worker.generation or "") or
                             type(worker.request_sequence) is not int or worker.request_sequence <= 0):
                         raise ValueError("observer-request-identity")
+                    event["ownership"] = ownership_counts(self.candidate)
                     rows = self.cancel_requests if kind == "cancel-request" else self.cancelled_acks
                     # Counters keep complete totals. The retained proof sample
                     # is bounded; controls need at most two cancellations.
@@ -95,7 +110,9 @@ class Ledger:
                                     "pending": len(admission.pending),
                                     "reserved_images": len(self.candidate.reserved_images),
                                     "request_waiters": len(self.candidate.request_waiters),
-                                    "active_inspections": len(self.candidate.active_inspections)},
+                                    "active_inspections": len(self.candidate.active_inspections),
+                                    "inspection_releases": len(self.candidate.inspection_releases),
+                                    "release_requested": len(self.candidate.release_requested)},
                       "counts": dict(self.counts), "events": list(self.events),
                       "cancel_requests": self.cancel_requests, "cancelled_acks": self.cancelled_acks,
                       "ready_generations": self.ready_generations,
@@ -151,12 +168,13 @@ def validate_attachment(candidate, module):
     if candidate is None or getattr(candidate, '_cancellation_observed', False):
         raise RuntimeError('one-owned-observer-required')
     if (candidate.admission.closed or candidate.admission.active or candidate.admission.pending or
-            candidate.request_waiters or candidate.reserved_images or candidate.active_inspections):
+            candidate.request_waiters or candidate.reserved_images or candidate.active_inspections or
+            candidate.inspection_releases or candidate.release_requested):
         raise RuntimeError('observer-requires-quiescent-admission')
     pool = candidate.pool
     if pool is not None and (not isinstance(pool, module.BoundedProcessPool) or pool.closed or
             pool.admitted or pool.inflight or pool._drain_leases or pool._exchanges or
-            pool._inspection_tasks or pool.metrics['active'] or pool.metrics['retained_request_bytes'] or
+            pool._inspection_tasks or pool._owned_inspections or pool.metrics['active'] or pool.metrics['retained_request_bytes'] or
             any(not isinstance(worker, module._Worker) for worker in pool.workers)):
         raise RuntimeError('observer-requires-owned-quiescent-pool')
 

@@ -9,16 +9,41 @@ import unittest
 from unittest.mock import Mock, patch
 
 import run_final_acceptance as runner
-from check_final_acceptance_contract import matrix_rows
+from check_final_acceptance_contract import matrix_rows, ownership_rows
 
 
 def plan():
     return {'source_commit': 'a' * 40, 'runtime_recipe': {'identity': 'b' * 64},
             'base_configuration': {'sha256': 'c' * 64}, 'counts': [10, 25, 50, 100, 200],
+            'cpu_weight': 1000, 'cpu_quota_percent': 150,
+            'memory_high_bytes': 1536 * 1024**2, 'memory_max_bytes': 2 * 1024**3,
             'harness_sha256': {'lab_unit_exit.py': 'd' * 64, 'lab_cancellation_observer.py': 'e' * 64}}
 
 
 class StartupTests(unittest.TestCase):
+    def test_actual_cgroup_weight_quota_and_memory_must_match_plan_and_phase(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            phase = dict(plan(), unit='pureline-acceptance-resource-proof.service')
+            group = '/system.slice/' + phase['unit']
+            path = root / group.lstrip('/'); path.mkdir(parents=True)
+            (path / 'cpu.weight').write_text('1000\n')
+            (path / 'cpu.max').write_text('150000 100000\n')
+            state = dict(ControlGroup=group, MemoryHigh=str(plan()['memory_high_bytes']),
+                         MemoryMax=str(plan()['memory_max_bytes']))
+            with patch.object(runner, 'unit_snapshot', return_value=state):
+                self.assertEqual(runner.resource_contract(phase, plan(), cgroup_root=root)['cpu_weight'], 1000)
+                for weight, quota in [('100', '150000 100000'), ('1000', 'max 100000'), ('1000', '200000 100000')]:
+                    (path / 'cpu.weight').write_text(weight)
+                    (path / 'cpu.max').write_text(quota)
+                    with self.assertRaisesRegex(RuntimeError, 'effective-resource-contract-mismatch'):
+                        runner.resource_contract(phase, plan(), cgroup_root=root)
+                (path / 'cpu.weight').write_text('1000')
+                (path / 'cpu.max').write_text('150000 100000')
+                state['MemoryHigh'] = str(2 * 1024**3)
+                with self.assertRaisesRegex(RuntimeError, 'effective-resource-contract-mismatch'):
+                    runner.resource_contract(phase, plan(), cgroup_root=root)
+
     def test_nonzero_starter_preserves_negative_and_stops_only_new_owned_unit(self):
         process = Mock(returncode=1)
         process.communicate.return_value = ('', 'fixed failure')
@@ -88,6 +113,27 @@ class StartupTests(unittest.TestCase):
 
 
 class SequencingTests(unittest.TestCase):
+    def test_targeted_ownership_is_one_race_then_owned_active_stop_without_matrix(self):
+        for broken in (False, True):
+            calls = []
+            def traffic(phase, plan, watch, run, script, extra, timeout, **kwargs):
+                calls.append((extra['PURELINE_FINAL_CONTROL_MODE'], kwargs.get('active_stop', False)))
+                detail = ownership_rows() if len(calls) == 1 else {}
+                detail['passed'] = True
+                if broken and len(calls) == 1: detail['observer']['cancelled_acks'][0]['ownership']['header_active'] = 8
+                return {'passed': True, 'detail': detail}
+            watch = SimpleNamespace(check=lambda: None, stop_owned=lambda: {'stopped': True},
+                finish=lambda: {'host_guard_failure': None})
+            with tempfile.TemporaryDirectory() as directory, \
+                 patch.object(runner, 'verify_plan'), patch.object(runner, 'start_phase', return_value={'unit': 'owned'}) as start, \
+                 patch.object(runner, 'Watch', return_value=watch), patch.object(runner, 'await_ready', return_value={}), \
+                 patch.object(runner, 'restart_client'), patch.object(runner, 'run_traffic', side_effect=traffic), \
+                 patch.object(runner, 'shutdown_proof', return_value={'assessment': {'passed': True}}):
+                result = runner.execute(plan(), 'ownership', 'control', Path(directory))
+            self.assertEqual(start.call_count, 1)
+            self.assertEqual(result['passed'], not broken)
+            self.assertEqual(calls, [('lease-race', False)] if broken else [('lease-race', False), ('active-stop', True)])
+
     def run_matrix(self, directory, *, unsafe=False, watch_failure=False, resource_failure=False):
         def traffic(phase, plan, watch, run, script, extra, timeout):
             count = int(extra['PURELINE_LOAD_COUNTS'])

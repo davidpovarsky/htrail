@@ -10,18 +10,19 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from final_acceptance_contract import (PERFORMANCE_GATES, assess_cancel, assess_matrix,
+from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, assess_cancel, assess_ownership, assess_matrix,
     assess_matrix_critical_samples, assess_shutdown, identity, protocol_ready, verify_staged_runtime)
-from lab_cancellation_observer import Ledger, attach_observers, seed_ready, validate_attachment
+from lab_cancellation_observer import Ledger, attach_observers, ownership_counts, seed_ready, validate_attachment
 from lab_unit_exit import exit_receipt
 
 
 def snapshot():
     return {"runtime_manifest": "a" * 64, "monotonic": 10, "stage": "running", "pid": 100,
             "observation_errors": 0, "admission": {"closed": False, "active": 0, "pending": 0,
-                "reserved_images": 0, "request_waiters": 0, "active_inspections": 0},
+                "reserved_images": 0, "request_waiters": 0, "active_inspections": 0,
+                "inspection_releases": 0, "release_requested": 0},
             "pool": {"closed": False, "admitted": 0, "inflight": 0, "drain_leases": 0,
-                "exchanges": 0, "inspection_tasks": 0, "warming_tasks": 0, "recoveries": 0,
+                "exchanges": 0, "inspection_tasks": 0, "warming_tasks": 0, "recoveries": 0, "owned_inspections": 0,
                 "cache_bytes": 0, "metrics": {"active": 0, "retained_request_bytes": 0}, "workers": [
                     {"slot": slot, "pid": slot + 10, "generation": str(slot) * 32, "ready": True,
                      "protocol": 2, "cancel_ack": True, "poisoned": False, "returncode": None}
@@ -46,7 +47,60 @@ def matrix_rows(count=10):
         for kind in ['distinct-cold', 'distinct-first-repeat', 'distinct-second-repeat', 'duplicate']]}
 
 
+def ownership_rows():
+    before, after, full = snapshot(), snapshot(), snapshot()
+    metrics = {name: 0 for name in ('capacity_rejections', 'failed', 'timed_out', 'subscriber_timeouts',
+        'recovery_attempts', 'cancel_requests', 'cancel_hard_fallbacks', 'cancel_terminal_acks', 'completed', 'coalesced')}
+    for row in (before, after, full): row['pool']['metrics'].update(metrics)
+    after['pool']['metrics'].update(cancel_terminal_acks=2, cancel_requests=2, completed=10)
+    full['monotonic'] = 10.1
+    full['pool'].update(admitted=10, owned_inspections=10, exchanges=2)
+    full['pool']['metrics']['active'] = 2
+    full['admission'].update(active=10, pending=2, inspection_releases=10, reserved_images=10, request_waiters=2)
+    counts = dict(header_active=10, header_pending=2, pool_admitted=10, owned_inspections=10,
+                  drain_leases=2, inspection_releases=10, release_requested=2)
+    events = {'observation_errors': 0, 'cancel_requests': [], 'cancelled_acks': []}
+    for slot in range(2):
+        event = dict(slot=slot, pid=10+slot, generation=str(slot)*32, id=1, ownership=dict(counts))
+        events['cancel_requests'].append(dict(event, monotonic=10.2))
+        events['cancelled_acks'].append(dict(event, monotonic=10.23))
+    good = dict(correct=True, requested_cancel=False, unverified_bytes=0, unsafe_original=False)
+    shared_before, shared_after = copy.deepcopy(after), copy.deepcopy(after)
+    shared_after['pool']['metrics'].update(completed=11, coalesced=1)
+    return dict(mode='lease-race', protocol=copy.deepcopy(OWNERSHIP_PROTOCOL), requests_scheduled=14,
+        before=before, after=after, observer=events, full_before_cancel=full,
+        remaining_rows=[dict(good, fixture=i) for i in range(10)],
+        cancelled_requests=[dict(good, fixture=i, requested_cancel=True) for i in (16, 24)],
+        shared_before=shared_before, shared_after=shared_after,
+        shared_rows=[dict(good, fixture=239, requested_cancel=True), dict(good, fixture=239)])
+
+
 class ReceiptTests(unittest.TestCase):
+    def test_ownership_boundary_proof_rejects_early_permit_release_and_missing_counts(self):
+        self.assertTrue(assess_ownership(ownership_rows())['passed'])
+        for field, value in [('header_active', 8), ('release_requested', 0), ('owned_inspections', None)]:
+            detail = ownership_rows()
+            detail['observer']['cancelled_acks'][0]['ownership'][field] = value
+            self.assertIn('header-permit-not-owned-through-terminal', assess_ownership(detail)['problems'])
+
+    def test_eventual_idle_cannot_replace_full_queue_or_exact_survivors(self):
+        for change in ('no-waiters', 'placeholder', 'capacity-rejection', 'missing-ack', 'extra-inspection'):
+            detail = ownership_rows()
+            if change == 'no-waiters': detail['full_before_cancel']['admission']['pending'] = 0
+            if change == 'placeholder': detail['remaining_rows'][0]['correct'] = False
+            if change == 'capacity-rejection': detail['after']['pool']['metrics']['capacity_rejections'] = 1
+            if change == 'missing-ack': detail['observer']['cancelled_acks'].pop()
+            if change == 'extra-inspection': detail['shared_after']['pool']['metrics']['completed'] = 12
+            self.assertFalse(assess_ownership(detail)['passed'], change)
+
+    def test_missing_nonzero_or_boolean_new_release_counts_cannot_prove_idle(self):
+        for container, field in [('pool', 'owned_inspections'), ('admission', 'inspection_releases'),
+                                 ('admission', 'release_requested')]:
+            for value in (None, 1, False):
+                detail = ownership_rows()
+                if value is None: detail['after'][container].pop(field)
+                else: detail['after'][container][field] = value
+                self.assertFalse(assess_ownership(detail)['passed'], (container, field, value))
     def test_full_correct_matrix_and_all_sixty_critical_requests_pass(self):
         rows = [assess_matrix(matrix_rows(n), n) for n in (10, 25, 50, 100, 200)]
         self.assertTrue(all(row['passed'] for row in rows))
@@ -143,7 +197,7 @@ class ReceiptTests(unittest.TestCase):
     def test_unaccepted_terminal_recovery_or_retained_charge_fails(self):
         before, after = snapshot(), snapshot()
         self.assertFalse(assess_cancel(before, after, cancel_rows())["passed"])
-        for key in ("admitted", "drain_leases", "exchanges", "inspection_tasks", "inflight"):
+        for key in ("admitted", "drain_leases", "exchanges", "inspection_tasks", "inflight", "owned_inspections"):
             after = snapshot()
             after["pool"]["metrics"]["cancel_terminal_acks"] = 1
             after["pool"][key] = 1
@@ -169,6 +223,13 @@ class ReceiptTests(unittest.TestCase):
         proof = {'schema': 1, 'runtime_manifest': 'a' * 64, 'observed_parent_pid': 100,
                  'service_result': 'success', 'exit_code': 'exited', 'exit_status': '0'}
         self.assertTrue(assess_shutdown(value, life, unit, proof)["passed"])
+        for container, field in [('pool', 'owned_inspections'), ('admission', 'inspection_releases'),
+                                 ('admission', 'release_requested')]:
+            for invalid in (None, 1, False):
+                missing = copy.deepcopy(value)
+                if invalid is None: missing[container].pop(field)
+                else: missing[container][field] = invalid
+                self.assertFalse(assess_shutdown(missing, life, unit, proof)['passed'])
         missing = copy.deepcopy(value)
         missing.pop('pid')
         no_parent = dict(proof); no_parent.pop('observed_parent_pid')
@@ -227,11 +288,12 @@ class ObserverTests(unittest.IsolatedAsyncioTestCase):
         class Pool: pass
         pool = Pool()
         for name, value in {'closed': False, 'admitted': 0, 'inflight': {}, '_drain_leases': {},
-                            '_exchanges': set(), '_inspection_tasks': set(),
+                            '_exchanges': set(), '_inspection_tasks': set(), '_owned_inspections': set(),
                             '_warming_tasks': {object(), object()}, 'metrics': Counter(),
                             'workers': [Worker(), Worker()]}.items(): setattr(pool, name, value)
         candidate = SimpleNamespace(pool=pool, admission=SimpleNamespace(closed=False, active={}, pending={}),
-                                    request_waiters={}, reserved_images={}, active_inspections={})
+                                    request_waiters={}, reserved_images={}, active_inspections={},
+                                    inspection_releases={}, release_requested=set())
         return candidate, SimpleNamespace(BoundedProcessPool=Pool, _Worker=Worker)
 
     async def test_attachment_accepts_already_configured_warming_pool(self):
@@ -243,7 +305,7 @@ class ObserverTests(unittest.IsolatedAsyncioTestCase):
     async def test_attachment_rejects_active_closed_foreign_or_duplicate_pool(self):
         for name, changed in [('closed', True), ('admitted', 1), ('inflight', {'image': object()}),
                               ('_exchanges', {object()}), ('_drain_leases', {object()}),
-                              ('_inspection_tasks', {object()})]:
+                              ('_inspection_tasks', {object()}), ('_owned_inspections', {object()})]:
             candidate, module = self.configured(); setattr(candidate.pool, name, changed)
             with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
         candidate, module = self.configured(); candidate.pool = object()
@@ -252,6 +314,20 @@ class ObserverTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
         candidate, module = self.configured(); candidate.request_waiters['pending'] = object()
         with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
+
+    async def test_observer_copies_only_counts_at_cancel_boundary_without_waiting(self):
+        candidate, _ = self.configured()
+        candidate.admission.active = {'private-flow': object()}
+        candidate.pool.admitted = 1
+        candidate.pool._owned_inspections.add(object())
+        candidate.pool._drain_leases['private-slot'] = object()
+        candidate.inspection_releases['private-flow'] = object()
+        candidate.release_requested.add('private-flow')
+        value = ownership_counts(candidate)
+        self.assertEqual(value, dict(header_active=1, header_pending=0, pool_admitted=1,
+            owned_inspections=1, drain_leases=1, inspection_releases=1, release_requested=1))
+        self.assertNotIn('private', json.dumps(value))
+        self.assertEqual(len(candidate.release_requested), 1)
 
     async def test_ready_seed_uses_only_live_unpoisoned_original_ready_info(self):
         rows = [SimpleNamespace(ready_info={'protocol': 2}, process=SimpleNamespace(returncode=None), poisoned=False),
