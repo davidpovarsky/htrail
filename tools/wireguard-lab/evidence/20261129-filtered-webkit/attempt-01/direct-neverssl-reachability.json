@@ -1,0 +1,70 @@
+{
+  "oracle": {
+    "utc": "2026-11-29T03:08:37.935463+00:00",
+    "purpose": "fixed-public direct HTTP reachability control; no VPN or models",
+    "rows": [
+      {
+        "label": "neverssl_root",
+        "curl_exit": 28,
+        "http_status": 0,
+        "remote_ip": "",
+        "dns_seconds": 0.068424,
+        "connect_seconds": 0,
+        "first_byte_seconds": 0,
+        "total_seconds": 5.001811,
+        "bytes": 0,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_category": "timeout",
+        "discarded_error_bytes": 88
+      },
+      {
+        "label": "neverssl_fixed_online",
+        "curl_exit": 28,
+        "http_status": 0,
+        "remote_ip": "",
+        "dns_seconds": 0.073719,
+        "connect_seconds": 0,
+        "first_byte_seconds": 0,
+        "total_seconds": 5.002091,
+        "bytes": 0,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_category": "timeout",
+        "discarded_error_bytes": 101
+      }
+    ]
+  },
+  "mac": {
+    "utc": "2026-11-29T03:08:29.904636+00:00",
+    "purpose": "fixed-public direct HTTP reachability control; no VPN or models",
+    "rows": [
+      {
+        "label": "neverssl_root",
+        "curl_exit": 0,
+        "http_status": 200,
+        "remote_ip": "2600:1f13:37c:1400:ba21:7165:5fc7:736e",
+        "dns_seconds": 0.096967,
+        "connect_seconds": 0.251564,
+        "first_byte_seconds": 0.405716,
+        "total_seconds": 0.405732,
+        "bytes": 3961,
+        "body_sha256": "3a85280212dfd59768f4653a0060063b19d979f9191e1746846df170b116533b",
+        "error_category": "none",
+        "discarded_error_bytes": 0
+      },
+      {
+        "label": "neverssl_fixed_online",
+        "curl_exit": 28,
+        "http_status": 0,
+        "remote_ip": "",
+        "dns_seconds": 0.569419,
+        "connect_seconds": 0,
+        "first_byte_seconds": 0,
+        "total_seconds": 5.011438,
+        "bytes": 0,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_category": "timeout",
+        "discarded_error_bytes": 101
+      }
+    ]
+  }
+}

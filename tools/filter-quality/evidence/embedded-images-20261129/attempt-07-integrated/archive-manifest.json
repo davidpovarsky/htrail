@@ -1,0 +1,20 @@
+{
+  "source": "/tmp/pureline-embedded-controls-20261129-07",
+  "files": [
+    {
+      "relative": "controls.log",
+      "sha256": "292bdc1884608d18cb24c3ae9adb0fd234479d4e6369bbd41e8140d01e669db0",
+      "bytes": 481
+    },
+    {
+      "relative": "receipt.json",
+      "sha256": "69f3738be05172f598ee0f40c0be4afe0cb9bb2728908d3f5adb489d0ec21b93",
+      "bytes": 948
+    },
+    {
+      "relative": "run.py",
+      "sha256": "9fd84803d7bb40b73eecdd7a041a2d58eba382a154b69e4a425c67ae8d1f2444",
+      "bytes": 1578
+    }
+  ]
+}
