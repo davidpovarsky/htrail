@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import pathlib
 import subprocess
@@ -150,14 +151,20 @@ def run(mode: str, args: argparse.Namespace, *, health_case: str | None = None) 
     elif mode in {"gallery-control", "gallery-limit-control"}:
         extra = ["--timeout", "20", "--gallery-timeout", str(args.gallery_timeout)]
     elif mode == "browse":
-        if not args.ca or not args.manifest:
-            raise ValueError("browse requires --ca and --manifest after acceptance-owner handoff")
-        raw = pathlib.Path(args.ca).read_bytes()
-        if len(raw) > 16384 or b"PRIVATE KEY" in raw:
-            raise ValueError("only a bounded public CA certificate may be transferred")
-        transfer(pathlib.Path(args.ca), "filter-public-ca.pem")
-        extra = ["--ca", f"{MAC_ROOT}/filter-public-ca.pem", "--manifest", args.manifest,
-                 "--proxy-port", str(args.proxy_port), "--tests", args.tests, "--repeats", str(args.repeats), "--timeout", str(args.timeout), "--gallery-timeout", str(args.gallery_timeout)]
+        extra = ["--comparison", args.comparison, "--tests", args.tests, "--repeats", str(args.repeats),
+                 "--timeout", str(args.timeout), "--gallery-timeout", str(args.gallery_timeout)]
+        if args.comparison == "direct":
+            if args.ca or args.manifest:
+                raise ValueError("direct baseline must use normal system trust without a lab identity")
+        else:
+            if not args.ca or not args.manifest:
+                raise ValueError("WireGuard comparison requires --ca and --manifest after acceptance-owner handoff")
+            raw = pathlib.Path(args.ca).read_bytes()
+            if len(raw) > 16384 or b"PRIVATE KEY" in raw:
+                raise ValueError("only a bounded public CA certificate may be transferred")
+            transfer(pathlib.Path(args.ca), "filter-public-ca.pem")
+            extra += ["--ca", f"{MAC_ROOT}/filter-public-ca.pem", "--manifest", args.manifest,
+                      "--proxy-port", str(args.proxy_port)]
     else:
         extra = []
     command = [f"{MAC_ROOT}/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab", "--mode", mode, "--receipt", f"{MAC_ROOT}/{receipt_name}", *extra]
@@ -203,12 +210,14 @@ def main() -> None:
     p.add_argument("--tag", default="candidate")
     p.add_argument("--ca")
     p.add_argument("--manifest")
+    p.add_argument("--comparison", choices=["direct", "wireguard_no_inference", "wireguard_full_cold", "wireguard_full_warm"])
+    p.add_argument("--cache-receipt", type=pathlib.Path)
     p.add_argument("--proxy-port", type=int, default=18720)
-    p.add_argument("--tests", default="example,neverssl,wikipedia,google_images,google_images_query,commons")
+    p.add_argument("--tests", default="example,neverssl,google_search,google_images,google_images_query,wikipedia,commons,nature")
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--timeout", type=int, default=50)
     p.add_argument("--gallery-timeout", type=int, default=120)
-    p.add_argument("--control-modes", default="trust,offline,image-audit-control,gallery-control,gallery-limit-control,gallery-version-control,document-token-control,navigation-replacement-control,proxy-health-control,proxy-negative,origin-negative,stale-navigation,health-control")
+    p.add_argument("--control-modes", default="trust,comparison-controls,offline,image-audit-control,gallery-control,gallery-limit-control,gallery-version-control,document-token-control,navigation-replacement-control,proxy-health-control,proxy-negative,origin-negative,stale-navigation,health-control")
     p.add_argument("--health-cases", default="valid,wrong_nonce,wrong_manifest,not_ready,stale,future,wrong_schema,boolean_schema,number_ready,boolean_timestamp,oversized,http_error")
     args = p.parse_args()
     if not args.tag.isalnum() or len(args.tag) > 40:
@@ -218,7 +227,7 @@ def main() -> None:
         passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0 and result["signature_verification_exit"] == 0 and result["bundled_scripts_match"] and result["source_controls_count"] == 20 and result["source_controls_passed"]
     elif args.action == "controls":
         modes = args.control_modes.split(",")
-        allowed = {"trust", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "proxy-negative", "origin-negative", "stale-navigation", "proxy-health-control", "health-control"}
+        allowed = {"trust", "comparison-controls", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "proxy-negative", "origin-negative", "stale-navigation", "proxy-health-control", "health-control"}
         if not modes or not set(modes).issubset(allowed) or len(modes) != len(set(modes)):
             p.error("invalid or repeated local control modes")
         if "trust" in modes: trust_fixtures()
@@ -230,11 +239,30 @@ def main() -> None:
                 rows[name] = run(mode, args, health_case=case)
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 args.output.write_text(json.dumps({"schema": 2, "complete": False, "passed": False, "controls": rows}, indent=2) + "\n")
-        passed = all(value["exit"] == 0 and value.get("receipt", {}).get("passed") and value.get("owned_process_reaped") and value.get("owned_fixture_port_closed", True) for value in rows.values())
+        passed = all(value["exit"] == 0 and (value.get("receipt") or {}).get("passed") and value.get("owned_process_reaped") and value.get("owned_fixture_port_closed", True) for value in rows.values())
         result = {"schema": 2, "complete": True, "passed": passed, "controls": rows}
     else:
+        if args.comparison is None:
+            p.error("browse requires an explicit --comparison")
+        cache_evidence = None
+        if args.comparison in {"wireguard_full_cold", "wireguard_full_warm"}:
+            if not args.cache_receipt or "," in args.tests:
+                p.error("each full-filter target requires its own --cache-receipt and single test label")
+            raw = args.cache_receipt.read_bytes()
+            if len(raw) > 32768:
+                p.error("cache evidence exceeds its bound")
+            proof = json.loads(raw)
+            expected_kind = "empty-filter-cache" if args.comparison == "wireguard_full_cold" else "retained-filter-cache"
+            if not (type(proof.get("schema")) is int and proof["schema"] == 1 and proof.get("kind") == expected_kind
+                    and proof.get("runtime_manifest") == args.manifest and proof.get("target") == args.tests):
+                p.error("cache evidence must match comparison, runtime and target")
+            if expected_kind == "empty-filter-cache" and not (type(proof.get("sqlite_rows")) is int and proof["sqlite_rows"] == 0 and proof.get("workers_started_fresh") is True):
+                p.error("cold comparison requires empty persistent cache and freshly started worker caches")
+            cache_evidence = {"path": str(args.cache_receipt), "sha256": hashlib.sha256(raw).hexdigest(), "proof": proof}
         result = run("browse", args)
-        passed = result["exit"] == 0 and result.get("receipt", {}).get("passed") is True
+        result["comparison"] = args.comparison
+        result["cache_evidence"] = cache_evidence
+        passed = result["exit"] == 0 and (result.get("receipt") or {}).get("passed") is True
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     args.output.chmod(0o600)

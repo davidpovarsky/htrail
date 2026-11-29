@@ -103,3 +103,30 @@ Use a fresh alphanumeric --tag for each build/run. Source snapshots, build logs
 and process receipts are retained by tag. --control-modes and --health-cases
 permit focused reruns after a concrete correction. Local gallery controls honor
 --gallery-timeout; their process deadline is larger than that collection budget.
+# Four explicit public comparisons
+
+The public runner now requires `--comparison direct`, `wireguard_no_inference`,
+`wireguard_full_cold`, or `wireguard_full_warm`. Direct uses WebKit's normal
+system server-trust handling and omits the proxy, lab CA and synthetic health
+request. It rejects a supplied lab CA, manifest or proxy identity in that mode.
+The fixed eight targets match `plans/public-four-comparison-20261128.json`.
+
+The isolated no-inference phase has a separate hashed producer,
+`lab_transport_health.py`. Its response explicitly says `transport-only-control`
+and `unfiltered-control`; it cannot satisfy the full-filter health validator.
+The producer requires the lab-only opt-in and owned fixture path. It is never
+included by `stage_candidate` or the production deployment addon list.
+
+Each full-filter target requires a bound `--cache-receipt`: schema 1, matching
+target/runtime, and kind `empty-filter-cache` or `retained-filter-cache`.
+A cold receipt must establish zero SQLite rows and freshly started workers.
+This is supplied by the acceptance owner after checking the actual lab state;
+a fresh WebKit data store alone does not establish a cold server cache.
+An immediate second navigation shares the browser store and is labelled warm;
+its timing can reflect both browser and server caches. Server-only warmed-cache
+throughput is measured separately by the authenticated load harness.
+
+`comparison-controls` validates routing options and all crossed readiness
+purposes without network requests. Existing strict CA/hostname/time controls
+remain applicable. Compilation and control receipts must precede public runs.
+

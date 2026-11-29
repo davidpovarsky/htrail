@@ -105,7 +105,11 @@ def main():
         identity = hashlib.sha256(manifest.read_bytes()).hexdigest()
     else:
         package = None
-        identity = hashlib.sha256(b'pureline isolated unfiltered negative control v1').hexdigest()
+        control_files = {name: hashlib.sha256((ROOT / 'tools/wireguard-lab' / name).read_bytes()).hexdigest()
+                         for name in ['acceptance_fixtures.py', 'lab_transport_health.py']}
+        control_identity = {'scope': 'isolated unfiltered transport control v2', 'files': control_files}
+        identity = hashlib.sha256(json.dumps(control_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        (phase/'transport-control-manifest.json').write_text(json.dumps({**control_identity, 'identity': identity}, indent=2)+'\n')
     config = (V6 / 'production.toml').read_text()
     config = config.replace('/srv/pureline-poc/cache/20261127-wireguard-header-bounded-v6/decisions.sqlite3', str(phase/'cache/decisions.sqlite3'))
     config = config.replace('/srv/pureline-poc/diagnostics/20261127-wireguard-header-bounded-v6', str(phase/'diagnostics'))
@@ -127,6 +131,7 @@ def main():
             '--property=PrivateTmp=yes', '--property=PrivateDevices=yes',
             '--setenv=PYTHONDONTWRITEBYTECODE=1',
             '--setenv=PURELINE_ACCEPTANCE_FIXTURES='+str(LAB/'fixtures-private.json'),
+            '--setenv=PURELINE_LAB_NO_INFERENCE='+('1' if args.kind == 'none' else '0'),
             '--setenv=PURELINE_RUNTIME_MANIFEST_ID='+identity,
             '--setenv=PURELINE_TRANSPORT_DIAGNOSTICS_PATH='+str(phase/'diagnostics/transport.json'),
             '--setenv=PURELINE_TRANSPORT_LIFECYCLE_PATH='+str(phase/'diagnostics/transport-lifecycle.json'),
@@ -143,6 +148,8 @@ def main():
                  '--set', 'pureline_quic_fast_reject=true']
         for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py', 'wireguard_lifecycle.py']:
             argv += ['-s', str(package/name)]
+    elif args.kind == 'none':
+        argv += ['--set', 'http3=false', '-s', str(ROOT/'tools/wireguard-lab/lab_transport_health.py')]
     else:
         argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
     subprocess.run(argv, check=True, timeout=20)

@@ -19,20 +19,32 @@ struct Options {
     let repeats: Int
     let galleryTimeout: Double
     let healthCase: String
+    let comparison: String
 
-    init() throws {
+    var directBaseline: Bool { mode == "browse" && comparison == "direct" }
+    var proxyConfigured: Bool {
+        (mode == "browse" && !directBaseline) || ["proxy-negative", "proxy-health-control"].contains(mode)
+    }
+    var healthPurpose: String {
+        directBaseline ? "none" : mode != "browse" ? "synthetic" : comparison == "wireguard_no_inference" ? "transport-only-control" : "filter-workers"
+    }
+
+    init(arguments: [String] = Array(CommandLine.arguments.dropFirst())) throws {
         var values: [String: String] = [:]
-        var args = Array(CommandLine.arguments.dropFirst())
+        var args = arguments
         while !args.isEmpty {
             let key = args.removeFirst()
             guard key.hasPrefix("--"), !args.isEmpty, values[key] == nil else { throw LabFailure(code: "invalid_arguments") }
             values[key] = args.removeFirst()
         }
-        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats", "--gallery-timeout", "--health-case"]
+        let allowed: Set<String> = ["--mode", "--receipt", "--ca", "--manifest", "--trust-plan", "--proxy-port", "--timeout", "--tests", "--repeats", "--gallery-timeout", "--health-case", "--comparison"]
         guard Set(values.keys).isSubset(of: allowed), let output = values["--receipt"], output.hasPrefix("/") else { throw LabFailure(code: "receipt_required") }
         receipt = URL(fileURLWithPath: output)
         mode = values["--mode"] ?? "browse"
-        guard ["browse", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "health-control", "proxy-health-control", "proxy-negative", "origin-negative", "stale-navigation", "trust"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
+        comparison = values["--comparison"] ?? "local-control"
+        let comparisons = ["direct", "wireguard_no_inference", "wireguard_full_cold", "wireguard_full_warm"]
+        guard (mode == "browse" ? comparisons.contains(comparison) : comparison == "local-control") else { throw LabFailure(code: "explicit_comparison_required") }
+        guard ["browse", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "health-control", "proxy-health-control", "proxy-negative", "origin-negative", "stale-navigation", "trust", "comparison-controls"].contains(mode) else { throw LabFailure(code: "invalid_mode") }
         ca = values["--ca"].map { URL(fileURLWithPath: $0) }
         manifest = values["--manifest"] ?? (["health-control", "proxy-health-control"].contains(mode) ? String(repeating: "a", count: 64) : nil)
         healthCase = values["--health-case"] ?? "valid"
@@ -48,7 +60,9 @@ struct Options {
         guard !labels.isEmpty, labels.count <= 10, labels.allSatisfy({ testURLs[$0] != nil }) else { throw LabFailure(code: "invalid_test_labels") }
         repeats = Int(values["--repeats"] ?? "1") ?? 0
         guard (1...2).contains(repeats) else { throw LabFailure(code: "invalid_repeat_count") }
-        if mode == "browse" {
+        if mode == "browse" && comparison == "direct" {
+            guard ca == nil && manifest == nil && values["--proxy-port"] == nil else { throw LabFailure(code: "direct_requires_system_trust_and_no_proxy_identity") }
+        } else if mode == "browse" {
             guard ca != nil, let manifest, manifest.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else { throw LabFailure(code: "browse_requires_lab_ca_and_manifest") }
         }
     }
@@ -59,9 +73,11 @@ let testURLs: [String: String] = [
     "example": "https://example.com/",
     "neverssl": "http://neverssl.com/",
     "wikipedia": "https://en.wikipedia.org/wiki/Nature",
+    "google_search": "https://www.google.com/search?q=mountain+lake+nature",
     "google_images": "https://images.google.com/",
-    "google_images_query": "https://www.google.com/search?tbm=isch&q=nature&hl=en",
-    "commons": "https://commons.wikimedia.org/wiki/Category:Landscapes"
+    "google_images_query": "https://www.google.com/search?tbm=isch&q=mountain+lake+nature",
+    "commons": "https://commons.wikimedia.org/wiki/Category:Mountain_lakes",
+    "nature": "https://unsplash.com/s/photos/nature"
 ]
 
 func safeDomain(_ error: NSError) -> String {
@@ -107,7 +123,7 @@ struct HealthValidation {
     let diagnostics: [String: Any]
 }
 
-func validateHealthDocument(_ data: Data?, status: Int?, nonce: String, manifest: String?, now: Double) -> HealthValidation {
+func validateHealthDocument(_ data: Data?, status: Int?, nonce: String, manifest: String?, now: Double, purpose: String) -> HealthValidation {
     let bounded = data.flatMap { $0.count <= 512 ? $0 : nil }
     let value = bounded.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
     let schema = value?["schema"] as? NSNumber, ready = value?["ready"] as? NSNumber
@@ -118,11 +134,20 @@ func validateHealthDocument(_ data: Data?, status: Int?, nonce: String, manifest
     let age = timeValue.map { now - $0 }
     let nonceMatches = nonce.range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil && value?["nonce"] as? String == nonce
     let manifestMatches = manifest != nil && value?["runtime_manifest"] as? String == manifest
-    let accepted = status == 200 && schemaMatches && readyMatches && nonceMatches && manifestMatches && age.map { abs($0) < 120 } == true
+    let coverage = value?["coverage"] as? [String: Any]
+    let purposeMatches: Bool
+    switch purpose {
+    case "filter-workers": purposeMatches = coverage?["ipv4"] as? String == "filtered" && value?["purpose"] == nil
+    case "transport-only-control": purposeMatches = coverage?["ipv4"] as? String == "unfiltered-control" && value?["purpose"] as? String == purpose
+    case "synthetic": purposeMatches = coverage?["ipv4"] as? String == "synthetic"
+    default: purposeMatches = false
+    }
+    let accepted = status == 200 && schemaMatches && readyMatches && nonceMatches && manifestMatches && purposeMatches && age.map { abs($0) < 15 } == true
     return HealthValidation(accepted: accepted, value: value, diagnostics: [
         "http_status": status.map { $0 as Any } ?? NSNull(), "body_bytes": data?.count ?? 0,
         "json_object": value != nil, "schema_matches": schemaMatches, "nonce_matches": nonceMatches,
         "ready": readyMatches, "manifest_matches": manifestMatches,
+        "purpose": purpose, "purpose_matches": purposeMatches,
         "timestamp_age_seconds": age.map { $0 as Any } ?? NSNull()])
 }
 
@@ -145,6 +170,42 @@ func runTrustControls(_ options: Options) throws -> Bool {
     }
     let passed = results.allSatisfy { $0["passed"] as? Bool == true } && !results.isEmpty
     try writeReceipt(["schema": 1, "scope": "Local SecTrust controls; no network, installed trust, or GPU", "mode": "trust", "passed": passed, "results": results, "timestamp": ISO8601DateFormatter().string(from: Date())], to: options.receipt)
+    return passed
+}
+
+func runComparisonControls(_ options: Options) throws -> Bool {
+    let nonce = String(repeating: "b", count: 32), manifest = String(repeating: "a", count: 64)
+    let common = ["--mode", "browse", "--receipt", options.receipt.path, "--tests", "example"]
+    var rows: [[String: Any]] = []
+    let direct = try Options(arguments: common + ["--comparison", "direct"])
+    rows.append(["label": "direct_without_proxy_anchor_or_health", "passed": direct.directBaseline && !direct.proxyConfigured && direct.ca == nil && direct.manifest == nil && direct.healthPurpose == "none"])
+    for extra in [["--ca", "/unused-public-ca.pem"], ["--manifest", manifest], ["--proxy-port", "18720"]] {
+        var rejected = false
+        do { _ = try Options(arguments: common + ["--comparison", "direct"] + extra) }
+        catch { rejected = true }
+        rows.append(["label": "direct_rejects_" + String(extra[0].dropFirst(2)), "passed": rejected])
+    }
+    for comparison in ["wireguard_no_inference", "wireguard_full_cold", "wireguard_full_warm"] {
+        let configured = try Options(arguments: common + ["--comparison", comparison, "--ca", "/unused-public-ca.pem", "--manifest", manifest])
+        rows.append(["label": comparison + "_scoped_proxy", "passed": configured.proxyConfigured && !configured.directBaseline && configured.healthPurpose == (comparison == "wireguard_no_inference" ? "transport-only-control" : "filter-workers")])
+        var rejected = false
+        do { _ = try Options(arguments: common + ["--comparison", comparison]) }
+        catch { rejected = true }
+        rows.append(["label": comparison + "_requires_ca_and_manifest", "passed": rejected])
+    }
+    for documentPurpose in ["filter-workers", "transport-only-control", "synthetic"] {
+        var value: [String: Any] = ["schema": 1, "ready": true, "nonce": nonce, "runtime_manifest": manifest, "timestamp": 1000]
+        value["coverage"] = ["ipv4": documentPurpose == "filter-workers" ? "filtered" : documentPurpose == "synthetic" ? "synthetic" : "unfiltered-control", "ipv6": "unsupported"]
+        if documentPurpose == "transport-only-control" { value["purpose"] = documentPurpose }
+        let data = try JSONSerialization.data(withJSONObject: value)
+        for expectedPurpose in ["filter-workers", "transport-only-control", "synthetic"] {
+            let result = validateHealthDocument(data, status: 200, nonce: nonce, manifest: manifest, now: 1001, purpose: expectedPurpose)
+            rows.append(["label": documentPurpose + "_as_" + expectedPurpose, "passed": result.accepted == (expectedPurpose == documentPurpose)])
+        }
+    }
+    let passed = rows.allSatisfy { $0["passed"] as? Bool == true }
+    try writeReceipt(["schema": 1, "mode": "comparison-controls", "passed": passed, "count": rows.count,
+        "network_requests": 0, "model_calls": 0, "results": rows], to: options.receipt)
     return passed
 }
 
@@ -181,7 +242,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var collectionGeneration = 0
     var scrollSteps = 0
     var rows: [[String: Any]] = []
-    var trustCounts = ["accepted": 0, "rejected": 0, "other_challenge_rejected": 0]
+    var trustCounts = ["accepted": 0, "rejected": 0, "other_challenge_rejected": 0, "system_default_handled": 0]
     var pageTrustBefore = [String: Int]()
     var trustErrorCodes: [String: Int] = [:]
     var health: [String: Any] = [:]
@@ -202,7 +263,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let configuration = WKWebViewConfiguration()
         let store = WKWebsiteDataStore.nonPersistent()
-        if ["browse", "proxy-negative", "proxy-health-control"].contains(options.mode) {
+        if options.proxyConfigured {
             var proxy = ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: options.port)!))
             proxy.allowFailover = false
             proxy.excludedDomains = []
@@ -251,7 +312,10 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             startNextPage()
         } else {
             for label in options.labels { for repetition in 1...options.repeats { pending.append((label, repetition)) } }
-            startHealth()
+            if options.directBaseline {
+                health = ["required": false, "verified": false, "purpose": "direct-baseline"]
+                startNextPage()
+            } else { startHealth() }
         }
     }
 
@@ -316,6 +380,12 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        if options.directBaseline && challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust {
+            // Delegate to WebKit's normal system verification, never accept a trust object ourselves.
+            trustCounts["system_default_handled", default: 0] += 1
+            completionHandler(.performDefaultHandling, nil)
+            return
+        }
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
               let trust = challenge.protectionSpace.serverTrust, let anchor else {
             trustCounts["other_challenge_rejected", default: 0] += 1
@@ -371,7 +441,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 let text = value as? String
                 let data = text?.data(using: .utf8)
                 let validation = validateHealthDocument(data, status: self.currentStatus, nonce: self.nonce,
-                    manifest: self.options.manifest, now: Date().timeIntervalSince1970)
+                    manifest: self.options.manifest, now: Date().timeIntervalSince1970, purpose: self.options.healthPurpose)
                 self.health["diagnostics"] = validation.diagnostics
                 self.health["javascript_error"] = error != nil
                 if ["health-control", "proxy-health-control"].contains(self.options.mode) {
@@ -389,7 +459,9 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                       let timestamp = result["timestamp"] as? Double else { self.finish(passed: false, failure: "health_validation_failed"); return }
                 self.timer?.invalidate()
                 self.health = ["verified": true, "runtime_manifest": self.options.manifest!, "schema": 1,
-                               "ready": true, "timestamp": timestamp, "coverage": result["coverage"] ?? [:]]
+                               "ready": true, "purpose": self.options.healthPurpose,
+                               "filter_workers_verified": self.options.healthPurpose == "filter-workers",
+                               "timestamp": timestamp, "coverage": result["coverage"] ?? [:]]
                 self.nonce = ""
                 self.startNextPage()
             }
@@ -591,7 +663,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let trustRejected = trustCounts["rejected", default: 0] - pageTrustBefore["rejected", default: 0]
         let otherRejected = trustCounts["other_challenge_rejected", default: 0] - pageTrustBefore["other_challenge_rejected", default: 0]
         let styles = (after["stylesheetCount"] as? Int ?? 0) > 0
-        let imagePage = ["wikipedia", "google_images_query", "commons"].contains(currentLabel)
+        let imagePage = ["wikipedia", "google_images_query", "commons", "nature"].contains(currentLabel)
         let someImage = (after["activeImagesLoaded"] as? Int ?? 0) > 0
         let search = after["searchControlVisible"] as? Bool == true
         let imageFailures = (after["displayedActiveImagesFailed"] as? Int ?? 0) > 0
@@ -626,7 +698,10 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                 && before.isEmpty && after.isEmpty && collectionFailure == "navigation_identity_changed"
         }
         let classification = captcha ? "captcha" : consent ? "consent_interstitial" : collectionFailure ?? (gallery["exceededLimit"] as? Bool == true ? "image_limit" : passed ? "content_checks_passed" : "content_checks_failed")
-        var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "passed": passed,
+        let rowComparison = options.comparison == "wireguard_full_cold" && currentRepeat == 2 ? "wireguard_full_warm" : options.comparison
+        var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "comparison": rowComparison,
+            "browser_cache_scope": currentRepeat == 2 ? "same-store repeat; browser and server cache effects may both contribute" : "fresh nonpersistent store at process start",
+            "passed": passed,
             "transport_passed": transportPassed, "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
             "navigation_committed": committed, "stale_document_not_inspected": !committed,
             "started_utc": ISO8601DateFormatter().string(from: currentStarted), "finished_utc": ISO8601DateFormatter().string(from: Date()),
@@ -651,10 +726,12 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         var receipt: [String: Any] = [
             "schema": 2, "complete": true, "mode": options.mode, "passed": passed, "timestamp": ISO8601DateFormatter().string(from: Date()),
             "engine": "Native macOS WKWebView", "os": ProcessInfo.processInfo.operatingSystemVersionString,
-            "transport_scope": options.mode == "browse" ? "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only" : "Local harness control",
+            "comparison": options.comparison,
+            "transport_scope": options.directBaseline ? "Mac normal direct route; WebKit system certificate validation" : options.mode == "browse" ? "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only" : "Local harness control",
             "not_physical_ipad_or_safari": true, "http3_browser_coverage": false,
             "persistent_store": false, "proxy_failover": false, "global_trust_modified": false,
-            "proxy_configured": ["browse", "proxy-negative", "proxy-health-control"].contains(options.mode),
+            "proxy_configured": options.proxyConfigured,
+            "trust_policy": options.directBaseline ? "WebKit system default" : "scoped lab CA with SecTrust hostname/time/chain validation",
             "lab_ca_sha256": anchorHash.map { $0 as Any } ?? NSNull(), "health": health,
             "trust_challenges": trustCounts, "trust_error_codes": trustErrorCodes, "results": rows,
             "gallery_limit": 200, "gallery_budget_seconds": options.galleryTimeout,
@@ -674,6 +751,7 @@ MainActor.assumeIsolated {
 do {
     let options = try Options()
     if options.mode == "trust" { exit(try runTrustControls(options) ? 0 : 1) }
+    if options.mode == "comparison-controls" { exit(try runComparisonControls(options) ? 0 : 1) }
     let app = NSApplication.shared
     app.setActivationPolicy(.accessory)
     let delegate = try BrowserLab(options: options)

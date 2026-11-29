@@ -153,10 +153,20 @@
   "commands": null,
   "execution_results": null,
   "runner_preparation_remaining": [
-    "Add a direct baseline mode using normal WebKit system trust, without the scoped lab CA",
-    "Add Google Search and nature target labels and align exact query/Commons variants to this target set",
-    "Add explicit comparison labels and the ready no-inference producer identity",
-    "Materialize commands only after those source changes compile and the owner provides runtime identities"
+    "Compile and execute the new direct/proxy-purpose option controls",
+    "Bind actual final runtime/configuration/cache identities and execute the four comparisons"
   ],
-  "offline_controls_receipt": "tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-acceptance.json"
+  "offline_controls_receipt": "tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-acceptance.json",
+  "implementation": {
+    "explicit_comparison_argument": true,
+    "direct_trust": "WebKit performDefaultHandling for server trust; no scoped CA or configured proxy",
+    "no_inference_producer": "tools/wireguard-lab/lab_transport_health.py",
+    "no_inference_purpose": "transport-only-control",
+    "no_inference_ipv4": "unfiltered-control",
+    "full_filter_purpose": "filter-workers",
+    "full_filter_ipv4": "filtered",
+    "timestamp_tolerance_seconds": 15,
+    "cold_cache_receipt_required": true,
+    "warm_second_navigation_includes_browser_cache_effects": true
+  }
 }
