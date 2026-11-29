@@ -151,6 +151,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     async def requestheaders(self, flow):
         super().requestheaders(flow)
+        if flow.metadata.get(TERMINAL_KEY):
+            return
         # The pinned HTTP seam supplies end_stream, not an untrusted header.
         # Awaiting responseheaders instead would accumulate origin ResponseData
         # in mitmproxy's paused-layer queue, outside the image body bound.
@@ -252,6 +254,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         except asyncio.CancelledError:
             self._replace(flow, "image-admission-cancelled")
         finally:
+            self.embedded.finish_response(flow)
             if flow.response is not None and (image_response(flow) or flow.metadata.get(TERMINAL_KEY)):
                 queue_ms = flow.metadata.get("pureline_admission_wait_ms", 0) + flow.metadata.get("pureline_pool_wait_ms", 0)
                 flow.response.headers["x-pureline-queue-ms"] = str(round(queue_ms, 3))
@@ -265,6 +268,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             self._release(flow.id)
 
     def _cancel_flow(self, flow_id):
+        self.embedded.store.close_document(flow_id)
         pending = self.active_inspections.get(flow_id)
         if pending is not None or flow_id in self.inspection_releases:
             self._release(flow_id)
@@ -281,6 +285,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self._cancel_flow(flow.id)
 
     def client_disconnected(self, client):
+        self.embedded.client_disconnected(client)
         flow_ids = {key for key, owner in self.request_waiters.items() if owner == client.id}
         flow_ids.update(key for key, (owner, _) in self.reserved_images.items() if owner == client.id)
         flow_ids.update(key for key, (owner, _) in self.active_inspections.items() if owner == client.id)
@@ -289,6 +294,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     async def done(self):
         self.admission.close()
+        await super().done()
         if self.pool is not None:
             try:
                 # The pinned mitmproxy awaits DoneHook on its live event loop.

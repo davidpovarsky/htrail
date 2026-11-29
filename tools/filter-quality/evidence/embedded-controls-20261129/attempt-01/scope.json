@@ -1,0 +1,5 @@
+{
+  "status": "dependency preflight failed before tests",
+  "reason": "pinned cv2 vendor path omitted",
+  "models_created": 0
+}

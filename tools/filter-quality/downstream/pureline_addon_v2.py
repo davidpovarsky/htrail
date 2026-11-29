@@ -1,7 +1,7 @@
 """Pureline trial add-on: conservative image inspection, streaming and aggregate diagnostics.
 
 No raw image bytes, URLs, headers, hostname, cookies or credentials are logged.
-Preserves the existing content policy. All allowed images are forwarded unchanged.
+Preserves the existing content policy. Extracted embedded images use the same policy.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from time import monotonic
 
 from mitmproxy import http
 from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement
+from downstream.embedded_http import EmbeddedHTTP
 from local_image_filter.image.rewrite import create_failure_placeholder
 from downstream.http_input import AMBIGUOUS, image_response, bounded_content, BoundedContentError
 
@@ -46,9 +47,11 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         self._counts: Counter[str] = Counter()
         self._last_write = monotonic()
         self._health_file: Path | None = None
+        self.embedded = EmbeddedHTTP()
 
     def running(self) -> None:
         super().running()
+        self.embedded.start()
         assert self.runtime is not None
         self._health_file = (
             self.runtime.settings.path("diagnostics.directory") / "transport-summary.json"
@@ -78,17 +81,23 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         # This server does not inspect or rewrite upload bodies. Use the public
         # streaming seam instead of retaining complete uploads in the parent.
         flow.request.stream = True
+        self.embedded.requestheaders(flow)
+
+    def request(self, flow: http.HTTPFlow) -> None:
+        self.embedded.request(flow)
 
     def responseheaders(self, flow: http.HTTPFlow) -> None:
         response = flow.response
         if response is None:
             return
         mime = self._mime_type(response)
+        if self.embedded.responseheaders(flow):
+            return
         if mime.startswith("image/") or mime in AMBIGUOUS:
             response.stream = False
             return  # image responses must be buffered so the AI can analyze
-        # No downstream inspection mutates non-image bodies. Let HTML, CSS,
-        # JavaScript and streams render while independent images are inspected.
+        # HTML has a separate bounded embedded-image routing stream. Other
+        # non-image resources retain their original bytes and streaming path.
         response.stream = True
         self._count("streamed_nonimage")
 
@@ -125,7 +134,13 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         }:
             self._count("image_pipeline_failure")
 
+        self.embedded.complete_image(flow)
+
+    async def done(self):
+        await self.embedded.close()
+
     def error(self, flow: http.HTTPFlow) -> None:
+        self.embedded.error(flow)
         # Only aggregate counts. Never log hostnames, request paths or TLS errors
         # verbatim: they might contain sensitive user information.
         self._count("transport_errors")
