@@ -34,3 +34,35 @@ The fixed Google test family can now adopt at most4 explicitly recognized HTTPS 
 No public filtered comparison, production deployment, physical-device acceptance, or TestFlight upload is claimed by these results. The full-filter server/cache comparisons and final30–60minute soak still require their separate frozen runtime executions.
 
 Full receipts, public-only bounded metrics, source snapshots on the Mac, and failed prestart evidence are preserved. No cookies, credentials, private image content, browser text, full observed browsing URLs or production peer keys are retained.
+
+
+## Actual affected follow-up — source e0339ff
+
+The exact source compiled and its ad-hoc signature verified. All22 JavaScript
+controls,32 native comparison/service-navigation cases, and the native
+navigation-replacement, document-token, stale-document and180-image gallery
+controls passed. This run started00:25:04.165670 and ended00:26:37.374203UTC.
+
+Wikipedia's full article now passed: 61/61 rendered source versions,
+57 overlapping scroll steps, zero pending/failed/unvisited/retired-unresolved
+versions, and stable completion. FCP was 212ms, first visible image 209ms.
+The51,688.8ms total is the deliberately paced full-article audit, not a claim
+that initial content took51seconds to appear.
+
+The Google Images query's final committed document is now observed correctly:
+HTTP429 with CAPTCHA. One bounded Google content navigation was explicitly
+recorded; the case failed content acceptance. This occurred on the direct
+normal-trust route without a VPN or filter. No CAPTCHA solving, consent clicking
+or authentication was performed. Google Images landing and an actual image
+search result are separate acceptance claims; only the landing passed.
+
+Three bounded direct curl connectivity probes at00:28:21–00:28:30 found a
+NeverSSL default-route HTTP200 in3.783seconds, while forcedIPv4 and forcedIPv6
+connections each timed out at8seconds. This inconsistent public connectivity
+does not establish a filtering cause or a browser success. Two timeout metrics
+could not be parsed by the diagnostic JSON formatter (leading-zero HTTP code);
+the actual exit28 and timeout error are retained, with those metrics unknown.
+No request was repeated to replace the failures.
+
+Full raw follow-up receipts are beside the original failed baseline. The new
+results do not change the original execution's outcome.
