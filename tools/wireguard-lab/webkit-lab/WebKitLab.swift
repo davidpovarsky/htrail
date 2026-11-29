@@ -248,10 +248,57 @@ func runComparisonControls(_ options: Options) throws -> Bool {
         rows.append(["label": "navigation_" + label,
                      "passed": permittedServiceNavigation(label: target, url: raw.flatMap(URL.init(string:))) == expected])
     }
+    // A loaded error placeholder is not a qualified positive replacement.
+    // These controls exercise the bounded pixel oracle without a model/network.
+    let pixels = Data(repeating: 37, count: 128 * 128 * 4)
+    let pixelHash = SHA256.hash(data: pixels).map { String(format: "%02x", $0) }.joined()
+    let validPixels: [String: Any] = ["width": 128, "height": 128, "format": "RGBA8-sRGB", "rgba": pixels.base64EncodedString()]
+    var changedPixels = validPixels; changedPixels["rgba"] = Data(repeating: 38, count: pixels.count).base64EncodedString()
+    var wrongSize = validPixels; wrongSize["width"] = 129
+    var wrongFormat = validPixels; wrongFormat["format"] = "unknown"
+    var shortPixels = validPixels; shortPixels["rgba"] = Data(repeating: 37, count: 4).base64EncodedString()
+    var invalidPixels = validPixels; invalidPixels["rgba"] = "not base64!"
+    var oversizedPixels = validPixels; oversizedPixels["rgba"] = String(repeating: "A", count: 87_388)
+    let pixelCases: [(String, Any?, String, Bool)] = [
+        ("exact", validPixels, pixelHash, true),
+        ("different_expected_hash", validPixels, String(repeating: "0", count: 64), false),
+        ("different_pixels", changedPixels, pixelHash, false),
+        ("wrong_dimensions", wrongSize, pixelHash, false),
+        ("wrong_format", wrongFormat, pixelHash, false),
+        ("short", shortPixels, pixelHash, false),
+        ("invalid", invalidPixels, pixelHash, false),
+        ("oversized", oversizedPixels, pixelHash, false),
+        ("unavailable", nil, pixelHash, false)
+    ]
+    for (label, value, expected, accepted) in pixelCases {
+        let result = fixturePixelEvidence(value, expectedSHA: expected)
+        rows.append(["label": "fixed_fixture_pixels_" + label,
+                     "passed": (result["qualified_replacement_verified"] as? Bool == true) == accepted && result["rgba"] == nil])
+    }
     let passed = rows.allSatisfy { $0["passed"] as? Bool == true }
     try writeReceipt(["schema": 1, "mode": "comparison-controls", "passed": passed, "count": rows.count,
         "network_requests": 0, "model_calls": 0, "results": rows], to: options.receipt)
     return passed
+}
+
+// Fixed public positive fixture only. This is never run on an arbitrary page.
+// The reference is derived from a previously qualified JPEG only after its
+// exact encoded SHA256 is checked against the frozen independent byte oracle.
+let qualifiedFixturePixelSHA256 = "f57b1897cedf84138763ba0c116496c12124f0606aa49dc7dabe630cd608b263"
+
+func fixturePixelEvidence(_ raw: Any?, expectedSHA: String = qualifiedFixturePixelSHA256) -> [String: Any] {
+    guard let value = raw as? [String: Any],
+          value["width"] as? Int == 128, value["height"] as? Int == 128,
+          value["format"] as? String == "RGBA8-sRGB",
+          let encoded = value["rgba"] as? String, encoded.utf8.count == 87_384,
+          let pixels = Data(base64Encoded: encoded), pixels.count == 65_536 else {
+        return ["qualified_replacement_verified": false, "reason": "fixed_fixture_pixels_unavailable"]
+    }
+    let hash = SHA256.hash(data: pixels).map { String(format: "%02x", $0) }.joined()
+    return ["qualified_replacement_verified": hash == expectedSHA,
+            "pixel_sha256": hash, "expected_pixel_sha256": expectedSHA,
+            "width": 128, "height": 128, "format": "RGBA8-sRGB",
+            "reason": hash == expectedSHA ? "qualified_fixture_pixels" : "fixed_fixture_pixels_mismatch"]
 }
 
 // The checked source is bundled with this isolated harness and hashed in build receipts.
@@ -665,6 +712,30 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let script: String
         if options.mode == "gallery-control" {
             script = "(() => { const s=window.__purelineLab; const old=s.galleryLastSignature ? JSON.parse(s.galleryLastSignature) : null; const r=s.snapshot(true); const now=JSON.parse(s.galleryLastSignature); r.localStabilityDiagnostic={now:performance.now(),since:s.galleryStableSince,changed:old===null || JSON.stringify(old)!==JSON.stringify(now),heightChanged:old!==null && old[0]!==now[0],resourcesChanged:old!==null && old[2]!==now[2],imageRowsChanged:old===null ? -1 : now[1].filter((x,i)=>JSON.stringify(x)!==JSON.stringify(old[1][i])).length};return r;})()"
+        } else if ["inline_blocked", "misdeclared_blocked"].contains(currentLabel) {
+            script = """
+            (() => {
+                const state = window.__purelineLab;
+                if (!state) return null;
+                const result = state.snapshot(false, 'gallery');
+                try {
+                    const images = Array.from(document.images);
+                    if (images.length !== 1 || !images[0].complete || images[0].naturalWidth !== 128 || images[0].naturalHeight !== 128) {
+                        result.fixedFixturePixels = {failure: 'image_unavailable'};
+                        return result;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 128; canvas.height = 128;
+                    const context = canvas.getContext('2d', {colorSpace: 'srgb', willReadFrequently: true});
+                    context.drawImage(images[0], 0, 0);
+                    const pixels = context.getImageData(0, 0, 128, 128).data;
+                    let encoded = '';
+                    for (let i = 0; i < pixels.length; i += 8192) encoded += String.fromCharCode(...pixels.subarray(i, i + 8192));
+                    result.fixedFixturePixels = {width: 128, height: 128, format: 'RGBA8-sRGB', rgba: btoa(encoded)};
+                } catch (_) { result.fixedFixturePixels = {failure: 'canvas_unavailable'}; }
+                return result;
+            })()
+            """
         } else {
             let imageScope = currentLabel == "wikipedia" ? "article" : "gallery"
             script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"), '\(imageScope)')"
@@ -675,6 +746,11 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             guard error == nil, var result = value as? [String: Any], let token = result.removeValue(forKey: "documentToken") as? String else { completion(nil, "metrics_evaluation_failed"); return }
             if let previous = self.currentDocumentToken, previous != token { completion(nil, "document_token_changed"); return }
             self.currentDocumentToken = token
+            if ["inline_blocked", "misdeclared_blocked"].contains(self.currentLabel) {
+                // Discard the bounded public pixel buffer before receipts. Only
+                // its digest and comparison result may leave this callback.
+                result["fixedFixtureEvidence"] = fixturePixelEvidence(result.removeValue(forKey: "fixedFixturePixels"))
+            }
             completion(result, nil)
         }
     }
@@ -774,11 +850,12 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             && !imageFailures && !pendingImages && criticalErrors == 0 && (!scrollNeeded || scrolled) && (!galleryMode || galleryComplete)
         if ["inline_blocked", "misdeclared_blocked"].contains(currentLabel) {
             let images = after["imageAudit"] as? [[String: Any]] ?? []
-            // Exact protected bytes are separately verified through this same
-            // real WireGuard fixture. This proves browser routing/rendering,
-            // not recognition from a screenshot or every possible data source.
+            let evidence = after["fixedFixtureEvidence"] as? [String: Any] ?? [:]
+            // Verify the pixels actually displayed. A timeout placeholder or
+            // unchecked original must fail even if the image loaded normally.
             passed = passed && images.count == 1 && images[0]["sourceKind"] as? String == "http"
                 && images[0]["loaded"] as? Bool == true && images[0]["requestObserved"] as? Bool == true
+                && evidence["qualified_replacement_verified"] as? Bool == true
         }
         if options.mode == "offline" { passed = passed && after["offlineMarker"] as? Bool == true && after["activeImagesLoaded"] as? Int == 1 }
         if options.mode == "image-audit-control" {
