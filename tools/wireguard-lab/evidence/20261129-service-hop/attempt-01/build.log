@@ -1,0 +1,10 @@
+usage: run_webkit_lab.py [-h] --action {build,controls,browse} --output OUTPUT
+                         [--tag TAG] [--ca CA] [--manifest MANIFEST]
+                         [--comparison {direct,wireguard_no_inference,wireguard_full_cold,wireguard_full_warm}]
+                         [--cache-receipt CACHE_RECEIPT]
+                         [--proxy-port PROXY_PORT] [--tests TESTS]
+                         [--repeats REPEATS] [--timeout TIMEOUT]
+                         [--gallery-timeout GALLERY_TIMEOUT]
+                         [--control-modes CONTROL_MODES]
+                         [--health-cases HEALTH_CASES]
+run_webkit_lab.py: error: the following arguments are required: --action

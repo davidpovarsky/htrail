@@ -37,3 +37,7 @@ No model, model threshold, prompt bank, TLS verification or customer VPN key is 
 - `probe_embedded_routing.py` is a fixed public-fixture, real WireGuard acceptance probe for document routing, exact qualified blurred bytes, verified repeat reuse, unknown-capability replacement and actual native-server shutdown. It has not been executed at this source checkpoint. Its six generated Mac scripts compile locally without network/model calls.
 
 Production activation, public browser acceptance, physical iPad coverage and TestFlight availability are not established by these source controls.
+
+## Final pinned source-control rerun
+
+After the last source checkpoint, the exact six current source files passed32 pure controls and17 actual mitmproxy/candidate-hook controls (49total) with zero model-creation attempts. The run took1.4233seconds; maximum process RSS was94,156KiB. The unit exited0 and is inactive/MainPID0 after owned cleanup. Receipt SHA256: 4b04a316dec8ccfbc5bd93a0c293cb29685c465de13b7a2f15c7b66eeb21e9c0. All six source hashes were compared against the integrated canonical files before recording this result. This verifies the later large-script preservation and base-owned cleanup bytes; it is still not an actual WireGuard/browser result.

@@ -226,6 +226,9 @@ func runComparisonControls(_ options: Options) throws -> Bool {
         ("neverssl_nested_host", "neverssl", "http://extra.uniquepublic.neverssl.com/online", nil),
         ("neverssl_wrong_domain", "neverssl", "http://uniquepublic.neverssl.com.attacker.invalid/online", nil),
         ("neverssl_unobserved_path", "neverssl", "http://uniquepublic.neverssl.com/online/", nil),
+        ("neverssl_encoded_path", "neverssl", "http://uniquepublic.neverssl.com/%6fnline", nil),
+        ("neverssl_fragment", "neverssl", "http://uniquepublic.neverssl.com/online#next", nil),
+        ("neverssl_wrong_port", "neverssl", "http://uniquepublic.neverssl.com:81/online", nil),
         ("neverssl_query", "neverssl", "http://uniquepublic.neverssl.com/online?next=elsewhere", nil),
         ("neverssl_userinfo", "neverssl", "http://user@uniquepublic.neverssl.com/online", nil),
         ("neverssl_wrong_case", "wikipedia", "http://uniquepublic.neverssl.com/online", nil),
@@ -260,7 +263,8 @@ func permittedServiceNavigation(label: String, url: URL?) -> String? {
     let host = (url.host ?? "").lowercased()
     if label == "neverssl" {
         guard url.scheme == "http", url.port == nil || url.port == 80,
-              url.query == nil, url.fragment == nil, url.path == "/online",
+              url.query == nil, url.fragment == nil,
+              URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedPath == "/online",
               host.range(of: "^[a-z]{1,63}\\.neverssl\\.com$", options: .regularExpression) != nil else { return nil }
         return "neverssl_connectivity"
     }
