@@ -1,0 +1,60 @@
+{
+  "actualRows": 315,
+  "automaticRetry": false,
+  "files": [
+    {
+      "bytes": 643861,
+      "path": "candidate-results.json",
+      "sha256": "bf8a551390e85aaa4f4369453aa2e443f5f319a948c58c1f1afd49f243d4d860"
+    },
+    {
+      "bytes": 2649,
+      "path": "receipt.json",
+      "sha256": "3b2cceb1e6b6949b9a45170b323971da3f46ac5668643f35214b6f7456bbb99b"
+    },
+    {
+      "bytes": 1588,
+      "path": "test-summary.json",
+      "sha256": "f45277592ce63d7c6aba6811dd4fcbde20298f63096ef316ec80f4eda83d0f89"
+    },
+    {
+      "bytes": 532929,
+      "path": "partial-public-rows.json",
+      "sha256": "281f3af7890e4a84d6a48855607732ca626abe20811f9e881655470dc363f2e3"
+    },
+    {
+      "bytes": 17101,
+      "path": "derived-summary.json",
+      "sha256": "2dea7e6853b8039991e7ea8ed00219f6088cfd2f6de263b1456d2bf74dc504da"
+    },
+    {
+      "bytes": 322,
+      "path": "approved-marker.json",
+      "sha256": "bfeeeb5bfaa67fa2469f67365c1940bcd24e8dbbd24a32419b529b3f56c08708"
+    },
+    {
+      "bytes": 513683,
+      "path": "runtime.log",
+      "sha256": "826728617161e099a244ab7e75c9e4437f24393ed11a9499525f21f51c3b4cb0"
+    },
+    {
+      "bytes": 606,
+      "path": "runner-preflight.json",
+      "sha256": "28d5e7352f5afeaeb0c00966c13594a28de49816915ed6ebfc709e0971c0d868"
+    },
+    {
+      "bytes": 3257,
+      "path": "timing-comparison.json",
+      "sha256": "185295c669027aa70fd3698efc359241af4885bc032f72b8e565327d07a01a02"
+    },
+    {
+      "bytes": 10072,
+      "path": "wikipedia-51773126-review.json",
+      "sha256": "a193183ef1a9f4a9cc267cf01b23d3981f008918837e449c8750b6029a3a1cf3"
+    }
+  ],
+  "macPhase": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/coverage-known-315-frozen-once",
+  "overallPassed": false,
+  "schema": 1,
+  "xcresultRetainedOnMac": "Runtime.xcresult"
+}

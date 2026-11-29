@@ -1,0 +1,12 @@
+{
+  "actualRealModelCalls": 0,
+  "compiledManifestSHA256": "86bed08f301030f3b0a6973c7e9ea2273d774fa7641576c64ef8c496bd17273b",
+  "inferenceMarkers": [],
+  "passed": true,
+  "resource": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build/Products/Debug-iphonesimulator/ImageFilterRuntimeHost.app/PlugIns/HTTrailRuntimeTests.xctest/NativeCoverageCandidate20261129",
+  "runnerSHA256": "87e5080804c1b69247e1f709335c85c2b2ef359064fd519a3e0760d77c24aa48",
+  "schema": 1,
+  "utc": "2026-11-29T02:14:27.875099+00:00",
+  "verifiedRuntimeFiles": 155,
+  "verifiedVendorFiles": 180
+}
