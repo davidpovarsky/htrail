@@ -1,0 +1,118 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for production...
+[Computing dependencies]
+[Pre-planning 1 / 96]
+[Planning deferred tasks]
+[28 / 47] SwiftDraw
+[28 / 47]
+[29 / 48] SwiftDrawDOM
+[33 / 85]
+[35 / 85]
+[37 / 85]
+[40 / 85]
+[42 / 85]
+[45 / 85]
+[48 / 85]
+[49 / 85]
+[50 / 85]
+[53 / 85]
+[54 / 85]
+[55 / 85]
+[56 / 85]
+[57 / 85]
+[59 / 85]
+[60 / 85]
+[63 / 85]
+[64 / 85]
+[65 / 85]
+[66 / 85]
+[67 / 85] SwiftDrawDOM
+[71 / 85] SwiftDrawDOM
+[74 / 86] SwiftDraw
+[77 / 119]
+[79 / 119]
+[82 / 119]
+[84 / 119]
+[85 / 119]
+[87 / 119]
+[89 / 119]
+[91 / 119]
+[92 / 119]
+[96 / 119]
+[97 / 119]
+[98 / 119]
+[100 / 119]
+[101 / 119]
+[103 / 119]
+[104 / 119]
+[105 / 119]
+[106 / 119]
+[107 / 119]
+/Users/m1/builds/pureline-native-representation-support-20261129/SwiftDraw/SwiftDraw/Sources/LayerTree/LayerTree.CommandGenerator.swift:117:36: [1;33mwarning: [1;39mimmutable value 'layer' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m115 |[0;0m                     commands.append(contentsOf: cmd)
+ [0;36m116 |[0;0m 
+ [0;36m117 |[0;0m                 case let .endLayer(layer, state):
+     [0;36m|[0;0m                                    `- [1;33mwarning: [1;39mimmutable value 'layer' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m118 |[0;0m                     if state.filterLayer != nil {
+ [0;36m119 |[0;0m                         commands.append(.popFilterLayer)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[108 / 119] SwiftDraw
+[115 / 120] PurelineRepresentationControls-product
+[119 / 190]
+[121 / 190]
+[123 / 190]
+[126 / 190]
+[127 / 190]
+[129 / 190]
+[132 / 190]
+[135 / 190]
+[137 / 190]
+[138 / 190]
+[140 / 190]
+[141 / 190]
+[146 / 190]
+[147 / 190]
+[148 / 190]
+[149 / 190]
+[150 / 190]
+[152 / 190]
+[153 / 190]
+[155 / 190]
+[156 / 190]
+[158 / 190]
+[160 / 190]
+[161 / 190]
+[163 / 190]
+[164 / 190]
+[167 / 190]
+[168 / 190]
+[169 / 190]
+[170 / 190]
+[174 / 190]
+[176 / 190]
+[177 / 190]
+[179 / 190]
+[180 / 190]
+[183 / 190]
+[184 / 190]
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pureline-native-representation-support-20261129
+    
+/Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/PurelineImageRepresentation.swift:344:29: [1;31merror: [1;39minitializer for conditional binding must have Optional type, not 'UnsafeRawPointer'[0;0m
+[0;36m342 |[0;0m         let retained = Unmanaged.passRetained(self)
+[0;36m343 |[0;0m         var callbacks = CGDataConsumerCallbacks(putBytes: { info, bytes, count in
+[0;36m344 |[0;0m             guard let info, let [4;39mbytes[0;0m else { return 0 }
+    [0;36m|[0;0m                             `- [1;31merror: [1;39minitializer for conditional binding must have Optional type, not 'UnsafeRawPointer'[0;0m
+[0;36m345 |[0;0m             return Unmanaged<PurelineBoundedImageSink>.fromOpaque(info).takeUnretainedValue().append(bytes, count: count)
+[0;36m346 |[0;0m         }, releaseConsumer: { info in
+
+/Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/PurelineImageRepresentation.swift:349:44: [1;31merror: [1;39mincorrect argument label in call (have 'info:callbacks:', expected 'info:cbks:')[0;0m
+[0;36m347 |[0;0m             if let info { Unmanaged<PurelineBoundedImageSink>.fromOpaque(info).release() }
+[0;36m348 |[0;0m         })
+[0;36m349 |[0;0m         guard let consumer = CGDataConsumer(info: retained.toOpaque(), callbacks: &callbacks) else {
+    [0;36m|[0;0m                                            `- [1;31merror: [1;39mincorrect argument label in call (have 'info:callbacks:', expected 'info:cbks:')[0;0m
+[0;36m350 |[0;0m             retained.release(); return nil
+[0;36m351 |[0;0m         }
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/PurelineImageRepresentation.swift /Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/PurelineSVGPreflight.swift /Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/PurelineSVGRasterizer.swift /Users/m1/builds/pureline-native-representation-support-20261129/source/Sources/native_representation_controls.swift -supplementary-output-file-map /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/supplementaryOutputs-3 -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineRepresentationControls-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release/PackageFrameworks -F /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -application-extension -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -O -D SWIFT_PACKAGE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pureline-native-representation-support-20261129/build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pureline-native-representation-support-20261129 -file-compilation-dir /Users/m1/builds/pureline-native-representation-support-20261129 -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pureline-native-representation-support-20261129/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release/include -Xcc -I/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name PurelineRepresentationControls -package-name source -const-gather-protocols-file /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineRepresentationControls_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -parse-as-library -num-threads 10 -o /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineImageRepresentation.o -o /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineSVGPreflight.o -o /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineSVGRasterizer.o -o /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/native_representation_controls.o -debug-module-path /Users/m1/builds/pureline-native-representation-support-20261129/build/out/Intermediates.noindex/PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineRepresentationControls.swiftmodule -index-unit-output-path /PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineImageRepresentation.o -index-unit-output-path /PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineSVGPreflight.o -index-unit-output-path /PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/PurelineSVGRasterizer.o -index-unit-output-path /PurelineRepresentationControls.build/Release/PurelineRepresentationControls-p.build/Objects-normal/arm64/native_representation_controls.o
+error: Build failed
