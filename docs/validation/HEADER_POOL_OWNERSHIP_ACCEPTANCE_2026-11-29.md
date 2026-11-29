@@ -82,6 +82,15 @@ passed. These controls use no service, network or model session.
 
 ## Remaining acceptance boundaries
 
+The first source-only plan preparation at integration `116c0f23368308987ee3b7cc714236265a065136`
+was rejected before a plan/service/model was created: the older immutable oracle
+preparation was still bound to pre-09ae pool and addon hashes. The negative
+receipt is preserved. Only those two already-reviewed lifetime-source hashes
+are updated explicitly in the preparation allowlist; a new immutable oracle
+preparation must retain every original V5 label, action and output hash. The old
+expectation files remain untouched. This is a source-binding refresh, not a new
+quality measurement or a waiver of the guard.
+
 This targeted run does not authorize or replace another full matrix, public
 browsing, 30-minute soak, production deployment or physical iPad test. The
 previous cold-gallery latency/completion failures remain open. In particular,

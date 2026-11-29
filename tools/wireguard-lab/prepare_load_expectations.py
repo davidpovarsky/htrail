@@ -21,8 +21,8 @@ APPROVED_DELTAS = {
     'downstream/animation_pipeline.py': ('7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22', 'owned cancellation checkpoints; no frame/decision/deadline change'),
     'downstream/http_body_bounds.py': ('a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1', 'admission/body timeout safe response and stream reset cleanup; no classifier verdict change'),
     'downstream/pipeline_worker.py': ('72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421', 'typed terminal protocol and conservative reusable input-rejection whitelist'),
-    'downstream/process_pool.py': ('03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9', 'single-flight/cancellation ownership, drain ACK and bounded cache; no incomplete cache publication'),
-    'downstream/pureline_addon_candidate.py': ('22af39b59c4b18dff3749c766cd4f6333b50f5ca823253163028ab27aa048d05', 'header admission/telemetry and awaited shutdown; unchanged completed-image verdict'),
+    'downstream/process_pool.py': ('8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58', 'reviewed 09ae53c single-flight owned-charge release signal and terminal ACK lifetime; unchanged completed-image verdict and bounded cache'),
+    'downstream/pureline_addon_candidate.py': ('1aab69b066037d4b13bc41d0c480ecc9cf8d9b9f76a7de2b47a3c58aa844251c', 'reviewed 09ae53c header permit retained until subscriber-owned pool charge releases; unchanged completed-image verdict'),
     'downstream/runtime_factory.py': ('52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038', 'owned ORT RunOptions registration; unchanged model/provider/scoring/configuration'),
     'downstream/worker_protocol.py': ('8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c', 'protocol2 generation/request identity and cancellation terminals'),
 }
