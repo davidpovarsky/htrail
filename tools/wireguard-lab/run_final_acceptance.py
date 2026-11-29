@@ -23,6 +23,7 @@ from final_acceptance_contract import (PERFORMANCE_GATES, assess_matrix, assess_
                                        assess_cancel, assess_shutdown, protocol_ready,
                                        sha, staged_recipe, verify_staged_runtime)
 from lab_host_guard import GuardPolicy, HostGuard, OwnedUnit, host_snapshot, unit_snapshot, validate_phase
+from prepare_load_expectations import expectation_contract
 from run_native_load_matrix import restart_client
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,7 +34,8 @@ ALLOWED_SOURCES = {Path('/mnt/development/projects/pureline-integration-20261128
 HARNESSES = ('lab_phase.py', 'lab_host_guard.py', 'lab_unit_exit.py', 'final_acceptance_contract.py',
              'lab_cancellation_observer.py', 'final_cancellation_control.cjs',
              'run_final_acceptance.py', 'run_native_load_matrix.py',
-             'h2_load_acceptance.cjs', 'native_stability_soak.cjs', 'acceptance_fixtures.py')
+             'h2_load_acceptance.cjs', 'native_stability_soak.cjs', 'acceptance_fixtures.py',
+             'prepare_load_expectations.py', 'fixture_manifests.cjs')
 
 
 def utc():
@@ -66,19 +68,15 @@ def configuration_contract():
             'body_bytes': 4194304, 'header_capacity': 10}
 
 
-def prepare_plan(path):
+def prepare_plan(path, expectations):
     if ROOT not in ALLOWED_SOURCES or path.exists():
         raise RuntimeError('owned-source-and-fresh-plan-required')
     recipe = staged_recipe(ROOT)
-    fixtures = LAB / 'fixtures-public.json'
-    placeholders = LAB / 'failure-placeholders.json'
-    data = json.loads(placeholders.read_text())
-    if data.get('fixture_manifest_sha256') != sha(fixtures):
-        raise RuntimeError('matching-public-fixture-placeholder-proof-required')
+    selected = expectation_contract(expectations, ROOT)
     plan = {'schema': 1, 'prepared_for_review_only': True, 'prepared_utc': utc(),
             'source_worktree': str(ROOT), 'source_commit': source_head(),
-            'runtime_recipe': recipe, 'fixture_manifest_sha256': sha(fixtures),
-            'placeholder_manifest_sha256': sha(placeholders),
+            'runtime_recipe': recipe, 'fixture_manifest_sha256': selected['public_sha256'],
+            'placeholder_manifest_sha256': selected['placeholder_sha256'], 'expectations': selected,
             'lab_root': str(LAB), 'base_port': 18820, 'http3_mode': 'tcp',
             'inspection_deadline_seconds': 18, 'header_queue_deadline_seconds': 54,
             'client_observation_deadline_ms': 180000, 'counts': [10, 25, 50, 100, 200],
@@ -106,10 +104,10 @@ def verify_plan(plan):
     for name in HARNESSES:
         if sha(ROOT / 'tools/wireguard-lab' / name) != plan['harness_sha256'].get(name):
             raise RuntimeError('harness-source-mismatch')
-    for name, key in [('fixtures-public.json', 'fixture_manifest_sha256'),
-                      ('failure-placeholders.json', 'placeholder_manifest_sha256')]:
-        if sha(LAB / name) != plan.get(key):
-            raise RuntimeError('frozen-fixture-identity-mismatch')
+    selected = expectation_contract(Path(plan['expectations']['directory']), ROOT)
+    if (selected != plan['expectations'] or selected['public_sha256'] != plan.get('fixture_manifest_sha256') or
+            selected['placeholder_sha256'] != plan.get('placeholder_manifest_sha256')):
+        raise RuntimeError('frozen-fixture-identity-mismatch')
 
 
 class Watch:
@@ -299,6 +297,10 @@ def run_traffic(phase, plan, watch, run, script, extra, timeout, *, active_stop=
     env = os.environ.copy()
     env.update(PURELINE_ACCEPTANCE_ROOT=str(LAB), PURELINE_ACCEPTANCE_SOURCE=plan['source_commit'],
                PURELINE_RUNTIME_MANIFEST_ID=plan['runtime_recipe']['identity'],
+               PURELINE_ACCEPTANCE_PUBLIC_MANIFEST=plan['expectations']['public_path'],
+               PURELINE_ACCEPTANCE_PLACEHOLDER_MANIFEST=plan['expectations']['placeholder_path'],
+               PURELINE_ACCEPTANCE_FIXTURE_SHA256=plan['fixture_manifest_sha256'],
+               PURELINE_ACCEPTANCE_PLACEHOLDER_SHA256=plan['placeholder_manifest_sha256'],
                PURELINE_LAB_CANCELLATION_OBSERVER=str(Path(phase['phase']) / 'diagnostics/cancellation/cancellation-observer.json'))
     env.update(extra)
     log = watch.directory / (run + '.log')
@@ -457,13 +459,16 @@ def execute(plan, mode, label, output, *, plan_digest=None, approved_slot=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare-plan', type=Path)
+    parser.add_argument('--expectations', type=Path)
     parser.add_argument('--plan', type=Path)
     parser.add_argument('--mode', choices=['controls', 'matrix', 'soak'])
     parser.add_argument('--label')
     parser.add_argument('--approved-cpu-slot')
     args = parser.parse_args()
     if args.prepare_plan:
-        prepare_plan(args.prepare_plan)
+        if not args.expectations:
+            raise SystemExit('explicit-versioned-expectations-required')
+        prepare_plan(args.prepare_plan, args.expectations)
         return 0
     if (not args.plan or not args.mode or not args.approved_cpu_slot or os.getuid() != 0 or
             not re.fullmatch(r'[a-z0-9-]{1,45}', args.label or '')):

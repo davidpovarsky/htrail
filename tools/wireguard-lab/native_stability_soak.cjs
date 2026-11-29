@@ -7,19 +7,20 @@ const manifest=process.env.PURELINE_RUNTIME_MANIFEST_ID,source=process.env.PUREL
 const duration=Number(process.env.PURELINE_SOAK_SECONDS||1800),port=18820;
 if(root!=='/mnt/development/projects/pureline-throughput-lab-20261128'||!run||!/^[a-z0-9-]+$/.test(run)||!source||!/^[a-f0-9]{64}$/.test(manifest)||duration!==1800)throw new Error('Explicit isolated30-minute acceptance identity required');
 const out=path.join(root,'evidence',run);if(fs.existsSync(out))throw new Error('Unique run required');fs.mkdirSync(out,{recursive:true});
-const fixtures=JSON.parse(fs.readFileSync(path.join(root,'fixtures-public.json'))).rows;
+const fixtureManifests=require('./fixture_manifests.cjs').read(root);
+const fixtures=fixtureManifests.publicManifest.rows;
 const ca=fs.readFileSync(path.join(root,'mitmproxy-ca-cert.pem'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const placeholderManifestBytes=fs.readFileSync(path.join(root,'failure-placeholders.json'));
+const placeholderManifestBytes=fixtureManifests.placeholderBytes;
 const placeholderManifest=JSON.parse(placeholderManifestBytes);
-if(placeholderManifest.fixture_manifest_sha256!==sha(fs.readFileSync(path.join(root,'fixtures-public.json'))))throw new Error('Matching safe replacement manifest required');
+if(placeholderManifest.fixture_manifest_sha256!==sha(fixtureManifests.publicBytes))throw new Error('Matching safe replacement manifest required');
 const fixedPlaceholders=new Set(Object.values(placeholderManifest.fixed));
 const dimensionPlaceholders=new Map(placeholderManifest.rows.map(row=>[row.index,row.sha256]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let serial=0,done=false,terminalError=null;
 const result={schema:1,run,source,runtime_manifest:manifest,started_at:new Date().toISOString(),duration_target_seconds:duration,
   scope:'30-minute actual encrypted loopback-UDP WireGuard stability; four reusable verified H2 connections, original public240 corpus, cold/TTL misses plus cache hits, steady requests and cancellation bursts. Shared Oracle host; not physical iPad or WAN timing.',
-  harness_sha256:sha(fs.readFileSync(__filename)),fixture_manifest_sha256:sha(fs.readFileSync(path.join(root,'fixtures-public.json'))),placeholder_manifest_sha256:sha(placeholderManifestBytes),certificate_verification:true,
+  harness_sha256:sha(fs.readFileSync(__filename)),fixture_manifest_sha256:sha(fixtureManifests.publicBytes),placeholder_manifest_sha256:sha(placeholderManifestBytes),certificate_verification:true,
   scheduled:0,completed:0,correct:0,placeholders:0,unsafe_originals:0,incorrect_outputs:0,transport_errors:0,cancellations:0,skipped_at_client_bound:0,critical_errors:0,health_failures:0,max_inflight:0,cache:{},reason_counts:{},health_samples:[],batches:[],rows:[]};
 const save=()=>fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(result,null,2)+'\n');
 async function connect(){

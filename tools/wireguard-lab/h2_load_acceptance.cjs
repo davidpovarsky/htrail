@@ -7,7 +7,8 @@ const proxyPort=Number(process.env.PURELINE_LOAD_PROXY_PORT||18720);
 if(![18720,18820,18822].includes(proxyPort))throw new Error('Isolated loopback proxy port required');
 if(!root||!run||!source||!phase||!/^[a-zA-Z0-9_-]+$/.test(run))throw new Error('Explicit acceptance identity required');
 const out=path.join(root,'evidence',run);if(fs.existsSync(out))throw new Error('Unique run required');fs.mkdirSync(out,{recursive:true});
-const fixtures=JSON.parse(fs.readFileSync(path.join(root,'fixtures-public.json'))).rows;
+const fixtureManifests=require('./fixture_manifests.cjs').read(root);
+const fixtures=fixtureManifests.publicManifest.rows;
 const ca=fs.readFileSync(path.join(root,'mitmproxy-ca-cert.pem'));
 const counts=(process.env.PURELINE_LOAD_COUNTS||'10,25,50,100,200').split(',').map(Number);
 if(!counts.length||counts.some(n=>![10,25,50,100,200].includes(n)))throw new Error('Allowed burst sizes required');
@@ -16,9 +17,9 @@ const requestDeadline=Number(process.env.PURELINE_LOAD_DEADLINE_MS||95000);
 if(![95000,180000].includes(requestDeadline))throw new Error('Declared observation deadline required');
 if(fresh&&counts.length!==1)throw new Error('A fresh-cache claim requires one burst size per server/cache generation');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const placeholderManifestBytes=fs.readFileSync(path.join(root,'failure-placeholders.json'));
+const placeholderManifestBytes=fixtureManifests.placeholderBytes;
 const placeholderManifest=JSON.parse(placeholderManifestBytes);
-if(placeholderManifest.fixture_manifest_sha256!==sha(fs.readFileSync(path.join(root,'fixtures-public.json'))))throw new Error('Matching safe replacement manifest required');
+if(placeholderManifest.fixture_manifest_sha256!==sha(fixtureManifests.publicBytes))throw new Error('Matching safe replacement manifest required');
 const fixedPlaceholders=new Set(Object.values(placeholderManifest.fixed));
 const dimensionPlaceholders=new Map(placeholderManifest.rows.map(row=>[row.index,row.sha256]));
 const prefix='/pureline-acceptance-20261128/';
@@ -87,7 +88,7 @@ function get(client,fixture,requestIndex,control){
 }
 (async()=>{
   const result={schema:1,run,phase,source,started_at:new Date().toISOString(),certificate_verification:true,
-    harness_sha256:sha(fs.readFileSync(__filename)),fixture_manifest_sha256:sha(fs.readFileSync(path.join(root,'fixtures-public.json'))),placeholder_manifest_sha256:sha(placeholderManifestBytes),proxy_port:proxyPort,request_deadline_ms:requestDeadline,
+    harness_sha256:sha(fs.readFileSync(__filename)),fixture_manifest_sha256:sha(fixtureManifests.publicBytes),placeholder_manifest_sha256:sha(placeholderManifestBytes),proxy_port:proxyPort,request_deadline_ms:requestDeadline,
     scope:(proxyPort===18822?'HTTP/2 direct regular-proxy control without WireGuard. ':'HTTP/2 multiplexed requests through real encrypted WireGuard lab. ')+'Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
   try{
     for(const n of counts){

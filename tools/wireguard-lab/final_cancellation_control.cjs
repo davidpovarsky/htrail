@@ -15,7 +15,8 @@ if (root !== '/mnt/development/projects/pureline-throughput-lab-20261128' ||
 const out = path.join(root, 'evidence', run);
 if (fs.existsSync(out)) throw Error('fresh_control_directory_required');
 fs.mkdirSync(out, {recursive: true});
-const fixturesBytes = fs.readFileSync(path.join(root, 'fixtures-public.json'));
+const fixtureManifests = require('./fixture_manifests.cjs').read(root);
+const fixturesBytes = fixtureManifests.publicBytes;
 const fixtures = JSON.parse(fixturesBytes).rows;
 const ca = fs.readFileSync(path.join(root, 'mitmproxy-ca-cert.pem'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');

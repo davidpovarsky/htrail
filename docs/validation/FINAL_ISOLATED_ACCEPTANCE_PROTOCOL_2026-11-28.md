@@ -7,9 +7,9 @@ source and the generated plan. Production and its keys are outside this harness.
 
 ## Identity and scope
 
-`tools/wireguard-lab/run_final_acceptance.py --prepare-plan PATH` performs only
+`tools/wireguard-lab/run_final_acceptance.py --prepare-plan PATH --expectations GENERATION` performs only
 source/configuration/fixture reads. The plan includes the exact source commit,
-every staged runtime file and its aggregate identity, all eleven harness hashes,
+every staged runtime file and its aggregate identity, all thirteen harness hashes,
 the existing public fixture and safe-placeholder hashes, and the unmodified
 base-configuration hash. The source recipe covers the cancellation token,
 protocol, worker service, pool, full filter worker, runtime, animation and addon,
@@ -28,6 +28,28 @@ loopback UDP. This isolates filtering/transport behavior on the shared Oracle
 host; it is neither a WAN speed measurement nor a physical Network Extension
 test. The existing public fixture oracle supplies exact expected original or
 blurred hashes. It is a regression fixture, not a new independent quality set.
+
+The oracle is now selected from an explicit versioned expectations directory.
+Its complete 240 rows are bound to the actual original-bank FP32 V5 receipt
+`04b7fed24c6409da7cb4e4675b4f904fb1c2e6b9e4be34923b8f1a1ec5712646`,
+qualified source `7d24f151e2080dd9a3d1fa70b7a3c56aac9399f2`. The private
+index-to-original-source manifest is separately pinned to
+`eed58ca45cf605ef123811a3d8211995a424a08eded7ad703e37134f5ed4cf80`.
+All ground-truth labels and index order remain unchanged. Existing V2 manifests
+are retained; their 240 expected actions and output hashes happen to match V5
+exactly, as verified row by row. This matching result does not erase V5's three
+quality false positives or make the delivery test a new accuracy denominator.
+
+`prepare_load_expectations.py` permits only the frozen V5 receipt, unchanged
+upstream/model contract and configuration, ten byte-identical V5 modules and
+the exact seven reviewed transport/cancellation/shutdown deltas. It verifies
+complete ALLOW evidence or sufficient positive BLUR evidence and decoded,
+distinct replacement hashes. It hashes at most 11.3 MB of original public
+fixtures and generates/decodes the pinned dimension-only opaque placeholders;
+it imports only the raster-rewrite helper and Pillow, with no model session or
+image inference. New public, placeholder and preparation manifests are written
+to a fresh directory; no active manifest is overwritten. Each final client
+independently checks the plan-selected manifest bytes before traffic.
 
 ## Ownership and pressure guard
 
