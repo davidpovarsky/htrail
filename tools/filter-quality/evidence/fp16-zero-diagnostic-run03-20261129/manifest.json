@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source_commit": "13aea1c05cc37f54775ff1643794a367a27e7368",
+  "diagnostic_source_sha256": "86d8933b587cee5fc324042d1852bac48621b6e34b8a82ad4d6f7c763ed3918f",
+  "actual_model_session_attempts": 2,
+  "actual_forwards": 2,
+  "image_calls": 0,
+  "diagnostic_complete": false,
+  "candidate_finite": false,
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.boundary-shape-proof.json",
+      "bytes": 1575,
+      "sha256": "b0aa0ab11e5faaa80112ca6b812ae8b65136d75840e1aba392e9a2124c74b405",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-candidate.boundary-shape-proof.json",
+      "archive_bytes": 1575,
+      "archive_sha256": "b0aa0ab11e5faaa80112ca6b812ae8b65136d75840e1aba392e9a2124c74b405"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.embedding.npy",
+      "bytes": 2176,
+      "sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-candidate.embedding.npy",
+      "archive_bytes": 2176,
+      "archive_sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.json",
+      "bytes": 4655,
+      "sha256": "e2a062d8531d5260397c3e20c7dd8e78516a7965c835200de150a6183045470f",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-candidate.json",
+      "archive_bytes": 4655,
+      "archive_sha256": "e2a062d8531d5260397c3e20c7dd8e78516a7965c835200de150a6183045470f"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.log",
+      "bytes": 361,
+      "sha256": "3068da2ae7d03ff79efa0993cc3049ac01ed6f1c840980f58e5c8659504025b7",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-candidate.log",
+      "archive_bytes": 361,
+      "archive_sha256": "3068da2ae7d03ff79efa0993cc3049ac01ed6f1c840980f58e5c8659504025b7"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.optimized.onnx",
+      "bytes": 86158722,
+      "sha256": "0a7cd7171c14db979268db2875dce41d63b45278275898e6c26b2385c02f0791",
+      "archive_method": "retained-only-in-owned-runtime-directory; manifest pins exact bytes"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.static.json",
+      "bytes": 727829,
+      "sha256": "0d25aeaf8fec4a3cfa311eefb265dde3970568cdd63995909f61769fcaee13bc",
+      "archive_method": "lossless gzip mtime0; original size and SHA retained",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-candidate.static.json.gz",
+      "archive_bytes": 45312,
+      "archive_sha256": "477117aa10c9db981710621c96bc2a0723d03d61d61836dc8e98841970aff6df"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.embedding.npy",
+      "bytes": 2176,
+      "sha256": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.embedding.npy",
+      "archive_bytes": 2176,
+      "archive_sha256": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.json",
+      "bytes": 4498,
+      "sha256": "ebb0cac6b8a2cc2461e2b0556a0fefad192a650741ea8e71b24c9e019e1211e7",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.json",
+      "archive_bytes": 4498,
+      "archive_sha256": "ebb0cac6b8a2cc2461e2b0556a0fefad192a650741ea8e71b24c9e019e1211e7"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.log",
+      "archive_bytes": 0,
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.static.json",
+      "bytes": 480755,
+      "sha256": "1f39ab764edaed4d10053d9337b9b9133c7a9630d8e78af153cdd015b95ae0e3",
+      "archive_method": "lossless gzip mtime0; original size and SHA retained",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.static.json.gz",
+      "archive_bytes": 43192,
+      "archive_sha256": "f04e5c333424a90d61fee3b0c39d301eadf52ffc653d959bc6775176088f11aa"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/frozen-boundaries.json",
+      "bytes": 5132,
+      "sha256": "d2b6738b5facdf5f89ef08e6170ef9fbd80a3030876f17f67e4f5e611778e340",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-frozen-boundaries.json",
+      "archive_bytes": 5132,
+      "archive_sha256": "d2b6738b5facdf5f89ef08e6170ef9fbd80a3030876f17f67e4f5e611778e340"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/instrumented.json",
+      "bytes": 3004,
+      "sha256": "4093b6e12e97aeb5eb0e1cabe18141d60d3426952e25caafc90cea7178a27fe7",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-instrumented.json",
+      "archive_bytes": 3004,
+      "archive_sha256": "4093b6e12e97aeb5eb0e1cabe18141d60d3426952e25caafc90cea7178a27fe7"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/instrumented.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-instrumented.log",
+      "archive_bytes": 0,
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/runner-receipt.json",
+      "bytes": 1679,
+      "sha256": "60a71b7141ce64592ce0909bf43b0da6731626a69cc02f7f0b5f8949462b7670",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-runner-receipt.json",
+      "archive_bytes": 1679,
+      "archive_sha256": "60a71b7141ce64592ce0909bf43b0da6731626a69cc02f7f0b5f8949462b7670"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/static.json",
+      "bytes": 3290,
+      "sha256": "a7f699d5769c74d7157c6b0c68197a267bb496268c166e8d1dc3d09038348fb1",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-static.json",
+      "archive_bytes": 3290,
+      "archive_sha256": "a7f699d5769c74d7157c6b0c68197a267bb496268c166e8d1dc3d09038348fb1"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/static.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-static.log",
+      "archive_bytes": 0,
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-03/approved-plan.json",
+      "bytes": 11300,
+      "sha256": "3fae7d2fd23bce0be7aed0b6aab84b584893e14bf5b977e41a80404aa4c31650",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/inputs-approved-plan.json",
+      "archive_bytes": 11300,
+      "archive_sha256": "3fae7d2fd23bce0be7aed0b6aab84b584893e14bf5b977e41a80404aa4c31650"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-03/host-after.json",
+      "bytes": 730,
+      "sha256": "abe5a38d6ea1a4291b785a96c4b1e31e2692ce19ed913ad3a04df8e6ef085964",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/inputs-host-after.json",
+      "archive_bytes": 730,
+      "archive_sha256": "abe5a38d6ea1a4291b785a96c4b1e31e2692ce19ed913ad3a04df8e6ef085964"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-03/host-before.json",
+      "bytes": 946,
+      "sha256": "b558472a4a0876b8baa9a2fb814b88a8ca0ff1a66a681b657844f0fc1fb58f17",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/inputs-host-before.json",
+      "archive_bytes": 946,
+      "archive_sha256": "b558472a4a0876b8baa9a2fb814b88a8ca0ff1a66a681b657844f0fc1fb58f17"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-03/launch-receipt.json",
+      "bytes": 2424,
+      "sha256": "cf81cbd24d34fa37cd34fcba690a462f04e13014639f373d99b619b810d1f0a5",
+      "archive_method": "exact bytes",
+      "archive_path": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/inputs-launch-receipt.json",
+      "archive_bytes": 2424,
+      "archive_sha256": "cf81cbd24d34fa37cd34fcba690a462f04e13014639f373d99b619b810d1f0a5"
+    }
+  ]
+}
