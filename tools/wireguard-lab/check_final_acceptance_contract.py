@@ -1,6 +1,7 @@
 """No-service receipt mutation controls and observational wrapper checks."""
 import asyncio
 import copy
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ from unittest.mock import patch
 
 from final_acceptance_contract import (PERFORMANCE_GATES, assess_cancel, assess_matrix,
     assess_matrix_critical_samples, assess_shutdown, identity, protocol_ready, verify_staged_runtime)
-from lab_cancellation_observer import Ledger, attach_observers
+from lab_cancellation_observer import Ledger, attach_observers, seed_ready, validate_attachment
 from lab_unit_exit import exit_receipt
 
 
@@ -221,6 +222,46 @@ class ReceiptTests(unittest.TestCase):
 
 
 class ObserverTests(unittest.IsolatedAsyncioTestCase):
+    def configured(self):
+        class Worker: pass
+        class Pool: pass
+        pool = Pool()
+        for name, value in {'closed': False, 'admitted': 0, 'inflight': {}, '_drain_leases': {},
+                            '_exchanges': set(), '_inspection_tasks': set(),
+                            '_warming_tasks': {object(), object()}, 'metrics': Counter(),
+                            'workers': [Worker(), Worker()]}.items(): setattr(pool, name, value)
+        candidate = SimpleNamespace(pool=pool, admission=SimpleNamespace(closed=False, active={}, pending={}),
+                                    request_waiters={}, reserved_images={}, active_inspections={})
+        return candidate, SimpleNamespace(BoundedProcessPool=Pool, _Worker=Worker)
+
+    async def test_attachment_accepts_already_configured_warming_pool(self):
+        candidate, module = self.configured()
+        validate_attachment(candidate, module)
+        candidate.pool = None
+        validate_attachment(candidate, module)
+
+    async def test_attachment_rejects_active_closed_foreign_or_duplicate_pool(self):
+        for name, changed in [('closed', True), ('admitted', 1), ('inflight', {'image': object()}),
+                              ('_exchanges', {object()}), ('_drain_leases', {object()}),
+                              ('_inspection_tasks', {object()})]:
+            candidate, module = self.configured(); setattr(candidate.pool, name, changed)
+            with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
+        candidate, module = self.configured(); candidate.pool = object()
+        with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
+        candidate, module = self.configured(); candidate._cancellation_observed = True
+        with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
+        candidate, module = self.configured(); candidate.request_waiters['pending'] = object()
+        with self.assertRaises(RuntimeError): validate_attachment(candidate, module)
+
+    async def test_ready_seed_uses_only_live_unpoisoned_original_ready_info(self):
+        rows = [SimpleNamespace(ready_info={'protocol': 2}, process=SimpleNamespace(returncode=None), poisoned=False),
+                SimpleNamespace(ready_info=None, process=SimpleNamespace(returncode=None), poisoned=False),
+                SimpleNamespace(ready_info={'protocol': 2}, process=SimpleNamespace(returncode=1), poisoned=False),
+                SimpleNamespace(ready_info={'protocol': 2}, process=SimpleNamespace(returncode=None), poisoned=True)]
+        recorded = []
+        seed_ready(SimpleNamespace(workers=rows), SimpleNamespace(record=lambda kind, row: recorded.append((kind, row))))
+        self.assertEqual(recorded, [('worker-ready', rows[0])])
+
     async def test_arguments_results_and_accepted_ack_exception_are_unchanged(self):
         class AcceptedAck(Exception):
             pass

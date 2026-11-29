@@ -141,6 +141,36 @@ def attach_observers(module, ledger):
     module._Worker.exchange = observed_exchange
 
 
+def validate_attachment(candidate, module):
+    """Script.loadscript configures each prior addon before loading the next.
+
+    A warming pool may therefore already exist. Its original methods and
+    validated ready_info remain authoritative; attachment requires zero image
+    work so no already-running exchange escapes observation.
+    """
+    if candidate is None or getattr(candidate, '_cancellation_observed', False):
+        raise RuntimeError('one-owned-observer-required')
+    if (candidate.admission.closed or candidate.admission.active or candidate.admission.pending or
+            candidate.request_waiters or candidate.reserved_images or candidate.active_inspections):
+        raise RuntimeError('observer-requires-quiescent-admission')
+    pool = candidate.pool
+    if pool is not None and (not isinstance(pool, module.BoundedProcessPool) or pool.closed or
+            pool.admitted or pool.inflight or pool._drain_leases or pool._exchanges or
+            pool._inspection_tasks or pool.metrics['active'] or pool.metrics['retained_request_bytes'] or
+            any(not isinstance(worker, module._Worker) for worker in pool.workers)):
+        raise RuntimeError('observer-requires-owned-quiescent-pool')
+
+
+def seed_ready(pool, ledger):
+    if pool is not None:
+        for worker in pool.workers:
+            if worker.ready_info and worker.process is not None and worker.process.returncode is None and not worker.poisoned:
+                # A start coroutine may already have been created before the
+                # wrapper was installed. This is the original pool's validated
+                # readiness, not a second warm-up or a fabricated ACK.
+                ledger.record('worker-ready', worker)
+
+
 class PurelineLabCancellationObserver:
     def load(self, loader):
         from mitmproxy import ctx
@@ -162,8 +192,7 @@ class PurelineLabCancellationObserver:
         if info.st_uid != os.geteuid() or info.st_mode & 0o077:
             raise RuntimeError("private-owned-observer-directory-required")
         candidate = ctx.master.addons.get("purelineverifiedfilter")
-        if candidate is None or candidate.pool is not None or getattr(candidate, "_cancellation_observed", False):
-            raise RuntimeError("observer-before-warmup-required")
+        validate_attachment(candidate, process_pool)
         self.ledger = Ledger(directory, identity, candidate)
         self.task = None
         candidate._cancellation_observed = True
@@ -173,6 +202,7 @@ class PurelineLabCancellationObserver:
     def running(self):
         async def periodic():
             while True:
+                seed_ready(self.ledger.candidate.pool, self.ledger)
                 self.ledger.save("running")
                 await asyncio.sleep(0.25)
         self.task = asyncio.create_task(periodic())
