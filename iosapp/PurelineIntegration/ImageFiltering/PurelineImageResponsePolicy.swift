@@ -3,8 +3,8 @@ import HTTrailCore
 import ImageFilterCore
 
 /// Downstream image policy; HTTrail stays transparent unless this adapter opts
-/// in. OFF never reserves memory or invokes the classifier. An explicit
-/// failOpen configuration remains supported and is reported by the caller.
+/// in. OFF never reserves memory or invokes the classifier. Required filtering
+/// always withholds unchecked images, including stale in-memory configurations.
 public enum PurelineImageResponsePolicy {
     public struct Decision {
         public let disposition: StreamingResponseDisposition
@@ -79,32 +79,29 @@ public enum PurelineImageResponsePolicy {
         if metadata.header("Content-Type")?.lowercased().contains("svg") == true
             || path.hasSuffix(".svg") || path.hasSuffix(".svgz") {
             // This runtime does not inspect SVG's embedded/referenced images.
-            return failure(configuration.failurePolicy.unsupportedEncoding, metadata: metadata, reason: "unsupported-svg")
+            return failure(metadata: metadata, reason: "unsupported-svg")
         }
         if metadata.statusCode == 206 {
-            return failure(configuration.failurePolicy.classifierError, metadata: metadata, reason: "partial-image")
+            return failure(metadata: metadata, reason: "partial-image")
         }
         if let encoding = metadata.header("Content-Encoding")?.lowercased(),
            !encoding.isEmpty, encoding != "identity" {
-            return failure(configuration.failurePolicy.unsupportedEncoding, metadata: metadata, reason: "unsupported-encoding")
+            return failure(metadata: metadata, reason: "unsupported-encoding")
         }
         let maximumBytes = configuration.pipeline.maximumImageBytes
         let length = metadata.header("Content-Length").flatMap(Int.init)
         if let length, length <= 0 || length > maximumBytes {
-            return failure(configuration.failurePolicy.imageTooLarge, metadata: metadata, reason: "image-size")
+            return failure(metadata: metadata, reason: "image-size")
         }
         guard availableMemoryBytes >= configuration.runtime.minimumAvailableMemoryBytes else {
-            return failure(configuration.failurePolicy.memoryPressure, metadata: metadata, reason: "memory-pressure")
+            return failure(metadata: metadata, reason: "memory-pressure")
         }
         // Unknown/chunked bodies reserve the complete cap before reading. Their
         // size can no longer bypass inspection or overcommit the byte budget.
         guard admission.tryReserve(id: inspectionID(request), bytes: length ?? maximumBytes) else {
-            let action: PurelineFilterConfiguration.FailureAction =
-                configuration.runtime.inspectionQueueOverflowAction == .block ? .block : .failOpen
-            return failure(action, metadata: metadata, reason: "inspection-capacity")
+            return failure(metadata: metadata, reason: "inspection-capacity")
         }
-        let fallback = configuration.failurePolicy.imageTooLarge == .block
-            ? placeholder(metadata: metadata, reason: "inspection-incomplete") : nil
+        let fallback = placeholder(metadata: metadata, reason: "inspection-incomplete")
         return Decision(disposition: .inspect(maximumBytes: maximumBytes, failureResponse: fallback), reason: nil, failsOpen: false)
     }
 
@@ -201,10 +198,9 @@ public enum PurelineImageResponsePolicy {
         return result
     }
 
-    private static func failure(_ action: PurelineFilterConfiguration.FailureAction,
-                                metadata: StreamingResponseMetadata, reason: String) -> Decision {
-        Decision(disposition: action == .block ? .respond(placeholder(metadata: metadata, reason: reason)) : .stream,
-                 reason: reason, failsOpen: action == .failOpen)
+    private static func failure(metadata: StreamingResponseMetadata, reason: String) -> Decision {
+        Decision(disposition: .respond(placeholder(metadata: metadata, reason: reason)),
+                 reason: reason, failsOpen: false)
     }
 
     private static func isPlausibleImage(request: CapturedRequest, metadata: StreamingResponseMetadata) -> Bool {
@@ -236,3 +232,4 @@ public enum PurelineImageResponsePolicy {
     </svg>
     """.utf8)
 }
+

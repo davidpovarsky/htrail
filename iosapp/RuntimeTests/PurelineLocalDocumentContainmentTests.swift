@@ -212,6 +212,85 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         guard case .stream = decide(apiError).disposition else { return XCTFail("Ordinary API errors remain unchanged") }
     }
 
+    func testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults() throws {
+        let original = try PurelineFilterConfiguration.builtIn.normalizedData()
+        let actions: [(String, WritableKeyPath<PurelineFilterConfiguration.FailurePolicy, PurelineFilterConfiguration.FailureAction>)] = [
+            ("classifierError", \.classifierError), ("modelUnavailable", \.modelUnavailable),
+            ("imageTooLarge", \.imageTooLarge), ("memoryPressure", \.memoryPressure),
+            ("unsupportedEncoding", \.unsupportedEncoding)
+        ]
+        for (name, keyPath) in actions {
+            var invalid = PurelineFilterConfiguration.builtIn
+            invalid.failurePolicy[keyPath: keyPath] = .failOpen
+            let errors = PurelineFilterConfigurationValidator.validate(invalid)
+            XCTAssertEqual(errors.map(\.path), ["failurePolicy.\(name)"])
+            XCTAssertThrowsError(try PurelineFilterConfigurationValidator.decodeAndValidate(invalid.normalizedData()))
+            invalid.enabled = false
+            XCTAssertTrue(PurelineFilterConfigurationValidator.validate(invalid).isEmpty)
+            XCTAssertEqual(try PurelineFilterConfigurationValidator.decodeAndValidate(invalid.normalizedData()), invalid)
+        }
+        var invalid = PurelineFilterConfiguration.builtIn
+        invalid.runtime.inspectionQueueOverflowAction = .failOpen
+        XCTAssertEqual(PurelineFilterConfigurationValidator.validate(invalid).map(\.path), ["runtime.inspectionQueueOverflowAction"])
+        invalid.enabled = false
+        XCTAssertTrue(PurelineFilterConfigurationValidator.validate(invalid).isEmpty)
+        XCTAssertEqual(try PurelineFilterConfiguration.builtIn.normalizedData(), original)
+        XCTAssertEqual(try PurelineFilterConfigurationValidator.decodeAndValidate(original), .builtIn)
+    }
+
+    func testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration() {
+        var config = PurelineFilterConfiguration.builtIn
+        config.failurePolicy.classifierError = .failOpen
+        config.failurePolicy.modelUnavailable = .failOpen
+        config.failurePolicy.imageTooLarge = .failOpen
+        config.failurePolicy.memoryPressure = .failOpen
+        config.failurePolicy.unsupportedEncoding = .failOpen
+        config.runtime.inspectionQueueOverflowAction = .failOpen
+        let request = request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+        let fixtures: [(Int, [HeaderPair], UInt64)] = [
+            (200, [HeaderPair(name: "Content-Type", value: "image/svg+xml")], .max),
+            (206, [HeaderPair(name: "Content-Type", value: "image/png")], .max),
+            (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Encoding", value: "gzip")], .max),
+            (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Length", value: String(config.pipeline.maximumImageBytes + 1))], .max),
+            (200, [HeaderPair(name: "Content-Type", value: "image/png")], 0)
+        ]
+        for (status, headers, memory) in fixtures {
+            let admission = PurelineInspectionAdmissionController()
+            let metadata = StreamingResponseMetadata(statusCode: status, reasonPhrase: "fixture", httpVersion: "HTTP/1.1", headers: headers)
+            let result = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: config,
+                enabled: true, availableMemoryBytes: memory, admission: admission)
+            guard case .respond(let safe) = result.disposition else { XCTFail("Required inspection must not fail open"); continue }
+            XCTAssertFalse(result.failsOpen)
+            XCTAssertFalse(safe.body.isEmpty)
+            XCTAssertEqual(safe.header("Cache-Control"), "no-store")
+            XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            let off = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: config,
+                enabled: false, availableMemoryBytes: memory, admission: admission)
+            guard case .stream = off.disposition else { XCTFail("Capture OFF must remain transparent"); continue }
+        }
+        let admission = PurelineInspectionAdmissionController()
+        admission.apply(config.runtime, maximumImageBytes: config.pipeline.maximumImageBytes)
+        let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
+            headers: [HeaderPair(name: "Content-Type", value: "image/png")])
+        let accepted = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: config,
+            enabled: true, availableMemoryBytes: .max, admission: admission)
+        guard case .inspect(_, let fallback) = accepted.disposition else { return XCTFail("Image must be inspected") }
+        XCTAssertNotNil(fallback, "Required body collection cannot forward original bytes on overflow")
+        admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
+        var held: [String] = []
+        for index in 0..<3 {
+            let id = "held-\(index)"
+            XCTAssertTrue(admission.tryReserve(id: id, bytes: config.pipeline.maximumImageBytes))
+            held.append(id)
+        }
+        defer { held.forEach { admission.release(id: $0) } }
+        let overflow = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: config,
+            enabled: true, availableMemoryBytes: .max, admission: admission)
+        guard case .respond = overflow.disposition else { return XCTFail("Capacity exhaustion cannot fail open") }
+        XCTAssertEqual(overflow.reason, "inspection-capacity")
+        XCTAssertFalse(overflow.failsOpen)
+    }
+
     private func request(method: String = "GET", headers: [HeaderPair] = []) -> CapturedRequest {
         CapturedRequest(method: method, url: "https://fixture.invalid/document", scheme: "https",
             host: "fixture.invalid", port: 443, path: "/document", httpVersion: "HTTP/1.1",
@@ -224,3 +303,4 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
             enabled: enabled, availableMemoryBytes: 0, admission: admission)
     }
 }
+

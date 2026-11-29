@@ -156,6 +156,25 @@ public nonisolated enum PurelineFilterConfigurationValidator {
         require(value.schemaVersion == supportedSchemaVersion, "schemaVersion", "Unsupported schema version")
         require(!value.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && value.name.count <= 80,
                 "name", "Must contain 1...80 characters")
+        if value.enabled {
+            // An enabled product configuration cannot authorize unchecked
+            // images after an error or overload. Keep the encoded legacy enum
+            // values readable for disabled Capture configurations.
+            let failureActions: [(String, PurelineFilterConfiguration.FailureAction)] = [
+                ("classifierError", value.failurePolicy.classifierError),
+                ("modelUnavailable", value.failurePolicy.modelUnavailable),
+                ("imageTooLarge", value.failurePolicy.imageTooLarge),
+                ("memoryPressure", value.failurePolicy.memoryPressure),
+                ("unsupportedEncoding", value.failurePolicy.unsupportedEncoding)
+            ]
+            for (name, action) in failureActions {
+                require(action == .block, "failurePolicy.\(name)",
+                        "Enabled filtering requires block; failOpen could expose unchecked images")
+            }
+            require(value.runtime.inspectionQueueOverflowAction == .block,
+                    "runtime.inspectionQueueOverflowAction",
+                    "Enabled filtering requires block when inspection capacity is exhausted")
+        }
         let probabilities: [(String, Double)] = [
             ("mobileCLIP2Policy.womanMinScore", value.mobileCLIP2Policy.womanMinScore),
             ("mobileCLIP2Policy.womanMinMarginOverMan", value.mobileCLIP2Policy.womanMinMarginOverMan),
@@ -203,3 +222,4 @@ public nonisolated struct PurelineFilterRevision: Codable, Equatable, Sendable {
         self.importedFilename = importedFilename; self.validatedAt = validatedAt; self.appliedAt = appliedAt
     }
 }
+

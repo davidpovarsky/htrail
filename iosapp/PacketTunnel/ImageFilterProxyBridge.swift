@@ -77,7 +77,7 @@ enum ImageFilterProxyBridge {
             if let reason = decision.reason {
                 diagnostics.record(category: "image-filter", event: "inspection policy applied", details: [
                     "host": request.host, "reason": reason,
-                    "action": decision.failsOpen ? "configured-fail-open" : "safe-placeholder"
+                    "action": "safe-placeholder"
                 ])
             }
             return decision.disposition
@@ -122,11 +122,11 @@ enum ImageFilterProxyBridge {
         let declaredContentType = response.contentType?.split(separator: ";", maxSplits: 1).first
             .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
         guard !response.body.isEmpty, response.body.count <= config.pipeline.maximumImageBytes else {
-            return failureEdit(action: config.failurePolicy.imageTooLarge, response: response, reason: "image-size")
+            return failureEdit(response: response, reason: "image-size")
         }
         let contentType = PurelineImageResponsePolicy.rasterMediaType(response.body) ?? declaredContentType
         guard ImageSniffer.isRaster(data: response.body, contentType: contentType) else {
-            return failureEdit(action: config.failurePolicy.classifierError, response: response, reason: "invalid-image")
+            return failureEdit(response: response, reason: "invalid-image")
         }
         do {
             let before = PurelineRuntimePolicy.currentAvailableMemoryBytes()
@@ -193,25 +193,21 @@ enum ImageFilterProxyBridge {
             )
             return BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: "blocked"))
         } catch {
-            let action: PurelineFilterConfiguration.FailureAction
-            switch error {
-            case DirectImageSafetyError.modelUnavailable: action = config.failurePolicy.modelUnavailable
-            case DirectImageSafetyError.unsupportedImage: action = config.failurePolicy.unsupportedEncoding
-            default: action = config.failurePolicy.classifierError
-            }
             logger.error("Direct image classification failed: \(String(describing: error), privacy: .public)")
             diagnostics.record(category: "image-filter", event: "inference failure", details: [
                 "host": request.host, "error": String(describing: error),
-                "action": action == .block ? "safe-placeholder" : "configured-fail-open"
+                "action": "safe-placeholder"
             ])
             guard DirectImageFilterSettings.isEnabled else { return nil }
-            return failureEdit(action: action, response: response, reason: "inference-failure")
+            return failureEdit(response: response, reason: "inference-failure")
         }
     }
 
-    private static func failureEdit(action: PurelineFilterConfiguration.FailureAction,
-                                    response: CapturedResponse, reason: String) -> BreakpointEdit? {
-        action == .block ? BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: reason)) : nil
+    private static func failureEdit(response: CapturedResponse, reason: String) -> BreakpointEdit {
+        // This helper is reached only while the required filtering path is ON.
+        // An invalid/stale failure policy must not turn an inspection error into
+        // the nil edit that otherwise forwards the original representation.
+        BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: reason))
     }
 
     private static func recordEffectiveState(snapshot: PurelineFilterConfigurationSnapshot, requested: Bool,
@@ -241,3 +237,4 @@ enum ImageFilterProxyBridge {
     }
 
 }
+
