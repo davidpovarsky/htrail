@@ -15,6 +15,7 @@ import weakref
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.fair_admission import BODYLESS_KEY, TERMINAL_KEY
 from downstream.service_budget import BODY_COMPLETE_KEY
+from downstream.mime_prefix import PrefixProbe, PrefixFailure, PREFIX_SECONDS, PREFIX_SLOTS, SNIFFED_KEY
 
 EXPECTED_VERSION = "12.2.3"
 EXPECTED_SOURCES = {
@@ -58,6 +59,10 @@ def install_http_body_bounds():
         replace_flow = None
         weak_streams = weakref.WeakSet()
         weak_parents = weakref.WeakSet()
+        prefix_streams = weakref.WeakSet()
+        prefix_peak_active = 0
+        prefix_peak_bytes = 0
+        prefix_rejections = 0
 
     bounds = Bounds()
     stream_class = transport.HttpStream
@@ -77,6 +82,7 @@ def install_http_body_bounds():
         return min(bounds.maximum_bytes, configured) if configured is not None else bounds.maximum_bytes
 
     def abort(stream, reason, *, timeout=False, capacity=False):
+        clear_prefix(stream)
         if not stream.flow.live:
             return
         stream.response_body_buf.clear()
@@ -143,13 +149,103 @@ def install_http_body_bounds():
                 stream._pureline_body_complete = True
         yield from original_consume(stream, event)
 
-    def headers(stream, event):
+    def original_response_headers(stream, event):
         yield from original_headers(stream, event)
         if stream.flow.metadata.get(TERMINAL_KEY) and stream.flow.live:
             yield from abort(stream, stream.flow.metadata[TERMINAL_KEY], capacity=True)
             return
         if stream.flow.live and image_response(stream.flow):
             yield from schedule_deadline(stream)
+
+    def clear_prefix(stream):
+        probe = getattr(stream, '_pureline_prefix', None)
+        if probe is not None:
+            probe.raw.clear()
+        stream._pureline_prefix = None
+        stream._pureline_prefix_header = None
+        bounds.prefix_streams.discard(stream)
+
+    def prefix_reject(stream, reason):
+        bounds.prefix_rejections += 1
+        stream.flow.metadata['pureline_terminal_phase'] = 'classification'
+        yield from abort(stream, reason, capacity=True)
+
+    def finish_prefix(stream, result, tail=b'', *, final=False):
+        header = stream._pureline_prefix_header
+        raw = stream._pureline_prefix.take()
+        clear_prefix(stream)
+        if result.startswith('image/'):
+            stream.flow.metadata[SNIFFED_KEY] = result
+            header.response.headers['content-type'] = result
+        yield from original_response_headers(stream, header)
+        if not stream.flow.live or stream.flow.metadata.get(TERMINAL_KEY):
+            return
+        for part in (raw, tail):
+            if part:
+                yield from stream.server_state(transport.ResponseData(stream.stream_id, part))
+                if not stream.flow.live or stream.flow.metadata.get(TERMINAL_KEY):
+                    return
+        if final:
+            yield from stream.server_state(transport.ResponseEndOfMessage(stream.stream_id))
+
+    def prefix_body(stream, event):
+        probe = getattr(stream, '_pureline_prefix', None)
+        if probe is None:
+            return
+        if time.monotonic() >= stream._pureline_prefix_deadline:
+            yield from prefix_reject(stream, 'mime-prefix-timeout')
+            return
+        if isinstance(event, transport.ResponseTrailers):
+            stream.flow.response.trailers = event.trailers
+            return
+        final = isinstance(event, transport.ResponseEndOfMessage)
+        if not final and not isinstance(event, transport.ResponseData):
+            raise RuntimeError('unexpected-prefix-event')
+        data = b'' if final else event.data
+        try:
+            result, consumed = probe.feed(data, final=final)
+        except PrefixFailure as error:
+            yield from prefix_reject(stream, error.reason)
+            return
+        bounds.prefix_peak_bytes = max(bounds.prefix_peak_bytes,
+            sum(len(item._pureline_prefix.raw) for item in bounds.prefix_streams
+                if getattr(item, '_pureline_prefix', None) is not None))
+        if result is not None:
+            yield from finish_prefix(stream, result, data[consumed:], final=final)
+
+    def headers(stream, event):
+        stream.flow.response = event.response
+        bodyless = (stream.flow.request.method.upper() == 'HEAD'
+                    or event.response.status_code in {204, 304}
+                    or 100 <= event.response.status_code < 200)
+        if (bodyless or event.end_stream or image_response(stream.flow)
+                or stream.flow.metadata.get(TERMINAL_KEY)):
+            yield from original_response_headers(stream, event)
+            return
+        # Preserve the native framing/smuggling rejection before waiting for
+        # body bytes. The unchanged native header path validates again later.
+        if (yield from stream.check_invalid(False)):
+            return
+        if len(bounds.prefix_streams) >= PREFIX_SLOTS:
+            yield from prefix_reject(stream, 'mime-prefix-capacity')
+            return
+        try:
+            probe = PrefixProbe(event.response.headers.get('content-encoding', ''))
+        except PrefixFailure as error:
+            yield from prefix_reject(stream, error.reason)
+            return
+        stream._pureline_prefix = probe
+        stream._pureline_prefix_header = event
+        stream._pureline_prefix_deadline = time.monotonic() + PREFIX_SECONDS
+        bounds.prefix_streams.add(stream)
+        bounds.prefix_peak_active = max(bounds.prefix_peak_active, len(bounds.prefix_streams))
+        # Keep headers and the short prefix private until classification. The
+        # existing response hook still owns image admission and the full body.
+        stream.server_state = lambda next_event: prefix_body(stream, next_event)
+        wakeup = commands.RequestWakeup(PREFIX_SECONDS)
+        wakeup._pureline_stream = weakref.ref(stream)
+        stream._pureline_prefix_wakeup = wakeup
+        yield wakeup
 
     def schedule_deadline(stream):
         deadline = stream.flow.metadata.get(DEADLINE_KEY)
@@ -184,12 +280,17 @@ def install_http_body_bounds():
     def handle(stream, event):
         if (isinstance(event, (transport.RequestProtocolError, transport.ResponseProtocolError))
                 and hasattr(stream, "flow") and bounds.cancel_flow is not None):
+            clear_prefix(stream)
             # A reset may arrive while an async hook owns this stream. Notify
             # admission immediately rather than waiting for the hook's timeout.
             bounds.cancel_flow(stream.flow.id)
         yield from original_handle(stream, event)
 
     def stream_event(stream, event):
+        if isinstance(event, events.Wakeup) and event.command is getattr(stream, '_pureline_prefix_wakeup', None):
+            if stream.flow.live and getattr(stream, '_pureline_prefix', None) is not None:
+                yield from prefix_reject(stream, 'mime-prefix-timeout')
+            return
         if isinstance(event, events.Wakeup) and event.command is getattr(stream, "_pureline_wakeup", None):
             if (stream.flow.live and stream.flow.metadata.get(DEADLINE_KEY) is not None
                     and not getattr(stream, "_pureline_body_complete", False)):

@@ -1,0 +1,6 @@
+{"passed": true, "methods": 11, "failures": 0, "errors": 0, "real_model_calls": 0, "network_requests": 0, "pinned_eager_task_factory": true, "finished_utc": "2026-11-29T04:11:15.905503+00:00"}
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.073s
+
+OK

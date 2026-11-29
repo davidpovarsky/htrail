@@ -82,6 +82,9 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         # This server does not inspect or rewrite upload bodies. Use the public
         # streaming seam instead of retaining complete uploads in the parent.
         flow.request.stream = True
+        if 'accept-encoding' in flow.request.headers:
+            from downstream.mime_prefix import supported_accept_encoding
+            flow.request.headers['accept-encoding'] = supported_accept_encoding(flow.request.headers['accept-encoding'])
         self.embedded.requestheaders(flow)
 
     def request(self, flow: http.HTTPFlow) -> None:
@@ -91,6 +94,26 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         response = flow.response
         if response is None:
             return
+        # Synthetic/edited responses bypass the network prefix state. Apply the
+        # same bounded representation check before any transparent path.
+        if (response.raw_content is not None and not image_response(flow)
+                and not flow.metadata.get(TERMINAL_KEY)
+                and flow.request.method.upper() != 'HEAD'
+                and response.status_code not in {204, 304}
+                and not 100 <= response.status_code < 200):
+            from downstream.mime_prefix import buffered_prefix, PrefixFailure, SNIFFED_KEY
+            try:
+                detected = buffered_prefix(response)
+                if detected.startswith('image/'):
+                    response.headers['content-type'] = detected
+                    flow.metadata[SNIFFED_KEY] = detected
+            except PrefixFailure as error:
+                body, content_type = create_failure_placeholder(b'', text='Content classification unavailable')
+                apply_replacement(response, body, content_type, reason=error.reason)
+                flow.metadata[TERMINAL_KEY] = error.reason
+                response.stream = False
+                self._count('mime_prefix_rejected')
+                return
         if not flow.metadata.get(TERMINAL_KEY):
             # Origin-supplied labels are not proof of this runtime's inspection.
             for name in list(response.headers):
