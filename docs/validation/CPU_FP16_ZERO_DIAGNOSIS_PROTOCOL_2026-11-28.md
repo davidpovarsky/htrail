@@ -93,7 +93,7 @@ OOM-kill increment stops subsequent work. Soft-limit events remain recorded.
 No concurrent Oracle model owner is allowed. The root agent must review and
 grant the exact source/plan before launch.
 
-Sixteen local pure controls cover finite/zero/nonfinite distinctions,
+Twenty local pure controls cover finite/zero/nonfinite distinctions,
 JSON-safe summaries, strict shape/type/count/byte bounds, entire normalization
 chain selection including casts, shared producers, terminal priority and
 restoration of the graph's output declarations on hashing errors. These
@@ -140,3 +140,31 @@ All computation options, graphs, input tensor, boundary selection and budgets
 remain the same. An approved opt-in copy and separate `...-02` unit/output
 identity preserve the first attempt. The root grant permits this setup-only
 continuation once; another failure must stop and retain its receipts.
+
+## Static descriptor proof after the preserved second setup stop
+
+Run 02 passed the bootstrap but rejected the missing bounded descriptor for
+`/Expand_output_0`, before any session or forward. A separately authorized
+static proof may now use ONNX 1.17 strict shape inference with `check_type`
+and `data_prop` enabled. The complete model hash excluding only intermediate
+`value_info` declarations must be identical before and after inference.
+Inputs, output contracts, nodes, weights, attributes and other metadata remain
+part of that identity check. The source candidate file is never rewritten.
+
+The narrowly supported explicit proof accepts only the original standard
+`Expand(data, Shape(tensor))` with no attributes, a full Shape operator, and
+statically known positive dimensions for both data and the shaped tensor.
+The registered Expand schema must preserve type parameter T. Exact
+multidirectional broadcasting yields the output dimensions; incompatible,
+symbolic, boolean, zero or negative dimensions are rejected. Any result from
+ONNX data propagation must agree with this explicit proof. If ONNX leaves the
+descriptor unknown, the exact operator proof is recorded as its source.
+
+Only a missing Expand descriptor may be added to the diagnostic's local
+descriptor map. Existing descriptors, boundary-selection code, source graphs,
+caps and call budgets remain unchanged. The standalone static proof must
+reproduce the old rejection, resolve exactly `/Expand_output_0`, and pass the
+same boundary selector and 16-output/16MiB bounds, with zero ORT sessions.
+Four added pure controls cover exact broadcast semantics and preservation of
+every non-intermediate-metadata byte. An actual run 03 still requires root
+review of this static receipt and a separate model-slot grant.

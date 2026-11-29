@@ -255,6 +255,85 @@ def graph_core_sha(model):
             model.graph.output.add().ParseFromString(value)
 
 
+def computation_sha_without_intermediate_info(model):
+    """Static inference may enrich value_info, but no other model byte may change."""
+    saved = [value.SerializeToString(deterministic=True) for value in model.graph.value_info]
+    try:
+        model.graph.ClearField("value_info")
+        return hashlib.sha256(model.SerializeToString(deterministic=True)).hexdigest()
+    finally:
+        for value in saved:
+            model.graph.value_info.add().ParseFromString(value)
+
+
+def exact_broadcast_shape(left, right):
+    require(all(type(x) is int and x > 0 for x in [*left, *right]), "unknown-or-nonpositive-broadcast-dimension")
+    width = max(len(left), len(right))
+    a, b = [1] * (width - len(left)) + left, [1] * (width - len(right)) + right
+    result = []
+    for x, y in zip(a, b, strict=True):
+        require(x == y or x == 1 or y == 1, "incompatible-expand-broadcast")
+        result.append(max(x, y))
+    return result
+
+
+def prove_expand_boundary_shapes(model, onnx):
+    """Read-only metadata proof for exact Expand(data, Shape(known_tensor))."""
+    before_core = computation_sha_without_intermediate_info(model)
+    enriched = onnx.shape_inference.infer_shapes(model, check_type=True, strict_mode=True, data_prop=True)
+    require(computation_sha_without_intermediate_info(enriched) == before_core,
+            "shape-inference-changed-computation-or-input-output-contract")
+    raw_info = {v.name: v for v in [*model.graph.input, *model.graph.value_info, *model.graph.output]}
+    raw = {name: d for name, v in raw_info.items() if (d := floating_descriptor(v)) is not None}
+    inferred = {v.name: d for v in [*enriched.graph.input, *enriched.graph.value_info, *enriched.graph.output]
+                if (d := floating_descriptor(v)) is not None}
+    writers = {name: node for node in model.graph.node for name in node.output}
+    additions, proofs = {}, []
+    opset = next(x.version for x in model.opset_import if x.domain in ("", "ai.onnx"))
+    schema = onnx.defs.get_schema("Expand", opset, "")
+    require(schema.inputs[0].type_str == schema.outputs[0].type_str == "T" and
+            schema.inputs[1].type_str == "tensor(int64)", "unexpected-expand-schema")
+    for node in model.graph.node:
+        if node.op_type != "Expand":
+            continue
+        require(node.domain in ("", "ai.onnx") and len(node.input) == 2 and len(node.output) == 1 and
+                not node.attribute, "unsupported-expand-contract")
+        shape_node = writers.get(node.input[1])
+        require(shape_node is not None and shape_node.op_type == "Shape" and
+                shape_node.domain in ("", "ai.onnx") and len(shape_node.input) == 1 and
+                len(shape_node.output) == 1 and not shape_node.attribute, "expand-target-is-not-exact-full-Shape")
+        require(node.input[0] in raw and shape_node.input[0] in raw, "expand-input-dimensions-not-statically-known")
+        data, target_source = raw[node.input[0]], raw[shape_node.input[0]]
+        shape = exact_broadcast_shape(data["shape"], target_source["shape"])
+        name = node.output[0]
+        descriptor = {"name": name, "dtype": data["dtype"], "shape": shape,
+                      "bytes": math.prod(shape) * (4 if data["dtype"] == 1 else 2)}
+        declared_type = int(raw_info[name].type.tensor_type.elem_type) if name in raw_info else 0
+        require(declared_type in (0, descriptor["dtype"]), "expand-output-type-contradicts-input-T")
+        if name in inferred:
+            require(inferred[name] == descriptor, "onnx-inference-and-exact-expand-proof-disagree")
+        if name in raw:
+            require(raw[name] == descriptor, "existing-expand-descriptor-conflict")
+        else:
+            additions[name] = descriptor
+        proofs.append({"expand_node": node.name, "expand_output": name,
+                       "shape_node": shape_node.name, "shape_source_tensor": shape_node.input[0],
+                       "shape_source_descriptor": target_source, "expand_data_descriptor": data,
+                       "raw_output_descriptor": raw.get(name), "onnx_inferred_descriptor": inferred.get(name),
+                       "proved_descriptor": descriptor, "expand_schema_since_version": schema.since_version,
+                       "type_proof": "Expand preserves its input type parameter T",
+                       "dimension_proof": "Exact multidirectional broadcast with full Shape of statically known input",
+                       "metadata_only": True})
+    require(bool(proofs), "expected-final-expand-not-found")
+    proof = {"schema": 1, "check_type": True, "strict_mode": True, "data_prop": True,
+             "unchanged_computation_sha256_excluding_only_intermediate_value_info": before_core,
+             "source_model_unchanged": True, "shape_proofs": proofs,
+             "descriptor_additions_only": sorted(additions), "model_sessions": 0, "model_calls": 0}
+    del enriched
+    gc.collect()
+    return additions, proof
+
+
 def static_graph_audit(plan, out):
     import onnx
     import numpy as np
@@ -286,6 +365,13 @@ def static_graph_audit(plan, out):
                     floating.append(item)
         descriptors = {v.name: d for v in [*model.graph.input, *model.graph.value_info, *model.graph.output]
                        if (d := floating_descriptor(v)) is not None}
+        shape_proof = None
+        if role == "candidate":
+            additions, shape_proof = prove_expand_boundary_shapes(model, onnx)
+            # Preserve all already-known descriptors so architecture selection is unchanged.
+            require(not set(additions) & set(descriptors), "shape-proof-replaces-existing-descriptor")
+            descriptors.update(additions)
+            write_json(out / "candidate.boundary-shape-proof.json", shape_proof)
         nodes = [{"name": n.name, "op_type": n.op_type, "domain": n.domain,
                   "inputs": list(n.input), "outputs": list(n.output)} for n in model.graph.node]
         normalization = []
@@ -310,6 +396,7 @@ def static_graph_audit(plan, out):
                        "scope": "Architecture endpoints and terminal normalization, not exhaustive earliest-node proof."})
             audit["selected_boundaries"] = selection
             audit["gelu_audit_sha256"] = plan["gelu_audit_sha256"]
+            audit["boundary_shape_proof"] = shape_proof
         write_json(out / (role + ".static.json"), audit)
         audits[role] = {"node_count": len(nodes), "floating_tensors": len(floating),
                         "all_stored_floats_finite": audit["all_stored_floats_finite"]}

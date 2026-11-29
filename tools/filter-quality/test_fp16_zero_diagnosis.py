@@ -6,7 +6,8 @@ import unittest
 import numpy as np
 
 from diagnose_fp16_zero import (
-    MAX_OUTPUT_BYTES, bounded_outputs, choose_boundaries, dependency_inventory, graph_core_sha, output_summary,
+    MAX_OUTPUT_BYTES, bounded_outputs, choose_boundaries, computation_sha_without_intermediate_info,
+    dependency_inventory, exact_broadcast_shape, graph_core_sha, output_summary,
 )
 
 
@@ -144,10 +145,11 @@ class FakeValues(list):
 class FakeGraph:
     def __init__(self):
         self.output = FakeValues([FakeValue(b"embedding")])
+        self.value_info = FakeValues([FakeValue(b"symbolic-intermediate")])
 
     def ClearField(self, name):
-        assert name == "output"
-        self.output.clear()
+        assert name in ("output", "value_info")
+        getattr(self, name).clear()
 
 
 class FakeModel:
@@ -159,7 +161,7 @@ class FakeModel:
     def SerializeToString(self, deterministic=False):
         if self.fail:
             raise ValueError("serialization-failed")
-        return self.core + b"|" + b",".join(x.data for x in self.graph.output)
+        return self.core + b"|" + b",".join(x.data for x in self.graph.output) + b"|" + b",".join(x.data for x in self.graph.value_info)
 
 
 class CoreIdentityTests(unittest.TestCase):
@@ -205,6 +207,36 @@ class DependencyInventoryTests(unittest.TestCase):
             (root / "onnx/alias.py").symlink_to(root / "source")
             with self.assertRaisesRegex(RuntimeError, "dependency-symlink"):
                 dependency_inventory(root)
+
+
+class ExactShapeProofTests(unittest.TestCase):
+    def test_fixed_shape_broadcasts_and_scalar(self):
+        self.assertEqual(exact_broadcast_shape([1, 1], [1, 512]), [1, 512])
+        self.assertEqual(exact_broadcast_shape([1], [2, 3]), [2, 3])
+        self.assertEqual(exact_broadcast_shape([], [1, 512]), [1, 512])
+        self.assertEqual(exact_broadcast_shape([2, 1], [1, 3]), [2, 3])
+
+    def test_unknown_boolean_nonpositive_and_conflict_rejected(self):
+        for left, right in [([True], [1]), ([0], [1]), ([-1], [1]), (["N"], [1]), ([2, 2], [1, 512])]:
+            with self.subTest(left=left, right=right), self.assertRaises(RuntimeError):
+                exact_broadcast_shape(left, right)
+
+    def test_metadata_hash_preserves_every_other_model_field(self):
+        model = FakeModel()
+        original = model.SerializeToString()
+        digest = computation_sha_without_intermediate_info(model)
+        self.assertEqual(original, model.SerializeToString())
+        model.graph.value_info[0].data = b"proved-intermediate"
+        self.assertEqual(digest, computation_sha_without_intermediate_info(model))
+        model.graph.output[0].data = b"changed-output-contract"
+        self.assertNotEqual(digest, computation_sha_without_intermediate_info(model))
+
+    def test_metadata_restored_after_hash_error(self):
+        model = FakeModel()
+        model.fail = True
+        with self.assertRaises(ValueError):
+            computation_sha_without_intermediate_info(model)
+        self.assertEqual([x.data for x in model.graph.value_info], [b"symbolic-intermediate"])
 
 
 if __name__ == "__main__":
