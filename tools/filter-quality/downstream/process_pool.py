@@ -15,6 +15,7 @@ from dataclasses import dataclass
 
 from downstream.worker_protocol import (encode_message, read_async_message, PROTOCOL_VERSION,
                                         MAX_INPUT_BYTES, REJECTION_CATEGORIES)
+from downstream.service_budget import ServiceBudget
 
 
 class InspectionFailure(RuntimeError):
@@ -23,6 +24,10 @@ class InspectionFailure(RuntimeError):
 
 class InspectionTimeout(InspectionFailure):
     reason = "inspection-timeout"
+
+    def __init__(self, phase="execution"):
+        super().__init__(self.reason)
+        self.phase = phase
 
 
 class QueueCapacityExceeded(InspectionFailure):
@@ -41,6 +46,8 @@ class _CancellationAcknowledged(InspectionFailure):
 class _SharedInspection:
     task: asyncio.Task
     ownership: object
+    dispatched: asyncio.Future
+    budgets: dict
     subscribers: int = 0
 
 
@@ -267,6 +274,14 @@ class BoundedProcessPool:
         self.cache_entries = result_cache_entries
         self.cache_seconds = result_cache_seconds
 
+    @property
+    def maximum_queue_seconds(self):
+        # Eight retained jobs behind two workers: at most four complete
+        # execution windows before dispatch. Keep one bounded window when a
+        # nominally unqueued slot is temporarily recovering. No duplicate can
+        # renew this aggregate clock.
+        return max(1, (self.capacity - 1) // len(self.workers)) * self.timeout
+
     async def warm_up(self, timeout=60.0):
         if self.closed:
             raise InspectionFailure("worker-pool-closed")
@@ -380,22 +395,68 @@ class BoundedProcessPool:
         if not signal.done():
             signal.set_result(None)
 
-    async def inspect(self, content, mime_type, *, timeout=None, on_release=None):
-        if self.closed:
-            raise InspectionFailure("worker-pool-closed")
-        deadline_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
-        if deadline_seconds <= 0:
-            self.metrics["timed_out"] += 1
-            raise InspectionTimeout()
+    async def inspect(self, content, mime_type, *, timeout=None, budget=None, on_release=None, on_timing=None):
+        started = time.monotonic()
+        timing = {"pool_wait_ms": 0, "worker_ms": 0, "cache_state": "miss", "phase": "preflight"}
+        try:
+            if budget is not None and timeout is not None:
+                raise ValueError("ambiguous-inspection-budget")
+            if budget is None:
+                # Preserve existing callers' total timeout. Product requests
+                # pass an explicit immutable service envelope instead.
+                seconds = self.timeout if timeout is None else min(self.timeout, timeout)
+                if seconds <= 0:
+                    self.metrics["timed_out"] += 1
+                    raise InspectionTimeout("service")
+                budget = ServiceBudget(started, started + seconds, started + seconds)
+            if not isinstance(budget, ServiceBudget):
+                raise ValueError("invalid-inspection-budget")
+            if self.closed:
+                raise InspectionFailure("worker-pool-closed")
+            if time.monotonic() >= budget.finish_by:
+                self.metrics["subscriber_timeouts"] += 1
+                raise InspectionTimeout("service")
+            result = await self._inspect_subscriber(content, mime_type, budget, on_release, timing, started)
+            if time.monotonic() >= budget.finish_by:
+                self.metrics["subscriber_timeouts"] += 1
+                self.metrics["subscriber_service_timeouts"] += 1
+                raise InspectionTimeout("service")
+            return result
+        except InspectionTimeout as error:
+            timing["timeout_phase"] = error.phase
+            raise
+        finally:
+            timing["inspection_ms"] = round((time.monotonic() - started) * 1000, 3)
+            if on_timing is not None:
+                try:
+                    on_timing(dict(timing))
+                except Exception:
+                    # Diagnostics cannot replace a completed policy decision.
+                    self.metrics["timing_observation_errors"] += 1
+
+    @staticmethod
+    def _subscriber_timing(timing, dispatched, began):
+        assigned = dispatched.result() if dispatched.done() and not dispatched.cancelled() else None
+        now = time.monotonic()
+        timing["pool_wait_ms"] = round(max(0.0, (min(now, max(began, assigned)) if assigned is not None else now) - began) * 1000, 3)
+        if assigned is not None:
+            timing["worker_ms"] = round(max(0.0, now - max(began, assigned)) * 1000, 3)
+
+    async def _inspect_subscriber(self, content, mime_type, budget, on_release, timing, began):
         self._retry_unavailable()
         if not self.coalesce:
             ownership = self._new_ownership()
+            dispatched = asyncio.get_running_loop().create_future()
             try:
                 if on_release is not None:
                     on_release(ownership.released)
-                return await self._inspect_once(content, mime_type, timeout=timeout,
-                                                ownership=ownership)
+                timing["phase"] = "pool-queue"
+                result = await self._inspect_once(content, mime_type, ownership=ownership,
+                    dispatched=dispatched, dispatch_by=budget.dispatch_by, finish_by=budget.finish_by)
+                timing["phase"] = "completed"
+                return result
             finally:
+                self._subscriber_timing(timing, dispatched, began)
                 self._settle_uncharged(ownership)
         # Content identity, MIME and this immutable pool/runtime instance form
         # the key. URLs, validators and client-supplied hashes are never trusted.
@@ -410,20 +471,30 @@ class BoundedProcessPool:
                 result["cache_hit"] = True
                 result["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0,
                                                "cache_state": "parent-hit"}
+                timing.update(phase="completed", cache_state="parent-hit")
                 return result
             self.cache_bytes -= size
             self.metrics["parent_cache_bytes"] = self.cache_bytes
         shared = self.inflight.get(key)
         coalesced = shared is not None
         if shared is None:
+            if time.monotonic() >= budget.dispatch_by:
+                self.metrics["subscriber_dispatch_timeouts"] += 1
+                raise InspectionTimeout("dispatch")
             if len(self.inflight) >= self.capacity:
                 self.metrics["capacity_rejections"] += 1
                 raise QueueCapacityExceeded()
-            # One owned task holds the input bytes. Individual clients have
-            # their own deadlines and cannot cancel another client's verdict.
+            # The unique job owns a fixed capacity-derived queue bound and
+            # an active execution bound. Subscriber arrivals cannot renew it.
             ownership = self._new_ownership()
-            task = asyncio.create_task(self._inspect_once(content, mime_type, ownership=ownership))
-            shared = _SharedInspection(task, ownership)
+            dispatched = asyncio.get_running_loop().create_future()
+            queue_by = time.monotonic() + self.maximum_queue_seconds
+            subscribers = {}
+            task = asyncio.create_task(self._inspect_once(content, mime_type,
+                ownership=ownership, dispatched=dispatched,
+                dispatch_by=queue_by, finish_by=queue_by + self.timeout,
+                subscriber_budgets=subscribers))
+            shared = _SharedInspection(task, ownership, dispatched, subscribers)
             self.inflight[key] = shared
             task.add_done_callback(lambda done, owned=ownership: self._settle_uncharged(owned),
                                    context=contextvars.Context())
@@ -431,19 +502,42 @@ class BoundedProcessPool:
         else:
             self.metrics["coalesced"] += 1
         shared.subscribers += 1
+        subscriber = object()
+        shared.budgets[subscriber] = budget
+        timing["cache_state"] = "coalesced" if coalesced else "miss"
         released = asyncio.get_running_loop().create_future()
         try:
             if on_release is not None:
                 on_release(released)
-            async with asyncio.timeout(deadline_seconds):
+            timing["phase"] = "pool-queue"
+            async with asyncio.timeout_at(budget.finish_by):
+                if shared.dispatched.done():
+                    assigned = shared.dispatched.result()
+                else:
+                    async with asyncio.timeout_at(budget.dispatch_by):
+                        assigned = await asyncio.shield(shared.dispatched)
+                if assigned is None:
+                    # A terminal-before-dispatch marker wakes subscribers to
+                    # receive the actual error, including a pre-start cancel.
+                    await asyncio.shield(shared.task)
+                    raise InspectionFailure("worker-dispatch-not-observed")
+                if assigned >= budget.dispatch_by:
+                    raise InspectionTimeout("dispatch")
+                timing["phase"] = "execution"
                 result = copy.deepcopy(await asyncio.shield(shared.task))
-                result.setdefault("pureline_timings", {})["cache_state"] = (
-                    "coalesced" if coalesced else "worker-hit" if result.get("cache_hit") else "miss")
-                return result
+            result.setdefault("pureline_timings", {})["cache_state"] = (
+                "coalesced" if coalesced else "worker-hit" if result.get("cache_hit") else "miss")
+            timing["cache_state"] = result["pureline_timings"]["cache_state"]
+            timing["phase"] = "completed"
+            return result
         except asyncio.TimeoutError as error:
             self.metrics["subscriber_timeouts"] += 1
-            raise InspectionTimeout() from error
+            phase = "dispatch" if timing["phase"] == "pool-queue" else "service"
+            self.metrics["subscriber_" + phase + "_timeouts"] += 1
+            raise InspectionTimeout(phase) from error
         finally:
+            self._subscriber_timing(timing, shared.dispatched, began)
+            shared.budgets.pop(subscriber, None)
             shared.subscribers -= 1
             try:
                 if shared.subscribers == 0 and not shared.task.done():
@@ -455,16 +549,15 @@ class BoundedProcessPool:
                     await asyncio.gather(shared.task, return_exceptions=True)
             finally:
                 if shared.subscribers or shared.ownership.released.done():
-                    # Another live subscriber still represents the same job.
                     self._signal_released(released)
                 else:
-                    # The final departing flow keeps its current header permit
-                    # until normal release, terminal ACK or hard-drain cleanup.
                     shared.ownership.released.add_done_callback(
                         lambda done, signal=released: self._signal_released(signal),
                         context=contextvars.Context())
 
     def _finished(self, key, shared):
+        if not shared.dispatched.done():
+            shared.dispatched.set_result(None)
         if self.inflight.get(key) is shared:
             self.inflight.pop(key, None)
         if shared.task.cancelled():
@@ -493,25 +586,29 @@ class BoundedProcessPool:
         self.metrics["peak_parent_cache_bytes"] = max(
             self.metrics["peak_parent_cache_bytes"], self.cache_bytes)
 
-    async def _inspect_once(self, content, mime_type, *, timeout=None, ownership=None):
+    async def _inspect_once(self, content, mime_type, *, timeout=None, ownership=None,
+                            dispatched=None, dispatch_by=None, finish_by=None, subscriber_budgets=None):
         if self.closed:
             raise InspectionFailure("worker-pool-closed")
-        deadline_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
-        if deadline_seconds <= 0:
+        execution_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
+        if execution_seconds <= 0:
             self.metrics["timed_out"] += 1
-            raise InspectionTimeout()
+            raise InspectionTimeout("execution")
         if not 0 < len(content) <= MAX_INPUT_BYTES:
             self.metrics["bounded_input_rejections"] += 1
             raise InspectionRejected()
         if self.admitted >= self.capacity:
             self.metrics["capacity_rejections"] += 1
             raise QueueCapacityExceeded()
+        started = time.monotonic()
+        queue_by = min(started + self.maximum_queue_seconds,
+                       dispatch_by if dispatch_by is not None else float("inf"))
+        job_finish = min(queue_by + execution_seconds,
+                         finish_by if finish_by is not None else float("inf"))
         # Admission is atomic on the event loop: do not await before incrementing.
         self.admitted += 1
         if ownership is not None:
             ownership.charged = True
-        # Conservatively retain raw body + base64 + serialized wire-body charges
-        # through a cancellation ACK, even after individual copies are released.
         retained_charge = len(content) + 8 * ((len(content) + 2) // 3) + 512
         self.metrics["retained_request_bytes"] += retained_charge
         self.metrics["peak_retained_request_bytes"] = max(
@@ -520,39 +617,51 @@ class BoundedProcessPool:
         self._inspection_tasks.add(inspection_task)
         self.metrics["admitted"] += 1
         self.metrics["peak_admitted"] = max(self.metrics["peak_admitted"], self.admitted)
-        worker = None
-        exchange = None
+        worker, exchange, acquired = None, None, None
         deferred = False
-        started = asyncio.get_running_loop().time()
+        phase = "pool-queue"
         try:
-            async with asyncio.timeout(deadline_seconds):
+            async with asyncio.timeout_at(min(queue_by, job_finish)):
                 worker = await self.available.get()
-                acquired = asyncio.get_running_loop().time()
-                queue_ms = round((acquired - started) * 1000, 3)
-                self.metrics["active"] += 1
-                self.metrics["peak_active"] = max(self.metrics["peak_active"], self.metrics["active"])
+            acquired = time.monotonic()
+            self.metrics["active"] += 1
+            self.metrics["peak_active"] = max(self.metrics["peak_active"], self.metrics["active"])
+            # A released Queue getter can resume after its deadline. Check the
+            # actual assignment boundary, not just the scheduled timeout callback.
+            if (acquired >= min(queue_by, job_finish) or
+                    (subscriber_budgets is not None and not any(
+                        acquired < value.dispatch_by and acquired < value.finish_by
+                        for value in subscriber_budgets.values()))):
+                raise InspectionTimeout("pool-queue")
+            phase = "execution"
+            async with asyncio.timeout_at(min(acquired + execution_seconds, job_finish)):
                 exchange = asyncio.create_task(worker.exchange({
                     "body": base64.b64encode(content).decode("ascii"), "mime": mime_type,
                 }), context=contextvars.Context())
                 self._exchanges.add(exchange)
                 exchange.add_done_callback(self._exchange_finished)
+                if dispatched is not None and not dispatched.done():
+                    dispatched.set_result(acquired)
                 result = await asyncio.shield(exchange)
-                worker_ms = round((asyncio.get_running_loop().time() - acquired) * 1000, 3)
-                result["pureline_timings"] = {"pool_wait_ms": queue_ms, "worker_ms": worker_ms}
-                self.metrics["pool_wait_ms_total"] += queue_ms
-                self.metrics["worker_ms_total"] += worker_ms
+                ended = time.monotonic()
+                if ended >= min(acquired + execution_seconds, job_finish):
+                    raise InspectionTimeout("execution")
+                result["pureline_timings"] = {
+                    "pool_wait_ms": round((acquired - started) * 1000, 3),
+                    "worker_ms": round((ended - acquired) * 1000, 3)}
             self.metrics["completed"] += 1
             return result
-        except asyncio.TimeoutError as error:
+        except (asyncio.TimeoutError, InspectionTimeout) as error:
             self.metrics["timed_out"] += 1
-            if worker is not None:
+            self.metrics["queue_timed_out" if phase == "pool-queue" else "execution_timed_out"] += 1
+            if exchange is not None:
                 deferred = self._defer_cancel(worker, exchange, retained_charge, ownership)
                 if not deferred:
                     await self._abort_exchange(worker, exchange)
-            raise InspectionTimeout() from error
+            raise InspectionTimeout(phase) from error
         except asyncio.CancelledError:
             self.metrics["cancelled"] += 1
-            if worker is not None:
+            if exchange is not None:
                 deferred = self._defer_cancel(worker, exchange, retained_charge, ownership)
                 if not deferred:
                     await self._abort_exchange(worker, exchange)
@@ -562,18 +671,22 @@ class BoundedProcessPool:
             raise
         except Exception as error:
             self.metrics["failed"] += 1
-            if worker is not None:
+            if exchange is not None:
                 await self._abort_exchange(worker, exchange)
             if isinstance(error, InspectionFailure):
                 raise
             raise InspectionFailure("worker-transport-failure") from error
         finally:
+            ended = time.monotonic()
+            self.metrics["pool_wait_ms_total"] += round(((acquired or ended) - started) * 1000, 3)
+            if acquired is not None:
+                self.metrics["worker_ms_total"] += round((ended - acquired) * 1000, 3)
             if not deferred:
                 self._release_inspection(worker, retained_charge, ownership)
             self._inspection_tasks.discard(inspection_task)
-            self.metrics["last_elapsed_ms"] = round(
-                (asyncio.get_running_loop().time() - started) * 1000
-            )
+            self.metrics["last_elapsed_ms"] = round((ended - started) * 1000, 3)
+            if dispatched is not None and not dispatched.done():
+                dispatched.set_result(None)
 
     @staticmethod
     async def _abort_exchange(worker, exchange):

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-11-29T02:51:34.446615+00:00",
+  "passed": false,
+  "actual_tests": 0,
+  "actual_models": 0,
+  "cause": "runtime-directory-access-denied-for-source-owner-uid",
+  "unit": "MainPID=0\nResult=exit-code\nExecMainStatus=203\nControlGroup=\nActiveState=failed\n",
+  "journal": "Started pureline-service-budget-controls-20261129-01.service - /srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-service-budget-controls-20261129-01/runner.py.\npureline-service-budget-controls-20261129-01.service: Failed to execute /srv/pureline-poc/.venv/bin/python: Permission denied\npureline-service-budget-controls-20261129-01.service: Main process exited, code=exited, status=203/EXEC\npureline-service-budget-controls-20261129-01.service: Failed with result 'exit-code'.\n"
+}

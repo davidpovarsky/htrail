@@ -15,10 +15,11 @@ prepare_runtime()
 from downstream.pureline_addon_v2 import PurelineRemoteFilter
 from downstream.pureline_http_addon import apply_replacement
 from local_image_filter.image.rewrite import create_failure_placeholder
-from downstream.process_pool import BoundedProcessPool
+from downstream.process_pool import BoundedProcessPool, InspectionFailure, InspectionTimeout
 from downstream.worker_protocol import decode_outcome
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.http_body_bounds import install_http_body_bounds
+from downstream.service_budget import ServiceBudget, ServicePolicy, BODY_COMPLETE_KEY, finite_number
 from downstream.fair_admission import (
     FairAdmission, AdmissionFailure, BODYLESS_KEY, TERMINAL_KEY,
 )
@@ -50,7 +51,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.bounds = None
         self.header_capacity = 10
         self.header_timeout = 18.0
-        self.queue_timeout = 54.0
+        self.service_policy = ServicePolicy()
+        self.queue_timeout = self.service_policy.dispatch_seconds
         self.header_peak_active = 0
         self.admission = FairAdmission(self.header_capacity)
 
@@ -84,8 +86,10 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         queued = int(proxy.get("max_queued_images", 8))
         self.header_capacity = workers + queued
         self.header_timeout = float(proxy.get("request_timeout_seconds", 18))
-        self.queue_timeout = min(60.0, max(0.1, float(proxy.get(
-            "image_queue_wait_seconds", self.header_timeout * 3))))
+        if not 0 < self.header_timeout <= 18:
+            raise RuntimeError("Image acquisition and execution must remain bounded by 18 seconds")
+        self.service_policy = ServicePolicy.reviewed(proxy)
+        self.queue_timeout = self.service_policy.dispatch_seconds
         self.admission = FairAdmission(self.header_capacity, maximum_waiters=int(proxy.get(
             "max_waiting_image_requests", 256)))
         candidate_pool = BoundedProcessPool(
@@ -107,9 +111,25 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
     def _ready(self):
         return self.bounds is not None and self.pool is not None and not self.pool.closed
 
+    def effective_service_limits(self):
+        return {"schema": 1, "dispatch_seconds": self.service_policy.dispatch_seconds,
+                "finish_seconds": self.service_policy.finish_seconds,
+                "acquisition_seconds": self.header_timeout,
+                "execution_seconds": self.pool.timeout if self.pool is not None else self.header_timeout,
+                "aggregate_queue_seconds": self.pool.maximum_queue_seconds if self.pool is not None else None}
+
+    def _budget(self, flow):
+        budget = ServiceBudget.load(flow.metadata)
+        if budget is None:
+            budget = self.service_policy.start()
+            budget.store(flow.metadata)
+        return budget
+
     def _reserve(self, flow):
+        if flow.id in self.reserved_images:
+            return  # Re-entering a hook cannot renew acquisition or service.
         now = time.monotonic()
-        deadline = now + self.header_timeout
+        deadline = self._budget(flow).acquisition_deadline(now, self.header_timeout)
         self.reserved_images[flow.id] = (flow.client_conn.id, deadline)
         flow.metadata[DEADLINE_KEY] = deadline
         flow.metadata["pureline_acquisition_started"] = now
@@ -150,8 +170,19 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         flow.response.stream = False
 
     async def requestheaders(self, flow):
+        arrived = time.monotonic()
         super().requestheaders(flow)
         if flow.metadata.get(TERMINAL_KEY):
+            return
+        try:
+            if ServiceBudget.load(flow.metadata) is None:
+                # Scheduling hints may bypass admission, never the overall clock.
+                # A later unexpected image response keeps its actual arrival.
+                self.service_policy.start(arrived).store(flow.metadata)
+        except (ValueError, KeyError):
+            self._replace(flow, "invalid-image-service-budget")
+            flow.request.stream = False
+            self._release(flow.id)
             return
         # The pinned HTTP seam supplies end_stream, not an untrusted header.
         # Awaiting responseheaders instead would accumulate origin ResponseData
@@ -168,8 +199,9 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.request_waiters[flow.id] = flow.client_conn.id
         admission_started = time.monotonic()
         try:
+            budget = self._budget(flow)
             wait_ms = await self.admission.acquire(
-                flow.id, flow.client_conn.id, timeout=self.queue_timeout)
+                flow.id, flow.client_conn.id, timeout=self.queue_timeout, deadline=budget.dispatch_by)
             flow.metadata["pureline_admission_wait_ms"] = wait_ms
             self._reserve(flow)
         except AdmissionFailure as error:
@@ -178,6 +210,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             self._replace(flow, error.reason)
             flow.request.stream = False
             self._count(error.reason.replace("-", "_"))
+            flow.metadata["pureline_terminal_phase"] = "admission"
+        except (ValueError, KeyError):
+            self._replace(flow, "invalid-image-service-budget")
+            flow.request.stream = False
+            self._release(flow.id)
         except asyncio.CancelledError:
             flow.metadata["pureline_admission_wait_ms"] = round(
                 max(0.0, time.monotonic() - admission_started) * 1000, 3)
@@ -187,7 +224,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             flow.request.stream = False
         finally:
             # A timeout/cancel has real queue cost too. Keep the successful
-            # scheduler measurement, but never report a 54-second wait as zero.
+            # scheduler measurement, but never report a timed-out wait as zero.
             flow.metadata.setdefault("pureline_admission_wait_ms", round(
                 max(0.0, time.monotonic() - admission_started) * 1000, 3))
             self.request_waiters.pop(flow.id, None)
@@ -217,21 +254,41 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                 self._count("image_unanticipated_capacity_placeholders")
                 self._replace(flow, "image-admission-full")
                 return
-            self._reserve(flow)
+            try:
+                self._reserve(flow)
+            except (ValueError, KeyError):
+                self._replace(flow, "invalid-image-service-budget")
+                self._release(flow.id)
+
+    @staticmethod
+    def _inspection_timing(flow, timing):
+        for field, key in (("pool_wait_ms", "pureline_pool_wait_ms"),
+                           ("worker_ms", "pureline_worker_ms")):
+            value = timing.get(field)
+            if finite_number(value) and value >= 0:
+                flow.metadata[key] = value
+        if timing.get("cache_state") in {"miss", "worker-hit", "parent-hit", "coalesced"}:
+            flow.metadata["pureline_cache_state"] = timing["cache_state"]
+        if timing.get("timeout_phase") in {"dispatch", "service", "pool-queue", "execution"}:
+            flow.metadata["pureline_terminal_phase"] = timing["timeout_phase"]
 
     async def inspect(self, content, mime_type, flow):
         flow_id = flow.id
         self.active_inspections[flow_id] = (flow.client_conn.id, asyncio.current_task())
         try:
             started = time.monotonic()
-            deadline = flow.metadata.get(DEADLINE_KEY)
-            remaining = None if deadline is None else deadline - time.monotonic()
-            value = await self.pool.inspect(content, mime_type, timeout=remaining,
-                on_release=lambda signal: self._track_inspection_release(flow_id, signal))
-            timings = value.get("pureline_timings", {})
-            flow.metadata["pureline_pool_wait_ms"] = timings.get("pool_wait_ms", 0)
-            flow.metadata["pureline_worker_ms"] = timings.get("worker_ms", 0)
-            flow.metadata["pureline_cache_state"] = timings.get("cache_state", "miss")
+            budget = ServiceBudget.load(flow.metadata)
+            if budget is None:
+                raise InspectionFailure("image-service-budget-missing")
+            acquired_by = flow.metadata.get(DEADLINE_KEY)
+            completed_at = flow.metadata.get(BODY_COMPLETE_KEY, started)
+            if (not finite_number(acquired_by) or not finite_number(completed_at)
+                    or completed_at > started or completed_at >= acquired_by):
+                flow.metadata["pureline_terminal_phase"] = "acquisition"
+                raise InspectionTimeout("acquisition")
+            value = await self.pool.inspect(content, mime_type, budget=budget,
+                on_release=lambda signal: self._track_inspection_release(flow_id, signal),
+                on_timing=lambda timing: self._inspection_timing(flow, timing))
             return decode_outcome(value)
         finally:
             flow.metadata["pureline_inspection_ms"] = round((time.monotonic() - started) * 1000, 3)
@@ -241,8 +298,14 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     async def response(self, flow):
         try:
+            if image_response(flow) and not flow.metadata.get(TERMINAL_KEY):
+                # The native HTTP end event sets this before entering an async
+                # response hook. Locally generated virtual images use this
+                # response-entry boundary; neither path renews acquisition.
+                flow.metadata.setdefault(BODY_COMPLETE_KEY, time.monotonic())
             if "pureline_headers_received" in flow.metadata:
-                flow.metadata["pureline_body_ms"] = round((time.monotonic()
+                flow.metadata["pureline_body_ms"] = round(max(0.0,
+                    flow.metadata.get(BODY_COMPLETE_KEY, time.monotonic())
                     - flow.metadata["pureline_headers_received"]) * 1000, 3)
             if flow.metadata.get(TERMINAL_KEY):
                 return
@@ -251,6 +314,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                     self._replace(flow, "runtime-not-ready")
                 return
             await super().response(flow)
+            if image_response(flow) and not flow.metadata.get(TERMINAL_KEY):
+                budget = ServiceBudget.load(flow.metadata)
+                if budget is not None and time.monotonic() >= budget.finish_by:
+                    self._replace(flow, "image-service-timeout")
+                    flow.metadata["pureline_terminal_phase"] = "service"
         except asyncio.CancelledError:
             self._replace(flow, "image-admission-cancelled")
         finally:
@@ -262,6 +330,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                                     ("pureline_body_ms", "x-pureline-body-ms"),
                                     ("pureline_origin_headers_ms", "x-pureline-origin-headers-ms"),
                                     ("pureline_worker_ms", "x-pureline-worker-ms"),
+                                    ("pureline_terminal_phase", "x-pureline-terminal-phase"),
                                     ("pureline_cache_state", "x-pureline-cache")]:
                     if key in flow.metadata:
                         flow.response.headers[header] = str(flow.metadata[key])

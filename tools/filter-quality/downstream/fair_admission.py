@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 from collections import Counter, OrderedDict, deque
 from dataclasses import dataclass
+import math
 import time
 
 BODYLESS_KEY = "pureline_bodyless_request"
@@ -37,6 +38,7 @@ class _Waiter:
     owner: str
     future: asyncio.Future
     enqueued: float
+    deadline: float
 
 
 class FairAdmission:
@@ -66,6 +68,10 @@ class FairAdmission:
             self.pending.pop(waiter.flow_id, None)
             if waiter.future.done():
                 continue
+            if time.monotonic() >= waiter.deadline:
+                self.metrics["timed_out"] += 1
+                waiter.future.set_exception(AdmissionTimeout())
+                continue
             self.active[waiter.flow_id] = owner
             waited = max(0, round((time.monotonic() - waiter.enqueued) * 1000))
             self.metrics["admitted"] += 1
@@ -84,7 +90,7 @@ class FairAdmission:
         self._record_active()
         return True
 
-    async def acquire(self, flow_id: str, owner: str, *, timeout: float) -> int:
+    async def acquire(self, flow_id: str, owner: str, *, timeout: float, deadline: float | None = None) -> int:
         if self.closed:
             raise AdmissionCancelled()
         if flow_id in self.active:
@@ -94,20 +100,32 @@ class FairAdmission:
         if len(self.pending) >= self.maximum_waiters:
             self.metrics["full"] += 1
             raise AdmissionFull()
-        if timeout <= 0:
+        now = time.monotonic()
+        if type(timeout) not in (int, float) or not math.isfinite(timeout):
+            raise ValueError("invalid-admission-timeout")
+        if deadline is not None and (type(deadline) not in (int, float) or not math.isfinite(deadline)):
+            raise ValueError("invalid-admission-deadline")
+        expires = min(now + timeout, deadline) if deadline is not None else now + timeout
+        if expires <= now:
             raise AdmissionTimeout()
         future = asyncio.get_running_loop().create_future()
-        waiter = _Waiter(flow_id, owner, future, time.monotonic())
+        waiter = _Waiter(flow_id, owner, future, now, expires)
         self.pending[flow_id] = waiter
         self.owners.setdefault(owner, deque()).append(waiter)
         self._record_active()
         self._drain()
         try:
-            waited = await asyncio.wait_for(asyncio.shield(future), timeout)
+            async with asyncio.timeout_at(expires):
+                waited = await asyncio.shield(future)
             # A reset may release a granted slot before its coroutine resumes.
             # Never resurrect that lease or begin an unowned origin download.
             if self.active.get(flow_id) != owner:
                 raise AdmissionCancelled()
+            # A grant scheduled before expiry must not revive the request if
+            # this coroutine resumes after its immutable dispatch boundary.
+            if time.monotonic() >= expires:
+                self.metrics["timed_out"] += 1
+                raise AdmissionTimeout()
             return waited
         except asyncio.TimeoutError as error:
             self.metrics["timed_out"] += 1

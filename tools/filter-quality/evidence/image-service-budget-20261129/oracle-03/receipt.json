@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:52:41.453885+00:00",
+  "actual_models": false,
+  "actual_sockets": false,
+  "passed": false,
+  "rows": [
+    {
+      "name": "check_service_budget_hooks.py",
+      "exit_code": 1,
+      "source_sha256": "bd7a02278ea1620d5354670c23b64d71039c8adf7f7bff13215e707e4f3da9cd"
+    }
+  ],
+  "failure_class": "RuntimeError",
+  "finished_utc": "2026-11-29T02:52:42.557942+00:00",
+  "cgroup": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "75382784",
+    "cpu.stat": "usage_usec 1089376\nuser_usec 974967\nsystem_usec 114409\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 11\nnr_throttled 2\nthrottled_usec 113022\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1"
+  }
+}

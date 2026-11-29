@@ -14,6 +14,7 @@ import weakref
 
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.fair_admission import BODYLESS_KEY, TERMINAL_KEY
+from downstream.service_budget import BODY_COMPLETE_KEY
 
 EXPECTED_VERSION = "12.2.3"
 EXPECTED_SOURCES = {
@@ -82,6 +83,7 @@ def install_http_body_bounds():
         stream._pureline_body_complete = True
         if timeout:
             bounds.body_timeouts += 1
+            stream.flow.metadata["pureline_terminal_phase"] = "acquisition"
         elif not capacity:
             bounds.size_aborts += 1
         bounds.safe_replacements += 1
@@ -119,6 +121,17 @@ def install_http_body_bounds():
 
     def consume(stream, event):
         if image_response(stream.flow):
+            now = time.monotonic()
+            deadline = stream.flow.metadata.get(DEADLINE_KEY)
+            if (isinstance(event, (transport.ResponseData, transport.ResponseEndOfMessage))
+                    and deadline is not None and now >= deadline
+                    and not stream.flow.metadata.get(TERMINAL_KEY)
+                    and not getattr(stream, "_pureline_body_complete", False)):
+                # A ready data/end event can beat a delayed wakeup callback.
+                # Finishing the body after expiry must not renew its budget.
+                stream.flow.metadata["pureline_terminal_phase"] = "acquisition"
+                yield from abort(stream, "pureline-image-body-timeout", timeout=True)
+                return
             if isinstance(event, transport.ResponseData):
                 buffered = len(stream.response_body_buf) + len(event.data)
                 if buffered > limit(stream):
@@ -126,6 +139,7 @@ def install_http_body_bounds():
                     return
                 bounds.peak_buffer_bytes = max(bounds.peak_buffer_bytes, buffered)
             elif isinstance(event, transport.ResponseEndOfMessage):
+                stream.flow.metadata[BODY_COMPLETE_KEY] = now
                 stream._pureline_body_complete = True
         yield from original_consume(stream, event)
 

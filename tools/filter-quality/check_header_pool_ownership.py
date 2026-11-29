@@ -19,8 +19,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from downstream.pureline_addon_candidate import PurelineVerifiedFilter
 from downstream.fair_admission import FairAdmission, BODYLESS_KEY, TERMINAL_KEY
-from downstream.http_input import DEADLINE_KEY
 from downstream.process_pool import InspectionTimeout, InspectionFailure
+from downstream.service_budget import ServicePolicy
+from mitmproxy import http
+from mitmproxy.test import tflow
 from check_cancellation import fixture, trace, until, running
 
 rows = []
@@ -33,14 +35,18 @@ def app(pool):
     addon.header_capacity = pool.capacity
     addon.header_timeout = 2
     addon.queue_timeout = 2
+    addon.service_policy = ServicePolicy(2, 4)
     addon.admission = FairAdmission(pool.capacity)
     return addon
 
 
 def flow(key, owner="client", accept="image/png"):
-    return SimpleNamespace(id=key, client_conn=SimpleNamespace(id=owner),
-        request=SimpleNamespace(method="GET", headers={"accept": accept}, stream=False),
-        response=None, metadata={BODYLESS_KEY: True})
+    request = tflow.tflow(req=http.Request.make("GET", "https://fixture.invalid/image",
+                                               headers={"accept": accept}))
+    request.id = key
+    request.client_conn.id = owner
+    request.metadata[BODYLESS_KEY] = True
+    return request
 
 
 async def inspect(addon, request, body):
@@ -118,14 +124,15 @@ async def timeout_then_immediate_arrival():
         addon = app(pool)
         entered, proceed = gated_drain(pool)
         first, second = flow("first"), flow("second", "other")
+        addon.service_policy = ServicePolicy(.04, .06)
         await addon.requestheaders(first)
-        first.metadata[DEADLINE_KEY] = time.monotonic() + .06
         try:
             await inspect(addon, first, b"run:30")
             raise AssertionError("deadline ignored")
         except InspectionTimeout:
             pass
         await entered.wait()
+        addon.service_policy = ServicePolicy(2, 4)
         waiting = asyncio.create_task(addon.requestheaders(second))
         await until(lambda: second.id in addon.request_waiters)
         assert not waiting.done() and first.id in addon.admission.active
