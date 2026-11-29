@@ -103,7 +103,14 @@ final class NativeSceneResolutionDiagnosticTests: XCTestCase {
         for fixture in fixtures { _ = try SceneValues.sourceData(fixture, root: root, maximumBytes: configuration.pipeline.maximumImageBytes) }
         let resources = try SceneValues.modelResources()
         let policy = configuration.mobileCLIP2Policy
-        let driver = PurelineNativeInferenceDriver.live()
+        // This historical diagnostic compares the original Vendor scene scores.
+        // Product promotion must not silently change its recorded bank/metrics.
+        var driver = PurelineNativeInferenceDriver.live()
+        let vendor = MobileCLIPService.shared
+        driver.prepareMobile = { try await vendor.loadIfNeeded() }
+        driver.classifyMobile = { try await vendor.classify($0) }
+        driver.detectSupplementalPeople = nil
+        driver.supplementalModelName = nil
         let preparationStarted = ContinuousClock.now
         try await driver.prepareMobile()
         let preparationMs = SceneValues.milliseconds(since: preparationStarted)

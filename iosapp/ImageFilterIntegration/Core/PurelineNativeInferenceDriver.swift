@@ -9,14 +9,15 @@ nonisolated struct PurelineInferenceImage: @unchecked Sendable {
 }
 
 /// Internal injection seam for deterministic failure and omission tests. Product
-/// construction always uses the same vendor models and native Vision wrappers.
+/// construction uses the qualified Pureline bank and the native Vision wrappers.
 nonisolated struct PurelineNativeInferenceDriver: Sendable {
     var detectPeople: @Sendable (PurelineInferenceImage) throws -> [HumanDetection]
     var detectFaces: @Sendable (PurelineInferenceImage) throws -> [PurelineFaceObservation]
-    /// Optional experiment seam. The analyzer invokes it only after both native
+    /// The analyzer invokes it only after both native
     /// body and configured face fallback passes succeed with no detections.
-    /// Production construction leaves it nil; it must not replace either pass.
+    /// It must not replace either native pass or its failure semantics.
     var detectSupplementalPeople: (@Sendable (PurelineInferenceImage) throws -> [HumanDetection])? = nil
+    var supplementalModelName: String? = nil
     var crop: @Sendable (PurelineInferenceImage, HumanDetection, PurelineFilterConfiguration.PersonDetection) -> PersonCrop?
     var prepareMobile: @Sendable () async throws -> Void
     var classifyMobile: @Sendable (PersonCrop) async throws -> PersonClassification
@@ -25,18 +26,21 @@ nonisolated struct PurelineNativeInferenceDriver: Sendable {
 
     static func live() -> Self {
         let detector = PurelineHumanDetectionService()
-        let mobile = MobileCLIPService.shared, nude = PurelineNudeNetService.shared
+        let mobile = PurelineMobileCLIPService.shared, nude = PurelineNudeNetService.shared
+        let supplemental = PurelineSupplementalPersonService.shared
         return Self(
             detectPeople: { try detector.detect(in: $0.image, orientation: .up) },
             detectFaces: { try detector.detectFaceObservations(in: $0.image, orientation: .up) },
+            detectSupplementalPeople: { try supplemental.detect($0) },
+            supplementalModelName: "YOLOX-Nano",
             crop: { image, detection, configuration in
                 PersonCropService(horizontalPaddingFraction: CGFloat(configuration.horizontalCropPadding),
                     verticalPaddingFraction: CGFloat(configuration.verticalCropPadding))
                     .crop(image: image.image, detection: detection)
             },
-            prepareMobile: { try await mobile.loadIfNeeded() },
+            prepareMobile: { try await mobile.prepare() },
             classifyMobile: { try await mobile.classify($0) },
-            prepareNude: { try await nude.warmUp() },
+            prepareNude: { _ = try PurelineNativeAssets.shared.verified(); try await nude.warmUp() },
             classifyNude: { try await nude.detect(image: $0) }
         )
     }

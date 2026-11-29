@@ -51,3 +51,7 @@ Icon?
 iosapp/PurelineWireGuardValidation.xcodeproj/
 
 iosapp/PurelineRemote.xcodeproj/
+
+
+# Exact product model is staged from its verified external conversion; never commit binaries.
+iosapp/GeneratedNativeModels/

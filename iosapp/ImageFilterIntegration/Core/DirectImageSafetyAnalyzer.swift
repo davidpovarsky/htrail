@@ -174,6 +174,11 @@ public actor DirectImageSafetyAnalyzer {
 
     public func activeRevisionHash() -> String { revisionHash }
 
+    /// Signed asset identity only; contains no browsing or image information.
+    public func nativeRuntimeIdentity() throws -> PurelineNativeRuntimeIdentity {
+        try PurelineNativeAssets.shared.verified().identity
+    }
+
     public func prepare() async { _ = try? await prepareIfNeeded() }
 
     @discardableResult
@@ -239,6 +244,7 @@ public actor DirectImageSafetyAnalyzer {
         }
 
         var crops: [PersonCrop] = []
+        var supplementalModelRun: String?
         let requiresPersonCrops = config.personDetection.enabled
             && (config.models.mobileCLIP2 || (config.models.nudeNet && config.nudeNet.runPersonCrops))
         if requiresPersonCrops {
@@ -259,6 +265,7 @@ public actor DirectImageSafetyAnalyzer {
                 do {
                     try Task.checkCancellation()
                     detections = try supplemental(input)
+                    supplementalModelRun = driver.supplementalModelName
                     try Task.checkCancellation()
                 } catch is CancellationError {
                     proof.record(.cancelled); detectionComplete = false
@@ -318,7 +325,7 @@ public actor DirectImageSafetyAnalyzer {
             !crops.contains(where: { $0.pixelRect.contains(face) })
         }.count)
 
-        var modelsRun: [String] = [], modelsPrepared: [String] = []
+        var modelsRun: [String] = supplementalModelRun.map { [$0] } ?? [], modelsPrepared: [String] = []
         var mobileEvidence: [PurelineMobileCLIPEvidence] = [], nudeEvidence: [PurelineNudeNetEvidence] = []
         var mobileReady = false, nudeReady = false
         if Task.isCancelled { proof.record(.cancelled) }

@@ -122,9 +122,10 @@ final class NativeYOLOXContractTests: XCTestCase {
         XCTAssertFalse(event.supplementalCalled)
     }
 
-    func testNativeFaceFailureIsPreservedAndProductHasNoSupplementalModel() throws {
+    func testNativeFaceFailureIsPreservedAndProductOwnsSupplementalModel() throws {
         var base = PurelineNativeInferenceDriver.live()
-        XCTAssertNil(base.detectSupplementalPeople)
+        XCTAssertNotNil(base.detectSupplementalPeople)
+        XCTAssertEqual(base.supplementalModelName, "YOLOX-Nano")
         base.detectFaces = { _ in throw TestFailure.primary }
         let trace = NativeYOLOXExperiment.Trace()
         let driver = NativeYOLOXExperiment.addingSupplementalDetector(to: base, trace: trace) { _ in

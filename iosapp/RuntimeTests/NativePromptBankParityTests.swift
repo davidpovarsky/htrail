@@ -42,6 +42,9 @@ final class NativePromptBankParityTests: XCTestCase {
         // Replace both closures before analyzer construction/model preparation.
         // All detector, crop, face and NudeNet closures retain their live values.
         var driver = PurelineNativeInferenceDriver.live()
+        // Preserve this historical bank-only control after product promotion.
+        driver.detectSupplementalPeople = nil
+        driver.supplementalModelName = nil
         driver.prepareMobile = { try await classifier.prepare() }
         driver.classifyMobile = { try await classifier.classify($0) }
         let analyzer = DirectImageSafetyAnalyzer(driver: driver)

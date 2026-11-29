@@ -71,6 +71,9 @@ final class NativePromptBankCandidateReplayTests: XCTestCase {
         }
         let classifier = NativePromptTestClassifier(bank: bank, maximumCalls: 3500)
         var driver = PurelineNativeInferenceDriver.live()
+        // Preserve this historical bank-only control after product promotion.
+        driver.detectSupplementalPeople = nil
+        driver.supplementalModelName = nil
         driver.prepareMobile = { try await classifier.prepare() }
         driver.classifyMobile = { try await classifier.classify($0) }
         let analyzer = DirectImageSafetyAnalyzer(driver: driver)

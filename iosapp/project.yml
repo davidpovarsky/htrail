@@ -88,6 +88,10 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineInspectionEvidence.swift
       - path: ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift
       - path: ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeAssets.swift
+      - path: ImageFilterIntegration/Core/PurelineMobileCLIPService.swift
+      - path: ImageFilterIntegration/Core/PurelineYOLOXCore.swift
+      - path: ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift
       - path: ImageFilterIntegration/Core/PurelineNudeNetService.swift
     settings:
       base:
@@ -125,10 +129,22 @@ targets:
         buildPhase: resources
       - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
         buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
       - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ConversionReport.json
         buildPhase: resources
       - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2-MODEL-LICENSE.md
         buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
@@ -227,6 +243,18 @@ targets:
         buildPhase: resources
       - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
         buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
@@ -282,6 +310,18 @@ targets:
         buildPhase: resources
       - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
         buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
     dependencies:
       - target: ImageFilterCore
         embed: true
@@ -296,6 +336,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterRuntimeHost
         SWIFT_VERSION: "6.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
@@ -322,6 +363,18 @@ targets:
         buildPhase: resources
         optional: true
       - path: RuntimeFixtures/NativeYOLOXExperiment20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeProductAcceptance20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeFourth3420261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeFormats20261128
         type: folder
         buildPhase: resources
         optional: true
