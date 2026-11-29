@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T00:40:41.441986+00:00",
+  "MemAvailable": "MemAvailable:    3466144 kB",
+  "memory_pressure": "some avg10=0.03 avg60=0.32 avg300=0.48 total=4142135334\nfull avg10=0.03 avg60=0.24 avg300=0.32 total=3077149182\n",
+  "cpu_pressure": "some avg10=7.38 avg60=7.16 avg300=9.39 total=87996817765\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "production": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=710963200\nActiveState=active\n",
+  "source_head": "20ef65b708b4ac2ed3360c8429214d0a55a0c0ab",
+  "reviewed_plan_sha256": "945603296276830234ac8eae07cc5600fbbb323fc93dc77e9de6652da272b3f9",
+  "unit_before": "MainPID=0\nLoadState=not-found\nActiveState=inactive\n",
+  "approved_plan_sha256": "9b10967f9f49caa85dbd3a21ed42ddb25165845b4de4b89d4cc5c41f30d4484a",
+  "only_plan_difference": "prepared_for_review_only:true to false",
+  "cpu_slot": "root-conditional-one-remaining-trace-queue-yielded-2026-11-29T00:40:41.441986+00:00",
+  "preflight": {
+    "passed": true,
+    "file_proofs": 11,
+    "model_sessions": 0,
+    "model_forwards": 0
+  }
+}
