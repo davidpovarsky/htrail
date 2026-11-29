@@ -63,7 +63,7 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         }
     }
 
-    func testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder() {
+    func testRasterAndSVGBothRequireBoundedInspectionBeforeDelivery() {
         let admission = PurelineInspectionAdmissionController(), config = PurelineFilterConfiguration.builtIn
         let metadata = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
             headers: [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Length", value: "123")])
@@ -76,8 +76,12 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
         let svg = StreamingResponseMetadata(statusCode: 200, reasonPhrase: "OK", httpVersion: "HTTP/1.1",
             headers: [HeaderPair(name: "Content-Type", value: "image/svg+xml")])
-        guard case .respond(let safe) = decide(svg).disposition else { return XCTFail("External SVG policy must be retained") }
-        XCTAssertEqual(safe.header("X-HTTrail-Image-Filter"), "unsupported-svg")
+        let svgResult = PurelineImageResponsePolicy.decide(request: request, metadata: svg, configuration: config,
+            enabled: true, availableMemoryBytes: .max, admission: admission)
+        guard case .inspect(let svgMaximum, let svgFallback) = svgResult.disposition else { return XCTFail("SVG must be inspected before its normalized PNG can be delivered") }
+        XCTAssertEqual(svgMaximum, config.pipeline.maximumImageBytes)
+        XCTAssertNotNil(svgFallback)
+        admission.release(id: PurelineImageResponsePolicy.inspectionID(request))
     }
 
     func testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause() {
@@ -248,7 +252,6 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         config.runtime.inspectionQueueOverflowAction = .failOpen
         let request = request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
         let fixtures: [(Int, [HeaderPair], UInt64)] = [
-            (200, [HeaderPair(name: "Content-Type", value: "image/svg+xml")], .max),
             (206, [HeaderPair(name: "Content-Type", value: "image/png")], .max),
             (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Encoding", value: "gzip")], .max),
             (200, [HeaderPair(name: "Content-Type", value: "image/png"), HeaderPair(name: "Content-Length", value: String(config.pipeline.maximumImageBytes + 1))], .max),

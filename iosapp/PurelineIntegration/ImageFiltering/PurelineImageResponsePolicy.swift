@@ -75,12 +75,6 @@ public enum PurelineImageResponsePolicy {
         guard (200..<300).contains(metadata.statusCode) else {
             return Decision(disposition: .stream, reason: nil, failsOpen: false)
         }
-        let path = request.path.lowercased().split(separator: "?", maxSplits: 1).first.map(String.init) ?? ""
-        if metadata.header("Content-Type")?.lowercased().contains("svg") == true
-            || path.hasSuffix(".svg") || path.hasSuffix(".svgz") {
-            // This runtime does not inspect SVG's embedded/referenced images.
-            return failure(metadata: metadata, reason: "unsupported-svg")
-        }
         if metadata.statusCode == 206 {
             return failure(metadata: metadata, reason: "partial-image")
         }
@@ -196,6 +190,22 @@ public enum PurelineImageResponsePolicy {
         result.headers.removeAll { $0.name.caseInsensitiveCompare("Content-Type") == .orderedSame }
         result.headers.append(HeaderPair(name: "Content-Type", value: actual))
         return result
+    }
+
+    /// Only the exact inspected normalized raster/animation may replace an
+    /// allowed SVG or animation. Origin encoding and representation validators
+    /// cannot describe these different bytes.
+    public static func normalizedAllowedImageResponse(_ response: CapturedResponse, data: Data, mimeType: String) -> CapturedResponse {
+        let removed = ["content-type", "content-length", "content-encoding", "transfer-encoding",
+                       "content-md5", "content-range", "accept-ranges", "etag", "cache-control", "expires",
+                       "x-httrail-image-filter", "x-content-type-options"]
+        var headers = response.headers.filter { !removed.contains($0.name.lowercased()) }
+        headers.append(HeaderPair(name: "Content-Type", value: mimeType))
+        headers.append(HeaderPair(name: "Content-Length", value: String(data.count)))
+        headers.append(HeaderPair(name: "Cache-Control", value: "no-store"))
+        headers.append(HeaderPair(name: "X-Content-Type-Options", value: "nosniff"))
+        return CapturedResponse(statusCode: response.statusCode, reasonPhrase: response.reasonPhrase,
+            httpVersion: response.httpVersion, headers: headers, body: data, timestamp: response.timestamp)
     }
 
     private static func failure(metadata: StreamingResponseMetadata, reason: String) -> Decision {
