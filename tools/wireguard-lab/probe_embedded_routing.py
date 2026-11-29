@@ -91,6 +91,11 @@ elif mode in ['external','embedded','embedded-repeat','misdeclared']:
  if mode=='embedded-repeat':r['verified_embedded_cache_hit']=parsed.get('x-local-image-filter-cache')=='hit'
 elif mode=='unknown':
  r['valid_generated_placeholder']=(raw[:8]==bytes.fromhex('89504e470d0a1a0a') and len(raw)>24 and all(0<v<4096 for v in struct.unpack('>II',raw[16:24])) and parsed.get('x-local-image-filter')=='replace' and parsed.get('x-local-image-filter-reason')=='embedded-image-unavailable')
+if mode=='external' and r.get('known_qualified_blur') is True:
+ retained=root/'qualified-public-replacement.bin'
+ if retained.exists():raise RuntimeError('fresh-qualified-public-replacement-required')
+ retained.write_bytes(raw)
+ r['qualified_public_replacement']={{'path':str(retained),'sha256':r['sha256'],'bytes':len(raw),'mime':parsed.get('content-type')}}
 save=root/(label+'.json');save.write_text(json.dumps(r,indent=2)+'\\n')
 body.unlink(missing_ok=True);headers.unlink(missing_ok=True)
 print(json.dumps(r))
