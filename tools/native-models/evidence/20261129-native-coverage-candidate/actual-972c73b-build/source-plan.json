@@ -1,0 +1,78 @@
+{
+  "actualImageInferenceAuthorized": false,
+  "archive": {
+    "bytes": 32017,
+    "name": "native-coverage-972c73b-source.tar.gz",
+    "sha256": "a432fbe79dc7035081ef62578bfff99a09ffdbc05ab5d9ea2c53f4a81bfdd384"
+  },
+  "behaviorBase": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "createdUTC": "2026-11-29T02:05:22.990825+00:00",
+  "files": [
+    {
+      "baseSHA256": "9a22170fd20f5bc6cbe2dd9852e0a5e720ae43cc9fd920058f422aef3ef319f8",
+      "bytes": 28743,
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "sha256": "6f1c660e84e045d6ae1ce2cc5000b08730d47fe1b027ccb967fc6f119e5419b1"
+    },
+    {
+      "baseSHA256": "6dcda5724e4f408602512ec6c22e33c385248b64079ce51fbc53993fa1719fe4",
+      "bytes": 12859,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "sha256": "7238994b522bc6eaac7e146f1bfac93ed2e9af0bd046c2ba895c18cfb035828f"
+    },
+    {
+      "baseSHA256": "e701c10cb22d952dc5045458ed21b7cc2bf46d703480eb8c8e34d49039a5b6fc",
+      "bytes": 2716,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "sha256": "672d9ecdc77e98d024558d6b65ce4a0ecde9d17f85860f3fd024916460ea11bd"
+    },
+    {
+      "baseSHA256": "32475ec2f7b3f25bb51718b71f2c1c1697bdc9c14c37dbd423805b5c8c89d74e",
+      "bytes": 6973,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "sha256": "e77601039396beee941e2bf9a3525fee5c6918eea4fa56f3dfaa2d24ca2ccb26"
+    },
+    {
+      "baseSHA256": null,
+      "bytes": 6036,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift",
+      "sha256": "8160b25b0c720e3ddb7d5418f6c826c62e75f353133de52ebee5c681e4a501df"
+    },
+    {
+      "baseSHA256": null,
+      "bytes": 25755,
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageCandidateReplayTests.swift",
+      "sha256": "0ee552a866dbdf5a048381a9bceee047986600568d71c3ce33635917ee24860d"
+    },
+    {
+      "baseSHA256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "bytes": 44920,
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "sha256": "c872bc007525358fe1a0894b50e7e34aafb6fe1cd1c7c913a7fc607a6ab8603a"
+    },
+    {
+      "baseSHA256": "d75d1c0a5f3d7c0160438c666a33039c84102c66dd2000b267e26cef5406ae17",
+      "bytes": 16597,
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "sha256": "dce2bd6c409cd7f781215da796f9222d5438e16d7bddfce896984f722070150b"
+    },
+    {
+      "baseSHA256": null,
+      "bytes": 4547,
+      "path": "iosapp/RuntimeTests/PurelinePersonRegionPlannerTests.swift",
+      "sha256": "ac9c617fcf7a023f4f3cabebb2ca77074106342f34c9d8329101f6406cddc1b4"
+    },
+    {
+      "baseSHA256": "60e5bf54a7ee4b763562b53fbcb0ca5445dda138078487ef2201ff39c1449fbe",
+      "bytes": 19617,
+      "path": "iosapp/project.yml",
+      "sha256": "d5c82012c07e4519f3f4c7faba8394ea09e8b3345e32173c1e12d5f42decebaa"
+    }
+  ],
+  "previousSourceAttestationSHA256": "bb0c970ff06014c11ba1bb7cb999abf12ef8d9d8862939975f860c5d7412c8cd",
+  "previousSourceCommit": "06467372b3afe943d46c1a92754d0e4a8f27f0dc",
+  "schema": 1,
+  "sourceAuditSHA256": "349f842dc0d407c32367ce19ce9c6008f5816b837454e3e2508479129fdf0a2f",
+  "sourceCommit": "972c73b3b4013394a46e474b702c4959d863ca78",
+  "zeroModelControls": 70
+}

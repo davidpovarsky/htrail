@@ -1,0 +1,46 @@
+{
+  "actualModelCallsAtFreeze": 0,
+  "assetSourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "automaticPhaseAdvance": false,
+  "automaticRetry": false,
+  "buildReceiptSHA256": "0a23d6d93efc57b221f3d98479d0a41738796a5e14963421405557d7b84da48f",
+  "buildScriptSHA256": "31e79b2ae69f7d917869d1e5abe91ee80e1e40f4b8e9a7145cccfacf357922ab",
+  "compiledBeforeAnyCandidateImageInference": true,
+  "compiledManifestSHA256": "86bed08f301030f3b0a6973c7e9ea2273d774fa7641576c64ef8c496bd17273b",
+  "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+  "explicitUnsupportedRows": 6,
+  "formatRows": 14,
+  "formatsRequireExactPriorPass": true,
+  "formatsSeconds": 300,
+  "knownRegressionLimits": {
+    "maximumCropsPerImage": 12,
+    "mobileForwards": 3780,
+    "mobileSmokeTests": 1,
+    "nudeForwards": 4095,
+    "nudeWarmup": 1,
+    "supplementalForwards": 315
+  },
+  "knownRegressionRows": 315,
+  "knownRegressionSeconds": 1200,
+  "knownRowsAreIndependentValidation": false,
+  "phaseOrder": [
+    "coverage-known-315",
+    "coverage-formats"
+  ],
+  "preparedRegressionPlanSHA256": "1c4e12c65f3e76276bbc47bef7adc3ec83d47079632e69bdbdb32a5cac85873d",
+  "realInferenceRequiresSeparateParentGrant": true,
+  "recordedUTC": "2026-11-29T02:12:58.799954+00:00",
+  "runnerControlsSHA256": "9d28c3837aaf67e797db9e05512f5ee1ce4f93a1de8abac87197ac6c3148ed39",
+  "runnerSHA256": "87e5080804c1b69247e1f709335c85c2b2ef359064fd519a3e0760d77c24aa48",
+  "schema": 1,
+  "singleCandidate": true,
+  "sourceAndVendorFiles": [
+    155,
+    180
+  ],
+  "sourceAttestationSHA256": "8b597bb21bfbe04fdc1c8b3891cc70328c148d2e3c1ef5fb78e3d026310a94fa",
+  "sourceCommit": "972c73b3b4013394a46e474b702c4959d863ca78",
+  "staticRecognitionRows": 8,
+  "syntheticNativeTestsPassed": 70,
+  "unseenValidationAuthorizedByThisManifest": false
+}

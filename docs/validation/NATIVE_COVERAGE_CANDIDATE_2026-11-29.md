@@ -36,3 +36,17 @@ The new opt-in `PurelineNativeCoverageCandidateReplayTests` uses `DirectImageSaf
 Only after that gate passes may the unchanged14 format cases run in a fresh host using the exact same compiled asset manifest. Eight static-image classifications and six explicit unsupported-container rejections remain distinct. A new unseen, frozen sample is a later integration gate and is not armed by this harness. No retries, candidate search, label changes or threshold tuning are authorized by the plan.
 
 The execution manifest must bind the committed Swift source, full source/Vendor attestation, compiled asset manifest, exact runner and request marker before any actual image inference. Source-only checks and compilation do not establish accuracy, iPad latency or Network Extension behavior.
+
+## Actual compiler and synthetic control receipt
+
+Runtime source `972c73b3b4013394a46e474b702c4959d863ca78` built successfully on the existing Scaleway Mac at02:06:36–02:08:40UTC (123.533s). The three selected synthetic suites then passed70/70 controls,0failures,0skips at02:08:40–02:08:50UTC. There were no real image-model calls and no inference request marker; all classifier operations in these suites are injected values. The actual bundle asset verifier passed. These are compiler/geometry controls, not an accuracy result.
+
+- Full155-runtime/180-Vendor source attestation: `8b597bb21bfbe04fdc1c8b3891cc70328c148d2e3c1ef5fb78e3d026310a94fa`.
+- Actual compiled asset manifest: `86bed08f301030f3b0a6973c7e9ea2273d774fa7641576c64ef8c496bd17273b`.
+- Complete build/control receipt: `0a23d6d93efc57b221f3d98479d0a41738796a5e14963421405557d7b84da48f`.
+- Native70-test summary: `370a5b5fe6248b383a5caba7ddcf118f330edabc9ecbfcfb9cc91745e0a1dad6`.
+- The prior d581 observer binary remains in its existing derived-data products directory; its full retained inventory SHA is `77ff5c235443af4d85eb9371c244bf17a156fa7a8b225d9354ffd1cb2565047a`.
+
+The evidence folder `actual-972c73b-build` contains complete source/build manifests, the control log and summary, narrow cache-cleanup receipt and retained-binary inventory. Full Xcode result bundles remain under `/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129`. Only our inactive previous compiler intermediates/module cache were reclaimed,422,854,656 allocated bytes, after ownership and open-file checks. No products, results, SourcePackages, models or signing material were removed.
+
+The frozen runner has11 passing no-model negative controls, including actual owned-child cleanup after a post-Popen receipt exception, atomic marker collision/failure, retained failed rows, individual class floors, protected prior-correct rows and compiled-identity mismatch. The execution manifest binds its exact source to this successful binary. Actual315 image inference remains unarmed until the coordinator reviews and grants that single run.
