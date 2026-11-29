@@ -34,10 +34,59 @@ class HTTPControls(unittest.IsolatedAsyncioTestCase):
 
     def transform(self, item):
         raw = item.response.raw_content
+        # A network response head has no materialized body. Synthetic
+        # request-created responses have a separate real lifecycle below.
+        item.response.raw_content = None
         self.assertTrue(self.adapter.responseheaders(item))
         content = b''.join(item.response.stream(raw)) + b''.join(item.response.stream(b''))
         self.adapter.finish_response(item)
         return content
+
+    def test_request_created_response_is_rewritten_before_direct_send(self):
+        item = self.create_document()
+        item.response.headers['transfer-encoding'] = 'chunked'
+        self.assertTrue(self.adapter.responseheaders(item))
+        self.assertIs(item.response.stream, False)
+        self.assertNotIn(b'data:image', item.response.content)
+        self.assertIn(PREFIX.encode(), item.response.content)
+        self.assertEqual(int(item.response.headers['content-length']), len(item.response.raw_content))
+        self.assertNotIn('transfer-encoding', item.response.headers)
+        self.assertFalse(self.adapter.store.documents)
+        self.assertEqual(len(self.adapter.store.entries), 1)
+        self.adapter.finish_response(item)
+        self.assertEqual(len(self.adapter.store.entries), 1)
+
+    def test_request_created_gzip_uses_wire_representation_exactly_once(self):
+        raw = ('<img src="' + URI + '">').encode()
+        item = self.create_document(body=raw, headers={'content-type': 'text/html', 'content-encoding': 'gzip'})
+        self.assertTrue(self.adapter.responseheaders(item))
+        self.assertIs(item.response.stream, False)
+        decoded = zlib.decompress(item.response.raw_content, wbits=31)
+        self.assertNotIn(b'data:image', decoded)
+        self.assertIn(PREFIX.encode(), decoded)
+        self.assertEqual(item.response.content, decoded)
+        self.assertEqual(int(item.response.headers['content-length']), len(item.response.raw_content))
+
+    def test_empty_materialized_document_finishes_once_without_live_parser(self):
+        item = self.create_document(body=b'')
+        self.assertTrue(self.adapter.responseheaders(item))
+        self.assertEqual(item.response.raw_content, b'')
+        self.assertIs(item.response.stream, False)
+        self.assertEqual(item.response.headers['content-length'], '0')
+        self.assertEqual(self.adapter.store.counts['documents_completed'], 1)
+        self.assertFalse(self.adapter.store.documents)
+
+    def test_truncated_materialized_gzip_discards_unfinished_capabilities(self):
+        item = self.create_document(headers={'content-type': 'text/html', 'content-encoding': 'gzip'})
+        item.response.raw_content = item.response.raw_content[:-8]
+        self.assertTrue(self.adapter.responseheaders(item))
+        self.assertIs(item.response.stream, False)
+        decoded = zlib.decompress(item.response.raw_content, wbits=31)
+        self.assertNotIn(b'data:image', decoded)
+        self.assertIn(b'temporarily unavailable', decoded)
+        self.assertFalse(self.adapter.store.entries)
+        self.assertFalse(self.adapter.store.documents)
+        self.assertEqual(self.adapter.store.counts['document_failed_closed'], 1)
 
     def test_all_origin_security_policies_preserved_as_separate_fields(self):
         item = self.create_document()
@@ -219,6 +268,7 @@ class HTTPControls(unittest.IsolatedAsyncioTestCase):
         self.adapter.start()
         task = self.adapter.reaper
         item = self.create_document()
+        item.response.raw_content = None
         self.adapter.responseheaders(item)
         b''.join(item.response.stream(b'<script>pending'))
         self.assertEqual(len(self.adapter.store.documents), 1)

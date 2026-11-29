@@ -154,7 +154,20 @@ class EmbeddedHTTP:
         response.headers["cache-control"] = "no-store"
         response.headers["x-pureline-embedded-images"] = "routed-and-contained"
         flow.metadata[TRANSFORMED_KEY] = True
-        response.stream = stream
+        if response.raw_content is not None:
+            # mitmproxy 12.2.3 emulates responseheaders for a response created
+            # in request(), then calls send_response() directly. That path
+            # never invokes a stream callback. Transform the already present
+            # wire representation through the SAME bounded parser before any
+            # response bytes can be sent. Network response heads have None.
+            raw = response.raw_content
+            response.raw_content = (b"".join(stream(raw)) if raw else b"") + b"".join(stream(b""))
+            response.stream = False
+            response.headers.pop("transfer-encoding", None)
+            response.headers["content-length"] = str(len(response.raw_content))
+            self.store.counts["documents_materialized"] += 1
+        else:
+            response.stream = stream
         return True
 
     def complete_image(self, flow):

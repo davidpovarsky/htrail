@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "script": "check_embedded_images.py",
+      "exit": 0
+    },
+    {
+      "script": "check_embedded_http.py",
+      "exit": 0
+    }
+  ],
+  "counts": {
+    "model_create_attempts": 0
+  },
+  "elapsed_seconds": 0.7810063222423196,
+  "source_hashes": {
+    "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "check_embedded_images.py": "561a719cc070ab139a56026983ddf34457ba67fb7200ef35d6e08275187bd0a0",
+    "check_embedded_http.py": "12d828b073763ac3eba9b6361aaa832f33e25176f57ea561947d74b561f9f04c",
+    "downstream/pureline_addon_v2.py": "7d0aa3992def6e6fbe1554c8171b4da9ad3272958f01f29528f7c2f26cbbe5b0",
+    "downstream/pureline_addon_candidate.py": "33410e869b49c20599e61e7e138e44b50966e1ca8f682a9be96bd35f2da47116"
+  },
+  "max_rss_kib": 95680
+}
