@@ -19,7 +19,7 @@ STAGE = Path('/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product
 DERIVED = Path('/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full')
 SOURCE = '57bcbb8b834ff414bd619896bdc580a5164f9621'
 SOURCE_MANIFEST = '5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db'
-COMPILED = '1835db77fb41675430b7cf0a4b981fd012982f34dbcac6a21de0285587a6a3b4'
+COMPILED = 'd630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16'
 FORMAT = '1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768'
 ATTESTATION = 'dca4ec8233980b15c550c91b862bac51855bec1c66ca32e35202539f30fc3243'
 SIMULATOR = '6A58D1EB-9CA4-4714-9151-2FE8B54214D7'
@@ -63,6 +63,28 @@ def host_processes():
     return [line.strip() for line in lines if 'ImageFilterRuntimeHost.app/ImageFilterRuntimeHost' in line]
 
 
+def reap_owned_process(process):
+    """Own Popen/session only; never signal a group found by name or substring."""
+    status = process.poll()
+    if status is not None:
+        return {'alreadyExited': True, 'exitCode': status, 'signals': []}
+    try:
+        group = os.getpgid(process.pid)
+    except ProcessLookupError:
+        return {'alreadyExited': True, 'exitCode': process.wait(timeout=2), 'signals': []}
+    if group != process.pid:
+        raise RuntimeError('owned-process-group-mismatch')
+    signals = ['SIGTERM']
+    os.killpg(group, signal.SIGTERM)
+    try:
+        status = process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        signals.append('SIGKILL')
+        os.killpg(group, signal.SIGKILL)
+        status = process.wait(timeout=5)
+    return {'alreadyExited': False, 'exitCode': status, 'signals': signals}
+
+
 def marker_for(phase, parity_report):
     result = {'schema': 1, 'enabled': True, 'phase': phase, 'sourceCommit': SOURCE,
               'sourceManifestSHA256': SOURCE_MANIFEST, 'compiledManifestSHA256': COMPILED}
@@ -103,9 +125,12 @@ def cleanup_marker(marker, marker_hash):
     return removed
 
 
-def run(phase, parity_report, approved_slot):
+def run(phase, parity_report, approved_slot, run_label):
     selector, expected_rows, timeout = SELECTORS[phase]
-    output = STAGE / phase
+    import re
+    if not re.fullmatch(r'[a-z0-9-]{1,48}', run_label):
+        raise RuntimeError('explicit-safe-run-label-required')
+    output = STAGE / (phase + '-' + run_label)
     output.mkdir(exist_ok=False)
     marker = ROOT / 'iosapp/RuntimeFixtures/NativeProductAcceptance20261128/request.json'
     request = marker_for(phase, parity_report)
@@ -123,11 +148,20 @@ def run(phase, parity_report, approved_slot):
         verify_sources()
         if host_processes() or list((ROOT / 'iosapp/RuntimeFixtures').glob('*/request.json')):
             raise RuntimeError('fresh-host-and-absent-markers-required')
+        built_resource = DERIVED / 'Build/Products/Debug-iphonesimulator/ImageFilterRuntimeHost.app/PlugIns/HTTrailRuntimeTests.xctest/NativeProductAcceptance20261128'
+        # Freeze after compilation. Never let a subsequent build rewrite CoreML
+        # compiler identifiers after the marker's compiled identity was bound.
+        if (not built_resource.is_dir() or (built_resource / 'request.json').exists()
+                or digest((built_resource / 'qualified-v2-reference.json').read_bytes())
+                    != '4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11'):
+            raise RuntimeError('frozen-built-test-resources-required')
         if phase == 'product-fresh-fourth34':
             data = parity_report.read_bytes()
             (marker.parent / 'product-parity-pass.json').write_bytes(data)
+            (built_resource / 'product-parity-pass.json').write_bytes(data)
         marker.write_bytes(marker_data)
         installed = True
+        (built_resource / 'request.json').write_bytes(marker_data)
         command = ['xcodebuild', '-project', str(ROOT / 'iosapp/HTTrailiOS.xcodeproj'), '-scheme', 'HTTrailRuntimeTests',
             '-derivedDataPath', str(DERIVED), '-clonedSourcePackagesDirPath', str(DERIVED / 'SourcePackages'),
             '-onlyUsePackageVersionsFromResolvedFile', '-disableAutomaticPackageResolution', '-skipPackageUpdates',
@@ -135,7 +169,7 @@ def run(phase, parity_report, approved_slot):
             '-jobs', '4', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'CODE_SIGNING_ALLOWED=NO',
             'COMPILER_INDEX_STORE_ENABLE=NO', '-collect-test-diagnostics', 'never',
             '-resultBundlePath', str(output / 'Runtime.xcresult'),
-            '-only-testing:HTTrailRuntimeTests/PurelineNativeProductReplayTests/' + selector, 'test']
+            '-only-testing:HTTrailRuntimeTests/PurelineNativeProductReplayTests/' + selector, 'test-without-building']
         receipt['command'] = command
         save(output / 'receipt.json', receipt)
         with (output / 'runtime.log').open('x') as log:
@@ -184,6 +218,13 @@ def run(phase, parity_report, approved_slot):
         receipt['errorClass'] = type(error).__name__
         receipt['errorMessage'] = str(error)[:240]
     finally:
+        if process is not None and process.poll() is None:
+            # Handles an exception after Popen but before/inside wait as well as
+            # the timeout path. Emergency cleanup cannot turn a failed run green.
+            receipt['passed'] = False
+            try: receipt['ownedProcessCleanup'] = reap_owned_process(process)
+            except BaseException as error:
+                receipt['processCleanupError'] = type(error).__name__ + ':' + str(error)[:180]
         # Only this test host may have been started by this explicitly owned run.
         if process is not None and host_processes():
             q = subprocess.run(['xcrun', 'simctl', 'terminate', SIMULATOR, BUNDLE], capture_output=True, text=True, timeout=15)
@@ -208,5 +249,6 @@ if __name__ == '__main__':
     parser.add_argument('--phase', choices=SELECTORS, required=True)
     parser.add_argument('--prior-product-parity', type=Path)
     parser.add_argument('--approved-slot', required=True)
+    parser.add_argument('--run-label', required=True)
     args = parser.parse_args()
-    raise SystemExit(run(args.phase, args.prior_product_parity, args.approved_slot))
+    raise SystemExit(run(args.phase, args.prior_product_parity, args.approved_slot, args.run_label))
