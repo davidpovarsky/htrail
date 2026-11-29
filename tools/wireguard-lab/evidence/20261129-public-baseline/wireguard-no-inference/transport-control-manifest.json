@@ -1,0 +1,9 @@
+{
+  "scope": "isolated unfiltered transport control v3",
+  "files": {
+    "acceptance_fixtures.py": "547be63498fdd167b7ab3cf86b928a3217b1edfd6e2b163fe0cf4cc11a7e526b",
+    "lab_transport_health.py": "500227e68358cdcda9c27e5dff60f81a89f1b18b1cab943d1c1609c8c80080d4",
+    "wireguard_lifecycle.py": "48116fb990d6d91f0b2998a38dfb741d23f76801647ddf90ec916726c29d6242"
+  },
+  "identity": "b5d2a39b8760dc9d963dff8c3f41ae90dbd57101a82fbc0f556e2adbc5371bb8"
+}

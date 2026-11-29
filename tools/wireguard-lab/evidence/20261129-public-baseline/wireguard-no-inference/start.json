@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "none",
+  "generation": "public-none-none29a",
+  "unit": "pureline-acceptance-public-none-none29a.service",
+  "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/public-none-none29a",
+  "runtime": null,
+  "runtime_manifest": "b5d2a39b8760dc9d963dff8c3f41ae90dbd57101a82fbc0f556e2adbc5371bb8",
+  "base_port": 18720,
+  "http3_mode": "unchanged",
+  "config_sha256": "13a9d54bd1a51bb989dfbb086fbb0fbbea34caf568eafc13f7ae6373b0984e86",
+  "source": "1d115620a166d54d4f9a592b7be63034559aee4d",
+  "cancellation_observer_sha256": null,
+  "exit_recorder_sha256": null,
+  "cpu_quota_percent": 150,
+  "cpu_weight": 1000,
+  "memory_max_bytes": 2147483648,
+  "memory_high_bytes": 1610612736,
+  "oom_score_adjust": 700,
+  "oom_policy": "stop",
+  "started_at": "2026-11-29T01:06:23.487665+00:00"
+}
