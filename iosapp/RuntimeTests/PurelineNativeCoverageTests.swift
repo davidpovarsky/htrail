@@ -250,7 +250,7 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertFalse(result.allowed, "Square crops still require face discovery; a full crop budget cannot authorize an omitted face")
         XCTAssertEqual(result.coverage.uncoveredFaceCount, 1)
         XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
-        XCTAssertTrue(result.coverage.reasons.contains("known-face-outside-inspected-crops"))
+        XCTAssertTrue(result.coverage.reasons.contains("known-face-without-independent-inspection"))
         XCTAssertTrue(result.coverage.reasons.contains("person-limit-exceeded"))
         XCTAssertEqual(result.coverage.selectedPersonCount, 1)
     }
@@ -448,7 +448,7 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertEqual(sources, [.wholeImageFallback])
     }
 
-    func testSupplementalDetectorCannotPreemptSuccessfulNativeBody() async throws {
+    func testSupplementalFailureCannotBeHiddenBySuccessfulNativeBody() async throws {
         let detectionCalls = DetectionCalls(), calls = Calls(), people = Self.people(1)
         var driver = Self.driver(people: people)
         driver.detectPeople = { _ in detectionCalls.record("people"); return people }
@@ -456,10 +456,12 @@ final class PurelineNativeCoverageTests: XCTestCase {
         driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); throw InjectedFailure.failed }
         driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
         let result = try await classify(driver, configuration: Self.mobileOnly)
-        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
-        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces"])
+        XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.complete)
+        XCTAssertFalse(result.coverage.personDetectionComplete)
+        XCTAssertTrue(result.coverage.reasons.contains("person-detection-failed"))
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces", "supplemental"])
         let sources = await calls.mobileSources
-        XCTAssertEqual(sources, [.humanRectangle])
+        XCTAssertEqual(sources, [.humanRectangle], "A failed supplemental stage cannot discard the existing native region")
     }
 
     func testSupplementalDetectorCannotDisplaceExistingFacePolicy() async throws {
@@ -475,9 +477,10 @@ final class PurelineNativeCoverageTests: XCTestCase {
         }
         let result = try await classify(driver, configuration: Self.mobileOnly)
         XCTAssertFalse(result.allowed); XCTAssertTrue(result.coverage.blockEvidenceSufficient)
-        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces"])
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces", "supplemental"])
         let sources = await calls.mobileSources
-        XCTAssertEqual(sources, [.faceFallback])
+        XCTAssertEqual(sources, [.faceFallback], "The native face retains source-specific policy and can short-circuit before the extra body")
+        XCTAssertEqual(result.coverage.personCount, 2)
     }
 
     func testSupplementalDetectorRunsAfterBothSuccessfulEmptyPassesOnlyOncePerImage() async throws {
@@ -551,7 +554,7 @@ final class PurelineNativeCoverageTests: XCTestCase {
         configuration.personDetection.useFaceFallback = false
         let result = try await classify(driver, configuration: configuration)
         XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
-        XCTAssertEqual(detectionCalls.snapshot(), ["faces"], "The existing later coverage pass remains, without enabling supplemental inference")
+        XCTAssertEqual(detectionCalls.snapshot(), ["faces"], "Face coverage is still checked without enabling disabled supplemental inference")
     }
 
     func testSupplementalFailureCannotBeErasedByWholeImageFallback() async throws {
@@ -563,6 +566,128 @@ final class PurelineNativeCoverageTests: XCTestCase {
         XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.personDetectionComplete)
         XCTAssertTrue(result.coverage.reasons.contains("person-detection-failed"))
         XCTAssertEqual(detectionCalls.snapshot(), ["faces", "supplemental"])
+    }
+
+    func testRetainedThreeFaceGeometryGetsThreeIndependentlyLinkedInputs() async throws {
+        // Geometry from the preserved six-ID observation, fourth-29. The first
+        // expanded face crop contained the second face and previously skipped
+        // its own linked input. These synthetic classifiers make no quality claim.
+        let body = HumanDetection(id: UUID(), confidence: 0.5534451007843018,
+            boundingBox: CGRect(x: 0.5413410230002834, y: 0.0014730095863342285,
+                width: 0.2876677704654502, height: 0.8824556618928909), source: .humanRectangle)
+        let faces: [PurelineFaceObservation] = [
+            .init(id: UUID(), confidence: 0.8195444345474243,
+                boundingBox: CGRect(x: 0.38378506898880005, y: 0.5357725024223328,
+                    width: 0.08492612838745117, height: 0.10987746715545654)),
+            .init(id: UUID(), confidence: 0.7674842476844788,
+                boundingBox: CGRect(x: 0.3173005282878876, y: 0.665530264377594,
+                    width: 0.06742818653583527, height: 0.0872386172413826)),
+            .init(id: UUID(), confidence: 0.713216245174408,
+                boundingBox: CGRect(x: 0.5603005886077881, y: 0.728743314743042,
+                    width: 0.06648078560829163, height: 0.08601287752389908))
+        ]
+        let calls = Calls()
+        var driver = Self.driver(people: [body])
+        driver.detectFaces = { _ in faces }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 960, height: 742)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.personCount, 3)
+        XCTAssertEqual(result.coverage.supplementalFaceRegionCount, 2)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        let ids = await calls.mobileIDs, sources = await calls.mobileSources
+        XCTAssertEqual(ids, [body.id, faces[0].id, faces[1].id])
+        XCTAssertEqual(sources, [.humanRectangle, .faceFallback, .faceFallback])
+    }
+
+    func testTwoFacesInsideOneMixedBodyStillRequireTheirOwnBudget() async throws {
+        let body = Self.people(1)[0]
+        let faces: [PurelineFaceObservation] = [
+            .init(id: UUID(), confidence: 0.9, boundingBox: CGRect(x: 0.2, y: 0.7, width: 0.1, height: 0.1)),
+            .init(id: UUID(), confidence: 0.9, boundingBox: CGRect(x: 0.7, y: 0.7, width: 0.1, height: 0.1))
+        ]
+        var driver = Self.driver(people: [body])
+        driver.detectFaces = { _ in faces }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.maximumPersonCrops = 1
+        let result = try await classify(driver, configuration: configuration, width: 200, height: 200)
+        XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.allowEvidenceComplete)
+        XCTAssertEqual(result.coverage.personCount, 3)
+        XCTAssertEqual(result.coverage.selectedPersonCount, 1)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 2)
+        XCTAssertTrue(result.coverage.reasons.contains("person-limit-exceeded"))
+        XCTAssertTrue(result.coverage.reasons.contains("known-face-without-independent-inspection"))
+    }
+
+    func testSuccessfulPartialNativeCoverageAddsSupplementalBodyWithoutReplacingFace() async throws {
+        let native = HumanDetection(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0, y: 0, width: 0.3, height: 0.5), source: .humanRectangle)
+        let extra = HumanDetection(id: UUID(), confidence: 0.8,
+            boundingBox: CGRect(x: 0.6, y: 0.1, width: 0.3, height: 0.8), source: .humanRectangle)
+        let face = PurelineFaceObservation(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0.7, y: 0.7, width: 0.1, height: 0.1))
+        let calls = Calls(), detectionCalls = DetectionCalls()
+        var driver = Self.driver(people: [native])
+        driver.detectPeople = { _ in detectionCalls.record("people"); return [native] }
+        driver.detectFaces = { _ in detectionCalls.record("faces"); return [face] }
+        driver.detectSupplementalPeople = { _ in detectionCalls.record("supplemental"); return [extra] }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        let result = try await classify(driver, configuration: Self.mobileOnly, width: 200, height: 200)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(detectionCalls.snapshot(), ["people", "faces", "supplemental"])
+        let ids = await calls.mobileIDs, sources = await calls.mobileSources
+        XCTAssertEqual(ids, [native.id, face.id, extra.id])
+        XCTAssertEqual(sources, [.humanRectangle, .faceFallback, .humanRectangle])
+        XCTAssertEqual(result.coverage.personCount, 3)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+    }
+
+    func testNewLargeSupplementalBodyCannotEvictNativeFaceFromExistingBudget() async throws {
+        let face = PurelineFaceObservation(id: UUID(), confidence: 0.9,
+            boundingBox: CGRect(x: 0.4, y: 0.7, width: 0.1, height: 0.1))
+        let calls = Calls()
+        var driver = Self.driver(people: [])
+        driver.detectFaces = { _ in [face] }
+        driver.detectSupplementalPeople = { _ in Self.people(1) }
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        var configuration = Self.mobileOnly
+        configuration.personDetection.maximumPersonCrops = 1
+        let result = try await classify(driver, configuration: configuration)
+        XCTAssertFalse(result.allowed)
+        XCTAssertEqual(result.coverage.personCount, 2)
+        XCTAssertEqual(result.coverage.selectedPersonCount, 1)
+        XCTAssertEqual(result.coverage.uncoveredFaceCount, 0)
+        XCTAssertTrue(result.coverage.reasons.contains("person-limit-exceeded"))
+        let ids = await calls.mobileIDs
+        XCTAssertEqual(ids, [face.id])
+    }
+
+    func testFacelessBodyPreservesMobileFrameAndOriginalNudeInput() async throws {
+        let calls = Calls()
+        var driver = Self.driver(people: Self.people(1))
+        driver.classifyMobile = { crop in await calls.mobile(crop); return Self.classification(crop) }
+        driver.classifyNude = { input in await calls.nude(input); return Self.emptyNude }
+        let result = try await classify(driver, width: 80, height: 240)
+        XCTAssertTrue(result.allowed); XCTAssertTrue(result.coverage.complete)
+        XCTAssertEqual(result.coverage.bodyPreservingCropCount, 1)
+        XCTAssertEqual(result.coverage.facePreservingCropCount, 0)
+        XCTAssertEqual(result.coverage.wholeImagePreservingCropCount, 0)
+        let mobile = await calls.mobileSizes, nude = await calls.nudeSizes
+        XCTAssertEqual(mobile, [[256, 256]])
+        XCTAssertEqual(nude, [[80, 240], [80, 240]], "Original crop plus full frame, no extra NudeNet call")
+    }
+
+    func testMalformedSupplementalOutputCannotHideBehindBenignNativeBody() async throws {
+        var driver = Self.driver(people: Self.people(1))
+        driver.detectSupplementalPeople = { _ in
+            [HumanDetection(id: UUID(), confidence: .nan,
+                boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .humanRectangle)]
+        }
+        let result = try await classify(driver, configuration: Self.mobileOnly)
+        XCTAssertFalse(result.allowed); XCTAssertFalse(result.coverage.personDetectionComplete)
+        XCTAssertEqual(result.coverage.mobileClassifiedPersonCount, 1)
+        XCTAssertTrue(result.coverage.reasons.contains("invalid-detection"))
     }
 
     private func classify(_ driver: PurelineNativeInferenceDriver,

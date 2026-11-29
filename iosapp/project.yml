@@ -94,6 +94,7 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift
       - path: ImageFilterIntegration/Core/PurelineNudeNetService.swift
       - path: ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift
+      - path: ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore
@@ -380,6 +381,10 @@ targets:
         buildPhase: resources
         optional: true
       - path: RuntimeFixtures/NativeProductDiagnostic20261129
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeCoverageCandidate20261129
         type: folder
         buildPhase: resources
         optional: true

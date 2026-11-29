@@ -1,16 +1,16 @@
 import CoreGraphics
 import Foundation
 
-/// A whole-image fallback must retain its full source frame. For actual person
-/// or face crops, protect only a detected face that center cropping would remove;
-/// faceless, square and already-covered person crops retain the vendor input.
+/// Whole-image and faceless body crops retain their complete source frame.
+/// Known-face crops keep the established minimal shift/aspect-fit behavior;
+/// square and already-centered known-face crops retain their original input.
 nonisolated enum PurelinePersonCropPreprocessor {
     enum Failure: Error { case invalidGeometry, allocationFailed }
-    nonisolated enum Adjustment: Equatable, Sendable { case unchanged, faceShift, faceAspectFit, wholeImageAspectFit }
+    nonisolated enum Adjustment: Equatable, Sendable { case unchanged, faceShift, faceAspectFit, wholeImageAspectFit, bodyAspectFit }
     nonisolated struct Prepared: Sendable {
         let crop: PersonCrop
         let adjustment: Adjustment
-        var padded: Bool { adjustment == .faceAspectFit || adjustment == .wholeImageAspectFit }
+        var padded: Bool { adjustment == .faceAspectFit || adjustment == .wholeImageAspectFit || adjustment == .bodyAspectFit }
         var shifted: Bool { adjustment == .faceShift }
         var changed: Bool { adjustment != .unchanged }
     }
@@ -72,10 +72,14 @@ nonisolated enum PurelinePersonCropPreprocessor {
         let faces = sourceFaceRects + localFaces
         let wholeFrameRequiresFit = crop.detectionSource == .wholeImageFallback
             && crop.image.width != crop.image.height
-        guard wholeFrameRequiresFit || needsFacePreservation(cropRect: crop.pixelRect, faceRects: faces)
+        let facelessBodyRequiresFit = crop.detectionSource == .humanRectangle
+            && crop.image.width != crop.image.height
+            && containedFaces(cropRect: crop.pixelRect, faceRects: faces).isEmpty
+        guard wholeFrameRequiresFit || facelessBodyRequiresFit
+            || needsFacePreservation(cropRect: crop.pixelRect, faceRects: faces)
         else { return Prepared(crop: crop, adjustment: .unchanged) }
         guard crop.image.width > 0, crop.image.height > 0 else { throw Failure.invalidGeometry }
-        if !wholeFrameRequiresFit,
+        if !wholeFrameRequiresFit, !facelessBodyRequiresFit,
            let square = minimumFacePreservingSquare(cropRect: crop.pixelRect, faceRects: faces) {
             let localSquare = square.offsetBy(dx: -crop.pixelRect.minX, dy: -crop.pixelRect.minY)
             guard let image = crop.image.cropping(to: localSquare), image.width == image.height,
@@ -94,7 +98,9 @@ nonisolated enum PurelinePersonCropPreprocessor {
         context.interpolationQuality = .high
         context.draw(crop.image, in: destination)
         guard let image = context.makeImage() else { throw Failure.allocationFailed }
-        return replacedImage(image, in: crop, adjustment: wholeFrameRequiresFit ? .wholeImageAspectFit : .faceAspectFit)
+        let adjustment: Adjustment = wholeFrameRequiresFit ? .wholeImageAspectFit
+            : facelessBodyRequiresFit ? .bodyAspectFit : .faceAspectFit
+        return replacedImage(image, in: crop, adjustment: adjustment)
     }
 
     private static func replacedImage(_ image: CGImage, in crop: PersonCrop, adjustment: Adjustment) -> Prepared {

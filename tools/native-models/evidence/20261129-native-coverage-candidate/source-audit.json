@@ -1,0 +1,55 @@
+{
+  "actualModelCalls": 0,
+  "assetBytesVerification": "Still required in the actual compiled bundle; this audit pins unchanged loader/manifest source only",
+  "assetSourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "bankSHA256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+  "baseCommit": "b6745a09ec76e149be67f9d5a6a0a2156aca25d9",
+  "configurationNormalizedSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+  "decisionPolicyCodeUnchanged": true,
+  "driverExecutableCodeUnchanged": true,
+  "errors": [],
+  "immutableRuntime": [
+    {
+      "byteIdenticalToBase": true,
+      "bytes": 10902,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "sha256": "9ecf839fa57484ce8c435bcfe91189b62321da53639abe6c27c647e3a7a97120"
+    },
+    {
+      "byteIdenticalToBase": true,
+      "bytes": 7477,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeAssets.swift",
+      "sha256": "46b97ea0c6bce60373e5afb63ee184ee23eaef6da2bca702e069038ffe0ced8a"
+    },
+    {
+      "byteIdenticalToBase": true,
+      "bytes": 8579,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "sha256": "09c7dcf499694ae03efa5f9c4c7ad194090081a7228919c64764902f3ddb1fa6"
+    },
+    {
+      "byteIdenticalToBase": true,
+      "bytes": 4271,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "sha256": "9940e45ff20a0a2db23c113e152424b96564c4edd56d7cb8cfd1d81bb3d2dafe"
+    },
+    {
+      "byteIdenticalToBase": true,
+      "bytes": 10025,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineYOLOXCore.swift",
+      "sha256": "e666b423646484d5fbead37e50cbf093c8c6ab903a5cc8741e257c052fc39546"
+    }
+  ],
+  "passed": true,
+  "runtimeChanges": [
+    "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+    "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+    "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+    "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+    "iosapp/ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift",
+    "iosapp/project.yml"
+  ],
+  "schema": 1,
+  "sourceHead": "b6745a09ec76e149be67f9d5a6a0a2156aca25d9",
+  "vendorGitlink": "5291eedb9b46fa978e36ccec4f5504b017afe809"
+}

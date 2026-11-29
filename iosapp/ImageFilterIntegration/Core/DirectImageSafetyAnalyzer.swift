@@ -259,41 +259,61 @@ public actor DirectImageSafetyAnalyzer {
         }
 
         var crops: [PersonCrop] = []
+        var nativeBodies: [HumanDetection] = []
         var supplementalModelRun: String?
         let requiresPersonCrops = config.personDetection.enabled
             && (config.models.mobileCLIP2 || (config.models.nudeNet && config.nudeNet.runPersonCrops))
         if requiresPersonCrops {
-            var detections: [HumanDetection] = []
             var detectionComplete = true
 #if DEBUG
             PurelineNativeDiagnosticRecorder.shared.record("vision-body-start")
 #endif
-            do { detections = try driver.detectPeople(input) }
+            do { nativeBodies = try driver.detectPeople(input) }
             catch { proof.record(.personDetectionFailed); detectionComplete = false }
+            if nativeBodies.count > 256 {
+                proof.record(.personLimitExceeded); detectionComplete = false
+                nativeBodies = Array(nativeBodies.prefix(256))
+            }
+            if !nativeBodies.allSatisfy(PurelineInspectionEvidence.validDetection) {
+                proof.record(.invalidDetection); detectionComplete = false
+            }
 #if DEBUG
             PurelineNativeDiagnosticRecorder.shared.record("vision-body-result") {
-                guard detections.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
-                return ["complete": detectionComplete, "detections": detections.map(PurelineNativeDiagnosticRecorder.detection)]
+                ["complete": detectionComplete, "detections": nativeBodies.map(PurelineNativeDiagnosticRecorder.detection)]
             }
 #endif
-            if detections.isEmpty && config.personDetection.useFaceFallback {
-                loadFaceGeometry()
-                detections = faces.map(\.personFallback)
-                detectionComplete = detectionComplete && facePassSucceeded
-            }
-            // Supplemental detection cannot preempt native face fallback or
-            // turn a failed/disabled native pass into an apparent empty result.
-            // Reuse the per-inspection face pass; never run Vision faces twice.
-            if detections.isEmpty, detectionComplete, facePassSucceeded, faces.isEmpty,
+            // Discover faces once before fusion. A partial native body result
+            // cannot establish that other independently visible faces were seen.
+            loadFaceGeometry()
+            detectionComplete = detectionComplete && facePassSucceeded
+            let requiredFaces = config.personDetection.useFaceFallback
+                ? PurelinePersonRegionPlanner.requiredNativeFaces(bodies: nativeBodies, faces: faces,
+                    configuration: config.personDetection, width: decoded.width, height: decoded.height) : []
+            var nativeRegions = nativeBodies + requiredFaces.map(\.personFallback)
+            proof.recordIndependentFaceRegions(nativeBodies.isEmpty ? 0 : requiredFaces.count)
+
+            var supplementalBodies: [HumanDetection] = []
+            // Retain the existing native bodies and face-owned regions. A second
+            // detector may add partial-coverage regions; neither detector's
+            // successful emptiness can erase a failure in the other native pass.
+            if detectionComplete, facePassSucceeded, config.personDetection.useFaceFallback,
                let supplemental = driver.detectSupplementalPeople {
                 do {
                     try Task.checkCancellation()
-                    detections = try supplemental(input)
+                    let observed = try supplemental(input)
                     supplementalModelRun = driver.supplementalModelName
+                    let valid = observed.filter {
+                        $0.source == .humanRectangle && PurelineInspectionEvidence.validDetection($0)
+                    }
+                    if valid.count != observed.count { proof.record(.invalidDetection); detectionComplete = false }
+                    if observed.count > 256 { proof.record(.personLimitExceeded); detectionComplete = false }
+                    supplementalBodies = PurelinePersonRegionPlanner.additionalBodies(native: nativeBodies,
+                        supplemental: Array(valid.prefix(256)), faces: faces)
 #if DEBUG
                     PurelineNativeDiagnosticRecorder.shared.record("supplemental-result") {
-                        guard detections.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
-                        return ["detections": detections.map(PurelineNativeDiagnosticRecorder.detection)]
+                        ["detections": observed.prefix(256).map(PurelineNativeDiagnosticRecorder.detection),
+                         "retainedAdditionalBodies": supplementalBodies.map(PurelineNativeDiagnosticRecorder.detection),
+                         "complete": detectionComplete]
                     }
 #endif
                     try Task.checkCancellation()
@@ -303,15 +323,28 @@ public actor DirectImageSafetyAnalyzer {
                     proof.record(.personDetectionFailed); detectionComplete = false
                 }
             }
-            if detections.isEmpty && config.personDetection.useWholeImageFallback {
-                detections = [HumanDetection(id: UUID(), confidence: 0,
+            if nativeRegions.isEmpty && supplementalBodies.isEmpty && config.personDetection.useWholeImageFallback {
+                nativeRegions = [HumanDetection(id: UUID(), confidence: 0,
                     boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]
             }
-            let valid = detections.filter(PurelineInspectionEvidence.validDetection)
+            // Keep the original native-body order, then the independently
+            // required native faces, before additional YOLOX proposals. New
+            // detections cannot displace existing native policy regions. Each
+            // group retains stable area order and omissions still prevent ALLOW.
+            func orderedValid(_ values: [HumanDetection]) -> [HumanDetection] {
+                values.enumerated().filter { PurelineInspectionEvidence.validDetection($0.element) }
+                    .sorted { left, right in
+                        let a = left.element.boundingBox.width * left.element.boundingBox.height
+                        let b = right.element.boundingBox.width * right.element.boundingBox.height
+                        return a == b ? left.offset < right.offset : a > b
+                    }.map(\.element)
+            }
+            let detections = nativeRegions + supplementalBodies
+            let valid = orderedValid(nativeBodies)
+                + orderedValid(Array(nativeRegions.dropFirst(nativeBodies.count)))
+                + orderedValid(supplementalBodies)
             if valid.count != detections.count { proof.record(.invalidDetection) }
-            let selected = Array(valid.sorted {
-                ($0.boundingBox.width * $0.boundingBox.height) > ($1.boundingBox.width * $1.boundingBox.height)
-            }.prefix(config.personDetection.maximumPersonCrops))
+            let selected = Array(valid.prefix(config.personDetection.maximumPersonCrops))
             proof.recordDetections(total: detections.count, selected: selected, complete: detectionComplete)
 #if DEBUG
             PurelineNativeDiagnosticRecorder.shared.record("selected-detections") {
@@ -330,13 +363,6 @@ public actor DirectImageSafetyAnalyzer {
                 if proof.recordCrop(crop, imageWidth: decoded.width, imageHeight: decoded.height) { crops.append(crop) }
             }
         }
-        // Coverage discovery is distinct from padding. Even a square person
-        // crop can omit a different face elsewhere in the image. Existing person
-        // overflow already denies ALLOW; only its nonsquare crops need geometry.
-        if requiresPersonCrops && (proof.personCount <= config.personDetection.maximumPersonCrops
-            || crops.contains(where: { $0.image.width != $0.image.height })) {
-            loadFaceGeometry()
-        }
         let faceGeometry = faces.compactMap { face -> (PurelineFaceObservation, CGRect)? in
             guard let rect = PurelinePersonCropPreprocessor.pixelFace(visionBox: face.boundingBox,
                 width: decoded.width, height: decoded.height) else { return nil }
@@ -344,21 +370,9 @@ public actor DirectImageSafetyAnalyzer {
         }
         let sourceFaces = faceGeometry.map { $0.1 }
         if sourceFaces.count != faces.count { proof.recordFaceGeometry(complete: false) }
-        let imageBounds = CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height)
-        for (face, rect) in faceGeometry where config.personDetection.useFaceFallback
-            && !crops.contains(where: { $0.pixelRect.contains(rect) }) {
-            let detection = face.personFallback
-            guard proof.selectSupplementalFace(detection) else { continue }
-            guard let crop = driver.crop(input, detection, config.personDetection),
-                  imageBounds.contains(crop.pixelRect),
-                  crop.pixelRect.width == CGFloat(crop.image.width),
-                  crop.pixelRect.height == CGFloat(crop.image.height) else {
-                proof.record(.cropFailed); continue
-            }
-            if proof.recordCrop(crop, imageWidth: decoded.width, imageHeight: decoded.height) { crops.append(crop) }
-        }
-        proof.recordUncoveredFaces(sourceFaces.filter { face in
-            !crops.contains(where: { $0.pixelRect.contains(face) })
+        proof.recordUncoveredFaces(faceGeometry.filter { face, pixels in
+            !PurelinePersonRegionPlanner.independentlyCovered(face, pixels: pixels, by: crops,
+                nativeBodies: nativeBodies, allFacePixels: sourceFaces, width: decoded.width, height: decoded.height)
         }.count)
 
         var modelsRun: [String] = supplementalModelRun.map { [$0] } ?? [], modelsPrepared: [String] = []
@@ -438,7 +452,8 @@ public actor DirectImageSafetyAnalyzer {
                     }
 #endif
                     if value.changed {
-                        proof.recordPreservedCrop(wholeImage: value.adjustment == .wholeImageAspectFit, shifted: value.shifted)
+                        proof.recordPreservedCrop(wholeImage: value.adjustment == .wholeImageAspectFit,
+                            body: value.adjustment == .bodyAspectFit, shifted: value.shifted)
                     }
                 } catch { proof.record(.preprocessingFailed); continue }
                 if !modelsRun.contains("MobileCLIP2-S2") { modelsRun.append("MobileCLIP2-S2") }

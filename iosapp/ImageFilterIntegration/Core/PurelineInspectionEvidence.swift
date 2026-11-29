@@ -14,6 +14,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
     public let facePreservingCropCount: Int
     public let faceShiftedCropCount: Int
     public let wholeImagePreservingCropCount: Int
+    public let bodyPreservingCropCount: Int
     public let uncoveredFaceCount: Int
     public let supplementalFaceRegionCount: Int
     public let fullImageNudeNetComplete: Bool
@@ -26,6 +27,7 @@ public nonisolated struct PurelineImageSafetyCoverage: Equatable, Sendable {
         personCount: 0, selectedPersonCount: 0, validCropCount: 0,
         mobileClassifiedPersonCount: 0, nudeClassifiedPersonCount: 0,
         facePreservingCropCount: 0, faceShiftedCropCount: 0, wholeImagePreservingCropCount: 0,
+        bodyPreservingCropCount: 0,
         uncoveredFaceCount: 0, supplementalFaceRegionCount: 0,
         fullImageNudeNetComplete: false,
         personDetectionComplete: false, faceGeometryComplete: false,
@@ -46,7 +48,7 @@ nonisolated struct PurelineInspectionEvidence {
         case cropIdentityMismatch = "crop-identity-mismatch"
         case faceGeometryFailed = "face-geometry-failed"
         case faceGeometryLimit = "face-geometry-limit"
-        case uncoveredFace = "known-face-outside-inspected-crops"
+        case uncoveredFace = "known-face-without-independent-inspection"
         case preprocessingFailed = "preprocessing-failed"
         case mobileUnavailable = "mobileclip-unavailable"
         case mobileInferenceFailed = "mobileclip-inference-failed"
@@ -72,6 +74,7 @@ nonisolated struct PurelineInspectionEvidence {
     private(set) var facePreservingCropCount = 0
     private(set) var faceShiftedCropCount = 0
     private(set) var wholeImagePreservingCropCount = 0
+    private(set) var bodyPreservingCropCount = 0
     private(set) var uncoveredFaceCount = 0
     private(set) var supplementalFaceRegionCount = 0
 
@@ -97,8 +100,9 @@ nonisolated struct PurelineInspectionEvidence {
         if !complete { issues.insert(.faceGeometryFailed) }
     }
 
-    mutating func recordPreservedCrop(wholeImage: Bool = false, shifted: Bool = false) {
+    mutating func recordPreservedCrop(wholeImage: Bool = false, body: Bool = false, shifted: Bool = false) {
         if wholeImage { wholeImagePreservingCropCount += 1 }
+        else if body { bodyPreservingCropCount += 1 }
         else {
             facePreservingCropCount += 1
             if shifted { faceShiftedCropCount += 1 }
@@ -110,19 +114,10 @@ nonisolated struct PurelineInspectionEvidence {
         if uncoveredFaceCount > 0 { issues.insert(.uncoveredFace) }
     }
 
-    /// A face outside every actual primary crop is an additional required
-    /// inspection region. It uses the existing total person-crop budget; an
-    /// overflow remains a witness that ALLOW evidence cannot be complete.
-    mutating func selectSupplementalFace(_ detection: HumanDetection) -> Bool {
-        guard selected[detection.id] == nil else { return false }
-        personCount += 1
-        supplementalFaceRegionCount += 1
-        guard Self.validDetection(detection) else { issues.insert(.invalidDetection); return false }
-        guard selected.count < configuration.personDetection.maximumPersonCrops else {
-            issues.insert(.personLimitExceeded); return false
-        }
-        selected[detection.id] = detection
-        return true
+    /// Face-owned regions are planned before selection. They use the same total
+    /// region budget; recordDetections retains omissions in its total count.
+    mutating func recordIndependentFaceRegions(_ count: Int) {
+        supplementalFaceRegionCount = max(0, count)
     }
 
     mutating func recordCrop(_ crop: PersonCrop, imageWidth: Int, imageHeight: Int) -> Bool {
@@ -206,7 +201,8 @@ nonisolated struct PurelineInspectionEvidence {
             mobileClassifiedPersonCount: mobile.count, nudeClassifiedPersonCount: nude.count,
             facePreservingCropCount: facePreservingCropCount,
             faceShiftedCropCount: faceShiftedCropCount,
-            wholeImagePreservingCropCount: wholeImagePreservingCropCount, uncoveredFaceCount: uncoveredFaceCount,
+            wholeImagePreservingCropCount: wholeImagePreservingCropCount,
+            bodyPreservingCropCount: bodyPreservingCropCount, uncoveredFaceCount: uncoveredFaceCount,
             supplementalFaceRegionCount: supplementalFaceRegionCount,
             fullImageNudeNetComplete: fullImageNudeNetComplete,
             personDetectionComplete: personDetectionComplete, faceGeometryComplete: faceGeometryComplete,

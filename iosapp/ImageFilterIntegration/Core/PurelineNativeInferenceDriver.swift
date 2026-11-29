@@ -13,9 +13,9 @@ nonisolated struct PurelineInferenceImage: @unchecked Sendable {
 nonisolated struct PurelineNativeInferenceDriver: Sendable {
     var detectPeople: @Sendable (PurelineInferenceImage) throws -> [HumanDetection]
     var detectFaces: @Sendable (PurelineInferenceImage) throws -> [PurelineFaceObservation]
-    /// The analyzer invokes it only after both native
-    /// body and configured face fallback passes succeed with no detections.
-    /// It must not replace either native pass or its failure semantics.
+    /// After both native passes succeed, the analyzer may discover additional
+    /// bodies even when Vision found some. Native bodies and face ownership are
+    /// retained; this closure never replaces a native failure with empty success.
     var detectSupplementalPeople: (@Sendable (PurelineInferenceImage) throws -> [HumanDetection])? = nil
     var supplementalModelName: String? = nil
     var crop: @Sendable (PurelineInferenceImage, HumanDetection, PurelineFilterConfiguration.PersonDetection) -> PersonCrop?

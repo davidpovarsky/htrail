@@ -5,13 +5,11 @@ import Foundation
 import XCTest
 
 final class PurelinePersonCropPreprocessorTests: XCTestCase {
-    func testSquareAndFacelessCropsPreserveExactInputObject() throws {
-        for dimensions in [(80, 80), (40, 120)] {
-            let crop = try makeCrop(width: dimensions.0, height: dimensions.1)
-            let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
-            XCTAssertFalse(output.padded)
-            XCTAssertTrue(output.crop.image === crop.image)
-        }
+    func testSquareBodyPreservesExactInputObject() throws {
+        let crop = try makeCrop(width: 80, height: 80)
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
+        XCTAssertEqual(output.adjustment, .unchanged)
+        XCTAssertTrue(output.crop.image === crop.image)
     }
 
     func testFaceAlreadyInsideCenterSquareKeepsOriginalPreprocessing() throws {
@@ -22,19 +20,21 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         XCTAssertTrue(output.crop.image === crop.image)
     }
 
-    func testFaceOutsideSpuriousEdgeCropDoesNotCauseBlanketPadding() throws {
+    func testFaceElsewhereDoesNotTurnFacelessBodyFitIntoFaceEvidence() throws {
         let crop = try makeCrop(width: 23, height: 70, origin: CGPoint(x: 100, y: 0))
         let output = try PurelinePersonCropPreprocessor.prepare(crop,
             sourceFaceRects: [CGRect(x: 30, y: 10, width: 40, height: 40)], cropFaceRects: [])
-        XCTAssertFalse(output.padded, "The original men-03 regression principle: a face elsewhere in the image is not in this crop")
-        XCTAssertTrue(output.crop.image === crop.image)
+        XCTAssertEqual(output.adjustment, .bodyAspectFit,
+            "A face elsewhere is not a witness for this crop; the body still retains its own full extent")
+        XCTAssertFalse(output.shifted)
     }
 
     func testPartiallyContainedFaceIsNotMisrepresentedAsWholeFaceProof() throws {
         let crop = try makeCrop(width: 40, height: 120)
         let output = try PurelinePersonCropPreprocessor.prepare(crop,
             sourceFaceRects: [CGRect(x: -5, y: 5, width: 20, height: 20)], cropFaceRects: [])
-        XCTAssertFalse(output.padded)
+        XCTAssertEqual(output.adjustment, .bodyAspectFit)
+        XCTAssertFalse(output.shifted)
     }
 
     func testSingleFaceUsesNearestContainingSquareAndPreservesSourceMetadata() throws {
@@ -191,13 +191,48 @@ final class PurelinePersonCropPreprocessorTests: XCTestCase {
         XCTAssertTrue(output.crop.image === crop.image)
     }
 
-    func testWholeImageRuleDoesNotApplyToFacelessHumanOrFaceCrops() throws {
-        for source in [DetectionSource.humanRectangle, .faceFallback] {
-            let crop = try makeCrop(width: 120, height: 40, source: source)
+    func testBodyRuleDoesNotChangeFacelessFaceFallback() throws {
+        let crop = try makeCrop(width: 120, height: 40, source: .faceFallback)
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
+        XCTAssertEqual(output.adjustment, .unchanged)
+        XCTAssertTrue(output.crop.image === crop.image)
+    }
+
+    func testFacelessBodyFitRetainsBothEndsAndOriginalIdentity() throws {
+        for dimensions in [(40, 120), (120, 40)] {
+            let crop = try makeCrop(width: dimensions.0, height: dimensions.1,
+                origin: CGPoint(x: 300, y: 200), coloredEnds: true)
             let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [], cropFaceRects: [])
-            XCTAssertFalse(output.padded)
-            XCTAssertTrue(output.crop.image === crop.image)
+            XCTAssertEqual(output.adjustment, .bodyAspectFit)
+            XCTAssertEqual(output.crop.image.width, 256)
+            XCTAssertEqual(output.crop.image.height, 256)
+            XCTAssertEqual(output.crop.id, crop.id)
+            XCTAssertEqual(output.crop.detectionSource, .humanRectangle)
+            XCTAssertEqual(output.crop.detectionConfidence, crop.detectionConfidence)
+            XCTAssertEqual(output.crop.pixelRect, crop.pixelRect)
+            XCTAssertEqual(output.crop.sourceBoundingBox, crop.sourceBoundingBox)
+            XCTAssertEqual(output.crop.expandedBoundingBox, crop.expandedBoundingBox)
+            let portrait = dimensions.1 > dimensions.0
+            let firstSource = try pixel(crop.image, x: portrait ? 20 : 5, y: portrait ? 5 : 20)
+            let lastSource = try pixel(crop.image, x: portrait ? 20 : 114, y: portrait ? 114 : 20)
+            let firstOutput = try pixel(output.crop.image, x: portrait ? 128 : 10, y: portrait ? 10 : 128)
+            let lastOutput = try pixel(output.crop.image, x: portrait ? 128 : 244, y: portrait ? 244 : 128)
+            for channel in 0..<3 {
+                XCTAssertEqual(Double(firstOutput[channel]), Double(firstSource[channel]), accuracy: 2)
+                XCTAssertEqual(Double(lastOutput[channel]), Double(lastSource[channel]), accuracy: 2)
+            }
+            XCTAssertNotEqual(Array(firstSource.prefix(3)), Array(lastSource.prefix(3)))
+            let margin = try pixel(output.crop.image, x: portrait ? 5 : 128, y: portrait ? 128 : 5)
+            XCTAssertEqual(Array(margin.prefix(3)), [0, 0, 0])
         }
+    }
+
+    func testExistingCropLocalNudeFaceWitnessPreventsFacelessBodyRule() throws {
+        let crop = try makeCrop(width: 40, height: 120, origin: CGPoint(x: 300, y: 200))
+        let output = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: [],
+            cropFaceRects: [CGRect(x: 10, y: 50, width: 20, height: 20)])
+        XCTAssertEqual(output.adjustment, .unchanged)
+        XCTAssertTrue(output.crop.image === crop.image)
     }
 
     private func makeCrop(width: Int, height: Int, origin: CGPoint = .zero, coloredEnds: Bool = false,
