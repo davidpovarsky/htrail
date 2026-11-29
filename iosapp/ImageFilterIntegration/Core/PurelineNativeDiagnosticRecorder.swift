@@ -116,8 +116,13 @@ nonisolated final class PurelineNativeDiagnosticRecorder: @unchecked Sendable {
         lock.unlock()
         let encoded: Data
         do {
-            encoded = try JSONSerialization.data(withJSONObject: ["caseID": id, "kind": kind,
-                "context": context, "fields": try fields()], options: [.sortedKeys])
+            let value: [String: Any] = ["caseID": id, "kind": kind,
+                "context": context, "fields": try fields()]
+            // Darwin Foundation can raise NSInvalidArgumentException for NaN;
+            // Swift catch cannot preserve the delegate across that exception.
+            // Validate once before encoding and retain an ordinary observer error.
+            guard JSONSerialization.isValidJSONObject(value) else { throw Failure.input }
+            encoded = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
         } catch {
             lock.lock(); defer { lock.unlock() }
             if run == active { failLocked("observation:" + kind + ":" + String(reflecting: type(of: error))) }
