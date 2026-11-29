@@ -13,7 +13,7 @@ from local_image_filter.geometry import expanded_box
 from local_image_filter.image.rewrite import create_failure_placeholder
 from downstream.scene_evidence import scene_coverage_failures, scene_positive_proof
 
-COVERAGE_REVISION = "face-preserving-input-and-scoped-scene-v5"
+COVERAGE_REVISION = "face-preserving-input-and-no-face-body-v6"
 _FACE_LABELS = {"FACE_MALE", "FACE_FEMALE"}
 
 
@@ -41,6 +41,7 @@ class _GeometryFrame:
     crops: dict = field(default_factory=dict)
     crop_sources: dict = field(default_factory=dict)
     whole_image_padded_crops: int = 0
+    faceless_body_padded_crops: int = 0
     padded_crops: int = 0
     shifted_crops: int = 0
     early_nude_calls: int = 0
@@ -92,6 +93,10 @@ class FrameGeometry:
         frame = self._frame.get()
         return frame is not None and frame.crop_sources.get(person_id) == "wholeImageFallback"
 
+    def is_detected_body(self, person_id):
+        frame = self._frame.get()
+        return frame is not None and frame.crop_sources.get(person_id) == "yoloPersonDetector"
+
     def faces_in_crop(self, person_id):
         frame = self._frame.get()
         if frame is None or person_id not in frame.crops:
@@ -110,8 +115,8 @@ class FrameGeometry:
         return any(not _contains(visible, face) for face in self.faces_in_crop(person_id))
 
 
-def _face_preserving_input(image, faces, size):
-    """Move the existing square minimally; pad only when all faces cannot fit."""
+def _face_preserving_input(image, faces, size, *, preserve_faceless_body=False):
+    """Retain known faces; retain a detected body's full context without them."""
     width, height = image.size
     crop = (0, 0, width, height)
     contained = []
@@ -124,6 +129,14 @@ def _face_preserving_input(image, faces, size):
             if len(contained) > 100:
                 raise ValueError("face-geometry-output-capacity")
     square = _center_square(crop)
+    if width != height and not contained and preserve_faceless_body:
+        # A body detection does not prove where its head is. At thumbnail
+        # resolution both face detectors may miss it; an arbitrary center
+        # square then discards source information. Keep this same inspection
+        # unit and classifier call, with the established full-aspect transform.
+        return ImageOps.pad(image.convert("RGB"), (size, size),
+                            method=Image.Resampling.BICUBIC, color=(0, 0, 0),
+                            centering=(0.5, 0.5)), "faceless-body-padded"
     if width == height or not contained or all(_contains(square, face) for face in contained):
         return image, "unchanged"
     side = min(width, height)
@@ -162,8 +175,8 @@ class AspectPreservingClassifier:
                 self.geometry.is_whole_image_fallback(person_id)):
             # This source explicitly represents the entire raster. With no
             # person/face geometry, a centered square would discard unknown
-            # content at its edges. Retain the full source only for this
-            # existing fallback; actual faceless people keep trained geometry.
+            # content at its edges. This scene path stays separate from actual
+            # bodies and their existing face-directed geometry below.
             image = ImageOps.pad(image.convert("RGB"),
                                  (self.inner.input_size, self.inner.input_size),
                                  method=Image.Resampling.BICUBIC,
@@ -192,10 +205,15 @@ class AspectPreservingClassifier:
                             faces.append(face)
                             if len(faces) > 200:  # 100 YuNet plus bounded crop witnesses.
                                 raise ValueError("face-geometry-output-capacity")
-            image, transform = _face_preserving_input(image, faces, self.inner.input_size)
+            image, transform = _face_preserving_input(
+                image, faces, self.inner.input_size,
+                preserve_faceless_body=(self.geometry is not None and
+                                        self.geometry.is_detected_body(person_id)),
+            )
             if frame is not None:
                 frame.padded_crops += transform == "padded"
                 frame.shifted_crops += transform == "shifted"
+                frame.faceless_body_padded_crops += transform == "faceless-body-padded"
         return self.inner.classify(image, person_id, crop_id)
 
 
@@ -355,6 +373,7 @@ class CoverageCheckedPipeline:
             "facePreservingShiftedCrops": frame.shifted_crops,
             "wholeImageFallbackCount": _whole_image_fallback_count(outcome.response),
             "wholeImageAspectPaddedCrops": frame.whole_image_padded_crops,
+            "facelessBodyAspectPaddedCrops": frame.faceless_body_padded_crops,
             "sceneEvidenceRequiredForNoPersonInput": self.require_scene_for_empty,
             "sceneEvidenceSeparateFromPeople": isinstance(outcome.response.get("sceneEvidence"), dict),
             "earlyCropNudeNetCalls": frame.early_nude_calls,

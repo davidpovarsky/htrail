@@ -276,7 +276,7 @@ def main():
         inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
         assert AspectPreservingClassifier(inner, nudenet=nude).classify(image, "p", "c") is image
         assert len(calls) == 1
-    check("faceless-edge-crop-retains-exact-original-center-preprocessing", faceless_crop)
+    check("unscoped-faceless-caller-retains-original-center-preprocessing", faceless_crop)
 
     def centered_face():
         image = Image.new("RGB", (60, 240), "gray")
@@ -512,9 +512,10 @@ def main():
                                                     BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
             result = AspectPreservingClassifier(inner, geometry=geometry,
                          nudenet=SimpleNamespace(detect=lambda *a, **k: [])).classify(image, "whole-image-fallback-1", "c")
-            assert result is image and frame.whole_image_padded_crops == 0
+            assert result.size == (256, 256) and frame.whole_image_padded_crops == 0
+            assert frame.faceless_body_padded_crops == 1
             assert frame.early_nude_calls == 1
-    check("actual-faceless-person-not-padded-by-fallback-like-identifier", source_not_id)
+    check("body-source-pads-as-body-despite-scene-like-identifier", source_not_id)
 
     def whole_metadata():
         settings = load_settings(HERE / "candidate.toml")
@@ -534,6 +535,133 @@ def main():
         assert proof["wholeImageFallbackCount"] == 1 and proof["wholeImageAspectPaddedCrops"] == 1
         assert proof["complete"] and result.decision.model_evidence_complete
     check("whole-source-padding-counter-propagates-through-complete-proof", whole_metadata)
+
+    def body_without_face(size):
+        geometry = FrameGeometry()
+        image = Image.new("RGB", size, "green")
+        width, height = size
+        markers = [(0, 0, 12, 12), (width - 12, 0, width, 12),
+                   (0, height - 12, 12, height),
+                   (width - 12, height - 12, width, height)]
+        colors = [(255, 0, 0), (0, 0, 255), (255, 255, 0), (255, 0, 255)]
+        for box, color in zip(markers, colors):
+            image.paste(color, box)
+        calls, nude_calls = [], []
+        sentinel = object()
+        inner = SimpleNamespace(input_size=256,
+            classify=lambda actual, p, c: calls.append((actual.copy(), p, c)) or sentinel)
+        nude = SimpleNamespace(detect=lambda actual, **kwargs: nude_calls.append((actual, kwargs)) or [])
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("body", "yoloPersonDetector", .3,
+                                                    BoundingBox(0, 0, 1, 1))], size, 0, 0, 12)
+            result = AspectPreservingClassifier(inner, geometry=geometry, nudenet=nude).classify(image, "body", "crop")
+            assert result is sentinel and len(calls) == 1 and len(nude_calls) == 1
+            assert calls[0][1:] == ("body", "crop") and nude_calls[0][0] is image
+            assert nude_calls[0][1] == {"source": "personCrop", "id_prefix": "geometry", "person_id": "body", "crop_id": "crop"}
+            padded = calls[0][0]
+            expected = ImageOps.pad(image.convert("RGB"), (256, 256), method=Image.Resampling.BICUBIC,
+                                    color=(0, 0, 0), centering=(.5, .5))
+            assert padded.tobytes() == expected.tobytes() and padded.size == (256, 256)
+            pixels = np.asarray(padded)
+            for color in colors:
+                assert np.any(np.all(pixels == color, axis=-1))
+            assert frame.faceless_body_padded_crops == 1
+            assert frame.padded_crops == frame.shifted_crops == frame.whole_image_padded_crops == 0
+            assert frame.early_nude_calls == 1
+        assert not frame.crop_sources and geometry._frame.get() is None
+    check("faceless-tall-body-retains-four-corners-and-existing-one-call-per-model", lambda: body_without_face((48, 192)))
+    check("faceless-wide-body-retains-four-corners-and-existing-one-call-per-model", lambda: body_without_face((192, 48)))
+
+    def known_body_face(source):
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (60, 240), "gray")
+        calls = []
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: calls.append(actual) or actual)
+        centered = BoundingBox(.2, .45, .6, .1)
+        nude_results = [SimpleNamespace(raw_label="FACE_MALE", bounding_box=centered)] if source == "nudenet" else []
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("body", "yoloPersonDetector", .9, BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+            if source == "yunet":
+                geometry.record_faces([centered], image.size)
+            nude = SimpleNamespace(detect=lambda *a, **k: nude_results)
+            result = AspectPreservingClassifier(inner, geometry=geometry, nudenet=nude).classify(image, "body", "crop")
+            assert result is image and len(calls) == 1
+            assert frame.faceless_body_padded_crops == 0 and frame.shifted_crops == 0
+            assert frame.early_nude_calls == 1
+    check("known-centered-yunet-face-keeps-exact-body-preprocessing", lambda: known_body_face("yunet"))
+    check("existing-nudenet-face-witness-keeps-exact-body-preprocessing", lambda: known_body_face("nudenet"))
+
+    def not_body_source():
+        for source in ("faceFallback", "unknownDetector"):
+            geometry = FrameGeometry()
+            image = Image.new("RGB", (48, 192), "gray")
+            inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+            with geometry.inspection() as frame:
+                geometry.record_people([PersonDetection("body-like-name", source, .9, BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+                result = AspectPreservingClassifier(inner, geometry=geometry,
+                    nudenet=SimpleNamespace(detect=lambda *a, **k: [])).classify(image, "body-like-name", "crop")
+                assert result is image and frame.faceless_body_padded_crops == 0
+    check("no-face-body-rule-never-inferred-from-id-or-other-source", not_body_source)
+
+    def square_body():
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (96, 96), "gray")
+        inner = SimpleNamespace(input_size=256, classify=lambda actual, p, c: actual)
+        def unexpected(*args, **kwargs):
+            raise AssertionError("No new early call for square body")
+        with geometry.inspection() as frame:
+            geometry.record_people([PersonDetection("body", "yoloPersonDetector", .9, BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+            result = AspectPreservingClassifier(inner, geometry=geometry,
+                        nudenet=SimpleNamespace(detect=unexpected)).classify(image, "body", "crop")
+            assert result is image and frame.faceless_body_padded_crops == 0 and frame.early_nude_calls == 0
+    check("square-detected-body-retains-identical-input-and-no-extra-call", square_body)
+
+    def unusable_face_not_a_witness():
+        image = Image.new("RGB", (48, 192), "green")
+        result, mode = _face_preserving_input(image, [(0, 0, 0, 0), (-1, 2, 10, 20)], 256,
+                                               preserve_faceless_body=True)
+        assert result.size == (256, 256) and mode == "faceless-body-padded"
+        result, mode = _face_preserving_input(image, [(2, 90, 12, 102)], 256,
+                                               preserve_faceless_body=True)
+        assert result is image and mode == "unchanged"
+    check("invalid-or-uncontained-face-does-not-stand-in-for-usable-geometry", unusable_face_not_a_witness)
+
+    def body_preflight_failure(cancelled=False):
+        import asyncio
+        geometry = FrameGeometry()
+        image = Image.new("RGB", (48, 192), "gray")
+        calls = []
+        inner = SimpleNamespace(input_size=256, classify=lambda *a: calls.append(a))
+        exception = asyncio.CancelledError if cancelled else ValueError
+        def fail(*args, **kwargs):
+            raise exception("synthetic-existing-geometry-stage-failure")
+        try:
+            with geometry.inspection() as frame:
+                geometry.record_people([PersonDetection("body", "yoloPersonDetector", .9, BoundingBox(0, 0, 1, 1))], image.size, 0, 0, 12)
+                AspectPreservingClassifier(inner, geometry=geometry,
+                    nudenet=SimpleNamespace(detect=fail)).classify(image, "body", "crop")
+        except exception:
+            pass
+        else:
+            raise AssertionError("Existing required-stage error must propagate")
+        assert not calls and frame.faceless_body_padded_crops == 0
+        assert not frame.crop_sources and not frame.crops and geometry._frame.get() is None
+    check("failed-existing-face-witness-pass-never-reaches-body-classification", lambda: body_preflight_failure())
+    check("cancelled-existing-face-witness-pass-clears-frame-and-never-classifies", lambda: body_preflight_failure(True))
+
+    def body_metadata():
+        geometry = FrameGeometry()
+        response = complete_response()
+        outcome = FilterOutcome("synthetic", response, FilterDecision(FilterAction.ALLOW, ()))
+        wrapper = CoverageCheckedPipeline(SimpleNamespace(policy=None), maximum_person_crops=12, geometry=geometry)
+        with geometry.inspection() as frame:
+            frame.faceless_body_padded_crops = 2
+            result = wrapper._checked(outcome, body, frame, False)
+            proof = result.response["pipeline"]["inputCoverage"]
+            assert proof["facelessBodyAspectPaddedCrops"] == 2
+            assert proof["wholeImageAspectPaddedCrops"] == 0 and proof["conditionalPaddedCrops"] == 0
+            assert proof["complete"] and result.decision.model_evidence_complete
+    check("body-padding-counter-is-additive-and-keeps-evidence-meaning", body_metadata)
 
 
     report = {
