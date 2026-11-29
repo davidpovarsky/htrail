@@ -203,6 +203,25 @@ func runComparisonControls(_ options: Options) throws -> Bool {
             rows.append(["label": documentPurpose + "_as_" + expectedPurpose, "passed": result.accepted == (expectedPurpose == documentPurpose)])
         }
     }
+    let navigationCases: [(String, String, String?, String?)] = [
+        ("google_content", "google_images_query", "https://www.google.com/search?q=fixture", "google_content"),
+        ("google_consent", "google_search", "https://consent.google.com/m", "google_consent"),
+        ("google_challenge", "google_images_query", "https://www.google.com/sorry/index", "google_challenge"),
+        ("google_landing", "google_images", "https://images.google.com/", "google_content"),
+        ("explicit_https_port", "google_search", "https://www.google.com:443/search", "google_content"),
+        ("wrong_case", "wikipedia", "https://www.google.com/search", nil),
+        ("insecure_scheme", "google_search", "http://www.google.com/search", nil),
+        ("wrong_host", "google_search", "https://google.com.attacker.invalid/search", nil),
+        ("unknown_google_host", "google_search", "https://accounts.google.com/", nil),
+        ("credentials", "google_search", "https://user:secret@www.google.com/search", nil),
+        ("wrong_port", "google_search", "https://www.google.com:444/search", nil),
+        ("unknown_path", "google_search", "https://www.google.com/settings", nil),
+        ("empty_target", "google_search", nil, nil)
+    ]
+    for (label, target, raw, expected) in navigationCases {
+        rows.append(["label": "navigation_" + label,
+                     "passed": permittedServiceNavigation(label: target, url: raw.flatMap(URL.init(string:))) == expected])
+    }
     let passed = rows.allSatisfy { $0["passed"] as? Bool == true }
     try writeReceipt(["schema": 1, "mode": "comparison-controls", "passed": passed, "count": rows.count,
         "network_requests": 0, "model_calls": 0, "results": rows], to: options.receipt)
@@ -218,6 +237,21 @@ func readObservationScript() throws -> String {
 }
 
 let offlineImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII="
+
+// Some public services replace the document through JavaScript. Only the fixed
+// Google test family may adopt a separately identified, bounded service hop.
+// Unknown origins and health/control navigation retain the strict failure path.
+func permittedServiceNavigation(label: String, url: URL?) -> String? {
+    guard ["google_search", "google_images", "google_images_query"].contains(label),
+          let url, url.scheme == "https", url.user == nil, url.password == nil,
+          url.port == nil || url.port == 443 else { return nil }
+    let host = (url.host ?? "").lowercased()
+    guard ["google.com", "www.google.com", "images.google.com", "consent.google.com"].contains(host),
+          ["/", "/search", "/imghp", "/webhp", "/m", "/ml", "/sorry/index", "/sorry/"].contains(url.path) else { return nil }
+    if host == "consent.google.com" { return "google_consent" }
+    if url.path.hasPrefix("/sorry/") { return "google_challenge" }
+    return "google_content"
+}
 
 @MainActor
 final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
@@ -249,6 +283,8 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var nonce = ""
     var didComplete = false
     var localControlStarted = false
+    var permittedReplacementCategory: String?
+    var serviceNavigations: [String] = []
 
     init(options: Options) throws {
         self.options = options
@@ -319,10 +355,10 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
     }
 
-    func setDeadline() {
+    func setDeadline(remaining: Double? = nil) {
         timer?.invalidate()
         let expected = serial
-        timer = Timer.scheduledTimer(withTimeInterval: options.timeout, repeats: false) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: max(0.05, min(options.timeout, remaining ?? options.timeout)), repeats: false) { [weak self] _ in
             Task { @MainActor in
                 guard let self, self.serial == expected else { return }
                 if self.phase == "health" { self.finish(passed: false, failure: "health_timeout") }
@@ -352,6 +388,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         serial += 1; phase = "page"; collecting = false
         (currentLabel, currentRepeat) = pending.removeFirst()
         currentStarted = Date(); currentStatus = nil; currentDocumentCommitted = false; currentDocumentToken = nil; navigationIdentityLost = false; scrollSteps = 0; pageTrustBefore = trustCounts
+        permittedReplacementCategory = nil; serviceNavigations = []
         setDeadline()
         // Repetition 2 intentionally permits the in-memory WebKit cache.
         let policy: URLRequest.CachePolicy = currentRepeat == 1 ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
@@ -363,6 +400,9 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         let scheme = navigationAction.request.url?.scheme ?? ""
+        if options.mode == "browse", phase == "page", navigationAction.targetFrame?.isMainFrame == true {
+            permittedReplacementCategory = permittedServiceNavigation(label: currentLabel, url: navigationAction.request.url)
+        }
         if options.mode != "browse", ["http", "https"].contains(scheme) {
             let url = navigationAction.request.url
             let loopback = url?.host == "127.0.0.1" && [18697, 18699].contains(url?.port ?? 0)
@@ -406,7 +446,22 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         guard let navigation, !didComplete else { return }
-        if navigation === currentNavigation { currentDocumentCommitted = false; currentDocumentToken = nil; return }
+        if navigation === currentNavigation {
+            permittedReplacementCategory = nil; currentDocumentCommitted = false; currentDocumentToken = nil; return
+        }
+        let category = permittedReplacementCategory
+        permittedReplacementCategory = nil
+        if options.mode == "browse", phase == "page", let category,
+           serviceNavigations.count < 4, Date().timeIntervalSince(currentStarted) < options.timeout {
+            // A new document has its own identity and measurement state. The
+            // original page deadline and total elapsed time are not extended.
+            serviceNavigations.append(category)
+            currentNavigation = navigation; currentDocumentCommitted = false
+            currentDocumentToken = nil; currentStatus = nil; navigationIdentityLost = false
+            collecting = false; collectionGeneration += 1; scrollSteps = 0
+            setDeadline(remaining: options.timeout - Date().timeIntervalSince(currentStarted))
+            return
+        }
         // JS-initiated top-level navigation is not silently attributed to the original target.
         // Ordinary HTTP redirects retain the WKNavigation identity. A new identity needs a new case.
         if phase == "health" { finish(passed: false, failure: "health_navigation_identity_changed"); return }
@@ -475,7 +530,8 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             }
             let expected = serial
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                guard self.serial == expected, !self.collecting else { return }
+                guard self.serial == expected, navigation === self.currentNavigation,
+                      self.currentDocumentCommitted, !self.collecting else { return }
                 self.collect(timedOut: false, error: nil)
             }
         }
@@ -501,7 +557,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         else { collect(timedOut: false, error: err) }
     }
 
-    var galleryMode: Bool { currentLabel == "commons" || ["gallery-control", "gallery-limit-control", "gallery-version-control"].contains(options.mode) }
+    var galleryMode: Bool { ["commons", "wikipedia"].contains(currentLabel) || ["gallery-control", "gallery-limit-control", "gallery-version-control"].contains(options.mode) }
 
     func beginLocalControl() -> Bool {
         guard !localControlStarted else { return false }
@@ -570,15 +626,18 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func evaluateSnapshot(_ completion: @escaping ([String: Any]?, String?) -> Void) {
         let expected = serial
+        let expectedNavigation = currentNavigation
         guard currentDocumentCommitted, !navigationIdentityLost else { completion(nil, "navigation_not_committed"); return }
         let script: String
         if options.mode == "gallery-control" {
             script = "(() => { const s=window.__purelineLab; const old=s.galleryLastSignature ? JSON.parse(s.galleryLastSignature) : null; const r=s.snapshot(true); const now=JSON.parse(s.galleryLastSignature); r.localStabilityDiagnostic={now:performance.now(),since:s.galleryStableSince,changed:old===null || JSON.stringify(old)!==JSON.stringify(now),heightChanged:old!==null && old[0]!==now[0],resourcesChanged:old!==null && old[2]!==now[2],imageRowsChanged:old===null ? -1 : now[1].filter((x,i)=>JSON.stringify(x)!==JSON.stringify(old[1][i])).length};return r;})()"
         } else {
-            script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"))"
+            let imageScope = currentLabel == "wikipedia" ? "article" : "gallery"
+            script = "window.__purelineLab && window.__purelineLab.snapshot(\(galleryMode ? "true" : "false"), '\(imageScope)')"
         }
         webView.evaluateJavaScript(script) { value, error in
-            guard self.serial == expected, !self.didComplete, self.currentDocumentCommitted, !self.navigationIdentityLost else { completion(nil, "navigation_identity_changed"); return }
+            guard self.serial == expected, self.currentNavigation === expectedNavigation,
+                  !self.didComplete, self.currentDocumentCommitted, !self.navigationIdentityLost else { completion(nil, "navigation_identity_changed"); return }
             guard error == nil, var result = value as? [String: Any], let token = result.removeValue(forKey: "documentToken") as? String else { completion(nil, "metrics_evaluation_failed"); return }
             if let previous = self.currentDocumentToken, previous != token { completion(nil, "document_token_changed"); return }
             self.currentDocumentToken = token
@@ -704,6 +763,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             "passed": passed,
             "transport_passed": transportPassed, "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
             "navigation_committed": committed, "stale_document_not_inspected": !committed,
+            "permitted_service_navigations": serviceNavigations, "final_document_metrics_only": true,
             "started_utc": ISO8601DateFormatter().string(from: currentStarted), "finished_utc": ISO8601DateFormatter().string(from: Date()),
             "elapsed_ms": Date().timeIntervalSince(currentStarted) * 1000, "before_scroll": committed ? before : [:], "after_scroll": committed ? after : [:],
             "captcha": committed && captcha, "consent_interstitial": committed && consent, "trust_rejections": trustRejected,

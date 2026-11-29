@@ -17,7 +17,7 @@ function fixture() {
       getEntriesByName: () => [], getEntriesByType: type => type === 'resource' ? resources : []}};
   context.window = context;
   vm.createContext(context); vm.runInContext(script, context);
-  return {context, document, listeners, snap: gallery => JSON.parse(JSON.stringify(context.__purelineLab.snapshot(gallery))),
+  return {context, document, listeners, snap: (gallery, scope) => JSON.parse(JSON.stringify(context.__purelineLab.snapshot(gallery, scope))),
     now: value => { now = value; }, resources: value => { resources = value; }};
 }
 function image({src = '', loaded = false, pending = false, top = 0, gallery = false, hidden = false, srcset = ''} = {}) {
@@ -123,5 +123,20 @@ test('deferred-first-source-is-one-image-and-normalized-uri-is-stable', () => {
 test('removing-entire-gallery-cannot-be-called-current-gallery-completion', () => {
   const f = fixture(); f.document.images = [image({src: 'data:image/png,1', loaded: true, gallery: true})]; f.snap(true); f.document.images = []; f.now(5000);
   assert.equal(f.snap(true).gallery.complete, false);
+});
+test('article-scope-includes-rendered-images-outside-gallerybox-elements', () => {
+  const f = fixture(); f.document.images = [image({src: 'data:image/png,1', loaded: true}), image({src: 'data:image/png,2', loaded: true})];
+  f.snap(true, 'article'); f.now(2200); const g = f.snap(true, 'article').gallery;
+  assert.equal(g.discovered, 2); assert.equal(g.elementScope, 'all rendered article images'); assert.equal(g.complete, true);
+});
+test('article-lazy-image-must-be-scrolled-to-and-decoded-before-completion', () => {
+  const f = fixture(), i = image({src: 'https://public-fixture.invalid/lazy', pending: true, top: 1800});
+  f.document.body.scrollHeight = f.document.documentElement.scrollHeight = 2000;
+  f.document.images = [image({src: 'data:image/png,1', loaded: true}), i];
+  let g = f.snap(true, 'article').gallery; assert.equal(g.pending, 1); assert.equal(g.unvisited, 1); assert.equal(g.complete, false);
+  f.context.scrollY = 1200; f.now(4000); i.getBoundingClientRect = () => ({top: 600, bottom: 632, left: 0, right: 32, width: 32, height: 32});
+  g = f.snap(true, 'article').gallery; assert.equal(g.unvisited, 0); assert.equal(g.pending, 1); assert.equal(g.complete, false);
+  i.complete = true; i.naturalWidth = i.naturalHeight = 32;
+  f.snap(true, 'article'); f.now(6000); assert.equal(f.snap(true, 'article').gallery.complete, true);
 });
 console.log(JSON.stringify({schema: 1, scope: 'Deterministic JavaScript instrumentation controls only; native WebKit and public browsing remain pending', passed: true, count: rows.length, rows}, null, 2));

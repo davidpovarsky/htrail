@@ -32,7 +32,8 @@
     {
       "label": "wikipedia",
       "url": "https://en.wikipedia.org/wiki/Nature",
-      "gallery_completion_required": false
+      "gallery_completion_required": true,
+      "image_scope": "all rendered article image source versions, including lazy images reached by overlapping scroll"
     },
     {
       "label": "commons",
@@ -141,7 +142,8 @@
     "No stale DOM or page status attributed to failed/new navigation",
     "NeverSSL origin and JavaScript redirect failures remain explicit; do not label a filtering cause without working direct control",
     "No all-site/universal filtering claim from these pages",
-    "No clean timing claim if another scheduled workload overlaps"
+    "No clean timing claim if another scheduled workload overlaps",
+    "Bounded Google service document replacements get a new navigation/document identity; only fixed Google HTTPS origins/paths, at most4, original deadline retained. Unknown navigation still fails."
   ],
   "acceptance_preconditions": [
     "Native offline control suite complete",
@@ -153,7 +155,7 @@
   "commands": null,
   "execution_results": null,
   "runner_preparation_remaining": [
-    "Compile and execute the new direct/proxy-purpose option controls",
+    "Compile affected article/service-navigation controls, preserve direct baseline v1 failures",
     "Bind actual final runtime/configuration/cache identities and execute the four comparisons"
   ],
   "offline_controls_receipt": "tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-acceptance.json",

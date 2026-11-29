@@ -224,7 +224,7 @@ def main() -> None:
         p.error("tag must contain 1–40 alphanumeric characters")
     if args.action == "build":
         result = build(args.tag)
-        passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0 and result["signature_verification_exit"] == 0 and result["bundled_scripts_match"] and result["source_controls_count"] == 20 and result["source_controls_passed"]
+        passed = result["compile_exit"] == 0 and result["ad_hoc_signature_exit"] == 0 and result["signature_verification_exit"] == 0 and result["bundled_scripts_match"] and result["source_controls_count"] == 22 and result["source_controls_passed"]
     elif args.action == "controls":
         modes = args.control_modes.split(",")
         allowed = {"trust", "comparison-controls", "offline", "image-audit-control", "gallery-control", "gallery-limit-control", "gallery-version-control", "document-token-control", "navigation-replacement-control", "proxy-negative", "origin-negative", "stale-navigation", "proxy-health-control", "health-control"}

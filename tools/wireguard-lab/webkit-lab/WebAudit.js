@@ -56,7 +56,7 @@
   addEventListener('unhandledrejection', () => s.rejectedPromises++);
   try { s.paintSupported = PerformanceObserver.supportedEntryTypes.includes('paint'); } catch (_) {}
   performance.setResourceTimingBufferSize(3000);
-  s.snapshot = (galleryMode = false) => {
+  s.snapshot = (galleryMode = false, imageScope = 'gallery') => {
     check();
     const resources = performance.getEntriesByType('resource'), types = {}, protocols = {}, status = {}, imageResources = new Map();
     const allowedTypes = new Set(['script', 'css', 'img', 'fetch', 'xmlhttprequest', 'link', 'iframe', 'other']);
@@ -101,7 +101,8 @@
     if (galleryMode) {
       // A source-free DOM decoration is not a downloaded gallery image. Deferred
       // src/srcset elements remain pending until an actual source is selected.
-      const candidates = [...document.querySelectorAll('.gallerybox img')].filter(i => rendered(i)
+      const scopeImages = imageScope === 'article' ? document.images : document.querySelectorAll('.gallerybox img');
+      const candidates = [...scopeImages].filter(i => rendered(i)
         && (source(i) || (i.getAttribute('srcset') || '').trim() || (i.getAttribute('data-src') || i.getAttribute('data-original') || '').trim()));
       const current = new Set();
       for (const i of candidates) {
@@ -129,6 +130,7 @@
       const stableMs = s.galleryStableSince === null ? 0 : Math.max(0, performance.now() - s.galleryStableSince);
       const complete = !s.galleryOverflow && ledger.length > 0 && candidates.length > 0 && bottom && pending === 0 && failed === 0 && detachedUnresolved === 0 && unvisited === 0 && stableMs >= 2000;
       result.gallery = {scope: 'Observed source versions of current-document gallery images; no next-page navigation', limit: MAX_IMAGES,
+        elementScope: imageScope === 'article' ? 'all rendered article images' : 'gallerybox images',
         countingUnit: 'observed_image_version',
         discovered: ledger.length, currentCandidates: candidates.length, exceededLimit: s.galleryOverflow,
         loaded: ledger.filter(x => x.state.loaded).length, failed, pending, detachedUnresolved, unvisited,

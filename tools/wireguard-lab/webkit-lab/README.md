@@ -130,3 +130,20 @@ throughput is measured separately by the authenticated load harness.
 purposes without network requests. Existing strict CA/hostname/time controls
 remain applicable. Compilation and control receipts must precede public runs.
 
+
+
+## Direct-page findings and exact follow-up (29 November)
+
+The first strict direct baseline is retained unchanged. Wikipedia's57 pending
+images were all off-screen, lazy and not yet requested after the single viewport
+scroll. Wikipedia now uses the same bounded full-page scroll/decoding ledger as
+the gallery, over all rendered article images. No pending-image check was waived.
+
+The fixed Google test family may perform at most4 explicitly classified HTTPS
+service document replacements on pinned Google origins/paths. Each replacement
+gets a new WKNavigation identity, empty document-token/measurement state and
+generation fencing; the original overall deadline remains. All metrics belong
+to the final committed document, with total entry elapsed time separately kept.
+Health and local replacement negatives retain their strict no-replacement rule.
+Consent and CAPTCHA still fail content acceptance and are not treated as search
+results. No cookies, final URLs, query strings or DOM text are retained.
