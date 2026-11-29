@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "actual_source": "5e252f1f0ea6ab8eb2c1a97cd944171b69b64a45",
+  "runtime_identity": "76d1a4f6ac07ac2aa67883e1a50b1883f1522d0c83dfda3a3962952e7bb90e07",
+  "files": {
+    "raw/run/summary.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-shutdown/summary.json",
+      "bytes": 36773,
+      "sha256": "daf6fda47bb1994a7a6f4cbce1f2eb562c612076bf81d5eca7ec4f62030ab281"
+    },
+    "raw/run/approved-plan.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-shutdown/approved-plan.json",
+      "bytes": 8184,
+      "sha256": "a9e541402811eaaff1805c225c6b71f3510070aa3b2f3c801f2dd6743caffa16"
+    },
+    "raw/run/shutdown-5e252f1-01-shutdown/shutdown-5e252f1-01-shutdown-stop.log": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-shutdown/shutdown-5e252f1-01-shutdown/shutdown-5e252f1-01-shutdown-stop.log",
+      "bytes": 76,
+      "sha256": "9ac168dde1b5fbb6ab15a9890246df244517c3cff486276f466fa3ee06bfa28a"
+    },
+    "raw/run/shutdown-5e252f1-01-shutdown/resources.jsonl": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-shutdown/shutdown-5e252f1-01-shutdown/resources.jsonl",
+      "bytes": 11506,
+      "sha256": "9d5b076dabe2fe1427e3c3698ab5bc8f27344b4199e5143131b67d1ee42b20f1"
+    },
+    "raw/run/shutdown-5e252f1-01-shutdown/startup.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-shutdown/shutdown-5e252f1-01-shutdown/startup.json",
+      "bytes": 668,
+      "sha256": "92fede1b84b2a700e16c1221e1f7f9e89e5e41f17cf2b01dff73b37a3848fe4d"
+    },
+    "raw/phase/start.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/start.json",
+      "bytes": 1083,
+      "sha256": "61c6f98fa2cfe10b1e3e80475fb4a60f39bd5df34dfc6bbc5a226e3dce6a34fd"
+    },
+    "raw/phase/runtime/runtime-manifest.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "33eda50a977edc39c7f872ff1af40584519f30c4e540098d02ba7d5e08c58e34"
+    },
+    "raw/phase/diagnostics/transport.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/diagnostics/transport.json",
+      "bytes": 1454,
+      "sha256": "d948621023e37ed57c18f059691b6b2fcf9d2f3dfae9ff229cbba0b80a5019cd"
+    },
+    "raw/phase/diagnostics/transport-lifecycle.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/diagnostics/transport-lifecycle.json",
+      "bytes": 831,
+      "sha256": "dbf36d5636b6a7bbc63b94fdc6e0aa17a2e17946159c4be7bf1a66f4a4cf3718"
+    },
+    "raw/phase/diagnostics/unit-exit.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/diagnostics/unit-exit.json",
+      "bytes": 433,
+      "sha256": "dcf1111cf86f29e1cfbec6653d1469b52852a94c7519b1e35fdd7b6c18c83c8a"
+    },
+    "raw/phase/diagnostics/cancellation/cancellation-observer.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/shutdown-5e252f1-01-shutdown/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 2463,
+      "sha256": "d6a8d5be0aa979770006465c87258b7fa63afec45c3935d07b4f098307906217"
+    },
+    "raw/client/summary.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/shutdown-5e252f1-01-shutdown-stop/summary.json",
+      "bytes": 11647,
+      "sha256": "3174023326303bcf3e44989d6152bfc69deedbd7bb203e164d7ba0017d02129b"
+    },
+    "raw/client/shutdown-issued.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/shutdown-5e252f1-01-shutdown-stop/shutdown-issued.json",
+      "bytes": 140,
+      "sha256": "3dff642e93863c10ac4b752cd9099a524ad02c509f0ea63d0006676d201cf8c4"
+    },
+    "raw/client/active-ready.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/shutdown-5e252f1-01-shutdown-stop/active-ready.json",
+      "bytes": 3468,
+      "sha256": "1702c61d7674a6fddbe0cbb5fb88338b9fa5aade681660e454ed1020640eeeef"
+    },
+    "raw/final-plan-5e252f1-shutdown-review-01.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-plan-5e252f1-shutdown-review-01.json",
+      "bytes": 8183,
+      "sha256": "23528d3ec3756ba5bbf224cac1569d8e379bfe568d180904f5eb86550154f994"
+    },
+    "raw/final-shutdown-5e252f1-01-dispatch.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/final-shutdown-5e252f1-01-dispatch.json",
+      "bytes": 1515,
+      "sha256": "f50f09be64fb6a0559a572a72fa03f22442a9a1204a4697cb9d29ed2404c2f0e"
+    },
+    "raw/shutdown-5e252f1-01-supervisor.log": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/shutdown-5e252f1-01-supervisor.log",
+      "bytes": 158,
+      "sha256": "3d0ac88fe197b11a4209ca10c16429c00c3bf0e31357cb57f8d9e34580dbca49"
+    },
+    "raw/oracle/failure-placeholders.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/failure-placeholders.json",
+      "bytes": 28674,
+      "sha256": "d8c4a52894cc28173feeaf386c35179bbb31770d4b6638453437d505f12cde7e"
+    },
+    "raw/oracle/fixtures-public.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/fixtures-public.json",
+      "bytes": 71260,
+      "sha256": "5b5c8d828db43eda0e256e06a5d314044d0e5e6269211c715de71d5d7b6406ce"
+    },
+    "raw/oracle/preparation-receipt.json": {
+      "source_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/preparation-receipt.json",
+      "bytes": 6823,
+      "sha256": "4ca99d3b092855012e0906802d19df8d41a8b2e465f21b54d20771622033e792"
+    }
+  }
+}
