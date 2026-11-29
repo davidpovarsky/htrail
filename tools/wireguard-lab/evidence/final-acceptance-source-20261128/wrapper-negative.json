@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "passed": false,
+  "stage": "post-control-configuration-read",
+  "error_class": "PermissionError",
+  "reason": "Source owner ubuntu cannot read protected production configuration. Source permissions were not changed; plan preparation/execution is a root-only lab operation. Initial control logs are retained; the wrapper did not persist final individual exit codes.",
+  "logs": [
+    {
+      "path": "tools/wireguard-lab/evidence/final-acceptance-source-20261128/control-0.log",
+      "sha256": "7b4cb271cf421ca24ab93b4db7d0b10cc6b8aab6703a315bb853b46e3d36f93b"
+    }
+  ]
+}

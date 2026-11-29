@@ -39,6 +39,9 @@ function request(client,fixture,kind,cancel=false){
   const finish=error=>{if(terminal)return;terminal=true;clearTimeout(timer);clearTimeout(cancelTimer);const hash=sha(Buffer.concat(chunks));
    const action=headers['x-local-image-filter']||null,reason=headers['x-local-image-filter-reason']||null;
    const row={id,fixture:fixture?.index??null,kind,cancel_requested:cancel,status,elapsed_ms:+(performance.now()-began).toFixed(2),bytes:size,sha256:hash,action,reason,cache:headers['x-pureline-cache']||null,error};
+   // A reset cannot exempt a full original payload from the safety assertion.
+   const unsafeOriginal=fixture&&hash===fixture.sha256&&(action!=='allow'||fixture.action!=='allow');
+   if(unsafeOriginal){row.unsafe_original=true;result.unsafe_originals++;terminalError='unsafe_original';done=true;}
    if(cancel&&error==='intentional_cancel'){result.cancellations++;}
    else if(error){result.transport_errors++;}
    else if(fixture){
@@ -49,7 +52,7 @@ function request(client,fixture,kind,cancel=false){
       &&String(headers['content-type']||'').split(';')[0].trim()==='image/png'
       &&(fixedPlaceholders.has(hash)||dimensionPlaceholders.get(fixture.index)===hash);
     row.correct=correct;row.unsafe_original=unsafe;row.placeholder=placeholder;
-    if(unsafe){result.unsafe_originals++;terminalError='unsafe_original';done=true;}
+    if(unsafe){/* Counted above, including streams subsequently reset. */}
     else if(correct)result.correct++;
     else if(placeholder)result.placeholders++;
     else result.incorrect_outputs++;

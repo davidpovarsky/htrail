@@ -23,6 +23,25 @@ const fixedPlaceholders=new Set(Object.values(placeholderManifest.fixed));
 const dimensionPlaceholders=new Map(placeholderManifest.rows.map(row=>[row.index,row.sha256]));
 const prefix='/pureline-acceptance-20261128/';
 const percent=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.ceil(a.length*p)-1)]:null;
+const observerPath=process.env.PURELINE_LAB_CANCELLATION_OBSERVER;
+const expectedManifest=process.env.PURELINE_RUNTIME_MANIFEST_ID;
+if(observerPath&&(!observerPath.startsWith(root+'/phases/')||!observerPath.endsWith('/diagnostics/cancellation/cancellation-observer.json')||!/^[a-f0-9]{64}$/.test(expectedManifest||'')))throw Error('bounded_observer_identity_required');
+function observe(){
+  const value=JSON.parse(fs.readFileSync(observerPath));
+  if(value.runtime_manifest!==expectedManifest||value.observation_errors!==0||!value.pool)throw Error('observer_identity_or_error');
+  return {monotonic:value.monotonic,runtime_manifest:value.runtime_manifest,pool:value.pool};
+}
+async function freshIdle(){
+  if(!observerPath)return null;
+  const after=observe().monotonic,deadline=performance.now()+5000;
+  while(performance.now()<deadline){
+    const value=observe(),pool=value.pool;
+    if(value.monotonic>after&&pool.admitted===0&&pool.exchanges===0&&pool.inflight===0&&pool.drain_leases===0&&pool.metrics.active===0)return value;
+    await new Promise(resolve=>setTimeout(resolve,25));
+  }
+  throw Error('fresh_idle_observation_deadline');
+}
+const workerIdentity=value=>JSON.stringify(value?.pool.workers.map(row=>[row.slot,row.pid,row.generation]));
 async function health(){try{return await(await fetch('http://127.0.0.1:'+proxyPort+'/__pureline_lab_health',{signal:AbortSignal.timeout(3000)})).json();}catch{return{unavailable:true};}}
 async function session(){
   const socket=await new Promise((resolve,reject)=>{
@@ -72,19 +91,34 @@ function get(client,fixture,requestIndex,control){
     scope:(proxyPort===18822?'HTTP/2 direct regular-proxy control without WireGuard. ':'HTTP/2 multiplexed requests through real encrypted WireGuard lab. ')+'Public frozen corpus; not a new independent quality denominator or physical iPad test.',cache_fresh_at_start:fresh,health_before:await health(),bursts:[]};
   try{
     for(const n of counts){
-      for(const kind of [fresh?'distinct-cold':'distinct-first-pass','distinct-warm','distinct-second-repeat','duplicate']){
+      let priorDistinctComplete=false;
+      for(const kind of [fresh?'distinct-cold':'distinct-first-pass','distinct-first-repeat','distinct-second-repeat','duplicate']){
+        const observedBefore=await freshIdle();
         const client=await session(),critical=await session();
         const began=performance.now();
         const requests=[];
         for(let i=0;i<n;i++)requests.push(get(client,fixtures[kind==='duplicate'?239:i],i,null));
         const controls=await Promise.all(['document.html','style.css','script.js'].map((c,i)=>get(critical,null,i,c)));
         const rows=await Promise.all(requests);
+        const elapsed=+(performance.now()-began).toFixed(2);
         client.close();critical.close();
-        const row={count:n,kind,elapsed_ms:+(performance.now()-began).toFixed(2),
+        const observedAfter=await freshIdle();
+        const row={count:n,kind,elapsed_ms:elapsed,
           successful_http:rows.filter(r=>r.status===200&&!r.error).length,transport_errors:rows.filter(r=>r.error).length,
           correct_outputs:rows.filter(r=>r.output_matches_baseline).length,unsafe_originals:rows.filter(r=>r.original_before_verdict).length,
           placeholders:rows.filter(r=>r.placeholder).length,incorrect_outputs:rows.filter(r=>!r.error&&!r.output_matches_baseline&&!r.placeholder).length,p50_ms:percent(rows.map(r=>r.elapsed_ms),.5),p95_ms:percent(rows.map(r=>r.elapsed_ms),.95),
           controls,rows};
+        row.observer_before=observedBefore;
+        row.observer_after=observedAfter;
+        row.actual_inspections_delta=observedBefore&&observedAfter?
+          observedAfter.pool.metrics.completed-observedBefore.pool.metrics.completed:null;
+        row.observer_workers_unchanged=!!observedBefore&&workerIdentity(observedBefore)===workerIdentity(observedAfter);
+        row.prior_distinct_pass_complete=priorDistinctComplete;
+        row.fully_primed_parent_cache_repeat=kind==='distinct-second-repeat'&&priorDistinctComplete
+          &&row.correct_outputs===n&&rows.every(r=>r.cache==='parent-hit');
+        row.cache_counts=Object.fromEntries([...new Set(rows.map(r=>r.cache||'none'))]
+          .map(key=>[key,rows.filter(r=>(r.cache||'none')===key).length]));
+        if(kind!=='duplicate')priorDistinctComplete=row.correct_outputs===n;
         result.bursts.push(row);fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(result,null,2)+'\n');
         console.log(JSON.stringify({count:n,kind,elapsed_ms:row.elapsed_ms,http:row.successful_http,errors:row.transport_errors,correct:row.correct_outputs,unsafe:row.unsafe_originals,p95:row.p95_ms}));
       }

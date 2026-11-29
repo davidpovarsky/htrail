@@ -75,14 +75,22 @@ def stage_candidate(destination):
     return identity
 
 def main():
-    global LAB, BASE_PORT
+    global LAB, BASE_PORT, ROOT
     ap = argparse.ArgumentParser()
     ap.add_argument('kind', choices=['v6', 'candidate', 'none'])
     ap.add_argument('generation')
     ap.add_argument('--lab-root', default=str(LAB))
     ap.add_argument('--base-port',type=int,default=BASE_PORT)
     ap.add_argument('--http3-mode', choices=['tcp', 'auto'], default='tcp')
+    ap.add_argument('--source-root', default=str(ROOT))
+    ap.add_argument('--expected-source')
+    ap.add_argument('--expected-manifest')
+    ap.add_argument('--expected-config-sha256')
+    ap.add_argument('--cancellation-observer', action='store_true')
     args = ap.parse_args()
+    ROOT = Path(args.source_root).resolve()
+    assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
+                              '/mnt/development/projects/pureline-acceptance-final-20261128']
     LAB=Path(args.lab_root)
     assert str(LAB) in ['/mnt/development/projects/pureline-acceptance-lab-20261128',
                         '/mnt/development/projects/pureline-throughput-lab-20261128']
@@ -90,6 +98,11 @@ def main():
     assert BASE_PORT in [18720,18820]
     if not re.fullmatch(r'[a-z0-9-]{1,60}', args.generation):
         raise SystemExit('Invalid generation')
+    source_head = subprocess.check_output(['runuser','-u','ubuntu','--','git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    if args.expected_source and source_head != args.expected_source:
+        raise SystemExit('Expected source commit mismatch')
+    if args.cancellation_observer and (args.kind != 'candidate' or not args.expected_source or not args.expected_manifest):
+        raise SystemExit('Observer requires a bound candidate source and manifest')
     phase = LAB / 'phases' / args.generation
     if phase.exists():
         raise SystemExit('Fresh phase directory required')
@@ -110,7 +123,17 @@ def main():
         control_identity = {'scope': 'isolated unfiltered transport control v2', 'files': control_files}
         identity = hashlib.sha256(json.dumps(control_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         (phase/'transport-control-manifest.json').write_text(json.dumps({**control_identity, 'identity': identity}, indent=2)+'\n')
+    if args.expected_manifest and identity != args.expected_manifest:
+        raise SystemExit('Expected runtime manifest mismatch before service start')
+    observer = None
+    if args.cancellation_observer:
+        observer = phase / 'lab_cancellation_observer.py'
+        shutil.copy2(ROOT / 'tools/wireguard-lab/lab_cancellation_observer.py', observer)
+        shutil.copy2(ROOT / 'tools/wireguard-lab/lab_unit_exit.py', phase / 'lab_unit_exit.py')
+        (phase / 'diagnostics/cancellation').mkdir(mode=0o700)
     config = (V6 / 'production.toml').read_text()
+    if args.expected_config_sha256 and hashlib.sha256(config.encode()).hexdigest() != args.expected_config_sha256:
+        raise SystemExit('Expected configuration mismatch before service start')
     config = config.replace('/srv/pureline-poc/cache/20261127-wireguard-header-bounded-v6/decisions.sqlite3', str(phase/'cache/decisions.sqlite3'))
     config = config.replace('/srv/pureline-poc/diagnostics/20261127-wireguard-header-bounded-v6', str(phase/'diagnostics'))
     if args.kind == 'candidate':
@@ -152,13 +175,24 @@ def main():
         argv += ['--set', 'http3=false', '-s', str(ROOT/'tools/wireguard-lab/lab_transport_health.py')]
     else:
         argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
+    if observer is not None:
+        executable = argv.index(MITM)
+        argv[executable:executable] = [
+            '--setenv=PURELINE_LAB_OBSERVED_RUNTIME='+str(package),
+            '--setenv=PURELINE_LAB_CANCELLATION_OBSERVER='+str(phase/'diagnostics/cancellation'),
+            '--property=ExecStopPost=/usr/bin/python3 '+str(phase/'lab_unit_exit.py')+
+                ' --phase='+str(phase)+' --unit='+unit+' --manifest='+identity]
+        # The lab observer is last and never closes filter/transports itself.
+        argv += ['-s', str(observer)]
     subprocess.run(argv, check=True, timeout=20)
     receipt = {'schema': 1, 'kind': args.kind, 'generation': args.generation, 'unit': unit,
                'phase': str(phase), 'runtime': str(package) if package else None, 'runtime_manifest': identity,
                'base_port':BASE_PORT,
                'http3_mode':args.http3_mode if args.kind == 'candidate' else 'unchanged',
                'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
-               'source': subprocess.check_output(['runuser','-u','ubuntu','--','git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+               'source': source_head,
+               'cancellation_observer_sha256': hashlib.sha256(observer.read_bytes()).hexdigest() if observer else None,
+               'exit_recorder_sha256': hashlib.sha256((phase/'lab_unit_exit.py').read_bytes()).hexdigest() if observer else None,
                'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,
                'memory_high_bytes':1536*1024**2,'oom_score_adjust':700,'oom_policy':'stop',
                'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
