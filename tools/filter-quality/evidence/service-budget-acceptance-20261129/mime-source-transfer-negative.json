@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_31c3406494f2442fb6dc15286b7c7005/script.py"
+  ],
+  "output": "File \"/mnt/development/projects/pureline-service-budget-acceptance-20261129/tools/wireguard-lab/prepare_v6_load_expectations.py\", line 43\n    'downstream/pureline_addon_v2.py': ('5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163', 'root embedded lifetime and explicit image-destination/MIME/error-body gate; ordinary 2xx raster inference and rewriting retained'),\\n    'downstream/http_input.py': ('c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5', 'root bounded request destination/Accept hints add required inspection for misleading origin MIME; no decoder/model/policy changes'),\n                                                                                                                                                                                                                                                 ^\nSyntaxError: unexpected character after line continuation character\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '-m', 'py_compile', '/mnt/development/projects/pureline-service-budget-acceptance-20261129/tools/wireguard-lab/prepare_v6_load_expectations.py']' returned non-zero exit status 1.",
+  "duration": 0.43,
+  "returncode": 1,
+  "_notice": "You have 1 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_8829efcbb38b4f1b"
+}

@@ -36,11 +36,12 @@ ALLOWED_SOURCES = {Path('/mnt/development/projects/pureline-integration-20261128
     Path('/mnt/development/projects/pureline-service-budget-acceptance-20261129')}
 
 # Every classifier/geometry/format file must remain exact to the actual V6
-# runtime. These five separately reviewed deltas change scheduling/HTTP lifetime
+# runtime. These six separately reviewed deltas change scheduling/HTTP lifetime
 # only; the three new modules are also pinned, never implicitly whitelisted.
 APPROVED_RUNTIME_DELTAS = {
     'downstream/pureline_addon_candidate.py': ('8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0', 'ea21fb7 immutable service clocks, inspected-output delivery and charge ownership'),
-    'downstream/pureline_addon_v2.py': ('7d0aa3992def6e6fbe1554c8171b4da9ad3272958f01f29528f7c2f26cbbe5b0', 'root embedded-image routing/lifetime; ordinary image inference and rewrites retained'),
+    'downstream/pureline_addon_v2.py': ('5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163', 'root embedded lifetime and explicit image-destination/MIME/error-body gate; ordinary 2xx raster inference and rewriting retained'),
+    'downstream/http_input.py': ('c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5', 'root bounded request destination/Accept hints add required inspection for misleading origin MIME; no decoder/model/policy changes'),
     'downstream/process_pool.py': ('26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123', 'ea21fb7 separate queue/execution clocks and reviewed owned cancellation release'),
     'downstream/http_body_bounds.py': ('44489ecfc84e0317a462e9d31e64af6479909c6bc240057df92a793cc58eaf4d', 'actual HTTP body deadline/completion boundary; no classifier or rewrite changes'),
     'downstream/fair_admission.py': ('d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0', 'absolute bounded header-admission deadline checks'),

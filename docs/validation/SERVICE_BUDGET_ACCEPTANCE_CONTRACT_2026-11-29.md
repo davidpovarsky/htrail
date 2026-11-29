@@ -77,3 +77,20 @@ verified all 240 rows and 28 runtime/resource files. Only index 72,
 `randomuser-men-03`, changes output from the V5 predecessor (ALLOW to BLUR).
 The V6 report still has `passed=false` and that regression remains in the proof.
 This preparation read no image pixels and loaded or called no model.
+
+### Explicit MIME-routing source delta
+
+The V6 preparer additionally pins the root-reviewed `http_input.py` hash
+`c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5`
+and base addon hash
+`5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163`.
+Read-only comparison confirms an additional required-inspection signal for
+wrong-MIME image destinations, bounded Accept parsing, safe non-2xx handling
+and removal of untrusted origin verdict headers. The fixed correctly labelled
+2xx raster pipeline and all classifier/geometry/format sources remain unchanged.
+Eight V6 provenance controls passed after these exact allowlist changes. The
+initial source-transfer newline typo failed compilation before execution; its
+negative output is retained and the corrected file matches the local source
+SHA256 `74f68d66c1757fdb88da5c4e3ee1455479d3625fe34ea3171c346dbd20fc1d75`.
+A read-only peer review found no concrete false-pass or effective-limit readback
+blocker. That review and the pure controls are not actual load acceptance.
