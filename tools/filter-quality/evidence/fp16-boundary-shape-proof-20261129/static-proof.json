@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T00:18:49.045616+00:00",
+  "plan_sha256": "2bc636d2bb703975bc99527ea0d63445ff1910b642148582dfd7a287cad0ccbe",
+  "proof_script_sha256": "5a584d1df8ddecf2dc182c93d0e4c221280c4f67abdc5a135e972f8cc6df250d",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-boundary-shape-proof-20261129-01.service"
+  },
+  "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "passed": true,
+  "tooling": {
+    "dependency_manifest_sha256": "18869d2e92c7c6e905ce9e1f25445f63b0c4d8d2928c00a5a3938bc2f0d301ca",
+    "importable_files_verified": 1061,
+    "onnx_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx/__init__.py",
+    "onnx_source_sha256": "d2a331a929d3697ab293c03c6e12a5483703965cff6dcfb435fb89981b3e9850",
+    "onnx_version": "1.17.0",
+    "distribution_metadata_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx-1.17.0.dist-info/METADATA",
+    "distribution_metadata_sha256": "b1a48597a3dad5c3e62a70a914a9ceb10020366af0e54ccc4c1c3a282b615f57",
+    "runtime_modules_before": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_after": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_unchanged": true,
+    "package_install_or_active_environment_mutation": false
+  },
+  "previous_selection_error": "unknown-terminal-shape-or-type:/Expand_output_0",
+  "shape_proof": {
+    "schema": 1,
+    "check_type": true,
+    "strict_mode": true,
+    "data_prop": true,
+    "unchanged_computation_sha256_excluding_only_intermediate_value_info": "0813e7e512d80f3a37340ecd62ccb346fb311e14d19d1e99704174abd8f85e73",
+    "source_model_unchanged": true,
+    "shape_proofs": [
+      {
+        "expand_node": "/Expand",
+        "expand_output": "/Expand_output_0",
+        "shape_node": "/Shape",
+        "shape_source_tensor": "/visual/trunk/head/fc/Gemm_output_0",
+        "shape_source_descriptor": {
+          "name": "/visual/trunk/head/fc/Gemm_output_0",
+          "dtype": 10,
+          "shape": [
+            1,
+            512
+          ],
+          "bytes": 1024
+        },
+        "expand_data_descriptor": {
+          "name": "/Clip_output_0",
+          "dtype": 10,
+          "shape": [
+            1,
+            1
+          ],
+          "bytes": 2
+        },
+        "raw_output_descriptor": null,
+        "onnx_inferred_descriptor": {
+          "name": "/Expand_output_0",
+          "dtype": 10,
+          "shape": [
+            1,
+            512
+          ],
+          "bytes": 1024
+        },
+        "proved_descriptor": {
+          "name": "/Expand_output_0",
+          "dtype": 10,
+          "shape": [
+            1,
+            512
+          ],
+          "bytes": 1024
+        },
+        "expand_schema_since_version": 13,
+        "type_proof": "Expand preserves its input type parameter T",
+        "dimension_proof": "Exact multidirectional broadcast with full Shape of statically known input",
+        "metadata_only": true
+      }
+    ],
+    "descriptor_additions_only": [
+      "/Expand_output_0"
+    ],
+    "model_sessions": 0,
+    "model_calls": 0
+  },
+  "selected": [
+    {
+      "name": "/visual/trunk/stem/stem.2/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        80,
+        64,
+        64
+      ],
+      "bytes": 1310720,
+      "producer": "/visual/trunk/stem/stem.2/act/Mul_1",
+      "op_type": "Mul",
+      "topological_index": 246,
+      "selection_reason": "stem"
+    },
+    {
+      "name": "/visual/trunk/stages.0/blocks/blocks.3/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        80,
+        64,
+        64
+      ],
+      "bytes": 655360,
+      "producer": "/visual/trunk/stages.0/blocks/blocks.3/Add",
+      "op_type": "Add",
+      "topological_index": 299,
+      "selection_reason": "stage-0"
+    },
+    {
+      "name": "/visual/trunk/stages.1/blocks/blocks.11/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        160,
+        32,
+        32
+      ],
+      "bytes": 327680,
+      "producer": "/visual/trunk/stages.1/blocks/blocks.11/Add",
+      "op_type": "Add",
+      "topological_index": 471,
+      "selection_reason": "stage-1"
+    },
+    {
+      "name": "/visual/trunk/stages.2/blocks/blocks.23/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        320,
+        16,
+        16
+      ],
+      "bytes": 163840,
+      "producer": "/visual/trunk/stages.2/blocks/blocks.23/Add",
+      "op_type": "Add",
+      "topological_index": 809,
+      "selection_reason": "stage-2"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "bytes": 81920,
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add_1",
+      "op_type": "Add",
+      "topological_index": 1100,
+      "selection_reason": "stage-3"
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "bytes": 327680,
+      "producer": "/visual/trunk/final_conv/act/Mul_1",
+      "op_type": "Mul",
+      "topological_index": 1117,
+      "selection_reason": "final-convolution"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "/visual/trunk/head/fc/Gemm",
+      "op_type": "Gemm",
+      "topological_index": 1122,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16_node",
+      "op_type": "Cast",
+      "topological_index": 1123,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32_node",
+      "op_type": "Cast",
+      "topological_index": 1125,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/ReduceL2_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 4,
+      "producer": "/ReduceL2",
+      "op_type": "ReduceL2",
+      "topological_index": 1126,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/ReduceL2_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 2,
+      "producer": "/ReduceL2_output_0_cast_to_fp16_node",
+      "op_type": "Cast",
+      "topological_index": 1127,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/Clip_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 2,
+      "producer": "/Clip",
+      "op_type": "Clip",
+      "topological_index": 1128,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/Expand_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/Expand",
+      "op_type": "Expand",
+      "topological_index": 1129,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "graph_output_cast_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/Div",
+      "op_type": "Div",
+      "topological_index": 1130,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "embedding",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "graph_output_cast0",
+      "op_type": "Cast",
+      "topological_index": 1131,
+      "selection_reason": "final-normalization-dependency"
+    }
+  ],
+  "selected_output_bytes": 2876424,
+  "selected_output_count": 15,
+  "source_model_sha256_before": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "source_model_sha256_after": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "finished_utc": "2026-11-29T00:18:55.788673+00:00",
+  "wall_seconds": 6.7428470104932785,
+  "peak_rss_kib": 488388,
+  "cgroup_memory_peak_bytes": 605671424,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}
