@@ -1,0 +1,9 @@
+{"phase": "default-budget", "returncode": 0, "passed": true, "cases": 10, "receipt_sha256": "8abe206bcbb3c78d791a1dd1a779e65b9be61d70545bf5be08c49240c141fa39"}
+{"phase": "default-cancellation", "returncode": 0, "passed": true, "cases": 17, "receipt_sha256": "09c6aae0f8dbca986533cd9ff701d4d2669ebf12eb5a040a2220f2b98d8d6d4b"}
+{"phase": "default-ownership", "returncode": 0, "passed": true, "cases": 7, "receipt_sha256": "899067588c183fab36189c58958cb345d79f3f874d6fd42c0df8cc4aef0db3da"}
+{"phase": "eager-budget", "returncode": 0, "passed": true, "cases": 10, "receipt_sha256": "58b4a144e2c68216046b78acf185a94929277588bda5754fb74b37579a154f81"}
+{"phase": "eager-cancellation", "returncode": 0, "passed": true, "cases": 17, "receipt_sha256": "71a47d7b21eb59b5c8bf4806a101699fc9f9580efbc12da64b8bc474ed85d594"}
+{"phase": "eager-ownership", "returncode": 0, "passed": true, "cases": 7, "receipt_sha256": "16e5810c62e1e1fd2cec7f8133461e35dffd8fee9e7fcce6e11f785261a0fac5"}
+{"phase": "pinned-hooks", "returncode": 0, "passed": true, "cases": 6, "receipt_sha256": "0e0cc9e33d693b6b2240dd502f9598d2e30da5bf6909472685f579d71cb080ae"}
+{"phase": "terminal-race", "returncode": 0, "passed": true, "cases": 2, "receipt_sha256": "d3fbd9a0cc73f83c21988639f50c905c6d8dc6e4d31fde74b6eefcd302ddf948"}
+{"passed": true, "phases": 8, "summary": "/srv/pureline-poc/quality-20261128/eager-publication-controls-20261129-01/summary.json"}
