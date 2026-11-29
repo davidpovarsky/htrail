@@ -1,0 +1,22 @@
+{
+  "unit": "pureline-native-close-controls-20261129-01.service",
+  "runner_sha256": "94539b59c620710325fa7052ad1b21ed997b142f29a02919fbf0b99c7361e57a",
+  "command": [
+    "systemd-run",
+    "--unit=pureline-native-close-controls-20261129-01.service",
+    "--uid=chatgpt-agent",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=CPUQuota=100%",
+    "--property=MemoryHigh=192M",
+    "--property=MemoryMax=256M",
+    "--property=TasksMax=32",
+    "--property=RuntimeMaxSec=30",
+    "--property=KillMode=control-group",
+    "--property=OOMScoreAdjust=700",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "/srv/pureline-poc/.venv/bin/python",
+    "/tmp/pureline-native-close-sourcefix-20261129-01/run-controls.py"
+  ],
+  "dispatch": "Running as unit: pureline-native-close-controls-20261129-01.service; invocation ID: e73b936938dd421c84503a0cf99339d5\n"
+}

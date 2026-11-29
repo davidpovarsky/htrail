@@ -401,7 +401,7 @@ def execute(plan, mode, label, output, *, plan_digest=None, approved_slot=None):
               'approved_cpu_slot': approved_slot,
               'source_commit': plan['source_commit'], 'runtime_manifest': plan['runtime_recipe']['identity'],
               'passed': False, 'phases': []}
-    phases = [(mode, None)] if mode in {'controls', 'ownership'} else [(str(n), n) for n in plan['counts']] if mode == 'matrix' else [('soak', None)]
+    phases = [(mode, None)] if mode in {'controls', 'ownership', 'shutdown'} else [(str(n), n) for n in plan['counts']] if mode == 'matrix' else [('soak', None)]
     try:
         for suffix, count in phases:
             generation = label + '-' + suffix
@@ -429,6 +429,7 @@ def execute(plan, mode, label, output, *, plan_digest=None, approved_slot=None):
                         assess_cancel(detail.get('before', {}), detail.get('after', {}), detail.get('observer', {})))
                     if not record['cancel']['passed'] or not detail.get('passed') or not record['cancel_assessment']['passed']:
                         raise RuntimeError('actual-cancel-ack-or-survivor-gate-failed')
+                if mode in {'controls', 'ownership', 'shutdown'}:
                     record['active_stop'] = run_traffic(phase, plan, watch, generation + '-stop',
                         'final_cancellation_control.cjs', {'PURELINE_FINAL_CONTROL_RUN': generation + '-stop',
                             'PURELINE_FINAL_CONTROL_MODE': 'active-stop'}, 90, active_stop=True)
@@ -497,7 +498,7 @@ def main():
     parser.add_argument('--expectations', type=Path)
     parser.add_argument('--cpu-weight', type=int, choices=[1000])
     parser.add_argument('--plan', type=Path)
-    parser.add_argument('--mode', choices=['controls', 'ownership', 'matrix', 'soak'])
+    parser.add_argument('--mode', choices=['controls', 'ownership', 'shutdown', 'matrix', 'soak'])
     parser.add_argument('--label')
     parser.add_argument('--approved-cpu-slot')
     args = parser.parse_args()

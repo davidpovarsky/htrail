@@ -338,6 +338,21 @@ def assess_shutdown(snapshot: dict, lifecycle: dict, unit: dict, exit_proof: dic
             lifecycle.get("wait_errors") != 0 or lifecycle.get("native_waits_requested", 0) < 1 or
             lifecycle.get("native_waits_requested") != lifecycle.get("native_waits_completed")):
         problems.append("native-wireguard-close-not-proven")
+    counts = ("native_servers", "native_streams", "native_server_joins_requested", "native_server_joins_completed",
+              "native_stream_api_waits_requested", "native_stream_api_waits_completed", "close_exception_count",
+              "known_server_closed_streams", "state_observation_errors")
+    if (not all(type(lifecycle.get(key)) is int and lifecycle[key] >= 0 for key in counts) or
+            lifecycle.get("native_server_joins_requested", 0) < 1 or
+            lifecycle.get("native_server_joins_requested") != lifecycle.get("native_servers") or
+            lifecycle.get("native_server_joins_completed") != lifecycle.get("native_server_joins_requested") or
+            lifecycle.get("native_stream_api_waits_requested") != lifecycle.get("native_streams") or
+            lifecycle.get("native_stream_api_waits_completed") != lifecycle.get("native_stream_api_waits_requested") or
+            lifecycle.get("native_stream_api_wait_is_noop") is not True or
+            lifecycle.get("state_observation_errors") != 0 or
+            lifecycle.get("close_exception_count") != lifecycle.get("known_server_closed_streams") or
+            lifecycle.get("native_waits_completed") !=
+                lifecycle.get("native_server_joins_completed", -1000) + lifecycle.get("native_stream_api_waits_completed", -1000)):
+        problems.append("real-native-server-join-not-proven")
     proof = exit_proof or {}
     if (unit.get("ActiveState") != "inactive" or str(unit.get("MainPID")) != "0" or
             type(snapshot.get('pid')) is not int or snapshot['pid'] <= 0 or

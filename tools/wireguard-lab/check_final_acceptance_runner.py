@@ -113,6 +113,29 @@ class StartupTests(unittest.TestCase):
 
 
 class SequencingTests(unittest.TestCase):
+    def test_shutdown_only_runs_one_active_stop_and_cannot_pass_missing_join(self):
+        for joined in (True, False):
+            watch = SimpleNamespace(check=lambda: None, stop_owned=lambda: {'stopped': True},
+                finish=lambda: {'host_guard_failure': None})
+            with tempfile.TemporaryDirectory() as directory, \
+                 patch.object(runner, 'verify_plan'), patch.object(runner, 'start_phase', return_value={'unit': 'owned'}) as start, \
+                 patch.object(runner, 'Watch', return_value=watch), patch.object(runner, 'await_ready', return_value={}), \
+                 patch.object(runner, 'restart_client'), \
+                 patch.object(runner, 'run_traffic', return_value={'passed': True, 'detail': {'passed': True}}) as traffic, \
+                 patch.object(runner, 'assess_ownership') as race, patch.object(runner, 'assess_cancel') as cancel, \
+                 patch.object(runner, 'shutdown_proof', return_value={'assessment': {'passed': joined}}):
+                result = runner.execute(plan(), 'shutdown', 'control', Path(directory))
+            self.assertEqual(start.call_count, 1)
+            traffic.assert_called_once()
+            self.assertEqual(traffic.call_args.args[5]['PURELINE_FINAL_CONTROL_MODE'], 'active-stop')
+            self.assertTrue(traffic.call_args.kwargs['active_stop'])
+            self.assertEqual(traffic.call_args.args[6], 90)
+            race.assert_not_called(); cancel.assert_not_called()
+            self.assertEqual(result['passed'], joined)
+            self.assertNotIn('cancel', result['phases'][0])
+            if not joined:
+                self.assertEqual(result['phases'][0]['error_code'], 'full-runtime-shutdown-gate-failed')
+
     def test_targeted_ownership_is_one_race_then_owned_active_stop_without_matrix(self):
         for broken in (False, True):
             calls = []

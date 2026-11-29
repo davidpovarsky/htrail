@@ -1,0 +1,19 @@
+test_done_runs_in_live_loop_and_receipt_never_copies_private_fields (__main__.Controls.test_done_runs_in_live_loop_and_receipt_never_copies_private_fields) ... ok
+test_exact_native_channel_close_error_needs_its_actual_server_join (__main__.Controls.test_exact_native_channel_close_error_needs_its_actual_server_join) ... ok
+test_exception_diagnostics_are_bounded_but_all_failures_remain_counted (__main__.Controls.test_exception_diagnostics_are_bounded_but_all_failures_remain_counted) ... ok
+test_half_closed_native_stream_still_receives_full_close (__main__.Controls.test_half_closed_native_stream_still_receives_full_close) ... ok
+test_hung_native_join_has_bounded_failure_and_is_not_counted_closed (__main__.Controls.test_hung_native_join_has_bounded_failure_and_is_not_counted_closed) ... ok
+test_idle_shutdown_waits_native_join (__main__.Controls.test_idle_shutdown_waits_native_join) ... ok
+test_newer_process_receipt_cannot_be_overwritten_by_old_shutdown (__main__.Controls.test_newer_process_receipt_cannot_be_overwritten_by_old_shutdown) ... ok
+test_queued_callback_at_server_join_is_rescanned_and_owned (__main__.Controls.test_queued_callback_at_server_join_is_rescanned_and_owned) ... ok
+test_reviewed_runtime_sources (__main__.Controls.test_reviewed_runtime_sources) ... ok
+test_server_join_cannot_hide_a_retained_owned_connection (__main__.Controls.test_server_join_cannot_hide_a_retained_owned_connection) ... ok
+test_stream_noop_or_closing_state_cannot_replace_a_hung_server_join (__main__.Controls.test_stream_noop_or_closing_state_cannot_replace_a_hung_server_join) ... ok
+test_streams_close_before_listeners_and_handlers_and_server_join_finishes (__main__.Controls.test_streams_close_before_listeners_and_handlers_and_server_join_finishes) ... ok
+test_unexpected_exception_or_invalid_state_remains_failure (__main__.Controls.test_unexpected_exception_or_invalid_state_remains_failure) ... ok
+test_unowned_upstream_and_wrong_mode_cannot_borrow_server_join_proof (__main__.Controls.test_unowned_upstream_and_wrong_mode_cannot_borrow_server_join_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.200s
+
+OK

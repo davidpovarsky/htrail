@@ -218,11 +218,33 @@ class ReceiptTests(unittest.TestCase):
             row["pid"] = None
         life = {"phase": "stopped", "success": True, "loop_running": True,
                 "pending_tasks": 0, "connections_end": 0, "close_errors": 0, "wait_errors": 0,
-                "native_waits_requested": 2, "native_waits_completed": 2}
+                "native_waits_requested": 2, "native_waits_completed": 2,
+                "native_servers": 1, "native_streams": 1,
+                "native_server_joins_requested": 1, "native_server_joins_completed": 1,
+                "native_stream_api_waits_requested": 1, "native_stream_api_waits_completed": 1,
+                "native_stream_api_wait_is_noop": True, "state_observation_errors": 0,
+                "close_exception_count": 0, "known_server_closed_streams": 0}
         unit = {"ActiveState": "inactive", "MainPID": "0", "Result": "success", "ExecMainStatus": "0"}
         proof = {'schema': 1, 'runtime_manifest': 'a' * 64, 'observed_parent_pid': 100,
                  'service_result': 'success', 'exit_code': 'exited', 'exit_status': '0'}
         self.assertTrue(assess_shutdown(value, life, unit, proof)["passed"])
+        for key in ('native_server_joins_requested', 'native_server_joins_completed',
+                    'native_stream_api_waits_requested', 'native_stream_api_waits_completed',
+                    'native_stream_api_wait_is_noop', 'close_exception_count',
+                    'known_server_closed_streams', 'state_observation_errors'):
+            missing = dict(life); missing.pop(key)
+            self.assertIn('real-native-server-join-not-proven', assess_shutdown(value, missing, unit, proof)['problems'])
+        for field, changed in [('native_server_joins_completed', 0), ('native_server_joins_completed', True),
+                               ('native_stream_api_waits_completed', 0), ('native_stream_api_wait_is_noop', False),
+                               ('close_exception_count', 1), ('state_observation_errors', 1)]:
+            negative = dict(life, **{field: changed})
+            self.assertFalse(assess_shutdown(value, negative, unit, proof)['passed'])
+        # A successful legacy aggregate can consist only of no-op stream calls.
+        stream_only = dict(life, native_server_joins_requested=0, native_server_joins_completed=0,
+                           native_streams=2, native_stream_api_waits_requested=2, native_stream_api_waits_completed=2)
+        self.assertFalse(assess_shutdown(value, stream_only, unit, proof)['passed'])
+        resolved = dict(life, close_exception_count=1, known_server_closed_streams=1)
+        self.assertTrue(assess_shutdown(value, resolved, unit, proof)['passed'])
         for container, field in [('pool', 'owned_inspections'), ('admission', 'inspection_releases'),
                                  ('admission', 'release_requested')]:
             for invalid in (None, 1, False):
