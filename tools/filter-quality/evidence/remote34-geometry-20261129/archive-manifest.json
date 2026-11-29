@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "artifact_copy_note": "Initial ubuntu direct read stopped on owned output permissions before copying any file or committing. Authorized Sentinel root read transferred exact public artifact bytes to the existing ubuntu writer; source permissions unchanged.",
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/result/contact-sheet.png",
+      "path": "contact-sheet.png",
+      "bytes": 2080631,
+      "sha256": "2a7d620fb84c6aef58a40b3693eb580308e98f17a545ef35dfe4cc4b80a5b91f"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/result/contact-sheet.jpg",
+      "path": "contact-sheet.jpg",
+      "bytes": 1150932,
+      "sha256": "ceb237dea3b0441adb2358f6d44747588cea1f5f058ffd3d122685234c77b037"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/result/geometry-manifest.json",
+      "path": "geometry-manifest.json",
+      "bytes": 88881,
+      "sha256": "c378df4a28b58bc5caa544db6ee8fe4c58afd7bc2614976a69e0b5ab4fa11cfb"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/cleanup-receipt.json",
+      "path": "cleanup-receipt.json",
+      "bytes": 676,
+      "sha256": "e66ce0cf55caa38f6da6a227af38a700766dd8f5b3166094d79d595db6ded43a"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/stdout.log",
+      "path": "stdout.log",
+      "bytes": 418,
+      "sha256": "325ba29480e6c1214c6d0825204d108f10a38ec16d6f0773993cbebd214e397d"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/remote34-geometry-20261129-01/stderr.log",
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
