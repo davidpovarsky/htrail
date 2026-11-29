@@ -51,7 +51,7 @@ enum ImageFilterProxyBridge {
             }
             if changed { recordEffectiveState(snapshot: snapshot, requested: requested, diagnostics: diagnostics, event: "direct filtering state changed") }
         } catch {
-            diagnostics.record(category: "configuration", event: "configuration rejected in PacketTunnel", details: ["error": String(describing: error)])
+            diagnostics.record(category: "configuration", event: "configuration rejected in PacketTunnel", details: ["failureCategory": "configuration_rejected"])
         }
     }
 
@@ -193,9 +193,10 @@ enum ImageFilterProxyBridge {
             )
             return BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: "blocked"))
         } catch {
-            logger.error("Direct image classification failed: \(String(describing: error), privacy: .public)")
+            let category = failureCategory(error)
+            logger.error("Direct image classification failed: \(category, privacy: .public)")
             diagnostics.record(category: "image-filter", event: "inference failure", details: [
-                "host": request.host, "error": String(describing: error),
+                "failureCategory": category,
                 "action": "safe-placeholder"
             ])
             guard DirectImageFilterSettings.isEnabled else { return nil }
@@ -208,6 +209,18 @@ enum ImageFilterProxyBridge {
         // An invalid/stale failure policy must not turn an inspection error into
         // the nil edit that otherwise forwards the original representation.
         BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: reason))
+    }
+
+    /// Durable telemetry is an allowlist of categories, never a localized
+    /// NSError description or the associated model/path/URL payload.
+    private static func failureCategory(_ error: any Error) -> String {
+        switch error {
+        case is CancellationError: return "inspection_cancelled"
+        case DirectImageSafetyError.modelUnavailable: return "model_unavailable"
+        case DirectImageSafetyError.unsupportedImage: return "unsupported_image"
+        case DirectImageSafetyError.invalidImage: return "decode_failed"
+        default: return "inspection_other"
+        }
     }
 
     private static func recordEffectiveState(snapshot: PurelineFilterConfigurationSnapshot, requested: Bool,
