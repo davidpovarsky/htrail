@@ -53,6 +53,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private let completeRequestOnActive: Bool
     private let responseInspectionPolicy: StreamingResponseInspectionPolicy?
     private let responseDispositionPolicy: StreamingResponseDispositionPolicy?
+    private let responseFallbackPolicy: StreamingResponseFallbackPolicy?
     private let responseInspector: StreamingResponseInspector?
     private let responseObserver: StreamingResponseObserver?
     private let targetHost: String?
@@ -94,6 +95,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
          capturedRequestProvider: (() -> CapturedRequest)? = nil,
          responseInspectionPolicy: StreamingResponseInspectionPolicy? = nil,
          responseDispositionPolicy: StreamingResponseDispositionPolicy? = nil,
+         responseFallbackPolicy: StreamingResponseFallbackPolicy? = nil,
          responseInspector: StreamingResponseInspector? = nil,
          responseObserver: StreamingResponseObserver? = nil,
          targetHost: String? = nil, targetUsesTLS: Bool = false,
@@ -107,6 +109,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         self.completeRequestOnActive = completeRequestOnActive
         self.responseInspectionPolicy = responseInspectionPolicy
         self.responseDispositionPolicy = responseDispositionPolicy
+        self.responseFallbackPolicy = responseFallbackPolicy
         self.responseInspector = responseInspector
         self.responseObserver = responseObserver
         self.targetHost = targetHost
@@ -175,6 +178,15 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             switch disposition {
             case .stream:
                 sendHead(head)
+            case .streamAppendingHeaders(let additions):
+                var clientHead = head
+                for header in additions {
+                    clientHead.headers.add(name: header.name, value: header.value)
+                }
+                capturedHeaders = clientHead.headers.map { HeaderPair(name: $0.name, value: $0.value) }
+                // Keep upstreamHead unchanged for origin framing/reuse checks.
+                // The next body part follows the normal bounded streaming path.
+                sendHead(clientHead)
             case .respond(let response):
                 finishReplacement(response, context: context)
             case .inspect(let limit, let failureResponse):
@@ -184,7 +196,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                     inspectionLimit = limit
                     inspectionFailureResponse = failureResponse
                     inspectionBuffer.reserveCapacity(min(limit, 512 * 1024))
-                } else if let failureResponse {
+                } else if let failureResponse = failureResponse ?? responseFallbackPolicy?(request, .inspectionUnavailable) {
                     finishReplacement(failureResponse, context: context)
                 } else {
                     sendHead(head)
@@ -199,7 +211,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                     if let bytes = chunk.readBytes(length: available) { inspectionBuffer.append(contentsOf: bytes) }
                     break
                 }
-                if let failureResponse = inspectionFailureResponse {
+                if let failureResponse = inspectionFailureResponse ?? responseFallbackPolicy?(capturedRequestProvider?() ?? captured, .inspectionIncomplete) {
                     finishReplacement(failureResponse, context: context)
                     return
                 }
@@ -278,7 +290,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         guard !completed else { return }
         if inspectionLimit != nil {
             if success { finishInspection(context: context); return }
-            if let failureResponse = inspectionFailureResponse {
+            if let failureResponse = inspectionFailureResponse ?? responseFallbackPolicy?(capturedRequestProvider?() ?? captured, .inspectionIncomplete) {
                 finishReplacement(failureResponse, context: context)
                 return
             }
@@ -328,7 +340,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         Task {
             let output: CapturedResponse
             do { output = try await inspector(request, original) ?? original }
-            catch { output = failureResponse ?? original }
+            catch { output = failureResponse ?? self.responseFallbackPolicy?(request, .inspectionFailed) ?? original }
             self.sink.record(Flow(id: self.flowID, request: request, response: self.captureVersion(output),
                                   state: .completed, startedAt: self.startedAt, endedAt: Date(), secure: self.secure))
             self.responseObserver?(request, self.captureVersion(output))

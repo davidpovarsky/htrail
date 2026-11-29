@@ -12,11 +12,45 @@ public enum PurelineImageResponsePolicy {
         public let failsOpen: Bool
     }
 
+    /// A bounded, explicit incompatibility response for advanced Capture paths.
+    /// The callback is evaluated at use time so a response started while OFF
+    /// cannot use that earlier state to bypass filtering after it becomes ON.
+    public static func safetyFallback(configuration: PurelineFilterConfiguration, enabled: Bool,
+                                      cause: StreamingResponseSafetyFailure) -> CapturedResponse? {
+        guard enabled, configuration.enabled else { return nil }
+        let message: String
+        if cause == .advancedResponseEditing {
+            message = "Pureline cannot safely filter this advanced Capture response operation. Disable its response-editing, map-local, or throttle rule, or turn filtering off before using Capture editing."
+        } else {
+            message = "Pureline could not complete the required response inspection. The unchecked response was withheld."
+        }
+        return CapturedResponse(statusCode: 409, reasonPhrase: "Conflict", httpVersion: "HTTP/1.1",
+            headers: [HeaderPair(name: "Content-Type", value: "text/plain; charset=utf-8"),
+                      HeaderPair(name: "Cache-Control", value: "no-store"),
+                      HeaderPair(name: "X-Pureline-Response-Safety", value: cause.rawValue)],
+            body: Data(message.utf8), timestamp: Date())
+    }
+
     public static func decide(request: CapturedRequest, metadata: StreamingResponseMetadata,
                               configuration: PurelineFilterConfiguration, enabled: Bool,
                               availableMemoryBytes: UInt64,
                               admission: PurelineInspectionAdmissionController) -> Decision {
-        guard enabled, configuration.enabled, request.method.uppercased() != "HEAD",
+        guard enabled, configuration.enabled else {
+            return Decision(disposition: .stream, reason: nil, failsOpen: false)
+        }
+        if isDocument(metadata) {
+            // A separate enforced policy intersects with every origin policy;
+            // never replace CSP or report-only headers. Local containment blocks
+            // data/blob image URLs without buffering or rewriting the document.
+            // It does not inspect canvas/inline SVG or make embedded thumbnails
+            // compatible with this local path.
+            return Decision(disposition: .streamAppendingHeaders([
+                HeaderPair(name: "Content-Security-Policy", value: "img-src http: https:"),
+                HeaderPair(name: "Cache-Control", value: "no-store"),
+                HeaderPair(name: "X-Pureline-Embedded-Images", value: "contained-local")
+            ]), reason: nil, failsOpen: false)
+        }
+        guard request.method.uppercased() != "HEAD",
               (200..<300).contains(metadata.statusCode), metadata.statusCode != 204,
               metadata.header("Content-Length") != "0",
               isPlausibleImage(request: request, metadata: metadata) else {
@@ -89,6 +123,15 @@ public enum PurelineImageResponsePolicy {
         let path = request.path.lowercased().split(separator: "?", maxSplits: 1).first.map(String.init) ?? request.path
         return [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif", ".svg", ".svgz"]
             .contains { path.hasSuffix($0) }
+    }
+
+    private static func isDocument(_ metadata: StreamingResponseMetadata) -> Bool {
+        metadata.headers.contains { header in
+            guard header.name.caseInsensitiveCompare("Content-Type") == .orderedSame else { return false }
+            let mediaType = header.value.split(separator: ";", maxSplits: 1).first
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+            return mediaType == "text/html" || mediaType == "application/xhtml+xml"
+        }
     }
 
     private static let placeholderData = Data("""

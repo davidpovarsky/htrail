@@ -47,10 +47,25 @@ public typealias StreamingResponseInspectionPolicy = @Sendable (CapturedRequest,
 /// origin response, or inspector error; nil retains transparent fail-open.
 public enum StreamingResponseDisposition: Sendable {
     case stream
+    /// Append response fields before forwarding the head, then stream every
+    /// original body byte. Existing fields (including duplicate policies) are
+    /// preserved. This does not reserve an inspection buffer or call an inspector.
+    case streamAppendingHeaders([HeaderPair])
     case inspect(maximumBytes: Int, failureResponse: CapturedResponse? = nil)
     case respond(CapturedResponse)
 }
 public typealias StreamingResponseDispositionPolicy = @Sendable (CapturedRequest, StreamingResponseMetadata) -> StreamingResponseDisposition
+/// Fixed causes for an opt-in response safety fallback. Callers can expose the
+/// cause without retaining a URL, header value, or response content.
+public enum StreamingResponseSafetyFailure: String, Sendable {
+    case advancedResponseEditing = "advanced-response-editing"
+    case inspectionUnavailable = "inspection-unavailable"
+    case inspectionIncomplete = "inspection-incomplete"
+    case inspectionFailed = "inspection-failed"
+}
+/// Returning a response requires safety for this request at the time of the
+/// call. Nil preserves Capture's existing editing/fail-open behavior.
+public typealias StreamingResponseFallbackPolicy = @Sendable (CapturedRequest, StreamingResponseSafetyFailure) -> CapturedResponse?
 public typealias StreamingResponseInspector = @Sendable (CapturedRequest, CapturedResponse) async throws -> CapturedResponse?
 public typealias StreamingResponseObserver = @Sendable (CapturedRequest, CapturedResponse) -> Void
 
@@ -100,6 +115,7 @@ public final class ProxyServer: @unchecked Sendable {
     /// Takes precedence over the legacy inspection policy when present. The
     /// default is nil, preserving HTTrail's existing transparent behavior.
     public var streamingResponseDispositionPolicy: StreamingResponseDispositionPolicy?
+    public var streamingResponseFallbackPolicy: StreamingResponseFallbackPolicy?
     public var streamingResponseInspector: StreamingResponseInspector?
     public var streamingResponseObserver: StreamingResponseObserver?
     public var runtimeEventHandler: (@Sendable (ProxyRuntimeEvent) -> Void)?
@@ -157,6 +173,7 @@ public final class ProxyServer: @unchecked Sendable {
         let requestCaptureBodyCap = self.requestCaptureBodyCap
         let responseInspectionPolicy = self.streamingResponseInspectionPolicy
         let responseDispositionPolicy = self.streamingResponseDispositionPolicy
+        let responseFallbackPolicy = self.streamingResponseFallbackPolicy
         let responseInspector = self.streamingResponseInspector
         let responseObserver = self.streamingResponseObserver
         let runtimeEventHandler = self.runtimeEventHandler
@@ -181,6 +198,7 @@ public final class ProxyServer: @unchecked Sendable {
                                                   requestCaptureBodyCap: requestCaptureBodyCap,
                                                   responseInspectionPolicy: responseInspectionPolicy,
                                                   responseDispositionPolicy: responseDispositionPolicy,
+                                                  responseFallbackPolicy: responseFallbackPolicy,
                                                    responseInspector: responseInspector,
                                                    responseObserver: responseObserver,
                                                    runtimeEventHandler: runtimeEventHandler,

@@ -57,6 +57,16 @@ enum ImageFilterProxyBridge {
 
     static func configure(server: ProxyServer, diagnostics: PurelinePacketTunnelDiagnostics) {
         Task { await refreshRuntimeConfiguration(diagnostics: diagnostics) }
+        server.streamingResponseFallbackPolicy = { _, cause in
+            let config = withStateLock { currentSnapshot?.configuration } ?? .builtIn
+            let response = PurelineImageResponsePolicy.safetyFallback(configuration: config,
+                enabled: DirectImageFilterSettings.isEnabled, cause: cause)
+            if response != nil {
+                diagnostics.record(category: "image-filter", event: "response safety fallback",
+                                   details: ["cause": cause.rawValue])
+            }
+            return response
+        }
         server.streamingResponseDispositionPolicy = { request, metadata in
             let config = withStateLock { currentSnapshot?.configuration } ?? .builtIn
             let decision = PurelineImageResponsePolicy.decide(
@@ -163,6 +173,7 @@ enum ImageFilterProxyBridge {
                 "uncoveredFaces": String(decision.coverage.uncoveredFaceCount),
                 "supplementalFaceRegions": String(decision.coverage.supplementalFaceRegionCount),
                 "wholeImagePreservingCrops": String(decision.coverage.wholeImagePreservingCropCount),
+                "bodyPreservingCrops": String(decision.coverage.bodyPreservingCropCount),
                 "coverageReasons": decision.coverage.reasons.joined(separator: ","),
                 "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
             ])

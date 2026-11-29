@@ -26,6 +26,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private let requestCaptureBodyCap: Int
     private let responseInspectionPolicy: StreamingResponseInspectionPolicy?
     private let responseDispositionPolicy: StreamingResponseDispositionPolicy?
+    private let responseFallbackPolicy: StreamingResponseFallbackPolicy?
     private let responseInspector: StreamingResponseInspector?
     private let responseObserver: StreamingResponseObserver?
     private let runtimeEventHandler: (@Sendable (ProxyRuntimeEvent) -> Void)?
@@ -51,6 +52,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
          requestCaptureBodyCap: Int = ProxyTuning.defaultCaptureBodyCap,
          responseInspectionPolicy: StreamingResponseInspectionPolicy? = nil,
          responseDispositionPolicy: StreamingResponseDispositionPolicy? = nil,
+         responseFallbackPolicy: StreamingResponseFallbackPolicy? = nil,
           responseInspector: StreamingResponseInspector? = nil,
           responseObserver: StreamingResponseObserver? = nil,
           runtimeEventHandler: (@Sendable (ProxyRuntimeEvent) -> Void)? = nil,
@@ -68,6 +70,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         self.requestCaptureBodyCap = requestCaptureBodyCap
         self.responseInspectionPolicy = responseInspectionPolicy
         self.responseDispositionPolicy = responseDispositionPolicy
+        self.responseFallbackPolicy = responseFallbackPolicy
         self.responseInspector = responseInspector
         self.responseObserver = responseObserver
         self.runtimeEventHandler = runtimeEventHandler
@@ -148,18 +151,26 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         let secure = target.tls
         let keepAlive = self.keepAlive
         Task {
-            let outcome = await engine.processRequest(request, target: target, inspectBody: inspectBody)
+            let outcome = await engine.processRequest(request, target: target, inspectBody: inspectBody,
+                localFileResponseFallback: { [responseFallbackPolicy] request in
+                    responseFallbackPolicy?(request, .advancedResponseEditing)
+                })
             guard case .forward(let finalRequest, let finalTarget, let throttle) = outcome else {
                 if case .respond(let response) = outcome {
-                    sink.record(Flow(id: flowID, request: capture.snapshot(), response: response,
-                                     state: .completed, startedAt: started, endedAt: Date(), secure: secure))
-                    await relay(channel: clientChannel, allocator: clientChannel.allocator,
-                                response: response, keepAlive: false)
+                    await finishFinalResponse(response, request: capture.snapshot(), channel: clientChannel,
+                        flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
                 }
                 clientEventLoop.execute { self.finishStreamingUploadState() }
                 return
             }
             capture.replaceMetadata(with: finalRequest)
+            if (throttle.isActive || engine.requiresBufferedResponse(for: finalRequest)),
+               let fallback = responseFallbackPolicy?(finalRequest, .advancedResponseEditing) {
+                await finishFinalResponse(fallback, request: capture.snapshot(), channel: clientChannel,
+                    flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
+                clientEventLoop.execute { self.finishStreamingUploadState() }
+                return
+            }
             if throttle.delayMS > 0 {
                 try? await Task.sleep(nanoseconds: UInt64(throttle.delayMS) * 1_000_000)
             }
@@ -199,6 +210,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             completeRequestOnActive: false, capturedRequestProvider: { capture.snapshot() },
             responseInspectionPolicy: responseInspectionPolicy,
             responseDispositionPolicy: responseDispositionPolicy,
+            responseFallbackPolicy: responseFallbackPolicy,
             responseInspector: responseInspector,
             responseObserver: responseObserver,
             targetHost: target.host, targetUsesTLS: target.tls,
@@ -302,12 +314,14 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
         let isWebSocket = isWebSocketUpgrade(head)
 
         Task {
-            let outcome = await engine.processRequest(request, target: target)
+            let outcome = await engine.processRequest(request, target: target, inspectBody: true,
+                localFileResponseFallback: { [responseFallbackPolicy] request in
+                    responseFallbackPolicy?(request, .advancedResponseEditing)
+                })
             switch outcome {
             case .respond(let response):
-                sink.record(Flow(id: flowID, request: request, response: response,
-                                 state: .completed, startedAt: started, endedAt: Date(), secure: secure))
-                await self.relay(channel: channel, allocator: allocator, response: response, keepAlive: keepAlive)
+                await self.finishFinalResponse(response, request: request, channel: channel,
+                    flowID: flowID, startedAt: started, secure: secure, keepAlive: keepAlive)
 
             case .forward(let finalRequest, let finalTarget, let throttle):
                 // A WebSocket upgrade leaves the HTTP request/response model behind:
@@ -319,6 +333,12 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                         startedAt: started, secure: secure, sink: sink, group: self.group,
                         verifyUpstream: self.verifyUpstream, connectTimeout: self.connectTimeout,
                         perMessageCap: min(self.captureBodyCap, WebSocketTunnel.defaultPerMessageCap))
+                    return
+                }
+                if (throttle.isActive || engine.requiresBufferedResponse(for: finalRequest)),
+                   let fallback = self.responseFallbackPolicy?(finalRequest, .advancedResponseEditing) {
+                    await self.finishFinalResponse(fallback, request: finalRequest, channel: channel,
+                        flowID: flowID, startedAt: started, secure: secure, keepAlive: keepAlive)
                     return
                 }
                 if throttle.delayMS > 0 {
@@ -334,6 +354,11 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                                         startedAt: started, secure: secure, keepAlive: keepAlive)
                     return
                 }
+                if let fallback = self.responseFallbackPolicy?(finalRequest, .advancedResponseEditing) {
+                    await self.finishFinalResponse(fallback, request: finalRequest, channel: channel,
+                        flowID: flowID, startedAt: started, secure: secure, keepAlive: keepAlive)
+                    return
+                }
                 do {
                     let (head, bodyBuffer) = try await self.performUpstream(
                         target: finalTarget, request: finalRequest, allocator: allocator).get()
@@ -343,11 +368,23 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                         headers: head.headers.map { HeaderPair(name: $0.name, value: $0.value) },
                         body: Data(bodyBuffer.readableBytesView), timestamp: Date()
                     )
-                    response = await engine.processResponse(response, for: finalRequest)
-                    sink.record(Flow(id: flowID, request: finalRequest, response: response,
-                                     state: .completed, startedAt: started, endedAt: Date(), secure: secure))
-                    await self.relay(channel: channel, allocator: allocator, response: response,
-                                     keepAlive: keepAlive, throttle: throttle)
+                    var responseThrottle = throttle
+                    if let fallback = self.responseFallbackPolicy?(finalRequest, .advancedResponseEditing) {
+                        response = fallback
+                        responseThrottle = ThrottleConfig()
+                    } else {
+                        response = await engine.processResponse(response, for: finalRequest)
+                        // A suspended editor may outlive an OFF -> ON transition.
+                        if let fallback = self.responseFallbackPolicy?(finalRequest, .advancedResponseEditing) {
+                            response = fallback
+                            responseThrottle = ThrottleConfig()
+                        }
+                    }
+                    await self.finishFinalResponse(response, request: finalRequest, channel: channel,
+                        flowID: flowID, startedAt: started, secure: secure, keepAlive: keepAlive, throttle: responseThrottle)
+                } catch let rejection as BufferedResponseSafetyRejection {
+                    await self.finishFinalResponse(rejection.response, request: finalRequest, channel: channel,
+                        flowID: flowID, startedAt: started, secure: secure, keepAlive: keepAlive)
                 } catch {
                     self.runtimeEventHandler?(ProxyFailureClassifier.event(
                         error: error, host: finalTarget.host, tls: finalTarget.tls
@@ -400,7 +437,10 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                     }
                     handlers.append(HTTPRequestEncoder())
                     handlers.append(ByteToMessageHandler(HTTPResponseDecoder(leftOverBytesStrategy: .dropBytes)))
-                    handlers.append(UpstreamCollector(head: head, body: bodyBuffer, promise: promise))
+                    handlers.append(UpstreamCollector(head: head, body: bodyBuffer, promise: promise,
+                        responseFallback: { [responseFallbackPolicy] in
+                            responseFallbackPolicy?(request, .advancedResponseEditing)
+                        }))
                     return channel.pipeline.addHandlers(handlers)
                 } catch {
                     return channel.eventLoop.makeFailedFuture(error)
@@ -445,6 +485,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             keepAlive: keepAlive, captureCap: captureBodyCap, sink: sink,
             responseInspectionPolicy: responseInspectionPolicy,
             responseDispositionPolicy: responseDispositionPolicy,
+            responseFallbackPolicy: responseFallbackPolicy,
             responseInspector: responseInspector,
             responseObserver: responseObserver,
             targetHost: target.host, targetUsesTLS: target.tls,
@@ -503,9 +544,59 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
 
     // MARK: Relay & errors
 
+    /// The final gate for responses already materialized by Capture. Streaming
+    /// uses the same disposition/inspector contract at its response head. This
+    /// function runs before any client response bytes, including synthetic data
+    /// and a rule edited while filtering was OFF.
+    private func finishFinalResponse(_ response: CapturedResponse, request: CapturedRequest,
+                                     channel: Channel, flowID: UUID, startedAt: Date,
+                                     secure: Bool, keepAlive: Bool,
+                                     throttle: ThrottleConfig = ThrottleConfig()) async {
+        let output = await prepareFinalResponse(response, request: request)
+        sink.record(Flow(id: flowID, request: request, response: output,
+                         state: .completed, startedAt: startedAt, endedAt: Date(), secure: secure))
+        responseObserver?(request, output)
+        await relay(channel: channel, allocator: channel.allocator, response: output,
+                    keepAlive: keepAlive, throttle: throttle,
+                    isHeadRequest: request.method.caseInsensitiveCompare("HEAD") == .orderedSame)
+    }
+
+    private func prepareFinalResponse(_ response: CapturedResponse,
+                                      request: CapturedRequest) async -> CapturedResponse {
+        let metadata = StreamingResponseMetadata(statusCode: response.statusCode,
+            reasonPhrase: response.reasonPhrase, httpVersion: response.httpVersion, headers: response.headers)
+        let disposition: StreamingResponseDisposition
+        if let policy = responseDispositionPolicy { disposition = policy(request, metadata) }
+        else if let limit = responseInspectionPolicy?(request, metadata) { disposition = .inspect(maximumBytes: limit) }
+        else { disposition = .stream }
+        switch disposition {
+        case .stream:
+            return response
+        case .streamAppendingHeaders(let additions):
+            var output = response
+            output.headers.append(contentsOf: additions)
+            return output
+        case .respond(let replacement):
+            return replacement
+        case .inspect(let maximumBytes, let failureResponse):
+            if request.method.caseInsensitiveCompare("HEAD") == .orderedSame
+                || response.statusCode == 204 || response.statusCode == 304 { return response }
+            guard maximumBytes > 0, response.body.count <= maximumBytes else {
+                return failureResponse ?? responseFallbackPolicy?(request, .inspectionIncomplete) ?? response
+            }
+            guard let inspector = responseInspector else {
+                return failureResponse ?? responseFallbackPolicy?(request, .inspectionUnavailable) ?? response
+            }
+            do { return try await inspector(request, response) ?? response }
+            catch { return failureResponse ?? responseFallbackPolicy?(request, .inspectionFailed) ?? response }
+        }
+    }
+
     private func relay(channel: Channel, allocator: ByteBufferAllocator,
                        response: CapturedResponse, keepAlive: Bool,
-                       throttle: ThrottleConfig = ThrottleConfig()) async {
+                       throttle: ThrottleConfig = ThrottleConfig(), isHeadRequest: Bool = false) async {
+        let bodyless = isHeadRequest || response.statusCode == 204 || response.statusCode == 304
+            || (100..<200).contains(response.statusCode)
         var headers = HTTPHeaders()
         for header in response.headers
         where header.name.caseInsensitiveCompare("Transfer-Encoding") != .orderedSame
@@ -513,14 +604,20 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
             && header.name.caseInsensitiveCompare("Connection") != .orderedSame {
             headers.add(name: header.name, value: header.value)
         }
-        headers.replaceOrAdd(name: "Content-Length", value: "\(response.body.count)")
+        if !bodyless {
+            headers.replaceOrAdd(name: "Content-Length", value: "\(response.body.count)")
+        } else if isHeadRequest {
+            headers.replaceOrAdd(name: "Content-Length", value: response.header("Content-Length") ?? "\(response.body.count)")
+        } else if response.statusCode == 304, let length = response.header("Content-Length") {
+            headers.replaceOrAdd(name: "Content-Length", value: length)
+        }
         headers.replaceOrAdd(name: "Connection", value: keepAlive ? "keep-alive" : "close")
 
         let status = HTTPResponseStatus(statusCode: response.statusCode, reasonPhrase: response.reasonPhrase)
         let head = HTTPResponseHead(version: .http1_1, status: status, headers: headers)
         channel.write(HTTPServerResponsePart.head(head), promise: nil)
 
-        if throttle.bytesPerSecond > 0, response.body.count > 0 {
+        if !bodyless, throttle.bytesPerSecond > 0, response.body.count > 0 {
             // Bandwidth simulation: drip the body in ~100ms slices.
             let chunkSize = max(256, throttle.bytesPerSecond / 10)
             var offset = 0
@@ -535,7 +632,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                 try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
                 offset = end
             }
-        } else {
+        } else if !bodyless {
             var buffer = allocator.buffer(capacity: response.body.count)
             buffer.writeBytes(response.body)
             if buffer.readableBytes > 0 {
@@ -648,6 +745,10 @@ private final class StreamingRequestCapture: @unchecked Sendable {
 
 /// Drives a single upstream request: sends head+body on connect, accumulates the
 /// response, and fulfils the promise on `.end`.
+private struct BufferedResponseSafetyRejection: Error {
+    let response: CapturedResponse
+}
+
 final class UpstreamCollector: ChannelInboundHandler {
     typealias InboundIn = HTTPClientResponsePart
     typealias OutboundOut = HTTPClientRequestPart
@@ -658,11 +759,14 @@ final class UpstreamCollector: ChannelInboundHandler {
     private var responseHead: HTTPResponseHead?
     private var responseBody = ByteBuffer()
     private var completed = false
+    private let responseFallback: (@Sendable () -> CapturedResponse?)?
 
-    init(head: HTTPRequestHead, body: ByteBuffer, promise: EventLoopPromise<(HTTPResponseHead, ByteBuffer)>) {
+    init(head: HTTPRequestHead, body: ByteBuffer, promise: EventLoopPromise<(HTTPResponseHead, ByteBuffer)>,
+         responseFallback: (@Sendable () -> CapturedResponse?)? = nil) {
         self.head = head
         self.body = body
         self.promise = promise
+        self.responseFallback = responseFallback
     }
 
     func channelActive(context: ChannelHandlerContext) {
@@ -674,6 +778,14 @@ final class UpstreamCollector: ChannelInboundHandler {
     }
 
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
+        guard !completed else { return }
+        if let response = responseFallback?() {
+            completed = true
+            responseBody.clear()
+            promise.fail(BufferedResponseSafetyRejection(response: response))
+            context.close(promise: nil)
+            return
+        }
         switch unwrapInboundIn(data) {
         case .head(let head):
             responseHead = head
