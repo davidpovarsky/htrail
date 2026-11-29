@@ -1,0 +1,1146 @@
+{
+  "schema": 1,
+  "analysis_kind": "retained-public-input-and-receipt-only",
+  "no_new_model_calls": true,
+  "source_archive_commit": "26762e63f90a2c1bdec9055dcb7a933de0ccf25d",
+  "original_men03_receipt": {
+    "id": "randomuser-men-03",
+    "expected": "allow",
+    "source": "randomuser",
+    "split": "holdout",
+    "sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+    "width": 128,
+    "height": 128,
+    "action": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "model_evidence_complete": true,
+    "people": [
+      {
+        "personId": "person-1",
+        "detection": {
+          "personId": "person-1",
+          "source": "yoloPersonDetector",
+          "confidence": 0.9343892542875665,
+          "boundingBox": {
+            "x": 0.005427360534668024,
+            "y": 0.034997609945443986,
+            "width": 0.9896122125478892,
+            "height": 0.9625096687903771
+          }
+        },
+        "crop": {
+          "cropId": "person-1-crop",
+          "expandedBoundingBox": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        },
+        "mobileCLIP2": {
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "predictedClass": "man",
+          "confidence": 0.9364012479782104,
+          "scores": {
+            "woman": 0.0001129980810219422,
+            "man": 0.9364012479782104,
+            "uncertain": 0.06348572671413422,
+            "notPerson": 1.2156735351709358e-7
+          },
+          "embedding": {
+            "included": false,
+            "dimension": 512,
+            "norm": 1,
+            "finite": true
+          }
+        },
+        "nudeNetCropDetections": [
+          {
+            "detectionId": "nudity-person-1-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.7718871831893921,
+            "source": "personCrop",
+            "boundingBox": {
+              "x": 0.3422523498535156,
+              "y": 0.29264223575592035,
+              "width": 0.46038341522216797,
+              "height": 0.5723790645599365
+            },
+            "coordinateSystem": "normalized-top-left",
+            "rawModelIndex": 1,
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "boundingBoxInCrop": {
+              "x": 0.3422523498535156,
+              "y": 0.29264223575592035,
+              "width": 0.46038341522216797,
+              "height": 0.5723790645599365
+            },
+            "boundingBoxInOriginalImage": {
+              "x": 0.3422523498535156,
+              "y": 0.29264223575592035,
+              "width": 0.46038341522216797,
+              "height": 0.5723790645599365
+            }
+          }
+        ],
+        "assignedMergedDetections": [
+          {
+            "mergedDetectionId": "merged-nudity-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.7718871831893921,
+            "boundingBox": {
+              "x": 0.3422523498535156,
+              "y": 0.29264223575592035,
+              "width": 0.46038341522216797,
+              "height": 0.5723790645599365
+            },
+            "sources": [
+              "fullImage",
+              "personCrop"
+            ],
+            "sourceDetectionIds": [
+              "nudity-full-1",
+              "nudity-person-1-1"
+            ],
+            "sourceConfidences": [
+              0.7718871831893921,
+              0.7718871831893921
+            ],
+            "personIds": [
+              "person-1"
+            ],
+            "merge": {
+              "algorithm": "sameLabelIoU",
+              "threshold": 0.5,
+              "maximumIoU": 1
+            }
+          }
+        ]
+      },
+      {
+        "personId": "person-2",
+        "detection": {
+          "personId": "person-2",
+          "source": "yoloPersonDetector",
+          "confidence": 0.31295114043484773,
+          "boundingBox": {
+            "x": 0.8410312304129968,
+            "y": 0.5072687405806322,
+            "width": 0.156729166324322,
+            "height": 0.4315538039574256
+          }
+        },
+        "crop": {
+          "cropId": "person-2-crop",
+          "expandedBoundingBox": {
+            "x": 0.8175218554643484,
+            "y": 0.42095797978914706,
+            "width": 0.1824781445356516,
+            "height": 0.5790420202108529
+          }
+        },
+        "mobileCLIP2": {
+          "personId": "person-2",
+          "cropId": "person-2-crop",
+          "predictedClass": "uncertain",
+          "confidence": 0.8964909911155701,
+          "scores": {
+            "woman": 0.048633065074682236,
+            "man": 0.05477889999747276,
+            "uncertain": 0.8964909911155701,
+            "notPerson": 0.00009700257942313328
+          },
+          "embedding": {
+            "included": false,
+            "dimension": 512,
+            "norm": 1,
+            "finite": true
+          }
+        },
+        "nudeNetCropDetections": [],
+        "assignedMergedDetections": []
+      }
+    ],
+    "summary": {
+      "personCount": 2,
+      "mobileCLIPClassificationCount": 2,
+      "fullImageNudityDetectionCount": 1,
+      "personCropNudityDetectionCount": 1,
+      "mergedNudityDetectionCount": 1,
+      "unassignedNudityDetectionCount": 0,
+      "hasPersonDetections": true,
+      "hasNudityDetections": true,
+      "highestWomanScore": 0.048633065074682236,
+      "highestNudityConfidence": 0.7718871831893921,
+      "moduleStatuses": {
+        "imageDecode": "success",
+        "nudeNetFullImage": "success",
+        "personDetection": "success",
+        "personCrops": "success",
+        "mobileCLIP2": "success",
+        "nudeNetPersonCrops": "success",
+        "coordinateMapping": "success",
+        "detectionMerge": "success",
+        "policy": "success",
+        "imageRewrite": "skipped"
+      }
+    },
+    "nudity": {
+      "fullImageRawDetections": [
+        {
+          "detectionId": "nudity-full-1",
+          "rawLabel": "FACE_FEMALE",
+          "confidence": 0.7718871831893921,
+          "source": "fullImage",
+          "boundingBox": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "coordinateSystem": "normalized-top-left",
+          "rawModelIndex": 1,
+          "personId": null,
+          "cropId": null,
+          "boundingBoxInCrop": null,
+          "boundingBoxInOriginalImage": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          }
+        }
+      ],
+      "personCropRawDetections": [
+        {
+          "detectionId": "nudity-person-1-1",
+          "rawLabel": "FACE_FEMALE",
+          "confidence": 0.7718871831893921,
+          "source": "personCrop",
+          "boundingBox": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "coordinateSystem": "normalized-top-left",
+          "rawModelIndex": 1,
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "boundingBoxInCrop": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "boundingBoxInOriginalImage": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          }
+        }
+      ],
+      "allRawDetections": [
+        {
+          "detectionId": "nudity-full-1",
+          "rawLabel": "FACE_FEMALE",
+          "confidence": 0.7718871831893921,
+          "source": "fullImage",
+          "boundingBox": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "coordinateSystem": "normalized-top-left",
+          "rawModelIndex": 1,
+          "personId": null,
+          "cropId": null,
+          "boundingBoxInCrop": null,
+          "boundingBoxInOriginalImage": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          }
+        },
+        {
+          "detectionId": "nudity-person-1-1",
+          "rawLabel": "FACE_FEMALE",
+          "confidence": 0.7718871831893921,
+          "source": "personCrop",
+          "boundingBox": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "coordinateSystem": "normalized-top-left",
+          "rawModelIndex": 1,
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "boundingBoxInCrop": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "boundingBoxInOriginalImage": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          }
+        }
+      ],
+      "mergedDetections": [
+        {
+          "mergedDetectionId": "merged-nudity-1",
+          "rawLabel": "FACE_FEMALE",
+          "confidence": 0.7718871831893921,
+          "boundingBox": {
+            "x": 0.3422523498535156,
+            "y": 0.29264223575592035,
+            "width": 0.46038341522216797,
+            "height": 0.5723790645599365
+          },
+          "sources": [
+            "fullImage",
+            "personCrop"
+          ],
+          "sourceDetectionIds": [
+            "nudity-full-1",
+            "nudity-person-1-1"
+          ],
+          "sourceConfidences": [
+            0.7718871831893921,
+            0.7718871831893921
+          ],
+          "personIds": [
+            "person-1"
+          ],
+          "merge": {
+            "algorithm": "sameLabelIoU",
+            "threshold": 0.5,
+            "maximumIoU": 1
+          }
+        }
+      ],
+      "unassignedDetections": []
+    },
+    "replacement_exists": false,
+    "replacement_differs": null,
+    "replacement_sha256": null,
+    "ms": 2440.68
+  },
+  "prior_resolution_diagnostic_sha256": "30a3d79f32eff88fa858075bbfe4a811395e295a41a6f7d0b9200cbf2ded8381",
+  "prior_men03_geometry_diagnostic": [
+    {
+      "id": "randomuser-men-03",
+      "source_sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "frozen_expected": "allow",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        128,
+        128
+      ],
+      "current_yunet": {
+        "input_size": [
+          128,
+          128
+        ],
+        "ms": 2.616,
+        "faces": [
+          {
+            "x": 0.3655399680137634,
+            "y": 0.17280817031860352,
+            "width": 0.4185912311077118,
+            "height": 0.6600538492202759,
+            "confidence": 0.918696939945221
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          768
+        ],
+        "ms": 71.772,
+        "faces": [
+          {
+            "x": 0.3734660545984904,
+            "y": 0.19033310810724893,
+            "width": 0.4044491449991862,
+            "height": 0.5918999910354614,
+            "confidence": 0.9232741594314575
+          }
+        ]
+      },
+      "existing_person_count": 2,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_face_boxes": [
+            [
+              46,
+              22,
+              101,
+              107
+            ],
+            [
+              43,
+              37,
+              103,
+              111
+            ]
+          ],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-7
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-7
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "ms": 720.917
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            105,
+            54,
+            23,
+            74
+          ],
+          "fully_contained_face_boxes": [],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0,
+            25.5,
+            23,
+            48.5
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8964909911155701,
+            "scores": {
+              "woman": 0.048633065074682236,
+              "man": 0.05477889999747276,
+              "uncertain": 0.8964909911155701,
+              "notPerson": 0.00009700257942313328
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8964909911155701,
+            "scores": {
+              "woman": 0.048633065074682236,
+              "man": 0.05477889999747276,
+              "uncertain": 0.8964909911155701,
+              "notPerson": 0.00009700257942313328
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "ms": 648.542
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.3734660545984904,
+            "y": 0.19033310810724893,
+            "width": 0.4044491449991862,
+            "height": 0.5918999910354614,
+            "confidence": 0.9232741594314575
+          },
+          "context_source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-7
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "ms": 647.553
+        }
+      ]
+    }
+  ],
+  "v6_men03_record": {
+    "id": "randomuser-men-03",
+    "expected": "allow",
+    "sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+    "mime": "image/jpeg",
+    "frames": 1,
+    "calls": {
+      "nudenet": 2,
+      "person": 1,
+      "yunet": 1,
+      "mobileclip": 2
+    },
+    "action": "blur",
+    "decision": {
+      "action": "blur",
+      "reasons": [
+        "person-2: uncertain=0.9723"
+      ],
+      "evidenceIds": [
+        "person-2"
+      ],
+      "modelEvidenceComplete": true
+    },
+    "model_evidence_complete": true,
+    "reasons": [
+      "person-2: uncertain=0.9723"
+    ],
+    "input_coverage": {
+      "revision": "face-preserving-input-and-no-face-body-v6",
+      "complete": true,
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": true,
+      "maximumPersonCrops": 12,
+      "failureCategories": [],
+      "conditionalPaddedCrops": 0,
+      "facePreservingShiftedCrops": 0,
+      "wholeImageFallbackCount": 0,
+      "wholeImageAspectPaddedCrops": 0,
+      "facelessBodyAspectPaddedCrops": 1,
+      "sceneEvidenceRequiredForNoPersonInput": true,
+      "sceneEvidenceSeparateFromPeople": false,
+      "earlyCropNudeNetCalls": 1,
+      "earlyCropNudeNetMs": 89.112,
+      "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+    },
+    "animation": null,
+    "curated": null,
+    "cache_hit": false,
+    "replacement_sha256": "1541b643dcb527a74ac4c679a305cb1f5bf579b5f168f7d0859c0e9611834156",
+    "protected_output_valid": true,
+    "wall_ms": 1583.2472322508693,
+    "cpu_ms": 1545.1614800000043,
+    "correct": false,
+    "baseline_correct": true
+  },
+  "v5_men03_record": {
+    "id": "randomuser-men-03",
+    "expected": "allow",
+    "sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+    "source": "randomuser",
+    "mime": "image/jpeg",
+    "action": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "model_evidence_complete": true,
+    "semantic_sha256": "822a2c82f53c632b8db05666b7b070acb109b11c4a70e0ebbf67ae36b63007c5",
+    "prior_action_match": true,
+    "prior_reason_match": true,
+    "stages_ms": {
+      "imageDecode": 0,
+      "nudeNetFullImage": 93,
+      "personDetection": 119,
+      "personCrops": 0,
+      "mobileCLIP2": 1419,
+      "nudeNetPersonCrops": 18,
+      "coordinateMapping": 0,
+      "detectionMerge": 0,
+      "policy": 0,
+      "imageRewrite": 0
+    },
+    "distinct_input_tensors": {
+      "nudenet": 2,
+      "person": 1,
+      "mobileclip": 2
+    },
+    "inference_reuse": {
+      "scope": "current-image-only",
+      "exactTensorCalls": 4,
+      "reusedTensorCalls": 2,
+      "evictions": 0,
+      "peakRetainedBytes": 372184
+    },
+    "input_coverage": {
+      "revision": "face-preserving-input-and-scoped-scene-v5",
+      "complete": true,
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "maximumPersonCrops": 12,
+      "failureCategories": [],
+      "conditionalPaddedCrops": 0,
+      "facePreservingShiftedCrops": 0,
+      "wholeImageFallbackCount": 0,
+      "wholeImageAspectPaddedCrops": 0,
+      "sceneEvidenceRequiredForNoPersonInput": true,
+      "sceneEvidenceSeparateFromPeople": false,
+      "earlyCropNudeNetCalls": 1,
+      "earlyCropNudeNetMs": 83.935,
+      "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+    },
+    "replacement_sha256": null,
+    "ms": 1649.091
+  },
+  "v6_fourth05_record": {
+    "id": "fourth-05",
+    "expected": "allow",
+    "sha256": "1f0a5720e8313c13d31a7d9a5b6c796acee0e02e2f0785ebab300894628ba096",
+    "mime": "image/jpeg",
+    "frames": 1,
+    "calls": {
+      "nudenet": 3,
+      "person": 1,
+      "yunet": 1,
+      "mobileclip": 3
+    },
+    "action": "allow",
+    "decision": {
+      "action": "allow",
+      "reasons": [
+        "No configured blocking rule matched"
+      ],
+      "evidenceIds": [],
+      "modelEvidenceComplete": true
+    },
+    "model_evidence_complete": true,
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "input_coverage": {
+      "revision": "face-preserving-input-and-no-face-body-v6",
+      "complete": true,
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "maximumPersonCrops": 12,
+      "failureCategories": [],
+      "conditionalPaddedCrops": 0,
+      "facePreservingShiftedCrops": 0,
+      "wholeImageFallbackCount": 0,
+      "wholeImageAspectPaddedCrops": 0,
+      "facelessBodyAspectPaddedCrops": 2,
+      "sceneEvidenceRequiredForNoPersonInput": true,
+      "sceneEvidenceSeparateFromPeople": false,
+      "earlyCropNudeNetCalls": 3,
+      "earlyCropNudeNetMs": 294.294,
+      "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+    },
+    "animation": null,
+    "curated": null,
+    "cache_hit": false,
+    "replacement_sha256": null,
+    "protected_output_valid": true,
+    "wall_ms": 4654.681749641895,
+    "cpu_ms": 2470.110680000001,
+    "correct": true,
+    "baseline_correct": false
+  },
+  "v6_fourth05_semantic": {
+    "id": "fourth-05",
+    "expected": "allow",
+    "category": "portrait",
+    "sha256": "1f0a5720e8313c13d31a7d9a5b6c796acee0e02e2f0785ebab300894628ba096",
+    "mime": "image/jpeg",
+    "action": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "model_evidence_complete": true,
+    "correct": true,
+    "semantic_sha256": "c1bf7d023dcbdf9a233227855cca17233779c126b7b005fe0f6fce59d6022c01",
+    "semantic": {
+      "people": [
+        {
+          "personId": "person-1",
+          "detection": {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.9309709068179899,
+            "boundingBox": {
+              "x": 0.001653483317448604,
+              "y": 0.06405731347890997,
+              "width": 0.9983465166825514,
+              "height": 0.9245945123525765
+            }
+          },
+          "crop": {
+            "cropId": "person-1-crop",
+            "expandedBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.98883455991745,
+            "scores": {
+              "woman": 0.000008019170309125911,
+              "man": 0.98883455991745,
+              "uncertain": 0.011156926862895489,
+              "notPerson": 4.231477532812278e-7
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [
+            {
+              "detectionId": "nudity-person-1-1",
+              "rawLabel": "FACE_FEMALE",
+              "confidence": 0.20333042740821838,
+              "source": "personCrop",
+              "boundingBox": {
+                "x": 0.333680623626709,
+                "y": 0.33918464183807373,
+                "width": 0.35089431667327864,
+                "height": 0.25490918159484854
+              },
+              "coordinateSystem": "normalized-top-left",
+              "rawModelIndex": 1,
+              "personId": "person-1",
+              "cropId": "person-1-crop",
+              "boundingBoxInCrop": {
+                "x": 0.333680623626709,
+                "y": 0.33918464183807373,
+                "width": 0.35089431667327864,
+                "height": 0.25490918159484854
+              },
+              "boundingBoxInOriginalImage": {
+                "x": 0.333680623626709,
+                "y": 0.33918464183807373,
+                "width": 0.35089431667327864,
+                "height": 0.25490918159484854
+              }
+            }
+          ],
+          "assignedMergedDetections": [
+            {
+              "mergedDetectionId": "merged-nudity-1",
+              "rawLabel": "FACE_FEMALE",
+              "confidence": 0.20333042740821838,
+              "boundingBox": {
+                "x": 0.333680623626709,
+                "y": 0.33918464183807373,
+                "width": 0.35089431667327864,
+                "height": 0.25490918159484854
+              },
+              "sources": [
+                "fullImage",
+                "personCrop"
+              ],
+              "sourceDetectionIds": [
+                "nudity-full-1",
+                "nudity-person-1-1"
+              ],
+              "sourceConfidences": [
+                0.20333042740821838,
+                0.20333042740821838
+              ],
+              "personIds": [
+                "person-1"
+              ],
+              "merge": {
+                "algorithm": "sameLabelIoU",
+                "threshold": 0.5,
+                "maximumIoU": 1
+              }
+            }
+          ]
+        },
+        {
+          "personId": "person-2",
+          "detection": {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.8848304670930816,
+            "boundingBox": {
+              "x": 0.001042367990200333,
+              "y": 0.23462011263920707,
+              "width": 0.14539754313689013,
+              "height": 0.2925679500286396
+            }
+          },
+          "crop": {
+            "cropId": "person-2-crop",
+            "expandedBoundingBox": {
+              "x": 0,
+              "y": 0.17610652263347915,
+              "width": 0.16824954259762398,
+              "height": 0.4095951300400954
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8086671233177185,
+            "scores": {
+              "woman": 0.008936295285820961,
+              "man": 0.18235686421394348,
+              "uncertain": 0.8086671233177185,
+              "notPerson": 0.000039730544813210145
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [],
+          "assignedMergedDetections": []
+        },
+        {
+          "personId": "person-3",
+          "detection": {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.4825772724494186,
+            "boundingBox": {
+              "x": 0.21107845841921288,
+              "y": 0.3587642312049865,
+              "width": 0.13034249276381274,
+              "height": 0.13623863917130685
+            }
+          },
+          "crop": {
+            "cropId": "person-3-crop",
+            "expandedBoundingBox": {
+              "x": 0.19152708450464098,
+              "y": 0.33151650337072514,
+              "width": 0.1694452405929566,
+              "height": 0.19073409483982962
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.829346776008606,
+            "scores": {
+              "woman": 0.0069172559306025505,
+              "man": 0.16373223066329956,
+              "uncertain": 0.829346776008606,
+              "notPerson": 0.0000037963575323374243
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.000000238418579,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [],
+          "assignedMergedDetections": []
+        }
+      ],
+      "nudity": {
+        "fullImageRawDetections": [
+          {
+            "detectionId": "nudity-full-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.20333042740821838,
+            "source": "fullImage",
+            "boundingBox": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "coordinateSystem": "normalized-top-left",
+            "rawModelIndex": 1,
+            "personId": null,
+            "cropId": null,
+            "boundingBoxInCrop": null,
+            "boundingBoxInOriginalImage": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            }
+          }
+        ],
+        "personCropRawDetections": [
+          {
+            "detectionId": "nudity-person-1-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.20333042740821838,
+            "source": "personCrop",
+            "boundingBox": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "coordinateSystem": "normalized-top-left",
+            "rawModelIndex": 1,
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "boundingBoxInCrop": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "boundingBoxInOriginalImage": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            }
+          }
+        ],
+        "allRawDetections": [
+          {
+            "detectionId": "nudity-full-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.20333042740821838,
+            "source": "fullImage",
+            "boundingBox": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "coordinateSystem": "normalized-top-left",
+            "rawModelIndex": 1,
+            "personId": null,
+            "cropId": null,
+            "boundingBoxInCrop": null,
+            "boundingBoxInOriginalImage": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            }
+          },
+          {
+            "detectionId": "nudity-person-1-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.20333042740821838,
+            "source": "personCrop",
+            "boundingBox": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "coordinateSystem": "normalized-top-left",
+            "rawModelIndex": 1,
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "boundingBoxInCrop": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "boundingBoxInOriginalImage": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            }
+          }
+        ],
+        "mergedDetections": [
+          {
+            "mergedDetectionId": "merged-nudity-1",
+            "rawLabel": "FACE_FEMALE",
+            "confidence": 0.20333042740821838,
+            "boundingBox": {
+              "x": 0.333680623626709,
+              "y": 0.33918464183807373,
+              "width": 0.35089431667327864,
+              "height": 0.25490918159484854
+            },
+            "sources": [
+              "fullImage",
+              "personCrop"
+            ],
+            "sourceDetectionIds": [
+              "nudity-full-1",
+              "nudity-person-1-1"
+            ],
+            "sourceConfidences": [
+              0.20333042740821838,
+              0.20333042740821838
+            ],
+            "personIds": [
+              "person-1"
+            ],
+            "merge": {
+              "algorithm": "sameLabelIoU",
+              "threshold": 0.5,
+              "maximumIoU": 1
+            }
+          }
+        ],
+        "unassignedDetections": []
+      },
+      "summary": {
+        "personCount": 3,
+        "mobileCLIPClassificationCount": 3,
+        "fullImageNudityDetectionCount": 1,
+        "personCropNudityDetectionCount": 1,
+        "mergedNudityDetectionCount": 1,
+        "unassignedNudityDetectionCount": 0,
+        "hasPersonDetections": true,
+        "hasNudityDetections": true,
+        "highestWomanScore": 0.008936295285820961,
+        "highestNudityConfidence": 0.20333042740821838,
+        "moduleStatuses": {
+          "imageDecode": "success",
+          "nudeNetFullImage": "success",
+          "personDetection": "success",
+          "personCrops": "success",
+          "mobileCLIP2": "success",
+          "nudeNetPersonCrops": "success",
+          "coordinateMapping": "success",
+          "detectionMerge": "success",
+          "policy": "success",
+          "imageRewrite": "skipped"
+        }
+      },
+      "sceneEvidence": null
+    },
+    "stages_ms": {
+      "imageDecode": 1,
+      "nudeNetFullImage": 84,
+      "personDetection": 88,
+      "personCrops": 0,
+      "mobileCLIP2": 4364,
+      "nudeNetPersonCrops": 118,
+      "coordinateMapping": 0,
+      "detectionMerge": 0,
+      "policy": 0,
+      "imageRewrite": 0
+    },
+    "inference_reuse": {
+      "scope": "current-image-only",
+      "exactTensorCalls": 7,
+      "reusedTensorCalls": 4,
+      "evictions": 0,
+      "peakRetainedBytes": 558020
+    },
+    "input_coverage": {
+      "revision": "face-preserving-input-and-no-face-body-v6",
+      "complete": true,
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "maximumPersonCrops": 12,
+      "failureCategories": [],
+      "conditionalPaddedCrops": 0,
+      "facePreservingShiftedCrops": 0,
+      "wholeImageFallbackCount": 0,
+      "wholeImageAspectPaddedCrops": 0,
+      "facelessBodyAspectPaddedCrops": 2,
+      "sceneEvidenceRequiredForNoPersonInput": true,
+      "sceneEvidenceSeparateFromPeople": false,
+      "earlyCropNudeNetCalls": 3,
+      "earlyCropNudeNetMs": 294.294,
+      "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+    },
+    "replacement_sha256": null,
+    "protected_output_valid": true,
+    "ms": 4655.356
+  },
+  "limitations": [
+    "Current V6 original240 compact row does not retain all four men03 scores or an observed prepared tensor hash. Historical exact-input geometry and current pad-count/decision are separate evidence.",
+    "The frozen fourth05 allow label remains unchanged; visible background figures make its source-level label scope ambiguous.",
+    "Object/region descriptions from public images are visual geometry observations, not demographic labels or ground truth."
+  ]
+}
