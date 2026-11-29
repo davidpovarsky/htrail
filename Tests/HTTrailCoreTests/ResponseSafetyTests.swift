@@ -251,7 +251,7 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
             try await lab.request(method: .HEAD)
             await self.fulfillment(of: [lab.client.completed], timeout: 5)
             XCTAssertTrue(lab.client.bytes.isEmpty); XCTAssertEqual(calls.value, 0)
-            XCTAssertEqual(lab.client.values("Content-Length"), ["8"])
+            XCTAssertEqual(lab.client.values("Content-Length"), [String(Data("UNCHECKED".utf8).count)])
             XCTAssertNil(lab.client.failure)
         }
     }
