@@ -5,6 +5,7 @@ are supplied to the normal filtering hooks; no decision is supplied by this
 origin. A body is read only after the normal request-admission hook completes.
 """
 from __future__ import annotations
+import base64
 import hashlib
 import json
 import os
@@ -46,6 +47,26 @@ class AcceptanceFixtureOrigin:
         if name in self.controls:
             body, mime = self.controls[name]
             headers['content-type'] = mime
+            flow.response = http.Response.make(200, body, headers)
+            return
+        if name == 'inline-blocked.html':
+            # A fixed public positive control, never a production origin. This
+            # exercises image bytes embedded inside a non-image HTTP response.
+            row = self.rows['0']
+            if row['id'] != 'randomuser-women-03' or row['expected'] != 'block':
+                raise ValueError('Inline fixture identity mismatch')
+            location = (self.root / row['path']).resolve()
+            if not location.is_relative_to(self.root) or location.stat().st_size > 128 * 1024:
+                raise ValueError('Inline fixture bound mismatch')
+            original = location.read_bytes()
+            if hashlib.sha256(original).hexdigest() != row['sha256']:
+                raise ValueError('Frozen inline fixture hash mismatch')
+            data_uri = b'data:image/jpeg;base64,' + base64.b64encode(original)
+            body = (b'<!doctype html><meta charset="utf-8"><title>Pureline inline coverage control</title>'
+                    b'<p>Public frozen image coverage fixture</p><img id="inline-blocked" src="'
+                    + data_uri + b'">')
+            headers['content-type'] = 'text/html; charset=utf-8'
+            headers['x-pureline-inline-fixture-sha256'] = row['sha256']
             flow.response = http.Response.make(200, body, headers)
             return
         match = re.fullmatch(r'image-([0-9]{1,3})\.(?:jpg|png|webp|gif|svg)', name)
