@@ -40,7 +40,14 @@ class _CancellationAcknowledged(InspectionFailure):
 @dataclass
 class _SharedInspection:
     task: asyncio.Task
+    ownership: object
     subscribers: int = 0
+
+
+@dataclass(eq=False)
+class _InspectionOwnership:
+    released: asyncio.Future
+    charged: bool = False
 
 
 @dataclass
@@ -48,6 +55,7 @@ class _DrainLease:
     worker: object
     exchange: asyncio.Task
     retained_charge: int
+    ownership: _InspectionOwnership
     released: bool = False
 
 
@@ -239,6 +247,7 @@ class BoundedProcessPool:
         self._unavailable = {}
         self._retry_after = {}
         self._inspection_tasks = set()
+        self._owned_inspections = set()
         self._warming_tasks = set()
         if not 0.01 <= cancel_ack_timeout <= 5:
             raise ValueError("invalid-cancel-ack-bound")
@@ -347,7 +356,31 @@ class BoundedProcessPool:
             if slot not in self._recoveries and now >= self._retry_after.get(slot, 0):
                 self._schedule_recovery(worker)
 
-    async def inspect(self, content, mime_type, *, timeout=None):
+    def _new_ownership(self):
+        ownership = _InspectionOwnership(asyncio.get_running_loop().create_future())
+        self._owned_inspections.add(ownership)
+        return ownership
+
+    def _settle_ownership(self, ownership):
+        if ownership is None:
+            return
+        ownership.charged = False
+        self._owned_inspections.discard(ownership)
+        if not ownership.released.done():
+            ownership.released.set_result(None)
+
+    def _settle_uncharged(self, ownership):
+        # Cancelling a task before its first instruction bypasses its finally.
+        # A deferred drain keeps charged=True until the actual release path.
+        if not ownership.charged:
+            self._settle_ownership(ownership)
+
+    @staticmethod
+    def _signal_released(signal):
+        if not signal.done():
+            signal.set_result(None)
+
+    async def inspect(self, content, mime_type, *, timeout=None, on_release=None):
         if self.closed:
             raise InspectionFailure("worker-pool-closed")
         deadline_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
@@ -356,7 +389,14 @@ class BoundedProcessPool:
             raise InspectionTimeout()
         self._retry_unavailable()
         if not self.coalesce:
-            return await self._inspect_once(content, mime_type, timeout=timeout)
+            ownership = self._new_ownership()
+            try:
+                if on_release is not None:
+                    on_release(ownership.released)
+                return await self._inspect_once(content, mime_type, timeout=timeout,
+                                                ownership=ownership)
+            finally:
+                self._settle_uncharged(ownership)
         # Content identity, MIME and this immutable pool/runtime instance form
         # the key. URLs, validators and client-supplied hashes are never trusted.
         key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
@@ -381,14 +421,20 @@ class BoundedProcessPool:
                 raise QueueCapacityExceeded()
             # One owned task holds the input bytes. Individual clients have
             # their own deadlines and cannot cancel another client's verdict.
-            task = asyncio.create_task(self._inspect_once(content, mime_type))
-            shared = _SharedInspection(task)
+            ownership = self._new_ownership()
+            task = asyncio.create_task(self._inspect_once(content, mime_type, ownership=ownership))
+            shared = _SharedInspection(task, ownership)
             self.inflight[key] = shared
+            task.add_done_callback(lambda done, owned=ownership: self._settle_uncharged(owned),
+                                   context=contextvars.Context())
             task.add_done_callback(lambda done, k=key, s=shared: self._finished(k, s))
         else:
             self.metrics["coalesced"] += 1
         shared.subscribers += 1
+        released = asyncio.get_running_loop().create_future()
         try:
+            if on_release is not None:
+                on_release(released)
             async with asyncio.timeout(deadline_seconds):
                 result = copy.deepcopy(await asyncio.shield(shared.task))
                 result.setdefault("pureline_timings", {})["cache_state"] = (
@@ -399,11 +445,24 @@ class BoundedProcessPool:
             raise InspectionTimeout() from error
         finally:
             shared.subscribers -= 1
-            if shared.subscribers == 0 and not shared.task.done():
-                # No surviving flow owns this work. Reap its worker/descendants
-                # before considering the process slot reusable.
-                shared.task.cancel()
-                await asyncio.gather(shared.task, return_exceptions=True)
+            try:
+                if shared.subscribers == 0 and not shared.task.done():
+                    # New subscribers must not join an abandoned aggregate.
+                    # Its existing header permit still represents its charge.
+                    if self.inflight.get(key) is shared:
+                        self.inflight.pop(key, None)
+                    shared.task.cancel()
+                    await asyncio.gather(shared.task, return_exceptions=True)
+            finally:
+                if shared.subscribers or shared.ownership.released.done():
+                    # Another live subscriber still represents the same job.
+                    self._signal_released(released)
+                else:
+                    # The final departing flow keeps its current header permit
+                    # until normal release, terminal ACK or hard-drain cleanup.
+                    shared.ownership.released.add_done_callback(
+                        lambda done, signal=released: self._signal_released(signal),
+                        context=contextvars.Context())
 
     def _finished(self, key, shared):
         if self.inflight.get(key) is shared:
@@ -434,7 +493,7 @@ class BoundedProcessPool:
         self.metrics["peak_parent_cache_bytes"] = max(
             self.metrics["peak_parent_cache_bytes"], self.cache_bytes)
 
-    async def _inspect_once(self, content, mime_type, *, timeout=None):
+    async def _inspect_once(self, content, mime_type, *, timeout=None, ownership=None):
         if self.closed:
             raise InspectionFailure("worker-pool-closed")
         deadline_seconds = self.timeout if timeout is None else min(self.timeout, timeout)
@@ -449,6 +508,8 @@ class BoundedProcessPool:
             raise QueueCapacityExceeded()
         # Admission is atomic on the event loop: do not await before incrementing.
         self.admitted += 1
+        if ownership is not None:
+            ownership.charged = True
         # Conservatively retain raw body + base64 + serialized wire-body charges
         # through a cancellation ACK, even after individual copies are released.
         retained_charge = len(content) + 8 * ((len(content) + 2) // 3) + 512
@@ -485,14 +546,14 @@ class BoundedProcessPool:
         except asyncio.TimeoutError as error:
             self.metrics["timed_out"] += 1
             if worker is not None:
-                deferred = self._defer_cancel(worker, exchange, retained_charge)
+                deferred = self._defer_cancel(worker, exchange, retained_charge, ownership)
                 if not deferred:
                     await self._abort_exchange(worker, exchange)
             raise InspectionTimeout() from error
         except asyncio.CancelledError:
             self.metrics["cancelled"] += 1
             if worker is not None:
-                deferred = self._defer_cancel(worker, exchange, retained_charge)
+                deferred = self._defer_cancel(worker, exchange, retained_charge, ownership)
                 if not deferred:
                     await self._abort_exchange(worker, exchange)
             raise
@@ -508,7 +569,7 @@ class BoundedProcessPool:
             raise InspectionFailure("worker-transport-failure") from error
         finally:
             if not deferred:
-                self._release_inspection(worker, retained_charge)
+                self._release_inspection(worker, retained_charge, ownership)
             self._inspection_tasks.discard(inspection_task)
             self.metrics["last_elapsed_ms"] = round(
                 (asyncio.get_running_loop().time() - started) * 1000
@@ -526,7 +587,7 @@ class BoundedProcessPool:
         if not task.cancelled():
             task.exception()  # Also observe readers whose owner was cancelled before starting.
 
-    def _release_inspection(self, worker, retained_charge):
+    def _release_inspection(self, worker, retained_charge, ownership=None):
         if worker is not None:
             self.metrics["active"] -= 1
             if not self.closed:
@@ -536,8 +597,9 @@ class BoundedProcessPool:
                     self._schedule_recovery(worker)
         self.admitted -= 1
         self.metrics["retained_request_bytes"] -= retained_charge
+        self._settle_ownership(ownership)
 
-    def _defer_cancel(self, worker, exchange, retained_charge):
+    def _defer_cancel(self, worker, exchange, retained_charge, ownership=None):
         if self.closed or not worker.supports_cancel or exchange is None:
             return False
         if worker.slot in self._draining or len(self._draining) >= len(self.workers):
@@ -545,7 +607,7 @@ class BoundedProcessPool:
         # The aggregate task terminates immediately; this separate owner retains
         # its worker, admission and bytes. A lone subscriber never reaches here
         # while another subscriber still needs the shared inspection.
-        lease = _DrainLease(worker, exchange, retained_charge)
+        lease = _DrainLease(worker, exchange, retained_charge, ownership)
         self._drain_leases[worker.slot] = lease
         task = asyncio.create_task(self._drain_cancel(lease),
                                    context=contextvars.Context())
@@ -563,7 +625,7 @@ class BoundedProcessPool:
             self._drain_leases.pop(slot, None)
             self._draining.pop(slot, None)
         self.metrics["draining"] = len(self._draining)
-        self._release_inspection(lease.worker, lease.retained_charge)
+        self._release_inspection(lease.worker, lease.retained_charge, lease.ownership)
 
     async def _drain_cancel(self, lease):
         worker, exchange = lease.worker, lease.exchange
@@ -617,6 +679,8 @@ class BoundedProcessPool:
         self.cache_bytes = 0
         self.metrics["parent_cache_bytes"] = 0
         await asyncio.gather(*(worker.stop() for worker in self.workers))
+        for ownership in tuple(self._owned_inspections):
+            self._settle_uncharged(ownership)
 
     def close_now(self):
         # Emergency synchronous fallback, including a caller after loop shutdown.

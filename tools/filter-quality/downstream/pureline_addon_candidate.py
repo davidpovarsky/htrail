@@ -1,6 +1,7 @@
 """Pinned downstream runtime with fair, payload-bounded image admission."""
 from __future__ import annotations
 import asyncio
+import contextvars
 import sys
 import time
 from pathlib import Path
@@ -42,6 +43,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         super().__init__()
         self.pool = None
         self.active_inspections = {}
+        self.inspection_releases = {}
+        self.release_requested = set()
         self.reserved_images = {}
         self.request_waiters = {}
         self.bounds = None
@@ -113,8 +116,29 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.header_peak_active = max(self.header_peak_active, len(self.reserved_images))
 
     def _release(self, flow_id):
+        signal = self.inspection_releases.get(flow_id)
+        if flow_id in self.active_inspections or (signal is not None and not signal.done()):
+            # A timeout response or disconnected client does not free the
+            # existing payload permit while its owned pool charge is draining.
+            self.release_requested.add(flow_id)
+            return
+        self.release_requested.discard(flow_id)
+        self.inspection_releases.pop(flow_id, None)
         self.reserved_images.pop(flow_id, None)
         self.admission.release(flow_id)
+
+    def _track_inspection_release(self, flow_id, signal):
+        self.inspection_releases[flow_id] = signal
+        signal.add_done_callback(
+            lambda done, key=flow_id: self._inspection_released(key, done),
+            context=contextvars.Context())
+
+    def _inspection_released(self, flow_id, signal):
+        if self.inspection_releases.get(flow_id) is not signal:
+            return
+        self.inspection_releases.pop(flow_id, None)
+        if flow_id in self.release_requested:
+            self._release(flow_id)
 
     @staticmethod
     def _replace(flow, reason):
@@ -194,12 +218,14 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             self._reserve(flow)
 
     async def inspect(self, content, mime_type, flow):
-        self.active_inspections[flow.id] = (flow.client_conn.id, asyncio.current_task())
+        flow_id = flow.id
+        self.active_inspections[flow_id] = (flow.client_conn.id, asyncio.current_task())
         try:
             started = time.monotonic()
             deadline = flow.metadata.get(DEADLINE_KEY)
             remaining = None if deadline is None else deadline - time.monotonic()
-            value = await self.pool.inspect(content, mime_type, timeout=remaining)
+            value = await self.pool.inspect(content, mime_type, timeout=remaining,
+                on_release=lambda signal: self._track_inspection_release(flow_id, signal))
             timings = value.get("pureline_timings", {})
             flow.metadata["pureline_pool_wait_ms"] = timings.get("pool_wait_ms", 0)
             flow.metadata["pureline_worker_ms"] = timings.get("worker_ms", 0)
@@ -207,7 +233,9 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             return decode_outcome(value)
         finally:
             flow.metadata["pureline_inspection_ms"] = round((time.monotonic() - started) * 1000, 3)
-            self.active_inspections.pop(flow.id, None)
+            self.active_inspections.pop(flow_id, None)
+            if flow_id in self.release_requested:
+                self._release(flow_id)
 
     async def response(self, flow):
         try:
@@ -237,9 +265,14 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             self._release(flow.id)
 
     def _cancel_flow(self, flow_id):
-        self.admission.cancel(flow_id)
-        self.reserved_images.pop(flow_id, None)
         pending = self.active_inspections.get(flow_id)
+        if pending is not None or flow_id in self.inspection_releases:
+            self._release(flow_id)
+        else:
+            # Payload-free waiters can be removed immediately. Active or
+            # deferred pool ownership follows its separate release signal.
+            self.admission.cancel(flow_id)
+            self.reserved_images.pop(flow_id, None)
         if pending and pending[1] is not asyncio.current_task():
             pending[1].cancel()
 
@@ -248,13 +281,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self._cancel_flow(flow.id)
 
     def client_disconnected(self, client):
-        self.admission.cancel_owner(client.id)
-        for flow_id, (connection_id, _) in tuple(self.reserved_images.items()):
-            if connection_id == client.id:
-                self.reserved_images.pop(flow_id, None)
-        for connection_id, task in tuple(self.active_inspections.values()):
-            if connection_id == client.id:
-                task.cancel()
+        flow_ids = {key for key, owner in self.request_waiters.items() if owner == client.id}
+        flow_ids.update(key for key, (owner, _) in self.reserved_images.items() if owner == client.id)
+        flow_ids.update(key for key, (owner, _) in self.active_inspections.items() if owner == client.id)
+        for flow_id in flow_ids:
+            self._cancel_flow(flow_id)
 
     async def done(self):
         self.admission.close()
@@ -264,6 +295,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                 # Reap owned readers/workers and release retained drain leases
                 # before normal shutdown returns.
                 await self.pool.close()
+                # Flush already-settled signals without depending on one more
+                # event-loop turn after the awaited normal shutdown hook.
+                for flow_id, signal in tuple(self.inspection_releases.items()):
+                    if signal.done():
+                        self._inspection_released(flow_id, signal)
             except BaseException as error:
                 # Preserve cancellation/failure for shutdown evidence. This
                 # synchronous path is emergency cleanup, never success proof.
