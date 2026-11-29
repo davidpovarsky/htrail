@@ -125,7 +125,8 @@ enum ImageFilterProxyBridge {
             return failureEdit(response: response, reason: "image-size")
         }
         let contentType = PurelineImageResponsePolicy.rasterMediaType(response.body) ?? declaredContentType
-        guard ImageSniffer.isRaster(data: response.body, contentType: contentType) else {
+        guard ImageSniffer.isRaster(data: response.body, contentType: contentType)
+                || PurelineImageRepresentation.isSVG(response.body, declaredMIME: contentType ?? "") else {
             return failureEdit(response: response, reason: "invalid-image")
         }
         do {
@@ -150,10 +151,22 @@ enum ImageFilterProxyBridge {
                 "queued": String(counters.queued), "inFlightBytes": String(counters.inFlightBytes)
             ])
             let started = ContinuousClock.now
-            let decision = try await analyzer.classify(
-                imageData: response.body,
-                mimeType: contentType ?? "application/octet-stream"
+            let representation = try await PurelineImageRepresentation.inspect(
+                data: response.body, declaredMIME: contentType ?? "application/octet-stream",
+                limits: .init(maximumInputBytes: config.pipeline.maximumImageBytes,
+                              maximumDimension: min(1536, config.pipeline.maximumPixelDimension),
+                              maximumFramePixels: min(2_359_296, config.pipeline.maximumTotalPixels)),
+                revision: { await analyzer.activeRevisionHash() },
+                classify: { bytes, mime in
+                    let decision = try await analyzer.classify(imageData: bytes, mimeType: mime)
+                    return PurelineImageRepresentation.RasterVerdict(allowed: decision.allowed,
+                        allowEvidenceComplete: decision.coverage.allowEvidenceComplete,
+                        positiveBlock: decision.coverage.blockEvidenceSufficient, value: decision)
+                },
+                renderSVG: { bytes, limits in try PurelineSVGRasterizer.render(bytes, limits: limits) },
+                canAllocate: { PurelineRuntimePolicy.currentAvailableMemoryBytes() >= config.runtime.minimumAvailableMemoryBytes }
             )
+            let decision = representation.verdict.value
             for model in decision.modelsPrepared {
                 diagnostics.record(category: "image-filter", event: "model preparation completed", details: [
                     "model": model, "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
@@ -161,6 +174,13 @@ enum ImageFilterProxyBridge {
             }
             diagnostics.record(category: "image-filter", event: "inference end", details: [
                 "host": request.host, "durationMs": String(milliseconds(since: started)),
+                "representationKind": representation.kind,
+                "representationFrames": String(representation.totalFrames),
+                "visitedFrames": String(representation.visitedFrames),
+                "classifiedFrames": String(representation.classifiedFrames),
+                "reusedFrameVerdicts": String(representation.reusedFrames),
+                "representationComplete": String(representation.representationComplete),
+                "representationPositiveBlock": String(representation.positiveBlock),
                 "modelsRun": decision.modelsRun.joined(separator: ","),
                 "inputCoverageComplete": String(decision.coverage.complete),
                 "allowEvidenceComplete": String(decision.coverage.allowEvidenceComplete),
@@ -178,10 +198,14 @@ enum ImageFilterProxyBridge {
                 "coverageReasons": decision.coverage.reasons.joined(separator: ","),
                 "availableMemoryBytes": String(PurelineRuntimePolicy.currentAvailableMemoryBytes())
             ])
-            guard !decision.allowed else {
+            guard !representation.allowed else {
                 logger.debug(
                     "Allowed image people=\(decision.personCount, privacy: .public) womanScore=\(decision.highestWomanScore ?? -1, privacy: .public)"
                 )
+                if let output = representation.output, let mime = representation.outputMIME {
+                    return BreakpointEdit(response: PurelineImageResponsePolicy.normalizedAllowedImageResponse(
+                        response, data: output, mimeType: mime))
+                }
                 if let corrected = PurelineImageResponsePolicy.correctedAllowedRasterResponse(response) {
                     return BreakpointEdit(response: corrected)
                 }
@@ -191,7 +215,8 @@ enum ImageFilterProxyBridge {
             logger.notice(
                 "Blocked image risk=\(decision.risk, privacy: .public) class=\(decision.triggeredClass ?? "unknown", privacy: .public) confidence=\(decision.confidence, privacy: .public)"
             )
-            return BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response, reason: "blocked"))
+            return BreakpointEdit(response: PurelineImageResponsePolicy.placeholder(response: response,
+                reason: representation.positiveBlock ? "blocked" : "inspection-incomplete"))
         } catch {
             let category = failureCategory(error)
             logger.error("Direct image classification failed: \(category, privacy: .public)")
@@ -219,6 +244,8 @@ enum ImageFilterProxyBridge {
         case DirectImageSafetyError.modelUnavailable: return "model_unavailable"
         case DirectImageSafetyError.unsupportedImage: return "unsupported_image"
         case DirectImageSafetyError.invalidImage: return "decode_failed"
+        case let failure as PurelineImageRepresentation.Failure: return "representation_" + failure.rawValue
+        case is PurelineSVGRasterizer.Failure: return "unsupported_svg"
         default: return "inspection_other"
         }
     }

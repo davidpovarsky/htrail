@@ -9,6 +9,9 @@ packages:
     path: ".."
   WireGuardKit:
     path: "../Packages/PurelineWireGuard"
+  SwiftDraw:
+    url: https://github.com/swhitty/SwiftDraw.git
+    revision: 184372f0b9ca3f2b416e51e869ca93cfaed5c8a9
   FlyingFox:
     url: https://github.com/swhitty/FlyingFox.git
     from: 0.27.0
@@ -95,6 +98,17 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineNudeNetService.swift
       - path: ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift
       - path: ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift
+      - path: ImageFilterIntegration/Core/PurelineImageRepresentation.swift
+      - path: ImageFilterIntegration/Core/PurelineSVGPreflight.swift
+      - path: ImageFilterIntegration/Core/PurelineSVGRasterizer.swift
+    dependencies:
+      - package: SwiftDraw
+        product: SwiftDraw
+    preBuildScripts:
+      - name: Verify pinned SwiftDraw dependency
+        basedOnDependencyAnalysis: false
+        script: |
+          /usr/bin/python3 "$SRCROOT/../scripts/verify_native_svg_dependency.py" --project-directory "$SRCROOT" --receipt "$DERIVED_FILE_DIR/PurelineSVGDependency.json"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore
@@ -138,6 +152,8 @@ targets:
       - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
         buildPhase: resources
       - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
         buildPhase: resources
       - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
         buildPhase: resources
@@ -253,6 +269,8 @@ targets:
         buildPhase: resources
       - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
         buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
+        buildPhase: resources
       - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
         buildPhase: resources
     postBuildScripts:
@@ -319,6 +337,8 @@ targets:
       - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
         buildPhase: resources
       - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
         buildPhase: resources
       - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
         buildPhase: resources
@@ -463,3 +483,4 @@ schemes:
       gatherCoverageData: true
       targets:
         - name: HTTrailUITests
+
