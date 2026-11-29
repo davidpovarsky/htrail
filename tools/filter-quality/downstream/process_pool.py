@@ -477,6 +477,7 @@ class BoundedProcessPool:
             self.metrics["parent_cache_bytes"] = self.cache_bytes
         shared = self.inflight.get(key)
         coalesced = shared is not None
+        subscriber = object()
         if shared is None:
             if time.monotonic() >= budget.dispatch_by:
                 self.metrics["subscriber_dispatch_timeouts"] += 1
@@ -489,7 +490,10 @@ class BoundedProcessPool:
             ownership = self._new_ownership()
             dispatched = asyncio.get_running_loop().create_future()
             queue_by = time.monotonic() + self.maximum_queue_seconds
-            subscribers = {}
+            # The pinned mitmproxy runs an eager task factory. With an idle
+            # worker, create_task can reach the dispatch guard synchronously.
+            # Publish the first live budget before permitting that execution.
+            subscribers = {subscriber: budget}
             task = asyncio.create_task(self._inspect_once(content, mime_type,
                 ownership=ownership, dispatched=dispatched,
                 dispatch_by=queue_by, finish_by=queue_by + self.timeout,
@@ -502,7 +506,6 @@ class BoundedProcessPool:
         else:
             self.metrics["coalesced"] += 1
         shared.subscribers += 1
-        subscriber = object()
         shared.budgets[subscriber] = budget
         timing["cache_state"] = "coalesced" if coalesced else "miss"
         released = asyncio.get_running_loop().create_future()
@@ -724,7 +727,10 @@ class BoundedProcessPool:
         self._drain_leases[worker.slot] = lease
         task = asyncio.create_task(self._drain_cancel(lease),
                                    context=contextvars.Context())
-        self._draining[worker.slot] = task
+        # A result that already arrived can make an eager drain finish before
+        # create_task returns. Never resurrect its released ownership here.
+        if not lease.released:
+            self._draining[worker.slot] = task
         self.metrics["draining"] = len(self._draining)
         self.metrics["peak_draining"] = max(self.metrics["peak_draining"], len(self._draining))
         return True

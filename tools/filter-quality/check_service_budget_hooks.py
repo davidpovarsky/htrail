@@ -25,6 +25,7 @@ from mitmproxy import http, options
 from mitmproxy.proxy.context import Context
 from mitmproxy.proxy.layers import http as transport
 from mitmproxy.test import tflow, taddons
+from mitmproxy.utils import asyncio_utils
 from PIL import Image
 from check_cancellation import fixture, trace, until
 
@@ -244,7 +245,11 @@ async def main():
               "rows": rows}
     try:
         report["transport_sources"] = verify_transport_source()
-        with taddons.context():
+        with taddons.context(), asyncio_utils.set_eager_task_factory():
+            # Master.run uses this exact context in the pinned production
+            # runtime. A plain asyncio.run loop would miss eager dispatch races.
+            assert asyncio.get_running_loop().get_task_factory() is asyncio.eager_task_factory
+            report["task_factory"] = "pinned-mitmproxy-eager"
             for kind in ("data", "end"):
                 await late_body_events(kind)
             for case in [timely_body_delayed_hook, critical_response_preserves_arrival,
