@@ -170,21 +170,32 @@ def run(mode: str, args: argparse.Namespace, *, health_case: str | None = None) 
     command = [f"{MAC_ROOT}/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab", "--mode", mode, "--receipt", f"{MAC_ROOT}/{receipt_name}", *extra]
     limit = (args.timeout + args.gallery_timeout + 20) * len(args.tests.split(",")) * args.repeats + 60 if mode == "browse" else max(60, args.gallery_timeout + 30) if mode in {"gallery-control", "gallery-limit-control"} else 60
     fixture_needed = mode in {"proxy-health-control", "health-control", "gallery-version-control", "navigation-replacement-control"}
-    return ssh_python(f"""import subprocess,pathlib,json,sys,time,datetime,socket,os
+    return ssh_python(f"""import subprocess,pathlib,json,sys,time,datetime,socket,os,signal
 r=pathlib.Path({MAC_ROOT!r});receipt=r/{receipt_name!r}
 assert not receipt.exists(), 'receipt_tag_already_exists'
 sys.path.insert(0,str(r));from offline_fixture import context
 started=datetime.datetime.now(datetime.timezone.utc).isoformat()
 fixture=None
+process=None
 with context({fixture_needed!r},{(health_case or 'valid')!r},{(mode == 'proxy-health-control')!r}) as fixture:
  try:
   process=subprocess.Popen({command!r},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+  start_path=r/{('process-start-' + receipt_name)!r}
+  start_path.write_text(json.dumps({{'pid':process.pid,'process_group':os.getpgid(process.pid),'command':{command!r},'started_utc':started}})+'\\n')
+  start_path.chmod(0o600)
   stdout,stderr=process.communicate(timeout={limit})
   summary='\\n'.join(line for line in stdout.splitlines() if line.startswith('webkit_lab_complete '))[-300:]
   result={{'exit':process.returncode,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'stdout_summary':summary,'discarded_framework_stderr_bytes':len(stderr.encode())}}
  except subprocess.TimeoutExpired:
-  process.kill();stdout,stderr=process.communicate(timeout=5)
+  os.killpg(process.pid,signal.SIGKILL);stdout,stderr=process.communicate(timeout=5)
   result={{'exit':124,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'failure':'harness_process_timeout','discarded_framework_stderr_bytes':len(stderr.encode())}}
+ finally:
+  if process is not None and process.poll() is None:
+   if os.getpgid(process.pid)!=process.pid:raise RuntimeError('owned_webkit_process_group_changed')
+   os.killpg(process.pid,signal.SIGTERM)
+   try:process.communicate(timeout=5)
+   except subprocess.TimeoutExpired:
+    os.killpg(process.pid,signal.SIGKILL);process.communicate(timeout=5)
 result['started_utc']=started;result['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
 try:os.kill(process.pid,0);result['owned_process_reaped']=False
 except ProcessLookupError:result['owned_process_reaped']=True

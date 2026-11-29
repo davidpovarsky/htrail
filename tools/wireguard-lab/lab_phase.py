@@ -82,6 +82,7 @@ def main():
     ap.add_argument('--lab-root', default=str(LAB))
     ap.add_argument('--base-port',type=int,default=BASE_PORT)
     ap.add_argument('--http3-mode', choices=['tcp', 'auto'], default='tcp')
+    ap.add_argument('--cpu-weight', type=int, choices=[100, 1000], default=100)
     ap.add_argument('--source-root', default=str(ROOT))
     ap.add_argument('--expected-source')
     ap.add_argument('--expected-manifest')
@@ -120,7 +121,8 @@ def main():
         package = None
         control_files = {name: hashlib.sha256((ROOT / 'tools/wireguard-lab' / name).read_bytes()).hexdigest()
                          for name in ['acceptance_fixtures.py', 'lab_transport_health.py']}
-        control_identity = {'scope': 'isolated unfiltered transport control v2', 'files': control_files}
+        control_files['wireguard_lifecycle.py'] = hashlib.sha256((ROOT / 'deploy/pureline-wireguard-20261128/wireguard_lifecycle.py').read_bytes()).hexdigest()
+        control_identity = {'scope': 'isolated unfiltered transport control v3', 'files': control_files}
         identity = hashlib.sha256(json.dumps(control_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         (phase/'transport-control-manifest.json').write_text(json.dumps({**control_identity, 'identity': identity}, indent=2)+'\n')
     if args.expected_manifest and identity != args.expected_manifest:
@@ -145,7 +147,7 @@ def main():
     unit = 'pureline-acceptance-' + args.generation + '.service'
     argv = ['systemd-run', '--quiet', '--collect', '--unit', unit,
             '--uid=chatgpt-agent', '--gid=chatgpt-agent',
-            '--property=CPUQuota=150%', '--property=MemoryMax=2G', '--property=TasksMax=128',
+            '--property=CPUQuota=150%', '--property=CPUWeight='+str(args.cpu_weight), '--property=MemoryMax=2G', '--property=TasksMax=128',
             '--property=MemoryHigh=1536M', '--property=OOMScoreAdjust=700',
             '--property=OOMPolicy=stop',
             '--property=LimitNOFILE=4096', '--property=KillMode=control-group',
@@ -172,7 +174,8 @@ def main():
         for name in ['network_policy.py', 'transport_diagnostics_v3.py', 'pureline_health.py', 'wireguard_lifecycle.py']:
             argv += ['-s', str(package/name)]
     elif args.kind == 'none':
-        argv += ['--set', 'http3=false', '-s', str(ROOT/'tools/wireguard-lab/lab_transport_health.py')]
+        argv += ['--set', 'http3=false', '-s', str(ROOT/'tools/wireguard-lab/lab_transport_health.py'),
+                 '-s', str(ROOT/'deploy/pureline-wireguard-20261128/wireguard_lifecycle.py')]
     else:
         argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
     if observer is not None:
@@ -193,7 +196,7 @@ def main():
                'source': source_head,
                'cancellation_observer_sha256': hashlib.sha256(observer.read_bytes()).hexdigest() if observer else None,
                'exit_recorder_sha256': hashlib.sha256((phase/'lab_unit_exit.py').read_bytes()).hexdigest() if observer else None,
-               'cpu_quota_percent':150,'memory_max_bytes':2*1024**3,
+               'cpu_quota_percent':150,'cpu_weight':args.cpu_weight,'memory_max_bytes':2*1024**3,
                'memory_high_bytes':1536*1024**2,'oom_score_adjust':700,'oom_policy':'stop',
                'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
     (phase/'start.json').write_text(json.dumps(receipt,indent=2)+'\n')

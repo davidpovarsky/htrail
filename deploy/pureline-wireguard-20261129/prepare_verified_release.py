@@ -136,6 +136,7 @@ Environment=PURELINE_RUNTIME_MANIFEST_ID={actual_runtime}
 Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH={diagnostics}/transport.json
 Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH={diagnostics}/transport-lifecycle.json
 CPUQuota=150%
+CPUWeight=1000
 MemoryHigh=1536M
 MemoryMax=2G
 OOMScoreAdjust=0
@@ -150,7 +151,8 @@ ExecStart={BASE}/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.
         'rollback': str(rollback), 'config_sha256': sha(release / 'production.toml'),
         'dropin_sha256': sha(release / '90-verified-candidate.conf'),
         'verifier_sha256': sha(release / 'verify_release.py'), 'previous_config_sha256': CONFIG_SHA,
-        'limits': {'CPUQuota': '150%', 'MemoryHigh': '1536M', 'MemoryMax': '2G', 'OOMScoreAdjust': 0},
+        'limits': {'CPUQuota': '150%', 'CPUWeight': 1000, 'MemoryHigh': '1536M', 'MemoryMax': '2G', 'OOMScoreAdjust': 0},
+        'cpu_note': 'Relative scheduling weight under shared-host contention; not an exclusive CPU reservation. The existing 150% cap remains.',
         'oom_note': 'Default OOM score restores ordinary size-based victim selection after the unrelated global pressure incidents. No process is protected with a negative score.',
         'activation_prerequisites': ['matching final full-runtime controls', 'matching load matrix',
              'matching quality and format evidence', 'public browsing comparisons', '1800-second stability soak',
