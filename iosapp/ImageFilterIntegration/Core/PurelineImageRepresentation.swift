@@ -341,12 +341,12 @@ nonisolated final class PurelineBoundedImageSink: @unchecked Sendable {
     func makeConsumer() -> CGDataConsumer? {
         let retained = Unmanaged.passRetained(self)
         var callbacks = CGDataConsumerCallbacks(putBytes: { info, bytes, count in
-            guard let info, let bytes else { return 0 }
+            guard let info else { return 0 }
             return Unmanaged<PurelineBoundedImageSink>.fromOpaque(info).takeUnretainedValue().append(bytes, count: count)
         }, releaseConsumer: { info in
             if let info { Unmanaged<PurelineBoundedImageSink>.fromOpaque(info).release() }
         })
-        guard let consumer = CGDataConsumer(info: retained.toOpaque(), callbacks: &callbacks) else {
+        guard let consumer = CGDataConsumer(info: retained.toOpaque(), cbks: &callbacks) else {
             retained.release(); return nil
         }
         return consumer
