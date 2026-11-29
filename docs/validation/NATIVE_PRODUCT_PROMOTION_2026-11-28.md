@@ -1,5 +1,11 @@
 # Native product promotion candidate — frozen source preparation
 
+**Actual follow-up, 2026-11-29:** compilation/resource contracts, product281
+parity and bounded format controls passed; the fresh fourth34 positive-block
+gate failed (11/16 versus the required 90%). This source-preparation record is
+retained. See `NATIVE_PRODUCT_ACTUAL_2026-11-29.md` and the complete raw receipts;
+the candidate is not qualified for native release by those results.
+
 This change promotes the exact qualified V2 prompt-bank and supplemental-person
 adapter into the real `DirectImageSafetyAnalyzer()` construction path. It is a
 candidate until the separate product gates below have actual receipts. The source
@@ -145,7 +151,9 @@ Five added native contract controls exercise real bundle identity and bank
 normalization, mutation/missing/extra/symlink/traversal rejection, original-bank
 rejection, and promoted geometry parity without running model predictions.
 
-**Pending:** full Xcode compilation/native contracts, actual product281 replay,
-separate frozen34, format replay, Release/device resource/signature validation,
-physical iPad performance and Network Extension acceptance. Parent integration
-owns all these scheduled executions and final promotion/distribution.
+**Status update:** full Simulator runtime-host compilation/native contracts,
+actual product281 replay and format replay completed; the single fresh fourth34
+run completed with a failed quality gate. The actual report preserves every
+outcome. Native quality remediation and Release/device resource/signature
+validation, physical iPad performance and Network Extension acceptance remain
+open. Parent integration owns final promotion/distribution.

@@ -1,0 +1,201 @@
+{
+  "copiedFrom": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product-stage-57bcbb8-20261129",
+  "files": [
+    {
+      "bytes": 2227,
+      "path": "staging/asset-fixture-stage-receipt.json",
+      "sha256": "51b296c9f73c0410e512e5e1f9250a8027908f9ab24e6d4a15c5711aac9749c7"
+    },
+    {
+      "bytes": 4741,
+      "path": "staging/build-contract-receipt.json",
+      "sha256": "4c9a350ae0f2d43fb6ef9ca20834cc6048454d1b6daa3f96c135ad8ad9867c6d"
+    },
+    {
+      "bytes": 3623,
+      "path": "staging/built-host-native-manifest.json",
+      "sha256": "1835db77fb41675430b7cf0a4b981fd012982f34dbcac6a21de0285587a6a3b4"
+    },
+    {
+      "bytes": 2046,
+      "path": "staging/cache-cleanup-receipt.json",
+      "sha256": "a20933d3826a6ee6bfd390b078cba2e00f67ca115e594baa96986dcb88d837b6"
+    },
+    {
+      "bytes": 2276,
+      "path": "staging/cache-inventory.json",
+      "sha256": "a190f4309796fc8662cf36b13cbd5f478643d699878e0a8afbed10d40b9dfa1b"
+    },
+    {
+      "bytes": 1467,
+      "path": "staging/cache-removal-candidates.json",
+      "sha256": "3ec9338fc8c0ffeed65fd6d450b27699c151625cf8bb73942df723a1323f95bc"
+    },
+    {
+      "bytes": 592,
+      "path": "staging/completion-identities.json",
+      "sha256": "9128f7689daeab87be28aeea94460392f06ba440189c796e628809054b5f7aa6"
+    },
+    {
+      "bytes": 1044,
+      "path": "staging/contract-summary.json",
+      "sha256": "1ac8e52adea8268fb8e92295951b164e24a2ce87a1fe0089dc07526fb69ed75e"
+    },
+    {
+      "bytes": 71266,
+      "path": "staging/expected-runtime-source-plan.json",
+      "sha256": "d3fb2d4af10003a2376f6cba33572ccb4cc6402032e1ce789040d3417bec6136"
+    },
+    {
+      "bytes": 87355,
+      "path": "staging/full-runtime-source-attestation.json",
+      "sha256": "dca4ec8233980b15c550c91b862bac51855bec1c66ca32e35202539f30fc3243"
+    },
+    {
+      "bytes": 1759,
+      "path": "staging/product-execution-plan-v1.json",
+      "sha256": "1ac7627fc6cc87498183dba05c6fb5c0917d117f152b97f0e102e28e753dd918"
+    },
+    {
+      "bytes": 2083,
+      "path": "staging/product-execution-plan.json",
+      "sha256": "694c901085675d658cc9d7916bfb4d819895f87b0346fc6736b8cd34e3b4cb8a"
+    },
+    {
+      "bytes": 50559,
+      "path": "staging/source-plan.json",
+      "sha256": "63982882bc07cc90b309b30222703db7dfb716c3665ea01b570cddd76b5d832f"
+    },
+    {
+      "bytes": 1253,
+      "path": "staging/source-stage-receipt.json",
+      "sha256": "c67e00855067c9a3c49c4461304f3d2a406de1d492d9984da390adc7183a78eb"
+    },
+    {
+      "bytes": 541,
+      "path": "staging/transfer-identities.json",
+      "sha256": "0ee980ac4652178448d8a8d0b5f923dc1e13ea07c0c87b6f24a960655f5881c5"
+    },
+    {
+      "bytes": 322,
+      "path": "product-parity-281/approved-marker.json",
+      "sha256": "d9cfa2efbd5627ea1b76b5edc34b30115b5e58e996bee691f26f31b37967fd3e"
+    },
+    {
+      "bytes": 3623,
+      "path": "product-parity-281/failed-rebuilt-manifest.json",
+      "sha256": "d630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16"
+    },
+    {
+      "bytes": 1535,
+      "path": "product-parity-281/failure-test-summary.json",
+      "sha256": "85dfc406c611dd3994c9101d4a222a9caa0c648efe2e2b6a5ec5423c92dd8921"
+    },
+    {
+      "bytes": 2534,
+      "path": "product-parity-281/manifest-drift-diagnosis.json",
+      "sha256": "0a1f18f01ac0b9edbc4f8bebe8a4e9addb84502ef99fc5135d1086e9df4a3a24"
+    },
+    {
+      "bytes": 3,
+      "path": "product-parity-281/partial-public-rows.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "bytes": 2932,
+      "path": "product-parity-281/receipt.json",
+      "sha256": "e2f6e41dd38b4ee349be8fd38b9f4c90125a37b18ed1c21bd0202c1937d2f222"
+    },
+    {
+      "bytes": 322,
+      "path": "product-parity-281-frozen-binary-v2/approved-marker.json",
+      "sha256": "22e0d2d6731765f0fcd9befdb4f6299cf93d7cf4e5ed231e9a3728baf3c982cf"
+    },
+    {
+      "bytes": 263784,
+      "path": "product-parity-281-frozen-binary-v2/product-results.json",
+      "sha256": "53f78e2f9bab28a5c0aff63ef24c28b8f79c482a4c3f6b41618291f69aca9e90"
+    },
+    {
+      "bytes": 2974,
+      "path": "product-parity-281-frozen-binary-v2/receipt.json",
+      "sha256": "4e8684733a711e976643a12801b44825a8ac34ec0d9791d5a10f73c81ab14ff8"
+    },
+    {
+      "bytes": 1001,
+      "path": "product-parity-281-frozen-binary-v2/test-summary.json",
+      "sha256": "be241a2620350f636473599da9311119396b30d7549accf341c5015699fa69a2"
+    },
+    {
+      "bytes": 512,
+      "path": "product-formats-frozen-binary-v2/approved-marker.json",
+      "sha256": "4c20a8a7eb4daa4e7fd1d0a37e6298aeaaf4521baf97aa4ecd54d70facb6ed3f"
+    },
+    {
+      "bytes": 7662,
+      "path": "product-formats-frozen-binary-v2/product-results.json",
+      "sha256": "4379fe52631a1c5a0754d49472a1d57a202b596f14f6dd85cb7732c3d32dbcad"
+    },
+    {
+      "bytes": 2991,
+      "path": "product-formats-frozen-binary-v2/receipt.json",
+      "sha256": "83452c3357e7ba05c9cdb7c8f872aac1dce36388cb4fd0a84ec63418c963fc1f"
+    },
+    {
+      "bytes": 1002,
+      "path": "product-formats-frozen-binary-v2/test-summary.json",
+      "sha256": "93a2f170b42cea12eec0531f466dcf80c5d676fe43a83c32d0d8c7f4781fe88b"
+    },
+    {
+      "bytes": 425,
+      "path": "product-fresh-fourth34-frozen-binary-v2/approved-marker.json",
+      "sha256": "dcf6133089323c07a724b7c9da73a649ff51147a9cd76407501b1bd4967e5b8b"
+    },
+    {
+      "bytes": 32108,
+      "path": "product-fresh-fourth34-frozen-binary-v2/product-results.json",
+      "sha256": "86c2b4914fd61b9067ed3582bae7484107bd1dc97e536098cd12ec377c193f76"
+    },
+    {
+      "bytes": 2988,
+      "path": "product-fresh-fourth34-frozen-binary-v2/receipt.json",
+      "sha256": "fc5df3a07a39ff7c67217b5cffa9ae21bf22bada010ab88d56a4fa883cb0b28c"
+    },
+    {
+      "bytes": 1555,
+      "path": "product-fresh-fourth34-frozen-binary-v2/test-summary.json",
+      "sha256": "4256fe3fc7db8fd812bbc7926e21b622efff0b6d6b46c8b7a8e92391c9e65df6"
+    }
+  ],
+  "modelCallsDuringExport": 0,
+  "retainedMacArtifacts": {
+    "product-formats-frozen-binary-v2": [
+      "runtime.log",
+      "Runtime.xcresult"
+    ],
+    "product-fresh-fourth34-frozen-binary-v2": [
+      "runtime.log",
+      "Runtime.xcresult"
+    ],
+    "product-parity-281": [
+      "runtime.log",
+      "Runtime.xcresult"
+    ],
+    "product-parity-281-frozen-binary-v2": [
+      "runtime.log",
+      "Runtime.xcresult"
+    ]
+  },
+  "retainedMacBuildArtifacts": [
+    "Build.xcresult",
+    "Contracts.xcresult",
+    "build-for-testing.log",
+    "zero-model-contracts.log",
+    "generate.log",
+    "verify-built-host.log",
+    "previous-source.tar.gz"
+  ],
+  "runnerCommit": "bc98e71c3abaa4e189bbd6daaf41cda952db191a",
+  "schema": 1,
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621"
+}
