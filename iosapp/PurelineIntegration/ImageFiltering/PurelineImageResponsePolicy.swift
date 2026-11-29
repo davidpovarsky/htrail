@@ -51,9 +51,28 @@ public enum PurelineImageResponsePolicy {
             ]), reason: nil, failsOpen: false)
         }
         guard request.method.uppercased() != "HEAD",
-              (200..<300).contains(metadata.statusCode), metadata.statusCode != 204,
+              metadata.statusCode != 204,
               metadata.header("Content-Length") != "0",
               isPlausibleImage(request: request, metadata: metadata) else {
+            return Decision(disposition: .stream, reason: nil, failsOpen: false)
+        }
+        if (300..<400).contains(metadata.statusCode) {
+            // Browsers follow Location; the intermediate representation has
+            // not been inspected and cannot be supplied as image bytes.
+            let removed = ["content-length", "content-encoding", "transfer-encoding",
+                           "content-md5", "content-range", "etag", "cache-control", "expires"]
+            var headers = metadata.headers.filter { !removed.contains($0.name.lowercased()) }
+            headers.append(HeaderPair(name: "Content-Length", value: "0"))
+            headers.append(HeaderPair(name: "Cache-Control", value: "no-store"))
+            let empty = CapturedResponse(statusCode: metadata.statusCode, reasonPhrase: metadata.reasonPhrase,
+                httpVersion: metadata.httpVersion, headers: headers, body: Data(), timestamp: Date())
+            return Decision(disposition: .respond(empty), reason: "image-redirect-body-withheld", failsOpen: false)
+        }
+        if metadata.statusCode >= 400 {
+            return Decision(disposition: .respond(placeholder(metadata: metadata, reason: "image-origin-error")),
+                            reason: "image-origin-error", failsOpen: false)
+        }
+        guard (200..<300).contains(metadata.statusCode) else {
             return Decision(disposition: .stream, reason: nil, failsOpen: false)
         }
         let path = request.path.lowercased().split(separator: "?", maxSplits: 1).first.map(String.init) ?? ""
@@ -95,7 +114,8 @@ public enum PurelineImageResponsePolicy {
 
     public static func placeholder(metadata: StreamingResponseMetadata, reason: String) -> CapturedResponse {
         let replaced = ["content-type", "content-length", "content-encoding", "transfer-encoding",
-                        "content-md5", "etag", "content-range", "accept-ranges", "cache-control", "expires"]
+                        "content-md5", "etag", "content-range", "accept-ranges", "cache-control", "expires",
+                        "x-httrail-image-filter"]
         var headers = metadata.headers.filter { !replaced.contains($0.name.lowercased()) }
         headers.append(HeaderPair(name: "Content-Type", value: "image/svg+xml; charset=utf-8"))
         headers.append(HeaderPair(name: "Cache-Control", value: "no-store"))

@@ -393,6 +393,53 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+    func testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference() async throws {
+        for status in [HTTPResponseStatus.found, .temporaryRedirect, .notFound, .internalServerError] {
+            let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: "text/plain"),
+                                       HeaderPair(name: "Location", value: "/next-image"),
+                                       HeaderPair(name: "X-HTTrail-Image-Filter", value: "untrusted-origin-label")],
+                              prefix: Data([0xff, 0xd8, 0xff]) + Data("UNCHECKED".utf8), status: status,
+                              configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission)
+                server.streamingResponseInspector = { _, response in calls.increment(); return response }
+            }) { lab in
+                try await lab.request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(calls.value, 0); XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+                XCTAssertEqual(lab.client.values("Cache-Control"), ["no-store"])
+                XCTAssertNil(lab.client.bytes.range(of: Data("UNCHECKED".utf8)))
+                if status.code < 400 {
+                    XCTAssertEqual(lab.client.status, Int(status.code)); XCTAssertTrue(lab.client.bytes.isEmpty)
+                    XCTAssertEqual(lab.client.values("Location"), ["/next-image"])
+                } else {
+                    XCTAssertEqual(lab.client.status, 200)
+                    XCTAssertEqual(lab.client.values("X-HTTrail-Image-Filter"), ["image-origin-error"])
+                }
+                XCTAssertNil(lab.client.failure)
+            }
+        }
+    }
+
+    func testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent() async throws {
+        for enabled in [false, true] {
+            let calls = SafetyCount(), admission = PurelineInspectionAdmissionController()
+            try await withLab(headers: [HeaderPair(name: "Content-Type", value: enabled ? "application/json" : "image/jpeg")],
+                              status: .notFound, configure: { server, _ in
+                Self.configureProductPolicy(server, admission: admission, enabled: enabled)
+                server.streamingResponseInspector = { _, response in calls.increment(); return response }
+            }) { lab in
+                try await lab.request(headers: enabled ? [] : [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+                await self.fulfillment(of: [lab.client.firstBodyArrived], timeout: 5)
+                XCTAssertEqual(lab.client.status, 404); XCTAssertFalse(lab.gate.released)
+                try await lab.gate.release()
+                await self.fulfillment(of: [lab.client.completed], timeout: 5)
+                XCTAssertEqual(lab.client.bytes, lab.gate.allBytes)
+                XCTAssertEqual(calls.value, 0); XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            }
+        }
+    }
+
     private static func configureProductPolicy(_ server: ProxyServer, admission: PurelineInspectionAdmissionController,
                                                enabled: Bool = true, configurationEnabled: Bool = true) {
         var config = PurelineFilterConfiguration.builtIn; config.enabled = configurationEnabled
@@ -417,11 +464,11 @@ final class ResponseSafetyTests: XCTestCase, @unchecked Sendable {
 
     private func withLab(headers: [HeaderPair] = [HeaderPair(name: "Content-Type", value: "text/plain")],
                          prefix: Data = Data("ORIGINAL-PREFIX".utf8), suffix: Data = Data("-SUFFIX".utf8),
-                         chunked: Bool = false,
+                         chunked: Bool = false, status: HTTPResponseStatus = .ok,
                          configure: (ProxyServer, InterceptEngine) -> Void = { _, _ in },
                          test: (SafetyLab) async throws -> Void) async throws {
         let lab = try await SafetyLab(headers: headers, prefix: prefix, suffix: suffix,
-                                      chunked: chunked, configure: configure)
+                                      chunked: chunked, status: status, configure: configure)
         do { try await test(lab) }
         catch { await lab.close(); throw error }
         await lab.close()
@@ -486,10 +533,10 @@ private final class SafetyClient: ChannelInboundHandler, @unchecked Sendable {
 private final class SafetyOriginGate: @unchecked Sendable {
     let prefixSent = XCTestExpectation(description: "origin prefix flushed")
     let requests = SafetyCount()
-    let headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool
+    let headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool, status: HTTPResponseStatus
     private let lock = NSLock(); private var channel: Channel?, didRelease = false
-    init(headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool) {
-        self.headers = headers; self.prefix = prefix; self.suffix = suffix; self.chunked = chunked
+    init(headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool, status: HTTPResponseStatus) {
+        self.headers = headers; self.prefix = prefix; self.suffix = suffix; self.chunked = chunked; self.status = status
     }
     var allBytes: Data { prefix + suffix }
     var released: Bool { lock.lock(); defer { lock.unlock() }; return didRelease }
@@ -517,7 +564,7 @@ private final class SafetyOriginHandler: ChannelInboundHandler {
         if gate.chunked { headers.add(name: "Transfer-Encoding", value: "chunked") }
         else { headers.add(name: "Content-Length", value: String(gate.allBytes.count)) }
         headers.add(name: "Connection", value: "close")
-        context.write(NIOAny(HTTPServerResponsePart.head(HTTPResponseHead(version: .http1_1, status: .ok, headers: headers))), promise: nil)
+        context.write(NIOAny(HTTPServerResponsePart.head(HTTPResponseHead(version: .http1_1, status: gate.status, headers: headers))), promise: nil)
         var buffer = context.channel.allocator.buffer(capacity: gate.prefix.count); buffer.writeBytes(gate.prefix)
         context.writeAndFlush(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer)))).whenComplete { [gate] _ in gate.prefixSent.fulfill() }
     }
@@ -530,9 +577,9 @@ private final class SafetyLab: @unchecked Sendable {
     private var origin: Channel?, clients: [Client] = []
     private(set) var closed = false
     var client: SafetyClient { clients[0].collector }
-    init(headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool,
+    init(headers: [HeaderPair], prefix: Data, suffix: Data, chunked: Bool, status: HTTPResponseStatus,
          configure: (ProxyServer, InterceptEngine) -> Void) async throws {
-        gate = SafetyOriginGate(headers: headers, prefix: prefix, suffix: suffix, chunked: chunked)
+        gate = SafetyOriginGate(headers: headers, prefix: prefix, suffix: suffix, chunked: chunked, status: status)
         let engine = InterceptEngine()
         proxy = ProxyServer(port: 0, certificateAuthority: try CertificateAuthority.create(), sink: sink, engine: engine, group: group)
         proxy.bindHost = "127.0.0.1"; proxy.verifyUpstreamCertificates = true

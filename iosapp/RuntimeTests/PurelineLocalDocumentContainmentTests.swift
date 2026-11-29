@@ -184,6 +184,34 @@ final class PurelineLocalDocumentContainmentTests: XCTestCase {
         XCTAssertNil(corrected.flatMap(PurelineImageResponsePolicy.correctedAllowedRasterResponse))
     }
 
+    func testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass() {
+        let request = request(headers: [HeaderPair(name: "Sec-Fetch-Dest", value: "image")])
+        for status in [301, 302, 303, 307, 308, 400, 401, 404, 500, 503] {
+            let admission = PurelineInspectionAdmissionController()
+            let metadata = StreamingResponseMetadata(statusCode: status, reasonPhrase: "fixture", httpVersion: "HTTP/1.1",
+                headers: [HeaderPair(name: "Content-Type", value: "text/plain"), HeaderPair(name: "Content-Length", value: "99"),
+                          HeaderPair(name: "Location", value: "/next-image"), HeaderPair(name: "Content-Encoding", value: "gzip"),
+                          HeaderPair(name: "X-HTTrail-Image-Filter", value: "untrusted-origin-label")])
+            let result = PurelineImageResponsePolicy.decide(request: request, metadata: metadata, configuration: .builtIn,
+                enabled: true, availableMemoryBytes: .max, admission: admission)
+            guard case .respond(let safe) = result.disposition else { XCTFail("Image status \(status) cannot stream unchecked bytes"); continue }
+            XCTAssertEqual(admission.snapshot().inFlightBytes, 0)
+            XCTAssertEqual(safe.header("Cache-Control"), "no-store")
+            XCTAssertNil(safe.header("Content-Encoding"))
+            if status < 400 {
+                XCTAssertEqual(safe.statusCode, status); XCTAssertTrue(safe.body.isEmpty)
+                XCTAssertEqual(safe.header("Location"), "/next-image")
+                XCTAssertEqual(safe.header("Content-Length"), "0")
+            } else {
+                XCTAssertEqual(safe.statusCode, 200)
+                XCTAssertEqual(safe.headers.filter { $0.name.caseInsensitiveCompare("X-HTTrail-Image-Filter") == .orderedSame }.map(\.value), ["image-origin-error"])
+            }
+        }
+        let apiError = StreamingResponseMetadata(statusCode: 404, reasonPhrase: "Not Found", httpVersion: "HTTP/1.1",
+            headers: [HeaderPair(name: "Content-Type", value: "application/json")])
+        guard case .stream = decide(apiError).disposition else { return XCTFail("Ordinary API errors remain unchanged") }
+    }
+
     private func request(method: String = "GET", headers: [HeaderPair] = []) -> CapturedRequest {
         CapturedRequest(method: method, url: "https://fixture.invalid/document", scheme: "https",
             host: "fixture.invalid", port: 443, path: "/document", httpVersion: "HTTP/1.1",
