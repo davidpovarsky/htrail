@@ -14,7 +14,15 @@ NETWORK_FILES = ("network_policy.py", "pureline_quic_fallback.py", "transport_di
 REQUIRED_PROTOCOL_FILES = ("downstream/cancellation.py", "downstream/worker_service.py",
                          "downstream/worker_protocol.py", "downstream/process_pool.py",
                          "downstream/pipeline_worker.py", "downstream/runtime_factory.py",
-                         "downstream/animation_pipeline.py", "downstream/pureline_addon_candidate.py")
+                         "downstream/animation_pipeline.py", "downstream/pureline_addon_candidate.py",
+                         "downstream/service_budget.py", "downstream/fair_admission.py",
+                         "downstream/http_body_bounds.py")
+
+# These are the explicit, newly reviewed service envelopes. Older receipts
+# retain their old source and 54-second/combined-18-second interpretation.
+IMAGE_SERVICE_LIMITS = {"schema": 1, "dispatch_seconds": 100, "finish_seconds": 120,
+                        "acquisition_seconds": 18, "execution_seconds": 18,
+                        "aggregate_queue_seconds": 72}
 
 # Declared by the integration owner before the final measurements. These are
 # acceptance targets, not retrospective descriptions of earlier partial runs.
@@ -44,6 +52,13 @@ def explicit_zero(row, names):
 
 def finite_duration(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
+
+def verified_service_limits(value):
+    return (isinstance(value, dict) and set(value) == set(IMAGE_SERVICE_LIMITS)
+            and type(value.get("schema")) is int and value["schema"] == 1
+            and all(finite_duration(value[name]) and value[name] == expected
+                    for name, expected in IMAGE_SERVICE_LIMITS.items() if name != "schema"))
 
 
 def assess_matrix(detail: dict, count: int) -> dict:
@@ -159,7 +174,9 @@ def verify_staged_runtime(runtime: Path, expected: dict) -> dict:
 def protocol_ready(snapshot: dict, *, expected_manifest: str, workers: int = 2) -> bool:
     pool = snapshot.get("pool") or {}
     rows = pool.get("workers", [])
-    return (snapshot.get("runtime_manifest") == expected_manifest and not pool.get("closed", True)
+    return (snapshot.get("runtime_manifest") == expected_manifest
+            and verified_service_limits(snapshot.get("image_service_limits"))
+            and not pool.get("closed", True)
             and len(rows) == workers and {r.get("slot") for r in rows} == set(range(workers))
             and all(type(r.get("pid")) is int and r["pid"] > 0 and r.get("returncode") is None
                     and not r.get("poisoned", True) and r.get("ready") is True
@@ -313,6 +330,8 @@ def assess_ownership(detail: dict) -> dict:
 def assess_shutdown(snapshot: dict, lifecycle: dict, unit: dict, exit_proof: dict | None = None) -> dict:
     problems = []
     pool = snapshot.get("pool") or {}
+    if not verified_service_limits(snapshot.get("image_service_limits")):
+        problems.append("effective-image-service-limits-not-proven")
     if snapshot.get("stage") != "addon-done" or not pool.get("closed"):
         problems.append("async-addon-shutdown-not-observed")
     workers = pool.get("workers", [])

@@ -10,14 +10,16 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, assess_cancel, assess_ownership, assess_matrix,
-    assess_matrix_critical_samples, assess_shutdown, identity, protocol_ready, verify_staged_runtime)
+from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, IMAGE_SERVICE_LIMITS, assess_cancel, assess_ownership, assess_matrix,
+    assess_matrix_critical_samples, assess_shutdown, identity, protocol_ready, verify_staged_runtime,
+    staged_recipe, COPY_ROOTS, NETWORK_FILES, REQUIRED_PROTOCOL_FILES)
 from lab_cancellation_observer import Ledger, attach_observers, ownership_counts, seed_ready, validate_attachment
 from lab_unit_exit import exit_receipt
 
 
 def snapshot():
     return {"runtime_manifest": "a" * 64, "monotonic": 10, "stage": "running", "pid": 100,
+            "image_service_limits": dict(IMAGE_SERVICE_LIMITS),
             "observation_errors": 0, "admission": {"closed": False, "active": 0, "pending": 0,
                 "reserved_images": 0, "request_waiters": 0, "active_inspections": 0,
                 "inspection_releases": 0, "release_requested": 0},
@@ -173,6 +175,16 @@ class ReceiptTests(unittest.TestCase):
             candidate["pool"]["workers"][0][name] = changed
             self.assertFalse(protocol_ready(candidate, expected_manifest="a" * 64))
 
+    def test_ready_workers_cannot_hide_missing_changed_or_boolean_service_limits(self):
+        for changed in (None, {}, dict(IMAGE_SERVICE_LIMITS, dispatch_seconds=54),
+                        dict(IMAGE_SERVICE_LIMITS, execution_seconds=90),
+                        dict(IMAGE_SERVICE_LIMITS, aggregate_queue_seconds=360),
+                        dict(IMAGE_SERVICE_LIMITS, schema=True),
+                        dict(IMAGE_SERVICE_LIMITS, finish_seconds=float('nan'))):
+            candidate = snapshot()
+            candidate['image_service_limits'] = changed
+            self.assertFalse(protocol_ready(candidate, expected_manifest='a' * 64))
+
     def test_real_matched_ack_with_all_released_ownership_passes(self):
         before, after = snapshot(), snapshot()
         after["pool"]["metrics"]["cancel_terminal_acks"] = 1
@@ -303,6 +315,25 @@ class ReceiptTests(unittest.TestCase):
             (root / "x.py").unlink()
             with self.assertRaises(ValueError): verify_staged_runtime(root, expected)
 
+    def test_service_budget_module_is_a_required_hashed_release_dependency(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'tools/filter-quality'
+            (source / 'downstream').mkdir(parents=True)
+            for relative in COPY_ROOTS:
+                if relative != 'downstream': (source / relative).write_text('fixed resource')
+            for relative in REQUIRED_PROTOCOL_FILES:
+                (source / relative).write_text('fixed Python source')
+            network = root / 'deploy/pureline-wireguard-20261128'
+            network.mkdir(parents=True)
+            for name in NETWORK_FILES: (network / name).write_text('fixed network source')
+            result = staged_recipe(root)
+            self.assertEqual(result['files']['downstream/service_budget.py'],
+                             hashlib.sha256(b'fixed Python source').hexdigest())
+            (source / 'downstream/service_budget.py').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing-cancellation-runtime-source'):
+                staged_recipe(root)
+
 
 class ObserverTests(unittest.IsolatedAsyncioTestCase):
     def configured(self):
@@ -315,7 +346,8 @@ class ObserverTests(unittest.IsolatedAsyncioTestCase):
                             'workers': [Worker(), Worker()]}.items(): setattr(pool, name, value)
         candidate = SimpleNamespace(pool=pool, admission=SimpleNamespace(closed=False, active={}, pending={}),
                                     request_waiters={}, reserved_images={}, active_inspections={},
-                                    inspection_releases={}, release_requested=set())
+                                    inspection_releases={}, release_requested=set(),
+                                    effective_service_limits=lambda: dict(IMAGE_SERVICE_LIMITS))
         return candidate, SimpleNamespace(BoundedProcessPool=Pool, _Worker=Worker)
 
     async def test_attachment_accepts_already_configured_warming_pool(self):
@@ -323,6 +355,18 @@ class ObserverTests(unittest.IsolatedAsyncioTestCase):
         validate_attachment(candidate, module)
         candidate.pool = None
         validate_attachment(candidate, module)
+
+    async def test_observer_records_actual_candidate_limits_without_fabricating_defaults(self):
+        candidate, _ = self.configured()
+        candidate.pool = None
+        observed = dict(IMAGE_SERVICE_LIMITS, execution_seconds=17)
+        candidate.effective_service_limits = lambda: dict(observed)
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Ledger(Path(directory), 'a' * 64, candidate)
+            ledger.save('configured')
+            value = json.loads((Path(directory) / 'cancellation-observer.json').read_text())
+            self.assertEqual(value['image_service_limits'], observed)
+            self.assertEqual(ledger.observation_errors, 0)
 
     async def test_attachment_rejects_active_closed_foreign_or_duplicate_pool(self):
         for name, changed in [('closed', True), ('admitted', 1), ('inflight', {'image': object()}),

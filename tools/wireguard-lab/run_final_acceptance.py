@@ -19,23 +19,25 @@ import threading
 import time
 import tomllib
 
-from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, assess_matrix, assess_matrix_critical_samples,
+from final_acceptance_contract import (PERFORMANCE_GATES, OWNERSHIP_PROTOCOL, IMAGE_SERVICE_LIMITS, verified_service_limits,
+                                       assess_matrix, assess_matrix_critical_samples,
                                        assess_cancel, assess_ownership, assess_shutdown, protocol_ready,
                                        sha, staged_recipe, verify_staged_runtime)
 from lab_host_guard import GuardPolicy, HostGuard, OwnedUnit, host_snapshot, unit_snapshot, validate_phase
-from prepare_load_expectations import expectation_contract
+from prepare_v6_load_expectations import expectation_contract
 from run_native_load_matrix import restart_client
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = Path('/mnt/development/projects/pureline-throughput-lab-20261128')
 BASE_CONFIG = Path('/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml')
 ALLOWED_SOURCES = {Path('/mnt/development/projects/pureline-integration-20261128'),
-                   Path('/mnt/development/projects/pureline-acceptance-final-20261128')}
+                   Path('/mnt/development/projects/pureline-acceptance-final-20261128'),
+                   Path('/mnt/development/projects/pureline-service-budget-acceptance-20261129')}
 HARNESSES = ('lab_phase.py', 'lab_host_guard.py', 'lab_unit_exit.py', 'final_acceptance_contract.py',
              'lab_cancellation_observer.py', 'final_cancellation_control.cjs',
              'run_final_acceptance.py', 'run_native_load_matrix.py',
              'h2_load_acceptance.cjs', 'native_stability_soak.cjs', 'acceptance_fixtures.py',
-             'prepare_load_expectations.py', 'fixture_manifests.cjs')
+             'prepare_load_expectations.py', 'prepare_v6_load_expectations.py', 'fixture_manifests.cjs')
 
 
 def utc():
@@ -61,11 +63,14 @@ def configuration_contract():
             proxy.get('max_queued_images') != 8 or proxy.get('max_body_bytes') != 4194304 or
             proxy.get('fail_action') != 'replace' or
             proxy.get('image_queue_wait_seconds', proxy['request_timeout_seconds'] * 3) != 54 or
+            proxy.get('image_dispatch_timeout_seconds', 100) != 100 or
+            proxy.get('image_service_timeout_seconds', 120) != 120 or
             proxy.get('max_waiting_image_requests', 256) != 256 or
             runtime.get('process_workers') != 2 or runtime.get('mock_models') is not False):
         raise RuntimeError('unchanged-bounded-runtime-configuration-required')
     return {'path': str(BASE_CONFIG), 'sha256': hashlib.sha256(raw).hexdigest(),
-            'inspection_seconds': 18, 'queue_wait_seconds': 54, 'workers': 2,
+            'legacy_image_queue_wait_seconds': 54,
+            'effective_image_service_limits': dict(IMAGE_SERVICE_LIMITS), 'workers': 2,
             'body_bytes': 4194304, 'header_capacity': 10, 'payload_free_waiters': 256}
 
 
@@ -76,7 +81,7 @@ def prepare_plan(path, expectations, *, cpu_weight):
         raise RuntimeError('explicit-reviewed-cpu-weight-required')
     recipe = staged_recipe(ROOT)
     selected = expectation_contract(expectations, ROOT)
-    plan = {'schema': 1, 'prepared_for_review_only': True, 'prepared_utc': utc(),
+    plan = {'schema': 2, 'prepared_for_review_only': True, 'prepared_utc': utc(),
             'source_worktree': str(ROOT), 'source_commit': source_head(),
             'runtime_recipe': recipe, 'fixture_manifest_sha256': selected['public_sha256'],
             'placeholder_manifest_sha256': selected['placeholder_sha256'], 'expectations': selected,
@@ -84,7 +89,7 @@ def prepare_plan(path, expectations, *, cpu_weight):
             'cpu_weight': cpu_weight, 'cpu_quota_percent': 150,
             'memory_high_bytes': 1536 * 1024**2, 'memory_max_bytes': 2 * 1024**3,
             'ownership_protocol': OWNERSHIP_PROTOCOL,
-            'inspection_deadline_seconds': 18, 'header_queue_deadline_seconds': 54,
+            'image_service_limits': dict(IMAGE_SERVICE_LIMITS),
             'client_observation_deadline_ms': 180000, 'counts': [10, 25, 50, 100, 200],
             'soak_seconds': 1800, 'host_guard': asdict(GuardPolicy()),
             'performance_gates': PERFORMANCE_GATES, 'base_configuration': configuration_contract(),
@@ -96,7 +101,8 @@ def prepare_plan(path, expectations, *, cpu_weight):
 
 
 def verify_plan(plan):
-    if (plan.get('schema') != 1 or plan.get('prepared_for_review_only') is not False or ROOT not in ALLOWED_SOURCES
+    if (type(plan.get('schema')) is not int or plan['schema'] != 2
+            or plan.get('prepared_for_review_only') is not False or ROOT not in ALLOWED_SOURCES
             or plan.get('source_worktree') != str(ROOT) or plan.get('source_commit') != source_head()
             or plan.get('runtime_recipe') != staged_recipe(ROOT) or plan.get('lab_root') != str(LAB)
             or plan.get('base_port') != 18820 or plan.get('http3_mode') != 'tcp'
@@ -106,7 +112,7 @@ def verify_plan(plan):
             or plan.get('ownership_protocol') != OWNERSHIP_PROTOCOL
             or plan.get('counts') != [10, 25, 50, 100, 200] or plan.get('soak_seconds') != 1800
             or plan.get('client_observation_deadline_ms') != 180000
-            or plan.get('inspection_deadline_seconds') != 18 or plan.get('header_queue_deadline_seconds') != 54
+            or not verified_service_limits(plan.get('image_service_limits'))
             or plan.get('performance_gates') != PERFORMANCE_GATES
             or plan.get('base_configuration') != configuration_contract()
             or plan.get('host_guard') != asdict(GuardPolicy())):

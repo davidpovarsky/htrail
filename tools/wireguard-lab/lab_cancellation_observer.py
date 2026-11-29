@@ -19,7 +19,9 @@ METRICS = frozenset({"active", "retained_request_bytes", "cancelled", "cancel_re
     "cancel_terminal_acks", "cancel_hard_fallbacks", "cancel_drain_ms_total", "completed",
     "failed", "timed_out", "coalesced", "parent_cache_hits", "parent_cache_evictions",
     "recovery_attempts", "recovery_failures", "recovering", "unavailable_workers",
-    "capacity_rejections", "subscriber_timeouts"})
+    "capacity_rejections", "subscriber_timeouts", "queue_timed_out", "execution_timed_out",
+    "subscriber_dispatch_timeouts", "subscriber_service_timeouts", "pool_wait_ms_total",
+    "worker_ms_total"})
 
 
 def pool_snapshot(candidate) -> dict | None:
@@ -105,6 +107,7 @@ class Ledger:
             record = {"schema": 1, "pid": os.getpid(), "stage": stage,
                       "monotonic": time.monotonic(), "runtime_manifest": self.manifest,
                       "observer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                      "image_service_limits": self.candidate.effective_service_limits(),
                       "pool": pool_snapshot(self.candidate),
                       "admission": {"closed": admission.closed, "active": len(admission.active),
                                     "pending": len(admission.pending),

@@ -1,0 +1,6 @@
+{"plan": "/tmp/tmpdaicyon6/review.json", "plan_sha256": "34f9879ceca70512fdbc943a28fb8b8f3fa686d7f71b8ed15914c62d7b5504f3", "prepared_for_review_only": true, "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "runtime_manifest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+.......................................................
+----------------------------------------------------------------------
+Ran 55 tests in 0.173s
+
+OK

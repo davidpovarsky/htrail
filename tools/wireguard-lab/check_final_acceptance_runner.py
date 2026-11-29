@@ -21,6 +21,60 @@ def plan():
 
 
 class StartupTests(unittest.TestCase):
+    def test_new_plan_binds_effective_limits_and_rejects_old_or_mutated_clock_claims(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'tools/wireguard-lab').mkdir(parents=True)
+            (root / 'tools/wireguard-lab/fixture.py').write_text('fixed harness')
+            target = root / 'review.json'
+            expected = {'directory': str(root / 'expectations'), 'public_sha256': 'd' * 64,
+                        'placeholder_sha256': 'e' * 64}
+            with patch.object(runner, 'ROOT', root), patch.object(runner, 'ALLOWED_SOURCES', {root}), \
+                 patch.object(runner, 'HARNESSES', ('fixture.py',)), \
+                 patch.object(runner, 'source_head', return_value='a' * 40), \
+                 patch.object(runner, 'staged_recipe', return_value={'identity': 'b' * 64}), \
+                 patch.object(runner, 'expectation_contract', return_value=expected), \
+                 patch.object(runner, 'configuration_contract', return_value={'sha256': 'c' * 64}):
+                runner.prepare_plan(target, root / 'expectations', cpu_weight=1000)
+                value = json.loads(target.read_text())
+                self.assertEqual(value['schema'], 2)
+                self.assertEqual(value['image_service_limits'], runner.IMAGE_SERVICE_LIMITS)
+                self.assertNotIn('header_queue_deadline_seconds', value)
+                value['prepared_for_review_only'] = False
+                runner.verify_plan(value)
+                for change in ('legacy-schema', 'missing', 'queue-renewed', 'active-raised', 'boolean-schema'):
+                    negative = copy.deepcopy(value)
+                    if change == 'legacy-schema': negative['schema'] = 1
+                    elif change == 'missing': negative.pop('image_service_limits')
+                    elif change == 'queue-renewed': negative['image_service_limits']['aggregate_queue_seconds'] = 90
+                    elif change == 'active-raised': negative['image_service_limits']['execution_seconds'] = 90
+                    else: negative['image_service_limits']['schema'] = True
+                    with self.assertRaisesRegex(RuntimeError, 'frozen-approved-plan-mismatch'):
+                        runner.verify_plan(negative)
+
+    def test_configuration_labels_legacy_file_value_separately_from_effective_policy(self):
+        raw = '''[proxy]
+request_timeout_seconds = 18
+max_parallel_images = 2
+max_queued_images = 8
+max_body_bytes = 4194304
+fail_action = "replace"
+image_queue_wait_seconds = 54
+[runtime]
+process_workers = 2
+mock_models = false
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'base.toml'
+            path.write_text(raw)
+            with patch.object(runner, 'BASE_CONFIG', path):
+                value = runner.configuration_contract()
+                self.assertEqual(value['legacy_image_queue_wait_seconds'], 54)
+                self.assertEqual(value['effective_image_service_limits']['dispatch_seconds'], 100)
+                self.assertNotIn('queue_wait_seconds', value)
+                path.write_text(raw.replace('[runtime]', 'image_dispatch_timeout_seconds = 101\n[runtime]'))
+                with self.assertRaises(RuntimeError): runner.configuration_contract()
+
     def test_actual_cgroup_weight_quota_and_memory_must_match_plan_and_phase(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
