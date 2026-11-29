@@ -60,7 +60,7 @@ Three bounded direct curl connectivity probes at00:28:21–00:28:30 found a
 NeverSSL default-route HTTP200 in3.783seconds, while forcedIPv4 and forcedIPv6
 connections each timed out at8seconds. This inconsistent public connectivity
 does not establish a filtering cause or a browser success. Two timeout metrics
-could not be parsed by the diagnostic JSON formatter (leading-zero HTTP code);
+could not be parsed by the diagnostic JSON formatter; their raw stdout was not retained, so the precise formatting cause is unresolved;
 the actual exit28 and timeout error are retained, with those metrics unknown.
 No request was repeated to replace the failures.
 
