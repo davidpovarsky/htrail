@@ -38,23 +38,19 @@ public enum PurelineImageResponsePolicy {
         guard enabled, configuration.enabled else {
             return Decision(disposition: .stream, reason: nil, failsOpen: false)
         }
-        if isDocument(metadata), !requestsImage(request) {
-            // A separate enforced policy intersects with every origin policy;
-            // never replace CSP or report-only headers. Local containment blocks
-            // data/blob image URLs without buffering or rewriting the document.
-            // It does not inspect canvas/inline SVG or make embedded thumbnails
-            // compatible with this local path.
-            return Decision(disposition: .streamAppendingHeaders([
-                HeaderPair(name: "Content-Security-Policy", value: "img-src http: https:"),
-                HeaderPair(name: "Cache-Control", value: "no-store"),
-                HeaderPair(name: "X-Pureline-Embedded-Images", value: "contained-local")
-            ]), reason: nil, failsOpen: false)
+        let documentHeaders: [HeaderPair] = isDocument(metadata) && !requestsImage(request) ? [
+            HeaderPair(name: "Content-Security-Policy", value: "img-src http: https:"),
+            HeaderPair(name: "Cache-Control", value: "no-store"),
+            HeaderPair(name: "X-Pureline-Embedded-Images", value: "contained-local")
+        ] : []
+        guard request.method.uppercased() != "HEAD", metadata.statusCode != 204,
+              metadata.statusCode != 304, !(100..<200).contains(metadata.statusCode) else {
+            return Decision(disposition: documentHeaders.isEmpty ? .stream : .streamAppendingHeaders(documentHeaders), reason: nil, failsOpen: false)
         }
-        guard request.method.uppercased() != "HEAD",
-              metadata.statusCode != 204,
-              metadata.header("Content-Length") != "0",
-              isPlausibleImage(request: request, metadata: metadata) else {
-            return Decision(disposition: .stream, reason: nil, failsOpen: false)
+        if !isPlausibleImage(request: request, metadata: metadata) {
+            let fallback = placeholder(metadata: metadata, reason: "prefix-incomplete")
+            return Decision(disposition: .probeImage(failureResponse: fallback, nonImageHeaders: documentHeaders),
+                            reason: nil, failsOpen: false)
         }
         if (300..<400).contains(metadata.statusCode) {
             // Browsers follow Location; the intermediate representation has
@@ -80,7 +76,9 @@ public enum PurelineImageResponsePolicy {
         }
         if let encoding = metadata.header("Content-Encoding")?.lowercased(),
            !encoding.isEmpty, encoding != "identity" {
-            return failure(metadata: metadata, reason: "unsupported-encoding")
+            return Decision(disposition: .probeImage(
+                failureResponse: placeholder(metadata: metadata, reason: "encoded-image-incomplete"),
+                requiresImage: true), reason: nil, failsOpen: false)
         }
         let maximumBytes = configuration.pipeline.maximumImageBytes
         let length = metadata.header("Content-Length").flatMap(Int.init)
