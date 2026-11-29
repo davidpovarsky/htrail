@@ -9,3 +9,7 @@ The first new dispatch failed at argparse because the outer command omitted --ac
 The new source also adds one opt-in fixed public embedded-image fixture, restricted to full-filter comparison modes. Browser acceptance requires one loaded HTTP image with an observed image request; a separate actual WireGuard probe checks its exact qualified protected bytes. No screenshot alone is treated as classifier evidence. This is not public Google Images result-page or physical-iPad acceptance.
 
 Both failed dispatches, the successful build, their exact comparison rows and owned cleanup are retained under tools/wireguard-lab/evidence/20261129-service-hop. The corrected44-control actual rerun is pending at this source checkpoint.
+
+## Attempt03 actual control verification
+
+At02:44:15–02:44:32UTC, corrected Swift SHA5aa126a4a9be5ccba7dfaf5bf11d0b40214f3d67f14e0112c58af2b2ed08970d built and ad-hoc signed on the existing Mac. All22 JavaScript source controls and44 executable comparison/navigation controls PASS, including the exact encoded-path, slash, fragment and port negatives. Owned WK process was reaped; supervisor exited0/MainPID0. There were zero model calls and public browser requests, so this proves the navigation classifier rather than real-site loading. Both earlier failed attempts remain archived.
