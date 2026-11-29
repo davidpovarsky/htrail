@@ -93,6 +93,7 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineYOLOXCore.swift
       - path: ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift
       - path: ImageFilterIntegration/Core/PurelineNudeNetService.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore
@@ -106,6 +107,10 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
         DEFINES_MODULE: YES
         APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+
 
   HTTrailiOS:
     type: application
@@ -374,6 +379,10 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
+      - path: RuntimeFixtures/NativeProductDiagnostic20261129
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: RuntimeFixtures/NativeFormats20261128
         type: folder
         buildPhase: resources
@@ -394,6 +403,10 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ImageFilterRuntimeHost.app/ImageFilterRuntimeHost"
         BUNDLE_LOADER: "$(TEST_HOST)"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+
 
   HTTrailUITests:
     type: bundle.ui-testing

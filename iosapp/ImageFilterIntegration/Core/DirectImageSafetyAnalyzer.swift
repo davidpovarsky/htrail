@@ -226,13 +226,28 @@ public actor DirectImageSafetyAnalyzer {
         }
 
         let input = PurelineInferenceImage(image: decoded)
+#if DEBUG
+        PurelineNativeDiagnosticRecorder.shared.record("decoded-image") {
+            ["source": try PurelineNativeDiagnosticRecorder.source(imageData),
+             "decoded": try PurelineNativeDiagnosticRecorder.image(decoded)]
+        }
+#endif
         var faces: [PurelineFaceObservation] = []
         var facePassAttempted = false, facePassSucceeded = false
         func loadFaceGeometry() {
             guard !facePassAttempted else { return }
             facePassAttempted = true
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("vision-face-start")
+#endif
             do {
                 let observations = try driver.detectFaces(input)
+#if DEBUG
+                PurelineNativeDiagnosticRecorder.shared.record("vision-face-result") {
+                    guard observations.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
+                    return ["observations": observations.map(PurelineNativeDiagnosticRecorder.face)]
+                }
+#endif
                 if observations.count > 256 { proof.record(.faceGeometryLimit) }
                 faces = Array(observations.prefix(256)).filter {
                     $0.confidence.isFinite && (0...1).contains($0.confidence)
@@ -250,8 +265,17 @@ public actor DirectImageSafetyAnalyzer {
         if requiresPersonCrops {
             var detections: [HumanDetection] = []
             var detectionComplete = true
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("vision-body-start")
+#endif
             do { detections = try driver.detectPeople(input) }
             catch { proof.record(.personDetectionFailed); detectionComplete = false }
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("vision-body-result") {
+                guard detections.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
+                return ["complete": detectionComplete, "detections": detections.map(PurelineNativeDiagnosticRecorder.detection)]
+            }
+#endif
             if detections.isEmpty && config.personDetection.useFaceFallback {
                 loadFaceGeometry()
                 detections = faces.map(\.personFallback)
@@ -266,6 +290,12 @@ public actor DirectImageSafetyAnalyzer {
                     try Task.checkCancellation()
                     detections = try supplemental(input)
                     supplementalModelRun = driver.supplementalModelName
+#if DEBUG
+                    PurelineNativeDiagnosticRecorder.shared.record("supplemental-result") {
+                        guard detections.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
+                        return ["detections": detections.map(PurelineNativeDiagnosticRecorder.detection)]
+                    }
+#endif
                     try Task.checkCancellation()
                 } catch is CancellationError {
                     proof.record(.cancelled); detectionComplete = false
@@ -283,6 +313,12 @@ public actor DirectImageSafetyAnalyzer {
                 ($0.boundingBox.width * $0.boundingBox.height) > ($1.boundingBox.width * $1.boundingBox.height)
             }.prefix(config.personDetection.maximumPersonCrops))
             proof.recordDetections(total: detections.count, selected: selected, complete: detectionComplete)
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("selected-detections") {
+                ["total": detections.count, "valid": valid.count, "selected": selected.map(PurelineNativeDiagnosticRecorder.detection),
+                 "complete": detectionComplete, "maximum": config.personDetection.maximumPersonCrops]
+            }
+#endif
             let imageBounds = CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height)
             for detection in selected {
                 guard let crop = driver.crop(input, detection, config.personDetection),
@@ -326,6 +362,14 @@ public actor DirectImageSafetyAnalyzer {
         }.count)
 
         var modelsRun: [String] = supplementalModelRun.map { [$0] } ?? [], modelsPrepared: [String] = []
+#if DEBUG
+        PurelineNativeDiagnosticRecorder.shared.record("crop-geometry") {
+            ["rawFaces": faces.map(PurelineNativeDiagnosticRecorder.face),
+             "sourceFacePixelsTopLeftXYWH": sourceFaces.map(PurelineNativeDiagnosticRecorder.rect),
+             "crops": crops.map(PurelineNativeDiagnosticRecorder.crop),
+             "facePassAttempted": facePassAttempted, "facePassSucceeded": facePassSucceeded]
+        }
+#endif
         var mobileEvidence: [PurelineMobileCLIPEvidence] = [], nudeEvidence: [PurelineNudeNetEvidence] = []
         var mobileReady = false, nudeReady = false
         if Task.isCancelled { proof.record(.cancelled) }
@@ -351,8 +395,19 @@ public actor DirectImageSafetyAnalyzer {
             if nudeReady && config.nudeNet.runPersonCrops {
                 if !modelsRun.contains("NudeNet320n") { modelsRun.append("NudeNet320n") }
                 do {
+#if DEBUG
+                    let diagnosticContext = PurelineNativeDiagnosticRecorder.shared.pushContext([
+                        "stage": "nudenet-person-crop", "cropID": crop.id.uuidString, "source": crop.detectionSource.rawValue])
+                    defer { PurelineNativeDiagnosticRecorder.shared.popContext(diagnosticContext) }
+#endif
                     let batch = try await driver.classifyNude(PurelineInferenceImage(image: crop.image))
                     let valid = proof.recordNude(batch, cropID: crop.id)
+#if DEBUG
+                    PurelineNativeDiagnosticRecorder.shared.record("nudenet-crop-evidence") {
+                        ["crop": PurelineNativeDiagnosticRecorder.crop(crop),
+                         "validDetections": valid.map(PurelineNativeDiagnosticRecorder.nude)]
+                    }
+#endif
                     nudeEvidence.append(contentsOf: valid.map { .init(label: $0.label, confidence: $0.confidence) })
                     cropFaces = valid.filter { $0.label == "FACE_FEMALE" || $0.label == "FACE_MALE" }.compactMap {
                         let box = $0.boundingBox
@@ -372,6 +427,16 @@ public actor DirectImageSafetyAnalyzer {
                 do {
                     let value = try PurelinePersonCropPreprocessor.prepare(crop, sourceFaceRects: sourceFaces, cropFaceRects: cropFaces)
                     prepared = value.crop
+#if DEBUG
+                    PurelineNativeDiagnosticRecorder.shared.record("prepared-crop") {
+                        ["original": PurelineNativeDiagnosticRecorder.crop(crop),
+                         "prepared": PurelineNativeDiagnosticRecorder.crop(prepared),
+                         "preparedImage": try PurelineNativeDiagnosticRecorder.image(prepared.image),
+                         "adjustment": String(describing: value.adjustment),
+                         "sourceFacePixelsTopLeftXYWH": sourceFaces.map(PurelineNativeDiagnosticRecorder.rect),
+                         "cropFacePixelsTopLeftXYWH": cropFaces.map(PurelineNativeDiagnosticRecorder.rect)]
+                    }
+#endif
                     if value.changed {
                         proof.recordPreservedCrop(wholeImage: value.adjustment == .wholeImageAspectFit, shifted: value.shifted)
                     }
@@ -396,8 +461,17 @@ public actor DirectImageSafetyAnalyzer {
         if nudeReady && config.nudeNet.runFullImage && !Task.isCancelled {
             if !modelsRun.contains("NudeNet320n") { modelsRun.append("NudeNet320n") }
             do {
+#if DEBUG
+                let diagnosticContext = PurelineNativeDiagnosticRecorder.shared.pushContext(["stage": "nudenet-full-image"])
+                defer { PurelineNativeDiagnosticRecorder.shared.popContext(diagnosticContext) }
+#endif
                 let batch = try await driver.classifyNude(input)
                 let valid = proof.recordNude(batch, cropID: nil)
+#if DEBUG
+                PurelineNativeDiagnosticRecorder.shared.record("nudenet-full-evidence") {
+                    ["validDetections": valid.map(PurelineNativeDiagnosticRecorder.nude)]
+                }
+#endif
                 nudeEvidence.append(contentsOf: valid.map { .init(label: $0.label, confidence: $0.confidence) })
             } catch { proof.record(.nudeFullImageFailed) }
         }

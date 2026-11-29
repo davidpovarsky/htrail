@@ -40,12 +40,28 @@ nonisolated final class PurelineSupplementalPersonService: @unchecked Sendable {
             let tensor = try PurelineYOLOXCore.inputArray(prepared.tensor)
             try Task.checkCancellation()
             let provider = try MLDictionaryFeatureProvider(dictionary: ["images": MLFeatureValue(multiArray: tensor)])
+#if DEBUG
+            let diagnosticContext = PurelineNativeDiagnosticRecorder.shared.pushContext(["stage": "supplemental-yolox"])
+            defer { PurelineNativeDiagnosticRecorder.shared.popContext(diagnosticContext) }
+            PurelineNativeDiagnosticRecorder.shared.record("yolox-input") {
+                ["sourceImage": try PurelineNativeDiagnosticRecorder.image(input.image),
+                 "input": try PurelineNativeDiagnosticRecorder.tensor(tensor),
+                 "decodedWidth": prepared.width, "decodedHeight": prepared.height,
+                 "resizedWidth": prepared.resizedWidth, "resizedHeight": prepared.resizedHeight, "scale": prepared.scale]
+            }
+#endif
             inferenceCalls += 1
             let prediction = try model.prediction(from: provider, options: MLPredictionOptions())
             try Task.checkCancellation()
             guard let value = prediction.featureValue(for: "output")?.multiArrayValue else { throw PurelineYOLOXCore.Failure.missingOutput }
             let detections = try PurelineYOLOXCore.decode(PurelineYOLOXCore.outputValues(value),
                 width: prepared.width, height: prepared.height, scale: prepared.scale)
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("yolox-decoded") {
+                guard detections.count <= 256 else { throw PurelineNativeDiagnosticRecorder.Failure.capacity }
+                return ["coordinateConvention": "normalized-top-left", "detections": try JSONSerialization.jsonObject(with: JSONEncoder().encode(detections))]
+            }
+#endif
             return detections.map { HumanDetection(id: UUID(), confidence: Float($0.confidence),
                 boundingBox: $0.visionBox, source: .humanRectangle) }
         } catch { failures += 1; throw error }

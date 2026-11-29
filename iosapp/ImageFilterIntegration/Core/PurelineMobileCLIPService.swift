@@ -54,6 +54,11 @@ actor PurelineMobileCLIPService {
             CVPixelBufferLockBaseAddress(buffer, [])
             if let base = CVPixelBufferGetBaseAddress(buffer) { memset(base, 0, CVPixelBufferGetDataSize(buffer)) }
             CVPixelBufferUnlockBaseAddress(buffer, [])
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("mobileclip-input") {
+                ["purpose": "warmup", "feature": try PurelineNativeDiagnosticRecorder.pixelBuffer(buffer)]
+            }
+#endif
             _ = try embedding(model: loaded, buffer: buffer)
             smokeTests += 1
             try Task.checkCancellation()
@@ -67,6 +72,15 @@ actor PurelineMobileCLIPService {
             try Task.checkCancellation()
             guard let model else { throw Failure.prediction }
             let buffer = try pixelBuffer(from: crop.image)
+#if DEBUG
+            let diagnosticContext = PurelineNativeDiagnosticRecorder.shared.pushContext([
+                "stage": "mobileclip-person-crop", "cropID": crop.id.uuidString, "source": crop.detectionSource.rawValue])
+            defer { PurelineNativeDiagnosticRecorder.shared.popContext(diagnosticContext) }
+            PurelineNativeDiagnosticRecorder.shared.record("mobileclip-input") {
+                ["purpose": "classification", "crop": PurelineNativeDiagnosticRecorder.crop(crop),
+                 "feature": try PurelineNativeDiagnosticRecorder.pixelBuffer(buffer)]
+            }
+#endif
             inferenceCalls += 1
             let imageEmbedding = try embedding(model: model, buffer: buffer)
             try Task.checkCancellation()
@@ -77,6 +91,13 @@ actor PurelineMobileCLIPService {
             }
             guard let probabilities = EmbeddingMath.softmax(logits), probabilities.count == 4,
                   let winning = probabilities.indices.max(by: { probabilities[$0] < probabilities[$1] }) else { throw Failure.prediction }
+#if DEBUG
+            PurelineNativeDiagnosticRecorder.shared.record("mobileclip-output") {
+                ["cropID": crop.id.uuidString, "source": crop.detectionSource.rawValue,
+                 "predictedClass": classes[winning].rawValue,
+                 "scores": Dictionary(uniqueKeysWithValues: zip(classes.map(\.rawValue), probabilities.map(Double.init)))]
+            }
+#endif
             return PersonClassification(id: crop.id, detectionSource: crop.detectionSource,
                 personDetectionConfidence: crop.detectionConfidence,
                 boundingBox: NormalizedBoundingBox(x: Double(crop.sourceBoundingBox.minX), y: Double(crop.sourceBoundingBox.minY),

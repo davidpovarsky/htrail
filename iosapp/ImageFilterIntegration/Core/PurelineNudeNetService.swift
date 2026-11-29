@@ -70,6 +70,12 @@ actor PurelineNudeNetService {
             memset(address, 0, CVPixelBufferGetBytesPerRow(buffer) * CVPixelBufferGetHeight(buffer))
         }
         CVPixelBufferUnlockBaseAddress(buffer, [])
+#if DEBUG
+        PurelineNativeDiagnosticRecorder.shared.record("nudenet-input") {
+            ["purpose": "warmup", "visionPolicy": "scaleFit", "submittedPixelBuffer": try PurelineNativeDiagnosticRecorder.pixelBuffer(buffer),
+             "internalVisionTensorObserved": false]
+        }
+#endif
         let request = VNCoreMLRequest(model: model)
         request.imageCropAndScaleOption = .scaleFit
         try VNImageRequestHandler(cvPixelBuffer: buffer).perform([request])
@@ -82,11 +88,27 @@ actor PurelineNudeNetService {
         let started = ContinuousClock.now
         let request = VNCoreMLRequest(model: model)
         request.imageCropAndScaleOption = .scaleFit
+#if DEBUG
+        PurelineNativeDiagnosticRecorder.shared.record("nudenet-input") {
+            ["purpose": "classification", "visionPolicy": "scaleFit", "submittedCGImage": try PurelineNativeDiagnosticRecorder.image(image.image),
+             "internalVisionTensorObserved": false]
+        }
+#endif
         try autoreleasepool {
             try VNImageRequestHandler(cgImage: image.image, orientation: .up).perform([request])
         }
         guard let observations = request.results as? [VNRecognizedObjectObservation] else { throw ServiceError.invalidOutput }
         let detections = try PurelineNudeNetDecoder.decode(observations)
+#if DEBUG
+        PurelineNativeDiagnosticRecorder.shared.record("nudenet-output") {
+            ["rawObservations": observations.map { observation -> [String: Any] in
+                ["observationConfidence": Double(observation.confidence),
+                 "topLabel": observation.labels.first.map { $0.identifier as Any } ?? NSNull(),
+                 "topLabelConditionalConfidence": observation.labels.first.map { Double($0.confidence) as Any } ?? NSNull(),
+                 "visionBottomLeftBoxXYWH": PurelineNativeDiagnosticRecorder.rect(observation.boundingBox)]
+            }, "decodedDetections": detections.map(PurelineNativeDiagnosticRecorder.nude)]
+        }
+#endif
         let duration = started.duration(to: .now)
         let milliseconds = Int(duration.components.seconds * 1_000)
             + Int(duration.components.attoseconds / 1_000_000_000_000_000)
