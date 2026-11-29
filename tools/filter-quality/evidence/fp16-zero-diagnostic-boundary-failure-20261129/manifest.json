@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source_commit": "8fba2690bcaab9265784b4787b14926cb3313b4b",
+  "result": "STATIC_BOUNDARY_DESCRIPTOR_REJECTED",
+  "error": "unknown-terminal-shape-or-type:/Expand_output_0",
+  "model_session_attempts": 0,
+  "model_forwards": 0,
+  "tooling_bootstrap_passed": true,
+  "production_activation": false,
+  "files": [
+    {
+      "file": "completion-resource.json",
+      "bytes": 415,
+      "sha256": "886dae9c546d3100fd92179fdd15c95197a6d26ed9f9023592eaf84bb6ec4f69",
+      "source_path": "observed-systemd-unit"
+    },
+    {
+      "file": "inputs/approved-plan.json",
+      "bytes": 4763,
+      "sha256": "1f07297d038ad2529f42c23ce01c3219fbe8236a8e0d809eedccf67e1e9b3279",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-02/approved-plan.json"
+    },
+    {
+      "file": "inputs/launch-preflight.json",
+      "bytes": 936,
+      "sha256": "d6d386259f751280b899873812cf6d3361e3b9deeb8eea57cbea8475155bad1c",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-02/launch-preflight.json"
+    },
+    {
+      "file": "inputs/launch-receipt.json",
+      "bytes": 2327,
+      "sha256": "e554d0d1dc5c47a46bc4333971d98b15dc9d75074dfcc6634344cefeb9db3aae",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-02/launch-receipt.json"
+    },
+    {
+      "file": "inputs/source-preflight.json",
+      "bytes": 245,
+      "sha256": "4efe78f94e34ceb3cc7baac17ceb1a2f9613b7fe8c910fbaadab926a9fca198b",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261129-02/source-preflight.json"
+    },
+    {
+      "file": "run/fp32.static.json",
+      "bytes": 480755,
+      "sha256": "1f39ab764edaed4d10053d9337b9b9133c7a9630d8e78af153cdd015b95ae0e3",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-02/fp32.static.json"
+    },
+    {
+      "file": "run/runner-receipt.json",
+      "bytes": 1131,
+      "sha256": "d8b6c1b6827399b479ddce10f4002e5abac18537c5192b18b916b1e255e34344",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-02/runner-receipt.json"
+    },
+    {
+      "file": "run/static.json",
+      "bytes": 2855,
+      "sha256": "a272bb13935d04c3bdb61a144a8dc015b70fd66dc3ada76ae95233df12ee98a3",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-02/static.json"
+    },
+    {
+      "file": "run/static.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-02/static.log"
+    }
+  ]
+}
