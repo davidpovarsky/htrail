@@ -55,6 +55,7 @@ capability=root/'embedded-capability.txt'
 if mode=='health':url='http://192.0.2.2/.well-known/pureline/health?nonce='+nonce
 elif mode=='inline':url=prefix+'inline-blocked.html'
 elif mode=='external':url=prefix+'image-0.jpg'
+elif mode=='misdeclared':url=prefix+'misdeclared-0.txt'
 elif mode=='unknown':url='http://192.0.2.1/.well-known/pureline/embedded/'+'0'*48
 elif mode in ['embedded','embedded-repeat']:
  url=capability.read_text()
@@ -62,7 +63,8 @@ elif mode in ['embedded','embedded-repeat']:
 else:raise RuntimeError('unknown-probe-mode')
 limit=8192 if mode=='health' else 262144
 started=time.monotonic()
-p=subprocess.run(['/usr/bin/curl','--silent','--show-error','--proxy','http://127.0.0.1:18720','--cacert',str(ca),'--max-time','20','--max-filesize',str(limit),'--output',str(body),'--dump-header',str(headers),'--write-out','%{{http_code}}',url],capture_output=True,text=True,timeout=23)
+extra=['--header','Sec-Fetch-Dest: image','--header','Accept: image/*'] if mode=='misdeclared' else []
+p=subprocess.run(['/usr/bin/curl','--silent','--show-error','--proxy','http://127.0.0.1:18720','--cacert',str(ca),'--max-time','20','--max-filesize',str(limit),'--output',str(body),'--dump-header',str(headers),'--write-out','%{{http_code}}',*extra,url],capture_output=True,text=True,timeout=23)
 raw=body.read_bytes() if body.exists() else b''
 parsed={{}}
 for line in (headers.read_text(errors='replace') if headers.exists() else '').splitlines():
@@ -84,7 +86,7 @@ elif mode=='inline':
  if len(urls)==1:
   fd=os.open(capability,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
   with os.fdopen(fd,'w') as f:f.write(urls[0].decode('ascii'))
-elif mode in ['external','embedded','embedded-repeat']:
+elif mode in ['external','embedded','embedded-repeat','misdeclared']:
  r['known_qualified_blur']=(r['sha256']=={replacement!r} and r['sha256']!={original!r} and parsed.get('x-local-image-filter')=='blur')
  if mode=='embedded-repeat':r['verified_embedded_cache_hit']=parsed.get('x-local-image-filter-cache')=='hit'
 elif mode=='unknown':
@@ -111,7 +113,7 @@ def run(output, expected):
         raise RuntimeError('fixed public positive fixture required')
     generation = 'inline-routing-29-' + output.name.rsplit('-',1)[1]
     guard, lease, phase, child = HostGuard(), None, None, None
-    result = {'schema':2,'passed':False,'source':expected,'runtime':identity,'started_utc':utc(),'purpose':'one fixed public blocked image: bounded inline routing, actual filtering, verified reuse and unavailable-capability containment; not independent quality or performance','checks':[]}
+    result = {'schema':3,'passed':False,'source':expected,'runtime':identity,'started_utc':utc(),'purpose':'one fixed public blocked image: bounded inline routing, actual filtering, verified reuse, unavailable-capability containment and misdeclared image MIME; not independent quality or performance','checks':[]}
     ledger=(output/'resources.jsonl').open('x')
     def sampled(command, *, source=None, limit=40):
         nonlocal child
@@ -157,10 +159,12 @@ def run(output, expected):
         repeat=probe('embedded-repeat');result['checks'].append(repeat)
         unknown=probe('unknown');result['checks'].append(unknown)
         external=probe('external');result['checks'].append(external);result['cache_rows_after_external']=cache_rows(phase)
+        misdeclared=probe('misdeclared');result['checks'].append(misdeclared)
         result['collection_complete']=all(r['curl_exit']==0 and r['http_status']=='200' for r in result['checks'])
         result['external_filter_control_passed']=external.get('known_qualified_blur',False)
         result['inline_coverage_passed']=(not inline.get('unmodified_original_delivered',True) and embedded.get('known_qualified_blur',False) and repeat.get('known_qualified_blur',False) and repeat.get('verified_embedded_cache_hit',False) and unknown.get('valid_generated_placeholder',False))
-        result['passed']=result['collection_complete'] and result['external_filter_control_passed'] and result['inline_coverage_passed']
+        result['misdeclared_image_passed']=misdeclared.get('known_qualified_blur',False)
+        result['passed']=result['collection_complete'] and result['external_filter_control_passed'] and result['inline_coverage_passed'] and result['misdeclared_image_passed']
     finally:
         if child is not None and child.poll() is None:
             os.killpg(child.pid,signal.SIGTERM)

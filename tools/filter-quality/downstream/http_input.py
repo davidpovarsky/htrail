@@ -1,11 +1,54 @@
 """Bounded HTTP content decoding; never call Response.content on input."""
 from __future__ import annotations
 import zlib
+import re
 
 AMBIGUOUS = frozenset({"", "application/octet-stream", "binary/octet-stream",
                        "application/x-octet-stream", "application/x-binary"})
 MAXIMUM_IMAGE_BYTES = 4_194_304
 DEADLINE_KEY = "pureline_image_deadline"
+
+
+def image_destination(request):
+    """Additional inspection signal; never exempts a declared image.
+
+    A browser image destination can decode raster bytes despite a misleading
+    Content-Type. Legacy Accept is used only when its nonzero ranges are images
+    plus an optional wildcard, not mixed document/script/style preferences.
+    """
+    headers = request.headers
+    if "sec-fetch-dest" in headers:
+        return headers.get("sec-fetch-dest", "").strip().lower() == "image"
+    accept = headers.get("accept", "")
+    if not accept or len(accept) > 4096:
+        return False
+    ranges = accept.split(",")
+    if len(ranges) > 32:
+        return False
+    found_image = False
+    for item in ranges:
+        fields = item.strip().lower().split(";")
+        mime = fields[0].strip()
+        if re.fullmatch(r"[a-z0-9!#$&^_.+*\-]+/[a-z0-9!#$&^_.+*\-]+", mime) is None:
+            return False
+        quality = 1.0
+        seen_quality = False
+        for field in fields[1:]:
+            key, separator, value = field.strip().partition("=")
+            if not separator:
+                return False
+            if key.strip() == "q":
+                if seen_quality or re.fullmatch(r"(?:0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?)", value.strip()) is None:
+                    return False
+                seen_quality = True
+                quality = float(value)
+        if quality == 0:
+            continue
+        if mime.startswith("image/"):
+            found_image = True
+        elif mime != "*/*":
+            return False
+    return found_image
 
 
 class BoundedContentError(ValueError):
@@ -21,7 +64,7 @@ def image_response(flow):
     if response.status_code in {204, 304} or 100 <= response.status_code < 200:
         return False
     mime = response.headers.get("content-type", "").split(";", 1)[0].lower().strip()
-    return mime.startswith("image/") or mime in AMBIGUOUS
+    return mime.startswith("image/") or mime in AMBIGUOUS or image_destination(flow.request)
 
 
 def _zlib_decode(content, maximum, *, gzip):

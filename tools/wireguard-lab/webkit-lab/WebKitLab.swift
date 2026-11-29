@@ -58,7 +58,7 @@ struct Options {
         guard (10...180).contains(galleryTimeout) else { throw LabFailure(code: "invalid_gallery_timeout") }
         labels = (values["--tests"] ?? "example,neverssl,wikipedia,google_images,google_images_query,commons").split(separator: ",").map(String.init)
         guard !labels.isEmpty, labels.count <= 10, labels.allSatisfy({ testURLs[$0] != nil }) else { throw LabFailure(code: "invalid_test_labels") }
-        if labels.contains("inline_blocked") && !["wireguard_full_cold", "wireguard_full_warm"].contains(comparison) {
+        if labels.contains(where: { ["inline_blocked", "misdeclared_blocked"].contains($0) }) && !["wireguard_full_cold", "wireguard_full_warm"].contains(comparison) {
             throw LabFailure(code: "embedded_fixture_requires_full_filter")
         }
         repeats = Int(values["--repeats"] ?? "1") ?? 0
@@ -81,7 +81,8 @@ let testURLs: [String: String] = [
     "google_images_query": "https://www.google.com/search?tbm=isch&q=mountain+lake+nature",
     "commons": "https://commons.wikimedia.org/wiki/Category:Mountain_lakes",
     "nature": "https://unsplash.com/s/photos/nature",
-    "inline_blocked": "http://192.0.2.1/pureline-acceptance-20261128/inline-blocked.html"
+    "inline_blocked": "http://192.0.2.1/pureline-acceptance-20261128/inline-blocked.html",
+    "misdeclared_blocked": "http://192.0.2.1/pureline-acceptance-20261128/misdeclared-blocked.html"
 ]
 
 func safeDomain(_ error: NSError) -> String {
@@ -196,6 +197,15 @@ func runComparisonControls(_ options: Options) throws -> Bool {
         do { _ = try Options(arguments: common + ["--comparison", comparison]) }
         catch { rejected = true }
         rows.append(["label": comparison + "_requires_ca_and_manifest", "passed": rejected])
+    }
+    for fixture in ["inline_blocked", "misdeclared_blocked"] {
+        for comparison in ["direct", "wireguard_no_inference", "wireguard_full_cold", "wireguard_full_warm"] {
+            var arguments = ["--mode", "browse", "--receipt", options.receipt.path, "--tests", fixture, "--comparison", comparison]
+            if comparison != "direct" { arguments += ["--ca", "/unused-public-ca.pem", "--manifest", manifest] }
+            var accepted = false
+            do { _ = try Options(arguments: arguments); accepted = true } catch { }
+            rows.append(["label": fixture + "_scope_" + comparison, "passed": accepted == comparison.hasPrefix("wireguard_full_")])
+        }
     }
     for documentPurpose in ["filter-workers", "transport-only-control", "synthetic"] {
         var value: [String: Any] = ["schema": 1, "ready": true, "nonce": nonce, "runtime_manifest": manifest, "timestamp": 1000]
@@ -762,7 +772,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         var passed = transportPassed && collectionFailure == nil && after["javascriptEvaluated"] as? Bool == true
             && (after["bodyCharacters"] as? Int ?? 0) > 20 && !captcha && !consent && criticalContent
             && !imageFailures && !pendingImages && criticalErrors == 0 && (!scrollNeeded || scrolled) && (!galleryMode || galleryComplete)
-        if currentLabel == "inline_blocked" {
+        if ["inline_blocked", "misdeclared_blocked"].contains(currentLabel) {
             let images = after["imageAudit"] as? [[String: Any]] ?? []
             // Exact protected bytes are separately verified through this same
             // real WireGuard fixture. This proves browser routing/rendering,

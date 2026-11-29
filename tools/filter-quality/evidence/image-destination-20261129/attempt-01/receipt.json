@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "script": "check_image_destination.py",
+      "exit": 0
+    },
+    {
+      "script": "check_embedded_images.py",
+      "exit": 0
+    },
+    {
+      "script": "check_embedded_http.py",
+      "exit": 0
+    }
+  ],
+  "counts": {
+    "model_create_attempts": 0
+  },
+  "elapsed_seconds": 0.9708264544606209,
+  "source_hashes": {
+    "downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+    "check_image_destination.py": "637bcb6375a313492024faca24b201be7ffa84aebab39bf8daf594a7157de9db",
+    "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "check_embedded_images.py": "561a719cc070ab139a56026983ddf34457ba67fb7200ef35d6e08275187bd0a0",
+    "check_embedded_http.py": "12d828b073763ac3eba9b6361aaa832f33e25176f57ea561947d74b561f9f04c",
+    "downstream/pureline_addon_v2.py": "5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163",
+    "downstream/pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0"
+  },
+  "max_rss_kib": 119068
+}

@@ -13,8 +13,9 @@ from time import monotonic
 from mitmproxy import http
 from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement
 from downstream.embedded_http import EmbeddedHTTP
+from downstream.fair_admission import TERMINAL_KEY
 from local_image_filter.image.rewrite import create_failure_placeholder
-from downstream.http_input import AMBIGUOUS, image_response, bounded_content, BoundedContentError
+from downstream.http_input import AMBIGUOUS, image_destination, image_response, bounded_content, BoundedContentError
 
 STREAMING_TYPES = frozenset({
     "text/event-stream", "application/x-ndjson", "application/stream+json",
@@ -90,12 +91,17 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         response = flow.response
         if response is None:
             return
+        if not flow.metadata.get(TERMINAL_KEY):
+            # Origin-supplied labels are not proof of this runtime's inspection.
+            for name in list(response.headers):
+                if name.lower().startswith("x-local-image-filter"):
+                    response.headers.pop(name, None)
         mime = self._mime_type(response)
-        if self.embedded.responseheaders(flow):
-            return
-        if mime.startswith("image/") or mime in AMBIGUOUS:
+        if image_response(flow):
             response.stream = False
             return  # image responses must be buffered so the AI can analyze
+        if self.embedded.responseheaders(flow):
+            return
         # HTML has a separate bounded embedded-image routing stream. Other
         # non-image resources retain their original bytes and streaming path.
         response.stream = True
@@ -108,6 +114,15 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         mime = self._mime_type(response)
         if not image_response(flow):
             return
+        if 300 <= response.status_code < 400 and (mime.startswith("image/") or image_destination(flow.request)):
+            # Preserve the redirect and Location, but there is no reason to
+            # transfer an uninspected image body on the intermediate response.
+            response.raw_content = b""
+            for name in ("content-encoding", "transfer-encoding", "content-range", "etag", "content-md5", "digest"):
+                response.headers.pop(name, None)
+            response.headers["content-length"] = "0"
+            self._count("image_redirect_body_removed")
+            return
         try:
             content = bounded_content(response, int(self.runtime.settings.section("proxy").get(
                 "max_body_bytes", 4_194_304)))
@@ -116,14 +131,29 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             apply_replacement(response, body, content_type, reason=error.reason)
             self._count("image_pipeline_failure")
             return
-        if mime in AMBIGUOUS and response.status_code in (200, 206):
+        if mime in AMBIGUOUS or image_destination(flow.request):
             if recognized := sniff_image_mime(content):
                 response.headers["content-type"] = recognized
+                mime = recognized
                 self._count("image_mime_corrected")
+            elif image_destination(flow.request) and not mime.startswith("image/"):
+                # Unknown bytes requested as an image cannot inherit the
+                # non-image eligibility exemption merely from an origin label.
+                body, content_type = create_failure_placeholder(b"", text="Image format unavailable")
+                apply_replacement(response, body, content_type, reason="image-destination-format-unavailable")
+                self._count("image_destination_format_unavailable")
+                return
         if response.status_code >= 500:
             self._count("origin_http_5xx")
         elif response.status_code >= 400:
             self._count("origin_http_4xx")
+        if response.status_code >= 400 and mime.startswith("image/"):
+            # The inherited eligibility helper ignores non-2xx responses.
+            # A renderer may still recognize their image bytes; keep the
+            # origin error explicit without forwarding an unchecked raster.
+            body, content_type = create_failure_placeholder(b"", text="Image origin unavailable")
+            apply_replacement(response, body, content_type, reason="image-origin-http-error")
+            return
         await super().response(flow, inspected_content=content)
         action = response.headers.get("x-local-image-filter", "")
         if action in {"allow", "blur", "replace"}:

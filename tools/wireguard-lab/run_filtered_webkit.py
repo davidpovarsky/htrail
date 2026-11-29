@@ -23,7 +23,7 @@ TOOLS = ROOT / 'tools/wireguard-lab'
 LAB = Path('/mnt/development/projects/pureline-acceptance-lab-20261128')
 MAC = '/Users/m1/builds/pureline-acceptance-20261128'
 WK = '/Users/m1/builds/pureline-network-protocols-20261128/webkit-lab'
-TARGETS = {'inline_blocked', 'example', 'neverssl', 'google_search', 'google_images',
+TARGETS = {'inline_blocked', 'misdeclared_blocked', 'example', 'neverssl', 'google_search', 'google_images',
            'google_images_query', 'wikipedia', 'commons', 'nature'}
 sys.path.insert(0, str(TOOLS))
 from lab_host_guard import HostGuard, OwnedUnit, host_snapshot, unit_snapshot, process_start_ticks

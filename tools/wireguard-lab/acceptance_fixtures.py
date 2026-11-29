@@ -26,6 +26,7 @@ class AcceptanceFixtureOrigin:
             'document.html': (b'<!doctype html><title>Pureline acceptance</title><p>Critical document control</p>', 'text/html'),
             'style.css': (b'body { color: #123456; background: #fff; }', 'text/css'),
             'script.js': (b'window.purelineCriticalScriptLoaded = true;', 'application/javascript'),
+            'misdeclared-blocked.html': (b'<!doctype html><meta charset="utf-8"><title>Pureline image destination control</title><p>Fixed public misdeclared image</p><img src="/pureline-acceptance-20261128/misdeclared-0.txt">', 'text/html; charset=utf-8'),
         }
 
     def request(self, flow):
@@ -70,7 +71,7 @@ class AcceptanceFixtureOrigin:
             flow.response = http.Response.make(200, body, headers)
             return
         match = re.fullmatch(r'image-([0-9]{1,3})\.(?:jpg|png|webp|gif|svg)', name)
-        row = self.rows.get(match.group(1)) if match else None
+        row = self.rows['0'] if name == 'misdeclared-0.txt' else self.rows.get(match.group(1)) if match else None
         if row is None:
             flow.response = http.Response.make(404, b'Unknown fixture', headers)
             return
@@ -81,6 +82,12 @@ class AcceptanceFixtureOrigin:
         if hashlib.sha256(body).hexdigest() != row['sha256']:
             raise ValueError('Frozen fixture hash mismatch')
         headers['content-type'] = row['mime']
+        if name == 'misdeclared-0.txt':
+            if row['id'] != 'randomuser-women-03' or row['expected'] != 'block':
+                raise ValueError('Misdeclared fixture identity mismatch')
+            headers['content-type'] = 'text/plain'
+            # An origin label must not be mistaken for the filter's verdict.
+            headers['x-local-image-filter'] = 'allow'
         headers['x-pureline-fixture-index'] = str(row['index'])
         flow.response = http.Response.make(200, body, headers)
 
