@@ -18,6 +18,7 @@ import re
 import shutil
 import stat
 import subprocess
+import tomllib
 
 SOURCE = Path('/mnt/development/projects/pureline-integration-20261128')
 BASE = Path('/srv/pureline-poc')
@@ -99,11 +100,21 @@ def stage(name, expected_source, expected_runtime):
         '/srv/pureline-poc/cache/20261127-wireguard-header-bounded-v6/decisions.sqlite3': str(cache / 'decisions.sqlite3'),
         '/srv/pureline-poc/diagnostics/20261127-wireguard-header-bounded-v6': str(diagnostics),
         'ignore_hosts = ["localhost","127.0.0.1","::1"]': 'ignore_hosts = []',
+        'request_timeout_seconds = 18\n': ('request_timeout_seconds = 18\n'
+            'image_dispatch_timeout_seconds = 100\n'
+            'image_service_timeout_seconds = 120\n'),
     }
     for before, after in replacements.items():
         if config.count(before) != 1:
             raise RuntimeError('exact accepted configuration replacement required')
         config = config.replace(before, after)
+    proxy = tomllib.loads(config)['proxy']
+    expected_proxy = {'max_parallel_images': 2, 'max_queued_images': 8,
+        'max_body_bytes': 4_194_304, 'request_timeout_seconds': 18,
+        'image_dispatch_timeout_seconds': 100, 'image_service_timeout_seconds': 120,
+        'fail_action': 'replace', 'ignore_hosts': []}
+    if any(proxy.get(key) != value for key, value in expected_proxy.items()):
+        raise RuntimeError('release image bounds differ from reviewed acceptance')
     (release / 'production.toml').write_text(config)
     # This verifier reads hashes, parses source and verifies pinned dependencies;
     # it never starts a model, listener or external request.
@@ -122,6 +133,9 @@ if hashlib.sha256((r/'production.toml').read_bytes()).hexdigest()!=meta['config_
 sys.path.insert(0,str(r))
 from runtime_contract import prepare_runtime
 prepare_runtime()
+import tomllib
+from downstream.service_budget import ServicePolicy
+ServicePolicy.reviewed(tomllib.loads((r/'production.toml').read_text())['proxy'])
 from network_policy import verify_transport_source
 from pureline_quic_fallback import verify_fallback_source
 from wireguard_lifecycle import verify_lifecycle_sources
@@ -152,6 +166,8 @@ ExecStart={BASE}/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.
         'dropin_sha256': sha(release / '90-verified-candidate.conf'),
         'verifier_sha256': sha(release / 'verify_release.py'), 'previous_config_sha256': CONFIG_SHA,
         'limits': {'CPUQuota': '150%', 'CPUWeight': 1000, 'MemoryHigh': '1536M', 'MemoryMax': '2G', 'OOMScoreAdjust': 0},
+        'image_limits': expected_proxy,
+        'image_budget_note': 'Arrival-to-dispatch100s, arrival-to-finish120s, post-admission body18s and active worker18s are separate clocks. Queue capacity remains2workers+8slots; the former implicit54s combined wait is not the active service policy.',
         'cpu_note': 'Relative scheduling weight under shared-host contention; not an exclusive CPU reservation. The existing 150% cap remains.',
         'oom_note': 'Default OOM score restores ordinary size-based victim selection after the unrelated global pressure incidents. No process is protected with a negative score.',
         'activation_prerequisites': ['matching final full-runtime controls', 'matching load matrix',
