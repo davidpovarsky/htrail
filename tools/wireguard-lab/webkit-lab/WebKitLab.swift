@@ -58,6 +58,9 @@ struct Options {
         guard (10...180).contains(galleryTimeout) else { throw LabFailure(code: "invalid_gallery_timeout") }
         labels = (values["--tests"] ?? "example,neverssl,wikipedia,google_images,google_images_query,commons").split(separator: ",").map(String.init)
         guard !labels.isEmpty, labels.count <= 10, labels.allSatisfy({ testURLs[$0] != nil }) else { throw LabFailure(code: "invalid_test_labels") }
+        if labels.contains("inline_blocked") && !["wireguard_full_cold", "wireguard_full_warm"].contains(comparison) {
+            throw LabFailure(code: "embedded_fixture_requires_full_filter")
+        }
         repeats = Int(values["--repeats"] ?? "1") ?? 0
         guard (1...2).contains(repeats) else { throw LabFailure(code: "invalid_repeat_count") }
         if mode == "browse" && comparison == "direct" {
@@ -77,7 +80,8 @@ let testURLs: [String: String] = [
     "google_images": "https://images.google.com/",
     "google_images_query": "https://www.google.com/search?tbm=isch&q=mountain+lake+nature",
     "commons": "https://commons.wikimedia.org/wiki/Category:Mountain_lakes",
-    "nature": "https://unsplash.com/s/photos/nature"
+    "nature": "https://unsplash.com/s/photos/nature",
+    "inline_blocked": "http://192.0.2.1/pureline-acceptance-20261128/inline-blocked.html"
 ]
 
 func safeDomain(_ error: NSError) -> String {
@@ -216,6 +220,15 @@ func runComparisonControls(_ options: Options) throws -> Bool {
         ("credentials", "google_search", "https://user:secret@www.google.com/search", nil),
         ("wrong_port", "google_search", "https://www.google.com:444/search", nil),
         ("unknown_path", "google_search", "https://www.google.com/settings", nil),
+        ("neverssl_owned_hop", "neverssl", "http://uniquepublic.neverssl.com/online", "neverssl_connectivity"),
+        ("neverssl_explicit_port", "neverssl", "http://uniquepublic.neverssl.com:80/online", "neverssl_connectivity"),
+        ("neverssl_https_unobserved", "neverssl", "https://uniquepublic.neverssl.com/online", nil),
+        ("neverssl_nested_host", "neverssl", "http://extra.uniquepublic.neverssl.com/online", nil),
+        ("neverssl_wrong_domain", "neverssl", "http://uniquepublic.neverssl.com.attacker.invalid/online", nil),
+        ("neverssl_unobserved_path", "neverssl", "http://uniquepublic.neverssl.com/online/", nil),
+        ("neverssl_query", "neverssl", "http://uniquepublic.neverssl.com/online?next=elsewhere", nil),
+        ("neverssl_userinfo", "neverssl", "http://user@uniquepublic.neverssl.com/online", nil),
+        ("neverssl_wrong_case", "wikipedia", "http://uniquepublic.neverssl.com/online", nil),
         ("empty_target", "google_search", nil, nil)
     ]
     for (label, target, raw, expected) in navigationCases {
@@ -239,13 +252,20 @@ func readObservationScript() throws -> String {
 let offlineImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII="
 
 // Some public services replace the document through JavaScript. Only the fixed
-// Google test family may adopt a separately identified, bounded service hop.
+// Google and the source-verified NeverSSL connectivity hop may adopt a
+// separately identified, bounded service hop.
 // Unknown origins and health/control navigation retain the strict failure path.
 func permittedServiceNavigation(label: String, url: URL?) -> String? {
-    guard ["google_search", "google_images", "google_images_query"].contains(label),
-          let url, url.scheme == "https", url.user == nil, url.password == nil,
-          url.port == nil || url.port == 443 else { return nil }
+    guard let url, url.user == nil, url.password == nil else { return nil }
     let host = (url.host ?? "").lowercased()
+    if label == "neverssl" {
+        guard url.scheme == "http", url.port == nil || url.port == 80,
+              url.query == nil, url.fragment == nil, url.path == "/online",
+              host.range(of: "^[a-z]{1,63}\\.neverssl\\.com$", options: .regularExpression) != nil else { return nil }
+        return "neverssl_connectivity"
+    }
+    guard ["google_search", "google_images", "google_images_query"].contains(label),
+          url.scheme == "https", url.port == nil || url.port == 443 else { return nil }
     guard ["google.com", "www.google.com", "images.google.com", "consent.google.com"].contains(host),
           ["/", "/search", "/imghp", "/webhp", "/m", "/ml", "/sorry/index", "/sorry/"].contains(url.path) else { return nil }
     if host == "consent.google.com" { return "google_consent" }
@@ -738,6 +758,14 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         var passed = transportPassed && collectionFailure == nil && after["javascriptEvaluated"] as? Bool == true
             && (after["bodyCharacters"] as? Int ?? 0) > 20 && !captcha && !consent && criticalContent
             && !imageFailures && !pendingImages && criticalErrors == 0 && (!scrollNeeded || scrolled) && (!galleryMode || galleryComplete)
+        if currentLabel == "inline_blocked" {
+            let images = after["imageAudit"] as? [[String: Any]] ?? []
+            // Exact protected bytes are separately verified through this same
+            // real WireGuard fixture. This proves browser routing/rendering,
+            // not recognition from a screenshot or every possible data source.
+            passed = passed && images.count == 1 && images[0]["sourceKind"] as? String == "http"
+                && images[0]["loaded"] as? Bool == true && images[0]["requestObserved"] as? Bool == true
+        }
         if options.mode == "offline" { passed = passed && after["offlineMarker"] as? Bool == true && after["activeImagesLoaded"] as? Int == 1 }
         if options.mode == "image-audit-control" {
             passed = transportPassed && collectionFailure == nil && after["imageCount"] as? Int == 9
