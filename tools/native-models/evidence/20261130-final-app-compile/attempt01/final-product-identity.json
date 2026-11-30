@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-30T13:03:15.495256+00:00",
+  "binaries": {
+    "app": {
+      "architectures": "arm64",
+      "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a"
+    },
+    "packetTunnel": {
+      "architectures": "arm64",
+      "sha256": "77972bfa19b7fc200e188ff6ad67f02087ba143df9487fdcfcc67321d23a8ed7"
+    }
+  },
+  "modelCalls": 0,
+  "newBuilds": 0,
+  "remainingNativeQualityHosts": [],
+  "remainingOwnedBuildProcesses": [],
+  "schema": 1,
+  "simulatorSDKVersion": "27.0",
+  "xcodeVersion": "Xcode 27.0\nBuild version 27A266a"
+}

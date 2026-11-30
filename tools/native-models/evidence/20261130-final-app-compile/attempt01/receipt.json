@@ -1,0 +1,148 @@
+{
+  "actualModelCalls": 0,
+  "appCompiledManifestSHA256": "559a8ffd3850a276e765a21fa82237cd937f7bb7e69ff0d39564f30c2e6dee8a",
+  "appExecutableSHA256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a",
+  "automaticRetry": false,
+  "complete": true,
+  "estimatedIncrementalBytes": 805306368,
+  "finishedUTC": "2026-11-30T12:55:18.220505+00:00",
+  "freeAfter": 3707375616,
+  "freeBefore": 4190535680,
+  "managedAdmissionGranted": true,
+  "native80WitnessAfter": {
+    "allHashesMatch": true,
+    "fileCount": 483,
+    "originalReceiptUnmodified": true,
+    "requestMarkersAbsent": true
+  },
+  "native80WitnessBefore": {
+    "allHashesMatch": true,
+    "fileCount": 483,
+    "originalReceiptUnmodified": true,
+    "requestMarkersAbsent": true
+  },
+  "osReserveBytes": 2147483648,
+  "packet-tunnelCompiledManifestSHA256": "1a5728a6adabb8a549a2cd7cd3df780e0421036aa3a8631dccf01c547ff554d3",
+  "packetTunnelExecutableSHA256": "77972bfa19b7fc200e188ff6ad67f02087ba143df9487fdcfcc67321d23a8ed7",
+  "passed": true,
+  "phases": [
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T12:53:47.647901+00:00",
+      "logSHA256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8",
+      "minimumObservedFreeBytes": 4190060544,
+      "name": "generate",
+      "pid": 33654,
+      "startedUTC": "2026-11-30T12:53:46.494019+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/pureline-wireguard-app-20261127",
+        "--project",
+        "pureline",
+        "--profile",
+        "native-prospective80-7405261",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+        "--need-gib",
+        ".75",
+        "--margin-gib",
+        "2",
+        "--",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailiOS",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/app-compile-8c8daa8b-20261130/attempt01/Build.xcresult",
+        "build"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T12:55:15.246087+00:00",
+      "logSHA256": "9f18d5b097732dd6d43a32a617a230e040f36b894127b449a488704cd37f5b4b",
+      "minimumObservedFreeBytes": 3707310080,
+      "name": "managed-app-build",
+      "pid": 33667,
+      "startedUTC": "2026-11-30T12:53:48.056746+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/scripts/pureline_native_assets.py",
+        "verify-bundle",
+        "--bundle",
+        "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T12:55:16.427953+00:00",
+      "logSHA256": "78b4895f6f11fbf21fca8120fcf65416fce47320169bf8baa696a57d51224ef1",
+      "minimumObservedFreeBytes": 3707092992,
+      "name": "verify-app-assets",
+      "pid": 36744,
+      "startedUTC": "2026-11-30T12:55:15.270341+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/scripts/pureline_native_assets.py",
+        "verify-bundle",
+        "--bundle",
+        "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/PlugIns/PacketTunnel.appex"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T12:55:17.756605+00:00",
+      "logSHA256": "a09492669827922086c718100140c50aa7d29deb812d920148c046e2d61aaf4c",
+      "minimumObservedFreeBytes": 3706990592,
+      "name": "verify-packet-tunnel-assets",
+      "pid": 36752,
+      "startedUTC": "2026-11-30T12:55:16.603145+00:00"
+    }
+  ],
+  "schema": 1,
+  "scope": "one managed Debug arm64 Simulator HTTrailiOS app including PacketTunnel; no archive, signing or upload",
+  "signedArchive": false,
+  "simulatorRuntimeTests": 0,
+  "sourceAttestationSHA256": "c62c3bfa701bb4e890b7b53b14b6a958107d05973392c5c4da96291109306376",
+  "sourceCommit": "8c8daa8b5d61d2c02e61696ccb58a80303f0df94",
+  "sourcePostCheckPassed": true,
+  "startedUTC": "2026-11-30T12:53:45.866978+00:00",
+  "storageAdmissionDenied": false
+}

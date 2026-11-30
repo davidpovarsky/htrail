@@ -1,0 +1,340 @@
+{
+  "allOtherBytesOutsideExactMapRunsUnchanged": true,
+  "files": [
+    {
+      "bytes": 243,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741",
+      "oldSHA256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741",
+      "path": "analytics/coremldata.bin",
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "bytes": 1315,
+      "canonicalSHA256": "1635c9043d7bb1209f79697bfddad7322388e12b4ba74e2fd39009111487e2cd",
+      "equivalent": true,
+      "kind": "exact-unique-field100-key-value-records-reordered-only",
+      "mapProof": {
+        "entries": [
+          [
+            "com.github.apple.coremltools.conversion_date",
+            "2026-11-27"
+          ],
+          [
+            "com.github.apple.coremltools.source",
+            "torch==2.8.0"
+          ],
+          [
+            "com.github.apple.coremltools.source_dialect",
+            "TorchScript"
+          ],
+          [
+            "com.github.apple.coremltools.version",
+            "9.0"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.checkpoint",
+            "https://huggingface.co/apple/MobileCLIP2-S2"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.checkpoint_file",
+            "mobileclip2_s2.pt"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.conversion_date",
+            "2026-11-27T14:40:41.899739+00:00"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.coremltools",
+            "9.0"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.input",
+            "image RGB 256x256; text int32 [1,77]"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.license",
+            "Apple ML Research Model License Agreement"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.normalization",
+            "image_mean=(0,0,0); image_std=(1,1,1); L2 embeddings"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.source",
+            "https://github.com/apple/ml-mobileclip"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.tokenizer",
+            "OpenCLIP CLIP tokenizer, context length 77"
+          ],
+          [
+            "com.github.apple.ml-mobileclip.torch",
+            "2.8.0"
+          ]
+        ],
+        "entryCount": 14,
+        "prefixBytes": 292,
+        "prefixSHA256": "958d54938348be48732a695a8c218487b04125b26f217ef05b43faa9e5efc70c",
+        "suffixBytes": 16,
+        "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+      },
+      "newSHA256": "fbf8af6e5fa24bf7668d3d6e337d665e8ebd768215a71d4af854a6040af9f954",
+      "oldSHA256": "f92a1822f8a6d16470db53f6a57dd3e46d719b0cf295ec249e1d0e79735d28f0",
+      "path": "coremldata.bin",
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "bytes": 3222,
+      "canonicalSHA256": "abc2587cdf52e9f77df2b893c0584aafff22a0b5cb333cda0cfb2496b63fec9e",
+      "equivalent": true,
+      "kind": "JSON-object-identical-key-order-only",
+      "newSHA256": "d2fab1abebb45f8d52a861c61bde5a03992670267feff11e31f6ea8f6f8ee81d",
+      "oldSHA256": "03fd6f04d6c24e08607f914f42ab51b921af6d26d5769941241b45e05a635765",
+      "path": "metadata.json",
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "bytes": 399727,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc",
+      "oldSHA256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc",
+      "path": "model.mil",
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "bytes": 71397632,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9",
+      "oldSHA256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9",
+      "path": "weights/weight.bin",
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "bytes": 202,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce",
+      "oldSHA256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce",
+      "path": "analytics/coremldata.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 593,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876",
+      "oldSHA256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876",
+      "path": "coremldata.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 4208,
+      "canonicalSHA256": "acddd9639c982214a53bc3d2d62032ce2b3f49b4f4273056e8e1c4b5d1927e19",
+      "equivalent": true,
+      "kind": "JSON-object-identical-key-order-only",
+      "newSHA256": "c9fc7f6643ac3ac83b76c92150f7bd6b9d4616a74b84b1fd67995ff1faf73afb",
+      "oldSHA256": "212ae5213b728d68e3e70791f10e315df0f3fc5de509e8445cd3d359576fecbe",
+      "path": "metadata.json",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 108,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a",
+      "oldSHA256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a",
+      "path": "model0/analytics/coremldata.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 1212,
+      "canonicalSHA256": "147141e63d5d52c88b3c00e7d328f7d9c31cb24405699c8e7b0385980ec70bfe",
+      "equivalent": true,
+      "kind": "exact-unique-field100-key-value-records-reordered-only",
+      "mapProof": {
+        "entries": [
+          [
+            "args",
+            "{'batch': 1, 'quantize': 16, 'dynamic': False, 'nms': True}"
+          ],
+          [
+            "batch",
+            "1"
+          ],
+          [
+            "channels",
+            "3"
+          ],
+          [
+            "com.github.apple.coremltools.conversion_date",
+            "2026-07-13"
+          ],
+          [
+            "com.github.apple.coremltools.source",
+            "torch==2.13.0"
+          ],
+          [
+            "com.github.apple.coremltools.source_dialect",
+            "TorchScript"
+          ],
+          [
+            "com.github.apple.coremltools.version",
+            "9.0"
+          ],
+          [
+            "date",
+            "2026-07-13T22:44:25.441654"
+          ],
+          [
+            "docs",
+            "https://docs.ultralytics.com"
+          ],
+          [
+            "end2end",
+            "False"
+          ],
+          [
+            "head",
+            "Detect"
+          ],
+          [
+            "imgsz",
+            "[320, 320]"
+          ],
+          [
+            "names",
+            "{0: 'FEMALE_GENITALIA_COVERED', 1: 'FACE_FEMALE', 2: 'BUTTOCKS_EXPOSED', 3: 'FEMALE_BREAST_EXPOSED', 4: 'FEMALE_GENITALIA_EXPOSED', 5: 'MALE_BREAST_EXPOSED', 6: 'ANUS_EXPOSED', 7: 'FEET_EXPOSED', 8: 'BELLY_COVERED', 9: 'FEET_COVERED', 10: 'ARMPITS_COVERED', 11: 'ARMPITS_EXPOSED', 12: 'FACE_MALE', 13: 'BELLY_EXPOSED', 14: 'MALE_GENITALIA_EXPOSED', 15: 'ANUS_COVERED', 16: 'FEMALE_BREAST_COVERED', 17: 'BUTTOCKS_COVERED'}"
+          ],
+          [
+            "stride",
+            "32"
+          ],
+          [
+            "task",
+            "detect"
+          ]
+        ],
+        "entryCount": 15,
+        "prefixBytes": 273,
+        "prefixSHA256": "a75f8e6cad86ef289222b2ad2babe0bb49656f490282c3afc4d9aa9182623df5",
+        "suffixBytes": 16,
+        "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+      },
+      "newSHA256": "5d67ebda930ec41d9dd5ab672e0a5bcf90948d9f21a79b56c8e970a65b5a1e30",
+      "oldSHA256": "0f23271aa015879dd0ddf5e0932fe49e42033aa6eb1a1eb7ef932ccd468a72aa",
+      "path": "model0/coremldata.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 141264,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c",
+      "oldSHA256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c",
+      "path": "model0/model.mil",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 6039528,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b",
+      "oldSHA256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b",
+      "path": "model0/weights/weight.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 901,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35",
+      "oldSHA256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35",
+      "path": "model1/coremldata.bin",
+      "resource": "NudeNet320n"
+    },
+    {
+      "bytes": 243,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f",
+      "oldSHA256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f",
+      "path": "analytics/coremldata.bin",
+      "resource": "PurelineYOLOXNanoDecoded416"
+    },
+    {
+      "bytes": 536,
+      "canonicalSHA256": "f56cdd404d95559785666953b39baf51c1a20c3c4b127f70c51e9d987882d864",
+      "equivalent": true,
+      "kind": "exact-unique-field100-key-value-records-reordered-only",
+      "mapProof": {
+        "entries": [
+          [
+            "com.github.apple.coremltools.conversion_date",
+            "2026-11-28"
+          ],
+          [
+            "com.github.apple.coremltools.source",
+            "torch==2.7.0"
+          ],
+          [
+            "com.github.apple.coremltools.source_dialect",
+            "TorchScript"
+          ],
+          [
+            "com.github.apple.coremltools.version",
+            "9.0"
+          ]
+        ],
+        "entryCount": 4,
+        "prefixBytes": 298,
+        "prefixSHA256": "5dc4a6837c8284ae9bed4e384c89eb1f5a84d60fd68a9a38b1c2292592a2f8e9",
+        "suffixBytes": 16,
+        "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+      },
+      "newSHA256": "8b37e08dd8b665bdf69ee5c1b98c4da132ff7fc9dd125766646df536ba6a580f",
+      "oldSHA256": "168b630f20442d81843cd8a568b66f28272d775e1ad590cf9df2fb5c9b1b0c3c",
+      "path": "coremldata.bin",
+      "resource": "PurelineYOLOXNanoDecoded416"
+    },
+    {
+      "bytes": 2129,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600",
+      "oldSHA256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600",
+      "path": "metadata.json",
+      "resource": "PurelineYOLOXNanoDecoded416"
+    },
+    {
+      "bytes": 203400,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233",
+      "oldSHA256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233",
+      "path": "model.mil",
+      "resource": "PurelineYOLOXNanoDecoded416"
+    },
+    {
+      "bytes": 3674688,
+      "equivalent": true,
+      "kind": "byte-identical",
+      "newSHA256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009",
+      "oldSHA256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009",
+      "path": "weights/weight.bin",
+      "resource": "PurelineYOLOXNanoDecoded416"
+    }
+  ],
+  "filesModified": false,
+  "modelCalls": 0,
+  "newCompiledManifestSHA256": "559a8ffd3850a276e765a21fa82237cd937f7bb7e69ff0d39564f30c2e6dee8a",
+  "oldCompiledManifestSHA256": "135c68eefcdc3015c97006b2849c6a08d7823a59e0f261d5300892fc14fe8dc7",
+  "passed": true,
+  "sameBuildSourceIdentity": true,
+  "sameMILAndWeightBytes": true,
+  "schema": 1,
+  "scope": "Compiled package semantic equivalence under serialization map/key ordering only; raw manifests and every raw file hash remain distinct and retained"
+}
