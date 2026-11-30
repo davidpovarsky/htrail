@@ -1,0 +1,11 @@
+{
+  "kind": "empty-filter-cache",
+  "phase": "wkfull29-04-commons",
+  "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "schema": 1,
+  "sqlite_rows": 0,
+  "target": "commons",
+  "unit_main_pid": 100117,
+  "verified_utc": "2026-11-30T12:09:17.720776+00:00",
+  "workers_started_fresh": true
+}

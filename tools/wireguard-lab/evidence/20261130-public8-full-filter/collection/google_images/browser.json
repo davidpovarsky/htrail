@@ -1,0 +1,486 @@
+{
+  "cache_evidence": {
+    "path": "/mnt/development/projects/pureline-webkit-filtered-20261129-04/google_images/cache-before.json",
+    "proof": {
+      "kind": "empty-filter-cache",
+      "phase": "wkfull29-04-google-images",
+      "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+      "schema": 1,
+      "sqlite_rows": 0,
+      "target": "google_images",
+      "unit_main_pid": 91214,
+      "verified_utc": "2026-11-30T12:06:19.228875+00:00",
+      "workers_started_fresh": true
+    },
+    "sha256": "ed186565e539fe1b015d2c663ca7f47377f4829c289a8fab5c8715194d57cfab"
+  },
+  "comparison": "wireguard_full_cold",
+  "discarded_framework_stderr_bytes": 0,
+  "exit": 0,
+  "finished_utc": "2026-11-30T12:06:32.371732+00:00",
+  "owned_process_reaped": true,
+  "pid": 12153,
+  "receipt": {
+    "comparison": "wireguard_full_cold",
+    "complete": true,
+    "engine": "Native macOS WKWebView",
+    "gallery_budget_seconds": 120,
+    "gallery_limit": 200,
+    "global_trust_modified": false,
+    "health": {
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "filter_workers_verified": true,
+      "purpose": "filter-workers",
+      "ready": true,
+      "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+      "schema": 1,
+      "timestamp": 1796040382,
+      "verified": true
+    },
+    "http3_browser_coverage": false,
+    "lab_ca_sha256": "2741003628b170f6f44723078914efb226b570d8f48e1e731023ed973906b596",
+    "mode": "browse",
+    "not_physical_ipad_or_safari": true,
+    "os": "Version 27.0 (Build 26A428)",
+    "passed": true,
+    "persistent_store": false,
+    "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+    "proxy_configured": true,
+    "proxy_failover": false,
+    "results": [
+      {
+        "after_scroll": {
+          "activeImages": 0,
+          "activeImagesFailed": 0,
+          "activeImagesLoaded": 0,
+          "activeImagesPending": 0,
+          "atDocumentBottom": true,
+          "bodyCharacters": 140,
+          "captchaDetected": false,
+          "consentDetected": false,
+          "displayedActiveImages": 0,
+          "displayedActiveImagesFailed": 0,
+          "displayedActiveImagesLoaded": 0,
+          "displayedActiveImagesPending": 0,
+          "emptySourceImages": 0,
+          "errorEvents": 0,
+          "externalScriptElements": 1,
+          "firstActiveImageObservedMs": null,
+          "firstContentfulPaintMs": 733,
+          "firstDOMContentObservedMs": 736,
+          "firstVisibleImageObservedMs": null,
+          "imageAudit": [],
+          "imageAuditLimit": 200,
+          "imageAuditTruncated": false,
+          "imageCount": 0,
+          "inlineScriptCount": 8,
+          "javascriptEvaluated": true,
+          "linkCount": 7,
+          "navigation": {
+            "domContentLoadedMs": 746,
+            "domInteractiveMs": 746,
+            "loadEventMs": 2114,
+            "nextHopProtocol": "h2",
+            "responseEndMs": 743,
+            "responseStartMs": 541,
+            "transferBytes": 30345
+          },
+          "offlineMarker": false,
+          "paintTimingSupported": true,
+          "readyState": "complete",
+          "requestedImagesObserved": 0,
+          "resourceCount": 6,
+          "resourceErrorEvents": {
+            "img": 0,
+            "other": 0,
+            "script": 0,
+            "stylesheet": 0
+          },
+          "resourceProtocols": {
+            "h2": 2,
+            "unknown": 4
+          },
+          "resourceStatusClasses": {},
+          "resourceTypes": {
+            "css": {
+              "count": 2,
+              "durationSumMs": 2701,
+              "maxDurationMs": 1384,
+              "transferBytes": 15377
+            },
+            "link": {
+              "count": 1,
+              "durationSumMs": 601,
+              "maxDurationMs": 601,
+              "transferBytes": 0
+            },
+            "script": {
+              "count": 1,
+              "durationSumMs": 767,
+              "maxDurationMs": 767,
+              "transferBytes": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "durationSumMs": 1739,
+              "maxDurationMs": 950,
+              "transferBytes": 0
+            }
+          },
+          "scrollHeight": 820,
+          "scrollY": 0,
+          "searchControlVisible": true,
+          "stylesheetCount": 2,
+          "unhandledRejections": 0,
+          "viewportHeight": 820,
+          "visibleActiveImages": 0,
+          "visibleActiveImagesLoaded": 0
+        },
+        "before_scroll": {
+          "activeImages": 0,
+          "activeImagesFailed": 0,
+          "activeImagesLoaded": 0,
+          "activeImagesPending": 0,
+          "atDocumentBottom": true,
+          "bodyCharacters": 140,
+          "captchaDetected": false,
+          "consentDetected": false,
+          "displayedActiveImages": 0,
+          "displayedActiveImagesFailed": 0,
+          "displayedActiveImagesLoaded": 0,
+          "displayedActiveImagesPending": 0,
+          "emptySourceImages": 0,
+          "errorEvents": 0,
+          "externalScriptElements": 1,
+          "firstActiveImageObservedMs": null,
+          "firstContentfulPaintMs": 733,
+          "firstDOMContentObservedMs": 736,
+          "firstVisibleImageObservedMs": null,
+          "imageAudit": [],
+          "imageAuditLimit": 200,
+          "imageAuditTruncated": false,
+          "imageCount": 0,
+          "inlineScriptCount": 8,
+          "javascriptEvaluated": true,
+          "linkCount": 7,
+          "navigation": {
+            "domContentLoadedMs": 746,
+            "domInteractiveMs": 746,
+            "loadEventMs": 2114,
+            "nextHopProtocol": "h2",
+            "responseEndMs": 743,
+            "responseStartMs": 541,
+            "transferBytes": 30345
+          },
+          "offlineMarker": false,
+          "paintTimingSupported": true,
+          "readyState": "complete",
+          "requestedImagesObserved": 0,
+          "resourceCount": 6,
+          "resourceErrorEvents": {
+            "img": 0,
+            "other": 0,
+            "script": 0,
+            "stylesheet": 0
+          },
+          "resourceProtocols": {
+            "h2": 2,
+            "unknown": 4
+          },
+          "resourceStatusClasses": {},
+          "resourceTypes": {
+            "css": {
+              "count": 2,
+              "durationSumMs": 2701,
+              "maxDurationMs": 1384,
+              "transferBytes": 15377
+            },
+            "link": {
+              "count": 1,
+              "durationSumMs": 601,
+              "maxDurationMs": 601,
+              "transferBytes": 0
+            },
+            "script": {
+              "count": 1,
+              "durationSumMs": 767,
+              "maxDurationMs": 767,
+              "transferBytes": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "durationSumMs": 1739,
+              "maxDurationMs": 950,
+              "transferBytes": 0
+            }
+          },
+          "scrollHeight": 820,
+          "scrollY": 0,
+          "searchControlVisible": true,
+          "stylesheetCount": 2,
+          "unhandledRejections": 0,
+          "viewportHeight": 820,
+          "visibleActiveImages": 0,
+          "visibleActiveImagesLoaded": 0
+        },
+        "browser_cache_scope": "fresh nonpersistent store at process start",
+        "captcha": false,
+        "classification": "content_checks_passed",
+        "comparison": "wireguard_full_cold",
+        "consent_interstitial": false,
+        "content_checks": {
+          "critical_resource_errors": 0,
+          "displayed_image_failure": false,
+          "displayed_image_pending": false,
+          "gallery_complete": false,
+          "gallery_required": false,
+          "image_page": false,
+          "scroll_moved": false,
+          "scroll_needed": false,
+          "scroll_steps": 1,
+          "search_control_visible": true,
+          "some_active_image_loaded": false,
+          "stylesheet_present": true
+        },
+        "elapsed_ms": 5524.976968765259,
+        "final_document_metrics_only": true,
+        "finished_utc": "2026-11-30T12:06:28Z",
+        "label": "google_images",
+        "navigation_committed": true,
+        "navigation_status": 200,
+        "passed": true,
+        "permitted_service_navigations": [],
+        "repeat": 1,
+        "stale_document_not_inspected": false,
+        "started_utc": "2026-11-30T12:06:23Z",
+        "timed_out": false,
+        "transport_passed": true,
+        "trust_rejections": 0
+      },
+      {
+        "after_scroll": {
+          "activeImages": 0,
+          "activeImagesFailed": 0,
+          "activeImagesLoaded": 0,
+          "activeImagesPending": 0,
+          "atDocumentBottom": true,
+          "bodyCharacters": 140,
+          "captchaDetected": false,
+          "consentDetected": false,
+          "displayedActiveImages": 0,
+          "displayedActiveImagesFailed": 0,
+          "displayedActiveImagesLoaded": 0,
+          "displayedActiveImagesPending": 0,
+          "emptySourceImages": 0,
+          "errorEvents": 0,
+          "externalScriptElements": 1,
+          "firstActiveImageObservedMs": null,
+          "firstContentfulPaintMs": 351,
+          "firstDOMContentObservedMs": 388,
+          "firstVisibleImageObservedMs": null,
+          "imageAudit": [],
+          "imageAuditLimit": 200,
+          "imageAuditTruncated": false,
+          "imageCount": 0,
+          "inlineScriptCount": 8,
+          "javascriptEvaluated": true,
+          "linkCount": 7,
+          "navigation": {
+            "domContentLoadedMs": 412,
+            "domInteractiveMs": 412,
+            "loadEventMs": 436,
+            "nextHopProtocol": "h2",
+            "responseEndMs": 406,
+            "responseStartMs": 201,
+            "transferBytes": 30360
+          },
+          "offlineMarker": false,
+          "paintTimingSupported": true,
+          "readyState": "complete",
+          "requestedImagesObserved": 0,
+          "resourceCount": 6,
+          "resourceErrorEvents": {
+            "img": 0,
+            "other": 0,
+            "script": 0,
+            "stylesheet": 0
+          },
+          "resourceProtocols": {
+            "unknown": 6
+          },
+          "resourceStatusClasses": {},
+          "resourceTypes": {
+            "css": {
+              "count": 2,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "link": {
+              "count": 1,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "script": {
+              "count": 1,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "durationSumMs": 431,
+              "maxDurationMs": 221,
+              "transferBytes": 0
+            }
+          },
+          "scrollHeight": 820,
+          "scrollY": 0,
+          "searchControlVisible": true,
+          "stylesheetCount": 2,
+          "unhandledRejections": 0,
+          "viewportHeight": 820,
+          "visibleActiveImages": 0,
+          "visibleActiveImagesLoaded": 0
+        },
+        "before_scroll": {
+          "activeImages": 0,
+          "activeImagesFailed": 0,
+          "activeImagesLoaded": 0,
+          "activeImagesPending": 0,
+          "atDocumentBottom": true,
+          "bodyCharacters": 140,
+          "captchaDetected": false,
+          "consentDetected": false,
+          "displayedActiveImages": 0,
+          "displayedActiveImagesFailed": 0,
+          "displayedActiveImagesLoaded": 0,
+          "displayedActiveImagesPending": 0,
+          "emptySourceImages": 0,
+          "errorEvents": 0,
+          "externalScriptElements": 1,
+          "firstActiveImageObservedMs": null,
+          "firstContentfulPaintMs": 351,
+          "firstDOMContentObservedMs": 388,
+          "firstVisibleImageObservedMs": null,
+          "imageAudit": [],
+          "imageAuditLimit": 200,
+          "imageAuditTruncated": false,
+          "imageCount": 0,
+          "inlineScriptCount": 8,
+          "javascriptEvaluated": true,
+          "linkCount": 7,
+          "navigation": {
+            "domContentLoadedMs": 412,
+            "domInteractiveMs": 412,
+            "loadEventMs": 436,
+            "nextHopProtocol": "h2",
+            "responseEndMs": 406,
+            "responseStartMs": 201,
+            "transferBytes": 30360
+          },
+          "offlineMarker": false,
+          "paintTimingSupported": true,
+          "readyState": "complete",
+          "requestedImagesObserved": 0,
+          "resourceCount": 6,
+          "resourceErrorEvents": {
+            "img": 0,
+            "other": 0,
+            "script": 0,
+            "stylesheet": 0
+          },
+          "resourceProtocols": {
+            "unknown": 6
+          },
+          "resourceStatusClasses": {},
+          "resourceTypes": {
+            "css": {
+              "count": 2,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "link": {
+              "count": 1,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "script": {
+              "count": 1,
+              "durationSumMs": 0,
+              "maxDurationMs": 0,
+              "transferBytes": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "durationSumMs": 431,
+              "maxDurationMs": 221,
+              "transferBytes": 0
+            }
+          },
+          "scrollHeight": 820,
+          "scrollY": 0,
+          "searchControlVisible": true,
+          "stylesheetCount": 2,
+          "unhandledRejections": 0,
+          "viewportHeight": 820,
+          "visibleActiveImages": 0,
+          "visibleActiveImagesLoaded": 0
+        },
+        "browser_cache_scope": "same-store repeat; browser and server cache effects may both contribute",
+        "captcha": false,
+        "classification": "content_checks_passed",
+        "comparison": "wireguard_full_warm",
+        "consent_interstitial": false,
+        "content_checks": {
+          "critical_resource_errors": 0,
+          "displayed_image_failure": false,
+          "displayed_image_pending": false,
+          "gallery_complete": false,
+          "gallery_required": false,
+          "image_page": false,
+          "scroll_moved": false,
+          "scroll_needed": false,
+          "scroll_steps": 1,
+          "search_control_visible": true,
+          "some_active_image_loaded": false,
+          "stylesheet_present": true
+        },
+        "elapsed_ms": 3645.830988883972,
+        "final_document_metrics_only": true,
+        "finished_utc": "2026-11-30T12:06:32Z",
+        "label": "google_images",
+        "navigation_committed": true,
+        "navigation_status": 200,
+        "passed": true,
+        "permitted_service_navigations": [],
+        "repeat": 2,
+        "stale_document_not_inspected": false,
+        "started_utc": "2026-11-30T12:06:28Z",
+        "timed_out": false,
+        "transport_passed": true,
+        "trust_rejections": 0
+      }
+    ],
+    "schema": 2,
+    "timestamp": "2026-11-30T12:06:32Z",
+    "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+    "transport_scope": "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only",
+    "trust_challenges": {
+      "accepted": 4,
+      "other_challenge_rejected": 0,
+      "rejected": 0,
+      "system_default_handled": 0
+    },
+    "trust_error_codes": {},
+    "trust_policy": "scoped lab CA with SecTrust hostname/time/chain validation"
+  },
+  "started_utc": "2026-11-30T12:06:22.665435+00:00",
+  "stdout_summary": "webkit_lab_complete passed=true cases=2"
+}

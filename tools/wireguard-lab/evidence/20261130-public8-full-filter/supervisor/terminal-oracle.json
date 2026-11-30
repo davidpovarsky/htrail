@@ -1,0 +1,322 @@
+{
+  "supervisor": {
+    "collection_complete": true,
+    "collection_failure": null,
+    "completed_labels": [
+      "example",
+      "neverssl",
+      "google_search",
+      "google_images",
+      "google_images_query",
+      "wikipedia",
+      "commons",
+      "nature"
+    ],
+    "elapsed_seconds": 495.9722951380536,
+    "exception": null,
+    "finished_utc": "2026-11-30T12:11:53.496632+00:00",
+    "host_after": {
+      "mem_available_bytes": 2742476800,
+      "mem_total_bytes": 12506689536,
+      "memory_psi": {
+        "full": {
+          "avg10": 0.0,
+          "avg300": 0.03,
+          "avg60": 0.02,
+          "total": 3305419880
+        },
+        "some": {
+          "avg10": 0.0,
+          "avg300": 0.06,
+          "avg60": 0.02,
+          "total": 4452040059
+        }
+      },
+      "monotonic": 7567785.336581231,
+      "swap_total_bytes": 4294963200,
+      "swap_used_bytes": 4294868992
+    },
+    "host_guard_failure": null,
+    "passed": false,
+    "production_after": {
+      "ActiveState": "active",
+      "MainPID": "2286638",
+      "MemoryCurrent": "691085312",
+      "NRestarts": "2",
+      "SubState": "running",
+      "start_ticks": 743462794
+    },
+    "production_identity_unchanged": true,
+    "rows": [
+      {
+        "browser_exit": 0,
+        "browser_passed": true,
+        "cleanup_passed": true,
+        "label": "example"
+      },
+      {
+        "browser_exit": 1,
+        "browser_passed": false,
+        "cleanup_passed": true,
+        "label": "neverssl"
+      },
+      {
+        "browser_exit": 0,
+        "browser_passed": true,
+        "cleanup_passed": true,
+        "label": "google_search"
+      },
+      {
+        "browser_exit": 0,
+        "browser_passed": true,
+        "cleanup_passed": true,
+        "label": "google_images"
+      },
+      {
+        "browser_exit": 1,
+        "browser_passed": false,
+        "cleanup_passed": true,
+        "label": "google_images_query"
+      },
+      {
+        "browser_exit": 0,
+        "browser_passed": true,
+        "cleanup_passed": true,
+        "label": "wikipedia"
+      },
+      {
+        "browser_exit": 0,
+        "browser_passed": true,
+        "cleanup_passed": true,
+        "label": "commons"
+      },
+      {
+        "browser_exit": 1,
+        "browser_passed": false,
+        "cleanup_passed": true,
+        "label": "nature"
+      }
+    ],
+    "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+    "schema": 1,
+    "source": "98789325f43c29077590efbced452db4d014c281",
+    "started_utc": "2026-11-30T12:03:37.524337+00:00",
+    "targets": [
+      "example",
+      "neverssl",
+      "google_search",
+      "google_images",
+      "google_images_query",
+      "wikipedia",
+      "commons",
+      "nature"
+    ],
+    "units_after": {
+      "commons": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "example": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "google_images": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "google_images_query": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "google_search": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "nature": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "neverssl": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      },
+      "wikipedia": {
+        "cgroup_exists": false,
+        "state": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      }
+    },
+    "units_and_cgroups_absent": true
+  },
+  "owned_main_pids": [
+    {
+      "label": "example",
+      "pid": 83918,
+      "proc_exists": false
+    },
+    {
+      "label": "neverssl",
+      "pid": 84878,
+      "proc_exists": false
+    },
+    {
+      "label": "google_search",
+      "pid": 90179,
+      "proc_exists": false
+    },
+    {
+      "label": "google_images",
+      "pid": 91214,
+      "proc_exists": false
+    },
+    {
+      "label": "google_images_query",
+      "pid": 92517,
+      "proc_exists": false
+    },
+    {
+      "label": "wikipedia",
+      "pid": 93483,
+      "proc_exists": false
+    },
+    {
+      "label": "commons",
+      "pid": 100117,
+      "proc_exists": false
+    },
+    {
+      "label": "nature",
+      "pid": 106982,
+      "proc_exists": false
+    }
+  ],
+  "canonical_head": "98789325f43c29077590efbced452db4d014c281",
+  "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4"
+}

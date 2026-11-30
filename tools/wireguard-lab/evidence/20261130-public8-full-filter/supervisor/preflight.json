@@ -1,0 +1,211 @@
+{
+  "dirty": false,
+  "free_disk_bytes": {
+    "/": 779325440,
+    "/mnt/development": 1990737920
+  },
+  "head": "98789325f43c29077590efbced452db4d014c281",
+  "host": {
+    "mem_available_bytes": 3521511424,
+    "mem_total_bytes": 12506689536,
+    "memory_psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 3304769029
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.04,
+        "avg60": 0.0,
+        "total": 4451190171
+      }
+    },
+    "monotonic": 7567289.435507124,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294955008
+  },
+  "production": {
+    "ActiveState": "active",
+    "MainPID": "2286638",
+    "MemoryCurrent": "691089408",
+    "NRestarts": "2",
+    "SubState": "running",
+    "start_ticks": 743462794
+  },
+  "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "source_sha256": {
+    "tools/wireguard-lab/lab_host_guard.py": "7632f74d5372105b24cd3b55129026bf64733967ccb28016be0438d245d5c530",
+    "tools/wireguard-lab/lab_phase.py": "46c7e841ac3124591eb6159e59bf29d36731e98fb7ed7100b2c1740330b210b2",
+    "tools/wireguard-lab/run_filtered_webkit.py": "ffff0eea39a7e204f14457fed172bd754dc543abcdd1eedc41ec5e3aff0077dd",
+    "tools/wireguard-lab/webkit-lab/OfflineControls.js": "163f03294ce80226b657731fa0a147fd681a9fbcf7a41cc3a724c7b0d7bcccd9",
+    "tools/wireguard-lab/webkit-lab/WebAudit.js": "cc813eb133d79853d7f56d0d7b542ed57f94973701201cf3ffba2922b099166a",
+    "tools/wireguard-lab/webkit-lab/WebKitLab.swift": "d4f313d39fed888ae7a3b7f997e050122bd3689f4dbda2900e93651dea2cf770",
+    "tools/wireguard-lab/webkit-lab/run_webkit_lab.py": "f734aeeed9d17d0805a4f30f643f39e3b4046b8c887cfcf36cceea5af1b3d22b"
+  },
+  "supervisor_sha256": "b8547a3e88d70b9c8122b6dc527f4a7d01f30dffb66e94a567970f229d5e8f64",
+  "units": {
+    "commons": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "example": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "google_images": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "google_images_query": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "google_search": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "nature": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "neverssl": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    },
+    "wikipedia": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    }
+  },
+  "utc": "2026-11-30T12:03:37.639706+00:00"
+}
