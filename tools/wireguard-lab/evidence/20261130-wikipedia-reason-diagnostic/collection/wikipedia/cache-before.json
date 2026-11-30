@@ -1,0 +1,11 @@
+{
+  "kind": "empty-filter-cache",
+  "phase": "wkfull29-05-wikipedia",
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "schema": 1,
+  "sqlite_rows": 0,
+  "target": "wikipedia",
+  "unit_main_pid": 159333,
+  "verified_utc": "2026-11-30T12:30:43.806207+00:00",
+  "workers_started_fresh": true
+}
