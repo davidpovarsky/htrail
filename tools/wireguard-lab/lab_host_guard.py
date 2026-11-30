@@ -19,6 +19,15 @@ LAB_ROOTS = {
 UNIT_FIELDS = ("MainPID", "ActiveState", "SubState", "LoadState", "Result", "ExecMainStatus",
                "MemoryCurrent", "MemoryPeak", "MemoryHigh", "MemoryMax", "NRestarts",
                "CPUUsageNSec", "TasksCurrent", "ControlGroup", "FragmentPath")
+TOPOLOGIES = {"legacy-system-slice": "/system.slice",
+              "validation-v1": "/pureline.slice/pureline-validation.slice"}
+
+
+def expected_group(unit: str, topology: str) -> str:
+    if (topology not in TOPOLOGIES or
+            not re.fullmatch(r"pureline-acceptance-[a-z0-9-]{1,60}\.service", unit)):
+        raise ValueError("non-lab-topology-or-unit-refused")
+    return TOPOLOGIES[topology] + "/" + unit
 
 
 def parse_host_memory(meminfo: str, pressure: str, *, monotonic: float) -> dict:
@@ -131,14 +140,14 @@ def process_start_ticks(pid: int, proc: Path = Path("/proc")) -> int:
     return int(fields[19])  # Field22, following the potentially spaced comm field.
 
 
-def unit_snapshot(unit: str, *, invoke=subprocess.run, cgroup_root: Path = Path("/sys/fs/cgroup")) -> dict:
-    if not re.fullmatch(r"pureline-acceptance-[a-z0-9-]{1,60}\.service", unit):
-        raise ValueError("non-lab-unit-refused")
+def unit_snapshot(unit: str, *, topology="legacy-system-slice", invoke=subprocess.run,
+                  cgroup_root: Path = Path("/sys/fs/cgroup")) -> dict:
+    expected = expected_group(unit, topology)
     completed = invoke(["systemctl", "show", unit, "--property=" + ",".join(UNIT_FIELDS)],
                        capture_output=True, text=True, check=True, timeout=5)
     values = dict(line.split("=", 1) for line in completed.stdout.splitlines() if "=" in line)
     group = values.get("ControlGroup", "")
-    if group and group != "/system.slice/" + unit:
+    if group and group != expected:
         raise ValueError("non-lab-cgroup-refused")
     if group:
         directory = cgroup_root / group.lstrip("/")
@@ -154,30 +163,51 @@ class OwnedUnit:
     name: str
     pid: int
     start_ticks: int
+    topology: str = "legacy-system-slice"
+
+    def verify_running(self, state: dict, *, start_ticks=process_start_ticks):
+        if (state.get("ActiveState") != "active" or int(state.get("MainPID", "0")) != self.pid
+                or start_ticks(self.pid) != self.start_ticks
+                or state.get("FragmentPath") != "/run/systemd/transient/" + self.name
+                or state.get("ControlGroup") != expected_group(self.name, self.topology)):
+            raise ValueError("owned-unit-running-identity-changed")
+        return True
+
+    def verify_after_stop(self, state: dict):
+        if (state.get("ActiveState") not in {"inactive", "failed"} or state.get("MainPID") != "0"
+                or state.get("ControlGroup", "") not in {"", expected_group(self.name, self.topology)}):
+            raise ValueError("owned-unit-post-stop-state-changed")
+        return True
 
     @classmethod
     def capture(cls, phase: dict, expected_manifest: str, expected_source: str, *,
-                snapshot=unit_snapshot, start_ticks=process_start_ticks):
+                topology="legacy-system-slice", snapshot=None, start_ticks=process_start_ticks):
         _, unit = validate_phase(phase, expected_manifest=expected_manifest, expected_source=expected_source)
+        if topology == "validation-v1" and phase.get("guard_topology") != topology:
+            raise ValueError("explicit-admitted-phase-topology-required")
+        snapshot = snapshot or (lambda name: unit_snapshot(name, topology=topology))
         state = snapshot(unit)
         pid = int(state.get("MainPID", "0"))
         if (state.get("ActiveState") != "active" or pid <= 0 or
                 state.get("FragmentPath") != "/run/systemd/transient/" + unit or
-                state.get("ControlGroup") != "/system.slice/" + unit):
+                state.get("ControlGroup") != expected_group(unit, topology)):
             raise ValueError("active-owned-transient-unit-required")
-        return cls(unit, pid, start_ticks(pid))
+        return cls(unit, pid, start_ticks(pid), topology)
 
-    def stop(self, *, snapshot=unit_snapshot, start_ticks=process_start_ticks, invoke=subprocess.run) -> dict:
+    def stop(self, *, snapshot=None, start_ticks=process_start_ticks, invoke=subprocess.run) -> dict:
         """Refuse PID reuse/replacement. Never fall back to a process-name kill."""
+        expected = expected_group(self.name, self.topology)
+        snapshot = snapshot or (lambda name: unit_snapshot(name, topology=self.topology))
         before = snapshot(self.name)
         if before.get("ActiveState") == "inactive" and int(before.get("MainPID", "0")) == 0:
             return {"already_inactive": True, "before": before, "stop_requested": False}
         if (int(before.get("MainPID", "0")) != self.pid or start_ticks(self.pid) != self.start_ticks or
                 before.get("FragmentPath") != "/run/systemd/transient/" + self.name or
-                before.get("ControlGroup") != "/system.slice/" + self.name):
+                before.get("ControlGroup") != expected):
             raise ValueError("owned-unit-changed-refusing-stop")
         invoke(["systemctl", "stop", self.name], capture_output=True, text=True, check=True, timeout=30)
         after = snapshot(self.name)
         if after.get("ActiveState") not in {"inactive", "failed"} or int(after.get("MainPID", "0")):
             raise RuntimeError("owned-unit-stop-incomplete")
         return {"stop_requested": True, "before": before, "after": after}
+
