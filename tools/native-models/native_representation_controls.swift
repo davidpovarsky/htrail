@@ -78,6 +78,11 @@ private func rgb(_ image: CGImage) throws -> [UInt8] {
 
 @main private enum Controls {
     static func main() async throws {
+        if CommandLine.arguments.count == 5 && CommandLine.arguments[1] == "composition" {
+            try await compositionControls(root: URL(fileURLWithPath: CommandLine.arguments[2]),
+                expectedManifest: CommandLine.arguments[3], output: URL(fileURLWithPath: CommandLine.arguments[4]))
+            return
+        }
         guard CommandLine.arguments.count == 4 else { throw TestFailure.identity }
         let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let output = URL(fileURLWithPath: CommandLine.arguments[3])
@@ -297,7 +302,7 @@ private func rgb(_ image: CGImage) throws -> [UInt8] {
             ("mask", "<mask id='m'><rect width='10' height='10'/></mask>"),
             ("filter", "<filter id='f'><feGaussianBlur stdDeviation='2'/></filter>"),
             ("pattern", "<pattern id='p' width='1' height='1'/>") ,
-            ("unknown-style", "<rect width='10' height='10' style='mix-blend-mode:multiply'/>") ,
+            ("unsupported-blend-mode", "<rect width='10' height='10' style='mix-blend-mode:screen'/>") ,
             ("unknown-attribute", "<rect width='10' height='10' unexpected='1'/>") ,
             ("bad-path", "<path d='M0 0 C10 20'/>") ,
             ("bad-transform", "<g transform='scale(NaN)'><rect width='10' height='10'/></g>"),
@@ -361,4 +366,108 @@ private func rgb(_ image: CGImage) throws -> [UInt8] {
         let failed = cases.filter { $0["passed"] as? Bool != true }.count
         print("controls=\(cases.count) failed=\(failed) knownSVGs=\(known.count)")
     }
+}
+
+private func compositionControls(root: URL, expectedManifest: String, output: URL) async throws {
+    try expect(!FileManager.default.fileExists(atPath: output.path), "fresh composition output required")
+    let manifestData = try Data(contentsOf: root.appendingPathComponent("manifest.json"))
+    try expect(sha(manifestData) == expectedManifest, "frozen composition manifest")
+    guard let manifest = try JSONSerialization.jsonObject(with: manifestData) as? [String: Any],
+          manifest["schema"] as? Int == 1,
+          manifest["modelCalls"] as? Int == 0,
+          var inputs = manifest["cases"] as? [[String: Any]], inputs.count == 14,
+          var known = manifest["knownSource"] as? [String: Any] else { throw TestFailure.identity }
+    known["id"] = "known-svg-00"; inputs.append(known)
+    try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
+    var tests: [[String: Any]] = []
+    func record(_ name: String, _ body: () async throws -> [String: Any]) async {
+        do { var row = try await body(); row["name"] = name; row["passed"] = true; tests.append(row) }
+        catch { tests.append(["name": name, "passed": false, "error": String(describing: error)]) }
+    }
+    for input in inputs {
+        guard let id = input["id"] as? String, let path = input["path"] as? String,
+              let expected = input["sha256"] as? String,
+              let width = input["width"] as? Int, let height = input["height"] as? Int,
+              id.range(of: #"^[a-z0-9-]+$"#, options: .regularExpression) != nil else { throw TestFailure.identity }
+        await record("composition-render-" + id) {
+            let url = path.hasPrefix("/") ? URL(fileURLWithPath: path) : root.appendingPathComponent(path)
+            let data = try Data(contentsOf: url)
+            try expect(sha(data) == expected, "input source identity")
+            let summary = try PurelineSVGPreflight.validate(data, limits: .init())
+            guard let plan = summary.composition else { throw TestFailure.assertion("missing composition plan") }
+            let calls = Calls(), result = try await inspect(data, mime: "image/svg+xml", calls: calls)
+            guard let png = result.output else { throw TestFailure.assertion("no normalized composition") }
+            try expect(result.allowed && result.representationComplete && result.kind == "svg-raster"
+                       && result.outputMIME == "image/png", "complete normalized delivery")
+            let hashes = await calls.hashes
+            try expect(hashes == [sha(png)], "classifier/delivery identity")
+            let image = try raster(png)
+            try expect(image.width == width && image.height == height, "exact composition dimensions")
+            try png.write(to: output.appendingPathComponent(id + ".png"), options: .withoutOverwriting)
+            return ["inputSHA256": expected, "outputSHA256": sha(png), "outputBytes": png.count,
+                    "width": width, "height": height, "syntheticClassifierCalls": hashes.count,
+                    "chunks": plan.chunks, "multiplyBoundaries": plan.multiplyBoundaries,
+                    "compositionDepth": plan.compositionDepth, "generatedBytes": plan.generatedBytes,
+                    "maximumLiveRasterPixels": width * height * plan.maximumLiveRasterCount]
+        }
+    }
+    let multiply = "<rect x='8' y='8' width='64' height='64' fill='#80a0c0' style='mix-blend-mode:multiply'/>"
+    let normal = "<rect x='4' y='4' width='72' height='72' fill='#c08060'/>"
+    let negatives: [(String, String, Int)] = [
+        ("unsupported-blend", "<rect width='64' height='64' style='mix-blend-mode:screen'/>", 128),
+        ("unsupported-isolation", "<g style='isolation:inherit'>" + multiply + "</g>", 128),
+        ("stylesheet-cascade", "<style>rect { fill:red }</style>" + multiply, 128),
+        ("composition-stylesheet", "<style>rect { mix-blend-mode:multiply }</style><rect width='64' height='64'/>", 128),
+        ("transformed-ancestor", "<g transform='translate(1 2)'>" + multiply + "</g>", 128),
+        ("clipped-ancestor", "<defs><clipPath id='c'><rect width='64' height='64'/></clipPath></defs><g clip-path='url(#c)'>" + multiply + "</g>", 128),
+        ("styled-clip-ancestor", "<defs><clipPath id='c'><rect width='64' height='64'/></clipPath></defs><g style='clip-path:url(#c)'>" + multiply + "</g>", 128),
+        ("shadow-tree", "<defs><rect id='r' width='64' height='64'/></defs><use href='#r'/>" + multiply, 128),
+        ("nested-definitions", "<g><defs><linearGradient id='g'><stop offset='0' stop-color='red'/></linearGradient></defs>" + multiply + "</g>", 128),
+        ("composition-definition", "<defs><clipPath id='c'><rect width='64' height='64' style='isolation:isolate'/></clipPath></defs>" + multiply, 128),
+        ("boundary-17", String(repeating: multiply, count: 17), 128),
+        ("chunk-33", normal + String(repeating: multiply + normal, count: 16), 128),
+        ("depth-5", String(repeating: "<g style='isolation:isolate'>", count: 4) + normal + multiply + String(repeating: "</g>", count: 4), 128),
+        ("live-raster-bound", normal + multiply, 1536)
+    ]
+    for (name, body, size) in negatives {
+        await record("composition-rejected-" + name) {
+            let data = Data(("<svg xmlns='http://www.w3.org/2000/svg' width='\(size)' height='\(size)'>" + body + "</svg>").utf8)
+            let calls = Calls()
+            do { _ = try await inspect(data, mime: "image/svg+xml", calls: calls); throw TestFailure.expectedFailure }
+            catch is PurelineSVGRasterizer.Failure { }
+            let hashes = await calls.hashes
+            try expect(hashes.isEmpty, "unsupported composition reached classifier")
+            return ["syntheticClassifierCalls": 0, "inputSHA256": sha(data)]
+        }
+    }
+    for (name, attribute) in [("root-multiply", "style='mix-blend-mode:multiply'"), ("root-transform", "transform='translate(1 2)'")] {
+        await record("composition-rejected-" + name) {
+            let data = Data(("<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' \(attribute)>" + normal + multiply + "</svg>").utf8)
+            let calls = Calls()
+            do { _ = try await inspect(data, mime: "image/svg+xml", calls: calls); throw TestFailure.expectedFailure }
+            catch is PurelineSVGRasterizer.Failure { }
+            let hashes = await calls.hashes
+            try expect(hashes.isEmpty, "unsupported root reached classifier")
+            return ["syntheticClassifierCalls": 0, "inputSHA256": sha(data)]
+        }
+    }
+    await record("composition-admits-declared-depth-and-boundary-ceiling") {
+        let body = String(repeating: "<g style='isolation:isolate'>", count: 3)
+            + normal + String(repeating: multiply, count: 16) + String(repeating: "</g>", count: 3)
+        let data = Data(("<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'>" + body + "</svg>").utf8)
+        let summary = try PurelineSVGPreflight.validate(data, limits: .init())
+        guard let plan = summary.composition else { throw TestFailure.identity }
+        try expect(plan.compositionDepth == 4 && plan.multiplyBoundaries == 16 && plan.chunks == 17, "inclusive grammar ceilings")
+        let calls = Calls(), result = try await inspect(data, mime: "image/svg+xml", calls: calls)
+        try expect(result.allowed && result.representationComplete, "bounded maximum did not render")
+        return ["syntheticClassifierCalls": await calls.hashes.count, "chunks": plan.chunks,
+                "compositionDepth": plan.compositionDepth, "multiplyBoundaries": plan.multiplyBoundaries]
+    }
+    let report: [String: Any] = ["schema": 1, "manifestSHA256": sha(manifestData), "modelCalls": 0, "publicRequests": 0,
+        "passed": tests.allSatisfy { $0["passed"] as? Bool == true }, "tests": tests,
+        "scope": "complete rendering and rejection controls; independent WK pixel acceptance is a separate retained comparison",
+        "classifierQualityClaim": false]
+    try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+        .write(to: output.appendingPathComponent("controls.json"), options: .withoutOverwriting)
+    print("composition controls=\(tests.count) failed=\(tests.filter { $0["passed"] as? Bool != true }.count)")
 }

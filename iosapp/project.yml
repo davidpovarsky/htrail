@@ -101,6 +101,7 @@ targets:
       - path: ImageFilterIntegration/Core/PurelineImageRepresentation.swift
       - path: ImageFilterIntegration/Core/PurelineSVGPreflight.swift
       - path: ImageFilterIntegration/Core/PurelineSVGRasterizer.swift
+      - path: ImageFilterIntegration/Core/PurelineSVGCompositor.swift
     dependencies:
       - package: SwiftDraw
         product: SwiftDraw

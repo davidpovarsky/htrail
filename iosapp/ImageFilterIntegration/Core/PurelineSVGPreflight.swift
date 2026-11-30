@@ -20,11 +20,13 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
         let pathSegments: Int
         let references: Int
         let embeddedImages: Int
+        let composition: PurelineSVGCompositor.Plan?
     }
 
     private struct Node {
         let element: String
         let id: String?
+        let attributes: [String: String]
         var children: [Int] = []
         var references: [String] = []
     }
@@ -44,6 +46,7 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
     private var embeddedPixels = 0
     private var styleText = ""
     private var cssSelectors = 0
+    private var compositionRequested = false
 
     private static let elements: Set<String> = [
         "svg", "g", "defs", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon",
@@ -91,7 +94,10 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
             throw Failure.dimensions
         }
         return Summary(width: width, height: height, nodes: gate.nodes.count, pathSegments: gate.pathSegments,
-                       references: gate.referenceCount, embeddedImages: gate.embeddedImages)
+                       references: gate.referenceCount, embeddedImages: gate.embeddedImages,
+                       composition: gate.compositionRequested ? try PurelineSVGCompositor.plan(
+                        nodes: gate.nodes.map { .init(element: $0.element, attributes: $0.attributes, children: $0.children) },
+                        limits: limits) : nil)
     }
 
     private func reject(_ parser: XMLParser, _ error: Failure) {
@@ -123,7 +129,7 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
                 guard validID(id), ids[id] == nil else { throw Failure.unsupportedAttribute }
             }
             let index = nodes.count
-            nodes.append(Node(element: name, id: id))
+            nodes.append(Node(element: name, id: id, attributes: attributes))
             if let parent = stack.last { nodes[parent].children.append(index) }
             if let id { ids[id] = index }
             stack.append(index)
@@ -328,8 +334,17 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
             let key = pair[0].trimmingCharacters(in: .whitespacesAndNewlines)
             var value = pair[1].trimmingCharacters(in: .whitespacesAndNewlines)
             if value.hasSuffix("!important") { value = String(value.dropLast(10)).trimmingCharacters(in: .whitespaces) }
-            guard !value.isEmpty, Self.presentation.contains(key) else { throw Failure.unsupportedStyle }
-            try validateValue(key, value, node: node)
+            guard !value.isEmpty else { throw Failure.unsupportedStyle }
+            if key == "mix-blend-mode" || key == "isolation" {
+                guard ["svg", "g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "image"].contains(nodes[node].element) else {
+                    throw Failure.unsupportedStyle
+                }
+                try oneOf(value, key == "mix-blend-mode" ? ["normal", "multiply"] : ["auto", "isolate"])
+                compositionRequested = true
+            } else {
+                guard Self.presentation.contains(key) else { throw Failure.unsupportedStyle }
+                try validateValue(key, value, node: node)
+            }
         }
     }
 
