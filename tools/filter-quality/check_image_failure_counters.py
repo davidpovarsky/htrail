@@ -34,7 +34,9 @@ class ImageFailureCounterControls(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(self.addon._counts['image_pipeline_failure_reason_' + reason.replace('-', '_')], 1)
                 OBSERVED_CASES['known_reasons'] += 1
         self.assertEqual(self.addon._counts['image_pipeline_failure'], len(IMAGE_PIPELINE_FAILURE_REASONS))
-        self.assertEqual(len(self.addon._counts), len(IMAGE_PIPELINE_FAILURE_REASONS) + 1)
+        self.assertEqual(self.addon._counts['image_pipeline_failure_timeout_phase_unknown'], 1)
+        self.assertEqual(self.addon._counts['image_pipeline_failure_worker_category_unknown'], 1)
+        self.assertEqual(len(self.addon._counts), len(IMAGE_PIPELINE_FAILURE_REASONS) + 3)
 
     def test_unknown_values_never_become_diagnostic_text(self):
         secret = 'private-canary-not-a-real-secret'

@@ -1,0 +1,9 @@
+{
+  "kind": "standalone-harness-missing-mitmproxy-log-fixture",
+  "runtime_changed": false,
+  "model_calls": 0,
+  "network_requests": 0,
+  "response_harness_sha256": "711957ca89f824361551e18922df876002655e988830fa87594aa5836eec409b",
+  "original_stderr": "baseline-stderr.log",
+  "correction": "Supply a test-only logger fixture; no runtime logging change."
+}

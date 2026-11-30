@@ -1,0 +1,12 @@
+Running as unit: pureline-network-origin-controls-20261130-01.service; invocation ID: 68e07c2133524e12a85129df9a30149a
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.535s
+
+OK
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.254s
+CPU time consumed: 893ms
+Memory peak: 98.4M
+Memory swap peak: 0B

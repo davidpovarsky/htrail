@@ -18,8 +18,40 @@ from downstream.worker_protocol import (encode_message, read_async_message, PROT
 from downstream.service_budget import ServiceBudget
 
 
+# Fixed origins only: diagnostic categories never use exception text or class names.
+WORKER_FAILURE_CATEGORIES = frozenset({
+    "lifecycle-closed", "readiness", "protocol-handshake", "protocol-overlap",
+    "protocol-response", "protocol-identity", "pipeline", "control-protocol",
+    "dispatch-state", "drain-ownership", "cancel-control", "service-budget",
+    "exchange-error",
+})
+_WORKER_FAILURE_ORIGINS = {
+    "worker-slot-closed": "lifecycle-closed",
+    "worker-pool-closed": "lifecycle-closed",
+    "worker-not-ready": "readiness",
+    "worker-protocol-mismatch": "protocol-handshake",
+    "worker-overlapping-request": "protocol-overlap",
+    "worker-invalid-response": "protocol-response",
+    "worker-stale-response": "protocol-identity",
+    "worker-dispatch-not-observed": "dispatch-state",
+    "worker-drain-ownership": "drain-ownership",
+    "worker-cancel-control-unavailable": "cancel-control",
+    "image-service-budget-missing": "service-budget",
+    # This catch includes uncategorized exchange/framing errors. Do not infer a model cause.
+    "worker-transport-failure": "exchange-error",
+}
+
+
 class InspectionFailure(RuntimeError):
     reason = "worker-failure"
+
+    def __init__(self, *args, diagnostic_category=None):
+        super().__init__(*args)  # Preserve all existing exception arguments.
+        if diagnostic_category is None:
+            diagnostic_category = (_WORKER_FAILURE_ORIGINS.get(args[0], "unknown")
+                                   if len(args) == 1 and type(args[0]) is str else "unknown")
+        self.diagnostic_category = (diagnostic_category if type(diagnostic_category) is str
+                                    and diagnostic_category in WORKER_FAILURE_CATEGORIES else "unknown")
 
 
 class InspectionTimeout(InspectionFailure):
@@ -174,9 +206,14 @@ class _Worker:
                         and result.get("category") in REJECTION_CATEGORIES):
                     raise InspectionRejected()
                 if result.get("type") != "result":
-                    raise InspectionFailure("worker-pipeline-failure")
+                    category = "protocol-response"
+                    if result.get("type") == "failure" and result.get("ok") is False:
+                        code = result.get("error")
+                        category = ({"pipeline-failure": "pipeline", "control-protocol": "control-protocol"}
+                                    .get(code, "unknown") if type(code) is str else "unknown")
+                    raise InspectionFailure("worker-pipeline-failure", diagnostic_category=category)
             if result.get("ok") is not True or not isinstance(result.get("outcome"), dict):
-                raise InspectionFailure("worker-pipeline-failure")
+                raise InspectionFailure("worker-pipeline-failure", diagnostic_category="protocol-response")
             return result["outcome"]
         finally:
             self.active_identity = None

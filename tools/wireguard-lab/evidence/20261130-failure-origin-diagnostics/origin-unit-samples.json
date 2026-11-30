@@ -1,0 +1,92 @@
+[
+  {
+    "utc": "2026-11-30T13:04:18.269959+00:00",
+    "MainPID": "0",
+    "ControlGroup": "",
+    "MemoryCurrent": "[not set]",
+    "MemoryPeak": "[not set]",
+    "TasksCurrent": "[not set]",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  {
+    "utc": "2026-11-30T13:04:18.536944+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "15130624",
+    "MemoryPeak": "15130624",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:18.809052+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "29192192",
+    "MemoryPeak": "29196288",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:19.088039+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "44949504",
+    "MemoryPeak": "44990464",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:19.352610+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "67956736",
+    "MemoryPeak": "67956736",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:19.613615+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "89890816",
+    "MemoryPeak": "89915392",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:19.884101+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "95817728",
+    "MemoryPeak": "102936576",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:20.151782+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "95928320",
+    "MemoryPeak": "103239680",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  {
+    "utc": "2026-11-30T13:04:20.459618+00:00",
+    "MainPID": "251696",
+    "ControlGroup": "/system.slice/pureline-network-origin-controls-20261130-01.service",
+    "MemoryCurrent": "96141312",
+    "MemoryPeak": "103239680",
+    "TasksCurrent": "1",
+    "ActiveState": "active",
+    "SubState": "running"
+  }
+]

@@ -14,6 +14,7 @@ from mitmproxy import http
 from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement
 from downstream.embedded_http import EmbeddedHTTP
 from downstream.fair_admission import TERMINAL_KEY
+from downstream.process_pool import WORKER_FAILURE_CATEGORIES
 from local_image_filter.image.rewrite import create_failure_placeholder
 from downstream.http_input import AMBIGUOUS, image_destination, image_response, bounded_content, BoundedContentError
 
@@ -25,6 +26,7 @@ STREAMING_TYPES = frozenset({
 
 # Fixed diagnostic vocabulary only. Never include an origin header, URL,
 # exception message, image bytes or arbitrary reason text in a counter key.
+IMAGE_INSPECTION_TIMEOUT_PHASES = frozenset({"acquisition", "dispatch", "service", "pool-queue", "execution"})
 IMAGE_PIPELINE_FAILURE_REASONS = frozenset({
     "model-failure", "missing-rewrite", "policy-error",
     "inspection-timeout", "inspection-queue-full", "worker-failure",
@@ -84,10 +86,19 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
                 self._health_file = None
             self._last_write = now
 
-    def _count_image_pipeline_failure(self, reason: object) -> None:
+    def _count_image_pipeline_failure(self, reason: object, *, metadata=None) -> None:
         bucket = reason if type(reason) is str and reason in IMAGE_PIPELINE_FAILURE_REASONS else "unknown"
-        # Add the reason before the existing aggregate may flush, so a written
-        # snapshot contains both increments. Response decisions are unchanged.
+        metadata = metadata if type(metadata) is dict else {}
+        # Add bounded detail before the existing aggregate may flush. Every
+        # terminal response reaches this same path once; cleanup does not count.
+        if bucket == "inspection-timeout":
+            value = metadata.get("pureline_terminal_phase")
+            phase = value if type(value) is str and value in IMAGE_INSPECTION_TIMEOUT_PHASES else "unknown"
+            self._counts["image_pipeline_failure_timeout_phase_" + phase.replace("-", "_")] += 1
+        elif bucket == "worker-failure":
+            value = metadata.get("pureline_worker_failure_category")
+            category = value if type(value) is str and value in WORKER_FAILURE_CATEGORIES else "unknown"
+            self._counts["image_pipeline_failure_worker_category_" + category.replace("-", "_")] += 1
         self._counts["image_pipeline_failure_reason_" + bucket.replace("-", "_")] += 1
         self._count("image_pipeline_failure")
 
@@ -202,7 +213,7 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             "model-failure", "missing-rewrite", "policy-error",
             "inspection-timeout", "inspection-queue-full", "worker-failure",
         }:
-            self._count_image_pipeline_failure(response.headers.get("x-local-image-filter-reason"))
+            self._count_image_pipeline_failure(response.headers.get("x-local-image-filter-reason"), metadata=flow.metadata)
 
         self.embedded.complete_image(flow)
 

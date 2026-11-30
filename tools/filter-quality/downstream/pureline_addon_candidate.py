@@ -15,7 +15,8 @@ prepare_runtime()
 from downstream.pureline_addon_v2 import PurelineRemoteFilter
 from downstream.pureline_http_addon import apply_replacement
 from local_image_filter.image.rewrite import create_failure_placeholder
-from downstream.process_pool import BoundedProcessPool, InspectionFailure, InspectionTimeout
+from downstream.process_pool import (BoundedProcessPool, InspectionFailure, InspectionTimeout,
+                                     WORKER_FAILURE_CATEGORIES)
 from downstream.worker_protocol import decode_outcome
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.http_body_bounds import install_http_body_bounds
@@ -290,6 +291,12 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                 on_release=lambda signal: self._track_inspection_release(flow_id, signal),
                 on_timing=lambda timing: self._inspection_timing(flow, timing))
             return decode_outcome(value)
+        except InspectionFailure as error:
+            if error.reason == "worker-failure":
+                category = error.diagnostic_category
+                flow.metadata["pureline_worker_failure_category"] = (
+                    category if type(category) is str and category in WORKER_FAILURE_CATEGORIES else "unknown")
+            raise
         finally:
             flow.metadata["pureline_inspection_ms"] = round((time.monotonic() - started) * 1000, 3)
             self.active_inspections.pop(flow_id, None)

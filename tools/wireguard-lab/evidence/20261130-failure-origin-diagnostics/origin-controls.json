@@ -1,0 +1,44 @@
+{
+  "actual_child_pids": [
+    251762,
+    251765
+  ],
+  "all_owned_children_absent": true,
+  "case_groups": {
+    "actual_broad_exchange_catch": 1,
+    "actual_child_failure_recovery_cleanup": 1,
+    "actual_closed_slot": 1,
+    "actual_overlap": 1,
+    "actual_parent_response_branch": 11,
+    "actual_private_service_failure_roundtrip": 2,
+    "actual_readiness_branches": 3,
+    "atomic_reason_detail_aggregate_flush": 1,
+    "fixed_explicit_categories": 13,
+    "fixed_internal_origins": 12,
+    "invalid_detail_privacy_pair": 9,
+    "invalid_origin_and_category_types": 8,
+    "known_timeout_counter": 5,
+    "known_worker_counter": 13,
+    "multiple_args_preserved": 1,
+    "unchanged_success_rejection_cancel": 3
+  },
+  "cases_completed": 85,
+  "errors": 0,
+  "failures": 0,
+  "network_requests": 0,
+  "passed": true,
+  "real_model_calls": 0,
+  "schema": 1,
+  "source_sha256": {
+    "check_failure_origin_responses.py": "95ecef7b9ec001249f8aea8e39c7177b4fe5ca9e9db5f21001a07c8c2b4cc83e",
+    "check_failure_origins.py": "73cd7d57412c67e20b3c5a316ac7612e29c4afd20bb6f3104b59c76408edd0f9",
+    "downstream/process_pool.py": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+    "downstream/pureline_addon_candidate.py": "0f9bab848a51b4737778fa1a4727a35f9c0b2f6ba12ee84a6c57fb0d44020a08",
+    "downstream/pureline_addon_v2.py": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+    "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  },
+  "test_methods": 6,
+  "utc": "2026-11-30T13:04:20.296539+00:00"
+}

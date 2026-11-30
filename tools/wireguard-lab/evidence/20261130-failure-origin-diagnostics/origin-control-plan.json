@@ -1,0 +1,17 @@
+{
+  "cpu_quota": "50%",
+  "existing_counter_controls_already_passed": 37,
+  "memory_max_bytes": 536870912,
+  "network_requests": 0,
+  "original_policy_response_baseline_sha256": "b86c102aee647c4e0cd1cf133436af30ff871e570a58eda53f9df60d613726aa",
+  "purpose": "no-model synthetic origin/privacy controls",
+  "real_model_calls": 0,
+  "response_equivalence_already_passed": 21,
+  "runtime_max_seconds": 60,
+  "schema": 1,
+  "source_sha256": "73cd7d57412c67e20b3c5a316ac7612e29c4afd20bb6f3104b59c76408edd0f9",
+  "state": "source-frozen-before-origin-controls",
+  "tasks_max": 32,
+  "tests": 6,
+  "unit": "pureline-network-origin-controls-20261130-01.service"
+}
