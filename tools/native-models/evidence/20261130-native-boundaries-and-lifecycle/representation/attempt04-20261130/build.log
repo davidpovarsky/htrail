@@ -1,0 +1,8 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for production...
+[1 / 1]
+[2 / 5] PurelineRepresentationControls-product
+[3 / 6] PurelineRepresentationControls-product
+[5 / 6] PurelineRepresentationControls-product
+[6 / 6] PurelineRepresentationControls-product
+Build complete! (7,97 secs)

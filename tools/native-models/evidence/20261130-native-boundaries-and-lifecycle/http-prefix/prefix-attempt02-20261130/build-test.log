@@ -1,0 +1,1151 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 1401]
+[Planning 784 / 1401]
+[Planning 1353 / 1401]
+[Planning deferred tasks]
+[Constructing 393 / 3813]
+[Constructing 3203 / 3813]
+[7 / 1355]
+[263 / 1355] swift-nio-ssl_NIOSSL
+[304 / 1355] swift-nio_NIOPosix
+[311 / 1355]
+[322 / 1365] _NIODataStructures
+[330 / 1365] CNIOBoringSSL
+[332 / 1365] CNIOBoringSSL
+[334 / 1371]
+[335 / 1382]
+[336 / 1382] CNIOBoringSSL
+[338 / 1405] _NIOBase64
+[339 / 1423] NIOConcurrencyHelpers
+[340 / 1431] CryptoBoringWrapper
+[342 / 1467] ImageFilterCore
+[345 / 1531]
+[356 / 1531] _CertificateInternals
+[373 / 1545]
+[377 / 1545] CNIOBoringSSL
+[383 / 1545]
+[385 / 1545]
+[388 / 1545]
+[392 / 1545] InternalCollectionsUtilities
+[399 / 1545]
+[401 / 1545]
+[402 / 1545]
+[405 / 1545]
+[409 / 1545]
+[412 / 1545]
+[420 / 1545] CNIOBoringSSL
+[424 / 1545]
+[426 / 1545] CNIOBoringSSL
+[428 / 1545] CNIOBoringSSL
+[431 / 1545] CNIOBoringSSL
+[433 / 1545]
+[435 / 1545]
+[438 / 1545] _NIODataStructures
+[439 / 1545]
+[443 / 1545]
+[444 / 1545]
+[446 / 1545] CNIOBoringSSL
+[447 / 1545] CNIOBoringSSL
+[448 / 1545] CNIOBoringSSL
+[449 / 1545]
+[451 / 1545] CNIOBoringSSL
+[454 / 1545]
+[456 / 1545]
+[463 / 1545] _NIODataStructures
+[467 / 1545]
+[469 / 1545]
+[472 / 1545] NIOConcurrencyHelpers
+[480 / 1545]
+[481 / 1545]
+[483 / 1545]
+[486 / 1545]
+[490 / 1545] Atomics
+[497 / 1545]
+[500 / 1545]
+[501 / 1545] CNIOBoringSSL
+[505 / 1545] CNIOBoringSSL
+[509 / 1545]
+[510 / 1545]
+[510 / 1545] CNIOBoringSSL
+[512 / 1545] CNIOBoringSSL
+[512 / 1545]
+[514 / 1545]
+[515 / 1545] CNIOBoringSSL
+[518 / 1545]
+[519 / 1545] CNIOBoringSSL
+[525 / 1545] CNIOBoringSSL
+[528 / 1545] CNIOBoringSSL
+[531 / 1545] CNIOBoringSSL
+[532 / 1545] CNIOBoringSSL
+[533 / 1545] CNIOBoringSSL
+[534 / 1545] CNIOBoringSSL
+[536 / 1545] CNIOBoringSSL
+[538 / 1545]
+[539 / 1545]
+[543 / 1545] CNIOBoringSSL
+[559 / 1545] CNIOBoringSSL
+[561 / 1545]
+[562 / 1545] CNIOBoringSSL
+[564 / 1545] CNIOBoringSSL
+[564 / 1545] ImageFilterCore
+[574 / 1545] CNIOBoringSSL
+[576 / 1545] CNIOBoringSSL
+[578 / 1545] CNIOBoringSSL
+[579 / 1545] CNIOBoringSSL
+[580 / 1545] CNIOBoringSSL
+[581 / 1545] CNIOBoringSSL
+[583 / 1545] CNIOBoringSSL
+[584 / 1545] CNIOBoringSSL
+[585 / 1545] CNIOBoringSSL
+[586 / 1545] CNIOBoringSSL
+[587 / 1545] SwiftASN1
+[589 / 1545] SwiftASN1
+[596 / 1545] CNIOBoringSSL
+[597 / 1545] CNIOBoringSSL
+[599 / 1545] CNIOBoringSSL
+[601 / 1545] CNIOBoringSSL
+[603 / 1545] CNIOBoringSSL
+[605 / 1545] CNIOBoringSSL
+[608 / 1545] CNIOBoringSSL
+[611 / 1545] CNIOBoringSSL
+[612 / 1545] CNIOBoringSSL
+[613 / 1545] CNIOBoringSSL
+[614 / 1545] CNIOBoringSSL
+[618 / 1545] CNIOBoringSSL
+[620 / 1545] CNIOBoringSSL
+[621 / 1545] CNIOBoringSSL
+[623 / 1545] CNIOBoringSSL
+[627 / 1545] CNIOBoringSSL
+[630 / 1545] CNIOBoringSSL
+[635 / 1545] CNIOBoringSSL
+[643 / 1545] CNIOBoringSSL
+[653 / 1545] CNIOBoringSSL
+[656 / 1545] CNIOBoringSSL
+[658 / 1545] CNIOBoringSSL
+[659 / 1545] CNIOBoringSSL
+[660 / 1545] CNIOBoringSSL
+[661 / 1545] CNIOBoringSSL
+[664 / 1545] CNIOBoringSSL
+[666 / 1545] CNIOBoringSSL
+[670 / 1545] CNIOBoringSSL
+[677 / 1545] CNIOBoringSSL
+[679 / 1545] CNIOBoringSSL
+[683 / 1545] CNIOBoringSSL
+[685 / 1545] CNIOBoringSSL
+[690 / 1545] CNIOBoringSSL
+[694 / 1545] CNIOBoringSSL
+[696 / 1545] CNIOBoringSSL
+[702 / 1545] CNIOBoringSSL
+[705 / 1545] CNIOBoringSSL
+[709 / 1545] CNIOBoringSSL
+[722 / 1545] CNIOBoringSSL
+[727 / 1545] CNIOBoringSSL
+[729 / 1545] CNIOBoringSSL
+[735 / 1545] CNIOBoringSSL
+[739 / 1545] CNIOBoringSSL
+[744 / 1545] CNIOBoringSSL
+[758 / 1545] CNIOBoringSSL
+[765 / 1545] CNIOBoringSSL
+[766 / 1545] CNIOBoringSSL
+[771 / 1545] CNIOBoringSSL
+[776 / 1545] CNIOBoringSSL
+[780 / 1545] CNIOBoringSSL
+[784 / 1545] CNIOBoringSSL
+[786 / 1545] CNIOBoringSSL
+[788 / 1545] CNIOBoringSSL
+[790 / 1545] CNIOBoringSSL
+[792 / 1545] CNIOBoringSSL
+[795 / 1545] CNIOBoringSSL
+[801 / 1545] CNIOBoringSSL
+[803 / 1545] CNIOBoringSSL
+[807 / 1545] CNIOBoringSSL
+[808 / 1545] CNIOBoringSSL
+[810 / 1545] CNIOBoringSSL
+[811 / 1545] CNIOBoringSSL
+[813 / 1545] CNIOBoringSSL
+[814 / 1545] CNIOBoringSSL
+[816 / 1545] CNIOBoringSSL
+[818 / 1545] CNIOBoringSSL
+[823 / 1545] CNIOBoringSSL
+[827 / 1545] CNIOBoringSSL
+[830 / 1545] CNIOBoringSSL
+[835 / 1545] CNIOBoringSSL
+[838 / 1545] CNIOBoringSSL
+[839 / 1545] CNIOBoringSSL
+[841 / 1545] CNIOBoringSSL
+[842 / 1545] CNIOBoringSSL
+[846 / 1545] CNIOBoringSSL
+[850 / 1545] CNIOBoringSSL
+[852 / 1545] CNIOBoringSSL
+[855 / 1545] CNIOBoringSSL
+[860 / 1545] CNIOBoringSSL
+[869 / 1545] CNIOBoringSSL
+[875 / 1545] CNIOBoringSSL
+[883 / 1545] CNIOBoringSSL
+[890 / 1545] CNIOBoringSSL
+[891 / 1545] CNIOBoringSSL
+[896 / 1545] CNIOBoringSSL
+[898 / 1545] CNIOBoringSSL
+[900 / 1545] CNIOBoringSSL
+[902 / 1545] CNIOBoringSSL
+[906 / 1545] CCryptoBoringSSL
+[909 / 1545] CCryptoBoringSSL
+[911 / 1545] CCryptoBoringSSL
+[917 / 1545] CCryptoBoringSSL
+[920 / 1545] CCryptoBoringSSL
+[923 / 1545] CCryptoBoringSSL
+[927 / 1545] CCryptoBoringSSL
+[928 / 1545] CCryptoBoringSSL
+[931 / 1545] CCryptoBoringSSL
+[935 / 1545] CCryptoBoringSSL
+[937 / 1545] CCryptoBoringSSL
+[942 / 1545] CCryptoBoringSSL
+[956 / 1545] CCryptoBoringSSL
+[957 / 1545] CCryptoBoringSSL
+[960 / 1545] CCryptoBoringSSL
+[966 / 1545] CCryptoBoringSSL
+[968 / 1545] CCryptoBoringSSL
+[974 / 1545] CCryptoBoringSSL
+[976 / 1545] CCryptoBoringSSL
+[978 / 1545] CCryptoBoringSSL
+[980 / 1545] CCryptoBoringSSL
+[988 / 1545] CCryptoBoringSSL
+[991 / 1545] CCryptoBoringSSL
+[993 / 1545] CCryptoBoringSSL
+[996 / 1545] CCryptoBoringSSL
+[999 / 1545] CCryptoBoringSSL
+[1000 / 1545] CCryptoBoringSSL
+[1004 / 1545] CCryptoBoringSSL
+[1006 / 1545] CCryptoBoringSSL
+[1011 / 1545] CCryptoBoringSSL
+[1017 / 1545] CCryptoBoringSSL
+[1021 / 1545] CCryptoBoringSSL
+[1030 / 1545] CCryptoBoringSSL
+[1035 / 1545] CCryptoBoringSSL
+[1036 / 1545] CCryptoBoringSSL
+[1041 / 1545] CCryptoBoringSSL
+[1045 / 1545] CCryptoBoringSSL
+[1048 / 1545] CCryptoBoringSSL
+[1053 / 1545] CCryptoBoringSSL
+[1054 / 1545] CCryptoBoringSSL
+[1056 / 1545] CCryptoBoringSSL
+[1058 / 1545] CCryptoBoringSSL
+[1062 / 1545] CCryptoBoringSSL
+[1065 / 1545] CCryptoBoringSSL
+[1068 / 1545] CCryptoBoringSSL
+[1069 / 1545] CCryptoBoringSSL
+[1071 / 1545] CCryptoBoringSSL
+[1075 / 1545] CCryptoBoringSSL
+[1077 / 1545] CCryptoBoringSSL
+[1079 / 1545] CCryptoBoringSSL
+[1081 / 1545] CCryptoBoringSSL
+[1085 / 1545] CCryptoBoringSSL
+[1092 / 1545] CCryptoBoringSSL
+[1096 / 1545] CCryptoBoringSSL
+[1098 / 1545] CCryptoBoringSSL
+[1099 / 1545] CCryptoBoringSSL
+[1105 / 1545] CCryptoBoringSSL
+[1107 / 1545] CCryptoBoringSSL
+[1112 / 1545] CCryptoBoringSSL
+[1114 / 1545] CCryptoBoringSSL
+[1116 / 1545] CCryptoBoringSSL
+[1122 / 1545] CCryptoBoringSSL
+[1129 / 1545] CCryptoBoringSSL
+[1134 / 1545] CCryptoBoringSSL
+[1139 / 1545] CCryptoBoringSSL
+[1144 / 1545] CCryptoBoringSSL
+[1146 / 1545] CCryptoBoringSSL
+[1148 / 1545] CCryptoBoringSSL
+[1152 / 1545] CCryptoBoringSSL
+[1153 / 1545] CCryptoBoringSSL
+[1156 / 1545] CCryptoBoringSSL
+[1160 / 1545] CCryptoBoringSSL
+[1162 / 1545] CCryptoBoringSSL
+[1165 / 1545] CCryptoBoringSSL
+[1166 / 1545] CCryptoBoringSSL
+[1170 / 1545] CCryptoBoringSSL
+[1171 / 1545] CCryptoBoringSSL
+[1175 / 1545] CCryptoBoringSSL
+[1177 / 1545] CCryptoBoringSSL
+[1181 / 1545] CCryptoBoringSSL
+[1185 / 1545] CCryptoBoringSSL
+[1199 / 1545] CCryptoBoringSSL
+[1206 / 1545] CCryptoBoringSSL
+[1209 / 1545] CCryptoBoringSSL
+[1213 / 1545] CCryptoBoringSSL
+[1215 / 1545] CCryptoBoringSSL
+[1218 / 1545] CCryptoBoringSSL
+[1223 / 1545] CCryptoBoringSSL
+[1227 / 1545] CCryptoBoringSSL
+[1233 / 1545] CCryptoBoringSSL
+[1242 / 1545] CCryptoBoringSSL
+[1255 / 1545] CCryptoBoringSSL
+[1257 / 1545] CCryptoBoringSSL
+[1259 / 1545] CCryptoBoringSSL
+[1263 / 1545] CCryptoBoringSSL
+[1266 / 1545] CCryptoBoringSSL
+[1268 / 1545] _NIODataStructures
+[1272 / 1545] _CertificateInternals
+[1274 / 1545] SwiftASN1
+[1275 / 1545] SwiftASN1-product
+[1279 / 1545] _NIODataStructures
+[1283 / 1545] SwiftASN1
+[1285 / 1545] SwiftASN1
+[1286 / 1554] SwiftASN1
+[1290 / 1554]
+[1298 / 1554]
+[1302 / 1554] SwiftASN1
+[1306 / 1554] _AtomicsShims
+[1312 / 1554] InternalCollectionsUtilities
+[1321 / 1554] CryptoBoringWrapper
+[1323 / 1554] CryptoBoringWrapper
+[1324 / 1554] CryptoBoringWrapper
+[1328 / 1554] Crypto
+[1330 / 1554] _CryptoExtras
+[1334 / 1554] Crypto
+[1341 / 1554] CNIOWASI
+[1351 / 1554] CNIOLinux
+[1368 / 1573]
+[1380 / 1574]
+[1390 / 1576]
+[1402 / 1594] CNIOPosix
+[1413 / 1594]
+[1419 / 1594]
+[1423 / 1594] CCryptoBoringSSLShims
+[1427 / 1594] ImageFilterCore
+[1435 / 1594] Crypto
+[1437 / 1596] ContainersPreview
+[1440 / 1607]
+[1455 / 1607] DequeModule
+[1459 / 1608] ContainersPreview
+[1468 / 1631] DequeModule
+[1471 / 1631] _CryptoExtras
+[1474 / 1631] _CryptoExtras
+[1477 / 1631] _CryptoExtras
+[1478 / 1631] _CryptoExtras
+[1486 / 1631] _CryptoExtras
+[1487 / 1631] _CryptoExtras
+[1488 / 1631] DequeModule
+[1489 / 1631] _CryptoExtras-product
+[1494 / 1631] DequeModule
+[1499 / 1632] ContainersPreview
+[1500 / 1633]
+[1500 / 1633] DequeModule
+[1501 / 1645] X509
+[1506 / 1656] NIOCore
+[1506 / 1656] DequeModule
+[1509 / 1656] X509
+[1510 / 1656] CCryptoBoringSSL
+[1512 / 1656] X509
+[1513 / 1656] X509
+[1514 / 1656] X509
+[1515 / 1656] X509
+[1516 / 1656] NIOCore
+[1519 / 1656] NIOCore
+[1519 / 1656] X509
+[1521 / 1656] NIOCore
+[1522 / 1656] X509
+[1524 / 1656] X509
+[1529 / 1656] X509
+[1530 / 1656] NIOCore
+[1532 / 1656] CNIOAtomics
+[1535 / 1656]
+[1538 / 1656] CryptoBoringWrapper
+[1539 / 1656] _CryptoExtras
+[1540 / 1656] NIOCore
+[1548 / 1658] NIOEmbedded
+[1552 / 1662] NIOEmbedded
+[1563 / 1678] NIOEmbedded
+[1563 / 1678]
+[1572 / 1678] NIOPosix
+[1573 / 1678] NIOPosix
+[1574 / 1678] NIOPosix
+[1575 / 1678] NIOEmbedded
+[1577 / 1678]
+[1578 / 1678] NIOPosix
+[1585 / 1679]
+[1585 / 1679] NIOPosix
+[1585 / 1679] NIO
+[1589 / 1681] NIO
+[1596 / 1683] NIOPosix
+[1596 / 1683] NIOTLS
+[1603 / 1701]
+[1608 / 1701] NIOHTTP1
+[1611 / 1701] NIOTLS
+[1617 / 1701] NIOTLS
+[1621 / 1701]
+[1622 / 1702] NIOHTTP1
+[1629 / 1703] NIOHTTP1
+[1629 / 1703] NIOWebSocket
+[1630 / 1715]
+[1638 / 1728]
+[1639 / 1728] NIOWebSocket
+[1641 / 1728] NIOWebSocket
+[1643 / 1728] NIOWebSocket
+[1649 / 1728]
+[1660 / 1728] NIOWebSocket
+[1662 / 1728] NIOSSL
+[1669 / 1729] NIOSSL
+[1669 / 1729] NIOPosix
+[1672 / 1729]
+[1684 / 1783]
+[1690 / 1783]
+[1697 / 1783]
+[1705 / 1783]
+[1710 / 1783]
+[1712 / 1783]
+[1716 / 1783]
+[1718 / 1783]
+[1719 / 1783]
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/PairingServer.swift:97:21: [1;33mwarning: [1;39mcapture of 'responder' with non-Sendable type 'PairingResponder' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m63 |[0;0m }
+ [0;36m64 |[0;0m 
+ [0;36m65 |[0;0m private final class PairingResponder: ChannelInboundHandler {
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39mclass 'PairingResponder' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m66 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m67 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+ [0;36m95 |[0;0m                                                           onPair: onPair, onUnpair: onUnpair)
+ [0;36m96 |[0;0m                 channel.eventLoop.execute {
+ [0;36m97 |[0;0m                     responder.respond(channel: channel, status: status, json: payload)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mcapture of 'responder' with non-Sendable type 'PairingResponder' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m98 |[0;0m                 }
+ [0;36m99 |[0;0m             }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/PairingServer.swift:131:17: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m129 |[0;0m         headers.add(name: "Connection", value: "close")
+[0;36m130 |[0;0m         let head = HTTPResponseHead(version: .http1_1, status: status, headers: headers)
+[0;36m131 |[0;0m         channel.write(wrapOutboundOut(.head(head)), promise: nil)
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m132 |[0;0m         var buf = channel.allocator.buffer(capacity: json.count)
+[0;36m133 |[0;0m         buf.writeBytes(json)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/PairingServer.swift:134:17: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m132 |[0;0m         var buf = channel.allocator.buffer(capacity: json.count)
+[0;36m133 |[0;0m         buf.writeBytes(json)
+[0;36m134 |[0;0m         channel.write(wrapOutboundOut(.body(.byteBuffer(buf))), promise: nil)
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m135 |[0;0m         channel.writeAndFlush(wrapOutboundOut(.end(nil))).whenComplete { _ in
+[0;36m136 |[0;0m             channel.close(promise: nil)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/PairingServer.swift:135:17: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m133 |[0;0m         buf.writeBytes(json)
+[0;36m134 |[0;0m         channel.write(wrapOutboundOut(.body(.byteBuffer(buf))), promise: nil)
+[0;36m135 |[0;0m         channel.writeAndFlush(wrapOutboundOut(.end(nil))).whenComplete { _ in
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m136 |[0;0m             channel.close(promise: nil)
+[0;36m137 |[0;0m         }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[1731 / 1783] HTTrailCore
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CATrustProbe.swift:17:28: [1;33mwarning: [1;39minstance method 'syncShutdownGracefully' is unavailable from asynchronous contexts; this can end up blocking the calling thread; this is an error in the Swift 6 language mode[0;0m
+[0;36m15 |[0;0m     public static func check(ca: CertificateAuthority, timeout: TimeInterval = 5) async -> Bool {
+[0;36m16 |[0;0m         let group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+[0;36m17 |[0;0m         defer { try? group.syncShutdownGracefully() }
+   [0;36m|[0;0m                            `- [1;33mwarning: [1;39minstance method 'syncShutdownGracefully' is unavailable from asynchronous contexts; this can end up blocking the calling thread; this is an error in the Swift 6 language mode[0;0m
+[0;36m18 |[0;0m 
+[0;36m19 |[0;0m         // Mint a leaf for the loopback IP literal so URLSession's hostname check
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CATrustProbe.swift:61:45: [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m59 |[0;0m             .serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+[0;36m60 |[0;0m             .childChannelInitializer { channel in
+[0;36m61 |[0;0m                 channel.pipeline.addHandler(NIOSSLServerHandler(context: context))
+   [0;36m|[0;0m                                             `- [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m62 |[0;0m                     .flatMap { channel.pipeline.configureHTTPServerPipeline() }
+[0;36m63 |[0;0m                     .flatMap { channel.pipeline.addHandler(ProbeResponder()) }
+
+NIOSSL.NIOSSLHandler:2:11: [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOSSLHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift:74:18: [1;33mwarning: [1;39mconcurrently-executed local function 'finish' must be marked as '@Sendable'; this is an error in the Swift 6 language mode[0;0m
+ [0;36m72 |[0;0m             let lock = NSLock()
+ [0;36m73 |[0;0m             var done = false
+ [0;36m74 |[0;0m             func finish(_ value: Bool) {
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mconcurrently-executed local function 'finish' must be marked as '@Sendable'; this is an error in the Swift 6 language mode[0;0m
+ [0;36m75 |[0;0m                 lock.lock(); defer { lock.unlock() }
+ [0;36m76 |[0;0m                 if done { return }
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/RealtimeTestServer.swift:83:21: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m81 |[0;0m             .childChannelInitializer { channel in
+ [0;36m82 |[0;0m                 channel.pipeline.addHandlers([
+ [0;36m83 |[0;0m                     ByteToMessageHandler(MQTTFrameDecoder()),
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m84 |[0;0m                     MQTTBrokerHandler()
+ [0;36m85 |[0;0m                 ])
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+[1737 / 1783] HTTrailCore
+[1741 / 1783]
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:191:19: [1;33mwarning: [1;39minstance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m189 |[0;0m         let connectTimeout = self.upstreamConnectTimeout
+[0;36m190 |[0;0m         let upstreamPool = upstreamConnectionPoolConfiguration.map { UpstreamConnectionPool(configuration: $0) }
+[0;36m191 |[0;0m         stateLock.lock(); self.upstreamPool = upstreamPool; stateLock.unlock()
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39minstance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m192 |[0;0m 
+[0;36m193 |[0;0m         let bootstrap = ServerBootstrap(group: group)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:15:1: [1;39mnote: [1;39m'lock()' declared here[0;0m
+ [0;36m13 |[0;0m 
+ [0;36m14 |[0;0m /// Attempts to acquire a lock, blocking a thread's execution until the lock can be acquired.
+ [0;36m15 |[0;0m - (void)lock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
+    [0;36m|[0;0m `- [1;39mnote: [1;39m'lock()' declared here[0;0m
+ [0;36m16 |[0;0m 
+ [0;36m17 |[0;0m /// Relinquishes a previously acquired lock.
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:191:71: [1;33mwarning: [1;39minstance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m189 |[0;0m         let connectTimeout = self.upstreamConnectTimeout
+[0;36m190 |[0;0m         let upstreamPool = upstreamConnectionPoolConfiguration.map { UpstreamConnectionPool(configuration: $0) }
+[0;36m191 |[0;0m         stateLock.lock(); self.upstreamPool = upstreamPool; stateLock.unlock()
+    [0;36m|[0;0m                                                                       `- [1;33mwarning: [1;39minstance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m192 |[0;0m 
+[0;36m193 |[0;0m         let bootstrap = ServerBootstrap(group: group)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:18:1: [1;39mnote: [1;39m'unlock()' declared here[0;0m
+ [0;36m16 |[0;0m 
+ [0;36m17 |[0;0m /// Relinquishes a previously acquired lock.
+ [0;36m18 |[0;0m - (void)unlock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
+    [0;36m|[0;0m `- [1;39mnote: [1;39m'unlock()' declared here[0;0m
+ [0;36m19 |[0;0m 
+ [0;36m20 |[0;0m @end
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:216:52: [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m214 |[0;0m                                                   idleTimeout: idleTimeout,
+[0;36m215 |[0;0m                                                   connectTimeout: connectTimeout)
+[0;36m216 |[0;0m                 return channel.pipeline.addHandler(encoder, name: ProxyHandlerName.httpEncoder)
+    [0;36m|[0;0m                                                    `- [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m217 |[0;0m                     .flatMap { channel.pipeline.addHandler(decoder, name: ProxyHandlerName.httpDecoder) }
+[0;36m218 |[0;0m                     .flatMap { channel.pipeline.addHandler(connect, name: ProxyHandlerName.connect) }
+
+NIOHTTP1.HTTPResponseEncoder:2:11: [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension HTTPResponseEncoder : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:217:60: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m215 |[0;0m                                                   connectTimeout: connectTimeout)
+[0;36m216 |[0;0m                 return channel.pipeline.addHandler(encoder, name: ProxyHandlerName.httpEncoder)
+[0;36m217 |[0;0m                     .flatMap { channel.pipeline.addHandler(decoder, name: ProxyHandlerName.httpDecoder) }
+    [0;36m|[0;0m                                                            `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m218 |[0;0m                     .flatMap { channel.pipeline.addHandler(connect, name: ProxyHandlerName.connect) }
+[0;36m219 |[0;0m             }
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:228:19: [1;33mwarning: [1;39minstance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m226 |[0;0m         let ch = takeChannel()
+[0;36m227 |[0;0m         try await ch?.close().get()
+[0;36m228 |[0;0m         stateLock.lock(); let pool = upstreamPool; upstreamPool = nil; stateLock.unlock()
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39minstance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m229 |[0;0m         pool?.shutdown()
+[0;36m230 |[0;0m         // Only shut down the event-loop group if we created it; a caller-owned
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:15:1: [1;39mnote: [1;39m'lock()' declared here[0;0m
+ [0;36m13 |[0;0m 
+ [0;36m14 |[0;0m /// Attempts to acquire a lock, blocking a thread's execution until the lock can be acquired.
+ [0;36m15 |[0;0m - (void)lock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
+    [0;36m|[0;0m `- [1;39mnote: [1;39m'lock()' declared here[0;0m
+ [0;36m16 |[0;0m 
+ [0;36m17 |[0;0m /// Relinquishes a previously acquired lock.
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift:228:82: [1;33mwarning: [1;39minstance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m226 |[0;0m         let ch = takeChannel()
+[0;36m227 |[0;0m         try await ch?.close().get()
+[0;36m228 |[0;0m         stateLock.lock(); let pool = upstreamPool; upstreamPool = nil; stateLock.unlock()
+    [0;36m|[0;0m                                                                                  `- [1;33mwarning: [1;39minstance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode[0;0m
+[0;36m229 |[0;0m         pool?.shutdown()
+[0;36m230 |[0;0m         // Only shut down the event-loop group if we created it; a caller-owned
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:18:1: [1;39mnote: [1;39m'unlock()' declared here[0;0m
+ [0;36m16 |[0;0m 
+ [0;36m17 |[0;0m /// Relinquishes a previously acquired lock.
+ [0;36m18 |[0;0m - (void)unlock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
+    [0;36m|[0;0m `- [1;39mnote: [1;39m'unlock()' declared here[0;0m
+ [0;36m19 |[0;0m 
+ [0;36m20 |[0;0m @end
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:277:47: [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m275 |[0;0m                     var prefix = clientChannel.allocator.buffer(capacity: inspectionBuffer.count)
+[0;36m276 |[0;0m                     prefix.writeBytes(inspectionBuffer)
+[0;36m277 |[0;0m                     lastWrite = clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(prefix))))
+    [0;36m|[0;0m                                               `- [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m278 |[0;0m                     inspectionBuffer.removeAll(keepingCapacity: false)
+[0;36m279 |[0;0m                 }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:293:39: [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m291 |[0;0m             }
+[0;36m292 |[0;0m             capturedBytes += available
+[0;36m293 |[0;0m             lastWrite = clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(chunk))))
+    [0;36m|[0;0m                                       `- [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m294 |[0;0m 
+[0;36m295 |[0;0m         case .end:
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:375:35: [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m373 |[0;0m         var buffer = clientChannel.allocator.buffer(capacity: bytes.count)
+[0;36m374 |[0;0m         buffer.writeBytes(bytes)
+[0;36m375 |[0;0m         lastWrite = clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))))
+    [0;36m|[0;0m                                   `- [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m376 |[0;0m     }
+[0;36m377 |[0;0m 
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:463:47: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m461 |[0;0m             recordFlow(failed: false, error: nil)
+[0;36m462 |[0;0m             finishUpstream(context: context, reusable: responseEnded) { [clientChannel] in
+[0;36m463 |[0;0m                 let endFuture = clientChannel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil)))
+    [0;36m|[0;0m                                               `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m464 |[0;0m                 if !clientKeepAlive {
+[0;36m465 |[0;0m                     endFuture.whenComplete { [clientChannel] _ in clientChannel.close(promise: nil) }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:586:35: [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m584 |[0;0m     private func sendHead(_ head: HTTPResponseHead) {
+[0;36m585 |[0;0m         guard !headSent else { return }
+[0;36m586 |[0;0m         lastWrite = clientChannel.write(NIOAny(HTTPServerResponsePart.head(makeClientHead(from: head))))
+    [0;36m|[0;0m                                   `- [1;33mwarning: [1;39m'write(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m587 |[0;0m         headSent = true
+[0;36m588 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:601:23: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m599 |[0;0m         headers.replaceOrAdd(name: "Connection", value: keepAlive ? "keep-alive" : "close")
+[0;36m600 |[0;0m         let status = HTTPResponseStatus(statusCode: response.statusCode, reasonPhrase: response.reasonPhrase)
+[0;36m601 |[0;0m         clientChannel.write(NIOAny(HTTPServerResponsePart.head(HTTPResponseHead(version: .http1_1, status: status, headers: headers))), promise: nil)
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m602 |[0;0m         if !isHeadRequest && response.statusCode != 204 && response.statusCode != 304 && !response.body.isEmpty {
+[0;36m603 |[0;0m             var body = clientChannel.allocator.buffer(capacity: response.body.count); body.writeBytes(response.body)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:604:27: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m602 |[0;0m         if !isHeadRequest && response.statusCode != 204 && response.statusCode != 304 && !response.body.isEmpty {
+[0;36m603 |[0;0m             var body = clientChannel.allocator.buffer(capacity: response.body.count); body.writeBytes(response.body)
+[0;36m604 |[0;0m             clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(body))), promise: nil)
+    [0;36m|[0;0m                           `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m605 |[0;0m         }
+[0;36m606 |[0;0m         let end = clientChannel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil)))
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:606:33: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m604 |[0;0m             clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(body))), promise: nil)
+[0;36m605 |[0;0m         }
+[0;36m606 |[0;0m         let end = clientChannel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil)))
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m607 |[0;0m         if !keepAlive { end.whenComplete { [clientChannel] _ in clientChannel.close(promise: nil) } }
+[0;36m608 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:645:23: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m643 |[0;0m         headers.add(name: "Connection", value: "close")
+[0;36m644 |[0;0m         let head = HTTPResponseHead(version: .http1_1, status: .badGateway, headers: headers)
+[0;36m645 |[0;0m         clientChannel.write(NIOAny(HTTPServerResponsePart.head(head)), promise: nil)
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m646 |[0;0m         var buffer = clientChannel.allocator.buffer(capacity: message.utf8.count)
+[0;36m647 |[0;0m         buffer.writeString(message)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:648:23: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m646 |[0;0m         var buffer = clientChannel.allocator.buffer(capacity: message.utf8.count)
+[0;36m647 |[0;0m         buffer.writeString(message)
+[0;36m648 |[0;0m         clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil)
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m649 |[0;0m         let endFuture = clientChannel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil)))
+[0;36m650 |[0;0m         endFuture.whenComplete { [clientChannel] _ in clientChannel.close(promise: nil) }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift:649:39: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m647 |[0;0m         buffer.writeString(message)
+[0;36m648 |[0;0m         clientChannel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil)
+[0;36m649 |[0;0m         let endFuture = clientChannel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil)))
+    [0;36m|[0;0m                                       `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m650 |[0;0m         endFuture.whenComplete { [clientChannel] _ in clientChannel.close(promise: nil) }
+[0;36m651 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:94:56: [1;33mwarning: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m92 |[0;0m                                                     partner: originChannel, maskOutbound: true)
+ [0;36m93 |[0;0m 
+ [0;36m94 |[0;0m             return originChannel.pipeline.addHandlers([aggregator(), originRelay])
+    [0;36m|[0;0m                                                        `- [1;33mwarning: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m95 |[0;0m                 .flatMap {
+ [0;36m96 |[0;0m                     spliceClient(clientChannel, proxyHandler: clientProxyHandler,
+
+NIOWebSocket.NIOWebSocketFrameAggregator:2:11: [1;39mnote: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOWebSocketFrameAggregator : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:94:70: [1;33mwarning: [1;39mtype 'WebSocketRelayHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m92 |[0;0m                                                     partner: originChannel, maskOutbound: true)
+ [0;36m93 |[0;0m 
+ [0;36m94 |[0;0m             return originChannel.pipeline.addHandlers([aggregator(), originRelay])
+    [0;36m|[0;0m                                                                      `- [1;33mwarning: [1;39mtype 'WebSocketRelayHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m95 |[0;0m                 .flatMap {
+ [0;36m96 |[0;0m                     spliceClient(clientChannel, proxyHandler: clientProxyHandler,
+    [0;36m:[0;0m
+[0;36m237 |[0;0m /// Client→server frames are re-masked (RFC 6455 requires client frames be masked);
+[0;36m238 |[0;0m /// server→client frames are sent unmasked.
+[0;36m239 |[0;0m final class WebSocketRelayHandler: ChannelInboundHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'WebSocketRelayHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m240 |[0;0m     typealias InboundIn = WebSocketFrame
+[0;36m241 |[0;0m     typealias OutboundOut = WebSocketFrame
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:129:65: [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m127 |[0;0m                     if target.tls {
+[0;36m128 |[0;0m                         let tls = try ProxyTLS.clientHandler(host: target.host, verify: verifyUpstream)
+[0;36m129 |[0;0m                         tlsFuture = channel.pipeline.addHandler(tls)
+    [0;36m|[0;0m                                                                 `- [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m130 |[0;0m                     }
+[0;36m131 |[0;0m                     return tlsFuture.flatMap {
+
+NIOSSL.NIOSSLHandler:2:11: [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOSSLHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:96:63: [1;33mwarning: [1;39mcapture of 'clientProxyHandler' with non-Sendable type 'any RemovableChannelHandler' in a '@Sendable' closure; this is an error in the Swift 6 language mode[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m94 |[0;0m             return originChannel.pipeline.addHandlers([aggregator(), originRelay])
+ [0;36m95 |[0;0m                 .flatMap {
+ [0;36m96 |[0;0m                     spliceClient(clientChannel, proxyHandler: clientProxyHandler,
+    [0;36m|[0;0m                                                               `- [1;33mwarning: [1;39mcapture of 'clientProxyHandler' with non-Sendable type 'any RemovableChannelHandler' in a '@Sendable' closure; this is an error in the Swift 6 language mode[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m97 |[0;0m                                  relay: clientRelay, clientKey: clientKey, responseHead: responseHead)
+ [0;36m98 |[0;0m                 }
+
+NIOCore.RemovableChannelHandler:1:17: [1;39mnote: [1;39mprotocol 'RemovableChannelHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m1 |[0;0m public protocol RemovableChannelHandler : NIOCore.ChannelHandler {
+  [0;36m|[0;0m                 `- [1;39mnote: [1;39mprotocol 'RemovableChannelHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m2 |[0;0m     func removeHandler(context: NIOCore.ChannelHandlerContext, removalToken: NIOCore.ChannelHandlerContext.RemovalToken)
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:96:63: [1;33mwarning: [1;39mcapture of 'clientProxyHandler' with non-Sendable type 'any RemovableChannelHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m94 |[0;0m             return originChannel.pipeline.addHandlers([aggregator(), originRelay])
+ [0;36m95 |[0;0m                 .flatMap {
+ [0;36m96 |[0;0m                     spliceClient(clientChannel, proxyHandler: clientProxyHandler,
+    [0;36m|[0;0m                                                               `- [1;33mwarning: [1;39mcapture of 'clientProxyHandler' with non-Sendable type 'any RemovableChannelHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m97 |[0;0m                                  relay: clientRelay, clientKey: clientKey, responseHead: responseHead)
+ [0;36m98 |[0;0m                 }
+
+NIOCore.RemovableChannelHandler:1:17: [1;39mnote: [1;39mprotocol 'RemovableChannelHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m1 |[0;0m public protocol RemovableChannelHandler : NIOCore.ChannelHandler {
+  [0;36m|[0;0m                 `- [1;39mnote: [1;39mprotocol 'RemovableChannelHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m2 |[0;0m     func removeHandler(context: NIOCore.ChannelHandlerContext, removalToken: NIOCore.ChannelHandlerContext.RemovalToken)
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:97:41: [1;33mwarning: [1;39mcapture of 'clientRelay' with non-Sendable type 'WebSocketRelayHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m95 |[0;0m                 .flatMap {
+ [0;36m96 |[0;0m                     spliceClient(clientChannel, proxyHandler: clientProxyHandler,
+ [0;36m97 |[0;0m                                  relay: clientRelay, clientKey: clientKey, responseHead: responseHead)
+    [0;36m|[0;0m                                         `- [1;33mwarning: [1;39mcapture of 'clientRelay' with non-Sendable type 'WebSocketRelayHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m98 |[0;0m                 }
+ [0;36m99 |[0;0m                 .flatMap {
+    [0;36m:[0;0m
+[0;36m237 |[0;0m /// Client→server frames are re-masked (RFC 6455 requires client frames be masked);
+[0;36m238 |[0;0m /// server→client frames are sent unmasked.
+[0;36m239 |[0;0m final class WebSocketRelayHandler: ChannelInboundHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'WebSocketRelayHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m240 |[0;0m     typealias InboundIn = WebSocketFrame
+[0;36m241 |[0;0m     typealias OutboundOut = WebSocketFrame
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:104:21: [1;33mwarning: [1;39mcapture of 'capture' with non-Sendable type 'WebSocketCapture' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m102 |[0;0m                 }
+[0;36m103 |[0;0m                 .flatMapError { error in
+[0;36m104 |[0;0m                     capture.finish(now: Date())
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mcapture of 'capture' with non-Sendable type 'WebSocketCapture' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m105 |[0;0m                     clientChannel.close(promise: nil)
+[0;36m106 |[0;0m                     originChannel.close(promise: nil)
+    [0;36m:[0;0m
+[0;36m306 |[0;0m /// owning ``Flow`` (coalesced to ~200ms) so the UI streams messages live. A
+[0;36m307 |[0;0m /// reference type confined to the connection's event loop.
+[0;36m308 |[0;0m final class WebSocketCapture {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'WebSocketCapture' does not conform to the 'Sendable' protocol[0;0m
+[0;36m309 |[0;0m     private let flowID: UUID
+[0;36m310 |[0;0m     private let request: CapturedRequest
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:174:37: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m172 |[0;0m             // never on a byte-typed WS handler.
+[0;36m173 |[0;0m             .flatMap { removeByType(p, ByteToMessageHandler<HTTPRequestDecoder>.self) }
+[0;36m174 |[0;0m             .flatMap { p.addHandler(decoder, position: .last) }
+    [0;36m|[0;0m                                     `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m175 |[0;0m             .flatMap { p.addHandler(encoder, position: .last) }
+[0;36m176 |[0;0m             .flatMap { p.addHandler(aggregator(), position: .last) }
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:175:37: [1;33mwarning: [1;39mconformance of 'WebSocketFrameEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m173 |[0;0m             .flatMap { removeByType(p, ByteToMessageHandler<HTTPRequestDecoder>.self) }
+[0;36m174 |[0;0m             .flatMap { p.addHandler(decoder, position: .last) }
+[0;36m175 |[0;0m             .flatMap { p.addHandler(encoder, position: .last) }
+    [0;36m|[0;0m                                     `- [1;33mwarning: [1;39mconformance of 'WebSocketFrameEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m176 |[0;0m             .flatMap { p.addHandler(aggregator(), position: .last) }
+[0;36m177 |[0;0m             .flatMap { p.addHandler(relay, position: .last) }
+
+NIOWebSocket.WebSocketFrameEncoder:2:11: [1;39mnote: [1;39mconformance of 'WebSocketFrameEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension WebSocketFrameEncoder : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'WebSocketFrameEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:176:37: [1;33mwarning: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m174 |[0;0m             .flatMap { p.addHandler(decoder, position: .last) }
+[0;36m175 |[0;0m             .flatMap { p.addHandler(encoder, position: .last) }
+[0;36m176 |[0;0m             .flatMap { p.addHandler(aggregator(), position: .last) }
+    [0;36m|[0;0m                                     `- [1;33mwarning: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m177 |[0;0m             .flatMap { p.addHandler(relay, position: .last) }
+[0;36m178 |[0;0m             .flatMap { p.removeHandler(proxyHandler) }
+
+NIOWebSocket.NIOWebSocketFrameAggregator:2:11: [1;39mnote: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOWebSocketFrameAggregator : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOWebSocketFrameAggregator' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift:211:50: [1;33mwarning: [1;39m'removeHandler(context:)' is deprecated: Use .syncOperations.removeHandler(context:) instead, this method is not Sendable-safe.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m209 |[0;0m 
+[0;36m210 |[0;0m     private static func removeByType<T: ChannelHandler>(_ p: ChannelPipeline, _ type: T.Type) -> EventLoopFuture<Void> {
+[0;36m211 |[0;0m         p.context(handlerType: type).flatMap { p.removeHandler(context: $0) }
+    [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39m'removeHandler(context:)' is deprecated: Use .syncOperations.removeHandler(context:) instead, this method is not Sendable-safe.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m212 |[0;0m     }
+[0;36m213 |[0;0m 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[1741 / 1783] HTTrailCore
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:109:30: [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m107 |[0;0m             if streamingUpload {
+[0;36m108 |[0;0m                 if let upstream = streamingUpstream {
+[0;36m109 |[0;0m                     upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil)), promise: nil)
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m110 |[0;0m                     finishStreamingUploadState()
+[0;36m111 |[0;0m                     _ = context.channel.setOption(ChannelOptions.autoRead, value: true)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:145:16: [1;33mwarning: [1;39mvariable 'initialBody' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m143 |[0;0m         let capture = StreamingRequestCapture(request: request, cap: requestCaptureBodyCap)
+[0;36m144 |[0;0m         streamingCapture = capture
+[0;36m145 |[0;0m         if var initialBody { capture.append(initialBody) }
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mvariable 'initialBody' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m146 |[0;0m 
+[0;36m147 |[0;0m         let flowID = UUID()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:163:43: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m161 |[0;0m                         flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
+[0;36m162 |[0;0m                 }
+[0;36m163 |[0;0m                 clientEventLoop.execute { self.finishStreamingUploadState() }
+    [0;36m|[0;0m                                           `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m164 |[0;0m                 return
+[0;36m165 |[0;0m             }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:171:43: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m169 |[0;0m                 await finishFinalResponse(fallback, request: capture.snapshot(), channel: clientChannel,
+[0;36m170 |[0;0m                     flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
+[0;36m171 |[0;0m                 clientEventLoop.execute { self.finishStreamingUploadState() }
+    [0;36m|[0;0m                                           `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m172 |[0;0m                 return
+[0;36m173 |[0;0m             }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:178:17: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m176 |[0;0m             }
+[0;36m177 |[0;0m             clientEventLoop.execute {
+[0;36m178 |[0;0m                 self.connectStreamingUpload(
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m179 |[0;0m                     clientChannel: clientChannel, clientEventLoop: clientEventLoop,
+[0;36m180 |[0;0m                     target: finalTarget, capture: capture,
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:240:34: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m238 |[0;0m                     self.streamingUpstream = upstream
+[0;36m239 |[0;0m                     for chunk in self.pendingUploadChunks {
+[0;36m240 |[0;0m                         upstream.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(chunk))), promise: nil)
+    [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m241 |[0;0m                     }
+[0;36m242 |[0;0m                     self.pendingUploadChunks.removeAll(keepingCapacity: false)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:244:34: [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m242 |[0;0m                     self.pendingUploadChunks.removeAll(keepingCapacity: false)
+[0;36m243 |[0;0m                     if self.streamingEndPending {
+[0;36m244 |[0;0m                         upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil)), promise: nil)
+    [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m245 |[0;0m                         self.finishStreamingUploadState()
+[0;36m246 |[0;0m                         _ = clientChannel.setOption(ChannelOptions.autoRead, value: true)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:273:18: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m271 |[0;0m         }
+[0;36m272 |[0;0m         _ = context.channel.setOption(ChannelOptions.autoRead, value: false)
+[0;36m273 |[0;0m         upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.body(.byteBuffer(chunk))))
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m274 |[0;0m             .hop(to: context.eventLoop).whenComplete { result in
+[0;36m275 |[0;0m                 if case .success = result { context.read() }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:258:50: [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m256 |[0;0m                     // tls then sensor at the head, in order, so the sensor sits
+[0;36m257 |[0;0m                     // just inboard of the TLS handler and sees its handshake events.
+[0;36m258 |[0;0m                     return pipeline.addHandlers([tls, sensor], position: .first)
+    [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m259 |[0;0m                         .flatMap {
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+
+NIOSSL.NIOSSLHandler:2:11: [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOSSLHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:261:33: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m259 |[0;0m                         .flatMap {
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+[0;36m261 |[0;0m                                 ByteToMessageHandler(HTTPRequestDecoder(leftOverBytesStrategy: .forwardBytes)),
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m262 |[0;0m                                 HTTPResponseEncoder(),
+[0;36m263 |[0;0m                                 proxy
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:262:33: [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+[0;36m261 |[0;0m                                 ByteToMessageHandler(HTTPRequestDecoder(leftOverBytesStrategy: .forwardBytes)),
+[0;36m262 |[0;0m                                 HTTPResponseEncoder(),
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m263 |[0;0m                                 proxy
+[0;36m264 |[0;0m                             ], position: .last)
+
+NIOHTTP1.HTTPResponseEncoder:2:11: [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension HTTPResponseEncoder : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[1763 / 1785] HTTrailCoreTests-product
+[1774 / 1836]
+[1782 / 1836]
+[1784 / 1836]
+[1790 / 1836]
+[1795 / 1836]
+[1796 / 1836]
+[1797 / 1836]
+[1798 / 1836]
+[1800 / 1836]
+[1802 / 1836]
+[1803 / 1836]
+[1813 / 1836] HTTrailCoreTests-product
+[1814 / 1836] LocalPolicyTests-product
+[1824 / 1836] HTTrailCoreTests-product
+[1824 / 1836] LocalPolicyTests-product
+[1826 / 1836] LocalPolicyTests-product
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:740:47: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m738 |[0;0m         for channel in takeForRelease() where channel.isActive {
+[0;36m739 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m740 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+    [0;36m|[0;0m                                               `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m741 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+[0;36m742 |[0;0m         }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:741:27: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m739 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m740 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+[0;36m741 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+    [0;36m|[0;0m                           `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m742 |[0;0m         }
+[0;36m743 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:783:106: [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m744 |[0;0m     func ownedChannels() -> [Channel] { lock.lock(); defer { lock.unlock() }; return channels }
+[0;36m745 |[0;0m }
+[0;36m746 |[0;0m private final class SafetyOriginHandler: ChannelInboundHandler {
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39mclass 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m747 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+[0;36m748 |[0;0m     private let gate: SafetyOriginGate
+    [0;36m:[0;0m
+[0;36m781 |[0;0m             origin = try await ServerBootstrap(group: group).serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+[0;36m782 |[0;0m                 .childChannelInitializer { [gate] channel in
+[0;36m783 |[0;0m                     channel.pipeline.configureHTTPServerPipeline().flatMap { channel.pipeline.addHandler(SafetyOriginHandler(gate)) }
+    [0;36m|[0;0m                                                                                                          `- [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m784 |[0;0m                 }.bind(host: "127.0.0.1", port: 0).get()
+[0;36m785 |[0;0m             try await proxy.start(); _ = try await newClient()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:802:28: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m800 |[0;0m             headers: HTTPHeaders([("Host", "127.0.0.1:\(port)"), ("Content-Length", String(body.count)), ("Connection", "close")]
+[0;36m801 |[0;0m                 + headers.map { ($0.name, $0.value) }))
+[0;36m802 |[0;0m         connection.channel.write(NIOAny(HTTPClientRequestPart.head(head)), promise: nil)
+    [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m803 |[0;0m         if !body.isEmpty {
+[0;36m804 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:805:32: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m803 |[0;0m         if !body.isEmpty {
+[0;36m804 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+[0;36m805 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+    [0;36m|[0;0m                                `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m806 |[0;0m         }
+[0;36m807 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:807:38: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m805 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+[0;36m806 |[0;0m         }
+[0;36m807 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+    [0;36m|[0;0m                                      `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m808 |[0;0m     }
+[0;36m809 |[0;0m     func close() async {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[1829 / 1836] LocalPolicyTests-product
+[1832 / 1836] HTTrailCoreTests-product
+[1834 / 1836] HTTrailCoreTests-product
+Build complete! (122,46 secs)
+Test Suite 'Selected tests' started at 2026-11-30 12:19:06.915.
+Test Suite 'LocalPolicyTests.xctest' started at 2026-11-30 12:19:06.916.
+Test Suite 'PurelineLocalDocumentContainmentTests' started at 2026-11-30 12:19:06.916.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination]' passed (0.003 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders]' passed (0.001 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults]' passed (0.002 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes]' passed (0.001 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterAndSVGBothRequireBoundedInspectionBeforeDelivery]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterAndSVGBothRequireBoundedInspectionBeforeDelivery]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage]' passed (0.001 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained]' passed (0.000 seconds).
+Test Suite 'PurelineLocalDocumentContainmentTests' passed at 2026-11-30 12:19:06.927.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'LocalPolicyTests.xctest' passed at 2026-11-30 12:19:06.927.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 12:19:06.927.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
+Test Suite 'Selected tests' started at 2026-11-30 12:19:07.048.
+Test Suite 'HTTrailCoreTests.xctest' started at 2026-11-30 12:19:07.049.
+Test Suite 'RequiredImagePrefixTests' started at 2026-11-30 12:19:07.049.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testAggregateAndOwnerCapsReleaseOnAllOwnedDestructionPaths]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testAggregateAndOwnerCapsReleaseOnAllOwnedDestructionPaths]' passed (0.002 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCodecIntersectionRespectsQValuesAndOffCallerCanPreserveOriginal]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCodecIntersectionRespectsQValuesAndOffCallerCanPreserveOriginal]' passed (0.000 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCompressedBombAndUnknownEncodingDoNotBecomeOriginalStreams]' started.
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift:75: error: -[HTTrailCoreTests.RequiredImagePrefixTests testCompressedBombAndUnknownEncodingDoNotBecomeOriginalStreams] : XCTAssertThrowsError failed: did not throw an error
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCompressedBombAndUnknownEncodingDoNotBecomeOriginalStreams]' failed (2.146 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCompressedImageDecodedBodyAndEndIntegrityAreBounded]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testCompressedImageDecodedBodyAndEndIntegrityAreBounded]' passed (0.001 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testDeadlineIsImmutableAcrossProgressAndTinyPrefixFragments]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testDeadlineIsImmutableAcrossProgressAndTinyPrefixFragments]' passed (0.000 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testEverySplitOfRasterAndSVGSignaturesRequiresInspection]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testEverySplitOfRasterAndSVGSignaturesRequiresInspection]' passed (0.004 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testNonImageEncodedPrefixIsByteIdenticalAndNotAnImageVerdict]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testNonImageEncodedPrefixIsByteIdenticalAndNotAnImageVerdict]' passed (0.000 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testPrologLimitAndMalformedUTF16CannotReleaseUnclassifiedOriginal]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testPrologLimitAndMalformedUTF16CannotReleaseUnclassifiedOriginal]' passed (0.001 seconds).
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testTruncatedAndConcatenatedCompressedImagesCannotComplete]' started.
+Test Case '-[HTTrailCoreTests.RequiredImagePrefixTests testTruncatedAndConcatenatedCompressedImagesCannotComplete]' passed (0.000 seconds).
+Test Suite 'RequiredImagePrefixTests' failed at 2026-11-30 12:19:09.204.
+	 Executed 9 tests, with 1 failure (0 unexpected) in 2.155 (2.156) seconds
+Test Suite 'ResponseSafetyTests' started at 2026-11-30 12:19:09.204.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing]' passed (0.015 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testCompressedMisdeclaredAndDeclaredImageInspectExactDecodedBytes]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testCompressedMisdeclaredAndDeclaredImageInspectExactDecodedBytes]' passed (0.007 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions]' passed (0.004 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDisabledCapturePreservesExactAcceptEncodingAndBody]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDisabledCapturePreservesExactAcceptEncodingAndBody]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testEncodedNonImageStreamsExactBytesBeforeCompletionAndPreservesPolicies]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testEncodedNonImageStreamsExactBytesBeforeCompletionAndPreservesPolicies]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies]' passed (0.008 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderlessImagePrefixWithholdsHeadForAbsentEmptyAndWildcardIntent]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderlessImagePrefixWithholdsHeadForAbsentEmptyAndWildcardIntent]' passed (0.016 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff]' passed (0.006 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy]' passed (0.009 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix]' passed (0.004 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput]' passed (0.006 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testPendingPrefixDisconnectAndStalledOriginReleaseOwners]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testPendingPrefixDisconnectAndStalledOriginReleaseOwners]' passed (0.118 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection]' passed (0.005 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages]' passed (0.016 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff]' passed (0.008 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference]' passed (0.019 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent]' passed (0.012 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes]' passed (0.031 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead]' passed (0.041 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal]' passed (0.020 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredPrefixMissingInspectorAndUnknownEncodingAreSafe]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredPrefixMissingInspectorAndUnknownEncodingAreSafe]' passed (0.014 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' passed (0.006 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHeaderlessImageCannotBypassCommonFinalPrefixPolicy]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHeaderlessImageCannotBypassCommonFinalPrefixPolicy]' passed (0.008 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST]' passed (0.019 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe]' passed (0.021 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testThirtyTwoCriticalResourcesStreamBeforeOriginCompletion]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testThirtyTwoCriticalResourcesStreamBeforeOriginCompletion]' passed (0.108 seconds).
+Test Suite 'ResponseSafetyTests' passed at 2026-11-30 12:19:09.734.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 0.527 (0.530) seconds
+Test Suite 'HTTrailCoreTests.xctest' failed at 2026-11-30 12:19:09.734.
+	 Executed 35 tests, with 1 failure (0 unexpected) in 2.682 (2.685) seconds
+Test Suite 'Selected tests' failed at 2026-11-30 12:19:09.734.
+	 Executed 35 tests, with 1 failure (0 unexpected) in 2.682 (2.686) seconds
+Note: Some test targets reported failures:
+  - HTTrailCoreTests (XCTest)

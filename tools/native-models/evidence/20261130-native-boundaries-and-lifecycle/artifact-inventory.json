@@ -1,0 +1,446 @@
+{
+  "files": [
+    {
+      "bytes": 485,
+      "path": "representation/attempt03-20261130/controls.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/controls.log",
+      "sha256": "82b72614e0409fecf1b8e053b206f82c32c2461e29ba4e02ccd52a62bc82c5f9"
+    },
+    {
+      "bytes": 26103,
+      "path": "representation/attempt03-20261130/controls.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/controls.json",
+      "sha256": "1336643baca11882f0b4f98432102f51589d71684e17746c0dcaa42b18599a29"
+    },
+    {
+      "bytes": 533,
+      "path": "representation/attempt03-20261130/storage-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/storage-plan.json",
+      "sha256": "0838173b90100f9aa78c72be6a206db19879dfa68b578b6a2a5c66947e3926e2"
+    },
+    {
+      "bytes": 1457,
+      "path": "representation/attempt03-20261130/execution-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/execution-plan.json",
+      "sha256": "57976422017287dc6e5d069d1fc5404cc214be117e7e8d29b0a16f78dacdde89"
+    },
+    {
+      "bytes": 2502,
+      "path": "representation/attempt03-20261130/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/receipt.json",
+      "sha256": "476f08caf53689ca9a0cfffcdbd255f95c6837a81e95d30d347161429869bb77"
+    },
+    {
+      "bytes": 2222,
+      "path": "representation/attempt03-20261130/build.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/build.log",
+      "sha256": "806653e337f34d7061719d9b0e8736b555ee4b55f52db88c5feaba2fbdab5254"
+    },
+    {
+      "bytes": 624,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/embedded-png.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/embedded-png.png",
+      "sha256": "c0ece8dae46ed0e10cf603810025cd19d58f2ac04371dbafd446366beb738465"
+    },
+    {
+      "bytes": 10131,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/linear-gradient.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/linear-gradient.png",
+      "sha256": "6990cb5a6894792b7d71dcc9e1b5ced3aee4a33d06a8fe93f9e8c752ef545c21"
+    },
+    {
+      "bytes": 840,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/fill-rules.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/fill-rules.png",
+      "sha256": "30ae3cf0ec9e4dadf457b945fcd1d9d5e80d3f2fee2f5c07af42c404fc05287f"
+    },
+    {
+      "bytes": 2452,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/transform.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/transform.png",
+      "sha256": "c35874c4474cd0422c17b0b9079f34f2b1144c68908209e6dfa2dc616b6c44f8"
+    },
+    {
+      "bytes": 751,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/coordinates.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/coordinates.png",
+      "sha256": "ec8fa8588aaf426ad048343602422748292574f711e1bf9c46352d8aa3d30e29"
+    },
+    {
+      "bytes": 694,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/css-cascade.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/css-cascade.png",
+      "sha256": "02b6d68be3c758684c159f21899631538d7ff198c9f3516f55f5dfbf40fbb7e9"
+    },
+    {
+      "bytes": 9196,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/radial-gradient.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/radial-gradient.png",
+      "sha256": "afe9e0b90cb941e8721907448c6e95f9f4a888090e5224e50d00d57bd07d58ef"
+    },
+    {
+      "bytes": 3438,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/gradient-reference.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/gradient-reference.png",
+      "sha256": "b41462d3f3b593bac81f8897923af24d0e12e90b941eae2e14f5c88fd9d01fe2"
+    },
+    {
+      "bytes": 896,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/stroke-style.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/stroke-style.png",
+      "sha256": "9980e191092840d76b5f5da74b59ac8452a65fddf51e885e0604caea5d33d44d"
+    },
+    {
+      "bytes": 1621,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/nested-clips.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/nested-clips.png",
+      "sha256": "4966011991c0d7e1425dedaee6aac85e91a7b4ee7b6ceed98421c9cab3ca17b3"
+    },
+    {
+      "bytes": 738,
+      "path": "representation/attempt03-20261130/synthetic-svg-renders/group-opacity.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt03-20261130/synthetic-svg-renders/group-opacity.png",
+      "sha256": "05878207034fd32420cb64dcac6ec5892305d2d876de4d125e5d5ddce31126c4"
+    },
+    {
+      "bytes": 485,
+      "path": "representation/attempt04-20261130/controls.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/controls.log",
+      "sha256": "4b7f04d53a460e3d14cba307f74377efeeb85d8a0b11e30759f107b96ccecf52"
+    },
+    {
+      "bytes": 26555,
+      "path": "representation/attempt04-20261130/controls.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/controls.json",
+      "sha256": "89f27af0c485d27bd1191e4111c0bde4322158abf23d3129f2ff2277e1c0e8ea"
+    },
+    {
+      "bytes": 533,
+      "path": "representation/attempt04-20261130/storage-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/storage-plan.json",
+      "sha256": "0838173b90100f9aa78c72be6a206db19879dfa68b578b6a2a5c66947e3926e2"
+    },
+    {
+      "bytes": 1457,
+      "path": "representation/attempt04-20261130/execution-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/execution-plan.json",
+      "sha256": "51093cc16a6421cd0d8ba199680f6b9ee84c36fa74d9f90c822849b8a94b64df"
+    },
+    {
+      "bytes": 2502,
+      "path": "representation/attempt04-20261130/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/receipt.json",
+      "sha256": "b5cc54631bb25caa00dacdc4aae1a4457f4007614275d03cdb409eb0bee8c6a7"
+    },
+    {
+      "bytes": 357,
+      "path": "representation/attempt04-20261130/build.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/build.log",
+      "sha256": "65b74765d5d7ad6d96f17427c71b22d475c15dc81b362c5b30724c5dfb6ed36c"
+    },
+    {
+      "bytes": 624,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/embedded-png.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/embedded-png.png",
+      "sha256": "c0ece8dae46ed0e10cf603810025cd19d58f2ac04371dbafd446366beb738465"
+    },
+    {
+      "bytes": 10131,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/linear-gradient.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/linear-gradient.png",
+      "sha256": "6990cb5a6894792b7d71dcc9e1b5ced3aee4a33d06a8fe93f9e8c752ef545c21"
+    },
+    {
+      "bytes": 840,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/fill-rules.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/fill-rules.png",
+      "sha256": "30ae3cf0ec9e4dadf457b945fcd1d9d5e80d3f2fee2f5c07af42c404fc05287f"
+    },
+    {
+      "bytes": 2452,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/transform.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/transform.png",
+      "sha256": "c35874c4474cd0422c17b0b9079f34f2b1144c68908209e6dfa2dc616b6c44f8"
+    },
+    {
+      "bytes": 751,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/coordinates.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/coordinates.png",
+      "sha256": "ec8fa8588aaf426ad048343602422748292574f711e1bf9c46352d8aa3d30e29"
+    },
+    {
+      "bytes": 694,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/css-cascade.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/css-cascade.png",
+      "sha256": "02b6d68be3c758684c159f21899631538d7ff198c9f3516f55f5dfbf40fbb7e9"
+    },
+    {
+      "bytes": 9196,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/radial-gradient.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/radial-gradient.png",
+      "sha256": "afe9e0b90cb941e8721907448c6e95f9f4a888090e5224e50d00d57bd07d58ef"
+    },
+    {
+      "bytes": 3438,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/gradient-reference.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/gradient-reference.png",
+      "sha256": "b41462d3f3b593bac81f8897923af24d0e12e90b941eae2e14f5c88fd9d01fe2"
+    },
+    {
+      "bytes": 896,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/stroke-style.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/stroke-style.png",
+      "sha256": "9980e191092840d76b5f5da74b59ac8452a65fddf51e885e0604caea5d33d44d"
+    },
+    {
+      "bytes": 1621,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/nested-clips.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/nested-clips.png",
+      "sha256": "4966011991c0d7e1425dedaee6aac85e91a7b4ee7b6ceed98421c9cab3ca17b3"
+    },
+    {
+      "bytes": 738,
+      "path": "representation/attempt04-20261130/synthetic-svg-renders/group-opacity.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/synthetic-svg-renders/group-opacity.png",
+      "sha256": "05878207034fd32420cb64dcac6ec5892305d2d876de4d125e5d5ddce31126c4"
+    },
+    {
+      "bytes": 1755,
+      "path": "http-prefix/prefix-attempt02-20261130/previous-Package.swift",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/previous-Package.swift",
+      "sha256": "64fa6aadceb577769ada5fb41d248cf8f86e650cae1a77cc8e573c864ff0a774"
+    },
+    {
+      "bytes": 7362,
+      "path": "http-prefix/prefix-attempt02-20261130/derived-test-summary.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/derived-test-summary.json",
+      "sha256": "fe3a457166d9340e9f727f14943b1d09c3c0fc5370e61273c591a64e41a592d6"
+    },
+    {
+      "bytes": 16202,
+      "path": "http-prefix/prefix-attempt02-20261130/source-inventory.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/source-inventory.json",
+      "sha256": "808b9828dc2b39f6916ffb3a15f7669e111dcbe2c28fe2da1c96ae605477a4aa"
+    },
+    {
+      "bytes": 532,
+      "path": "http-prefix/prefix-attempt02-20261130/storage-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/storage-plan.json",
+      "sha256": "4931012869c8319fb12f0d6ace9a8bdb49aca3cb346cd30299f038c39c94a6aa"
+    },
+    {
+      "bytes": 96653,
+      "path": "http-prefix/prefix-attempt02-20261130/build-test.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/build-test.log",
+      "sha256": "22d38210d2c2846b57c5184aa6fba1c8344c2d47fe2e1b4601eea382993ad8df"
+    },
+    {
+      "bytes": 1361,
+      "path": "http-prefix/prefix-attempt02-20261130/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt02-20261130/receipt.json",
+      "sha256": "d66557485a94036729fc5ef5adbeb249c68d82feaa51ba253d7f99329844103a"
+    },
+    {
+      "bytes": 1755,
+      "path": "http-prefix/prefix-attempt03-20261130/previous-Package.swift",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt03-20261130/previous-Package.swift",
+      "sha256": "64fa6aadceb577769ada5fb41d248cf8f86e650cae1a77cc8e573c864ff0a774"
+    },
+    {
+      "bytes": 16202,
+      "path": "http-prefix/prefix-attempt03-20261130/source-inventory.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt03-20261130/source-inventory.json",
+      "sha256": "50fb16a336a23c6677f3de639a1e78bede0f2b507e4dbde697e08369fe6f2d07"
+    },
+    {
+      "bytes": 532,
+      "path": "http-prefix/prefix-attempt03-20261130/storage-plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt03-20261130/storage-plan.json",
+      "sha256": "4931012869c8319fb12f0d6ace9a8bdb49aca3cb346cd30299f038c39c94a6aa"
+    },
+    {
+      "bytes": 80611,
+      "path": "http-prefix/prefix-attempt03-20261130/build-test.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt03-20261130/build-test.log",
+      "sha256": "973bd06ee6840d17fc650732ae31f104f32bbdb08ebc58cfc90b66b9db690c23"
+    },
+    {
+      "bytes": 7762,
+      "path": "http-prefix/prefix-attempt03-20261130/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/prefix-attempt03-20261130/receipt.json",
+      "sha256": "0a5c41167886a94240e2494d7b44884a4d4af674ca51ab78324d27dfaf2afc01"
+    },
+    {
+      "bytes": 5302,
+      "path": "lifecycle/source-manifest.json",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/source-manifest.json",
+      "sha256": "c07bfa493ab5be7a4c48934bafeaf15c7659effce6a0212f8881ceb5d787b4c2"
+    },
+    {
+      "bytes": 341253,
+      "path": "lifecycle/lifecycle.log",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/lifecycle.log",
+      "sha256": "66cce52707084082e785c8b5962074eee88ff0bf754b6ce853a83966d2e8bd46"
+    },
+    {
+      "bytes": 518,
+      "path": "lifecycle/storage-plan.json",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/storage-plan.json",
+      "sha256": "736ac259483eff876e86916416a97c6d0edfd493016bf28a4ab44b6d61801d35"
+    },
+    {
+      "bytes": 1253,
+      "path": "lifecycle/test-summary.json",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/test-summary.json",
+      "sha256": "29f6713432695297cdd0b85572f81dd47a5783a6f2e09f26832399cc232c90eb"
+    },
+    {
+      "bytes": 199,
+      "path": "lifecycle/generate.log",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/generate.log",
+      "sha256": "b665f249e1a96402563d3d909a6096631cef36caf3abc2ff3ab1855af7330736"
+    },
+    {
+      "bytes": 4306,
+      "path": "lifecycle/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/receipt.json",
+      "sha256": "cb9b698fcfaf5d6698437e1062253d0f917e40bb25837dbecbb479ce9e15b63c"
+    },
+    {
+      "bytes": 969,
+      "path": "browser-reference-v1/build-attempt-02.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/build-attempt-02.json",
+      "sha256": "5ca6d8b854cce2cb548b708e541b8ff1a5aa59bcf1a58ee8066adac5b0954623"
+    },
+    {
+      "bytes": 1554,
+      "path": "browser-reference-v1/build-receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/build-receipt.json",
+      "sha256": "a5c075c83acb6f9e80bb123e56d88fb6d02cb579c7be18daca5ffcc3740d62ea"
+    },
+    {
+      "bytes": 10888,
+      "path": "browser-reference-v1/CalibrateOfflinePixels.swift",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.swift",
+      "sha256": "4edae5cb448a23e441b6dd5680b15acfcfa897425e6b579aabb42df0217f72e5"
+    },
+    {
+      "bytes": 1605,
+      "path": "browser-reference-v1/plan.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/plan.json",
+      "sha256": "06f3e34cd1a3b826bd8c2bac143c4eb69056974e9e0c4863f28df491590476c5"
+    },
+    {
+      "bytes": 5460,
+      "path": "browser-reference-v1/process-attempt-01.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/process-attempt-01.json",
+      "sha256": "8cc1759d002ebd9811ac3d39961d942a53b8665a5fd3abb2c0b2a51d4028f6e8"
+    },
+    {
+      "bytes": 434,
+      "path": "browser-reference-v1/process-start-attempt-01.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/process-start-attempt-01.json",
+      "sha256": "f7d60b9978413649d3009a06fd7c72e95b83830c0edc5127b3f388aa99ce07ab"
+    },
+    {
+      "bytes": 697,
+      "path": "browser-reference-v1/compile.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/compile.log",
+      "sha256": "e094749055d4270b8099fc33b8244f53d20357725f06aaf1805b97a0b558928e"
+    },
+    {
+      "bytes": 0,
+      "path": "browser-reference-v1/compile-attempt-02.log",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/compile-attempt-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5162,
+      "path": "browser-reference-v1/render-attempt-01/receipt.json",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/receipt.json",
+      "sha256": "f5ae9035f907aba84d4e91f9baf32fb9413d224274ca3cda043ca7d3bd8c2102"
+    },
+    {
+      "bytes": 331,
+      "path": "browser-reference-v1/original-controls/control-nested-clips.svg",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures/control-nested-clips.svg",
+      "sha256": "8fc8fb279e1b6dbecfccae44acd40b653533ad5abc9a3899f361f94808dfd6be"
+    },
+    {
+      "bytes": 1490,
+      "path": "browser-reference-v1/original-controls/control-nested-clips-cairo.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures/control-nested-clips-cairo.png",
+      "sha256": "15fad67be256026e3155b749f503c4d5548d840d642a26be1e326b9281750e01"
+    },
+    {
+      "bytes": 65536,
+      "path": "browser-reference-v1/render-attempt-01/control-nested-clips-1.rgba",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-nested-clips-1.rgba",
+      "sha256": "dca9121ecf8cede97fe63a65e715a4f567c58f9f387cf2a79d0c5187b54b172c"
+    },
+    {
+      "bytes": 1810,
+      "path": "browser-reference-v1/render-attempt-01/control-nested-clips-1.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-nested-clips-1.png",
+      "sha256": "1df091045cdca2f22ff05f04513a5f4de75ef3358a8c119cf9fa57c5839b471f"
+    },
+    {
+      "bytes": 65536,
+      "path": "browser-reference-v1/render-attempt-01/control-nested-clips-2.rgba",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-nested-clips-2.rgba",
+      "sha256": "dca9121ecf8cede97fe63a65e715a4f567c58f9f387cf2a79d0c5187b54b172c"
+    },
+    {
+      "bytes": 1810,
+      "path": "browser-reference-v1/render-attempt-01/control-nested-clips-2.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-nested-clips-2.png",
+      "sha256": "1df091045cdca2f22ff05f04513a5f4de75ef3358a8c119cf9fa57c5839b471f"
+    },
+    {
+      "bytes": 276,
+      "path": "browser-reference-v1/original-controls/control-embedded-png.svg",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures/control-embedded-png.svg",
+      "sha256": "d8adf4bf6d86c768e06126da4b9eecdb33df71d2495d9a035f70beb62c9d0eba"
+    },
+    {
+      "bytes": 1227,
+      "path": "browser-reference-v1/original-controls/control-embedded-png-cairo.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures/control-embedded-png-cairo.png",
+      "sha256": "958a4d61977bd0fc6ee9cf8b556599cd5ea4c750b8f87a14cc6ff1f2e45189f0"
+    },
+    {
+      "bytes": 65536,
+      "path": "browser-reference-v1/render-attempt-01/control-embedded-png-1.rgba",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-embedded-png-1.rgba",
+      "sha256": "57de228897f3ee486beb2b6512fe3adb2b5c1f24ab1358e8eb1e9b4736c5c089"
+    },
+    {
+      "bytes": 952,
+      "path": "browser-reference-v1/render-attempt-01/control-embedded-png-1.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-embedded-png-1.png",
+      "sha256": "43d5e41c47a0a7a2d01a9a9c1091fcf474d2092a1cc15a18c944d053b3e8fa1a"
+    },
+    {
+      "bytes": 65536,
+      "path": "browser-reference-v1/render-attempt-01/control-embedded-png-2.rgba",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-embedded-png-2.rgba",
+      "sha256": "57de228897f3ee486beb2b6512fe3adb2b5c1f24ab1358e8eb1e9b4736c5c089"
+    },
+    {
+      "bytes": 952,
+      "path": "browser-reference-v1/render-attempt-01/control-embedded-png-2.png",
+      "retainedMacPath": "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01/control-embedded-png-2.png",
+      "sha256": "43d5e41c47a0a7a2d01a9a9c1091fcf474d2092a1cc15a18c944d053b3e8fa1a"
+    }
+  ],
+  "physicalDeviceInventory": {
+    "observedUTC": "2026-11-30T11:39:00Z",
+    "physicalDevices": 0,
+    "simulatedDevices": 42,
+    "tool": "xcrun devicectl list devices --json-output",
+    "totalDevices": 42
+  },
+  "qualifiedSourceCommit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+  "schema": 1,
+  "scope": "Actual no-model native boundary and lifecycle evidence; failed attempts preserved"
+}

@@ -1,0 +1,48 @@
+{
+  "fixtures": [
+    {
+      "label": "qualified-public-replacement",
+      "mime": "image/jpeg",
+      "path": "/Users/m1/builds/pureline-network-calibration-20261130/inputs/qualified-public-replacement.jpg",
+      "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd",
+      "width": 128,
+      "height": 128,
+      "background": "transparent",
+      "repeats": 2,
+      "retainPixels": false
+    },
+    {
+      "label": "original-public-fixture",
+      "mime": "image/jpeg",
+      "path": "/Users/m1/builds/pureline-network-calibration-20261130/inputs/original-public-fixture.jpg",
+      "sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "width": 128,
+      "height": 128,
+      "background": "transparent",
+      "repeats": 2,
+      "retainPixels": false
+    },
+    {
+      "label": "control-nested-clips",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-network-calibration-20261130/inputs/control-nested-clips.svg",
+      "sha256": "8fc8fb279e1b6dbecfccae44acd40b653533ad5abc9a3899f361f94808dfd6be",
+      "width": 128,
+      "height": 128,
+      "background": "white",
+      "repeats": 2,
+      "retainPixels": true
+    },
+    {
+      "label": "control-embedded-png",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-network-calibration-20261130/inputs/control-embedded-png.svg",
+      "sha256": "d8adf4bf6d86c768e06126da4b9eecdb33df71d2495d9a035f70beb62c9d0eba",
+      "width": 128,
+      "height": 128,
+      "background": "white",
+      "repeats": 2,
+      "retainPixels": true
+    }
+  ]
+}

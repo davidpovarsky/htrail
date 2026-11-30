@@ -1,0 +1,30 @@
+{
+  "source_sha256": "4edae5cb448a23e441b6dd5680b15acfcfa897425e6b579aabb42df0217f72e5",
+  "compile_exit": 0,
+  "elapsed_seconds": 1.723596042,
+  "disk_before_bytes": 10821636096,
+  "disk_after_bytes": 10821345280,
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "5",
+    "-O",
+    "-module-cache-path",
+    "/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache",
+    "-framework",
+    "AppKit",
+    "-framework",
+    "WebKit",
+    "-framework",
+    "CryptoKit",
+    "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.swift",
+    "-o",
+    "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels"
+  ],
+  "plan_sha256": "06f3e34cd1a3b826bd8c2bac143c4eb69056974e9e0c4863f28df491590476c5",
+  "sign_exit": 0,
+  "verify_exit": 0,
+  "binary_sha256": "fb5273fcee34c53d6bf67a7bc8a310e9a460cd89851d47223389e039f16c7359"
+}
