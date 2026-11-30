@@ -49,12 +49,14 @@ final class PurelineNativeProspective80Tests: XCTestCase {
         try verifyConfiguration()
         try await verifyUnloaded()
         XCTAssertEqual(rows.count, 80)
-        print("PURELINE_NATIVE_PROSPECTIVE_PREFLIGHT \(String(decoding: try JSONSerialization.data(withJSONObject: [
+        let preflight: [String: Any] = [
             "modelCalls": 0, "rows": rows.count, "inputBytes": rows.reduce(0) { $0 + $1.bytes },
             "corpusManifestSHA256": Self.corpusSHA, "sourceManifestSHA256": identity.sourceManifestSHA256,
             "compiledManifestSHA256": identity.compiledManifestSHA256,
             "configurationSHA256": NativePromptExperiment.configurationSHA
-        ], options: [.sortedKeys]), as: UTF8.self))")
+        ]
+        let encoded = try JSONSerialization.data(withJSONObject: preflight, options: [.sortedKeys])
+        print("PURELINE_NATIVE_PROSPECTIVE_PREFLIGHT \(String(decoding: encoded, as: UTF8.self))")
     }
 
     func testSingleFrozenNative80() async throws {
