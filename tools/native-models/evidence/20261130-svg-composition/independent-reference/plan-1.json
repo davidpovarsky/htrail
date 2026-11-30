@@ -1,0 +1,92 @@
+{
+  "fixtures": [
+    {
+      "background": "white",
+      "height": 128,
+      "label": "auto-group-backdrop",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/auto-group-backdrop.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "fd40db92c0d73c1b0adbfa517b66390831ca31ccd1aae9dfed60c2830153e2b4",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "display-and-inherited-opacity",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/display-and-inherited-opacity.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "7a398ac1f8098491024d977ecdfcee6730365aeb5122ccf2b44c99eb73e21f66",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "group-multiply",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/group-multiply.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "521362f0f3b4dfedbac8b148c45e3a11e699c0a3eb94bb6afeb2c724f9ca9011",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "group-opacity-once",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/group-opacity-once.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "bee041ff8292117e24e3c605e72e5bfdb7192647a3fee028e13d07e2cabddfa2",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "inherited-gradient",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/inherited-gradient.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "55786f39b18a254fc45689efbb0e5c99e8ed1079068087f4293019f7f0e9b34a",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "isolated-group-backdrop",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/isolated-group-backdrop.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "b59ae33f88b314870869321f2b1e5637a26538c7bcc87a996e40b3046269d03b",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "leaf-clip-transform-opacity",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/leaf-clip-transform-opacity.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "f6d5794d24bc5b71429ed0ede6c725ad90cc2106717a922da130a72e6d7e0280",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "multiply-alpha",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/multiply-alpha.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "c2bf035a330fcfef68d2d4c7bbab229cb2082cb1358a5708092d750e735f2444",
+      "width": 128
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "candidate_outputs_inspected": 0,
+  "model_calls": 0,
+  "plans": [
+    {
+      "labels": [
+        "auto-group-backdrop",
+        "display-and-inherited-opacity",
+        "group-multiply",
+        "group-opacity-once",
+        "inherited-gradient",
+        "isolated-group-backdrop",
+        "leaf-clip-transform-opacity",
+        "multiply-alpha"
+      ],
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/plan-1.json",
+      "sha256": "4f8dd484c35593c0554b5eee022df82c5da2dcd842c6dd7ec718177ee652f7d5"
+    },
+    {
+      "labels": [
+        "multiply-opaque",
+        "nested-isolation",
+        "normal-only-isolation",
+        "ordinary-clip-transform",
+        "paint-order",
+        "root-viewbox-opacity",
+        "known-svg-00"
+      ],
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/plan-2.json",
+      "sha256": "6477663cb76fa30588cb5496b2b750e1ca02d83589d04366c647d4cd83a7644a"
+    }
+  ],
+  "prepared_utc": "2026-11-30T12:31:19.768157+00:00",
+  "public_requests": 0,
+  "renderer_binary_sha256": "199d360e2eca36529f6c569c1bdd703c01a36752eb1bfc30ba4e633339501d57",
+  "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+  "schema": 1,
+  "scope": "independent offline decode before candidate output comparison",
+  "source_manifest_sha256": "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003"
+}

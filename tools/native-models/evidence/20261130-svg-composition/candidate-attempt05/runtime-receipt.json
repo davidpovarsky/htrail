@@ -1,0 +1,65 @@
+{
+  "binarySHA256": "eb710388b465c1643c26b9aa81afa44f0eaedac26ae661982846d0f52766a96a",
+  "complete": true,
+  "compositionControls": 32,
+  "compositionFailures": [],
+  "finishedUTC": "2026-11-30T12:42:13.431437+00:00",
+  "freeAfter": 2593292288,
+  "freeBefore": 2593841152,
+  "independentReferenceProofSHA256": "c7f3598978353ac3bc08423e8382ad677ddead15105cbd91af107f4b26ae8b61",
+  "knownSVGCount": 31,
+  "knownSVGRasterized": 31,
+  "legacyControls": 64,
+  "legacyRawFailures": [
+    {
+      "error": "assertion(\"independent render disagreement: mean=18.785603841145832 over32=0.2237548828125\")",
+      "name": "svg-independent-reference-nested-clips",
+      "passed": false
+    },
+    {
+      "error": "assertion(\"independent render disagreement: mean=12.227376302083334 over32=0.2080078125\")",
+      "name": "svg-independent-reference-embedded-png",
+      "passed": false
+    }
+  ],
+  "models": 0,
+  "passed": true,
+  "phases": [
+    {
+      "command": [
+        "/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release/PurelineRepresentationControls",
+        "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures",
+        "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+        "/Users/m1/builds/pureline-native-representation-support-20261129/attempt05-20261130/controls.json"
+      ],
+      "finishedUTC": "2026-11-30T12:42:12.608054+00:00",
+      "name": "legacy-controls",
+      "pid": 28457,
+      "reaped": true,
+      "returnCode": 0,
+      "startedUTC": "2026-11-30T12:42:10.145675+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release/PurelineRepresentationControls",
+        "composition",
+        "/Users/m1/builds/pureline-svg-composition-20261130/reference-inputs-v1",
+        "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003",
+        "/Users/m1/builds/pureline-native-representation-support-20261129/attempt05-20261130/composition"
+      ],
+      "finishedUTC": "2026-11-30T12:42:13.430417+00:00",
+      "name": "composition-controls",
+      "pid": 28471,
+      "reaped": true,
+      "returnCode": 0,
+      "startedUTC": "2026-11-30T12:42:12.608549+00:00"
+    }
+  ],
+  "pixelQualificationPending": true,
+  "publicRequests": 0,
+  "referenceFrozenBeforeCandidateRuntime": true,
+  "schema": 1,
+  "sourceCommit": "06d8c5da3a892e803312c0a3d045d3111d51a3c0",
+  "sourcePostCheckPassed": true,
+  "startedUTC": "2026-11-30T12:42:10.143299+00:00"
+}

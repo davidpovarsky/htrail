@@ -1,0 +1,42 @@
+{
+  "expected_composition_controls": 32,
+  "expected_original_controls": 64,
+  "files": [
+    {
+      "bytes": 29902,
+      "sha256": "51c3ef7f4923b538f7be9bc5fe63d3372e50d7ce2c811c6edfe431c63e9cba8c",
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineImageRepresentation.swift",
+      "staged": "Sources/PurelineImageRepresentation.swift"
+    },
+    {
+      "bytes": 28710,
+      "sha256": "b6c457901042051d9619387cecedff7d62dd1d1fb1aa439b1851a44213619670",
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineSVGPreflight.swift",
+      "staged": "Sources/PurelineSVGPreflight.swift"
+    },
+    {
+      "bytes": 4967,
+      "sha256": "909d2d5464675ba654b6c7b647fb82992ac0da1e0f7faa0227d072087cabb3d6",
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineSVGRasterizer.swift",
+      "staged": "Sources/PurelineSVGRasterizer.swift"
+    },
+    {
+      "bytes": 15852,
+      "sha256": "574f7d59bff2de63f537d453f880e4c53e100485f7582bc0e997c2ff47d75406",
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineSVGCompositor.swift",
+      "staged": "Sources/PurelineSVGCompositor.swift"
+    },
+    {
+      "bytes": 33834,
+      "sha256": "7156db1669f6fd53b211c942fafc19added203c0b7494ae3e19eceb53ba81fab",
+      "source": "tools/native-models/native_representation_controls.swift",
+      "staged": "Sources/native_representation_controls.swift"
+    }
+  ],
+  "frozen_reference_manifest_sha256": "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003",
+  "model_calls": 0,
+  "prior_cairo_results_retained": true,
+  "schema": 1,
+  "source_archive_sha256": "0b80ad96f99e1dfff9909364c7487895e6be346fe4b7781c4d6d0c57b3a47741",
+  "source_commit": "06d8c5da3a892e803312c0a3d045d3111d51a3c0"
+}
