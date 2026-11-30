@@ -1,5 +1,7 @@
 # Project Board
 
+This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
+
 ## Current checkpoint — 30 November 2026
 
 **Status: implementation and acceptance work continue. The current candidate is not ready for release.**
