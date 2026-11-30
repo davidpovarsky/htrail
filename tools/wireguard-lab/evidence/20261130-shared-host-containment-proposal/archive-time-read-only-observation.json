@@ -1,0 +1,39 @@
+{
+  "disk_available_bytes": {
+    "/": 421330944,
+    "/mnt/development": 724058112
+  },
+  "host_memory_bytes": {
+    "MemAvailable": 3338055680,
+    "MemTotal": 12506689536,
+    "SwapFree": 237568,
+    "SwapTotal": 4294963200
+  },
+  "models_or_public_requests_started": false,
+  "observed_utc": "2026-11-30T13:25:30.258145+00:00",
+  "production": {
+    "ActiveState": "active",
+    "CPUQuotaPerSecUSec": "1.500000s",
+    "CPUWeight": "[not set]",
+    "ControlGroup": "/system.slice/pureline-poc.service",
+    "MainPID": "229474",
+    "MemoryCurrent": "711344128",
+    "MemoryHigh": "infinity",
+    "MemoryLow": "0",
+    "MemoryMax": "2147483648",
+    "MemoryMin": "0",
+    "MemoryPeak": "993923072",
+    "MemorySwapMax": "infinity",
+    "NRestarts": "3",
+    "OOMPolicy": "stop",
+    "OOMScoreAdjust": "500",
+    "Slice": "system.slice",
+    "SubState": "running",
+    "TasksMax": "128",
+    "start_ticks": 757045842
+  },
+  "proposal_only_no_resource_setting_changed": true,
+  "read_only": true,
+  "schema": 1,
+  "small_write_recovery_authorized_by_root": true
+}

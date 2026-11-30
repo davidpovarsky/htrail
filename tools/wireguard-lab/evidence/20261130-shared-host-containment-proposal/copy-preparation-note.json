@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "first_copy_prevented_by_sha_assertion": true,
+  "cause": "In-memory draft lacked the exact local file final newline.",
+  "original_payload_written_before_failure": false,
+  "correction": "Transferred exact local file bytes; original SHA256 verified."
+}
