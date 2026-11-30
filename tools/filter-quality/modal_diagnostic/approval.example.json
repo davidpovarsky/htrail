@@ -1,0 +1,23 @@
+{
+  "root_launch_authorized": false,
+  "saved_caps_verified": false,
+  "remaining_credits_verified": false,
+  "physical_browsing_verified": false,
+  "plan_sha256": "8c8e105027e3661bbaa36ad3fd40531f805ee1074fbe729ee30ab5efcc4ecf8e",
+  "file_lock_sha256": "51532e1c2ef9466ab9c128571a23cb33de9a0a44cd6ab3dcf3d76076abebcc07",
+  "budget_evidence": {
+    "path": "ROOT_MUST_SUPPLY_EXISTING_VERIFIED_RECEIPT",
+    "sha256": "ROOT_MUST_SUPPLY"
+  },
+  "physical_browsing_evidence": {
+    "path": "ROOT_MUST_SUPPLY_EXISTING_PHYSICAL_RECEIPT",
+    "sha256": "ROOT_MUST_SUPPLY"
+  },
+  "production_unit": "ROOT_MUST_SUPPLY.service",
+  "production_identity": {
+    "pid": 0,
+    "start_ticks": 0,
+    "nrestarts": 0
+  },
+  "note": "This example is unapproved. Do not set true without the independently verified evidence and parent launch grant."
+}
