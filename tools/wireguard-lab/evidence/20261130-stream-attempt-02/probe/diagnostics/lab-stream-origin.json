@@ -1,0 +1,13 @@
+{
+  "route_counts": {
+    "deflate-html": 1,
+    "double-gzip": 1,
+    "gzip": 1,
+    "gzip-css": 1,
+    "headerless": 1,
+    "identity-script": 1,
+    "text-plain": 1
+  },
+  "schema": 1,
+  "synthetic_responses_created": 0
+}
