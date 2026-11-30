@@ -178,6 +178,29 @@ func runTrustControls(_ options: Options) throws -> Bool {
     return passed
 }
 
+// Versioned functional predicate. Existing navigation, image/gallery and
+// trust checks remain independent. Audit values contain no page text or URLs.
+let searchFunctionalPredicateVersion = 1
+
+func searchFunctionalEvidence(label: String, audit: [String: Any]) -> [String: Any] {
+    let role: String
+    switch label {
+    case "google_search": role = "text_results"
+    case "google_images": role = "image_landing"
+    case "google_images_query": role = "image_results"
+    default: role = "not_search"
+    }
+    let required = role != "not_search"
+    let visibleControl = audit["searchControlVisible"] as? Bool == true
+    let styles = (audit["stylesheetCount"] as? Int ?? 0) > 0
+    let imageRequired = role == "image_results"
+    let imageLoaded = (audit["activeImagesLoaded"] as? Int ?? 0) > 0
+    let accepted = !required || (visibleControl && styles && (!imageRequired || imageLoaded))
+    return ["version": searchFunctionalPredicateVersion, "role": role, "required": required,
+            "visible_search_control": visibleControl, "stylesheet_present": styles,
+            "image_required": imageRequired, "image_loaded": imageLoaded, "accepted": accepted]
+}
+
 func runComparisonControls(_ options: Options) throws -> Bool {
     let nonce = String(repeating: "b", count: 32), manifest = String(repeating: "a", count: 64)
     let common = ["--mode", "browse", "--receipt", options.receipt.path, "--tests", "example"]
@@ -274,6 +297,37 @@ func runComparisonControls(_ options: Options) throws -> Bool {
         let result = fixturePixelEvidence(value, expectedSHA: expected)
         rows.append(["label": "fixed_fixture_pixels_" + label,
                      "passed": (result["qualified_replacement_verified"] as? Bool == true) == accepted && result["rgba"] == nil])
+    }
+    // Retained public8 google_search repeat1 was a raw pass without a control.
+    // Exact original browser receipt SHA256:
+    // b898f4172327202eee14266ae4294721e586d595b7894f3130c8425e15d080e0
+    let retainedNoControl: [String: Any] = [
+        "bodyCharacters": 44, "searchControlVisible": false, "stylesheetCount": 1,
+        "activeImagesLoaded": 0, "linkCount": 0, "externalScriptElements": 0,
+        "inlineScriptCount": 3, "resourceCount": 0, "javascriptEvaluated": true
+    ]
+    var visibleSearch = retainedNoControl; visibleSearch["searchControlVisible"] = true
+    var imageResults = visibleSearch; imageResults["activeImagesLoaded"] = 1
+    var noStyles = visibleSearch; noStyles["stylesheetCount"] = 0
+    var wrongControlType = visibleSearch; wrongControlType["searchControlVisible"] = "true"
+    let searchCases: [(String, String, [String: Any], Bool)] = [
+        ("retained_text_search_without_control", "google_search", retainedNoControl, false),
+        ("retained_image_landing_without_control", "google_images", retainedNoControl, false),
+        ("retained_image_results_without_control", "google_images_query", retainedNoControl, false),
+        ("text_search_control_present", "google_search", visibleSearch, true),
+        ("image_landing_control_present", "google_images", visibleSearch, true),
+        ("image_results_still_require_image", "google_images_query", visibleSearch, false),
+        ("image_results_with_control_and_image", "google_images_query", imageResults, true),
+        ("search_still_requires_styles", "google_search", noStyles, false),
+        ("search_rejects_wrong_control_type", "google_search", wrongControlType, false),
+        ("search_rejects_missing_audit", "google_search", [:], false),
+        ("nonsearch_keeps_other_predicates", "wikipedia", [:], true)
+    ]
+    for (label, target, audit, expected) in searchCases {
+        let evidence = searchFunctionalEvidence(label: target, audit: audit)
+        rows.append(["label": "search_functional_v1_" + label,
+                     "passed": (evidence["accepted"] as? Bool == true) == expected,
+                     "expected": expected, "evidence": evidence])
     }
     let passed = rows.allSatisfy { $0["passed"] as? Bool == true }
     try writeReceipt(["schema": 1, "mode": "comparison-controls", "passed": passed, "count": rows.count,
@@ -845,7 +899,8 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let scrolled = abs((after["scrollY"] as? Double ?? 0) - (before["scrollY"] as? Double ?? 0)) > 0.5
         let gallery = after["gallery"] as? [String: Any] ?? [:]
         let galleryComplete = gallery["complete"] as? Bool == true
-        let criticalContent = (!imagePage || (someImage && styles)) && (currentLabel != "google_images" || (search && styles))
+        let searchEvidence = searchFunctionalEvidence(label: currentLabel, audit: after)
+        let criticalContent = (!imagePage || (someImage && styles)) && (searchEvidence["accepted"] as? Bool == true)
         let transportPassed = committed && successfulStatus && trustRejected == 0 && otherRejected == 0 && error == nil && !timedOut
         var passed = transportPassed && collectionFailure == nil && after["javascriptEvaluated"] as? Bool == true
             && (after["bodyCharacters"] as? Int ?? 0) > 20 && !captcha && !consent && criticalContent
@@ -881,7 +936,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let rowComparison = options.comparison == "wireguard_full_cold" && currentRepeat == 2 ? "wireguard_full_warm" : options.comparison
         var row: [String: Any] = ["label": currentLabel, "repeat": currentRepeat, "comparison": rowComparison,
             "browser_cache_scope": currentRepeat == 2 ? "same-store repeat; browser and server cache effects may both contribute" : "fresh nonpersistent store at process start",
-            "passed": passed,
+            "passed": passed, "search_functional_evidence": searchEvidence,
             "transport_passed": transportPassed, "navigation_status": currentStatus.map { $0 as Any } ?? NSNull(), "timed_out": timedOut,
             "navigation_committed": committed, "stale_document_not_inspected": !committed,
             "permitted_service_navigations": serviceNavigations, "final_document_metrics_only": true,
@@ -916,6 +971,7 @@ final class BrowserLab: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             "lab_ca_sha256": anchorHash.map { $0 as Any } ?? NSNull(), "health": health,
             "trust_challenges": trustCounts, "trust_error_codes": trustErrorCodes, "results": rows,
             "gallery_limit": 200, "gallery_budget_seconds": options.galleryTimeout,
+            "functional_predicate_versions": ["search": searchFunctionalPredicateVersion],
             "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
             "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors"
         ]

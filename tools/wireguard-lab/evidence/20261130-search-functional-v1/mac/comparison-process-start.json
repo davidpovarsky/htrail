@@ -1,0 +1,11 @@
+{
+  "pid": 21511,
+  "command": [
+    "/Users/m1/builds/pureline-search-functional-20261130/webkit-lab/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab",
+    "--mode",
+    "comparison-controls",
+    "--receipt",
+    "/Users/m1/builds/pureline-search-functional-20261130/webkit-lab/comparison-search-v1.json"
+  ],
+  "started_utc": "2026-11-30T12:27:43.124332+00:00"
+}
