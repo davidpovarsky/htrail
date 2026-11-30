@@ -135,12 +135,13 @@ def write_record(path, record):
 
 
 def validate_record(record, phase, token):
-    if (set(record) != {'schema', 'phase', 'token', 'state', 'launchers', 'processes', 'pending', 'browser_expected'}
+    if (set(record) != {'schema', 'phase', 'token', 'state', 'launchers', 'processes', 'pending', 'transport_expected', 'browser_expected'}
             or record['schema'] != 2 or record['phase'] != phase or record['token'] != token
             or record['state'] not in ('prepared', 'starting', 'complete')
             or not isinstance(record['processes'], dict) or not isinstance(record['launchers'], dict)
             or not set(record['processes']) <= {'relay', 'proxy', 'browser'}
             or not set(record['launchers']) <= {'prepare', 'transport', 'browser-prepare', 'browser'}
+            or 'prepare' not in record['launchers'] or record['transport_expected'] is not True
             or record['pending'] not in (None, 'relay', 'proxy', 'browser')
             or type(record['browser_expected']) is not bool):
         raise ValueError('mac-phase-record-binding-mismatch')
@@ -226,7 +227,8 @@ def main(action, phase, token):
                 if ps(pid, 'pid') is not None: raise ValueError('live-prior-mac-helper-refused')
         fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600); os.close(fd)
         record = {'schema': 2, 'phase': phase, 'token': token, 'state': 'prepared',
-                  'launchers': {'prepare': identity(os.getpid())}, 'processes': {}, 'pending': None, 'browser_expected': False}
+                  'launchers': {'prepare': identity(os.getpid())}, 'processes': {}, 'pending': None,
+                  'transport_expected': True, 'browser_expected': False}
         validate_record(record, phase, token)
         write_record(path, record)
         print(json.dumps({'prepared': True, 'phase': phase, 'token': token})); return
@@ -273,9 +275,16 @@ def main(action, phase, token):
                 if label not in record['processes']: continue
                 try: outcomes[label] = stop_owned(record['processes'][label], whole_group=(label == 'browser'))
                 except Exception: errors[label] = 'owned-process-cleanup-unproved'
-            complete = record['pending'] is None and not errors
+            unknown = []
+            if ('transport' not in record['launchers'] or not {'relay', 'proxy'} <= set(record['processes'])
+                    or record['state'] != 'complete'):
+                unknown.append('transport')
+            if record['browser_expected'] and ('browser' not in record['launchers'] or 'browser' not in record['processes']):
+                unknown.append('browser')
+            complete = record['pending'] is None and not errors and not unknown
             result = {'schema': 2, 'phase': phase, 'token': token, 'stop_marker_retained': True,
                       'launchers': launcher_results, 'processes': outcomes, 'errors': errors,
+                      'unknown_expected_launchers': unknown,
                       'pending_child': record['pending'], 'all_owned_absent': complete,
                       'browser_absent': complete and ('browser' not in record['processes'] or outcomes.get('browser', {}).get('owned_pid_absent') is True),
                       'preexisting_oracle_carrier_modified': False}

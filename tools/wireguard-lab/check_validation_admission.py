@@ -203,6 +203,10 @@ class AdmissionControls(unittest.TestCase):
         self.lock.rename(self.directory / 'old-inode')
         self.lock.touch(mode=0o600)
         self.refused(lease.check)
+        # Establish an independent good baseline before testing the directory:
+        # otherwise the earlier lock mismatch alone would explain the refusal.
+        self.lock.unlink(); (self.directory / 'old-inode').rename(self.lock)
+        lease.check()
         self.directory.rename(self.root / 'replaced-directory')
         self.directory.mkdir(mode=0o700); self.lock.touch(mode=0o600)
         self.refused(lease.check)
@@ -262,7 +266,8 @@ class AdmissionControls(unittest.TestCase):
              patch.object(mt, 'owned_state', return_value='absent'), patch.object(mt.subprocess, 'Popen', side_effect=AssertionError('late child forbidden')):
             with contextlib.redirect_stdout(io.StringIO()): mt.main('prepare', self.generation, token)
             with contextlib.redirect_stdout(io.StringIO()) as out: mt.main('stop', self.generation, token)
-            stopped = json.loads(out.getvalue()); self.assertTrue(stopped['all_owned_absent'])
+            stopped = json.loads(out.getvalue()); self.assertFalse(stopped['all_owned_absent'])
+            self.assertEqual(stopped['unknown_expected_launchers'], ['transport'])
             self.refused(lambda: mt.main('start', self.generation, token))
             self.refused(lambda: mt.start_browser(['/dummy'], self.generation, token))
             self.assertTrue(mt.paths(self.generation, token)[2].exists())
@@ -453,12 +458,13 @@ class AdmissionControls(unittest.TestCase):
         mac = self.root / 'mac'; (mac / 'logs').mkdir(parents=True)
         token = 'e' * 64
         record = {'schema': 2, 'phase': self.generation, 'token': token, 'state': 'complete',
-            'launchers': {'transport': self.mac_identity(DUMMY_PID, 'python3 -'),
+            'launchers': {'prepare': self.mac_identity(DUMMY_PID - 1, 'python3 -'),
+                          'transport': self.mac_identity(DUMMY_PID, 'python3 -'),
                           'browser': self.mac_identity(DUMMY_PID + 1, 'python3 -')},
             'processes': {'relay': self.mac_identity(DUMMY_PID + 2, 'python3 ' + str(mac / 'datagram_relay.py') + ' mac --tcp-port 18723 --udp-port 18721'),
                           'proxy': self.mac_identity(DUMMY_PID + 3, str(mac / 'pureline-wg-proxy') + ' --config ' + str(mac / 'client.secret.json') + ' --listen 127.0.0.1:18720'),
                           'browser': self.mac_identity(DUMMY_PID + 4, mt.WK + '/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab --mode browse --receipt ' + mt.WK + '/browse-wkfull29990.json --manifest ' + 'b' * 64)},
-            'pending': None, 'browser_expected': True}
+            'pending': None, 'transport_expected': True, 'browser_expected': True}
         calls = []
         def stop(row, **kwargs):
             calls.append(row['pid'])
@@ -473,8 +479,25 @@ class AdmissionControls(unittest.TestCase):
             self.assertIn('browser', result['errors'])
             self.assertEqual(calls[-3:], [DUMMY_PID + 4, DUMMY_PID + 2, DUMMY_PID + 3])
             first_child = next(i for i, pid in enumerate(calls) if pid >= DUMMY_PID + 2)
-            self.assertTrue(all(pid in {DUMMY_PID, DUMMY_PID + 1} for pid in calls[:first_child]))
+            self.assertTrue(all(pid in {DUMMY_PID - 1, DUMMY_PID, DUMMY_PID + 1} for pid in calls[:first_child]))
             self.assertTrue(marker.exists())
+        # A durable browser dispatch expectation is not acknowledgement of its
+        # launcher or child; clean known transports, but retain unknown failure.
+        missing = copy.deepcopy(record)
+        del missing['launchers']['browser']; del missing['processes']['browser']
+        clean_calls = []
+        def clean(row, **kwargs):
+            clean_calls.append(row['pid']); return {'pid': row['pid'], 'owned_pid_absent': True}
+        with patch.object(mt, 'ROOT', mac), patch.object(mt, 'stop_owned', side_effect=clean):
+            mt.write_record(path, missing)
+            with contextlib.redirect_stdout(io.StringIO()) as out: mt.main('stop', self.generation, token)
+            unknown = json.loads(out.getvalue())
+            self.assertFalse(unknown['all_owned_absent']); self.assertFalse(unknown['browser_absent'])
+            self.assertEqual(unknown['unknown_expected_launchers'], ['browser'])
+            self.assertIn(DUMMY_PID + 2, clean_calls); self.assertIn(DUMMY_PID + 3, clean_calls)
+            mt.write_record(path, record)
+            with contextlib.redirect_stdout(io.StringIO()) as out: mt.main('stop', self.generation, token)
+            complete = json.loads(out.getvalue()); self.assertTrue(complete['all_owned_absent'])
 
     def phase(self):
         intent = va.phase_intent(self.p, self.generation)
