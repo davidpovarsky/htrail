@@ -1,5 +1,34 @@
 # Project Board
 
+## Current checkpoint — 30 November 2026
+
+**Status: implementation and acceptance work continue. The current candidate is not ready for release.**
+
+- **New remote quality gate failed.** The fixed 80-image corpus produced 36/40 correct allows and 35/40 valid positive blocks, against a minimum of 36/40 in each class. All 80 inputs completed with zero runtime, incomplete-evidence or observer errors. The nine errors and original labels are preserved; no replacement sample or threshold change followed the result. See [the complete remote80 result](docs/validation/FIFTH80_REMOTE_RESULT_2026-11-30.md).
+- **Image delivery repairs passed their scoped acceptance.** Actual WireGuard plus WebKit delivered the independently calibrated protected pixels for inline and misdeclared images. The seven real upstream HTTP stream cases also passed: five JPEG/MIME/encoding variants returned the exact protected image, while gzip CSS and JavaScript retained their exact bodies. The failed first stream attempt remains evidence of a test-route port limitation. These are laboratory tests over the documented SSH/TCP carrier, not physical iPad VPN or native WAN UDP acceptance. See [the WebKit recheck](docs/validation/HEADERLESS_WIREGUARD_RECHECK_2026-11-30.md) and [the stream protocol and retained failure](docs/validation/UPSTREAM_PREFIX_STREAM_PLAN_2026-11-30.md).
+- **Native repairs are being qualified.** Structural animation/container validation, prefix detection and per-connection readiness fixes have focused Mac/simulator evidence in their separate worktree. The prospective native80 run and final app/PacketTunnel compilation remain pending. An initial native80 harness build error occurred before inference and is retained. The unsupported isolated SVG multiply case remains explicit.
+- **Performance is not accepted.** The retained gallery matrix delivered 1,540 exact protected responses without transport or placeholder failures, but missed the frozen cold latency targets. A six-input FP32 thread probe found bitwise-identical embeddings and about 1.50× lower median latency with two intra-op threads, at higher CPU work; it has not been activated. The narrow experimental FP16 cast repair still produced the original 512 NaNs on one zero input. A bounded diagnostic trace is being prepared. Neither result establishes a full-page or production improvement.
+- **Production and release remain separate.** Production was observed active at PID 2286638 / NRestarts 2 and was not redeployed in this pass. Existing Build 602 is VALID and its David Internal association was verified by the supported readback; the historical relationship-endpoint 403 below is superseded. Unsigned CI on 45a7155 passed previously. The queued 701 workflow was canceled before execution. Build 702 has not been uploaded.
+- **Modal and coordination were checked.** The existing pureline-trial/main workspace returned $0.09002797 metered and $0.00000000 billed, with no apps or containers in the checked environment. This is not remaining credit or proof of saved Usage/Spend caps; the browser currently requires account sign-in. Pureline is now registered in Development Heartbeat, and the integration, native, network and performance lanes publish their actual states.
+
+### Remaining release gates
+
+| Gate | Current evidence |
+| --- | --- |
+| Remote classification | New80 block result 35/40 fails the frozen 36/40 requirement |
+| Native classification | Prospective80 not yet executed; retained earlier suite results keep their original source identities |
+| Format and privacy coverage | Scoped delivery/stream controls pass; unsupported SVG semantics and broader public-site collection remain |
+| Throughput and stability | Cold gallery and Pangea targets remain failed; final-source soak not yet run |
+| Physical device | Latest user observation remains partial/slow browsing with Build 602; no connected physical iPad is available for a new run |
+| Paid compute | Saved Modal caps require authenticated verification before GPU use |
+| Final release | Final source acceptance, signed build/upload and physical validation remain open |
+
+The integration owner alone publishes accepted changes and reconciles Asana. The current working branch is [codex/pureline-integration-20261128](https://github.com/davidpovarsky/htrail/tree/codex/pureline-integration-20261128). Vendor pins and historical failed receipts are preserved.
+
+## Historical record
+
+The following 27 November report is retained as history. Its old tester-group, workflow-access and Heartbeat limitations are superseded by the current checkpoint above.
+
 ## Completion pass — 27 November 2026
 
 Asana reconciliation was read back on 27 November 2026 at 17:00:53 UTC: **47 tasks, 24 completed and 23 open**, compared with 19 completed and 28 open at intake. Five tasks closed in this pass: connection pooling, realistic streaming/framing, focused QA, upstream compatibility and this documentation synchronization. All updated task notes preserved their previous history. Local CoreML, production HTTPS and physical-device acceptance remain separate.
