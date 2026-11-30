@@ -219,7 +219,7 @@ final class StreamingProxyHandler: ChannelInboundHandler, RemovableChannelHandle
                         imagePrefix = try RequiredImagePrefix(headers: capturedHeaders)
                         prefixDeadline = context.eventLoop.scheduleTask(in: .seconds(18)) { [weak self] in
                             guard let self, self.imagePrefix != nil, !self.prefixIsDecodingImage, !self.completed else { return }
-                            self.failPrefix(.deadline, context: context)
+                            self.failPrefix(RequiredImagePrefixFailure.deadline, context: context)
                         }
                     } catch { failPrefix(error, context: context) }
                 }

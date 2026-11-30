@@ -320,7 +320,9 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
 
     private func validateDeclarations(_ text: String, node: Int) throws {
         guard !text.contains("\\"), !text.contains("/*"), !text.contains("@"), !text.contains("{") else { throw Failure.unsupportedStyle }
-        for declaration in text.split(separator: ";") {
+        for fragment in text.split(separator: ";") {
+            let declaration = fragment.trimmingCharacters(in: .whitespacesAndNewlines)
+            if declaration.isEmpty { continue }
             let pair = declaration.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
             guard pair.count == 2 else { throw Failure.unsupportedStyle }
             let key = pair[0].trimmingCharacters(in: .whitespacesAndNewlines)
