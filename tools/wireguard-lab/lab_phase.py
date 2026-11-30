@@ -15,12 +15,31 @@ import signal
 import subprocess
 import time
 
+from validation_admission import inherited_lease, require_installed_slices
+
 ROOT = Path('/mnt/development/projects/pureline-integration-20261128')
 LAB = Path('/mnt/development/projects/pureline-acceptance-lab-20261128')
 BASE_PORT = 18720
 V6 = Path('/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6')
 PYTHON = '/srv/pureline-poc/.venv/bin/python'
 MITM = '/srv/pureline-poc/.venv/bin/mitmdump'
+
+def launch_admitted(args, source_head, identity, argv, *, invoke=None):
+    """Last fail-closed check before the only admitted systemd start call."""
+    inherited_lease(args.admission_fd, args.admission_plan_sha256,
+                    generation=args.generation, source=source_head, runtime_manifest=identity)
+    require_installed_slices()
+    required = ['--slice=pureline-validation.slice', '--uid=chatgpt-agent', '--gid=chatgpt-agent',
+                '--property=CPUQuota=150%', '--property=CPUWeight=1000', '--property=MemoryMax=2G',
+                '--property=MemoryHigh=1536M', '--property=MemorySwapMax=0', '--property=TasksMax=128']
+    if (argv[0] != 'systemd-run' or argv.count('--unit') != 1
+            or argv[argv.index('--unit') + 1] != 'pureline-acceptance-' + args.generation + '.service'
+            or any(argv.count(value) != 1 or sum(v.startswith(value.split('=')[0] + '=') for v in argv) != 1
+                   for value in required[:3])
+            or any(argv.count(value) != 1 or sum(v.startswith(value.rsplit('=', 1)[0] + '=') for v in argv) != 1
+                   for value in required[3:])):
+        raise ValueError('admitted-start-arguments-mismatch')
+    (invoke or subprocess.run)(argv, check=True, timeout=20, close_fds=True)
 
 def own_tree(path):
     user = pwd.getpwnam('chatgpt-agent')
@@ -91,7 +110,22 @@ def main():
     ap.add_argument('--expected-config-sha256')
     ap.add_argument('--cancellation-observer', action='store_true')
     ap.add_argument('--stream-fixture-origin', action='store_true')
+    ap.add_argument('--admission-fd', type=int)
+    ap.add_argument('--admission-plan-sha256')
     args = ap.parse_args()
+    # No unadapted caller may launch a service. Historical read-only tools can
+    # still inspect their explicit old topology; they receive no startup bypass.
+    if args.admission_fd is None or args.admission_plan_sha256 is None:
+        raise SystemExit('Reviewed inherited validation lease required before startup')
+    admitted = inherited_lease(args.admission_fd, args.admission_plan_sha256,
+                               generation=args.generation, source=args.expected_source,
+                               runtime_manifest=args.expected_manifest)
+    if (args.kind != 'candidate' or args.source_root != str(ROOT) or args.lab_root != str(LAB)
+            or args.base_port != BASE_PORT or args.http3_mode != 'tcp' or args.cpu_weight != 1000
+            or args.expected_config_sha256 != admitted['config_sha256']
+            or args.cancellation_observer or args.stream_fixture_origin):
+        raise SystemExit('Startup arguments differ from the reviewed admission protocol')
+    require_installed_slices()
     ROOT = Path(args.source_root).resolve()
     assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
                               '/mnt/development/projects/pureline-acceptance-final-20261128',
@@ -152,12 +186,13 @@ def main():
         config = config.replace('ignore_hosts = ["localhost","127.0.0.1","::1"]', 'ignore_hosts = []')
     (phase/'config.toml').write_text(config)
     own_tree(phase)
-    stop_owned()
+    # The supervisor persisted this exact launch intent after proving absence.
+    # Never stop a previous phase or reconcile a stale owner at admitted startup.
     unit = 'pureline-acceptance-' + args.generation + '.service'
-    argv = ['systemd-run', '--quiet', '--collect', '--unit', unit,
+    argv = ['systemd-run', '--quiet', '--collect', '--slice=pureline-validation.slice', '--unit', unit,
             '--uid=chatgpt-agent', '--gid=chatgpt-agent',
             '--property=CPUQuota=150%', '--property=CPUWeight='+str(args.cpu_weight), '--property=MemoryMax=2G', '--property=TasksMax=128',
-            '--property=MemoryHigh=1536M', '--property=OOMScoreAdjust=700',
+            '--property=MemoryHigh=1536M', '--property=MemorySwapMax=0', '--property=OOMScoreAdjust=700',
             '--property=OOMPolicy=stop',
             '--property=LimitNOFILE=4096', '--property=KillMode=control-group',
             '--property=TimeoutStopSec=20', '--property=StandardOutput=null',
@@ -200,13 +235,16 @@ def main():
                 ' --phase='+str(phase)+' --unit='+unit+' --manifest='+identity]
         # The lab observer is last and never closes filter/transports itself.
         argv += ['-s', str(observer)]
-    subprocess.run(argv, check=True, timeout=20)
+    # The child closes its duplicate normally. LOCK_UN here would also unlock
+    # the supervisor's shared open file description and is deliberately absent.
+    launch_admitted(args, source_head, identity, argv)
     receipt = {'schema': 1, 'kind': args.kind, 'generation': args.generation, 'unit': unit,
                'phase': str(phase), 'runtime': str(package) if package else None, 'runtime_manifest': identity,
                'base_port':BASE_PORT,
                'http3_mode':args.http3_mode if args.kind == 'candidate' else 'unchanged',
                'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
                'source': source_head,
+               'guard_topology': 'validation-v1', 'admission_plan_sha256': args.admission_plan_sha256,
                'stream_origin_sha256': hashlib.sha256((package/'lab_stream_origin.py').read_bytes()).hexdigest() if args.stream_fixture_origin else None,
                'cancellation_observer_sha256': hashlib.sha256(observer.read_bytes()).hexdigest() if observer else None,
                'exit_recorder_sha256': hashlib.sha256((phase/'lab_unit_exit.py').read_bytes()).hexdigest() if observer else None,
@@ -219,3 +257,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

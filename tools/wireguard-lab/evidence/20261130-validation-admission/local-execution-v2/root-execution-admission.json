@@ -1,0 +1,17 @@
+{
+  "attempts_authorized": 1,
+  "authorization": "Existing user authorization plus explicit root one-local-attempt execution admission",
+  "local_plan_sha256": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa",
+  "oracle_mac_model_public_systemd_gpu_calls": 0,
+  "ownership_scope": "Nonroot local fixture metadata simulation; no live root/Oracle topology qualification.",
+  "recorded_utc": "2026-11-30T15:08:10.382325+00:00",
+  "retry_authorized": false,
+  "reviews": {
+    "native_release": "Admission source and independent control09 baseline cleared source-only",
+    "remote_performance": "Lifecycle source and exact local-v2 watchdog cleanup/resource bounds cleared source-only"
+  },
+  "schema": 1,
+  "subject_v3_manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+  "subject_v3_plan_sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765",
+  "watchdog_sha256": "f0436867da16920017b3bcfb3ab8d8844b71ed9ad10484f097fc61162493437a"
+}

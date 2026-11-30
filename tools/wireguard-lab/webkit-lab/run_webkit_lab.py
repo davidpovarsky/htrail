@@ -170,7 +170,23 @@ def run(mode: str, args: argparse.Namespace, *, health_case: str | None = None) 
     command = [f"{MAC_ROOT}/PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab", "--mode", mode, "--receipt", f"{MAC_ROOT}/{receipt_name}", *extra]
     limit = (args.timeout + args.gallery_timeout + 20) * len(args.tests.split(",")) * args.repeats + 60 if mode == "browse" else max(60, args.gallery_timeout + 30) if mode in {"gallery-control", "gallery-limit-control"} else 60
     fixture_needed = mode in {"proxy-health-control", "health-control", "gallery-version-control", "navigation-replacement-control"}
-    return ssh_python(f"""import subprocess,pathlib,json,sys,time,datetime,socket,os,signal
+    admitted = bool(getattr(args, 'admission_phase', None) or getattr(args, 'admission_token', None))
+    helper = ''
+    spawn = 'process=subprocess.Popen(' + repr(command) + ',stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)'
+    extra_identity = '{}'
+    term = 'os.killpg(process.pid,signal.SIGTERM)'
+    kill = 'os.killpg(process.pid,signal.SIGKILL)'
+    terminal = "try:os.kill(process.pid,0);result['owned_process_reaped']=False\nexcept ProcessLookupError:result['owned_process_reaped']=True"
+    if admitted:
+        if mode != 'browse' or args.comparison != 'wireguard_full_cold' or not args.admission_phase or not args.admission_token:
+            raise ValueError('explicit admitted browser mode required')
+        helper = (pathlib.Path(__file__).resolve().parent.parent / 'mac_transport_control.py').read_text() + '\n'
+        spawn = 'process,admission_identity=start_browser(' + repr(command) + ',' + repr(args.admission_phase) + ',' + repr(args.admission_token) + ')'
+        extra_identity = "{'identity':admission_identity,'admission_phase':" + repr(args.admission_phase) + ",'admission_token':" + repr(args.admission_token) + '}'
+        term = 'signal_owned(admission_identity,signal.SIGTERM,whole_group=True)'
+        kill = 'signal_owned(admission_identity,signal.SIGKILL,whole_group=True)'
+        terminal = "result['owned_process_reaped']=not matches(admission_identity)"
+    return ssh_python(helper + f"""import subprocess,pathlib,json,sys,time,datetime,socket,os,signal
 r=pathlib.Path({MAC_ROOT!r});receipt=r/{receipt_name!r}
 assert not receipt.exists(), 'receipt_tag_already_exists'
 sys.path.insert(0,str(r));from offline_fixture import context
@@ -179,26 +195,25 @@ fixture=None
 process=None
 with context({fixture_needed!r},{(health_case or 'valid')!r},{(mode == 'proxy-health-control')!r}) as fixture:
  try:
-  process=subprocess.Popen({command!r},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+  {spawn}
   start_path=r/{('process-start-' + receipt_name)!r}
-  start_path.write_text(json.dumps({{'pid':process.pid,'process_group':os.getpgid(process.pid),'command':{command!r},'started_utc':started}})+'\\n')
+  start_path.write_text(json.dumps({{'pid':process.pid,'process_group':os.getpgid(process.pid),'command':{command!r},'started_utc':started,**{extra_identity}}})+'\\n')
   start_path.chmod(0o600)
   stdout,stderr=process.communicate(timeout={limit})
   summary='\\n'.join(line for line in stdout.splitlines() if line.startswith('webkit_lab_complete '))[-300:]
   result={{'exit':process.returncode,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'stdout_summary':summary,'discarded_framework_stderr_bytes':len(stderr.encode())}}
  except subprocess.TimeoutExpired:
-  os.killpg(process.pid,signal.SIGKILL);stdout,stderr=process.communicate(timeout=5)
+  {kill};stdout,stderr=process.communicate(timeout=5)
   result={{'exit':124,'pid':process.pid,'receipt':json.loads(receipt.read_text()) if receipt.exists() else None,'failure':'harness_process_timeout','discarded_framework_stderr_bytes':len(stderr.encode())}}
  finally:
   if process is not None and process.poll() is None:
    if os.getpgid(process.pid)!=process.pid:raise RuntimeError('owned_webkit_process_group_changed')
-   os.killpg(process.pid,signal.SIGTERM)
+   {term}
    try:process.communicate(timeout=5)
    except subprocess.TimeoutExpired:
-    os.killpg(process.pid,signal.SIGKILL);process.communicate(timeout=5)
+    {kill};process.communicate(timeout=5)
 result['started_utc']=started;result['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
-try:os.kill(process.pid,0);result['owned_process_reaped']=False
-except ProcessLookupError:result['owned_process_reaped']=True
+{terminal}
 if fixture is not None:
  result['fixture_counts']=fixture.snapshot()
  sock=socket.socket();sock.settimeout(0.5);result['owned_fixture_port_closed']=sock.connect_ex(('127.0.0.1',fixture.port))!=0;sock.close()
@@ -221,6 +236,8 @@ def main() -> None:
     p.add_argument("--tag", default="candidate")
     p.add_argument("--ca")
     p.add_argument("--manifest")
+    p.add_argument("--admission-phase")
+    p.add_argument("--admission-token")
     p.add_argument("--comparison", choices=["direct", "wireguard_no_inference", "wireguard_full_cold", "wireguard_full_warm"])
     p.add_argument("--cache-receipt", type=pathlib.Path)
     p.add_argument("--proxy-port", type=int, default=18720)
@@ -283,3 +300,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

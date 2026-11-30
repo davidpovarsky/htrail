@@ -1,0 +1,41 @@
+test_01_lease_exclusive_live_owner (__main__.AdmissionControls.test_01_lease_exclusive_live_owner) ... ok
+test_02_concurrent_second_holder_refused (__main__.AdmissionControls.test_02_concurrent_second_holder_refused) ... ok
+test_03_shared_fd_lifetime_retained_until_child_close (__main__.AdmissionControls.test_03_shared_fd_lifetime_retained_until_child_close) ... ok
+test_04_fixed_inode_survives_releases (__main__.AdmissionControls.test_04_fixed_inode_survives_releases) ... ok
+test_05_symlink_directory_refused (__main__.AdmissionControls.test_05_symlink_directory_refused) ... ok
+test_06_symlink_lock_refused (__main__.AdmissionControls.test_06_symlink_lock_refused) ... ok
+test_07_unexpected_owner_or_mode_refused (__main__.AdmissionControls.test_07_unexpected_owner_or_mode_refused) ... ok
+test_08_hardlinked_or_nonregular_lock_refused (__main__.AdmissionControls.test_08_hardlinked_or_nonregular_lock_refused) ... ok
+test_09_replaced_lock_inode_refused (__main__.AdmissionControls.test_09_replaced_lock_inode_refused) ... ok
+test_10_lease_record_tamper_or_unrecognized_fields_refused (__main__.AdmissionControls.test_10_lease_record_tamper_or_unrecognized_fields_refused) ... ok
+test_11_inherited_lease_source_manifest_mismatch_refused (__main__.AdmissionControls.test_11_inherited_lease_source_manifest_mismatch_refused) ... ok
+test_12_inherited_lease_parent_pid_start_boot_mismatch_refused (__main__.AdmissionControls.test_12_inherited_lease_parent_pid_start_boot_mismatch_refused) ... ok
+test_13_missing_or_unlocked_inherited_fd_refused (__main__.AdmissionControls.test_13_missing_or_unlocked_inherited_fd_refused) ... ok
+test_14_launch_intent_saved_before_spawn (__main__.AdmissionControls.test_14_launch_intent_saved_before_spawn) ... ok
+test_15_stale_unclean_intent_blocks_even_if_owner_dead (__main__.AdmissionControls.test_15_stale_unclean_intent_blocks_even_if_owner_dead) ... ok
+test_16_surviving_unit_or_cgroup_blocks_reacquire (__main__.AdmissionControls.test_16_surviving_unit_or_cgroup_blocks_reacquire) ... ok
+test_17_unknown_start_outcome_requires_manual_reconciliation (__main__.AdmissionControls.test_17_unknown_start_outcome_requires_manual_reconciliation) ... ok
+test_18_clean_release_requires_unit_cgroup_pid_absence (__main__.AdmissionControls.test_18_clean_release_requires_unit_cgroup_pid_absence) ... ok
+test_19_guard_failure_retained_after_successful_cleanup (__main__.AdmissionControls.test_19_guard_failure_retained_after_successful_cleanup) ... ok
+test_20_repeated_cleanup_idempotent_and_no_second_release_fault (__main__.AdmissionControls.test_20_repeated_cleanup_idempotent_and_no_second_release_fault) ... ok
+test_21_host_budget_exact_boundary_accepted (__main__.AdmissionControls.test_21_host_budget_exact_boundary_accepted) ... ok
+test_22_host_budget_shortfall_or_nonfinite_limit_refused (__main__.AdmissionControls.test_22_host_budget_shortfall_or_nonfinite_limit_refused) ... ok
+test_23_disk_floor_and_output_budget_refused (__main__.AdmissionControls.test_23_disk_floor_and_output_budget_refused) ... ok
+test_24_preflight_duration_and_sampling_gap_enforced (__main__.AdmissionControls.test_24_preflight_duration_and_sampling_gap_enforced) ... ok
+test_25_production_pid_change_sticky (__main__.AdmissionControls.test_25_production_pid_change_sticky) ... ok
+test_26_production_start_or_restart_change_sticky (__main__.AdmissionControls.test_26_production_start_or_restart_change_sticky) ... ok
+test_27_boot_change_or_host_oom_increment_sticky (__main__.AdmissionControls.test_27_boot_change_or_host_oom_increment_sticky) ... ok
+test_28_malformed_or_decreasing_counter_refused (__main__.AdmissionControls.test_28_malformed_or_decreasing_counter_refused) ... ok
+test_29_exact_validation_slice_and_source_caps_accepted (__main__.AdmissionControls.test_29_exact_validation_slice_and_source_caps_accepted) ... ok
+test_30_missing_misconfigured_or_wrong_owner_installed_slice_refused (__main__.AdmissionControls.test_30_missing_misconfigured_or_wrong_owner_installed_slice_refused) ... ok
+test_31_wrong_slice_parent_cgroup_refused (__main__.AdmissionControls.test_31_wrong_slice_parent_cgroup_refused) ... ok
+test_32_production_or_other_unit_cleanup_refused (__main__.AdmissionControls.test_32_production_or_other_unit_cleanup_refused) ... ok
+test_33_owned_unit_pid_reuse_or_fragment_change_refused (__main__.AdmissionControls.test_33_owned_unit_pid_reuse_or_fragment_change_refused) ... ok
+test_34_historical_topology_separate_from_admitted_path (__main__.AdmissionControls.test_34_historical_topology_separate_from_admitted_path) ... ok
+test_35_admitted_startup_argv_bound_and_no_stop_owned (__main__.AdmissionControls.test_35_admitted_startup_argv_bound_and_no_stop_owned) ... ok
+test_36_protocol_requires_lease_and_unadapted_launcher_fails_before_spawn (__main__.AdmissionControls.test_36_protocol_requires_lease_and_unadapted_launcher_fails_before_spawn) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.714s
+
+OK

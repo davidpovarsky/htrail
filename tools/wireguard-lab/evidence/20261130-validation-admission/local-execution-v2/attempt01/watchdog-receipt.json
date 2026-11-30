@@ -1,0 +1,192 @@
+{
+  "all_owned_absent": true,
+  "bootstrap": {
+    "actual_dummy_spawns": 11,
+    "adapter": {
+      "actual_chown_calls": 0,
+      "python_geteuid_simulated": 0,
+      "real_gid": 1000,
+      "real_uid": 1000,
+      "simulated_fields": [
+        "fixture uid",
+        "fixture gid"
+      ]
+    },
+    "all_children_terminal": true,
+    "dummy_pids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "max_dummy_concurrency": 1
+  },
+  "control_summary": {
+    "model_calls": 0,
+    "network_requests": 0,
+    "passed": true,
+    "tests_run": 36
+  },
+  "dummy_limits_verified": true,
+  "elapsed_seconds": 0.9194890380022116,
+  "finished_utc": "2026-11-30T15:08:11.679634+00:00",
+  "group_quiet_before_leader_reap": true,
+  "issues": [],
+  "leader_reaped": true,
+  "owned_processes": [
+    {
+      "parent_pid": 2,
+      "pid": 5,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "direct-child",
+      "session": 5,
+      "start_ticks": 10401912,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 6,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401926,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 7,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401934,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 8,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401940,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 9,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401947,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 10,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401955,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 11,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401961,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 12,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401967,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 13,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401972,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 14,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401976,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 15,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401981,
+      "state": "R"
+    },
+    {
+      "parent_pid": 5,
+      "pid": 16,
+      "pid_absent": true,
+      "process_group": 5,
+      "provenance": "reserved-group-census",
+      "session": 5,
+      "start_ticks": 10401987,
+      "state": "R"
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa",
+  "retained_bytes": 18049,
+  "returncode": 0,
+  "schema": 2,
+  "scope": "local-nonroot-synthetic-only",
+  "started_utc": "2026-11-30T15:08:10.760150+00:00",
+  "subreaper_verified": true,
+  "tests_started": true,
+  "watchdog_limits": {
+    "RLIMIT_AS": [
+      67108864,
+      67108864
+    ],
+    "RLIMIT_CPU": [
+      5,
+      5
+    ],
+    "RLIMIT_FSIZE": [
+      262144,
+      262144
+    ],
+    "RLIMIT_NOFILE": [
+      64,
+      64
+    ]
+  }
+}

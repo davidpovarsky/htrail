@@ -26,9 +26,11 @@ WK = '/Users/m1/builds/pureline-network-protocols-20261128/webkit-lab'
 TARGETS = {'inline_blocked', 'misdeclared_blocked', 'example', 'neverssl', 'google_search', 'google_images',
            'google_images_query', 'wikipedia', 'commons', 'nature'}
 sys.path.insert(0, str(TOOLS))
-from lab_host_guard import HostGuard, OwnedUnit, host_snapshot, unit_snapshot, process_start_ticks
+from lab_host_guard import OwnedUnit, unit_snapshot, expected_group, process_start_ticks
 from lab_phase import stage_candidate
 from probe_embedded_routing import cache_rows, mac_source
+from validation_admission import (AdmissionGuard, Lease, read_plan, observation, phase_start_arguments,
+                                  CGROUP_ROOT, digest)
 
 
 def utc():
@@ -39,26 +41,44 @@ def save(path, value):
     path.write_text(json.dumps(value, sort_keys=True, indent=2) + '\n')
 
 
-def execute(source, output, targets, purpose):
+def cleanup_layers(steps):
+    results, failures = {}, {}
+    for name, action in steps:
+        try: results[name] = action()
+        except Exception: failures[name] = 'owned-cleanup-unproved'
+    return results, failures
+
+
+def execute(source, output, targets, purpose, *, admission_plan=None, admission_sha256=None):
     if os.geteuid() != 0 or not re.fullmatch('[a-f0-9]{40}', source):
         raise RuntimeError('root and exact source required')
     if output.parent != Path('/mnt/development/projects') or not re.fullmatch('pureline-webkit-filtered-20261129-[0-9]{2}', output.name):
         raise RuntimeError('fixed fresh output directory required')
     if not targets or len(set(targets)) != len(targets) or not set(targets) <= TARGETS:
         raise RuntimeError('only distinct fixed target labels are accepted')
+    if admission_plan is None or admission_sha256 is None:
+        raise RuntimeError('reviewed validation admission plan required before startup')
+    plan = read_plan(admission_plan, admission_sha256)
+    if plan['source'] != source or plan['output'] != str(output) or plan['targets'] != targets:
+        raise RuntimeError('reviewed admission plan differs from requested collection')
     git = ['runuser', '-u', 'ubuntu', '--', 'git', '-C', str(ROOT)]
     if subprocess.check_output(git + ['rev-parse', 'HEAD'], text=True).strip() != source or subprocess.check_output(git + ['status', '--porcelain'], text=True).strip():
         raise RuntimeError('source mismatch or dirty integration checkout')
     previous = LAB / 'phase-current.json'
     if previous.exists() and unit_snapshot(json.loads(previous.read_text())['unit']).get('ActiveState') == 'active':
         raise RuntimeError('another owned public phase is active')
+    budget = plan['disk_budget']
+    if (shutil.disk_usage(output.parent).free < budget['floor_bytes'] + budget['stage_bytes'] + budget['retained_bytes']
+            or shutil.disk_usage('/').free < budget['floor_bytes'] + budget['root_write_bytes']):
+        raise RuntimeError('declared disk budget unavailable before output creation')
     output.mkdir(mode=0o700)
-    manifest = stage_candidate(output / 'source-runtime')
-    ca = (LAB / 'ca/mitmproxy-ca-cert.pem').read_bytes()
-    if b'PRIVATE KEY' in ca or len(ca) > 16384:
-        raise RuntimeError('bounded public CA required')
-    (output / 'lab-public-ca.pem').write_bytes(ca)
-    guard, lease, phase, child, tag = HostGuard(), None, None, None, None
+    manifest = plan['runtime_manifest']
+    guard, admission, owned_unit, phase, child, tag = AdmissionGuard(plan), None, None, None, None, None
+    owned_paths, phase_pids = [output], set()
+    local_children = []
+    owned_stopped = shutdown_attempted = False
+    transport_attempted = False
+    transport_token = None
     browser_attempted = False
     ledger = (output / 'resources.jsonl').open('x')
     result = {'schema': 1, 'source': source, 'runtime_manifest': manifest,
@@ -66,25 +86,57 @@ def execute(source, output, targets, purpose):
               'passed': False, 'collection_complete': False, 'targets': targets,
               'physical_ipad': False, 'carrier': 'isolated real WireGuard over pinned SSH/TCP',
               'browser': 'native macOS WKWebView with normal scoped CA validation',
-              'rows': [], 'failure': None}
+              'rows': [], 'failure': None, 'admission_plan_file_sha256': admission_sha256,
+              'admission_plan_sha256': digest(plan), 'lease_released': False}
 
-    def command(args, log, *, stdin=None, limit=40, allow_failure=False, cleanup=False):
+    def validation_unit(name):
+        return unit_snapshot(name, topology='validation-v1')
+
+    def sample(*, cleanup=False):
+        try:
+            intent = admission.record['intent'] if admission is not None else None
+            current = observation(owned_paths, current_unit=intent['unit'] if intent else None)
+            state = validation_unit(owned_unit.name) if owned_unit else None
+            if owned_unit:
+                if not owned_stopped:
+                    owned_unit.verify_running(state)
+                else:
+                    owned_unit.verify_after_stop(state)
+                group = CGROUP_ROOT / expected_group(owned_unit.name, 'validation-v1').lstrip('/')
+                if (group / 'cgroup.procs').exists():
+                    phase_pids.update(int(v) for v in (group / 'cgroup.procs').read_text().split())
+            reason = guard.evaluate(current)
+            admission.check()
+            admission.note_guard(reason)
+            ledger.write(json.dumps({'utc': utc(), 'admission': current, 'unit': state, 'guard_failure': reason}) + '\n')
+        except Exception:
+            guard.reason = guard.reason or 'admission-observation-invalid'
+            ledger.write(json.dumps({'utc': utc(), 'guard_failure': guard.reason, 'observation_valid': False}) + '\n')
+            if admission is not None:
+                try: admission.note_guard(guard.reason)
+                except Exception:
+                    ledger.write(json.dumps({'utc': utc(), 'lease_journal_consistent': False}) + '\n')
+        ledger.flush()
+        if guard.reason and not cleanup:
+            raise RuntimeError(guard.reason)
+
+    def command(args, log, *, stdin=None, limit=40, allow_failure=False, cleanup=False, pass_fds=()):
         nonlocal child
         with log.open('x') as handle:
             child = subprocess.Popen(args, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
-                                     stdout=handle, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+                                     stdout=handle, stderr=subprocess.STDOUT, text=True, start_new_session=True,
+                                     close_fds=True, pass_fds=pass_fds)
+            local_children.append((child, process_start_ticks(child.pid)))
             if stdin is not None:
                 child.stdin.write(stdin); child.stdin.close(); child.stdin = None
             started = time.monotonic()
             while child.poll() is None:
-                host = host_snapshot()
-                ledger.write(json.dumps({'utc': utc(), 'host': host, 'unit': unit_snapshot(lease.name) if lease else None}) + '\n')
-                ledger.flush()
-                failure = None if cleanup else guard.evaluate(host)
-                if failure or time.monotonic() - started > limit:
-                    raise RuntimeError(failure or 'owned-command-deadline')
+                sample(cleanup=cleanup)
+                if time.monotonic() - started > limit:
+                    raise RuntimeError('owned-command-deadline')
                 time.sleep(.5)
             code = child.wait()
+            sample(cleanup=cleanup)
         if code and not allow_failure:
             raise RuntimeError('owned-command-failed')
         return code
@@ -95,66 +147,74 @@ def execute(source, output, targets, purpose):
         return json.loads(log.read_text())
 
     def reap_local():
-        if child is not None and child.poll() is None:
-            os.killpg(child.pid, signal.SIGTERM)
-            try: child.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(child.pid, signal.SIGKILL); child.wait(timeout=5)
+        rows = []
+        for process, ticks in local_children:
+            row = {'pid': process.pid, 'start_ticks': ticks, 'owned_pid_absent': False}
+            try:
+                for sig, timeout in ((signal.SIGTERM, 5), (signal.SIGKILL, 3)):
+                    if process.poll() is not None: break
+                    if process_start_ticks(process.pid) != ticks or os.getpgid(process.pid) != process.pid:
+                        raise ValueError('local-owned-process-identity-changed')
+                    try: os.killpg(process.pid, sig)
+                    except ProcessLookupError:
+                        if process.poll() is None: raise
+                    try: process.wait(timeout=timeout)
+                    except subprocess.TimeoutExpired: continue
+                    break
+                process.wait(timeout=.1)
+                row['owned_pid_absent'] = not (Path('/proc') / str(process.pid)).exists()
+            except Exception: row['failure'] = 'local-owned-process-reap-unproved'
+            rows.append(row)
+        return {'rows': rows, 'all_owned_absent': all(row['owned_pid_absent'] for row in rows)}
 
-    def cleanup_browser(target_dir):
-        # A terminated SSH caller is not proof that its remote WK child exited.
-        # Match the fixed executable, unique receipt and recorded process group.
-        if tag is None or not browser_attempted:
-            return {'not_started': True, 'owned_process_reaped': True}
-        code = f'''import pathlib,json,subprocess,os,signal,time
-r=pathlib.Path({WK!r});receipt=r/('browse-'+{tag!r}+'.json');start=r/('process-start-'+receipt.name)
-result={{'record_present':start.exists(),'owned_process_reaped':True,'signal_sent':False}}
-if start.exists():
- s=json.loads(start.read_text());pid=s['pid'];expected=s['command']
- assert expected[0]==str(r/'PurelineWebKitLab.app/Contents/MacOS/PurelineWebKitLab')
- assert expected[expected.index('--receipt')+1]==str(receipt)
- p=subprocess.run(['/bin/ps','-p',str(pid),'-o','command='],capture_output=True,text=True)
- if p.returncode==0 and p.stdout.strip():
-  assert expected[0] in p.stdout and str(receipt) in p.stdout and os.getpgid(pid)==pid
-  os.killpg(pid,signal.SIGTERM);result['signal_sent']=True
-  until=time.monotonic()+5
-  while time.monotonic()<until:
-   try:os.kill(pid,0)
-   except ProcessLookupError:break
-   time.sleep(.1)
-  else:
-   os.killpg(pid,signal.SIGKILL)
-  try:os.kill(pid,0);result['owned_process_reaped']=False
-  except ProcessLookupError:pass
-print(json.dumps(result))
-'''
-        return ssh_python(code, target_dir / 'browser-cleanup.json', limit=15, cleanup=True)
+    def mac_transport(action, generation, target_dir, *, cleanup=False):
+        code = (TOOLS / 'mac_transport_control.py').read_text()
+        code += '\nmain(' + repr(action) + ',' + repr(generation) + ',' + repr(transport_token) + ')\n'
+        return ssh_python(code, target_dir / ('transport-' + action + '.json'), limit=40, cleanup=cleanup)
 
     try:
+        admission = Lease(plan, show=validation_unit)
+        # No staging, service or native helper before the full stable window.
+        while not guard.ready():
+            sample()
+            if not guard.ready(): time.sleep(.5)
+        admission.admit(guard)
+        if stage_candidate(output / 'source-runtime') != manifest:
+            raise RuntimeError('runtime changed from reviewed admission plan')
+        ca = (LAB / 'ca/mitmproxy-ca-cert.pem').read_bytes()
+        if b'PRIVATE KEY' in ca or len(ca) > 16384:
+            raise RuntimeError('bounded public CA required')
+        (output / 'lab-public-ca.pem').write_bytes(ca)
         for index, target in enumerate(targets):
             target_dir = output / target; target_dir.mkdir()
             suffix = output.name.rsplit('-', 1)[1]
             generation = f'wkfull29-{suffix}-{target.replace("_", "-")}'
             tag = 'wkfull29' + suffix + str(index)
             browser_attempted = False
+            transport_attempted = False
+            phase_pids = set()
+            owned_stopped = shutdown_attempted = False
             phase_path = LAB / 'phases' / generation
             expected_unit = 'pureline-acceptance-' + generation + '.service'
-            if phase_path.exists() or unit_snapshot(expected_unit).get('LoadState') not in {'not-found', None}:
+            if phase_path.exists() or validation_unit(expected_unit).get('LoadState') != 'not-found':
                 raise RuntimeError('phase-identity-already-exists')
             row = {'label': target, 'started_utc': utc(), 'phase': None, 'browser': None}
             result['rows'].append(row); save(output / 'receipt.json', result)
             try:
-                command(['/usr/bin/python3', str(TOOLS / 'lab_phase.py'), 'candidate', generation,
-                         '--expected-source', source, '--expected-manifest', manifest, '--cpu-weight', '1000'],
-                        target_dir / 'startup.log')
+                sample()
+                admission.begin(generation, show=validation_unit)
+                owned_paths.append(phase_path)
+                command(phase_start_arguments(plan, generation, admission.fd),
+                        target_dir / 'startup.log', pass_fds=(admission.fd,))
                 phase = json.loads((LAB / 'phases' / generation / 'start.json').read_text())
-                state = unit_snapshot(phase['unit']); pid = int(state['MainPID'])
-                if state['ActiveState'] != 'active' or pid <= 0:
-                    raise RuntimeError('candidate-phase-inactive')
-                lease = OwnedUnit(phase['unit'], pid, process_start_ticks(pid)); row['phase'] = phase
-                command(['runuser', '-u', 'ubuntu', '--', 'ssh', '-o', 'BatchMode=yes', 'scaleway-mac',
-                         'python3', MAC + '/restart_mac_transport.py', '--root', MAC, '--phase', generation],
-                        target_dir / 'transport-restart.json')
+                owned_unit = OwnedUnit.capture(phase, manifest, source, topology='validation-v1')
+                pid = owned_unit.pid; phase_pids.add(pid)
+                admission.acknowledge_start(owned_unit)
+                row['phase'] = phase
+                transport_token = digest({'plan': digest(plan), 'phase': generation, 'owner': admission.record['owner']})
+                transport_attempted = True
+                row['transport_prepare'] = mac_transport('prepare', generation, target_dir)
+                row['transport_start'] = mac_transport('start', generation, target_dir)
                 ssh_python('import pathlib,base64,json\np=pathlib.Path(' + repr(MAC + '/' + generation) + ');p.mkdir()\n(p/"public-ca.pem").write_bytes(base64.b64decode(' + repr(base64.b64encode(ca).decode()) + '))\nprint(json.dumps({"public_ca_written":True}))\n', target_dir / 'public-ca-transfer.json')
                 for attempt in range(12):
                     health = ssh_python(mac_source('health', generation, manifest, '', ''), target_dir / f'health-{attempt:02}.json')
@@ -186,7 +246,9 @@ print(json.dumps({{'source_sha256':expected,'binary_sha256':hashlib.sha256(binar
                         '--comparison', 'wireguard_full_cold', '--tests', target, '--repeats', '2', '--tag', tag,
                         '--ca', str(output / 'lab-public-ca.pem'), '--manifest', manifest,
                         '--cache-receipt', str(target_dir / 'cache-before.json'), '--timeout', '50',
-                        '--gallery-timeout', '120', '--output', str(target_dir / 'browser.json')]
+                        '--gallery-timeout', '120', '--output', str(target_dir / 'browser.json'),
+                        '--admission-phase', generation, '--admission-token', transport_token]
+                row['browser_prepare'] = mac_transport('prepare-browser', generation, target_dir)
                 browser_attempted = True
                 row['browser_exit'] = command(args, target_dir / 'browser.log', limit=470, allow_failure=True)
                 if not (target_dir / 'browser.json').exists():
@@ -194,32 +256,49 @@ print(json.dumps({{'source_sha256':expected,'binary_sha256':hashlib.sha256(binar
                 row['browser'] = json.loads((target_dir / 'browser.json').read_text())
                 row['cache_rows_after'] = cache_rows(phase)
             finally:
-                reap_local()
-                if lease is None:
-                    # Reconcile a start command interrupted after its own unit
-                    # was created but before its startup receipt was returned.
-                    state = unit_snapshot(expected_unit)
-                    pid = int(state.get('MainPID', '0'))
-                    if pid > 0 and state.get('ActiveState') == 'active':
-                        command_line = (Path('/proc') / str(pid) / 'cmdline').read_bytes().split(b'\0')
-                        if str(phase_path / 'runtime/downstream/pureline_addon_candidate.py').encode() not in command_line:
-                            raise RuntimeError('startup-unit-ownership-mismatch')
-                        lease = OwnedUnit(expected_unit, pid, process_start_ticks(pid))
-                        phase = {'phase': str(phase_path), 'unit': expected_unit}
+                def stop_oracle():
+                    nonlocal owned_stopped, shutdown_attempted
+                    shutdown_attempted = True
+                    if owned_unit is None:
+                        return {'start_acknowledged': False}
+                    result = owned_unit.stop()
+                    owned_stopped = True
+                    return result
+
+                def diagnostics():
+                    if owned_unit is None or phase is None: return {}
+                    diagnostic = Path(phase['phase']) / 'diagnostics'
+                    shutil.copytree(diagnostic, target_dir / 'diagnostics')
+                    return json.loads((diagnostic / 'transport-lifecycle.json').read_text())
+
+                # Every layer is attempted even if an earlier reap/observation
+                # fails. Native stop first quiesces launchers, then all children.
+                cleanup, failures = cleanup_layers([
+                    ('local', reap_local),
+                    ('native', lambda: mac_transport('stop', generation, target_dir, cleanup=True)
+                        if transport_attempted else {'all_owned_absent': True, 'browser_absent': not browser_attempted, 'not_started': True}),
+                    ('oracle', stop_oracle),
+                    ('diagnostics', diagnostics),
+                    ('observation', lambda: sample(cleanup=True)),
+                ])
+                row['local_cleanup'] = cleanup.get('local', {})
+                row['transport_cleanup'] = cleanup.get('native', {})
+                row['browser_cleanup'] = {'owned_process_reaped': row['transport_cleanup'].get('browser_absent') is True}
+                row['shutdown'] = cleanup.get('oracle', {})
+                native = row['native_shutdown'] = cleanup.get('diagnostics', {})
+                row['cleanup_failures'] = failures
+                row['cleanup_passed'] = bool(not failures and owned_stopped and
+                    row['local_cleanup'].get('all_owned_absent') is True and
+                    row['transport_cleanup'].get('all_owned_absent') is True and
+                    row['browser_cleanup']['owned_process_reaped'] is True and
+                    native.get('success') is True and native.get('native_server_joins_completed', 0) >= 1 and
+                    native.get('native_server_joins_completed') == native.get('native_server_joins_requested') and
+                    native.get('close_errors') == 0 and native.get('pending_tasks') == 0 and native.get('connections_end') == 0)
                 try:
-                    row['browser_cleanup'] = cleanup_browser(target_dir)
+                    if row['cleanup_passed']:
+                        admission.finish_phase(sorted(phase_pids), show=validation_unit, mac_absent=True)
+                        owned_unit = None
                 finally:
-                    if lease is not None:
-                        row['shutdown'] = lease.stop()
-                        diagnostic = Path(phase['phase']) / 'diagnostics'
-                        shutil.copytree(diagnostic, target_dir / 'diagnostics')
-                        native = json.loads((diagnostic / 'transport-lifecycle.json').read_text())
-                        row['native_shutdown'] = native
-                        row['cleanup_passed'] = bool(native.get('success') is True and native.get('native_server_joins_completed', 0) >= 1
-                            and native.get('native_server_joins_completed') == native.get('native_server_joins_requested')
-                            and native.get('close_errors') == 0 and native.get('pending_tasks') == 0 and native.get('connections_end') == 0
-                            and row.get('browser_cleanup', {}).get('owned_process_reaped'))
-                        lease = None
                     row['finished_utc'] = utc(); save(output / 'receipt.json', result)
             if not row.get('cleanup_passed'):
                 raise RuntimeError('owned-cleanup-gate-failed')
@@ -230,14 +309,30 @@ print(json.dumps({{'source_sha256':expected,'binary_sha256':hashlib.sha256(binar
         result['failure'] = type(exc).__name__
         raise
     finally:
-        reap_local()
-        if lease is not None:
-            result['emergency_shutdown'] = lease.stop()
-        result['host_guard_failure'] = guard.reason
-        result['finished_utc'] = utc()
-        if guard.reason:
+        cleanup, failures = cleanup_layers([
+            ('local', reap_local),
+            ('oracle', lambda: owned_unit.stop() if owned_unit is not None and not shutdown_attempted else {'already_attempted': True}),
+            ('observation', lambda: sample(cleanup=True) if admission is not None else None),
+        ])
+        result['terminal_cleanup'] = cleanup
+        result['terminal_cleanup_failures'] = failures
+        try:
+            if failures or cleanup.get('local', {}).get('all_owned_absent') is not True:
+                raise RuntimeError('terminal-owned-cleanup-unproved')
+            if admission is not None:
+                admission.note_guard(guard.reason)
+                result['lease_final_record'] = admission.record
+                admission.release()
+                result['lease_released'] = True
+        except Exception as exc:
+            result['cleanup_failure'] = type(exc).__name__
             result['passed'] = False
-        save(output / 'receipt.json', result); ledger.close()
+        finally:
+            if admission is not None: admission.close()
+            result['host_guard_failure'] = guard.reason
+            result['finished_utc'] = utc()
+            if guard.reason: result['passed'] = False
+            save(output / 'receipt.json', result); ledger.close()
     return result['passed']
 
 
@@ -247,5 +342,10 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tests', required=True)
     parser.add_argument('--purpose', choices=['correctness-diagnostic', 'candidate-acceptance'], required=True)
+    parser.add_argument('--admission-plan', type=Path, required=True)
+    parser.add_argument('--admission-sha256', required=True)
     options = parser.parse_args()
-    raise SystemExit(0 if execute(options.source, options.output, options.tests.split(','), options.purpose) else 1)
+    raise SystemExit(0 if execute(options.source, options.output, options.tests.split(','), options.purpose,
+                                  admission_plan=options.admission_plan,
+                                  admission_sha256=options.admission_sha256) else 1)
+
