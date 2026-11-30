@@ -42,6 +42,8 @@ final class PurelineNativeProspective80Tests: XCTestCase {
     /// Real bundle/input identity and unloaded runtime, without model preparation.
     func testFrozen80DataAndUnarmedRuntime() async throws {
         let root = resourceRoot()
+        guard FileManager.default.fileExists(atPath: root.path)
+        else { throw XCTSkip("The optional prospective80 corpus is staged only for its dedicated preflight") }
         guard !FileManager.default.fileExists(atPath: root.appendingPathComponent("request.json").path)
         else { throw NativePromptExperiment.Failure.marker }
         let rows = try readCorpus(root)
