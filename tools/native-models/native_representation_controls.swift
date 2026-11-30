@@ -128,6 +128,27 @@ private func rgb(_ image: CGImage) throws -> [UInt8] {
                         "outputSHA256": sha(normalized), "outputBytes": normalized.count, "pixelHashes": hashes]
             }
         }
+        await record("static-incomplete-evidence-never-becomes-allow") {
+            let calls = Calls(incompleteAt: 1)
+            let result = try await inspect(try input("static.png"), mime: "image/png", calls: calls)
+            try expect(!result.allowed && !result.positiveBlock && result.output == nil, "static incomplete evidence falsely allowed")
+            return ["classifierCalls": await calls.hashes.count]
+        }
+        for row in manifest.rasters where row.frameCount > 1 {
+            await record("container-terminal-and-midstream-truncation-" + row.id) {
+                let original = try input(row.id)
+                for length in [original.count - 1, original.count / 2] {
+                    let calls = Calls()
+                    do {
+                        _ = try await inspect(Data(original.prefix(length)), calls: calls)
+                        throw TestFailure.expectedFailure
+                    } catch is PurelineImageRepresentation.Failure { }
+                    let count = await calls.hashes.count
+                    try expect(count == 0, "incomplete container reached classifier")
+                }
+                return ["classifierCalls": 0, "truncations": 2]
+            }
+        }
         await record("late-positive-block-inspects-last-frame") {
             let calls = Calls(blockAt: 4), result = try await inspect(gif, calls: calls)
             try expect(!result.allowed && result.positiveBlock && result.output == nil && result.visitedFrames == 4, "late block was skipped")

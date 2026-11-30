@@ -76,7 +76,7 @@ public nonisolated enum PurelineImageRepresentation {
         public let output: Data?
         public let outputMIME: String?
 
-        public var allowed: Bool { verdict.allowed && representationComplete }
+        public var allowed: Bool { verdict.allowed && verdict.allowEvidenceComplete && representationComplete }
         public var positiveBlock: Bool { !verdict.allowed && verdict.positiveBlock }
     }
 
@@ -109,6 +109,8 @@ public nonisolated enum PurelineImageRepresentation {
               CGImageSourceGetStatus(source) == .statusComplete else { throw Failure.invalidContainer }
         let count = CGImageSourceGetCount(source)
         guard count > 0 else { throw Failure.invalidContainer }
+        let type = CGImageSourceGetType(source).map { $0 as String } ?? ""
+        try PurelineImageContainerBoundary.validate(data, type: type, decodedFrames: count, maximumFrames: limits.maximumFrames)
         if count == 1 {
             // The qualified static classifier receives exactly the same bytes
             // and MIME. No raster resampling, canonicalization or new model.
@@ -119,7 +121,6 @@ public nonisolated enum PurelineImageRepresentation {
                 output: nil, outputMIME: nil)
         }
         guard count <= limits.maximumFrames else { throw Failure.frameLimit }
-        let type = CGImageSourceGetType(source).map { $0 as String } ?? ""
         guard ["com.compuserve.gif", "public.png", "org.webmproject.webp"].contains(type) else {
             throw Failure.unsupportedRepresentation
         }
@@ -350,5 +351,200 @@ nonisolated final class PurelineBoundedImageSink: @unchecked Sendable {
             retained.release(); return nil
         }
         return consumer
+    }
+}
+
+
+/// ImageIO may report a complete first frame for a truncated animation. Match
+/// its frame count to a bounded, fully terminated container before any verdict.
+/// This parser does not decode pixels or replace ImageIO's decoding checks.
+private nonisolated enum PurelineImageContainerBoundary {
+    typealias Failure = PurelineImageRepresentation.Failure
+    private struct Cursor {
+        let bytes: [UInt8]
+        var offset = 0
+        var remaining: Int { bytes.count - offset }
+        mutating func skip(_ count: Int) throws {
+            guard count >= 0, count <= remaining else { throw Failure.invalidContainer }
+            offset += count
+        }
+        mutating func byte() throws -> UInt8 {
+            guard remaining > 0 else { throw Failure.invalidContainer }
+            defer { offset += 1 }; return bytes[offset]
+        }
+        func uint32(_ at: Int, little: Bool = false) throws -> Int {
+            guard at >= 0, at <= bytes.count, bytes.count - at >= 4 else { throw Failure.invalidContainer }
+            let values = little ? [bytes[at + 3], bytes[at + 2], bytes[at + 1], bytes[at]]
+                                : Array(bytes[at..<(at + 4)])
+            return values.reduce(0) { ($0 << 8) | Int($1) }
+        }
+        func name(_ at: Int) -> String { String(decoding: bytes[at..<(at + 4)], as: UTF8.self) }
+        mutating func subBlocks(requireData: Bool = false) throws {
+            var count = 0, total = 0
+            while true {
+                let size = Int(try byte())
+                if size == 0 { break }
+                count += 1
+                guard count <= 65536 else { throw Failure.invalidContainer }
+                try skip(size); total += size
+            }
+            guard !requireData || total > 0 else { throw Failure.invalidContainer }
+        }
+    }
+
+    static func validate(_ data: Data, type: String, decodedFrames: Int, maximumFrames: Int) throws {
+        guard ["com.compuserve.gif", "public.png", "org.webmproject.webp"].contains(type) else { return }
+        var cursor = Cursor(bytes: Array(data))
+        let frames: Int
+        switch type {
+        case "com.compuserve.gif": frames = try gif(&cursor, maximumFrames: maximumFrames)
+        case "public.png": frames = try png(&cursor, maximumFrames: maximumFrames)
+        default: frames = try webp(&cursor, maximumFrames: maximumFrames)
+        }
+        guard frames == decodedFrames else { throw Failure.invalidContainer }
+    }
+
+    private static func gif(_ cursor: inout Cursor, maximumFrames: Int) throws -> Int {
+        guard cursor.remaining >= 13,
+              ["GIF87a", "GIF89a"].contains(String(decoding: cursor.bytes.prefix(6), as: UTF8.self)) else {
+            throw Failure.invalidContainer
+        }
+        let packed = cursor.bytes[10]
+        try cursor.skip(13)
+        if packed & 0x80 != 0 { try cursor.skip(3 * (1 << (Int(packed & 7) + 1))) }
+        var frames = 0, blocks = 0
+        while cursor.remaining > 0 {
+            blocks += 1
+            guard blocks <= 65536 else { throw Failure.invalidContainer }
+            switch try cursor.byte() {
+            case 0x3b:
+                guard cursor.remaining == 0, frames > 0 else { throw Failure.invalidContainer }
+                return frames
+            case 0x21:
+                _ = try cursor.byte()
+                try cursor.subBlocks()
+            case 0x2c:
+                guard cursor.remaining >= 9 else { throw Failure.invalidContainer }
+                let packed = cursor.bytes[cursor.offset + 8]
+                try cursor.skip(9)
+                if packed & 0x80 != 0 { try cursor.skip(3 * (1 << (Int(packed & 7) + 1))) }
+                guard (2...8).contains(Int(try cursor.byte())) else { throw Failure.invalidContainer }
+                try cursor.subBlocks(requireData: true)
+                frames += 1
+                guard frames <= maximumFrames else { throw Failure.frameLimit }
+            default: throw Failure.invalidContainer
+            }
+        }
+        throw Failure.invalidContainer
+    }
+
+    private static let crcTable: [UInt32] = (0..<256).map { value in
+        var crc = UInt32(value)
+        for _ in 0..<8 { crc = crc & 1 == 0 ? crc >> 1 : (crc >> 1) ^ 0xedb88320 }
+        return crc
+    }
+    private static func crc32(_ bytes: [UInt8], _ range: Range<Int>) -> UInt32 {
+        var crc = UInt32.max
+        for index in range { crc = (crc >> 8) ^ crcTable[Int((crc ^ UInt32(bytes[index])) & 0xff)] }
+        return crc ^ UInt32.max
+    }
+
+    private static func png(_ cursor: inout Cursor, maximumFrames: Int) throws -> Int {
+        guard cursor.bytes.starts(with: [137,80,78,71,13,10,26,10]) else { throw Failure.invalidContainer }
+        try cursor.skip(8)
+        var chunks = 0, declared: Int?, frames = 0, sequence = 0
+        var hasIDAT = false, frameHasData = false
+        while cursor.remaining >= 12 {
+            let start = cursor.offset, size = try cursor.uint32(start)
+            guard size <= cursor.remaining - 12 else { throw Failure.invalidContainer }
+            let name = cursor.name(start + 4), payload = start + 8
+            guard UInt32(try cursor.uint32(payload + size)) == crc32(cursor.bytes, (start + 4)..<(payload + size)) else {
+                throw Failure.invalidContainer
+            }
+            chunks += 1
+            guard chunks <= 65536, chunks > 1 || (name == "IHDR" && size == 13) else { throw Failure.invalidContainer }
+            switch name {
+            case "IHDR": guard chunks == 1, size == 13 else { throw Failure.invalidContainer }
+            case "acTL":
+                guard size == 8, declared == nil, !hasIDAT else { throw Failure.invalidContainer }
+                let count = try cursor.uint32(payload)
+                guard count > 0 else { throw Failure.invalidContainer }
+                guard count <= maximumFrames else { throw Failure.frameLimit }
+                declared = count
+            case "fcTL":
+                guard size == 26, declared != nil, frames == 0 || frameHasData,
+                      try cursor.uint32(payload) == sequence else { throw Failure.invalidContainer }
+                sequence += 1; frames += 1; frameHasData = false
+            case "fdAT":
+                guard size > 4, declared != nil, frames > 0,
+                      try cursor.uint32(payload) == sequence else { throw Failure.invalidContainer }
+                sequence += 1; frameHasData = true
+            case "IDAT":
+                if size > 0 {
+                    hasIDAT = true
+                    if frames > 0 { frameHasData = true }
+                }
+            case "IEND":
+                guard size == 0, hasIDAT, start + 12 == cursor.bytes.count else { throw Failure.invalidContainer }
+                if let declared {
+                    guard frames == declared, frameHasData else { throw Failure.invalidContainer }
+                    return frames
+                }
+                guard frames == 0 else { throw Failure.invalidContainer }
+                return 1
+            default: break
+            }
+            try cursor.skip(size + 12)
+        }
+        throw Failure.invalidContainer
+    }
+
+    private static func webp(_ cursor: inout Cursor, maximumFrames: Int) throws -> Int {
+        guard cursor.remaining >= 12, cursor.name(0) == "RIFF", cursor.name(8) == "WEBP",
+              try cursor.uint32(4, little: true) == cursor.bytes.count - 8 else { throw Failure.invalidContainer }
+        try cursor.skip(12)
+        var frames = 0, chunks = 0, animationFlag = false, animationHeader = false, staticImages = 0
+        while cursor.remaining >= 8 {
+            let start = cursor.offset, name = cursor.name(start)
+            let size = try cursor.uint32(start + 4, little: true), padding = size & 1
+            guard size <= cursor.remaining - 8, padding <= cursor.remaining - 8 - size else { throw Failure.invalidContainer }
+            let payload = start + 8, end = payload + size
+            chunks += 1; guard chunks <= 65536 else { throw Failure.invalidContainer }
+            switch name {
+            case "VP8X":
+                guard chunks == 1, size == 10 else { throw Failure.invalidContainer }
+                animationFlag = cursor.bytes[payload] & 2 != 0
+            case "ANIM":
+                guard size == 6, animationFlag, !animationHeader, frames == 0 else { throw Failure.invalidContainer }
+                animationHeader = true
+            case "ANMF":
+                guard size > 16, animationHeader, staticImages == 0 else { throw Failure.invalidContainer }
+                var offset = payload + 16, images = 0, subchunks = 0
+                while offset <= end - 8 {
+                    let kind = cursor.name(offset), length = try cursor.uint32(offset + 4, little: true)
+                    guard length <= end - offset - 8, length & 1 <= end - offset - 8 - length else {
+                        throw Failure.invalidContainer
+                    }
+                    guard ["ALPH", "VP8 ", "VP8L"].contains(kind) else { throw Failure.invalidContainer }
+                    if kind != "ALPH" { images += 1 }
+                    subchunks += 1; guard subchunks <= 3 else { throw Failure.invalidContainer }
+                    offset += 8 + length + (length & 1)
+                }
+                guard offset == end, images == 1 else { throw Failure.invalidContainer }
+                frames += 1; guard frames <= maximumFrames else { throw Failure.frameLimit }
+            case "VP8 ", "VP8L":
+                guard !animationFlag, size > 0 else { throw Failure.invalidContainer }
+                staticImages += 1
+            default: break
+            }
+            try cursor.skip(8 + size + padding)
+        }
+        guard cursor.remaining == 0 else { throw Failure.invalidContainer }
+        if animationFlag {
+            guard animationHeader, frames > 0, staticImages == 0 else { throw Failure.invalidContainer }
+            return frames
+        }
+        guard frames == 0, staticImages == 1 else { throw Failure.invalidContainer }
+        return 1
     }
 }
