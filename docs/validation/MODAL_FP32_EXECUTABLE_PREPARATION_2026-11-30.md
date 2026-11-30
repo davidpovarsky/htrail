@@ -2,7 +2,11 @@
 
 Date: 2026-11-30 UTC
 
-Status: **Prepared and source-checked; no launch authorized or executed.**
+Status: **Prepared and source-checked; launch prerequisites unverified; execution not admitted.**
+
+The user has authorized the overall work. This report preserves the initial
+`6d084fe` source qualification. See [the subsequent review correction](MODAL_FP32_ACCEPTANCE_CORRECTION_2026-11-30.md)
+for current executable hashes and strengthened acceptance/recovery controls.
 
 The pinned original FP32 direct pipeline now has an executable bounded Modal
 harness, exact wheel and base-image metadata locks, an immutable input list,
@@ -17,7 +21,7 @@ even if its performance and byte-parity checks eventually pass.
 See [the parity assessment](REMOTE_NATIVE80_SOURCE_PARITY_REVIEW_2026-11-30.md)
 and [the FP32/FP16 conclusion](CPU_FP16_PERFORMANCE_CONCLUSION_2026-11-30.md).
 
-## Frozen identities
+## Initial frozen identities (commit 6d084fe)
 
 All package paths below are relative to
 `tools/filter-quality/modal_diagnostic/`.
@@ -160,7 +164,7 @@ WireGuard, physical iPad, SVG, the complete 10–200 gallery matrix, cold-start
 SLA or release accuracy. Pipeline/model timings, server queue and RPC residual
 are separate observations. No repeated workload or provider variant is allowed.
 
-## Controls and preservation
+## Initial controls and preservation (commit 6d084fe)
 
 Evidence lives under
 `tools/filter-quality/evidence/modal-executable-preparation-20261130/`.

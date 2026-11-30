@@ -24,6 +24,19 @@ STATUS = {"phase": "source-preflight", "session_attempts": 0, "forward_attempts"
 RUNTIME = Path(os.environ.get("PURELINE_BENCHMARK_RUNTIME", str(ROOT / "runtime")))
 
 
+def create_no_retry_session(factory, path, *, sess_options, providers, **kwargs):
+    if kwargs.pop("enable_fallback", False) is not False:
+        raise RuntimeError("automatic-ep-recovery-override")
+    # Disable constructor recovery before native construction; there is no retry.
+    session = factory(path, sess_options=sess_options, providers=providers,
+                      enable_fallback=False, **kwargs)
+    session.disable_fallback()
+    # Exact 1.27 Python source uses this flag for constructor/run recovery.
+    if getattr(session, "_enable_fallback", None) is not False:
+        raise RuntimeError("automatic-ep-recovery-not-disabled")
+    return session
+
+
 def setup_paths():
     sys.path.insert(0, str(RUNTIME))
 
@@ -149,7 +162,8 @@ def real_main():
         sess_options.enable_profiling = True
         sess_options.profile_file_prefix = str(profiles / role)
         STATUS["session_attempts"] += 1
-        session = original_session_factory(path, sess_options=sess_options, providers=providers, **kwargs)
+        session = create_no_retry_session(original_session_factory, path,
+                                          sess_options=sess_options, providers=providers, **kwargs)
         if session.get_providers() != ["CUDAExecutionProvider", "CPUExecutionProvider"]:
             raise RuntimeError("effective-provider-contract")
         state["sessions"].append({"role": role, "session": session})
@@ -223,6 +237,8 @@ def real_main():
     startup = {"type": "benchmark-startup", "ok": True, "mode": "real-fp32",
                "initialization_ms": (time.monotonic()-began)*1000,
                "sessions": 3, "zero_warmups": 3, "zero_screen": state["zero_screen"],
+               "automatic_ep_recovery_enabled": False,
+               "fallback_disabled_before_warmups": True,
                "gpu": {"name": name, "driver": driver, "memory_mib": int(memory)},
                "cudnn_version": cudnn_version, "python": sys.version,
                "ort": ort.__version__, "numpy": np.__version__, "pillow": pillow_version,

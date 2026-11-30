@@ -3,8 +3,8 @@
   "saved_caps_verified": false,
   "remaining_credits_verified": false,
   "physical_browsing_verified": false,
-  "plan_sha256": "8c8e105027e3661bbaa36ad3fd40531f805ee1074fbe729ee30ab5efcc4ecf8e",
-  "file_lock_sha256": "51532e1c2ef9466ab9c128571a23cb33de9a0a44cd6ab3dcf3d76076abebcc07",
+  "plan_sha256": "8214ff91ee0a097a1bcf57fd19440e37e4640e8d4afd8dc48cd02f8229098533",
+  "file_lock_sha256": "ff48b251258aec1f87d7a7742966ab5878384f20f524277049a07103a9de94eb",
   "budget_evidence": {
     "path": "ROOT_MUST_SUPPLY_EXISTING_VERIFIED_RECEIPT",
     "sha256": "ROOT_MUST_SUPPLY"
@@ -19,5 +19,5 @@
     "start_ticks": 0,
     "nrestarts": 0
   },
-  "note": "This example is unapproved. Do not set true without the independently verified evidence and parent launch grant."
+  "note": "Overall work is user-authorized. This example is not an execution admission receipt: existing saved-cap/credit and physical prerequisites still need verified evidence and root review."
 }

@@ -354,6 +354,19 @@ def scoped_remote_cleanup_check(app_id):
             "verified_stopped": str(state).lower() == "stopped" and containers == []}
 
 
+def final_report_passed(report):
+    error_fields = ("error_type", "stop_error_type", "claim_context_error_type",
+                    "production_check_error_type")
+    return (not any(name in report for name in error_fields)
+            and report.get("owned_app_stop_returned") is True
+            and all(row["status"] == "complete" for row in report["rows"])
+            and report.get("remote_cleanup_verified") is True
+            and report.get("production_identity_unchanged") is True
+            and report.get("ephemeral_claim_context_closed") is True
+            and report.get("cleanup", {}).get("worker", {}).get("proc_absent") is True
+            and report.get("cleanup", {}).get("controller_thread_exited") is True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -364,7 +377,8 @@ def main():
         plan, corpus, lock = load_frozen()
         print(json.dumps({"source_frozen": True, "image_requests": 101, "model_sessions": 0,
                           "model_forwards": 0, "modal_imported": "modal" in sys.modules,
-                          "plan_sha256": lock["plan_sha256"], "launch_authorized": False}))
+                          "plan_sha256": lock["plan_sha256"], "launch_prerequisites_verified": False,
+                          "execution_admitted": False}))
         return
     if not args.execute_with_approval or not args.output:
         parser.error("Use --check or an explicit root-approved execution receipt and new output directory")
@@ -383,12 +397,7 @@ def main():
             cleanup = {"verified_stopped": False, "error_type": type(error).__name__}
         json_write(archive.root / "modal-cleanup.json", cleanup)
         report["remote_cleanup_verified"] = cleanup["verified_stopped"]
-    report["passed"] = (all(row["status"] == "complete" for row in report["rows"])
-                        and report.get("remote_cleanup_verified") is True
-                        and report.get("production_identity_unchanged") is True
-                        and report.get("ephemeral_claim_context_closed") is True
-                        and report.get("cleanup", {}).get("worker", {}).get("proc_absent") is True
-                        and report.get("cleanup", {}).get("controller_thread_exited") is True)
+    report["passed"] = final_report_passed(report)
     json_write(archive.root / "report.json", report)
     print(json.dumps({"diagnostic_passed": report["passed"], "new_release_qualification": False,
                       "app_id": report["app_id"], "complete_rows": sum(row["status"] == "complete" for row in report["rows"])}))

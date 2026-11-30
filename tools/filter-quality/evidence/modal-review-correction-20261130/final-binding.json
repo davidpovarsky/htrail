@@ -1,0 +1,21 @@
+{
+  "scope": "Documentation-only final binding after pure controls; all executable/control bytes and plan unchanged",
+  "control_receipt_sha256": "6c63732d1f613d3aa1054eb096a18ecf7e8d4dece3aad238c834d47b19ae6d40",
+  "tested_source_lock_sha256": "c2738ed0dd8838294c2dfc644162ed41c65f813f001cacc7657ab483ff6a235e",
+  "final_source_lock_sha256": "ff48b251258aec1f87d7a7742966ab5878384f20f524277049a07103a9de94eb",
+  "plan_sha256": "8214ff91ee0a097a1bcf57fd19440e37e4640e8d4afd8dc48cd02f8229098533",
+  "changed_locked_files": [
+    "README.md"
+  ],
+  "source_check": {
+    "source_frozen": true,
+    "image_requests": 101,
+    "model_sessions": 0,
+    "model_forwards": 0,
+    "modal_imported": false,
+    "plan_sha256": "8214ff91ee0a097a1bcf57fd19440e37e4640e8d4afd8dc48cd02f8229098533",
+    "launch_prerequisites_verified": false,
+    "execution_admitted": false
+  },
+  "no_repeated_process_or_model_tests": true
+}

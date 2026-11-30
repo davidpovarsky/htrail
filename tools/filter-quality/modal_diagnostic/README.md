@@ -3,6 +3,8 @@
 This package prepares the exact current direct image pipeline for a bounded
 performance diagnostic. It does not qualify the remote quality gate:
 remote80 remains36/40 ALLOW and35/40 BLOCK; native80 is separate.
+The user has authorized the overall work. Launch prerequisites remain unverified,
+so this diagnostic has not been admitted for execution.
 
 ## What can run now without models or account access
 
@@ -43,10 +45,16 @@ authorized build/start and must remain explicit in the receipt. This is a
 compatible metadata/ABI lock, not a claim that a container has been built.
 
 The legacy T4 worker is not imported or reused. All29 runtime files and the
-pinned classifier/model source are copied byte-identically. The only effective
+pinned classifier/model source are copied byte-identically. Within the product TOML, the only
 configuration change is provider priority CUDA then CPU. Image graphs, prompt
 bank, policy, thresholds and preprocessing remain unchanged. The existing
 three warmups are observed; no warmup or image forward is added.
+
+ORT automatic execution-provider recovery is disabled in the constructor with
+enable_fallback=False, then the public disable_fallback() method and effective
+1.27 flag are checked before any warmup. An EP failure propagates without hidden
+session recreation or forward retry. CUDA then CPU per-node provider priority
+is preserved; this is an accounting boundary, not a model or policy change.
 
 ## Exact bounded workflow
 
@@ -100,6 +108,10 @@ timeout, evidence failure, CPU-action difference, protected-byte difference or
 budget failure stops new submissions. Protected outputs must equal the already
 decoded retained CPU protected bytes; ALLOW preserves the source bytes.
 The unused native/remote threshold differences do not alter this benchmark.
+
+Final acceptance requires no recorded run, stop, claim-context or production-check
+error and explicit owned_app_stop_returned=True, as well as all existing row,
+cleanup and production gates. Completed image rows cannot mask a later timeout.
 
 The immutable 32MiB evidence budget includes original returned response bodies,
 profiles, rows and cleanup. App stop and scoped app/container CLI reads verify

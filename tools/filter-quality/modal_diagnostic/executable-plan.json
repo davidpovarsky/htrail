@@ -95,5 +95,26 @@
   "automatic_source_inclusion": false,
   "profile_temporary_files_max_bytes": 50331648,
   "dependency_versions_checked_at_startup": 16,
-  "system_cairo_version_checked_at_startup": true
+  "system_cairo_version_checked_at_startup": true,
+  "execution_admitted": false,
+  "authorization_scope": "User authorization for the overall task is recorded; root runtime admission still requires verified existing launch prerequisites.",
+  "final_acceptance": {
+    "forbidden_error_fields": [
+      "error_type",
+      "stop_error_type",
+      "claim_context_error_type",
+      "production_check_error_type"
+    ],
+    "requires_explicit_owned_app_stop": true,
+    "all_existing_row_cleanup_production_gates_preserved": true
+  },
+  "ort_automatic_ep_recovery": {
+    "enabled": false,
+    "constructor_enable_fallback": false,
+    "public_disable_fallback_called": true,
+    "cuda_then_cpu_node_assignment_preserved": true,
+    "source_evidence_sha256": "555392e035c32a0a4aba1adc2bee32311cc31dd9d49d8bb22dbec36a339d9ca1",
+    "effective_enable_fallback_required_value": false,
+    "effective_flag_checked_before_warmup": true
+  }
 }
