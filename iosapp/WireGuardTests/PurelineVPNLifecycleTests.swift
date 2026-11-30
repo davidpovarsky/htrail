@@ -285,6 +285,38 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         if case .localPending = subject.filtering {} else { XCTFail("Stale heartbeat accepted") }
     }
 
+    func testLocalReconnectCannotReuseThePreviousSessionsReadiness() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: Date(), engineHeartbeat: Date())
+        if case .localPolicyApplied = subject.filtering {} else { return XCTFail("Initial evidence missing") }
+        subject.requestDisconnect()
+        await eventually { fixture.stops == ["local"] }
+        fixture.emit(.local, .disconnected)
+        await eventually { subject.phase == .disconnected && !subject.busy }
+        subject.requestConnection(.local)
+        await eventually { fixture.starts == [.local] }
+        fixture.emit(.local, .connected)
+        await eventually { subject.phase == .connected && !subject.busy }
+        if case .localPending = subject.filtering {} else { XCTFail("Readiness from the stopped local session was reused") }
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: Date(), engineHeartbeat: Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("New current evidence did not restore readiness") }
+    }
+
+    func testPausedLocalMonitoringRequiresFreshEvidenceAfterResume() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: Date(), engineHeartbeat: Date())
+        subject.pauseMonitoring()
+        await subject.refresh()
+        if case .localPending = subject.filtering {} else { XCTFail("Resume republished cached readiness") }
+    }
+
     func testActiveProfileCannotBeReplaced() async {
         let fixture = VPNFixture(); fixture.emit(.remote, .connected)
         let subject = coordinator(fixture)
