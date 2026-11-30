@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": false,
+  "candidate_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/official-image-mixed-fp16-fp32-logits.onnx",
+  "candidate_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "conversion_receipt_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/conversion-receipt.json",
+  "conversion_receipt_sha256": "011283a9582a6e688f3160b1434454339315db35090dccede9ae856ac588e95b",
+  "source_v2_preserved_sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "reference_path": "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.embedding.npy",
+  "reference_file_sha256": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd",
+  "reference_raw_sha256": "b42fb38cd21305b8ff016d9b29aef9732a89968035220c1ed247235209dfb3d9",
+  "reference_original_graph_sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+  "input_kind": "all-zero",
+  "input_dtype": "float32",
+  "input_shape": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "input_sha256": "599c1bb5ffd4b87229a81958f33f1060821cd01cd7aa7ccafa0d862f4522f3f6",
+  "model_metadata": {
+    "name": "MobileCLIP2-S2 (official Apple)",
+    "role": "mobileCLIP2",
+    "adapter": "mobileclip2-image",
+    "runtimeFile": "official_mobileclip2_s2_image_encoder.onnx",
+    "runtimeSHA256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+    "bytes": 143048878,
+    "inputs": [
+      {
+        "name": "image",
+        "type": "tensor(float)",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "embedding",
+        "type": "tensor(float)",
+        "shape": [
+          1,
+          512
+        ]
+      }
+    ],
+    "classNames": [
+      "woman",
+      "man",
+      "uncertain",
+      "notPerson"
+    ],
+    "artifacts": [
+      {
+        "file": "official_mobileclip2_s2_prompt_embeddings.npz",
+        "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+        "bytes": 8864
+      }
+    ],
+    "source": "apple/MobileCLIP2-S2",
+    "revision": "72424e7025436db18f15c3eff6ee8c7c15ad4481",
+    "sourceSHA256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f"
+  },
+  "maximum_sessions": 1,
+  "maximum_forwards": 1,
+  "maximum_image_calls": 0,
+  "warmups": 0,
+  "minimum_cosine": 0.9999,
+  "minimum_host_mem_available_bytes": 2147483648,
+  "unit": "pureline-fp16-logits-zero-20261130-01.service",
+  "cpu_quota_percent": 100,
+  "memory_high": 805306368,
+  "memory_max": 1073741824,
+  "tasks_max": 64,
+  "oom_score_adj": 700,
+  "oom_policy": "stop",
+  "runtime_max_seconds": 90,
+  "output_root": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen",
+  "pinned_files": {
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/screen_fp16_logits_zero.py": "c396a5d3d4089154decae0739d9136be027cff453e795ca721f0f5c17736a604",
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/repair_fp16_logits.py": "a34480eeee7dffa8f808b747617c970873323eb10af43b9ec313fdb1fd88d84e",
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/conversion-receipt.json": "011283a9582a6e688f3160b1434454339315db35090dccede9ae856ac588e95b",
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.json": "ebb0cac6b8a2cc2461e2b0556a0fefad192a650741ea8e71b24c9e019e1211e7"
+  },
+  "qualifies": "Only this fixed zero-input numerical screen; not image accuracy, speed, Pangea, gallery, release or production",
+  "stops": "One session/one forward only; no retry/variant after invalid output, cosine below0.9999, source mismatch or resource guard",
+  "independent_of_fifth80": true,
+  "policy_prompts_labels_changed": false,
+  "all_initializer_bits_unchanged_from_failed_v2": true
+}
