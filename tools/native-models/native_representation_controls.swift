@@ -266,6 +266,24 @@ private func rgb(_ image: CGImage) throws -> [UInt8] {
                 return metrics
             }
         }
+        await record("svg-unused-canonical-namespace-alias-preserves-render") {
+            let plain = "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect width='16' height='16' fill='red'/></svg>"
+            let alias = plain.replacingOccurrences(of: " width='16'", with: " xmlns:svg='http://www.w3.org/2000/svg' width='16'", range: plain.range(of: " width='16'"))
+            let expected = try PurelineSVGRasterizer.render(Data(plain.utf8), limits: .init())
+            let calls = Calls(), result = try await inspect(Data(alias.utf8), mime: "image/svg+xml", calls: calls)
+            guard let normalized = result.output else { throw TestFailure.assertion("missing namespace-alias PNG") }
+            try expect(result.allowed && normalized == expected, "unused canonical namespace changed pixels")
+            return ["classifierCalls": await calls.hashes.count, "outputSHA256": sha(normalized)]
+        }
+        await record("svg-redefined-namespace-alias-rejected") {
+            let data = Data("<svg xmlns='http://www.w3.org/2000/svg' xmlns:svg='https://fixture.invalid/' width='16' height='16'><rect width='16' height='16'/></svg>".utf8)
+            let calls = Calls()
+            do { _ = try await inspect(data, mime: "image/svg+xml", calls: calls); throw TestFailure.expectedFailure }
+            catch is PurelineSVGRasterizer.Failure { }
+            let count = await calls.hashes.count
+            try expect(count == 0, "noncanonical namespace reached classifier")
+            return ["classifierCalls": count]
+        }
         let negativeBodies: [(String, String)] = [
             ("script", "<script>alert(1)</script>"),
             ("event", "<rect width='10' height='10' onclick='x()'/>"),
