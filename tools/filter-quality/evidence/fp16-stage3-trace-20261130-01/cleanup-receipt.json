@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-11-30T11:58:59.143312+00:00",
+  "unit": "pureline-fp16-stage3-zero-20261130-01.service",
+  "unit_state": {
+    "MainPID": "0",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "owned_pid": 68640,
+  "owned_start_ticks": "756696345",
+  "owned_pid_absent": true,
+  "owned_pid_start_identity_absent": true,
+  "cgroup_absent": true,
+  "remaining_owned_pids": [],
+  "production": {
+    "MainPID": "2286638",
+    "Result": "success",
+    "NRestarts": "2",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/system.slice/pureline-poc.service",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "production_start_ticks": "743462794",
+  "production_pid_start_unchanged": true,
+  "run_receipt_sha256": "a424d9284fd83fc99535ca8b0e07b0e11e751bf3fc0eeb741081596c364c9b9a",
+  "memory_peak_bytes": 265035776,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "cpu_slot_released": true
+}

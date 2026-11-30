@@ -9,13 +9,13 @@ There is exactly one planned session and one all-zero float32 forward, without w
 ## Source and arithmetic identity
 
 The retained compatible-schema trace graph has SHA256
-\`eb6e21c9cb1e1c333f8d162b5d6127dea3254a1eacaf81aced3179a3dbb6c905\`.
+`eb6e21c9cb1e1c333f8d162b5d6127dea3254a1eacaf81aced3179a3dbb6c905`.
 The new instrumentation graph has SHA256
-\`146bc73c80725dbaae9efc7a8c3556e8e98c38a9d8c3835a2fef9f9edf6a60c7\`
+`146bc73c80725dbaae9efc7a8c3556e8e98c38a9d8c3835a2fef9f9edf6a60c7`
 and occupies 86,167,051 bytes.
 
 Only diagnostic output declarations and 14 previously absent value-info descriptors were added or replaced. The original embedding declaration is byte-identical. The core graph, including all operators, inputs, initializers, attributes, opsets, functions and all other metadata, is byte-identical after removing those expressly permitted annotations. Its comparison digest is
-\`c26a0ee51fb24718edeb8e16728b5a456c3edf9b759ca9798ee86d9b47757f6e\`.
+`c26a0ee51fb24718edeb8e16728b5a456c3edf9b759ca9798ee86d9b47757f6e`.
 The preparation passed ONNX checking.
 
 The complete retained-output budget is 76 outputs / 10,010,688 bytes:
@@ -33,7 +33,7 @@ The frozen upper bound is 12 MiB (12,582,912 bytes), approved before execution. 
 The preparation receipt records each tensor's type, shape, rule, operator digest and parent descriptors; initializer digests are included where relevant. No runtime output was used to infer a shape.
 
 - Five missing layout/Conv values are recovered by forward or inverse bijective Transpose using an already declared concrete tensor shape.
-- The remaining SE Conv uses the actual ONNX Runtime1.27 registered \`com.microsoft::NhwcFusedConv\` schema: input NHWC[1,1,1,640], FP16 filter[160,640,1,1], bias[160], zero pads, unit strides/dilations, group1 and Relu imply FP16[1,1,1,160].
+- The remaining SE Conv uses the actual ONNX Runtime1.27 registered `com.microsoft::NhwcFusedConv` schema: input NHWC[1,1,1,640], FP16 filter[160,640,1,1], bias[160], zero pads, unit strides/dilations, group1 and Relu imply FP16[1,1,1,160].
 - The MatMul input Cast preserves [1,640,64] and explicitly selects FP32.
 - Three Split outputs use the exact axis2 and constant lengths[1,1,1], giving FP16[1,64,1,20,32].
 - The Squeeze removes the exact singleton axis2, giving FP16[1,64,20,32].
@@ -53,9 +53,9 @@ Causal use requires byte identity for all three pinned anchors:
 
 | Anchor | Expected raw SHA256 |
 | --- | --- |
-| Stage2 endpoint | \`a6f683c29d177eb6cf49299c940fc8eb84214fc940edd2a91b1ce3c5dbdb2fc3\` |
-| Stage3 block3 endpoint | \`40a20bef8d5e7ae44df1c18f49e57d764d680a9fe43fb70bfb9f5653e47c37fd\` |
-| Embedding | \`34f4b3efd43fd77d16449c5a4fbf63efdf2ed14022e3f5619f8f3ced7a50e104\` |
+| Stage2 endpoint | `a6f683c29d177eb6cf49299c940fc8eb84214fc940edd2a91b1ce3c5dbdb2fc3` |
+| Stage3 block3 endpoint | `40a20bef8d5e7ae44df1c18f49e57d764d680a9fe43fb70bfb9f5653e47c37fd` |
+| Embedding | `34f4b3efd43fd77d16449c5a4fbf63efdf2ed14022e3f5619f8f3ced7a50e104` |
 
 Every output is retained as a raw NPY file with a digest and finite/NaN/infinity/range counts. The first nonfinite observed output in the selected interval is reported together with its producer and the available parent/initializer statistics.
 
@@ -63,11 +63,11 @@ Matching anchors are necessary but do not prove that exposing outputs leaves eve
 
 ## Artifacts
 
-- Preparation: \`tools/filter-quality/prepare_stage3_trace.py\`
-- Static topology: \`tools/filter-quality/describe_stage3_trace.py\`
-- One-zero runner: \`tools/filter-quality/trace_fp16_stage3_zero.py\`
-- Review plan: \`tools/filter-quality/plans/fp16-stage3-zero-trace-20261130-01.json\`
-- Preparation, topology, dispatch and source-unit cleanup receipts: \`tools/filter-quality/evidence/fp16-stage3-trace-20261130-01/\`
-- Earlier incomplete source inventory: \`tools/filter-quality/evidence/fp16-stage3-boundary-shapes-20261130.json\`
+- Preparation: `tools/filter-quality/prepare_stage3_trace.py`
+- Static topology: `tools/filter-quality/describe_stage3_trace.py`
+- One-zero runner: `tools/filter-quality/trace_fp16_stage3_zero.py`
+- Review plan: `tools/filter-quality/plans/fp16-stage3-zero-trace-20261130-01.json`
+- Preparation, topology, dispatch and source-unit cleanup receipts: `tools/filter-quality/evidence/fp16-stage3-trace-20261130-01/`
+- Earlier incomplete source inventory: `tools/filter-quality/evidence/fp16-stage3-boundary-shapes-20261130.json`
 
 Production remains PID2286638 / NRestarts2 / active-running. Source-only units have exited and their cgroups are absent.
