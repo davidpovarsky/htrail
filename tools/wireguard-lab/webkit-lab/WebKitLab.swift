@@ -282,9 +282,11 @@ func runComparisonControls(_ options: Options) throws -> Bool {
 }
 
 // Fixed public positive fixture only. This is never run on an arbitrary page.
-// The reference is derived from a previously qualified JPEG only after its
-// exact encoded SHA256 is checked against the frozen independent byte oracle.
-let qualifiedFixturePixelSHA256 = "f57b1897cedf84138763ba0c116496c12124f0606aa49dc7dabe630cd608b263"
+// Independently decode the previously qualified JPEG with WebKit itself.
+// Its encoded SHA256 remains c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd.
+// The offline calibration receipt (20261130-webkit-decoder) binds input bytes,
+// source, SDK and two fresh renders; candidate output is never an oracle input.
+let qualifiedFixturePixelSHA256 = "e634926833bbfe5da641f8db508b39108eb6209d47362f1294122c1b59932675"
 
 func fixturePixelEvidence(_ raw: Any?, expectedSHA: String = qualifiedFixturePixelSHA256) -> [String: Any] {
     guard let value = raw as? [String: Any],

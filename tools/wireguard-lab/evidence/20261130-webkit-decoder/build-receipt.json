@@ -1,0 +1,27 @@
+{
+  "source_sha256": "4edae5cb448a23e441b6dd5680b15acfcfa897425e6b579aabb42df0217f72e5",
+  "compile_exit": 1,
+  "elapsed_seconds": 4.917019583,
+  "disk_before_bytes": 11090243584,
+  "disk_after_bytes": 10823426048,
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "5",
+    "-O",
+    "-module-cache-path",
+    "/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache",
+    "-framework",
+    "AppKit",
+    "-framework",
+    "WebKit",
+    "-framework",
+    "CryptoKit",
+    "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.swift",
+    "-o",
+    "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels"
+  ],
+  "plan_sha256": "06f3e34cd1a3b826bd8c2bac143c4eb69056974e9e0c4863f28df491590476c5",
+  "compiler_output": "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.swift:167:1: error: 'main' attribute cannot be used in a module that contains top-level code\n  1 | // Offline decoder calibration for bounded, independently hash-qualified fixtures.\n    | |- note: top-level code defined in this source file\n    | `- note: pass '-parse-as-library' to compiler invocation if this is intentional\n  2 | // No candidate response may become a reference through this program.\n  3 | import AppKit\n    :\n165 | }\n166 | \n167 | @main struct Main {\n    | `- error: 'main' attribute cannot be used in a module that contains top-level code\n168 |     @MainActor static func main() {\n169 |         do {\n"
+}
