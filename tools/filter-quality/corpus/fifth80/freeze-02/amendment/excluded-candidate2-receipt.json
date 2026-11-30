@@ -1,0 +1,136 @@
+{
+  "schema": 2,
+  "choice": {
+    "key": "allow-portrait-p05",
+    "candidate": 2,
+    "width": 960
+  },
+  "source": {
+    "index": 2,
+    "requested_file": "File:Qasim with abdus salam (cropped).jpg",
+    "canonical_file": "File:Qasim with abdus salam (cropped).jpg",
+    "file_page_id": 15206269,
+    "info": {
+      "size": 84988,
+      "width": 436,
+      "height": 457,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Qasim_with_abdus_salam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 960,
+      "thumbheight": 1006,
+      "thumbattribs": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Qasim_with_abdus_salam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 960,
+        "height": 1006
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Qasim_with_abdus_salam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Qasim_with_abdus_salam_(cropped).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15206269",
+      "sha1": "a7474631abbb3f7da046ae04bc913e07c958a6fe",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2011-05-14 18:47:16",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Qasim with abdus salam (cropped)",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Abdus Salam|CC-Zero|Syed Qasim Mahmood|Self-published work",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Qasim with abdus salam",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "29 December 2010 (original upload date)",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a href=\"https://en.wikipedia.org/wiki/User:Asimqalmqar\" class=\"extiw\" title=\"en:User:Asimqalmqar\">Asimqalmqar</a> (<a href=\"https://en.wikipedia.org/wiki/User_talk:Asimqalmqar\" class=\"extiw\" title=\"en:User talk:Asimqalmqar\">talk</a>) (<a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/w/index.php?title=Special:Listfiles&amp;user=Asimqalmqar\" href=\"https://commons.wikimedia.org/w/index.php?title=Special:Listfiles&amp;user=Asimqalmqar\">Uploads</a>)",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<a href=\"https://en.wikipedia.org/wiki/User:Asimqalmqar\" class=\"extiw\" title=\"en:User:Asimqalmqar\">Asimqalmqar</a> (<a href=\"https://en.wikipedia.org/wiki/User_talk:Asimqalmqar\" class=\"extiw\" title=\"en:User talk:Asimqalmqar\">talk</a>) (<a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/w/index.php?title=Special:Listfiles&amp;user=Asimqalmqar\" href=\"https://commons.wikimedia.org/w/index.php?title=Special:Listfiles&amp;user=Asimqalmqar\">Uploads</a>)",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "CC0",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Creative Commons Zero, Public Domain Dedication",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseUrl": {
+          "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+          "value": "True",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "cc0",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "mime": "image/jpeg"
+    },
+    "discovery": "v2-fixed-bitmap-search",
+    "metadata_reused_from": "/srv/pureline-poc/quality-20261128/fifth80-acquisition-20261129-01/metadata/allow-portrait-p05.json",
+    "metadata_reused_sha256": "eb01dd60547d915c8dd690244a636a6e126e27d0b4cb16e92404c63f77a1cc5e"
+  },
+  "metadata_sha256": "5939b0a28fa79590c17dd9ad7811f7aa5840b49667cd906ba2a825cb8dd0cc1b",
+  "protocol_v2_sha256": "0f692355ac9a2fdaf03321473baaab56565fa97b390c8cf37113b280577e45c5",
+  "plan_sha256": "55e3da27f3e68de6c7d7368a1f55dc48a1c30c45b4fccf85242f197d11554ae5",
+  "publisher_thumbnail": null,
+  "visual_label_review": "pending",
+  "predictions": 0,
+  "acquired_utc": "2026-11-29T03:56:44.437482+00:00",
+  "metadata_version": 2,
+  "request": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Qasim_with_abdus_salam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "kind": "asset",
+    "tag": "v2-allow-portrait-p05-c2-w960",
+    "started_utc": "2026-11-29T03:56:44.437518+00:00",
+    "received_bytes": 84988,
+    "status": "ok",
+    "final_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Qasim_with_abdus_salam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "http_status": 200,
+    "content_type": "image/jpeg",
+    "sha256": "5d96c399cf6229c9c76b2e9f18ecb8152d53c7fe65d279bb49a98357f4a3114a",
+    "finished_utc": "2026-11-29T03:56:45.427753+00:00"
+  },
+  "received_sha256": "5d96c399cf6229c9c76b2e9f18ecb8152d53c7fe65d279bb49a98357f4a3114a",
+  "asset_path": "/srv/pureline-poc/quality-20261128/fifth80-acquisition-20261129-01/assets-v2/allow-portrait-p05-c2-w960.jpg",
+  "prior_exact_hash_duplicate": false
+}

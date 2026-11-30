@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T03:33:51.316892+00:00",
+  "authorization": "Root approved one final allocation revision before any predictions, preserving strict source/geometry rules and all prior failures.",
+  "candidate_model_predictions_on_new_sources": 0,
+  "reason": "Fixed primary/reserve acquisition and v3 biography leads supply only5/6ALLOW and7/8BLOCK fullbody sources. Head/torso portraits were not relabeled as fullbody.",
+  "v1_protocol_sha256": "3c74330a106f74abed60e47f1d1e34f7b39e12072779874501940b8526f539f1",
+  "v2_protocol_sha256": "0f692355ac9a2fdaf03321473baaab56565fa97b390c8cf37113b280577e45c5",
+  "v3_protocol_sha256": "22098f372f24d258e5dafad7cd9748e905e7a1c3975db5284f4f4d2b1f30ff11",
+  "primary_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "strata": {
+    "allow-portrait": 9,
+    "allow-fullbody": 5,
+    "allow-group": 6,
+    "allow-illustration": 6,
+    "allow-nature": 7,
+    "allow-object": 7,
+    "block-portrait": 9,
+    "block-fullbody": 7,
+    "block-group": 10,
+    "block-illustration": 10,
+    "block-complex-scene": 4
+  },
+  "only_added_reserve_seeds": [
+    "allow-portrait-r02",
+    "block-portrait-r02"
+  ],
+  "named_sources": [
+    "C. V. Raman",
+    "Barbara McClintock"
+  ],
+  "selection": "Use exactly the already captured second portrait reserves, in their existing fixed candidate order. No new search, no model output, no geometry relaxation. Existing retained sources stay unchanged.",
+  "unchanged": [
+    "explicit public-source policy labels plus full-canvas assistant review",
+    "strict fullbody and group rules",
+    "all previous ambiguity/rejection/failed HTTP and QA receipts",
+    "exact/source-family deduplication against649earlier references",
+    "40/40denominators and>=36/40each acceptance",
+    "first2retained sources per11strata at API128request(actual250standard)",
+    "all nonquality release gates"
+  ],
+  "limits": "Purposeful public-source stratification;14fullbody target reduced to12/80(15%), portraits18/80(22.5%), groups16/80(20%), illustrations16/80(20%), nature7/80(8.75%), objects7/80(8.75%), complex4/80(5%). No probability-sample or universal internet claim.",
+  "after_predictions": "No further sampling revisions, removals, relabels or replacements based on predictions. A new algorithm requires separately frozen validation; all this set results remain.",
+  "final_manifest_pending": true,
+  "inference_authorization": false
+}

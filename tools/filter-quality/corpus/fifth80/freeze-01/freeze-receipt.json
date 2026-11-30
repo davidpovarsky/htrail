@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T03:47:51.627759+00:00",
+  "finished_utc": "2026-11-29T03:48:03.434119+00:00",
+  "source_sha256": "d8d9d38503b482b30109787d5b798cc098668b9a8e0d31ca10e8e5c184c2aaa2",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "pillow": "12.3.0",
+  "models_imported_or_called": 0,
+  "new_network_calls": 0,
+  "selected_inputs": 80,
+  "all_exact_byte_hashes_verified": true,
+  "class_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "strata": {
+    "allow-portrait": 9,
+    "allow-fullbody": 5,
+    "allow-group": 6,
+    "allow-illustration": 6,
+    "allow-nature": 7,
+    "allow-object": 7,
+    "block-portrait": 9,
+    "block-fullbody": 7,
+    "block-group": 10,
+    "block-illustration": 10,
+    "block-complex-scene": 4
+  },
+  "manifest_sha256": "ebc282b7ebddf8acd6d75e77d8549bad6e9bbf5e8096b4bcbe13835feafeab51",
+  "source_archive_sha256": "d76d111077a436f66df5b95173626f1556fd84e6f6669c24697b17909c186683",
+  "qa_pages": 10,
+  "passed_acquisition_byte_source_checks": true,
+  "root_visual_review_pending": true,
+  "inference_authorized": false
+}

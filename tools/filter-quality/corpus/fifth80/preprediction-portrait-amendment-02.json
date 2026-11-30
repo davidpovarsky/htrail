@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-29T04:03:48.367726+00:00",
+  "stage": "explicit-preprediction-amendment-after-source-QA-before-any-model-result",
+  "predictions_on_all_new_sources": 0,
+  "root_authorized": true,
+  "root_full_canvas_QA_approved": true,
+  "approval_scope": "Parent explicitly approved exact Fred671835 public canvas: single head/torso portrait, no other person fragments, consistent with captured source. All ten original sheets were reviewed, with no additional eligibility concern.",
+  "first_manifest_sha256": "ebc282b7ebddf8acd6d75e77d8549bad6e9bbf5e8096b4bcbe13835feafeab51",
+  "first_selection_review_sha256": "29b18f69c294ca6f6390d37ae4154cc1b121b1bbc77404d4bb931afd339a498f",
+  "new_selection_review_file": "final-selection-review-02.json",
+  "new_selection_review_sha256": "bc5de93996e84c067293089ad7b4290afd8d21f86b1b86af6c6d38c8b52fe591",
+  "changed_case_id": "fifth-05",
+  "old_input": {
+    "key": "allow-portrait-p05",
+    "candidate": 0,
+    "sha256": "83630ded6c8054a5b51db97b404ea8b2fd6bccfd74851d2838d0d222ebc7aed9",
+    "bytes": 403523,
+    "source_file": "File:Abdus Salam 1987.jpg",
+    "status": "retained outside accepted primary set; additional subject not source-grounded"
+  },
+  "next_fixed_same_seed_attempts": [
+    {
+      "candidate": 1,
+      "sha256": "b1e2bfa1ed1f21d2ed5d899687e8569f62dd16ec11e80761a91972cb67a6ede8",
+      "status": "same partial background scope remains"
+    },
+    {
+      "candidate": 2,
+      "sha256": "5d96c399cf6229c9c76b2e9f18ecb8152d53c7fe65d279bb49a98357f4a3114a",
+      "status": "two subjects, second subject not sufficiently grounded"
+    },
+    {
+      "candidate": 3,
+      "status": "same source as0; not re-requested"
+    }
+  ],
+  "replacement": {
+    "key": "allow-fullbody-p03",
+    "candidate": 0,
+    "metadata_version": 2,
+    "width_request": 960,
+    "sha256": "67183575a8263d477311005230767ee74f44fd2fe1eccd52d0309290f6c413b3",
+    "bytes": 109230,
+    "dimensions": [
+      960,
+      987
+    ],
+    "format": "JPEG",
+    "source_file": "File:Astaire, Fred - Never Get Rich.jpg",
+    "source_file_page_id": 14853158,
+    "description_url": "https://commons.wikimedia.org/wiki/File:Astaire,_Fred_-_Never_Get_Rich.jpg",
+    "source_caption": "Studio publicity portrait for film You'll Never Get Rich(1941).",
+    "source_license": "Public domain",
+    "biography_page_id": 64962,
+    "biography_url": "https://en.wikipedia.org/wiki/Fred_Astaire",
+    "acquired_utc": "2026-11-29T03:23:07.343987+00:00",
+    "asset_receipt_sha256": "c52c3c8d1b01d185361d906ae907aafd831c42513b8380f103db6e355ef2f21d",
+    "metadata_sha256": "815c3ef4a84fe8e8effb6b43ae49b0a5bd2170d2985bcb4a3622578bcb39a11a",
+    "original_seed_stratum": "allow-fullbody",
+    "retained_prior_geometry_failure": "Head/torso portrait does not satisfy fullbody; that requirement remains unchanged.",
+    "primary_stratum": "allow-portrait",
+    "expected": "allow",
+    "new_source_search": false,
+    "local_crop_resize_or_transcode": false
+  },
+  "membership_assertion": "Exactly79 other case selections and labels remain byte-for-byte equal; total80,40ALLOW40BLOCK,9ALLOWportraits,5ALLOWfullbody. IDs must always be bound to the manifest SHA because fifth-05 source changes only in this explicit preprediction version.",
+  "after_prediction_rule": "No sampling amendment, removal, relabel or replacement based on model output. Preserve all results and prior failed gates.",
+  "acceptance_unchanged": {
+    "allow_correct_min": 36,
+    "allow_n": 40,
+    "valid_positive_block_correct_min": 36,
+    "block_n": 40,
+    "placeholder_not_recognition": true
+  },
+  "rendering": "Initial ten sheets plus exact replacement canvas were viewed by parent. Regenerating the changed first sheet is held until the Oracle timing slot is released; this does not authorize model inference."
+}
