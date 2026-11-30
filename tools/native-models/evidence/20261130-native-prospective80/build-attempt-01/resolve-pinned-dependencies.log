@@ -1,0 +1,34 @@
+{"managed_build": {"workspace": "/Users/m1/builds/pureline-wireguard-app-20261127", "workspace_lock_key": "2bf477f6a7560eb41b8d7758.workspace.lock", "project": "pureline", "profile": "native-prospective80-7405261", "job_key": "dba988bf1f980ff6fe2eb301", "package_key": "148efeab947413034e1f0440", "derived": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301", "sources": "/Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301", "packages": "/Users/m1/caches/managed/packages/148efeab947413034e1f0440"}, "available_bytes": 5949206528}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj -scheme HTTrailRuntimeTests -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -skipPackageUpdates -configuration Debug -destination "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7" -jobs 4 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -collect-test-diagnostics never -resolvePackageDependencies -derivedDataPath /Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301 -packageCachePath /Users/m1/caches/managed/packages/148efeab947413034e1f0440
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+    ONLY_ACTIVE_ARCH = YES
+
+Resolve Package Graph
+
+Fetching from https://github.com/swhitty/SwiftDraw.git
+
+Creating working copy of package ‘SwiftDraw’
+
+Checking out 184372f0b9ca3f2b416e51e869ca93cfaed5c8a9 of package ‘SwiftDraw’
+
+
+Resolved source packages:
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 3.15.1
+  swift-nio-ssl: https://github.com/apple/swift-nio-ssl.git @ 2.37.1
+  SwiftDraw: https://github.com/swhitty/SwiftDraw.git @ 184372f
+  WireGuardKit: /Users/m1/builds/pureline-wireguard-app-20261127/Packages/PurelineWireGuard
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.27.0
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.6.0
+  HTTrail: /Users/m1/builds/pureline-wireguard-app-20261127
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.101.0
+  swift-certificates: https://github.com/apple/swift-certificates.git @ 1.19.1
+  swift-system: https://github.com/apple/swift-system.git @ 1.7.2
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.1
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.0
+
+resolved source packages: swift-crypto, swift-nio-ssl, SwiftDraw, WireGuardKit, FlyingFox, swift-collections, HTTrail, swift-nio, swift-certificates, swift-system, swift-asn1, swift-atomics
