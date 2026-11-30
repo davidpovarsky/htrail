@@ -340,6 +340,12 @@ final class PurelineVPNCoordinator: ObservableObject {
             }
         }
         if selectedMode == .local {
+            // Preference refresh may occur after the app was suspended while
+            // the cached heartbeat aged. Revalidate before republishing it.
+            if case .localPolicyApplied(let heartbeat) = localEvidence,
+               !(0...6).contains(Date().timeIntervalSince(heartbeat)) {
+                localEvidence = .localPending("The local engine heartbeat is delayed. Its current operation has not been verified.")
+            }
             filtering = fresh.status(.local) == .connected ? localEvidence : .off
         } else if fresh.status(.remote) != .connected { filtering = .off }
     }
@@ -403,6 +409,9 @@ final class PurelineVPNCoordinator: ObservableObject {
         statisticsWatchdog?.cancel(); statisticsWatchdog = nil
         healthTask?.cancel(); healthTask = nil
         remoteHealth = nil
+        // Readiness belongs to the observed connection epoch, just like
+        // remote health. A reconnect must obtain current local evidence.
+        localEvidence = .localPending("Waiting for the local extension's current status.")
         filtering = .off
     }
 
