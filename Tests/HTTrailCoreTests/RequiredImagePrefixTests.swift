@@ -28,6 +28,27 @@ final class RequiredImagePrefixTests: XCTestCase {
         }
     }
 
+    func testLateISOImageBrandCannotBeReleasedAfterThirtyTwoBytes() throws {
+        let data = Data([0, 0, 0, 80]) + Data("ftypisom".utf8) + Data(repeating: 0, count: 4)
+            + Data(repeating: 120, count: 60) + Data("avif".utf8)
+        XCTAssertEqual(data.count, 80)
+        for split in 12..<80 {
+            let owner = try RequiredImagePrefix(headers: [])
+            XCTAssertEqual(try owner.append(Data(data.prefix(split))), .pending)
+            XCTAssertEqual(try owner.append(Data(data.dropFirst(split)), final: true), .image("image/avif"))
+            owner.release()
+        }
+    }
+
+    func testFinalTransportChunkDoesNotMakeTruncatedDecodedPrefixComplete() throws {
+        let budget = RequiredImagePrefixBudget()
+        let owner = try RequiredImagePrefix(headers: [], budget: budget)
+        XCTAssertThrowsError(try owner.append(Data(repeating: 32, count: 512) + Data("<svg/>".utf8), final: true))
+        owner.release()
+        XCTAssertEqual(budget.snapshot.owners, 0)
+        XCTAssertEqual(budget.snapshot.bytes, 0)
+    }
+
     func testNonImageEncodedPrefixIsByteIdenticalAndNotAnImageVerdict() throws {
         for encoding in ["gzip", "deflate"] {
             let data = fixture("text", encoding)

@@ -174,7 +174,11 @@ final class RequiredImagePrefix {
         } else {
             decoded = Data(encoded.prefix(Self.maximumDecodedBytes))
         }
-        kind = try Self.classify(decoded, final: final)
+        // A final transport chunk is not a complete decoded prefix when the
+        // decoder stopped at its output cap. Otherwise 512 spaces followed by
+        // an SVG (including in gzip) could be released as an empty nonimage.
+        let completePrefix = final && (inflater.map { $0.ended } ?? (decoded.count == encoded.count))
+        kind = try Self.classify(decoded, final: completePrefix)
         if kind == .pending && (decoded.count >= Self.maximumDecodedBytes || encoded.count >= Self.maximumEncodedBytes) {
             throw RequiredImagePrefixFailure.undecidedLimit
         }
@@ -253,12 +257,20 @@ final class RequiredImagePrefix {
             return .image("image/webp")
         }
         if p.count >= 12, p[4..<8].elementsEqual("ftyp".utf8) {
-            let brands = stride(from: 8, to: min(p.count, 32) - 3, by: 4)
+            let declared = p[0..<4].reduce(0) { ($0 << 8) | Int($1) }
+            guard declared >= 16, declared.isMultiple(of: 4) else { throw RequiredImagePrefixFailure.undecidedLimit }
+            // Compatible image brands may occur after byte 32. Inspect the
+            // bounded complete ftyp box before ruling an ISO container out.
+            let end = min(p.count, declared)
+            let brands = stride(from: 8, to: end - 3, by: 4).filter { $0 != 12 }
                 .map { String(bytes: p[$0..<($0 + 4)], encoding: .ascii) ?? "" }
             if brands.contains(where: { ["avif","avis"].contains($0) }) { return .image("image/avif") }
             if brands.contains(where: { ["heic","heix","hevc","hevx"].contains($0) }) { return .image("image/heic") }
             if brands.contains(where: { ["mif1","msf1"].contains($0) }) { return .image("image/heif") }
-            if p.count < 32 && !final { return .pending }
+            if p.count < declared {
+                if final { throw RequiredImagePrefixFailure.undecidedLimit }
+                return .pending
+            }
         }
         // UTF-16/32 XML cannot be safely classified by this UTF-8 prolog parser.
         if p.starts(with: [0xff,0xfe]) || p.starts(with: [0xfe,0xff]) || p.starts(with: [0,0,0xfe,0xff]) {
