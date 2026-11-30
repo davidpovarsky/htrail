@@ -1,0 +1,242 @@
+{
+  "cache_rows_after_external": 0,
+  "cache_rows_after_inline": 0,
+  "cache_rows_before": 0,
+  "checks": [
+    {
+      "bytes": 254,
+      "curl_exit": 0,
+      "document_routed_and_contained": true,
+      "elapsed_seconds": 0.231789333,
+      "embedded_original_hashes": [],
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-security-policy": "img-src http: https:",
+        "content-type": "text/html; charset=utf-8",
+        "x-pureline-embedded-images": "routed-and-contained",
+        "x-pureline-inline-fixture-sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+      },
+      "http_status": "200",
+      "mode": "inline",
+      "routed_image_count": 1,
+      "sha256": "5d97ce79416dbbdb55c826ed5635fff75a58834d41e9a8cef5d5195917db680f",
+      "unmodified_original_delivered": false
+    },
+    {
+      "bytes": 1009,
+      "curl_exit": 0,
+      "elapsed_seconds": 1.020121333,
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-type": "image/jpeg",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "miss",
+        "x-local-image-filter-reason": "policy"
+      },
+      "http_status": "200",
+      "known_qualified_blur": true,
+      "mode": "embedded",
+      "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd"
+    },
+    {
+      "bytes": 1009,
+      "curl_exit": 0,
+      "elapsed_seconds": 0.162493666,
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-type": "image/jpeg",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "hit",
+        "x-local-image-filter-reason": "policy"
+      },
+      "http_status": "200",
+      "known_qualified_blur": true,
+      "mode": "embedded-repeat",
+      "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd",
+      "verified_embedded_cache_hit": true
+    },
+    {
+      "bytes": 1813,
+      "curl_exit": 0,
+      "elapsed_seconds": 0.15967320799999998,
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-type": "image/png",
+        "x-local-image-filter": "replace",
+        "x-local-image-filter-cache": "miss",
+        "x-local-image-filter-reason": "embedded-image-unavailable"
+      },
+      "http_status": "200",
+      "mode": "unknown",
+      "sha256": "3a3236374cf9f5fe293cc5f4d2b2ee51e845429237cc5be7d9b353f01bbf4c1c",
+      "valid_generated_placeholder": true
+    },
+    {
+      "bytes": 1009,
+      "curl_exit": 0,
+      "elapsed_seconds": 0.158594708,
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-type": "image/jpeg",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "hit",
+        "x-local-image-filter-reason": "policy"
+      },
+      "http_status": "200",
+      "known_qualified_blur": true,
+      "mode": "external",
+      "qualified_public_replacement": {
+        "bytes": 1009,
+        "mime": "image/jpeg",
+        "path": "/Users/m1/builds/pureline-acceptance-20261128/inline-routing-29-05/qualified-public-replacement.bin",
+        "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd"
+      },
+      "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd"
+    },
+    {
+      "bytes": 1009,
+      "curl_exit": 0,
+      "elapsed_seconds": 0.153596125,
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-type": "image/jpeg",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "hit",
+        "x-local-image-filter-reason": "policy"
+      },
+      "http_status": "200",
+      "known_qualified_blur": true,
+      "mode": "misdeclared",
+      "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd"
+    }
+  ],
+  "collection_complete": true,
+  "external_filter_control_passed": true,
+  "finished_utc": "2026-11-30T11:21:31.800620+00:00",
+  "health": {
+    "bytes": 229,
+    "curl_exit": 0,
+    "elapsed_seconds": 0.16625287500000002,
+    "error_bytes_discarded": 0,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "health": {
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "ready": true,
+      "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+      "schema": 1,
+      "timestamp": 1796037681
+    },
+    "http_status": "200",
+    "mode": "health",
+    "sha256": "f04b8dd4720e18b53bde1f099ae8da6b4abc1b418e0200fb49620388c71781f3",
+    "verified": true
+  },
+  "host_guard_failure": null,
+  "inline_coverage_passed": true,
+  "misdeclared_image_passed": true,
+  "native_shutdown": {
+    "close_errors": 0,
+    "close_exception_count": 0,
+    "connections_end": 0,
+    "connections_start": 2,
+    "diagnostic_events": [],
+    "diagnostic_events_dropped": 0,
+    "elapsed_ms": 3,
+    "epoch_id": "35bb2b85550546d79cb860d093679e3a",
+    "handler_tasks_cancelled": 2,
+    "known_server_closed_streams": 0,
+    "listeners_closed": 2,
+    "loop_running": true,
+    "native_server_joins_completed": 1,
+    "native_server_joins_requested": 1,
+    "native_servers": 1,
+    "native_stream_api_wait_is_noop": true,
+    "native_stream_api_waits_completed": 2,
+    "native_stream_api_waits_requested": 2,
+    "native_streams": 2,
+    "native_waits_completed": 3,
+    "native_waits_requested": 3,
+    "pending_tasks": 0,
+    "phase": "stopped",
+    "pid": 4153316,
+    "schema": 1,
+    "started_unix": 1796037674.7792935,
+    "state_observation_errors": 0,
+    "success": true,
+    "utc": "2026-11-30T11:21:31.580701+00:00",
+    "wait_errors": 0
+  },
+  "passed": true,
+  "phase": {
+    "base_port": 18720,
+    "cancellation_observer_sha256": null,
+    "config_sha256": "8e141286a3a045cd0b5171248a6ba83e14748f7945c22f46bdeecd153da13599",
+    "cpu_quota_percent": 150,
+    "cpu_weight": 1000,
+    "exit_recorder_sha256": null,
+    "generation": "inline-routing-29-05",
+    "http3_mode": "tcp",
+    "kind": "candidate",
+    "memory_high_bytes": 1610612736,
+    "memory_max_bytes": 2147483648,
+    "oom_policy": "stop",
+    "oom_score_adjust": 700,
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05",
+    "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/runtime",
+    "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+    "schema": 1,
+    "source": "0c906fd843d6b858abfa4bcf712c54211164633a",
+    "started_at": "2026-11-30T11:21:13.080591+00:00",
+    "unit": "pureline-acceptance-inline-routing-29-05.service"
+  },
+  "purpose": "one fixed public blocked image: bounded inline routing, actual filtering, verified reuse, unavailable-capability containment and misdeclared image MIME; not independent quality or performance",
+  "runtime": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "schema": 3,
+  "shutdown": {
+    "after": {
+      "ActiveState": "inactive",
+      "CPUUsageNSec": "[not set]",
+      "ControlGroup": "",
+      "ExecMainStatus": "0",
+      "FragmentPath": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "[not set]",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead",
+      "TasksCurrent": "[not set]"
+    },
+    "before": {
+      "ActiveState": "active",
+      "CPUUsageNSec": "5760177000",
+      "ControlGroup": "/system.slice/pureline-acceptance-inline-routing-29-05.service",
+      "ExecMainStatus": "0",
+      "FragmentPath": "/run/systemd/transient/pureline-acceptance-inline-routing-29-05.service",
+      "LoadState": "loaded",
+      "MainPID": "4153316",
+      "MemoryCurrent": "985751552",
+      "MemoryHigh": "1610612736",
+      "MemoryMax": "2147483648",
+      "MemoryPeak": "986259456",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running",
+      "TasksCurrent": "10",
+      "cpu.stat": "usage_usec 5760177\nuser_usec 4860774\nsystem_usec 899402\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 105\nnr_throttled 16\nthrottled_usec 582930\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "pids.current": "10"
+    },
+    "stop_requested": true
+  },
+  "source": "0c906fd843d6b858abfa4bcf712c54211164633a",
+  "started_utc": "2026-11-30T11:21:12.965775+00:00"
+}
