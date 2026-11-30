@@ -1,0 +1,29 @@
+{
+  "files": {
+    "check_image_failure_counters.py": {
+      "bytes": 7902,
+      "sha256": "9798a6cc72e065b4b38eef186393332ad5438efba99ddd288e62e127a70014b9"
+    },
+    "pureline_addon_v2.py": {
+      "bytes": 10527,
+      "sha256": "c9dc37a5bc0bc637a233e51018efdf4e5787c97af1311988bf6d4d5d6a2ec761"
+    },
+    "receipt.json": {
+      "bytes": 607,
+      "sha256": "f6da94b2f2bb1681fedfe585b2f41a38ffb89f63db0335a8b4dfec0eacea8c19"
+    },
+    "run.log": {
+      "bytes": 429,
+      "sha256": "e42c233798554dc181f6e1e89d9ecbdcde2c1f7b03ba001aeb85b2b7a57a53dd"
+    },
+    "runtime-manifest.json": {
+      "bytes": 3611,
+      "sha256": "ab7a5dc6dc909321fe913859abc74100010e874dd3c04a9d5e3f9904c2c559b4"
+    },
+    "wikipedia-diagnostic-plan.json": {
+      "bytes": 1187,
+      "sha256": "99d581dca92c3f8b43c16255834fe131bac7251275e5d1aa79461d3976caef51"
+    }
+  },
+  "schema": 1
+}

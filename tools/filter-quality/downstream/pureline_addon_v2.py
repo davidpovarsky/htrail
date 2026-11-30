@@ -23,6 +23,16 @@ STREAMING_TYPES = frozenset({
 })
 
 
+# Fixed diagnostic vocabulary only. Never include an origin header, URL,
+# exception message, image bytes or arbitrary reason text in a counter key.
+IMAGE_PIPELINE_FAILURE_REASONS = frozenset({
+    "model-failure", "missing-rewrite", "policy-error",
+    "inspection-timeout", "inspection-queue-full", "worker-failure",
+    "image-encoded-too-large", "image-decoded-too-large", "image-decode-error",
+    "image-encoding-member-limit", "unsupported-content-encoding",
+})
+
+
 def sniff_image_mime(body: bytes) -> str | None:
     """Recognize safe image signatures; do not trust a filename or URL."""
     if body.startswith(bytes.fromhex("ffd8ff")):
@@ -73,6 +83,13 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
                 # Observability must never interrupt an image response.
                 self._health_file = None
             self._last_write = now
+
+    def _count_image_pipeline_failure(self, reason: object) -> None:
+        bucket = reason if type(reason) is str and reason in IMAGE_PIPELINE_FAILURE_REASONS else "unknown"
+        # Add the reason before the existing aggregate may flush, so a written
+        # snapshot contains both increments. Response decisions are unchanged.
+        self._counts["image_pipeline_failure_reason_" + bucket.replace("-", "_")] += 1
+        self._count("image_pipeline_failure")
 
     @staticmethod
     def _mime_type(response: http.Response) -> str:
@@ -152,7 +169,7 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         except BoundedContentError as error:
             body, content_type = create_failure_placeholder(b"", text="Image decoding unavailable")
             apply_replacement(response, body, content_type, reason=error.reason)
-            self._count("image_pipeline_failure")
+            self._count_image_pipeline_failure(error.reason)
             return
         if mime in AMBIGUOUS or image_destination(flow.request):
             if recognized := sniff_image_mime(content):
@@ -185,7 +202,7 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             "model-failure", "missing-rewrite", "policy-error",
             "inspection-timeout", "inspection-queue-full", "worker-failure",
         }:
-            self._count("image_pipeline_failure")
+            self._count_image_pipeline_failure(response.headers.get("x-local-image-filter-reason"))
 
         self.embedded.complete_image(flow)
 
