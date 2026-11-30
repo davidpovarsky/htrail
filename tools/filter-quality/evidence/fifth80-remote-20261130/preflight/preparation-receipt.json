@@ -1,0 +1,43 @@
+{
+  "stage": "/mnt/development/projects/pureline-fifth80-20261130",
+  "source_commit": "0c906fd843d6b858abfa4bcf712c54211164633a",
+  "runtime_identity": "cd25adbdaf5aa5ddee35429332fafb611183d1a0ed75e404dbfd88fca1487131",
+  "runtime_files": 29,
+  "plan_sha256": "0051c3a99e96b8f468506eb1159f3b4c3d70adbf8e8a4e14048ecc5e24edf865",
+  "harness_sha256": "550c26203782c589048f8da066598f5cb9bb791e01e70578a1e05279b53fbfa6",
+  "corpus_sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "models": 0,
+  "compile_only": true,
+  "reuse": {
+    "prior_runtime": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+    "pipeline_files_identical": [
+      "downstream/animation_pipeline.py",
+      "downstream/cancellation.py",
+      "downstream/coverage_pipeline.py",
+      "downstream/face_fallback.py",
+      "downstream/http-serialization.patch",
+      "downstream/inference_memo.py",
+      "downstream/pipeline_worker.py",
+      "downstream/pureline_http_addon.py",
+      "downstream/runtime_factory.py",
+      "downstream/scene_evidence.py",
+      "downstream/strong_blur.py",
+      "downstream/svg_pipeline.py",
+      "downstream/svg_worker.py",
+      "downstream/worker_protocol.py",
+      "downstream/worker_service.py",
+      "runtime_contract.py",
+      "runtime-contract.json",
+      "approved-ui-rasters.json",
+      "requirements-svg.lock"
+    ],
+    "transport_only_changed_files": [
+      "downstream/fair_admission.py",
+      "downstream/http_body_bounds.py",
+      "downstream/http_input.py",
+      "downstream/process_pool.py",
+      "downstream/pureline_addon_candidate.py",
+      "downstream/pureline_addon_v2.py"
+    ]
+  }
+}

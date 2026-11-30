@@ -1,0 +1,15 @@
+# Frozen fifth80 remote quality pass — 30 November 2026
+
+This prospective run uses the exact reviewed revision2 public corpus, manifest SHA256 `925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0`. All80 original byte hashes, source order and labels remain unchanged. There are40 ALLOW and40 BLOCK rows; each class must produce at least36 correct, valid decisions. Unrun, incomplete, observation errors and generic safety placeholders retain their denominators and cannot count as recognition. Overall qualification additionally requires complete observations and no operational failure.
+
+The direct runtime is staged from canonical source `0c906fd843d6b858abfa4bcf712c54211164633a`; its29-file identity is `cd25adbdaf5aa5ddee35429332fafb611183d1a0ed75e404dbfd88fca1487131`. Nineteen existing pipeline/runtime/config files match the accepted V6 direct runtime; six changed files belong to HTTP/admission/process transport and are not imported by this direct invocation. New containment source is included in the snapshot. The exact file map is retained in the plan; no transport acceptance follows from this direct call.
+
+Original FP32 weights, four-class prompt bank, policy, thresholds and one-thread ORT settings are unchanged. Verdict cache and product diagnostics are disabled in an owned configuration. Test-only observers hash prepared tensors and record actual geometry/scores without extra inference. Sufficient positive evidence can permit a valid protected block while other-person coverage remains partial; full complete configured evidence remains required for ALLOW. The report retains that distinction.
+
+There is one runtime load, exactly three ORT sessions and three warmups, followed by one sequential call for each original source, with no retries. Per-row ceilings are1person,12MobileCLIP,25NudeNet and1YuNet; total maximum3043 ORT calls including warmups and80YuNet calls. A dedicated UID1002 unit has CPUQuota100%, MemoryHigh768MiB, MemoryMax1GiB, TasksMax128, OOMScoreAdjust700, OOMPolicy=stop and RuntimeMax900s. Host memory and production process identity are checked before and after; this is not a browsing latency benchmark.
+
+The review-only plan SHA256 is `0051c3a99e96b8f468506eb1159f3b4c3d70adbf8e8a4e14048ecc5e24edf865`; runner SHA256 is `550c26203782c589048f8da066598f5cb9bb791e01e70578a1e05279b53fbfa6`. A separate source review found no blocking defect in membership, validity, resource or counter logic. Both plan validation and all80 image integrity/format/dimension checks passed with zero model loads/forwards.
+
+Only an exact plan copy with `prepared_for_review_only` changed to false may execute following the integration owner's compute grant. This protocol precedes those predictions. All original known-suite failures and the revised prospective acceptance decision remain visible. Once evaluated, these80 become reused regression data for any subsequent candidate; they must never be relabeled, replaced or claimed independent again for that candidate.
+
+This check does not close format completion, gallery latency, WireGuard/browser coverage, stability, physical iPad, signing or TestFlight delivery gates.
