@@ -15,6 +15,7 @@ struct Fixture: Decodable {
     let background: String
     let repeats: Int
     let retainPixels: Bool
+    let sizing: String?  // Default natural; explicit svg-viewport preserves source bytes.
 }
 struct Plan: Decodable { let fixtures: [Fixture] }
 func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
@@ -47,6 +48,8 @@ func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(forma
                   fixture.path.hasPrefix("/Users/m1/builds/"),
                   fixture.sha256.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil,
                   ["image/jpeg", "image/png", "image/svg+xml"].contains(fixture.mime),
+                  ["natural", "svg-viewport"].contains(fixture.sizing ?? "natural"),
+                  (fixture.sizing != "svg-viewport" || fixture.mime == "image/svg+xml"),
                   (1...1024).contains(fixture.width), (1...1024).contains(fixture.height),
                   ["transparent", "white"].contains(fixture.background),
                   (1...2).contains(fixture.repeats) else { throw CalibrationFailure(code: "invalid_fixture") }
@@ -105,7 +108,8 @@ func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(forma
         configuration.websiteDataStore = WKWebsiteDataStore.nonPersistent()
         webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 640, height: 640), configuration: configuration)
         webView.navigationDelegate = self; window.contentView = webView
-        let html = "<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:\"><title>Offline fixed fixture</title><img id=reference src=\"data:\(fixture.mime);base64,\(encoded[current.0].base64EncodedString())\">"
+        let sizeAttributes = fixture.sizing == "svg-viewport" ? " width=\(fixture.width) height=\(fixture.height)" : ""
+        let html = "<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:\"><title>Offline fixed fixture</title><img id=reference\(sizeAttributes) src=\"data:\(fixture.mime);base64,\(encoded[current.0].base64EncodedString())\">"
         navigation = webView.loadHTMLString(html, baseURL: nil)
         let token = generation
         DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
@@ -125,17 +129,24 @@ func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(forma
         let script = """
         (() => {
             const image = document.getElementById('reference');
-            if (!image.complete || image.naturalWidth !== \(fixture.width) || image.naturalHeight !== \(fixture.height)) return null;
+            const viewport = \(fixture.sizing == "svg-viewport" ? "true" : "false");
+            if (!image.complete || image.naturalWidth <= 0 || image.naturalHeight <= 0) return null;
+            if (!viewport && (image.naturalWidth !== \(fixture.width) || image.naturalHeight !== \(fixture.height))) return null;
+            if (viewport && (image.width !== \(fixture.width) || image.height !== \(fixture.height))) return null;
             const canvas = document.createElement('canvas');
             canvas.width = \(fixture.width); canvas.height = \(fixture.height);
             const context = canvas.getContext('2d', {colorSpace: 'srgb', willReadFrequently: true});
             if ('\(fixture.background)' === 'white') { context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); }
-            context.drawImage(image, 0, 0);
+            if (viewport) context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            else context.drawImage(image, 0, 0);
             const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
             let encoded = '';
             for (let i = 0; i < pixels.length; i += 8192) encoded += String.fromCharCode(...pixels.subarray(i, i + 8192));
             return {rgba: btoa(encoded), png: canvas.toDataURL('image/png').split(',')[1],
-                    width: canvas.width, height: canvas.height, resources: performance.getEntriesByType('resource').length};
+                    width: canvas.width, height: canvas.height,
+                    intrinsicWidth: image.naturalWidth, intrinsicHeight: image.naturalHeight,
+                    displayWidth: image.width, displayHeight: image.height,
+                    resources: performance.getEntriesByType('resource').length};
         })()
         """
         webView.evaluateJavaScript(script) { value, error in
@@ -150,7 +161,12 @@ func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(forma
                                       "encoded_bytes": self.encoded[self.current.0].count, "mime": fixture.mime,
                                       "width": fixture.width, "height": fixture.height, "background": fixture.background,
                                       "pixel_sha256": digest(pixels), "png_sha256": digest(png),
-                                      "resource_entries": result["resources"] ?? NSNull(), "passed": true]
+                                      "resource_entries": result["resources"] ?? NSNull(), "passed": true,
+                                      "sizing": fixture.sizing ?? "natural",
+                                      "intrinsic_width": result["intrinsicWidth"] ?? NSNull(),
+                                      "intrinsic_height": result["intrinsicHeight"] ?? NSNull(),
+                                      "display_width": result["displayWidth"] ?? NSNull(),
+                                      "display_height": result["displayHeight"] ?? NSNull()]
             do {
                 if fixture.retainPixels {
                     let stem = fixture.label + "-" + String(repetition)
