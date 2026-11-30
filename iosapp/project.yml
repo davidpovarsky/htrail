@@ -408,6 +408,10 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
+      - path: RuntimeFixtures/NativeProspective8020261130
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: RuntimeFixtures/NativeFormats20261128
         type: folder
         buildPhase: resources
