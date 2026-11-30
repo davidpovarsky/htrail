@@ -129,7 +129,7 @@ nonisolated final class PurelineSVGPreflight: NSObject, XMLParserDelegate {
             stack.append(index)
             for (key, value) in attributes {
                 guard value.utf8.count <= limits.maximumInputBytes else { throw Failure.complexityLimit }
-                if key == "xmlns" { guard value == "http://www.w3.org/2000/svg" else { throw Failure.unsupportedAttribute }; continue }
+                if key == "xmlns" || key == "xmlns:svg" { guard value == "http://www.w3.org/2000/svg" else { throw Failure.unsupportedAttribute }; continue }
                 if key == "xmlns:xlink" { guard value == "http://www.w3.org/1999/xlink" else { throw Failure.unsupportedAttribute }; continue }
                 if key.hasPrefix("xmlns:") {
                     guard ["xmlns:inkscape", "xmlns:sodipodi", "xmlns:rdf", "xmlns:cc", "xmlns:dc"].contains(key) else { throw Failure.unsupportedAttribute }
