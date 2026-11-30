@@ -47,7 +47,7 @@ func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(forma
                   fixture.path.hasPrefix("/Users/m1/builds/"),
                   fixture.sha256.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil,
                   ["image/jpeg", "image/png", "image/svg+xml"].contains(fixture.mime),
-                  (1...512).contains(fixture.width), (1...512).contains(fixture.height),
+                  (1...1024).contains(fixture.width), (1...1024).contains(fixture.height),
                   ["transparent", "white"].contains(fixture.background),
                   (1...2).contains(fixture.repeats) else { throw CalibrationFailure(code: "invalid_fixture") }
             let bytes = try Data(contentsOf: URL(fileURLWithPath: fixture.path))
