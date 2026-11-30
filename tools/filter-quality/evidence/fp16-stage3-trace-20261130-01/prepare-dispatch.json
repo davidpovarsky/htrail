@@ -1,0 +1,14 @@
+{
+  "unit": "pureline-fp16-stage3-prepare-20261130-01.service",
+  "source_script_sha256": "f172b7ed985052804fdd443a2f39b51310b4961fbe0ba7a21aa4118952ca80a4",
+  "launch_unix": 1796039244.389087,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fp16-stage3-prepare-20261130-01.service; invocation ID: 08f71b2d89c040a380dc20ad1b7cb88c\n",
+  "cpu_percent": 25,
+  "memory_max": 1073741824,
+  "runtime_seconds": 90,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "free_root_bytes": 907698176
+}

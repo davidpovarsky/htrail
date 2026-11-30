@@ -1,0 +1,10 @@
+{
+  "unit": "pureline-fp16-stage3-topology-20261130-01.service",
+  "launch_unix": 1796039619.0211468,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fp16-stage3-topology-20261130-01.service; invocation ID: 9dd93ea77c424b88a0b9232c7e58014b\n",
+  "script_sha256": "9672abef7df4c5088750819dfb1396af8f3e94349b622c0f794aeb4342ae293f",
+  "model_sessions": 0,
+  "model_forwards": 0
+}
