@@ -197,7 +197,9 @@ def reap_owned(process):
     return {'exitCode': status, 'signals': signals}
 
 
-def cleanup_owned_files(resource, owned):
+def cleanup_owned_files(resource, owned, resource_name=RESOURCE):
+    if re.fullmatch(r"[A-Za-z0-9_-]{1,80}", resource_name) is None:
+        raise RuntimeError("invalid-owned-resource-name")
     roots = [resource]
     query = subprocess.run(['xcrun', 'simctl', 'get_app_container', SIMULATOR, BUNDLE, 'app'], capture_output=True, text=True, timeout=15)
     if query.returncode == 0:
@@ -205,7 +207,7 @@ def cleanup_owned_files(resource, owned):
         expected = Path('/Users/m1/Library/Developer/CoreSimulator/Devices') / SIMULATOR / 'data/Containers/Bundle/Application'
         if not container.is_relative_to(expected) or container.name != 'ImageFilterRuntimeHost.app':
             raise RuntimeError('unknown-installed-test-container')
-        roots.append(container / 'PlugIns/HTTrailRuntimeTests.xctest' / RESOURCE)
+        roots.append(container / 'PlugIns/HTTrailRuntimeTests.xctest' / resource_name)
     removed = []
     for root in dict.fromkeys(roots):
         for name, expected in owned.items():

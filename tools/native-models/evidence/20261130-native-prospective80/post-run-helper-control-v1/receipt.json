@@ -1,0 +1,15 @@
+{
+  "builtAndInstalledInferenceMarkersAbsent": true,
+  "helperSHA256": "217357d2d37408cfd9d9718c13304902fabd7748e0639f164e57a3f24723588c",
+  "modelCalls": 0,
+  "passed": true,
+  "remainingOwnedHosts": [],
+  "removedOwnedControlFiles": [
+    "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/ImageFilterRuntimeHost.app/PlugIns/HTTrailRuntimeTests.xctest/NativeProspective8020261130/cleanup-binding-control.json",
+    "/Users/m1/Library/Developer/CoreSimulator/Devices/6A58D1EB-9CA4-4714-9151-2FE8B54214D7/data/Containers/Bundle/Application/9A2C4E67-6E3D-4058-A10D-2AA221F550C4/ImageFilterRuntimeHost.app/PlugIns/HTTrailRuntimeTests.xctest/NativeProspective8020261130/cleanup-binding-control.json"
+  ],
+  "requestMarkerPublished": false,
+  "resourceName": "NativeProspective8020261130",
+  "runtimeTestsLaunched": 0,
+  "schema": 1
+}

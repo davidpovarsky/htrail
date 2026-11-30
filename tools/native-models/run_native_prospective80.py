@@ -268,7 +268,7 @@ def run(args):
             receipt["rowPreservationError"] = type(error).__name__
         if resource is not None and owned:
             try:
-                receipt["removedOwnedResources"] = helpers.cleanup_owned_files(resource, owned)
+                receipt["removedOwnedResources"] = helpers.cleanup_owned_files(resource, owned, resource_name=RESOURCE)
             except BaseException as error:
                 receipt["passed"] = False
                 receipt["resourceCleanupError"] = type(error).__name__

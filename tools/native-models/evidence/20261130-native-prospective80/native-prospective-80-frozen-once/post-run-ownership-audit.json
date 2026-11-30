@@ -1,0 +1,20 @@
+{
+  "builtMarkerAbsent": true,
+  "cause": "Reused cleanup helper retained its older RESOURCE leaf name; built marker was removed but installed native80 marker was not inspected",
+  "expectedOwnedMarkerSHA256": "4e0a94b64d40bd1f8164706db361fe9837fb491cfa72f91eaa469dc81cb1e452",
+  "finishedUTC": "2026-11-30T12:15:10.680498+00:00",
+  "installedMarkerAbsent": true,
+  "installedMarkerPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/6A58D1EB-9CA4-4714-9151-2FE8B54214D7/data/Containers/Bundle/Application/9A2C4E67-6E3D-4058-A10D-2AA221F550C4/ImageFilterRuntimeHost.app/PlugIns/HTTrailRuntimeTests.xctest/NativeProspective8020261130/request.json",
+  "installedOwnedMarkerFoundAfterInitialCleanup": true,
+  "modelCalls": 0,
+  "newInference": false,
+  "originalRunnerReceiptModified": false,
+  "originalRunnerReceiptSHA256": "12ae2be17c48257541fbf2ff6008cd23d5f79a952350e0ef5a4dcc3d8d866a2a",
+  "passed": true,
+  "remainingOwnedHosts": [],
+  "removedExactOwnedInstalledMarker": true,
+  "removedSHA256": "4e0a94b64d40bd1f8164706db361fe9837fb491cfa72f91eaa469dc81cb1e452",
+  "schema": 1,
+  "sourceMarkersAbsent": true,
+  "startedUTC": "2026-11-30T12:15:10.592458+00:00"
+}
