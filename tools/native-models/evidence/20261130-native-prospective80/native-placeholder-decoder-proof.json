@@ -1,0 +1,19 @@
+{
+  "background": "white",
+  "bodyBytes": 527,
+  "bodySHA256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9",
+  "height": 400,
+  "modelCalls": 0,
+  "passed": true,
+  "pixelSHA256": "89e57df91bbf5e29c9e2a746e9b03ef489c909ade9e118cb6745a062f2f392b2",
+  "remoteRequestsPermitted": false,
+  "rendererPlanSHA256": "fbbf642dadceec8928bf0ae45189df9a0686160f699c5641a1ca92aea1f66938",
+  "rendererReceiptSHA256": "e9c3493f7c7f5eb1a3d278446aef58c28b68c78b0700d54a6e34a02172281d56",
+  "rendererSourceSHA256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+  "repeatPixelExactMatch": true,
+  "responsePolicySourceSHA256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca",
+  "schema": 1,
+  "scope": "Independent browser decode of exact fixed native protected output. Classifier correctness must independently supply positive evidence and actual product output hash must match.",
+  "sourceExtractionSHA256": "3ce483081c2c464079deeb98f03511cf15f825ea1e8dd45ee75897090c57eb8d",
+  "width": 640
+}

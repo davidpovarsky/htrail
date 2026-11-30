@@ -1,0 +1,180 @@
+{
+  "actualRealModelCalls": 0,
+  "automaticRetry": false,
+  "complete": true,
+  "errorClass": "RuntimeError",
+  "errorMessage": "build-for-testing-failed",
+  "estimatedIncrementalBytes": 1342177280,
+  "finishedUTC": "2026-11-30T11:50:39.626668+00:00",
+  "freeAfter": 3437428736,
+  "freeBefore": 5969043456,
+  "modelInferenceAuthorized": false,
+  "osMarginBytes": 2147483648,
+  "passed": false,
+  "phases": [
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T11:47:31.912692+00:00",
+      "logSHA256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8",
+      "name": "generate",
+      "pid": 2712,
+      "startedUTC": "2026-11-30T11:47:31.774998+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+        "/Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T11:47:32.965340+00:00",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "clone-compatible-package-cache",
+      "pid": 2720,
+      "startedUTC": "2026-11-30T11:47:32.034509+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/pureline-wireguard-app-20261127",
+        "--project",
+        "pureline",
+        "--profile",
+        "native-prospective80-7405261",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+        "--need-gib",
+        "1.25",
+        "--margin-gib",
+        "2",
+        "--",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailRuntimeTests",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resolvePackageDependencies"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T11:47:41.901492+00:00",
+      "logSHA256": "8b20a9f1577e2288485702bce6ab93eb3d548d1c6c84f113a16c9b6052667d0a",
+      "name": "resolve-pinned-dependencies",
+      "pid": 2729,
+      "startedUTC": "2026-11-30T11:47:32.966011+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 0,
+        "signals": []
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/scripts/verify_native_svg_dependency.py",
+        "--project-directory",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp",
+        "--receipt",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/build-attempt-01/svg-dependency-receipt.json"
+      ],
+      "exitCode": 0,
+      "finishedUTC": "2026-11-30T11:47:41.967536+00:00",
+      "logSHA256": "e2fcc225f3cb6d54625d9361f9710776e509145be036bceb6ef4a54a404dddb7",
+      "name": "verify-svg-pin",
+      "pid": 2878,
+      "startedUTC": "2026-11-30T11:47:41.902208+00:00"
+    },
+    {
+      "cleanup": {
+        "exitCode": 65,
+        "signals": []
+      },
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/pureline-wireguard-app-20261127",
+        "--project",
+        "pureline",
+        "--profile",
+        "native-prospective80-7405261",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+        "--dependency-file",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+        "--need-gib",
+        "1.25",
+        "--margin-gib",
+        "2",
+        "--",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailRuntimeTests",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/build-attempt-01/Build.xcresult",
+        "build-for-testing"
+      ],
+      "exitCode": 65,
+      "finishedUTC": "2026-11-30T11:50:39.507199+00:00",
+      "logSHA256": "cdc9fd5d61a020c521d603f4e894149c4fda65e3164e559a15a09cfa57ab0c79",
+      "name": "build-for-testing",
+      "pid": 2879,
+      "startedUTC": "2026-11-30T11:47:41.967810+00:00"
+    }
+  ],
+  "remainingOwnedHostProcesses": [],
+  "retainedPriorCompiledManifestSHA256": "86bed08f301030f3b0a6973c7e9ea2273d774fa7641576c64ef8c496bd17273b",
+  "schema": 1,
+  "scope": "Exact-source build and one no-model frozen corpus/runtime identity test",
+  "sourceCommit": "74052619a75668615930e67f72c4585df5c4eddc",
+  "startedUTC": "2026-11-30T11:47:31.464748+00:00"
+}
