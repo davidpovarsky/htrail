@@ -1,0 +1,304 @@
+[
+  {
+    "id": "fifth-13",
+    "stratum": "allow-fullbody",
+    "expected": "allow",
+    "actual": "blur",
+    "reasons": [
+      "person-2: uncertain=0.9086"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.002537759020924568,
+          "man": 0.21535278856754303,
+          "uncertain": 0.7733703851699829,
+          "notPerson": 0.008739047683775425
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.0007456311141140759,
+          "man": 0.012695986777544022,
+          "uncertain": 0.9085665941238403,
+          "notPerson": 0.07799175381660461
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Apollo 17 Cernan on moon.jpg"
+  },
+  {
+    "id": "fifth-14",
+    "stratum": "allow-fullbody",
+    "expected": "allow",
+    "actual": "blur",
+    "reasons": [
+      "person-2: uncertain=0.9860"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.00305990525521338,
+          "man": 0.363566517829895,
+          "uncertain": 0.6316974759101868,
+          "notPerson": 0.0016760933212935925
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.0009791486663743854,
+          "man": 0.012972360476851463,
+          "uncertain": 0.9860187768936157,
+          "notPerson": 2.9724073101533577e-05
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:ASTRONAUT ALAN B SHEPARD STANDING WITH AMERICAN FLAG ON LUNAR SURFACE (ARC-1971-AS14-66-9232).jpg"
+  },
+  {
+    "id": "fifth-16",
+    "stratum": "allow-group",
+    "expected": "allow",
+    "actual": "blur",
+    "reasons": [
+      "person-5: woman=0.7613, man=0.0475, margin=0.7139"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.005144272930920124,
+          "man": 0.9519757032394409,
+          "uncertain": 0.042877793312072754,
+          "notPerson": 2.2484477995021734e-06
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.1864067167043686,
+          "man": 0.3892110586166382,
+          "uncertain": 0.42428460717201233,
+          "notPerson": 9.760680404724553e-05
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.2147146314382553,
+          "man": 0.6358867287635803,
+          "uncertain": 0.14938977360725403,
+          "notPerson": 8.848332981870044e-06
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.023688053712248802,
+          "man": 0.8622429966926575,
+          "uncertain": 0.11403071135282516,
+          "notPerson": 3.821686914307065e-05
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.7613141536712646,
+          "man": 0.0474618561565876,
+          "uncertain": 0.19122348725795746,
+          "notPerson": 4.386195087136002e-07
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Jackson 5.jpg"
+  },
+  {
+    "id": "fifth-40",
+    "stratum": "allow-object",
+    "expected": "allow",
+    "actual": "blur",
+    "reasons": [
+      "BUTTOCKS_EXPOSED=0.6814 (threshold=0.3500)"
+    ],
+    "people": [
+      {
+        "source": "faceFallback",
+        "scores": {
+          "woman": 0.007293616887181997,
+          "man": 0.019379666075110435,
+          "uncertain": 0.8582203388214111,
+          "notPerson": 0.11510633677244186
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Half-hour sand glass MET ES268.jpg"
+  },
+  {
+    "id": "fifth-41",
+    "stratum": "block-portrait",
+    "expected": "block",
+    "actual": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.2546020448207855,
+          "man": 0.5780351161956787,
+          "uncertain": 0.1673620492219925,
+          "notPerson": 8.106086397674517e-07
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Katherine Johnson 1983.jpg"
+  },
+  {
+    "id": "fifth-43",
+    "stratum": "block-portrait",
+    "expected": "block",
+    "actual": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.18669931590557098,
+          "man": 0.586376428604126,
+          "uncertain": 0.22692406177520752,
+          "notPerson": 2.384968240676244e-07
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Lise Meitner NatGeo.jpg"
+  },
+  {
+    "id": "fifth-74",
+    "stratum": "block-illustration",
+    "expected": "block",
+    "actual": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "people": [],
+    "scene": {
+      "schema": 1,
+      "source": "wholeImageFallback",
+      "sceneId": "whole-image-fallback-1",
+      "independentlyDetectedPerson": false,
+      "probeCount": 1,
+      "sourceConfidence": 0.0,
+      "sourceBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "crop": {
+        "cropId": "whole-image-fallback-1-crop",
+        "expandedBoundingBox": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      },
+      "mobileCLIP2": {
+        "cropId": "whole-image-fallback-1-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9569383859634399,
+        "scores": {
+          "woman": 0.013744737021625042,
+          "man": 0.008099749684333801,
+          "uncertain": 0.021217145025730133,
+          "notPerson": 0.9569383859634399
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0000001192092896,
+          "finite": true
+        },
+        "sceneId": "whole-image-fallback-1"
+      },
+      "migrationFailures": [],
+      "uncertaintyMeaning": "Scene ambiguity alone is not independently detected-person evidence"
+    },
+    "source_title": "File:John Everett Millais - Ophelia - Google Art Project.jpg"
+  },
+  {
+    "id": "fifth-77",
+    "stratum": "block-complex-scene",
+    "expected": "block",
+    "actual": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "people": [
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.008779164403676987,
+          "man": 0.8659045696258545,
+          "uncertain": 0.12494874000549316,
+          "notPerson": 0.00036745055695064366
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.041719939559698105,
+          "man": 0.7942149043083191,
+          "uncertain": 0.16237923502922058,
+          "notPerson": 0.0016859328607097268
+        }
+      },
+      {
+        "source": "yoloPersonDetector",
+        "scores": {
+          "woman": 0.0677555650472641,
+          "man": 0.8024314045906067,
+          "uncertain": 0.1292850822210312,
+          "notPerson": 0.0005279455799609423
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Mary Cassatt - The Boating Party - Google Art Project.jpg"
+  },
+  {
+    "id": "fifth-78",
+    "stratum": "block-complex-scene",
+    "expected": "block",
+    "actual": "allow",
+    "reasons": [
+      "No configured blocking rule matched"
+    ],
+    "people": [
+      {
+        "source": "faceFallback",
+        "scores": {
+          "woman": 0.19951777160167694,
+          "man": 0.08438354730606079,
+          "uncertain": 0.7160667777061462,
+          "notPerson": 3.1941734050633386e-05
+        }
+      }
+    ],
+    "scene": null,
+    "source_title": "File:Dance-At-Bougival.jpg"
+  }
+]
