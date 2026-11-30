@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "python_source_compiled": true,
+  "generated_clients_compiled": 7,
+  "generated_cleanup_compiled": true,
+  "route_test_methods": 3,
+  "route_and_binding_cases": 33,
+  "test_exit": 0,
+  "test_output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+  "ordinary_runtime_identity": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "routed_runtime_identity": "9513d0cfdadcc08d84161833376980537fa7a0f9d16406e4cdbb1f57c77ecb72",
+  "added_files": [
+    "lab_stream_origin.py"
+  ],
+  "all_filter_runtime_files_unchanged": true,
+  "source_sha256": {
+    "lab_stream_origin.py": "de8e8f89e2383f6b6b4655a2f0e49db3186c1afbe90e34d4bbe1c789f5ec2b13",
+    "lab_phase.py": "46c7e841ac3124591eb6159e59bf29d36731e98fb7ed7100b2c1740330b210b2",
+    "probe_streamed_mime.py": "3a023af23c00b0b3aef64f467f96516472053cf45ffc44c55aeb0b6814fbe78a"
+  },
+  "servers_started": 0,
+  "model_calls": 0
+}

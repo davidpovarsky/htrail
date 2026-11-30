@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"rows\": [{\"label\": \"headerless\", \"pid\": 99006, \"owned_process_reaped\": true, \"signal_sent\": false}], \"all_owned_curls_reaped\": true}\n"
+}

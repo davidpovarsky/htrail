@@ -12,11 +12,13 @@ two FP32 workers, CPU150%/weight1000, MemoryHigh1536MiB/MemoryMax2GiB,
 unchanged HostGuard and native transport join cleanup.
 
 A separately owned HTTP server listens only at127.0.0.1:18979 on Oracle. The
-Mac sends requests through its existing loopback HTTP proxy and real encrypted
-WireGuard peer, carried over pinned SSH/TCP. Curl is explicitly forced to use
-the proxy for the target loopback address. Existing lab transport controls
-already demonstrate Oracle-loopback upstream reachability; no route or
-firewall change is proposed.
+Mac sends a fixed port80 URL on192.0.2.1 through its existing loopback HTTP
+proxy and real encrypted WireGuard peer, carried over pinned SSH/TCP. The
+manifest-bound lab-only route maps exactly seven GET paths to that loopback
+origin before the normal upstream HTTP socket request. No proxy port policy,
+route, firewall or production component changes. Previous transport controls
+did not establish that this Mac proxy accepted arbitrary destination ports;
+that limitation caused attempt01 below.
 
 This origin sends actual HTTP response headers and body writes. It never
 creates a synthetic `flow.response`. Its fixed first writes are1,1,2,7,31 and128
@@ -56,8 +58,45 @@ private key, profile or trust store changes.
 
 Before launch, source and all seven generated Mac clients and the generated
 cleanup program were compiled without execution. Frozen harness source SHA256:
-24f77a7f3238a7e06a02d3096336d825efa5b64ae0e9ae253d3e04491cddaf5d.
+3a023af23c00b0b3aef64f467f96516472053cf45ffc44c55aeb0b6814fbe78a.
 No listener, browser or model was started during that preparation.
+
+## Attempt01 failure and bounded route correction
+
+At11:37:26–11:37:38UTC, source9985e667 and the original frozen harness24f77a7f
+failed before the test request crossed WireGuard. The Mac proxy returned
+HTTP400 with24 bytes, SHA256db0bffb00c4cfeaf868f8fd67c470178d289ff5a800328c261cea67ac7e054e1.
+That is exactly the proxy source's unsupported-destination response. Its
+main.go permits plain HTTP only on port80; the18979 URL was outside that policy.
+The origin received zero requests, and the initialized worker processes
+performed zero image inspections. This is not evidence for or against the
+MIME prefix filter. Collection stopped before the other six requests.
+
+The native join completed1/1, pending tasks/connections/errors were zero, the
+owned unit/cgroup/processes were absent, the origin listener/thread closed and
+the Mac curl was reaped. Every recorded memory-event counter was zero;
+MemoryPeak at stop was1,036,562,432bytes. Production PID2286638/NRestarts2 was
+unchanged. All14 raw failure/evidence files are preserved under
+`tools/wireguard-lab/evidence/20261130-stream-attempt-01/`.
+
+The correction preserves the Mac proxy policy. `lab_phase.py` accepts its new
+option only for an exact bound candidate, acceptance lab18720, TCP mode and
+mime-stream-30-NN phase. The addon is copied only when that explicit test flag
+is selected. Its bytes are included in the runtime manifest; at load it checks
+its exact isolated phase path, explicit phase environment, manifest identity
+and its own SHA256. A production/non-phase load is rejected. It can map only
+seven exact GET URLs; health, unrelated origins, custom ports, query strings,
+encoded paths and other methods remain unchanged. It never creates a response
+or modifies filtering policy. The actual HTTP body still traverses the native
+prefix adapter and existing image pipeline.
+
+Three pure test methods cover33 route and manifest cases. Python and all
+seven generated client programs plus their cleanup program compile. A
+source-only staging check proves every ordinary filter runtime file is
+unchanged, the ordinary identity remains4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4,
+and the test-only routed identity is9513d0cfdadcc08d84161833376980537fa7a0f9d16406e4cdbb1f57c77ecb72.
+These preparation checks opened no listener and performed no inference.
+The same seven actual stream cases remain pending at this corrected checkpoint.
 
 ## Fixed public collection
 

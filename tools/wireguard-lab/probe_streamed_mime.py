@@ -150,7 +150,7 @@ def client_source(generation, case):
 root=pathlib.Path({MAC!r})/{generation!r};assert root.is_dir()
 label={case['label']!r};body=root/(label+'.body');headers=root/(label+'.headers')
 assert not body.exists() and not headers.exists()
-command=['/usr/bin/curl','--silent','--show-error','--noproxy','','--proxy','http://127.0.0.1:18720','--header','Accept: */*','--header','Accept-Encoding: gzip, deflate','--max-time','20','--max-filesize','262144','--output',str(body),'--dump-header',str(headers),'--write-out','%{{http_code}} %{{time_starttransfer}}','http://127.0.0.1:{ORIGIN_PORT}/pureline-mime-stream/'+label]
+command=['/usr/bin/curl','--silent','--show-error','--noproxy','','--proxy','http://127.0.0.1:18720','--header','Accept: */*','--header','Accept-Encoding: gzip, deflate','--max-time','20','--max-filesize','262144','--output',str(body),'--dump-header',str(headers),'--write-out','%{{http_code}} %{{time_starttransfer}}','http://192.0.2.1/pureline-mime-stream/'+label]
 start=time.monotonic();p=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
 lease=root/(label+'-curl-start.json');assert not lease.exists()
 lease.write_text(json.dumps({{'pid':p.pid,'command':command}})+chr(10))
@@ -194,7 +194,7 @@ def run(output, source):
     for case in cases:
         compile(client_source('mime-stream-30-00', case), '<generated-mac-client>', 'exec')
     output.mkdir(mode=0o700)
-    identity = stage_candidate(output / 'source-runtime')
+    identity = stage_candidate(output / 'source-runtime', stream_origin=True)
     generation = 'mime-stream-30-' + output.name.rsplit('-', 1)[1]
     phase_path = LAB / 'phases' / generation
     name = 'pureline-acceptance-' + generation + '.service'
@@ -284,7 +284,7 @@ print(json.dumps({{'rows':rows,'all_owned_curls_reaped':all(row['owned_process_r
         origin_thread = threading.Thread(target=origin.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
         origin_thread.start()
         sampled(['/usr/bin/python3', str(TOOLS / 'lab_phase.py'), 'candidate', generation,
-                 '--expected-source', source, '--expected-manifest', identity, '--cpu-weight', '1000'])
+                 '--expected-source', source, '--expected-manifest', identity, '--cpu-weight', '1000', '--stream-fixture-origin'])
         phase = json.loads((phase_path / 'start.json').read_text())
         lease = OwnedUnit.capture(phase, identity, source)
         result['phase'] = phase

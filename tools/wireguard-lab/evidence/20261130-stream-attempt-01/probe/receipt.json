@@ -1,0 +1,227 @@
+{
+  "cache_rows_before": 0,
+  "cases": [
+    {
+      "encoded_bytes": 6322,
+      "encoded_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "encoding": null,
+      "label": "headerless",
+      "mime": null,
+      "positive": true
+    },
+    {
+      "encoded_bytes": 6322,
+      "encoded_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "encoding": null,
+      "label": "text-plain",
+      "mime": "text/plain",
+      "positive": true
+    },
+    {
+      "encoded_bytes": 6031,
+      "encoded_sha256": "9b45f31628691ff6d1b7b54718147c21b4bab33c6a80409f2df0cf67f32b4cd7",
+      "encoding": "gzip",
+      "label": "gzip",
+      "mime": "application/octet-stream",
+      "positive": true
+    },
+    {
+      "encoded_bytes": 6054,
+      "encoded_sha256": "d30c66179e59e6f6526f69a308b9ead192d3be80b224c05008298d75cd3f75cb",
+      "encoding": "gzip, gzip",
+      "label": "double-gzip",
+      "mime": "text/plain",
+      "positive": true
+    },
+    {
+      "encoded_bytes": 6021,
+      "encoded_sha256": "09cd0079261b3219fd51acf331a3afa85b1c44d88bebe2de6ba16ce4f5031f0e",
+      "encoding": "deflate",
+      "label": "deflate-html",
+      "mime": "text/html",
+      "positive": true
+    },
+    {
+      "encoded_bytes": 84,
+      "encoded_sha256": "5217e25d4367f63119eb707f4fae0f59ee04684b86b9a6d918e36d09c03a0d57",
+      "encoding": "gzip",
+      "label": "gzip-css",
+      "mime": null,
+      "positive": false
+    },
+    {
+      "encoded_bytes": 42,
+      "encoded_sha256": "3953104e3fbd63d3c0caa7a31789a809467eb40f95de42db76660a27340a75b2",
+      "encoding": null,
+      "label": "identity-script",
+      "mime": "application/javascript",
+      "positive": false
+    }
+  ],
+  "checks": [
+    {
+      "bytes": 24,
+      "curl_exit": 0,
+      "curl_pid": 99006,
+      "elapsed_seconds": 0.009092708999999997,
+      "error_bytes_discarded": 0,
+      "expected_sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd",
+      "first_response_byte_seconds": 0.000561,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "http_status": "400",
+      "label": "headerless",
+      "owned_process_reaped": true,
+      "passed": false,
+      "positive_image": true,
+      "sha256": "db0bffb00c4cfeaf868f8fd67c470178d289ff5a800328c261cea67ac7e054e1"
+    }
+  ],
+  "cleanup_passed": true,
+  "collection_complete": false,
+  "failure": "fixed-stream-case-failed",
+  "finished_utc": "2026-11-30T11:37:38.690776+00:00",
+  "health": {
+    "bytes": 229,
+    "curl_exit": 0,
+    "elapsed_seconds": 0.15505125,
+    "error_bytes_discarded": 0,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "health": {
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "ready": true,
+      "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+      "schema": 1,
+      "timestamp": 1796038655
+    },
+    "http_status": "200",
+    "mode": "health",
+    "sha256": "da7f729ad55340da64598d80275b4ba93a3eeb3f2539b67556049c323344e0e7",
+    "verified": true
+  },
+  "host_guard_failure": null,
+  "native_shutdown": {
+    "close_errors": 0,
+    "close_exception_count": 0,
+    "connections_end": 0,
+    "connections_start": 1,
+    "diagnostic_events": [],
+    "diagnostic_events_dropped": 0,
+    "elapsed_ms": 2,
+    "epoch_id": "baf51e99bcf743999980be229839351e",
+    "handler_tasks_cancelled": 1,
+    "known_server_closed_streams": 0,
+    "listeners_closed": 2,
+    "loop_running": true,
+    "native_server_joins_completed": 1,
+    "native_server_joins_requested": 1,
+    "native_servers": 1,
+    "native_stream_api_wait_is_noop": true,
+    "native_stream_api_waits_completed": 1,
+    "native_stream_api_waits_requested": 1,
+    "native_streams": 1,
+    "native_waits_completed": 2,
+    "native_waits_requested": 2,
+    "pending_tasks": 0,
+    "phase": "stopped",
+    "pid": 6135,
+    "schema": 1,
+    "started_unix": 1796038649.037122,
+    "state_observation_errors": 0,
+    "success": true,
+    "utc": "2026-11-30T11:37:37.475010+00:00",
+    "wait_errors": 0
+  },
+  "origin": {
+    "active_handlers": 0,
+    "rows": []
+  },
+  "origin_complete": false,
+  "origin_listener_closed": true,
+  "origin_thread_stopped": true,
+  "passed": false,
+  "phase": {
+    "base_port": 18720,
+    "cancellation_observer_sha256": null,
+    "config_sha256": "dce93c60d73b56f911063321750d23875e97132599654e9eee2727cc15c33cac",
+    "cpu_quota_percent": 150,
+    "cpu_weight": 1000,
+    "exit_recorder_sha256": null,
+    "generation": "mime-stream-30-01",
+    "http3_mode": "tcp",
+    "kind": "candidate",
+    "memory_high_bytes": 1610612736,
+    "memory_max_bytes": 2147483648,
+    "oom_policy": "stop",
+    "oom_score_adjust": 700,
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/mime-stream-30-01",
+    "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/mime-stream-30-01/runtime",
+    "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+    "schema": 1,
+    "source": "9985e6672b04475ed3f71831d93fdb2cf2850781",
+    "started_at": "2026-11-30T11:37:27.134989+00:00",
+    "unit": "pureline-acceptance-mime-stream-30-01.service"
+  },
+  "remote_cleanup": {
+    "all_owned_curls_reaped": true,
+    "rows": [
+      {
+        "label": "headerless",
+        "owned_process_reaped": true,
+        "pid": 99006,
+        "signal_sent": false
+      }
+    ]
+  },
+  "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "schema": 1,
+  "scope": "real loopback upstream HTTP over isolated encrypted WireGuard carried by pinned SSH/TCP",
+  "shutdown": {
+    "after": {
+      "ActiveState": "inactive",
+      "CPUUsageNSec": "[not set]",
+      "ControlGroup": "",
+      "ExecMainStatus": "0",
+      "FragmentPath": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "[not set]",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead",
+      "TasksCurrent": "[not set]"
+    },
+    "before": {
+      "ActiveState": "active",
+      "CPUUsageNSec": "4983321000",
+      "ControlGroup": "/system.slice/pureline-acceptance-mime-stream-30-01.service",
+      "ExecMainStatus": "0",
+      "FragmentPath": "/run/systemd/transient/pureline-acceptance-mime-stream-30-01.service",
+      "LoadState": "loaded",
+      "MainPID": "6135",
+      "MemoryCurrent": "1036050432",
+      "MemoryHigh": "1610612736",
+      "MemoryMax": "2147483648",
+      "MemoryPeak": "1036562432",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running",
+      "TasksCurrent": "11",
+      "cpu.stat": "usage_usec 4983321\nuser_usec 4024697\nsystem_usec 958624\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 80\nnr_throttled 14\nthrottled_usec 391456\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "pids.current": "11"
+    },
+    "stop_requested": true
+  },
+  "source": "9985e6672b04475ed3f71831d93fdb2cf2850781",
+  "started_utc": "2026-11-30T11:37:27.022123+00:00"
+}

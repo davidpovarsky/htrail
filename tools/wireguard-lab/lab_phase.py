@@ -54,7 +54,7 @@ def stop_owned():
             else:
                 raise RuntimeError('Owned legacy proxy did not stop')
 
-def stage_candidate(destination):
+def stage_candidate(destination, *, stream_origin=False):
     source = ROOT / 'tools/filter-quality'
     destination.mkdir()
     for rel in ['downstream', 'runtime-contract.json', 'runtime_contract.py',
@@ -68,6 +68,8 @@ def stage_candidate(destination):
     os.symlink(V6 / '.vendor-svg', destination / '.vendor-svg')
     for name in ['network_policy.py', 'pureline_quic_fallback.py', 'transport_diagnostics_v3.py', 'pureline_health.py', 'wireguard_lifecycle.py']:
         shutil.copy2(ROOT / 'deploy/pureline-wireguard-20261128' / name, destination / name)
+    if stream_origin:
+        shutil.copy2(ROOT / 'tools/wireguard-lab/lab_stream_origin.py', destination / 'lab_stream_origin.py')
     files = {str(p.relative_to(destination)): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in destination.rglob('*') if p.is_file() and not p.is_symlink()}
     identity = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -88,6 +90,7 @@ def main():
     ap.add_argument('--expected-manifest')
     ap.add_argument('--expected-config-sha256')
     ap.add_argument('--cancellation-observer', action='store_true')
+    ap.add_argument('--stream-fixture-origin', action='store_true')
     args = ap.parse_args()
     ROOT = Path(args.source_root).resolve()
     assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
@@ -105,6 +108,11 @@ def main():
         raise SystemExit('Expected source commit mismatch')
     if args.cancellation_observer and (args.kind != 'candidate' or not args.expected_source or not args.expected_manifest):
         raise SystemExit('Observer requires a bound candidate source and manifest')
+    if args.stream_fixture_origin and (args.kind != 'candidate' or not args.expected_source or not args.expected_manifest
+            or str(LAB) != '/mnt/development/projects/pureline-acceptance-lab-20261128' or BASE_PORT != 18720
+            or re.fullmatch(r'mime-stream-30-[0-9]{2}', args.generation) is None
+            or args.http3_mode != 'tcp' or args.cancellation_observer):
+        raise SystemExit('Stream origin requires its exact isolated candidate phase')
     phase = LAB / 'phases' / args.generation
     if phase.exists():
         raise SystemExit('Fresh phase directory required')
@@ -113,7 +121,7 @@ def main():
         (phase/name).mkdir()
     if args.kind == 'candidate':
         package = phase / 'runtime'
-        identity = stage_candidate(package)
+        identity = stage_candidate(package, stream_origin=args.stream_fixture_origin)
     elif args.kind == 'v6':
         package = V6
         manifest = package / 'runtime-candidate-20261127-header-bounded-v6.json'
@@ -179,6 +187,10 @@ def main():
                  '-s', str(ROOT/'deploy/pureline-wireguard-20261128/wireguard_lifecycle.py')]
     else:
         argv += ['-s', str(ROOT/'deploy/pureline-wireguard-20261128/pureline_health.py')]
+    if args.stream_fixture_origin:
+        executable = argv.index(MITM)
+        argv[executable:executable] = ['--setenv=PURELINE_LAB_STREAM_ORIGIN='+str(phase)]
+        argv += ['-s', str(package/'lab_stream_origin.py')]
     if observer is not None:
         executable = argv.index(MITM)
         argv[executable:executable] = [
@@ -195,6 +207,7 @@ def main():
                'http3_mode':args.http3_mode if args.kind == 'candidate' else 'unchanged',
                'config_sha256': hashlib.sha256(config.encode()).hexdigest(),
                'source': source_head,
+               'stream_origin_sha256': hashlib.sha256((package/'lab_stream_origin.py').read_bytes()).hexdigest() if args.stream_fixture_origin else None,
                'cancellation_observer_sha256': hashlib.sha256(observer.read_bytes()).hexdigest() if observer else None,
                'exit_recorder_sha256': hashlib.sha256((phase/'lab_unit_exit.py').read_bytes()).hexdigest() if observer else None,
                'cpu_quota_percent':150,'cpu_weight':args.cpu_weight,'memory_max_bytes':2*1024**3,
