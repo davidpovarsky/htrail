@@ -163,6 +163,8 @@ jobs:
           github_token: ${{ github.token }}
       - name: Prepare verified image-filter models
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: scripts/prepare_image_filter_models.sh
 
       - name: Live Activity · refresh
