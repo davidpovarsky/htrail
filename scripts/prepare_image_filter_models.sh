@@ -98,4 +98,7 @@ test -d "$MODELS_DIR/MobileCLIP2S2ImageEncoder.mlpackage"
 test -s "$MODELS_DIR/MobileCLIP2S2PromptEmbeddings.json"
 test -s "$MODELS_DIR/MobileCLIP2S2ModelManifest.json"
 
+# Reuse only the exact qualified supplemental source package; no new conversion.
+python "$ROOT_DIR/scripts/prepare_pureline_native_assets.py" --repo-root "$ROOT_DIR"
+
 echo "Image-filter models prepared from pinned AI-Image-Classifier commit $(git -C "$VENDOR_DIR" rev-parse HEAD)"
