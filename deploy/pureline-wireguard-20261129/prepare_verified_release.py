@@ -40,16 +40,18 @@ def save(path, value, mode=0o600):
 
 
 def git(*args):
+    owner = pwd.getpwuid(SOURCE.stat().st_uid).pw_name
     return subprocess.check_output(
-        ['runuser', '-u', 'ubuntu', '--', 'git', '-C', str(SOURCE), *args],
+        ['runuser', '-u', owner, '--', 'git', '-C', str(SOURCE), *args],
         text=True, timeout=20).strip()
 
 
 def stage(name, expected_source, expected_runtime):
     if os.geteuid() != 0:
         raise RuntimeError('root required for protected release ownership')
-    if not re.fullmatch(r'20261129-[a-z0-9-]{1,64}', name):
-        raise ValueError('bounded explicit release name required')
+    if not re.fullmatch(r'[0-9]{8}-[a-z0-9-]{1,64}', name):
+        raise ValueError('bounded explicit dated release name required')
+    datetime.strptime(name[:8], '%Y%m%d')
     if not re.fullmatch(r'[a-f0-9]{40}', expected_source) or not re.fullmatch(r'[a-f0-9]{64}', expected_runtime):
         raise ValueError('full source and runtime identities required')
     if git('rev-parse', 'HEAD') != expected_source or git('status', '--porcelain'):
@@ -161,7 +163,9 @@ ExecStart={BASE}/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.
 '''
     (release / '90-verified-candidate.conf').write_text(dropin)
     receipt = {'schema': 1, 'prepared_utc': datetime.now(timezone.utc).isoformat(), 'activated': False,
-        'source': expected_source, 'runtime_identity': actual_runtime, 'release': str(release),
+        'source': expected_source, 'source_root': str(SOURCE),
+        'source_owner': pwd.getpwuid(SOURCE.stat().st_uid).pw_name,
+        'runtime_identity': actual_runtime, 'release': str(release),
         'rollback': str(rollback), 'config_sha256': sha(release / 'production.toml'),
         'dropin_sha256': sha(release / '90-verified-candidate.conf'),
         'verifier_sha256': sha(release / 'verify_release.py'), 'previous_config_sha256': CONFIG_SHA,
@@ -192,7 +196,15 @@ ExecStart={BASE}/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--name', required=True)
+    p.add_argument('--source-root', default=str(SOURCE),
+                   help='Absolute path of the clean, exact release-source checkout')
     p.add_argument('--expected-source', required=True)
     p.add_argument('--expected-runtime', required=True)
     a = p.parse_args()
+    source_root = Path(a.source_root)
+    if not source_root.is_absolute():
+        p.error('--source-root must be absolute')
+    SOURCE = source_root.resolve(strict=True)
+    if not SOURCE.is_dir():
+        p.error('--source-root must identify a checkout directory')
     stage(a.name, a.expected_source, a.expected_runtime)
