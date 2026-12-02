@@ -7,10 +7,11 @@
     "state": "open",
     "draft": true,
     "base": "09dfa21d5b27557e77d181d7aa31888d749aa91c",
-    "merge_preflight": "e80e64d5e82dad963a6dad389d3a117b513c6688",
-    "merge_preflight_tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+    "merge_preflight": "2ca39913fbb3eb6387be27448c062d4bf7fbd70e",
+    "merge_preflight_tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
     "preflight_is_executed_checkout": false,
-    "previous_head_under_CI": "a56c74b68bc00aba72cad2eefd03e63391ca3609"
+    "previous_head_under_CI": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "current_head": "fd197fc5271a79c86908e55eec005086cc9f61aa"
   },
   "signed_delivery_702": {
     "source": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
@@ -132,7 +133,7 @@
     "publication_comment": "1221106147006409",
     "publication_status": "1221106365096442",
     "last_census": {
-      "observed_at_utc": "2026-12-02T19:00:21Z",
+      "observed_at_utc": "2026-12-02T20:23:12Z",
       "total": 53,
       "completed": 25,
       "open": 28
@@ -141,13 +142,173 @@
     "original_rollup_note_characters": 8424,
     "original_histories_preserved": true,
     "release_CI_terminal_comment": "1221108797028178",
-    "release_CI_terminal_comment_at_utc": "2026-12-02T19:41:10.187Z"
+    "release_CI_terminal_comment_at_utc": "2026-12-02T19:41:10.187Z",
+    "source_publication_note_updates": [
+      {
+        "task": "1220470755711164",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:22:19.893Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220470755711164"
+      },
+      {
+        "task": "1220941302170999",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:22:19.778Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220941302170999"
+      },
+      {
+        "task": "1220424906967724",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:22:19.661Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220424906967724"
+      },
+      {
+        "task": "1221095796695165",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:22:19.719Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095796695165"
+      },
+      {
+        "task": "1221095674571231",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:22:19.721Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1221080153745420/task/1221095674571231"
+      }
+    ],
+    "history_preservation": [
+      {
+        "task": "1220470755711164",
+        "old_note_characters": 42379,
+        "history_characters": 40150,
+        "history_sha256": "160d024128b442543a482f95e9d459fa10a5ba6c17b40c995907b66a5215e90a",
+        "new_note_characters": 42904,
+        "new_note_sha256": "379d655d99ff51da747bd3177a0ef941c51ed5d8f8aa7bd7d391a65c2936a492",
+        "own_prior_prefix_replaced": true,
+        "completed_changed": false,
+        "name_changed": false
+      },
+      {
+        "task": "1220941302170999",
+        "old_note_characters": 10653,
+        "history_characters": 8424,
+        "history_sha256": "a69b64f49118d137571f9e17e3bca3572e13f26f49518339b358f8cc4f762cbc",
+        "new_note_characters": 11178,
+        "new_note_sha256": "1e887136ee17489553bd00e0b2be1469e6e5532ad5808871e91d934cb02f296b",
+        "own_prior_prefix_replaced": true,
+        "completed_changed": false,
+        "name_changed": false
+      },
+      {
+        "task": "1220424906967724",
+        "old_note_characters": 8621,
+        "history_characters": 8621,
+        "history_sha256": "63fec84057a66205e52bc17b6b512a6520df1ed6e4b3532fe64ad342b9f0c983",
+        "new_note_characters": 10130,
+        "new_note_sha256": "fae480e36b2dc9d3708ecaa7df0fe5c1d58042c1d51f5bea117620df77996501",
+        "own_prior_prefix_replaced": false,
+        "completed_changed": false,
+        "name_changed": false
+      },
+      {
+        "task": "1221095796695165",
+        "old_note_characters": 1287,
+        "history_characters": 1287,
+        "history_sha256": "f0cc955637ccac3ee128058c7b18e154256c40ef48252c6c3a65d177ca547926",
+        "new_note_characters": 2546,
+        "new_note_sha256": "1b67277a3ea7b88bb4f57863554f1ec32d81975a6ef3fc20712965482919e5f5",
+        "own_prior_prefix_replaced": false,
+        "completed_changed": false,
+        "name_changed": false
+      },
+      {
+        "task": "1221095674571231",
+        "old_note_characters": 1322,
+        "history_characters": 1322,
+        "history_sha256": "f75fd67bfc787962ebfa6d7b8043d3692518f7419b3864280eb7c6981e3d6858",
+        "new_note_characters": 2498,
+        "new_note_sha256": "98e3db9699e2b6c55a87210b9a4f1dd44baca744eace6075c634ba8d6e15ac93",
+        "own_prior_prefix_replaced": false,
+        "completed_changed": false,
+        "name_changed": false
+      }
+    ],
+    "terminal_note_updates": [
+      {
+        "task": "1220470755711164",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:36:58.319Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220470755711164"
+      },
+      {
+        "task": "1220941302170999",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:36:58.256Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220941302170999"
+      },
+      {
+        "task": "1220968970800254",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:36:58.421Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220968970800254"
+      },
+      {
+        "task": "1220441940127638",
+        "exact_notes_match": true,
+        "completed": false,
+        "modified_at": "2026-12-02T20:36:58.314Z",
+        "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220441940127638"
+      }
+    ],
+    "terminal_history_preservation": [
+      {
+        "task": "1220470755711164",
+        "original_history_characters": 40150,
+        "original_history_sha256": "160d024128b442543a482f95e9d459fa10a5ba6c17b40c995907b66a5215e90a",
+        "original_history_preserved": true,
+        "notes_sha256": "a651d0d8b519f83a04a30043c310d66b70a53fefc4b649f826fc6899b3a3817a"
+      },
+      {
+        "task": "1220941302170999",
+        "original_history_characters": 8424,
+        "original_history_sha256": "a69b64f49118d137571f9e17e3bca3572e13f26f49518339b358f8cc4f762cbc",
+        "original_history_preserved": true,
+        "notes_sha256": "27317fad24f326631cebda8c5fd9eb5071f6ab70b55e37e3ee40eefa6a08333d"
+      },
+      {
+        "task": "1220968970800254",
+        "original_history_characters": 30606,
+        "original_history_sha256": "e711a3ad81629341f29b65b6e0025761e8748628e2b79e118b68e73ba4c77599",
+        "original_history_preserved": true,
+        "notes_sha256": "46ed3d7d2ae64e837332aea2501b41e443e00612650a23124ecb1d10e1500f33"
+      },
+      {
+        "task": "1220441940127638",
+        "original_history_characters": 33888,
+        "original_history_sha256": "57b6ef33ee09b0574d2513c38c239c9f74628d165c5db9355d0569ef9153db13",
+        "original_history_preserved": true,
+        "notes_sha256": "fbbba4fcf027367f83e5c1623f63cb19f86f15041508579bfd4fae8d7b4cfc3e"
+      }
+    ],
+    "unique_tasks_updated_in_final_reconciliation": 7,
+    "final_project_status": {
+      "gid": "1221110421923587",
+      "status_type": "off_track",
+      "created_at_utc": "2026-12-02T20:38:45.661Z"
+    }
   },
   "open_dependencies": [
     "Physical iPad unavailable, including user quality acceptance",
     "Actual service-budget full Pangea delivery failed",
     "Actual ARM production/public browsing and soak unqualified",
-    "Both unsigned CI attempts on previous sourcea56 failed hosted runner allocation; updated source cold-CI acceptance remains unexecuted at this publication-preparation checkpoint",
+    "Both a56 attempts and initial fd197fc5 automatic CI failed hosted runner allocation with zero steps; new-source cold-CI acceptance remains unexecuted",
     "Separate signed GitHub workflow needs authenticated dispatch capability",
     "Saved Modal caps/credits unverified",
     "Late encrypted archive offload blocked by shared Drive query quota; originals and verified mirrors retained"
@@ -211,5 +372,84 @@
       "PR4 best-effort clear semantics",
       "historical source and task count boundaries"
     ]
+  },
+  "published_source": {
+    "commit": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+    "tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+    "parents": [
+      "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+      "dc090e37b6575298e64a5424a4532a0d0325e745"
+    ],
+    "exact_local_head": "d25e72d1ca4e1ac1ab669aeb1852d45b1ff5efe5",
+    "local_history_reconciliation": "d9023aa9762d8216bde53bbbd17feeaa70c33874",
+    "both_raw_refs_verified": true,
+    "expected_head_guard": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "force": false,
+    "initial_PR_snapshot_stale": true,
+    "later_PR_snapshot_exact": true
+  },
+  "subsequent_evidence_publication_policy": {
+    "advance": [
+      "codex/pureline-integration-20261128"
+    ],
+    "retain_PR3_head": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+    "scope": "Terminal CI and final reconciliation documentation/evidence only; no new product source or duplicate PR CI trigger",
+    "force": false
+  },
+  "signed_workflow_dispatch_preparation": {
+    "workflow_path": ".github/workflows/build-ios-testflight.yml",
+    "verified_source": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+    "proposed_review_ref": "codex/pureline-wireguard-integrated-20261127",
+    "existing_trigger": "workflow_dispatch",
+    "existing_inputs": {
+      "upload_to_testflight": true
+    },
+    "build_number_rule": "GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT",
+    "dispatch_tool_available_at_2026_12_02_202927_UTC": false,
+    "browser_state": "Previously observed signed out; no authenticated dispatch capability established",
+    "dispatched": false,
+    "separate_from_trusted_Mac_702_delivery": true
+  },
+  "current_source_CI": {
+    "run_id": 46961817997,
+    "attempt": 1,
+    "source": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+    "tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+    "job_id": 143751672658,
+    "run_conclusion": "failure",
+    "job_conclusion": "cancelled",
+    "completed_at_utc": "2026-12-02T20:33:24Z",
+    "runner_id": 0,
+    "steps": [],
+    "artifacts": [],
+    "manual_dispatches": 0,
+    "manual_retries": 0,
+    "observer_count": 1,
+    "observation_interruptions": 0,
+    "persisted_full_observations": 15,
+    "retained_original_records": 22,
+    "receipt_commit": "dac57162ebd5816e34495c83f8f2b0d91a66404d",
+    "root_merge": "a5edf4494f609ef1afb0a615247cf67319a33845",
+    "receipt_path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/receipt.json",
+    "receipt_sha256": "ca71d080084656256207806f0339b5fa07f4644716f6a174de837274d0502560",
+    "root_independent_run_jobs_readback": true,
+    "executed_checkout": null,
+    "active_watcher": false,
+    "cause": "Hosted macOS ARM capacity; runner not acquired",
+    "paired_local_build_pass_unchanged": true
+  },
+  "bounded_performance_next_step_review": {
+    "reviewed_source": "d9023aa9762d8216bde53bbbd17feeaa70c33874",
+    "runtime_unchanged_from": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+    "source": "tools/filter-quality/evidence/capacity-http-20261202-convcab85-02/timing-summary.json",
+    "completed_frames": 28,
+    "mobileclip_calls": 28,
+    "mobileclip_wall_seconds": 12.172586,
+    "mobileclip_process_cpu_seconds": 16.832824,
+    "pool_wait_ms": 0.134,
+    "unattributed_residual_seconds": 2.886619,
+    "new_safe_source_optimization_established": false,
+    "missing_measurement": "Request-scoped phase/operator profile separating useful native CPU, scheduling/throttling and residual preprocessing/encoding/observer work",
+    "new_executions_or_source_changes": false
   }
 }

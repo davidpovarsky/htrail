@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "excludes_self": true,
+  "files": [
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/annotations.json",
+      "bytes": 6898,
+      "sha256": "84c2bd38546aac9fee0fd1ec0ab9342fca05e97bed1b45aa6b615dc798ed5e25"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/artifacts.json",
+      "bytes": 127,
+      "sha256": "11ba56280d90b1770d31db949b18a18af90a1d21bf201128ab6ec2a92f15b3cd"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/jobs.json",
+      "bytes": 1140,
+      "sha256": "fd5435d732dd559e8f6c87e0b975f1ae241f7cb811cf98ea517616074a255725"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/log-request.json",
+      "bytes": 840,
+      "sha256": "557ebce0a8e7b7a5e6518377ac0dfeaeae3d53d28cdef1937b3c27ff777316bf"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/receipt.json",
+      "bytes": 5643,
+      "sha256": "ca71d080084656256207806f0339b5fa07f4644716f6a174de837274d0502560"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/run.json",
+      "bytes": 14951,
+      "sha256": "0fa367494fc1ac5ddab4dea0e50f4fd8064bf42e967e6ac0e7555cfbd4e76793"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/source-bindings.json",
+      "bytes": 31360,
+      "sha256": "1eaf9a52f731021dab9f775725df419f9d4d8fdb35a10ce49e84e1df08e5fa98"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-fd197fc5-attempt1-20261202/watcher-observations.json",
+      "bytes": 336158,
+      "sha256": "f78f80f4541769361d63fdb6d09eea8ea3da626b721d317eea318a968264152c"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T20:35:07.886Z",
+  "repo": "davidpovarsky/htrail",
+  "run_id": 46961817997,
+  "attempt": 1,
+  "job_id": 143751672658,
+  "request_count": 1,
+  "result": {
+    "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:9efaa680-801e-004e-539c-82f429000000\nTime:2026-12-02T20:33:48.9419245Z</Message></Error>",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:9efaa680-801e-004e-539c-82f429000000\nTime:2026-12-02T20:33:48.9419245Z</Message></Error>"
+    }
+  },
+  "lossless_error": true,
+  "fabricated_log": false
+}

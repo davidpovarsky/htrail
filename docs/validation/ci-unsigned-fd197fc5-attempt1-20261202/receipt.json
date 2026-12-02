@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "kind": "initial-automatic-unsigned-ci-terminal",
+  "outcome": "INFRASTRUCTURE_FAILURE_BEFORE_RUNNER",
+  "run_id": 46961817997,
+  "run_attempt": 1,
+  "workflow": ".github/workflows/build-ios-unsigned.yml",
+  "event": "pull_request",
+  "run_conclusion": "failure",
+  "run_created_at": "2026-12-02T20:18:22Z",
+  "run_updated_at": "2026-12-02T20:33:24Z",
+  "reported_head": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+  "expected_head": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+  "expected_tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+  "published_parents": [
+    "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "dc090e37b6575298e64a5424a4532a0d0325e745"
+  ],
+  "pr_merge_preflight": {
+    "sha": "2ca39913fbb3eb6387be27448c062d4bf7fbd70e",
+    "tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+    "parents": [
+      "09dfa21d5b27557e77d181d7aa31888d749aa91c",
+      "fd197fc5271a79c86908e55eec005086cc9f61aa"
+    ],
+    "tree_matches": true,
+    "actual_checkout_executed": false
+  },
+  "actual_checkout_sha": null,
+  "jobs": [
+    {
+      "id": 143751672658,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "macos-latest"
+      ],
+      "started_at": "2026-12-02T20:18:23Z",
+      "completed_at": "2026-12-02T20:33:24Z",
+      "steps": []
+    }
+  ],
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/fd197fc5271a79c86908e55eec005086cc9f61aa/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/fd197fc5271a79c86908e55eec005086cc9f61aa/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "observer": {
+    "state": "terminal",
+    "configuration": {
+      "repo": "davidpovarsky/htrail",
+      "runId": 46961817997,
+      "jobId": 143751672658,
+      "head": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+      "tree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+      "attempt": 1,
+      "mergePreflight": "2ca39913fbb3eb6387be27448c062d4bf7fbd70e",
+      "mergeTree": "cfda25630c03a08d9b397754bc555f6f76b5fd71",
+      "manualDispatches": 0,
+      "manualRetries": 0
+    },
+    "session": "20261202T202035514Z",
+    "dir": "/workspace/scratch/9f7708bd4645/native-release/ci-fd197fc-watch",
+    "started_at": "2026-12-02T20:20:35.514Z",
+    "polls": 15,
+    "last": {
+      "observed_at": "2026-12-02T20:33:30.248Z",
+      "poll": 15,
+      "run_id": 46961817997,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 143751672658,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_id": 0,
+          "runner_name": "",
+          "steps": []
+        }
+      ]
+    },
+    "updated_at": "2026-12-02T20:33:30.248Z",
+    "finished_at": "2026-12-02T20:33:34.438Z"
+  },
+  "observation_runtime_losses": 0,
+  "retained_full_watch_observations": 15,
+  "execution": {
+    "checkout": false,
+    "conversion": false,
+    "fresh_weight_guard": false,
+    "six_file_composition": false,
+    "full_strict_source_stage": false,
+    "compiler": false,
+    "artifact_upload": false
+  },
+  "actions": {
+    "simultaneous_observers": 1,
+    "manual_dispatches": 0,
+    "manual_retries": 0,
+    "cancellations": 0,
+    "drive_writes": 0,
+    "new_local_builds": 0,
+    "new_tests": 0
+  },
+  "job_log_request": {
+    "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:9efaa680-801e-004e-539c-82f429000000\nTime:2026-12-02T20:33:48.9419245Z</Message></Error>",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:9efaa680-801e-004e-539c-82f429000000\nTime:2026-12-02T20:33:48.9419245Z</Message></Error>"
+    }
+  },
+  "artifacts": {
+    "artifacts": []
+  },
+  "prior_evidence": {
+    "a56_attempt1": "6ab002b26530f19cab3c276f0b6b5c346a570f24",
+    "a56_attempt2": "a8cf86b47b98bf9869515d9e631e3e323de36031",
+    "matched_app_and_extension_pass": "4d5b420df6ab0c4b0a866374185436f7323f8cf4",
+    "tested_local_source": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+    "tested_native_inputs": 209
+  },
+  "limits": [
+    "Initial automatic CI for the real PR4 source integration; this is not a retry of a56.",
+    "No hosted runner or implementation step executed; cold CI remains unqualified.",
+    "Published head and preflight merge tree are proven through Git data, not an executed checkout.",
+    "Local paired app/PacketTunnel PASS using qualified cached assets remains valid in its own scope.",
+    "Build702 internal delivery is unchanged; physical acceptance and signed-workflow criterion remain open.",
+    "Root owns canonical-only terminal evidence publication and Asana reconciliation; PR3 remains pinned to fd.",
+    "No manual retry was authorized or issued for this source."
+  ]
+}

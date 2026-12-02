@@ -1,0 +1,32 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 143751672658,
+      "run_id": 46961817997,
+      "workflow_name": "Build Unsigned iOS IPA",
+      "head_branch": "codex/pureline-wireguard-integrated-20261127",
+      "run_url": "https://api.github.com/repos/davidpovarsky/htrail/actions/runs/46961817997",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTWing88AAAAheERzUg",
+      "head_sha": "fd197fc5271a79c86908e55eec005086cc9f61aa",
+      "url": "https://api.github.com/repos/davidpovarsky/htrail/actions/jobs/143751672658",
+      "html_url": "https://github.com/davidpovarsky/htrail/actions/runs/46961817997/job/143751672658",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-02T20:18:23Z",
+      "started_at": "2026-12-02T20:18:23Z",
+      "completed_at": "2026-12-02T20:33:24Z",
+      "name": "build",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143751672658",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    }
+  ]
+}
