@@ -74,6 +74,7 @@ final class PurelineVPNCoordinator: ObservableObject {
     private var statisticsSequence: UInt64 = 0
     private var statisticsWatchdog: Task<Void, Never>?
     private var healthTask: Task<Void, Never>?
+    private var minimumLocalHeartbeat: Date?
     private var localEvidence: PurelineFilteringState = .localPending(PurelineL10n.text("Waiting for the local extension's status."))
 
     init(backend: PurelineVPNManaging? = nil,
@@ -320,9 +321,19 @@ final class PurelineVPNCoordinator: ObservableObject {
 
     private func publish(_ fresh: PurelineVPNSystemState) {
         let oldRemote = system.status(.remote)
+        let oldLocal = system.status(.local)
+        let observedAt = Date()
         system = fresh
-        refreshedAt = Date()
+        refreshedAt = observedAt
         if oldRemote != fresh.status(.remote) { invalidateTelemetry() }
+        if oldLocal != fresh.status(.local) {
+            // iOS can stop or reassert the tunnel without an app intent. A
+            // still-recent heartbeat on disk can belong to the old session.
+            localEvidence = .localPending(PurelineL10n.text("Waiting for the local extension's current status."))
+            if oldLocal != .invalid || minimumLocalHeartbeat != nil {
+                minimumLocalHeartbeat = observedAt
+            }
+        }
         if intent == nil {
             if fresh.active.count == 1 { selectedMode = fresh.active[0].mode }
             if fresh.active.count > 1 {
@@ -430,6 +441,7 @@ final class PurelineVPNCoordinator: ObservableObject {
         } else if !revisionMatches || acknowledgementAt == nil {
             localEvidence = .localPending(PurelineL10n.text("Waiting for the extension to acknowledge the current filtering policy."))
         } else if let heartbeat = engineHeartbeat,
+                  minimumLocalHeartbeat.map({ heartbeat >= $0 }) ?? true,
                   (0...6).contains(Date().timeIntervalSince(heartbeat)) {
             localEvidence = .localPolicyApplied(heartbeat)
         } else {
@@ -457,7 +469,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                 try backend.requestStatistics { [weak self] data in
                     Task { @MainActor in
                         guard let self, self.connectionEpoch == epoch,
-                              self.statisticsSequence == request,
+                              self.statisticsPending, self.statisticsSequence == request,
                               self.system.status(.remote) == .connected else { return }
                         self.statisticsWatchdog?.cancel()
                         self.statisticsPending = false
