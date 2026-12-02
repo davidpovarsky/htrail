@@ -306,6 +306,52 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         if case .localPolicyApplied = subject.filtering {} else { XCTFail("New current evidence did not restore readiness") }
     }
 
+    func testSystemLocalReconnectRejectsThePreviousSessionsHeartbeat() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        let previous = Date().addingTimeInterval(-1)
+        func publish(_ heartbeat: Date) {
+            subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+                acknowledgementAt: previous, engineHeartbeat: heartbeat)
+        }
+        publish(previous)
+        guard case .localPolicyApplied = subject.filtering else { return XCTFail("Expected initial readiness") }
+        fixture.emit(.local, .reasserting)
+        await subject.refresh()
+        fixture.emit(.local, .connected)
+        await subject.refresh()
+        if case .localPending = subject.filtering {} else { XCTFail("Cached readiness crossed a system reconnect") }
+        publish(previous)
+        if case .localPending = subject.filtering {} else { XCTFail("Old shared heartbeat became current") }
+        publish(Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Current heartbeat did not recover") }
+    }
+
+    func testExpiredProviderReplyDoesNotRefreshCountersBeforeNextPoll() async throws {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let subject = PurelineVPNCoordinator(backend: fixture, supportsTunnel: true,
+            statisticsTimeout: 0.03,
+            healthLoader: { throw PurelineVPNFailure.message("Fixture server unavailable") },
+            initialMode: .remote, useLaunchPreview: false)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        let expired = try XCTUnwrap(fixture.statisticsReply)
+        await eventually { subject.statisticsMessage != nil }
+        expired(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
+        // The provider completion schedules a MainActor task.
+        await Task { @MainActor in }.value
+        XCTAssertNil(subject.statisticsAt)
+        XCTAssertFalse(subject.isStatisticsFresh)
+        XCTAssertEqual(subject.statistics.receivedBytes, 0)
+        XCTAssertNotNil(subject.statisticsMessage)
+        subject.refreshTelemetry()
+        let current = try XCTUnwrap(fixture.statisticsReply)
+        current(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 7, sentBytes: 3, latestHandshake: 1)))
+        await eventually { subject.statistics.receivedBytes == 7 }
+        XCTAssertTrue(subject.isStatisticsFresh)
+    }
+
     func testPausedLocalMonitoringRequiresFreshEvidenceAfterResume() async {
         let fixture = VPNFixture(); fixture.emit(.local, .connected)
         let subject = coordinator(fixture, initial: .local)
