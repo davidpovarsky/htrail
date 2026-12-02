@@ -306,6 +306,7 @@ class BoundedProcessPool:
         self.coalesce = coalesce
         self.inflight = {}
         self.cache = OrderedDict()
+        self._next_cache_expiry = float("inf")
         self.cache_bytes = 0
         self.cache_limit = result_cache_bytes
         self.cache_entries = result_cache_entries
@@ -511,6 +512,7 @@ class BoundedProcessPool:
                 timing.update(phase="completed", cache_state="parent-hit")
                 return result
             self.cache_bytes -= size
+            self.metrics["parent_cache_expirations"] += 1
             self.metrics["parent_cache_bytes"] = self.cache_bytes
         shared = self.inflight.get(key)
         coalesced = shared is not None
@@ -615,12 +617,30 @@ class BoundedProcessPool:
         size = len(encoded)
         if size > self.cache_limit:
             return
+        now = time.monotonic()
+        # Hits reorder the LRU without renewing TTL. Reclaim stale entries
+        # before evicting a live verdict. The lower bound avoids scanning on
+        # normal insertions until at least one verdict could have expired.
+        if (now >= self._next_cache_expiry and
+                (self.cache_bytes + size > self.cache_limit or len(self.cache) >= self.cache_entries)):
+            self._next_cache_expiry = float("inf")
+            stale = []
+            for cache_key, (expiry, _, _) in self.cache.items():
+                if expiry <= now:
+                    stale.append(cache_key)
+                else:
+                    self._next_cache_expiry = min(self._next_cache_expiry, expiry)
+            for cache_key in stale:
+                self.cache_bytes -= self.cache.pop(cache_key)[1]
+            self.metrics["parent_cache_expirations"] += len(stale)
         while self.cache and (self.cache_bytes + size > self.cache_limit
                               or len(self.cache) >= self.cache_entries):
             _, (_, removed, _) = self.cache.popitem(last=False)
             self.cache_bytes -= removed
             self.metrics["parent_cache_evictions"] += 1
-        self.cache[key] = (time.monotonic() + self.cache_seconds, size, encoded)
+        expires = now + self.cache_seconds
+        self.cache[key] = (expires, size, encoded)
+        self._next_cache_expiry = min(self._next_cache_expiry, expires)
         self.cache_bytes += size
         self.metrics["parent_cache_bytes"] = self.cache_bytes
         self.metrics["peak_parent_cache_bytes"] = max(
