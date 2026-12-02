@@ -1,0 +1,1697 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T19:42:00.117558+00:00",
+  "head": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+  "tree": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc",
+  "input_selection": [
+    ".gitmodules",
+    "AGENTS.md",
+    "PROJECT_AGENT_GUIDANCE.md",
+    "Package.swift",
+    "Package.resolved",
+    "Packages/**",
+    "Sources/**",
+    "iosapp/**",
+    "scripts/**"
+  ],
+  "scope": "complete tracked main native input roots; exact classifier/WireGuard exports and generated qualified model assets verified separately",
+  "files": [
+    {
+      "path": ".gitmodules",
+      "git_mode": "100644",
+      "git_blob": "9b64ce5d8d739ef436f8d8fa2165f374214a079a",
+      "bytes": 241,
+      "sha256": "a1eb2e8fd0b604a43e70b2578c8cbeadfb0a54f810243559bdef6b266d152f8f",
+      "symlink_target": null
+    },
+    {
+      "path": "AGENTS.md",
+      "git_mode": "100644",
+      "git_blob": "038187dcd600e05df1bff4d3981d861b92c3e315",
+      "bytes": 6815,
+      "sha256": "0ddc4e71b0657735f68a6d60ec3a15ddac2a566a7274e4d14bb0eda2f9a0c6a8",
+      "symlink_target": null
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "git_mode": "100644",
+      "git_blob": "5923bc226dcbac16b459db719a2666eb737216f4",
+      "bytes": 8548,
+      "sha256": "73f0f39324cd72172e1dff079a671ba9ec58e626809917dac2b7226b4d717d63",
+      "symlink_target": null
+    },
+    {
+      "path": "Package.resolved",
+      "git_mode": "100644",
+      "git_blob": "5068e7f81a5c751e9c5ff798f6b4e8969d4e7e83",
+      "bytes": 2295,
+      "sha256": "fa869fcaf1ce81c2850bb0b303ca12ab9ea409b8304f32b153623f411ec2195c",
+      "symlink_target": null
+    },
+    {
+      "path": "Package.swift",
+      "git_mode": "100644",
+      "git_blob": "244d20cf99483d16205ee1b2ca18f8d8aeebc714",
+      "bytes": 1991,
+      "sha256": "68da262cf49f64effbc46e51b0b9c8feee502f3f6d39cdcbdba23ca6bc59d0f4",
+      "symlink_target": null
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Package.swift",
+      "git_mode": "100644",
+      "git_blob": "be476a38b60eff76f011de4baa3fbef0cae1b8a2",
+      "bytes": 1203,
+      "sha256": "51beb04218c6fb9abd55aee42c6de360dec8a5a9d55a1f13a4ada0845856e291",
+      "symlink_target": null
+    },
+    {
+      "path": "Packages/PurelineWireGuard/README.md",
+      "git_mode": "100644",
+      "git_blob": "f370f6ea1120e6203da0d322a64658ebee8c610a",
+      "bytes": 656,
+      "sha256": "9ed25531bb1d999ddd6e48a57e26c8c03ca74a62cf74d9a3400a34fd9cfb745b",
+      "symlink_target": null
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKit",
+      "git_mode": "120000",
+      "git_blob": "c8282d3b37e012276e5731ef99628709a39147ff",
+      "bytes": 46,
+      "sha256": "e3268bc4dcf3155229833863c2664dc8f8fb5e55c0f54fa7dac5c9b20ea0c6a0",
+      "symlink_target": "../../../Vendor/WireGuard/Sources/WireGuardKit"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/WireGuardKitC.h",
+      "git_mode": "100644",
+      "git_blob": "ce8e481e994027b7783f2690fff2d66192e998eb",
+      "bytes": 174,
+      "sha256": "744e3c9cfef8bbfffdae4c7a7013987fa3d23764b09500ae7d0c29b01811fa53",
+      "symlink_target": null
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/key.c",
+      "git_mode": "120000",
+      "git_blob": "46d59d753fae6720af5aec5958e882cbf4b57f49",
+      "bytes": 56,
+      "sha256": "666da9ce8a05930073ef7996093f9882e576059e05d9e0157c1d81f0a71aa6fb",
+      "symlink_target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/key.c"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/key.h",
+      "git_mode": "120000",
+      "git_blob": "e0ec5cb92c2772445ca449fa85eb50d820393adb",
+      "bytes": 56,
+      "sha256": "6e8f2af114a8ad192d756402e306f3ebb8702fd95cfff5c0e7ef47d8a355d8df",
+      "symlink_target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/key.h"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/module.modulemap",
+      "git_mode": "100644",
+      "git_blob": "26b45bf35c5f4b424e962a2fc447efd00024a1fd",
+      "bytes": 76,
+      "sha256": "f551334673e0e5b81d50bf2d4c9f056bd595a7badfef30045324a35a29bf86bd",
+      "symlink_target": null
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/x25519.c",
+      "git_mode": "120000",
+      "git_blob": "1efd3825eae6898be1b6f92f49bc5bb66fe2d399",
+      "bytes": 59,
+      "sha256": "47c0310818573da016fbe9ea5eed7a6f0161bd6c6df73707e38efa08d2521abb",
+      "symlink_target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/x25519.c"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/x25519.h",
+      "git_mode": "120000",
+      "git_blob": "b5553fab94ba589b0b687c02602b89255a8aedfe",
+      "bytes": 59,
+      "sha256": "ee2fab423ea9811f3518082a14cba9de3df620c73bb842b6d0998b348cfb32cf",
+      "symlink_target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/x25519.h"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitGo",
+      "git_mode": "120000",
+      "git_blob": "ce0debd1c952dcf621d5eaa58cae7430cde76aed",
+      "bytes": 48,
+      "sha256": "91b524cfe35204e5e4831b47d9203cc83677dd14036cd2379bed9a76684270d7",
+      "symlink_target": "../../../Vendor/WireGuard/Sources/WireGuardKitGo"
+    },
+    {
+      "path": "Sources/CZlib/module.modulemap",
+      "git_mode": "100644",
+      "git_blob": "40894375ae94ed21248966252928fc7ee227456e",
+      "bytes": 72,
+      "sha256": "6428e9a18fd7035ba979644d6cb4b1e3460d8f6658dc1043436335bed4537ec0",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/CZlib/shim.h",
+      "git_mode": "100644",
+      "git_blob": "4470a1fd4e59600a6fc98fff51ca226499212b05",
+      "bytes": 18,
+      "sha256": "80324eed37fb3c06611102a5ed598bb3d60aa818eeb6f848068e359677a07ea7",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/HTTrailApp.swift",
+      "git_mode": "100644",
+      "git_blob": "a98ed8dd8f014d11e699609270361e35cea270e5",
+      "bytes": 1885,
+      "sha256": "f1dcd74cf658a8f8325bdd93f6b53947ccd686ebed2bcf3ee262a5d1b25b1f02",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/CaptureView.swift",
+      "git_mode": "100644",
+      "git_blob": "e4328a89741c84267329b1db2f39b71fc9def3c4",
+      "bytes": 23178,
+      "sha256": "d23475177dcc82b283eb7d73859096ee60c3591a698593d501d9d97487ac61bb",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/ComposeView.swift",
+      "git_mode": "100644",
+      "git_blob": "de19c07835e085477279a80fce01ace674059b64",
+      "bytes": 33486,
+      "sha256": "fc5aa1b5f5e4ba6c0849e2b815a79978cfbb8d025723fe3917e1d52546796f0b",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/HTMLPreview.swift",
+      "git_mode": "100644",
+      "git_blob": "0e4f0dd3561ddae71219f07c37ff821b0627693f",
+      "bytes": 1736,
+      "sha256": "1a1e61b28b78126f6be9b74a07895c526ef6b755737b188e6c86984f89a14a80",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/RealtimeView.swift",
+      "git_mode": "100644",
+      "git_blob": "e00956a57a8f2441bf0e3b2b90a5d2bc6c4eee60",
+      "bytes": 14698,
+      "sha256": "ad63894d9b76066609754398a890080fcd36d04b4b98adee908cabfe1d6a8e05",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/RootView.swift",
+      "git_mode": "100644",
+      "git_blob": "fffaa6f1f9d5c971eee77bcf221412537f60a894",
+      "bytes": 49187,
+      "sha256": "62512e616fba45dba7912bb0e687fa6b8af6fd4941d224d38201929f7097261e",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrail/Views/RulesView.swift",
+      "git_mode": "100644",
+      "git_blob": "f6f51973f68baf6aaedc8b2d67010d2aedf398e3",
+      "bytes": 27371,
+      "sha256": "f5e4306e6c830fd984d6361e53220be38043133a42700717046860a84ace3c89",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/BodyEncoding.swift",
+      "git_mode": "100644",
+      "git_blob": "20830bc34140326dc9accca63bcbad39b9e089bc",
+      "bytes": 5090,
+      "sha256": "bbefdb29707c3bb91a478b1d23b44e4845e6ef7f2b6471fbfb40ca05f0923911",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/CodeGenerator.swift",
+      "git_mode": "100644",
+      "git_blob": "7806f062243e2208a72ee62ead2db91dee03e238",
+      "bytes": 4043,
+      "sha256": "ae7bca2f7d112b68318dc0982188d57d8b5736348a31d045984af9afe994b945",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/CurlConverter.swift",
+      "git_mode": "100644",
+      "git_blob": "4dfa1b715c262c97e8d57efa2ecf40bc4f140e57",
+      "bytes": 22907,
+      "sha256": "7d17858c5b7118ab33a7bc2a0bb5c3f40e94b434effc291e2ad9df815945e90c",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/Importers.swift",
+      "git_mode": "100644",
+      "git_blob": "6a3f20081fd43bb0e1e9b7ddd005a147c8a6b630",
+      "bytes": 30459,
+      "sha256": "a472fb06e00deba2cd41b988315ce597ca0b83a6ac01ae842dae49a12256542f",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/RequestRunner.swift",
+      "git_mode": "100644",
+      "git_blob": "43c50029a39b9e868fb6f422e1426ad2aebcb008",
+      "bytes": 15412,
+      "sha256": "a0e4593bb85c52945274e44e8e1674bde07d75568563f647c99697f687ca2521",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/ScriptRunner.swift",
+      "git_mode": "100644",
+      "git_blob": "91b7715d923d67c881085a3f8f2263c7dcf1cce2",
+      "bytes": 6812,
+      "sha256": "5942e36d8a9a17676c70c58de6ea3469e6f28c7e04ed9fc98820ccc4369bd7f2",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/AppGroup.swift",
+      "git_mode": "100644",
+      "git_blob": "6e46d3e8b1518a68994440cd1bf4c45933bfbb4b",
+      "bytes": 1241,
+      "sha256": "7820e27c14bfd29bb970aba7338a86573aa0042b40bf57a44922624105614b9c",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/AppPaths.swift",
+      "git_mode": "100644",
+      "git_blob": "5949d68cc95e2f326fcd624c908db9ae9a5e40b3",
+      "bytes": 1500,
+      "sha256": "2fd54d96c80bbebd3c3672cc2ece929812723a53a52c88d5b7c8b9d1aebe9ab0",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/CATrustProbe.swift",
+      "git_mode": "100644",
+      "git_blob": "434acdc64ec64663a103d1103fd2850e6af3ae26",
+      "bytes": 4445,
+      "sha256": "a4715c8e1e6ffe6141f9acb4f29afbb205a5564eaf9d46ac75ad68d1d7b39349",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/CertificateAuthority.swift",
+      "git_mode": "100644",
+      "git_blob": "7260e2aa0709727971a6cfd2ef143a4987ce442f",
+      "bytes": 8796,
+      "sha256": "1756d6a0ea0c6b0e26c8948eaafee2777eb2e4e66aeb8f87966445af44f6cf02",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/BonjourService.swift",
+      "git_mode": "100644",
+      "git_blob": "587edf2adc3c0d23c1639cfd685c4c962ca3d872",
+      "bytes": 6442,
+      "sha256": "d1a9df5039c028750ef3237d7dcc6a8647c9c62bd34c67f46b4e2811a3e5875d",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift",
+      "git_mode": "100644",
+      "git_blob": "8bbec2dea5e83b9f9ee5a2a76a521815fb800521",
+      "bytes": 5713,
+      "sha256": "2caec049ff46132a319d14bbafe346279b9efae69887e63f6fb2b55092cd8016",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift",
+      "git_mode": "100644",
+      "git_blob": "1d760eb2178688f6f09d63ff39295a4fb9264a96",
+      "bytes": 1311,
+      "sha256": "15e1101dd71da5eadc89cd2cab25b796a96e1cb57fc2f42b9a5259d502506027",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureTarget.swift",
+      "git_mode": "100644",
+      "git_blob": "02be03fcc5e644be490f4ecb0ffec13726c11c5b",
+      "bytes": 758,
+      "sha256": "dffa6ac152773c96e5dddc1827645e7e0937e1fb9221b7b95983bc851b03e93f",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/PairingServer.swift",
+      "git_mode": "100644",
+      "git_blob": "ee721c0067495468bd01bd9b474cdeecae3b70e1",
+      "bytes": 5885,
+      "sha256": "17d6fa19b43988308afa7f3b0340ca3e0ebdb0be1f33eeec5aedfdce492f1236",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift",
+      "git_mode": "100644",
+      "git_blob": "5a98ea3c0584041dc1dea05e562f8ce0af8ba74c",
+      "bytes": 704,
+      "sha256": "20fb662bc7f10bdbdd4e12510159a1dbb1eb4910e940ed6a36be1747dabb307b",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Export/HARExporter.swift",
+      "git_mode": "100644",
+      "git_blob": "102981840fba0b438cfbd0b3336347aba2588e9a",
+      "bytes": 2778,
+      "sha256": "efe45c40fa13295379e16a345f4bdf31cc523723358691c479dd7bc45fea7262",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/LocalNetwork.swift",
+      "git_mode": "100644",
+      "git_blob": "87d472bdd34440e7dbd18c78092adad0420ad5b8",
+      "bytes": 1470,
+      "sha256": "ef2eabf32a55ababae32235924ea08319530edb0e47697b316fbb0b9880de711",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/CaptureSession.swift",
+      "git_mode": "100644",
+      "git_blob": "eb414da2ab6115d0d56baa3ec9c577dff6c23ee3",
+      "bytes": 1271,
+      "sha256": "f2ca4c04f599967542a10f4f91c79d22edfb68d55ec317cc64b441435caa7c6d",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/Flow.swift",
+      "git_mode": "100644",
+      "git_blob": "a338d62bec691d34e600ba3cdf36e4246ae1d841",
+      "bytes": 6380,
+      "sha256": "fbda15c830d710e6437d77ca60995a7b2710e037a0e1b6cd201908c1ebd8f5de",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/ImageSniffer.swift",
+      "git_mode": "100644",
+      "git_blob": "51eee57b316b25e0c1426418bc41257fe3d07042",
+      "bytes": 4176,
+      "sha256": "178ac275112954d653ec14e3221877e7e0f39f40b574259df373a62dce8f4660",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/ResourceType.swift",
+      "git_mode": "100644",
+      "git_blob": "f3afd941a6331599221f8ded503f5f05d2300549",
+      "bytes": 2539,
+      "sha256": "77aad0a2aecb4cd3c14089bdd4d8aef0980b4d1be5c95e4d28c74ff3bbed40fe",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/Workspace.swift",
+      "git_mode": "100644",
+      "git_blob": "67145fece7d18427857d736d3c0fc992930ab356",
+      "bytes": 3953,
+      "sha256": "111fb9073e2cebc54f885d3e1e6cd02a2f526d1873605e1728729d2890199034",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Persistence/CaptureSessionStore.swift",
+      "git_mode": "100644",
+      "git_blob": "7b559ed6399d78cdc362b2f02cdc4dc02c534acd",
+      "bytes": 5893,
+      "sha256": "acc1666f93baddcb28d0d3efaee8124d61b7c50bdb69a7b4fa4f1b98fa0bcaee",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Persistence/JSONStore.swift",
+      "git_mode": "100644",
+      "git_blob": "213c53fa87c00426130f3320b313ae926eacc8df",
+      "bytes": 1003,
+      "sha256": "ba261c42876462917b36c5974e32a3453024b7975559aae03e4b8e0f5c3cab21",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/ProfileGenerator.swift",
+      "git_mode": "100644",
+      "git_blob": "3d726fa81afdc1a5b387d671610fa29b07244bfb",
+      "bytes": 7040,
+      "sha256": "0bbe25d8afbce25b31a0de6bf6fc41cd9915a9302255688dde35f1b1eda7ee03",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/ProfileHTTPServer.swift",
+      "git_mode": "100644",
+      "git_blob": "396597b4a2e8b9c0f0b6162ab60ebc838ede5815",
+      "bytes": 3012,
+      "sha256": "099146903f104a11644d10986e051484f419f0787eeb4721ddcf50385db9b7f5",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift",
+      "git_mode": "100644",
+      "git_blob": "f39f3eeedbc102ce3635ea6775640324d95cb352",
+      "bytes": 46891,
+      "sha256": "9916b62407741375bae9e211fdb066fb30170afb50ae5d7b6806cd553af9d54b",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/GlueHandler.swift",
+      "git_mode": "100644",
+      "git_blob": "343252eccf8fd16600381080a362744475ac95a8",
+      "bytes": 2571,
+      "sha256": "cfd6500c3c2af07777d6001652c0eca9fa23ca29914ae4b7577e64740091fc41",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/InterceptEngine.swift",
+      "git_mode": "100644",
+      "git_blob": "49d1c74ab1d7f696192206487646c59fa98e5c85",
+      "bytes": 23139,
+      "sha256": "5afd7a4f9151f0ae9aea9c14e1c26fefa88f9987d6f200b51e0a303484d89f22",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyHandlers.swift",
+      "git_mode": "100644",
+      "git_blob": "49190fb131bae35bd29273fa51b4e188f834bd37",
+      "bytes": 16434,
+      "sha256": "f6d39a878e740164f9169ad9c187d83594e7fb395240674bf9656d27ffd35ce6",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift",
+      "git_mode": "100644",
+      "git_blob": "6825067579b6865f77c0faad6dd06fcbf0a33961",
+      "bytes": 2120,
+      "sha256": "a6c0727e6a5ca98f9dded6ed6b4cd7e908587605a087cb78c6624f6edd2afe3f",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyServer.swift",
+      "git_mode": "100644",
+      "git_blob": "2fc83b51982a8e04f0b25eec6c107e821e8de69f",
+      "bytes": 12669,
+      "sha256": "4d30aee3b33acacabc33fb066045f110174bb20f6968d8ccd9df024ea3b8c10e",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/RequiredImagePrefix.swift",
+      "git_mode": "100644",
+      "git_blob": "879ae71ed31fa5f54f2d4d1315051a48b150e96f",
+      "bytes": 19889,
+      "sha256": "f4dbf51f4db69bad8c676f394c1a4d5d52c7863107e389868be5e5d0f94b3935",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift",
+      "git_mode": "100644",
+      "git_blob": "3502b8396eb4dce7fc5bd6b27a7d2e6e0a2b1cad",
+      "bytes": 36805,
+      "sha256": "457e8e1a05aa09b59198eb7eddcf4853a80bc7e836a37422c3e992088360d666",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift",
+      "git_mode": "100644",
+      "git_blob": "839778a04a00280869f1087a48d830b612c993e1",
+      "bytes": 4428,
+      "sha256": "84efc220ee9f0d8a239208a1fb6c822eec0c0dec76260488d7f75c2c0af9e86d",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/WebSocketProxy.swift",
+      "git_mode": "100644",
+      "git_blob": "84fedcb3a000f86536a2e4440feb7e647caea010",
+      "bytes": 18983,
+      "sha256": "4f96f680453fb7522fa4efda0100e72971a18653f94d8f34632e3f13e2a2380b",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/MQTTClient.swift",
+      "git_mode": "100644",
+      "git_blob": "81bf4384cbbae36fb95bdceceaffa47b31c36021",
+      "bytes": 8561,
+      "sha256": "c9224820e7f95badb7e5f1a27f49a5c7ea1b6cf0798e59707a6fc259ac668961",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/RealtimeTestServer.swift",
+      "git_mode": "100644",
+      "git_blob": "d129a41c6468386a9460273a72cc817efe116097",
+      "bytes": 20006,
+      "sha256": "18270cbac7d793da145560d2a8f27b7af20e16f4dd438c6082f511283e508a5c",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/RealtimeURLSession.swift",
+      "git_mode": "100644",
+      "git_blob": "8fc44788b8ab66ab15eb04d3998d398b4747216c",
+      "bytes": 847,
+      "sha256": "ee643176f86c80ca809a30c836fe4d9b8fba174ca9d5051da7e98515c0c9c993",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/SSEClient.swift",
+      "git_mode": "100644",
+      "git_blob": "63170b1c287bdea3415d1ae28655bc5c16947b5b",
+      "bytes": 3495,
+      "sha256": "0fcc65e849e9e5b0548ef4c1d7a75c589d7e3627a1e16439fe0139737b20883b",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/SocketIOClient.swift",
+      "git_mode": "100644",
+      "git_blob": "6ab6ccd8a858f615e5927fb0a3b9e9a059c4d74d",
+      "bytes": 8007,
+      "sha256": "4fea8b561e116db0cd0c47128b21ca86da8228705a60e8f2f841d9b71d5ac47e",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/WebSocketClient.swift",
+      "git_mode": "100644",
+      "git_blob": "faf80b3e91796a2d0d1818dc163a8a5e5020784c",
+      "bytes": 3357,
+      "sha256": "d4e96175c0a4a5b3f622acbd1411c0c370081bcd1ad9f24f8b5b5f5cca4430de",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/SharedConfigStore.swift",
+      "git_mode": "100644",
+      "git_blob": "5477fe6e80aec53eefdc6efe8749c910e85579b6",
+      "bytes": 5024,
+      "sha256": "714e13d4946221d3e74e5fb66b0b5fb1adb06d8381262141c42e784df978fad3",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/SharedFlowStore.swift",
+      "git_mode": "100644",
+      "git_blob": "48e0dbd108bdcac6236eef2a0390ff197afc5721",
+      "bytes": 5511,
+      "sha256": "a84fcaeba5e027a1d350516c7d0afa60cb299670e01a8e8035cfdad8e40db8cb",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/SystemProxyController.swift",
+      "git_mode": "100644",
+      "git_blob": "3b836bbb8aea3bebb4850b15da22432f650ecda3",
+      "bytes": 7431,
+      "sha256": "238bb506ed18d4c0bf30d736014bf836b08173b13e0a81fa53370950dc12dde6",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/AppModel.swift",
+      "git_mode": "100644",
+      "git_blob": "f465fb5b4c4330a169b6d81b6c57d219b6fcfda2",
+      "bytes": 85312,
+      "sha256": "454c923e36c0a2d67d1587e37ead23aeda11e8ba3e104b54de54ef08b235c092",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/ExportSupport.swift",
+      "git_mode": "100644",
+      "git_blob": "ebda25c6ba9433fa9deb550918905880fced6dd8",
+      "bytes": 3078,
+      "sha256": "8a531425e8e287e8ce3ab4e97d1ea96aeb3b03280a90fc58e0a1cb71021ce1ba",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/HexViewer.swift",
+      "git_mode": "100644",
+      "git_blob": "17c81a229cf59a45e5871b4134b8f07ecd752701",
+      "bytes": 5382,
+      "sha256": "0d63555fa931896aa40a170b4339d6976852eda4d49990b2cc97d75e8c00ed7c",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/SessionComponents.swift",
+      "git_mode": "100644",
+      "git_blob": "fb030d0783da872fdb41e90f9a610783cb03c18e",
+      "bytes": 3042,
+      "sha256": "5b46de325ba3a331203723161cb22a63e808cfce3c2f77ab47ddc865ea810ca1",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/SharedComponents.swift",
+      "git_mode": "100644",
+      "git_blob": "55e01451551958de8d4c9ff3b641a4f1bf3bd618",
+      "bytes": 37771,
+      "sha256": "f59c336c8288cc5fb8269ca9c471a068738aae9272a42c7c73a8295d80ed8411",
+      "symlink_target": null
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/Theme.swift",
+      "git_mode": "100644",
+      "git_blob": "61488c3ff0f3d1b4d6c7353c86a318bf81d74aaa",
+      "bytes": 14578,
+      "sha256": "94e81c9741871cf877a2d7ca95a2cd362c54075c9e7bb9b9210a402ef068021b",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/CLAUDE.md",
+      "git_mode": "100644",
+      "git_blob": "3f18ecd602da52cf049c0a0f36733746810cd2a9",
+      "bytes": 6605,
+      "sha256": "03353427159a7e47633d55a42f67547c337148d4f8d55494730182f3e5d8c10a",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/DependencyPins/SwiftDraw.json",
+      "git_mode": "100644",
+      "git_blob": "8ef9db9ec7000d4b6c9d1bafe938eebef0713c9b",
+      "bytes": 525,
+      "sha256": "3a2bf092e00585b9566bdd960a7c6c5e7c3b71d1e666e9b430c314726a2834f0",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/HTTrailiOS.entitlements",
+      "git_mode": "100644",
+      "git_blob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "bytes": 430,
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "git_mode": "100644",
+      "git_blob": "f69371608a87ffe5e7c697b620a969a5aab05119",
+      "bytes": 28743,
+      "sha256": "6f1c660e84e045d6ae1ce2cc5000b08730d47fe1b027ccb967fc6f119e5419b1",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift",
+      "git_mode": "100644",
+      "git_blob": "c9f61d5569ba16d596504f0eb3bf709f3d8187e5",
+      "bytes": 3412,
+      "sha256": "f9028ca26628236aed65d48fb638e1485d1d5c3e665fb448a36d615e12770d49",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "git_mode": "100644",
+      "git_blob": "72346584b8cb9e8cbcc1d8f19689af86e4d7c090",
+      "bytes": 12101,
+      "sha256": "e3a39aba91a9fd343bc06c279ad56918af624c82119fce75e808104a69a406d4",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift",
+      "git_mode": "100644",
+      "git_blob": "6974e3d36415a9c048be900c82fb9585773b1b86",
+      "bytes": 3646,
+      "sha256": "af445c9342b55025a52ae8e10ce6201132808954ab8d122668732366a4137c72",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineImageRepresentation.swift",
+      "git_mode": "100644",
+      "git_blob": "87e16909ab36a870852173e3c5fc891ab12d2018",
+      "bytes": 29902,
+      "sha256": "51c3ef7f4923b538f7be9bc5fe63d3372e50d7ce2c811c6edfe431c63e9cba8c",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "git_mode": "100644",
+      "git_blob": "092b8fd29987d58dbee393a6ac30ea66389f3f93",
+      "bytes": 12859,
+      "sha256": "7238994b522bc6eaac7e146f1bfac93ed2e9af0bd046c2ba895c18cfb035828f",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "git_mode": "100644",
+      "git_blob": "c5b37985fef58c66ce02633ece43e9934ec0d279",
+      "bytes": 8579,
+      "sha256": "09c7dcf499694ae03efa5f9c4c7ad194090081a7228919c64764902f3ddb1fa6",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeAssets.swift",
+      "git_mode": "100644",
+      "git_blob": "c634d06c3d197872a05b75c2ca312e6ca31c9f7e",
+      "bytes": 7477,
+      "sha256": "46b97ea0c6bce60373e5afb63ee184ee23eaef6da2bca702e069038ffe0ced8a",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift",
+      "git_mode": "100644",
+      "git_blob": "5c56dd6cd770caaf1e4c82d7399e3eb3bec2879c",
+      "bytes": 11809,
+      "sha256": "523f8b2093e5f6e0af3e8db158bc0766c903c0b6a0864a22149558bb291e5d84",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "git_mode": "100644",
+      "git_blob": "bd6a3947522bce7f3df60dbb2eec07784d68b3af",
+      "bytes": 2716,
+      "sha256": "672d9ecdc77e98d024558d6b65ce4a0ecde9d17f85860f3fd024916460ea11bd",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "git_mode": "100644",
+      "git_blob": "299e273de5fc0a03639b4bf3807ba9d2d7db7add",
+      "bytes": 6446,
+      "sha256": "74527bc13320b48a1fbdffa0050f6f528b41ac61d83047dc6ebf725ff01c2d1e",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "git_mode": "100644",
+      "git_blob": "3acbd99e15084fc14cf64506a05469eaa2f79387",
+      "bytes": 6973,
+      "sha256": "e77601039396beee941e2bf9a3525fee5c6918eea4fa56f3dfaa2d24ca2ccb26",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift",
+      "git_mode": "100644",
+      "git_blob": "1975fbf9f63b15c0953b9bc6c210a5982ebd5d55",
+      "bytes": 6036,
+      "sha256": "8160b25b0c720e3ddb7d5418f6c826c62e75f353133de52ebee5c681e4a501df",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSVGCompositor.swift",
+      "git_mode": "100644",
+      "git_blob": "e26d0aa7ff29dadbad20de7ff77457dce8e17508",
+      "bytes": 15852,
+      "sha256": "574f7d59bff2de63f537d453f880e4c53e100485f7582bc0e997c2ff47d75406",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSVGPreflight.swift",
+      "git_mode": "100644",
+      "git_blob": "46354ee463e304cd2b27954851c52e76a89b4b65",
+      "bytes": 28710,
+      "sha256": "b6c457901042051d9619387cecedff7d62dd1d1fb1aa439b1851a44213619670",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSVGRasterizer.swift",
+      "git_mode": "100644",
+      "git_blob": "4a9c3fc44f0fef27f06a3efa8a11e58d89380352",
+      "bytes": 4967,
+      "sha256": "909d2d5464675ba654b6c7b647fb82992ac0da1e0f7faa0227d072087cabb3d6",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "git_mode": "100644",
+      "git_blob": "3ac90afa71c024fbf89b2b644ec315d85d4a31c4",
+      "bytes": 4271,
+      "sha256": "9940e45ff20a0a2db23c113e152424b96564c4edd56d7cb8cfd1d81bb3d2dafe",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineYOLOXCore.swift",
+      "git_mode": "100644",
+      "git_blob": "85c0c577172bf8eb64669a6302aed5e80457634a",
+      "bytes": 10025,
+      "sha256": "e666b423646484d5fbead37e50cbf093c8c6ab903a5cc8741e257c052fc39546",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift",
+      "git_mode": "100644",
+      "git_blob": "9ad8e186384672dc40adabde6f7bdbf00d310c5e",
+      "bytes": 1924,
+      "sha256": "5fcc563e94cdcf25a769328aac89d0c10b25d3643320d80cac6de7c4970999c5",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json",
+      "git_mode": "100644",
+      "git_blob": "269960e6f0d071d9cf4d05a03a593398beb918de",
+      "bytes": 59448,
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json",
+      "git_mode": "100644",
+      "git_blob": "89836424f6cbebd27f7afe990c3a7873fcd432be",
+      "bytes": 4249,
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt",
+      "git_mode": "100644",
+      "git_blob": "0ad2050d20814ca5155824abd0b577bd38a7fba8",
+      "bytes": 853,
+      "sha256": "8116191df13648dd8e0d38a39e15e19e117a3d9c793b05a6a61b414c1e6d8847",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "git_mode": "100644",
+      "git_blob": "f02ded189464ec925a464fd25249d68f08840ace",
+      "bytes": 2288,
+      "sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+      "git_mode": "100644",
+      "git_blob": "2d2bc3592f69e42af124584e7ffd3625d83e3f64",
+      "bytes": 17249,
+      "sha256": "a08b1995f9f5d3d5fe5fdad9311d0405c911170aaf70683431fe22dfdf6d031b",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PacketTunnel/Info.plist",
+      "git_mode": "100644",
+      "git_blob": "dff72c99a31b11ed3119cd388c63305a73e9bda2",
+      "bytes": 1035,
+      "sha256": "b626785f9f4686770f21815f7890b5d9801ea260662dfcf7f805242e2a61f8f3",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnel.entitlements",
+      "git_mode": "100644",
+      "git_blob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "bytes": 430,
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnelProvider.swift",
+      "git_mode": "100644",
+      "git_blob": "5521ee162257e0b8b4e0d79214bd11c652c02cad",
+      "bytes": 15161,
+      "sha256": "2ddc7017a7c55669efa58b77584d334cfd8496255b3021a34050f268c8eb308f",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "git_mode": "100644",
+      "git_blob": "706de44e0d21296818b790c455116a52bf644e4e",
+      "bytes": 7677,
+      "sha256": "85fc341f89ccfe7615cedf3509d6f33e87b03a291d3e839c81a4dbf6cebb3fff",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift",
+      "git_mode": "100644",
+      "git_blob": "ea26c19f955ca0f2c6ab6308d3d15e0cfa50fdb7",
+      "bytes": 2334,
+      "sha256": "530790373a0029c11a1e2f00e84363f69b35cd13b730524347f0509686141166",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift",
+      "git_mode": "100644",
+      "git_blob": "9a9b2a8eeda5297577d8a001170f03485664e811",
+      "bytes": 456,
+      "sha256": "d20282143e2205e1b5bbc78674ad3ca73054b4e4f036f5b0104c19d63706d8a0",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json",
+      "git_mode": "100644",
+      "git_blob": "8157cb7e7fcda64616def52b3e12a5ea73552edd",
+      "bytes": 1796,
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift",
+      "git_mode": "100644",
+      "git_blob": "049faa5b8e86c73b1c63ef87deb8105d76120db6",
+      "bytes": 6582,
+      "sha256": "942f987d7799b3f155d12d1d0a06206df52bcb1be2d7228ce694642495213cf9",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift",
+      "git_mode": "100644",
+      "git_blob": "8761a750a507647f6b05da7e94c8eaf34522b0e0",
+      "bytes": 1846,
+      "sha256": "b49a877c30e5879fa6e20650400b033ac65fde4952963ed63a6ed8d0dd929479",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift",
+      "git_mode": "100644",
+      "git_blob": "4dd2e46cc4b8278587605a0cbff26e3741395dea",
+      "bytes": 4128,
+      "sha256": "a50ffb6ca76b5b3e4db7a8658dea471e420c38230f40318362d897f69c30c81d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift",
+      "git_mode": "100644",
+      "git_blob": "d461c70727b41861066d12a9e82a13eb5a8a4523",
+      "bytes": 6743,
+      "sha256": "fc228e290246c371d4d473c682b222b7b66e9c9fbfef757cacbf6ddb85fe8d1b",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "git_mode": "100644",
+      "git_blob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+      "bytes": 1432,
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "git_mode": "100644",
+      "git_blob": "7980de2a83ec07c5a2c533f6fbaf7bbef376649c",
+      "bytes": 15339,
+      "sha256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "git_mode": "100644",
+      "git_blob": "243865897f1911659ea51b9fc3f7066dd3d2e66f",
+      "bytes": 4955,
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift",
+      "git_mode": "100644",
+      "git_blob": "226817e59fc4aa302d4969ab618ae95ab1bde5bf",
+      "bytes": 1774,
+      "sha256": "872056e437fa4223409e25094de722b8635f3504cf44bb4f80b70d31f27604f3",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RemoteIntegration/App/ImageFilterTabHostView.swift",
+      "git_mode": "100644",
+      "git_blob": "4e23323519bb3fc8e3d22a7b0a00bbe973ea12b2",
+      "bytes": 1091,
+      "sha256": "c1d5252abe18ee63fb11d634499ff8cba2753574dcdab870e03114efed1ae8c5",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RemoteIntegration/Extension/PacketTunnelProvider.swift",
+      "git_mode": "100644",
+      "git_blob": "f7d8f6025a6844f7a7b6d08a7fcfb5b99f0cb563",
+      "bytes": 1604,
+      "sha256": "4724c49e317f9b6bfcb44826d857ebf2ac68872a1ce8f5fd1af40b7be02e480e",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeHost/RuntimeHostApp.swift",
+      "git_mode": "100644",
+      "git_blob": "bb0e01110fd20d571f4caa5077fdd848dd06105c",
+      "bytes": 527,
+      "sha256": "e9f626537ffc16f6c7f3197766606891c41cbc68a936ae369b5346f68d429927",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "git_mode": "100644",
+      "git_blob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+      "bytes": 31299,
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeCorpusReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "50a1aa51df5131a401937fbfb237d4071ce50643",
+      "bytes": 9618,
+      "sha256": "763d46aee27f3083b72c3d7a4974db739c38b9dfa08ca38e567fdee0ce94cabb",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeFailureProvenanceTests.swift",
+      "git_mode": "100644",
+      "git_blob": "adb04f551fc1e7326645596c11092564a3940e19",
+      "bytes": 18684,
+      "sha256": "6cc607b68b5915231131e8dd062df4109de2ce2656fa3f20597efe6601e8ade0",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeOriginal240ReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "38e5778dc5fcad521637644f8bb0dc287e4d040f",
+      "bytes": 11656,
+      "sha256": "fd84b8ceb2460973dfce20d3a3af97efa7ad77a640ab251f135feb2f10ae4dc0",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "89a306f5e744a6af6ef58edd77e4ae4c437796c5",
+      "bytes": 14918,
+      "sha256": "1efde403e48cb0fe68a43947215747607ec5305ed975cc2a0b57776be382fec8",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "git_mode": "100644",
+      "git_blob": "493f153299e7d842fd32fa746b01bee29c7deabf",
+      "bytes": 11284,
+      "sha256": "0cb3a096bc7e9ff6508ef59fcfbf40d63502c1b25ef3dd3812021eac184dddc9",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptExperimentSupport.swift",
+      "git_mode": "100644",
+      "git_blob": "f977e2c7c9fb8955a2424b882e5fe0a3b1d5609b",
+      "bytes": 18725,
+      "sha256": "c31a5381d1b9cd5f19b71f7a0f49c70df664aa7a5196d7c4347b9f1a55ae6aad",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+      "git_mode": "100644",
+      "git_blob": "0fac2f770701a1359a1ecf7eb9fc56d94af5ae8e",
+      "bytes": 20357,
+      "sha256": "7660fd8c42161ef14d6d7f8e2ff7d6c208f6d89bc27cd9d36e631140cbe71754",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "cbb2fc3f4ebece55bb0bfc2dfa649d4977feaa2a",
+      "bytes": 21802,
+      "sha256": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "git_mode": "100644",
+      "git_blob": "e92ae7695a8f4ac9a1d49ce2de7d08357f47af65",
+      "bytes": 8663,
+      "sha256": "a5cb4fbc923a31f89dd58eb9c54f7cf809a90cef48b95146c4f8a443c2013f54",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCore.swift",
+      "git_mode": "100644",
+      "git_blob": "433a0dca5f59f69e4d3ab2425f6c4dcd64fb5a23",
+      "bytes": 14110,
+      "sha256": "a59de80b1eb82f8a8dd89cd2ceeddeccf4992f844edd75fadd65667b43cedcea",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "git_mode": "100644",
+      "git_blob": "a5fde7f70d16c3ef4074a5079773fbe56b6fc479",
+      "bytes": 6228,
+      "sha256": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXReferenceParity.swift",
+      "git_mode": "100644",
+      "git_blob": "0ff037da8876afce7ac1e55d5d8a143826806c11",
+      "bytes": 8190,
+      "sha256": "762f3a4b4d841c04e0d6d449351ec72451ff25f82b754a19b691f5ea041f918a",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineLocalDocumentContainmentTests.swift",
+      "git_mode": "100644",
+      "git_blob": "497278daaa61fa874627d8bc26d628633b1cc6ed",
+      "bytes": 22441,
+      "sha256": "88e4fe9547a2325b2cf9a27d1797bebeb2680feb4f6a36c2ad600f24ac0fcba6",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeAssetContractTests.swift",
+      "git_mode": "100644",
+      "git_blob": "ce4eceb399ab75a80814b64f8e5437936c68a60c",
+      "bytes": 5739,
+      "sha256": "f7ca8e7e288f0c6711527adaf1c17ad982c6d26641827b8a69f447c37789c4bb",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageCandidateReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "048d6f0b0fb02fb8c39021b17adfd7874d9eba3c",
+      "bytes": 25755,
+      "sha256": "0ee552a866dbdf5a048381a9bceee047986600568d71c3ce33635917ee24860d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "git_mode": "100644",
+      "git_blob": "8c43a23171c1c1d09e3c4cd0179b4c9eeb2e9341",
+      "bytes": 44920,
+      "sha256": "c872bc007525358fe1a0894b50e7e34aafb6fe1cd1c7c913a7fc607a6ab8603a",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeDiagnosticRecorderTests.swift",
+      "git_mode": "100644",
+      "git_blob": "11b60ff7a29a53b011b7100570939b9fcdf632ea",
+      "bytes": 6031,
+      "sha256": "435fab7885a6ca56ebe9bf66ad1826a25e9693306d2afe9b86dc4fcfe3c2c5bd",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeProductReplayTests.swift",
+      "git_mode": "100644",
+      "git_blob": "e2b6e2681717e76bb304d15da1801bbecb75d936",
+      "bytes": 22723,
+      "sha256": "d68b66b6c959859e711ad98fd1067931ee3d55cc9a8260ed06375614e0c64561",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeProspective80Tests.swift",
+      "git_mode": "100644",
+      "git_blob": "112d0dfc0e8463695975de5976b0decd055b4608",
+      "bytes": 17898,
+      "sha256": "8a2420604c908d61a2d9b90c6a7c61376942150141660dbdf367382ce307f76e",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeSixDiagnosticTests.swift",
+      "git_mode": "100644",
+      "git_blob": "2c1bb8fb9955c9c32b601375e3c0aac865f40f90",
+      "bytes": 15886,
+      "sha256": "ae94c4ddb1d687aef2b202f5b2eae2cc96df3e0a6cf9de3db0eb2bd69c3013b8",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNudeNetDecoderTests.swift",
+      "git_mode": "100644",
+      "git_blob": "7b3790e174f92587034fe72e528513ef011ac258",
+      "bytes": 4453,
+      "sha256": "c966c987d2ea74eed03c64465fecd195f2a9e2ad70717aadfe1c7c96fd9d7fd2",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "git_mode": "100644",
+      "git_blob": "06583d06a5cc06e69df79071cf522bb223eb909e",
+      "bytes": 16597,
+      "sha256": "dce2bd6c409cd7f781215da796f9222d5438e16d7bddfce896984f722070150b",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonRegionPlannerTests.swift",
+      "git_mode": "100644",
+      "git_blob": "ca8eb0cad7ecddaf8393453e609530a8639aa94b",
+      "bytes": 4547,
+      "sha256": "ac9c617fcf7a023f4f3cabebb2ca77074106342f34c9d8329101f6406cddc1b4",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/App.swift",
+      "git_mode": "100644",
+      "git_blob": "07154ee41b0fce6b2b1113278798b8dd7eebdc6e",
+      "bytes": 13203,
+      "sha256": "a1e8dae8a9df72356dcefc2701e4338a4af5cb033dd21a0ae809129bb33d073b",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "git_mode": "100644",
+      "git_blob": "df8b22adf57978d55591d18b9e01e0026e4fa1ae",
+      "bytes": 175,
+      "sha256": "27aecacf98f513a962dd8d24512d61baf3c36b21f893680714880576e412fc94",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "git_mode": "100644",
+      "git_blob": "9221102b4862d5175f926a526b38b620f986d018",
+      "bytes": 140570,
+      "sha256": "83c44bcb5c1aa590ea75fba30affe66af9d9dacd870b4eff026309b4c15739b5",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/Contents.json",
+      "git_mode": "100644",
+      "git_blob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+      "bytes": 51,
+      "sha256": "80b0b2e5ce5f42d06c9cea0234147e7f2bea58ef205c47ce3a82f0abe4b64465",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/CaptureSetupGateView.swift",
+      "git_mode": "100644",
+      "git_blob": "abd703bba46a209bac4a5e13cbdcc9d55751e2fa",
+      "bytes": 7197,
+      "sha256": "249a8a49fe59debb8548beeaaeda9bb61efe19050a04c736c2042d1fbf33f2ae",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/CaptureView.swift",
+      "git_mode": "100644",
+      "git_blob": "3a9a6d9457c210b6b9e590e509f7566440fa3a2c",
+      "bytes": 31876,
+      "sha256": "7fbceee97fec14ceab3186fdfa4aacb25f65fc162e812c587dacd2633a9349c6",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/ComposeView.swift",
+      "git_mode": "100644",
+      "git_blob": "f8e3b761c5289eeeb139e79cca932c02b050cc7e",
+      "bytes": 32141,
+      "sha256": "f31c8c2c70707067b82f547e90406c73b0c910331ce48692ba7296f283105da1",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/ImageFilterTabHostView.swift",
+      "git_mode": "100644",
+      "git_blob": "08f6ab55e5183d75c7119b4eba643fda080421ff",
+      "bytes": 4862,
+      "sha256": "11cf99d844e76ce778518e00b400d0016d30e7ab321fba17f54f2faeb93f7d83",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/PurelineRootConnectionView.swift",
+      "git_mode": "100644",
+      "git_blob": "4f481942a3077ec8b712b4c14ea352d552062efe",
+      "bytes": 11795,
+      "sha256": "511328501fd132edad4f4606e535f7dcbfc374f3ab25bffa69af37e75a8d0940",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/RealtimeView.swift",
+      "git_mode": "100644",
+      "git_blob": "a43db3dc6912972b4ea9bc89df352fb5bf97c7d9",
+      "bytes": 9119,
+      "sha256": "c23863dd805d6e481fb5d5e919f6b90895efcef8ec8c22fb1f150ce45bc88264",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/RulesView.swift",
+      "git_mode": "100644",
+      "git_blob": "37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6",
+      "bytes": 16767,
+      "sha256": "8676d8b95c6bc753aa4234ac26759ae6153a67109d32d182b048d8dfcb4d1700",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/SetupView.swift",
+      "git_mode": "100644",
+      "git_blob": "05e390906fca195070781c58d51a116bb4493538",
+      "bytes": 21520,
+      "sha256": "e688b236fd93fe8f42e6959d0aa3f01dd491f62dd26f89571f4cc3730ef8800d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/VPNController.swift",
+      "git_mode": "100644",
+      "git_blob": "cbb5566f99619ab3cad5d91ae2a7b59719826448",
+      "bytes": 2116,
+      "sha256": "85fd952f8fc4b6cd75249f8947ae50edd1c3cc25ceddbd193ac20b9f271cc4f7",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/Sources/WebPreview.swift",
+      "git_mode": "100644",
+      "git_blob": "2946ca532c3fa42b8802d4ae04ab06a94b75a96b",
+      "bytes": 1550,
+      "sha256": "f2e705d4340dff8c76c0873fc6acccfa890465904b6c561dbc1690c4f50314fe",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/UITests/HTTrailFullStackUITests.swift",
+      "git_mode": "100644",
+      "git_blob": "91671fde524fc9cc038cfd9cca87952dab00cf76",
+      "bytes": 16051,
+      "sha256": "6214fd856ca7dcddafe8943f5c525dbe85d4ba3f86a0330197aa98e1c6f01a01",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/Localizations/en.lproj/Pureline.strings",
+      "git_mode": "100644",
+      "git_blob": "de6c19c5bcad497482ab620c6cabc0f12875b697",
+      "bytes": 14416,
+      "sha256": "17f82b0105c2152aa3d460d1658a7b92e4ebac933abac25aa3d52f8705527b9c",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/Localizations/he.lproj/Pureline.strings",
+      "git_mode": "100644",
+      "git_blob": "1e2de8ae2686dc065916efc8ebf9eac77061e258",
+      "bytes": 17382,
+      "sha256": "0471762f166f067d66c633d8fb0c9385b8959c4df345dd8d80bf195f8938d3b1",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "git_mode": "100644",
+      "git_blob": "4c4b9341093efc9364356fa9a4eef48125050bd2",
+      "bytes": 19973,
+      "sha256": "022cd9f3cc54d5a03df4ac750ce7ae9563896ae8dfe0cf60911e7021c0633f45",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "git_mode": "100644",
+      "git_blob": "6630cbaddbab68b1a2a18ef28c630b202af133a0",
+      "bytes": 4681,
+      "sha256": "654fade024fba26749504fde984b63924c88b69f62280de4356f04343454ef35",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "git_mode": "100644",
+      "git_blob": "fdf1a56c059c0c1a9a2748d842744993d1bc870b",
+      "bytes": 6953,
+      "sha256": "4a55de3c387d1bfbd3171a5e44dd7a22877998f488ed724b2a134746d20d5c77",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineL10n.swift",
+      "git_mode": "100644",
+      "git_blob": "9fb86b3adf95a2d2eeebfd8b2aa157b987575d5e",
+      "bytes": 436,
+      "sha256": "f77db6e39fad782dce6e554a21cf20b0f29a5c3752476163a1ae40f90c6d9f9e",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "git_mode": "100644",
+      "git_blob": "0173c621191456a5170c9f095b693ad12d5e4e07",
+      "bytes": 26344,
+      "sha256": "d70d67b81c6149c159391298791c178f39afb5dca4b7212c6f770d5baf97b86c",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "git_mode": "100644",
+      "git_blob": "76f5c272bf830a8460ed29e2b9c5c2a47c2be875",
+      "bytes": 12010,
+      "sha256": "662814cf2f46f0eb7af3aca66f28b1d86d919ce67faec1485c1fb1eaee6eadf3",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "git_mode": "100644",
+      "git_blob": "d5da56f37b07dfe84d0bbc4331c513d031e5fd57",
+      "bytes": 1630,
+      "sha256": "5724270386d80175b2a23644f0c01a0f562521aaffdc05e60e68254f52db1d4d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "git_mode": "100644",
+      "git_blob": "1415441a34f6a0b0295a4fe3733e1961aa2966eb",
+      "bytes": 255,
+      "sha256": "6e25967944846e88293d7e1d0e767ea609827a26fb065a4c698750bafa191643",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "git_mode": "100644",
+      "git_blob": "964e6c1c91571773bc36fd3db55d3e377494a2ab",
+      "bytes": 3847,
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "git_mode": "100644",
+      "git_blob": "db7f04b2d9806fb4e855407e977ec8cded0b5d8f",
+      "bytes": 2205,
+      "sha256": "ec22fe60629dba15ea552b049606bea291e79db52d9e42ca3e12b1fbd2a33779",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "git_mode": "100644",
+      "git_blob": "b554ad7c3b3e307297f9e80aff15f2127d430d75",
+      "bytes": 10394,
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "git_mode": "100644",
+      "git_blob": "bb0c52579e5af839742e0eee60e64274558e6778",
+      "bytes": 19144,
+      "sha256": "f770c1cdd5ec36313a02638b048d3b3dcf1540fdfdac6b904ece1fd269bcfdac",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "git_mode": "100644",
+      "git_blob": "f615dc2726b832aa7bc338210e810f3a939840c8",
+      "bytes": 8958,
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "git_mode": "100644",
+      "git_blob": "4d27b303d7bbc6873e5b7fd5b6de546f784a63dd",
+      "bytes": 12943,
+      "sha256": "8494b0aec388c47d4ea8fa390c7f52126e26a7646e7be0ec9153607d0bca5500",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "git_mode": "100644",
+      "git_blob": "f23e4bf0c875263ace50b172413a5fe92fb3ba42",
+      "bytes": 3629,
+      "sha256": "4bc3dad9f1fe3449d9436dd8240b7665272d36ed6291de69c5ec0b93cb20f7c2",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "git_mode": "100644",
+      "git_blob": "ceb2b898802827d7f87246f99e97772ee3672e61",
+      "bytes": 494,
+      "sha256": "7d9f48789aa62d5201792805c6eb940ead59ff36dd946314d7d7c5ba9e5409cd",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "git_mode": "100644",
+      "git_blob": "645554d05030564eaa5f1c7dbdf076d6bab510cf",
+      "bytes": 1053,
+      "sha256": "5fce5201c1a02c429bfb063ecf07e5d3d47bf168124c8e1651a3237f6a59535a",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/project.remote.yml",
+      "git_mode": "100644",
+      "git_blob": "4dee21855bdf194851267daada191c843e9231a9",
+      "bytes": 10646,
+      "sha256": "ac2f0ed85bd83bdf910a57e6f71d604ba27a2b8e06387fe1ac5a22b1e8dc4467",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "git_mode": "100644",
+      "git_blob": "044dbd71a4e1b38d78c4e04f50797d52ed36f5ed",
+      "bytes": 4793,
+      "sha256": "0f9f2d63086a59565977fdd3a633e529d498ab527770d217f84fecdf0ec6f15d",
+      "symlink_target": null
+    },
+    {
+      "path": "iosapp/project.yml",
+      "git_mode": "100644",
+      "git_blob": "3cc8c5900df73640b52626003958fae6c816f21c",
+      "bytes": 20835,
+      "sha256": "387d4e6c639a39348e4f2c287d8cc4f7c6e444ca560db46d9e210de366669aac",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/build_unsigned_ios.sh",
+      "git_mode": "100644",
+      "git_blob": "cbc6f57ba817a8e1e45619635ddb60fd6f87ab5f",
+      "bytes": 3333,
+      "sha256": "feb6018d9cc05f9de7ecaf4a537609e569df10c776ea52826116f9a354ba18d2",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/build_wireguard_bridge.py",
+      "git_mode": "100755",
+      "git_blob": "7825f232231451cb6032352065c496bafc61e19a",
+      "bytes": 12045,
+      "sha256": "a9d99ed7945ef9e6b82ca0346c2814756fafe945b246f75e90a2f855ebdd9d99",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/collect_ios_build_diagnostics.sh",
+      "git_mode": "100644",
+      "git_blob": "cff808df31b6f47ee520828aa932ab848e511684",
+      "bytes": 2576,
+      "sha256": "cfaede2cf8f9e517b58afff7c7c889b3a977b833251fd216300c85205cb36dd4",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/compose_qualified_mobileclip_source.py",
+      "git_mode": "100644",
+      "git_blob": "875fe93b116199eff2678c3516484c062aae0a27",
+      "bytes": 6441,
+      "sha256": "4004c7977ec16c348578dd32479a7ea6ac3d41fe75ff9351cac6a6f91019f656",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/generate_ios_simulator_report.py",
+      "git_mode": "100755",
+      "git_blob": "6e1026b3180c5e3cf6a925cd66d86231b2a92eb3",
+      "bytes": 14524,
+      "sha256": "9cf67877145c79827d71df2e4c3e2424ce8a0df1a9ce6ad94f81b5bc7446fae3",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/generate_remote_ios_project.py",
+      "git_mode": "100755",
+      "git_blob": "d95df46d6199b7ae249ba68ef5d281bc1c5ebcf7",
+      "bytes": 9012,
+      "sha256": "5cac9e87829c1d244c96c297ac5d5e42c79b16fbbc80bb89e78c7c49e0dc4510",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/make_app.sh",
+      "git_mode": "100755",
+      "git_blob": "da92ad0f9fc08c2f9bc02bae4fd1904808bd7a25",
+      "bytes": 1529,
+      "sha256": "61cefe2e7b68c631258136dd0dc7e52f81de1985ac725fe6fd1ed438396b4474",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/make_icons.sh",
+      "git_mode": "100755",
+      "git_blob": "30bd3f162b550300260865e1bb0fe5372b542192",
+      "bytes": 2034,
+      "sha256": "cd8ce61d210339c304f8d91dfe65cb1ee056b3367ba7ad21d7616bbfe2376f0e",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/make_mas.sh",
+      "git_mode": "100755",
+      "git_blob": "6c6d7b133a353019c772039194258b78dbfdb040",
+      "bytes": 7777,
+      "sha256": "cdc4873fa4dcbfc3fef709153e38283595e5ebd4a6c97843887a0d96af51401b",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/prepare_image_filter_models.sh",
+      "git_mode": "100644",
+      "git_blob": "cd6b4e49a37ea334ad2bb6696363e610ed20b21a",
+      "bytes": 5291,
+      "sha256": "a0075ec2a1e66b39e5535a4c4f2a6621bfc9a1adcdfabcb2dc676332bb23b300",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/prepare_pureline_native_assets.py",
+      "git_mode": "100644",
+      "git_blob": "e280582c2a58b51861e1941f5e5817d9ea3d76fd",
+      "bytes": 11322,
+      "sha256": "7c1c49267c00fd23d85d38c668fdd6afd6d1c7a8e2b35c538756cd313e7ba1bf",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/prepare_qualified_mobileclip_assets.py",
+      "git_mode": "100644",
+      "git_blob": "621b39cdc32a9e7b9ce23c7f550725c68488a4c8",
+      "bytes": 12149,
+      "sha256": "0f82e6c60678f873b25d687742484c4cc9132119d4422d506b4e729649229599",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/pureline_native_assets.py",
+      "git_mode": "100644",
+      "git_blob": "ff7c3ac7234ec6da75c6d7d7417a5f491752f18a",
+      "bytes": 13875,
+      "sha256": "a305acfa42fc04b7d42c360e4362c1326919c9cc312a522c9a4ccb5780259d27",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2-MODEL-LICENSE.md",
+      "git_mode": "100644",
+      "git_blob": "4fabaec9eb0df2292d6538770e76521a49ac7e7b",
+      "bytes": 6141,
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ConversionReport.json",
+      "git_mode": "100644",
+      "git_blob": "d794473758b243ae1db453074c4788f3a86fdf6d",
+      "bytes": 277,
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "git_mode": "100644",
+      "git_blob": "5df1287f93be054a46fec53116795192c983d1c0",
+      "bytes": 336826,
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "git_mode": "100644",
+      "git_blob": "8030e21e1d380fb7c5eea222d82fdf592ed0380e",
+      "bytes": 617,
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ModelManifest.json",
+      "git_mode": "100644",
+      "git_blob": "345ea74cf60d67ec3aaf900f4bf1b5818aa34a33",
+      "bytes": 943,
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2PromptEmbeddings.json",
+      "git_mode": "100644",
+      "git_blob": "2a226fff5fde6d24a6101e78c4c8ffa9888cec31",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/run_ios_simulator_full_suite.sh",
+      "git_mode": "100755",
+      "git_blob": "5ef69cd161d1074162dbe80e15da719e8e4113e2",
+      "bytes": 8375,
+      "sha256": "d4e9c8440c1f79052aa71139106b841e2544b081b13ce2a92014833e125c0695",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/test_compose_qualified_mobileclip_source.py",
+      "git_mode": "100644",
+      "git_blob": "cdd03f1bad59f96e8b247394713471ca1a3d0eeb",
+      "bytes": 7741,
+      "sha256": "80e0acd61e83568e5fa33a982b3b03b54f1330ba9b145b1427bacb7151dbd5a0",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/test_prepare_pureline_native_assets.py",
+      "git_mode": "100644",
+      "git_blob": "43412266b30fd5b90271f5e0eddaa9d460715bb1",
+      "bytes": 12344,
+      "sha256": "d9bfdd858d5b09a26927dd70bda3b4f9d1a162cdc772b9faaf4f304fbbe3430a",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/test_prepare_qualified_mobileclip_assets.py",
+      "git_mode": "100644",
+      "git_blob": "e397d2ab53f1c17ebd6bab151e07c463c5743cae",
+      "bytes": 8365,
+      "sha256": "42ff6bcb89c142c99a5b60dcaf3e4ee4e1b8942deffad3669522ff0efd34e9a3",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/test_pureline_native_assets.py",
+      "git_mode": "100644",
+      "git_blob": "038aa51039419dba8a0f7558e9cdad6f3cacec76",
+      "bytes": 7171,
+      "sha256": "2621658a269542aae5126c8d9a157538f5e9e304631033679de80063056b0888",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/validate-project-board.sh",
+      "git_mode": "100755",
+      "git_blob": "830231a8479d23b1b6cc86c17317d73b11289f81",
+      "bytes": 500,
+      "sha256": "ed70d2ab365275513cf0b4dbde7567fccc4edd070a2ddaf930431fe0153053fa",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/verify_image_filter_conversion.py",
+      "git_mode": "100644",
+      "git_blob": "3c5ac9ae83abf241d871c101fe34ca35b9c869ad",
+      "bytes": 4663,
+      "sha256": "4c0198b820079746359e0299fcd43dedbace1c31e5e0a85ef43405152e8983f6",
+      "symlink_target": null
+    },
+    {
+      "path": "scripts/verify_native_svg_dependency.py",
+      "git_mode": "100644",
+      "git_blob": "be2bd915cebd83567f2e660b99fd4d9beced44d0",
+      "bytes": 2695,
+      "sha256": "58de6b4e782167ec4d22885fee835811ccf06699e48c01ab1f2725a971c70e39",
+      "symlink_target": null
+    }
+  ],
+  "archive": {
+    "name": "frozen-native-inputs-0eed26ea.tar",
+    "bytes": 2754560,
+    "sha256": "2f158d9639acdac43e1cc8485facfabea24cd5eb8f0ca0a3242cf3a57b34eb5a"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "excludes_self": true,
+  "files": [
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/annotations.json",
+      "bytes": 6896,
+      "sha256": "825f09b529407aebb45967c84c2581c5553fce72b52bd4c1da78b1fc289a35c6"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/artifacts.json",
+      "bytes": 169,
+      "sha256": "37717847a3afa5bbe81d1663097ace809115f48faeddba46a77f058a17238f46"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/jobs.json",
+      "bytes": 1140,
+      "sha256": "7a89154a0842230b7724ed289fcc0a9f10d1ae10d0e677bc2b99d51be8ce021a"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/log-request.json",
+      "bytes": 852,
+      "sha256": "65b5223159365edda5d30a3d9a56ac211ba61ec1a3b197abc8832d4ba17a4f11"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/receipt.json",
+      "bytes": 5867,
+      "sha256": "5fa87a50539c2907ad99103d06ba89466aa212eba69d0342efaff959566bd149"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/recovery-after-second-interruption.json",
+      "bytes": 950,
+      "sha256": "91692d1fef0f9b6f7561d49b98a9ede6612f2f2e224a262f561dd1a4fbe82801"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/run.json",
+      "bytes": 15036,
+      "sha256": "4f8d7ff6afe212ee1a5df2f19652ac2829fcf78cef1b5df60c2cb9342f601cb8"
+    },
+    {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/watcher-observations.json",
+      "bytes": 318643,
+      "sha256": "ffc6c6b5cb7345225cef126915db032cf75958bb6b97df55753893852febc9e1"
+    }
+  ]
+}

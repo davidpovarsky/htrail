@@ -1,0 +1,74 @@
+Test Suite 'All tests' started at 2026-12-02 18:00:59.116.
+Test Suite 'ClearRegressionTests.xctest' started at 2026-12-02 18:00:59.116.
+Test Suite 'BoundedFlowClearRegressionTests' started at 2026-12-02 18:00:59.116.
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testClearResetsBudgetAndRows]' started.
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testClearResetsBudgetAndRows]' passed (0.003 seconds).
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testFailedWriteKeepsSnapshotAndPreventsGhostRecord]' started.
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testFailedWriteKeepsSnapshotAndPreventsGhostRecord]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testReadFailureDoesNotReplaceRetainedState]' started.
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testReadFailureDoesNotReplaceRetainedState]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testUpdatingSameFlowRetainsBudgetAndOrder]' started.
+Test Case '-[ClearRegressionTests.BoundedFlowClearRegressionTests testUpdatingSameFlowRetainsBudgetAndOrder]' passed (0.002 seconds).
+Test Suite 'BoundedFlowClearRegressionTests' passed at 2026-12-02 18:00:59.126.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'ExistingCaptureBudgetTests' started at 2026-12-02 18:00:59.126.
+Test Case '-[ClearRegressionTests.ExistingCaptureBudgetTests testBoundedCaptureNeverExceedsPreviewOrAggregateBudgets]' started.
+Test Case '-[ClearRegressionTests.ExistingCaptureBudgetTests testBoundedCaptureNeverExceedsPreviewOrAggregateBudgets]' passed (0.000 seconds).
+Test Suite 'ExistingCaptureBudgetTests' passed at 2026-12-02 18:00:59.126.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'FlowClearProcessTests' started at 2026-12-02 18:00:59.126.
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testConcurrentProcessesPreserveBothWriters]' started.
+{"command":"batch","hosts":["a-39.invalid","b-38.invalid","a-38.invalid","b-37.invalid","a-37.invalid","b-36.invalid","a-36.invalid","b-35.invalid","a-35.invalid","b-34.invalid","a-34.invalid","b-33.invalid","a-33.invalid","b-32.invalid","a-32.invalid","b-31.invalid","a-31.invalid","b-30.invalid","a-30.invalid","b-29.invalid","a-29.invalid","b-28.invalid","a-28.invalid","b-27.invalid","a-27.invalid","b-26.invalid","a-26.invalid","b-25.invalid","a-25.invalid","b-24.invalid","a-24.invalid","b-23.invalid","a-23.invalid","b-22.invalid","a-22.invalid","b-21.invalid","a-21.invalid","b-20.invalid","a-20.invalid","b-19.invalid","a-19.invalid","b-18.invalid","a-18.invalid","b-17.invalid","a-17.invalid","b-16.invalid","a-16.invalid","b-15.invalid","a-15.invalid","b-14.invalid","a-14.invalid","b-13.invalid","a-13.invalid","b-12.invalid","a-12.invalid","b-11.invalid","a-11.invalid","b-10.invalid","a-10.invalid","b-9.invalid","a-9.invalid","b-8.invalid","a-8.invalid","b-7.invalid","a-7.invalid","b-6.invalid","a-6.invalid","b-5.invalid","a-5.invalid","b-4.invalid","a-4.invalid","b-3.invalid","a-3.invalid","a-2.invalid","b-2.invalid","a-1.invalid","b-1.invalid","b-0.invalid","a-0.invalid"],"pid":67586}
+{"command":"batch","hosts":["b-39.invalid","a-39.invalid","b-38.invalid","a-38.invalid","b-37.invalid","a-37.invalid","b-36.invalid","a-36.invalid","b-35.invalid","a-35.invalid","b-34.invalid","a-34.invalid","b-33.invalid","a-33.invalid","b-32.invalid","a-32.invalid","b-31.invalid","a-31.invalid","b-30.invalid","a-30.invalid","b-29.invalid","a-29.invalid","b-28.invalid","a-28.invalid","b-27.invalid","a-27.invalid","b-26.invalid","a-26.invalid","b-25.invalid","a-25.invalid","b-24.invalid","a-24.invalid","b-23.invalid","a-23.invalid","b-22.invalid","a-22.invalid","b-21.invalid","a-21.invalid","b-20.invalid","a-20.invalid","b-19.invalid","a-19.invalid","b-18.invalid","a-18.invalid","b-17.invalid","a-17.invalid","b-16.invalid","a-16.invalid","b-15.invalid","a-15.invalid","b-14.invalid","a-14.invalid","b-13.invalid","a-13.invalid","b-12.invalid","a-12.invalid","b-11.invalid","a-11.invalid","b-10.invalid","a-10.invalid","b-9.invalid","a-9.invalid","b-8.invalid","a-8.invalid","b-7.invalid","a-7.invalid","b-6.invalid","a-6.invalid","b-5.invalid","a-5.invalid","b-4.invalid","a-4.invalid","b-3.invalid","a-3.invalid","a-2.invalid","b-2.invalid","a-1.invalid","b-1.invalid","b-0.invalid","a-0.invalid"],"pid":67587}
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testConcurrentProcessesPreserveBothWriters]' passed (0.313 seconds).
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearBoundedCache]' started.
+{"command":"clear","hosts":[],"pid":67589}
+{"command":"writer","hosts":["after-clear.invalid"],"pid":67588}
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearBoundedCache]' passed (0.115 seconds).
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearSharedCache]' started.
+{"command":"clear","hosts":[],"pid":67591}
+{"command":"writer","hosts":["after-clear.invalid"],"pid":67590}
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearSharedCache]' passed (0.075 seconds).
+Test Suite 'FlowClearProcessTests' passed at 2026-12-02 18:00:59.630.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.503 (0.503) seconds
+Test Suite 'SharedFlowClearRegressionTests' started at 2026-12-02 18:00:59.630.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testCorruptSourceIsNotOverwritten]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testCorruptSourceIsNotOverwritten]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testFailedWriteDoesNotReappearAfterRecovery]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testFailedWriteDoesNotReappearAfterRecovery]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testIndependentClearDoesNotReplayCachedFlows]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testIndependentClearDoesNotReplayCachedFlows]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testIndependentWritersRetainExistingRows]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testIndependentWritersRetainExistingRows]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testLockFailureDoesNotMutateFileOrPublishFailedFlow]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testLockFailureDoesNotMutateFileOrPublishFailedFlow]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testLockIdentitySurvivesAtomicWriteAndClear]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testLockIdentitySurvivesAtomicWriteAndClear]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testPostClearUpdateForInFlightFlowIsANewEvent]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testPostClearUpdateForInFlightFlowIsANewEvent]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testReopenedWriterUpsertsAndPreservesPriorHistory]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testReopenedWriterUpsertsAndPreservesPriorHistory]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testZeroCapacityStaysEmpty]' started.
+Test Case '-[ClearRegressionTests.SharedFlowClearRegressionTests testZeroCapacityStaysEmpty]' passed (0.001 seconds).
+Test Suite 'SharedFlowClearRegressionTests' passed at 2026-12-02 18:00:59.648.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.018 (0.018) seconds
+Test Suite 'SharedFlowStoreTests' started at 2026-12-02 18:00:59.648.
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testEvictsBeyondCapacity]' started.
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testEvictsBeyondCapacity]' passed (0.004 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testRoundTripsFlowsNewestFirst]' started.
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testRoundTripsFlowsNewestFirst]' passed (0.002 seconds).
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testUpsertsFlowByID]' started.
+Test Case '-[ClearRegressionTests.SharedFlowStoreTests testUpsertsFlowByID]' passed (0.001 seconds).
+Test Suite 'SharedFlowStoreTests' passed at 2026-12-02 18:00:59.655.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'ClearRegressionTests.xctest' passed at 2026-12-02 18:00:59.655.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.538 (0.539) seconds
+Test Suite 'All tests' passed at 2026-12-02 18:00:59.655.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.538 (0.540) seconds
+PROCESS_CONCURRENT_PROOF first=67586 second=67587 count=80
+PROCESS_CLEAR_PROOF kind=bounded writer=67588 clearer=67589 hosts=["after-clear.invalid"]
+PROCESS_CLEAR_PROOF kind=shared writer=67590 clearer=67591 hosts=["after-clear.invalid"]
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

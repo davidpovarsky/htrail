@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "unsigned-ci-terminal-attempt",
+  "outcome": "INFRASTRUCTURE_FAILURE_BEFORE_RUNNER",
+  "run_id": 46940173997,
+  "run_attempt": 1,
+  "workflow": ".github/workflows/build-ios-unsigned.yml",
+  "event": "pull_request",
+  "run_conclusion": "failure",
+  "run_created_at": "2026-12-02T18:26:48Z",
+  "run_updated_at": "2026-12-02T18:41:50Z",
+  "reported_head": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+  "expected_head": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+  "expected_tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+  "head_matches": true,
+  "pr_merge_preflight": {
+    "sha": "e80e64d5e82dad963a6dad389d3a117b513c6688",
+    "tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+    "parents": [
+      "09dfa21d5b27557e77d181d7aa31888d749aa91c",
+      "a56c74b68bc00aba72cad2eefd03e63391ca3609"
+    ],
+    "tree_matches": true,
+    "actual_checkout_executed": false
+  },
+  "actual_checkout_sha": null,
+  "jobs": [
+    {
+      "id": 143672283691,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "macos-latest"
+      ],
+      "started_at": "2026-12-02T18:26:49Z",
+      "completed_at": "2026-12-02T18:41:50Z",
+      "steps": []
+    }
+  ],
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "job_log_request": {
+    "method": "github_fetch_workflow_job_logs",
+    "job_id": 143672283691,
+    "result": {
+      "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:a220a3f5-001e-0042-678c-82ee09000000\nTime:2026-12-02T18:43:13.6985421Z</Message></Error>",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:a220a3f5-001e-0042-678c-82ee09000000\nTime:2026-12-02T18:43:13.6985421Z</Message></Error>"
+      }
+    }
+  },
+  "artifacts_reported": {
+    "artifacts": []
+  },
+  "observer": {
+    "state": "completed",
+    "run_id": 46940173997,
+    "head": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "conclusion": "failure",
+    "polls": 15,
+    "started_at": "2026-12-02T18:30:07.149Z",
+    "finished_at": "2026-12-02T18:42:14.480Z"
+  },
+  "execution": {
+    "fresh_weight_guard": false,
+    "conversion": false,
+    "full_strict_source_stage": false,
+    "compiler": false,
+    "artifact_upload": false
+  },
+  "actions": {
+    "observer_count": 1,
+    "dispatches": 0,
+    "reruns": 0,
+    "drive_writes": 0
+  },
+  "limits": [
+    "No runner or job steps executed; the conditional repair remains unobserved in GitHub CI.",
+    "PR merge tree was verified through Git data before execution; no actual checkout can be asserted.",
+    "Build702 internal delivery and earlier local/source/UI evidence remain unchanged.",
+    "Any retry requires root review and a separate explicit authorization; none was issued by this lane."
+  ]
+}
