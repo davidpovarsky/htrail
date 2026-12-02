@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "project": "Pureline",
+  "coordinator_run": "chat-95ed38657db64e018013a98eefb79bfc",
+  "recovery": {
+    "source": "Oracle public known quality corpus",
+    "count": 17,
+    "bytes": 5967596,
+    "source_files_preserved": true,
+    "per_file_receipt_sha256": "049f50a3e1a08ab4b5f630b8ccab3d48fbab5def5dcad303556e5a95860f4460",
+    "bundle_sha256": "a630cd6b9f29e926fef8335eb2529d459fa1383c2191b0176f22992c9eba1ff0",
+    "bundle_bytes": 6010880,
+    "archive": {
+      "status": "VERIFIED_OFFLOAD_OK",
+      "at": "2026-12-02T14:43:42.758549+00:00",
+      "logical_path": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/known17.tar",
+      "local_deleted": false
+    }
+  },
+  "initial_integration": {
+    "base": "9fd1a981b18921276a40e4ba6cfbbcdce5976563",
+    "local_head": "c4a9c55e80b79cb4e8bef6546e6f6d3a1a7bc188",
+    "lanes": [
+      "845e2832d74ae9f744450028787a4e872ebb5cc0",
+      "110505d79acdd28c299ac218cde307a1bd4789ac",
+      "49e56577a2383630515aac8502c61a5805b8d8b2"
+    ],
+    "clean": true,
+    "diff_check_pass": true,
+    "published": false
+  },
+  "production": {
+    "state": "active/running",
+    "pid": 2463669,
+    "nrestarts": 0,
+    "active_since": "2026-12-02T07:00:01Z",
+    "memory_current": 709300224,
+    "release": "20261127-wireguard-header-bounded-v6",
+    "changed_by_this_run": false,
+    "observed_window_utc": "2026-12-02T14:35:00Z/2026-12-02T14:37:00Z"
+  },
+  "modal": {
+    "observed_at": "2026-12-02T14:55:42.744433+00:00",
+    "profile": "pureline-trial",
+    "workspace": "davidpovarski1",
+    "billing_cycle": "2026-12",
+    "metered_cost": "0E-8",
+    "billed_cost": "0E-8",
+    "apps": 0,
+    "containers": 0,
+    "saved_caps_verified": false,
+    "credit_balance_verified": false,
+    "gpu_started": false,
+    "console_login_required": true
+  },
+  "transport_outage": {
+    "surface": "SentinelX",
+    "observed_error": "MCP -32603 Internal error",
+    "hub_restart": "2026-12-02T14:49:07Z",
+    "reconnected": "2026-12-02T14:50:22.682544+00:00",
+    "duplicate_runs_started": false,
+    "read_only_pinned_ssh_fallback_verified": true,
+    "credential_or_policy_changes": false
+  }
+}

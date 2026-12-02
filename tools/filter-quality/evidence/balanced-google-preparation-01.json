@@ -1,0 +1,7 @@
+{
+  "stage": "plan preparation",
+  "error": "Historical report is gzip archive, not plain JSON; caught before plan/model creation",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "only_generated_config_created": true
+}

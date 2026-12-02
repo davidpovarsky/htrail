@@ -1,0 +1,31 @@
+{
+  "source_sha": "645bd8bffd90453fbddc3dd990925ce703cb249c",
+  "files": [
+    {
+      "file": "report.json.gz",
+      "bytes": 356260,
+      "sha256": "7a42ec9b1004f87ceed481474b438bc01b9e2669be36404a63f5317d4129344e",
+      "original_bytes": 4401767,
+      "original_sha256": "0b4caa75b17838d6aaa330ed3b7355a7747a35036fa477411d8b145737ddcf9f",
+      "readback_verified": true
+    },
+    {
+      "file": "progress.jsonl.gz",
+      "bytes": 235810,
+      "sha256": "49f74577fda075a1ee266f2d3768e8f552d5145bf6d90fafd0d2ae12e9b830a7",
+      "original_bytes": 2475559,
+      "original_sha256": "aa72a47330626ddff37d5caca450e0c0d28fa549145a08e9b984bb6403fbafb0",
+      "readback_verified": true
+    },
+    {
+      "file": "input-proofs.json.gz",
+      "bytes": 3946,
+      "sha256": "f71775fa2a1cd490305325555824bff9f26964ec1b859d867c4c59cae6d97f7f",
+      "original_bytes": 15463,
+      "original_sha256": "6a44dae20d4540e78d8839bf6202b81c1c60dbc4776fb1cf167ea9e080952ea4",
+      "readback_verified": true
+    }
+  ],
+  "source_raw_retained": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-fifth80-20261201-01",
+  "encrypted_archive": "pending coordinator retention"
+}

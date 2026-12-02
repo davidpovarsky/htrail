@@ -4,7 +4,7 @@ import NetworkExtension
 enum PurelineVPNMode: String, CaseIterable, Identifiable {
     case local, remote
     var id: String { rawValue }
-    var title: String { self == .local ? "On this device" : "Remote server" }
+    var title: String { self == .local ? PurelineL10n.text("On this device") : PurelineL10n.text("Remote server") }
 }
 
 extension NEVPNStatus {
@@ -135,12 +135,12 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         guard whileCurrent() else { throw CancellationError() }
         guard let manager = selected[mode], let profile = state.selected(mode) else {
             throw PurelineVPNFailure.message(mode == .remote
-                ? "Import your WireGuard profile before connecting."
-                : "Install and approve the local VPN and certificate profile first.")
+                ? PurelineL10n.text("Import your WireGuard profile before connecting.")
+                : PurelineL10n.text("Install and approve the local VPN and certificate profile first."))
         }
         guard state.active.allSatisfy({ $0.id == profile.id }),
               profile.status != .disconnecting else {
-            throw PurelineVPNFailure.message("The previous VPN is still changing state. Refresh its status before connecting.")
+            throw PurelineVPNFailure.message(PurelineL10n.text("The previous VPN is still changing state. Refresh its status before connecting."))
         }
         try await manager.loadFromPreferences()
         guard whileCurrent() else { throw CancellationError() }
@@ -172,7 +172,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         let profile = try PurelineWGProfile.parse(source)
         let state = try await load()
         guard state.active.isEmpty else {
-            throw PurelineVPNFailure.message("Disconnect before replacing the remote profile.")
+            throw PurelineVPNFailure.message(PurelineL10n.text("Disconnect before replacing the remote profile."))
         }
         let manager = selected[.remote] ?? NETunnelProviderManager()
         let oldReference = (manager.protocolConfiguration as? NETunnelProviderProtocol)?.passwordReference
@@ -187,7 +187,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         proto.providerConfiguration = [PurelineWGContract.modeKey: PurelineWGContract.remoteMode,
                                        "routesIPv6": profile.routesIPv6]
         manager.protocolConfiguration = proto
-        manager.localizedDescription = "Pureline Remote · WireGuard"
+        manager.localizedDescription = PurelineL10n.text("Pureline Remote · WireGuard")
         manager.isEnabled = true
         manager.isOnDemandEnabled = false
         manager.onDemandRules = []
@@ -219,7 +219,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
 
     func installLocal(port: Int) async throws {
         let state = try await load()
-        guard state.active.isEmpty else { throw PurelineVPNFailure.message("Disconnect before updating local setup.") }
+        guard state.active.isEmpty else { throw PurelineVPNFailure.message(PurelineL10n.text("Disconnect before updating local setup.")) }
         let manager = selected[.local] ?? NETunnelProviderManager()
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = PurelineWGContract.providerID
@@ -229,7 +229,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         proto.includeAllNetworks = false
         proto.disconnectOnSleep = false
         manager.protocolConfiguration = proto
-        manager.localizedDescription = "Pureline Local · Capture"
+        manager.localizedDescription = PurelineL10n.text("Pureline Local · Capture")
         manager.isEnabled = true
         manager.isOnDemandEnabled = false
         manager.onDemandRules = []

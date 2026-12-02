@@ -1,0 +1,10 @@
+{
+  "source": "https://pypi.org/pypi/mitmproxy_rs/0.12.15/json",
+  "version": "0.12.15",
+  "wheel": "mitmproxy_rs-0.12.15-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "wheel_sha256": "dfb364abc722a0c55099047fcdc2987c44d496ea7f5ae199a238268de1b09d15",
+  "pypi_sha256_match": true,
+  "native_sha256": "237d523892a47c14d861fb9c340c5f16a21ddeec0c07bf015eab1de14445c6cc",
+  "wheel_bytes": 3279443,
+  "target": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261201-conv2167/native-rs-0.12.15"
+}

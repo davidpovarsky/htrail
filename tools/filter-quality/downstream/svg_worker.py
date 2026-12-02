@@ -3,6 +3,7 @@
 from __future__ import annotations
 import base64, io, math, re, resource, socket, sys
 from pathlib import Path
+from svg_masks import validate_white_vector_masks
 MAX_INPUT=1048576
 MAX_PIXELS=1048576
 MAX_SIDE=1024
@@ -25,9 +26,9 @@ def main():
     svg_ns="http://www.w3.org/2000/svg"
     if root.tag not in {"svg","{"+svg_ns+"}svg"}:raise ValueError("not-svg")
     metadata_ns={"http://creativecommons.org/ns#","http://web.resource.org/cc/","http://purl.org/dc/elements/1.1/","http://www.w3.org/1999/02/22-rdf-syntax-ns#","http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd","http://www.inkscape.org/namespaces/inkscape"}
-    supported_tags=set("svg g defs title desc metadata path rect circle ellipse line polyline polygon text tspan textPath linearGradient radialGradient stop clipPath use symbol image style".split())
+    supported_tags=set("svg g defs title desc metadata path rect circle ellipse line polyline polygon text tspan textPath linearGradient radialGradient stop clipPath use symbol image style mask".split())
     props=set("fill fill-opacity fill-rule stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset stroke-opacity opacity color display visibility font-family font-size font-style font-weight font-variant text-anchor letter-spacing word-spacing text-decoration dominant-baseline alignment-baseline clip-path clip-rule stop-color stop-opacity shape-rendering text-rendering image-rendering".split())
-    attrs=set("id class style width height x y x1 x2 y1 y2 cx cy r rx ry d points transform viewBox preserveAspectRatio href version gradientUnits gradientTransform spreadMethod offset fx fy fr clipPathUnits dx dy rotate textLength lengthAdjust space lang".split())|props
+    attrs=set("id class style width height x y x1 x2 y1 y2 cx cy r rx ry d points transform viewBox preserveAspectRatio href version gradientUnits gradientTransform spreadMethod offset fx fy fr clipPathUnits dx dy rotate textLength lengthAdjust space lang mask maskUnits maskContentUnits mask-type".split())|props
     inline={}
     normalized_compositing=False
     blocked={"script","foreignObject","iframe","object","embed","audio","video","animate","animateMotion","animateTransform","set","discard","switch"}
@@ -43,11 +44,13 @@ def main():
                 elif t.lower_name not in {"rgb","rgba","hsl","hsla","matrix","translate","scale","rotate","skewx","skewy"}:raise ValueError("unsupported-css-function")
                 check_tokens(t.arguments)
             if hasattr(t,"content")and t.content is not None:check_tokens(t.content)
-    def declarations(values):
+    def declarations(values, *, mask_style=False):
         nonlocal normalized_compositing
         for d in tinycss2.parse_declaration_list(values,skip_comments=True,skip_whitespace=True):
             if d.type!="declaration":raise ValueError("unsupported-css")
-            if d.lower_name in {"isolation","mix-blend-mode"}:
+            if d.lower_name=="mask-type" and mask_style:
+                if tinycss2.serialize(d.value).strip() not in {"luminance","alpha"}:raise ValueError("unsupported-mask-type")
+            elif d.lower_name in {"isolation","mix-blend-mode"}:
                 allowed={"auto","isolate"}if d.lower_name=="isolation"else{"normal","multiply"}
                 if tinycss2.serialize(d.value).strip().lower()not in allowed:raise ValueError("unsupported-compositing-mode")
                 normalized_compositing=True
@@ -77,7 +80,9 @@ def main():
             if attr=="d":
                 path_chars+=len(value)
                 if len(value)>100000 or path_chars>200000:raise ValueError("svg-path-limit")
-            if attr=="style":declarations(value)
+            if attr in {"mask","maskUnits","maskContentUnits","mask-type"} and raw!=attr:raise ValueError("mask-attribute-namespace")
+            if attr in {"maskUnits","maskContentUnits","mask-type"} and tag!="mask":raise ValueError("mask-attribute-context")
+            if attr=="style":declarations(value,mask_style=tag=="mask")
             else:check_tokens(tinycss2.parse_component_value_list(value))
             if lower in {"href","src"}:
                 if value.startswith("#"):continue
@@ -92,6 +97,7 @@ def main():
                     im.verify()
                 inline[value]=blob
         stack.extend((child,depth+1)for child in node)
+    normalized_compositing = validate_white_vector_masks(root) or normalized_compositing
     def dimension(value,fallback):
         if value is None or "%"in value:return fallback
         match=re.fullmatch(r"\s*([+\-]?(?:\d*\.)?\d+(?:[eE][+\-]?\d+)?)\s*(px|pt|pc|mm|cm|in|em|ex)?\s*",value)

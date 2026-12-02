@@ -123,3 +123,117 @@ final class PurelineFullAppConnectionUITests: XCTestCase {
         XCTAssertEqual(app.buttons.matching(identifier: "pureline.connection.toggle").count, 1)
     }
 }
+
+final class PurelineHebrewConnectionUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    @MainActor
+    private func launch(_ state: String, mode: String = "remote", largeText: Bool = false) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
+                               "-purelineConnectionPreview", state, "-purelinePreviewMode", mode]
+        if largeText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+        app.launch()
+        XCTAssertTrue(app.staticTexts["pureline.connection.preview"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["ה־VPN אינו פועל בתצוגת ההדגמה."].exists)
+        return app
+    }
+
+    @MainActor
+    private func capture(_ app: XCUIApplication, _ name: String) {
+        let screen = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screen.name = name; screen.lifetime = .keepAlways; add(screen)
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = name + "-accessibility"; tree.lifetime = .keepAlways; add(tree)
+    }
+
+    @MainActor
+    func testHebrewConnectionUsesSystemRTLAndNativeNavigation() {
+        let app = launch("disconnected")
+        defer { app.terminate() }
+        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "מנותק")
+        let toggle = app.buttons["pureline.connection.toggle"]
+        XCTAssertTrue(toggle.isHittable)
+        XCTAssertTrue(toggle.label.contains("התחברות"))
+        let local = app.segmentedControls.buttons["במכשיר"]
+        let remote = app.segmentedControls.buttons["בשרת מרוחק"]
+        XCTAssertTrue(local.exists); XCTAssertTrue(remote.exists)
+        XCTAssertGreaterThan(local.frame.midX, remote.frame.midX, "Hebrew must use the system RTL segment order.")
+        XCTAssertGreaterThanOrEqual(toggle.frame.minX, app.frame.minX)
+        XCTAssertLessThanOrEqual(toggle.frame.maxX, app.frame.maxX)
+        capture(app, "Pureline-Hebrew-RTL-home")
+        let diagnostics = app.buttons["pureline.connection.diagnostics"]
+        for _ in 0..<6 where !diagnostics.isHittable { app.swipeUp() }
+        XCTAssertTrue(diagnostics.isHittable)
+        diagnostics.tap()
+        XCTAssertTrue(app.navigationBars["אבחון החיבור"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["רענון מצב החיבור"].exists)
+        capture(app, "Pureline-Hebrew-diagnostics")
+    }
+
+    @MainActor
+    func testHebrewRetryClearsErrorWithoutClaimingUniversalCoverage() {
+        let app = launch("failed")
+        defer { app.terminate() }
+        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "נדרשת בדיקת החיבור")
+        let error = app.staticTexts["pureline.connection.error"]
+        for _ in 0..<4 where !error.isHittable { app.swipeUp() }
+        XCTAssertTrue(error.exists)
+        XCTAssertTrue(error.label.contains("המעבר הקודם"))
+        capture(app, "Pureline-Hebrew-error")
+        let toggle = app.buttons["pureline.connection.toggle"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeDown() }
+        XCTAssertTrue(toggle.isHittable)
+        toggle.tap()
+        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "ה־VPN מחובר")
+        XCTAssertFalse(error.exists)
+        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("שרת הסינון מוכן"))
+        capture(app, "Pureline-Hebrew-recovered")
+    }
+
+    @MainActor
+    func testHebrewLocalStatusAndLargeTextKeepSafetyDetailReachable() {
+        let app = launch("local-applied", mode: "local", largeText: true)
+        defer { app.terminate() }
+        let status = app.staticTexts["pureline.connection.filter"]
+        for _ in 0..<8 where !status.isHittable { app.swipeUp() }
+        XCTAssertTrue(status.exists)
+        XCTAssertTrue(status.label.contains("המדיניות המקומית הוחלה"))
+        let detail = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "מצב זה אינו מאמת את מוכנות המודלים")).firstMatch
+        for _ in 0..<4 where !detail.isHittable { app.swipeUp() }
+        XCTAssertTrue(detail.isHittable, "The full qualification must remain reachable at accessibility text sizes.")
+        capture(app, "Pureline-Hebrew-large-text-local")
+        let profiles = app.buttons["pureline.connection.profiles"]
+        for _ in 0..<6 where !profiles.isHittable { app.swipeUp() }
+        XCTAssertTrue(profiles.isHittable)
+        profiles.tap()
+        XCTAssertTrue(app.navigationBars["פרופילים ותעודות"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["פרופיל מרוחק"].exists)
+        capture(app, "Pureline-Hebrew-large-text-profiles")
+    }
+
+    @MainActor
+    func testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites() {
+        let app = launch("disconnected", mode: "local")
+        defer { app.terminate() }
+        let profiles = app.buttons["pureline.connection.profiles"]
+        for _ in 0..<6 where !profiles.isHittable { app.swipeUp() }
+        XCTAssertTrue(profiles.isHittable)
+        profiles.tap()
+        let setup = app.buttons["pureline.connection.local-setup"]
+        for _ in 0..<8 where !setup.isHittable { app.swipeUp() }
+        XCTAssertTrue(setup.isHittable)
+        setup.tap()
+        XCTAssertTrue(app.navigationBars["הגדרת סינון במכשיר"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["פרופיל VPN מקומי"].exists)
+        XCTAssertTrue(app.staticTexts["אמון בתעודה המקומית"].exists)
+        XCTAssertFalse(app.buttons["pureline.local-setup.install"].isEnabled)
+        let distinction = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "התעודה המקומית נפרדת מתעודת השרת המרוחק")).firstMatch
+        for _ in 0..<5 where !distinction.isHittable { app.swipeUp() }
+        XCTAssertTrue(distinction.isHittable)
+        let recheck = app.buttons["pureline.local-setup.recheck"]
+        for _ in 0..<4 where !recheck.isHittable { app.swipeUp() }
+        XCTAssertFalse(recheck.isEnabled)
+        capture(app, "Pureline-Hebrew-local-setup")
+    }
+}

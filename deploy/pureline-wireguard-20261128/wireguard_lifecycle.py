@@ -13,6 +13,7 @@ import importlib.metadata
 import json
 import logging
 import os
+import platform
 from pathlib import Path
 import time
 import uuid
@@ -30,14 +31,20 @@ EXPECTED_SOURCES = {
 }
 NATIVE_SERVERS = (mitmproxy_rs.wireguard.WireGuardServer, mitmproxy_rs.udp.UdpServer)
 NATIVE_EXTENSION_SHA256 = "237c6ebcae03bfbd73650d769d9d468df2981e709ea4e35eb276a0fb0a1aead8"
+# Official 0.12.15 wheels are qualified separately; unknown platforms stay closed.
+NATIVE_EXTENSION_SHA256_BY_PLATFORM = {
+    ("Linux", "aarch64"): NATIVE_EXTENSION_SHA256,
+    ("Linux", "x86_64"): "237d523892a47c14d861fb9c340c5f16a21ddeec0c07bf015eab1de14445c6cc",
+}
 
 
 def verify_lifecycle_sources():
     root = Path(mitmproxy.__file__).resolve().parent
-    return (importlib.metadata.version("mitmproxy") == "12.2.3"
+    native_sha = NATIVE_EXTENSION_SHA256_BY_PLATFORM.get((platform.system(), platform.machine()))
+    return (native_sha is not None and importlib.metadata.version("mitmproxy") == "12.2.3"
             and importlib.metadata.version("mitmproxy_rs") == "0.12.15"
             and hashlib.sha256((Path(mitmproxy_rs.__file__).resolve().parent /
-                                "mitmproxy_rs.abi3.so").read_bytes()).hexdigest() == NATIVE_EXTENSION_SHA256
+                                "mitmproxy_rs.abi3.so").read_bytes()).hexdigest() == native_sha
             and all(hashlib.sha256((root / name).read_bytes()).hexdigest() == sha
                     for name, sha in EXPECTED_SOURCES.items()))
 

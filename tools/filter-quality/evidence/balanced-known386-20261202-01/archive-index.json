@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-02T14:55:29.544510+00:00",
+  "scope": "All immutable original run files retained without source deletion",
+  "files": [
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/challenge38.json",
+      "source_bytes": 2835631,
+      "source_sha256": "b793c9f014d8036e50542776da4f7682d03d99e986eabb185eecb34bb791595d",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/challenge38.json.gz",
+      "archive_bytes": 240070,
+      "archive_sha256": "896b13496a41d60af69d83892d09136a4671f981a765845ffbb1aae8b27155a2"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/fourth34.json",
+      "source_bytes": 2894529,
+      "source_sha256": "b926f1d48784d9029f50e8ab1221fb95d7d30d3befaca77a39920583a3b67bce",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/fourth34.json.gz",
+      "archive_bytes": 247807,
+      "archive_sha256": "594f3b5161163c94496b33dfdbd9d4af3903066b156a3c2e4bc5e7f3a7e89d8b"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/holdout240.json",
+      "source_bytes": 8175002,
+      "source_sha256": "47e64ef9123bdda09beb473d8af61f67bcfd82ebbef690e1c94166a72ca69987",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/holdout240.json.gz",
+      "archive_bytes": 482413,
+      "archive_sha256": "b189e33b8afd2d9acb7e1f602ad7be93f920ee2db1ea98a16892038d5186db04"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/input-proofs.json",
+      "source_bytes": 80806,
+      "source_sha256": "ff867353376519ec68fa7847dcacef0dc5f389c546143dcd4805c0e77774f397",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/input-proofs.json.gz",
+      "archive_bytes": 20245,
+      "archive_sha256": "30b745813d9d50f607c3f011ccefcb65375d5eadc914ab148dd07808e793f558"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/postfix38.json",
+      "source_bytes": 2472504,
+      "source_sha256": "2eff22733b49e84867787a052471228884d1cff714118de0233c635e6c0239dc",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/postfix38.json.gz",
+      "archive_bytes": 212600,
+      "archive_sha256": "c7e3c5670408dde291e8ea00179c947253a80bf1694469e3cda912e6d6191e67"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/progress.jsonl",
+      "source_bytes": 10860438,
+      "source_sha256": "bf3002b9cc4ebb522bdf4d1cf238f60c345c2c7bc7cd5b4ccf62d197afacbcf7",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/progress.jsonl.gz",
+      "archive_bytes": 957575,
+      "archive_sha256": "918369c5a955ddda27d7f3c4e0b0b49a735096bbc9277347956dbb1529ad5682"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/report.json",
+      "source_bytes": 21469982,
+      "source_sha256": "f253bf8fa843ecf35a1ad1b192dcf8299f455a0b6ea5eccd913115174fde5c95",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/report.json.gz",
+      "archive_bytes": 1742259,
+      "archive_sha256": "c6af287f83ca3d479f9bd5c5e19511b8cda54465d9a02719689a6c0fcac8da03"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/terminal-receipt.json",
+      "source_bytes": 479,
+      "source_sha256": "ddc3954c7a3763009216af2b7ee1158d1ff3e6c0146477094d34b048aafe2897",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/terminal-receipt.json",
+      "archive_bytes": 479,
+      "archive_sha256": "ddc3954c7a3763009216af2b7ee1158d1ff3e6c0146477094d34b048aafe2897"
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-known386-20261202-01/third36.json",
+      "source_bytes": 2816918,
+      "source_sha256": "092b67e85b6126f65521829b244503b63436731e38d479af7fb0e0c6e001c998",
+      "archive": "tools/filter-quality/evidence/balanced-known386-20261202-01/third36.json.gz",
+      "archive_bytes": 236402,
+      "archive_sha256": "37cc5d2c5e98c978f406afbc687520662e0670451666723626a9b9afb627d0fa"
+    }
+  ]
+}

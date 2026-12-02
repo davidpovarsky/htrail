@@ -189,6 +189,7 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleLocalizations:
           - en
+          - he
           - zh-Hans
           - hi
           - es

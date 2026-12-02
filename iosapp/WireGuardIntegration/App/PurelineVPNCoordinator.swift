@@ -6,12 +6,12 @@ enum PurelineConnectionPhase: String, CaseIterable {
     case disconnected, connecting, connected, disconnecting, reconnecting, failed
     var title: String {
         switch self {
-        case .disconnected: return "Disconnected"
-        case .connecting: return "Connecting…"
-        case .connected: return "VPN connected"
-        case .disconnecting: return "Disconnecting…"
-        case .reconnecting: return "Reconnecting…"
-        case .failed: return "Connection needs attention"
+        case .disconnected: return PurelineL10n.text("Disconnected")
+        case .connecting: return PurelineL10n.text("Connecting…")
+        case .connected: return PurelineL10n.text("VPN connected")
+        case .disconnecting: return PurelineL10n.text("Disconnecting…")
+        case .reconnecting: return PurelineL10n.text("Reconnecting…")
+        case .failed: return PurelineL10n.text("Connection needs attention")
         }
     }
 }
@@ -74,7 +74,7 @@ final class PurelineVPNCoordinator: ObservableObject {
     private var statisticsSequence: UInt64 = 0
     private var statisticsWatchdog: Task<Void, Never>?
     private var healthTask: Task<Void, Never>?
-    private var localEvidence: PurelineFilteringState = .localPending("Waiting for the local extension's status.")
+    private var localEvidence: PurelineFilteringState = .localPending(PurelineL10n.text("Waiting for the local extension's status."))
 
     init(backend: PurelineVPNManaging? = nil,
          supportsTunnel: Bool? = nil,
@@ -145,7 +145,7 @@ final class PurelineVPNCoordinator: ObservableObject {
             return generation
         }
         guard tunnelSupported else {
-            error = "A physical iPhone or iPad is required to run the VPN."
+            error = PurelineL10n.text("A physical iPhone or iPad is required to run the VPN.")
             phase = .disconnected
             complete(generation, success: false)
             return generation
@@ -227,7 +227,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                 guard let current = intent else { return }
                 guard token == current.generation else { continue }
                 if current.deadline.timeIntervalSinceNow <= 0 {
-                    throw PurelineVPNFailure.message("iOS has not completed the VPN transition. Its current state is shown below. Refresh or retry; the other mode has not been started over an active tunnel.")
+                    throw PurelineVPNFailure.message(PurelineL10n.text("iOS has not completed the VPN transition. Its current state is shown below. Refresh or retry; the other mode has not been started over an active tunnel."))
                 }
                 if let target = current.target {
                     let chosen = fresh.selected(target)
@@ -263,8 +263,8 @@ final class PurelineVPNCoordinator: ObservableObject {
                     } else {
                         guard let chosen else {
                             throw PurelineVPNFailure.message(target == .remote
-                                ? "Import your WireGuard profile before connecting."
-                                : "Install and approve the local VPN and certificate profile first.")
+                                ? PurelineL10n.text("Import your WireGuard profile before connecting.")
+                                : PurelineL10n.text("Install and approve the local VPN and certificate profile first."))
                         }
                         switch chosen.status {
                         case .invalid, .disconnected:
@@ -274,7 +274,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                                 guard intent?.generation == current.generation else { continue }
                                 startedGeneration = current.generation
                             } else if observedStarting {
-                                throw PurelineVPNFailure.message("The system disconnected the VPN before the connection completed. Check the profile and network, then retry.")
+                                throw PurelineVPNFailure.message(PurelineL10n.text("The system disconnected the VPN before the connection completed. Check the profile and network, then retry."))
                             }
                         case .connecting:
                             observedStarting = true; phase = .connecting
@@ -284,7 +284,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                             phase = .disconnecting // Already stopping: await the event, do not race a start.
                         case .connected: break
                         @unknown default:
-                            throw PurelineVPNFailure.message("iOS reported an unfamiliar VPN state. Refresh before connecting.")
+                            throw PurelineVPNFailure.message(PurelineL10n.text("iOS reported an unfamiliar VPN state. Refresh before connecting."))
                         }
                     }
                 } else {
@@ -327,7 +327,7 @@ final class PurelineVPNCoordinator: ObservableObject {
             if fresh.active.count == 1 { selectedMode = fresh.active[0].mode }
             if fresh.active.count > 1 {
                 phase = .failed
-                error = "Multiple Pureline profiles are active. Disconnect here before choosing one mode."
+                error = PurelineL10n.text("Multiple Pureline profiles are active. Disconnect here before choosing one mode.")
             } else {
                 switch fresh.status(selectedMode) {
                 case .connected: phase = .connected; error = nil
@@ -344,7 +344,7 @@ final class PurelineVPNCoordinator: ObservableObject {
             // the cached heartbeat aged. Revalidate before republishing it.
             if case .localPolicyApplied(let heartbeat) = localEvidence,
                !(0...6).contains(Date().timeIntervalSince(heartbeat)) {
-                localEvidence = .localPending("The local engine heartbeat is delayed. Its current operation has not been verified.")
+                localEvidence = .localPending(PurelineL10n.text("The local engine heartbeat is delayed. Its current operation has not been verified."))
             }
             filtering = fresh.status(.local) == .connected ? localEvidence : .off
         } else if fresh.status(.remote) != .connected { filtering = .off }
@@ -378,15 +378,15 @@ final class PurelineVPNCoordinator: ObservableObject {
 
     private func installProfile(_ operation: () async throws -> Void) async {
         guard previewName == nil else {
-            error = "Profile installation is unavailable in a UI preview."; return
+            error = PurelineL10n.text("Profile installation is unavailable in a UI preview."); return
         }
         // Join an in-flight read before taking the preference mutation lease.
         // refresh() completes after that serialized read has been published.
         await refresh()
         guard !busy, !profileMutation, !anyActive else {
-            error = "Disconnect before changing a VPN profile."; return
+            error = PurelineL10n.text("Disconnect before changing a VPN profile."); return
         }
-        guard tunnelSupported else { error = "Install the profile on a physical iPhone or iPad."; return }
+        guard tunnelSupported else { error = PurelineL10n.text("Install the profile on a physical iPhone or iPad."); return }
         generation &+= 1
         let token = generation
         profileMutation = true; busy = true; error = nil
@@ -411,7 +411,7 @@ final class PurelineVPNCoordinator: ObservableObject {
         remoteHealth = nil
         // Readiness belongs to the observed connection epoch, just like
         // remote health. A reconnect must obtain current local evidence.
-        localEvidence = .localPending("Waiting for the local extension's current status.")
+        localEvidence = .localPending(PurelineL10n.text("Waiting for the local extension's current status."))
         filtering = .off
     }
 
@@ -424,16 +424,16 @@ final class PurelineVPNCoordinator: ObservableObject {
                           acknowledgementAt: Date?, engineHeartbeat: Date?) {
         guard previewName == nil else { return }
         if !isLocalTarget {
-            localEvidence = .localPending("Advanced capture is forwarding to a Mac proxy. The on-device image filter is not in that path.")
+            localEvidence = .localPending(PurelineL10n.text("Advanced capture is forwarding to a Mac proxy. The on-device image filter is not in that path."))
         } else if !enabled {
-            localEvidence = .localPending("Local image filtering is turned off. Enable it in Local filter settings.")
+            localEvidence = .localPending(PurelineL10n.text("Local image filtering is turned off. Enable it in Local filter settings."))
         } else if !revisionMatches || acknowledgementAt == nil {
-            localEvidence = .localPending("Waiting for the extension to acknowledge the current filtering policy.")
+            localEvidence = .localPending(PurelineL10n.text("Waiting for the extension to acknowledge the current filtering policy."))
         } else if let heartbeat = engineHeartbeat,
                   (0...6).contains(Date().timeIntervalSince(heartbeat)) {
             localEvidence = .localPolicyApplied(heartbeat)
         } else {
-            localEvidence = .localPending("The local engine heartbeat is delayed. Its current operation has not been verified.")
+            localEvidence = .localPending(PurelineL10n.text("The local engine heartbeat is delayed. Its current operation has not been verified."))
         }
         if selectedMode == .local, system.status(.local) == .connected { filtering = localEvidence }
     }
@@ -451,7 +451,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                 do { try await Task.sleep(nanoseconds: UInt64(self.statisticsTimeout * 1_000_000_000)) } catch { return }
                 guard self.connectionEpoch == epoch, self.statisticsSequence == request else { return }
                 self.statisticsPending = false
-                self.statisticsMessage = "Tunnel counters are delayed; the displayed sample may be stale."
+                self.statisticsMessage = PurelineL10n.text("Tunnel counters are delayed; the displayed sample may be stale.")
             }
             do {
                 try backend.requestStatistics { [weak self] data in
@@ -465,14 +465,14 @@ final class PurelineVPNCoordinator: ObservableObject {
                               let value = try? JSONDecoder().decode(PurelineWGStatistics.self, from: data),
                               value.latestHandshake.isFinite, value.latestHandshake >= 0,
                               value.latestHandshake <= Date().timeIntervalSince1970 + 5 else {
-                            self.statisticsMessage = "Tunnel counters are not available yet."; return
+                            self.statisticsMessage = PurelineL10n.text("Tunnel counters are not available yet."); return
                         }
                         self.statistics = value; self.statisticsAt = Date(); self.statisticsMessage = nil
                     }
                 }
             } catch {
                 statisticsWatchdog?.cancel(); statisticsPending = false
-                statisticsMessage = "Tunnel counters are not available yet."
+                statisticsMessage = PurelineL10n.text("Tunnel counters are not available yet.")
             }
         }
         guard healthTask == nil else { return }
@@ -489,7 +489,7 @@ final class PurelineVPNCoordinator: ObservableObject {
             } catch {
                 guard !Task.isCancelled, self.connectionEpoch == epoch else { return }
                 self.remoteHealth = nil
-                self.filtering = .unavailable("The VPN is connected, but a fresh response from the filtering server was not received. Open diagnostics and retry verification.")
+                self.filtering = .unavailable(PurelineL10n.text("The VPN is connected, but a fresh response from the filtering server was not received. Open diagnostics and retry verification."))
             }
             if self.connectionEpoch == epoch { self.healthTask = nil }
         }
@@ -510,16 +510,16 @@ final class PurelineVPNCoordinator: ObservableObject {
         system = PurelineVPNSystemState(profiles: PurelineVPNMode.allCases.map {
             PurelineVPNProfileState(id: $0.rawValue, mode: $0,
                 status: $0 == selectedMode ? status : .disconnected, selected: true,
-                endpoint: $0 == .remote ? "192.0.2.1:51820" : "On-device proxy")
+                endpoint: $0 == .remote ? "192.0.2.1:51820" : PurelineL10n.text("On-device proxy"))
         })
-        error = name == "failed" ? "The previous VPN transition failed. Retry reads the current system state." : nil
+        error = name == "failed" ? PurelineL10n.text("The previous VPN transition failed. Retry reads the current system state.") : nil
         busy = [.connecting, .disconnecting, .reconnecting].contains(phase)
         filtering = status == .connected ? (selectedMode == .local
             ? .localPolicyApplied(Date()) : .remoteReady(Date())) : .off
-        if name == "filter-unavailable" { filtering = .unavailable("The simulated server did not reply. Tunnel connection alone does not confirm filtering.") }
+        if name == "filter-unavailable" { filtering = .unavailable(PurelineL10n.text("The simulated server did not reply. Tunnel connection alone does not confirm filtering.")) }
         statistics = status == .connected ? PurelineWGStatistics(receivedBytes: 3_145_728, sentBytes: 524_288, latestHandshake: Date().timeIntervalSince1970 - 24) : PurelineWGStatistics()
         statisticsAt = status == .connected ? Date().addingTimeInterval(name == "stale-statistics" ? -60 : 0) : nil
-        statisticsMessage = name == "stale-statistics" ? "Tunnel counters are delayed; the displayed sample may be stale." : nil
+        statisticsMessage = name == "stale-statistics" ? PurelineL10n.text("Tunnel counters are delayed; the displayed sample may be stale.") : nil
         refreshedAt = Date()
     }
     #else

@@ -1,0 +1,1166 @@
+{
+  "schema": 1,
+  "project": "Pureline",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "owner": "native_release",
+  "source_commit": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+  "base_commit": "49e56577a2383630515aac8502c61a5805b8d8b2",
+  "product_fix": "944f346fd4e6fc62b86c1df853e4c9f4c1e2eb1d",
+  "test_fix": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+  "scope": "Simulator Hebrew native UI; signing/ASC observations. Not physical VPN or inference acceptance.",
+  "test_runs": {
+    "r1": {
+      "receipt": {
+        "source_commit": "49e56577a2383630515aac8502c61a5805b8d8b2",
+        "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+        "owner": "native_release",
+        "scope": "Affected Hebrew setup/RTL/accessibility iPad and missing iPhone coverage; simulator UI only",
+        "started_at": "2026-12-02T14:41:17.357740+00:00",
+        "phases": [
+          {
+            "name": "generate-main",
+            "command": [
+              "/opt/homebrew/bin/xcodegen",
+              "generate"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.151,
+            "free_before": 129852837888,
+            "free_after": 129852801024,
+            "log_sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+          },
+          {
+            "name": "strings-en",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/en.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.008,
+            "free_before": 129852801024,
+            "free_after": 129852796928,
+            "log_sha256": "eef4fe37cba6e0da10275656428f622296457ffbd70ab09f49cb47d773e99f21"
+          },
+          {
+            "name": "strings-he",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/he.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.006,
+            "free_before": 129852796928,
+            "free_after": 129852792832,
+            "log_sha256": "1708a33815f3ab799dc9fb742a49ee2fbd5d8b2e2d316a8ca97e43b260e928aa"
+          },
+          {
+            "name": "boot-iPad",
+            "command": [
+              "xcrun",
+              "simctl",
+              "boot",
+              "44906CD2-5060-4DBA-B692-4A2D1099645F"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.879,
+            "free_before": 129834397696,
+            "free_after": 129832902656,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "boot-ready-iPad",
+            "command": [
+              "xcrun",
+              "simctl",
+              "bootstatus",
+              "44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-b"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 30.563,
+            "free_before": 129832902656,
+            "free_after": 129624227840,
+            "log_sha256": "2aeff9db4b2792295fa614111b330bba92166775ce7f9d69b54244011ddf247e"
+          },
+          {
+            "name": "ui-iPad",
+            "command": [
+              "/Users/m1/.local/bin/mac-storage",
+              "build",
+              "--workspace",
+              "/Users/m1/builds/pureline-wireguard-app-20261127",
+              "--project",
+              "pureline",
+              "--profile",
+              "native-prospective80-7405261",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+              "--need-gib",
+              "8",
+              "--margin-gib",
+              "2",
+              "--",
+              "-project",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+              "-scheme",
+              "HTTrailUITests",
+              "-configuration",
+              "Debug",
+              "-onlyUsePackageVersionsFromResolvedFile",
+              "-disableAutomaticPackageResolution",
+              "-skipPackageUpdates",
+              "-jobs",
+              "4",
+              "ARCHS=arm64",
+              "ONLY_ACTIVE_ARCH=YES",
+              "CODE_SIGNING_ALLOWED=NO",
+              "COMPILER_INDEX_STORE_ENABLE=NO",
+              "-parallel-testing-enabled",
+              "NO",
+              "-collect-test-diagnostics",
+              "never",
+              "-destination",
+              "platform=iOS Simulator,id=44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-resultBundlePath",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r1/iPad.xcresult",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests/testHebrewConnectionUsesSystemRTLAndNativeNavigation",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests/testHebrewLocalStatusAndLargeTextKeepSafetyDetailReachable",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests/testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites",
+              "test"
+            ],
+            "exit_code": 65,
+            "elapsed_seconds": 211.967,
+            "free_before": 129624211456,
+            "free_after": 125284028416,
+            "log_sha256": "9761bc34b2f523ce9bf93089a2b2570913bee871f9d1173dbce2a77ecbbfb8f8"
+          }
+        ],
+        "outcome": "FAIL",
+        "devices": {
+          "iPad": "44906CD2-5060-4DBA-B692-4A2D1099645F"
+        },
+        "source_files_verified": 168,
+        "error": "ui-iPad failed exit 65",
+        "finished_at": "2026-12-02T14:45:21.218596+00:00"
+      },
+      "original_json_sha256": {
+        "source-manifest.json": "2a751b14d4bbe27bd0e9b97233efa72eb23ee27fda9aef79936bdae41960e2e5",
+        "asc-beta-groups.json": "0d674a007efe3858531ef8e01e737183f0663f41ccfa112f0d11e5c5bd3b2adf",
+        "iPad-summary.json": "1b53ac27f298d66a37e839318b9994bb7660f111bec5cc28b2d9c534234ec745",
+        "signing-preflight.json": "07491992936bff262b24b005de913cddaf70e9c4f2411d87c97730801eed21b7",
+        "asc-readonly.json": "688dc483b80ecd9bf9913b2beb1ff0ee5b6283843eb060cd652bca9b5c5508a5",
+        "storage-plan.json": "9cfcfdcba5500b20a705c02b70dcb336929d400a840f5a3a875abee60ba86ab9",
+        "staging-receipt.json": "8ffbd97da8f34b53e16e6c6d738543ceb2fe8fc364562a12d8831ccb2aa7ef6e",
+        "iPad-tests.json": "03b57022cc1beab2f9325e656211a21c65f5859c90cf42800f8103b36d7d78f5",
+        "launch.json": "1b178ef007f842b2ada321b917aa3fc37223c5acc5dc59b7967d459ae7f4581e",
+        "receipt.json": "7d99d9d50fbdac868c43fef1ba84267d03ad420b33b60d8a2946b62388799743"
+      }
+    },
+    "r2": {
+      "receipt": {
+        "source_commit": "944f346fd4e6fc62b86c1df853e4c9f4c1e2eb1d",
+        "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+        "owner": "native_release",
+        "scope": "Affected Hebrew setup/RTL/accessibility iPad and missing iPhone coverage; simulator UI only",
+        "started_at": "2026-12-02T14:52:13.416364+00:00",
+        "phases": [
+          {
+            "name": "generate-main",
+            "command": [
+              "/opt/homebrew/bin/xcodegen",
+              "generate"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.151,
+            "free_before": 125079134208,
+            "free_after": 125076160512,
+            "log_sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+          },
+          {
+            "name": "strings-en",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/en.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.007,
+            "free_before": 125076160512,
+            "free_after": 125076156416,
+            "log_sha256": "eef4fe37cba6e0da10275656428f622296457ffbd70ab09f49cb47d773e99f21"
+          },
+          {
+            "name": "strings-he",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/he.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.006,
+            "free_before": 125076156416,
+            "free_after": 125076152320,
+            "log_sha256": "1708a33815f3ab799dc9fb742a49ee2fbd5d8b2e2d316a8ca97e43b260e928aa"
+          },
+          {
+            "name": "boot-ready-iPad",
+            "command": [
+              "xcrun",
+              "simctl",
+              "bootstatus",
+              "44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-b"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.151,
+            "free_before": 125073883136,
+            "free_after": 125072592896,
+            "log_sha256": "05d604362f335943c4410f8d9ff8a2de3defbf4d18cdcdd9b51689e0525d6195"
+          },
+          {
+            "name": "ui-iPad",
+            "command": [
+              "/Users/m1/.local/bin/mac-storage",
+              "build",
+              "--workspace",
+              "/Users/m1/builds/pureline-wireguard-app-20261127",
+              "--project",
+              "pureline",
+              "--profile",
+              "native-prospective80-7405261",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+              "--need-gib",
+              "8",
+              "--margin-gib",
+              "2",
+              "--",
+              "-project",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+              "-scheme",
+              "HTTrailUITests",
+              "-configuration",
+              "Debug",
+              "-onlyUsePackageVersionsFromResolvedFile",
+              "-disableAutomaticPackageResolution",
+              "-skipPackageUpdates",
+              "-jobs",
+              "4",
+              "ARCHS=arm64",
+              "ONLY_ACTIVE_ARCH=YES",
+              "CODE_SIGNING_ALLOWED=NO",
+              "COMPILER_INDEX_STORE_ENABLE=NO",
+              "-parallel-testing-enabled",
+              "NO",
+              "-collect-test-diagnostics",
+              "never",
+              "-destination",
+              "platform=iOS Simulator,id=44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-resultBundlePath",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r2/iPad.xcresult",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests/testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites",
+              "test"
+            ],
+            "exit_code": 65,
+            "elapsed_seconds": 36.873,
+            "free_before": 125072592896,
+            "free_after": 124811620352,
+            "log_sha256": "600f6d007c22ad449f5e52ee5c0d3a88d8532d48eb8e9aa11bbe1d0820db1560"
+          }
+        ],
+        "outcome": "FAIL",
+        "devices": {
+          "iPad": "44906CD2-5060-4DBA-B692-4A2D1099645F"
+        },
+        "source_files_verified": 168,
+        "error": "ui-iPad failed exit 65",
+        "finished_at": "2026-12-02T14:52:50.783412+00:00"
+      },
+      "original_json_sha256": {
+        "source-manifest.json": "f778390295d970859a32f6c3f174d0ea2e7e5f44d34ad64e889ba2ad641214fd",
+        "storage-plan.json": "9cfcfdcba5500b20a705c02b70dcb336929d400a840f5a3a875abee60ba86ab9",
+        "staging-receipt.json": "ac9a365dfda1c343517753ed9d6472329329225a2abbdb89d438d1dd96d14f31",
+        "launch.json": "81af5e482230dc0156ffb57cfd428ee3d0b6836ccee5c4a7fd9fbb1dfe75eadc",
+        "receipt.json": "5b8bc120175113dfe66d6326dcf6530fdf946f9f8025187c9387386092919181"
+      }
+    },
+    "r3": {
+      "receipt": {
+        "source_commit": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+        "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+        "owner": "native_release",
+        "scope": "Affected Hebrew setup/RTL/accessibility iPad and missing iPhone coverage; simulator UI only",
+        "started_at": "2026-12-02T14:56:00.072160+00:00",
+        "phases": [
+          {
+            "name": "generate-main",
+            "command": [
+              "/opt/homebrew/bin/xcodegen",
+              "generate"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.15,
+            "free_before": 124741828608,
+            "free_after": 124741783552,
+            "log_sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+          },
+          {
+            "name": "strings-en",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/en.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.013,
+            "free_before": 124741783552,
+            "free_after": 124741779456,
+            "log_sha256": "eef4fe37cba6e0da10275656428f622296457ffbd70ab09f49cb47d773e99f21"
+          },
+          {
+            "name": "strings-he",
+            "command": [
+              "plutil",
+              "-lint",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/WireGuardIntegration/App/Localizations/he.lproj/Pureline.strings"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.006,
+            "free_before": 124741779456,
+            "free_after": 124741775360,
+            "log_sha256": "1708a33815f3ab799dc9fb742a49ee2fbd5d8b2e2d316a8ca97e43b260e928aa"
+          },
+          {
+            "name": "boot-ready-iPad",
+            "command": [
+              "xcrun",
+              "simctl",
+              "bootstatus",
+              "44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-b"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.15,
+            "free_before": 124741767168,
+            "free_after": 124741754880,
+            "log_sha256": "05d604362f335943c4410f8d9ff8a2de3defbf4d18cdcdd9b51689e0525d6195"
+          },
+          {
+            "name": "ui-iPad",
+            "command": [
+              "/Users/m1/.local/bin/mac-storage",
+              "build",
+              "--workspace",
+              "/Users/m1/builds/pureline-wireguard-app-20261127",
+              "--project",
+              "pureline",
+              "--profile",
+              "native-prospective80-7405261",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+              "--need-gib",
+              "8",
+              "--margin-gib",
+              "2",
+              "--",
+              "-project",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+              "-scheme",
+              "HTTrailUITests",
+              "-configuration",
+              "Debug",
+              "-onlyUsePackageVersionsFromResolvedFile",
+              "-disableAutomaticPackageResolution",
+              "-skipPackageUpdates",
+              "-jobs",
+              "4",
+              "ARCHS=arm64",
+              "ONLY_ACTIVE_ARCH=YES",
+              "CODE_SIGNING_ALLOWED=NO",
+              "COMPILER_INDEX_STORE_ENABLE=NO",
+              "-parallel-testing-enabled",
+              "NO",
+              "-collect-test-diagnostics",
+              "never",
+              "-destination",
+              "platform=iOS Simulator,id=44906CD2-5060-4DBA-B692-4A2D1099645F",
+              "-resultBundlePath",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPad.xcresult",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests/testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites",
+              "test"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 35.009,
+            "free_before": 124741754880,
+            "free_after": 124689174528,
+            "log_sha256": "0335096273e2e60db36b4226d5c0857b081bddaf123bfb470ba110e4f407e756"
+          },
+          {
+            "name": "attachments-iPad",
+            "command": [
+              "xcrun",
+              "xcresulttool",
+              "export",
+              "attachments",
+              "--path",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPad.xcresult",
+              "--output-path",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPad-attachments"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.048,
+            "free_before": 124688875520,
+            "free_after": 124688449536,
+            "log_sha256": "564b53bf9609ddd63b26556d4e32b2930db6296621419b7304477468cd93708b"
+          },
+          {
+            "name": "shutdown-iPad",
+            "command": [
+              "xcrun",
+              "simctl",
+              "shutdown",
+              "44906CD2-5060-4DBA-B692-4A2D1099645F"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 3.288,
+            "free_before": 124688449536,
+            "free_after": 124763164672,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "boot-iPhone",
+            "command": [
+              "xcrun",
+              "simctl",
+              "boot",
+              "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.561,
+            "free_before": 124985946112,
+            "free_after": 124985573376,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "boot-ready-iPhone",
+            "command": [
+              "xcrun",
+              "simctl",
+              "bootstatus",
+              "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9",
+              "-b"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 24.998,
+            "free_before": 124985573376,
+            "free_after": 124694556672,
+            "log_sha256": "bbde3896c05adaa5926b3e2c885eeb5b8f74a7b8a661f5f9af2273e475c1a419"
+          },
+          {
+            "name": "ui-iPhone",
+            "command": [
+              "/Users/m1/.local/bin/mac-storage",
+              "build",
+              "--workspace",
+              "/Users/m1/builds/pureline-wireguard-app-20261127",
+              "--project",
+              "pureline",
+              "--profile",
+              "native-prospective80-7405261",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+              "--dependency-file",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+              "--need-gib",
+              "8",
+              "--margin-gib",
+              "2",
+              "--",
+              "-project",
+              "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+              "-scheme",
+              "HTTrailUITests",
+              "-configuration",
+              "Debug",
+              "-onlyUsePackageVersionsFromResolvedFile",
+              "-disableAutomaticPackageResolution",
+              "-skipPackageUpdates",
+              "-jobs",
+              "4",
+              "ARCHS=arm64",
+              "ONLY_ACTIVE_ARCH=YES",
+              "CODE_SIGNING_ALLOWED=NO",
+              "COMPILER_INDEX_STORE_ENABLE=NO",
+              "-parallel-testing-enabled",
+              "NO",
+              "-collect-test-diagnostics",
+              "never",
+              "-destination",
+              "platform=iOS Simulator,id=1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9",
+              "-resultBundlePath",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPhone.xcresult",
+              "-only-testing:HTTrailUITests/PurelineHebrewConnectionUITests",
+              "test"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 116.753,
+            "free_before": 124694548480,
+            "free_after": 122398912512,
+            "log_sha256": "ac55d55c7453131a560b6f8bb9d7ef6d99fba4bbc60930ed82ca3e42d5916fe2"
+          },
+          {
+            "name": "attachments-iPhone",
+            "command": [
+              "xcrun",
+              "xcresulttool",
+              "export",
+              "attachments",
+              "--path",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPhone.xcresult",
+              "--output-path",
+              "/Users/m1/builds/_artifacts/pureline-native-hebrew-20261202-convcab85-r3/iPhone-attachments"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.048,
+            "free_before": 122398568448,
+            "free_after": 122396598272,
+            "log_sha256": "d2d9317fbf17dc98c0619ac8d7ea933e4cd5e9421b364c47dd1f5ca3928d38ae"
+          },
+          {
+            "name": "shutdown-iPhone",
+            "command": [
+              "xcrun",
+              "simctl",
+              "shutdown",
+              "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 3.472,
+            "free_before": 122396598272,
+            "free_after": 122453069824,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "outcome": "PASS",
+        "devices": {
+          "iPad": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+          "iPhone": "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9"
+        },
+        "source_files_verified": 168,
+        "iPad_summary": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+                "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+                "modelName": "iPad Pro 13-inch (M5)",
+                "osBuildNumber": "24A434",
+                "osVersion": "27.0",
+                "platform": "iOS Simulator"
+              },
+              "expectedFailures": 0,
+              "failedTests": 0,
+              "passedTests": 1,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796223394.279,
+          "passedTests": 1,
+          "result": "Passed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1796223364.604,
+          "statistics": [],
+          "testFailures": [],
+          "title": "Test - HTTrailUITests",
+          "topInsights": [],
+          "totalTestCount": 1
+        },
+        "iPhone_summary": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9",
+                "deviceName": "Pureline-Hebrew-iPhone-20261202-cab85-r3",
+                "modelName": "iPhone 17",
+                "osBuildNumber": "24A434",
+                "osVersion": "27.0",
+                "platform": "iOS Simulator"
+              },
+              "expectedFailures": 0,
+              "failedTests": 0,
+              "passedTests": 4,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796223540.195,
+          "passedTests": 4,
+          "result": "Passed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1796223432.802,
+          "statistics": [],
+          "testFailures": [],
+          "title": "Test - HTTrailUITests",
+          "topInsights": [],
+          "totalTestCount": 4
+        },
+        "source_files_verified_after": 168,
+        "finished_at": "2026-12-02T14:59:05.387431+00:00"
+      },
+      "original_json_sha256": {
+        "source-manifest.json": "670722813af9d98b16a8468820a97eaa791abf0013844aa9bdb9deab437ae15e",
+        "iPad-summary.json": "081070f7ea2297a080eaa8951e3600cd02f598d81b1896f3c41191794bce399c",
+        "storage-plan.json": "9cfcfdcba5500b20a705c02b70dcb336929d400a840f5a3a875abee60ba86ab9",
+        "staging-receipt.json": "d6d3489bf96be1fcd9f6180ff003eb8c9088234af60eb35b5a7b03c12b25dd80",
+        "iPhone-summary.json": "01de36878509116d5b8c1e3e4ad96f949b96dcb51809e17c04169317e8e41fda",
+        "launch.json": "2e06eea07eae47605f12bfff262b50ce397f40a2972ec335df848d9cc8151f55",
+        "receipt.json": "944c529cac8bb4bc331cc84ec2e37ef27baf818710f6f95fe2f7165985c81106"
+      }
+    }
+  },
+  "failure_hierarchy": {
+    "r1": [
+      {
+        "file": "iPad-attachments/ADC3C222-CDD0-42B5-BE86-1F21ABE90EB5.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/742EFA84-4A3C-4F77-BD89-419CE2D7D842.txt",
+        "sha256": "1339c28dfcdaa94cb20d1e7bbbe1c7031de5a0571157171ba6395fd20bdfbef3",
+        "navigation_bars": [
+          "NavigationBar, 0x1073b8780, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'Pureline'"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/46BCDE6A-9DCB-4329-B7CD-063B6FA2C081.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/57C0DFB6-6B99-41A2-947D-6840BAA42B9F.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/C08C9DA9-ABFA-4AB5-A490-6B392C6D004E.txt",
+        "sha256": "f531c512218a383bdbc01c6335d0a50587e651d1209dbf2594d9c10f6ede84aa",
+        "navigation_bars": [
+          "NavigationBar, 0x10a9430c0, {{0.0, 32.0}, {1032.0, 127.0}}, identifier: 'Pureline'"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/194C4A25-50CE-4F32-A11A-18C8AB97D77F.txt",
+        "sha256": "63a8c5b81bce25fc2e61eed1675b9259628f356351815bc9a567ab16a21b2fec",
+        "navigation_bars": [
+          "NavigationBar, 0x1073ba800, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'פרופילים ותעודות' <AX element pid: 69049, elementOrHash.elementID: 4598226432.10>"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/C088042A-13C6-46FC-BDC9-76642E9FC4FF.txt",
+        "sha256": "1990c54924423e8a46b72b351021a8d63c0955b343871c1465f61bf426b26a6f",
+        "navigation_bars": [
+          "NavigationBar, 0x113e64000, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'אבחון החיבור'"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/F819FF15-1F7A-4A8E-B210-71B8366A563F.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/79327DA8-1A40-4D0A-9DDB-BA41A95C9CB4.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/DC767731-F755-4583-91E5-B511F6F5C78A.txt",
+        "sha256": "b3704a71136d050c81255dccc49f39120e8b8fcf9835d83c2600a8f6b30fc9de",
+        "navigation_bars": [
+          "NavigationBar, 0x10a9d9540, {{0.0, 32.0}, {1032.0, 127.0}}, identifier: 'פרופילים ותעודות'"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      }
+    ],
+    "r2": [
+      {
+        "file": "iPad-attachments/EBD53336-8D01-4943-8971-F66CB1B69BA2.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/BAD12558-BCB9-4CC1-A24A-4873E0768A57.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/8D0CAE71-61BC-463C-80A3-F55EFB158707.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/AE5A8F78-7B4E-459D-900D-7BA882178BB2.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/2A9691D2-8112-4366-B71C-2F2AD90882B9.txt",
+        "sha256": "f6334abcaac2c2ebb0f717bea8a0039a0112fcfd3cd07ca9cf4f2633fc5b19b3",
+        "navigation_bars": [
+          "↪︎Find: Descendants matching type NavigationBar"
+        ],
+        "has_setup_heading": false,
+        "has_certificate_prerequisite": false
+      },
+      {
+        "file": "iPad-attachments/40352202-9564-4A6B-9541-8231182D2DC0.txt",
+        "sha256": "f6d58d13b56a1f892e05bfc829a0bc6ab4be670dfc5a7a344bfadb209dff9c5a",
+        "navigation_bars": [
+          "NavigationBar, 0x1087048c0, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'פרופילים ותעודות' <AX element pid: 71026, elementOrHash.elementID: 4375813632.10>",
+          "NavigationBar, 0x110946800, {{226.0, 368.0}, {580.0, 54.0}}, identifier: 'הגדרת סינון במכשיר' <AX element pid: 71026, elementOrHash.elementID: 4525449472.308>"
+        ],
+        "has_setup_heading": true,
+        "has_certificate_prerequisite": true
+      }
+    ]
+  },
+  "signing_and_asc": {
+    "signing-preflight.json": {
+      "sha256": "07491992936bff262b24b005de913cddaf70e9c4f2411d87c97730801eed21b7",
+      "data": {
+        "helpers": [],
+        "candidate_dirs": {
+          "/Users/m1/.local/bin": [],
+          "/Users/m1/build-tools": [
+            "hanlin-pro03-asc-verify"
+          ],
+          "/Users/m1/.config/apple-signing": [],
+          "/Users/m1/build-inputs": [],
+          "/Users/m1/development": []
+        },
+        "signing_identities": {
+          "code": 0,
+          "out": "  1) 644940FCF25D1730DBD1BF7596AEBA7229E2B8FD \"Apple Distribution: David Povarsky (NA6HPWARQ2)\"\n     1 valid identities found\n",
+          "err": ""
+        },
+        "profiles": [
+          {
+            "name": "Pureline PacketTunnel App Store",
+            "uuid": "178b87b6-ffd4-44af-87b9-9827606caa9a",
+            "team": [
+              "NA6HPWARQ2"
+            ],
+            "expires": "2027-09-07T07:25:00",
+            "application_id": "NA6HPWARQ2.com.davidpovarsky.pureline.PacketTunnel",
+            "groups": [
+              "group.com.davidpovarsky.pureline"
+            ],
+            "get_task_allow": false,
+            "provisions_devices": false
+          },
+          {
+            "name": "Pureline App Store",
+            "uuid": "66173d4f-fc97-4ec5-b818-64cacdcf237f",
+            "team": [
+              "NA6HPWARQ2"
+            ],
+            "expires": "2027-09-07T07:25:00",
+            "application_id": "NA6HPWARQ2.com.davidpovarsky.pureline",
+            "groups": [
+              "group.com.davidpovarsky.pureline"
+            ],
+            "get_task_allow": false,
+            "provisions_devices": false
+          },
+          {
+            "name": "Pureline App Store",
+            "uuid": "66173d4f-fc97-4ec5-b818-64cacdcf237f",
+            "team": [
+              "NA6HPWARQ2"
+            ],
+            "expires": "2027-09-07T07:25:00",
+            "application_id": "NA6HPWARQ2.com.davidpovarsky.pureline",
+            "groups": [
+              "group.com.davidpovarsky.pureline"
+            ],
+            "get_task_allow": false,
+            "provisions_devices": false
+          },
+          {
+            "name": "Pureline PacketTunnel App Store",
+            "uuid": "178b87b6-ffd4-44af-87b9-9827606caa9a",
+            "team": [
+              "NA6HPWARQ2"
+            ],
+            "expires": "2027-09-07T07:25:00",
+            "application_id": "NA6HPWARQ2.com.davidpovarsky.pureline.PacketTunnel",
+            "groups": [
+              "group.com.davidpovarsky.pureline"
+            ],
+            "get_task_allow": false,
+            "provisions_devices": false
+          }
+        ],
+        "at": "2026-12-02T14:42:34.384722+00:00"
+      }
+    },
+    "asc-readonly.json": {
+      "sha256": "688dc483b80ecd9bf9913b2beb1ff0ee5b6283843eb060cd652bca9b5c5508a5",
+      "data": {
+        "at": "2026-12-02T14:44:28.966700+00:00",
+        "scope": "read-only Pureline app/build processing and beta group observation; no upload",
+        "credential_values_printed": false,
+        "app_status": 200,
+        "app": {
+          "id": "6809383144",
+          "name": "Pureline",
+          "bundleId": "com.davidpovarsky.pureline"
+        },
+        "builds_status": 200,
+        "builds": [
+          {
+            "id": "c99a9917-9a8b-4fad-9297-cb6a061b126a",
+            "version": "602",
+            "uploadedDate": "2026-11-27T08:18:21-08:00",
+            "processingState": "VALID",
+            "expired": false,
+            "beta_detail_id": {
+              "type": "buildBetaDetails",
+              "id": "c99a9917-9a8b-4fad-9297-cb6a061b126a"
+            },
+            "pre_release_version": {
+              "type": "preReleaseVersions",
+              "id": "d58e1109-c3d9-47f4-9ada-cc610dd11b55"
+            }
+          },
+          {
+            "id": "3c0bdcb7-d9a8-4ace-ae80-e0e8c9258e13",
+            "version": "601",
+            "uploadedDate": "2026-09-08T09:19:10-07:00",
+            "processingState": "VALID",
+            "expired": false,
+            "beta_detail_id": {
+              "type": "buildBetaDetails",
+              "id": "3c0bdcb7-d9a8-4ace-ae80-e0e8c9258e13"
+            },
+            "pre_release_version": {
+              "type": "preReleaseVersions",
+              "id": "d58e1109-c3d9-47f4-9ada-cc610dd11b55"
+            }
+          },
+          {
+            "id": "d60f0040-544b-4aa7-a072-20cc43752e59",
+            "version": "501",
+            "uploadedDate": "2026-09-07T12:12:13-07:00",
+            "processingState": "VALID",
+            "expired": false,
+            "beta_detail_id": {
+              "type": "buildBetaDetails",
+              "id": "d60f0040-544b-4aa7-a072-20cc43752e59"
+            },
+            "pre_release_version": {
+              "type": "preReleaseVersions",
+              "id": "d58e1109-c3d9-47f4-9ada-cc610dd11b55"
+            }
+          },
+          {
+            "id": "9d248bc6-5438-40c2-93ea-8b2f1af98459",
+            "version": "401",
+            "uploadedDate": "2026-09-07T03:07:17-07:00",
+            "processingState": "VALID",
+            "expired": false,
+            "beta_detail_id": {
+              "type": "buildBetaDetails",
+              "id": "9d248bc6-5438-40c2-93ea-8b2f1af98459"
+            },
+            "pre_release_version": {
+              "type": "preReleaseVersions",
+              "id": "d58e1109-c3d9-47f4-9ada-cc610dd11b55"
+            }
+          }
+        ],
+        "included": [
+          {
+            "id": "d58e1109-c3d9-47f4-9ada-cc610dd11b55",
+            "type": "preReleaseVersions",
+            "attributes": {
+              "version": "1.0",
+              "platform": "IOS"
+            }
+          },
+          {
+            "id": "c99a9917-9a8b-4fad-9297-cb6a061b126a",
+            "type": "buildBetaDetails",
+            "attributes": {
+              "autoNotifyEnabled": true,
+              "internalBuildState": "IN_BETA_TESTING",
+              "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+            }
+          },
+          {
+            "id": "3c0bdcb7-d9a8-4ace-ae80-e0e8c9258e13",
+            "type": "buildBetaDetails",
+            "attributes": {
+              "autoNotifyEnabled": true,
+              "internalBuildState": "IN_BETA_TESTING",
+              "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+            }
+          },
+          {
+            "id": "d60f0040-544b-4aa7-a072-20cc43752e59",
+            "type": "buildBetaDetails",
+            "attributes": {
+              "autoNotifyEnabled": true,
+              "internalBuildState": "IN_BETA_TESTING",
+              "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+            }
+          },
+          {
+            "id": "9d248bc6-5438-40c2-93ea-8b2f1af98459",
+            "type": "buildBetaDetails",
+            "attributes": {
+              "autoNotifyEnabled": true,
+              "internalBuildState": "IN_BETA_TESTING",
+              "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+            }
+          }
+        ],
+        "latest_build_group_status": 400,
+        "latest_build_groups": []
+      }
+    },
+    "asc-beta-groups.json": {
+      "sha256": "0d674a007efe3858531ef8e01e737183f0663f41ccfa112f0d11e5c5bd3b2adf",
+      "data": {
+        "at": "2026-12-02T14:45:31.432461+00:00",
+        "scope": "Pureline beta group membership read-only",
+        "prior_combined_filter_http": 400,
+        "status": 200,
+        "groups": [
+          {
+            "id": "e40e239d-da2c-4fdb-b330-9a62085930ca",
+            "name": "David Internal",
+            "isInternalGroup": true,
+            "hasAccessToAllBuilds": true,
+            "builds_http": 200,
+            "builds": [
+              {
+                "id": "c99a9917-9a8b-4fad-9297-cb6a061b126a",
+                "version": "602",
+                "processingState": "VALID"
+              },
+              {
+                "id": "3c0bdcb7-d9a8-4ace-ae80-e0e8c9258e13",
+                "version": "601",
+                "processingState": "VALID"
+              },
+              {
+                "id": "d60f0040-544b-4aa7-a072-20cc43752e59",
+                "version": "501",
+                "processingState": "VALID"
+              },
+              {
+                "id": "9d248bc6-5438-40c2-93ea-8b2f1af98459",
+                "version": "401",
+                "processingState": "VALID"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "archive": {
+    "schema": 1,
+    "owner": "native_release",
+    "source_commit": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+    "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "started_at": "2026-12-02T15:05:38.823657+00:00",
+    "status": "PASS",
+    "source_entries": 380,
+    "source_bytes": 42029070,
+    "free_before": 117578219520,
+    "operations": [
+      {
+        "command": [
+          "/usr/bin/tar",
+          "-c",
+          "--format",
+          "pax",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts",
+          "pureline-native-hebrew-20261202-convcab85-r1",
+          "pureline-native-hebrew-20261202-convcab85-r2",
+          "pureline-native-hebrew-20261202-convcab85-r3",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence",
+          "payload"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/usr/bin/tar",
+          "-x",
+          "-p",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/restore-check"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-44843bf",
+          "--source",
+          "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": 1, \"at\": \"2026-12-02T15:06:31.045709+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-44843bf/native-ui-44843bf-20261202.tar.gz\", \"bytes\": 33394390, \"sha256\": \"ab0e743f4f59671bc641974d858d7ee9a9d7509c23bda86e18e775530fe01188\", \"local_deleted\": false}\n",
+        "stderr": "2026/12/02 16:05:42 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/02 16:05:50 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+      }
+    ],
+    "archive_path": "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz",
+    "archive_bytes": 33394390,
+    "archive_sha256": "ab0e743f4f59671bc641974d858d7ee9a9d7509c23bda86e18e775530fe01188",
+    "restore_verified": true,
+    "restore_manifest_sha256": "a3815066c0f597554b493d95210b21134ccf156e69c203bcb5d6ee8a0d5c44f3",
+    "archive_helper_result": {
+      "schema": 1,
+      "at": "2026-12-02T15:06:31.045709+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "source": "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz",
+      "remote": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-44843bf/native-ui-44843bf-20261202.tar.gz",
+      "bytes": 33394390,
+      "sha256": "ab0e743f4f59671bc641974d858d7ee9a9d7509c23bda86e18e775530fe01188",
+      "local_deleted": false
+    },
+    "free_after": 116400177152,
+    "finished_at": "2026-12-02T15:06:31.050888+00:00"
+  },
+  "visual_review": {
+    "iPad_setup": {
+      "file": "r3/iPad-attachments/6099872E-BEEF-4DFD-8E8A-C58F0AFB923F.png",
+      "sha256": "0a64ecd5e35712141b64ec9334304bc05e0e8fa8dfb5ae28401bb8f07b0b052b"
+    },
+    "iPhone_home": {
+      "file": "r3/iPhone-attachments/23D68B71-5C01-4735-BB34-CBAED7536C7E.png",
+      "sha256": "72b9f753e4a53a43908484194d8f24cdbb18c2aa6089b062c14c2f75fc3f672d"
+    },
+    "iPhone_setup": {
+      "file": "r3/iPhone-attachments/F9239699-7676-4ADF-8513-5202C3FD24E7.png",
+      "sha256": "0ac25a38a6776071f3e8e6deeff13c14688555ac55d74a35964c4b14e6dd27b9"
+    },
+    "iPhone_large_text": {
+      "file": "r3/iPhone-attachments/0BA79CE2-F439-4B35-AE37-CF5B64D8D98A.png",
+      "sha256": "6b04fad201da827cb7079f75ec17ea5e413078035ff22a9314841c51d2d42e65"
+    },
+    "notes": [
+      "Reviewed actual test screenshots: Hebrew RTL home, native setup sheet and wrapped prerequisite explanation.",
+      "Maximum accessibility size is a scrolling layout; test confirms safety detail and profile navigation remain reachable.",
+      "No landscape, VoiceOver, physical PacketTunnel, network switching or universal filtering claim."
+    ]
+  },
+  "release_state": {
+    "latest_observed_ASC_build": "602",
+    "processing_state": "VALID",
+    "internal_group": "David Internal",
+    "candidate_702": "reserved only; not observed in ASC",
+    "new_archive_created": false,
+    "new_IPA_exported": false,
+    "new_build_uploaded": false,
+    "physical_acceptance": "OPEN: no usable connected endpoint in Mac census",
+    "next": "Coordinator supplies exact integrated published SHA for Release preparation and final-source compile/signing."
+  }
+}
