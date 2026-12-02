@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-02T15:12:09.471569+00:00",
+  "stage": "resource snapshot, before runtime or model imports",
+  "reason": "Optional cpuset.cpus.effective absent from unit cgroup",
+  "source": "8cc9a6b40a4f472cf30ff6a41fac8a86398fd5fa",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "unit": "pureline-pangea-intra2-20261202-convcab85-01",
+  "cpu_ns": 100717000,
+  "memory_peak_bytes": 2859008,
+  "prior_log_sha256": "6c5302c626257ef22c5d57d836be48c35f709488a143b4cb664f017cf6cff4a6"
+}

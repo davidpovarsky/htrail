@@ -2,7 +2,23 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
-## Current checkpoint — 30 November 2026
+## Current checkpoint — 2 December 2026
+
+**Verified iOS setup and SVG fixes are integrated and published. Full release acceptance remains open while independent quality, animation performance, physical-device checks and the signed Release candidate are completed.**
+
+- Published source `62efe47463c259e63f3df1f121f0e226ae2d6adb` has exact tree `b286bba6c44a505cc5a5478f5608647a740342fa`, verified against the local integration and a fresh Google fetch. Draft PR #3 is being advanced for applicable unsigned CI; no new CI pass is claimed.
+- Known386 completed: every named class threshold passed, including 237/240 on the original corpus. These are regression suites; the stricter historical zero-new-regression condition still fails. The independent80 cohort is still being acquired under a frozen prospective protocol.
+- The Hebrew setup fix passed 1/1 targeted iPad and 4/4 iPhone checks on source44843bf. Failed attempts remain retained; raw evidence was encrypted, read back and restoration-checked.
+- The opaque-white SVG mask fix passed37 controls and exact inspected-PNG delivery in two actual WireGuard/WebKit Wikipedia visits. Pangea remains an operational timeout; two remaining neutral replacements do not count as successful positive blocks.
+- The single FP32 intra2 candidate reached25/38 Pangea frames before the original18s deadline and was rejected. The host has two physical cores; pinned batch-export feasibility is being investigated without weakening the acceptance.
+- Signed Release702 archive and IPA export passed from62efe474, followed by strict bundle/model/symbol checks and verified retention. Apple validation passed; one internal upload is in progress. Final702 processing and physical acceptance are not yet claimed. Existing602 was VALID / IN_BETA_TESTING.
+- No physical iPad route is available. Existing physical VPN, OFF, crash/memory, pinning, IPv6/protocol and soak gates remain open.
+- Modal December billing is zero with no apps/containers; saved caps and applicable credits remain unverified. No GPU workload or production deployment occurred.
+- Four conversation-specific Heartbeat reporters are active during execution. Asana currently has53 tasks,24 complete and29 open; the added QL-13 campaign registration is NOT_RUN and does not represent tested work.
+
+Details, exact source bindings and remaining acceptance are in [the parallel execution report](docs/validation/PURELINE_PARALLEL_PROGRESS_2026-12-02.md). The 30 November checkpoint below is retained as historical evidence, with its old current-state claims superseded here.
+
+## Historical checkpoint — 30 November 2026
 
 **The candidate is not ready for release. Native qualification and source improvements are complete within the scopes below; remote quality, public browsing, performance, physical-device and host-stability gates remain open.**
 

@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "record_type": "signed_internal_candidate_pre_upload",
+  "owner": "native_release",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "status": "PASS_ARCHIVE_EXPORT_AND_RETENTION",
+  "published_commit": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+  "tree": "b286bba6c44a505cc5a5478f5608647a740342fa",
+  "local_equivalent_commit": "0f31f9cfff7dd0dfb4e83edf8d72b59f7a4f131f",
+  "build_number": "702",
+  "version": "1.0",
+  "build_started_at": "2026-12-02T15:26:05.665254+00:00",
+  "build_finished_at": "2026-12-02T15:33:29.823074+00:00",
+  "retention_finished_at": "2026-12-02T15:43:30.325667+00:00",
+  "raw_release_receipt": {
+    "path": "/Users/m1/builds/_artifacts/pureline-release-20261202-convcab85/release-receipt.json",
+    "sha256": "d733a7147ca2baacf832c1b1a9133598b936326b4664c0b8923c057a48f4f2d8"
+  },
+  "archive": {
+    "path": "/Users/m1/builds/_artifacts/pureline-release-20261202-convcab85/Pureline-702-62efe474.xcarchive",
+    "files": 195,
+    "bytes": 338941246,
+    "source_binding_sha256": "ea959c2c358672ecc25ee4be51e0db73f56918a0d43f95744efc573c65bb5451"
+  },
+  "ipa": {
+    "path": "/Users/m1/builds/_artifacts/pureline-release-20261202-convcab85/export/HTTrailiOS.ipa",
+    "bytes": 179405588,
+    "sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c",
+    "export_options_sha256": "a0e8a1d26063ee99e44458d07fcf15d07f98d8f6a5a63ef261b729dda308c912"
+  },
+  "source_inputs_before": {
+    "main_files": 198,
+    "generated_Info_plist_excluded": true,
+    "classifier_vendor_files": 180,
+    "wireguard_vendor_files": 228,
+    "main_manifest_sha256": "f1d21c44155be7cded07ac5bf32a801b646e6aecedd9d50462ad411c7efc0933",
+    "vendor_manifest_sha256": "8e2b1c2886c7c19cccc17293522e9321def927fd6dca9c38e23879b397c5f500",
+    "wireguard_tree_sha256": "f17ee7a3b6c97a189bbf3b79b05894378d4dc59d00678a5ed89dc8b3f42cb932",
+    "native_source_manifest_sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+  },
+  "source_inputs_after": {
+    "main_files": 198,
+    "generated_Info_plist_excluded": true,
+    "classifier_vendor_files": 180,
+    "wireguard_vendor_files": 228,
+    "main_manifest_sha256": "f1d21c44155be7cded07ac5bf32a801b646e6aecedd9d50462ad411c7efc0933",
+    "vendor_manifest_sha256": "8e2b1c2886c7c19cccc17293522e9321def927fd6dca9c38e23879b397c5f500",
+    "wireguard_tree_sha256": "f17ee7a3b6c97a189bbf3b79b05894378d4dc59d00678a5ed89dc8b3f42cb932",
+    "native_source_manifest_sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+  },
+  "vendor_pins": {
+    "classifier": {
+      "commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "tree": "7f0ddc0dec306c49eb89925fcb5d68aee6893045",
+      "verified_files": 180
+    },
+    "wireguard": {
+      "commit": "2fec12a6e1f6e3460b6ee483aa00ad29cddadab1",
+      "tree": "ebaa103174a51e5738124bbf7dd064c33f3ad313",
+      "verified_blobs": 228
+    }
+  },
+  "toolchain": {
+    "xcode": "27.0",
+    "build": "27A266a",
+    "configuration": "Release",
+    "platform": "iOS device",
+    "architecture": "arm64",
+    "swift_core_language_mode": "5"
+  },
+  "source_lock": {
+    "sha256": "fd47bc68ef12e8f693408abee226f124a0fb6f8698421558a5e2a37c263fd6ff",
+    "root_sha256": "fa869fcaf1ce81c2850bb0b303ca12ab9ea409b8304f32b153623f411ec2195c",
+    "root_pins_unchanged": 8,
+    "extra_pins": [
+      "flyingfox",
+      "swiftdraw"
+    ],
+    "matches_tested_r3_lock": true
+  },
+  "archive_verification": {
+    "app": {
+      "bundle_id": "com.davidpovarsky.pureline",
+      "version": "1.0",
+      "build": "702",
+      "architecture": "arm64",
+      "binary_sha256": "c5e0cf849d3395d3467635253fb0429d5751ff87f6c1171728616affbea19b92",
+      "uuids": [
+        [
+          "24A09514-545F-3C17-AFB5-5A3B5A5FB678",
+          "arm64"
+        ]
+      ],
+      "dSYM_matches": true,
+      "profile": {
+        "name": "Pureline App Store",
+        "uuid": "66173d4f-fc97-4ec5-b818-64cacdcf237f",
+        "expires": "2027-09-07T07:25:00"
+      },
+      "entitlements_sha256": "ec82c56fc90d74f07e062ba30e4754d1c5c09fea319f8159f56c91d828f7b311",
+      "native_assets_result": {
+        "compiledBytes": 81871151,
+        "compiledManifestSHA256": "ba6b0cf755d2cfa58d95694a8b6524a815a2d9f80a275791a0e37b7caa2d8d98",
+        "identity": "pureline-native-balanced-yolox-v2-20261128",
+        "modelCount": 3,
+        "modelInferenceCalls": 0,
+        "passed": true,
+        "phase": "verify-bundle",
+        "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+      },
+      "compiled_native_manifest_sha256": "ba6b0cf755d2cfa58d95694a8b6524a815a2d9f80a275791a0e37b7caa2d8d98"
+    },
+    "tunnel": {
+      "bundle_id": "com.davidpovarsky.pureline.PacketTunnel",
+      "version": "1.0",
+      "build": "702",
+      "architecture": "arm64",
+      "binary_sha256": "3373d68f398a9ef08e08d806a66d09941fb5c224f49ee0ff1bef0ff1f34a8b9a",
+      "uuids": [
+        [
+          "49FB96A7-DD84-3DC9-A250-35D0CCF10BA9",
+          "arm64"
+        ]
+      ],
+      "dSYM_matches": true,
+      "profile": {
+        "name": "Pureline PacketTunnel App Store",
+        "uuid": "178b87b6-ffd4-44af-87b9-9827606caa9a",
+        "expires": "2027-09-07T07:25:00"
+      },
+      "entitlements_sha256": "eb3322f6e3ac58f10446cec6a7325b414dce38ba62d5ac364e8ec30e8ac26a9c",
+      "native_assets_result": {
+        "compiledBytes": 81871151,
+        "compiledManifestSHA256": "83aa7e5fd8eabf46ec92ac5669c6f37af91c3e36a278835c16fad295302d5b1f",
+        "identity": "pureline-native-balanced-yolox-v2-20261128",
+        "modelCount": 3,
+        "modelInferenceCalls": 0,
+        "passed": true,
+        "phase": "verify-bundle",
+        "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+      },
+      "compiled_native_manifest_sha256": "83aa7e5fd8eabf46ec92ac5669c6f37af91c3e36a278835c16fad295302d5b1f"
+    }
+  },
+  "ipa_verification": {
+    "app": {
+      "bundle_id": "com.davidpovarsky.pureline",
+      "version": "1.0",
+      "build": "702",
+      "architecture": "arm64",
+      "binary_sha256": "4a316884216cc8229b9894aea428ace9ff77ab64623152fa31ea4a70df930529",
+      "uuids": [
+        [
+          "24A09514-545F-3C17-AFB5-5A3B5A5FB678",
+          "arm64"
+        ]
+      ],
+      "dSYM_matches": true,
+      "profile": {
+        "name": "Pureline App Store",
+        "uuid": "66173d4f-fc97-4ec5-b818-64cacdcf237f",
+        "expires": "2027-09-07T07:25:00"
+      },
+      "entitlements_sha256": "ec82c56fc90d74f07e062ba30e4754d1c5c09fea319f8159f56c91d828f7b311",
+      "native_assets_result": {
+        "compiledBytes": 81871151,
+        "compiledManifestSHA256": "ba6b0cf755d2cfa58d95694a8b6524a815a2d9f80a275791a0e37b7caa2d8d98",
+        "identity": "pureline-native-balanced-yolox-v2-20261128",
+        "modelCount": 3,
+        "modelInferenceCalls": 0,
+        "passed": true,
+        "phase": "verify-bundle",
+        "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+      },
+      "compiled_native_manifest_sha256": "ba6b0cf755d2cfa58d95694a8b6524a815a2d9f80a275791a0e37b7caa2d8d98"
+    },
+    "tunnel": {
+      "bundle_id": "com.davidpovarsky.pureline.PacketTunnel",
+      "version": "1.0",
+      "build": "702",
+      "architecture": "arm64",
+      "binary_sha256": "cc1803942018b40a491f47b63e93e97b0860e0d1b3a9a5ef4d23aceef53048e7",
+      "uuids": [
+        [
+          "49FB96A7-DD84-3DC9-A250-35D0CCF10BA9",
+          "arm64"
+        ]
+      ],
+      "dSYM_matches": true,
+      "profile": {
+        "name": "Pureline PacketTunnel App Store",
+        "uuid": "178b87b6-ffd4-44af-87b9-9827606caa9a",
+        "expires": "2027-09-07T07:25:00"
+      },
+      "entitlements_sha256": "eb3322f6e3ac58f10446cec6a7325b414dce38ba62d5ac364e8ec30e8ac26a9c",
+      "native_assets_result": {
+        "compiledBytes": 81871151,
+        "compiledManifestSHA256": "83aa7e5fd8eabf46ec92ac5669c6f37af91c3e36a278835c16fad295302d5b1f",
+        "identity": "pureline-native-balanced-yolox-v2-20261128",
+        "modelCount": 3,
+        "modelInferenceCalls": 0,
+        "passed": true,
+        "phase": "verify-bundle",
+        "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+      },
+      "compiled_native_manifest_sha256": "83aa7e5fd8eabf46ec92ac5669c6f37af91c3e36a278835c16fad295302d5b1f"
+    }
+  },
+  "phases": [
+    {
+      "name": "asc-build-number-preflight",
+      "exit_code": 0,
+      "elapsed_seconds": 2.193,
+      "log_sha256": "e7e48d87366f4efde474014cf53aaeee02d852091ee376725e61ca057b821efd"
+    },
+    {
+      "name": "signing-identity",
+      "exit_code": 0,
+      "elapsed_seconds": 0.055,
+      "log_sha256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2"
+    },
+    {
+      "name": "toolchain",
+      "exit_code": 0,
+      "elapsed_seconds": 0.091,
+      "log_sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "name": "native-assets-preflight",
+      "exit_code": 0,
+      "elapsed_seconds": 0.151,
+      "log_sha256": "cb20886b143651626e809c562571e6ecc3988e843f3d8acf71a055e3656505a9"
+    },
+    {
+      "name": "generate-release-project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.151,
+      "log_sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+    },
+    {
+      "name": "svg-lock-preflight",
+      "exit_code": 0,
+      "elapsed_seconds": 0.049,
+      "log_sha256": "e2fcc225f3cb6d54625d9361f9710776e509145be036bceb6ef4a54a404dddb7"
+    },
+    {
+      "name": "storage-plan",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15,
+      "log_sha256": "9cfcfdcba5500b20a705c02b70dcb336929d400a840f5a3a875abee60ba86ab9"
+    },
+    {
+      "name": "signed-release-archive",
+      "exit_code": 0,
+      "elapsed_seconds": 141.406,
+      "log_sha256": "aded7d69941dee1ad0ae2992d21c6f9713724c9da97b2d992458ddc5f6ab036a"
+    },
+    {
+      "name": "archive-app-assets",
+      "exit_code": 0,
+      "elapsed_seconds": 0.141,
+      "log_sha256": "765a2cd0859457e16f6745ce86688ee811528a67b9f2196a5990d0af88c41aef"
+    },
+    {
+      "name": "archive-tunnel-assets",
+      "exit_code": 0,
+      "elapsed_seconds": 0.144,
+      "log_sha256": "d70e2fb4ef3abebc53bba438119c5958855e9a348325c78581c5bebfa820f50b"
+    },
+    {
+      "name": "archive-codesign",
+      "exit_code": 0,
+      "elapsed_seconds": 0.089,
+      "log_sha256": "421034dafeef3ef1fdce944ba19eb3f427c5f0ff8da9c2b43c7187cea462c695"
+    },
+    {
+      "name": "export-options-lint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.007,
+      "log_sha256": "923b62d8abd66f7c3df377e124bde51c9668eac3d70477c53f3f931f4a8bac41"
+    },
+    {
+      "name": "export-ipa",
+      "exit_code": 0,
+      "elapsed_seconds": 10.712,
+      "log_sha256": "25efb5ad2c7771685ab932da681c9173407de8043f7617205e0a88d328676387"
+    },
+    {
+      "name": "unpack-export",
+      "exit_code": 0,
+      "elapsed_seconds": 0.622,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ipa-app-assets",
+      "exit_code": 0,
+      "elapsed_seconds": 0.149,
+      "log_sha256": "765a2cd0859457e16f6745ce86688ee811528a67b9f2196a5990d0af88c41aef"
+    },
+    {
+      "name": "ipa-tunnel-assets",
+      "exit_code": 0,
+      "elapsed_seconds": 0.092,
+      "log_sha256": "d70e2fb4ef3abebc53bba438119c5958855e9a348325c78581c5bebfa820f50b"
+    },
+    {
+      "name": "ipa-codesign",
+      "exit_code": 0,
+      "elapsed_seconds": 0.091,
+      "log_sha256": "77d4827e726c8676df9f685d115c646cec884109d02e4e7eb1ce5d190573e766"
+    }
+  ],
+  "retained_verifier_failures": {
+    "preflight": {
+      "prior_receipt": "release-attempt1-receipt.json",
+      "reason": "Root SwiftPM lock has8 pins; Xcode lock additionally includes reviewed SwiftDraw and its FlyingFox dependency. Require same tested generated lock and root pin equivalence, not byte equality.",
+      "at": "2026-12-02T15:28:51.448360+00:00"
+    },
+    "post_archive": {
+      "prior_receipt": "release-attempt2-receipt.json",
+      "reason": "Compiled asset schema records platform under build.platform. Correct verifier access, reuse successful signed archive.",
+      "at": "2026-12-02T15:33:17.345374+00:00"
+    },
+    "actual_archive_compilations": 1
+  },
+  "retention": {
+    "status": "PASS",
+    "objects": {
+      "ipa": {
+        "schema": 1,
+        "at": "2026-12-02T15:42:49.698101+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/_artifacts/pureline-release-20261202-convcab85/export/HTTrailiOS.ipa",
+        "remote": "dev_archive_crypt:IPA/Pureline/62efe47463c259e63f3df1f121f0e226ae2d6adb/build702/HTTrailiOS.ipa",
+        "bytes": 179405588,
+        "sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c",
+        "local_deleted": false
+      },
+      "archive": {
+        "schema": 1,
+        "at": "2026-12-02T15:42:51.185851+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/_artifacts/pureline-release-702-62efe474-retention/Pureline-702-62efe474.xcarchive.tar.gz",
+        "remote": "dev_archive_crypt:archives/Pureline/62efe47463c259e63f3df1f121f0e226ae2d6adb/build702/Pureline-702-62efe474.xcarchive.tar.gz",
+        "bytes": 202670919,
+        "sha256": "e88d9f8d43abba9552b97861c617e9ada68e4a6f286915ce917edc350fe2de3a",
+        "local_deleted": false
+      },
+      "evidence": {
+        "schema": 1,
+        "at": "2026-12-02T15:43:30.315335+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/_artifacts/pureline-release-702-62efe474-retention/release-evidence-702-62efe474.tar.gz",
+        "remote": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/release702-62efe474/release-evidence-702-62efe474.tar.gz",
+        "bytes": 699177,
+        "sha256": "fa1e4d5456de88ed1933ffe08144c9a479ede46c7d28f52a528ffa9f584b12ac",
+        "local_deleted": false
+      }
+    },
+    "archive_restore_verified": true,
+    "archive_entries": 297,
+    "source_entry_manifest_sha256": "6c5a911fd0bafa46e62252170d6f0921cf3cea65cbdc7c1ddfd086b4f679de0d",
+    "evidence_restore_verified": true,
+    "evidence_entries": 66,
+    "local_deleted": false
+  },
+  "remaining": {
+    "apple_validation": "not_run",
+    "asc_upload": false,
+    "asc_processing": "not_run",
+    "david_internal_association": "not_run_for_702",
+    "physical_device_acceptance": "open_no_connected_endpoint",
+    "github_signed_workflow_execution": "not_run_this_candidate",
+    "remote_server_quality_performance": "separate_integration_owner_gates"
+  },
+  "gate_review": {
+    "physical_before_internal_upload_rule_found": false,
+    "reviewed": [
+      "AGENTS.md@62efe474",
+      "PROJECT_AGENT_GUIDANCE.md@62efe474",
+      "PROJECT_BOARD.md@62efe474",
+      "docs/DEPLOY.md@62efe474",
+      "c25/apple-developer-signing",
+      "Asana1220441940127638"
+    ],
+    "integration_owner_upload_hold": "active_at_report_time",
+    "internal_delivery_does_not_close_physical_or_final_release_gates": true
+  }
+}
