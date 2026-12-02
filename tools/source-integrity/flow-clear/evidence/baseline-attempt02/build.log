@@ -1,0 +1,33 @@
+Building for debugging...
+[Planning deferred tasks]
+[38 / 76]
+[39 / 77] HTTrailCore
+[49 / 115]
+[54 / 115]
+[57 / 115]
+[58 / 115]
+[62 / 115]
+[64 / 115]
+[67 / 115]
+[70 / 115]
+[72 / 115]
+[73 / 115]
+[77 / 115] HTTrailCore
+[84 / 116] PurelineCapture
+[97 / 119] FlowClearProbe-product
+[98 / 120] FlowClearProbe-product
+[101 / 122] HTTrailCore
+[105 / 122] HTTrailCore
+[110 / 123] FlowClearProbe-product
+[112 / 123] ClearRegressionTests-product
+[127 / 163]
+[133 / 163]
+[136 / 163]
+[139 / 163]
+[141 / 163]
+[144 / 163]
+[145 / 163]
+[152 / 163] ClearRegressionTests-product
+[157 / 163] ClearRegressionTests-product
+[159 / 163] ClearRegressionTests-product
+Build complete! (7,65 secs)

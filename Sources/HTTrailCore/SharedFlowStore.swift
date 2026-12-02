@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 /// Bridges captured flows across the process boundary between the iOS Packet
 /// Tunnel extension (which runs the proxy in the background) and the app (which
@@ -12,47 +13,93 @@ public final class SharedFlowStore: @unchecked Sendable {
     private let url: URL
     private let capacity: Int
     private let queue = DispatchQueue(label: "com.httrail.sharedflowstore")
-    private var order: [UUID] = []
-    private var byID: [UUID: Flow] = [:]
 
     public init?(capacity: Int = 500) {
         guard let url = AppGroup.capturedFlowsURL() else { return nil }
         self.url = url
-        self.capacity = capacity
+        self.capacity = max(0, capacity)
     }
 
     /// Test/explicit-path initialiser (also used when no App Group is present).
     public init(url: URL, capacity: Int = 500) {
         self.url = url
-        self.capacity = capacity
+        self.capacity = max(0, capacity)
     }
 
     // MARK: - Writer (extension side)
 
     /// Upserts a flow and rewrites the shared file atomically.
     public func record(_ flow: Flow) {
-        queue.sync {
-            if byID[flow.id] == nil {
-                order.append(flow.id)
-                if order.count > capacity, let evicted = order.first {
-                    order.removeFirst()
-                    byID[evicted] = nil
-                }
-            }
-            byID[flow.id] = flow
-            persistLocked()
+        update { flows in
+            if let index = flows.firstIndex(where: { $0.id == flow.id }) { flows[index] = flow }
+            else { flows.append(flow) }
         }
     }
 
-    private func persistLocked() {
+    /// Performs one read/modify/write transaction against the current shared
+    /// file, oldest first. Returns the committed rows, or nil on lock, load,
+    /// encoding or write failure. No cached rows are used to recover a failure.
+    /// The transform runs under the store lock and must not reenter this store.
+    /// Capture adapters can apply their bounds in this same transaction, so a
+    /// clear in the app cannot race with their own previously retained rows.
+    @discardableResult
+    public func update(_ transform: (inout [Flow]) -> Void) -> [Flow]? {
+        queue.sync {
+            try? withExclusiveLock {
+                var flows = normalized(try loadForMutation())
+                transform(&flows)
+                let retained = normalized(flows)
+                try persistLocked(retained)
+                return retained
+            }
+        }
+    }
+
+    private func normalized(_ flows: [Flow]) -> [Flow] {
+        var order: [UUID] = []
+        var byID: [UUID: Flow] = [:]
+        for flow in flows {
+            if byID[flow.id] == nil { order.append(flow.id) }
+            byID[flow.id] = flow
+        }
+        return order.suffix(capacity).compactMap { byID[$0] }
+    }
+
+    private func loadForMutation() throws -> [Flow] {
+        let data: Data
+        do { data = try Data(contentsOf: url) }
+        catch let error as CocoaError where error.code == .fileReadNoSuchFile { return [] }
+        let decoder = JSONDecoder()
+        // An unreadable/malformed existing file is not an empty store. Preserve
+        // it on mutation failure; explicit clear can still discard it.
+        return try data.split(separator: 0x0A).map { try decoder.decode(Flow.self, from: Data($0)) }
+    }
+
+    private func persistLocked(_ flows: [Flow]) throws {
         let encoder = JSONEncoder()
         var data = Data()
-        for id in order {
-            guard let flow = byID[id], let line = try? encoder.encode(flow) else { continue }
-            data.append(line)
+        for flow in flows {
+            data.append(try encoder.encode(flow))
             data.append(0x0A) // \n
         }
-        try? data.write(to: url, options: .atomic)
+        try data.write(to: url, options: .atomic)
+    }
+
+    private func withExclusiveLock<T>(_ operation: () throws -> T) throws -> T {
+        // Lock a stable sibling, never the data file: atomic replacement changes
+        // the data inode. Neither writes nor clear may replace/remove this lock.
+        let descriptor = url.appendingPathExtension("lock").withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { errno = EINVAL; return -1 }
+            return open(path, O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, mode_t(0o600))
+        }
+        guard descriptor >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
+        defer { close(descriptor) }
+        while flock(descriptor, LOCK_EX) != 0 {
+            if errno == EINTR { continue }
+            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
+        }
+        defer { flock(descriptor, LOCK_UN) }
+        return try operation()
     }
 
     // MARK: - Reader (app side)
@@ -73,8 +120,7 @@ public final class SharedFlowStore: @unchecked Sendable {
     /// Clears the shared file (used by the app's "Clear" action).
     public func clear() {
         queue.sync {
-            order.removeAll(); byID.removeAll()
-            try? Data().write(to: url, options: .atomic)
+            try? withExclusiveLock { try Data().write(to: url, options: .atomic) }
         }
     }
 }

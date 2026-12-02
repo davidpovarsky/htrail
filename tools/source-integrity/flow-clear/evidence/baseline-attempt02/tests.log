@@ -1,0 +1,23 @@
+Test Suite 'Selected tests' started at 2026-12-02 17:58:36.883.
+Test Suite 'ClearRegressionTests.xctest' started at 2026-12-02 17:58:36.884.
+Test Suite 'FlowClearProcessTests' started at 2026-12-02 17:58:36.884.
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearBoundedCache]' started.
+{"command":"clear","hosts":[],"pid":66842}
+{"command":"writer","hosts":["after-clear.invalid","before-clear.invalid"],"pid":66841}
+/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/baseline-attempt02/fixture/Tests/ClearRegressionTests/FlowClearProcessTests.swift:48: error: -[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearBoundedCache] : XCTAssertEqual failed: ("["after-clear.invalid", "before-clear.invalid"]") is not equal to ("["after-clear.invalid"]")
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearBoundedCache]' failed (0.365 seconds).
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearSharedCache]' started.
+{"command":"clear","hosts":[],"pid":66844}
+{"command":"writer","hosts":["after-clear.invalid","before-clear.invalid"],"pid":66843}
+/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/baseline-attempt02/fixture/Tests/ClearRegressionTests/FlowClearProcessTests.swift:48: error: -[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearSharedCache] : XCTAssertEqual failed: ("["after-clear.invalid", "before-clear.invalid"]") is not equal to ("["after-clear.invalid"]")
+Test Case '-[ClearRegressionTests.FlowClearProcessTests testSeparateProcessesClearSharedCache]' failed (0.186 seconds).
+Test Suite 'FlowClearProcessTests' failed at 2026-12-02 17:58:37.436.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.551 (0.552) seconds
+Test Suite 'ClearRegressionTests.xctest' failed at 2026-12-02 17:58:37.436.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.551 (0.552) seconds
+Test Suite 'Selected tests' failed at 2026-12-02 17:58:37.436.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 0.551 (0.553) seconds
+PROCESS_CLEAR_PROOF kind=bounded writer=66841 clearer=66842 hosts=["after-clear.invalid", "before-clear.invalid"]
+PROCESS_CLEAR_PROOF kind=shared writer=66843 clearer=66844 hosts=["after-clear.invalid", "before-clear.invalid"]
+Note: Some test targets reported failures:
+  - ClearRegressionTests (XCTest)
