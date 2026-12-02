@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "pid": 2499922,
+  "slot": 1,
+  "role": "late-blocked",
+  "generation": "14200814bf8447b4888f9e9b0d1e89ea",
+  "qualified_prompt_bank": "original",
+  "vendor_constructors": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    }
+  ],
+  "native_constructors": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true
+    }
+  ],
+  "native_initializations": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true
+    }
+  ],
+  "native_forwards": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 93.99182497872971,
+      "cpu_ms": 67.30024899999964
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 808.7583739834372,
+      "cpu_ms": 599.6607220000003
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 85.9734270197805,
+      "cpu_ms": 58.61963599999953
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "request_id": 1,
+      "frame": 0,
+      "completed": true,
+      "wall_ms": 131.17920799413696,
+      "cpu_ms": 86.09307500000085
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "request_id": 1,
+      "frame": 0,
+      "completed": true,
+      "wall_ms": 98.36152699426748,
+      "cpu_ms": 75.24054599999985
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "request_id": 1,
+      "frame": 0,
+      "completed": true,
+      "wall_ms": 797.5417650013696,
+      "cpu_ms": 645.971651
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "request_id": 1,
+      "frame": 1,
+      "completed": true,
+      "wall_ms": 99.20570699614473,
+      "cpu_ms": 72.89856700000018
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "request_id": 1,
+      "frame": 1,
+      "completed": true,
+      "wall_ms": 79.73701899754815,
+      "cpu_ms": 57.37951600000013
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "request_id": 1,
+      "frame": 1,
+      "completed": true,
+      "wall_ms": 903.389432001859,
+      "cpu_ms": 701.2532149999995
+    }
+  ],
+  "forward_counts": {
+    "person_detector_official_decoded.onnx": 3,
+    "official_mobileclip2_s2_image_encoder.onnx": 3,
+    "nudenet320n.onnx": 3
+  },
+  "yunet_constructors": [
+    {
+      "model": "face_yunet_2026may.onnx",
+      "completed": true
+    }
+  ],
+  "yunet_detects": [
+    {
+      "request_id": 1,
+      "frame": 0,
+      "completed": true,
+      "input_shape": [
+        128,
+        128,
+        3
+      ],
+      "input_dtype": "uint8",
+      "input_sha256": "7051cd307b91ccdbd70c7b64d1701ef1b2ebee3f28ef49844fc82dbff5a2d12a",
+      "started_monotonic": 174107.522940822,
+      "wall_ms": 4.730708984425291,
+      "finished_monotonic": 174107.528987978
+    },
+    {
+      "request_id": 1,
+      "frame": 1,
+      "completed": true,
+      "input_shape": [
+        128,
+        128,
+        3
+      ],
+      "input_dtype": "uint8",
+      "input_sha256": "45fbe0796cf53904ca7cc70d8a835905ed10d17ab5838d7f1341944ec27f532c",
+      "started_monotonic": 174108.633703966,
+      "wall_ms": 4.763959004776552,
+      "finished_monotonic": 174108.642190493
+    }
+  ],
+  "frames": [
+    {
+      "request_id": 1,
+      "index": 0,
+      "completed": true,
+      "sha256": "922a6a8313470eba3de92abf43eb808d78c78b4a3854f967984074f6be026f49",
+      "action": "allow",
+      "model_evidence_complete": true
+    },
+    {
+      "request_id": 1,
+      "index": 1,
+      "completed": true,
+      "sha256": "d440b788cc66b10da2415dc2a058a5cf923c020fe56dbe48bc226d4631f4db66",
+      "action": "blur",
+      "model_evidence_complete": true
+    }
+  ],
+  "requests": [
+    {
+      "request_id": 1,
+      "role": "late-blocked",
+      "input_sha256": "d977849a99b8773aeeb7aeba69711b47badd1559de8d40baf88e3f6d8d86540f",
+      "completed": true,
+      "started_monotonic": 174107.208718361,
+      "action": "blur",
+      "model_evidence_complete": true,
+      "animation": {
+        "mode": "every-composited-frame",
+        "sourceFormat": "GIF",
+        "framesInspected": 2,
+        "uniqueFramesInspected": 2,
+        "complete": false,
+        "durationMs": 2606,
+        "presentation": "static-replacement"
+      },
+      "replacement_sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+      "inspection_seconds": 2.6063330920005683,
+      "finished_monotonic": 174109.81505726
+    }
+  ],
+  "pangea_parity": [],
+  "at": 1796234623.052313
+}

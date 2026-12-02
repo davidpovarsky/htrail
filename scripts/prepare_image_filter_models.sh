@@ -16,6 +16,14 @@ if [ ! -d "$VENDOR_DIR/.git" ] && [ ! -f "$VENDOR_DIR/.git" ]; then
   exit 1
 fi
 
+# Opt-in exact qualified bytes. No release ID is assumed before publication/readback.
+if [ -n "${PURELINE_QUALIFIED_MOBILECLIP_MODELS:-}${PURELINE_QUALIFIED_MOBILECLIP_ARCHIVE:-}${PURELINE_NATIVE_MOBILECLIP_ASSET_ID:-}" ]; then
+  python "$ROOT_DIR/scripts/prepare_qualified_mobileclip_assets.py" --repo-root "$ROOT_DIR"
+  python "$ROOT_DIR/scripts/prepare_pureline_native_assets.py" --repo-root "$ROOT_DIR"
+  echo "Image-filter models prepared from exact qualified source packages"
+  exit 0
+fi
+
 if [ ! -f "$TOOLS_DIR/requirements.txt" ]; then
   echo "Pinned MobileCLIP conversion tools were not found in the vendored classifier."
   exit 1
@@ -83,12 +91,17 @@ if data.get("passed") is not True:
     raise SystemExit(f"MobileCLIP conversion verification failed: {path}")
 PY
 
-rm -rf "$MODELS_DIR/MobileCLIP2S2ImageEncoder.mlpackage"
-cp -R "$IMAGE_PACKAGE" "$MODELS_DIR/"
-cp "$PROMPTS" "$MODELS_DIR/"
-cp "$MANIFEST" "$MODELS_DIR/"
-cp "$REPORT" "$MODELS_DIR/"
-cp "$TOOLS_DIR/MODEL_LICENSE.md" "$MODELS_DIR/MobileCLIP2S2-MODEL-LICENSE.md"
+# Fresh conversion metadata is variable. Reuse its weight file only after exact
+# frozen identity verification, composing the original six small files separately.
+# Preserve the fresh converted tree and the receipt even when the guard fails.
+COMPOSITION_WORK="$(mktemp -d "$CACHE_ROOT/qualified-mobileclip-work.XXXXXX")"
+COMPOSITION_RECEIPT="$(mktemp "$CACHE_ROOT/native-source-composition.XXXXXX")"
+python "$ROOT_DIR/scripts/compose_qualified_mobileclip_source.py" \
+  --repo-root "$ROOT_DIR" --converted-models "$CONVERTED_DIR" \
+  --output-models "$COMPOSITION_WORK/models" > "$COMPOSITION_RECEIPT"
+python "$ROOT_DIR/scripts/prepare_qualified_mobileclip_assets.py" \
+  --repo-root "$ROOT_DIR" --models-dir "$COMPOSITION_WORK/models"
+echo "Exact source composition receipt: $COMPOSITION_RECEIPT"
 
 # The direct tunnel and the embedded original UI both load from Bundle.main,
 # so the Xcode project intentionally embeds the same verified assets in the host

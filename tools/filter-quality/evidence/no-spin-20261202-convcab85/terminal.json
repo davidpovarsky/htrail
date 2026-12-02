@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T16:24:51.892614+00:00",
+  "unit": "pureline-no-spin-20261202-convcab85-01.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "ActiveState": "inactive"
+  },
+  "expected_cgroup": "/sys/fs/cgroup/system.slice/pureline-no-spin-20261202-convcab85-01.service",
+  "cgroup_exists": false,
+  "cgroup_pids": [],
+  "owned_probe_survivors": [],
+  "result_sha256": "ab5eca6b6505cb2d7985fa5c681b615c0cedc3107a5b9cdb88783e637c10c977",
+  "log_sha256": "05250d0ec11592f0ea41d128e1d4ce35d617815609531f62d9eece26823dea83",
+  "pangea_model_costs": {
+    "nudenet320n.onnx": {
+      "calls": 38,
+      "wall_seconds": 1.3252115590439644,
+      "cpu_seconds": 2.294535909999997
+    },
+    "official_mobileclip2_s2_image_encoder.onnx": {
+      "calls": 38,
+      "wall_seconds": 8.866351332748309,
+      "cpu_seconds": 16.816363686
+    },
+    "person_detector_official_decoded.onnx": {
+      "calls": 38,
+      "wall_seconds": 1.21386168099707,
+      "cpu_seconds": 2.051783750000009
+    }
+  },
+  "production_or_pooled_activation": false,
+  "unit_attempts": 1
+}

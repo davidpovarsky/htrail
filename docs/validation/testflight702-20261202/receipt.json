@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "record_type": "terminal-internal-TestFlight-delivery",
+  "owner": "native_release",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "status": "PASS",
+  "source_commit": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+  "source_tree": "b286bba6c44a505cc5a5478f5608647a740342fa",
+  "candidate": {
+    "app_id": "6809383144",
+    "bundle_id": "com.davidpovarsky.pureline",
+    "version": "1.0",
+    "build": "702",
+    "ipa_bytes": 179405588,
+    "ipa_sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c",
+    "ipa_sha256_after": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c"
+  },
+  "preupload": {
+    "at": "2026-12-02T15:57:58.878633+00:00",
+    "app": {
+      "id": "6809383144",
+      "name": "Pureline",
+      "bundleId": "com.davidpovarsky.pureline"
+    },
+    "build702_absent": true,
+    "version": "1.0",
+    "observed_builds": [
+      "602",
+      "601",
+      "501",
+      "401"
+    ],
+    "existing_group": {
+      "id": "e40e239d-da2c-4fdb-b330-9a62085930ca",
+      "name": "David Internal",
+      "isInternalGroup": true,
+      "hasAccessToAllBuilds": true
+    }
+  },
+  "validation": {
+    "schema": 1,
+    "source_commit": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+    "ipa_sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c",
+    "status": "PASS",
+    "stage": "validation_complete",
+    "started_at": "2026-12-02T15:55:32.880020+00:00",
+    "upload_started": false,
+    "ipa_targets": [
+      {
+        "path": "Payload/HTTrailiOS.app/PlugIns/PacketTunnel.appex/Info.plist",
+        "bundleId": "com.davidpovarsky.pureline.PacketTunnel",
+        "version": "1.0",
+        "build": "702",
+        "uses_non_exempt_encryption": null
+      },
+      {
+        "path": "Payload/HTTrailiOS.app/Info.plist",
+        "bundleId": "com.davidpovarsky.pureline",
+        "version": "1.0",
+        "build": "702",
+        "uses_non_exempt_encryption": false
+      }
+    ],
+    "free_before": 96008650752,
+    "preflight": {
+      "at": "2026-12-02T15:55:35.884163+00:00",
+      "app": {
+        "id": "6809383144",
+        "name": "Pureline",
+        "bundleId": "com.davidpovarsky.pureline"
+      },
+      "build702_absent": true,
+      "version": "1.0",
+      "observed_builds": [
+        "602",
+        "601",
+        "501",
+        "401"
+      ],
+      "existing_group": {
+        "id": "e40e239d-da2c-4fdb-b330-9a62085930ca",
+        "name": "David Internal",
+        "isInternalGroup": true,
+        "hasAccessToAllBuilds": true
+      }
+    },
+    "apple_validation": {
+      "at": "2026-12-02T15:57:00.855939+00:00",
+      "action": "--validate-app",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 84.97,
+      "log_sha256": "fb441d531669013f229a32e3785cff2b87d9687d9e7a4633a1ea1711963ec9cb",
+      "ipa_sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c"
+    },
+    "free_after": 92425883648,
+    "finished_at": "2026-12-02T15:57:01.000476+00:00"
+  },
+  "upload_attempt_count": 1,
+  "upload": {
+    "at": "2026-12-02T16:01:31.870988+00:00",
+    "action": "--upload-package",
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 212.991,
+    "log_sha256": "c694d5d9714505899ee42c7f9141a05cc6c96bea7cc52a57c82139b382b1db9a",
+    "ipa_sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c"
+  },
+  "processing": {
+    "watch_started_at": "2026-12-02T16:01:31.972696+00:00",
+    "bounded_seconds": 1200,
+    "read_count": 36,
+    "final": {
+      "at": "2026-12-02T16:19:52.432496+00:00",
+      "poll": 36,
+      "build_id": "431972fa-be9a-46b1-8a88-93b6b61c4dbf",
+      "processing_state": "VALID",
+      "expired": false,
+      "pre_release_version": {
+        "version": "1.0",
+        "platform": "IOS"
+      },
+      "beta_detail": {
+        "autoNotifyEnabled": true,
+        "internalBuildState": "IN_BETA_TESTING",
+        "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+      },
+      "group": {
+        "id": "e40e239d-da2c-4fdb-b330-9a62085930ca",
+        "name": "David Internal",
+        "isInternalGroup": true,
+        "hasAccessToAllBuilds": true,
+        "builds_http": 200,
+        "candidate_associated": true
+      }
+    },
+    "finished_at": "2026-12-02T16:19:55.860023+00:00"
+  },
+  "raw_receipt": {
+    "path": "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474/delivery-receipt.json",
+    "sha256": "d132338cee851b8370ca90f8a07bd5dc666e5147d451797ad87032271ddb2476"
+  },
+  "retention": {
+    "schema": 1,
+    "owner": "native_release",
+    "source_commit": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+    "tree": "b286bba6c44a505cc5a5478f5608647a740342fa",
+    "build": "702",
+    "status": "PASS",
+    "started_at": "2026-12-02T16:21:36.723701+00:00",
+    "objects": {
+      "evidence": {
+        "schema": 1,
+        "at": "2026-12-02T16:21:47.806363+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention/testflight-evidence-702-62efe474.tar.gz",
+        "remote": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/testflight702-62efe474/testflight-evidence-702-62efe474.tar.gz",
+        "bytes": 32702,
+        "sha256": "0ef9440b6190ff539eaf32bddbd3e55ff445bd4f3fd23f69aac9bdc77faf3abc",
+        "local_deleted": false
+      }
+    },
+    "local_deleted": false,
+    "delivery_receipt_sha256": "d132338cee851b8370ca90f8a07bd5dc666e5147d451797ad87032271ddb2476",
+    "validation_receipt_sha256": "f705064a839fbf8c9c1f8c753601f945c9dfb2281770533ee7264cd00be6fb93",
+    "source_entries": 59,
+    "restore_entries": 61,
+    "source_entry_manifest_sha256": "bbebc8cbaa6516baea254d949f955cf93ff83a2b2e5843cce67b1baf077103b8",
+    "free_before": 77593530368,
+    "operations": [
+      {
+        "name": "archive-status",
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "status"
+        ],
+        "exit_code": 0,
+        "log_sha256": "5e8fe9f23faa2f006d745b1cfedead8d0969c47412763141f38067903c0ce1ed"
+      },
+      {
+        "name": "package-evidence",
+        "command": [
+          "/usr/bin/tar",
+          "-c",
+          "--format",
+          "pax",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention/testflight-evidence-702-62efe474.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474",
+          "apple-delivery-status-receipt.json",
+          "apple-upload-receipt.json",
+          "apple-upload-running.json",
+          "apple-upload.log",
+          "apple-validation-receipt.json",
+          "apple-validation-running.json",
+          "apple-validation.log",
+          "asc_common.py",
+          "delivery-driver.log",
+          "delivery-launch.json",
+          "delivery-receipt.json",
+          "group-builds-036.json",
+          "preupload-builds.json",
+          "preupload.json",
+          "prevalidation-builds.json",
+          "prevalidation.json",
+          "processing-builds-001.json",
+          "processing-builds-002.json",
+          "processing-builds-003.json",
+          "processing-builds-004.json",
+          "processing-builds-005.json",
+          "processing-builds-006.json",
+          "processing-builds-007.json",
+          "processing-builds-008.json",
+          "processing-builds-009.json",
+          "processing-builds-010.json",
+          "processing-builds-011.json",
+          "processing-builds-012.json",
+          "processing-builds-013.json",
+          "processing-builds-014.json",
+          "processing-builds-015.json",
+          "processing-builds-016.json",
+          "processing-builds-017.json",
+          "processing-builds-018.json",
+          "processing-builds-019.json",
+          "processing-builds-020.json",
+          "processing-builds-021.json",
+          "processing-builds-022.json",
+          "processing-builds-023.json",
+          "processing-builds-024.json",
+          "processing-builds-025.json",
+          "processing-builds-026.json",
+          "processing-builds-027.json",
+          "processing-builds-028.json",
+          "processing-builds-029.json",
+          "processing-builds-030.json",
+          "processing-builds-031.json",
+          "processing-builds-032.json",
+          "processing-builds-033.json",
+          "processing-builds-034.json",
+          "processing-builds-035.json",
+          "processing-builds-036.json",
+          "upload-claim.json",
+          "upload.py",
+          "validate.py",
+          "validation-driver.log",
+          "validation-launch.json",
+          "validation-receipt.json",
+          "evidence-sensitive-value-scan.json",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention",
+          "source-entry-manifest.json",
+          "restore-recipe.md"
+        ],
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "restore-evidence",
+        "command": [
+          "/usr/bin/tar",
+          "-x",
+          "-p",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention/testflight-evidence-702-62efe474.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention/restore-evidence"
+        ],
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "restore_verified": true,
+    "packed": {
+      "path": "/Users/m1/builds/_artifacts/pureline-testflight-702-62efe474-retention/testflight-evidence-702-62efe474.tar.gz",
+      "bytes": 32702,
+      "sha256": "0ef9440b6190ff539eaf32bddbd3e55ff445bd4f3fd23f69aac9bdc77faf3abc"
+    },
+    "free_after": 77408575488,
+    "finished_at": "2026-12-02T16:21:47.819312+00:00"
+  },
+  "diagnostic_limit": {
+    "read_only_build_status": "one altool --build-status request reached 90-second timeout; sanitized receipt retained",
+    "upload_retried": false
+  },
+  "remaining": {
+    "physical_device_acceptance": "waiting for unavailable iPad; no physical result",
+    "github_signed_workflow_executed": false,
+    "server_acceptance": "separate root-owned gates; not established by delivery",
+    "public_submission": false
+  },
+  "archive_rebuilt": false,
+  "signing_or_group_assets_changed": false,
+  "asana_terminal_comment": "1221101423227785"
+}

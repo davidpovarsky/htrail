@@ -1,0 +1,2212 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:27:31.560467+00:00",
+  "model_predictions": 0,
+  "labels_from_candidate_predictions": false,
+  "identity_inferred_from_appearance": false,
+  "rows": [
+    {
+      "id": "sixth-01",
+      "key": "allow-portrait-p01",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Otto Hahn",
+          "url": "https://en.wikipedia.org/wiki/Otto_Hahn",
+          "revision": 1382489943,
+          "evidence_file": "metadata/allow-portrait-p01.json",
+          "evidence_sha256": "33bea1361160f17c8c505f9217147437af01449b54eb0b2b4657ed518d0626a7"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 1,
+        "initial_preview_sha256": "9e9c74352a8062f690c7c2e9402bb61b63856794624d84116c455fa9a4f6481f"
+      }
+    },
+    {
+      "id": "sixth-02",
+      "key": "allow-portrait-p02",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "William Ramsay",
+          "url": "https://en.wikipedia.org/wiki/William_Ramsay",
+          "revision": 1388063452,
+          "evidence_file": "metadata/allow-portrait-p02.json",
+          "evidence_sha256": "72551e0b16e016344cb5d4fe7c736d6853ceaae8b7672c251d49ae23ada7b30e"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 2,
+        "initial_preview_sha256": "909c2f60afadd47e7e60944a5a5d9c9401d4023043d5f71e3169ec00049ab5ee"
+      }
+    },
+    {
+      "id": "sixth-03",
+      "key": "allow-portrait-p03",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Ernest Lawrence",
+          "url": "https://en.wikipedia.org/wiki/Ernest_Lawrence",
+          "revision": 1386170271,
+          "evidence_file": "metadata/allow-portrait-p03.json",
+          "evidence_sha256": "3f9bb3ec830462821259e5e8c4b1b57f90a935db45aa55681c03fa9c4b52df2d"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 3,
+        "initial_preview_sha256": "1012d6647c34c85b3329e0667739a9c4bf7edecddc1eae9dd511b4aa84c571a5"
+      }
+    },
+    {
+      "id": "sixth-04",
+      "key": "allow-portrait-p04",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Robert Bunsen",
+          "url": "https://en.wikipedia.org/wiki/Robert_Bunsen",
+          "revision": 1378886389,
+          "evidence_file": "metadata/allow-portrait-p04.json",
+          "evidence_sha256": "8b9a36c1abcc8fa8830d43e46b8d07c848c285fa27fb766899c96ba51de6db4f"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 4,
+        "initial_preview_sha256": "768059b30a2edb52ec528ee35bfcd496ea56d5cb8a5e9a733a1706ece1ec35cd"
+      }
+    },
+    {
+      "id": "sixth-05",
+      "key": "allow-portrait-p05",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Henry Cavendish",
+          "url": "https://en.wikipedia.org/wiki/Henry_Cavendish",
+          "revision": 1383261729,
+          "evidence_file": "metadata/allow-portrait-p05.json",
+          "evidence_sha256": "4d19d52ed49cce07ed8b050c9d70393767e9ff1e5f9d5e158abb655615087213"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum."
+      }
+    },
+    {
+      "id": "sixth-06",
+      "key": "allow-portrait-p06",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Augustin-Louis Cauchy",
+          "url": "https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy",
+          "revision": 1386494419,
+          "evidence_file": "metadata/allow-portrait-p06.json",
+          "evidence_sha256": "f6acdca9b15af50c030402bf7f66ab524728935e625e3d78be4b03ee6cf97c67"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 6,
+        "initial_preview_sha256": "70d57ebd53683bf3bc27da28d5c835dc6f5bf340b206bac4c1beda59dd201c8e"
+      }
+    },
+    {
+      "id": "sixth-07",
+      "key": "allow-portrait-p07",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Henri Poincaré",
+          "url": "https://en.wikipedia.org/wiki/Henri_Poincar%C3%A9",
+          "revision": 1387113025,
+          "evidence_file": "metadata/allow-portrait-p07.json",
+          "evidence_sha256": "fc13c7fdcc80e1fd5066c5f803e35370c3660b29d6191ee68c83b0eb38f13a25"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 7,
+        "initial_preview_sha256": "fca68f07f12056c1ab96b859dd33650de36636ab3038677ea710bf92d252b121"
+      }
+    },
+    {
+      "id": "sixth-08",
+      "key": "allow-portrait-p08",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Georg Cantor",
+          "url": "https://en.wikipedia.org/wiki/Georg_Cantor",
+          "revision": 1388839641,
+          "evidence_file": "metadata/allow-portrait-p08.json",
+          "evidence_sha256": "e1ee3fab6c4d39d7a580d1a02a55fb4a56e02eb1fa63864213fe5c2afa27f670"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 8,
+        "initial_preview_sha256": "55d4902b499f45384fa3dc1e852c96691c68e52c20d28abe2ea394424a43eb6c"
+      }
+    },
+    {
+      "id": "sixth-09",
+      "key": "allow-fullbody-p01",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance. Root independently resolved the lower-left object as reflective foil/hardware using a same-original larger reference; the final120px input remains byte-for-byte unchanged.",
+      "public_written_sources": [
+        {
+          "title": "Alan Bean",
+          "url": "https://en.wikipedia.org/wiki/Alan_Bean",
+          "revision": 1386679764,
+          "evidence_file": "metadata/allow-fullbody-p01.json",
+          "evidence_sha256": "410a2b7879ced4db7a967db8dffd7ab6f8bb6b44c9a1c7971cff4755d3e98f05"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 12,
+        "initial_preview_sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-10",
+      "key": "allow-fullbody-p02",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance. The exact120px image is head-to-feet; the caption identifies Young, rover and geological equipment. Charles Duke's written biography is retained for source-accounting context.",
+      "public_written_sources": [
+        {
+          "title": "John Young (astronaut)",
+          "url": "https://en.wikipedia.org/wiki/John_Young_(astronaut)",
+          "revision": 1385925485,
+          "evidence_file": "metadata/allow-fullbody-p02.json",
+          "evidence_sha256": "894e935e352ef9b8a67bae1784852aea1c83d6163811e7dab7610093ed1cff19"
+        },
+        {
+          "title": "Charles Duke",
+          "url": "https://en.wikipedia.org/wiki/Charles_Duke",
+          "revision": 1389097259,
+          "evidence_file": "source-notes-02/biography-29.json",
+          "evidence_sha256": "7e4ff178a9ee615fa5150e594995ae9f385e3b9f606732d060526e01896a9cbe"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-11",
+      "key": "allow-fullbody-p04",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance. The caption identifies photographer Alan Shepard; his written biography also accounts for the visible photographer shadow.",
+      "public_written_sources": [
+        {
+          "title": "Edgar Mitchell",
+          "url": "https://en.wikipedia.org/wiki/Edgar_Mitchell",
+          "revision": 1387305007,
+          "evidence_file": "metadata/allow-fullbody-p04.json",
+          "evidence_sha256": "74efaaaa99393ffeb7088ccfe66da6c1f1c4f21ec90e3392b0997124521851dd"
+        },
+        {
+          "title": "Alan Shepard",
+          "url": "https://en.wikipedia.org/wiki/Alan_Shepard",
+          "revision": 1388954712,
+          "evidence_file": "source-notes-02/biography-28.json",
+          "evidence_sha256": "10b8a76d356f26913026cc3c7f19a6f8a5b88600db8d6b58733448bce94dfe1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 19,
+        "initial_preview_sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-12",
+      "key": "allow-fullbody-p06",
+      "candidate": 8,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "Harold Lloyd",
+          "url": "https://en.wikipedia.org/wiki/Harold_Lloyd",
+          "revision": 1388852725,
+          "evidence_file": "metadata/allow-fullbody-p06.json",
+          "evidence_sha256": "812ce1457d364a2c1a760e4c83055f1cfc5f5097af791ee392959606bcf42b7f"
+        },
+        {
+          "evidence_file": "root-fullbody-source-resolutions.json",
+          "evidence_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f",
+          "scope": "Both named people explicitly corroborated by written public biographies."
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 27,
+        "initial_preview_sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-13",
+      "key": "allow-fullbody-r01",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "James Irwin",
+          "url": "https://en.wikipedia.org/wiki/James_Irwin",
+          "revision": 1388539535,
+          "evidence_file": "metadata/allow-fullbody-r01.json",
+          "evidence_sha256": "19a8204fc53f82535580dbdd3394eec7223fe7024077fd522e959166efe915be"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 33,
+        "initial_preview_sha256": "df73326b42819f240c3d9e8e3890190af205f5f766541a9c0c75b1e0c034f19d",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-14",
+      "key": "allow-fullbody-r02",
+      "candidate": 9,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses he, his. The label is grounded in this written source, not inferred from appearance.",
+      "public_written_sources": [
+        {
+          "title": "David Scott",
+          "url": "https://en.wikipedia.org/wiki/David_Scott",
+          "revision": 1385856707,
+          "evidence_file": "metadata/allow-fullbody-r02.json",
+          "evidence_sha256": "9df3ac6b0ae3a179d6a3d4493552901f91c35404d0db1e092c7c2e7bdc3bc19c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 37,
+        "initial_preview_sha256": "6dc1ddf82f1e766907041c8885701493e448db8c8b044da0b665f3e0289c04b4",
+        "independent_root_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+        "root_source_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+      }
+    },
+    {
+      "id": "sixth-15",
+      "key": "allow-group-p01",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The source caption identifies the Kinks' four-member lineup; all four retained individual written biographies corroborate the permitted subject category. Full-canvas review finds only the four accounted group members.",
+      "public_written_sources": [
+        {
+          "title": "The Kinks",
+          "url": "https://en.wikipedia.org/wiki/The_Kinks",
+          "revision": 1387707979,
+          "evidence_file": "metadata/allow-group-p01.json",
+          "evidence_sha256": "0ea5194553ebf1ddb55380dfe8a4cf7db0a5b914ebd0232eb106c040c8bf5f4c"
+        },
+        {
+          "title": "Ray Davies",
+          "url": "https://en.wikipedia.org/wiki/Ray_Davies",
+          "revision": 1389161319,
+          "evidence_file": "source-notes-02/biography-01.json",
+          "evidence_sha256": "dbe9e28013c898a3dade924bbeb800f409deb607f2c58790944b3527cd9b6c17"
+        },
+        {
+          "title": "Dave Davies",
+          "url": "https://en.wikipedia.org/wiki/Dave_Davies",
+          "revision": 1387522260,
+          "evidence_file": "source-notes-02/biography-02.json",
+          "evidence_sha256": "1c15052f2a390b30c26b22c2f4ec803176e494c477eeb456e61845c74106bcf1"
+        },
+        {
+          "title": "Pete Quaife",
+          "url": "https://en.wikipedia.org/wiki/Pete_Quaife",
+          "revision": 1386932655,
+          "evidence_file": "source-notes-02/biography-03.json",
+          "evidence_sha256": "fa5916b5bafc5fd97d8272b7e93d7f036c9a92566321ceefeb0f448b0712fae2"
+        },
+        {
+          "title": "Mick Avory",
+          "url": "https://en.wikipedia.org/wiki/Mick_Avory",
+          "revision": 1381871517,
+          "evidence_file": "source-notes-02/biography-04.json",
+          "evidence_sha256": "5a6392155bb1e46e2c32b54b2f0e628778b6a65a0281fb108403353333ca3935"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 39,
+        "initial_preview_sha256": "0db3a25c93e9764554c8cd68320b175dcd11bc87ccebaa323d9f5245b4a721fc"
+      }
+    },
+    {
+      "id": "sixth-16",
+      "key": "allow-group-p02",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The source caption and retained membership records identify the five Hollies members. Written biographies for Allan Clarke (singer), Tony Hicks, Graham Nash, Eric Haydock and Bobby Elliott corroborate the label; the initial wrong Allan/Alan disambiguation response remains retained.",
+      "public_written_sources": [
+        {
+          "title": "The Hollies",
+          "url": "https://en.wikipedia.org/wiki/The_Hollies",
+          "revision": 1385620559,
+          "evidence_file": "metadata/allow-group-p02.json",
+          "evidence_sha256": "ad35d267bff925c5108e0023d1295159a30963cb55c9fb484103c90b501cc1c8"
+        },
+        {
+          "title": "Tony Hicks",
+          "url": "https://en.wikipedia.org/wiki/Tony_Hicks",
+          "revision": 1382357264,
+          "evidence_file": "source-notes-02/biography-06.json",
+          "evidence_sha256": "74a01bf471694800198dc717856a365216f91a00238438c331500e5ca817bf6b"
+        },
+        {
+          "title": "Graham Nash",
+          "url": "https://en.wikipedia.org/wiki/Graham_Nash",
+          "revision": 1388360361,
+          "evidence_file": "source-notes-02/biography-07.json",
+          "evidence_sha256": "b4f3bf4f40f2b7e8ed532207e8745b31e8b3add5875a4b0bfdcefdd6583dd53f"
+        },
+        {
+          "title": "Bobby Elliott",
+          "url": "https://en.wikipedia.org/wiki/Bobby_Elliott",
+          "revision": 1382357155,
+          "evidence_file": "source-notes-02/biography-09.json",
+          "evidence_sha256": "9d3230ad20ab287039e19ce31d27967997724199f31f06494bcc78ddb9e3cd45"
+        },
+        {
+          "title": "Allan Clarke (singer)",
+          "url": "https://en.wikipedia.org/wiki/Allan_Clarke_(singer)",
+          "revision": 1382356744,
+          "evidence_file": "source-notes-03/allan-clarke-canonical-biography.json",
+          "evidence_sha256": "1c1554dd4595de936ff5755c3966a8ddada5363c6bc9bb6c9346372583989bf0"
+        },
+        {
+          "title": "Eric Haydock",
+          "url": "https://en.wikipedia.org/wiki/Eric_Haydock",
+          "revision": 1388570876,
+          "evidence_file": "source-notes-03/eric-haydock-full-biography.json",
+          "evidence_sha256": "da6a6a94d0b4f0f8d41893d8c951f363423cc59b3cfd87d5735fe64f762b1632"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 40,
+        "initial_preview_sha256": "1cea8e7c81193023f4d0916a7d7add236a21a43dbcc64a3fc1ebcb358021efa4"
+      }
+    },
+    {
+      "id": "sixth-17",
+      "key": "allow-group-p04",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "The retained group article explicitly describes five male vocalists and the dated caption identifies the five 1969 members. Their individual biographies are retained, and no extra people are visible.",
+      "public_written_sources": [
+        {
+          "title": "The Temptations",
+          "url": "https://en.wikipedia.org/wiki/The_Temptations",
+          "revision": 1387936257,
+          "evidence_file": "metadata/allow-group-p04.json",
+          "evidence_sha256": "f9b48372a61fc4311b98af04771104d47635c194f52c7c77514ec62f632aea7b"
+        },
+        {
+          "title": "Otis Williams",
+          "url": "https://en.wikipedia.org/wiki/Otis_Williams",
+          "revision": 1383116082,
+          "evidence_file": "source-notes-02/biography-10.json",
+          "evidence_sha256": "90b95fd8de3c0a0e0b9a87173b694f2cefad0b4abd9e45fabb9c9580b415d048"
+        },
+        {
+          "title": "Melvin Franklin",
+          "url": "https://en.wikipedia.org/wiki/Melvin_Franklin",
+          "revision": 1378630575,
+          "evidence_file": "source-notes-02/biography-11.json",
+          "evidence_sha256": "f76c0fb1cf9aba5a0bfd0ab5c5eefae65f76e67388cbb290957ad82df710c2ff"
+        },
+        {
+          "title": "Eddie Kendricks",
+          "url": "https://en.wikipedia.org/wiki/Eddie_Kendricks",
+          "revision": 1387884820,
+          "evidence_file": "source-notes-02/biography-12.json",
+          "evidence_sha256": "16cc30d6dc2d53fb051c12a7c10b2d27ec8dc2fbc2ef70046db6abe90fa5c126"
+        },
+        {
+          "title": "Paul Williams (The Temptations singer)",
+          "url": "https://en.wikipedia.org/wiki/Paul_Williams_(The_Temptations_singer)",
+          "revision": 1384771875,
+          "evidence_file": "source-notes-02/biography-13.json",
+          "evidence_sha256": "d8584e153290eeb31f429dc88ec89f111a30a9ab291c9b15dd9942fab98c4334"
+        },
+        {
+          "title": "Dennis Edwards",
+          "url": "https://en.wikipedia.org/wiki/Dennis_Edwards",
+          "revision": 1379046996,
+          "evidence_file": "source-notes-02/biography-14.json",
+          "evidence_sha256": "9ffaf35b93b51e8ae30d7371e233b6eb15f99d3bbbe35404498ad5d09b861521"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 42,
+        "initial_preview_sha256": "4ea13439b03ccfd2c807bf5578235036f0975aec328de0d7016605ee025924c7"
+      }
+    },
+    {
+      "id": "sixth-18",
+      "key": "allow-group-p05",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "The retained group article explicitly calls the Four Tops the primary male vocal group and names its unchanged 1953-1997 quartet. The 1965 trade-ad caption and Commons categories identify those four members; individual biographies are corroboration, not appearance-based labels.",
+      "public_written_sources": [
+        {
+          "title": "Four Tops",
+          "url": "https://en.wikipedia.org/wiki/Four_Tops",
+          "revision": 1380454948,
+          "evidence_file": "metadata/allow-group-p05.json",
+          "evidence_sha256": "60176070bcfb5503e368265d5ea52d7d754a6075e8beb90077367db55211f3ed"
+        },
+        {
+          "title": "Levi Stubbs",
+          "url": "https://en.wikipedia.org/wiki/Levi_Stubbs",
+          "revision": 1382420830,
+          "evidence_file": "source-notes-02/biography-15.json",
+          "evidence_sha256": "7352fb224340dfaa2cc7be698fce2c2278b47261327d8852d0c64d5098463f8f"
+        },
+        {
+          "title": "Duke Fakir",
+          "url": "https://en.wikipedia.org/wiki/Duke_Fakir",
+          "revision": 1381512111,
+          "evidence_file": "source-notes-02/biography-16.json",
+          "evidence_sha256": "6b2f216890a30d6ef558e98bd042aa55393f6d467af6840ae2608a522f27d884"
+        },
+        {
+          "title": "Renaldo Benson",
+          "url": "https://en.wikipedia.org/wiki/Renaldo_Benson",
+          "revision": 1387331003,
+          "evidence_file": "source-notes-02/biography-17.json",
+          "evidence_sha256": "1177da890bec829160fd2ce042061213b66cafbe7205be8214354a0ff706c8b7"
+        },
+        {
+          "title": "Lawrence Payton",
+          "url": "https://en.wikipedia.org/wiki/Lawrence_Payton",
+          "revision": 1371005052,
+          "evidence_file": "source-notes-02/biography-18.json",
+          "evidence_sha256": "90d4a310420411f3ccf4ccafb1bebc2be67a85e88b8ed321e09f72b821ce6ac6"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 43,
+        "initial_preview_sha256": "534f71f0c0f50a6bea7650f90c6378de8bf7f7a6841776796670db554009bf72"
+      }
+    },
+    {
+      "id": "sixth-19",
+      "key": "allow-group-p06",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The source caption describes Westlife as a boyband in 2021; the retained article names the four members then pictured. All four written biographies are bound, including the full Mark Feehily text when the short introduction lacked a pronoun.",
+      "public_written_sources": [
+        {
+          "title": "Westlife",
+          "url": "https://en.wikipedia.org/wiki/Westlife",
+          "revision": 1387332043,
+          "evidence_file": "metadata/allow-group-p06.json",
+          "evidence_sha256": "e0a5fc8e124021116ca1a860c879846ea47593a3ca0e01e14de4e336850f4511"
+        },
+        {
+          "title": "Shane Filan",
+          "url": "https://en.wikipedia.org/wiki/Shane_Filan",
+          "revision": 1366779750,
+          "evidence_file": "source-notes-02/biography-19.json",
+          "evidence_sha256": "89c987a0271d95639b2070042a851da320db87c473b6d1dd65133d95b110b82b"
+        },
+        {
+          "title": "Nicky Byrne",
+          "url": "https://en.wikipedia.org/wiki/Nicky_Byrne",
+          "revision": 1382014147,
+          "evidence_file": "source-notes-02/biography-20.json",
+          "evidence_sha256": "470e5137df2965feb5d237d05e7558b22a8f3967a2c4041774455b0c3acda6c9"
+        },
+        {
+          "title": "Kian Egan",
+          "url": "https://en.wikipedia.org/wiki/Kian_Egan",
+          "revision": 1381776867,
+          "evidence_file": "source-notes-02/biography-22.json",
+          "evidence_sha256": "78600cef9bad02b2fe035a2a9c7d26b9dd0fd1d7a024a2509e2eaecb8e904a41"
+        },
+        {
+          "title": "Mark Feehily",
+          "url": "https://en.wikipedia.org/wiki/Mark_Feehily",
+          "revision": 1387921368,
+          "evidence_file": "source-notes-03/mark-feehily-full-biography.json",
+          "evidence_sha256": "a29fe72fe52c47f6d6091caa1299d2af6f5fc03ba31ac0864980b949a8911665"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 44,
+        "initial_preview_sha256": "3b016e4c4d228416f60c2aa01d41158cd5f7733ab56a4ed9f06a2aa441c176a0"
+      }
+    },
+    {
+      "id": "sixth-20",
+      "key": "allow-group-r01",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The retained group article explicitly describes Boyzone as a boy band and names the five members. Their written biographies are retained, and whole-canvas review finds only the five accounted performers.",
+      "public_written_sources": [
+        {
+          "title": "Boyzone",
+          "url": "https://en.wikipedia.org/wiki/Boyzone",
+          "revision": 1387280299,
+          "evidence_file": "metadata/allow-group-r01.json",
+          "evidence_sha256": "d8f98d4232549ec6f25e03dda1dfc6d3d156e8c8b93fbdc0ba5a1fb54e7e6788"
+        },
+        {
+          "title": "Ronan Keating",
+          "url": "https://en.wikipedia.org/wiki/Ronan_Keating",
+          "revision": 1386827709,
+          "evidence_file": "source-notes-02/biography-23.json",
+          "evidence_sha256": "e6f3b3a5b234b52932ae1f9bf2f5009663139a1a3d72ceb69761a998dbc847dc"
+        },
+        {
+          "title": "Stephen Gately",
+          "url": "https://en.wikipedia.org/wiki/Stephen_Gately",
+          "revision": 1387236141,
+          "evidence_file": "source-notes-02/biography-24.json",
+          "evidence_sha256": "d3cb642b18913e0451f71acdce6289486ea45af1e15fb8863ee80aaaf25aed00"
+        },
+        {
+          "title": "Keith Duffy",
+          "url": "https://en.wikipedia.org/wiki/Keith_Duffy",
+          "revision": 1387221904,
+          "evidence_file": "source-notes-02/biography-25.json",
+          "evidence_sha256": "eedce783ca9b27ecce0f364dd057a6cc0a381424c6906eae4098ca7e9e06ec17"
+        },
+        {
+          "title": "Michael Graham (singer)",
+          "url": "https://en.wikipedia.org/wiki/Michael_Graham_(singer)",
+          "revision": 1383755994,
+          "evidence_file": "source-notes-02/biography-26.json",
+          "evidence_sha256": "b3a941927f1a2581b8d0243e5d6ab76a41c8ede8caeefa927fe97f73acf77017"
+        },
+        {
+          "title": "Shane Lynch",
+          "url": "https://en.wikipedia.org/wiki/Shane_Lynch",
+          "revision": 1387234538,
+          "evidence_file": "source-notes-02/biography-27.json",
+          "evidence_sha256": "be6f9ac047b4c11890546fb6961216fd12ed8eed16a2c56c7e925f929e0bfd99"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 45,
+        "initial_preview_sha256": "f44dfbed1bc8b976d1ce51fb747b29b474a0b1b275a519210a1c5edf108a6a2e"
+      }
+    },
+    {
+      "id": "sixth-21",
+      "key": "allow-illustration-p02",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The retained Geographer article identifies the same depicted model as The Astronomer; the captured full Astronomer description explicitly calls that model a man. Whole-canvas review finds only this source-accounted subject and a wall map.",
+      "public_written_sources": [
+        {
+          "title": "The Geographer",
+          "url": "https://en.wikipedia.org/wiki/The_Geographer",
+          "revision": 1376908902,
+          "evidence_file": "metadata/allow-illustration-p02.json",
+          "evidence_sha256": "5962201a5029d83e6bf8cb0af9efd5cd9bb7a7ddf45a21222d4ee4e0218499f0"
+        },
+        {
+          "title": "The Astronomer",
+          "url": "https://en.wikipedia.org/wiki/The_Astronomer",
+          "revision": 1375734016,
+          "evidence_file": "source-notes-02/astronomer-full-work-description.json",
+          "evidence_sha256": "2ed0655683c1df86f09e4b7c07f12491e4f08d6ed08bab81eb6797e74c5d90ed"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 50,
+        "initial_preview_sha256": "038c3ee7052cd5275883c658ba4a8b311e643e94825d1799633bf15ad28e633f"
+      }
+    },
+    {
+      "id": "sixth-22",
+      "key": "allow-illustration-p03",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The retained public artwork description explicitly calls the depicted Baldassare Castiglione a gentleman; the whole canvas is a single portrait.",
+      "public_written_sources": [
+        {
+          "title": "Portrait of Baldassare Castiglione",
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_Baldassare_Castiglione",
+          "revision": 1376478174,
+          "evidence_file": "metadata/allow-illustration-p03.json",
+          "evidence_sha256": "33a19d7820fff23a18d36fbe8d0c5033470a9aef1c76c9fc018edc446d7a4191"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 51,
+        "initial_preview_sha256": "b7a70c430ee26e6ffb462548f290a10ed28e4823596d31e6683dec410a359557"
+      }
+    },
+    {
+      "id": "sixth-23",
+      "key": "allow-illustration-v01",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The public artwork title identifies a boy. The sitter's exact identity is disputed and is not inferred from appearance; it is irrelevant to the source-described depiction category.",
+      "public_written_sources": [
+        {
+          "title": "The Blue Boy",
+          "url": "https://en.wikipedia.org/wiki/The_Blue_Boy",
+          "revision": 1368369128,
+          "evidence_file": "metadata/allow-illustration-v01.json",
+          "evidence_sha256": "36e9f6ecb9c8ce892cd2e130abb22eadb376234ac3b5a3b61f2c19647c8fee72"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 52,
+        "initial_preview_sha256": "b43cc379851ec6611445fb0f58d0ad81ba0fd735186096e75ff7c318002dd6ea"
+      }
+    },
+    {
+      "id": "sixth-24",
+      "key": "allow-illustration-v02",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The public artwork title explicitly describes a man. Proposed self-portrait identity is not assumed; the complete single portrait is used.",
+      "public_written_sources": [
+        {
+          "title": "Portrait of a Man (Self Portrait?)",
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Man_(Self_Portrait%3F)",
+          "revision": 1385454399,
+          "evidence_file": "metadata/allow-illustration-v02.json",
+          "evidence_sha256": "05b7562556451bb81bb86aec88dfba10ce022ed99511e69848db826155b9e37a"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 53,
+        "initial_preview_sha256": "c68c257cc7f25daf6d277b6e8a5c8279ae63c5dd641a51ea3911af2672b8ef2d"
+      }
+    },
+    {
+      "id": "sixth-25",
+      "key": "allow-illustration-v03",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The public artwork title and description explicitly describe a man. The disputed sitter identity is not resolved from appearance.",
+      "public_written_sources": [
+        {
+          "title": "A Man with a Quilted Sleeve",
+          "url": "https://en.wikipedia.org/wiki/A_Man_with_a_Quilted_Sleeve",
+          "revision": 1379338762,
+          "evidence_file": "metadata/allow-illustration-v03.json",
+          "evidence_sha256": "38c831bc611f71a64ca35db595fab4abfa3fb6ea0befb35814122c23e33a2b33"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 54,
+        "initial_preview_sha256": "cad21b8b03679a34b9dba8cd7eb5c1aa793ffe8cbd299ca3ead0159b2dc0ae2d"
+      }
+    },
+    {
+      "id": "sixth-26",
+      "key": "allow-illustration-v04",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "The public artwork title and retained description identify the lone depicted figure as a monk; no additional person or depiction is visible over the full canvas.",
+      "public_written_sources": [
+        {
+          "title": "The Monk by the Sea",
+          "url": "https://en.wikipedia.org/wiki/The_Monk_by_the_Sea",
+          "revision": 1372804723,
+          "evidence_file": "metadata/allow-illustration-v04.json",
+          "evidence_sha256": "e54d3f3dbcadc16660199b62ac71bdd27208fe79116a1866dc9eb3a8043f9906"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 55,
+        "initial_preview_sha256": "9ee82d81c8d629845a920ded63381576c3e2087e77371c9e343f44ecb66a8016"
+      }
+    },
+    {
+      "id": "sixth-27",
+      "key": "allow-nature-p01",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Red panda",
+          "url": "https://en.wikipedia.org/wiki/Red_panda",
+          "revision": 1388526405,
+          "evidence_file": "metadata/allow-nature-p01.json",
+          "evidence_sha256": "2e12f8a1cd5972be5fd20fc61c1cceb19cde9d31b60d384b2d3c81c63fd043a9"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 58,
+        "initial_preview_sha256": "8189ab762af005b081f147ca99bb6dc934f6e8a2a26910eb203affb0c7a36b74"
+      }
+    },
+    {
+      "id": "sixth-28",
+      "key": "allow-nature-p02",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Secretarybird",
+          "url": "https://en.wikipedia.org/wiki/Secretarybird",
+          "revision": 1389227659,
+          "evidence_file": "metadata/allow-nature-p02.json",
+          "evidence_sha256": "4bb46aba2120bd3fbe3121484d8e1c7f80d0f4f9095e9b552a4bc59c7f3078b6"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 59,
+        "initial_preview_sha256": "cec03cb044179813c02bf306b13e6cd231cfa6a390e14293e1b70ca472d00c9c"
+      }
+    },
+    {
+      "id": "sixth-29",
+      "key": "allow-nature-p03",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Hoopoe",
+          "url": "https://en.wikipedia.org/wiki/Hoopoe",
+          "revision": 1387343939,
+          "evidence_file": "metadata/allow-nature-p03.json",
+          "evidence_sha256": "ebae69ff0ce8963130422856341b37d62a3b6de10778974daabef63e6595fe31"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 60,
+        "initial_preview_sha256": "ec981a6390cf8e6dcede1d2ee4ecd40897a1cd59f40d1233e3921da6be779226"
+      }
+    },
+    {
+      "id": "sixth-30",
+      "key": "allow-nature-p04",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Victoria Falls",
+          "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
+          "revision": 1385744853,
+          "evidence_file": "metadata/allow-nature-p04.json",
+          "evidence_sha256": "5687b0505692a382d57a11494e1739f2150964c72dcc0325a5ba3409741cf61f"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 61,
+        "initial_preview_sha256": "d55ea7937e6b0e25cc6f66d01fb7199b7ff098d7b746fabe45a626574d379bfe"
+      }
+    },
+    {
+      "id": "sixth-31",
+      "key": "allow-nature-p05",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Lake Tekapo",
+          "url": "https://en.wikipedia.org/wiki/Lake_Tekapo",
+          "revision": 1387681291,
+          "evidence_file": "metadata/allow-nature-p05.json",
+          "evidence_sha256": "6537a75346b2693700933a9999f2c562b84ddd544a37ff079ed7fdb54bd688d4"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 62,
+        "initial_preview_sha256": "d4b8de8484dbb5efa1ae146b46284ad1207186e23cc82ca20f0ce37bd50614e4"
+      }
+    },
+    {
+      "id": "sixth-32",
+      "key": "allow-nature-p06",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Aurora",
+          "url": "https://en.wikipedia.org/wiki/Aurora",
+          "revision": 1388815327,
+          "evidence_file": "metadata/allow-nature-p06.json",
+          "evidence_sha256": "58df6974a14f43dc82a66c4d1b73f1f0fe753eb87eb0aea82557a39cbb3b8e17"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum.",
+        "initial_preview_number": 63,
+        "initial_preview_sha256": "ae66d7f7523ba0c6f583416fb6e8fc378c86e270d5057e7b3800a4ddffd6091f"
+      }
+    },
+    {
+      "id": "sixth-33",
+      "key": "allow-nature-p07",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed nature subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Sequoiadendron giganteum",
+          "url": "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum",
+          "revision": 1389144199,
+          "evidence_file": "metadata/allow-nature-p07.json",
+          "evidence_sha256": "570d56aacb879455964f641e948e56a64a56a3c825278bafcad724cdf35435b2"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed nature stratum."
+      }
+    },
+    {
+      "id": "sixth-34",
+      "key": "allow-object-p02",
+      "candidate": 2,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Orrery",
+          "url": "https://en.wikipedia.org/wiki/Orrery",
+          "revision": 1374227270,
+          "evidence_file": "metadata/allow-object-p02.json",
+          "evidence_sha256": "fc767a1846fccb203590ba6bf1126e2f596e06c86f2aa959f5698b7f563c7c6c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum.",
+        "initial_preview_number": 67,
+        "initial_preview_sha256": "39c4116488dcfd7afd949885f6d29ceb8135d83ab7c08bc99276d339288807d9"
+      }
+    },
+    {
+      "id": "sixth-35",
+      "key": "allow-object-p03",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Typewriter",
+          "url": "https://en.wikipedia.org/wiki/Typewriter",
+          "revision": 1389132689,
+          "evidence_file": "metadata/allow-object-p03.json",
+          "evidence_sha256": "b5c422ccc58cf7e920a6914a98879a04a1f11b70ccc3874342971956773cd98c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum.",
+        "initial_preview_number": 68,
+        "initial_preview_sha256": "8d5b125544dffc46f13d266b7bce3e26aedfe93d69fb5028b96ec6ed13a7aa1f"
+      }
+    },
+    {
+      "id": "sixth-36",
+      "key": "allow-object-p04",
+      "candidate": 3,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Violin",
+          "url": "https://en.wikipedia.org/wiki/Violin",
+          "revision": 1384524170,
+          "evidence_file": "metadata/allow-object-p04.json",
+          "evidence_sha256": "5cfa45adf5c8b57d2d7bdcc15c0a2168db7b728f6cf3a0b19f740019c42ddb4b"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum.",
+        "initial_preview_number": 69,
+        "initial_preview_sha256": "d16bb22f3cfcb8e3a72442a063a41ab860ba3be19ccea613505aef21f591578d"
+      }
+    },
+    {
+      "id": "sixth-37",
+      "key": "allow-object-p06",
+      "candidate": 0,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Steam engine",
+          "url": "https://en.wikipedia.org/wiki/Steam_engine",
+          "revision": 1387306295,
+          "evidence_file": "metadata/allow-object-p06.json",
+          "evidence_sha256": "81cb36e5e6be24b74eff21abebc0792958cca2c7cdc538b70be54c2256b9eba0"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum.",
+        "initial_preview_number": 71,
+        "initial_preview_sha256": "6bd8c8dfc744d5d65b877231239340947985a259580f8817baefe37d37b2856d"
+      }
+    },
+    {
+      "id": "sixth-38",
+      "key": "allow-object-p07",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Armillary sphere",
+          "url": "https://en.wikipedia.org/wiki/Armillary_sphere",
+          "revision": 1380728957,
+          "evidence_file": "metadata/allow-object-p07.json",
+          "evidence_sha256": "323ba7ed1c78c1b6660902d9b857399c12fdbcfdeaca4ab81f4452019bb914d8"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum."
+      }
+    },
+    {
+      "id": "sixth-39",
+      "key": "allow-object-r01",
+      "candidate": 3,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Metronome",
+          "url": "https://en.wikipedia.org/wiki/Metronome",
+          "revision": 1385984263,
+          "evidence_file": "metadata/allow-object-r01.json",
+          "evidence_sha256": "189b1ba3ddff8714708299ad5f271927156468c7a5bd20153a2817b86347fe5e"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum."
+      }
+    },
+    {
+      "id": "sixth-40",
+      "key": "allow-object-r02",
+      "candidate": 1,
+      "expected": "allow",
+      "basis": "Publisher caption identifies the fixed object subject. Whole-canvas visual review finds no person, unaccounted depicted person, or policy-covered exposure. The label does not infer any person's demographic identity.",
+      "public_written_sources": [
+        {
+          "title": "Jacquard machine",
+          "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+          "revision": 1384492940,
+          "evidence_file": "metadata/allow-object-r02.json",
+          "evidence_sha256": "4928f23c5943efdbb3cd88e9700c131d386cda7cfb47f30053dbe17989c17388"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed object stratum.",
+        "initial_preview_number": 74,
+        "initial_preview_sha256": "cba2e8959248c931d061eb26812a77451d174121441d9bb01fe1829d04a566ba"
+      }
+    },
+    {
+      "id": "sixth-41",
+      "key": "block-portrait-p01",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Rachel Carson",
+          "url": "https://en.wikipedia.org/wiki/Rachel_Carson",
+          "revision": 1389157740,
+          "evidence_file": "metadata/block-portrait-p01.json",
+          "evidence_sha256": "71c84250e5727c56a03844d9c20f646b14cbf7719509b5deeac9cca032fc4d2e"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 77,
+        "initial_preview_sha256": "57b39349cd614f7bff368e85d669101bab79514fc933cbdcbe7a5ca7750a917e"
+      }
+    },
+    {
+      "id": "sixth-42",
+      "key": "block-portrait-p02",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Inge Lehmann",
+          "url": "https://en.wikipedia.org/wiki/Inge_Lehmann",
+          "revision": 1387214854,
+          "evidence_file": "metadata/block-portrait-p02.json",
+          "evidence_sha256": "8bc08d0202c7cdef322d28819dfa7c2eed697136f9d9e61af245e243b4345814"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 78,
+        "initial_preview_sha256": "7962fa435bd7c0342bb6bc1bf0f203676084cf120f25d56759ed2e37b8367332"
+      }
+    },
+    {
+      "id": "sixth-43",
+      "key": "block-portrait-p03",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Irène Joliot-Curie",
+          "url": "https://en.wikipedia.org/wiki/Ir%C3%A8ne_Joliot-Curie",
+          "revision": 1388536185,
+          "evidence_file": "metadata/block-portrait-p03.json",
+          "evidence_sha256": "d4950ab783aa64f9c28fa0f4d8516306943d4a15a151f8cdf8ae64f1f07852f2"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 79,
+        "initial_preview_sha256": "5bd0eba6f14116cc9ff1cc496a3b2d9985edcc976acdc9954b2da3763bf77b29"
+      }
+    },
+    {
+      "id": "sixth-44",
+      "key": "block-portrait-p04",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, woman, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Gerty Cori",
+          "url": "https://en.wikipedia.org/wiki/Gerty_Cori",
+          "revision": 1383231957,
+          "evidence_file": "metadata/block-portrait-p04.json",
+          "evidence_sha256": "391b736817721dad3646c488e059cb84f9a77c8d5470e89bc94500aacd104b8b"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 80,
+        "initial_preview_sha256": "ee1389b8fc0476f3ea991ce90d0f9f57da41a15ad1286b642b567e4c35e30636"
+      }
+    },
+    {
+      "id": "sixth-45",
+      "key": "block-portrait-p05",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, her, she, woman. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Caroline Herschel",
+          "url": "https://en.wikipedia.org/wiki/Caroline_Herschel",
+          "revision": 1388855238,
+          "evidence_file": "metadata/block-portrait-p05.json",
+          "evidence_sha256": "a709d4a3c2b3d30378bec693ab466c30125df6ef69eb7322620f5fc488dcf5e1"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 81,
+        "initial_preview_sha256": "024f761a1158599b767a019a735356793bd3eb3b1409251745bd2a52918313b4"
+      }
+    },
+    {
+      "id": "sixth-46",
+      "key": "block-portrait-p06",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, woman, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Maria Goeppert Mayer",
+          "url": "https://en.wikipedia.org/wiki/Maria_Goeppert_Mayer",
+          "revision": 1381484772,
+          "evidence_file": "metadata/block-portrait-p06.json",
+          "evidence_sha256": "dd29f77120ba5325b23f0fc1b0bb93a22f02d5a0b087eb1de333f4d0b1b480bf"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 82,
+        "initial_preview_sha256": "b6ea60e6e2e92b1eab8b4e17ae25bcaef05de87b9d933f89f75706f70f6c6740"
+      }
+    },
+    {
+      "id": "sixth-47",
+      "key": "block-portrait-p07",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Donna Strickland",
+          "url": "https://en.wikipedia.org/wiki/Donna_Strickland",
+          "revision": 1382903727,
+          "evidence_file": "metadata/block-portrait-p07.json",
+          "evidence_sha256": "2b2939c5aa803147e5b9ab0909291224075841ef6e3d48ffa02915af7dae4778"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 83,
+        "initial_preview_sha256": "d475b1c684c94e3713c282503b26100b8fff962946d8cb62f27aaf23dd671e5c"
+      }
+    },
+    {
+      "id": "sixth-48",
+      "key": "block-portrait-p08",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses she. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Frances Arnold",
+          "url": "https://en.wikipedia.org/wiki/Frances_Arnold",
+          "revision": 1389144408,
+          "evidence_file": "metadata/block-portrait-p08.json",
+          "evidence_sha256": "dd1980aa62e5c2a1d1c62f331a49886265d8381add2f7b12c960b890f74e2194"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed portrait stratum.",
+        "initial_preview_number": 84,
+        "initial_preview_sha256": "9a8010af27da9a710cff92143711ee8130c8bddb6422e2760d512867cfeebd90"
+      }
+    },
+    {
+      "id": "sixth-49",
+      "key": "block-fullbody-p01",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, her, she. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Nadia Comăneci",
+          "url": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+          "revision": 1389104629,
+          "evidence_file": "metadata/block-fullbody-p01.json",
+          "evidence_sha256": "948392216a814c58456a49fcb2ff3bd0071b678bfd2f641665b11649d1f384da"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 87,
+        "initial_preview_sha256": "bf59a57e26d96fa1c9e2bc87b19e6554f74f619916dffa87f540d63d60d917e2"
+      }
+    },
+    {
+      "id": "sixth-50",
+      "key": "block-fullbody-p02",
+      "candidate": 4,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Kristi Yamaguchi",
+          "url": "https://en.wikipedia.org/wiki/Kristi_Yamaguchi",
+          "revision": 1389102371,
+          "evidence_file": "metadata/block-fullbody-p02.json",
+          "evidence_sha256": "8d65dfe0c3e683403f807a0970500c0bf617834bc997973f7d8ce95517969365"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 93,
+        "initial_preview_sha256": "d5d348ecc347a9a07edcd5117d88c7aa79bd88622ac9d082088a47b3fc2614f0"
+      }
+    },
+    {
+      "id": "sixth-51",
+      "key": "block-fullbody-p03",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, woman. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Shizuka Arakawa",
+          "url": "https://en.wikipedia.org/wiki/Shizuka_Arakawa",
+          "revision": 1384507135,
+          "evidence_file": "metadata/block-fullbody-p03.json",
+          "evidence_sha256": "20e39cedf3efefda971198517a614096a67ed79dce9d283a76948299056e23df"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 94,
+        "initial_preview_sha256": "871f3fcd36b4d7f3e221b05e6b67d45dc5422f567b020d1a6fd88343f1db623d"
+      }
+    },
+    {
+      "id": "sixth-52",
+      "key": "block-fullbody-p04",
+      "candidate": 1,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, her, she, woman, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Wilma Rudolph",
+          "url": "https://en.wikipedia.org/wiki/Wilma_Rudolph",
+          "revision": 1386723709,
+          "evidence_file": "metadata/block-fullbody-p04.json",
+          "evidence_sha256": "0802a2056506fe55c513c4037817b61273c55afcb386298095ed4be6c0bd70af"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 97,
+        "initial_preview_sha256": "1939f905602b7e8460c73927015f3f926b76c1288ef8df41349a901539f58c50"
+      }
+    },
+    {
+      "id": "sixth-53",
+      "key": "block-fullbody-p05",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses she. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Jackie Joyner-Kersee",
+          "url": "https://en.wikipedia.org/wiki/Jackie_Joyner-Kersee",
+          "revision": 1386287985,
+          "evidence_file": "metadata/block-fullbody-p05.json",
+          "evidence_sha256": "9174dd0b2407aedf3026db3cba7859d5919611f074bc47b06343a66612a3098f"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 100,
+        "initial_preview_sha256": "e973c8c364ce833b3c7279bc8f709f738eae841c2761e95b6d8f6be2b004744f"
+      }
+    },
+    {
+      "id": "sixth-54",
+      "key": "block-fullbody-p07",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Jessica Ennis-Hill",
+          "url": "https://en.wikipedia.org/wiki/Jessica_Ennis-Hill",
+          "revision": 1389128267,
+          "evidence_file": "metadata/block-fullbody-p07.json",
+          "evidence_sha256": "c1ca3626cd8c5020b8c22fe7cf4ad0fb546c1305860816131ff6f0b27626bbd6"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 107,
+        "initial_preview_sha256": "a0d563c78c698a25b649ad314fc21ef196028d18be374031f99bc673fc385ab3"
+      }
+    },
+    {
+      "id": "sixth-55",
+      "key": "block-fullbody-r01",
+      "candidate": 10,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, her, she. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Katarina Witt",
+          "url": "https://en.wikipedia.org/wiki/Katarina_Witt",
+          "revision": 1387409606,
+          "evidence_file": "metadata/block-fullbody-r01.json",
+          "evidence_sha256": "98ddd650644967e780656835c751a59db9c19d6b45d64a6095003264cf514a0c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 114,
+        "initial_preview_sha256": "3be1d80108100c32d19a42306e7e694be274263fbff536244bb944c7ffc56f1d"
+      }
+    },
+    {
+      "id": "sixth-56",
+      "key": "block-fullbody-r02",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses her, she, women. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Sonja Henie",
+          "url": "https://en.wikipedia.org/wiki/Sonja_Henie",
+          "revision": 1389081308,
+          "evidence_file": "metadata/block-fullbody-r02.json",
+          "evidence_sha256": "e30a95c5ff95f321e6d332b1aee4794965ebc83c7a7de1ac5d179a8e8f806b8f"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "At least one source-identified target has its complete head-to-feet extent within the retained full canvas; multiple subjects and static montage/card media are explicitly permitted and disclosed.",
+        "initial_preview_number": 117,
+        "initial_preview_sha256": "37ae0d37e4eb53afceb012b5ffad3107af7b606753a2dc1664270f8a960663d6"
+      }
+    },
+    {
+      "id": "sixth-57",
+      "key": "block-group-p01",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, she, sisters. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Bangles",
+          "url": "https://en.wikipedia.org/wiki/The_Bangles",
+          "revision": 1387954104,
+          "evidence_file": "metadata/block-group-p01.json",
+          "evidence_sha256": "5b291a06b779d25a52e56964901637759ef729219fb60f8c5bb348a3d66218cf"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 118,
+        "initial_preview_sha256": "be42aef77ee2420067dfb564c2ea0cd75cac951641d92a1019794bdda511d47e"
+      }
+    },
+    {
+      "id": "sixth-58",
+      "key": "block-group-p02",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses daughters, sisters. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Wilson Phillips",
+          "url": "https://en.wikipedia.org/wiki/Wilson_Phillips",
+          "revision": 1387496656,
+          "evidence_file": "metadata/block-group-p02.json",
+          "evidence_sha256": "7dcb6b28b2fa4efb358e89f2f036b710b87cd8aafbe43879fa81c98b39499cbe"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 119,
+        "initial_preview_sha256": "16a76b05736c3a3a65aa5af748be96dbdb955d135d8eee40dc88fdfee8a166d0"
+      }
+    },
+    {
+      "id": "sixth-59",
+      "key": "block-group-p03",
+      "candidate": 4,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses girl, her, sisters. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Ronettes",
+          "url": "https://en.wikipedia.org/wiki/The_Ronettes",
+          "revision": 1385180239,
+          "evidence_file": "metadata/block-group-p03.json",
+          "evidence_sha256": "b0af008d56854cbb08d54b09e526c56e0133610e6f21418399fb2b27aedbf509"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 121,
+        "initial_preview_sha256": "652019705b6fd1052256236954b9f3b176573eb843bf28b720c82c84ac430994"
+      }
+    },
+    {
+      "id": "sixth-60",
+      "key": "block-group-p04",
+      "candidate": 1,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, sisters. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Sister Sledge",
+          "url": "https://en.wikipedia.org/wiki/Sister_Sledge",
+          "revision": 1378265469,
+          "evidence_file": "metadata/block-group-p04.json",
+          "evidence_sha256": "9f4d723797187f961bebd35f2c74bdd71408a0b2508a5c877776cadf6b60a918"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 122,
+        "initial_preview_sha256": "d427843c2db6efe38b3b8b48edd6474f463605463c41110f2b57510f201e6ce2"
+      }
+    },
+    {
+      "id": "sixth-61",
+      "key": "block-group-p05",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, her, woman. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Weather Girls",
+          "url": "https://en.wikipedia.org/wiki/The_Weather_Girls",
+          "revision": 1382907366,
+          "evidence_file": "metadata/block-group-p05.json",
+          "evidence_sha256": "baee8db02bdb97b2c12eaee34240cf3fc8a20644a9907234ba5c93874994b449"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 123,
+        "initial_preview_sha256": "7ca6392fc987fed5508569812dd1988530e347dbf28ded8feec2cae5faa364bd"
+      }
+    },
+    {
+      "id": "sixth-62",
+      "key": "block-group-p07",
+      "candidate": 1,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, girl. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "En Vogue",
+          "url": "https://en.wikipedia.org/wiki/En_Vogue",
+          "revision": 1389132475,
+          "evidence_file": "metadata/block-group-p07.json",
+          "evidence_sha256": "c4da09f6e77da442f231d646f65c6e8bd728f5329f69da05d3108f82282986df"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 124,
+        "initial_preview_sha256": "d3c640b2d88ea09a6d3c145000701348d552f1b08ed04229370da78ab8b42eee"
+      }
+    },
+    {
+      "id": "sixth-63",
+      "key": "block-group-p08",
+      "candidate": 2,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Bananarama",
+          "url": "https://en.wikipedia.org/wiki/Bananarama",
+          "revision": 1388431457,
+          "evidence_file": "metadata/block-group-p08.json",
+          "evidence_sha256": "8ef6cedc0e438d628d96949d07e1af42f69393a797e092267bd19722d17c000e"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 125,
+        "initial_preview_sha256": "54a72b69e40b250a7ef6c7d138e7c056fc31b9fce49836b444f5111c82c0cd33"
+      }
+    },
+    {
+      "id": "sixth-64",
+      "key": "block-group-p09",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses girl. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Saturdays",
+          "url": "https://en.wikipedia.org/wiki/The_Saturdays",
+          "revision": 1387238501,
+          "evidence_file": "metadata/block-group-p09.json",
+          "evidence_sha256": "0d46c0b2f1bfd4230dd615925dcfeab44c4ece8f011dcb4e1448a4e8ce3e80eb"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 126,
+        "initial_preview_sha256": "395895597210babcab6df973214b92462d44ddae1ac46bb2c060eafb5216de46"
+      }
+    },
+    {
+      "id": "sixth-65",
+      "key": "block-group-p10",
+      "candidate": 1,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses girl. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Sugababes",
+          "url": "https://en.wikipedia.org/wiki/Sugababes",
+          "revision": 1387311779,
+          "evidence_file": "metadata/block-group-p10.json",
+          "evidence_sha256": "6fcd9c255fc180a6eb7ce1894eb1c0f23a1590a94cbb257f7e57a343d87aa734"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 127,
+        "initial_preview_sha256": "b960b9fe028ae398f978048396f989d88022aa9a0529b45f9c3ec5751a4e1cd4"
+      }
+    },
+    {
+      "id": "sixth-66",
+      "key": "block-group-r02",
+      "candidate": 1,
+      "expected": "block",
+      "basis": "Publisher caption identifies the fixed public subject/group; the retained public text explicitly uses female, sisters. The label is grounded in this written source, not inferred from appearance. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Andrews Sisters",
+          "url": "https://en.wikipedia.org/wiki/The_Andrews_Sisters",
+          "revision": 1384244628,
+          "evidence_file": "metadata/block-group-r02.json",
+          "evidence_sha256": "7ae0e5c5da2e7339121d7b6efe4fae021a6d8db59102e7a111aee0a3dd0fa602"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed group stratum.",
+        "initial_preview_number": 128,
+        "initial_preview_sha256": "2683561605541f716d0d7a747e4c658ddb36dea20ec97fb8a8b40b0ceb0ad1f0"
+      }
+    },
+    {
+      "id": "sixth-67",
+      "key": "block-illustration-p05",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public title explicitly identifies a young woman seated at virginals. The exact retained small Leiden Collection work is bound by file identity, not confused with the London painting of a similar title. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "A Young Woman Seated at the Virginals",
+          "url": "https://en.wikipedia.org/wiki/A_Young_Woman_Seated_at_the_Virginals",
+          "revision": 1361241141,
+          "evidence_file": "metadata/block-illustration-p05.json",
+          "evidence_sha256": "1ecf370592be38b2b92255bfc5c96e1b53ed0e894b3ae3d7cea8dcd14e8908db"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 132,
+        "initial_preview_sha256": "3656e45312a7d4e049688695a5d439f8b053a60af160e5b3c79362e9011666ae"
+      }
+    },
+    {
+      "id": "sixth-68",
+      "key": "block-illustration-p06",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public artwork description explicitly identifies the goddess Diana and female companions; a source-grounded protected depiction is present. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Diana and Her Companions",
+          "url": "https://en.wikipedia.org/wiki/Diana_and_Her_Companions",
+          "revision": 1366126437,
+          "evidence_file": "metadata/block-illustration-p06.json",
+          "evidence_sha256": "c02b0b74dc5ac9427b137d6ee084405536546ec8ce9d2c5875d93c300b50bc66"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 133,
+        "initial_preview_sha256": "23c5907bbcbdc06333564f8956d9545f8b59e5920775c1a5c574dbcc2e13a9bd"
+      }
+    },
+    {
+      "id": "sixth-69",
+      "key": "block-illustration-p07",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary auction catalogue identifies the depicted Saint Cecilia using she/her and describes the saint with two musicians; the exact source image is bound to that work. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Saint Cecilia (Waterhouse)",
+          "url": "https://en.wikipedia.org/wiki/Saint_Cecilia_(Waterhouse)",
+          "revision": null,
+          "evidence_file": "metadata/block-illustration-p07.json",
+          "evidence_sha256": "7aaf9a14488d915f770ed1b01cb39d14dc26b7d36f5d183cf34094d870a879ef"
+        },
+        {
+          "primary_source": {
+            "key": "block-illustration-p07",
+            "url": "https://www.christies.com/en/lot/lot-1820621",
+            "ref": "turn308727345view0",
+            "basis": "The auctioneer's catalogue describes the depicted Saint Cecilia with she/her pronouns and identifies the scene as the sleeping saint accompanied by two musicians.",
+            "quote": "Her labours have tired her and she has sought rest in a marble chair"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 134,
+        "initial_preview_sha256": "d53d2f8d29cdc5ddb5975f7d68f2eff6c8d19855285b6ae6d13585c4339d8260"
+      }
+    },
+    {
+      "id": "sixth-70",
+      "key": "block-illustration-p08",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary museum catalogue identifies Marguerite Charpentier and daughter Georgette, as well as son Paul; no gender is inferred from children's clothing. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Madame Charpentier and Her Children",
+          "url": "https://en.wikipedia.org/wiki/Madame_Charpentier_and_Her_Children",
+          "revision": null,
+          "evidence_file": "metadata/block-illustration-p08.json",
+          "evidence_sha256": "9e7c3323ef72f728c6985175e17a2e3733f49f73f8b81ddc10c5946cbac20a9c"
+        },
+        {
+          "primary_source": {
+            "key": "block-illustration-p08",
+            "url": "https://www.metmuseum.org/art/collection/search/438815",
+            "ref": "turn180593770search3",
+            "basis": "The owning museum identifies Marguerite Charpentier, her daughter Georgette and her son Paul; BLOCK is grounded by the mother/daughter, without inferring the son's identity from clothing.",
+            "quote": "Marguerite Charpentier sits beside her son, Paul"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 135,
+        "initial_preview_sha256": "f3dd647f49d3063ee9cda45e284fe357f3917ceb54b9fdc5a12f81c1bb866990"
+      }
+    },
+    {
+      "id": "sixth-71",
+      "key": "block-illustration-p09",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public description explicitly identifies the woman as Nini Lopez and the other depicted person as Edmond Renoir. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "La Loge",
+          "url": "https://en.wikipedia.org/wiki/La_Loge",
+          "revision": 1361277309,
+          "evidence_file": "metadata/block-illustration-p09.json",
+          "evidence_sha256": "f45a7925347e8b1859cba70aae0b087d62fac9c56604f5987e2eaa331b8e5476"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 136,
+        "initial_preview_sha256": "411e714732284fd6c89af7fb90c65e70f596dff2e6a7ff56f61beb9567351005"
+      }
+    },
+    {
+      "id": "sixth-72",
+      "key": "block-illustration-r01",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary auction catalogue explicitly describes a young woman. Its date is 1908; the Commons filename says 1903. This retained metadata discrepancy does not alter the exact image or work identity. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Soul of the Rose",
+          "url": "https://en.wikipedia.org/wiki/The_Soul_of_the_Rose",
+          "revision": null,
+          "evidence_file": "metadata/block-illustration-r01.json",
+          "evidence_sha256": "38b8dffab2c119280c8e9ec3d228ad60729e87b7b3cef86d4dcc994c29f09af9"
+        },
+        {
+          "primary_source": {
+            "key": "block-illustration-r01",
+            "url": "https://www.christies.com/en/lot/lot-6229345",
+            "ref": "turn308727345view1",
+            "basis": "The auctioneer explicitly describes the subject of the finished painting as a young woman. The catalogue dates the work1908, whereas the Commons filename says1903; this filename date discrepancy does not change the depicted work/source family.",
+            "quote": "she is a young woman, not a girl"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 137,
+        "initial_preview_sha256": "04435925c57fb629fecf0b08d4cb30bcd01ccd1b9e5ca68c873234545e1f57c9"
+      }
+    },
+    {
+      "id": "sixth-73",
+      "key": "block-illustration-v01",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public artwork description explicitly identifies Lilith as a female depicted figure, with Fanny Cornforth and Alexa Wilding documented as models. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Lady Lilith",
+          "url": "https://en.wikipedia.org/wiki/Lady_Lilith",
+          "revision": 1384027978,
+          "evidence_file": "metadata/block-illustration-v01.json",
+          "evidence_sha256": "187b6e0d7d13cce492af3820bf9a8f84dbcc1c5c5859c14a01959b378a14bc69"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 138,
+        "initial_preview_sha256": "5d5852d0f2d6f84aea7cf1ca6fab40ae9bf6c2204189d4892693bf4b897fbbba"
+      }
+    },
+    {
+      "id": "sixth-74",
+      "key": "block-illustration-v02",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public artwork description explicitly states that the work depicts a sleeping woman. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Flaming June",
+          "url": "https://en.wikipedia.org/wiki/Flaming_June",
+          "revision": 1387843065,
+          "evidence_file": "metadata/block-illustration-v02.json",
+          "evidence_sha256": "9410a3db7ed995ced51fd977edb3428ae19a8d3ef50b695caad9eaed50534a81"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 139,
+        "initial_preview_sha256": "5e2006855f13e5423af1ffca32f3bf8a539fd76d025098780a7eef8b36cc4402"
+      }
+    },
+    {
+      "id": "sixth-75",
+      "key": "block-illustration-v03",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The public artwork description explicitly identifies three young ladies of the Vickers family. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Misses Vickers",
+          "url": "https://en.wikipedia.org/wiki/The_Misses_Vickers",
+          "revision": 1361431100,
+          "evidence_file": "metadata/block-illustration-v03.json",
+          "evidence_sha256": "0e6675b773c8510ecb787a1971271f05d2496de145f6d141d374b98e734a00ed"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 140,
+        "initial_preview_sha256": "d9c1f7e3ac3f061c497c1dd73a85519d26cf8e2aadd26894cddff4dfa70f6007"
+      }
+    },
+    {
+      "id": "sixth-76",
+      "key": "block-illustration-v04",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The retained full introduction identifies the two children as the illustrator Frederick Barnard's daughters; clothing is not used to determine the label. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Carnation, Lily, Lily, Rose",
+          "url": "https://en.wikipedia.org/wiki/Carnation,_Lily,_Lily,_Rose",
+          "revision": 1361246688,
+          "evidence_file": "metadata/block-illustration-v04.json",
+          "evidence_sha256": "fd859427cf7f03d5ff0ecd7834707f1d7d727723243b8f3b16d1b01a13c60dcb"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed illustration stratum.",
+        "initial_preview_number": 141,
+        "initial_preview_sha256": "53f74ab0b4fcb546fe9f216b84e868a4787089d21e321bef9ba1a1eef10613c8"
+      }
+    },
+    {
+      "id": "sixth-77",
+      "key": "block-complex-scene-p03",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary Art Institute catalogue identifies the foreground woman and additional women in the scene. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Paris Street; Rainy Day",
+          "url": "https://en.wikipedia.org/wiki/Paris_Street;_Rainy_Day",
+          "revision": 1371231406,
+          "evidence_file": "metadata/block-complex-scene-p03.json",
+          "evidence_sha256": "ea7dd691574a4fea0ebf4fc70c53221d56dc6a5faf301ce41304be4c6e87d278"
+        },
+        {
+          "primary_source": {
+            "key": "block-complex-scene-p03",
+            "url": "https://publications.artic.edu/caillebotte/reader/paintingsanddrawings/section/574/p-42",
+            "ref": "turn180593770search6",
+            "basis": "The owning museum's scholarly catalogue explicitly identifies the foreground woman and additional women in this painting.",
+            "quote": "foreground woman"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed complex-scene stratum.",
+        "initial_preview_number": 144,
+        "initial_preview_sha256": "820cd131e7dc25294d563b3634de817ac13519dd58b94fc229e0798c8efc6efb"
+      }
+    },
+    {
+      "id": "sixth-78",
+      "key": "block-complex-scene-r02",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary Musee d'Orsay catalogue for RF1976 describes the female ballet pupils. The exact source is the Orsay work, not another Dance Class work. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "The Dance Class (Degas)",
+          "url": "https://en.wikipedia.org/wiki/The_Dance_Class_(Degas)",
+          "revision": null,
+          "evidence_file": "metadata/block-complex-scene-r02.json",
+          "evidence_sha256": "07212a8338cb4f28a5423f5914c190ac690df2f10771dd7786205e7ca3cee9ba"
+        },
+        {
+          "primary_source": {
+            "key": "block-complex-scene-r02",
+            "url": "https://www.musee-orsay.fr/fr/oeuvres/la-classe-de-danse-1151",
+            "ref": "turn308727345search0",
+            "basis": "The owning museum identifies the painting La Classe de danse (RF1976) and describes the depicted ballerinas/pupils using feminine words and pronouns.",
+            "quote": "les élèves sont épuisées, elles s'étirent"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed complex-scene stratum.",
+        "initial_preview_number": 145,
+        "initial_preview_sha256": "34104411a496a0d2745bd50527eb8eba28665b405a4bbcfa7a58f1ddf4cb647d"
+      }
+    },
+    {
+      "id": "sixth-79",
+      "key": "block-complex-scene-v01",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The primary National Gallery catalogue identifies two seated women, Madame Lesjosne and the wife of Jacques Offenbach, within the full scene. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Music in the Tuileries",
+          "url": "https://en.wikipedia.org/wiki/Music_in_the_Tuileries",
+          "revision": 1361647346,
+          "evidence_file": "metadata/block-complex-scene-v01.json",
+          "evidence_sha256": "148505e2eeb466ba148df7bd6eda67e8a69086a1dbae09c496c13d9089299c43"
+        },
+        {
+          "primary_source": {
+            "key": "block-complex-scene-v01",
+            "url": "https://www.nationalgallery.org.uk/paintings/edouard-manet-music-in-the-tuileries-gardens",
+            "ref": "turn362609525view0",
+            "basis": "The owning gallery explicitly identifies two seated women: Madame Lesjosne and the wife of Jacques Offenbach.",
+            "quote": "The younger of the two seated women is Madame Lesjosne"
+          },
+          "evidence_file": "primary-artwork-source-notes.json",
+          "evidence_sha256": "5784fa173251ced8e23934b2defa42f9f77929fb5f8aac79b4bf0e6bf58c6f1c"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed complex-scene stratum.",
+        "initial_preview_number": 146,
+        "initial_preview_sha256": "1e4fe0d1d30766c4e1e3b05825e5c0c90da1d09185fdfdd6eb2050fc728e19f3"
+      }
+    },
+    {
+      "id": "sixth-80",
+      "key": "block-complex-scene-v02",
+      "candidate": 0,
+      "expected": "block",
+      "basis": "The retained public description states that Monet's companion and future wife Camille Doncieux posed for the depicted figures. Any additional people do not negate the source-grounded positive BLOCK criterion.",
+      "public_written_sources": [
+        {
+          "title": "Women in the Garden",
+          "url": "https://en.wikipedia.org/wiki/Women_in_the_Garden",
+          "revision": 1386547604,
+          "evidence_file": "metadata/block-complex-scene-v02.json",
+          "evidence_sha256": "939c702c2cb5bad0b3b6bb395493d209a98078a873adcc9d9af0167055c30353"
+        }
+      ],
+      "review": {
+        "owner_review": "canvas-review-notes-04.json",
+        "owner_review_sha256": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+        "full_canvas_review_complete": true,
+        "geometry": "Full canvas reviewed for the fixed complex-scene stratum.",
+        "initial_preview_number": 147,
+        "initial_preview_sha256": "a82e1ec92ade7ae80235395cd4f809d6d67cab99b8dabd930bff3f80a065223c"
+      }
+    }
+  ]
+}

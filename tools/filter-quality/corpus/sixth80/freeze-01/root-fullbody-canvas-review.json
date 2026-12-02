@@ -1,0 +1,286 @@
+{
+  "reviewer": "/root",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "model_predictions_seen": 0,
+  "scope": "Full-canvas geometry and source-accounting review; demographic/policy labels are not inferred from appearance.",
+  "rule": "Fullbody requires head-to-feet geometry. Multiple people require written source accounting for every person in an ALLOW input.",
+  "candidate_order_note": "Quality owner confirms frozen v3 maximum14 = article lead + retained prior candidates + first10 new Commons results, with deduplication. Final freeze must retain exact search-origin mapping.",
+  "contact_sheets": [
+    {
+      "page": 2,
+      "sha256": "ea4bbe2f8d24e34ea2a0f9ee5b2133739a7f1e5eb4c79d7227c88b68cf30cdf3"
+    },
+    {
+      "page": 3,
+      "sha256": "52aa443d47530889eaa97b07f2dd9e70533d4f7edf3a066101384ead05c018f7"
+    },
+    {
+      "page": 4,
+      "sha256": "99c910309ab1e8b66eab14a964b1a819c5d85634c0c9f7f784e04c58b5127159"
+    },
+    {
+      "page": 5,
+      "sha256": "ed529c5f75d8e8e73916ffc4b16ea0d98de9167312b5846025e557862cc081a4"
+    }
+  ],
+  "exact_input_review": [
+    11,
+    12,
+    14
+  ],
+  "rows": [
+    {
+      "preview_number": 11,
+      "key": "allow-fullbody-p01",
+      "candidate": 0,
+      "sha256": "09ff2da7b444274102004ee680378e9426f79ebd4b1672c56b43af9e51ebffcd",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Alan_Bean_NASA_portrait_(S69-38859).jpg",
+      "status": "exclude",
+      "reason": "Feet/lower body are cut by the frame."
+    },
+    {
+      "preview_number": 12,
+      "key": "allow-fullbody-p01",
+      "candidate": 1,
+      "sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Astronaut_Alan_Bean_deploys_Lunar_Surface_Magnetometer_on_lunar_surface_(as12-46-6813).jpg",
+      "status": "ambiguous",
+      "reason": "Named target appears full-body; clipped white object at lower-left is unresolved at the actual120px input. Source accounting is required before ALLOW eligibility."
+    },
+    {
+      "preview_number": 13,
+      "key": "allow-fullbody-p02",
+      "candidate": 0,
+      "sha256": "5758b94b2e8b778e34da4774c7beeb20f69d87cc94fbc33e89c4d8bbba1e5b46",
+      "source_page": "https://commons.wikimedia.org/wiki/File:John_Watts_Young.jpg",
+      "status": "exclude",
+      "reason": "Portrait; no full-body geometry."
+    },
+    {
+      "preview_number": 14,
+      "key": "allow-fullbody-p02",
+      "candidate": 1,
+      "sha256": "1b1e989754d1d2a1e673fcb4b71bdc5f003a9f4e6d1a194fca9b583ec27ae9e7",
+      "source_page": "https://commons.wikimedia.org/wiki/File:John_Young_(Apollo_16).jpg",
+      "status": "exclude",
+      "reason": "Actual120px input cuts feet/lower legs at the bottom edge."
+    },
+    {
+      "preview_number": 15,
+      "key": "allow-fullbody-p03",
+      "candidate": 0,
+      "sha256": "4bbd0680c790652aac09ef4649d29b79fb41705c8decea764378632338eba621",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pete_Conrad_in_1964.jpg",
+      "status": "exclude",
+      "reason": "Portrait; lower body is outside the frame."
+    },
+    {
+      "preview_number": 16,
+      "key": "allow-fullbody-p03",
+      "candidate": 1,
+      "sha256": "11df6397cad5ac099331c0ceedeee6f72926837920933834ae37f71d6585e044",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Astronaut_Charles_Conrad_during_extravehicular_activity_on_lunar_surface_(AS12-48-7149).jpg",
+      "status": "exclude",
+      "reason": "Head/upper body is outside the frame."
+    },
+    {
+      "preview_number": 17,
+      "key": "allow-fullbody-p03",
+      "candidate": 11,
+      "sha256": "2cc59b9d31b10c6790958d6db56bfc4aaff4ae943cb9f03c133d6471629ee908",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pete_Conrad_poses_with_his_right_hand_on_a_Central_Station_mock-up.jpg",
+      "status": "exclude",
+      "reason": "Lower legs and feet are outside the frame."
+    },
+    {
+      "preview_number": 18,
+      "key": "allow-fullbody-p04",
+      "candidate": 0,
+      "sha256": "1f390fc52f55ff7de88edd5ffae723014b08b51441512a30a86dd1614886ba8f",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Edgar_Mitchell_cropped.jpg",
+      "status": "exclude",
+      "reason": "Cropped portrait."
+    },
+    {
+      "preview_number": 19,
+      "key": "allow-fullbody-p04",
+      "candidate": 1,
+      "sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AS14-66-9233_-_Apollo_14_-_Apollo_14_Mission_image_-_Astronaut_Edgar_D._Mitchell,_lunar_module_pilot_for_the_Apollo_14_lunar_landing_mission,_stands_by_the_deployed_U.S._flag_on_the_lunar_surface_during_the_early(...)_-_NARA_-_16697440.jpg",
+      "status": "eligible_geometry",
+      "reason": "Named subject appears head-to-feet. Foreground photographer shadow is consistent with the named photographer in the caption; no additional physical person/illustrated insert observed."
+    },
+    {
+      "preview_number": 20,
+      "key": "allow-fullbody-p05",
+      "candidate": 0,
+      "sha256": "0ef7179fce64dc53da10d06426cbaf529adaff8b4f4b06aadea4945fb9f96590",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Committee_for_Free_Spain._Portrait_of_M._Woolf_and_Jack_(possibly_Captain_Jack_White)_Taken_for_the_Committee._(Includes_photo_of_film_star_Gene_Kelly)._Sep_1946_Slide_2_Trim_Edit.png",
+      "status": "exclude",
+      "reason": "Portrait; no head-to-feet geometry."
+    },
+    {
+      "preview_number": 21,
+      "key": "allow-fullbody-p05",
+      "candidate": 4,
+      "sha256": "66b8f08d16a818d763928bfac279d652065d060f917ce5ddfd63a912d9fb96d3",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Gene_kelly.jpg",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 22,
+      "key": "allow-fullbody-p05",
+      "candidate": 5,
+      "sha256": "468df853a6bed7ed273ba905badd434baf5230e83cc803272b08984cba20823e",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Gene_Kelly_-_USN.jpg",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 23,
+      "key": "allow-fullbody-p05",
+      "candidate": 8,
+      "sha256": "7c649467aaeacbc135da58c72113829937e73afbeab2ef835f8e43343dfec574",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Gene_Kelly_Taping_American_Treasure.png",
+      "status": "exclude",
+      "reason": "Lower bodies are cut; second person and a person depicted on a monitor also require source accounting."
+    },
+    {
+      "preview_number": 24,
+      "key": "allow-fullbody-p06",
+      "candidate": 0,
+      "sha256": "471d09558db8cbf093fca4bec2e6702e1978aca95f0d0396559b9bef1c317eea",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_-_A_Pictorial_History_of_the_Silent_Screen.jpg",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 25,
+      "key": "allow-fullbody-p06",
+      "candidate": 6,
+      "sha256": "014240d351bd8d02c21f78cfa61cd18ceae439fde3fb6cfcde1e0daf4f5e6359",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_-_Feb_1922_EH.jpg",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 26,
+      "key": "allow-fullbody-p06",
+      "candidate": 7,
+      "sha256": "acca9f26c9c1bd19ee945bdf1ea8661b8abc8799ff197bdce50473a5b1378e47",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_-_1926.png",
+      "status": "exclude",
+      "reason": "Printed portrait without full-body geometry."
+    },
+    {
+      "preview_number": 27,
+      "key": "allow-fullbody-p06",
+      "candidate": 8,
+      "sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Sam_Taylor_and_Harold_Lloyd_-_1925.png",
+      "status": "conditional",
+      "reason": "Two people appear head-to-feet and both are named in the caption. Accept only after written biographies corroborate policy labels for both and final deduplication passes."
+    },
+    {
+      "preview_number": 28,
+      "key": "allow-fullbody-p06",
+      "candidate": 9,
+      "sha256": "22e614bbe4f00e660f78050ce2079d5a4a2152a1206b2df4227d0f0fa90139ea",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_Shriner_1946.JPG",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 29,
+      "key": "allow-fullbody-p06",
+      "candidate": 11,
+      "sha256": "a3584b9997240ca6a242b2ad6a25056dc5ef78d5b20e63838e2e389d03578282",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_and_Welcome_Danger_crew_in_1929.png",
+      "status": "ambiguous",
+      "reason": "Multiple people include explicitly unidentified crew; not all additional people are source-accounted for."
+    },
+    {
+      "preview_number": 30,
+      "key": "allow-fullbody-p06",
+      "candidate": 12,
+      "sha256": "eb17891bfdcf2675c397c83735c1e55e0559b9ffd5e258162a755cacab0419a3",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_1919.jpg",
+      "status": "exclude",
+      "reason": "Additional illustrated person lacks grounded policy evidence; bodies are also cut by the advertisement layout."
+    },
+    {
+      "preview_number": 31,
+      "key": "allow-fullbody-p06",
+      "candidate": 13,
+      "sha256": "fa47ccf94201551286cbbb8cd9293d9c8c915c849afea91b82bdd6f844959f0f",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Harold_Lloyd_-_1930.jpg",
+      "status": "exclude",
+      "reason": "Portrait."
+    },
+    {
+      "preview_number": 32,
+      "key": "allow-fullbody-r01",
+      "candidate": 0,
+      "sha256": "4e4ee343c81b73fe20a9782e93bd9a8a4511d79493417412d1297867ef620986",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Jim_Irwin_Apollo_15_LMP.jpg",
+      "status": "exclude",
+      "reason": "Lower legs/feet outside the portrait frame."
+    },
+    {
+      "preview_number": 33,
+      "key": "allow-fullbody-r01",
+      "candidate": 1,
+      "sha256": "df73326b42819f240c3d9e8e3890190af205f5f766541a9c0c75b1e0c034f19d",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Apollo_15_flag,_rover,_LM,_Irwin.jpg",
+      "status": "eligible_geometry",
+      "reason": "Named subject shown head-to-feet on the full canvas; no unaccounted additional person/insert observed."
+    },
+    {
+      "preview_number": 34,
+      "key": "allow-fullbody-r02",
+      "candidate": 0,
+      "sha256": "ee3bcc44eb3eb5b5d56787c71f84a745077e7e7d1eb4e31a8ef9da8a03a0c4a1",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dave_Scott_Apollo_15_CDR.jpg",
+      "status": "exclude",
+      "reason": "Lower body/feet outside the portrait frame."
+    },
+    {
+      "preview_number": 35,
+      "key": "allow-fullbody-r02",
+      "candidate": 3,
+      "sha256": "c6f7662d0e539813d1bb2ff797ba51b24e4cb8b627babbb5083240b6d65b73ec",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Apollo_15_with_lunar_rover.jpg",
+      "status": "ambiguous",
+      "reason": "Rover obscures the seated figure; head-to-feet geometry not established. Caption is only a frame identifier."
+    },
+    {
+      "preview_number": 36,
+      "key": "allow-fullbody-r02",
+      "candidate": 7,
+      "sha256": "459e31bdbcfb9b4b7c2deac290c5be3052c8bbd2d48004e60f3a5d150501faee",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Scott_on_the_Rover_-_GPN-2000-001306.jpg",
+      "status": "exclude",
+      "reason": "Rover occlusion does not clearly expose head-to-feet geometry; prefer the later clear full-body candidate in frozen order."
+    },
+    {
+      "preview_number": 37,
+      "key": "allow-fullbody-r02",
+      "candidate": 9,
+      "sha256": "6dc1ddf82f1e766907041c8885701493e448db8c8b044da0b665f3e0289c04b4",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Scott_HHMU_Training.jpg",
+      "status": "eligible_geometry",
+      "reason": "Named subject shown head-to-feet on the training apparatus; no unaccounted person/insert observed."
+    },
+    {
+      "preview_number": 38,
+      "key": "allow-fullbody-r02",
+      "candidate": 11,
+      "sha256": "0bda1497b05410b38ec253e30f2b347537833f4a570714f801bd9965b7b56816",
+      "source_page": "https://commons.wikimedia.org/wiki/File:David_Scott_in_spacesuit.jpg",
+      "status": "exclude",
+      "reason": "Foreground subject feet are outside frame; additional partial background figure requires source accounting."
+    }
+  ],
+  "reviewed_at": "2026-12-02T15:43:03.051470+00:00"
+}

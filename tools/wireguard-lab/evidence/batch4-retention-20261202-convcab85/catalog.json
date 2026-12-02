@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:23:45.505353+00:00",
+  "owner": "/root/network",
+  "status": "BLOCKED_EXTERNAL_ARCHIVE_QUOTA",
+  "source_commit": "e989fd63f2368f987f23735664ddce4fcb858542",
+  "latest_managed_delivery_evidence_commit": "0e6e92263c75a19fb4919036a34d1e14b2e8be5d",
+  "archive": {
+    "bytes": 752979738,
+    "sha256": "bf3f0080315d18c197ded3f4784fff59ee7be4f201bc4f4e68297ef46d31d524",
+    "payload_bytes": 803755634,
+    "inventory_entries": 499,
+    "tar_members": 501,
+    "inventory_sha256": "7b4e76ec83a8bf0392274e15ea7edbc59aaea92967ce3284aacdde47a541b3c3"
+  },
+  "local_sources": {
+    "closed_exporter": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01",
+    "google_container": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-retention-01/batch4-reproducibility-20261202.tar.zst",
+    "mac_container": "/Users/m1/builds/_artifacts/pureline-network-batch4-convcab85-20261202/batch4-reproducibility-20261202.tar.zst"
+  },
+  "intended_remote": "dev_archive_crypt:archives/pureline/network-batch4-convcab85-e989fd63/batch4-reproducibility-20261202.tar.zst",
+  "remote_verified": false,
+  "encrypted_restore_verified": false,
+  "local_cross_host_container_verified": true,
+  "local_inventory_validation_is_not_cloud_restore": true,
+  "local_retirement_permitted": false,
+  "local_deleted": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "finished_at": "2026-12-02T17:06:55.680912+00:00",
+      "result": "Drive API 403 RATE_LIMIT_EXCEEDED",
+      "receipt": "mac-retention-receipt-attempt01.json",
+      "command": "mac-offload-command-attempt01.json"
+    },
+    {
+      "attempt": 2,
+      "authorization": "one bounded recovery after helper READY and exact object absent-at-read",
+      "finished_at": "2026-12-02T17:14:06.092931+00:00",
+      "result": "Drive API 403 RATE_LIMIT_EXCEEDED",
+      "receipt": "mac-retention-receipt.json",
+      "command": "mac-offload-command.json"
+    }
+  ],
+  "archive_writes_stopped": true,
+  "credentials_or_quota_changes": false,
+  "retry_scheduled": false,
+  "helper_ownership_released": true,
+  "terminal_process_receipt": "mac-terminal-processes-final.json",
+  "retention": "Keep all owned source/export environment and both containers pinned; no retirement until encrypted put/readback and restored full inventory verification are proven.",
+  "reproduction": "34 exact CPU wheels and source trees are in the container; reconstruct the omitted 896346899-byte exporter venv offline. Original shared runtime/models/banks are separate unchanged dependencies.",
+  "current_google_free_bytes": 3989311488,
+  "builder": {
+    "path": "tools/wireguard-lab/archive_closed_batch4.py",
+    "sha256": "da3a1cbaa59dc8363d40dc3dc9ea8376922fb11f0bdfe7fd2295a607fb562c4b"
+  }
+}

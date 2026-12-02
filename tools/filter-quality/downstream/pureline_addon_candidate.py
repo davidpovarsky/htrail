@@ -18,6 +18,7 @@ from local_image_filter.image.rewrite import create_failure_placeholder
 from downstream.process_pool import (BoundedProcessPool, InspectionFailure, InspectionTimeout,
                                      WORKER_FAILURE_CATEGORIES)
 from downstream.worker_protocol import decode_outcome
+from downstream.qualified_prompt_bank import selection_name
 from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.http_body_bounds import install_http_body_bounds
 from downstream.service_budget import ServiceBudget, ServicePolicy, BODY_COMPLETE_KEY, finite_number
@@ -44,6 +45,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
     def __init__(self):
         super().__init__()
         self.pool = None
+        self._prompt_bank_selection = None
         self.active_inspections = {}
         self.inspection_releases = {}
         self.release_requested = set()
@@ -68,6 +70,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             raise SystemExit(78)
 
     def create_runtime(self, settings):
+        if self._prompt_bank_selection is not None:
+            raise RuntimeError("prompt-bank-change-requires-new-parent-pool")
         if settings.section("proxy").get("fail_action") != "replace":
             raise RuntimeError("The bounded candidate requires fail-closed replacement")
         maximum = int(settings.section("proxy").get("max_body_bytes", MAXIMUM_IMAGE_BYTES))
@@ -75,6 +79,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             raise RuntimeError("Image body limit must not exceed the verified 4 MiB ceiling")
         if self.bounds is not None:
             self.bounds.maximum_bytes = maximum
+        self._prompt_bank_selection = selection_name(settings)
         return SimpleNamespace(settings=settings, selected_providers={"execution": ["isolated-process"]})
 
     async def running(self):
@@ -107,7 +112,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     def worker_command(self):
         return [sys.executable, str(PACKAGE / "downstream/pipeline_worker.py"),
-                str(self.runtime.settings.source_path or "")]
+                str(self.runtime.settings.source_path or ""),
+                "--qualified-prompt-bank", self._prompt_bank_selection]
 
     def _ready(self):
         return self.bounds is not None and self.pool is not None and not self.pool.closed

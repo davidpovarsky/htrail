@@ -4,6 +4,8 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -79,6 +81,59 @@ class ProductAssetControls(unittest.TestCase):
         self.manifest["sourceManifestSHA256"] = "0" * 64
         self.write_manifest()
         with self.assertRaises(assets.AssetError): assets.verify_bundle(self.bundle)
+
+    def test_changed_identity_error_identifies_exact_file(self):
+        root = self.bundle / (self.models[0]["resource"] + ".mlmodelc")
+        expected = self.models[0]["files"]
+        (root / "weights.bin").write_bytes(b"changed bytes")
+        with self.assertRaises(assets.AssetError) as caught:
+            assets.verify_tree(root, expected)
+        prefix = "Model file identity mismatch: "
+        self.assertTrue(str(caught.exception).startswith(prefix))
+        detail = json.loads(str(caught.exception)[len(prefix):])
+        self.assertEqual(detail["resource"], root.name)
+        self.assertEqual(detail["omittedDifferences"], 0)
+        row = detail["differences"][0]
+        self.assertEqual(row["status"], "changed")
+        self.assertEqual(row["path"], "weights.bin")
+        self.assertEqual(row["expected"], expected[0])
+        self.assertEqual(row["actual"], assets.inventory(root)[0])
+
+    def test_inventory_difference_distinguishes_missing_and_extra(self):
+        expected = [{"path": "missing", "bytes": 1, "sha256": "a" * 64}]
+        actual = [{"path": "extra", "bytes": 2, "sha256": "b" * 64}]
+        rows = assets.inventory_differences(expected, actual)
+        self.assertEqual([(row["path"], row["status"]) for row in rows],
+                         [("extra", "extra"), ("missing", "missing")])
+
+    def test_inspection_collects_all_models_without_staging(self):
+        resource = self.bundle / assets.RESOURCE_RELATIVE
+        resource.mkdir(parents=True)
+        for name in [assets.SOURCE_NAME, assets.BANK_NAME]:
+            shutil.copyfile(self.bundle / name, resource / name)
+        before = {path.relative_to(self.bundle).as_posix()
+                  for path in self.bundle.rglob("*")}
+        result = assets.inspect_raw(self.bundle)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["modelInferenceCalls"], 0)
+        self.assertEqual(len(result["models"]), 3)
+        self.assertTrue(all(not row["passed"] for row in result["models"]))
+        self.assertTrue(result["metadata"][0]["passed"])
+        self.assertFalse(result["metadata"][1]["passed"])
+        self.assertFalse(result["metadata"][2]["passed"])
+        after = {path.relative_to(self.bundle).as_posix()
+                 for path in self.bundle.rglob("*")}
+        self.assertEqual(before, after)
+
+    def test_inspection_cli_reports_nonzero_on_invalid_source(self):
+        command = [sys.executable, str(Path(__file__).with_name("pureline_native_assets.py")),
+                   "inspect-raw", "--repo-root", str(self.bundle)]
+        process = subprocess.run(command, capture_output=True, text=True, check=False)
+        self.assertEqual(process.returncode, 1)
+        result = json.loads(process.stdout)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["modelInferenceCalls"], 0)
+        self.assertEqual(result["sourceManifestSHA256"], assets.SOURCE_SHA)
 
     def test_duplicate_inventory_and_traversal_fails(self):
         root = self.bundle / (self.models[0]["resource"] + ".mlmodelc")

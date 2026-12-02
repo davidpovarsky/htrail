@@ -1,0 +1,11 @@
+{
+  "identifier": "trace-float16-ios17",
+  "exportMethod": "torch.jit.trace",
+  "precision": "float16",
+  "deploymentTarget": "iOS17",
+  "modelSizeBytes": 71735075,
+  "conversionSucceeded": true,
+  "verificationSucceeded": null,
+  "milOperations": {},
+  "staticShapes": true
+}

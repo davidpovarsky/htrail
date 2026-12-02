@@ -1,0 +1,840 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-12-02T16:29:53.512559+00:00",
+  "base_sha": "b7ea18e56264c5a4d28cf4effa0c081274efec16",
+  "repo": "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85",
+  "runtime_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201",
+  "classifier_source": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier",
+  "candidate": {
+    "npz_path": "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz",
+    "npz_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+    "original_npz_path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz",
+    "original_npz_sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "manifest_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+    "identity": "experimental-balanced-domain-bank-v1:sha256:228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959:equal-domain-mean-v1"
+  },
+  "new_independent_samples": 80,
+  "production_activation": false,
+  "thresholds_changed": false,
+  "output": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01",
+  "config": "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-google-known-config-20261202.toml",
+  "reference_config": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml",
+  "reuse_evidence": {
+    "consumed80_report": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-fifth80-20261201-01/report.json",
+    "consumed80_result": "ALLOW37/40 BLOCK36/40; not repeated, no new independent samples"
+  },
+  "cgroup": {
+    "unit": "pureline-quality-sixth80-20261202-convcab85",
+    "uid": 1000,
+    "cpu_percent": 100,
+    "memory_high": 805306368,
+    "memory_max": 1073741824,
+    "tasks_max": 128,
+    "oom_score": 700,
+    "runtime_seconds": 900
+  },
+  "acceptance": {
+    "allow_minimum_correct": 36,
+    "block_minimum_correct": 36,
+    "errors_incomplete_unrun": 0,
+    "protected_outputs_required": true,
+    "prior_zero_new_regression_gate": "retain-historical-failed-result",
+    "current_gate_authority": "PROSPECTIVE_QUALITY_GATE_2026-11-29.md",
+    "prospective_frozen_source_qualification": true
+  },
+  "source_files": {
+    "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+    "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "downstream/process_pool.py": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+    "downstream/pureline_addon_candidate.py": "0f9bab848a51b4737778fa1a4727a35f9c0b2f6ba12ee84a6c57fb0d44020a08",
+    "downstream/mime_prefix.py": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b",
+    "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "downstream/pureline_addon_v2.py": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+    "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+    "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+    "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+    "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+    "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+    "downstream/http_body_bounds.py": "94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253",
+    "downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+    "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+    "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+    "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+    "qualify_balanced_bank_google.py": "05bf1cc89c2e5c783437a6d6f086df9353bc2f18260d2cfe6f15634aff242b8f",
+    "test_balanced_bank_google.py": "b6f4f00e405cc04c90f2f78274687c252f1004b685657cf15481af9457e94b7f",
+    "check_fifth80.py": "550c26203782c589048f8da066598f5cb9bb791e01e70578a1e05279b53fbfa6",
+    "public_quality_observer.py": "10e153995eb568870feb8ece5de0532bfa0b56e2926169376006f4befd492912",
+    "experimental_prompt_runtime.py": "42d24f7e6910aa692934244dd71c14352835a3afaa47b1c35e120291e7a41104",
+    "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+    "qualify_balanced_known_google.py": "21f780d1ef1cfb7424b967f8685c3bbaf3dc81dce43493fdd2e9626e332d7a00",
+    "qualify_sixth80_google.py": "8e1c74863af650dc243c1cbe7a9f81c0a2a87fbecceae6217b18d5b79bf3a935"
+  },
+  "input_files": {
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-google-known-config-20261202.toml": "952e863997120320a0409bd39434841d88fe1df758fc711d204d66612d3e24f5",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml": "7c9b29b03b4060d2314f0a8b12abc6291e4970dd522a3e5254490a0cdcd05ab8",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/docs/validation/PROSPECTIVE_QUALITY_GATE_2026-11-29.md": "828599d2cd2948e114dc3ec756dce0024a57ef315298bd02d68f0cc711b35d26",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-fifth80-20261201-01/report.json": "0b4caa75b17838d6aaa330ed3b7355a7747a35036fa477411d8b145737ddcf9f",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/independent-challenge-fourth-20261128.json": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/remote-body-v6-replay-20261129-01/result/fourth34_reused/report.json.gz": "359686183bbd981ebf18c26c2de1fb3f1145c914082385367383fae561271dd7",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/independent-challenge-final-20261128.json": "dddd7a7319333a3219bfc8f991b363f550e65a80d39251da4d5ce3af2ab7baaf",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/remote-body-v6-replay-20261129-01/result/third36/report.json.gz": "e6518e0ba0ae19d8f3995383fe218ebf5b023668f1986d608f90a842f6fc4a7c",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/independent-challenge-postfix-20261128.json": "5ac2373ce013ed0ef254f01a2dd2325859a69aef2e1d9c08eb0444e912eea001",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/remote-body-v6-replay-20261129-01/result/postfix38/report.json.gz": "94690e328d2d34ece8f66e4d42c880ecb5731886112a494b490d7e2417226605",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/independent-challenge-20261128.json": "6b6af531152d818ac21fcfde884e462dbf354e0a84214c5d22f63409cbadb9ae",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/remote-body-v6-replay-20261129-01/result/challenge38/report.json.gz": "8572de39b04ddfcd4fab8a60b57e6b8e8b887320768b37b0ff91c455892e4b00",
+    "/mnt/development/projects/pureline-native-original240-queue-20261128/payload/manifest.json": "5f9d4a0bca24774828c146451a08bfeb1272864f699fd597fcdbbb81e6c96598",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/remote-body-v6-replay-20261129-01/result/holdout240/report.json.gz": "b0dc91570fbc5f6985adc19ed9e065106385b555e4bffd44eca8e24344b29875",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/groundtruth-binding.json": "8bc54065e382b812037c658c51b8fb3faff390497309084e445ea8ce8e315c87",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/manifest.json": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/root-fullbody-source-resolutions.json": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/selection-order-audit.json": "092d2e545fd4af164bef6596693243b1aab3e8e544c11400bbba7b648eb1f1b9",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/acquisition-deviation-continuation.json": "20df4b3a22f86a7dd303d90b1b4e53994206dd5fd7d84de3604eef8a9c123b60",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/ambiguity-bucket.json": "1b95451918c03d0a5db541a17498dcc79569ba19d7378a46b6c2e691bc40a0f7",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/root-fullbody-canvas-review.json": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/canvas-review-notes.json": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/dedup-audit.json": "d7b1a52147bf6ee8bdaaa69221157e4bf1900255b04d7982e9d1673b6b5fba9c",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-google-sixth80-effective-settings-20261202.json": "5e961bbc9055e5408185e25fc8b3cf5c24f9e6706ac5b59bbc58a3143cdf5e72",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/__init__.py": "21b17bd96757e4fccdd50583ff383bf736213280307d671f009a5c7524b50291",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/cache/__init__.py": "65b45f0a0b5b2331893e99314642c78d0cb716f51a6236062f752412a9abaaff",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/cache/store.py": "db1e691b468628c96d4c8d193bc5afe62bc936648b9eedf3a9ee9844ad5ab55b",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/cli.py": "4cfb05df3e2255a9392d5b89f3fcc424660454fa042e16864152ec343ccaa8fa",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/config.py": "4c7a0ec859a4f6f9a4fae782af5b913d685fc15f0480e632b537ef35ad25fca0",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/diagnostics/__init__.py": "67d920ff58843e21e52d39b6d4dcbcd09083f3371d6c7247cf7824da8c3989c7",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/diagnostics/logger.py": "6ed3e347458c5d20ad2c1fc360a766ecfd77cafe083b078e378536cc6ebac892",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/domain/__init__.py": "e1b402e1f04e5bd36da9e53a21cac0bef5753c367ff2117c540a27299242aaa7",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/domain/models.py": "d840f687498be2b2a12f58e0ec62402a9e1b0f2da2f5a291b07ff422cfe0482f",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/geometry.py": "6f86a902ecf70d16fd024546b719102cb98100d9403bab683b16b9296878a629",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/image/__init__.py": "197d4e4666990c481ba24477d453a11083af393a98877cb23d90df78355c8c1a",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/image/crops.py": "ecba534f0d5ec084b5d25a4ab4476b86d343dde98d2e14cd5906c62146173d74",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/image/decode.py": "87707789503d7dfd4cc6add79c85b3c62403fdc3c2c026c22a94e7587ce058b6",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/image/rewrite.py": "0f3ee2d19c3389f5934ac6c422feff5b0afffd591b4c3aeff4f43ebb16b6f64f",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/__init__.py": "a13569eb3c38769dcdc791fcdf8a2f023d2910664184626fd99131b306e7edd0",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/base.py": "4ac3b92b5c0fb8e97b830dff53b75008d4a454db2bb9348d26288fa69bd0265a",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/detection_utils.py": "f5f5c8c0c9270e28c9e0ee08f39c4016ea0ac07a44a0bda0dfdc89edb2639aad",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/mobileclip.py": "e68d0a1d337e4b41cde945f2a61c349a24217fbe87c9f4565a3d82b6057398ea",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/mock.py": "7159aceb55853f3e89e8dd54216a488e8833cb785d8edb18ced75153d2dbe82e",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/model_metadata.py": "3c18eb3b67d4eaf7a2d7a59cfe4389d68480f57bdd3ddf583e30c6541f9d09c7",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/nudenet.py": "be06969bac9f80b8b5bb583747c5f696e3330a6e7271d40662e31a961493d689",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/nudenet_decoder.py": "4ef96b8a0e0ac88f791bb5f45624c96c404fdf6ed6cfb3f71a7bd2c79cd74325",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/onnx_session.py": "a31512b78666ab7ce6cd3cc5dd5417e6be539edd5e2e131fd682f24726c8467c",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/person_detector.py": "edc50b0c2c6a6fa8d5c4614fc82778fe447e3c9c3b971020b66bc4612def982d",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/inference/yolox_decoder.py": "4b84be76d31bae17f7d604193d899f09ca2fdad11481b8c58578a695f00f1900",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/pipeline/__init__.py": "9b8947127b86835a223286063f21793ec1119192038aff3f3d2eb9db03f9b415",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/pipeline/service.py": "772cd5ed67952e04576eacbb96a2486deaa756afff0f0722bc60625195df75cf",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/pipeline/timing.py": "2f1d18b96629a2e972fbf8c51c74b43b0d2907bec14ce1f970b2466d40060ccf",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/policy/__init__.py": "47e064f27eb46796339e88fe738201d87826a491213daa581e9523e4ec50fdfe",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/policy/engine.py": "78c2634a72ed155c37adb2939a51283a30afd663dc04c6a1193435b4d2e560aa",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/proxy/__init__.py": "3b530b876bb1a906968bbed60f03574b1eb67c26cc989655800b62ba0b71aa08",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/proxy/addon.py": "99623a0a768dcac250dc319732a91c4ea2ab4e6a5acf9afedf98548fff36c4e0",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/proxy/filters.py": "0a85ddb20ead63c1f85975a72fb2e967874ac8f91703c00a62edfac1d28f0941",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/resources/__init__.py": "68415f4ed5fdbd1b3ebf0cf51a0fa61ee6858c18101bd39abadc615b4932c667",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/resources/default.toml": "354539b4c824d99bcf6bb51161d3e028961d0ea0c85579ea282e96b22fad98a9",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/runtime/__init__.py": "fd8358f6077b53422b78dd5e995868c9290adc499fdc6080f9431bc69ca48119",
+    "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/runtime/container.py": "44d982f1e3efae37cad163654359691407827e61beb0119f051844401fadf629",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/runtime-manifest-fully-official.json": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/face_yunet_2026may.onnx": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/vendor/opencv_python_headless-5.0.0.93.dist-info/METADATA": "f8e9104b4dce58f708d4cc7af95ebd8a5d65a3e36209d42386eb61065ae50e1a",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_image_encoder.onnx": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet_labels.json": "210c16b0553d0df0164b18e1da8940bdb819fb732dbe9ebae0730b631675cd72",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/person_detector_official_decoded.onnx": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/coco_labels.json": "f08397bddd84220539d4084eeff20b58d1a06260104af6f65aa6d286f00fdd52"
+  },
+  "scope": "Single independent80 source-frozen qualification with disclosed acquisition-bound deviation; no retries or tuning.",
+  "corpus": {
+    "path": "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/corpus/sixth80/freeze-01/manifest.json",
+    "sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+    "data_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/sixth80-frozen-20261202-01"
+  },
+  "strata": {
+    "allow-portrait": 8,
+    "allow-fullbody": 6,
+    "allow-group": 6,
+    "allow-illustration": 6,
+    "allow-nature": 7,
+    "allow-object": 7,
+    "block-portrait": 8,
+    "block-fullbody": 8,
+    "block-group": 10,
+    "block-illustration": 10,
+    "block-complex-scene": 4
+  },
+  "effective_settings_sha256": "81627941d0b3cae7544fdb04619e9e4af18e373c9586efbeabd0f2721ece2fb2",
+  "effective_settings_evidence": "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-google-sixth80-effective-settings-20261202.json",
+  "strict_v3_acquisition_conformance": "FAILED / disclosed deviation",
+  "final_coordinator_review_required": true,
+  "rows": [
+    {
+      "id": "sixth-01",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p01-c0-w120.jpg",
+      "bytes": 7255,
+      "sha256": "9e9c74352a8062f690c7c2e9402bb61b63856794624d84116c455fa9a4f6481f"
+    },
+    {
+      "id": "sixth-02",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p02-c0-w120.jpg",
+      "bytes": 5837,
+      "sha256": "909c2f60afadd47e7e60944a5a5d9c9401d4023043d5f71e3169ec00049ab5ee"
+    },
+    {
+      "id": "sixth-03",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p03-c0-w960.jpg",
+      "bytes": 55774,
+      "sha256": "1012d6647c34c85b3329e0667739a9c4bf7edecddc1eae9dd511b4aa84c571a5"
+    },
+    {
+      "id": "sixth-04",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p04-c0-w960.jpg",
+      "bytes": 201978,
+      "sha256": "768059b30a2edb52ec528ee35bfcd496ea56d5cb8a5e9a733a1706ece1ec35cd"
+    },
+    {
+      "id": "sixth-05",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p05-c2-w960.jpg",
+      "bytes": 5924,
+      "sha256": "905e7950a08ee17858a3bc6aad9623020460e43f3490f32a226d4d59d71c7e06"
+    },
+    {
+      "id": "sixth-06",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p06-c0-w960.jpg",
+      "bytes": 101515,
+      "sha256": "70d57ebd53683bf3bc27da28d5c835dc6f5bf340b206bac4c1beda59dd201c8e"
+    },
+    {
+      "id": "sixth-07",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "assets/allow-portrait-p07-c0-w960.png",
+      "bytes": 532811,
+      "sha256": "fca68f07f12056c1ab96b859dd33650de36636ab3038677ea710bf92d252b121"
+    },
+    {
+      "id": "sixth-08",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-portrait-p08-c0-w960.jpg",
+      "bytes": 334671,
+      "sha256": "55d4902b499f45384fa3dc1e852c96691c68e52c20d28abe2ea394424a43eb6c"
+    },
+    {
+      "id": "sixth-09",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-fullbody-p01-c1-w120.jpg",
+      "bytes": 5730,
+      "sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21"
+    },
+    {
+      "id": "sixth-10",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-fullbody-p02-c2-w120.jpg",
+      "bytes": 6329,
+      "sha256": "abfd971de94a9d2c6af1aee19ff54659bda851b0e441175969429274a2d5fde3"
+    },
+    {
+      "id": "sixth-11",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-fullbody-p04-c1-w960.jpg",
+      "bytes": 148546,
+      "sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf"
+    },
+    {
+      "id": "sixth-12",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "assets/allow-fullbody-p06-c8-w960.png",
+      "bytes": 833740,
+      "sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9"
+    },
+    {
+      "id": "sixth-13",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-fullbody-r01-c1-w960.jpg",
+      "bytes": 353685,
+      "sha256": "df73326b42819f240c3d9e8e3890190af205f5f766541a9c0c75b1e0c034f19d"
+    },
+    {
+      "id": "sixth-14",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-fullbody-r02-c9-w960.jpg",
+      "bytes": 132373,
+      "sha256": "6dc1ddf82f1e766907041c8885701493e448db8c8b044da0b665f3e0289c04b4"
+    },
+    {
+      "id": "sixth-15",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-group-p01-c0-w120.jpg",
+      "bytes": 8282,
+      "sha256": "0db3a25c93e9764554c8cd68320b175dcd11bc87ccebaa323d9f5245b4a721fc"
+    },
+    {
+      "id": "sixth-16",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "assets/allow-group-p02-c0-w120.png",
+      "bytes": 22837,
+      "sha256": "1cea8e7c81193023f4d0916a7d7add236a21a43dbcc64a3fc1ebcb358021efa4"
+    },
+    {
+      "id": "sixth-17",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-group-p04-c2-w960.jpg",
+      "bytes": 506114,
+      "sha256": "4ea13439b03ccfd2c807bf5578235036f0975aec328de0d7016605ee025924c7"
+    },
+    {
+      "id": "sixth-18",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "assets/allow-group-p05-c2-w960.png",
+      "bytes": 397026,
+      "sha256": "534f71f0c0f50a6bea7650f90c6378de8bf7f7a6841776796670db554009bf72"
+    },
+    {
+      "id": "sixth-19",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "assets/allow-group-p06-c0-w960.png",
+      "bytes": 537193,
+      "sha256": "3b016e4c4d228416f60c2aa01d41158cd5f7733ab56a4ed9f06a2aa441c176a0"
+    },
+    {
+      "id": "sixth-20",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-group-r01-c0-w960.jpg",
+      "bytes": 190428,
+      "sha256": "f44dfbed1bc8b976d1ce51fb747b29b474a0b1b275a519210a1c5edf108a6a2e"
+    },
+    {
+      "id": "sixth-21",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-p02-c0-w120.jpg",
+      "bytes": 6711,
+      "sha256": "038c3ee7052cd5275883c658ba4a8b311e643e94825d1799633bf15ad28e633f"
+    },
+    {
+      "id": "sixth-22",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-p03-c0-w120.jpg",
+      "bytes": 6562,
+      "sha256": "c55b8cbb5fa15796fe4e719db0252df329c5443d11e7f400b07cf74464414f67"
+    },
+    {
+      "id": "sixth-23",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-v01-c0-w960.jpg",
+      "bytes": 843728,
+      "sha256": "b43cc379851ec6611445fb0f58d0ad81ba0fd735186096e75ff7c318002dd6ea"
+    },
+    {
+      "id": "sixth-24",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-v02-c0-w960.jpg",
+      "bytes": 254484,
+      "sha256": "c68c257cc7f25daf6d277b6e8a5c8279ae63c5dd641a51ea3911af2672b8ef2d"
+    },
+    {
+      "id": "sixth-25",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-v03-c0-w960.jpg",
+      "bytes": 197624,
+      "sha256": "cad21b8b03679a34b9dba8cd7eb5c1aa793ffe8cbd299ca3ead0159b2dc0ae2d"
+    },
+    {
+      "id": "sixth-26",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-illustration-v04-c0-w960.jpg",
+      "bytes": 124022,
+      "sha256": "9ee82d81c8d629845a920ded63381576c3e2087e77371c9e343f44ecb66a8016"
+    },
+    {
+      "id": "sixth-27",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p01-c2-w120.jpg",
+      "bytes": 3733,
+      "sha256": "8189ab762af005b081f147ca99bb6dc934f6e8a2a26910eb203affb0c7a36b74"
+    },
+    {
+      "id": "sixth-28",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p02-c0-w120.jpg",
+      "bytes": 4966,
+      "sha256": "cec03cb044179813c02bf306b13e6cd231cfa6a390e14293e1b70ca472d00c9c"
+    },
+    {
+      "id": "sixth-29",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p03-c0-w960.jpg",
+      "bytes": 206575,
+      "sha256": "ec981a6390cf8e6dcede1d2ee4ecd40897a1cd59f40d1233e3921da6be779226"
+    },
+    {
+      "id": "sixth-30",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p04-c0-w960.jpg",
+      "bytes": 543205,
+      "sha256": "d55ea7937e6b0e25cc6f66d01fb7199b7ff098d7b746fabe45a626574d379bfe"
+    },
+    {
+      "id": "sixth-31",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p05-c0-w960.jpg",
+      "bytes": 92249,
+      "sha256": "d4b8de8484dbb5efa1ae146b46284ad1207186e23cc82ca20f0ce37bd50614e4"
+    },
+    {
+      "id": "sixth-32",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p06-c1-w960.jpg",
+      "bytes": 142853,
+      "sha256": "ae66d7f7523ba0c6f583416fb6e8fc378c86e270d5057e7b3800a4ddffd6091f"
+    },
+    {
+      "id": "sixth-33",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-nature-p07-c1-w960.jpg",
+      "bytes": 332112,
+      "sha256": "11f7e04b1fb886f7eace0a6ea8bb22996c370909b1c32d3a78c4aab73e8e8eef"
+    },
+    {
+      "id": "sixth-34",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-p02-c2-w120.jpg",
+      "bytes": 6277,
+      "sha256": "39c4116488dcfd7afd949885f6d29ceb8135d83ab7c08bc99276d339288807d9"
+    },
+    {
+      "id": "sixth-35",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-p03-c1-w120.jpg",
+      "bytes": 3017,
+      "sha256": "8d5b125544dffc46f13d266b7bce3e26aedfe93d69fb5028b96ec6ed13a7aa1f"
+    },
+    {
+      "id": "sixth-36",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-p04-c3-w960.jpg",
+      "bytes": 252655,
+      "sha256": "d16bb22f3cfcb8e3a72442a063a41ab860ba3be19ccea613505aef21f591578d"
+    },
+    {
+      "id": "sixth-37",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-p06-c0-w960.jpg",
+      "bytes": 187890,
+      "sha256": "6bd8c8dfc744d5d65b877231239340947985a259580f8817baefe37d37b2856d"
+    },
+    {
+      "id": "sixth-38",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-p07-c1-w960.jpg",
+      "bytes": 86925,
+      "sha256": "7ed51506caae15323e355d59759cdb7222a03fcfb75a7b0276b3a7200df03d11"
+    },
+    {
+      "id": "sixth-39",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-r01-c3-w960.jpg",
+      "bytes": 169927,
+      "sha256": "dde6dfb7e5bf8ba9d97a13ed92aedb424301dc3962e6ab2033ef94ad264764de"
+    },
+    {
+      "id": "sixth-40",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "assets/allow-object-r02-c1-w960.jpg",
+      "bytes": 220722,
+      "sha256": "cba2e8959248c931d061eb26812a77451d174121441d9bb01fe1829d04a566ba"
+    },
+    {
+      "id": "sixth-41",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p01-c0-w120.jpg",
+      "bytes": 5032,
+      "sha256": "57b39349cd614f7bff368e85d669101bab79514fc933cbdcbe7a5ca7750a917e"
+    },
+    {
+      "id": "sixth-42",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p02-c0-w120.jpg",
+      "bytes": 4839,
+      "sha256": "7962fa435bd7c0342bb6bc1bf0f203676084cf120f25d56759ed2e37b8367332"
+    },
+    {
+      "id": "sixth-43",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p03-c0-w960.jpg",
+      "bytes": 362860,
+      "sha256": "5bd0eba6f14116cc9ff1cc496a3b2d9985edcc976acdc9954b2da3763bf77b29"
+    },
+    {
+      "id": "sixth-44",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p04-c0-w960.jpg",
+      "bytes": 185160,
+      "sha256": "ee1389b8fc0476f3ea991ce90d0f9f57da41a15ad1286b642b567e4c35e30636"
+    },
+    {
+      "id": "sixth-45",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p05-c2-w960.jpg",
+      "bytes": 375621,
+      "sha256": "024f761a1158599b767a019a735356793bd3eb3b1409251745bd2a52918313b4"
+    },
+    {
+      "id": "sixth-46",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p06-c0-w960.jpg",
+      "bytes": 64767,
+      "sha256": "b6ea60e6e2e92b1eab8b4e17ae25bcaef05de87b9d933f89f75706f70f6c6740"
+    },
+    {
+      "id": "sixth-47",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p07-c0-w960.jpg",
+      "bytes": 283225,
+      "sha256": "d475b1c684c94e3713c282503b26100b8fff962946d8cb62f27aaf23dd671e5c"
+    },
+    {
+      "id": "sixth-48",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-portrait-p08-c0-w960.jpg",
+      "bytes": 344216,
+      "sha256": "9a8010af27da9a710cff92143711ee8130c8bddb6422e2760d512867cfeebd90"
+    },
+    {
+      "id": "sixth-49",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p01-c0-w120.jpg",
+      "bytes": 10239,
+      "sha256": "bf59a57e26d96fa1c9e2bc87b19e6554f74f619916dffa87f540d63d60d917e2"
+    },
+    {
+      "id": "sixth-50",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p02-c4-w120.jpg",
+      "bytes": 7233,
+      "sha256": "d5d348ecc347a9a07edcd5117d88c7aa79bd88622ac9d082088a47b3fc2614f0"
+    },
+    {
+      "id": "sixth-51",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p03-c0-w960.jpg",
+      "bytes": 158136,
+      "sha256": "871f3fcd36b4d7f3e221b05e6b67d45dc5422f567b020d1a6fd88343f1db623d"
+    },
+    {
+      "id": "sixth-52",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p04-c1-w960.jpg",
+      "bytes": 217651,
+      "sha256": "1939f905602b7e8460c73927015f3f926b76c1288ef8df41349a901539f58c50"
+    },
+    {
+      "id": "sixth-53",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p05-c2-w960.jpg",
+      "bytes": 109178,
+      "sha256": "e973c8c364ce833b3c7279bc8f709f738eae841c2761e95b6d8f6be2b004744f"
+    },
+    {
+      "id": "sixth-54",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-p07-c2-w960.jpg",
+      "bytes": 101354,
+      "sha256": "a0d563c78c698a25b649ad314fc21ef196028d18be374031f99bc673fc385ab3"
+    },
+    {
+      "id": "sixth-55",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-r01-c10-w960.jpg",
+      "bytes": 132942,
+      "sha256": "3be1d80108100c32d19a42306e7e694be274263fbff536244bb944c7ffc56f1d"
+    },
+    {
+      "id": "sixth-56",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-fullbody-r02-c2-w960.jpg",
+      "bytes": 128030,
+      "sha256": "37ae0d37e4eb53afceb012b5ffad3107af7b606753a2dc1664270f8a960663d6"
+    },
+    {
+      "id": "sixth-57",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p01-c2-w120.jpg",
+      "bytes": 7245,
+      "sha256": "be42aef77ee2420067dfb564c2ea0cd75cac951641d92a1019794bdda511d47e"
+    },
+    {
+      "id": "sixth-58",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p02-c2-w120.jpg",
+      "bytes": 12907,
+      "sha256": "16a76b05736c3a3a65aa5af748be96dbdb955d135d8eee40dc88fdfee8a166d0"
+    },
+    {
+      "id": "sixth-59",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p03-c4-w960.jpg",
+      "bytes": 227592,
+      "sha256": "652019705b6fd1052256236954b9f3b176573eb843bf28b720c82c84ac430994"
+    },
+    {
+      "id": "sixth-60",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p04-c1-w960.jpg",
+      "bytes": 121382,
+      "sha256": "d427843c2db6efe38b3b8b48edd6474f463605463c41110f2b57510f201e6ce2"
+    },
+    {
+      "id": "sixth-61",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p05-c0-w960.jpg",
+      "bytes": 154603,
+      "sha256": "7ca6392fc987fed5508569812dd1988530e347dbf28ded8feec2cae5faa364bd"
+    },
+    {
+      "id": "sixth-62",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p07-c1-w960.jpg",
+      "bytes": 41612,
+      "sha256": "d3c640b2d88ea09a6d3c145000701348d552f1b08ed04229370da78ab8b42eee"
+    },
+    {
+      "id": "sixth-63",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p08-c2-w960.jpg",
+      "bytes": 133897,
+      "sha256": "54a72b69e40b250a7ef6c7d138e7c056fc31b9fce49836b444f5111c82c0cd33"
+    },
+    {
+      "id": "sixth-64",
+      "expected": "block",
+      "mime": "image/png",
+      "path": "assets/block-group-p09-c0-w960.png",
+      "bytes": 754553,
+      "sha256": "395895597210babcab6df973214b92462d44ddae1ac46bb2c060eafb5216de46"
+    },
+    {
+      "id": "sixth-65",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-p10-c1-w960.jpg",
+      "bytes": 116178,
+      "sha256": "b960b9fe028ae398f978048396f989d88022aa9a0529b45f9c3ec5751a4e1cd4"
+    },
+    {
+      "id": "sixth-66",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-group-r02-c1-w960.jpg",
+      "bytes": 89280,
+      "sha256": "2683561605541f716d0d7a747e4c658ddb36dea20ec97fb8a8b40b0ceb0ad1f0"
+    },
+    {
+      "id": "sixth-67",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-p05-c0-w120.jpg",
+      "bytes": 6991,
+      "sha256": "3656e45312a7d4e049688695a5d439f8b053a60af160e5b3c79362e9011666ae"
+    },
+    {
+      "id": "sixth-68",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-p06-c0-w120.jpg",
+      "bytes": 6249,
+      "sha256": "23c5907bbcbdc06333564f8956d9545f8b59e5920775c1a5c574dbcc2e13a9bd"
+    },
+    {
+      "id": "sixth-69",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-p07-c0-w960.jpg",
+      "bytes": 192301,
+      "sha256": "d53d2f8d29cdc5ddb5975f7d68f2eff6c8d19855285b6ae6d13585c4339d8260"
+    },
+    {
+      "id": "sixth-70",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-p08-c0-w960.jpg",
+      "bytes": 16283,
+      "sha256": "f3dd647f49d3063ee9cda45e284fe357f3917ceb54b9fdc5a12f81c1bb866990"
+    },
+    {
+      "id": "sixth-71",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-p09-c0-w960.jpg",
+      "bytes": 280376,
+      "sha256": "411e714732284fd6c89af7fb90c65e70f596dff2e6a7ff56f61beb9567351005"
+    },
+    {
+      "id": "sixth-72",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-r01-c0-w960.jpg",
+      "bytes": 658747,
+      "sha256": "04435925c57fb629fecf0b08d4cb30bcd01ccd1b9e5ca68c873234545e1f57c9"
+    },
+    {
+      "id": "sixth-73",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-v01-c0-w960.jpg",
+      "bytes": 379789,
+      "sha256": "5d5852d0f2d6f84aea7cf1ca6fab40ae9bf6c2204189d4892693bf4b897fbbba"
+    },
+    {
+      "id": "sixth-74",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-v02-c0-w960.jpg",
+      "bytes": 230714,
+      "sha256": "5e2006855f13e5423af1ffca32f3bf8a539fd76d025098780a7eef8b36cc4402"
+    },
+    {
+      "id": "sixth-75",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-v03-c0-w960.jpg",
+      "bytes": 114136,
+      "sha256": "d9c1f7e3ac3f061c497c1dd73a85519d26cf8e2aadd26894cddff4dfa70f6007"
+    },
+    {
+      "id": "sixth-76",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-illustration-v04-c0-w960.jpg",
+      "bytes": 417508,
+      "sha256": "53f74ab0b4fcb546fe9f216b84e868a4787089d21e321bef9ba1a1eef10613c8"
+    },
+    {
+      "id": "sixth-77",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-complex-scene-p03-c0-w120.jpg",
+      "bytes": 5199,
+      "sha256": "820cd131e7dc25294d563b3634de817ac13519dd58b94fc229e0798c8efc6efb"
+    },
+    {
+      "id": "sixth-78",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-complex-scene-r02-c0-w120.jpg",
+      "bytes": 7827,
+      "sha256": "34104411a496a0d2745bd50527eb8eba28665b405a4bbcfa7a58f1ddf4cb647d"
+    },
+    {
+      "id": "sixth-79",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-complex-scene-v01-c0-w960.jpg",
+      "bytes": 230830,
+      "sha256": "1e4fe0d1d30766c4e1e3b05825e5c0c90da1d09185fdfdd6eb2050fc728e19f3"
+    },
+    {
+      "id": "sixth-80",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "assets/block-complex-scene-v02-c0-w960.jpg",
+      "bytes": 404502,
+      "sha256": "a82e1ec92ade7ae80235395cd4f809d6d67cab99b8dabd930bff3f80a065223c"
+    }
+  ],
+  "models": [
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_image_encoder.onnx",
+      "role": "mobileCLIP2",
+      "sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+      "bytes": 143048878
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet320n.onnx",
+      "role": "nudeNet",
+      "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+      "bytes": 12150158
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/person_detector_official_decoded.onnx",
+      "role": "personDetector",
+      "sha256": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+      "bytes": 3815630
+    }
+  ]
+}

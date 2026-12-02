@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-02T16:27 UTC",
+  "method": "Unauthenticated read-only GET to public GitHub REST API",
+  "check_run_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143606308190",
+  "http_status": 200,
+  "id": 143606308190,
+  "status": "completed",
+  "conclusion": "cancelled",
+  "output": {
+    "title": null,
+    "summary": null,
+    "text": null,
+    "annotations_count": 2,
+    "annotations_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143606308190/annotations"
+  },
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/60521c1ed99c6d2314ba475d8c5a5fe6757f8f47/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/60521c1ed99c6d2314ba475d8c5a5fe6757f8f47/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ]
+}

@@ -40,7 +40,7 @@ def asset_endpoint(asset_id: str, repository: str) -> str:
     if repository != REPOSITORY:
         raise PreparationError("Release asset must belong to the pinned source repository")
     if not re.fullmatch(r"[1-9][0-9]{0,19}", asset_id):
-        raise PreparationError("PURELINE_NATIVE_YOLOX_ASSET_ID must be a positive numeric asset ID")
+        raise PreparationError("Release asset ID must be a positive numeric asset ID")
     return f"https://api.github.com/repos/{REPOSITORY}/releases/assets/{asset_id}"
 
 
@@ -67,7 +67,13 @@ class AssetRedirect(urllib.request.HTTPRedirectHandler):
         return redirected
 
 
-def download_archive(asset_id: str, destination: Path) -> None:
+def download_archive(asset_id: str, destination: Path, *, expected_bytes: int | None = None,
+                     deadline_seconds: int | None = None) -> None:
+    expected_bytes = ARCHIVE_BYTES if expected_bytes is None else expected_bytes
+    deadline_seconds = DOWNLOAD_DEADLINE_SECONDS if deadline_seconds is None else deadline_seconds
+    if (type(expected_bytes) is not int or not 0 < expected_bytes <= assets.MAX_TOTAL
+            or type(deadline_seconds) is not int or not 0 < deadline_seconds <= 120):
+        raise PreparationError("Invalid bounded release transfer limits")
     url = asset_endpoint(asset_id, os.environ.get("GITHUB_REPOSITORY", REPOSITORY))
     token = os.environ.get("GH_TOKEN", "")
     if token and (len(token) > 8192 or any(ord(c) < 33 or ord(c) > 126 for c in token)):
@@ -80,7 +86,7 @@ def download_archive(asset_id: str, destination: Path) -> None:
     # The token is sent only to the fixed API endpoint, never to its CDN redirect.
     if token:
         request.add_unredirected_header("Authorization", "Bearer " + token)
-    deadline = time.monotonic() + DOWNLOAD_DEADLINE_SECONDS
+    deadline = time.monotonic() + deadline_seconds
     opener = urllib.request.build_opener(AssetRedirect())
     with opener.open(request, timeout=READ_TIMEOUT_SECONDS) as response:
         checked_location(response.geturl())
@@ -88,27 +94,29 @@ def download_archive(asset_id: str, destination: Path) -> None:
             raise PreparationError("Release asset did not return binary success")
         size = response.headers.get("Content-Length")
         if size is not None and (not size.isascii() or not size.isdigit()
-                                 or int(size) != ARCHIVE_BYTES):
+                                 or int(size) != expected_bytes):
             raise PreparationError("Release asset length differs from the qualified archive")
         total = 0
         with destination.open("xb") as stream:
             while True:
                 if time.monotonic() > deadline:
                     raise PreparationError("Release asset download deadline exceeded")
-                chunk = response.read(min(64 * 1024, ARCHIVE_BYTES + 1 - total))
+                chunk = response.read(min(64 * 1024, expected_bytes + 1 - total))
                 if not chunk:
                     break
                 total += len(chunk)
-                if total > ARCHIVE_BYTES:
+                if total > expected_bytes:
                     raise PreparationError("Release asset exceeded the qualified archive size")
                 stream.write(chunk)
-        if total != ARCHIVE_BYTES or time.monotonic() > deadline:
+        if total != expected_bytes or time.monotonic() > deadline:
             raise PreparationError("Release asset transfer was incomplete or expired")
 
 
-def read_exact_archive(path: Path, expected_bytes: int, expected_sha256: str) -> bytes:
+def read_exact_archive(path: Path, expected_bytes: int, expected_sha256: str, *,
+                       maximum: int | None = None) -> bytes:
+    maximum = MAX_ARCHIVE_BYTES if maximum is None else maximum
     if (path.is_symlink() or not path.is_file()
-            or not 0 < expected_bytes <= MAX_ARCHIVE_BYTES
+            or not 0 < expected_bytes <= maximum <= assets.MAX_TOTAL
             or path.stat().st_size != expected_bytes):
         raise PreparationError("Archive is missing, indirect or has the wrong bounded size")
     data = path.read_bytes()

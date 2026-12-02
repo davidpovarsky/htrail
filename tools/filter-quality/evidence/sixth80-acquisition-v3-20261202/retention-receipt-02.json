@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-02T16:33:43.788338+00:00",
+  "source_manifest_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "source_evidence_sha256": "42ad16e73eaecfa10acf6e7df6a7a5bdb09e91ba10c2c1872a892b14cca72b86",
+  "raw_error_companion_sha256": "d6686ee31c4c4d870fbe85d241c92ba952e5343eff8ef8332bd878d91e6db491",
+  "raw_error_count": 30,
+  "raw_error_bytes": 97950,
+  "frozen_source_bundle": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/sixth80-frozen-20261202-02.tar",
+  "frozen_source_bundle_sha256": "07dd25eb9b27e0e525f329ae355c7cdb0b73314b923a8f229af0bedf4f6605f1",
+  "frozen_source_bundle_bytes": 26337280,
+  "supersedes_bundle_for_archive": "sixth80-frozen-20261202-01.tar (retained)",
+  "candidate_predictions": 0,
+  "archive_transfer_status": "Prepared locally; root owns verified external archive transfer. No source cleanup.",
+  "provenance_paths_resolved": true
+}

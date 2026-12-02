@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "controls": [
+    "controlled-native-constructor-failure",
+    "outer-session-attempt-budget",
+    "native-constructor-failure-no-fallback-or-retry",
+    "controlled-native-forward-failure",
+    "native-forward-budget",
+    "all-hooks-restored"
+  ],
+  "controls_passed": 6,
+  "real_native_constructors": 0,
+  "real_model_forwards": 0,
+  "controlled_fake_native_constructor_calls": 1,
+  "source_bound": true
+}

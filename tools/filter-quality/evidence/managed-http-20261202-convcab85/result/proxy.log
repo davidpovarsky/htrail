@@ -1,0 +1,6 @@
+127.0.0.1:35918: GET http://127.0.0.1:18080/pangea.gif HTTP/1.1
+     << HTTP/1.0 200 OK 2.0k
+127.0.0.1:35922: GET http://127.0.0.1:18080/pangea.gif HTTP/1.1
+     << HTTP/1.0 200 OK 309k
+127.0.0.1:54882: GET http://127.0.0.1:18080/late-blocked.gif HTTP/1.1
+     << HTTP/1.0 200 OK 7.4k

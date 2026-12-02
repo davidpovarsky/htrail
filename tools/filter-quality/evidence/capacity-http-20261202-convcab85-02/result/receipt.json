@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "passed": false,
+  "started_at": 1796234608.2950108,
+  "plan_sha256": "3800ba296cc13c1c2bcbfa60ecc290c04905ca0e1aa70fe98b065b87669a99c4",
+  "resources_before": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 1437403\nuser_usec 1268322\nsystem_usec 169080\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "21225472",
+    "memory.current": "21217280",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "1",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "1",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "pangea",
+      "passed": false,
+      "started_monotonic": 174106.860233203,
+      "error_type": "TimeoutError",
+      "error_message": "",
+      "elapsed_at_failure": 18.017368745000567
+    },
+    {
+      "id": "late-blocked",
+      "passed": true,
+      "started_monotonic": 174107.185594309,
+      "http_status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.12.3",
+        "date": "Wed, 02 Dec 2026 18:03:40 GMT",
+        "content-type": "image/png",
+        "content-length": "7591",
+        "connection": "close",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "miss",
+        "x-local-image-filter-reason": "policy",
+        "cache-control": "no-store",
+        "x-pureline-queue-ms": "0.201",
+        "x-pureline-inspection-ms": "2614.569",
+        "x-pureline-body-ms": "0.815",
+        "x-pureline-origin-headers-ms": "10.235",
+        "x-pureline-worker-ms": "2613.155",
+        "x-pureline-cache": "miss"
+      },
+      "bytes": 7591,
+      "sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+      "delivery_seconds": 2.6466660279838834,
+      "finished_monotonic": 174109.832332449
+    }
+  ],
+  "production_activation": false,
+  "scope": "Google x86_64 lab, 1.5 CPU / 2 workers / 2 GiB; no ARM/public-WG/physical-device claim",
+  "proxy_pid": 2499916,
+  "initial_pool": {
+    "stage": "ready",
+    "at": 1796234620.0859466,
+    "monotonic": 174106.848726117,
+    "proxy_pid": 2499916,
+    "active_inspections": 0,
+    "reserved_images": 0,
+    "closed": false,
+    "admitted": 0,
+    "metrics": {},
+    "cache_entries": 0,
+    "available": 2,
+    "service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100.0,
+      "finish_seconds": 120.0,
+      "acquisition_seconds": 18.0,
+      "execution_seconds": 18.0,
+      "aggregate_queue_seconds": 72.0
+    },
+    "qualified_prompt_bank": "original",
+    "workers": [
+      {
+        "slot": 0,
+        "pid": 2499921,
+        "returncode": null,
+        "generation": "2560c660cbba4b24bdcf2f0b94a03aba",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      },
+      {
+        "slot": 1,
+        "pid": 2499922,
+        "returncode": null,
+        "generation": "14200814bf8447b4888f9e9b0d1e89ea",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      }
+    ]
+  },
+  "overlap_trigger": {
+    "pid": 2499921,
+    "slot": 0,
+    "request_id": 1,
+    "model": "official_mobileclip2_s2_image_encoder.onnx",
+    "frame": 0,
+    "monotonic": 174107.17846677
+  },
+  "error_type": "AssertionError",
+  "error_message": "complete-http-delivery-gate",
+  "proxy_exit_code": 0,
+  "pool_after_close": {
+    "stage": "closed",
+    "at": 1796234638.2525508,
+    "monotonic": 174125.015329062,
+    "proxy_pid": 2499916,
+    "active_inspections": 0,
+    "reserved_images": 0,
+    "closed": true,
+    "admitted": 0,
+    "metrics": {
+      "retained_request_bytes": 0,
+      "peak_retained_request_bytes": 1222395,
+      "admitted": 2,
+      "peak_admitted": 2,
+      "active": 0,
+      "peak_active": 2,
+      "completed": 1,
+      "pool_wait_ms_total": 0.134,
+      "worker_ms_total": 20524.453999999998,
+      "last_elapsed_ms": 17913.464,
+      "parent_cache_bytes": 0,
+      "peak_parent_cache_bytes": 21186,
+      "cancelled": 1,
+      "cancel_requests": 1,
+      "draining": 0,
+      "peak_draining": 1,
+      "cancel_terminal_acks": 1,
+      "cancel_drain_ms_total": 43.803,
+      "recovering": 0,
+      "unavailable_workers": 0
+    },
+    "cache_entries": 0,
+    "available": 2,
+    "service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100.0,
+      "finish_seconds": 120.0,
+      "acquisition_seconds": 18.0,
+      "execution_seconds": 18.0,
+      "aggregate_queue_seconds": 72.0
+    },
+    "qualified_prompt_bank": "original",
+    "workers": [
+      {
+        "slot": 0,
+        "pid": null,
+        "returncode": null,
+        "generation": "2560c660cbba4b24bdcf2f0b94a03aba",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      },
+      {
+        "slot": 1,
+        "pid": null,
+        "returncode": null,
+        "generation": "14200814bf8447b4888f9e9b0d1e89ea",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      }
+    ]
+  },
+  "worker_pids_still_present": [],
+  "origin_requests": [
+    {
+      "label": "pangea",
+      "at": 1796234620.198966,
+      "monotonic": 174106.961745499
+    },
+    {
+      "label": "late-blocked",
+      "at": 1796234620.4416578,
+      "monotonic": 174107.204437371
+    }
+  ],
+  "resources_after": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 43008067\nuser_usec 38168428\nsystem_usec 4839638\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 320\nnr_throttled 203\nthrottled_usec 7121560\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "904830976",
+    "memory.current": "79699968",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "2",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "16",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "memory_events_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "finished_at": 1796234638.974538
+}

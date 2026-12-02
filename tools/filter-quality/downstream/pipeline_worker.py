@@ -42,7 +42,14 @@ def main():
     prepare_runtime()
     from local_image_filter.config import load_settings
     from downstream.runtime_factory import build_verified_runtime
+    from downstream.qualified_prompt_bank import ORIGINAL, require_worker_selection
     settings = load_settings(sys.argv[1])
+    expected_bank = ORIGINAL
+    if len(sys.argv) != 2:
+        if len(sys.argv) != 4 or sys.argv[2] != "--qualified-prompt-bank":
+            raise ValueError("invalid-private-worker-startup-arguments")
+        expected_bank = sys.argv[3]
+    require_worker_selection(settings, expected_bank)
     # Each mutable store has one writer; the package itself remains read-only.
     slot = str(int(os.environ.get("PURELINE_WORKER_SLOT", "0")))
     if settings.section("cache").get("enabled", True):

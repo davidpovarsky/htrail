@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-02T17:30:09.041138+00:00",
+  "status": "LOCAL_RETAINED_EXTERNAL_ARCHIVE_BLOCKED",
+  "files": [
+    {
+      "path": "/Users/m1/builds/_artifacts/pureline-ci-attempt2-46922112668-convcab85/diagnostics.zip",
+      "bytes": 7652,
+      "sha256": "aecc1e6de7533a04f3eae7b2b23acaba72900c50b9e23d2b080fd4358b3f20c1"
+    },
+    {
+      "path": "/Users/m1/builds/_artifacts/pureline-ci-attempt2-46922112668-convcab85/job-143634060152.log",
+      "bytes": 72003,
+      "sha256": "aa653583c6ad9d03d0ba2d4029063b666c70ad67488ec45b7705de0de88b5784"
+    }
+  ],
+  "reason": "Shared Google Drive API per-minute project quota returned403 twice; root forbids further archive writes this turn. No archive retry.",
+  "lossless_git_log_commit": "a92d2fb39fdf109fddb1eb13062128737b3c3373",
+  "local_deleted": false
+}

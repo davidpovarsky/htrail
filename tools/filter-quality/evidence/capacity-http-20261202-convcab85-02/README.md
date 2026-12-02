@@ -1,0 +1,13 @@
+# Capacity attempt02: actual complete-delivery failure
+
+The corrected29237e2b/3800ba29 stage ran once at2026-12-02 18:03:26–18:03:59 UTC. Startup passed; both validated worker slots were ready11.790936s after driver setup. The actual Pangea HTTP delivery **FAILED** its unchanged18s total deadline, observed at18.017369s. Only28 of38 distinct frames completed. All28 frame/tensor/embedding associations matched the saved original FP32 bytes, but that partial result does not satisfy complete-animation acceptance and the original GIF was not delivered.
+
+The second worker overlapped the Pangea request and successfully delivered the exact7591-byte policyBLUR PNG in2.646666s, with ALLOW→BLUR/model evidence complete, HTTP200, no-store and origin representation-header invalidation. The parent observed two active slots. The client deadline cancelled the incomplete Pangea request; its owned terminal ACK/drain was43.803ms. The later proxy operational placeholder is not counted as a positive block or successful delivery. This run did not separately measure any partially buffered client bytes at abort.
+
+Actual02 counts:6 ORT constructors/initializations and96 C.run attempts (all completed:6 warmups plus90 image forwards),2 YuNet constructor API attempts and30 detect API attempts. No fallback or worker respawn occurred. Across failed startup01 plus actual delivery02, counts are12 ORT constructors/initializations,102 C.run attempts (12 warmups/90 image calls),4 YuNet constructors and30 detects. All previous attempts remain retained; there is no automatic retry.
+
+The observed envelope remained CPU150% on CPUs0–1,2GiB,Swap0,Tasks128. Peak cgroup memory was904,830,976B, swap peak0, pids peak16 and all memory events0. Proxy exit0 and the external terminal receipt at18:03:59.081947 UTC prove unit/cgroup absent, MainPID0 and no matching survivors. The ownership proof does not turn the failed delivery into PASS.
+
+The read-only timing summary reports the28 processed Pangea frames: CLIP12.172586s wall/16.832824s processCPU, NudeNet1.430001s/2.101789s, person1.276836s/1.825663s, YuNet0.143933s wall. The residual2.886619s includes all untimed pipeline/observer work and waits; no specific cause is assigned. These partial timings are not extrapolated to the ten unprocessed frames. Different earlier2CPU/1worker results remain valid only in their original scope.
+
+Stage3 public-WG testing and all model work are stopped per root. There was no production change, archive-helper write or deletion. Ephemeral proxy CA/private configuration is excluded. receipt-manifest.json binds all retained raw receipts and the read-only summary.

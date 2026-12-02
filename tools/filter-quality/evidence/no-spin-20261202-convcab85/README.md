@@ -1,0 +1,5 @@
+# One frozen original-FP32 no-spin diagnostic
+
+Both frozen inputs passed. Pangea38/38 distinct frames and exact frame/tensor/output association passed, with all38 FP32 embeddings byte-identical to the saved original baseline. Full addon delivery14.128885s retained the original GIF. Existing late-blocked GIF delivered actual policyBLUR as a valid static PNG in0.783556s. Three native constructors, three initializations and123 native calls; no retry/fallback, no OOM; peak505880576 bytes under unchanged1GiB cap.
+
+This is one synchronous runtime with the actual cancellation context, worker-protocol encode/decode and existing addon response delivery. It is not a managed process-pool, live proxy/network, physical iPad, gallery, concurrency or production two-worker fit acceptance. The historical failed spinning probe is not a paired benchmark. Original models, original prompt bank and18s per-input bound were unchanged. The only performance candidate was intra2 with session intra/inter spinning disabled. All raw receipts are retained.

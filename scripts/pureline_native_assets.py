@@ -75,7 +75,7 @@ def inventory(root: Path) -> list[dict]:
     return result
 
 
-def verify_tree(root: Path, expected: list[dict]) -> None:
+def validated_expected(expected: list[dict]) -> list[dict]:
     if not expected or len(expected) > 128:
         raise AssetError("Invalid expected model inventory")
     for item in expected:
@@ -86,8 +86,27 @@ def verify_tree(root: Path, expected: list[dict]) -> None:
             raise AssetError("Invalid expected file hash")
     if len({item["path"] for item in expected}) != len(expected):
         raise AssetError("Duplicate model inventory path")
-    if inventory(root) != sorted(expected, key=lambda item: item["path"]):
-        raise AssetError("Model file identity mismatch")
+    return sorted(expected, key=lambda item: item["path"])
+
+
+def inventory_differences(expected: list[dict], actual: list[dict]) -> list[dict]:
+    """Bounded metadata only; never include model payloads or absolute host paths."""
+    wanted = {row["path"]: row for row in expected}
+    found = {row["path"]: row for row in actual}
+    return [{"path": path,
+             "status": "missing" if path not in found else "extra" if path not in wanted else "changed",
+             "expected": wanted.get(path), "actual": found.get(path)}
+            for path in sorted(set(wanted) | set(found)) if wanted.get(path) != found.get(path)]
+
+
+def verify_tree(root: Path, expected: list[dict]) -> None:
+    expected = validated_expected(expected)
+    actual = inventory(root)
+    if actual != expected:
+        differences = inventory_differences(expected, actual)
+        detail = {"resource": root.name, "differences": differences[:16],
+                  "omittedDifferences": max(0, len(differences) - 16)}
+        raise AssetError("Model file identity mismatch: " + json.dumps(detail, sort_keys=True))
 
 
 def source_at(directory: Path) -> dict:
@@ -115,6 +134,52 @@ def verify_raw(repo: Path, source: dict, *, supplemental: Path | None = None) ->
         raise AssetError("Original Vendor bank changed")
     if sha_file(original / "MobileCLIP2S2ModelManifest.json") != source["originalVendorManifestSHA256"]:
         raise AssetError("Original Vendor model manifest changed")
+
+
+def inspect_raw(repo: Path) -> dict:
+    """Read every pinned resource after a failed preparation; do not stage or run it."""
+    source = source_at(repo / RESOURCE_RELATIVE)
+    models = []
+    for model in source["models"]:
+        row = {"resource": model["resource"], "sourcePath": model["sourcePath"], "passed": False}
+        try:
+            expected = validated_expected(model["files"])
+            row["expectedFiles"] = expected
+            actual = inventory(repo / relative_path(model["sourcePath"]))
+            row["observedFiles"] = actual
+            row["differences"] = inventory_differences(expected, actual)
+            row["passed"] = actual == expected
+        except AssetError as error:
+            row["error"] = str(error)
+        except OSError:
+            row["error"] = "Model inventory could not be read"
+        models.append(row)
+
+    metadata = []
+    original = "Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/"
+    expected_metadata = [
+        ((RESOURCE_RELATIVE / BANK_NAME).as_posix(), source["prompt"]["sha256"], source["prompt"]["bytes"]),
+        (original + "MobileCLIP2S2PromptEmbeddings.json", source["originalVendorPromptSHA256"], None),
+        (original + "MobileCLIP2S2ModelManifest.json", source["originalVendorManifestSHA256"], None),
+    ]
+    for relative, expected_sha, expected_bytes in expected_metadata:
+        row = {"path": relative, "expectedSHA256": expected_sha, "passed": False}
+        if expected_bytes is not None:
+            row["expectedBytes"] = expected_bytes
+        try:
+            data = bounded_data(repo / relative_path(relative), 128 * 1024)
+            row["observedBytes"] = len(data)
+            row["observedSHA256"] = hashlib.sha256(data).hexdigest()
+            row["passed"] = (row["observedSHA256"] == expected_sha
+                             and (expected_bytes is None or len(data) == expected_bytes))
+        except AssetError as error:
+            row["error"] = str(error)
+        except OSError:
+            row["error"] = "Metadata could not be read"
+        metadata.append(row)
+    return {"schema": 1, "phase": "inspect-raw", "identity": source["identity"],
+            "sourceManifestSHA256": SOURCE_SHA, "models": models, "metadata": metadata,
+            "passed": all(row["passed"] for row in models + metadata), "modelInferenceCalls": 0}
 
 
 def stage(repo: Path, package: Path) -> dict:
@@ -197,14 +262,21 @@ def attest(repo: Path, bundle: Path, platform: str, sdk: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=["stage", "attest-build", "verify-bundle"])
+    parser.add_argument("phase", choices=["stage", "attest-build", "verify-bundle", "inspect-raw"])
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--yolox-package", type=Path)
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--platform", default=os.environ.get("PLATFORM_NAME", "unspecified"))
     parser.add_argument("--sdk", default=os.environ.get("SDK_VERSION_ACTUAL", "unspecified"))
     args = parser.parse_args()
-    if args.phase == "stage":
+    if args.phase == "inspect-raw":
+        try:
+            result = inspect_raw(args.repo_root)
+        except (AssetError, OSError, ValueError):
+            result = {"schema": 1, "phase": "inspect-raw", "passed": False,
+                      "error": "Pinned source manifest is missing, unreadable or invalid",
+                      "sourceManifestSHA256": SOURCE_SHA, "modelInferenceCalls": 0}
+    elif args.phase == "stage":
         if args.yolox_package is None:
             parser.error("stage requires --yolox-package")
         result = stage(args.repo_root, args.yolox_package)
@@ -214,6 +286,8 @@ def main() -> None:
         result = (attest(args.repo_root, args.bundle, args.platform, args.sdk)
                   if args.phase == "attest-build" else verify_bundle(args.bundle))
     print(json.dumps(result, sort_keys=True))
+    if args.phase == "inspect-raw" and not result["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

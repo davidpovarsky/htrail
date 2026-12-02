@@ -1,0 +1,7 @@
+# Real managed-worker and loopback HTTP acceptance
+
+The single corrected frozen stage passed. Request1 reached the real native CLIP boundary, raised native Fail while that exact RunOptions.terminate was true, and completed InspectionCancelled with a terminal ACK. No request1 native calls followed. Zero application response bytes were observed immediately before synchronous client reset; this is not packet-capture proof. The same worker/generation then delivered original Pangea38 GIF via actual HTTP in16.868031s, with all38 original FP32 embeddings byte-identical and frame/tensor-associated, and the exact known-positive staticBLUR PNG in0.901618s. Both full requests remained under18s. Content lengths and three origin requests were exact.
+
+Exactly3 native constructor attempts,3 initializations,126 native forward attempts (125 complete,1 interrupted;3 warmups), no model fallback/retry/respawn. Peak591749120 bytes across driver/origin/proxy/one worker within1GiB, no OOM/throttling. Normal proxy exit0, pool closed/reaped, external unit/cgroup/no-survivor receipt retained. Original source freeze53a8f003 was superseded before execution, not rerun.
+
+Product change is an opt-in CPU scheduling context; no production switch. This does not establish two-worker concurrency/production2GiB fit, real public/WireGuard/TLS/WebKit/gallery or unavailable physical iPad acceptance. Original prompt bank/models remain unchanged. Proxy-generated private CA/config files are deliberately excluded from these receipts.

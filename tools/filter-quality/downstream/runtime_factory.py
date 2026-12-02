@@ -6,6 +6,8 @@ from runtime_contract import RUNTIME, prepare_runtime
 prepare_runtime()
 
 from local_image_filter.runtime.container import build_runtime
+from downstream.ort_cpu_options import configured_cpu_sessions
+from downstream.qualified_prompt_bank import read_qualified_bank, bind_qualified_bank
 from downstream.animation_pipeline import AnimationInspectingPipeline
 from downstream.face_fallback import FaceFallbackPersonDetector
 from downstream.strong_blur import StrongBlurPipeline
@@ -20,7 +22,9 @@ from downstream.coverage_pipeline import (
 
 
 def build_verified_runtime(settings):
-    runtime = build_runtime(settings)
+    bank = read_qualified_bank(settings)
+    with configured_cpu_sessions(settings):
+        runtime = build_runtime(settings)
     if runtime.manifest is None:
         raise RuntimeError("Expected real model runtime and manifest")
     clip = runtime.manifest.model("mobileCLIP2")
@@ -53,6 +57,7 @@ def build_verified_runtime(settings):
         (runtime.pipeline.cache.namespace + ":" + COVERAGE_REVISION).encode()
     ).hexdigest()[:24]
     runtime.pipeline.runtime_info["inputCoverageRevision"] = COVERAGE_REVISION
+    bind_qualified_bank(runtime.pipeline, bank)
     # The same full image often reappears as an expanded person crop. Reuse
     # only byte-identical ONNX inputs inside this one request; decoding, IDs,
     # score thresholds and policy evaluation still run unchanged for each crop.

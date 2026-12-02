@@ -1,0 +1,87 @@
+{
+  "utc": "2026-12-02T17:36:59.710922+00:00",
+  "status": "EXACT_LOCAL_STAGING_PASS",
+  "command": [
+    "python3",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85/scripts/prepare_qualified_mobileclip_assets.py",
+    "--repo-root",
+    "/mnt/development/projects/pureline-native-ci-import-validation-20261202-convcab85",
+    "--archive",
+    "/mnt/development/projects/pureline-ci-qualified-mobileclip-20261202-convcab85/pureline-mobileclip2-s2-source-qualified-v1.zip"
+  ],
+  "exit": 0,
+  "result": {
+    "archiveBytes": 71802694,
+    "archiveSHA256": "250b0879d18f23813641244ec37d69ef69d3f4c408f4098eca192ef3ad4fa0bb",
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "inputKind": "qualified-local-archive",
+    "installedTargets": [
+      "MobileCLIP2S2-MODEL-LICENSE.md",
+      "MobileCLIP2S2ConversionReport.json",
+      "MobileCLIP2S2ImageEncoder.mlpackage",
+      "MobileCLIP2S2ModelManifest.json",
+      "MobileCLIP2S2PromptEmbeddings.json"
+    ],
+    "modelConversions": 0,
+    "modelInferenceCalls": 0,
+    "passed": true,
+    "phase": "qualified-mobileclip-source",
+    "reusedAllInputs": false,
+    "reusedTargets": [],
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+  },
+  "observed_files": [
+    {
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "bytes": 6141,
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+    },
+    {
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "bytes": 277,
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+    },
+    {
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "bytes": 336826,
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+    },
+    {
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "bytes": 71397632,
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "bytes": 617,
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+    },
+    {
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "bytes": 943,
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    }
+  ],
+  "archive_sha256": "250b0879d18f23813641244ec37d69ef69d3f4c408f4098eca192ef3ad4fa0bb",
+  "archive_bytes": 71802694,
+  "archive_unchanged": true,
+  "source_hashes": {
+    "scripts/prepare_qualified_mobileclip_assets.py": "0f82e6c60678f873b25d687742484c4cc9132119d4422d506b4e729649229599",
+    "scripts/prepare_pureline_native_assets.py": "7c1c49267c00fd23d85d38c668fdd6afd6d1c7a8e2b35c538756cd313e7ba1bf",
+    "scripts/prepare_image_filter_models.sh": "f6bf559ccc4a322c683caae99d392efe3d10e5ea54d1a9db2345b2d60ec25b55",
+    "scripts/test_prepare_qualified_mobileclip_assets.py": "42ff6bcb89c142c99a5b60dcaf3e4ee4e1b8942deffad3669522ff0efd34e9a3"
+  },
+  "source_unchanged": true,
+  "free_before_bytes": 3523035136,
+  "free_after_bytes": 3451072512,
+  "modelInferenceCalls": 0,
+  "modelConversions": 0,
+  "ciRuns": 0,
+  "networkCalls": 0,
+  "limitation": "This verifies exact source staging only. No full product build, CI or publication is claimed."
+}

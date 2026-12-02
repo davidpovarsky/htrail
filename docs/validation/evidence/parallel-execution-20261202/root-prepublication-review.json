@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "observed_at": "2026-12-02 18:21:34 UTC",
+  "scope": "Coordinator prepublication source/evidence review; no additional model, conversion, build or CI execution",
+  "root_input_commit": "bdcd52bdec71ae28e54667d5e54f287ccf96b919",
+  "root_input_tree": "59cf3f9a8300b5ad3b506c2252bd8d2ce9dcf167",
+  "verified_server_staging_tree": "59cf3f9a8300b5ad3b506c2252bd8d2ce9dcf167",
+  "native_review": {
+    "commit": "37a16abc953f42b3b335d0367a1fc71470d4348a",
+    "reviewers": [
+      "root",
+      "quality_ai"
+    ],
+    "result": "PASS_SOURCE_REVIEW",
+    "strict_source_manifest_sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "weight_bytes": 71397632,
+    "weight_sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9",
+    "qualified_small_files_byte_identical": 6,
+    "qualified_small_file_bytes": 403858,
+    "binary_descriptor_git_blob": "5df1287f93be054a46fec53116795192c983d1c0",
+    "guard": "Fresh converted weight must match before temporary model composition; original conversion/numerical validation, exact importer and unchanged full native gate remain",
+    "old_ci_mismatching_file": "UNKNOWN",
+    "new_ci_result": "NOT_RUN"
+  },
+  "capacity_review": {
+    "commit": "b7cfd8615a5beb4fec7c5d21373d362ba22bdc0c",
+    "execution_source": "29237e2b2e16783f57f8575b100cf28acb071776",
+    "runtime_base": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+    "plan_sha256": "3800ba296cc13c1c2bcbfa60ecc290c04905ca0e1aa70fe98b065b87669a99c4",
+    "receipt_sha256": "42287c042cf84c457df5e65022c58cd5e3de7293f71e2abd2071f7e39547948c",
+    "terminal_sha256": "183f194990eaf37b4d0af62b1c0ad1c6db5e437631e363becef8298b187b8519",
+    "manifest_sha256": "91d0b168b0b064285f712e1f8d02cd2977ae9c7ade81ddebf7ae520b5fe90b10",
+    "result": "FAIL_COMPLETE_HTTP_DELIVERY",
+    "pangea_frames_complete": 28,
+    "pangea_frames_required": 38,
+    "delivery_deadline_seconds": 18,
+    "client_timeout_seconds": 18.017368745000567,
+    "positive_delivery_seconds": 2.6466660279838834,
+    "positive_result": "PASS",
+    "native_run_attempts": 96,
+    "native_run_completed": 96,
+    "native_warmups": 6,
+    "yunet_detects": 30,
+    "peak_memory_bytes": 904830976,
+    "terminal_at": "2026-12-02T18:03:59.081947+00:00",
+    "owned_survivors": 0,
+    "stage3_public_followup": "STOPPED"
+  },
+  "current_asana_census": {
+    "total": 53,
+    "completed": 25,
+    "open": 28,
+    "next_page": null
+  },
+  "user_physical_ipad": "UNAVAILABLE_CONFIRMED",
+  "retention": {
+    "late_external_offload": "BLOCKED_SHARED_DRIVE_RATE_LIMIT",
+    "verified_google_mac_copies": true,
+    "source_deletion": false
+  },
+  "pending": "Current report reconciliation, exact-tree publication, and one new-head automatic unsigned CI observation"
+}
