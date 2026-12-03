@@ -68,8 +68,11 @@ final class PurelineWireGuardTunnel {
         completion?(nil)
         #else
         adapter.getRuntimeConfiguration { runtime in
-            guard let runtime else { completion?(nil); return }
-            completion?(try? JSONEncoder().encode(PurelineWGStatistics.parse(runtime)))
+            guard let runtime, let statistics = PurelineWGStatistics.parse(runtime) else {
+                completion?(nil)
+                return
+            }
+            completion?(try? JSONEncoder().encode(statistics))
         }
         #endif
     }
