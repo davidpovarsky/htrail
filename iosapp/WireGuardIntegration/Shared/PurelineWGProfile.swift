@@ -153,29 +153,47 @@ struct PurelineWGStatistics: Codable, Equatable {
 
     /// The backend response also contains secrets. Consume only these counters;
     /// never log, persist, or send the original response to the app.
-    static func parse(_ runtime: String) -> PurelineWGStatistics {
+    static func parse(_ runtime: String) -> PurelineWGStatistics? {
+        // WireGuard's IpcGet emits one public_key section per peer, followed
+        // by the handshake timestamp and both byte counters, even at zero.
+        // A missing field means we cannot date a complete traffic sample.
+        struct Sample {
+            var received: UInt64?
+            var sent: UInt64?
+            var handshake: UInt64?
+        }
         var result = PurelineWGStatistics()
+        var peer: Sample?
+        func append(_ current: Sample) -> Bool {
+            guard let rx = current.received, let tx = current.sent, let handshake = current.handshake else { return false }
+            let (received, rxOverflow) = result.receivedBytes.addingReportingOverflow(rx)
+            let (sent, txOverflow) = result.sentBytes.addingReportingOverflow(tx)
+            result.receivedBytes = rxOverflow ? .max : received
+            result.sentBytes = txOverflow ? .max : sent
+            result.latestHandshake = max(result.latestHandshake, TimeInterval(handshake))
+            return true
+        }
         for line in runtime.split(separator: "\n") {
-            let parts = line.split(separator: "=", maxSplits: 1)
-            guard parts.count == 2 else { continue }
-            switch parts[0] {
+            guard let equal = line.firstIndex(of: "=") else { continue }
+            let value = line[line.index(after: equal)...]
+            switch line[..<equal] {
+            case "public_key":
+                guard !value.isEmpty else { return nil }
+                if let previous = peer, !append(previous) { return nil }
+                peer = Sample()
             case "rx_bytes":
-                if let value = UInt64(parts[1]) {
-                    let (sum, overflow) = result.receivedBytes.addingReportingOverflow(value)
-                    result.receivedBytes = overflow ? UInt64.max : sum
-                }
+                guard peer != nil, peer?.received == nil, let count = UInt64(value) else { return nil }
+                peer?.received = count
             case "tx_bytes":
-                if let value = UInt64(parts[1]) {
-                    let (sum, overflow) = result.sentBytes.addingReportingOverflow(value)
-                    result.sentBytes = overflow ? UInt64.max : sum
-                }
+                guard peer != nil, peer?.sent == nil, let count = UInt64(value) else { return nil }
+                peer?.sent = count
             case "last_handshake_time_sec":
-                if let value = TimeInterval(parts[1]), value.isFinite, value >= 0 {
-                    result.latestHandshake = max(result.latestHandshake, value)
-                }
-            default: break
+                guard peer != nil, peer?.handshake == nil, let timestamp = UInt64(value) else { return nil }
+                peer?.handshake = timestamp
+            default: break // Never persist or return any key, endpoint or other metadata.
             }
         }
+        guard let last = peer, append(last) else { return nil }
         return result
     }
 }

@@ -166,7 +166,9 @@ final class PurelineWireGuardTests: XCTestCase {
     }
 
     func testStatisticsProjectionContainsNoRawConfiguration() throws {
-        let parsed = PurelineWGStatistics.parse("private_key=do-not-emit\npublic_key=do-not-emit\nrx_bytes=12\ntx_bytes=8\nlast_handshake_time_sec=123\nrx_bytes=4\ntx_bytes=7\nlast_handshake_time_sec=120")
+        let first = "public_key=do-not-emit\nlast_handshake_time_sec=123\ntx_bytes=8\nrx_bytes=12"
+        let second = "public_key=another-peer\nlast_handshake_time_sec=120\ntx_bytes=7\nrx_bytes=4"
+        let parsed = try XCTUnwrap(PurelineWGStatistics.parse("private_key=do-not-emit\n" + first + "\n" + second))
         XCTAssertEqual(parsed.receivedBytes, 16)
         XCTAssertEqual(parsed.sentBytes, 15)
         XCTAssertEqual(parsed.latestHandshake, 123)
@@ -175,11 +177,31 @@ final class PurelineWireGuardTests: XCTestCase {
         XCTAssertFalse(encoded.contains("private"))
     }
 
-    func testMalformedRuntimeCountersCannotOverflowOrBecomeNonFinite() {
-        let parsed = PurelineWGStatistics.parse("rx_bytes=18446744073709551615\nrx_bytes=1\ntx_bytes=-1\nlast_handshake_time_sec=nan")
-        XCTAssertEqual(parsed.receivedBytes, UInt64.max)
-        XCTAssertEqual(parsed.sentBytes, 0)
-        XCTAssertEqual(parsed.latestHandshake, 0)
+    func testUnavailablePeerCountersAreNotAZeroTrafficSample() {
+        let complete = "public_key=fixture\nlast_handshake_time_sec=0\ntx_bytes=0\nrx_bytes=0"
+        XCTAssertEqual(PurelineWGStatistics.parse(complete), PurelineWGStatistics())
+        for missing in ["", "private_key=ignored", "rx_bytes=1\ntx_bytes=1\nlast_handshake_time_sec=0",
+                        "public_key=fixture\nrx_bytes=10\ntx_bytes=2",
+                        "public_key=fixture\nlast_handshake_time_sec=0\ntx_bytes=2",
+                        "public_key=fixture\nlast_handshake_time_sec=0\nrx_bytes=2",
+                        complete + "\npublic_key=incomplete"] {
+            XCTAssertNil(PurelineWGStatistics.parse(missing))
+        }
+    }
+
+    func testMalformedPeerCountersAreUnavailableAndCompleteTotalsSaturate() throws {
+        let sample = "public_key=fixture\nlast_handshake_time_sec=1\ntx_bytes=2\nrx_bytes=3"
+        for invalid in [sample.replacingOccurrences(of: "rx_bytes=3", with: "rx_bytes=-1"),
+                        sample.replacingOccurrences(of: "tx_bytes=2", with: "tx_bytes="),
+                        sample.replacingOccurrences(of: "time_sec=1", with: "time_sec=nan"),
+                        sample + "\nrx_bytes=4"] {
+            XCTAssertNil(PurelineWGStatistics.parse(invalid))
+        }
+        let maxPeer = "public_key=first\nlast_handshake_time_sec=0\ntx_bytes=18446744073709551615\nrx_bytes=18446744073709551615"
+        let total = try XCTUnwrap(PurelineWGStatistics.parse(maxPeer + "\n" + sample))
+        XCTAssertEqual(total.receivedBytes, UInt64.max)
+        XCTAssertEqual(total.sentBytes, UInt64.max)
+        XCTAssertEqual(total.latestHandshake, 1)
     }
 
     @MainActor
