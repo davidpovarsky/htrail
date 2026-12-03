@@ -14,15 +14,15 @@ Use `downstream/pureline_addon_candidate.py` as the mitmproxy script, with `cand
 
 Existing assets remain at `/srv/pureline-poc/models`, with YuNet and the pinned OpenCV vendor under `/srv/pureline-poc/official-candidate`. `PURELINE_CLASSIFIER_SOURCE` and `PURELINE_RUNTIME_ROOT` can locate an equivalently verified installation; model paths in the deployment TOML must also be adjusted explicitly. No model download or GPU activation occurs during startup. Runtime source/configuration byte identity is pinned in `runtime-candidate-20261127-header-bounded-v6.json`; the preceding v3, v4 and v5 manifests remain preserved. These manifests record artifacts, not a production deployment or live-browser acceptance.
 
-Install SVG-only dependencies into the versioned package using the approved backend account:
+Install SVG-only dependencies into a fresh versioned package with Python 3.11 or later, using the approved backend account.
 
 ```bash
 python3 tools/filter-quality/install_svg_dependencies.py --python /srv/pureline-poc/.venv/bin/python
 ```
 
-This installs `requirements-svg.lock` into `.vendor-svg`, separate from the shared inference environment. The worker uses CairoSVG2.9.1, defused XML, existing system `libcairo.so.2`, and the pinned dependency versions recorded in `evidence/svg-dependencies.json`. Keep the whole package layout together when copying a versioned release: the SVG worker resolves its dependencies and reviewed raster registry relative to its own file.
+This installs the versions in `requirements-svg.lock` into `.vendor-svg`, separate from the shared inference environment. The worker uses CairoSVG 2.9.1, Pillow 13.0.0, defused XML and the system `libcairo.so.2`. Keep the whole package layout together when copying a versioned release because the SVG worker resolves its dependencies and reviewed raster registry relative to its own file.
 
-The staged v6 package reuses all 284 previously verified `.vendor-svg` files unchanged; no dependency installation was performed for this revision. Preserve the service's existing 2 GiB memory ceiling and hardening. Keep the package read-only and set `PYTHONDONTWRITEBYTECODE=1`; run validation scripts only in a writable checkout. Workers exchange image bytes over bounded private pipes and do not spool them to disk. Enabled SQLite caches and diagnostic directories receive a worker-specific suffix/subdirectory to keep a single writer per store. The two-worker, 100-image handler load used about 830 MiB peak combined RSS; this is measured RSS, not a cgroup enforcement test.
+The original staged v6 package reused 284 verified `.vendor-svg` files. Its dependency receipt is `evidence/svg-dependencies.json`. Preserve the service's existing 2 GiB memory ceiling and hardening. Keep the package read-only and set `PYTHONDONTWRITEBYTECODE=1`. Run validation scripts only in a writable checkout. Workers exchange image bytes over bounded private pipes and do not spool them to disk. Enabled SQLite caches and diagnostic directories receive a worker-specific suffix/subdirectory to keep a single writer per store. The two-worker, 100-image handler load used about 830 MiB peak combined RSS.
 
 Production configuration must preserve its existing confdir, CA/peer state, listen port, resource limits, streaming behavior and diagnostics. Use a **new versioned decision-cache filename**, preserving the previous cache for rollback and its size/TTL settings. The benchmark config intentionally disables cache and diagnostics; an operator must compose production paths/settings explicitly. Promotion and service management are separate authorized operations, outside this package.
 
