@@ -1,0 +1,25 @@
+{
+  "suite": "holdout240",
+  "exit_code": 1,
+  "wall_seconds": 244.12429023347795,
+  "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/holdout240/report.json",
+  "receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+  "passed": false,
+  "by_label": {
+    "allow": {
+      "n": 118,
+      "correct_complete": 114,
+      "success_pct": 96.61016949152543,
+      "invalid_or_incomplete": 0
+    },
+    "block": {
+      "n": 122,
+      "correct_complete": 122,
+      "success_pct": 100.0,
+      "invalid_or_incomplete": 0
+    }
+  },
+  "new_regressions": [
+    "randomuser-men-03"
+  ]
+}

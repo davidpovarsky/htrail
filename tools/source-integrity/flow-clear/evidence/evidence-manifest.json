@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Exact retained test/restore receipts and raw logs, including first failed fixture compile",
+  "files": [
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline-restore-receipt.json",
+      "sha256": "60a68a89bde990c4c30f3e7573e62b0b61182dbe98c672c1b8c90edc972da725",
+      "bytes": 1537
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/completion-binding-receipt.json",
+      "sha256": "6f980d90fe7d2698e2efafc57a1780dae778121d58a65fe1e684b8fa8872f45a",
+      "bytes": 2468
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/checkout-receipt.json",
+      "sha256": "93275e4718c8b0aa48f7ec1992ceda7db18a9cf49cb0c2cc7bb481fdd553a9dc",
+      "bytes": 1658
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline/build.log",
+      "sha256": "a4b776d8f594cfd338f089c20f671e916f5fc50c51f274e3f695a5e63aaddf38",
+      "bytes": 8700
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline/result.json",
+      "sha256": "04a07a4de05ce09802de7de903843c58ff15e83126795487ada9ae7fdbebf43e",
+      "bytes": 4529
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline/validate-attempt01.py",
+      "sha256": "d6bba2f4e8fb795de9b68d4d2d21361aa28277aee2f1696a527d2846a24b6107",
+      "bytes": 9944
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline-attempt02/build.log",
+      "sha256": "a40fc138a927aeb457e097a1941c39ac500c618a3194eed2fa94b445d0e0b755",
+      "bytes": 791
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline-attempt02/tests.log",
+      "sha256": "6219c658776dacaddd8f2da50be6e2504438cfa3aaffdef38e65e8d7ba203657",
+      "bytes": 2392
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/baseline-attempt02/result.json",
+      "sha256": "dab03da324b937abbe78f0026c1c79a43701e2c0ded75c60a3c71a3f6ec6b07c",
+      "bytes": 6053
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/fixed/build.log",
+      "sha256": "1fed1fbff1dd07612693948022e3018983091abad12a8d026ec7ae0f3f6128fe",
+      "bytes": 809
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/fixed/tests.log",
+      "sha256": "fc9f1a569c882ca1f548c9120ace9343f514eb94bd681a750d124c1d287de9f6",
+      "bytes": 9429
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/fixed/result.json",
+      "sha256": "bf602c0890a87c1f3b15911413e9b73477a832b91aff49276e6629fcbf130863",
+      "bytes": 8348
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/fixed/ios-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tools/source-integrity/flow-clear/evidence/fixed/ios-capture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

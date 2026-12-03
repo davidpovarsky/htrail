@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "allWorkflowsUnchanged": true,
+    "authoredDiffWhitespace": true,
+    "modelSourceManifestUnchanged": true,
+    "nativeProductInputsEqual8c8daa8": true,
+    "pythonSyntax": true,
+    "shellSyntax": true
+  },
+  "dummyControls": {
+    "actualModelCalls": 0,
+    "actualNetworkCalls": 0,
+    "dummyTemporaryRootEmpty": true,
+    "elapsedSeconds": 0.1705093076452613,
+    "methods": 11,
+    "networkGuard": "socket.socket raises for any unmocked socket creation",
+    "returncode": 0,
+    "stderrSHA256": "9799ca9b329a8040c4f83bd032e22f4e07d3f160dd16a0951d3bbb2262bd4b9f",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "finishedUTC": "2026-11-30T13:50:34.751083+00:00",
+  "passed": true,
+  "rootMetadata": {
+    "archive-receipt.json": {
+      "bytes": 1908,
+      "sha256": "771006e221826c11fa8375180faaa12f0f38164a0c8e5dee19babdcaddda262b"
+    },
+    "public-download-receipt.json": {
+      "bytes": 438,
+      "sha256": "d262b6c5002f801e70e06af779cbb59e345a036efe704f1dc306804a8a3b7fcb"
+    },
+    "publication-readback.json": {
+      "bytes": 1333,
+      "sha256": "e533b81ee7f62c09a0f231802625a71b967b197ad369237ce45e5ca7565bfcc0"
+    }
+  },
+  "schema": 1,
+  "scope": "Static source checks and tiny dummy assets only; no model, conversion, build, CI or actual network download",
+  "sourceBase": "94f1a9b4fe18d65c3b5410efb9f138e6bd5dbbc6",
+  "sourceSHA256": {
+    "scripts/prepare_image_filter_models.sh": "69534c26c51bdfcd791d79b9c04abc80512003f88d5de55feb3ae8cc6521ab81",
+    "scripts/prepare_pureline_native_assets.py": "0e89cfe8e0a0890bcd52ddcc0fe34f697f609afdf5e9b13a72b836fbc49ad8a4",
+    "scripts/test_prepare_pureline_native_assets.py": "d9bfdd858d5b09a26927dd70bda3b4f9d1a162cdc772b9faaf4f304fbbe3430a"
+  },
+  "startedUTC": "2026-11-30T13:50:34.516752+00:00"
+}

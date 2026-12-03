@@ -1,6 +1,23 @@
 import Foundation
 import HTTrailCore
 
+/// Completes request-scoped resources even when an upstream fails before a
+/// response can be emitted. Response observers alone cannot see that case.
+public struct PurelineCompletionFlowSink: FlowSink {
+    private let downstream: FlowSink
+    private let completion: @Sendable (CapturedRequest) -> Void
+
+    public init(downstream: FlowSink, completion: @escaping @Sendable (CapturedRequest) -> Void) {
+        self.downstream = downstream
+        self.completion = completion
+    }
+
+    public func record(_ flow: Flow) {
+        if flow.state == .completed || flow.state == .failed { completion(flow.request) }
+        downstream.record(flow)
+    }
+}
+
 public struct PurelineCaptureLimits: Sendable, Equatable {
     public var requestPreviewBytes: Int
     public var responsePreviewBytes: Int
@@ -56,35 +73,45 @@ public final class PurelineBoundedFlowSink: FlowSink, @unchecked Sendable {
 
     public func record(_ flow: Flow) {
         lock.lock(); defer { lock.unlock() }
-        var bounded = bound(flow)
-        if let old = flows[bounded.id] { retainedBodyBytes -= bodyBytes(old) }
-        else { order.append(bounded.id) }
-        flows[bounded.id] = bounded
-        retainedBodyBytes += bodyBytes(bounded)
-
-        while order.count > limits.flowCount, let id = order.first {
-            order.removeFirst()
-            if let removed = flows.removeValue(forKey: id) { retainedBodyBytes -= bodyBytes(removed) }
+        let retained: [Flow]
+        if let store {
+            // A separate process can clear the store at any time. Apply the
+            // budget to its current rows under the same cross-process lock as
+            // the write; never replay our local diagnostic snapshot into it.
+            guard let committed = store.update({ rows in
+                rows = retaining(flow, with: rows)
+            }) else { return }
+            retained = committed
+        } else {
+            retained = retaining(flow, with: order.compactMap { flows[$0] })
         }
-
-        for id in order where retainedBodyBytes > limits.totalBodyBytes {
-            guard id != bounded.id, var old = flows[id] else { continue }
-            retainedBodyBytes -= bodyBytes(old)
-            truncateAllBodies(&old)
-            flows[id] = old
-            retainedBodyBytes += bodyBytes(old)
-            store?.record(old)
-        }
-        if retainedBodyBytes > limits.totalBodyBytes {
-            let allowed = max(0, limits.totalBodyBytes - (retainedBodyBytes - bodyBytes(bounded)))
-            bounded = fit(bounded, within: allowed)
-            retainedBodyBytes -= bodyBytes(flows[bounded.id]!)
-            flows[bounded.id] = bounded
-            retainedBodyBytes += bodyBytes(bounded)
-        }
-        store?.record(bounded)
+        order = retained.map(\.id)
+        flows = Dictionary(uniqueKeysWithValues: retained.map { ($0.id, $0) })
+        retainedBodyBytes = retained.reduce(0) { $0 + bodyBytes($1) }
+        if flow.request.body.count > limits.requestPreviewBytes { truncatedRequestCount += 1 }
+        if let response = flow.response, response.body.count > limits.responsePreviewBytes { truncatedResponseCount += 1 }
         recordCount += 1
         if recordCount == 1 || recordCount.isMultiple(of: 20) { onSnapshot?(snapshotLocked()) }
+    }
+
+    private func retaining(_ flow: Flow, with previous: [Flow]) -> [Flow] {
+        let bounded = bound(flow)
+        var retained = previous
+        if let index = retained.firstIndex(where: { $0.id == bounded.id }) { retained[index] = bounded }
+        else { retained.append(bounded) }
+        if retained.count > limits.flowCount { retained.removeFirst(retained.count - limits.flowCount) }
+        var bytes = retained.reduce(0) { $0 + bodyBytes($1) }
+        for index in retained.indices where bytes > limits.totalBodyBytes {
+            guard retained[index].id != bounded.id else { continue }
+            bytes -= bodyBytes(retained[index])
+            truncateAllBodies(&retained[index])
+            bytes += bodyBytes(retained[index])
+        }
+        if bytes > limits.totalBodyBytes, let index = retained.firstIndex(where: { $0.id == bounded.id }) {
+            let allowed = max(0, limits.totalBodyBytes - (bytes - bodyBytes(bounded)))
+            retained[index] = fit(bounded, within: allowed)
+        }
+        return retained
     }
 
     public func snapshot() -> PurelineCaptureSnapshot {
@@ -102,13 +129,11 @@ public final class PurelineBoundedFlowSink: FlowSink, @unchecked Sendable {
         if result.request.body.count > limits.requestPreviewBytes {
             result.request.body = Data(result.request.body.prefix(limits.requestPreviewBytes))
             result.request.bodyTruncated = true
-            truncatedRequestCount += 1
         }
         if var response = result.response, response.body.count > limits.responsePreviewBytes {
             response.body = Data(response.body.prefix(limits.responsePreviewBytes))
             response.bodyTruncated = true
             result.response = response
-            truncatedResponseCount += 1
         }
         return result
     }

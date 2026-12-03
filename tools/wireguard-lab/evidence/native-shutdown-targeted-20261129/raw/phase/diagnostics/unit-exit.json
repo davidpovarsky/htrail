@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-29T02:13:56.439729+00:00",
+  "unit": "pureline-acceptance-shutdown-5e252f1-01-shutdown.service",
+  "runtime_manifest": "76d1a4f6ac07ac2aa67883e1a50b1883f1522d0c83dfda3a3962952e7bb90e07",
+  "observed_parent_pid": 2785193,
+  "service_result": "success",
+  "exit_code": "exited",
+  "exit_status": "0",
+  "recorder_sha256": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946"
+}

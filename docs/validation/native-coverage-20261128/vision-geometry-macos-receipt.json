@@ -1,0 +1,8 @@
+{
+  "scope": "Standalone macOS Vision CPU only; no app/simulator mutation",
+  "source_sha256": "6bc748ba7d2f925c5455b4a86359bfe7b864e38616797d50c729277899ca4991",
+  "returncode": 0,
+  "elapsed_seconds": 5.843,
+  "free_bytes_after": 31458213888,
+  "path": "/Users/m1/builds/_preflight/pureline-native-geometry-queue-9906cc3"
+}

@@ -1,0 +1,3221 @@
+{
+  "schema": 1,
+  "candidate_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/official-image-mixed-fp16-gelu-fp32-v2.onnx",
+  "candidate_sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "onnx_version": "1.17.0",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "weights_or_nodes_modified": false,
+  "half_max_finite": 65504,
+  "frozen_logits_roundtrips": [
+    {
+      "matmul": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32",
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              32
+            ]
+          },
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              32,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {}
+      },
+      "downcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 10
+        }
+      },
+      "upcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "input_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 1
+        }
+      },
+      "softmax": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax",
+        "op": "Softmax",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "axis": -1
+        }
+      },
+      "narrowed_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32_node"
+      ],
+      "expanded_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax"
+      ],
+      "roundtrip_outputs_exported": false
+    },
+    {
+      "matmul": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_output_0_cast_to_fp32",
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_1_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              32
+            ]
+          },
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              32,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {}
+      },
+      "downcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 10
+        }
+      },
+      "upcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "input_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 1
+        }
+      },
+      "softmax": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax",
+        "op": "Softmax",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "axis": -1
+        }
+      },
+      "narrowed_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32_node"
+      ],
+      "expanded_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax"
+      ],
+      "roundtrip_outputs_exported": false
+    },
+    {
+      "matmul": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_output_0_cast_to_fp32",
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_1_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              32
+            ]
+          },
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              32,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {}
+      },
+      "downcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 10
+        }
+      },
+      "upcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "input_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 1
+        }
+      },
+      "softmax": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax",
+        "op": "Softmax",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "axis": -1
+        }
+      },
+      "narrowed_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32_node"
+      ],
+      "expanded_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax"
+      ],
+      "roundtrip_outputs_exported": false
+    },
+    {
+      "matmul": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul",
+        "op": "MatMul",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_output_0_cast_to_fp32",
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_1_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              32
+            ]
+          },
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              32,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {}
+      },
+      "downcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 10
+        }
+      },
+      "upcast": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32_node",
+        "op": "Cast",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "input_types": [
+          {
+            "dtype": 10,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "to": 1
+        }
+      },
+      "softmax": {
+        "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax",
+        "op": "Softmax",
+        "domain": "",
+        "inputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "outputs": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax_output_0_cast_to_fp16"
+        ],
+        "input_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "output_types": [
+          {
+            "dtype": 1,
+            "shape": [
+              1,
+              20,
+              64,
+              64
+            ]
+          }
+        ],
+        "attributes": {
+          "axis": -1
+        }
+      },
+      "narrowed_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32_node"
+      ],
+      "expanded_tensor_consumers": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax"
+      ],
+      "roundtrip_outputs_exported": false
+    }
+  ],
+  "stage3_first_block_topology": [
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.0.norm.weight",
+        "model.visual.trunk.stages.3.blocks.0.norm.bias",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_var"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "epsilon": 9.999999747378752e-06,
+        "momentum": 0.8999999761581421,
+        "training_mode": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape",
+      "op": "Shape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            4
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice",
+      "op": "Slice",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_2_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            4
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            2
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Concat",
+      "op": "Concat",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_3_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Concat_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            2
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            3
+          ]
+        }
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape",
+      "op": "Reshape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Concat_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            3
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__1",
+            "unk__2"
+          ]
+        }
+      ],
+      "attributes": {
+        "allowzero": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose",
+      "op": "Transpose",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__1",
+            "unk__2"
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            "unk__1"
+          ]
+        }
+      ],
+      "attributes": {
+        "perm": "[0, 2, 1]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            "unk__1"
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            "unk__1"
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2030"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            "unk__1"
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640,
+            1920
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            1920
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            1920
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            1920
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_1",
+      "op": "Reshape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_4_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            "unk__0",
+            "unk__2",
+            1920
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            5
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            3,
+            20,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "allowzero": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_1",
+      "op": "Transpose",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            3,
+            20,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            3,
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "perm": "[2, 0, 3, 1, 4]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split",
+      "op": "Split",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_5_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_1",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_2"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            3,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            3
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze",
+      "op": "Squeeze",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_6_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_1",
+      "op": "Squeeze",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_1",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_7_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2",
+      "op": "Squeeze",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Split_output_2",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_8_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape_1",
+      "op": "Shape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            4
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_2",
+      "op": "Transpose",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_2_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "perm": "[0, 1, 3, 2]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice_1",
+      "op": "Slice",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Shape_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_9_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_10_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            4
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Slice_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 7,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt",
+      "op": "Sqrt",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Div",
+      "op": "Div",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_11_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Div_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Div_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1",
+      "op": "Sqrt",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2",
+      "op": "Sqrt",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Cast_1_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_2_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Sqrt_2_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            32,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "axis": -1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Squeeze_2_output_0_cast_to_fp32"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            64
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_3",
+      "op": "Transpose",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_3_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            20,
+            64,
+            32
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            20,
+            32
+          ]
+        }
+      ],
+      "attributes": {
+        "perm": "[0, 2, 1, 3]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2",
+      "op": "Reshape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_3_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_12_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            20,
+            32
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            3
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "attributes": {
+        "allowzero": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2041"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            640,
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "model.visual.trunk.stages.3.blocks.0.token_mixer.proj.bias",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/Add_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            640
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_4",
+      "op": "Transpose",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/Add_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_4_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            64,
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            64
+          ]
+        }
+      ],
+      "attributes": {
+        "perm": "[0, 2, 1]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_3",
+      "op": "Reshape",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_4_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Constant_13_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_3_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            64
+          ]
+        },
+        {
+          "dtype": 7,
+          "shape": [
+            4
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "allowzero": 0
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_1/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_3_output_0",
+        "model.visual.trunk.stages.3.blocks.0.layer_scale_1.gamma"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_1/Mul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640,
+            1,
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_1/Mul_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "onnx::Conv_2019",
+        "onnx::Conv_2020"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640,
+            1,
+            7,
+            7
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "dilations": "[1, 1]",
+        "group": 640,
+        "kernel_shape": "[7, 7]",
+        "pads": "[3, 3, 3, 3]",
+        "strides": "[1, 1]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1920,
+            640,
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1920
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "dilations": "[1, 1]",
+        "group": 1,
+        "kernel_shape": "[1, 1]",
+        "pads": "[0, 0, 0, 0]",
+        "strides": "[1, 1]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Div",
+      "op": "Div",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Constant_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Div_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": []
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Erf",
+      "op": "Erf",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Div_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Erf_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Erf_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Constant_1_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Add_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": []
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Add_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0_cast_to_fp16"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 1,
+          "shape": []
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0_cast_to_fp16"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 10
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            1920,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640,
+            1920,
+            1,
+            1
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "dilations": "[1, 1]",
+        "group": 1,
+        "kernel_shape": "[1, 1]",
+        "pads": "[0, 0, 0, 0]",
+        "strides": "[1, 1]"
+      }
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_2/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.0.layer_scale_2.gamma"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_2/Mul_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            640,
+            1,
+            1
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_2/Mul_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        },
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0"
+      ],
+      "outputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0_cast_to_fp32"
+      ],
+      "input_types": [
+        {
+          "dtype": 10,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "output_types": [
+        {
+          "dtype": 1,
+          "shape": [
+            1,
+            640,
+            8,
+            8
+          ]
+        }
+      ],
+      "attributes": {
+        "to": 1
+      }
+    }
+  ],
+  "all_model_outputs": [
+    "embedding"
+  ],
+  "peak_rss_kib": 207476,
+  "onnxruntime_imported": false
+}

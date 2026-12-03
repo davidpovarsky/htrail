@@ -1,0 +1,54 @@
+{"managed_build": {"workspace": "/Users/m1/builds/pureline-wireguard-app-20261127", "workspace_lock_key": "2bf477f6a7560eb41b8d7758.workspace.lock", "project": "pureline", "profile": "native-prospective80-7405261", "job_key": "dba988bf1f980ff6fe2eb301", "package_key": "148efeab947413034e1f0440", "derived": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301", "sources": "/Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301", "packages": "/Users/m1/caches/managed/packages/148efeab947413034e1f0440"}, "available_bytes": 3419086848}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj -scheme HTTrailRuntimeTests -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -skipPackageUpdates -configuration Debug -destination "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7" -jobs 4 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -collect-test-diagnostics never -parallel-testing-enabled NO -resultBundlePath /Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/build-attempt-03/Preflight.xcresult "-only-testing:HTTrailRuntimeTests/PurelineNativeProspective80Tests/testFrozen80DataAndUnarmedRuntime" test-without-building -derivedDataPath /Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301 -packageCachePath /Users/m1/caches/managed/packages/148efeab947413034e1f0440
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+    ONLY_ACTIVE_ARCH = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.27.0
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.101.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 3.15.1
+  swift-system: https://github.com/apple/swift-system.git @ 1.7.2
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.0
+  swift-certificates: https://github.com/apple/swift-certificates.git @ 1.19.1
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.6.0
+  WireGuardKit: /Users/m1/builds/pureline-wireguard-app-20261127/Packages/PurelineWireGuard
+  HTTrail: /Users/m1/builds/pureline-wireguard-app-20261127
+  swift-nio-ssl: https://github.com/apple/swift-nio-ssl.git @ 2.37.1
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.1
+  SwiftDraw: https://github.com/swhitty/SwiftDraw.git @ 184372f
+
+Writing result bundle at path:
+	/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/build-attempt-03/Preflight.xcresult
+
+2026-11-30 13:05:34.243504+0100 ImageFilterRuntimeHost[11679:35173093] [UIKit App Config] Update the Info.plist: Support for all orientations will soon be required.
+2026-11-30 13:05:34.589899+0100 ImageFilterRuntimeHost[11679:35173206] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+Test Suite 'Selected tests' started at 2026-11-30 13:05:34.670.
+Test Suite 'HTTrailRuntimeTests.xctest' started at 2026-11-30 13:05:34.674.
+Test Suite 'PurelineNativeProspective80Tests' started at 2026-11-30 13:05:34.674.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeProspective80Tests testFrozen80DataAndUnarmedRuntime]' started.
+PURELINE_NATIVE_PROSPECTIVE_PREFLIGHT {"compiledManifestSHA256":"135c68eefcdc3015c97006b2849c6a08d7823a59e0f261d5300892fc14fe8dc7","configurationSHA256":"846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f","corpusManifestSHA256":"925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0","inputBytes":14646457,"modelCalls":0,"rows":80,"sourceManifestSHA256":"5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"}
+Test Case '-[HTTrailRuntimeTests.PurelineNativeProspective80Tests testFrozen80DataAndUnarmedRuntime]' passed (0.191 seconds).
+Test Suite 'PurelineNativeProspective80Tests' passed at 2026-11-30 13:05:34.866.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.191 (0.192) seconds
+Test Suite 'HTTrailRuntimeTests.xctest' passed at 2026-11-30 13:05:34.866.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.191 (0.192) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 13:05:34.866.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.191 (0.196) seconds
+2026-11-30 13:05:35.336 xcodebuild[11668:35172818] [MT] IDETestOperationsObserverDebug: 5.084 elapsed -- Testing started completed.
+2026-11-30 13:05:35.336 xcodebuild[11668:35172818] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 13:05:35.336 xcodebuild[11668:35172818] [MT] IDETestOperationsObserverDebug: 5.084 sec, +5.084 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/build-attempt-03/Preflight.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

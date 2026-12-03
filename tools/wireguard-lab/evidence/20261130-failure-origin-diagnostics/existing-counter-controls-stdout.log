@@ -1,0 +1,1 @@
+{"passed": true, "test_methods": 6, "observed_cases": {"actual_bounded_decode_branches": 3, "actual_response_failure_branches": 6, "known_reasons": 11, "unchanged_nonfailure_branches": 4, "diagnostic_flush_branches": 2, "unknown_privacy_values": 11}, "failures": 0, "errors": 0, "real_model_calls": 0, "network_requests": 0}

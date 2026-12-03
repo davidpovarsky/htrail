@@ -1,0 +1,7 @@
+MainPID=0
+Result=success
+ExecMainCode=1
+ExecMainStatus=0
+MemoryPeak=[not set]
+ActiveState=active
+SubState=exited

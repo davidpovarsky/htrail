@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T02:46:20.869120+00:00",
+  "passed": true,
+  "cases": 11,
+  "real_processes": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "rows": [
+    {
+      "id": "200-payload-free-waiters-finish",
+      "completed": 200,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 2,
+        "peak_waiting": 198,
+        "admitted": 200,
+        "wait_ms_total": 10964,
+        "wait_ms_max": 109,
+        "released": 200
+      }
+    },
+    {
+      "id": "connection-round-robin-no-overtaking",
+      "order": [
+        "a1",
+        "b1",
+        "a2",
+        "b2",
+        "a3"
+      ]
+    },
+    {
+      "id": "waiter-bound-disconnect-and-idempotent-release",
+      "passed": true
+    },
+    {
+      "id": "waiter-timeout-removes-future-and-owner",
+      "passed": true
+    },
+    {
+      "id": "reset-after-grant-never-resurrects-lease",
+      "passed": true
+    },
+    {
+      "id": "100-identical-requests-one-verdict-mime-scoped",
+      "metrics": {
+        "coalesced": 99,
+        "retained_request_bytes": 0,
+        "peak_retained_request_bytes": 554,
+        "admitted": 2,
+        "peak_admitted": 1,
+        "active": 0,
+        "peak_active": 1,
+        "completed": 2,
+        "pool_wait_ms_total": 0.031,
+        "worker_ms_total": 84.71600000000001,
+        "last_elapsed_ms": 40.894,
+        "parent_cache_bytes": 698,
+        "peak_parent_cache_bytes": 698,
+        "parent_cache_hits": 1
+      }
+    },
+    {
+      "id": "disconnected-leader-preserves-live-follower",
+      "passed": true
+    },
+    {
+      "id": "subscriber-deadlines-independent",
+      "passed": true
+    },
+    {
+      "id": "last-subscriber-cancel-reaps-worker",
+      "passed": true
+    },
+    {
+      "id": "cache-byte-entry-bounds-and-failure-not-cached",
+      "passed": true
+    },
+    {
+      "id": "distinct-work-stays-bounded-before-task-creation",
+      "passed": true
+    }
+  ],
+  "sources": {
+    "fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "process_pool.py": "26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123"
+  }
+}

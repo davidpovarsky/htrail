@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-28T23:48:02.879466+00:00",
+  "unit": "pureline-cpu-fp16-gelu-v2-aba-20261128-01.service",
+  "properties": "MainPID=0\nResult=exit-code\nOOMPolicy=stop\nExecMainStartTimestamp=Sat 2026-11-28 23:46:17 UTC\nExecMainExitTimestamp=Sat 2026-11-28 23:46:39 UTC\nExecMainStatus=1\nControlGroup=\nMemoryCurrent=[not set]\nMemoryPeak=400171008\nCPUUsageNSec=17872795000\nCPUQuotaPerSecUSec=1s\nMemoryHigh=805306368\nMemoryMax=1073741824\nTasksMax=128\nOOMScoreAdjust=700\nLoadState=loaded\nActiveState=failed\nSubState=failed\n",
+  "production": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=711020544\nActiveState=active\n",
+  "memory_pressure": "some avg10=5.74 avg60=2.22 avg300=1.09 total=4123685426\nfull avg10=4.16 avg60=1.54 avg300=0.75 total=3064555230\n",
+  "cpu_pressure": "some avg10=29.71 avg60=17.23 avg300=14.72 total=87560477894\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "memavailable_kib": 3904840,
+  "cgroup_exists": false
+}

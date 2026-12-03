@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-29T00:32:10.683253+00:00",
+  "MemAvailable_before": "MemAvailable:    3339404 kB",
+  "command": [
+    "systemd-run",
+    "--unit=pureline-ort-optimized-schema-audit-20261129-01",
+    "--property=User=chatgpt-agent",
+    "--property=Group=chatgpt-agent",
+    "--property=CPUQuota=100%",
+    "--property=MemoryHigh=768M",
+    "--property=MemoryMax=1G",
+    "--property=OOMScoreAdjust=700",
+    "--property=OOMPolicy=stop",
+    "--property=TasksMax=128",
+    "--property=RuntimeMaxSec=60",
+    "--property=TimeoutStopSec=5",
+    "--property=KillMode=control-group",
+    "--property=RemainAfterExit=yes",
+    "--property=WorkingDirectory=/mnt/development/projects/pureline-performance-v5-20261128",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "--setenv=PYTHONNOUSERSITE=1",
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/audit_ort_optimized_metadata.py",
+    "--plan",
+    "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/ort-optimized-schema-audit-plan-20261129.json"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-ort-optimized-schema-audit-20261129-01.service; invocation ID: 2672342e753b4a688a1ae3647544a2ce\n",
+  "plan_sha256": "8493c131d9a9d57e35201e2877e433d047d59346999b3d2c616ceb061dd2e095",
+  "model_sessions": 0,
+  "model_forwards": 0
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "at_utc": "2026-11-29T03:52:31.334686+00:00",
+  "manifest_sha256": "ebc282b7ebddf8acd6d75e77d8549bad6e9bbf5e8096b4bcbe13835feafeab51",
+  "all_ten_pages_reviewed": true,
+  "primary_label_review_passed": false,
+  "issue_id": "fifth-05",
+  "issue": "Partial additional arm/torso at upper-left edge; captured Dutch caption names Abdus Salam and children talking with Nobel laureates generally, but does not establish the partial subject policy label. Initial source review missed this fragment.",
+  "no_appearance_sensitive_inference": true,
+  "no_predictions": true,
+  "retained_original_manifest_and_bytes": true,
+  "next_step": "One existing v2 candidate1 of same fixed seed, under original first-source-eligible ordering and unchanged source/canvas rules. No new search, local image edit, source relabel or model call."
+}

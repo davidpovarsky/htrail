@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T00:00:46.924830+00:00",
+  "plan_sha256": "31aa3c24ddd2ca88ccf1d0dc21faa2b8f840558a86b1c88ef7ae7fdd62c74c7a",
+  "cpu_slot": "root-explicit-zero-diagnostic-grant-after-1881-review-2026-11-29T00:00:38.734817+00:00",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-zero-diagnostic-20261128-01.service"
+  },
+  "phases": [
+    {
+      "phase": "static",
+      "exit_code": 1,
+      "complete": false,
+      "receipt_sha256": "94716f03ace6c29eed3ecca748de295fdb187bb5ef0a0feacba2b431a395f352"
+    }
+  ],
+  "model_session_attempts": 0,
+  "forward_attempts": 0,
+  "image_calls": 0,
+  "production_activation": false,
+  "precision_variant_change": false,
+  "complete": false,
+  "error_type": "RuntimeError",
+  "error": "incomplete-phase:static",
+  "finished_utc": "2026-11-29T00:00:51.010355+00:00",
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

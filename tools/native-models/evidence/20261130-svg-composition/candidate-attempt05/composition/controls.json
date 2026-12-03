@@ -1,0 +1,340 @@
+{
+  "classifierQualityClaim" : false,
+  "manifestSHA256" : "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003",
+  "modelCalls" : 0,
+  "passed" : true,
+  "publicRequests" : 0,
+  "schema" : 1,
+  "scope" : "complete rendering and rejection controls; independent WK pixel acceptance is a separate retained comparison",
+  "tests" : [
+    {
+      "chunks" : 3,
+      "compositionDepth" : 1,
+      "generatedBytes" : 491,
+      "height" : 128,
+      "inputSHA256" : "fd40db92c0d73c1b0adbfa517b66390831ca31ccd1aae9dfed60c2830153e2b4",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-auto-group-backdrop",
+      "outputBytes" : 855,
+      "outputSHA256" : "f5fab8bf3868c0b4d73ccfdeb3910679b2ed12fe5f67550a13711c3c86248127",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 4,
+      "compositionDepth" : 1,
+      "generatedBytes" : 680,
+      "height" : 128,
+      "inputSHA256" : "7a398ac1f8098491024d977ecdfcee6730365aeb5122ccf2b44c99eb73e21f66",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 2,
+      "name" : "composition-render-display-and-inherited-opacity",
+      "outputBytes" : 832,
+      "outputSHA256" : "166ac41244d80bfc23e8288ef998a038569751b7265c529dd5f46e1ec80d7174",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 2,
+      "generatedBytes" : 389,
+      "height" : 128,
+      "inputSHA256" : "521362f0f3b4dfedbac8b148c45e3a11e699c0a3eb94bb6afeb2c724f9ca9011",
+      "maximumLiveRasterPixels" : 98304,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-group-multiply",
+      "outputBytes" : 871,
+      "outputSHA256" : "0a5ad2d2205cd59f3aa3fee5b60f167ac6ab0cb4e7b873efc931a5ead3b2ad0d",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 3,
+      "compositionDepth" : 2,
+      "generatedBytes" : 531,
+      "height" : 128,
+      "inputSHA256" : "bee041ff8292117e24e3c605e72e5bfdb7192647a3fee028e13d07e2cabddfa2",
+      "maximumLiveRasterPixels" : 98304,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-group-opacity-once",
+      "outputBytes" : 1749,
+      "outputSHA256" : "8e02182c63d0fc2fac544da15e3af7c304efdaf384a0d6b021572889fc0defbe",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 728,
+      "height" : 128,
+      "inputSHA256" : "55786f39b18a254fc45689efbb0e5c99e8ed1079068087f4293019f7f0e9b34a",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-inherited-gradient",
+      "outputBytes" : 10511,
+      "outputSHA256" : "9eccc57434829386f043d3f76c1f7c8f5cc1d34a0a48d8eceea1ede547c549b7",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 3,
+      "compositionDepth" : 2,
+      "generatedBytes" : 491,
+      "height" : 128,
+      "inputSHA256" : "b59ae33f88b314870869321f2b1e5637a26538c7bcc87a996e40b3046269d03b",
+      "maximumLiveRasterPixels" : 98304,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-isolated-group-backdrop",
+      "outputBytes" : 851,
+      "outputSHA256" : "0924a0490ae8d9b9c468da5957caabd6d7adb487e7f27f8878cad8ab295b3b8e",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 573,
+      "height" : 128,
+      "inputSHA256" : "f6d5794d24bc5b71429ed0ede6c725ad90cc2106717a922da130a72e6d7e0280",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-leaf-clip-transform-opacity",
+      "outputBytes" : 2117,
+      "outputSHA256" : "e15d4d2d4781100a34c4cd80849987ad7db6fe7c2280513b244a0d1112da673f",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 332,
+      "height" : 128,
+      "inputSHA256" : "c2bf035a330fcfef68d2d4c7bbab229cb2082cb1358a5708092d750e735f2444",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-multiply-alpha",
+      "outputBytes" : 2358,
+      "outputSHA256" : "3c27078cc82a6c43e0948699709b3ba7ba65d583463bbd63c95e889c1b303a27",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 304,
+      "height" : 128,
+      "inputSHA256" : "0abfe76185eaa332b210d397c3730a7cade25e96210db782673ef424b675d514",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-multiply-opaque",
+      "outputBytes" : 789,
+      "outputSHA256" : "1f08310c0ea24adda8529309aa374fd3fc6d1efd033161ffba17a0bb1dcca293",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 5,
+      "compositionDepth" : 3,
+      "generatedBytes" : 823,
+      "height" : 128,
+      "inputSHA256" : "735b0a2d2c729e5cfec197f234f4c0d4b5b7653e9d25db72440fb157dceb4202",
+      "maximumLiveRasterPixels" : 131072,
+      "multiplyBoundaries" : 2,
+      "name" : "composition-render-nested-isolation",
+      "outputBytes" : 2310,
+      "outputSHA256" : "297b6e7faaa6714c7ad70cd4454a33bcceb404aeda9fdb82ad29b1a47c93d656",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 1,
+      "compositionDepth" : 1,
+      "generatedBytes" : 231,
+      "height" : 128,
+      "inputSHA256" : "49b6393c2edef512c1fa3f8a0ea81fa3768cf588eafa87dacc66da7e1b8bdbf2",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 0,
+      "name" : "composition-render-normal-only-isolation",
+      "outputBytes" : 2246,
+      "outputSHA256" : "c6a6ef9a42be3fa016b209a910978a103c991120dc14b6c6c288b7b58bf0823f",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 660,
+      "height" : 128,
+      "inputSHA256" : "ade952b5b93ea8adb251c49808e7a60d4ce5f54b676d521a8836b35bb2600f88",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-ordinary-clip-transform",
+      "outputBytes" : 2416,
+      "outputSHA256" : "87ee43e1f4a991863d8034ad36147576d8d4bfd659c27d71365b716752be6307",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 4,
+      "compositionDepth" : 1,
+      "generatedBytes" : 636,
+      "height" : 128,
+      "inputSHA256" : "21d7ee411f02a930957512e84fe97b8aea3321e131cf58b8cf71626a8a7b0cf2",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 2,
+      "name" : "composition-render-paint-order",
+      "outputBytes" : 2148,
+      "outputSHA256" : "923bed3916b8af563e569721833f6d9f81e149eb1b2bb45735f9a68e5887e200",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 2,
+      "compositionDepth" : 1,
+      "generatedBytes" : 319,
+      "height" : 128,
+      "inputSHA256" : "e91545aed08fc6b1830574f4ef178f6e16a4ad1e4ceab9f2cb1ad233fa63dbe3",
+      "maximumLiveRasterPixels" : 65536,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-root-viewbox-opacity",
+      "outputBytes" : 825,
+      "outputSHA256" : "c6e2f3ad9e1a64b9c34d7ae219a5e149d5f747a1185d276ef03d52e07290d0e5",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 128
+    },
+    {
+      "chunks" : 3,
+      "compositionDepth" : 2,
+      "generatedBytes" : 142816,
+      "height" : 100,
+      "inputSHA256" : "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+      "maximumLiveRasterPixels" : 60000,
+      "multiplyBoundaries" : 1,
+      "name" : "composition-render-known-svg-00",
+      "outputBytes" : 13825,
+      "outputSHA256" : "87892cd7a17ad3a394680388543f8d5dfc1f76f21b440f44ff471b42e6386d21",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1,
+      "width" : 100
+    },
+    {
+      "inputSHA256" : "8354cab994f634e7d43412807b3d622c29101de850c405cc487ea3a7ae776e28",
+      "name" : "composition-rejected-unsupported-blend",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "9f14c6acc9c1a602432ff31867c9cff0f53f83f2bdac1156ea7d70d69039c901",
+      "name" : "composition-rejected-unsupported-isolation",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "db7188bec2c7dc880613f4ecc63825ed299626737e1337c3c8c1f41b5cea5e0f",
+      "name" : "composition-rejected-stylesheet-cascade",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "4108b58e40bf1bffccc176e7b3b2838b28eee55c73ca6028ea1c6d6143bc0b05",
+      "name" : "composition-rejected-composition-stylesheet",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "e49b087e3687457992823951fe51346de8dc94b842d00f3efd54ce405d3e2e3d",
+      "name" : "composition-rejected-transformed-ancestor",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "1437b0993376abb3a09272ebe2f64371f97dacac3d3424a438ae1d17746fcbfe",
+      "name" : "composition-rejected-clipped-ancestor",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "4f0ae535df27dcc3b4c20f663c53d0edc5843579a876d8efa6cdc4f30f60561b",
+      "name" : "composition-rejected-styled-clip-ancestor",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "633a6b401e3bc07d4775bb040410fdb71ba56b41ae0161c335ea70a10624d315",
+      "name" : "composition-rejected-shadow-tree",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "380d01d9d7329f4c7c06c603eba8bd88ee3234769cff1c70d09f8311d8b8a5bc",
+      "name" : "composition-rejected-nested-definitions",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "efd41218e7e00b4a6b488e2b05f7bbc8fb22419cd53de88ae2166ed1acd5fde7",
+      "name" : "composition-rejected-composition-definition",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "c852aac93173a1afaf6fa0475315450caec955a730258717900eadd00bead003",
+      "name" : "composition-rejected-boundary-17",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "ed0a280d5255bd92c0323a5a4025198bf665a249ecc98f8ba4829be439c92ea4",
+      "name" : "composition-rejected-chunk-33",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "32108e3b64c19166c1702ec1090ab7b432956998a5d7e9969c5a855c5390daa5",
+      "name" : "composition-rejected-depth-5",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "0931a644f635580adcdcb696b282094a7ee175ff244c3905641c5d15185a588f",
+      "name" : "composition-rejected-live-raster-bound",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "ffe2f2a0f5dc811ec37ec3059a47733477e429315712040b90e53315783fff46",
+      "name" : "composition-rejected-root-multiply",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "inputSHA256" : "d18a6d1053320e1ef389002f32318ae4284af7ed77754720132898810a52c3e7",
+      "name" : "composition-rejected-root-transform",
+      "passed" : true,
+      "syntheticClassifierCalls" : 0
+    },
+    {
+      "chunks" : 17,
+      "compositionDepth" : 4,
+      "multiplyBoundaries" : 16,
+      "name" : "composition-admits-declared-depth-and-boundary-ceiling",
+      "passed" : true,
+      "syntheticClassifierCalls" : 1
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:59:57.654062+00:00",
+  "passed": true,
+  "shipped_source_contract": {
+    "process_pool": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/process_pool.py",
+      "sha256": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+      "class": "BoundedProcessPool",
+      "method": "warm_up",
+      "default_timeout": 60.0,
+      "asyncio_timeout_uses_parameter": true
+    },
+    "addon": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_candidate.py",
+      "sha256": "ad67a65657aedb5b84d29a1e4677e747a97ef540e0e64ecc4eaba8d0b836e155",
+      "class": "PurelineVerifiedFilter",
+      "method": "running",
+      "warm_up_call_has_no_timeout_override": true
+    }
+  },
+  "driver_path": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/probe_capacity_http.py",
+  "driver_sha256": "e2d84cceaf55dce2239eb36efdf0867f531550590094d3f48df4e3b967fcfb73",
+  "ast_assertions": {
+    "pool_warm_up_default_seconds": 60.0,
+    "ready_observer_seconds": 60,
+    "single_complete_http_timeout_seconds": 18
+  },
+  "scope": "Source/AST binding only; no runtime imports, control replays, native constructors or model forwards.",
+  "observer_relationship": "The60s observer starts before the product warm_up60s timer; it cannot extend the shipped product startup timeout. Whole unit90s remains the outer bound."
+}

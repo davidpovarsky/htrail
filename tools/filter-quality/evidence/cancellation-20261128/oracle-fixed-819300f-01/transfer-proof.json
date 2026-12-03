@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "baseline-after.json": "dc14493c7a825c9e5a7faa695f9340d4303d81ee667e76034acf8344f289738a",
+    "baseline-after.log": "fa9bda0d0783ecdc18c06b3749b85dc86b60935f371ccb314d2b826cb3885f94",
+    "baseline-before.json": "ff073622875a021b9770257f696db6b0837721d76236dd8cd126f5415877610a",
+    "baseline-before.log": "0c53373e27aa2ba5c78325ecead3c5d07ca0ca2f11a12e28003273f811555e03",
+    "candidate.json": "fd9eb1d99446f1c113af42c9ff8c30f2a1f7333abd284e384bf15a57c5ede7f7",
+    "candidate.log": "296b87c266414b27320444cb4fd7729ee4bbc97934e7ef4a4410161b933cdb6f",
+    "check_cancellation.py.log": "bcd9bb5cfba4c635fca31774f6e276d5ebe09b1869735d92039053bf50d48865",
+    "check_process_bounds.py.log": "91f8ee5359b3a99cbb340d83df5d167e3c0c78322db76f16aeaa5b9162f1bd42",
+    "check_process_recovery.py.log": "05902ec579b08db6e204436ef70614caa2609f18d7bf41ca37dbf8a0ef30c709",
+    "controls/cancellation-ack-v1.json": "98941febf5007b423f95616711e754b6182231c92fbc0a4d3f2750763267e2cd",
+    "controls/process-bounds-v7-regression.json": "d2250315c13a905bcbc9854c970f489cfc3158456c555c4fa7ce2323558c648d",
+    "controls/process-recovery-v1.json": "15ba6f802e31bfd7f24587547c1e12de0cd811159a85fc7554b012c209d58fe8",
+    "receipt.json": "2c391f8a928b0b050edba08df7258fcc50e4ccda668d32c41555cc78771eae0f",
+    "runner.py": "f3c526026e12f0751e33944d5bc1f7f1e42389b2db86253c36e0c65f69df9ae8"
+  },
+  "unit_state": "Result=success\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n"
+}

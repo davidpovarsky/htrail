@@ -1,0 +1,295 @@
+{
+  "excludes": [
+    "local project guidance",
+    "bytecode/cache",
+    "unrelated prior browser/pixel/model evidence"
+  ],
+  "file_count": 53,
+  "files": [
+    {
+      "bytes": 18565,
+      "path": "docs/validation/VALIDATION_ADMISSION_GUARD_2026-11-30.md",
+      "sha256": "3e3cf25565a605857a18552cde051847204bfc654bdaf3574df1984fa4f34315"
+    },
+    {
+      "bytes": 35798,
+      "path": "tools/wireguard-lab/check_validation_admission.py",
+      "sha256": "1d03f436d0be3d48e3170829f4783357d1a0f3700aef6daaf41f9d435aff3bd3"
+    },
+    {
+      "bytes": 1030,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/blocked-transfer-v2.json",
+      "sha256": "5f1d4b141128af6b8e818415a8a3966ae9bec1b305a127087a7548cb9a3ed352"
+    },
+    {
+      "bytes": 4542,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/control-plan-v1.json",
+      "sha256": "b863498ec90ab9cc39dfbbd97627151c0d7c8432e3350b9bbd3d815a5b4e1059"
+    },
+    {
+      "bytes": 5763,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/control-plan-v2.json",
+      "sha256": "645a3b5df558bb0f841a1df44b2b64013d24ce5c701ac072612248609230635e"
+    },
+    {
+      "bytes": 6242,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/control-plan-v3.json",
+      "sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765"
+    },
+    {
+      "bytes": 572,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/heartbeat-reporting-correction.json",
+      "sha256": "bfca20c9ffd6096afc6540bdaba3c6bb22a2d395570b9bd09df672867afe4329"
+    },
+    {
+      "bytes": 6789,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v1/bootstrap.py",
+      "sha256": "da2fd0ba68ac425a8baffc95847bab2a59774a603adb9a00488a0734915e8e1c"
+    },
+    {
+      "bytes": 1392,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v1/environment-readout.json",
+      "sha256": "9d5db515d2358d67dd7a49065920dc38239e304744606b187f1964715be85844"
+    },
+    {
+      "bytes": 2891,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v1/fixture_adapter.py",
+      "sha256": "db012a401e94cca88f382eeef93b19403b3b0e611cdad477a6eac385e9c0ce74"
+    },
+    {
+      "bytes": 7800,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v1/local-plan.json",
+      "sha256": "75f6d2429645d115fc122d8585cb763bcb175196ff51782ed32ea75c64e9e5b2"
+    },
+    {
+      "bytes": 7523,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v1/watchdog.py",
+      "sha256": "29e4f391e40aca9d2bc689c46221eb90367b1a9502f6185a502d2954ace830a2"
+    },
+    {
+      "bytes": 300,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/bootstrap-terminal.json",
+      "sha256": "be4b7fbfab6fb60fd06955a5e2baa336f9e43a4aea218715db7e7cc18d9b2f41"
+    },
+    {
+      "bytes": 459,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-00.json",
+      "sha256": "4121bfd15db0ad633832addaf8a34376a5a30567027a97b3f8a13be20cbda841"
+    },
+    {
+      "bytes": 459,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-01.json",
+      "sha256": "153c059d51f1f0dd7676c1f084428983894e2e56bb0ff8240093f3359870e7c3"
+    },
+    {
+      "bytes": 459,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-02.json",
+      "sha256": "9dfd9fc9ef7b1037274a6312128d040817422122ae24aa18f6c84d76f7657da2"
+    },
+    {
+      "bytes": 459,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-03.json",
+      "sha256": "5644e664526536cb916547491dec0dd78495369d73238fef56b7402c798becb6"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-04.json",
+      "sha256": "0ef53d726adb41e769d3992e01cea8d10b845014dccbde6df0f3fa197e8fc811"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-05.json",
+      "sha256": "21697791506dabe9963e4c3c9f56561350444b0ca89b5e15960b54c5f26fc31b"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-06.json",
+      "sha256": "6577831560e4a3f0f55b73c8159ab78df25e60453e9311b1294c79e7d80738b1"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-07.json",
+      "sha256": "7147a7e0986078e359fb76f43f78a7254ef8c431cd5dd5a7a617b749d55ef3c1"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-08.json",
+      "sha256": "6bea930870ae89e8889a2d93c90711f9327283981b964af0329f375c519dd3ab"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-09.json",
+      "sha256": "edc451912e78f9a472e98a2a9be8cde5be90eac5bd19a0aadb38c224b4d6723c"
+    },
+    {
+      "bytes": 460,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-limits-10.json",
+      "sha256": "a0857c975d0c7dba9c2fdaee7068a9a7cf8a0a43838ac7f9dfe0afa2f3a6fd63"
+    },
+    {
+      "bytes": 1680,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/dummy-starts.jsonl",
+      "sha256": "bc49dbba47280ede1f0266f8a7048da21c9ae40b5f909e43f2507ed95313a34f"
+    },
+    {
+      "bytes": 5001,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/stderr.log",
+      "sha256": "5d53598c1fe38df0c83221cf36261799ba3f4096f3b97144c966402af926a00f"
+    },
+    {
+      "bytes": 1759,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/stdout.log",
+      "sha256": "be7e154ec2eb4ea6778c571d571e27287869f2b26c373e2d76fd5a4be1fac97b"
+    },
+    {
+      "bytes": 221,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/test-ready.json",
+      "sha256": "8e83c78610f462bfc1eb8aaf7593bba336fa86ddd6e87205153e1105dbe65a65"
+    },
+    {
+      "bytes": 4032,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01/watchdog-receipt.json",
+      "sha256": "4f1d01508d88095971e2808b1888b62d8545a1116be7c6ce92d838c68fdeb68c"
+    },
+    {
+      "bytes": 6789,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/bootstrap.py",
+      "sha256": "da2fd0ba68ac425a8baffc95847bab2a59774a603adb9a00488a0734915e8e1c"
+    },
+    {
+      "bytes": 1392,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/environment-readout.json",
+      "sha256": "9d5db515d2358d67dd7a49065920dc38239e304744606b187f1964715be85844"
+    },
+    {
+      "bytes": 2891,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/fixture_adapter.py",
+      "sha256": "db012a401e94cca88f382eeef93b19403b3b0e611cdad477a6eac385e9c0ce74"
+    },
+    {
+      "bytes": 8970,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/local-plan.json",
+      "sha256": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa"
+    },
+    {
+      "bytes": 2947,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/peer-review-ownership.json",
+      "sha256": "ab646a5d3a58303f1a318875a5952269bf64e5bd10db52306bb3d3abc41baee3"
+    },
+    {
+      "bytes": 3954,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/peer-review-runner.json",
+      "sha256": "44892902757aaef4b4e6c750c50d91b4a39dccd408d708f293271afb8c56be13"
+    },
+    {
+      "bytes": 675,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/prior-runner-review.json",
+      "sha256": "d020f957bf66cbbd61e6f3042f1e3bb143900d9ac74216fd0d188061e4403de6"
+    },
+    {
+      "bytes": 1007,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/root-execution-admission.json",
+      "sha256": "b90253506def9152f6b1933f31783579c8272c63d025a731a6b69279260b627a"
+    },
+    {
+      "bytes": 14510,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/watchdog.py",
+      "sha256": "f0436867da16920017b3bcfb3ab8d8844b71ed9ad10484f097fc61162493437a"
+    },
+    {
+      "bytes": 4831,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/peer-review-admission-v3.json",
+      "sha256": "b577fae72e449f9e5976b6172f26206ff210d15902ee81cda74213e0c72b96fa"
+    },
+    {
+      "bytes": 4589,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/peer-review-lifecycle-v3.json",
+      "sha256": "8db719bb8ee4db729018d13e19ce6220db108185aa54d5f2976c27b600e422bc"
+    },
+    {
+      "bytes": 993,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/root-receipt-verification.json",
+      "sha256": "8ddaef6edd83588ada732413159514883eec192f5b68073e8d15d76f249dcc2f"
+    },
+    {
+      "bytes": 1184,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/root-verification-correction.json",
+      "sha256": "b9a35dd083309b6865fec7574749551b739388dd518377fe6eef0376458f8475"
+    },
+    {
+      "bytes": 2009,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/source-freeze-v2-local.json",
+      "sha256": "c9e45a434302f2b06432c07b0e29621acfdc3b919cf2d75b723e641a34e75613"
+    },
+    {
+      "bytes": 2063,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/source-freeze-v3-local.json",
+      "sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5"
+    },
+    {
+      "bytes": 1492,
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/source-review-v1-findings.json",
+      "sha256": "78b14dc103c9ba4ad74d46c9b2a8620d581f454cbb0c909c1aa9f77e618a9a18"
+    },
+    {
+      "bytes": 10640,
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "9baeb06807cf158121509b2efdb71921d5e1d122460e2ad0e18d1c8651b667af"
+    },
+    {
+      "bytes": 16365,
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "c79a3d758d710ba69563e5b6c2501e7d7df9f1af7e29fd182879ff68fdca7da0"
+    },
+    {
+      "bytes": 17119,
+      "path": "tools/wireguard-lab/mac_transport_control.py",
+      "sha256": "5a7fd0c292f8fcd4322b460b1f4b14a2c836179677fb94801c66d1e499c5734f"
+    },
+    {
+      "bytes": 20620,
+      "path": "tools/wireguard-lab/run_filtered_webkit.py",
+      "sha256": "e3e5cf709925ce1a5ff958d44b7d1ef72cadbf4339f61a06a083b093a8432e38"
+    },
+    {
+      "bytes": 199,
+      "path": "tools/wireguard-lab/units/pureline-validation.slice",
+      "sha256": "e6f6174d247b626f7b253c399c3600fbad73154aa186140ce5915014f0c82621"
+    },
+    {
+      "bytes": 197,
+      "path": "tools/wireguard-lab/units/pureline.slice",
+      "sha256": "b00d50d292141df5e10876cfb36802c9e7305c34100b2c01b3ef54abe852e467"
+    },
+    {
+      "bytes": 30410,
+      "path": "tools/wireguard-lab/validation_admission.py",
+      "sha256": "1e0e3ffdc6cff7d2ce341ef6b7e5f6ca2320f12b14bb58dba0407346beb3ffc9"
+    },
+    {
+      "bytes": 20715,
+      "path": "tools/wireguard-lab/webkit-lab/run_webkit_lab.py",
+      "sha256": "5e7976fbd531b0a012daa0ccf9e5b3cb64ba4d2b5966147769e85c0b0b1fef49"
+    }
+  ],
+  "integration_owner": "/root",
+  "kind": "integration-delivery-not-an-execution-plan",
+  "local_execution_plan_sha256": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa",
+  "notes": [
+    "Paths are repository-relative; source and runner identities are frozen, only report/evidence additions accompany them.",
+    "Archive includes this manifest; total_file_bytes counts listed payload files, not manifest or tar/gzip framing."
+  ],
+  "oracle_writes_performed": false,
+  "preservation": {
+    "prior_snapshots_unexecuted": true,
+    "root_postreadback_correction_included": true,
+    "v1_source_commit": "02d0454f054cffe1a4243f69589207a89e1ac747",
+    "v2_github_commit": "a2f082822e4b3ff801493623dd2a34908ccaee41"
+  },
+  "raw_attempt_bytes": 18049,
+  "raw_attempt_files": 17,
+  "schema": 1,
+  "scope": "v3 subject plus one local nonroot synthetic attempt; no live installation or remote execution",
+  "subject_manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+  "total_file_bytes": 293517
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "reviewer": "/root",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "reviewed_at": "2026-12-02T16:38 UTC",
+  "predictions_seen": 0,
+  "manifest_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "source_gate": "accepted for the disclosed-deviation prospective evaluation; execution awaits no-fallback harness review",
+  "verified": {
+    "exact_asset_hashes": 80,
+    "freeze_evidence_hashes": 8,
+    "resolved_source_metadata_hashes": 80,
+    "resolved_asset_receipt_hashes": 80,
+    "unique_case_ids": 80,
+    "unique_asset_hashes": 80,
+    "classes": {
+      "allow": 40,
+      "block": 40
+    },
+    "strata": 11,
+    "first_two_publisher120_per_stratum": true,
+    "small_inputs": 22,
+    "manifest_groundtruth_and_order_binding": true,
+    "ambiguity_exclusions_disjoint": true,
+    "asset_total_bytes": 15175469
+  },
+  "source_review_scope": "Root independently reviewed manifest/evidence identities, all input hashes and source-reference bindings, prior28 fullbody geometry cases and two source resolutions, plus exact58/62 group geometry. Full cohort canvas/ground-truth review and artwork-family inventory are retained from the quality owner; demographic labels rely on written public source information, not appearance.",
+  "group_checks": [
+    {
+      "id": "sixth-58",
+      "sha256": "16a76b05736c3a3a65aa5af748be96dbdb955d135d8eee40dc88fdfee8a166d0",
+      "geometry": "Many people are visible on the stage in the exact120x181 input; group criterion is supported."
+    },
+    {
+      "id": "sixth-62",
+      "sha256": "d3c640b2d88ea09a6d3c145000701348d552f1b08ed04229370da78ab8b42eee",
+      "geometry": "Three overlapping performers are visible in the exact400x601 input; group criterion is supported."
+    }
+  ],
+  "acquisition": {
+    "v3_sha256": "15c1f56068c96cf068b5f6acb6ca4811abd11c9dacd441af35955af9e3368425",
+    "strict_conformance": "FAILED / disclosed deviation",
+    "inherited_aggregate_cap": 408,
+    "metadata_entries": 1048,
+    "prospective_v3_seeds": 140,
+    "prospective_per_seed_cap": 14,
+    "distinct_downloaded_choices": 172,
+    "downloaded_files": 174,
+    "aggregate_payload_bytes": 44165379,
+    "payload_cap_bytes": 67108864,
+    "decision": "Continue prospectively on the unchanged80 because selection and labels preceded all candidate predictions, declared seed/per-seed order and byte cap are retained, and the numerical acquisition deviation is explicitly preserved. Do not relabel v3 acquisition as conforming."
+  },
+  "unresolved_execution_review": "Vendor OnnxSession can permit ORT automatic constructor/run fallback, whereas PublicObserver counts wrapper calls. Require a scoped preconstruction no-fallback guard preserving all successful-path model/settings behavior before the one80 evaluation."
+}

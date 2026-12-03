@@ -1,0 +1,1232 @@
+{
+  "schema": 1,
+  "complete": true,
+  "lock_sha256": "032a6500414f84da9889108c933c47826a50c665c851391cc9f3221ce77168d4",
+  "model_imports": 0,
+  "model_forwards": 0,
+  "files": [
+    {
+      "relative": "wheelhouse/certifi-2026.11.20-py3-none-any.whl",
+      "bytes": 127913,
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "relative": "wheelhouse/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "bytes": 257134,
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+    },
+    {
+      "relative": "wheelhouse/filelock-4.3.2-py3-none-any.whl",
+      "bytes": 244905,
+      "sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b"
+    },
+    {
+      "relative": "wheelhouse/fsspec-2026.9.0-py3-none-any.whl",
+      "bytes": 221738,
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    {
+      "relative": "wheelhouse/ftfy-6.3.1-py3-none-any.whl",
+      "bytes": 44821,
+      "sha256": "7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083"
+    },
+    {
+      "relative": "wheelhouse/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 4292483,
+      "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"
+    },
+    {
+      "relative": "wheelhouse/huggingface_hub-0.34.4-py3-none-any.whl",
+      "bytes": 561452,
+      "sha256": "9b365d781739c93ff90c359844221beef048403f1bc1f1c123c191257c3c890a"
+    },
+    {
+      "relative": "wheelhouse/idna-3.20-py3-none-any.whl",
+      "bytes": 69583,
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+    },
+    {
+      "relative": "wheelhouse/jinja2-3.1.6-py3-none-any.whl",
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "relative": "wheelhouse/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 22985,
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+    },
+    {
+      "relative": "wheelhouse/ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 463670,
+      "sha256": "3c4e47f553a04d33886160a9600e2313e5bee8c1c3da997baa23c8fecbfab189"
+    },
+    {
+      "relative": "wheelhouse/mpmath-1.3.0-py3-none-any.whl",
+      "bytes": 536198,
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+    },
+    {
+      "relative": "wheelhouse/networkx-3.7-py3-none-any.whl",
+      "bytes": 2142205,
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+    },
+    {
+      "relative": "wheelhouse/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 16606086,
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+    },
+    {
+      "relative": "wheelhouse/onnx-1.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 18202278,
+      "sha256": "1ae475c85c89bc4d1f16571006fd21a3e7c0e258dd2c091f6e8aafb083d1ed9b"
+    },
+    {
+      "relative": "wheelhouse/onnx_ir-1.1.0-py3-none-any.whl",
+      "bytes": 192241,
+      "sha256": "76cc313a788c073b75271c1b6abb172aaf90fcc6335ed40f9f3238b2064a2fa3"
+    },
+    {
+      "relative": "wheelhouse/onnxscript-0.5.6-py3-none-any.whl",
+      "bytes": 683045,
+      "sha256": "b0c3355fea3eecab8ca291da8b77afddcaacd3ada5ee59294390a049ea123938"
+    },
+    {
+      "relative": "wheelhouse/open_clip_torch-3.2.0-py3-none-any.whl",
+      "bytes": 1546677,
+      "sha256": "e1f5b3ecbadb6d8ea64b1f887db23efee9739e7c0d0075a8a2a3cabae8fed8d1"
+    },
+    {
+      "relative": "wheelhouse/packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "relative": "wheelhouse/pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 6940830,
+      "sha256": "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91"
+    },
+    {
+      "relative": "wheelhouse/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+      "bytes": 343223,
+      "sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2"
+    },
+    {
+      "relative": "wheelhouse/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 849249,
+      "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+    },
+    {
+      "relative": "wheelhouse/regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 821020,
+      "sha256": "cb443e16e74e00bd1700e2460a7224a25cbfb4b22a6f9119d6f4e257c3942ca9"
+    },
+    {
+      "relative": "wheelhouse/requests-2.34.2-py3-none-any.whl",
+      "bytes": 73075,
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "relative": "wheelhouse/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 516040,
+      "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774"
+    },
+    {
+      "relative": "wheelhouse/setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+    },
+    {
+      "relative": "wheelhouse/sympy-1.14.0-py3-none-any.whl",
+      "bytes": 6299353,
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "relative": "wheelhouse/timm-1.0.19-py3-none-any.whl",
+      "bytes": 2497950,
+      "sha256": "c07b56c32f3d3226c656f75c1b5479c08eb34eefed927c82fd8751a852f47931"
+    },
+    {
+      "relative": "wheelhouse/torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "bytes": 183914597,
+      "sha256": "cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e"
+    },
+    {
+      "relative": "wheelhouse/torchvision-0.23.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "bytes": 1911535,
+      "sha256": "ae459d4509d3b837b978dc6c66106601f916b6d2cda75c137e3f5f48324ce1da"
+    },
+    {
+      "relative": "wheelhouse/tqdm-4.70.1-py3-none-any.whl",
+      "bytes": 80199,
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "relative": "wheelhouse/typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "relative": "wheelhouse/urllib3-2.8.0-py3-none-any.whl",
+      "bytes": 135717,
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "relative": "wheelhouse/wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 822732,
+      "sha256": "61ffb194ccf2224ff552b46912aa44f1bc841f8ef751b193335b317a286b7c03"
+    },
+    {
+      "relative": "sources/apple-mobileclip/ACKNOWLEDGEMENTS",
+      "bytes": 22903,
+      "sha256": "1fdf63aae2e325e2efde1aed1d3cc9addb063ea60a31f40d2a564bd7c29ac283"
+    },
+    {
+      "relative": "sources/apple-mobileclip/LICENSE",
+      "bytes": 1540,
+      "sha256": "e7b09f708a137b12d14656d05dce036353b426f53eebd215106738a00a0a9357"
+    },
+    {
+      "relative": "sources/apple-mobileclip/LICENSE_MODELS",
+      "bytes": 5816,
+      "sha256": "30c59d255d2b4075ba11b81ce5aa0109c28d28138d66d52f7f5d8cbba814df8b"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/__init__.py",
+      "bytes": 2839,
+      "sha256": "1e36a5dd9bb1dd291cba40116ced611fc3598b44a3536e4c9859e3a0e3cc2e39"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/clip.py",
+      "bytes": 2631,
+      "sha256": "2bd44c3cc9dad132b8b1977aa94d5517e593d5a6a27eed58c42bb9b0879c96dc"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/configs/mobileclip_b.json",
+      "bytes": 425,
+      "sha256": "f947896526ada336578ab674c712af390f76a867f093792e17e1749961fb5369"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/configs/mobileclip_s0.json",
+      "bytes": 421,
+      "sha256": "b34a4607bb2bac1f096c05fe2f77b205a9c80a5c528690c9bbfcb6a3b7864d94"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/configs/mobileclip_s1.json",
+      "bytes": 423,
+      "sha256": "1291530ef81e8ed26186bdae8f0652369f67decfb3bba41f248f15aea254cf51"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/configs/mobileclip_s2.json",
+      "bytes": 423,
+      "sha256": "ed62da26bb2620104694b04b778d564de481af31fde9fe4ddf33b8f89bc764bd"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/image_encoder.py",
+      "bytes": 2458,
+      "sha256": "cfeda11edf7c65a01618b027e3030c0787c2430e8d062d9c7964a4ebdd36e08e"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/logger.py",
+      "bytes": 4549,
+      "sha256": "ef203982457e08ec2a69572a14082925481e55406f988c3f8431be51072adb7a"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/models/__init__.py",
+      "bytes": 180,
+      "sha256": "f85ac947afed7d7f950f6fd21e406d84c96e09b035ea237e44e522720f9870e0"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/models/mci.py",
+      "bytes": 30262,
+      "sha256": "a1c39c1a6ed8053d160983dad6615565ecc11520bf47bccd3ebfc43e433a2536"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/models/vit.py",
+      "bytes": 16670,
+      "sha256": "b47979dd492af97a37fdcde4c2def7ba2280ae02d3e73861e1fdfeba9092bc48"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/__init__.py",
+      "bytes": 104,
+      "sha256": "c4805da2d1d44882d44f0f549b835f2ee9c312d36e415291719955870262877f"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/common/__init__.py",
+      "bytes": 104,
+      "sha256": "c4805da2d1d44882d44f0f549b835f2ee9c312d36e415291719955870262877f"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/common/mobileone.py",
+      "bytes": 11659,
+      "sha256": "450517f3b7b3ffacb11c1a03a28f601bdb7e2be2b963ae4ebb2dda59fbcbb107"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/common/transformer.py",
+      "bytes": 15292,
+      "sha256": "d387c39fc7b4a73a8a78d94007fa455ab383c07e7e226708b85c44990b0e8e4a"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/image/__init__.py",
+      "bytes": 104,
+      "sha256": "c4805da2d1d44882d44f0f549b835f2ee9c312d36e415291719955870262877f"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/image/image_projection.py",
+      "bytes": 3654,
+      "sha256": "978d1821606e9d1fc9627f91c541f46f9ce45753a706d6b318f87b1dca264260"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/image/replknet.py",
+      "bytes": 6264,
+      "sha256": "91b7194d3dca01da6fec8a5f453ecc08b12b8def229b6e813a5f00e17fb873b9"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/text/__init__.py",
+      "bytes": 104,
+      "sha256": "c4805da2d1d44882d44f0f549b835f2ee9c312d36e415291719955870262877f"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/text/repmixer.py",
+      "bytes": 9418,
+      "sha256": "a32584d33bfc193cdfd3fe407f83feaeea8694aaa1d25ede13d2a98f072faf67"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/modules/text/tokenizer.py",
+      "bytes": 1328,
+      "sha256": "839ebd28e34f177dc9fb6056820854cb75dc8f4bc313e834d16d58a4e6621b09"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip/text_encoder.py",
+      "bytes": 9085,
+      "sha256": "6b5a6576b5217991c85f03b7f743fc8ff1c90e87ec4ca1b64aecb957ac5c1d6d"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/mobileclip2.py",
+      "bytes": 4983,
+      "sha256": "24a359adddc1494cc7838b0355333c73157d00ca6f24f3fd5e61dc66abc9b16d"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP-L-14.json",
+      "bytes": 494,
+      "sha256": "8d33c02c322cbb7ff6df7987e352af8d86a8370eb165415e2ee866c1ac3e04ac"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP-S3.json",
+      "bytes": 479,
+      "sha256": "bc86f9ba28e69cad06587a89fa08833d7bc4a9d190b792ec066b0f5ba39fe46e"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP-S4.json",
+      "bytes": 479,
+      "sha256": "c0458d912879fef4532295f8fc86359f222d4fe0437f27631e24aab98cfecc94"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-B.json",
+      "bytes": 483,
+      "sha256": "00e8e240741464c9776c3179b257f0c260bcd1ca7abf2aa788fae5db0a9e3d8c"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-L-14.json",
+      "bytes": 494,
+      "sha256": "8d33c02c322cbb7ff6df7987e352af8d86a8370eb165415e2ee866c1ac3e04ac"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-S0.json",
+      "bytes": 477,
+      "sha256": "a44413ef9ba8793313fb444686b1ca07d165f6273bd1758ffa801c47950847a5"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-S2.json",
+      "bytes": 476,
+      "sha256": "4bd3130ec0b2669de4c5c01165f2933e1da4b84de7bc33f7011d2ae63a2582af"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-S3.json",
+      "bytes": 478,
+      "sha256": "c2c75f4ef04b68e04b8374a26b402dd847c3c08a85c0348d4073bbd5a7fe17d9"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/model_configs/MobileCLIP2-S4.json",
+      "bytes": 478,
+      "sha256": "1f704dcd863d4802bfdae627a79809bd44b85ab6e16e25d1b24147ea498cc0c2"
+    },
+    {
+      "relative": "sources/apple-mobileclip/mobileclip2/open_clip_inference_only.patch",
+      "bytes": 550,
+      "sha256": "699edc920405014ecd3b445bdd4a2ce431ecbb8b1c0ed49a82ac238ed661f100"
+    },
+    {
+      "relative": "sources/apple-mobileclip/requirements.txt",
+      "bytes": 108,
+      "sha256": "509aa2e00f8a4fb265e9f20c6be7e664b475b9457e1797f3c81942789571e012"
+    },
+    {
+      "relative": "sources/apple-mobileclip/setup.py",
+      "bytes": 2113,
+      "sha256": "0b788ecaf1327a7ceaefff377db50ddb554bd1d0a12e25f804abc057a9c51410"
+    },
+    {
+      "relative": "sources/open-clip/LICENSE",
+      "bytes": 1229,
+      "sha256": "4a5b4f13ea4792a8211a69f32d2b460b6d520e57cd23c6301e707c76a6e97a55"
+    },
+    {
+      "relative": "sources/open-clip/pyproject.toml",
+      "bytes": 2210,
+      "sha256": "be835dce4382566c0684bed41ca17a78827a898518d020007d1a77e453d05888"
+    },
+    {
+      "relative": "sources/open-clip/requirements.txt",
+      "bytes": 72,
+      "sha256": "8774ffd0b28f837b055721e558c99d1dbdf02456304f971b424c3bec8f2a16bd"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/__init__.py",
+      "bytes": 1298,
+      "sha256": "f77b4681172075f93bb28c28ab0167b0cf1096cd29a4eefcaa00b79d41270805"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/bpe_simple_vocab_16e6.txt.gz",
+      "bytes": 1356917,
+      "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/coca_model.py",
+      "bytes": 22979,
+      "sha256": "5d380fd83ab8df1995e2b29fbd26f2e8b48f054197628738bc436133ebdb702d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/constants.py",
+      "bytes": 510,
+      "sha256": "86526f409147ef559a65a49bbc6a82e8b4340a7fb476b039eef7ca0301a9736d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/convert.py",
+      "bytes": 11091,
+      "sha256": "796c26cdcab8055edecdcee5e0afddde07cf8b6f2e50521b1b31f2434f649c9b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/factory.py",
+      "bytes": 51736,
+      "sha256": "e161e0e470a77bdec8c4da46e2ebbf5a1a83f952f0314c7340272f6792e1a867"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/hf_configs.py",
+      "bytes": 2422,
+      "sha256": "1f29974215001c88b68c9ed77fa91eab3129347c8245a5c0516c803c630dd807"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/hf_model.py",
+      "bytes": 6960,
+      "sha256": "a02c7eded58ab452d8cdfbc8dcd0e2033d8f4fa2427fba49d02f39aa9f83a1a7"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/loss.py",
+      "bytes": 17272,
+      "sha256": "f34d79c1edc257fc2c459d22d403de27003c9e2e05b4f671c39c1e2b15098f7a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model.py",
+      "bytes": 37482,
+      "sha256": "af1ea24220ddb928fcafcca302b57dd4e2222f865feab7168b1b954f3bfc3d30"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA01-g-14-plus.json",
+      "bytes": 401,
+      "sha256": "818a6bbd661e27a6b3ff0d4c26e5394516cf407b06fd5c45b053fd360ba8fd80"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA01-g-14.json",
+      "bytes": 400,
+      "sha256": "158832e2457b0a520b04eb3f6f2206cc3ade922ebcfe7460b57cc49b509c458a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA02-B-16.json",
+      "bytes": 404,
+      "sha256": "710c46f5ffe3e850d15e070ff7b60f51977bd5b1787d2aae81c72a5243cb91fb"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA02-E-14-plus.json",
+      "bytes": 411,
+      "sha256": "6e5ed3af4cc263db6535c8eebf5fd1bbf70df706c0f056e23ce363ee0b2ec630"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA02-E-14.json",
+      "bytes": 411,
+      "sha256": "6490bdc1a9786c2cd384fb4f96425ed343875c2f4791a8edb7a59a0cee060b1f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA02-L-14-336.json",
+      "bytes": 406,
+      "sha256": "fd39103806d6316a620e70b153d19afdfe6d1c925d60c546e8f5fffeb022961f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/EVA02-L-14.json",
+      "bytes": 406,
+      "sha256": "273c4fec39646cb0f25f5f85cd133b00ddcae817dfc692b799156217fd93d2be"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP-B.json",
+      "bytes": 483,
+      "sha256": "00e8e240741464c9776c3179b257f0c260bcd1ca7abf2aa788fae5db0a9e3d8c"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP-S1.json",
+      "bytes": 476,
+      "sha256": "0f269da3693e8555cfbd308570766540ebcce70f31143b27549eae7ef25316d2"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP-S2.json",
+      "bytes": 476,
+      "sha256": "4bd3130ec0b2669de4c5c01165f2933e1da4b84de7bc33f7011d2ae63a2582af"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-B.json",
+      "bytes": 483,
+      "sha256": "00e8e240741464c9776c3179b257f0c260bcd1ca7abf2aa788fae5db0a9e3d8c"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-L-14.json",
+      "bytes": 493,
+      "sha256": "47c5dcf11f5b12ec33dbf456fcd8976395facbb7f090b4f2177aef670f13af3e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-S0.json",
+      "bytes": 476,
+      "sha256": "74554e7c5685b8876a4394e67bc442041939945ecb0cc9133956a2a4ac3db8eb"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-S2.json",
+      "bytes": 476,
+      "sha256": "4bd3130ec0b2669de4c5c01165f2933e1da4b84de7bc33f7011d2ae63a2582af"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-S3.json",
+      "bytes": 477,
+      "sha256": "b1d4ea4cd38f37cc4dd418a6aceb3b94e65fec6267006a54f56ccbaddaceef35"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/MobileCLIP2-S4.json",
+      "bytes": 477,
+      "sha256": "a91ea534a9420fe788ec834fca502988a6783df1cc0b5aeeb4ee4c575fb108c7"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/PE-Core-B-16.json",
+      "bytes": 406,
+      "sha256": "2f11d4c1a43752fd88a1cbe63985d562b83d30eb7b89c8e4ee13d37e23e21459"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/PE-Core-L-14-336.json",
+      "bytes": 407,
+      "sha256": "d98c06090e64eddd7f721d31d3ddc46927be2bb29cfc0bfcc863094d01b218ee"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/PE-Core-S-16-384.json",
+      "bytes": 404,
+      "sha256": "99be95bc722bf6b05a5c3b7e53d1a787ede1d8def35c212fa5116c239b2c2e19"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/PE-Core-T-16-384.json",
+      "bytes": 403,
+      "sha256": "ba60d2e83a1a065ceec2b2b13d6055145627d48e0c59518397c1a59761deeda4"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/PE-Core-bigG-14-448.json",
+      "bytes": 410,
+      "sha256": "482ff16614634f9ff56f4b0a769f5025c04194d19d24a9bdb2144db5122d38b3"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN101-quickgelu.json",
+      "bytes": 388,
+      "sha256": "24dd435eec6871d7675bd6b02098e71e105a957aa6a3a59153b03181103756b5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN101.json",
+      "bytes": 364,
+      "sha256": "0466aae72c1cd259a8655e25af3170d54acb4cbac95304cb9832d68e0716538b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50-quickgelu.json",
+      "bytes": 389,
+      "sha256": "079e9c4f3d7808a767de08061ab417f98d9e8aaaecec6510949cad0c0c389a41"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50.json",
+      "bytes": 364,
+      "sha256": "a5b9845a44b5a052fb1697055b41b492171aa84868f1408e5fed7e6077d046d4"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x16-quickgelu.json",
+      "bytes": 389,
+      "sha256": "c978b6861248f38a0aa58a6a0fd938a276f25acd6b0ceb808eb15966823fd30a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x16.json",
+      "bytes": 365,
+      "sha256": "971064787fdc0266bb51d924db6f7f5311763118733315b54f2a9e52bdb64d50"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x4-quickgelu.json",
+      "bytes": 389,
+      "sha256": "933c01cc92e2ecee71c5e95c4aaf16ebe9bdac354bf2aee4cd450a31fa817884"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x4.json",
+      "bytes": 365,
+      "sha256": "aea39b4ec952ccfe1b7f9242a9c0d36e1abeb90f5c6fd4b2cfac6e402462df72"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x64-quickgelu.json",
+      "bytes": 394,
+      "sha256": "8f113bff3abe62326bb922e58b84eb78911be6aa33973a8b13f10659206c2e0f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/RN50x64.json",
+      "bytes": 370,
+      "sha256": "c9547262af1b739ca64766246b12d9b5e51f33c354f2bb1d8fe871dbb2ded3de"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP-256.json",
+      "bytes": 710,
+      "sha256": "5b5bc1d47748d1681c3b843bc6d5fc77f36ac2ddb07db7a2a2c0c07ec19d5c0b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP-384.json",
+      "bytes": 710,
+      "sha256": "5011115711c21dae3a6efc4983461bac7ebae227c0155ed345802754b6616bbe"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP-512.json",
+      "bytes": 710,
+      "sha256": "4cf5c83e3fcee1c55174cdf85bc637c6d05d0d80da8c954658f1373c84b9c37a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP-i18n-256.json",
+      "bytes": 720,
+      "sha256": "333feb29b23ee26be33221a6b5e085b19d8e7d8270375940abc076461c0a58bd"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP.json",
+      "bytes": 710,
+      "sha256": "0c49495bdaeb419c02bf0de9c948b69b52547fb781d17a08ca32e95c1b63f40b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP2-256.json",
+      "bytes": 785,
+      "sha256": "32a5eae7feee02d2c0b64ac07eb3aa0c6b9c47f523b957cdb87ff10dd2b03678"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP2-384.json",
+      "bytes": 785,
+      "sha256": "923de688a48391b6175894c511b9b08531e381f2d98c2e189058a23452832c60"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP2-512.json",
+      "bytes": 785,
+      "sha256": "0af8fc3538a80008861161db0009b74d547312e7f94dede1082f2c0aa1d90e30"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-SigLIP2.json",
+      "bytes": 781,
+      "sha256": "9e67b3fe44dee77db7507034e39a63afbaa06a25c6bc8fda81912f43462a3192"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-plus-240.json",
+      "bytes": 295,
+      "sha256": "09b2a65ea7bf757440b89b52e7a09ff85d556635f0e3a4ca76109e42aac6e351"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-plus.json",
+      "bytes": 295,
+      "sha256": "8e0c645c9190b34c48c281cbc243e1ed7c3fd3c1ee5f2c5885fe9c17b11c327a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16-quickgelu.json",
+      "bytes": 318,
+      "sha256": "4be2e81cacf5acb157cd56af7ddf7ae04ecf64b4a50953ddb690b33dc929614d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-16.json",
+      "bytes": 294,
+      "sha256": "66d48767ab11591f4af2d2d1bf21845c3f2bea17ac70e0989991ff166a53ae52"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-32-256.json",
+      "bytes": 295,
+      "sha256": "16a91bb7023b8c720f8d2cab8b8245cb4d91d4d149b6c4b732a4c0b0bd3e0e52"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-32-SigLIP2-256.json",
+      "bytes": 786,
+      "sha256": "567b711113dad51c5c25f4e39a3730e99a7e27eac18f9c4f6f16b8bbc074ae19"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-32-plus-256.json",
+      "bytes": 295,
+      "sha256": "fcb771914c59371ec222f05dd5af44a5da74c72855c1c686f3f9701c95d64732"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-32-quickgelu.json",
+      "bytes": 318,
+      "sha256": "437dc6acc8455267c2646e84f880a026d91ac20828db9b100b18a5edba0e767a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-B-32.json",
+      "bytes": 294,
+      "sha256": "743f4fcee3aea1705c1865f89a3767d816513769f57eb483a9eea3e610ebe633"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-378-quickgelu.json",
+      "bytes": 348,
+      "sha256": "8f286de8d3884d340ff7d728f9defa36e6f5573d1c0a036da6da5a38150d484b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-378.json",
+      "bytes": 324,
+      "sha256": "60bfc2adb120b4bb2b5ab497089e848f7a3a686d75f4654b9780ed53833be922"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-CLIPA-336.json",
+      "bytes": 604,
+      "sha256": "116c13bd106cf3d2bf555fe7ca86413e6f6a428bea5adb31d3af81a3d00d2974"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-CLIPA.json",
+      "bytes": 604,
+      "sha256": "d1a3c42091754ceae93a8b11de41ee0f8ee75f20b028c69b385c6a694768e17a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-quickgelu.json",
+      "bytes": 348,
+      "sha256": "b848bf57a19fe06d54d360b27396ba169e014936ee385e6bcb243764146efa8b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-worldwide-378.json",
+      "bytes": 426,
+      "sha256": "8a2b9e635f0da0f01323b79f2ad21107d26acdccb5e7b26c17e9ed6c4ecdeece"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-worldwide-quickgelu.json",
+      "bytes": 450,
+      "sha256": "2e54b5df0dee176f80b37754bcdfd4ba5e2e1bd75b18a2987a8cf9aa42d3d11e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14-worldwide.json",
+      "bytes": 426,
+      "sha256": "e1360647d8c85046b5ba9195d5a61f722a5623a2bfa98a012c9bc348c8a627f8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-14.json",
+      "bytes": 324,
+      "sha256": "8b5bd11e1775f0fd79227ba05c07f3339b1c4da2e0f21f5426631774a84a6058"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-H-16.json",
+      "bytes": 324,
+      "sha256": "45c950e8c98300b5e0085781e9f91cc6f12ff94b43d0ed0f9687ed993209e8ef"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-280.json",
+      "bytes": 296,
+      "sha256": "848f42db24beda55ce044fb82cc4ffae34fa3a769184c2187a71e5074df209c1"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-336-quickgelu.json",
+      "bytes": 320,
+      "sha256": "1b0b825cd3f8711fd5e5d70bcdf899d77a81773a6ea9d10f511be46d591b2b38"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-336.json",
+      "bytes": 296,
+      "sha256": "980d8da26bf11b651426addb113881f24f707589ebecc7b882269e3678b33e84"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-CLIPA-336.json",
+      "bytes": 576,
+      "sha256": "c2757b77120d5e6e1954edb2753662f91624acc39728ef936a469620d63bc0f8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-CLIPA.json",
+      "bytes": 576,
+      "sha256": "f2736ed6148cee6862d3248c36e0fc181f3f9e6ef6b1d3f8959e944a53f1298a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-quickgelu.json",
+      "bytes": 320,
+      "sha256": "05618c9aeb50d41100bc778209d59cdea49687684e5009aec4ccf1b85a7ee272"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-worldwide-quickgelu.json",
+      "bytes": 495,
+      "sha256": "bbbe6f148969ab4e401e48ce1433d6a92f041e4b01075ebd5e9103bd0ff591ef"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14-worldwide.json",
+      "bytes": 471,
+      "sha256": "9c30cfbb7ab1289368668eea89820f1fb82a0cda030b5273fa839056cdbb1c32"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-14.json",
+      "bytes": 296,
+      "sha256": "616750a927ea8d8b0b8e4ec93179cab3df9e4f1531cb60cc5dd6882cb063888b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-320.json",
+      "bytes": 296,
+      "sha256": "e4b766875aa5b1b303db804bb446d4c78213ed34bc089e79297b14287b952331"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-SigLIP-256.json",
+      "bytes": 713,
+      "sha256": "dfec7d35911d6fc6765acb584d841fb90291912ad12b22017a7e3938a8ad11e1"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-SigLIP-384.json",
+      "bytes": 713,
+      "sha256": "7f8dbbf9bab9aad2b8699045dbacb81293fb113d1e7ad58fc47b0612df60d32e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-SigLIP2-256.json",
+      "bytes": 788,
+      "sha256": "04d9c3de8ae9be3b6a4b37abe2258202cdbdac42a154c43668c78db610206895"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-SigLIP2-384.json",
+      "bytes": 788,
+      "sha256": "70fd2339f5738465c50abc4755215a1ed67e49517db3d8fb47d31d9ab939b0df"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16-SigLIP2-512.json",
+      "bytes": 788,
+      "sha256": "21e1c2432ba2d9d716975ea943217cd34cd3e6ad2ee00928e6018eef439a8cd9"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-L-16.json",
+      "bytes": 296,
+      "sha256": "eae893277137e6cd4f071265423d135663528018cc13bdbf50709feaa80284fa"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-M-16-alt.json",
+      "bytes": 325,
+      "sha256": "a7888dab87466d26cdd7fe6b1df995c17028ca21b8e6848aa9ff549cd57fdf08"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-M-16.json",
+      "bytes": 294,
+      "sha256": "22852ee6d1e4c977f99b79d837fe226c315f75c16a22f809a16df6a2c1792d49"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-M-32-alt.json",
+      "bytes": 294,
+      "sha256": "a1be2c52a813f752842683c60472712bbe6cf10a8adbeecff94cfe0c9f5ef310"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-M-32.json",
+      "bytes": 294,
+      "sha256": "30b866c3c488a841903f0ce0892224cf6cd88924186a2f1bf5cca90fe3e529ef"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-S-16-alt.json",
+      "bytes": 294,
+      "sha256": "377ff96ac3126125c2d59f71567542ab4563230b1cf94287614dd12df86e78ff"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-S-16.json",
+      "bytes": 294,
+      "sha256": "68a3b267da2d98daa52d6df7f9e7764dfe68b619e2ddcda0ab7a0074d5057beb"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-S-32-alt.json",
+      "bytes": 294,
+      "sha256": "8e60da19a82ea42e7c97102ae551d31497da66dbb11793800875584fcb46c760"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-S-32.json",
+      "bytes": 294,
+      "sha256": "f8eeef14759a63a27686abd7eba45ae45b69f0344c32fbff67c059c8f016da3b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-14-SigLIP-378.json",
+      "bytes": 743,
+      "sha256": "6c918e607c17761c18d7fdd254dcdf6d643a4575f1cc4d75338b0d794ce31c81"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-14-SigLIP-384.json",
+      "bytes": 743,
+      "sha256": "a0cc409efb645c37d8763ae08796f2a5b617f27df357c7f3cb22d22dd6ca0af4"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-14-SigLIP.json",
+      "bytes": 743,
+      "sha256": "f38301e1b87d3ea2ebed8df9d529cc7c6776001f539c8193b0b7ad229ab269ec"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-14-SigLIP2-378.json",
+      "bytes": 823,
+      "sha256": "0d929f49e7c505b90c5c0b860f8b1b36edea6a2e2a9da9fb5b59333b9ea6a3d8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-14-SigLIP2.json",
+      "bytes": 819,
+      "sha256": "a3b90df8846cf31d2bea2aa9744387265bba191b9d18eef9c46cb5c11616fe3f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-16-SigLIP-i18n-256.json",
+      "bytes": 755,
+      "sha256": "e36debed84f468ec885d81f720d35189c8f584c283976183bdcfc8c4aa7dcfc0"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-256.json",
+      "bytes": 823,
+      "sha256": "834f0ab65d6476c81ddad91d0aa2e1e53ee424ff5f457d508ab68d513767f322"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-384.json",
+      "bytes": 823,
+      "sha256": "d0cfc3e3298bf58208fe1e21a9f971cfe3eb6d03156540a649878f1e73f1df1d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-512.json",
+      "bytes": 823,
+      "sha256": "3d35db6a1e2884f5d10cc1ade2da5c2f1ef964dc3b289203bab5969f4091c94b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14-CLIPA-336.json",
+      "bytes": 634,
+      "sha256": "92391b33e657cc1349b8a0a4db2da0e5906cad17caf9390ab22014d6df62169f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14-CLIPA.json",
+      "bytes": 634,
+      "sha256": "dfdd52a989e3f7d71899c6d12b6df175437b5d5d48e53e6a0e4a0ac5b2eb282c"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14-quickgelu.json",
+      "bytes": 378,
+      "sha256": "63ea67c863fdc6556a6ea5305d2952c4be270dce4f46ad2e6fee5ebc913d4b20"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14-worldwide-378.json",
+      "bytes": 456,
+      "sha256": "04491490d5a6c12bbd8a94931cb78b29ba36db3ef212f268ed88cdc85265e8f5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14-worldwide.json",
+      "bytes": 456,
+      "sha256": "d27154c274649fa718eddab448469c3550025e6d604fe40e3d0231d6fdf41d7e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-bigG-14.json",
+      "bytes": 354,
+      "sha256": "6f5fc4e85739ca3546804e30178f5241b3be2becd8cf52c282b6e90c742a9f30"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-e-14.json",
+      "bytes": 354,
+      "sha256": "27e8d32a1c7727ef84fb4ab2c337b69fcb7aae96243c8bcfb4b4bbaffd2a83d1"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-g-14.json",
+      "bytes": 353,
+      "sha256": "463160a932f75774ded241d4217eebd172fe7c03c24646530a24b89b20148df5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-gopt-16-SigLIP2-256.json",
+      "bytes": 823,
+      "sha256": "9ad68373eda0b194b30fa25aea8f8ca684c61452f6f0f2f04dea188c52bea2fd"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViT-gopt-16-SigLIP2-384.json",
+      "bytes": 823,
+      "sha256": "72affc363f19c071cbfdf8e1f1beda747c4358f99c35d323eefa4f2ca8dfc148"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-B-LTT.json",
+      "bytes": 426,
+      "sha256": "c3cb4bd42178dc2e1287bef196d2df51c15c903c7952e12ba845738a782b14d6"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-B.json",
+      "bytes": 425,
+      "sha256": "cbeac0b6752d40cf30bc3b921f6935c32a5364230266a58640d12fe456d034e5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L-256.json",
+      "bytes": 427,
+      "sha256": "187e58c8a83152afd07ed152a89ff72359b370cfa3d3c37047a50fdf07bfb70c"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L-336.json",
+      "bytes": 427,
+      "sha256": "7540cf0ae4610c437ae54eeed67c6f5ed9df266d76810bdb99c72019f1eeb1fd"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L-384.json",
+      "bytes": 428,
+      "sha256": "946d7c5304f9d07819595436a89ce0042b3c077ced7c3a01f844ff33a8263d14"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L.json",
+      "bytes": 427,
+      "sha256": "0d8b1e104c41b7d1ef88e3d6fcd959ab008c20fd5fd2f1fbabf3218dc61eef8d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L2-256.json",
+      "bytes": 430,
+      "sha256": "ceb9934619b4dfba8e02d8f7fa23c01fc61e18a66f7447bf3c0e51ec32e06748"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L2-336.json",
+      "bytes": 430,
+      "sha256": "fc07cb24ffeeca27d9647530de8901c43866d83032f99d75befa0fd70126bd7d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L2-384.json",
+      "bytes": 431,
+      "sha256": "d117c016cc118c9471aac39d0503b22f106bc6f78999b13a8608b8fe23211afd"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-L2.json",
+      "bytes": 430,
+      "sha256": "201fbb32d3c48561a135ff4e88d5871c402bcaab3ee701b44694c0499eeae10a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-S-LTT.json",
+      "bytes": 427,
+      "sha256": "95d5b97d0b49c35740eba804868786e42a2bd3796a330c40bf3b9202dc45ab1b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-S.json",
+      "bytes": 426,
+      "sha256": "89f01571536b6e440ec2effbf2ba59af7a6a6352554a46d1caf5266b1a1bc54d"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-XL-256.json",
+      "bytes": 430,
+      "sha256": "4d54175e057acc88053de64375372628fd8759df93279bcf15917ee1808fdf2e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-XL-336.json",
+      "bytes": 430,
+      "sha256": "b28babed5ad359f3c38aca3e2d1fc6475a72471cbe77f1af4bc02a7298adea16"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/ViTamin-XL-384.json",
+      "bytes": 430,
+      "sha256": "f8a6f0f2733b595958ed38049c686d60b7699edec4609965b98d9daba5de7881"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/coca_ViT-B-32.json",
+      "bytes": 659,
+      "sha256": "5dc0a9a7803fefb45fadd78ae534839d2adc258efe4b732fdf9c370b49caeee5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/coca_ViT-L-14.json",
+      "bytes": 664,
+      "sha256": "709768239a6598fe13f19f1ccffd152d503c4c51847ea211f4aefec2158a91f8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/coca_base.json",
+      "bytes": 669,
+      "sha256": "41ea88529c52700715eba5e90ac0e4edca4453346195d1c305cb71ab7d8c75e0"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/coca_roberta-ViT-B-32.json",
+      "bytes": 525,
+      "sha256": "f1a2bf83f300285c7428b3aa8f5dcffa35bffb6b28291054e131097adcdddfa6"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_base.json",
+      "bytes": 421,
+      "sha256": "aca749568baacbeed4d9e80259440f377023b42744ac26ab2f3a01a0eeea9b84"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_base_w.json",
+      "bytes": 422,
+      "sha256": "3de1efb055e506c05952ef13faef6eedabcd68a001d0f7df2c595541f3c3f66a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_base_w_320.json",
+      "bytes": 422,
+      "sha256": "37b39ef036e6c949af1d5a2f404e469cc216e2ee73d290d0e3169e326f367e93"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_large.json",
+      "bytes": 423,
+      "sha256": "571e78940760a9f389169da9eda00f32f584bb9814bc507fb79e5051c771c29b"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_large_d.json",
+      "bytes": 420,
+      "sha256": "76a8d687335fb75dc02c10bac5de66f7f687e3ab8b23cf0f372ebf86fb0ce58a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_large_d_320.json",
+      "bytes": 420,
+      "sha256": "44c8dea391af808d38e16d4ff489e2f498bbfa35a974deb9f7273d8932c56679"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_small.json",
+      "bytes": 422,
+      "sha256": "54c0d8b6168b6a7907e32ff8134ef096aa1b1e2100c815f366b728b7fcedd122"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_tiny.json",
+      "bytes": 422,
+      "sha256": "c919729a818c48f95371c8b52030c96513cf2d38e28a94a098be78da3b345e89"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_xlarge.json",
+      "bytes": 426,
+      "sha256": "320f6ee194db97b3b98511ccd9086f29d65ca69bfe1889686f0b4d3fda4334f2"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_xxlarge.json",
+      "bytes": 427,
+      "sha256": "5017c8577bfe979ebcf227b0d651b783809717a12177905d7ce71254b363108e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/convnext_xxlarge_320.json",
+      "bytes": 427,
+      "sha256": "ab4f469f9ef8df163259e91f145f0a7b2fec21824fb1c2dfa863cc6ab01b52f4"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/mt5-base-ViT-B-32.json",
+      "bytes": 305,
+      "sha256": "4500e4afbf60fb7de67eeb29b17ad0d16543e83169bc6d26d1e146cb7db36e56"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/mt5-xl-ViT-H-14.json",
+      "bytes": 329,
+      "sha256": "ef39c8cd72497262ee30284ec7a76b7fdfba47451aad414e9202cffc40a3d700"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/nllb-clip-base-siglip.json",
+      "bytes": 509,
+      "sha256": "431a98c2b575b62248c792f84f94503d42f66cf740a3109382f21addf4e530ff"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/nllb-clip-base.json",
+      "bytes": 371,
+      "sha256": "bd0513883ac288fadb048ec501a3bb2dab21fa304ac39a32f670f4c93268bf21"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/nllb-clip-large-siglip.json",
+      "bytes": 512,
+      "sha256": "d2102a3683662468f0394779114e155526835d7a1cc269ca8b2922fb3d306e97"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/nllb-clip-large.json",
+      "bytes": 399,
+      "sha256": "62e73e592f50963b22f7288c14a39c115a9210af2dacc985a18aa75b7b1a65e5"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/roberta-ViT-B-32.json",
+      "bytes": 323,
+      "sha256": "e3d92d60e6522a09c0282c44499d4c26b6cd51448538073d4401920f30985f81"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/swin_base_patch4_window7_224.json",
+      "bytes": 380,
+      "sha256": "1cb823b9fab9bd851d81ac0af751ccb7fa9ed1ebb31a16cea29e01ca8c3edd87"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/vit_medium_patch16_gap_256.json",
+      "bytes": 377,
+      "sha256": "50426397fc6e28e205df55b9aadedc49c47e73904229ea588fcef29e0e65a07f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/vit_relpos_medium_patch16_cls_224.json",
+      "bytes": 384,
+      "sha256": "b0539ae19daff98d4edfabfd711a808e01bc362e23414438dd158ec430dd7b28"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/xlm-roberta-base-ViT-B-32.json",
+      "bytes": 307,
+      "sha256": "16551a11d9af85a667d80b3e6030f0998a1443b08990d81d6e639954e1dace8e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/model_configs/xlm-roberta-large-ViT-H-14.json",
+      "bytes": 337,
+      "sha256": "313a3be236f830ff4836854379e1ba11f8c263e24bc16b429c4615415de929f8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/modified_resnet.py",
+      "bytes": 9047,
+      "sha256": "4ec3479965ba7e0a316eddf723bf5829896460114d3abf8f9ed5ec9279467ca7"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/openai.py",
+      "bytes": 3302,
+      "sha256": "a85761641ab845dd7f676b441140e9fe846be38f30e4bb56b48354b25840c260"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/pos_embed.py",
+      "bytes": 4044,
+      "sha256": "153ba2e3de1e50ca1d3b5ffe20309ac8ec085a682c9d1b3f802844b2cc418cbf"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/pretrained.py",
+      "bytes": 33395,
+      "sha256": "5ffc377bb61392ca07581b7fa3705ed358d99188082f9a260854b2044ec3bc45"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/push_to_hf_hub.py",
+      "bytes": 10698,
+      "sha256": "7cbcc4c599951b1772d53b33db8a91929ab573f1a5b96a777a470889e2c42adc"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/timm_model.py",
+      "bytes": 8895,
+      "sha256": "3a9a1d037ffc1cccde8be020b481ce1527533148ead9f02054ca7d5faeb0442a"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/tokenizer.py",
+      "bytes": 22716,
+      "sha256": "0ad6b26e5099ef343ba96a75d00e840ece2e8658f321dd81b1a65488405b8807"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/transform.py",
+      "bytes": 14339,
+      "sha256": "11c80cb26058a9e6b6af0169d9655ba3a6a704420082f4d789fd3371b4a75eb8"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/transformer.py",
+      "bytes": 55064,
+      "sha256": "4e860ad042e0a7d6afeeba2fc9e5f160f7847de38b262360aa9bedf92f69595f"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/utils.py",
+      "bytes": 5274,
+      "sha256": "c9a87ff715a2e6527fe37c9243aa2d401b3e5aaf394ff0e97b8f327ce425401e"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/version.py",
+      "bytes": 22,
+      "sha256": "90e660a2429c97324e6f864b4da373e267431a46503338824cd35cf5bf469884"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/zero_shot_classifier.py",
+      "bytes": 4340,
+      "sha256": "683bc78fa3c43d6dae522490a331da005fee8664793db654c9fbb6e0c296aea9"
+    },
+    {
+      "relative": "sources/open-clip/src/open_clip/zero_shot_metadata.py",
+      "bytes": 19245,
+      "sha256": "3bd8adb168bdf80fd681a71258e67f2c4d0f8ed73eae9b504ed5063e1726bbe9"
+    },
+    {
+      "relative": "checkpoint/mobileclip2_s2.pt",
+      "bytes": 398071149,
+      "sha256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f"
+    }
+  ],
+  "wheel_expansion_bytes": 883024636,
+  "free_before_acquisition": 3114766336,
+  "free_before_install": 2461089792,
+  "free_after": 1466101760,
+  "package_check": "No broken requirements found.",
+  "elapsed_seconds": 85.53968524932861,
+  "source_patch_applied": false,
+  "environment": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/export-venv"
+}

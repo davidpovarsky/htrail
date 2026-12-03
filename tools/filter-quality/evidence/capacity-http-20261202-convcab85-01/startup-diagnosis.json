@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:57:51.079181+00:00",
+  "source": "636af9fe7cafa6862589a012347863c3f2d5811a",
+  "runtime_source_base": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+  "status": "FAILED_HARNESS_STARTUP_OBSERVATION_BEFORE_HTTP",
+  "observer_startup_seconds": 20,
+  "shipped_pool_startup_seconds": 60.0,
+  "source_contract": {
+    "process_pool": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/process_pool.py",
+      "sha256": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+      "class": "BoundedProcessPool",
+      "method": "warm_up",
+      "default_timeout": 60.0,
+      "asyncio_timeout_uses_parameter": true
+    },
+    "addon": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_candidate.py",
+      "sha256": "ad67a65657aedb5b84d29a1e4677e747a97ef540e0e64ecc4eaba8d0b836e155",
+      "class": "PurelineVerifiedFilter",
+      "method": "running",
+      "warm_up_call_has_no_timeout_override": true
+    }
+  },
+  "driver_setup_at": "2026-12-02T17:51:25.684498+00:00",
+  "aggregate_ready_at": "2026-12-02T17:51:45.998618+00:00",
+  "aggregate_ready_seconds_after_driver_setup": 20.314120531082153,
+  "ready_workers": [
+    {
+      "slot": 0,
+      "pid": 2492270,
+      "returncode": null,
+      "generation": "ead892c352a34133b9ba134faa211340",
+      "spawn_count": 1,
+      "supports_cancel": true,
+      "active_identity": null
+    },
+    {
+      "slot": 1,
+      "pid": 2492271,
+      "returncode": null,
+      "generation": "dbe5a54aaf46436299f9773aa23b205f",
+      "spawn_count": 1,
+      "supports_cancel": true,
+      "active_identity": null
+    }
+  ],
+  "actual_ort_native_constructors": 6,
+  "actual_ort_native_initializations": 6,
+  "actual_ort_native_forwards": 6,
+  "all_ort_forwards_were_startup_warmups": true,
+  "actual_image_forwards": 0,
+  "actual_yunet_constructor_api_attempts": 2,
+  "actual_yunet_detect_api_attempts": 0,
+  "http_requests": 0,
+  "frames_inspected": 0,
+  "pangea_18s_result": "NOT_EXERCISED",
+  "positive_control_result": "NOT_EXERCISED",
+  "peak_cgroup_memory_bytes": 864018432,
+  "swap_max": "0",
+  "swap_peak": "0",
+  "pids_max": "128",
+  "pids_peak": "16",
+  "memory_events_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "terminal_ownership": true,
+  "retry_performed": false,
+  "stage3_started": false,
+  "interpretation": "The producer reached validated ready after the test-only20s observer cutoff; existing shipped warm_up permits60s. No input HTTP/model workload occurred. This is a retained harness startup-observation failure, not a measured Pangea18s or production failure.",
+  "log_limits": "proxy.log is empty. Shipped _Worker directs worker stderr to DEVNULL; no claim about unavailable stderr. Native audits show no model-call errors. Per-worker ready packet receive timestamps were not separately captured; aggregate parent ready proves both handshakes by its timestamp.",
+  "resource_note": "Use in-run cgroup memory.peak864018432; the later systemd-run textual Memory peak1.2M is also retained and is not substituted for that direct measurement. Post-GC systemctl Result=success/default fields describe a not-found unit, not a passing stage."
+}

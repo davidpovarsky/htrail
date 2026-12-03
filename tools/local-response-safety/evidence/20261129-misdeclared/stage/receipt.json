@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "staged_at": "2026-11-29T03:13:41.464067+00:00",
+  "source_commit": "c7ea21f802ca2294a7a7442f217a4dc2b186462c",
+  "inventory_sha256": "86ce79b8723f78389043b2c9e8fb86c95ed4d82fe959a85a0e50aa2cec7d5780",
+  "prior_inventory_sha256": "fe1bb122f4223b3d0f92e0f5c2bf7821adad992cc9aa825faf581002fe2871b1",
+  "changed": [
+    {
+      "path": "Package.swift",
+      "new_bytes": 1708,
+      "sha256": "4635d993c77ff04f816dbaa012dca86e92eb3c0b411804da1b639c4ddbc1bc85"
+    },
+    {
+      "path": "PolicyTests/PurelineImageResponsePolicy.swift",
+      "new_bytes": 15056,
+      "sha256": "4397b7cc060ece34f98aa2d3ed68307ed02bccc81d95091466eae58d9f6fd3e9"
+    },
+    {
+      "path": "PolicyTests/PurelineLocalDocumentContainmentTests.swift",
+      "new_bytes": 16144,
+      "sha256": "625ce449435efa8be5573d8abef2c32fc694b3be745ae341036cac3f3f6bc950"
+    },
+    {
+      "path": "Tests/HTTrailCoreTests/ProductPolicy/PurelineImageResponsePolicy.swift",
+      "new_bytes": 15056,
+      "sha256": "4397b7cc060ece34f98aa2d3ed68307ed02bccc81d95091466eae58d9f6fd3e9"
+    },
+    {
+      "path": "Tests/HTTrailCoreTests/ProductPolicy/PurelineInspectionAdmissionController.swift",
+      "new_bytes": 4955,
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242"
+    },
+    {
+      "path": "Tests/HTTrailCoreTests/ResponseSafetyTests.swift",
+      "new_bytes": 38640,
+      "sha256": "b5180f74516d3f2cc64b502636969547d0f29d49df75509ee12c038e62fac5c7"
+    },
+    {
+      "path": "source-inventory.json",
+      "new_bytes": 15268,
+      "sha256": "86ce79b8723f78389043b2c9e8fb86c95ed4d82fe959a85a0e50aa2cec7d5780"
+    }
+  ],
+  "models": 0,
+  "compiled": false,
+  "free_bytes": 8039661568,
+  "main_app_modified": false,
+  "dependencies_copied": 0
+}

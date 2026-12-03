@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "mode": "baseline",
+  "inference": false,
+  "scope": "Real WireGuard encryption over direct loopback UDP; not iOS NE or Internet UDP reachability",
+  "started_utc": "2026-11-28T18:20:33.701980+00:00",
+  "cases": [
+    {
+      "public_test_site": "example.com",
+      "direct_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.090099,
+            "first_byte_s": 0.08932,
+            "connect_s": 0.005224,
+            "tls_s": 0.076575,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.015548,
+            "first_byte_s": 0.015403,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.051715,
+            "first_byte_s": 0.051636,
+            "connect_s": 0.004228,
+            "tls_s": 0.037745,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.010178,
+            "first_byte_s": 0.010129,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h3": {
+        "bytes": 577,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 48.42,
+        "handshake_ms": 36.04,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "status": 200,
+        "total_ms": 166.27
+      },
+      "wireguard_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.077289,
+            "first_byte_s": 0.07604,
+            "connect_s": 0.000266,
+            "tls_s": 0.024596,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.016725,
+            "first_byte_s": 0.016659,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.052971,
+            "first_byte_s": 0.051829,
+            "connect_s": 0.000481,
+            "tls_s": 0.015286,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.01784,
+            "first_byte_s": 0.016766,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 577
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h3": {
+        "bytes": 577,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 66.23,
+        "handshake_ms": 20.46,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "status": 200,
+        "total_ms": 217.31
+      },
+      "wireguard_health": {
+        "bytes_down": 7478,
+        "bytes_up": 1650,
+        "errors": 0,
+        "requests": 2,
+        "transport": "wireguard-go-netstack-direct-udp",
+        "udp_datagrams_down": 8,
+        "udp_datagrams_up": 7,
+        "wireguard": {
+          "last_handshake_time_sec": "1795890036",
+          "rx_bytes": "13838",
+          "tx_bytes": "8308"
+        }
+      }
+    },
+    {
+      "public_test_site": "www.google.com",
+      "direct_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.53942,
+            "first_byte_s": 0.448768,
+            "connect_s": 0.005028,
+            "tls_s": 0.068371,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 89672
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.420067,
+            "first_byte_s": 0.378923,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 89865
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.509389,
+            "first_byte_s": 0.455296,
+            "connect_s": 0.004929,
+            "tls_s": 0.072797,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 89852
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.433004,
+            "first_byte_s": 0.386065,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 89740
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h3": {
+        "bytes": 89864,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 205.61,
+        "handshake_ms": 80.0,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "4fe4d117eea721420a0210b20c648097034a901439e6398e1d1b289f351624a6",
+        "status": 200,
+        "total_ms": 460.47
+      },
+      "wireguard_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.57774,
+            "first_byte_s": 0.57479,
+            "connect_s": 0.000255,
+            "tls_s": 0.020386,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 89802
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.426878,
+            "first_byte_s": 0.424162,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 89991
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.572125,
+            "first_byte_s": 0.567914,
+            "connect_s": 0.000294,
+            "tls_s": 0.015491,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 89962
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.463473,
+            "first_byte_s": 0.459385,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 89863
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h3": {
+        "bytes": 89883,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 318.36,
+        "handshake_ms": 21.4,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "d170587f7e670c7d797b1ac85572b7e9255568995e5010f5e44e57c8cebc57cc",
+        "status": 200,
+        "total_ms": 487.28
+      },
+      "wireguard_health": {
+        "bytes_down": 369320,
+        "bytes_up": 1659,
+        "errors": 0,
+        "requests": 2,
+        "transport": "wireguard-go-netstack-direct-udp",
+        "udp_datagrams_down": 87,
+        "udp_datagrams_up": 18,
+        "wireguard": {
+          "last_handshake_time_sec": "1795890039",
+          "rx_bytes": "494639",
+          "tx_bytes": "10260"
+        }
+      }
+    },
+    {
+      "public_test_site": "www.cloudflare.com",
+      "direct_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.34521,
+            "first_byte_s": 0.305595,
+            "connect_s": 0.005288,
+            "tls_s": 0.037304,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.217557,
+            "first_byte_s": 0.201066,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.236053,
+            "first_byte_s": 0.044685,
+            "connect_s": 0.004025,
+            "tls_s": 0.037305,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.281342,
+            "first_byte_s": 0.003836,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "direct_h3": {
+        "bytes": 1335019,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 194.53,
+        "handshake_ms": 24.05,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "ea14a5b027538b755a29a5328b7f0a0d96bb35f0c1b9ba2cd6fc615928a8c398",
+        "status": 200,
+        "total_ms": 485.05
+      },
+      "wireguard_http1": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.376529,
+            "first_byte_s": 0.300497,
+            "connect_s": 0.000173,
+            "tls_s": 0.049317,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          },
+          {
+            "status": 200,
+            "version": "1.1",
+            "total_s": 0.24943,
+            "first_byte_s": 0.209094,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h2": {
+        "curl_exit": 0,
+        "requests": [
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.300382,
+            "first_byte_s": 0.255718,
+            "connect_s": 0.000264,
+            "tls_s": 0.017749,
+            "new_connections": 1,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          },
+          {
+            "status": 200,
+            "version": "2",
+            "total_s": 0.288824,
+            "first_byte_s": 0.236146,
+            "connect_s": 0.0,
+            "tls_s": 0.0,
+            "new_connections": 0,
+            "ssl_verify_result": 0,
+            "bytes": 1334658
+          }
+        ],
+        "certificate_verification": "required"
+      },
+      "wireguard_h3": {
+        "bytes": 1335019,
+        "certificate_verification": "required",
+        "close_code": null,
+        "first_byte_ms": 1332.69,
+        "handshake_ms": 19.01,
+        "negotiated_alpn": "h3",
+        "ok": true,
+        "quic_version": 1,
+        "sha256": "63fa66d4c6d775acb0d1389aee8752a307bcf8c4b733c0ec6674311b5eba4208",
+        "status": 200,
+        "total_ms": 1839.81
+      },
+      "wireguard_health": {
+        "bytes_down": 5368846,
+        "bytes_up": 1670,
+        "errors": 0,
+        "requests": 2,
+        "transport": "wireguard-go-netstack-direct-udp",
+        "udp_datagrams_down": 1197,
+        "udp_datagrams_up": 144,
+        "wireguard": {
+          "last_handshake_time_sec": "1795890044",
+          "rx_bytes": "7171720",
+          "tx_bytes": "55732"
+        }
+      }
+    }
+  ],
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 9,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 9,
+      "http_request|none|quic|request|none|h3|unknown|none": 3,
+      "http_request|none|tcp|request|none|h2|unknown|none": 6,
+      "http_request|none|tcp|request|none|http1|unknown|none": 6,
+      "http_response|none|quic|response_body|2xx|h3|unknown|none": 3,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 6,
+      "http_response|none|tcp|response_body|2xx|http1|unknown|none": 6,
+      "quic_started|client|quic|handshake|none|unknown|unknown|none": 3,
+      "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 3,
+      "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 3,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_10ms": 1,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+      "tls_established|client|tcp|handshake|none|http1|ipv4|le_50ms": 3,
+      "tls_established|upstream|quic|handshake|none|h3|ipv4|le_100ms": 1,
+      "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 2,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_100ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+      "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_100ms": 1,
+      "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_50ms": 2,
+      "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 3,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 3,
+      "upstream_reuse|upstream|tcp|none|first_response|http1|unknown|none": 3,
+      "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 3,
+      "upstream_reuse|upstream|tcp|none|reused|http1|unknown|none": 3
+    },
+    "epoch_id": "38cd76be836e415db17dba1065cbcdf2",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 9,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 9,
+          "http_request|none|quic|request|none|h3|unknown|none": 3,
+          "http_request|none|tcp|request|none|h2|unknown|none": 6,
+          "http_request|none|tcp|request|none|http1|unknown|none": 6,
+          "http_response|none|quic|response_body|2xx|h3|unknown|none": 3,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 6,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 6,
+          "quic_started|client|quic|handshake|none|unknown|unknown|none": 3,
+          "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 3,
+          "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 3,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_10ms": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+          "tls_established|client|tcp|handshake|none|http1|ipv4|le_50ms": 3,
+          "tls_established|upstream|quic|handshake|none|h3|ipv4|le_100ms": 1,
+          "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 2,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_100ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+          "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_100ms": 1,
+          "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_50ms": 2,
+          "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 3,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 3,
+          "upstream_reuse|upstream|tcp|none|first_response|http1|unknown|none": 3,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 3,
+          "upstream_reuse|upstream|tcp|none|reused|http1|unknown|none": 3
+        },
+        "start_unix": 1795890000
+      }
+    ],
+    "pid": 1532998,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1795890035.6479995,
+    "started_utc": "2026-11-28T18:20:35+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T18:20:48+00:00"
+  },
+  "finished_utc": "2026-11-28T18:20:48.411524+00:00",
+  "isolated_processes_stopped": true
+}

@@ -1,0 +1,32 @@
+{
+  "at_utc": "2026-11-30T11:30:49.520792+00:00",
+  "report_sha256": "f54ce019980f02f052de36705bd0bfd53e90d7321fa2aa5f2587f279eb7d70c4",
+  "unit_before_cleanup": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nControlGroup=\nMemoryPeak=518074368\nCPUUsageNSec=142383485000\nActiveState=failed\nSubState=failed\n",
+  "cgroup_before_exists": false,
+  "cgroup_procs": "",
+  "original_pid_absent": true,
+  "quality_failed_preserved": true,
+  "cleanup": [
+    {
+      "command": [
+        "systemctl",
+        "stop",
+        "pureline-fifth80-remote-20261130-01"
+      ],
+      "code": 0,
+      "error": ""
+    },
+    {
+      "command": [
+        "systemctl",
+        "reset-failed",
+        "pureline-fifth80-remote-20261130-01"
+      ],
+      "code": 0,
+      "error": ""
+    }
+  ],
+  "after": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "cgroup_absent_after": true,
+  "production_after": "MainPID=2286638\nNRestarts=2\nActiveState=active\nSubState=running\n"
+}

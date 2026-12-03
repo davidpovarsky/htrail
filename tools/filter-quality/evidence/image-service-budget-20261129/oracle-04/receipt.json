@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:53:45.224306+00:00",
+  "actual_models": false,
+  "actual_sockets": false,
+  "passed": true,
+  "rows": [
+    {
+      "name": "check_service_budget_hooks.py",
+      "exit_code": 0,
+      "source_sha256": "f75d006456584925ecf932360de3ac077d9449b36a23989b9ad05e64c2312313"
+    },
+    {
+      "name": "check_header_pool_ownership.py",
+      "exit_code": 0,
+      "source_sha256": "bf095443655e3210adc7e277860b31fdebec0b703e96b02a8356b98fce80a242"
+    }
+  ],
+  "finished_utc": "2026-11-29T02:53:47.678482+00:00",
+  "cgroup": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "75657216",
+    "cpu.stat": "usage_usec 2074658\nuser_usec 1821987\nsystem_usec 252671\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 25\nnr_throttled 4\nthrottled_usec 153323\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1"
+  }
+}

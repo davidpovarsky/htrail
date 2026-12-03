@@ -1,0 +1,67 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cap_eff": "0000000000000000",
+  "cgroup_controls_available": false,
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "first_probe_error": "FileNotFoundError for /sys/fs/cgroup; no mutation occurred",
+  "no_new_privs": "1",
+  "paths": {
+    "/": {
+      "disk_free_bytes": 5222969344,
+      "gid": 1000,
+      "mode": "0o755",
+      "uid": 1000
+    },
+    "/run": {
+      "disk_free_bytes": 5225713664,
+      "gid": 1000,
+      "mode": "0o755",
+      "uid": 1000
+    },
+    "/workspace/scratch/8848599f358a/admission-source": {
+      "disk_free_bytes": 7332925440,
+      "gid": 1000,
+      "mode": "0o755",
+      "uid": 1000
+    }
+  },
+  "proc_cgroup": "0::/",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "real_euid": 1000,
+  "real_gid": 1000,
+  "real_uid": 1000,
+  "rlimit_nproc": [
+    39792,
+    39792
+  ],
+  "schema": 1,
+  "scope": "read-only local feasibility; no subject import or control run",
+  "seccomp": "2",
+  "visible_same_uid_process_count": 3,
+  "visible_same_uid_processes": [
+    {
+      "pid": 1,
+      "threads": 1
+    },
+    {
+      "pid": 2,
+      "threads": 1
+    },
+    {
+      "pid": 5,
+      "threads": 1
+    }
+  ],
+  "vm_rss_after_stdlib_imports": "13560 kB",
+  "vm_size_after_stdlib_imports": "39612 kB"
+}

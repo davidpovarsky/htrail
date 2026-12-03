@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-02T17:34:43.549383+00:00",
+  "base": "dec5f01879e09dd95c1e0361fc1aa50133f34246",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/test_prepare_qualified_mobileclip_assets.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_bad_existing_sidecar_prevents_any_install (__main__.MobileCLIPImportControls.test_bad_existing_sidecar_prevents_any_install) ... ok\ntest_exact_members_reject_extra_missing_duplicate_traversal (__main__.MobileCLIPImportControls.test_exact_members_reject_extra_missing_duplicate_traversal) ... ok\ntest_explicit_download_passes_exact_bound_to_shared_transport (__main__.MobileCLIPImportControls.test_explicit_download_passes_exact_bound_to_shared_transport) ... ok\ntest_member_type_encoding_size_and_hash_rejected (__main__.MobileCLIPImportControls.test_member_type_encoding_size_and_hash_rejected) ... ok\ntest_no_input_does_not_guess_or_download_asset (__main__.MobileCLIPImportControls.test_no_input_does_not_guess_or_download_asset) ... ok\ntest_partial_exact_sidecar_is_preserved (__main__.MobileCLIPImportControls.test_partial_exact_sidecar_is_preserved) ... ok\ntest_production_inputs_match_frozen_manifest_without_publication_default (__main__.MobileCLIPImportControls.test_production_inputs_match_frozen_manifest_without_publication_default) ... ok\ntest_symlink_destination_parent_is_rejected (__main__.MobileCLIPImportControls.test_symlink_destination_parent_is_rejected) ... ok\ntest_valid_import_reuse_and_no_model_calls (__main__.MobileCLIPImportControls.test_valid_import_reuse_and_no_model_calls) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.080s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/test_prepare_pureline_native_assets.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_frozen_production_pins (__main__.QualifiedArchiveControls.test_frozen_production_pins) ... ok\ntest_inventory_traversal_missing_extra_and_duplicate (__main__.QualifiedArchiveControls.test_inventory_traversal_missing_extra_and_duplicate) ... ok\ntest_member_type_compression_length_and_hash (__main__.QualifiedArchiveControls.test_member_type_compression_length_and_hash) ... ok\ntest_mocked_authenticated_bounded_download (__main__.QualifiedArchiveControls.test_mocked_authenticated_bounded_download) ... ok\ntest_mocked_incomplete_oversized_and_wrong_declared_size (__main__.QualifiedArchiveControls.test_mocked_incomplete_oversized_and_wrong_declared_size) ... ok\ntest_numeric_same_repository_only (__main__.QualifiedArchiveControls.test_numeric_same_repository_only) ... ok\ntest_outer_hash_length_limit_and_symlink (__main__.QualifiedArchiveControls.test_outer_hash_length_limit_and_symlink) ... ok\ntest_public_download_optional_token_and_cooperative_deadline (__main__.QualifiedArchiveControls.test_public_download_optional_token_and_cooperative_deadline) ... ok\ntest_redirect_hosts_and_authorization (__main__.QualifiedArchiveControls.test_redirect_hosts_and_authorization) ... ok\ntest_unrecognized_existing_package_is_not_replaced (__main__.QualifiedArchiveControls.test_unrecognized_existing_package_is_not_replaced) ... ok\ntest_valid_dummy_archive (__main__.QualifiedArchiveControls.test_valid_dummy_archive) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.053s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/prepare_image_filter_models.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "scripts/prepare_qualified_mobileclip_assets.py": "0f82e6c60678f873b25d687742484c4cc9132119d4422d506b4e729649229599",
+    "scripts/prepare_pureline_native_assets.py": "7c1c49267c00fd23d85d38c668fdd6afd6d1c7a8e2b35c538756cd313e7ba1bf",
+    "scripts/prepare_image_filter_models.sh": "f6bf559ccc4a322c683caae99d392efe3d10e5ea54d1a9db2345b2d60ec25b55",
+    "scripts/test_prepare_qualified_mobileclip_assets.py": "42ff6bcb89c142c99a5b60dcaf3e4ee4e1b8942deffad3669522ff0efd34e9a3"
+  },
+  "status": " M scripts/prepare_image_filter_models.sh\n M scripts/prepare_pureline_native_assets.py\n?? scripts/prepare_qualified_mobileclip_assets.py\n?? scripts/test_prepare_qualified_mobileclip_assets.py\n",
+  "modelInferenceCalls": 0,
+  "networkCalls": 0
+}

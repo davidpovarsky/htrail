@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "zero-model-source-controls",
+  "passed": true,
+  "lifecycle_tests": 14,
+  "acceptance_tests": 35,
+  "files": {
+    "receipt.json": {
+      "sha256": "5ecbc996a8eb5293187990821d5f195d57eaaea8d22e3f0bb3b9efd0edf52c38",
+      "bytes": 2098
+    },
+    "lifecycle.log": {
+      "sha256": "a05e0364e183ba09eac90308faf1579f7ffd9be09c17e4d2e64ffb40a045ce98",
+      "bytes": 2175
+    },
+    "acceptance.log": {
+      "sha256": "d4fd08d2d80c58fb058054f79b1642ec038e440d55e472876103f54c5a9cd1ba",
+      "bytes": 6335
+    },
+    "source-stage.json": {
+      "sha256": "c0bee3a520d8a97ccbb36983bc2d52b4c0908328d3ce0333bee5076c1abbe810",
+      "bytes": 1115
+    },
+    "dispatch.json": {
+      "sha256": "ff37f1e71b173ceb1c7df7d872c9fff8ec19db0f9b037d38e1a56a4de9b0e47c",
+      "bytes": 884
+    },
+    "status.json": {
+      "sha256": "c571c07a9c01e16ccf176711fd3bdbb4ea1b0472ed3bbebeb882c3ccb6e9466a",
+      "bytes": 11330
+    },
+    "runner.py": {
+      "sha256": "94539b59c620710325fa7052ad1b21ed997b142f29a02919fbf0b99c7361e57a",
+      "bytes": 1879
+    }
+  },
+  "peer_review": {
+    "agent": "network_protocols",
+    "lifecycle_sha256": "6e2658fcd99c5e04d5236d20a4fd95bda88043b030865acfc70b2d321ac01a0a",
+    "finding": "No concrete ownership blocker; late-callback control retained."
+  },
+  "actual_native_diagnostic_repeated": false,
+  "actual_wireguard_followup": "Not executed; separate plan and grant required."
+}

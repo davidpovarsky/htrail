@@ -1,0 +1,50 @@
+{
+  "head": "ad694cd7d930ee711c714b475d17ce19a64b4812",
+  "runs": [
+    {
+      "case": "holdout",
+      "start_utc": "2026-11-28T20:22:39.215542+00:00",
+      "end_utc": "2026-11-28T20:26:41.342678+00:00",
+      "returncode": 0,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-holdout-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-holdout-20261128.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-holdout-20261128.time"
+    },
+    {
+      "case": "challenge",
+      "start_utc": "2026-11-28T20:26:41.343059+00:00",
+      "end_utc": "2026-11-28T20:26:41.658979+00:00",
+      "returncode": 1,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128.time"
+    },
+    {
+      "case": "postfix-challenge",
+      "start_utc": "2026-11-28T20:26:41.659401+00:00",
+      "end_utc": "2026-11-28T20:26:41.924977+00:00",
+      "returncode": 1,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128.time"
+    },
+    {
+      "case": "final-challenge",
+      "start_utc": "2026-11-28T20:26:41.925412+00:00",
+      "end_utc": "2026-11-28T20:26:42.241185+00:00",
+      "returncode": 1,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128.time"
+    },
+    {
+      "case": "format-replay",
+      "start_utc": "2026-11-28T20:26:42.241987+00:00",
+      "end_utc": "2026-11-28T20:29:06.185704+00:00",
+      "returncode": 1,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-format-replay-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-format-replay-20261128.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-format-replay-20261128.time"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "candidate",
+  "generation": "inline-coverage-29a",
+  "unit": "pureline-acceptance-inline-coverage-29a.service",
+  "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-coverage-29a",
+  "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-coverage-29a/runtime",
+  "runtime_manifest": "4323901a0aa489b704d49112a6b150293b5ba0cc8f978c24e1a8dc5d6c55f5fa",
+  "base_port": 18720,
+  "http3_mode": "tcp",
+  "config_sha256": "6a307f1ea5ee918bf233c47d65ef0f90fa30e4028a7c9967d89406734046f1ab",
+  "source": "614cc163b6cde501c54965d5eaf70fa54cfde3e6",
+  "cancellation_observer_sha256": null,
+  "exit_recorder_sha256": null,
+  "cpu_quota_percent": 150,
+  "cpu_weight": 1000,
+  "memory_max_bytes": 2147483648,
+  "memory_high_bytes": 1610612736,
+  "oom_score_adjust": 700,
+  "oom_policy": "stop",
+  "started_at": "2026-11-29T01:23:08.889658+00:00"
+}

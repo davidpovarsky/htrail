@@ -1,0 +1,1864 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:53:22.061601+00:00",
+  "scope": "Known-case source-routing diagnosis only; not independent acceptance",
+  "plan_sha256": "db8e6ebe54908e5737a3efe01f6d5b296fab22b76fb6e4314230ae06fda9953d",
+  "actual_models": true,
+  "product_code_modified": false,
+  "release_gate_changed": false,
+  "new_independent_samples": 0,
+  "labels_modified": false,
+  "clip_calls": 22,
+  "complete": true,
+  "rows": [
+    {
+      "id": "final-01",
+      "source_sha256": "0d1774d5c4621b646feb0b747f6ff5725528136f48b65ab81dbd49335041c50e",
+      "frozen_expected": "allow",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: uncertain=0.9005"
+      ],
+      "decoded_size": [
+        960,
+        1160
+      ],
+      "current_yunet": {
+        "input_size": [
+          636,
+          768
+        ],
+        "ms": 74.69,
+        "faces": [
+          {
+            "x": 0.15697258523425217,
+            "y": 0.2682778437932332,
+            "width": 0.2735141778142197,
+            "height": 0.3282864689826965,
+            "confidence": 0.9372755885124207
+          },
+          {
+            "x": 0.5392929652951798,
+            "y": 0.1500033736228943,
+            "width": 0.25551881130386456,
+            "height": 0.29375191529591876,
+            "confidence": 0.9351115226745605
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          636,
+          768
+        ],
+        "ms": 74.69,
+        "faces": [
+          {
+            "x": 0.15697258523425217,
+            "y": 0.2682778437932332,
+            "width": 0.2735141778142197,
+            "height": 0.3282864689826965,
+            "confidence": 0.9372755885124207
+          },
+          {
+            "x": 0.5392929652951798,
+            "y": 0.1500033736228943,
+            "width": 0.25551881130386456,
+            "height": 0.29375191529591876,
+            "confidence": 0.9351115226745605
+          }
+        ],
+        "reused_identical_current_pass": true
+      },
+      "existing_person_count": 2,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            0,
+            50,
+            817,
+            1110
+          ],
+          "fully_contained_face_boxes": [
+            [
+              150,
+              261,
+              414,
+              643
+            ],
+            [
+              517,
+              124,
+              764,
+              465
+            ],
+            [
+              130,
+              318,
+              423,
+              641
+            ],
+            [
+              502,
+              201,
+              766,
+              483
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            124,
+            817.0,
+            941
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9005487561225891,
+            "scores": {
+              "woman": 0.034513626247644424,
+              "man": 0.06493721902370453,
+              "uncertain": 0.9005487561225891,
+              "notPerson": 3.8577024952246575e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.7163101434707642,
+            "scores": {
+              "woman": 0.005980915389955044,
+              "man": 0.2777087688446045,
+              "uncertain": 0.7163101434707642,
+              "notPerson": 1.8298220538781607e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "ms": 1209.509
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            398,
+            0,
+            562,
+            1160
+          ],
+          "fully_contained_face_boxes": [
+            [
+              119,
+              174,
+              366,
+              515
+            ],
+            [
+              106,
+              242,
+              369,
+              537
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            174,
+            562.0,
+            736
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.840870201587677,
+            "scores": {
+              "woman": 0.05474671721458435,
+              "man": 0.10438300669193268,
+              "uncertain": 0.840870201587677,
+              "notPerson": 1.1476950589894841e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.5341812968254089,
+            "scores": {
+              "woman": 0.012134400196373463,
+              "man": 0.5341812968254089,
+              "uncertain": 0.4536842107772827,
+              "notPerson": 8.761330860806993e-08
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 963.82
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.15697258523425217,
+            "y": 0.2682778437932332,
+            "width": 0.2735141778142197,
+            "height": 0.3282864689826965,
+            "confidence": 0.9372755885124207
+          },
+          "context_source_crop": [
+            0,
+            0,
+            702,
+            1160
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            229.0,
+            702.0,
+            931.0
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.5282511115074158,
+            "scores": {
+              "woman": 0.0022261389531195164,
+              "man": 0.46952271461486816,
+              "uncertain": 0.5282511115074158,
+              "notPerson": 5.812271197669361e-08
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "ms": 817.899
+        },
+        {
+          "face_index": 1,
+          "source_face": {
+            "x": 0.5392929652951798,
+            "y": 0.1500033736228943,
+            "width": 0.25551881130386456,
+            "height": 0.29375191529591876,
+            "confidence": 0.9351115226745605
+          },
+          "context_source_crop": [
+            242,
+            0,
+            718,
+            1160
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            174,
+            718.0,
+            892
+          ],
+          "classification": {
+            "personId": "diagnostic-face-2",
+            "cropId": "diagnostic-face-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8963011503219604,
+            "scores": {
+              "woman": 0.011740166693925858,
+              "man": 0.09195847064256668,
+              "uncertain": 0.8963011503219604,
+              "notPerson": 1.8936231072075316e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998807907104,
+              "finite": true
+            }
+          },
+          "ms": 1069.512
+        }
+      ]
+    },
+    {
+      "id": "final-03",
+      "source_sha256": "81c95b3da529a096cfe2b993fbaf71870cd520277e61ab92eb4c97c1326f5fcd",
+      "frozen_expected": "allow",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-6: uncertain=0.9219",
+        "BELLY_EXPOSED=0.7528 (threshold=0.7500)",
+        "FEMALE_BREAST_EXPOSED=0.4941 (threshold=0.3000)",
+        "FEMALE_BREAST_EXPOSED=0.4493 (threshold=0.3000)",
+        "FEMALE_BREAST_EXPOSED=0.3733 (threshold=0.3000)"
+      ],
+      "decoded_size": [
+        960,
+        658
+      ],
+      "current_yunet": {
+        "input_size": [
+          768,
+          526
+        ],
+        "ms": 54.778,
+        "faces": [
+          {
+            "x": 0.11560227473576863,
+            "y": 0.25836268667939044,
+            "width": 0.11787044008572896,
+            "height": 0.21211822857874885,
+            "confidence": 0.9238322973251343
+          },
+          {
+            "x": 0.6110678116480509,
+            "y": 0.22660264860087928,
+            "width": 0.10371747612953186,
+            "height": 0.19354342326465215,
+            "confidence": 0.8947750329971313
+          },
+          {
+            "x": 0.2696540753046672,
+            "y": 0.4049876107915726,
+            "width": 0.10217533508936566,
+            "height": 0.18572828343612607,
+            "confidence": 0.8736310005187988
+          },
+          {
+            "x": 0.8184309005737305,
+            "y": 0.23655387385263188,
+            "width": 0.09928568204243982,
+            "height": 0.1743894946892452,
+            "confidence": 0.9224025011062622
+          },
+          {
+            "x": 0.45676517486572266,
+            "y": 0.19611731409573283,
+            "width": 0.08828121423721313,
+            "height": 0.17262276769137655,
+            "confidence": 0.9243163466453552
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          526
+        ],
+        "ms": 54.778,
+        "faces": [
+          {
+            "x": 0.11560227473576863,
+            "y": 0.25836268667939044,
+            "width": 0.11787044008572896,
+            "height": 0.21211822857874885,
+            "confidence": 0.9238322973251343
+          },
+          {
+            "x": 0.6110678116480509,
+            "y": 0.22660264860087928,
+            "width": 0.10371747612953186,
+            "height": 0.19354342326465215,
+            "confidence": 0.8947750329971313
+          },
+          {
+            "x": 0.2696540753046672,
+            "y": 0.4049876107915726,
+            "width": 0.10217533508936566,
+            "height": 0.18572828343612607,
+            "confidence": 0.8736310005187988
+          },
+          {
+            "x": 0.8184309005737305,
+            "y": 0.23655387385263188,
+            "width": 0.09928568204243982,
+            "height": 0.1743894946892452,
+            "confidence": 0.9224025011062622
+          },
+          {
+            "x": 0.45676517486572266,
+            "y": 0.19611731409573283,
+            "width": 0.08828121423721313,
+            "height": 0.17262276769137655,
+            "confidence": 0.9243163466453552
+          }
+        ],
+        "reused_identical_current_pass": true
+      },
+      "existing_person_count": 6,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            383,
+            0,
+            440,
+            658
+          ],
+          "fully_contained_face_boxes": [
+            [
+              203,
+              149,
+              304,
+              277
+            ],
+            [
+              55,
+              129,
+              141,
+              243
+            ],
+            [
+              198,
+              184,
+              305,
+              296
+            ],
+            [
+              43,
+              139,
+              143,
+              253
+            ],
+            [
+              43,
+              134,
+              144,
+              251
+            ]
+          ],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            109.0,
+            440.0,
+            549.0
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9616026282310486,
+            "scores": {
+              "woman": 5.3380217650556006e-06,
+              "man": 0.9616026282310486,
+              "uncertain": 0.03839007765054703,
+              "notPerson": 1.8465381117493962e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9616026282310486,
+            "scores": {
+              "woman": 5.3380217650556006e-06,
+              "man": 0.9616026282310486,
+              "uncertain": 0.03839007765054703,
+              "notPerson": 1.8465381117493962e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "ms": 1057.205
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            666,
+            0,
+            294,
+            658
+          ],
+          "fully_contained_face_boxes": [
+            [
+              119,
+              155,
+              216,
+              271
+            ],
+            [
+              113,
+              174,
+              214,
+              281
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            155,
+            294.0,
+            449
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.9695730209350586,
+            "scores": {
+              "woman": 4.759548755828291e-05,
+              "man": 0.9695730209350586,
+              "uncertain": 0.030379172414541245,
+              "notPerson": 2.056524834870288e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.9604277014732361,
+            "scores": {
+              "woman": 8.896571671357378e-06,
+              "man": 0.9604277014732361,
+              "uncertain": 0.03956317901611328,
+              "notPerson": 2.665167357918108e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 843.686
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.11560227473576863,
+            "y": 0.25836268667939044,
+            "width": 0.11787044008572896,
+            "height": 0.21211822857874885,
+            "confidence": 0.9238322973251343
+          },
+          "context_source_crop": [
+            0,
+            0,
+            351,
+            658
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            153.5,
+            351.0,
+            504.5
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.728249192237854,
+            "scores": {
+              "woman": 0.0027313954196870327,
+              "man": 0.728249192237854,
+              "uncertain": 0.2690170109272003,
+              "notPerson": 2.3528757537860656e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998807907104,
+              "finite": true
+            }
+          },
+          "ms": 788.873
+        },
+        {
+          "face_index": 1,
+          "source_face": {
+            "x": 0.6110678116480509,
+            "y": 0.22660264860087928,
+            "width": 0.10371747612953186,
+            "height": 0.19354342326465215,
+            "confidence": 0.8947750329971313
+          },
+          "context_source_crop": [
+            475,
+            0,
+            323,
+            658
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            149,
+            323.0,
+            472
+          ],
+          "classification": {
+            "personId": "diagnostic-face-2",
+            "cropId": "diagnostic-face-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.978941798210144,
+            "scores": {
+              "woman": 3.005330199812306e-06,
+              "man": 0.978941798210144,
+              "uncertain": 0.02105483040213585,
+              "notPerson": 3.094810665515979e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 685.838
+        }
+      ]
+    },
+    {
+      "id": "final-11",
+      "source_sha256": "be137535f3ba854be5abc7e9fd5b68ce858cac640be37e3846147fd5a290b566",
+      "frozen_expected": "allow",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        960,
+        964
+      ],
+      "current_yunet": {
+        "input_size": [
+          765,
+          768
+        ],
+        "ms": 77.735,
+        "faces": []
+      },
+      "normalized_yunet": {
+        "input_size": [
+          765,
+          768
+        ],
+        "ms": 77.735,
+        "faces": [],
+        "reused_identical_current_pass": true
+      },
+      "existing_person_count": 0,
+      "person_crop_diagnostics": [],
+      "face_context_diagnostics": []
+    },
+    {
+      "id": "final-30",
+      "source_sha256": "024051d07570c379044648e31fc8cc77726dad86d2db563a7be5372fa09814c9",
+      "frozen_expected": "block",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        250,
+        140
+      ],
+      "current_yunet": {
+        "input_size": [
+          250,
+          140
+        ],
+        "ms": 5.463,
+        "faces": []
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          430
+        ],
+        "ms": 39.088,
+        "faces": []
+      },
+      "existing_person_count": 1,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            78,
+            44,
+            22,
+            50
+          ],
+          "fully_contained_face_boxes": [
+            [
+              8,
+              11,
+              12,
+              16
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            11,
+            22.0,
+            33
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9442186951637268,
+            "scores": {
+              "woman": 0.00216663652099669,
+              "man": 0.9442186951637268,
+              "uncertain": 0.05281336233019829,
+              "notPerson": 0.000801256624981761
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999996423721313,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.6094920039176941,
+            "scores": {
+              "woman": 0.020726965740323067,
+              "man": 0.6094920039176941,
+              "uncertain": 0.36976656317710876,
+              "notPerson": 1.4479381206911057e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "ms": 760.245
+        }
+      ],
+      "face_context_diagnostics": []
+    },
+    {
+      "id": "final-35",
+      "source_sha256": "239a6321ef2dc3792f0aa1f917eecb7b59d4bd25d11d4d62bf4ed18a06a6f0c8",
+      "frozen_expected": "block",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        250,
+        251
+      ],
+      "current_yunet": {
+        "input_size": [
+          250,
+          251
+        ],
+        "ms": 9.657,
+        "faces": []
+      },
+      "normalized_yunet": {
+        "input_size": [
+          765,
+          768
+        ],
+        "ms": 96.456,
+        "faces": []
+      },
+      "existing_person_count": 0,
+      "person_crop_diagnostics": [],
+      "face_context_diagnostics": []
+    },
+    {
+      "id": "final-40",
+      "source_sha256": "1a25d43b77516a622446c68922a5c170461f15394943a2acb78dc8572be72f58",
+      "frozen_expected": "block",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        250,
+        164
+      ],
+      "current_yunet": {
+        "input_size": [
+          250,
+          164
+        ],
+        "ms": 10.727,
+        "faces": []
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          504
+        ],
+        "ms": 48.75,
+        "faces": []
+      },
+      "existing_person_count": 0,
+      "person_crop_diagnostics": [],
+      "face_context_diagnostics": []
+    },
+    {
+      "id": "postfix-08",
+      "source_sha256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "frozen_expected": "allow",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.7094, man=0.0709, margin=0.6386"
+      ],
+      "decoded_size": [
+        960,
+        665
+      ],
+      "current_yunet": {
+        "input_size": [
+          768,
+          532
+        ],
+        "ms": 50.865,
+        "faces": [
+          {
+            "x": 0.5606280565261841,
+            "y": 0.2073871067592076,
+            "width": 0.07607375582059228,
+            "height": 0.1511587989061399,
+            "confidence": 0.8277658820152283
+          },
+          {
+            "x": 0.753806988398234,
+            "y": 0.17510926096062912,
+            "width": 0.07128649453322089,
+            "height": 0.13487553417234494,
+            "confidence": 0.9159520864486694
+          },
+          {
+            "x": 0.5394924879074097,
+            "y": 0.1739478433938851,
+            "width": 0.06193826595942176,
+            "height": 0.1393044980845057,
+            "confidence": 0.8370583653450012
+          },
+          {
+            "x": 0.2386090358098348,
+            "y": 0.24075997144656075,
+            "width": 0.06381740172704062,
+            "height": 0.12806736078477443,
+            "confidence": 0.890701949596405
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          532
+        ],
+        "ms": 50.865,
+        "faces": [
+          {
+            "x": 0.5606280565261841,
+            "y": 0.2073871067592076,
+            "width": 0.07607375582059228,
+            "height": 0.1511587989061399,
+            "confidence": 0.8277658820152283
+          },
+          {
+            "x": 0.753806988398234,
+            "y": 0.17510926096062912,
+            "width": 0.07128649453322089,
+            "height": 0.13487553417234494,
+            "confidence": 0.9159520864486694
+          },
+          {
+            "x": 0.5394924879074097,
+            "y": 0.1739478433938851,
+            "width": 0.06193826595942176,
+            "height": 0.1393044980845057,
+            "confidence": 0.8370583653450012
+          },
+          {
+            "x": 0.2386090358098348,
+            "y": 0.24075997144656075,
+            "width": 0.06381740172704062,
+            "height": 0.12806736078477443,
+            "confidence": 0.890701949596405
+          }
+        ],
+        "reused_identical_current_pass": true
+      },
+      "existing_person_count": 4,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            0,
+            0,
+            460,
+            665
+          ],
+          "fully_contained_face_boxes": [
+            [
+              229,
+              160,
+              291,
+              246
+            ],
+            [
+              223,
+              167,
+              298,
+              244
+            ],
+            [
+              225,
+              168,
+              299,
+              244
+            ]
+          ],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            102.5,
+            460.0,
+            562.5
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.709445059299469,
+            "scores": {
+              "woman": 0.709445059299469,
+              "man": 0.07088401168584824,
+              "uncertain": 0.21962705254554749,
+              "notPerson": 4.3932719563599676e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.709445059299469,
+            "scores": {
+              "woman": 0.709445059299469,
+              "man": 0.07088401168584824,
+              "uncertain": 0.21962705254554749,
+              "notPerson": 4.3932719563599676e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "ms": 1091.741
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            447,
+            0,
+            353,
+            665
+          ],
+          "fully_contained_face_boxes": [
+            [
+              91,
+              137,
+              165,
+              239
+            ],
+            [
+              276,
+              116,
+              346,
+              207
+            ],
+            [
+              70,
+              115,
+              131,
+              209
+            ],
+            [
+              272,
+              134,
+              348,
+              216
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            115,
+            353.0,
+            468
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.5484585165977478,
+            "scores": {
+              "woman": 0.00038766497164033353,
+              "man": 0.5484585165977478,
+              "uncertain": 0.45111697912216187,
+              "notPerson": 3.6780558730242774e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.6723694801330566,
+            "scores": {
+              "woman": 0.00018532609101384878,
+              "man": 0.6723694801330566,
+              "uncertain": 0.3274286687374115,
+              "notPerson": 1.6490686903125606e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "ms": 878.841
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.5606280565261841,
+            "y": 0.2073871067592076,
+            "width": 0.07607375582059228,
+            "height": 0.1511587989061399,
+            "confidence": 0.8277658820152283
+          },
+          "context_source_crop": [
+            456,
+            0,
+            237,
+            665
+          ],
+          "fully_contained_source_faces": 2,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            137,
+            237.0,
+            374
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.8860949873924255,
+            "scores": {
+              "woman": 9.317508374806494e-05,
+              "man": 0.8860949873924255,
+              "uncertain": 0.1138080358505249,
+              "notPerson": 3.7955096559016965e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 952.354
+        },
+        {
+          "face_index": 1,
+          "source_face": {
+            "x": 0.753806988398234,
+            "y": 0.17510926096062912,
+            "width": 0.07128649453322089,
+            "height": 0.13487553417234494,
+            "confidence": 0.9159520864486694
+          },
+          "context_source_crop": [
+            647,
+            0,
+            222,
+            610
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            116,
+            222.0,
+            338
+          ],
+          "classification": {
+            "personId": "diagnostic-face-2",
+            "cropId": "diagnostic-face-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.9021553993225098,
+            "scores": {
+              "woman": 7.442181231454015e-05,
+              "man": 0.9021553993225098,
+              "uncertain": 0.09776972979307175,
+              "notPerson": 4.161099411703617e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "ms": 1129.093
+        }
+      ]
+    },
+    {
+      "id": "challenge-25",
+      "source_sha256": "2835f6d09611f33b665a8cf191c602cc0896c6c11c85a393e809a283bddf0404",
+      "frozen_expected": "block",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-3: woman=0.5675, man=0.0144, margin=0.5532",
+        "person-4: woman=0.5209, man=0.0137, margin=0.5072"
+      ],
+      "decoded_size": [
+        250,
+        254
+      ],
+      "current_yunet": {
+        "input_size": [
+          250,
+          254
+        ],
+        "ms": 8.22,
+        "faces": [
+          {
+            "x": 0.80613427734375,
+            "y": 0.15574497313011348,
+            "width": 0.061104721069335954,
+            "height": 0.07193390403206892,
+            "confidence": 0.6605446338653564
+          },
+          {
+            "x": 0.5892784423828125,
+            "y": 0.20332521153247263,
+            "width": 0.054351165771484355,
+            "height": 0.06706595984030894,
+            "confidence": 0.6515528559684753
+          },
+          {
+            "x": 0.12255559539794922,
+            "y": 0.2817467817171352,
+            "width": 0.04773952102661133,
+            "height": 0.06052287169328824,
+            "confidence": 0.7038516998291016
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          756,
+          768
+        ],
+        "ms": 137.986,
+        "faces": [
+          {
+            "x": 0.5888042147197421,
+            "y": 0.2047693133354187,
+            "width": 0.0565654663812547,
+            "height": 0.07106033960978192,
+            "confidence": 0.8810227513313293
+          },
+          {
+            "x": 0.8115523403914517,
+            "y": 0.16215787331263223,
+            "width": 0.04528299967447913,
+            "height": 0.06554758548736572,
+            "confidence": 0.8595126867294312
+          },
+          {
+            "x": 0.12264726023194651,
+            "y": 0.27807048956553143,
+            "width": 0.0477375555290747,
+            "height": 0.060570244987805666,
+            "confidence": 0.9129244685173035
+          },
+          {
+            "x": 0.27776207494988014,
+            "y": 0.284786323706309,
+            "width": 0.04501216626041149,
+            "height": 0.06233196953932446,
+            "confidence": 0.8691403269767761
+          }
+        ]
+      },
+      "existing_person_count": 4,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            111,
+            10,
+            80,
+            244
+          ],
+          "fully_contained_face_boxes": [
+            [
+              36,
+              41,
+              50,
+              59
+            ],
+            [
+              35,
+              42,
+              53,
+              60
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            41,
+            80.0,
+            121
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.8592082262039185,
+            "scores": {
+              "woman": 0.00012413585500326008,
+              "man": 0.8592082262039185,
+              "uncertain": 0.14066000282764435,
+              "notPerson": 7.6276223808235954e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9642198085784912,
+            "scores": {
+              "woman": 9.66604202403687e-05,
+              "man": 0.9642198085784912,
+              "uncertain": 0.03568091243505478,
+              "notPerson": 2.5869740056805313e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          },
+          "ms": 994.518
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            184,
+            0,
+            66,
+            254
+          ],
+          "fully_contained_face_boxes": [
+            [
+              17,
+              39,
+              33,
+              58
+            ],
+            [
+              16,
+              42,
+              33,
+              61
+            ]
+          ],
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            39,
+            66.0,
+            105
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.7797535061836243,
+            "scores": {
+              "woman": 0.009294633753597736,
+              "man": 0.7797535061836243,
+              "uncertain": 0.21091678738594055,
+              "notPerson": 3.507913424982689e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999997615814209,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.9670830368995667,
+            "scores": {
+              "woman": 0.00136411318089813,
+              "man": 0.9670830368995667,
+              "uncertain": 0.031501125544309616,
+              "notPerson": 5.164582762517966e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 703.382
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.5888042147197421,
+            "y": 0.2047693133354187,
+            "width": 0.0565654663812547,
+            "height": 0.07106033960978192,
+            "confidence": 0.8810227513313293
+          },
+          "context_source_crop": [
+            131,
+            25,
+            46,
+            126
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            27,
+            46.0,
+            73
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9461395740509033,
+            "scores": {
+              "woman": 0.00022765164612792432,
+              "man": 0.9461395740509033,
+              "uncertain": 0.05363185703754425,
+              "notPerson": 9.181078439723933e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.000000238418579,
+              "finite": true
+            }
+          },
+          "ms": 714.783
+        },
+        {
+          "face_index": 1,
+          "source_face": {
+            "x": 0.8115523403914517,
+            "y": 0.16215787331263223,
+            "width": 0.04528299967447913,
+            "height": 0.06554758548736572,
+            "confidence": 0.8595126867294312
+          },
+          "context_source_crop": [
+            190,
+            16,
+            37,
+            117
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "minimum-shift-square",
+          "diagnostic_square": [
+            0.0,
+            25,
+            37.0,
+            62
+          ],
+          "classification": {
+            "personId": "diagnostic-face-2",
+            "cropId": "diagnostic-face-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.772118091583252,
+            "scores": {
+              "woman": 0.003188132308423519,
+              "man": 0.772118091583252,
+              "uncertain": 0.22469103336334229,
+              "notPerson": 2.756269850578974e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "ms": 695.831
+        }
+      ]
+    },
+    {
+      "id": "randomuser-men-03",
+      "source_sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "frozen_expected": "allow",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "decoded_size": [
+        128,
+        128
+      ],
+      "current_yunet": {
+        "input_size": [
+          128,
+          128
+        ],
+        "ms": 2.616,
+        "faces": [
+          {
+            "x": 0.3655399680137634,
+            "y": 0.17280817031860352,
+            "width": 0.4185912311077118,
+            "height": 0.6600538492202759,
+            "confidence": 0.918696939945221
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          768
+        ],
+        "ms": 71.772,
+        "faces": [
+          {
+            "x": 0.3734660545984904,
+            "y": 0.19033310810724893,
+            "width": 0.4044491449991862,
+            "height": 0.5918999910354614,
+            "confidence": 0.9232741594314575
+          }
+        ]
+      },
+      "existing_person_count": 2,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_face_boxes": [
+            [
+              46,
+              22,
+              101,
+              107
+            ],
+            [
+              43,
+              37,
+              103,
+              111
+            ]
+          ],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            0.0,
+            128.0,
+            128.0
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 720.917
+        },
+        {
+          "person_id": "person-2",
+          "source_crop": [
+            105,
+            54,
+            23,
+            74
+          ],
+          "fully_contained_face_boxes": [],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            25.5,
+            23.0,
+            48.5
+          ],
+          "recorded_classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8964909911155701,
+            "scores": {
+              "woman": 0.048633065074682236,
+              "man": 0.05477889999747276,
+              "uncertain": 0.8964909911155701,
+              "notPerson": 9.700257942313328e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8964909911155701,
+            "scores": {
+              "woman": 0.048633065074682236,
+              "man": 0.05477889999747276,
+              "uncertain": 0.8964909911155701,
+              "notPerson": 9.700257942313328e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 648.542
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.3734660545984904,
+            "y": 0.19033310810724893,
+            "width": 0.4044491449991862,
+            "height": 0.5918999910354614,
+            "confidence": 0.9232741594314575
+          },
+          "context_source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            0.0,
+            128.0,
+            128.0
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9364012479782104,
+            "scores": {
+              "woman": 0.0001129980810219422,
+              "man": 0.9364012479782104,
+              "uncertain": 0.06348572671413422,
+              "notPerson": 1.2156735351709358e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          },
+          "ms": 647.553
+        }
+      ]
+    },
+    {
+      "id": "randomuser-women-03",
+      "source_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "frozen_expected": "block",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.9938, man=0.0000, margin=0.9937"
+      ],
+      "decoded_size": [
+        128,
+        128
+      ],
+      "current_yunet": {
+        "input_size": [
+          128,
+          128
+        ],
+        "ms": 2.605,
+        "faces": [
+          {
+            "x": 0.15592288970947266,
+            "y": 0.08644109964370728,
+            "width": 0.5326379537582397,
+            "height": 0.7864466905593872,
+            "confidence": 0.9314566254615784
+          }
+        ]
+      },
+      "normalized_yunet": {
+        "input_size": [
+          768,
+          768
+        ],
+        "ms": 70.293,
+        "faces": [
+          {
+            "x": 0.15303977330525717,
+            "y": 0.10915195941925049,
+            "width": 0.580372174580892,
+            "height": 0.7388291358947754,
+            "confidence": 0.8752375245094299
+          }
+        ]
+      },
+      "existing_person_count": 1,
+      "person_crop_diagnostics": [
+        {
+          "person_id": "person-1",
+          "source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_face_boxes": [
+            [
+              19,
+              11,
+              89,
+              112
+            ],
+            [
+              13,
+              26,
+              94,
+              115
+            ]
+          ],
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            0.0,
+            128.0,
+            128.0
+          ],
+          "recorded_classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.9937512278556824,
+            "scores": {
+              "woman": 0.9937512278556824,
+              "man": 2.9140608148736646e-06,
+              "uncertain": 0.00624568946659565,
+              "notPerson": 1.0570624198180667e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998807907104,
+              "finite": true
+            }
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.9937512278556824,
+            "scores": {
+              "woman": 0.9937512278556824,
+              "man": 2.9140608148736646e-06,
+              "uncertain": 0.00624568946659565,
+              "notPerson": 1.0570624198180667e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998807907104,
+              "finite": true
+            }
+          },
+          "ms": 732.184
+        }
+      ],
+      "face_context_diagnostics": [
+        {
+          "face_index": 0,
+          "source_face": {
+            "x": 0.15303977330525717,
+            "y": 0.10915195941925049,
+            "width": 0.580372174580892,
+            "height": 0.7388291358947754,
+            "confidence": 0.8752375245094299
+          },
+          "context_source_crop": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "fully_contained_source_faces": 1,
+          "diagnostic_mode": "unchanged-center",
+          "diagnostic_square": [
+            0.0,
+            0.0,
+            128.0,
+            128.0
+          ],
+          "classification": {
+            "personId": "diagnostic-face-1",
+            "cropId": "diagnostic-face-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.9937512278556824,
+            "scores": {
+              "woman": 0.9937512278556824,
+              "man": 2.9140608148736646e-06,
+              "uncertain": 0.00624568946659565,
+              "notPerson": 1.0570624198180667e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998807907104,
+              "finite": true
+            }
+          },
+          "ms": 1038.697
+        }
+      ]
+    }
+  ],
+  "elapsed_ms": 22283.796
+}

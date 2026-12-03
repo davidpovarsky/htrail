@@ -1,0 +1,155 @@
+{
+  "comparison": "wireguard_no_inference",
+  "complete": true,
+  "finished_utc": "2026-11-29T01:08:45.401874+00:00",
+  "host_guard_failure": null,
+  "owned_unit_stop": {
+    "after": {
+      "ActiveState": "inactive",
+      "CPUUsageNSec": "[not set]",
+      "ControlGroup": "",
+      "ExecMainStatus": "0",
+      "FragmentPath": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "[not set]",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead",
+      "TasksCurrent": "[not set]"
+    },
+    "before": {
+      "ActiveState": "active",
+      "CPUUsageNSec": "4075873000",
+      "ControlGroup": "/system.slice/pureline-acceptance-public-none-none29a.service",
+      "ExecMainStatus": "0",
+      "FragmentPath": "/run/systemd/transient/pureline-acceptance-public-none-none29a.service",
+      "LoadState": "loaded",
+      "MainPID": "2608791",
+      "MemoryCurrent": "86822912",
+      "MemoryHigh": "1610612736",
+      "MemoryMax": "2147483648",
+      "MemoryPeak": "89264128",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running",
+      "TasksCurrent": "6",
+      "cpu.stat": "usage_usec 4075873\nuser_usec 3289591\nsystem_usec 786282\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 481\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "pids.current": "6"
+    },
+    "stop_requested": true
+  },
+  "passed": false,
+  "phase": {
+    "base_port": 18720,
+    "cancellation_observer_sha256": null,
+    "config_sha256": "13a9d54bd1a51bb989dfbb086fbb0fbbea34caf568eafc13f7ae6373b0984e86",
+    "cpu_quota_percent": 150,
+    "cpu_weight": 1000,
+    "exit_recorder_sha256": null,
+    "generation": "public-none-none29a",
+    "http3_mode": "unchanged",
+    "kind": "none",
+    "memory_high_bytes": 1610612736,
+    "memory_max_bytes": 2147483648,
+    "oom_policy": "stop",
+    "oom_score_adjust": 700,
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/public-none-none29a",
+    "runtime": null,
+    "runtime_manifest": "b5d2a39b8760dc9d963dff8c3f41ae90dbd57101a82fbc0f556e2adbc5371bb8",
+    "schema": 1,
+    "source": "1d115620a166d54d4f9a592b7be63034559aee4d",
+    "started_at": "2026-11-29T01:06:23.487665+00:00",
+    "unit": "pureline-acceptance-public-none-none29a.service"
+  },
+  "resource_sha256": "4b9d936037f642faa8e2ed8e16f335b8fc191b0a8f6a47e828c284ec2def94ec",
+  "runner_sha256": "f734aeeed9d17d0805a4f30f643f39e3b4046b8c887cfcf36cceea5af1b3d22b",
+  "schema": 1,
+  "scope": "Native Mac WKWebView with scoped normal SecTrust; real encrypted WireGuard over pinned SSH/TCP carrier, not iPad NE or native WAN UDP.",
+  "source_commit": "1d115620a166d54d4f9a592b7be63034559aee4d",
+  "started_utc": "2026-11-29T01:06:23.137621+00:00",
+  "tests": [
+    {
+      "elapsed_seconds": 10.079774065874517,
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:06:36.466120+00:00",
+      "label": "example",
+      "started_utc": "2026-11-29T01:06:26.386308+00:00"
+    },
+    {
+      "elapsed_seconds": 7.10749839246273,
+      "exit_code": 1,
+      "finished_utc": "2026-11-29T01:06:43.582150+00:00",
+      "label": "neverssl",
+      "started_utc": "2026-11-29T01:06:36.474541+00:00"
+    },
+    {
+      "elapsed_seconds": 11.112928682006896,
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:06:54.704731+00:00",
+      "label": "google_search",
+      "started_utc": "2026-11-29T01:06:43.591768+00:00"
+    },
+    {
+      "elapsed_seconds": 9.099563035182655,
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:07:03.812647+00:00",
+      "label": "google_images",
+      "started_utc": "2026-11-29T01:06:54.713051+00:00"
+    },
+    {
+      "elapsed_seconds": 12.214022532105446,
+      "exit_code": 1,
+      "finished_utc": "2026-11-29T01:07:16.047552+00:00",
+      "label": "google_images_query",
+      "started_utc": "2026-11-29T01:07:03.833488+00:00"
+    },
+    {
+      "elapsed_seconds": 57.72824096586555,
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:08:13.783791+00:00",
+      "label": "wikipedia",
+      "started_utc": "2026-11-29T01:07:16.055516+00:00"
+    },
+    {
+      "elapsed_seconds": 25.28632834646851,
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T01:08:39.078917+00:00",
+      "label": "commons",
+      "started_utc": "2026-11-29T01:08:13.792522+00:00"
+    },
+    {
+      "elapsed_seconds": 6.090266869403422,
+      "exit_code": 1,
+      "finished_utc": "2026-11-29T01:08:45.177281+00:00",
+      "label": "nature",
+      "started_utc": "2026-11-29T01:08:39.086982+00:00"
+    }
+  ],
+  "transport_shutdown": {
+    "close_errors": 0,
+    "connections_end": 0,
+    "connections_start": 1,
+    "elapsed_ms": 2,
+    "epoch_id": "4f8b2330f3ae452b86ff12bf07aac640",
+    "handler_tasks_cancelled": 1,
+    "listeners_closed": 2,
+    "loop_running": true,
+    "native_servers": 1,
+    "native_streams": 1,
+    "native_waits_completed": 2,
+    "native_waits_requested": 2,
+    "pending_tasks": 0,
+    "phase": "stopped",
+    "pid": 2608791,
+    "schema": 1,
+    "started_unix": 1795914385.1232674,
+    "success": true,
+    "utc": "2026-11-29T01:08:45.203501+00:00",
+    "wait_errors": 0
+  }
+}

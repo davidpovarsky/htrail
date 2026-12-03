@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/ExperimentalBalancedDomainPromptEmbeddings.json",
+      "bytes": 59448,
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/all-text-and-domain-vectors.npz",
+      "bytes": 262956,
+      "sha256": "64a423933f9bbc1f3be2876e689d628f87b8f3c6a2d998f5f2d7537b73183d22"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/events.jsonl",
+      "bytes": 43557,
+      "sha256": "cc90b62cfe4965bb7e2e6ddc1aa36fd266236ef5ca01fa5c0f76b20b369bca27"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz",
+      "bytes": 8864,
+      "sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/final-unit-observation.json",
+      "bytes": 322,
+      "sha256": "5431664bdd6760cc3822923fcc31e3f67564774334005f2cf68d2fcb9ad702fa"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/launch-receipt.json",
+      "bytes": 1307,
+      "sha256": "fd73aa61175e638f3c948cff844fb90b60d4faf4dfe7d55461b9fbf08f8d8e79"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/receipt.json",
+      "bytes": 52753,
+      "sha256": "edacfa4d91a627581aa6634ad3323d923b9bb3732897564bcbdab18fd4da7aae"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/source-freeze-receipt.json",
+      "bytes": 653,
+      "sha256": "153ef67e2a18edc5ce998b1818f1595531f2bcb07ee41083e5f1e13834ff8247"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 2,
+  "utc": "2026-11-28T21:43:03.352624+00:00",
+  "target_label": "neverssl_public_origin",
+  "scope": "Direct public origin only; no proxy or filtering/inference",
+  "dns": {
+    "exit": 0,
+    "elapsed_ms": 29,
+    "ipv4_count": 1,
+    "ipv6_count": 1,
+    "address_set_sha256": "9804f98d359d899c4092a3fe56970ce8e5c93288230121e7cc61cead823d81a2"
+  },
+  "requests": [
+    {
+      "label": "automatic",
+      "curl_exit": 0,
+      "http_status": 200,
+      "timing_seconds": {
+        "time_namelookup": 0.002057,
+        "time_connect": 1.377856,
+        "time_starttransfer": 1.602605,
+        "time_total": 1.606339
+      },
+      "body_bytes": 3961,
+      "body_sha256": "3a85280212dfd59768f4653a0060063b19d979f9191e1746846df170b116533b",
+      "body_has_neverssl": true,
+      "html_empty": false,
+      "javascript_location_redirect": true,
+      "meta_refresh_possible": false,
+      "script_element_count": 2,
+      "selected_remote_family": 6,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": null
+    },
+    {
+      "label": "explicit_ipv4",
+      "curl_exit": 0,
+      "http_status": 200,
+      "timing_seconds": {
+        "time_namelookup": 1.9e-05,
+        "time_connect": 4.161093,
+        "time_starttransfer": 4.328908,
+        "time_total": 4.330081
+      },
+      "body_bytes": 3961,
+      "body_sha256": "3a85280212dfd59768f4653a0060063b19d979f9191e1746846df170b116533b",
+      "body_has_neverssl": true,
+      "html_empty": false,
+      "javascript_location_redirect": true,
+      "meta_refresh_possible": false,
+      "script_element_count": 2,
+      "selected_remote_family": 4,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": null
+    },
+    {
+      "label": "explicit_ipv6",
+      "curl_exit": 28,
+      "http_status": 0,
+      "timing_seconds": {
+        "time_namelookup": 3e-05,
+        "time_connect": 0,
+        "time_starttransfer": 0,
+        "time_total": 8.050639
+      },
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_has_neverssl": false,
+      "html_empty": true,
+      "javascript_location_redirect": false,
+      "meta_refresh_possible": false,
+      "script_element_count": 0,
+      "selected_remote_family": null,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": "timeout"
+    }
+  ],
+  "finished_utc": "2026-11-28T21:43:17.488434+00:00"
+}

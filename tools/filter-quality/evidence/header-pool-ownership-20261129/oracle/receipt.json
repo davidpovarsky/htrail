@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:15:46.230580+00:00",
+  "source_base_commit": "1211ef8d14349d725e616c1cb9a4fe594ea822af",
+  "source_sha256": {
+    "downstream/process_pool.py": "8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58",
+    "downstream/pureline_addon_candidate.py": "1aab69b066037d4b13bc41d0c480ecc9cf8d9b9f76a7de2b47a3c58aa844251c",
+    "check_header_pool_ownership.py": "4b4f0519c719aee6bf6fa92c05b68e7eeda2d1a9082950fc167aaf0ecae0ff36",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  },
+  "passed": true,
+  "actual_models": false,
+  "actual_network": false,
+  "returncode": 0,
+  "finished_utc": "2026-11-29T01:15:47.603945+00:00"
+}

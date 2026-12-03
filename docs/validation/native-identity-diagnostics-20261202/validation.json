@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-02T17:28:13.952822+00:00",
+  "base": "a92d2fb39fdf109fddb1eb13062128737b3c3373",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/test_pureline_native_assets.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_changed_identity_error_identifies_exact_file (__main__.ProductAssetControls.test_changed_identity_error_identifies_exact_file) ... ok\ntest_duplicate_inventory_and_traversal_fails (__main__.ProductAssetControls.test_duplicate_inventory_and_traversal_fails) ... ok\ntest_duplicate_or_wrong_model_set_fails (__main__.ProductAssetControls.test_duplicate_or_wrong_model_set_fails) ... ok\ntest_extra_or_missing_resource_fails (__main__.ProductAssetControls.test_extra_or_missing_resource_fails) ... ok\ntest_inspection_cli_reports_nonzero_on_invalid_source (__main__.ProductAssetControls.test_inspection_cli_reports_nonzero_on_invalid_source) ... ok\ntest_inspection_collects_all_models_without_staging (__main__.ProductAssetControls.test_inspection_collects_all_models_without_staging) ... ok\ntest_inventory_difference_distinguishes_missing_and_extra (__main__.ProductAssetControls.test_inventory_difference_distinguishes_missing_and_extra) ... ok\ntest_mutated_bank_fails (__main__.ProductAssetControls.test_mutated_bank_fails) ... ok\ntest_mutated_compiled_resource_fails (__main__.ProductAssetControls.test_mutated_compiled_resource_fails) ... ok\ntest_mutated_source_identity_fails (__main__.ProductAssetControls.test_mutated_source_identity_fails) ... ok\ntest_stale_compiler_manifest_source_fails (__main__.ProductAssetControls.test_stale_compiler_manifest_source_fails) ... ok\ntest_symlink_fails_without_following (__main__.ProductAssetControls.test_symlink_fails_without_following) ... ok\ntest_valid_identity_does_not_run_model (__main__.ProductAssetControls.test_valid_identity_does_not_run_model) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.188s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/collect_ios_build_diagnostics.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "scripts/pureline_native_assets.py": "a305acfa42fc04b7d42c360e4362c1326919c9cc312a522c9a4ccb5780259d27",
+    "scripts/collect_ios_build_diagnostics.sh": "16f406f52c148611ee73ad764073f0f26bf5b1a66d7f53d6065a6867c19ae532",
+    "scripts/test_pureline_native_assets.py": "2621658a269542aae5126c8d9a157538f5e9e304631033679de80063056b0888"
+  },
+  "generated_cache_removed": [
+    "pureline_native_assets.cpython-312.pyc"
+  ],
+  "modelInferenceCalls": 0
+}

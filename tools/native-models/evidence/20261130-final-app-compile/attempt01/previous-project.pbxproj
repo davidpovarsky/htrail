@@ -1,0 +1,2412 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		0ABD24BBEEC052C5AD3012A1 /* WireGuardGoBridge */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = BBA6C5B3F40E1CE8D2301D57 /* Build configuration list for PBXAggregateTarget "WireGuardGoBridge" */;
+			buildPhases = (
+				0D4693720740773723062306 /* Build official WireGuard Go bridge */,
+			);
+			dependencies = (
+			);
+			name = WireGuardGoBridge;
+			packageProductDependencies = (
+			);
+			productName = WireGuardGoBridge;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		00C548447144F1D0C2DAEBE6 /* NativeYOLOXCandidateReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95517E5F6C4AF01EEFAF7B56 /* NativeYOLOXCandidateReplayTests.swift */; };
+		0270649D5745CA5B464C6B88 /* PurelineDefaultFilterConfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 9F31DAFF1715F8F237818F26 /* PurelineDefaultFilterConfiguration.json */; };
+		03B1AB24F18F81FA2DECB946 /* LocalServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9F332B427682207205C219 /* LocalServerView.swift */; };
+		04EA073746D928CAEC287BE5 /* MobileCLIP2S2ConversionReport.json in Resources */ = {isa = PBXBuildFile; fileRef = A47C216BF7B56888B60028AD /* MobileCLIP2S2ConversionReport.json */; };
+		05C0AA8D0190C72E38E4D25D /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FCAF455247D54189A422F0 /* CameraView.swift */; };
+		05CE37ED8591106B2A670F22 /* ImageRecognitionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF0A8F31A2AB9C3B1F05E64 /* ImageRecognitionView.swift */; };
+		074D7C3553A1B52A0FF88778 /* PurelineImageResponsePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C03BC5745C7B718CCB049AC /* PurelineImageResponsePolicy.swift */; };
+		0944D53ADB00BA91A0328A57 /* PurelineConfigurationDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4066BA8136EACAC135DE63 /* PurelineConfigurationDocument.swift */; };
+		0A072DCC4E915EA2EAA75967 /* PurelineVPNSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9A5881317DB346A27A0DCD /* PurelineVPNSystem.swift */; };
+		0B947A484A141EBBB4583764 /* PurelineNudeNetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC1C2AE19D259C09404B6BE /* PurelineNudeNetService.swift */; };
+		0BB178B4174206C7F6083401 /* PurelineFilterConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572AC9E3209C66D4F9822B85 /* PurelineFilterConfigurationStore.swift */; };
+		0BB392BAABC28327BE1C4CAA /* MobileCLIP2S2ModelManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 46BC1ADB0603675976F5C2DB /* MobileCLIP2S2ModelManifest.json */; };
+		0BD81ADFC92BB48647CBDD79 /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = C81EF36BFA62B525FC788B93 /* PurelineYOLOXNanoDecoded416.mlpackage */; };
+		0BE34F3B85BF51C862A1335D /* PurelineNativeCoverageCandidateReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FDC3FB2247C3BEE4AD8496 /* PurelineNativeCoverageCandidateReplayTests.swift */; };
+		0BEA7EA418AEA9060F999C18 /* PurelineWGKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6DAC251F992FA4F43342D9 /* PurelineWGKeychain.swift */; };
+		0F0902C7C34F5B89E420B859 /* SwiftDraw-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 60A6491575105672C96D9A49 /* SwiftDraw-LICENSE.txt */; };
+		0F6F3FAD1A0C52938382E898 /* PurelineInspectionAdmissionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4B341C5FA2504873F2EFFB /* PurelineInspectionAdmissionController.swift */; };
+		116CACF35BC71125BD2F77A6 /* VoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9C3FFC66342402EFAE7E89 /* VoiceView.swift */; };
+		134ADDB6913999748E3DB67B /* NativeProductDiagnostic20261129 in Resources */ = {isa = PBXBuildFile; fileRef = 7DA7E0EE8FDC73878B2A7442 /* NativeProductDiagnostic20261129 */; };
+		136C63F9215FCF42C1EC6D4B /* DetectionMappingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2863BD41BF253DE877AB0EE1 /* DetectionMappingService.swift */; };
+		15D820719494762BBFBC97E9 /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = 109561C741D9C5EFA47FA938 /* MobileCLIP2S2ImageEncoder.mlpackage */; };
+		16D844A578F55A8200B4AD5F /* PurelineWGKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6DAC251F992FA4F43342D9 /* PurelineWGKeychain.swift */; };
+		17426FF675A3CF5C965C1E1E /* NudeNet320n.labels.json in Resources */ = {isa = PBXBuildFile; fileRef = 977D4E373797428E91B3F989 /* NudeNet320n.labels.json */; };
+		175DF13FE489873C42FB257F /* NativeOriginal24020261128 in Resources */ = {isa = PBXBuildFile; fileRef = 5CEC912BE7121E4E48BD40FA /* NativeOriginal24020261128 */; };
+		17BA67FFF69F830F7CC27AC4 /* ImageSafetyPipelineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0767A13EBA73BA404C15E9FF /* ImageSafetyPipelineService.swift */; };
+		17F18425B9050D62C2428E87 /* PurelineBalancedDomainPromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = E8716BA6513FCC43382D1C85 /* PurelineBalancedDomainPromptEmbeddings.json */; };
+		19FF1E339C88C18E1147182E /* PurelineFilterConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572AC9E3209C66D4F9822B85 /* PurelineFilterConfigurationStore.swift */; };
+		1AE4D2FC3F92CBA00E121F3B /* HumanDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4636339528B6FF9FE23A220C /* HumanDetectionService.swift */; };
+		1BCB1AF7C3B8B114C3C60D0C /* DetectionMappingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2863BD41BF253DE877AB0EE1 /* DetectionMappingService.swift */; };
+		1C85A950D150A787F38E44B9 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D276C31B99BCD65F4B091F2E /* PacketTunnelProvider.swift */; };
+		1E954D0D3C8DB922CD539D5C /* MobileCLIP2S2ModelManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 46BC1ADB0603675976F5C2DB /* MobileCLIP2S2ModelManifest.json */; };
+		1FA41D160264014DC2BD2E77 /* MobileCLIPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5714703026EBED29DEB37D0D /* MobileCLIPService.swift */; };
+		1FE84481B4614398C48C5A8A /* FlyingFox in Frameworks */ = {isa = PBXBuildFile; productRef = 95818DEF3020C949E86BD056 /* FlyingFox */; };
+		227669A4DDA5FBA20FAAA407 /* PurelineNativeSourceManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A1DAACD93DCC22B7CC8B2615 /* PurelineNativeSourceManifest.json */; };
+		22AA660C3F3C58E27C48DD42 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA55EFEB131DF201DB2402AD /* SetupView.swift */; };
+		22D7383B913CA808F22C83B6 /* ImageFilterCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; };
+		22DDEF08E23B038A4C07D239 /* NativePromptBankParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A70200C1E6BFEE3B288823 /* NativePromptBankParityTests.swift */; };
+		2416D09E6A53E21285CC4499 /* ImageFilterTabHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2889158FC7B71D2EE2AF8D /* ImageFilterTabHostView.swift */; };
+		271C82138911225B6C77BA68 /* PacketTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4AA4E3640438FFCA053E8727 /* PacketTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		29E1906F329C714FD10E04BC /* ImageFilterCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; };
+		2B6E767DA81C6064C3C622BB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B92153A6C276FB75E5D6A9 /* ContentView.swift */; };
+		2C8FE7E3F9402DE08A0ECBE3 /* PurelineNativeSourceManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A1DAACD93DCC22B7CC8B2615 /* PurelineNativeSourceManifest.json */; };
+		2CFB41358E76FAEB1EA215C9 /* NativeOriginal240ReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B048B28D30B52FFAE151B6 /* NativeOriginal240ReplayTests.swift */; };
+		2F64F0562E324A9BD1B0E45F /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D0791BD02DC482B65CC61C /* App.swift */; };
+		310853FAD621058621F79F2C /* PersonClassificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E521216020AD22EE5253786 /* PersonClassificationService.swift */; };
+		312777DF2C116861F36356C0 /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = 109561C741D9C5EFA47FA938 /* MobileCLIP2S2ImageEncoder.mlpackage */; };
+		347039B90C67C672F0D49023 /* EmbeddedImageFilter.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40052EC5D37C6931111AE9DE /* EmbeddedImageFilter.framework */; };
+		348CCE11DFC049D16B30E63C /* PurelineWireGuardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A8370B37F41265339C931A /* PurelineWireGuardView.swift */; };
+		36726F39421A19D87298B211 /* NativeFourth3420261128 in Resources */ = {isa = PBXBuildFile; fileRef = 8D329FAB104582562FF6A93C /* NativeFourth3420261128 */; };
+		3822801695114D09DB1D9975 /* PurelineDefaultFilterConfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 9F31DAFF1715F8F237818F26 /* PurelineDefaultFilterConfiguration.json */; };
+		3AD7A0F73B3DD915E0473391 /* MobileCLIPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5714703026EBED29DEB37D0D /* MobileCLIPService.swift */; };
+		3B170FE154B04D9C7F4E4B12 /* NativeFailureProvenanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E91343D23DF3E3A9A421E60 /* NativeFailureProvenanceTests.swift */; };
+		3DB2A243FA9E8C9581B9415A /* NudityFilterPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E04346B85174D7838CDB17C /* NudityFilterPolicy.swift */; };
+		3DDCFFAF158E65F3D9EAA90F /* PurelineConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BCEFC387DBACC8F5DDAD79 /* PurelineConnectionView.swift */; };
+		3E27BF20BD35A77A7454DDF2 /* PurelineMobileCLIPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2208CC86E94622929CC664 /* PurelineMobileCLIPService.swift */; };
+		3E51C9E68D619466EEF21BE2 /* PurelineDiagnosticArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A204AD0EE50D47A0B21BDEA /* PurelineDiagnosticArchive.swift */; };
+		3EA7E60DCD4F34B9FE4A71C6 /* PurelineBoundedFlowSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9E03CE68FD639AFB5413FC /* PurelineBoundedFlowSink.swift */; };
+		3F47D53D4E0D0D5F59FC088A /* NativePromptBankCandidateReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A9404306415DE0C3D6AC4 /* NativePromptBankCandidateReplayTests.swift */; };
+		4036E5D5D17D6CCDF05898AE /* PurelineYOLOXCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7761F9951D416F07EED399F /* PurelineYOLOXCore.swift */; };
+		4099391840FBCE78D334BBD6 /* PurelinePersonRegionPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEFB99556955C5FD9BAAC29 /* PurelinePersonRegionPlanner.swift */; };
+		410BC43117EB19EAE5C1D4DE /* PurelineNativeCoverageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D588BA97CA7A7E65657E703B /* PurelineNativeCoverageTests.swift */; };
+		415E2BF1F8F56CA12D0E040E /* PurelineRuntimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7968E878A17BC20C435452FC /* PurelineRuntimePolicy.swift */; };
+		436AE182E602AF7912933825 /* PurelineAntiBotCompatibilityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1C1178E0D5450B864328CF /* PurelineAntiBotCompatibilityStore.swift */; };
+		491E26DA44759F8C6D4ACA69 /* PurelineNativeDiagnosticRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCD8094CF8AB76058C7CB94 /* PurelineNativeDiagnosticRecorderTests.swift */; };
+		494B679422A34A7891846F1D /* PurelineConnectionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5325BD7208BDB44CA346045 /* PurelineConnectionUITests.swift */; };
+		494CAB78D0AFF6D1D28670A8 /* PersonClassification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 246CAF34994CE544C62D1F8A /* PersonClassification.swift */; };
+		4983A078E2C36A90AC592A06 /* NativeCoverageCandidate20261129 in Resources */ = {isa = PBXBuildFile; fileRef = CBE06EC2B354207A985B3906 /* NativeCoverageCandidate20261129 */; };
+		49A5B0DCC669ADCE186EA3CF /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = C81EF36BFA62B525FC788B93 /* PurelineYOLOXNanoDecoded416.mlpackage */; };
+		4BB920317140B77611F9C29D /* HumanDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4636339528B6FF9FE23A220C /* HumanDetectionService.swift */; };
+		4E4FDFAF7D49454D5E2D0127 /* NativeCoverage20261128 in Resources */ = {isa = PBXBuildFile; fileRef = 916CA181C94F503FAF04162C /* NativeCoverage20261128 */; };
+		4EA7A67B693A316414582AF1 /* PurelinePacketTunnelDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD8BB4878AAD27B2107D197 /* PurelinePacketTunnelDiagnostics.swift */; };
+		4EDC5DF8CCCDC155BE963E76 /* NativeSceneResolutionDiagnosticTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 542AB35D6449613FAF440579 /* NativeSceneResolutionDiagnosticTests.swift */; };
+		5086AB47CAFFC2DEB7D1EA43 /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 62A153D9B488D83C0F229046 /* WireGuardKit */; };
+		51E6A6829576FD01C4245A3F /* PurelinePacketTunnelDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD8BB4878AAD27B2107D197 /* PurelinePacketTunnelDiagnostics.swift */; };
+		520CC30E83DCA883A36BC197 /* CameraViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE6B0D1B1B618F6862863C0 /* CameraViewModel.swift */; };
+		53EBBF4FA7627A8027083259 /* WebPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61E37F053EDDECBB41767A82 /* WebPreview.swift */; };
+		54A29366027BB50FB3D52501 /* CoreMLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D958CB4E8CE7B38D373E19 /* CoreMLService.swift */; };
+		55A35B53D633B9D14C5E063C /* FlyingSocks in Frameworks */ = {isa = PBXBuildFile; productRef = 71ED96B2D21F6BD5F022A613 /* FlyingSocks */; };
+		57AE8510FF47E398B02D0664 /* PurelineSupplementalPersonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEC4F46FD2E513E26AE08434 /* PurelineSupplementalPersonService.swift */; };
+		5876811148744D898BA67BB3 /* PurelineBoundedFlowSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9E03CE68FD639AFB5413FC /* PurelineBoundedFlowSink.swift */; };
+		589FDF52445BA7D7A7B0C253 /* NativeYOLOXReferenceParity.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFBACF9E93A3D565F3AD0D6 /* NativeYOLOXReferenceParity.swift */; };
+		5C2ED1D8DB859E18C3033842 /* RuntimeHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35DDD8F9932E0D4AB6F78C90 /* RuntimeHostApp.swift */; };
+		5CCED2916FC2B0192199ED62 /* NativeFormats20261128 in Resources */ = {isa = PBXBuildFile; fileRef = 9998F0D831DC9D67D45037BF /* NativeFormats20261128 */; };
+		5E24FBD6278D7A04462ED8BB /* PersonCropService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0322DF0BE378415EE044C0C /* PersonCropService.swift */; };
+		5F9B925423F1A2BBC85DD088 /* NativePromptExperiment20261128 in Resources */ = {isa = PBXBuildFile; fileRef = FFF311DAC01167D527D2A4C7 /* NativePromptExperiment20261128 */; };
+		5FCE8015A81CDCEBDD945B03 /* CoreMLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D958CB4E8CE7B38D373E19 /* CoreMLService.swift */; };
+		623D59C14927A4D67842D6CD /* JetBrainsMono.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 742059C5D34AD6E41F2DEB1C /* JetBrainsMono.ttf */; };
+		627D46EA942D45DE08F51ED6 /* PurelineFilterHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46519CAB4FEB54B6223705D4 /* PurelineFilterHealth.swift */; };
+		657D3293F6E875C66316B7CF /* HTTPResponse+JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4936DBD1505E5B381638E33 /* HTTPResponse+JSON.swift */; };
+		65E6D4023D6E5D82C11FD48E /* NudityFilterPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E04346B85174D7838CDB17C /* NudityFilterPolicy.swift */; };
+		669C3A5604AF96B1F5FB4D59 /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D03184CA5DC9D16C59CBDE /* ComposeView.swift */; };
+		66AC53E397C1B3A984FBBCFA /* DiagnosticLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F9B0D9329DC15E0D9D00941 /* DiagnosticLogService.swift */; };
+		68BA32917BABDFF81EDF561C /* DetectionMergeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305DFE34C8A5DF40956FFCEB /* DetectionMergeService.swift */; };
+		69C6438B097EAE03D75EADB0 /* PurelineCompatibilityBypassStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C5206CAB86442D7131E190 /* PurelineCompatibilityBypassStore.swift */; };
+		6B8FA17561AEA927A7FF5026 /* MobileCLIP2S2ModelManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 46BC1ADB0603675976F5C2DB /* MobileCLIP2S2ModelManifest.json */; };
+		6BD48F804A65A448A0A18F54 /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = C81EF36BFA62B525FC788B93 /* PurelineYOLOXNanoDecoded416.mlpackage */; };
+		6F4A49FB47EB687965C6BA1E /* NudeNet320n.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = B267C06CE5FCCD197532A9FA /* NudeNet320n.mlpackage */; };
+		6FBB6CC0F44CB0AFEC60430B /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B558A3D8B079588235F33336 /* CaptureView.swift */; };
+		711A8A138A619411C2F64AC2 /* CaptureSetupGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8273506D4DF7ED79E99A334 /* CaptureSetupGateView.swift */; };
+		717A80E9B3ACF4296B037B76 /* PurelineAntiBotCompatibilityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1C1178E0D5450B864328CF /* PurelineAntiBotCompatibilityStore.swift */; };
+		723B41268C98D892BA7F277E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D61F19F0943779E3299C6D42 /* Localizable.strings */; };
+		73D5C53342ED0163B765BF76 /* ClassificationImageSelected.png in Resources */ = {isa = PBXBuildFile; fileRef = DD7B7858251956F6B2437007 /* ClassificationImageSelected.png */; };
+		7401EB76B45C7888597E989B /* PurelineFilterConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572AC9E3209C66D4F9822B85 /* PurelineFilterConfigurationStore.swift */; };
+		74F26EEC4A6829266B67D388 /* MobileCLIP2S2-MODEL-LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = EE8EE815AF9BC21C07FB2113 /* MobileCLIP2S2-MODEL-LICENSE.md */; };
+		7810FE5EB9A3D888CC698445 /* PurelineWGProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E204471B19C1CF5B00B0BB /* PurelineWGProfile.swift */; };
+		78D5FDE1A2038A13A6812A0F /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7BFDD4535A40AF665A4727DA /* WireGuardKit */; };
+		7BAE01A01864463CD9A15B03 /* NudeNet320n.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = B267C06CE5FCCD197532A9FA /* NudeNet320n.mlpackage */; };
+		7D63AA99571B4F8EC6E504E0 /* ImageFilterProxyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7B3B62EBEE5954F4521D10 /* ImageFilterProxyBridge.swift */; };
+		80F922B87C7130E4A1EC9504 /* PurelineNativeSourceManifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A1DAACD93DCC22B7CC8B2615 /* PurelineNativeSourceManifest.json */; };
+		818BFE09C0018A8ECED7D800 /* NativeYOLOXExperimentSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 714EA542D056FD75536BFF0E /* NativeYOLOXExperimentSupport.swift */; };
+		81BF2FBCBEE962362E6A09A8 /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = BDDD0A1D4CFCBC1E78609866 /* SwiftDraw */; };
+		824950E6445E1DFF96053E72 /* PurelineRuntimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7968E878A17BC20C435452FC /* PurelineRuntimePolicy.swift */; };
+		82FDDD7106D026FE009C61FF /* PurelineSVGRasterizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B12ED368D9B069AE0C7239 /* PurelineSVGRasterizer.swift */; };
+		83B5A87FAE8F4AC720E448B1 /* ClassificationImageSelected.png in Resources */ = {isa = PBXBuildFile; fileRef = DD7B7858251956F6B2437007 /* ClassificationImageSelected.png */; };
+		84B22D1DEB3A9DFD0B3D1288 /* PurelineNativeAssetContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C994F4D12E868874570D310 /* PurelineNativeAssetContractTests.swift */; };
+		84EFC3947303E73FDB60A133 /* PurelineInspectionEvidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD51ECE12D44DCD1CB09E8D7 /* PurelineInspectionEvidence.swift */; };
+		879FC46C0073BB76A5BC34D1 /* PurelineVPNCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B49DB0C4CB06DDA414493D /* PurelineVPNCoordinator.swift */; };
+		8A3DD0B9A037A19179D3C918 /* NudeNet320n.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = B267C06CE5FCCD197532A9FA /* NudeNet320n.mlpackage */; };
+		8DE3334C54CB2D2A64989431 /* SwiftDraw-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 60A6491575105672C96D9A49 /* SwiftDraw-LICENSE.txt */; };
+		8F8EB256FC93796255E75E10 /* PurelineBoundedFlowSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9E03CE68FD639AFB5413FC /* PurelineBoundedFlowSink.swift */; };
+		90FFCEAF5054DE88209A5AE2 /* PurelineWGController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29DDD994FE5005515F3495F /* PurelineWGController.swift */; };
+		92B8E63B1ECC75EE2BF6223A /* NativeProductAcceptance20261128 in Resources */ = {isa = PBXBuildFile; fileRef = 76B4C3B57C7E8E53A003D9CE /* NativeProductAcceptance20261128 */; };
+		92F746D6576D4D418BAA81DA /* PurelineCompatibilityBypassStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C5206CAB86442D7131E190 /* PurelineCompatibilityBypassStore.swift */; };
+		942BFCA1EEF79E014055CD79 /* EmbeddedImageFilterRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698CBFD4EF3BCA13F82F57F2 /* EmbeddedImageFilterRootView.swift */; };
+		94FBDE7B2F063205F17B014A /* PurelinePersonCropPreprocessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18428F71E504668FEDA4967 /* PurelinePersonCropPreprocessor.swift */; };
+		950114B6592FAD5337DAAA82 /* PurelineNativeInferenceDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13E4C50F22CEFB84BE68BBC /* PurelineNativeInferenceDriver.swift */; };
+		9566E4741455196D933D9A21 /* MobileCLIPPromptConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AF8C4C2E7DE8CECF53DA75 /* MobileCLIPPromptConfiguration.swift */; };
+		966B3D8F3BA142CA2A21D0A3 /* MobileCLIP2S2PromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = 90A4274FAC20A2C53F6071E7 /* MobileCLIP2S2PromptEmbeddings.json */; };
+		9A45D38202637352560268A6 /* RealtimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F37BE544998007547D4BC /* RealtimeView.swift */; };
+		9A680F15AA7137096BC83100 /* DirectImageSafetyAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF25EFCC6A061D0AE7D5FE53 /* DirectImageSafetyAnalyzer.swift */; };
+		9A73639FD3219669CB5FE0B5 /* IntegratedRuntimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD9E6572E932CBA7AEFB560 /* IntegratedRuntimeTests.swift */; };
+		9E1C66F3DDEECA7A5228F0F1 /* SwiftDraw-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 60A6491575105672C96D9A49 /* SwiftDraw-LICENSE.txt */; };
+		9F584667EF43D6D156C95E0C /* PurelineBalancedDomainPromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = E8716BA6513FCC43382D1C85 /* PurelineBalancedDomainPromptEmbeddings.json */; };
+		A0259E97CB06C5C3D6E6646E /* ServerConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F8E15521E256AC618F99A5 /* ServerConfiguration.swift */; };
+		A0CD31DE06EDD5B26FD2368A /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B2BC5CC902E1EB20D409E4 /* CameraService.swift */; };
+		A2A8C5633F2C4F09E7A3CA1A /* PurelineFilteringLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8A6DDC9BB9761C7BED6647 /* PurelineFilteringLabView.swift */; };
+		A3B110629C2C5E84FA40B394 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0B104F2A2C3098F4157C5FA9 /* Assets.xcassets */; };
+		A5302F0A9D5925CD71168BBF /* PurelineImageResponsePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C03BC5745C7B718CCB049AC /* PurelineImageResponsePolicy.swift */; };
+		A7B94F71FE6CE48199A98353 /* NativeYOLOXContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19CE754ACD7AFA2BAA378654 /* NativeYOLOXContractTests.swift */; };
+		A8C7A2F90888D3049931B016 /* PurelineFilterConfigurationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A0F4F7725DE19ED0059BA4 /* PurelineFilterConfigurationViewModel.swift */; };
+		A945E198FA23ADE4EB305E2C /* NativeProspective8020261130 in Resources */ = {isa = PBXBuildFile; fileRef = B58D0A328C926E20123F7ECF /* NativeProspective8020261130 */; };
+		ABCC5A07009A9F7C58A9E517 /* PurelineNativeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F974FEB429F571BC04A0975C /* PurelineNativeAssets.swift */; };
+		AD692EC40E3EA27342C13E87 /* PurelineBalancedDomainPromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = E8716BA6513FCC43382D1C85 /* PurelineBalancedDomainPromptEmbeddings.json */; };
+		B03910716AA55A8A45873CE0 /* PurelineConfigurationDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4066BA8136EACAC135DE63 /* PurelineConfigurationDocument.swift */; };
+		B05164550975F1A9D8304554 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1F90F4DC7B63B8F2C5F209C9 /* InfoPlist.strings */; };
+		B45AC6985333275FC513FAB6 /* ImageSafetyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2449E25321574EED1D57C57C /* ImageSafetyModels.swift */; };
+		B566E5C2C27615941351436F /* PurelineNudeNetDecoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EBEB3EF2AD904BB8FBDF58C /* PurelineNudeNetDecoderTests.swift */; };
+		B759FF1B4AEA1FB9256211A3 /* APIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DEFD0FC004C591DD65BD0A /* APIModels.swift */; };
+		B9142CF15896341824D9EACC /* PurelineRuntimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7968E878A17BC20C435452FC /* PurelineRuntimePolicy.swift */; };
+		B9B532C58A0B57D18689F339 /* NudeDetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FA6AA0F1014FA227514071 /* NudeDetection.swift */; };
+		B9D7E5A4414FF195261291C6 /* HTTrailCore in Frameworks */ = {isa = PBXBuildFile; productRef = 414FEAA58EFD6A02C85F034D /* HTTrailCore */; };
+		B9EF0AA8D88CB197800C0C0D /* PurelineLocalDocumentContainmentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007DB91FD9524A29C1CBF2DC /* PurelineLocalDocumentContainmentTests.swift */; };
+		BA56BCB51407189454D4AD93 /* PurelinePersonRegionPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE1C41DEF22EFFFF6264557 /* PurelinePersonRegionPlannerTests.swift */; };
+		BD9A7DB75DEE88DA18AB65EA /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F20FFBDC8E830F2F8540B73 /* RulesView.swift */; };
+		BE410BB46EE4959BD4C74B71 /* PredictionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49BD6D11FF943B06C7D07E36 /* PredictionResult.swift */; };
+		BFC8FA4DE8CED43DDFC5BC38 /* VPNController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6D3B912780EA53F31AF6C8 /* VPNController.swift */; };
+		C00860148AF93BFAE2F62A75 /* PurelineWireGuardTunnel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33609B7A7AEF0A048E693F8B /* PurelineWireGuardTunnel.swift */; };
+		C01B6FD08AEDEBF4D231924D /* NudeNet320n.labels.json in Resources */ = {isa = PBXBuildFile; fileRef = 977D4E373797428E91B3F989 /* NudeNet320n.labels.json */; };
+		C10C71091B1FD0544B296991 /* NativeYOLOXExperiment20261128 in Resources */ = {isa = PBXBuildFile; fileRef = 56E7504A3567BDFFD74860D8 /* NativeYOLOXExperiment20261128 */; };
+		C53D9BBBE691081697409AF6 /* PersonClassification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 246CAF34994CE544C62D1F8A /* PersonClassification.swift */; };
+		C605EE54A7CAF73B70EA9777 /* PurelineNativeProductReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDACD43309943526D2232CE1 /* PurelineNativeProductReplayTests.swift */; };
+		C62F582405E7B3FF05709B8C /* ImageSafetyPipelineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0767A13EBA73BA404C15E9FF /* ImageSafetyPipelineService.swift */; };
+		C64341B40A1CF9D06C99FEAA /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = 109561C741D9C5EFA47FA938 /* MobileCLIP2S2ImageEncoder.mlpackage */; };
+		C6AFC74D9F946DF13CA738A9 /* DetectionMergeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305DFE34C8A5DF40956FFCEB /* DetectionMergeService.swift */; };
+		C6F3AEDF683239E72A8FCCBA /* PurelineImageRepresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A675A29D8E864E67E741BF83 /* PurelineImageRepresentation.swift */; };
+		C829AADA75F2C0E113E3B78D /* PurelineDiagnosticArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A204AD0EE50D47A0B21BDEA /* PurelineDiagnosticArchive.swift */; };
+		C9DE8885A00D386CEFEB3774 /* PersonClassifierConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29B8BA23BB09C38F0EDF2FF /* PersonClassifierConfiguration.swift */; };
+		CBF51DD018AC579CD8107B72 /* PurelineAntiBotCompatibilityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1C1178E0D5450B864328CF /* PurelineAntiBotCompatibilityStore.swift */; };
+		CC21B50DC166BAA1BB3100FC /* ServerConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F8E15521E256AC618F99A5 /* ServerConfiguration.swift */; };
+		CD23F09A5FB3C006BE93AB5C /* ExtensionSafeDiagnosticLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDC3D4989676A8138E086119 /* ExtensionSafeDiagnosticLogService.swift */; };
+		CDAB50F890B017D09CF7E9D3 /* PurelineConfigurationDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4066BA8136EACAC135DE63 /* PurelineConfigurationDocument.swift */; };
+		CE4F409D54B2F5D618917349 /* PurelineNativeSixDiagnosticTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE77D753BFDD097E40334A00 /* PurelineNativeSixDiagnosticTests.swift */; };
+		CEC5C44665A7451FCFB6FC96 /* ImageRecognitionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2113798559797F82FDA774FE /* ImageRecognitionViewModel.swift */; };
+		D2B4199AC58BD159810E637D /* PurelineFilterConfigurationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A0F4F7725DE19ED0059BA4 /* PurelineFilterConfigurationViewModel.swift */; };
+		D2CCEAF22972B0CFF3B6D62F /* PurelineHumanDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3671F26A22B56BA885894DFA /* PurelineHumanDetectionService.swift */; };
+		D541919D20F17290E20613A0 /* PurelineCompatibilityBypassStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C5206CAB86442D7131E190 /* PurelineCompatibilityBypassStore.swift */; };
+		D66A731F98B3B037F6014855 /* PurelineNativeProspective80Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D7357E96114BC38FCFD6010 /* PurelineNativeProspective80Tests.swift */; };
+		D6A99C265A54BE15427BDC80 /* PersonClassifierConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29B8BA23BB09C38F0EDF2FF /* PersonClassifierConfiguration.swift */; };
+		D7F84B176113F54321E3DCB5 /* PurelineNativeDiagnosticRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E7D647332456D3439D7357 /* PurelineNativeDiagnosticRecorder.swift */; };
+		D82732358B6863F86EAB25DA /* VoiceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9F8962AE5E7E9F14FDA06B /* VoiceViewModel.swift */; };
+		DC7F31D2311C83BB1C49B264 /* EmbeddedImageFilter.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 40052EC5D37C6931111AE9DE /* EmbeddedImageFilter.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		DEDA5FA46523C5FCDE041CFD /* PurelineFilterConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4979EA248B209D9861823A3C /* PurelineFilterConfiguration.swift */; };
+		DFAC1DE09D71E9879D100EC4 /* HTTrailCore in Frameworks */ = {isa = PBXBuildFile; productRef = C269B694AD4B02B04AABEBAC /* HTTrailCore */; };
+		E02BFACF9DCA7CD333716F70 /* PurelineInspectionAdmissionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4B341C5FA2504873F2EFFB /* PurelineInspectionAdmissionController.swift */; };
+		E2EAD50CE1D028E3812D39B0 /* MobileCLIP2S2PromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = 90A4274FAC20A2C53F6071E7 /* MobileCLIP2S2PromptEmbeddings.json */; };
+		E493A2F76B3C8818BB01AD4F /* ImageFilterCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; };
+		E67C0ED25712B9BFE3958CD1 /* LocalInferenceServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72C2BC0A839F7E7A5184AA8 /* LocalInferenceServer.swift */; };
+		E7025AFD323D233D7B442CF5 /* NativePromptExperimentSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D5646FD153CB523AE21DF9 /* NativePromptExperimentSupport.swift */; };
+		E771A88CE43C3025CBF1BE55 /* PurelineRootConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926A6B19799E50DD3667721B /* PurelineRootConnectionView.swift */; };
+		E81EB827DE209072CCA5E679 /* NudeDetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FA6AA0F1014FA227514071 /* NudeDetection.swift */; };
+		E903AB247B0BD76EBFF8AE27 /* PurelineFilterConfigurationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A0F4F7725DE19ED0059BA4 /* PurelineFilterConfigurationViewModel.swift */; };
+		E9C853B1B11878DD36C4D167 /* MobileCLIP2S2PromptEmbeddings.json in Resources */ = {isa = PBXBuildFile; fileRef = 90A4274FAC20A2C53F6071E7 /* MobileCLIP2S2PromptEmbeddings.json */; };
+		E9F65792BF7CF69630E66903 /* NativeCorpusReplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C012AC6E107C6D983FEDC44 /* NativeCorpusReplayTests.swift */; };
+		EA5EFBC233A35DE1A71237D4 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD6E024D25DA8236091E18A /* SpeechService.swift */; };
+		EAA7D5F97D40F47A6E8B84D9 /* HTTrailCore in Frameworks */ = {isa = PBXBuildFile; productRef = AF6F22A5F2A05D50F59EC9D3 /* HTTrailCore */; };
+		EAE5C66D20495844CDD1938F /* PurelinePersonCropPreprocessorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC828DF49AF75E20617B484E /* PurelinePersonCropPreprocessorTests.swift */; };
+		EC05C79AACE54D74E859E234 /* PurelineWGProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E204471B19C1CF5B00B0BB /* PurelineWGProfile.swift */; };
+		ED6895BB8A46169DE954B05C /* ImageFilterCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		EECAF0AED2A75066027506A0 /* PurelinePacketTunnelDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD8BB4878AAD27B2107D197 /* PurelinePacketTunnelDiagnostics.swift */; };
+		F215BA0E79E96162A3544F15 /* PurelineInspectionAdmissionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4B341C5FA2504873F2EFFB /* PurelineInspectionAdmissionController.swift */; };
+		F2E1650AF741E07F805E73D4 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37294FF9A613C3D82E0A5CB7 /* ImagePicker.swift */; };
+		F3CDCF7529F496E75E51C19A /* MobileCLIPPromptConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AF8C4C2E7DE8CECF53DA75 /* MobileCLIPPromptConfiguration.swift */; };
+		F42AA9BACF01D19858DEFF52 /* PurelineDiagnosticArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A204AD0EE50D47A0B21BDEA /* PurelineDiagnosticArchive.swift */; };
+		F466B27CE8AB3BBD37993D5B /* ImageFilterCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F49CC1E6682390F750F7597B /* HTTrailFullStackUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E544933984DA729F04D728F /* HTTrailFullStackUITests.swift */; };
+		F5E709010EAD6B453875EBE1 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D94B32861702A3C714F1F77 /* DiagnosticsView.swift */; };
+		F717CD8D91FF867BF660672B /* NativeYOLOXCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6A3FBF7F89352B74838830 /* NativeYOLOXCore.swift */; };
+		F865A27EDEE12A06C6154721 /* PersonCropService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0322DF0BE378415EE044C0C /* PersonCropService.swift */; };
+		FACDFC68DECCE22188D61E68 /* PurelineSVGPreflight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72830BF8B2064FAF24DE4039 /* PurelineSVGPreflight.swift */; };
+		FB83E2F4815BB1AAF4FE4310 /* ImageFilterCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		FBE83B7A39C5A3158658758F /* ImageSafetyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2449E25321574EED1D57C57C /* ImageSafetyModels.swift */; };
+		FC452B8F099393BABA5BF91A /* PurelineImageResponsePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C03BC5745C7B718CCB049AC /* PurelineImageResponsePolicy.swift */; };
+		FCFACF1DB598815C0889EA12 /* PurelineDefaultFilterConfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 9F31DAFF1715F8F237818F26 /* PurelineDefaultFilterConfiguration.json */; };
+		FFBC4C0DE0D369D67983DFD0 /* NudeNet320n.labels.json in Resources */ = {isa = PBXBuildFile; fileRef = 977D4E373797428E91B3F989 /* NudeNet320n.labels.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1C2F49DFBEA74021271DDDFE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7E03ECE34F10FD4144D8A89E;
+			remoteInfo = EmbeddedImageFilter;
+		};
+		359F069B9D49B8589DDAF450 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0ABD24BBEEC052C5AD3012A1;
+			remoteInfo = WireGuardGoBridge;
+		};
+		58AC8AF2ABAE0E1469229121 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 381BF10986CCBB7F2CCA41B2;
+			remoteInfo = ImageFilterCore;
+		};
+		5CAE05A726F6EBB4FFB64B30 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 66C55A623BBDDE33BB42659D;
+			remoteInfo = ImageFilterRuntimeHost;
+		};
+		628D870ACF12453F828E6874 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0ABD24BBEEC052C5AD3012A1;
+			remoteInfo = WireGuardGoBridge;
+		};
+		C5C6638545426F6152C147B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CA3F63EA3E492A459DD408D;
+			remoteInfo = HTTrailiOS;
+		};
+		D18BE56166383E8687C68354 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 381BF10986CCBB7F2CCA41B2;
+			remoteInfo = ImageFilterCore;
+		};
+		DFFB126164D1FAEC05601918 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 96CC67ED51B1E6B0AB777ACA;
+			remoteInfo = PacketTunnel;
+		};
+		F2C46EC4F7C0D60C3224004A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 381BF10986CCBB7F2CCA41B2;
+			remoteInfo = ImageFilterCore;
+		};
+		FEC834C38DF635253128D300 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F8A24FFF80B802A6D8C38E7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 381BF10986CCBB7F2CCA41B2;
+			remoteInfo = ImageFilterCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7AF576023C92DA48B72EB315 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				271C82138911225B6C77BA68 /* PacketTunnel.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		904A8C5152BE0962985AABEB /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				ED6895BB8A46169DE954B05C /* ImageFilterCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2A5B842F05C3A982CF40536 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				DC7F31D2311C83BB1C49B264 /* EmbeddedImageFilter.framework in Embed Frameworks */,
+				F466B27CE8AB3BBD37993D5B /* ImageFilterCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FDA6BFA1EB8253D3815763DF /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				FB83E2F4815BB1AAF4FE4310 /* ImageFilterCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		007DB91FD9524A29C1CBF2DC /* PurelineLocalDocumentContainmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineLocalDocumentContainmentTests.swift; sourceTree = "<group>"; };
+		00A70200C1E6BFEE3B288823 /* NativePromptBankParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePromptBankParityTests.swift; sourceTree = "<group>"; };
+		05D5646FD153CB523AE21DF9 /* NativePromptExperimentSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePromptExperimentSupport.swift; sourceTree = "<group>"; };
+		0767A13EBA73BA404C15E9FF /* ImageSafetyPipelineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSafetyPipelineService.swift; sourceTree = "<group>"; };
+		07D958CB4E8CE7B38D373E19 /* CoreMLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreMLService.swift; sourceTree = "<group>"; };
+		07FCAF455247D54189A422F0 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
+		08D342235CD0F071EFF8DD60 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/Localizable.strings; sourceTree = "<group>"; };
+		0B104F2A2C3098F4157C5FA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0B7B3B62EBEE5954F4521D10 /* ImageFilterProxyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFilterProxyBridge.swift; sourceTree = "<group>"; };
+		0DD9E6572E932CBA7AEFB560 /* IntegratedRuntimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegratedRuntimeTests.swift; sourceTree = "<group>"; };
+		107930253929EBA4E54AF4CF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		109561C741D9C5EFA47FA938 /* MobileCLIP2S2ImageEncoder.mlpackage */ = {isa = PBXFileReference; path = MobileCLIP2S2ImageEncoder.mlpackage; sourceTree = "<group>"; };
+		14A8370B37F41265339C931A /* PurelineWireGuardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineWireGuardView.swift; sourceTree = "<group>"; };
+		19659733908392B480BF4D96 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
+		19CE754ACD7AFA2BAA378654 /* NativeYOLOXContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeYOLOXContractTests.swift; sourceTree = "<group>"; };
+		1BD0AB06E0FE122020135F9A /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1C6D3B912780EA53F31AF6C8 /* VPNController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPNController.swift; sourceTree = "<group>"; };
+		1CA127317CEF446937E2A505 /* HTTrailiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HTTrailiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2113798559797F82FDA774FE /* ImageRecognitionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageRecognitionViewModel.swift; sourceTree = "<group>"; };
+		2443184F3F02997F52093887 /* HTTrailUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HTTrailUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2449E25321574EED1D57C57C /* ImageSafetyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSafetyModels.swift; sourceTree = "<group>"; };
+		246CAF34994CE544C62D1F8A /* PersonClassification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonClassification.swift; sourceTree = "<group>"; };
+		2863BD41BF253DE877AB0EE1 /* DetectionMappingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionMappingService.swift; sourceTree = "<group>"; };
+		28AF8C4C2E7DE8CECF53DA75 /* MobileCLIPPromptConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileCLIPPromptConfiguration.swift; sourceTree = "<group>"; };
+		2AD8BB4878AAD27B2107D197 /* PurelinePacketTunnelDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelinePacketTunnelDiagnostics.swift; sourceTree = "<group>"; };
+		2B771288FCD18CD166D2B463 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2C8A6DDC9BB9761C7BED6647 /* PurelineFilteringLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineFilteringLabView.swift; sourceTree = "<group>"; };
+		2C9F8962AE5E7E9F14FDA06B /* VoiceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceViewModel.swift; sourceTree = "<group>"; };
+		2E521216020AD22EE5253786 /* PersonClassificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonClassificationService.swift; sourceTree = "<group>"; };
+		2EBEB3EF2AD904BB8FBDF58C /* PurelineNudeNetDecoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNudeNetDecoderTests.swift; sourceTree = "<group>"; };
+		305DFE34C8A5DF40956FFCEB /* DetectionMergeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionMergeService.swift; sourceTree = "<group>"; };
+		30FDB57B4F3B7DF83080E387 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		32C5206CAB86442D7131E190 /* PurelineCompatibilityBypassStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineCompatibilityBypassStore.swift; sourceTree = "<group>"; };
+		33609B7A7AEF0A048E693F8B /* PurelineWireGuardTunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineWireGuardTunnel.swift; sourceTree = "<group>"; };
+		33AD0166D86D86EE479A3D62 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		35B49DB0C4CB06DDA414493D /* PurelineVPNCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineVPNCoordinator.swift; sourceTree = "<group>"; };
+		35DDD8F9932E0D4AB6F78C90 /* RuntimeHostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeHostApp.swift; sourceTree = "<group>"; };
+		3671F26A22B56BA885894DFA /* PurelineHumanDetectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineHumanDetectionService.swift; sourceTree = "<group>"; };
+		36F8E15521E256AC618F99A5 /* ServerConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfiguration.swift; sourceTree = "<group>"; };
+		37294FF9A613C3D82E0A5CB7 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		3A9A5881317DB346A27A0DCD /* PurelineVPNSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineVPNSystem.swift; sourceTree = "<group>"; };
+		3C03BC5745C7B718CCB049AC /* PurelineImageResponsePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineImageResponsePolicy.swift; sourceTree = "<group>"; };
+		3C994F4D12E868874570D310 /* PurelineNativeAssetContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeAssetContractTests.swift; sourceTree = "<group>"; };
+		40052EC5D37C6931111AE9DE /* EmbeddedImageFilter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = EmbeddedImageFilter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		44BCEFC387DBACC8F5DDAD79 /* PurelineConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineConnectionView.swift; sourceTree = "<group>"; };
+		4636339528B6FF9FE23A220C /* HumanDetectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanDetectionService.swift; sourceTree = "<group>"; };
+		46519CAB4FEB54B6223705D4 /* PurelineFilterHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineFilterHealth.swift; sourceTree = "<group>"; };
+		46AFD4B5453A2A146886B84B /* PacketTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PacketTunnel.entitlements; sourceTree = "<group>"; };
+		46BC1ADB0603675976F5C2DB /* MobileCLIP2S2ModelManifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MobileCLIP2S2ModelManifest.json; sourceTree = "<group>"; };
+		47A5724E56BDD8A138CEC37B /* ImageFilterRuntimeHost.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ImageFilterRuntimeHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47E111E277CE48A66083E780 /* ImageFilterCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ImageFilterCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		48FA6AA0F1014FA227514071 /* NudeDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudeDetection.swift; sourceTree = "<group>"; };
+		4979EA248B209D9861823A3C /* PurelineFilterConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineFilterConfiguration.swift; sourceTree = "<group>"; };
+		49BD6D11FF943B06C7D07E36 /* PredictionResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredictionResult.swift; sourceTree = "<group>"; };
+		4AA4E3640438FFCA053E8727 /* PacketTunnel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4AE6B0D1B1B618F6862863C0 /* CameraViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewModel.swift; sourceTree = "<group>"; };
+		4F9B0D9329DC15E0D9D00941 /* DiagnosticLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticLogService.swift; sourceTree = "<group>"; };
+		53DEFD0FC004C591DD65BD0A /* APIModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModels.swift; sourceTree = "<group>"; };
+		542AB35D6449613FAF440579 /* NativeSceneResolutionDiagnosticTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSceneResolutionDiagnosticTests.swift; sourceTree = "<group>"; };
+		56216363350C5DB8D95A27A6 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
+		56E7504A3567BDFFD74860D8 /* NativeYOLOXExperiment20261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeYOLOXExperiment20261128; path = RuntimeFixtures/NativeYOLOXExperiment20261128; sourceTree = SOURCE_ROOT; };
+		5714703026EBED29DEB37D0D /* MobileCLIPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileCLIPService.swift; sourceTree = "<group>"; };
+		572AC9E3209C66D4F9822B85 /* PurelineFilterConfigurationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineFilterConfigurationStore.swift; sourceTree = "<group>"; };
+		5CBAE21C282982ED540AEAAE /* pureline-wireguard-app-20261127 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "pureline-wireguard-app-20261127"; path = ..; sourceTree = SOURCE_ROOT; };
+		5CEC912BE7121E4E48BD40FA /* NativeOriginal24020261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeOriginal24020261128; path = RuntimeFixtures/NativeOriginal24020261128; sourceTree = SOURCE_ROOT; };
+		5E04346B85174D7838CDB17C /* NudityFilterPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudityFilterPolicy.swift; sourceTree = "<group>"; };
+		5E6A3FBF7F89352B74838830 /* NativeYOLOXCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeYOLOXCore.swift; sourceTree = "<group>"; };
+		60A6491575105672C96D9A49 /* SwiftDraw-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SwiftDraw-LICENSE.txt"; sourceTree = "<group>"; };
+		60B12ED368D9B069AE0C7239 /* PurelineSVGRasterizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineSVGRasterizer.swift; sourceTree = "<group>"; };
+		61E37F053EDDECBB41767A82 /* WebPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPreview.swift; sourceTree = "<group>"; };
+		658B50D8C55568D62B0E5ED6 /* PurelineWireGuard */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PurelineWireGuard; path = ../Packages/PurelineWireGuard; sourceTree = SOURCE_ROOT; };
+		698CBFD4EF3BCA13F82F57F2 /* EmbeddedImageFilterRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedImageFilterRootView.swift; sourceTree = "<group>"; };
+		6A204AD0EE50D47A0B21BDEA /* PurelineDiagnosticArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineDiagnosticArchive.swift; sourceTree = "<group>"; };
+		6C07592E92642D2935FAE4BB /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6D6669E418038D0B1AC80806 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6D7357E96114BC38FCFD6010 /* PurelineNativeProspective80Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeProspective80Tests.swift; sourceTree = "<group>"; };
+		6D94B32861702A3C714F1F77 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		6E6DAC251F992FA4F43342D9 /* PurelineWGKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineWGKeychain.swift; sourceTree = "<group>"; };
+		714EA542D056FD75536BFF0E /* NativeYOLOXExperimentSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeYOLOXExperimentSupport.swift; sourceTree = "<group>"; };
+		72830BF8B2064FAF24DE4039 /* PurelineSVGPreflight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineSVGPreflight.swift; sourceTree = "<group>"; };
+		742059C5D34AD6E41F2DEB1C /* JetBrainsMono.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono.ttf; sourceTree = "<group>"; };
+		76B4C3B57C7E8E53A003D9CE /* NativeProductAcceptance20261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeProductAcceptance20261128; path = RuntimeFixtures/NativeProductAcceptance20261128; sourceTree = SOURCE_ROOT; };
+		77D03184CA5DC9D16C59CBDE /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
+		7968E878A17BC20C435452FC /* PurelineRuntimePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineRuntimePolicy.swift; sourceTree = "<group>"; };
+		7C012AC6E107C6D983FEDC44 /* NativeCorpusReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCorpusReplayTests.swift; sourceTree = "<group>"; };
+		7DA7E0EE8FDC73878B2A7442 /* NativeProductDiagnostic20261129 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeProductDiagnostic20261129; path = RuntimeFixtures/NativeProductDiagnostic20261129; sourceTree = SOURCE_ROOT; };
+		7E544933984DA729F04D728F /* HTTrailFullStackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTrailFullStackUITests.swift; sourceTree = "<group>"; };
+		808BA2D6F31094998EDBD563 /* HTTrailRuntimeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HTTrailRuntimeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		82FDC3FB2247C3BEE4AD8496 /* PurelineNativeCoverageCandidateReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeCoverageCandidateReplayTests.swift; sourceTree = "<group>"; };
+		84A0F4F7725DE19ED0059BA4 /* PurelineFilterConfigurationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineFilterConfigurationViewModel.swift; sourceTree = "<group>"; };
+		8B1C1178E0D5450B864328CF /* PurelineAntiBotCompatibilityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineAntiBotCompatibilityStore.swift; sourceTree = "<group>"; };
+		8B4066BA8136EACAC135DE63 /* PurelineConfigurationDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineConfigurationDocument.swift; sourceTree = "<group>"; };
+		8D329FAB104582562FF6A93C /* NativeFourth3420261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeFourth3420261128; path = RuntimeFixtures/NativeFourth3420261128; sourceTree = SOURCE_ROOT; };
+		90A4274FAC20A2C53F6071E7 /* MobileCLIP2S2PromptEmbeddings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MobileCLIP2S2PromptEmbeddings.json; sourceTree = "<group>"; };
+		916CA181C94F503FAF04162C /* NativeCoverage20261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeCoverage20261128; path = RuntimeFixtures/NativeCoverage20261128; sourceTree = SOURCE_ROOT; };
+		926A6B19799E50DD3667721B /* PurelineRootConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineRootConnectionView.swift; sourceTree = "<group>"; };
+		95517E5F6C4AF01EEFAF7B56 /* NativeYOLOXCandidateReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeYOLOXCandidateReplayTests.swift; sourceTree = "<group>"; };
+		977D4E373797428E91B3F989 /* NudeNet320n.labels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = NudeNet320n.labels.json; sourceTree = "<group>"; };
+		98ABC87FD6C3BD0896A9CE55 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9998F0D831DC9D67D45037BF /* NativeFormats20261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeFormats20261128; path = RuntimeFixtures/NativeFormats20261128; sourceTree = SOURCE_ROOT; };
+		9BE1C41DEF22EFFFF6264557 /* PurelinePersonRegionPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelinePersonRegionPlannerTests.swift; sourceTree = "<group>"; };
+		9D4ADC118ECE8F81747A447F /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9E91343D23DF3E3A9A421E60 /* NativeFailureProvenanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeFailureProvenanceTests.swift; sourceTree = "<group>"; };
+		9F20FFBDC8E830F2F8540B73 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		9F31DAFF1715F8F237818F26 /* PurelineDefaultFilterConfiguration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PurelineDefaultFilterConfiguration.json; sourceTree = "<group>"; };
+		A01F37BE544998007547D4BC /* RealtimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeView.swift; sourceTree = "<group>"; };
+		A1DAACD93DCC22B7CC8B2615 /* PurelineNativeSourceManifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PurelineNativeSourceManifest.json; sourceTree = "<group>"; };
+		A47C216BF7B56888B60028AD /* MobileCLIP2S2ConversionReport.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MobileCLIP2S2ConversionReport.json; sourceTree = "<group>"; };
+		A675A29D8E864E67E741BF83 /* PurelineImageRepresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineImageRepresentation.swift; sourceTree = "<group>"; };
+		A71A9404306415DE0C3D6AC4 /* NativePromptBankCandidateReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePromptBankCandidateReplayTests.swift; sourceTree = "<group>"; };
+		A72C2BC0A839F7E7A5184AA8 /* LocalInferenceServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInferenceServer.swift; sourceTree = "<group>"; };
+		A7761F9951D416F07EED399F /* PurelineYOLOXCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineYOLOXCore.swift; sourceTree = "<group>"; };
+		A7E1C1F18F9987F4CE418B31 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A92D7C55D452E5F5B99421E6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A93BC1081268DBBDB1BAE1C5 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A9B92153A6C276FB75E5D6A9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AC2208CC86E94622929CC664 /* PurelineMobileCLIPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineMobileCLIPService.swift; sourceTree = "<group>"; };
+		AE6F33A2559435DCCC7FC9A7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AEC1C2AE19D259C09404B6BE /* PurelineNudeNetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNudeNetService.swift; sourceTree = "<group>"; };
+		B267C06CE5FCCD197532A9FA /* NudeNet320n.mlpackage */ = {isa = PBXFileReference; path = NudeNet320n.mlpackage; sourceTree = "<group>"; };
+		B5325BD7208BDB44CA346045 /* PurelineConnectionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineConnectionUITests.swift; sourceTree = "<group>"; };
+		B558A3D8B079588235F33336 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+		B58D0A328C926E20123F7ECF /* NativeProspective8020261130 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeProspective8020261130; path = RuntimeFixtures/NativeProspective8020261130; sourceTree = SOURCE_ROOT; };
+		B7824BF237CC0A28EF47F6AE /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		BBAB734BC74AA72F7F1C0CD6 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BDC3D4989676A8138E086119 /* ExtensionSafeDiagnosticLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionSafeDiagnosticLogService.swift; sourceTree = "<group>"; };
+		BE9F332B427682207205C219 /* LocalServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServerView.swift; sourceTree = "<group>"; };
+		BF25EFCC6A061D0AE7D5FE53 /* DirectImageSafetyAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectImageSafetyAnalyzer.swift; sourceTree = "<group>"; };
+		C29DDD994FE5005515F3495F /* PurelineWGController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineWGController.swift; sourceTree = "<group>"; };
+		C2B2BC5CC902E1EB20D409E4 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
+		C81EF36BFA62B525FC788B93 /* PurelineYOLOXNanoDecoded416.mlpackage */ = {isa = PBXFileReference; path = PurelineYOLOXNanoDecoded416.mlpackage; sourceTree = "<group>"; };
+		CBCD8094CF8AB76058C7CB94 /* PurelineNativeDiagnosticRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeDiagnosticRecorderTests.swift; sourceTree = "<group>"; };
+		CBE06EC2B354207A985B3906 /* NativeCoverageCandidate20261129 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeCoverageCandidate20261129; path = RuntimeFixtures/NativeCoverageCandidate20261129; sourceTree = SOURCE_ROOT; };
+		CC828DF49AF75E20617B484E /* PurelinePersonCropPreprocessorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelinePersonCropPreprocessorTests.swift; sourceTree = "<group>"; };
+		CD9D71683278E61DCAB368D2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CFD6E024D25DA8236091E18A /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		D276C31B99BCD65F4B091F2E /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		D29B8BA23BB09C38F0EDF2FF /* PersonClassifierConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonClassifierConfiguration.swift; sourceTree = "<group>"; };
+		D588BA97CA7A7E65657E703B /* PurelineNativeCoverageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeCoverageTests.swift; sourceTree = "<group>"; };
+		DA55EFEB131DF201DB2402AD /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		DD7B7858251956F6B2437007 /* ClassificationImageSelected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ClassificationImageSelected.png; sourceTree = "<group>"; };
+		DE77D753BFDD097E40334A00 /* PurelineNativeSixDiagnosticTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeSixDiagnosticTests.swift; sourceTree = "<group>"; };
+		DF68A91E6E167133EAD21C9C /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E0B048B28D30B52FFAE151B6 /* NativeOriginal240ReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeOriginal240ReplayTests.swift; sourceTree = "<group>"; };
+		E0D56693952021E45873E004 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E4936DBD1505E5B381638E33 /* HTTPResponse+JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HTTPResponse+JSON.swift"; sourceTree = "<group>"; };
+		E8273506D4DF7ED79E99A334 /* CaptureSetupGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSetupGateView.swift; sourceTree = "<group>"; };
+		E8482A1171C9B2CC366B7983 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E8716BA6513FCC43382D1C85 /* PurelineBalancedDomainPromptEmbeddings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PurelineBalancedDomainPromptEmbeddings.json; sourceTree = "<group>"; };
+		EA2889158FC7B71D2EE2AF8D /* ImageFilterTabHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFilterTabHostView.swift; sourceTree = "<group>"; };
+		EC9C3FFC66342402EFAE7E89 /* VoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceView.swift; sourceTree = "<group>"; };
+		ED9E03CE68FD639AFB5413FC /* PurelineBoundedFlowSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineBoundedFlowSink.swift; sourceTree = "<group>"; };
+		EDACD43309943526D2232CE1 /* PurelineNativeProductReplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeProductReplayTests.swift; sourceTree = "<group>"; };
+		EE8EE815AF9BC21C07FB2113 /* MobileCLIP2S2-MODEL-LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "MobileCLIP2S2-MODEL-LICENSE.md"; sourceTree = "<group>"; };
+		EFF0A8F31A2AB9C3B1F05E64 /* ImageRecognitionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageRecognitionView.swift; sourceTree = "<group>"; };
+		F0322DF0BE378415EE044C0C /* PersonCropService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonCropService.swift; sourceTree = "<group>"; };
+		F13E4C50F22CEFB84BE68BBC /* PurelineNativeInferenceDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeInferenceDriver.swift; sourceTree = "<group>"; };
+		F16D9ED14B7D960CAEB70FBF /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F18428F71E504668FEDA4967 /* PurelinePersonCropPreprocessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelinePersonCropPreprocessor.swift; sourceTree = "<group>"; };
+		F1E7D647332456D3439D7357 /* PurelineNativeDiagnosticRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeDiagnosticRecorder.swift; sourceTree = "<group>"; };
+		F5D0791BD02DC482B65CC61C /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		F8E204471B19C1CF5B00B0BB /* PurelineWGProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineWGProfile.swift; sourceTree = "<group>"; };
+		F974FEB429F571BC04A0975C /* PurelineNativeAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineNativeAssets.swift; sourceTree = "<group>"; };
+		F9ED4003EFC11FE421072632 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FD4B341C5FA2504873F2EFFB /* PurelineInspectionAdmissionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineInspectionAdmissionController.swift; sourceTree = "<group>"; };
+		FD51ECE12D44DCD1CB09E8D7 /* PurelineInspectionEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineInspectionEvidence.swift; sourceTree = "<group>"; };
+		FDFBACF9E93A3D565F3AD0D6 /* NativeYOLOXReferenceParity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeYOLOXReferenceParity.swift; sourceTree = "<group>"; };
+		FEC4F46FD2E513E26AE08434 /* PurelineSupplementalPersonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelineSupplementalPersonService.swift; sourceTree = "<group>"; };
+		FEEFB99556955C5FD9BAAC29 /* PurelinePersonRegionPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurelinePersonRegionPlanner.swift; sourceTree = "<group>"; };
+		FFF311DAC01167D527D2A4C7 /* NativePromptExperiment20261128 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativePromptExperiment20261128; path = RuntimeFixtures/NativePromptExperiment20261128; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		48A7AF37C70E87109681688D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29E1906F329C714FD10E04BC /* ImageFilterCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4DB7430F19E79C716402D17A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FE84481B4614398C48C5A8A /* FlyingFox in Frameworks */,
+				55A35B53D633B9D14C5E063C /* FlyingSocks in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5612C9A8A1526A863FB43642 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5086AB47CAFFC2DEB7D1EA43 /* WireGuardKit in Frameworks */,
+				B9D7E5A4414FF195261291C6 /* HTTrailCore in Frameworks */,
+				E493A2F76B3C8818BB01AD4F /* ImageFilterCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		888BE88CFF155B9F34689175 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				78D5FDE1A2038A13A6812A0F /* WireGuardKit in Frameworks */,
+				EAA7D5F97D40F47A6E8B84D9 /* HTTrailCore in Frameworks */,
+				347039B90C67C672F0D49023 /* EmbeddedImageFilter.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A24D572D575D4E587B7440F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22D7383B913CA808F22C83B6 /* ImageFilterCore.framework in Frameworks */,
+				DFAC1DE09D71E9879D100EC4 /* HTTrailCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E51987781507E6FDA41F0BD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81BF2FBCBEE962362E6A09A8 /* SwiftDraw in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0389CB93A47B125BEA7BAF5D /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BF25EFCC6A061D0AE7D5FE53 /* DirectImageSafetyAnalyzer.swift */,
+				BDC3D4989676A8138E086119 /* ExtensionSafeDiagnosticLogService.swift */,
+				4979EA248B209D9861823A3C /* PurelineFilterConfiguration.swift */,
+				3671F26A22B56BA885894DFA /* PurelineHumanDetectionService.swift */,
+				A675A29D8E864E67E741BF83 /* PurelineImageRepresentation.swift */,
+				FD51ECE12D44DCD1CB09E8D7 /* PurelineInspectionEvidence.swift */,
+				AC2208CC86E94622929CC664 /* PurelineMobileCLIPService.swift */,
+				F974FEB429F571BC04A0975C /* PurelineNativeAssets.swift */,
+				F1E7D647332456D3439D7357 /* PurelineNativeDiagnosticRecorder.swift */,
+				F13E4C50F22CEFB84BE68BBC /* PurelineNativeInferenceDriver.swift */,
+				AEC1C2AE19D259C09404B6BE /* PurelineNudeNetService.swift */,
+				F18428F71E504668FEDA4967 /* PurelinePersonCropPreprocessor.swift */,
+				FEEFB99556955C5FD9BAAC29 /* PurelinePersonRegionPlanner.swift */,
+				FEC4F46FD2E513E26AE08434 /* PurelineSupplementalPersonService.swift */,
+				72830BF8B2064FAF24DE4039 /* PurelineSVGPreflight.swift */,
+				60B12ED368D9B069AE0C7239 /* PurelineSVGRasterizer.swift */,
+				A7761F9951D416F07EED399F /* PurelineYOLOXCore.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		0E0B237D7BB306F5BFC7B294 /* ImageFiltering */ = {
+			isa = PBXGroup;
+			children = (
+				3C03BC5745C7B718CCB049AC /* PurelineImageResponsePolicy.swift */,
+				FD4B341C5FA2504873F2EFFB /* PurelineInspectionAdmissionController.swift */,
+			);
+			path = ImageFiltering;
+			sourceTree = "<group>";
+		};
+		0E7E4B1F313A780C2867B0D1 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				6A204AD0EE50D47A0B21BDEA /* PurelineDiagnosticArchive.swift */,
+				2AD8BB4878AAD27B2107D197 /* PurelinePacketTunnelDiagnostics.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		1AEB08FD50EE4B789A2BC5E0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40052EC5D37C6931111AE9DE /* EmbeddedImageFilter.framework */,
+				1CA127317CEF446937E2A505 /* HTTrailiOS.app */,
+				808BA2D6F31094998EDBD563 /* HTTrailRuntimeTests.xctest */,
+				2443184F3F02997F52093887 /* HTTrailUITests.xctest */,
+				47E111E277CE48A66083E780 /* ImageFilterCore.framework */,
+				47A5724E56BDD8A138CEC37B /* ImageFilterRuntimeHost.app */,
+				4AA4E3640438FFCA053E8727 /* PacketTunnel.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2C90B41797F0B7FF35E86A34 /* Localizations */ = {
+			isa = PBXGroup;
+			children = (
+				1F90F4DC7B63B8F2C5F209C9 /* InfoPlist.strings */,
+				D61F19F0943779E3299C6D42 /* Localizable.strings */,
+			);
+			path = Localizations;
+			sourceTree = "<group>";
+		};
+		3337B9058EF5496648709EB9 /* ImageFilterIntegration */ = {
+			isa = PBXGroup;
+			children = (
+				698CBFD4EF3BCA13F82F57F2 /* EmbeddedImageFilterRootView.swift */,
+				0389CB93A47B125BEA7BAF5D /* Core */,
+				6A25C2E7DEC3EF5F163C3ABD /* Resources */,
+			);
+			path = ImageFilterIntegration;
+			sourceTree = "<group>";
+		};
+		37AB5D649A9ED1AA607AC2AD /* AI-Image-Classifier */ = {
+			isa = PBXGroup;
+			children = (
+				D23BFAAD3AA2BCC77B88E025 /* AI-Image-Classifier */,
+				D62F7FB471C9E4EC139EA3A1 /* Screenshots */,
+			);
+			path = "AI-Image-Classifier";
+			sourceTree = "<group>";
+		};
+		4ADE6A7F8C3A770D86B10354 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				5CBAE21C282982ED540AEAAE /* pureline-wireguard-app-20261127 */,
+				658B50D8C55568D62B0E5ED6 /* PurelineWireGuard */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4BAC8D080792A727B010A711 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C2B2BC5CC902E1EB20D409E4 /* CameraService.swift */,
+				07D958CB4E8CE7B38D373E19 /* CoreMLService.swift */,
+				2863BD41BF253DE877AB0EE1 /* DetectionMappingService.swift */,
+				305DFE34C8A5DF40956FFCEB /* DetectionMergeService.swift */,
+				4F9B0D9329DC15E0D9D00941 /* DiagnosticLogService.swift */,
+				4636339528B6FF9FE23A220C /* HumanDetectionService.swift */,
+				0767A13EBA73BA404C15E9FF /* ImageSafetyPipelineService.swift */,
+				5714703026EBED29DEB37D0D /* MobileCLIPService.swift */,
+				5E04346B85174D7838CDB17C /* NudityFilterPolicy.swift */,
+				2E521216020AD22EE5253786 /* PersonClassificationService.swift */,
+				F0322DF0BE378415EE044C0C /* PersonCropService.swift */,
+				CFD6E024D25DA8236091E18A /* SpeechService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4D3B0BE8C5152EED7B7614C6 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				ED9E03CE68FD639AFB5413FC /* PurelineBoundedFlowSink.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		50714ACFF72A23E40EEC8A20 /* TLS */ = {
+			isa = PBXGroup;
+			children = (
+				32C5206CAB86442D7131E190 /* PurelineCompatibilityBypassStore.swift */,
+			);
+			path = TLS;
+			sourceTree = "<group>";
+		};
+		56489CF34AA4368EE2ABB28C /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				8B4066BA8136EACAC135DE63 /* PurelineConfigurationDocument.swift */,
+				9F31DAFF1715F8F237818F26 /* PurelineDefaultFilterConfiguration.json */,
+				572AC9E3209C66D4F9822B85 /* PurelineFilterConfigurationStore.swift */,
+				84A0F4F7725DE19ED0059BA4 /* PurelineFilterConfigurationViewModel.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		5803804FD74EE2539F906443 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				37294FF9A613C3D82E0A5CB7 /* ImagePicker.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		596F41352575608F26C84E8C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FAF81D56E4D5934DC9B51EC9 /* Fonts */,
+				2C90B41797F0B7FF35E86A34 /* Localizations */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		65E5E3E46A76B0CBB550F054 /* LocalServer */ = {
+			isa = PBXGroup;
+			children = (
+				53DEFD0FC004C591DD65BD0A /* APIModels.swift */,
+				E4936DBD1505E5B381638E33 /* HTTPResponse+JSON.swift */,
+				A72C2BC0A839F7E7A5184AA8 /* LocalInferenceServer.swift */,
+				BE9F332B427682207205C219 /* LocalServerView.swift */,
+				36F8E15521E256AC618F99A5 /* ServerConfiguration.swift */,
+			);
+			path = LocalServer;
+			sourceTree = "<group>";
+		};
+		6672494D2F80B14DD643C8C5 /* RuntimeTests */ = {
+			isa = PBXGroup;
+			children = (
+				0DD9E6572E932CBA7AEFB560 /* IntegratedRuntimeTests.swift */,
+				7C012AC6E107C6D983FEDC44 /* NativeCorpusReplayTests.swift */,
+				9E91343D23DF3E3A9A421E60 /* NativeFailureProvenanceTests.swift */,
+				E0B048B28D30B52FFAE151B6 /* NativeOriginal240ReplayTests.swift */,
+				A71A9404306415DE0C3D6AC4 /* NativePromptBankCandidateReplayTests.swift */,
+				00A70200C1E6BFEE3B288823 /* NativePromptBankParityTests.swift */,
+				05D5646FD153CB523AE21DF9 /* NativePromptExperimentSupport.swift */,
+				542AB35D6449613FAF440579 /* NativeSceneResolutionDiagnosticTests.swift */,
+				95517E5F6C4AF01EEFAF7B56 /* NativeYOLOXCandidateReplayTests.swift */,
+				19CE754ACD7AFA2BAA378654 /* NativeYOLOXContractTests.swift */,
+				5E6A3FBF7F89352B74838830 /* NativeYOLOXCore.swift */,
+				714EA542D056FD75536BFF0E /* NativeYOLOXExperimentSupport.swift */,
+				FDFBACF9E93A3D565F3AD0D6 /* NativeYOLOXReferenceParity.swift */,
+				007DB91FD9524A29C1CBF2DC /* PurelineLocalDocumentContainmentTests.swift */,
+				3C994F4D12E868874570D310 /* PurelineNativeAssetContractTests.swift */,
+				82FDC3FB2247C3BEE4AD8496 /* PurelineNativeCoverageCandidateReplayTests.swift */,
+				D588BA97CA7A7E65657E703B /* PurelineNativeCoverageTests.swift */,
+				CBCD8094CF8AB76058C7CB94 /* PurelineNativeDiagnosticRecorderTests.swift */,
+				EDACD43309943526D2232CE1 /* PurelineNativeProductReplayTests.swift */,
+				6D7357E96114BC38FCFD6010 /* PurelineNativeProspective80Tests.swift */,
+				DE77D753BFDD097E40334A00 /* PurelineNativeSixDiagnosticTests.swift */,
+				2EBEB3EF2AD904BB8FBDF58C /* PurelineNudeNetDecoderTests.swift */,
+				CC828DF49AF75E20617B484E /* PurelinePersonCropPreprocessorTests.swift */,
+				9BE1C41DEF22EFFFF6264557 /* PurelinePersonRegionPlannerTests.swift */,
+			);
+			path = RuntimeTests;
+			sourceTree = "<group>";
+		};
+		6700812E9497B184237D112A /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				7E544933984DA729F04D728F /* HTTrailFullStackUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		6A25C2E7DEC3EF5F163C3ABD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E8716BA6513FCC43382D1C85 /* PurelineBalancedDomainPromptEmbeddings.json */,
+				A1DAACD93DCC22B7CC8B2615 /* PurelineNativeSourceManifest.json */,
+				60A6491575105672C96D9A49 /* SwiftDraw-LICENSE.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6B11B2B386C4845C4949EACD /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				F5D0791BD02DC482B65CC61C /* App.swift */,
+				0B104F2A2C3098F4157C5FA9 /* Assets.xcassets */,
+				E8273506D4DF7ED79E99A334 /* CaptureSetupGateView.swift */,
+				B558A3D8B079588235F33336 /* CaptureView.swift */,
+				77D03184CA5DC9D16C59CBDE /* ComposeView.swift */,
+				EA2889158FC7B71D2EE2AF8D /* ImageFilterTabHostView.swift */,
+				926A6B19799E50DD3667721B /* PurelineRootConnectionView.swift */,
+				A01F37BE544998007547D4BC /* RealtimeView.swift */,
+				9F20FFBDC8E830F2F8540B73 /* RulesView.swift */,
+				DA55EFEB131DF201DB2402AD /* SetupView.swift */,
+				1C6D3B912780EA53F31AF6C8 /* VPNController.swift */,
+				61E37F053EDDECBB41767A82 /* WebPreview.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		732ACB4ED84C9AFFAA4ABC6C /* PurelineIntegration */ = {
+			isa = PBXGroup;
+			children = (
+				4D3B0BE8C5152EED7B7614C6 /* Capture */,
+				77380CDA6E34412982FD6316 /* Compatibility */,
+				56489CF34AA4368EE2ABB28C /* Configuration */,
+				0E7E4B1F313A780C2867B0D1 /* Diagnostics */,
+				A3BDE13D3E31A69B198DBA3E /* FailOpen */,
+				0E0B237D7BB306F5BFC7B294 /* ImageFiltering */,
+				50714ACFF72A23E40EEC8A20 /* TLS */,
+			);
+			path = PurelineIntegration;
+			sourceTree = "<group>";
+		};
+		77380CDA6E34412982FD6316 /* Compatibility */ = {
+			isa = PBXGroup;
+			children = (
+				8B1C1178E0D5450B864328CF /* PurelineAntiBotCompatibilityStore.swift */,
+			);
+			path = Compatibility;
+			sourceTree = "<group>";
+		};
+		7BA4DD79D1DF9806CBD07488 /* GeneratedNativeModels */ = {
+			isa = PBXGroup;
+			children = (
+				C81EF36BFA62B525FC788B93 /* PurelineYOLOXNanoDecoded416.mlpackage */,
+			);
+			path = GeneratedNativeModels;
+			sourceTree = "<group>";
+		};
+		819781FEF50870D55B908154 /* RuntimeHost */ = {
+			isa = PBXGroup;
+			children = (
+				2B771288FCD18CD166D2B463 /* Info.plist */,
+				35DDD8F9932E0D4AB6F78C90 /* RuntimeHostApp.swift */,
+			);
+			path = RuntimeHost;
+			sourceTree = "<group>";
+		};
+		93BE89CACAE04BB16BF1F85C /* WireGuardIntegration */ = {
+			isa = PBXGroup;
+			children = (
+				A489C88AAFD838D38E512A33 /* App */,
+				E9CE539107B191C0BB3B55C2 /* Extension */,
+				E2AE780F76A391884416824B /* Shared */,
+			);
+			path = WireGuardIntegration;
+			sourceTree = "<group>";
+		};
+		A3BDE13D3E31A69B198DBA3E /* FailOpen */ = {
+			isa = PBXGroup;
+			children = (
+				7968E878A17BC20C435452FC /* PurelineRuntimePolicy.swift */,
+			);
+			path = FailOpen;
+			sourceTree = "<group>";
+		};
+		A489C88AAFD838D38E512A33 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				44BCEFC387DBACC8F5DDAD79 /* PurelineConnectionView.swift */,
+				46519CAB4FEB54B6223705D4 /* PurelineFilterHealth.swift */,
+				2C8A6DDC9BB9761C7BED6647 /* PurelineFilteringLabView.swift */,
+				35B49DB0C4CB06DDA414493D /* PurelineVPNCoordinator.swift */,
+				3A9A5881317DB346A27A0DCD /* PurelineVPNSystem.swift */,
+				C29DDD994FE5005515F3495F /* PurelineWGController.swift */,
+				14A8370B37F41265339C931A /* PurelineWireGuardView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B0C414506A70232C733A9BBA /* WireGuardUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B5325BD7208BDB44CA346045 /* PurelineConnectionUITests.swift */,
+			);
+			path = WireGuardUITests;
+			sourceTree = "<group>";
+		};
+		B4EFB9E4FF05CA5CD062FEF5 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				4AE6B0D1B1B618F6862863C0 /* CameraViewModel.swift */,
+				2113798559797F82FDA774FE /* ImageRecognitionViewModel.swift */,
+				2C9F8962AE5E7E9F14FDA06B /* VoiceViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		BA92C8C6B140F8D61585BDBD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				07FCAF455247D54189A422F0 /* CameraView.swift */,
+				A9B92153A6C276FB75E5D6A9 /* ContentView.swift */,
+				6D94B32861702A3C714F1F77 /* DiagnosticsView.swift */,
+				EFF0A8F31A2AB9C3B1F05E64 /* ImageRecognitionView.swift */,
+				EC9C3FFC66342402EFAE7E89 /* VoiceView.swift */,
+				CC43F5ED4FFA6F35C5591491 /* Helpers */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BD3F26D99DD991C8B0CC153F /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				28AF8C4C2E7DE8CECF53DA75 /* MobileCLIPPromptConfiguration.swift */,
+				D29B8BA23BB09C38F0EDF2FF /* PersonClassifierConfiguration.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		CC43F5ED4FFA6F35C5591491 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				5803804FD74EE2539F906443 /* Utilities */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		D1B63548FB66E8C233B8A71F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2449E25321574EED1D57C57C /* ImageSafetyModels.swift */,
+				EE8EE815AF9BC21C07FB2113 /* MobileCLIP2S2-MODEL-LICENSE.md */,
+				A47C216BF7B56888B60028AD /* MobileCLIP2S2ConversionReport.json */,
+				109561C741D9C5EFA47FA938 /* MobileCLIP2S2ImageEncoder.mlpackage */,
+				46BC1ADB0603675976F5C2DB /* MobileCLIP2S2ModelManifest.json */,
+				90A4274FAC20A2C53F6071E7 /* MobileCLIP2S2PromptEmbeddings.json */,
+				48FA6AA0F1014FA227514071 /* NudeDetection.swift */,
+				977D4E373797428E91B3F989 /* NudeNet320n.labels.json */,
+				B267C06CE5FCCD197532A9FA /* NudeNet320n.mlpackage */,
+				246CAF34994CE544C62D1F8A /* PersonClassification.swift */,
+				49BD6D11FF943B06C7D07E36 /* PredictionResult.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D23BFAAD3AA2BCC77B88E025 /* AI-Image-Classifier */ = {
+			isa = PBXGroup;
+			children = (
+				BD3F26D99DD991C8B0CC153F /* Configuration */,
+				65E5E3E46A76B0CBB550F054 /* LocalServer */,
+				D1B63548FB66E8C233B8A71F /* Models */,
+				4BAC8D080792A727B010A711 /* Services */,
+				B4EFB9E4FF05CA5CD062FEF5 /* ViewModels */,
+				BA92C8C6B140F8D61585BDBD /* Views */,
+			);
+			path = "AI-Image-Classifier";
+			sourceTree = "<group>";
+		};
+		D62F7FB471C9E4EC139EA3A1 /* Screenshots */ = {
+			isa = PBXGroup;
+			children = (
+				DD7B7858251956F6B2437007 /* ClassificationImageSelected.png */,
+			);
+			path = Screenshots;
+			sourceTree = "<group>";
+		};
+		DC2452076F0BB02466C180C9 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				37AB5D649A9ED1AA607AC2AD /* AI-Image-Classifier */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		DDD8BB9E4F435CF2A28D0F31 /* pureline-wireguard-app-20261127 */ = {
+			isa = PBXGroup;
+			children = (
+				596F41352575608F26C84E8C /* Resources */,
+				DC2452076F0BB02466C180C9 /* Vendor */,
+			);
+			name = "pureline-wireguard-app-20261127";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		E2AE780F76A391884416824B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6E6DAC251F992FA4F43342D9 /* PurelineWGKeychain.swift */,
+				F8E204471B19C1CF5B00B0BB /* PurelineWGProfile.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E2C4A9FB430EE89BE07D2DAB /* RuntimeFixtures */ = {
+			isa = PBXGroup;
+			children = (
+				916CA181C94F503FAF04162C /* NativeCoverage20261128 */,
+				CBE06EC2B354207A985B3906 /* NativeCoverageCandidate20261129 */,
+				9998F0D831DC9D67D45037BF /* NativeFormats20261128 */,
+				8D329FAB104582562FF6A93C /* NativeFourth3420261128 */,
+				5CEC912BE7121E4E48BD40FA /* NativeOriginal24020261128 */,
+				76B4C3B57C7E8E53A003D9CE /* NativeProductAcceptance20261128 */,
+				7DA7E0EE8FDC73878B2A7442 /* NativeProductDiagnostic20261129 */,
+				FFF311DAC01167D527D2A4C7 /* NativePromptExperiment20261128 */,
+				B58D0A328C926E20123F7ECF /* NativeProspective8020261130 */,
+				56E7504A3567BDFFD74860D8 /* NativeYOLOXExperiment20261128 */,
+			);
+			path = RuntimeFixtures;
+			sourceTree = "<group>";
+		};
+		E7EBA1B097D095C4ABCE8C5E = {
+			isa = PBXGroup;
+			children = (
+				7BA4DD79D1DF9806CBD07488 /* GeneratedNativeModels */,
+				3337B9058EF5496648709EB9 /* ImageFilterIntegration */,
+				4ADE6A7F8C3A770D86B10354 /* Packages */,
+				FF42EACCE45B1D32C980D477 /* PacketTunnel */,
+				DDD8BB9E4F435CF2A28D0F31 /* pureline-wireguard-app-20261127 */,
+				732ACB4ED84C9AFFAA4ABC6C /* PurelineIntegration */,
+				E2C4A9FB430EE89BE07D2DAB /* RuntimeFixtures */,
+				819781FEF50870D55B908154 /* RuntimeHost */,
+				6672494D2F80B14DD643C8C5 /* RuntimeTests */,
+				6B11B2B386C4845C4949EACD /* Sources */,
+				6700812E9497B184237D112A /* UITests */,
+				93BE89CACAE04BB16BF1F85C /* WireGuardIntegration */,
+				B0C414506A70232C733A9BBA /* WireGuardUITests */,
+				1AEB08FD50EE4B789A2BC5E0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E9CE539107B191C0BB3B55C2 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				33609B7A7AEF0A048E693F8B /* PurelineWireGuardTunnel.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		FAF81D56E4D5934DC9B51EC9 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				742059C5D34AD6E41F2DEB1C /* JetBrainsMono.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		FF42EACCE45B1D32C980D477 /* PacketTunnel */ = {
+			isa = PBXGroup;
+			children = (
+				0B7B3B62EBEE5954F4521D10 /* ImageFilterProxyBridge.swift */,
+				A92D7C55D452E5F5B99421E6 /* Info.plist */,
+				46AFD4B5453A2A146886B84B /* PacketTunnel.entitlements */,
+				D276C31B99BCD65F4B091F2E /* PacketTunnelProvider.swift */,
+			);
+			path = PacketTunnel;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CA3F63EA3E492A459DD408D /* HTTrailiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 795A76660C792A4FBE01D51E /* Build configuration list for PBXNativeTarget "HTTrailiOS" */;
+			buildPhases = (
+				48E87918EF748F094266E657 /* Sources */,
+				9604820F5C4CFA77892D1434 /* Resources */,
+				888BE88CFF155B9F34689175 /* Frameworks */,
+				7AF576023C92DA48B72EB315 /* Embed Foundation Extensions */,
+				B2A5B842F05C3A982CF40536 /* Embed Frameworks */,
+				08EF5786838AECFD5A8BEA75 /* Verify Pureline native assets before signing */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				91D7DDFB53FF7F86AF3A3C52 /* PBXTargetDependency */,
+				8D865502F0E70947000691C0 /* PBXTargetDependency */,
+				FFCDEEEF64FA794EF628DC5C /* PBXTargetDependency */,
+				4D6C55BF084843162E2505FF /* PBXTargetDependency */,
+			);
+			name = HTTrailiOS;
+			packageProductDependencies = (
+				7BFDD4535A40AF665A4727DA /* WireGuardKit */,
+				AF6F22A5F2A05D50F59EC9D3 /* HTTrailCore */,
+			);
+			productName = HTTrailiOS;
+			productReference = 1CA127317CEF446937E2A505 /* HTTrailiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 606EDBD417F3B3753A6A6CE9 /* Build configuration list for PBXNativeTarget "ImageFilterCore" */;
+			buildPhases = (
+				8A11A87126DD0B2386078E90 /* Verify pinned SwiftDraw dependency */,
+				DEFE4917B43E6C0B54984CF7 /* Sources */,
+				E51987781507E6FDA41F0BD7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ImageFilterCore;
+			packageProductDependencies = (
+				BDDD0A1D4CFCBC1E78609866 /* SwiftDraw */,
+			);
+			productName = ImageFilterCore;
+			productReference = 47E111E277CE48A66083E780 /* ImageFilterCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		52D2707049A6FBE4DB910497 /* HTTrailRuntimeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F0D204CDF256B99AB078C01 /* Build configuration list for PBXNativeTarget "HTTrailRuntimeTests" */;
+			buildPhases = (
+				6BC120B99A6E899A91F5C418 /* Sources */,
+				CEC829D8F2A064A42CB9C8C7 /* Resources */,
+				8A24D572D575D4E587B7440F /* Frameworks */,
+				904A8C5152BE0962985AABEB /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4F76DE9E8924AF712AD58754 /* PBXTargetDependency */,
+				9233A9F07004234271D5973B /* PBXTargetDependency */,
+			);
+			name = HTTrailRuntimeTests;
+			packageProductDependencies = (
+				C269B694AD4B02B04AABEBAC /* HTTrailCore */,
+			);
+			productName = HTTrailRuntimeTests;
+			productReference = 808BA2D6F31094998EDBD563 /* HTTrailRuntimeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		66C55A623BBDDE33BB42659D /* ImageFilterRuntimeHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEB2FDC7B831EB723314FB60 /* Build configuration list for PBXNativeTarget "ImageFilterRuntimeHost" */;
+			buildPhases = (
+				79A49692CE472B8EDFABA323 /* Sources */,
+				8361F4D305A751EC18BD883A /* Resources */,
+				48A7AF37C70E87109681688D /* Frameworks */,
+				FDA6BFA1EB8253D3815763DF /* Embed Frameworks */,
+				A65A781EC4BAF33F3AAA7383 /* Verify Pureline native assets before signing */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				81A34C7F2556DFC3BE812C60 /* PBXTargetDependency */,
+			);
+			name = ImageFilterRuntimeHost;
+			packageProductDependencies = (
+			);
+			productName = ImageFilterRuntimeHost;
+			productReference = 47A5724E56BDD8A138CEC37B /* ImageFilterRuntimeHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7E03ECE34F10FD4144D8A89E /* EmbeddedImageFilter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3795485BD1646C4BDC17FD0E /* Build configuration list for PBXNativeTarget "EmbeddedImageFilter" */;
+			buildPhases = (
+				686288F8E3F5BE83FDCCE39A /* Sources */,
+				4DB7430F19E79C716402D17A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EmbeddedImageFilter;
+			packageProductDependencies = (
+				95818DEF3020C949E86BD056 /* FlyingFox */,
+				71ED96B2D21F6BD5F022A613 /* FlyingSocks */,
+			);
+			productName = EmbeddedImageFilter;
+			productReference = 40052EC5D37C6931111AE9DE /* EmbeddedImageFilter.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		96CC67ED51B1E6B0AB777ACA /* PacketTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF1C42629084B4F41A2CC2FD /* Build configuration list for PBXNativeTarget "PacketTunnel" */;
+			buildPhases = (
+				E599207A55BBCFBACAD7D7B2 /* Sources */,
+				A27C0C3B41B5536AB267DAB4 /* Resources */,
+				5612C9A8A1526A863FB43642 /* Frameworks */,
+				0A89DC50A0E71B9009D0D314 /* Verify Pureline native assets before signing */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6D6447BCDD69A8D5DABDE587 /* PBXTargetDependency */,
+				E689914928A79A86293BD106 /* PBXTargetDependency */,
+			);
+			name = PacketTunnel;
+			packageProductDependencies = (
+				62A153D9B488D83C0F229046 /* WireGuardKit */,
+				414FEAA58EFD6A02C85F034D /* HTTrailCore */,
+			);
+			productName = PacketTunnel;
+			productReference = 4AA4E3640438FFCA053E8727 /* PacketTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A2FB3CFF45FDC7181B7DA672 /* HTTrailUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21EC8CA55ED9EEBF6F9D2C18 /* Build configuration list for PBXNativeTarget "HTTrailUITests" */;
+			buildPhases = (
+				544FE9F944D451A4C8FC2FC9 /* Sources */,
+				1C9969EEC6B971C349EFAFDD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				11627231A998C8EFB34FD477 /* PBXTargetDependency */,
+			);
+			name = HTTrailUITests;
+			packageProductDependencies = (
+			);
+			productName = HTTrailUITests;
+			productReference = 2443184F3F02997F52093887 /* HTTrailUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F8A24FFF80B802A6D8C38E7C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1CA3F63EA3E492A459DD408D = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+					};
+					96CC67ED51B1E6B0AB777ACA = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+					};
+					A2FB3CFF45FDC7181B7DA672 = {
+						TestTargetID = 1CA3F63EA3E492A459DD408D;
+					};
+				};
+			};
+			buildConfigurationList = 399218A490B98E974DD77EFC /* Build configuration list for PBXProject "HTTrailiOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+				bn,
+				en,
+				es,
+				fr,
+				hi,
+				"pt-BR",
+				ru,
+				th,
+				ur,
+				"zh-Hans",
+			);
+			mainGroup = E7EBA1B097D095C4ABCE8C5E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E44EEFF8939DAB60B1149E6B /* XCRemoteSwiftPackageReference "FlyingFox" */,
+				59D6796C2A86D96B30E006CE /* XCRemoteSwiftPackageReference "SwiftDraw" */,
+				9A363E33816F44F449604678 /* XCLocalSwiftPackageReference ".." */,
+				38B92726996C22F01EF7AE27 /* XCLocalSwiftPackageReference "../Packages/PurelineWireGuard" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1AEB08FD50EE4B789A2BC5E0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7E03ECE34F10FD4144D8A89E /* EmbeddedImageFilter */,
+				381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */,
+				1CA3F63EA3E492A459DD408D /* HTTrailiOS */,
+				96CC67ED51B1E6B0AB777ACA /* PacketTunnel */,
+				66C55A623BBDDE33BB42659D /* ImageFilterRuntimeHost */,
+				52D2707049A6FBE4DB910497 /* HTTrailRuntimeTests */,
+				A2FB3CFF45FDC7181B7DA672 /* HTTrailUITests */,
+				0ABD24BBEEC052C5AD3012A1 /* WireGuardGoBridge */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1C9969EEC6B971C349EFAFDD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73D5C53342ED0163B765BF76 /* ClassificationImageSelected.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8361F4D305A751EC18BD883A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				312777DF2C116861F36356C0 /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */,
+				0BB392BAABC28327BE1C4CAA /* MobileCLIP2S2ModelManifest.json in Resources */,
+				E9C853B1B11878DD36C4D167 /* MobileCLIP2S2PromptEmbeddings.json in Resources */,
+				C01B6FD08AEDEBF4D231924D /* NudeNet320n.labels.json in Resources */,
+				6F4A49FB47EB687965C6BA1E /* NudeNet320n.mlpackage in Resources */,
+				17F18425B9050D62C2428E87 /* PurelineBalancedDomainPromptEmbeddings.json in Resources */,
+				2C8FE7E3F9402DE08A0ECBE3 /* PurelineNativeSourceManifest.json in Resources */,
+				0BD81ADFC92BB48647CBDD79 /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */,
+				9E1C66F3DDEECA7A5228F0F1 /* SwiftDraw-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9604820F5C4CFA77892D1434 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3B110629C2C5E84FA40B394 /* Assets.xcassets in Resources */,
+				B05164550975F1A9D8304554 /* InfoPlist.strings in Resources */,
+				623D59C14927A4D67842D6CD /* JetBrainsMono.ttf in Resources */,
+				723B41268C98D892BA7F277E /* Localizable.strings in Resources */,
+				74F26EEC4A6829266B67D388 /* MobileCLIP2S2-MODEL-LICENSE.md in Resources */,
+				04EA073746D928CAEC287BE5 /* MobileCLIP2S2ConversionReport.json in Resources */,
+				15D820719494762BBFBC97E9 /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */,
+				6B8FA17561AEA927A7FF5026 /* MobileCLIP2S2ModelManifest.json in Resources */,
+				E2EAD50CE1D028E3812D39B0 /* MobileCLIP2S2PromptEmbeddings.json in Resources */,
+				17426FF675A3CF5C965C1E1E /* NudeNet320n.labels.json in Resources */,
+				8A3DD0B9A037A19179D3C918 /* NudeNet320n.mlpackage in Resources */,
+				AD692EC40E3EA27342C13E87 /* PurelineBalancedDomainPromptEmbeddings.json in Resources */,
+				0270649D5745CA5B464C6B88 /* PurelineDefaultFilterConfiguration.json in Resources */,
+				227669A4DDA5FBA20FAAA407 /* PurelineNativeSourceManifest.json in Resources */,
+				49A5B0DCC669ADCE186EA3CF /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */,
+				0F0902C7C34F5B89E420B859 /* SwiftDraw-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A27C0C3B41B5536AB267DAB4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C64341B40A1CF9D06C99FEAA /* MobileCLIP2S2ImageEncoder.mlpackage in Resources */,
+				1E954D0D3C8DB922CD539D5C /* MobileCLIP2S2ModelManifest.json in Resources */,
+				966B3D8F3BA142CA2A21D0A3 /* MobileCLIP2S2PromptEmbeddings.json in Resources */,
+				FFBC4C0DE0D369D67983DFD0 /* NudeNet320n.labels.json in Resources */,
+				7BAE01A01864463CD9A15B03 /* NudeNet320n.mlpackage in Resources */,
+				9F584667EF43D6D156C95E0C /* PurelineBalancedDomainPromptEmbeddings.json in Resources */,
+				FCFACF1DB598815C0889EA12 /* PurelineDefaultFilterConfiguration.json in Resources */,
+				80F922B87C7130E4A1EC9504 /* PurelineNativeSourceManifest.json in Resources */,
+				6BD48F804A65A448A0A18F54 /* PurelineYOLOXNanoDecoded416.mlpackage in Resources */,
+				8DE3334C54CB2D2A64989431 /* SwiftDraw-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEC829D8F2A064A42CB9C8C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83B5A87FAE8F4AC720E448B1 /* ClassificationImageSelected.png in Resources */,
+				4E4FDFAF7D49454D5E2D0127 /* NativeCoverage20261128 in Resources */,
+				4983A078E2C36A90AC592A06 /* NativeCoverageCandidate20261129 in Resources */,
+				5CCED2916FC2B0192199ED62 /* NativeFormats20261128 in Resources */,
+				36726F39421A19D87298B211 /* NativeFourth3420261128 in Resources */,
+				175DF13FE489873C42FB257F /* NativeOriginal24020261128 in Resources */,
+				92B8E63B1ECC75EE2BF6223A /* NativeProductAcceptance20261128 in Resources */,
+				134ADDB6913999748E3DB67B /* NativeProductDiagnostic20261129 in Resources */,
+				5F9B925423F1A2BBC85DD088 /* NativePromptExperiment20261128 in Resources */,
+				A945E198FA23ADE4EB305E2C /* NativeProspective8020261130 in Resources */,
+				C10C71091B1FD0544B296991 /* NativeYOLOXExperiment20261128 in Resources */,
+				3822801695114D09DB1D9975 /* PurelineDefaultFilterConfiguration.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		08EF5786838AECFD5A8BEA75 /* Verify Pureline native assets before signing */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Verify Pureline native assets before signing";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/usr/bin/python3 \"$SRCROOT/../scripts/pureline_native_assets.py\" attest-build --repo-root \"$SRCROOT/..\" --bundle \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" --platform \"$PLATFORM_NAME\" --sdk \"$SDK_VERSION_ACTUAL\"\n";
+		};
+		0A89DC50A0E71B9009D0D314 /* Verify Pureline native assets before signing */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Verify Pureline native assets before signing";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/usr/bin/python3 \"$SRCROOT/../scripts/pureline_native_assets.py\" attest-build --repo-root \"$SRCROOT/..\" --bundle \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" --platform \"$PLATFORM_NAME\" --sdk \"$SDK_VERSION_ACTUAL\"\n";
+		};
+		0D4693720740773723062306 /* Build official WireGuard Go bridge */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build official WireGuard Go bridge";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "python3 \"$PROJECT_DIR/../scripts/build_wireguard_bridge.py\" --source-root \"$PROJECT_DIR/..\" --platform \"$PLATFORM_NAME\" --go \"$HOME/toolchains/go1.26.5/bin/go\" --minimum-ios \"$IPHONEOS_DEPLOYMENT_TARGET\" --output-root \"$PURELINE_WIREGUARD_BUILD_ROOT\"\n";
+		};
+		8A11A87126DD0B2386078E90 /* Verify pinned SwiftDraw dependency */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Verify pinned SwiftDraw dependency";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/usr/bin/python3 \"$SRCROOT/../scripts/verify_native_svg_dependency.py\" --project-directory \"$SRCROOT\" --receipt \"$DERIVED_FILE_DIR/PurelineSVGDependency.json\"\n";
+		};
+		A65A781EC4BAF33F3AAA7383 /* Verify Pureline native assets before signing */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Verify Pureline native assets before signing";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/usr/bin/python3 \"$SRCROOT/../scripts/pureline_native_assets.py\" attest-build --repo-root \"$SRCROOT/..\" --bundle \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" --platform \"$PLATFORM_NAME\" --sdk \"$SDK_VERSION_ACTUAL\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		48E87918EF748F094266E657 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F64F0562E324A9BD1B0E45F /* App.swift in Sources */,
+				711A8A138A619411C2F64AC2 /* CaptureSetupGateView.swift in Sources */,
+				6FBB6CC0F44CB0AFEC60430B /* CaptureView.swift in Sources */,
+				669C3A5604AF96B1F5FB4D59 /* ComposeView.swift in Sources */,
+				2416D09E6A53E21285CC4499 /* ImageFilterTabHostView.swift in Sources */,
+				717A80E9B3ACF4296B037B76 /* PurelineAntiBotCompatibilityStore.swift in Sources */,
+				5876811148744D898BA67BB3 /* PurelineBoundedFlowSink.swift in Sources */,
+				D541919D20F17290E20613A0 /* PurelineCompatibilityBypassStore.swift in Sources */,
+				CDAB50F890B017D09CF7E9D3 /* PurelineConfigurationDocument.swift in Sources */,
+				3DDCFFAF158E65F3D9EAA90F /* PurelineConnectionView.swift in Sources */,
+				F42AA9BACF01D19858DEFF52 /* PurelineDiagnosticArchive.swift in Sources */,
+				0BB178B4174206C7F6083401 /* PurelineFilterConfigurationStore.swift in Sources */,
+				D2B4199AC58BD159810E637D /* PurelineFilterConfigurationViewModel.swift in Sources */,
+				627D46EA942D45DE08F51ED6 /* PurelineFilterHealth.swift in Sources */,
+				A2A8C5633F2C4F09E7A3CA1A /* PurelineFilteringLabView.swift in Sources */,
+				A5302F0A9D5925CD71168BBF /* PurelineImageResponsePolicy.swift in Sources */,
+				E02BFACF9DCA7CD333716F70 /* PurelineInspectionAdmissionController.swift in Sources */,
+				EECAF0AED2A75066027506A0 /* PurelinePacketTunnelDiagnostics.swift in Sources */,
+				E771A88CE43C3025CBF1BE55 /* PurelineRootConnectionView.swift in Sources */,
+				824950E6445E1DFF96053E72 /* PurelineRuntimePolicy.swift in Sources */,
+				879FC46C0073BB76A5BC34D1 /* PurelineVPNCoordinator.swift in Sources */,
+				0A072DCC4E915EA2EAA75967 /* PurelineVPNSystem.swift in Sources */,
+				90FFCEAF5054DE88209A5AE2 /* PurelineWGController.swift in Sources */,
+				0BEA7EA418AEA9060F999C18 /* PurelineWGKeychain.swift in Sources */,
+				7810FE5EB9A3D888CC698445 /* PurelineWGProfile.swift in Sources */,
+				348CCE11DFC049D16B30E63C /* PurelineWireGuardView.swift in Sources */,
+				9A45D38202637352560268A6 /* RealtimeView.swift in Sources */,
+				BD9A7DB75DEE88DA18AB65EA /* RulesView.swift in Sources */,
+				22AA660C3F3C58E27C48DD42 /* SetupView.swift in Sources */,
+				BFC8FA4DE8CED43DDFC5BC38 /* VPNController.swift in Sources */,
+				53EBBF4FA7627A8027083259 /* WebPreview.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		544FE9F944D451A4C8FC2FC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F49CC1E6682390F750F7597B /* HTTrailFullStackUITests.swift in Sources */,
+				494B679422A34A7891846F1D /* PurelineConnectionUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		686288F8E3F5BE83FDCCE39A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B759FF1B4AEA1FB9256211A3 /* APIModels.swift in Sources */,
+				A0CD31DE06EDD5B26FD2368A /* CameraService.swift in Sources */,
+				05C0AA8D0190C72E38E4D25D /* CameraView.swift in Sources */,
+				520CC30E83DCA883A36BC197 /* CameraViewModel.swift in Sources */,
+				2B6E767DA81C6064C3C622BB /* ContentView.swift in Sources */,
+				5FCE8015A81CDCEBDD945B03 /* CoreMLService.swift in Sources */,
+				1BCB1AF7C3B8B114C3C60D0C /* DetectionMappingService.swift in Sources */,
+				68BA32917BABDFF81EDF561C /* DetectionMergeService.swift in Sources */,
+				66AC53E397C1B3A984FBBCFA /* DiagnosticLogService.swift in Sources */,
+				F5E709010EAD6B453875EBE1 /* DiagnosticsView.swift in Sources */,
+				942BFCA1EEF79E014055CD79 /* EmbeddedImageFilterRootView.swift in Sources */,
+				657D3293F6E875C66316B7CF /* HTTPResponse+JSON.swift in Sources */,
+				4BB920317140B77611F9C29D /* HumanDetectionService.swift in Sources */,
+				F2E1650AF741E07F805E73D4 /* ImagePicker.swift in Sources */,
+				05CE37ED8591106B2A670F22 /* ImageRecognitionView.swift in Sources */,
+				CEC5C44665A7451FCFB6FC96 /* ImageRecognitionViewModel.swift in Sources */,
+				FBE83B7A39C5A3158658758F /* ImageSafetyModels.swift in Sources */,
+				17BA67FFF69F830F7CC27AC4 /* ImageSafetyPipelineService.swift in Sources */,
+				E67C0ED25712B9BFE3958CD1 /* LocalInferenceServer.swift in Sources */,
+				03B1AB24F18F81FA2DECB946 /* LocalServerView.swift in Sources */,
+				9566E4741455196D933D9A21 /* MobileCLIPPromptConfiguration.swift in Sources */,
+				1FA41D160264014DC2BD2E77 /* MobileCLIPService.swift in Sources */,
+				B9B532C58A0B57D18689F339 /* NudeDetection.swift in Sources */,
+				3DB2A243FA9E8C9581B9415A /* NudityFilterPolicy.swift in Sources */,
+				494CAB78D0AFF6D1D28670A8 /* PersonClassification.swift in Sources */,
+				310853FAD621058621F79F2C /* PersonClassificationService.swift in Sources */,
+				D6A99C265A54BE15427BDC80 /* PersonClassifierConfiguration.swift in Sources */,
+				F865A27EDEE12A06C6154721 /* PersonCropService.swift in Sources */,
+				BE410BB46EE4959BD4C74B71 /* PredictionResult.swift in Sources */,
+				CC21B50DC166BAA1BB3100FC /* ServerConfiguration.swift in Sources */,
+				EA5EFBC233A35DE1A71237D4 /* SpeechService.swift in Sources */,
+				116CACF35BC71125BD2F77A6 /* VoiceView.swift in Sources */,
+				D82732358B6863F86EAB25DA /* VoiceViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BC120B99A6E899A91F5C418 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A73639FD3219669CB5FE0B5 /* IntegratedRuntimeTests.swift in Sources */,
+				E9F65792BF7CF69630E66903 /* NativeCorpusReplayTests.swift in Sources */,
+				3B170FE154B04D9C7F4E4B12 /* NativeFailureProvenanceTests.swift in Sources */,
+				2CFB41358E76FAEB1EA215C9 /* NativeOriginal240ReplayTests.swift in Sources */,
+				3F47D53D4E0D0D5F59FC088A /* NativePromptBankCandidateReplayTests.swift in Sources */,
+				22DDEF08E23B038A4C07D239 /* NativePromptBankParityTests.swift in Sources */,
+				E7025AFD323D233D7B442CF5 /* NativePromptExperimentSupport.swift in Sources */,
+				4EDC5DF8CCCDC155BE963E76 /* NativeSceneResolutionDiagnosticTests.swift in Sources */,
+				00C548447144F1D0C2DAEBE6 /* NativeYOLOXCandidateReplayTests.swift in Sources */,
+				A7B94F71FE6CE48199A98353 /* NativeYOLOXContractTests.swift in Sources */,
+				F717CD8D91FF867BF660672B /* NativeYOLOXCore.swift in Sources */,
+				818BFE09C0018A8ECED7D800 /* NativeYOLOXExperimentSupport.swift in Sources */,
+				589FDF52445BA7D7A7B0C253 /* NativeYOLOXReferenceParity.swift in Sources */,
+				CBF51DD018AC579CD8107B72 /* PurelineAntiBotCompatibilityStore.swift in Sources */,
+				3EA7E60DCD4F34B9FE4A71C6 /* PurelineBoundedFlowSink.swift in Sources */,
+				69C6438B097EAE03D75EADB0 /* PurelineCompatibilityBypassStore.swift in Sources */,
+				B03910716AA55A8A45873CE0 /* PurelineConfigurationDocument.swift in Sources */,
+				C829AADA75F2C0E113E3B78D /* PurelineDiagnosticArchive.swift in Sources */,
+				7401EB76B45C7888597E989B /* PurelineFilterConfigurationStore.swift in Sources */,
+				A8C7A2F90888D3049931B016 /* PurelineFilterConfigurationViewModel.swift in Sources */,
+				FC452B8F099393BABA5BF91A /* PurelineImageResponsePolicy.swift in Sources */,
+				F215BA0E79E96162A3544F15 /* PurelineInspectionAdmissionController.swift in Sources */,
+				B9EF0AA8D88CB197800C0C0D /* PurelineLocalDocumentContainmentTests.swift in Sources */,
+				84B22D1DEB3A9DFD0B3D1288 /* PurelineNativeAssetContractTests.swift in Sources */,
+				0BE34F3B85BF51C862A1335D /* PurelineNativeCoverageCandidateReplayTests.swift in Sources */,
+				410BC43117EB19EAE5C1D4DE /* PurelineNativeCoverageTests.swift in Sources */,
+				491E26DA44759F8C6D4ACA69 /* PurelineNativeDiagnosticRecorderTests.swift in Sources */,
+				C605EE54A7CAF73B70EA9777 /* PurelineNativeProductReplayTests.swift in Sources */,
+				D66A731F98B3B037F6014855 /* PurelineNativeProspective80Tests.swift in Sources */,
+				CE4F409D54B2F5D618917349 /* PurelineNativeSixDiagnosticTests.swift in Sources */,
+				B566E5C2C27615941351436F /* PurelineNudeNetDecoderTests.swift in Sources */,
+				4EA7A67B693A316414582AF1 /* PurelinePacketTunnelDiagnostics.swift in Sources */,
+				EAE5C66D20495844CDD1938F /* PurelinePersonCropPreprocessorTests.swift in Sources */,
+				BA56BCB51407189454D4AD93 /* PurelinePersonRegionPlannerTests.swift in Sources */,
+				415E2BF1F8F56CA12D0E040E /* PurelineRuntimePolicy.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79A49692CE472B8EDFABA323 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C2ED1D8DB859E18C3033842 /* RuntimeHostApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEFE4917B43E6C0B54984CF7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54A29366027BB50FB3D52501 /* CoreMLService.swift in Sources */,
+				136C63F9215FCF42C1EC6D4B /* DetectionMappingService.swift in Sources */,
+				C6AFC74D9F946DF13CA738A9 /* DetectionMergeService.swift in Sources */,
+				9A680F15AA7137096BC83100 /* DirectImageSafetyAnalyzer.swift in Sources */,
+				CD23F09A5FB3C006BE93AB5C /* ExtensionSafeDiagnosticLogService.swift in Sources */,
+				1AE4D2FC3F92CBA00E121F3B /* HumanDetectionService.swift in Sources */,
+				B45AC6985333275FC513FAB6 /* ImageSafetyModels.swift in Sources */,
+				C62F582405E7B3FF05709B8C /* ImageSafetyPipelineService.swift in Sources */,
+				F3CDCF7529F496E75E51C19A /* MobileCLIPPromptConfiguration.swift in Sources */,
+				3AD7A0F73B3DD915E0473391 /* MobileCLIPService.swift in Sources */,
+				E81EB827DE209072CCA5E679 /* NudeDetection.swift in Sources */,
+				65E6D4023D6E5D82C11FD48E /* NudityFilterPolicy.swift in Sources */,
+				C53D9BBBE691081697409AF6 /* PersonClassification.swift in Sources */,
+				C9DE8885A00D386CEFEB3774 /* PersonClassifierConfiguration.swift in Sources */,
+				5E24FBD6278D7A04462ED8BB /* PersonCropService.swift in Sources */,
+				DEDA5FA46523C5FCDE041CFD /* PurelineFilterConfiguration.swift in Sources */,
+				D2CCEAF22972B0CFF3B6D62F /* PurelineHumanDetectionService.swift in Sources */,
+				C6F3AEDF683239E72A8FCCBA /* PurelineImageRepresentation.swift in Sources */,
+				84EFC3947303E73FDB60A133 /* PurelineInspectionEvidence.swift in Sources */,
+				3E27BF20BD35A77A7454DDF2 /* PurelineMobileCLIPService.swift in Sources */,
+				ABCC5A07009A9F7C58A9E517 /* PurelineNativeAssets.swift in Sources */,
+				D7F84B176113F54321E3DCB5 /* PurelineNativeDiagnosticRecorder.swift in Sources */,
+				950114B6592FAD5337DAAA82 /* PurelineNativeInferenceDriver.swift in Sources */,
+				0B947A484A141EBBB4583764 /* PurelineNudeNetService.swift in Sources */,
+				94FBDE7B2F063205F17B014A /* PurelinePersonCropPreprocessor.swift in Sources */,
+				4099391840FBCE78D334BBD6 /* PurelinePersonRegionPlanner.swift in Sources */,
+				FACDFC68DECCE22188D61E68 /* PurelineSVGPreflight.swift in Sources */,
+				82FDDD7106D026FE009C61FF /* PurelineSVGRasterizer.swift in Sources */,
+				57AE8510FF47E398B02D0664 /* PurelineSupplementalPersonService.swift in Sources */,
+				4036E5D5D17D6CCDF05898AE /* PurelineYOLOXCore.swift in Sources */,
+				A0259E97CB06C5C3D6E6646E /* ServerConfiguration.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E599207A55BBCFBACAD7D7B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D63AA99571B4F8EC6E504E0 /* ImageFilterProxyBridge.swift in Sources */,
+				1C85A950D150A787F38E44B9 /* PacketTunnelProvider.swift in Sources */,
+				436AE182E602AF7912933825 /* PurelineAntiBotCompatibilityStore.swift in Sources */,
+				8F8EB256FC93796255E75E10 /* PurelineBoundedFlowSink.swift in Sources */,
+				92F746D6576D4D418BAA81DA /* PurelineCompatibilityBypassStore.swift in Sources */,
+				0944D53ADB00BA91A0328A57 /* PurelineConfigurationDocument.swift in Sources */,
+				3E51C9E68D619466EEF21BE2 /* PurelineDiagnosticArchive.swift in Sources */,
+				19FF1E339C88C18E1147182E /* PurelineFilterConfigurationStore.swift in Sources */,
+				E903AB247B0BD76EBFF8AE27 /* PurelineFilterConfigurationViewModel.swift in Sources */,
+				074D7C3553A1B52A0FF88778 /* PurelineImageResponsePolicy.swift in Sources */,
+				0F6F3FAD1A0C52938382E898 /* PurelineInspectionAdmissionController.swift in Sources */,
+				51E6A6829576FD01C4245A3F /* PurelinePacketTunnelDiagnostics.swift in Sources */,
+				B9142CF15896341824D9EACC /* PurelineRuntimePolicy.swift in Sources */,
+				16D844A578F55A8200B4AD5F /* PurelineWGKeychain.swift in Sources */,
+				EC05C79AACE54D74E859E234 /* PurelineWGProfile.swift in Sources */,
+				C00860148AF93BFAE2F62A75 /* PurelineWireGuardTunnel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		11627231A998C8EFB34FD477 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CA3F63EA3E492A459DD408D /* HTTrailiOS */;
+			targetProxy = C5C6638545426F6152C147B0 /* PBXContainerItemProxy */;
+		};
+		4D6C55BF084843162E2505FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 96CC67ED51B1E6B0AB777ACA /* PacketTunnel */;
+			targetProxy = DFFB126164D1FAEC05601918 /* PBXContainerItemProxy */;
+		};
+		4F76DE9E8924AF712AD58754 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 66C55A623BBDDE33BB42659D /* ImageFilterRuntimeHost */;
+			targetProxy = 5CAE05A726F6EBB4FFB64B30 /* PBXContainerItemProxy */;
+		};
+		6D6447BCDD69A8D5DABDE587 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0ABD24BBEEC052C5AD3012A1 /* WireGuardGoBridge */;
+			targetProxy = 359F069B9D49B8589DDAF450 /* PBXContainerItemProxy */;
+		};
+		81A34C7F2556DFC3BE812C60 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */;
+			targetProxy = D18BE56166383E8687C68354 /* PBXContainerItemProxy */;
+		};
+		8D865502F0E70947000691C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7E03ECE34F10FD4144D8A89E /* EmbeddedImageFilter */;
+			targetProxy = 1C2F49DFBEA74021271DDDFE /* PBXContainerItemProxy */;
+		};
+		91D7DDFB53FF7F86AF3A3C52 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0ABD24BBEEC052C5AD3012A1 /* WireGuardGoBridge */;
+			targetProxy = 628D870ACF12453F828E6874 /* PBXContainerItemProxy */;
+		};
+		9233A9F07004234271D5973B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */;
+			targetProxy = 58AC8AF2ABAE0E1469229121 /* PBXContainerItemProxy */;
+		};
+		E689914928A79A86293BD106 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */;
+			targetProxy = FEC834C38DF635253128D300 /* PBXContainerItemProxy */;
+		};
+		FFCDEEEF64FA794EF628DC5C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 381BF10986CCBB7F2CCA41B2 /* ImageFilterCore */;
+			targetProxy = F2C46EC4F7C0D60C3224004A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		1F90F4DC7B63B8F2C5F209C9 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F16D9ED14B7D960CAEB70FBF /* ar */,
+				9D4ADC118ECE8F81747A447F /* bn */,
+				6D6669E418038D0B1AC80806 /* en */,
+				BBAB734BC74AA72F7F1C0CD6 /* es */,
+				6C07592E92642D2935FAE4BB /* fr */,
+				E8482A1171C9B2CC366B7983 /* hi */,
+				33AD0166D86D86EE479A3D62 /* pt-BR */,
+				CD9D71683278E61DCAB368D2 /* ru */,
+				A7E1C1F18F9987F4CE418B31 /* th */,
+				E0D56693952021E45873E004 /* ur */,
+				A93BC1081268DBBDB1BAE1C5 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		D61F19F0943779E3299C6D42 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				19659733908392B480BF4D96 /* ar */,
+				DF68A91E6E167133EAD21C9C /* bn */,
+				AE6F33A2559435DCCC7FC9A7 /* en */,
+				98ABC87FD6C3BD0896A9CE55 /* es */,
+				F9ED4003EFC11FE421072632 /* fr */,
+				1BD0AB06E0FE122020135F9A /* hi */,
+				30FDB57B4F3B7DF83080E387 /* pt-BR */,
+				107930253929EBA4E54AF4CF /* ru */,
+				56216363350C5DB8D95A27A6 /* th */,
+				08D342235CD0F071EFF8DD60 /* ur */,
+				B7824BF237CC0A28EF47F6AE /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0E9FD76B287FFCF62507E7D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.EmbeddedImageFilter;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		18E6E09A1CD0D7D48F1D2D24 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = RuntimeHost/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.ImageFilterRuntimeHost;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		19C247F62603BD4866156CCD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1A7CBBA683ECDA10B100CF59 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1C39980402B0855E55892132 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HTTrailiOS;
+			};
+			name = Debug;
+		};
+		25434ECBED241C17737961D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.ImageFilterCore;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		451138E6AE162B192583EA90 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.RuntimeTests;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageFilterRuntimeHost.app/ImageFilterRuntimeHost";
+			};
+			name = Debug;
+		};
+		6170B23533989836CAD78CC9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+			};
+			name = Debug;
+		};
+		682DD3CC4E974ACECC5374AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.RuntimeTests;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageFilterRuntimeHost.app/ImageFilterRuntimeHost";
+			};
+			name = Release;
+		};
+		6E2E69043CD446E7FB7358BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = PacketTunnel/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.PacketTunnel;
+				PROVISIONING_PROFILE_SPECIFIER = "$(HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER)";
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		78A325F75622B0A8DD58FFE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = PacketTunnel/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.PacketTunnel;
+				PROVISIONING_PROFILE_SPECIFIER = "$(HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER)";
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7C0A88C5BD6E104367BE2BA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HTTrailiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline;
+				PROVISIONING_PROFILE_SPECIFIER = "$(HTTRAIL_APP_PROFILE_SPECIFIER)";
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		97EA713F9B20B4EDC2EF8176 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.ImageFilterCore;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		BE4917ABCB7CCC7327B600EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = HTTrailiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline;
+				PROVISIONING_PROFILE_SPECIFIER = "$(HTTRAIL_APP_PROFILE_SPECIFIER)";
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CCF5CDEDD15D2791EBBE1993 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				PURELINE_WIREGUARD_BUILD_ROOT = "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard";
+			};
+			name = Release;
+		};
+		DC1624AD378DD5DB572F8C9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.EmbeddedImageFilter;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		E3E284AAB97CB4F83CC8F555 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = RuntimeHost/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.ImageFilterRuntimeHost;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FCF63D54F8670EE1AB332F0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.pureline.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HTTrailiOS;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21EC8CA55ED9EEBF6F9D2C18 /* Build configuration list for PBXNativeTarget "HTTrailUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C39980402B0855E55892132 /* Debug */,
+				FCF63D54F8670EE1AB332F0E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3795485BD1646C4BDC17FD0E /* Build configuration list for PBXNativeTarget "EmbeddedImageFilter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC1624AD378DD5DB572F8C9D /* Debug */,
+				0E9FD76B287FFCF62507E7D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		399218A490B98E974DD77EFC /* Build configuration list for PBXProject "HTTrailiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19C247F62603BD4866156CCD /* Debug */,
+				1A7CBBA683ECDA10B100CF59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4F0D204CDF256B99AB078C01 /* Build configuration list for PBXNativeTarget "HTTrailRuntimeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				451138E6AE162B192583EA90 /* Debug */,
+				682DD3CC4E974ACECC5374AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		606EDBD417F3B3753A6A6CE9 /* Build configuration list for PBXNativeTarget "ImageFilterCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97EA713F9B20B4EDC2EF8176 /* Debug */,
+				25434ECBED241C17737961D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		795A76660C792A4FBE01D51E /* Build configuration list for PBXNativeTarget "HTTrailiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C0A88C5BD6E104367BE2BA0 /* Debug */,
+				BE4917ABCB7CCC7327B600EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BBA6C5B3F40E1CE8D2301D57 /* Build configuration list for PBXAggregateTarget "WireGuardGoBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6170B23533989836CAD78CC9 /* Debug */,
+				CCF5CDEDD15D2791EBBE1993 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FEB2FDC7B831EB723314FB60 /* Build configuration list for PBXNativeTarget "ImageFilterRuntimeHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18E6E09A1CD0D7D48F1D2D24 /* Debug */,
+				E3E284AAB97CB4F83CC8F555 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FF1C42629084B4F41A2CC2FD /* Build configuration list for PBXNativeTarget "PacketTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E2E69043CD446E7FB7358BF /* Debug */,
+				78A325F75622B0A8DD58FFE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		38B92726996C22F01EF7AE27 /* XCLocalSwiftPackageReference "../Packages/PurelineWireGuard" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PurelineWireGuard;
+		};
+		9A363E33816F44F449604678 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		59D6796C2A86D96B30E006CE /* XCRemoteSwiftPackageReference "SwiftDraw" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/SwiftDraw.git";
+			requirement = {
+				kind = revision;
+				revision = 184372f0b9ca3f2b416e51e869ca93cfaed5c8a9;
+			};
+		};
+		E44EEFF8939DAB60B1149E6B /* XCRemoteSwiftPackageReference "FlyingFox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/FlyingFox.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.27.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		414FEAA58EFD6A02C85F034D /* HTTrailCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HTTrailCore;
+		};
+		62A153D9B488D83C0F229046 /* WireGuardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WireGuardKit;
+		};
+		71ED96B2D21F6BD5F022A613 /* FlyingSocks */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E44EEFF8939DAB60B1149E6B /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingSocks;
+		};
+		7BFDD4535A40AF665A4727DA /* WireGuardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WireGuardKit;
+		};
+		95818DEF3020C949E86BD056 /* FlyingFox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E44EEFF8939DAB60B1149E6B /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingFox;
+		};
+		AF6F22A5F2A05D50F59EC9D3 /* HTTrailCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HTTrailCore;
+		};
+		BDDD0A1D4CFCBC1E78609866 /* SwiftDraw */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 59D6796C2A86D96B30E006CE /* XCRemoteSwiftPackageReference "SwiftDraw" */;
+			productName = SwiftDraw;
+		};
+		C269B694AD4B02B04AABEBAC /* HTTrailCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HTTrailCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F8A24FFF80B802A6D8C38E7C /* Project object */;
+}

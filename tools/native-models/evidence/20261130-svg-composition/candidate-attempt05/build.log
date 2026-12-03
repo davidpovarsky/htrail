@@ -1,0 +1,10 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for production...
+[Planning deferred tasks]
+[1 / 1]
+[1 / 2] SwiftDrawDOM
+[5 / 10] PurelineRepresentationControls-product
+[7 / 11] PurelineRepresentationControls-product
+[9 / 11] PurelineRepresentationControls-product
+[10 / 11] PurelineRepresentationControls-product
+Build complete! (10,64 secs)

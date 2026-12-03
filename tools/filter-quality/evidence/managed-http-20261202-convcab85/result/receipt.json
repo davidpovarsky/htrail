@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "passed": true,
+  "started_at": 1796230243.7529476,
+  "plan_sha256": "9099295ae33cdaf886dd0ef1259a19cfa7b9581f6fa1c3768519298bb2290ca7",
+  "resources_before": {
+    "cpu.max": "200000 100000",
+    "cpu.stat": "usage_usec 1096441\nuser_usec 895279\nsystem_usec 201162\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 16\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "1073741824",
+    "memory.peak": "87142400",
+    "memory.current": "87142400",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "cases": [
+    {
+      "id": "pangea",
+      "passed": true,
+      "http_status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.12.3",
+        "date": "Wed, 02 Dec 2026 16:50:51 GMT",
+        "content-type": "image/gif",
+        "content-length": "316480",
+        "etag": "frozen-fixture",
+        "last-modified": "Tue, 01 Dec 2026 00:00:00 GMT",
+        "accept-ranges": "bytes",
+        "content-md5": "frozen-test-marker",
+        "connection": "close",
+        "x-local-image-filter": "allow",
+        "x-local-image-filter-cache": "miss",
+        "x-local-image-filter-reason": "policy",
+        "x-pureline-queue-ms": "1.361",
+        "x-pureline-inspection-ms": "16854.981",
+        "x-pureline-body-ms": "1.422",
+        "x-pureline-origin-headers-ms": "5.085",
+        "x-pureline-worker-ms": "16853.51",
+        "x-pureline-cache": "miss"
+      },
+      "bytes": 316480,
+      "sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+      "delivery_seconds": 16.8680314719968
+    },
+    {
+      "id": "late-blocked",
+      "passed": true,
+      "http_status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.12.3",
+        "date": "Wed, 02 Dec 2026 16:51:08 GMT",
+        "content-type": "image/png",
+        "content-length": "7591",
+        "connection": "close",
+        "x-local-image-filter": "blur",
+        "x-local-image-filter-cache": "miss",
+        "x-local-image-filter-reason": "policy",
+        "cache-control": "no-store",
+        "x-pureline-queue-ms": "0.218",
+        "x-pureline-inspection-ms": "890.795",
+        "x-pureline-body-ms": "0.482",
+        "x-pureline-origin-headers-ms": "3.608",
+        "x-pureline-worker-ms": "890.414",
+        "x-pureline-cache": "miss"
+      },
+      "bytes": 7591,
+      "sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+      "delivery_seconds": 0.9016184029751457
+    }
+  ],
+  "production_activation": false,
+  "physical_device_or_public_network": false,
+  "proxy_pid": 2431975,
+  "initial_worker": {
+    "pid": 2431986,
+    "returncode": null,
+    "generation": "68b02a0d6f5d471089a327cb9b8b63bc",
+    "spawn_count": 1,
+    "supports_cancel": true,
+    "active_identity": null
+  },
+  "cancellation": {
+    "passed": true,
+    "native_boundary": {
+      "pid": 2431986,
+      "request_id": 1,
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "monotonic": 169738.131667741
+    },
+    "drain_seconds": 0.07580068599781953,
+    "state": {
+      "stage": "serving",
+      "at": 1796230251.4427552,
+      "proxy_pid": 2431975,
+      "active_inspections": 0,
+      "reserved_images": 0,
+      "closed": false,
+      "admitted": 0,
+      "metrics": {
+        "retained_request_bytes": 0,
+        "peak_retained_request_bytes": 1160944,
+        "admitted": 1,
+        "peak_admitted": 1,
+        "active": 0,
+        "peak_active": 1,
+        "cancelled": 1,
+        "cancel_requests": 1,
+        "draining": 0,
+        "peak_draining": 1,
+        "pool_wait_ms_total": 0.065,
+        "worker_ms_total": 268.244,
+        "last_elapsed_ms": 268.309,
+        "cancel_terminal_acks": 1,
+        "cancel_drain_ms_total": 42.455
+      },
+      "cache_entries": 0,
+      "available": 1,
+      "service_limits": {
+        "schema": 1,
+        "dispatch_seconds": 100.0,
+        "finish_seconds": 120.0,
+        "acquisition_seconds": 18.0,
+        "execution_seconds": 18.0,
+        "aggregate_queue_seconds": 144.0
+      },
+      "workers": [
+        {
+          "pid": 2431986,
+          "returncode": null,
+          "generation": "68b02a0d6f5d471089a327cb9b8b63bc",
+          "spawn_count": 1,
+          "supports_cancel": true,
+          "active_identity": null
+        }
+      ]
+    },
+    "observed_application_response_bytes_before_abort": 0,
+    "observation_scope": "Application receive state, not packet-capture proof",
+    "interrupted_native_call": {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "request_id": 1,
+      "frame": 0,
+      "completed": false,
+      "wall_ms": 15.126242011319846,
+      "cpu_ms": 24.742507000000025,
+      "native_exception_type": "Fail",
+      "run_options_terminated_on_error": true
+    },
+    "native_call_index": 5
+  },
+  "pool_before_close": {
+    "stage": "serving",
+    "at": 1796230269.237777,
+    "proxy_pid": 2431975,
+    "active_inspections": 0,
+    "reserved_images": 0,
+    "closed": false,
+    "admitted": 0,
+    "metrics": {
+      "retained_request_bytes": 0,
+      "peak_retained_request_bytes": 1160944,
+      "admitted": 3,
+      "peak_admitted": 1,
+      "active": 0,
+      "peak_active": 1,
+      "cancelled": 1,
+      "cancel_requests": 1,
+      "draining": 0,
+      "peak_draining": 1,
+      "pool_wait_ms_total": 0.175,
+      "worker_ms_total": 18010.403,
+      "last_elapsed_ms": 889.458,
+      "cancel_terminal_acks": 1,
+      "cancel_drain_ms_total": 42.455,
+      "completed": 2,
+      "parent_cache_bytes": 27428,
+      "peak_parent_cache_bytes": 27428
+    },
+    "cache_entries": 2,
+    "available": 1,
+    "service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100.0,
+      "finish_seconds": 120.0,
+      "acquisition_seconds": 18.0,
+      "execution_seconds": 18.0,
+      "aggregate_queue_seconds": 144.0
+    },
+    "workers": [
+      {
+        "pid": 2431986,
+        "returncode": null,
+        "generation": "68b02a0d6f5d471089a327cb9b8b63bc",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      }
+    ]
+  },
+  "worker_audit_sha256": "e8a4d2975669e81602121ce0d90aa72c34432fb84bb666bc4e121dd4bef23b01",
+  "proxy_exit_code": 0,
+  "pool_after_close": {
+    "stage": "closed",
+    "at": 1796230269.3035564,
+    "proxy_pid": 2431975,
+    "active_inspections": 0,
+    "reserved_images": 0,
+    "closed": true,
+    "admitted": 0,
+    "metrics": {
+      "retained_request_bytes": 0,
+      "peak_retained_request_bytes": 1160944,
+      "admitted": 3,
+      "peak_admitted": 1,
+      "active": 0,
+      "peak_active": 1,
+      "cancelled": 1,
+      "cancel_requests": 1,
+      "draining": 0,
+      "peak_draining": 1,
+      "pool_wait_ms_total": 0.175,
+      "worker_ms_total": 18010.403,
+      "last_elapsed_ms": 889.458,
+      "cancel_terminal_acks": 1,
+      "cancel_drain_ms_total": 42.455,
+      "completed": 2,
+      "parent_cache_bytes": 0,
+      "peak_parent_cache_bytes": 27428,
+      "recovering": 0,
+      "unavailable_workers": 0
+    },
+    "cache_entries": 0,
+    "available": 1,
+    "service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100.0,
+      "finish_seconds": 120.0,
+      "acquisition_seconds": 18.0,
+      "execution_seconds": 18.0,
+      "aggregate_queue_seconds": 144.0
+    },
+    "workers": [
+      {
+        "pid": null,
+        "returncode": null,
+        "generation": "68b02a0d6f5d471089a327cb9b8b63bc",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      }
+    ]
+  },
+  "origin_requests": [
+    {
+      "label": "pangea",
+      "at": 1796230251.106205
+    },
+    {
+      "label": "pangea",
+      "at": 1796230251.462846
+    },
+    {
+      "label": "late-blocked",
+      "at": 1796230268.3310788
+    }
+  ],
+  "resources_after": {
+    "cpu.max": "200000 100000",
+    "cpu.stat": "usage_usec 38772904\nuser_usec 36112382\nsystem_usec 2660522\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 277\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "1073741824",
+    "memory.peak": "591749120",
+    "memory.current": "162369536",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "finished_at": 1796230269.8338647
+}

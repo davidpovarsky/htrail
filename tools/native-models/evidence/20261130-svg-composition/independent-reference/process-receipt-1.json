@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "plan_sha256": "4f8dd484c35593c0554b5eee022df82c5da2dcd842c6dd7ec718177ee652f7d5",
+  "pid": 22727,
+  "returncode": 2,
+  "elapsed_seconds": 0.0073209579999999955,
+  "owned_process_reaped": true,
+  "stdout": "",
+  "stderr": "offline_calibration_error=fresh_bounded_plan_required\n",
+  "receipt": null
+}

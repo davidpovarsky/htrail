@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "source": "db734258bf33debb422ede4d856675af5b4b4a28",
+  "runtime_manifest": "9513d0cfdadcc08d84161833376980537fa7a0f9d16406e4cdbb1f57c77ecb72",
+  "harness_sha256": "3a023af23c00b0b3aef64f467f96516472053cf45ffc44c55aeb0b6814fbe78a",
+  "started_utc": "2026-11-30T11:50:50.971792+00:00",
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "691089408",
+    "ActiveState": "active"
+  },
+  "host_before": {
+    "monotonic": 7566522.802110411,
+    "mem_available_bytes": 3283374080,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294680576,
+    "memory_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.05,
+        "avg300": 0.52,
+        "total": 4450469827
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.02,
+        "avg300": 0.28,
+        "total": 3304227867
+      }
+    }
+  },
+  "development_free_bytes": 951095296,
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/probe_streamed_mime.py",
+    "--source",
+    "db734258bf33debb422ede4d856675af5b4b4a28",
+    "--output",
+    "/mnt/development/projects/pureline-mime-stream-20261130-02"
+  ],
+  "passed": true,
+  "pid": 47199,
+  "exit": 0,
+  "unit_after": {
+    "MainPID": "0",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryCurrent": "[not set]",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "[not set]",
+    "TasksCurrent": "[not set]",
+    "MemoryHigh": "infinity",
+    "MemoryMax": "infinity",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "FragmentPath": ""
+  },
+  "cgroup_absent": true,
+  "supervised_process_absent": true,
+  "production_after": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "691089408",
+    "ActiveState": "active"
+  },
+  "production_identity_unchanged": true,
+  "host_after": {
+    "monotonic": 7566545.236453599,
+    "mem_available_bytes": 2623647744,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294705152,
+    "memory_psi": {
+      "some": {
+        "avg10": 0.54,
+        "avg60": 0.43,
+        "avg300": 0.58,
+        "total": 4450844478
+      },
+      "full": {
+        "avg10": 0.42,
+        "avg60": 0.31,
+        "avg300": 0.33,
+        "total": 3304532602
+      }
+    }
+  },
+  "finished_utc": "2026-11-30T11:51:13.406276+00:00"
+}

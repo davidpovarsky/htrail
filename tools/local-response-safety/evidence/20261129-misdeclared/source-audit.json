@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-29T03:16:12.028036+00:00",
+  "runtime_commit": "c7ea21f802ca2294a7a7442f217a4dc2b186462c",
+  "patch_base": "1b9ea133addefc330a1923885cb4e0cb911988dd",
+  "changed_files": [
+    "Tests/HTTrailCoreTests/ResponseSafetyTests.swift",
+    "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+    "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+    "iosapp/RuntimeTests/PurelineLocalDocumentContainmentTests.swift",
+    "tools/local-response-safety/prepare_lab.py"
+  ],
+  "classifier_computation_base": "972c73b3b4013394a46e474b702c4959d863ca78",
+  "classifier_resource_vendor_differences": [],
+  "analyzer_ignores_mime_argument": true,
+  "analyzer_sha256": "6f1c660e84e045d6ae1ce2cc5000b08730d47fe1b027ccb967fc6f119e5419b1",
+  "upstream_certificate_verification_enabled": true,
+  "packet_tunnel_provider_sha256": "2ddc7017a7c55669efa58b77584d334cfd8496255b3021a34050f268c8eb308f",
+  "archive_sha256": "199727b775c94c8e04fcb1bc29d1ef38644dd76089225c32a6d95c722ea264b5"
+}

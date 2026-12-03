@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-30T11:16:23.866695+00:00",
+  "plan_sha256": "965d422902f909222168a38cd506159d1925f15d5dc928b4d8b57e7d5490538c",
+  "actual_forward_maximum": 12,
+  "implicit_warmups": 0,
+  "sessions": [
+    {
+      "kind": "ready",
+      "pid": 4139987,
+      "threads": 1,
+      "startup_ms": 2816.9094445183873,
+      "options": {
+        "intra_op_num_threads": 1,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "start_ticks": 756445570
+    },
+    {
+      "kind": "ready",
+      "pid": 4140138,
+      "threads": 2,
+      "startup_ms": 414.6128501743078,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "providers": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "start_ticks": 756445869
+    }
+  ],
+  "calls": [
+    {
+      "kind": "result",
+      "frame": 0,
+      "threads": 1,
+      "wall_ms": 648.402551189065,
+      "cpu_ms": 643.65252,
+      "output_sha256": "3e830d54dd92032cfb223a8d345fb02399acb08f01b0530961293031c5ab63f7",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 0,
+      "threads": 2,
+      "wall_ms": 434.5190888270736,
+      "cpu_ms": 674.7978400000001,
+      "output_sha256": "3e830d54dd92032cfb223a8d345fb02399acb08f01b0530961293031c5ab63f7",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 1,
+      "threads": 2,
+      "wall_ms": 431.67891073971987,
+      "cpu_ms": 668.3831200000001,
+      "output_sha256": "1004436d46d262a71e4ee79e8fb95285077bdd156bce63f760071f8a6ff31221",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 1,
+      "threads": 1,
+      "wall_ms": 655.7327145710588,
+      "cpu_ms": 645.4894800000002,
+      "output_sha256": "1004436d46d262a71e4ee79e8fb95285077bdd156bce63f760071f8a6ff31221",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 2,
+      "threads": 1,
+      "wall_ms": 654.0398644283414,
+      "cpu_ms": 640.6390800000001,
+      "output_sha256": "fd34555efe122ffd9937e7986d7f2f3500b8e12cc4a14b16af650fa2c2030377",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 2,
+      "threads": 2,
+      "wall_ms": 436.1704168841243,
+      "cpu_ms": 684.4404799999999,
+      "output_sha256": "fd34555efe122ffd9937e7986d7f2f3500b8e12cc4a14b16af650fa2c2030377",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 3,
+      "threads": 2,
+      "wall_ms": 455.92313446104527,
+      "cpu_ms": 696.9918399999999,
+      "output_sha256": "8eaf4c66d8d4b48384e5af45890838ece681b8d14ccf68b19fa4c6690591115a",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 3,
+      "threads": 1,
+      "wall_ms": 640.8358654007316,
+      "cpu_ms": 637.893,
+      "output_sha256": "8eaf4c66d8d4b48384e5af45890838ece681b8d14ccf68b19fa4c6690591115a",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 4,
+      "threads": 1,
+      "wall_ms": 642.938919365406,
+      "cpu_ms": 638.5363599999998,
+      "output_sha256": "314fb76642f496a34ecf4e2be689620ee5ea06ccbceca236ca239cddf7946266",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 4,
+      "threads": 2,
+      "wall_ms": 480.29119800776243,
+      "cpu_ms": 755.2131599999998,
+      "output_sha256": "314fb76642f496a34ecf4e2be689620ee5ea06ccbceca236ca239cddf7946266",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 5,
+      "threads": 2,
+      "wall_ms": 442.96109676361084,
+      "cpu_ms": 698.0432800000003,
+      "output_sha256": "c4c25d27a1f4e3de276afb7d508fe44c980b55589f48b6dbadb778b01036ebd0",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    },
+    {
+      "kind": "result",
+      "frame": 5,
+      "threads": 1,
+      "wall_ms": 670.4367212951183,
+      "cpu_ms": 641.5804800000004,
+      "output_sha256": "c4c25d27a1f4e3de276afb7d508fe44c980b55589f48b6dbadb778b01036ebd0",
+      "output_shape": [
+        1,
+        512
+      ],
+      "output_dtype": "float32"
+    }
+  ],
+  "resource_before": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp32-threads-20261130-01.service",
+    "inheritance": [
+      {
+        "path": "/sys/fs/cgroup/system.slice/pureline-fp32-threads-20261130-01.service",
+        "cpu.max": "150000 100000",
+        "cpu.weight": "1000",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "1073741824",
+        "memory.high": "805306368",
+        "pids.max": "64"
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice",
+        "cpu.max": "max 100000",
+        "cpu.weight": "100",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "max",
+        "memory.high": "max",
+        "pids.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup",
+        "cpu.max": null,
+        "cpu.weight": null,
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": null,
+        "memory.high": null,
+        "pids.max": null
+      }
+    ],
+    "counters": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.peak": "148795392",
+      "memory.current": "148795392",
+      "cpu.stat": "usage_usec 409385\nuser_usec 251675\nsystem_usec 157710\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 20\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+    },
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu_count": 2,
+    "oom_score_adj": "700",
+    "mem_available_bytes": 3581091840
+  },
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "690909184",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "fifth80_access": false,
+  "new_independent_samples": 0,
+  "product_acceptance_claim": false,
+  "completed": true,
+  "comparisons": [
+    {
+      "frame": 0,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 1.0000000000000002
+    },
+    {
+      "frame": 1,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 1.0000000000000002
+    },
+    {
+      "frame": 2,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 1.0000000000000002
+    },
+    {
+      "frame": 3,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 1.0
+    },
+    {
+      "frame": 4,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 1.0
+    },
+    {
+      "frame": 5,
+      "bitwise_equal": true,
+      "maximum_absolute_delta": 0.0,
+      "cosine_similarity": 0.9999999999999998
+    }
+  ],
+  "timings": {
+    "1": {
+      "n": 6,
+      "wall_median_ms": 651.2212078087032,
+      "wall_mean_ms": 652.0644393749535,
+      "cpu_median_ms": 641.1097800000002,
+      "cpu_mean_ms": 641.2984866666668
+    },
+    "2": {
+      "n": 6,
+      "wall_median_ms": 439.56575682386756,
+      "wall_mean_ms": 446.923974280556,
+      "cpu_median_ms": 690.71616,
+      "cpu_mean_ms": 696.31162
+    }
+  },
+  "median_paired_speedup": 1.4958678155028524,
+  "all_outputs_bitwise_equal": true,
+  "children_cleanup": [
+    {
+      "threads": 1,
+      "pid": 4139987,
+      "start_ticks": 756445570,
+      "exitcode": 0,
+      "alive": false
+    },
+    {
+      "threads": 2,
+      "pid": 4140138,
+      "start_ticks": 756445869,
+      "exitcode": 0,
+      "alive": false
+    }
+  ],
+  "finished_utc": "2026-11-30T11:16:34.439163+00:00",
+  "resource_after": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp32-threads-20261130-01.service",
+    "inheritance": [
+      {
+        "path": "/sys/fs/cgroup/system.slice/pureline-fp32-threads-20261130-01.service",
+        "cpu.max": "150000 100000",
+        "cpu.weight": "1000",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "1073741824",
+        "memory.high": "805306368",
+        "pids.max": "64"
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice",
+        "cpu.max": "max 100000",
+        "cpu.weight": "100",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "max",
+        "memory.high": "max",
+        "pids.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup",
+        "cpu.max": null,
+        "cpu.weight": null,
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": null,
+        "memory.high": null,
+        "pids.max": null
+      }
+    ],
+    "counters": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.peak": "776400896",
+      "memory.current": "229277696",
+      "cpu.stat": "usage_usec 9859691\nuser_usec 9151098\nsystem_usec 708593\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 127\nnr_throttled 26\nthrottled_usec 880199\nnr_bursts 0\nburst_usec 0"
+    },
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu_count": 2,
+    "oom_score_adj": "700",
+    "mem_available_bytes": 3444604928
+  },
+  "production_after": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "690909184",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "production_identity_unchanged": true
+}

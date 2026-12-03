@@ -19,9 +19,11 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-asn1.git", from: "1.1.0")
     ],
     targets: [
+        .systemLibrary(name: "CZlib"),
         .target(
             name: "HTTrailCore",
             dependencies: [
+                "CZlib",
                 .product(name: "NIOCore", package: "swift-nio"),
                 .product(name: "NIOPosix", package: "swift-nio"),
                 .product(name: "NIOHTTP1", package: "swift-nio"),

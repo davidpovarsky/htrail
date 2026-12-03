@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "modelInferenceCalls": 0,
+  "controls": [
+    {
+      "control": "exception-before-wait-owned-session",
+      "passed": true,
+      "result": {
+        "alreadyExited": false,
+        "exitCode": -15,
+        "signals": [
+          "SIGTERM"
+        ]
+      }
+    },
+    {
+      "control": "already-exited-child",
+      "passed": true,
+      "result": {
+        "alreadyExited": true,
+        "exitCode": 0,
+        "signals": []
+      }
+    },
+    {
+      "control": "nonowned-group-refused",
+      "passed": true
+    }
+  ]
+}

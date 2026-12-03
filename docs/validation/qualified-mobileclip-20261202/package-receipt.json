@@ -1,0 +1,178 @@
+{
+  "archive": "/Users/m1/builds/_artifacts/pureline-ci-qualified-mobileclip-20261202-convcab85/pureline-mobileclip2-s2-source-qualified-v1.zip",
+  "archiveWriteCalls": 0,
+  "bytes": 71802694,
+  "ciRuns": 0,
+  "files": [
+    {
+      "bytes": 6141,
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+    },
+    {
+      "bytes": 277,
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+    },
+    {
+      "bytes": 336826,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+    },
+    {
+      "bytes": 71397632,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 617,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+    },
+    {
+      "bytes": 943,
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "bytes": 59054,
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    }
+  ],
+  "free_after_bytes": 37862133760,
+  "free_before_bytes": 37933985792,
+  "modelConversions": 0,
+  "modelInferenceCalls": 0,
+  "provenance": {
+    "conversion-receipt.json": {
+      "bytes": 1685,
+      "sha256": "f1f6f84a5f35e98cdae98b700b3b31b1dfbbe735ca6c73268e5b6cf0acecdc08",
+      "source": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-receipt.json"
+    },
+    "environment-receipt.json": {
+      "bytes": 1068,
+      "sha256": "be3490406070aa5862aedde0337f76f987ae9d0550e102e2a6c9e9bdfaeb6ea2",
+      "source": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/environment-receipt.json"
+    },
+    "input-receipt.json": {
+      "bytes": 4380,
+      "sha256": "9bf0bc3770633be6ca6dfd9a3f272539d772d76bb7e17514818278607fbca627",
+      "source": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/input-receipt.json"
+    },
+    "qualification-receipt.json": {
+      "bytes": 3923,
+      "sha256": "6be592e735fecefb8eb31cc121e84c314573cdd2e083efd0d612dc4638be6864",
+      "source": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/qualification-receipt.json"
+    }
+  },
+  "publicationCalls": 0,
+  "schema": 1,
+  "sha256": "250b0879d18f23813641244ec37d69ef69d3f4c408f4098eca192ef3ad4fa0bb",
+  "source_after": [
+    {
+      "bytes": 6141,
+      "mtime_ns": 1795741469000000000,
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+    },
+    {
+      "bytes": 277,
+      "mtime_ns": 1795790442864570746,
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+    },
+    {
+      "bytes": 336826,
+      "mtime_ns": 1795790442615971497,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+    },
+    {
+      "bytes": 71397632,
+      "mtime_ns": 1795790439489329402,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 617,
+      "mtime_ns": 1795791037856777185,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+    },
+    {
+      "bytes": 943,
+      "mtime_ns": 1795790442864225497,
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "bytes": 59054,
+      "mtime_ns": 1795790442831032872,
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 6141,
+      "mtime_ns": 1795741469000000000,
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+    },
+    {
+      "bytes": 277,
+      "mtime_ns": 1795790442864570746,
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+    },
+    {
+      "bytes": 336826,
+      "mtime_ns": 1795790442615971497,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+    },
+    {
+      "bytes": 71397632,
+      "mtime_ns": 1795790439489329402,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 617,
+      "mtime_ns": 1795791037856777185,
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+    },
+    {
+      "bytes": 943,
+      "mtime_ns": 1795790442864225497,
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "bytes": 59054,
+      "mtime_ns": 1795790442831032872,
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    }
+  ],
+  "source_manifest_sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "source_root": "/Users/m1/builds/pureline-wireguard-app-20261127/Vendor/AI-Image-Classifier/AI-Image-Classifier/Models",
+  "source_unchanged": true,
+  "status": "PREPARED_NOT_PUBLISHED",
+  "target": {
+    "asset_name": "pureline-mobileclip2-s2-source-qualified-v1.zip",
+    "new_unique_asset": true,
+    "release_id": 463435210,
+    "repository": "davidpovarsky/htrail",
+    "tag": "pureline-native-assets-20261130"
+  },
+  "utc": "2026-12-02T17:29:36.481370+00:00",
+  "zip_format": {
+    "compression": "ZIP_STORED",
+    "mode": "100644",
+    "order": "lexicographic",
+    "timestamp": "1980-01-01T00:00:00"
+  }
+}

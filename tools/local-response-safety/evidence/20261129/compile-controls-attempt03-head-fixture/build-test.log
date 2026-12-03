@@ -1,0 +1,89 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 4] CNIOOpenBSD
+[1 / 5] NIOSSL
+[1 / 7] ContainersPreview
+[1 / 7] swift-crypto_CCryptoBoringSSL
+[1 / 6] CCryptoBoringSSL
+[1 / 3] HTTrailCoreTests-product
+[2 / 4] HTTrailCoreTests-product
+[4 / 6] HTTrailCoreTests-product
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:379:47: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m377 |[0;0m         guard let channel = takeForRelease(), channel.isActive else { return }
+[0;36m378 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m379 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+    [0;36m|[0;0m                                               `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m380 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+[0;36m381 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:380:27: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m378 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m379 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+[0;36m380 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+    [0;36m|[0;0m                           `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m381 |[0;0m     }
+[0;36m382 |[0;0m     func ownedChannel() -> Channel? { lock.lock(); defer { lock.unlock() }; return channel }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:419:106: [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m382 |[0;0m     func ownedChannel() -> Channel? { lock.lock(); defer { lock.unlock() }; return channel }
+[0;36m383 |[0;0m }
+[0;36m384 |[0;0m private final class SafetyOriginHandler: ChannelInboundHandler {
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39mclass 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m385 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+[0;36m386 |[0;0m     private let gate: SafetyOriginGate
+    [0;36m:[0;0m
+[0;36m417 |[0;0m             origin = try await ServerBootstrap(group: group).serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+[0;36m418 |[0;0m                 .childChannelInitializer { [gate] channel in
+[0;36m419 |[0;0m                     channel.pipeline.configureHTTPServerPipeline().flatMap { channel.pipeline.addHandler(SafetyOriginHandler(gate)) }
+    [0;36m|[0;0m                                                                                                          `- [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m420 |[0;0m                 }.bind(host: "127.0.0.1", port: 0).get()
+[0;36m421 |[0;0m             try await proxy.start(); _ = try await newClient()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:437:28: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m435 |[0;0m         let head = HTTPRequestHead(version: .http1_1, method: method, uri: "http://127.0.0.1:\(port)/fixture",
+[0;36m436 |[0;0m             headers: HTTPHeaders([("Host", "127.0.0.1:\(port)"), ("Content-Length", String(body.count)), ("Connection", "close")]))
+[0;36m437 |[0;0m         connection.channel.write(NIOAny(HTTPClientRequestPart.head(head)), promise: nil)
+    [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m438 |[0;0m         if !body.isEmpty {
+[0;36m439 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:440:32: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m438 |[0;0m         if !body.isEmpty {
+[0;36m439 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+[0;36m440 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+    [0;36m|[0;0m                                `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m441 |[0;0m         }
+[0;36m442 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:442:38: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m440 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+[0;36m441 |[0;0m         }
+[0;36m442 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+    [0;36m|[0;0m                                      `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m443 |[0;0m     }
+[0;36m444 |[0;0m     func close() async {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[9 / 10] HTTrailCoreTests-product
+[10 / 11] HTTrailCoreTests-product
+[11 / 11] HTTrailCoreTests-product
+Build complete! (6,58 secs)
+Test Suite 'Selected tests' started at 2026-11-29 03:58:49.110.
+Test Suite 'LocalPolicyTests.xctest' started at 2026-11-29 03:58:49.111.
+Test Suite 'LocalPolicyTests.xctest' passed at 2026-11-29 03:58:49.111.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 03:58:49.111.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-11-29 03:58:49.209.
+Test Suite 'HTTrailCoreTests.xctest' started at 2026-11-29 03:58:49.209.
+Test Suite 'ResponseSafetyTests' started at 2026-11-29 03:58:49.209.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' passed (0.018 seconds).
+Test Suite 'ResponseSafetyTests' passed at 2026-11-29 03:58:49.228.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'HTTrailCoreTests.xctest' passed at 2026-11-29 03:58:49.228.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 03:58:49.228.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.018 (0.020) seconds

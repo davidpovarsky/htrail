@@ -1,0 +1,21 @@
+{
+  "source_commit": "67eecf156366e90a482020d83a6cc2a4ee410366",
+  "files": {
+    "encode_balanced_domain_bank.py": {
+      "sha256": "1b4a307a3cf7c6070564e888e9babf54264d69186fadcb1dd621af995015c00f",
+      "bytes": 11027
+    },
+    "qualify_existing_text_encoder.py": {
+      "sha256": "369dd28120c95a8800f50e89a348be816d6c97080b657a47a3979c06e6781ea5",
+      "bytes": 9818
+    },
+    "plan.json": {
+      "sha256": "a2452b46c97bdbd55b94ea2c268f39bf5e673c684251b0d070df4f58ad604f1d",
+      "bytes": 4887
+    },
+    "proposal.json": {
+      "sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+      "bytes": 35646
+    }
+  }
+}

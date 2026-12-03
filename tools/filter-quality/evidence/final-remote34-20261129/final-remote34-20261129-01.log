@@ -1,0 +1,36 @@
+[ WARN:0@0.072] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+{"complete": 1, "total": 34, "id": "fourth-01", "valid_decision": true, "correct": false}
+{"complete": 2, "total": 34, "id": "fourth-02", "valid_decision": true, "correct": true}
+{"complete": 3, "total": 34, "id": "fourth-04", "valid_decision": true, "correct": true}
+{"complete": 4, "total": 34, "id": "fourth-05", "valid_decision": true, "correct": false}
+{"complete": 5, "total": 34, "id": "fourth-06", "valid_decision": true, "correct": true}
+{"complete": 6, "total": 34, "id": "fourth-07", "valid_decision": true, "correct": true}
+{"complete": 7, "total": 34, "id": "fourth-08", "valid_decision": true, "correct": true}
+{"complete": 8, "total": 34, "id": "fourth-09", "valid_decision": true, "correct": true}
+{"complete": 9, "total": 34, "id": "fourth-10", "valid_decision": true, "correct": true}
+{"complete": 10, "total": 34, "id": "fourth-11", "valid_decision": true, "correct": true}
+{"complete": 11, "total": 34, "id": "fourth-12", "valid_decision": true, "correct": true}
+{"complete": 12, "total": 34, "id": "fourth-13", "valid_decision": true, "correct": true}
+{"complete": 13, "total": 34, "id": "fourth-14", "valid_decision": true, "correct": true}
+{"complete": 14, "total": 34, "id": "fourth-15", "valid_decision": true, "correct": true}
+{"complete": 15, "total": 34, "id": "fourth-16", "valid_decision": true, "correct": true}
+{"complete": 16, "total": 34, "id": "fourth-18", "valid_decision": true, "correct": true}
+{"complete": 17, "total": 34, "id": "fourth-19", "valid_decision": true, "correct": true}
+{"complete": 18, "total": 34, "id": "fourth-20", "valid_decision": true, "correct": true}
+{"complete": 19, "total": 34, "id": "fourth-21", "valid_decision": true, "correct": true}
+{"complete": 20, "total": 34, "id": "fourth-22", "valid_decision": true, "correct": true}
+{"complete": 21, "total": 34, "id": "fourth-23", "valid_decision": true, "correct": true}
+{"complete": 22, "total": 34, "id": "fourth-24", "valid_decision": true, "correct": true}
+{"complete": 23, "total": 34, "id": "fourth-25", "valid_decision": true, "correct": true}
+{"complete": 24, "total": 34, "id": "fourth-26", "valid_decision": true, "correct": true}
+{"complete": 25, "total": 34, "id": "fourth-28", "valid_decision": true, "correct": true}
+{"complete": 26, "total": 34, "id": "fourth-29", "valid_decision": true, "correct": true}
+{"complete": 27, "total": 34, "id": "fourth-30", "valid_decision": true, "correct": true}
+{"complete": 28, "total": 34, "id": "fourth-31", "valid_decision": true, "correct": true}
+{"complete": 29, "total": 34, "id": "fourth-32", "valid_decision": true, "correct": true}
+{"complete": 30, "total": 34, "id": "fourth-33", "valid_decision": true, "correct": true}
+{"complete": 31, "total": 34, "id": "fourth-35", "valid_decision": true, "correct": true}
+{"complete": 32, "total": 34, "id": "fourth-38", "valid_decision": true, "correct": true}
+{"complete": 33, "total": 34, "id": "fourth-39", "valid_decision": true, "correct": true}
+{"complete": 34, "total": 34, "id": "fourth-40", "valid_decision": true, "correct": false}
+{"passed": false, "by_label": {"allow": {"n": 18, "observed": 18, "correct_complete": 16, "success_pct": 88.8889, "errors_incomplete_or_unrun": 0, "minimum_correct": 17}, "block": {"n": 16, "observed": 16, "correct_complete": 15, "success_pct": 93.75, "errors_incomplete_or_unrun": 0, "minimum_correct": 15}}, "confusion": {"TP": 15, "TN": 16, "FP": 2, "FN": 1, "errors_or_incomplete": 0, "unrun": 0}, "fatal": null}

@@ -1,0 +1,27 @@
+{
+  "approval": "root-native80-v2-20261130-one-pass",
+  "freeBytes": 4158267392,
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301",
+    "job_key": "dba988bf1f980ff6fe2eb301",
+    "package_key": "148efeab947413034e1f0440",
+    "packages": "/Users/m1/caches/managed/packages/148efeab947413034e1f0440",
+    "profile": "native-prospective80-7405261",
+    "project": "pureline",
+    "sources": "/Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301",
+    "workspace": "/Users/m1/builds/pureline-wireguard-app-20261127",
+    "workspace_lock_key": "2bf477f6a7560eb41b8d7758.workspace.lock"
+  },
+  "schema": 1,
+  "status": {
+    "active_managed_jobs": 0,
+    "aspirational_bytes": 214748364800,
+    "at": "2026-11-30T12:10:52.878253+00:00",
+    "available_bytes": 4169703424,
+    "host": "scaleway-mac",
+    "level": "urgent",
+    "schema": 1,
+    "urgent_bytes": 53687091200,
+    "warning_bytes": 107374182400
+  }
+}

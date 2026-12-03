@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "unit": "pureline-body-v6-prepare-20261129-01.service",
+  "properties": "MainPID=0\nResult=exit-code\nExecMainCode=1\nExecMainStatus=203\nMemoryPeak=[not set]\nCPUUsageNSec=2340000\nActiveState=failed\nSubState=failed\n",
+  "stdout": "",
+  "stderr": "",
+  "journal": "Nov 29 02:12:02 torah-social systemd[1]: Started pureline-body-v6-prepare-20261129-01.service - /srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/prepare_body_geometry_replay.py.\nNov 29 02:12:02 torah-social (python)[2780676]: pureline-body-v6-prepare-20261129-01.service: Failed to execute /srv/pureline-poc/.venv/bin/python: Permission denied\nNov 29 02:12:02 torah-social systemd[1]: pureline-body-v6-prepare-20261129-01.service: Main process exited, code=exited, status=203/EXEC\nNov 29 02:12:02 torah-social systemd[1]: pureline-body-v6-prepare-20261129-01.service: Failed with result 'exit-code'.\n",
+  "ubuntu_access_probe": {
+    "code": 0,
+    "stdout": "[{\"path\": \"/srv/pureline-poc/.venv/bin/python\", \"read\": false, \"exec\": false}, {\"path\": \"/srv/pureline-poc/models/nudenet_labels.json\", \"read\": false, \"exec\": false}, {\"path\": \"/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/runtime/runtime-manifest.json\", \"read\": false, \"exec\": false}]\n",
+    "stderr": ""
+  },
+  "python_started": false,
+  "stage_created": false,
+  "actual_model_sessions": 0,
+  "actual_model_forwards": 0,
+  "remedy": "Existing authorized root read plus exact-byte ubuntu-owned new-stage writes; no source permission changes; separate preparation02 unit."
+}

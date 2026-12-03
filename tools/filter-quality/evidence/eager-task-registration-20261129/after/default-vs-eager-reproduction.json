@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T03:32:55.989803+00:00",
+  "source_sha256": {
+    "reproduce_eager_service_budget.py": "fafbc0a2187d882159e2a058c85af3161f286bf7e57af85441cf6185716ce910",
+    "downstream/process_pool.py": "0cd84f910593cd86de4b978b3cae9878a354f1340bfe0ee3a37dc809cc2ffd81",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "sockets": 0,
+  "rows": [
+    {
+      "factory": "default",
+      "workers_ready": true,
+      "dispatch_remaining_before": 99.99999413199839,
+      "finish_remaining_before": 119.99999413199839,
+      "action": "allow",
+      "failure": null,
+      "elapsed_ms": 11.303364997729659,
+      "synthetic_worker_calls": 1,
+      "cache_entries": 1,
+      "metrics": {
+        "retained_request_bytes": 0,
+        "peak_retained_request_bytes": 544,
+        "admitted": 1,
+        "peak_admitted": 1,
+        "active": 0,
+        "peak_active": 1,
+        "completed": 1,
+        "pool_wait_ms_total": 0.018,
+        "worker_ms_total": 11.129,
+        "last_elapsed_ms": 11.147,
+        "parent_cache_bytes": 356,
+        "peak_parent_cache_bytes": 356
+      }
+    },
+    {
+      "factory": "eager",
+      "workers_ready": true,
+      "dispatch_remaining_before": 99.99999447200389,
+      "finish_remaining_before": 119.99999447200389,
+      "action": "allow",
+      "failure": null,
+      "elapsed_ms": 11.218980005651247,
+      "synthetic_worker_calls": 1,
+      "cache_entries": 1,
+      "metrics": {
+        "retained_request_bytes": 0,
+        "peak_retained_request_bytes": 544,
+        "admitted": 1,
+        "peak_admitted": 1,
+        "active": 0,
+        "peak_active": 1,
+        "completed": 1,
+        "pool_wait_ms_total": 0.024,
+        "worker_ms_total": 11.082,
+        "last_elapsed_ms": 11.107,
+        "parent_cache_bytes": 355,
+        "peak_parent_cache_bytes": 355
+      }
+    }
+  ],
+  "worker_cleanup_assertions_completed": true,
+  "interpretation": "Reproduction, not an acceptance pass: warmed-worker dispatch must work under both factories."
+}

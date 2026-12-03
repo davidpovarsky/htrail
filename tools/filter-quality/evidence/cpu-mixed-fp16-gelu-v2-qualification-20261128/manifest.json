@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "archived_utc": "2026-11-28T23:50:47.905222+00:00",
+  "qualification_source_commit": "e048ce591bbdb9271b8c92930a4832256b618f5b",
+  "reviewed_plan_sha256": "f7f972dff50d20c1f6ddaf9fef00e066634d50e19878b05e2a4cd7178ee185bf",
+  "approved_plan_sha256": "99875b4e92635a478b7735851909b38c3159706b1942ba898fcf96c0276830d8",
+  "candidate_model_sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "files": [
+    {
+      "file": "inputs/approved-plan.json",
+      "bytes": 12514,
+      "sha256": "99875b4e92635a478b7735851909b38c3159706b1942ba898fcf96c0276830d8",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-inputs-20261128-01/approved-plan.json"
+    },
+    {
+      "file": "inputs/completion-resource.json",
+      "bytes": 963,
+      "sha256": "186dce1c9952fe2d148b88b335d897b0465f18b3dc04a623e661990470ef4a3e",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-inputs-20261128-01/completion-resource.json"
+    },
+    {
+      "file": "inputs/launch-preflight.json",
+      "bytes": 940,
+      "sha256": "84f7a5fc064e83930b99a841a2a8691394a8b58f4c8a5b07f5ba27a175450bcf",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-inputs-20261128-01/launch-preflight.json"
+    },
+    {
+      "file": "inputs/launch-receipt.json",
+      "bytes": 2390,
+      "sha256": "83fd9764a0441e5c98212cc753fbe5a4add116d9abaf18fb10a19820fdeeae04",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-inputs-20261128-01/launch-receipt.json"
+    },
+    {
+      "file": "inputs/source-preflight.json",
+      "bytes": 5436,
+      "sha256": "e57528b1e2f58c5e5b31c0e6d61d37916b959ea98a7bd917f933ff221600d016",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-inputs-20261128-01/source-preflight.json"
+    },
+    {
+      "file": "run/fp32_before.calls.jsonl",
+      "bytes": 14980,
+      "sha256": "29e7758c8d719745b589e4329b1577d4ce79536af78904cf48b516c9a0563ab9",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/fp32_before.calls.jsonl"
+    },
+    {
+      "file": "run/fp32_before.embeddings.npz",
+      "bytes": 42836,
+      "sha256": "a5fab51b60842b85aa481ee25278fa047937d54b516fb2ac3dd3b8a90e68afe9",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/fp32_before.embeddings.npz"
+    },
+    {
+      "file": "run/fp32_before.json",
+      "bytes": 34169,
+      "sha256": "2a625ba71f869aec1e4909b6f5af148e88d3ca91e34705d965cca3e968fd0204",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/fp32_before.json"
+    },
+    {
+      "file": "run/fp32_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/fp32_before.log"
+    },
+    {
+      "file": "run/fp32_before.supervisor.json",
+      "bytes": 211,
+      "sha256": "5b5022a5f6cb115103eee5271f1b59f74b7cbe37d4a0a4df0fb435d980602545",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/fp32_before.supervisor.json"
+    },
+    {
+      "file": "run/mixed_fp16.embeddings.npz",
+      "bytes": 756,
+      "sha256": "55c113ee7cd3ef709fb94d362702f60c70ccdb27eab0b9faf83aa56afb9f1714",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/mixed_fp16.embeddings.npz"
+    },
+    {
+      "file": "run/mixed_fp16.json",
+      "bytes": 13205,
+      "sha256": "90a179ef0f8bfcd3894ede929bc238ebe3cb4af18330cac27726f218cd5a3cd9",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/mixed_fp16.json"
+    },
+    {
+      "file": "run/mixed_fp16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/mixed_fp16.log"
+    },
+    {
+      "file": "run/mixed_fp16.supervisor.json",
+      "bytes": 210,
+      "sha256": "225f9c39da188cca0c145f44dec19f6c476c06cc904d53d71808f627ccfa0c70",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/mixed_fp16.supervisor.json"
+    },
+    {
+      "file": "run/runner-receipt.json",
+      "bytes": 1563,
+      "sha256": "ba0f4a5edf23a79f3ac235079ad6c1cf28152b3cc431751bc1538d16a790f89f",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-aba-20261128-01/runner-receipt.json"
+    }
+  ],
+  "result": "REJECTED_ZERO_WARMUP_NUMERIC_GATE",
+  "actual_model_sessions": 2,
+  "actual_backend_forward_attempts": 22,
+  "candidate_zero_input_forwards": 1,
+  "candidate_image_forwards": 0,
+  "fp32_after_started": false,
+  "fresh34_run": false,
+  "production_activation": false,
+  "raw_rejected_zero_output_saved": false
+}

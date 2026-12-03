@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-30T12:13:58.868194+00:00",
+  "units": {
+    "pureline-fp16-repaired-inventory-20261130-01.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "pureline-fp16-repaired-inventory-20261130-02.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "graph_rewrites": 0
+}

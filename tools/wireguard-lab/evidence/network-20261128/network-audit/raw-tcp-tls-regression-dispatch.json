@@ -1,0 +1,6 @@
+{
+  "runner_exit": 0,
+  "stdout": "{\"receipt\": \"/mnt/development/projects/pureline-ip-family-audit-20261128/tls-regression/receipt.json\", \"passed\": true, \"controls\": 12}\n",
+  "stderr": "",
+  "policy_sha256": "885bd3b68c98ac482bde458dc82f05258a86534259ca4f382c1042e365dce98a"
+}

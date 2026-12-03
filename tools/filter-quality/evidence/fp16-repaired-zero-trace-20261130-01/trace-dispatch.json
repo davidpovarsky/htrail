@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-30T12:21:03.168124+00:00",
+  "unit": "pureline-fp16-repaired-zero-20261130-01.service",
+  "parent_approval": "Root reviewed executable plan9e108b1b and runnerf4e47b, published canonicalaf5405b and granted exclusive one-session/one-zero slot; no retry",
+  "review_plan_sha256": "9e108b1be70d5581f51bd47019b3faff7a39463ea9b5a61ab619e68634c430df",
+  "execution_plan_sha256": "4b8fd6a33eeec9c4b6031959d0b520a6afffb4b23aa6383dad1b4988eddcc5c0",
+  "only_review_flag_changed": true,
+  "host_mem_available_before_bytes": 3397632000,
+  "free_disk_before_bytes": 690647040,
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ControlGroup": "/system.slice/pureline-poc.service",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "production_original_pid_start": {
+    "pid": 2286638,
+    "start_ticks": "743462794",
+    "uid": 1002,
+    "cmdline": "/srv/pureline-poc/.venv/bin/python /srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml --set flow_detail=0 --set connection_strategy=lazy -q -s /srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/downstream/pureline_addon_candidate.py -s /srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/transport_diagnostics_v2.py ",
+    "cgroup": "0::/system.slice/pureline-poc.service"
+  },
+  "launch_returncode": 0,
+  "launch_stdout": "",
+  "launch_stderr": "Running as unit: pureline-fp16-repaired-zero-20261130-01.service; invocation ID: 4b03b82ee3de4c398e83752a57941950\n",
+  "unit_after_launch": {
+    "MainPID": "133430",
+    "NRestarts": "0",
+    "ControlGroup": "/system.slice/pureline-fp16-repaired-zero-20261130-01.service",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "owned_process_identity": {
+    "pid": 133430,
+    "start_ticks": "756833500",
+    "uid": 1002,
+    "cmdline": "/srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-performance-20261130/tools/filter-quality/trace_repaired_zero.py --plan /srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/execution-plan.json ",
+    "cgroup": "0::/system.slice/pureline-fp16-repaired-zero-20261130-01.service"
+  },
+  "source_commit": "77934a51efb5f08f4cf9d4b4b3d6e5508b9f6231"
+}

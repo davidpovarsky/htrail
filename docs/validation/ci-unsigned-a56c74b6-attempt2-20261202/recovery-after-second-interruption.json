@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T19:28:04.949Z",
+  "lost_cell": "g5:3",
+  "loss_confirmation": "cell belongs to a stale code-mode host generation",
+  "preceding_wait_result": "aborted by user after 30.7s",
+  "last_persisted_checkpoint": "2026-12-02T19:19:18.729Z",
+  "last_reported_state": "attempt2 queued; job143697794173 queued; runner null; steps[]",
+  "runtime_gap": "Last persisted checkpoint to this terminal recovery; no intervening observations are claimed.",
+  "server_reported_job_completed_at": "2026-12-02T19:19:14Z",
+  "server_reported_run_updated_at": "2026-12-02T19:19:21Z",
+  "temporal_note": "The last queued snapshot was received after the server's retrospective job completion timestamp. Both are preserved as API observations; no unobserved execution is inferred.",
+  "replacement_watcher_created": false,
+  "reason": "Recovery read found the run already terminal; no further watcher needed.",
+  "ci_mutations": 0
+}

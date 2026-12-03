@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"phase\": \"inline-routing-29-01\", \"processes\": {\"relay\": 12608, \"proxy\": 12609}, \"started_at\": \"2026-11-29T02:44:17.489911+00:00\", \"route\": \"real encrypted WireGuard, framed datagrams over pinned SSH carrier\"}\n"
+}

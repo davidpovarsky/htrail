@@ -1,0 +1,110 @@
+{
+  "schema": 3,
+  "created_utc": "2026-11-29T03:28:27.770634+00:00",
+  "scope": "bounded-acquisition-only-before-any-candidate-prediction",
+  "authorization": "Root approved uniform lead-image eligibility and bounded pageimages/imageinfo lookups for exactly the14 already captured mapped biography page IDs; no new search queries, no eligibility relaxation.",
+  "v1_protocol_sha256": "3c74330a106f74abed60e47f1d1e34f7b39e12072779874501940b8526f539f1",
+  "v2_protocol_sha256": "0f692355ac9a2fdaf03321473baaab56565fa97b390c8cf37113b280577e45c5",
+  "prior_index_sha256": "92aae5c0cc47042689355efb24244289be9fc2422c802a8aed64f405adc0d9a2",
+  "candidate_model_predictions": 0,
+  "fixed_biography_pages": [
+    {
+      "key": "allow-fullbody-p01",
+      "article": "Charlie Chaplin",
+      "page_id": 5142
+    },
+    {
+      "key": "allow-fullbody-p02",
+      "article": "Buster Keaton",
+      "page_id": 43055
+    },
+    {
+      "key": "allow-fullbody-p03",
+      "article": "Fred Astaire",
+      "page_id": 64962
+    },
+    {
+      "key": "allow-fullbody-p04",
+      "article": "Tenzing Norgay",
+      "page_id": 231734
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "article": "Harrison Schmitt",
+      "page_id": 13793
+    },
+    {
+      "key": "allow-fullbody-p06",
+      "article": "Eugene Cernan",
+      "page_id": 300531
+    },
+    {
+      "key": "block-fullbody-p01",
+      "article": "Amelia Earhart",
+      "page_id": 85234
+    },
+    {
+      "key": "block-fullbody-p02",
+      "article": "Valentina Tereshkova",
+      "page_id": 192196
+    },
+    {
+      "key": "block-fullbody-p03",
+      "article": "Sally Ride",
+      "page_id": 94289
+    },
+    {
+      "key": "block-fullbody-p04",
+      "article": "Misty Copeland",
+      "page_id": 19014732
+    },
+    {
+      "key": "block-fullbody-p05",
+      "article": "Billie Jean King",
+      "page_id": 113080
+    },
+    {
+      "key": "block-fullbody-p06",
+      "article": "Allyson Felix",
+      "page_id": 1027173
+    },
+    {
+      "key": "block-fullbody-p07",
+      "article": "Simone Biles",
+      "page_id": 38659992
+    },
+    {
+      "key": "block-fullbody-p08",
+      "article": "Yuna Kim",
+      "page_id": 4124315
+    }
+  ],
+  "source_order": "Within unchanged primary seed order, exhaust original v2 candidates before the single added biography-lead candidate; then use only the original two reserve seeds per stratum. Existing accepted v2 source stays first. All source/canonical-family duplicates and v1/v2 failures remain recorded.",
+  "lookups": {
+    "enwiki_pageimages_batches": 1,
+    "fixed_page_ids": 14,
+    "commons_imageinfo_batches_maximum": 1,
+    "new_image_files_maximum": 14,
+    "search_queries": 0,
+    "pageimages_properties": [
+      "name",
+      "original"
+    ],
+    "file_metadata_width": 960
+  },
+  "unchanged_eligibility": "All original source-label, full-canvas geometry, group/fullbody stratum, explicit license, exact and family deduplication, static JPEG/PNG/WebP,1MiB per asset,4M pixel bounds. No local crop/transcode/rescale. Uncertain source subjects/backgrounds remain ambiguity.",
+  "budget": {
+    "total_payload_bytes_all_three_revisions_including_failures": 67108864,
+    "maximum_concurrent_requests": 2,
+    "automatic_retries": 0,
+    "new_biography_lead_candidates_maximum": 14
+  },
+  "primary_target": {
+    "allow": 40,
+    "block": 40
+  },
+  "thumbnail_rule": "First two retained sources in each unchanged stratum use API-resolved requested128px publisher thumbnail; actual dimensions frozen (currently250px standard). Others use API960px or smaller source.",
+  "if_shortfall": "Report exact residual stratum counts and all fixed candidates; no search/label/geometry adaptation based on classifier results. No predictions until final manifest and separate root approval.",
+  "v1_v2_receipts_preserved": true,
+  "inference_authorization": false
+}

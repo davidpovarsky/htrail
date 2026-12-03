@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T19:55:20.292691+00:00",
+  "scope": "Frozen public fixture outputs over actual filtered WireGuard HTTP/3; protocol regression, not independent accuracy proof",
+  "fixture_manifest_sha256": "6b08cdece4b3cbab662407ae43a1a711e8fbf5333327d2629c993eb76e30aa9f",
+  "certificate_verification": "required",
+  "readiness": {
+    "verified": true,
+    "runtime_manifest": "b8a401a164b528462f242ddacf86c678884217a99c15feebad197c7748e2f609",
+    "coverage": {
+      "ipv4": "filtered",
+      "ipv6": "unsupported"
+    }
+  },
+  "passed": false,
+  "error_class": "TimeoutError",
+  "finished_utc": "2026-11-28T19:56:22.423427+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "finished_utc": "2026-11-29T02:46:22.325625+00:00",
+  "rows": [
+    {
+      "name": "check_inspection_release.py",
+      "exit_code": 0,
+      "json_files": [
+        "inspection-release-signals.json"
+      ]
+    },
+    {
+      "name": "check_queue_admission.py",
+      "exit_code": 0,
+      "json_files": [
+        "queue-admission-v7.json"
+      ]
+    },
+    {
+      "name": "check_cancellation.py",
+      "exit_code": 0,
+      "json_files": [
+        "cancellation-ack-v1.json"
+      ]
+    }
+  ]
+}

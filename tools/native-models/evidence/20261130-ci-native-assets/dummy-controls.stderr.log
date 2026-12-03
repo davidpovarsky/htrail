@@ -1,0 +1,16 @@
+test_frozen_production_pins (__main__.QualifiedArchiveControls.test_frozen_production_pins) ... ok
+test_inventory_traversal_missing_extra_and_duplicate (__main__.QualifiedArchiveControls.test_inventory_traversal_missing_extra_and_duplicate) ... ok
+test_member_type_compression_length_and_hash (__main__.QualifiedArchiveControls.test_member_type_compression_length_and_hash) ... ok
+test_mocked_authenticated_bounded_download (__main__.QualifiedArchiveControls.test_mocked_authenticated_bounded_download) ... ok
+test_mocked_incomplete_oversized_and_wrong_declared_size (__main__.QualifiedArchiveControls.test_mocked_incomplete_oversized_and_wrong_declared_size) ... ok
+test_numeric_same_repository_only (__main__.QualifiedArchiveControls.test_numeric_same_repository_only) ... ok
+test_outer_hash_length_limit_and_symlink (__main__.QualifiedArchiveControls.test_outer_hash_length_limit_and_symlink) ... ok
+test_public_download_optional_token_and_cooperative_deadline (__main__.QualifiedArchiveControls.test_public_download_optional_token_and_cooperative_deadline) ... ok
+test_redirect_hosts_and_authorization (__main__.QualifiedArchiveControls.test_redirect_hosts_and_authorization) ... ok
+test_unrecognized_existing_package_is_not_replaced (__main__.QualifiedArchiveControls.test_unrecognized_existing_package_is_not_replaced) ... ok
+test_valid_dummy_archive (__main__.QualifiedArchiveControls.test_valid_dummy_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.026s
+
+OK

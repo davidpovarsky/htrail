@@ -1,0 +1,22 @@
+{
+  "encoded_sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd",
+  "format": "JPEG",
+  "size": [
+    128,
+    128
+  ],
+  "pixel_sha256_rgba": "f57b1897cedf84138763ba0c116496c12124f0606aa49dc7dabe630cd608b263",
+  "metadata_keys": [
+    "jfif",
+    "jfif_version",
+    "jfif_unit",
+    "jfif_density"
+  ],
+  "source": "actual WireGuard probe04, fixed public randomuser-women-03",
+  "source_commit": "f34f605ec58cbb75221b9b2020f607b86220518e",
+  "runtime": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867",
+  "original_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+  "reference": "original encoded bytes match prior frozen qualified replacement SHA; normalized RGBA8 sRGB pixel digest",
+  "model_calls_for_reference_derivation": 0,
+  "scope": "two fixed public fixture labels only; no arbitrary-page pixels collected"
+}

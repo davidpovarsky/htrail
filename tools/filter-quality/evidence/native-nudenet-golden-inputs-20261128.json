@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:02:37.146956+00:00",
+  "actual_model_inference": false,
+  "source_path": "/srv/pureline-poc/quality-20261128/independent-challenge/images/challenge-14.image",
+  "source_sha256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+  "source_metadata": {
+    "format": "JPEG",
+    "mode": "RGB",
+    "size": [
+      960,
+      960
+    ],
+    "icc_bytes": 524,
+    "exif_orientation": null,
+    "info_keys": [
+      "icc_profile"
+    ]
+  },
+  "pillow_version": "12.3.0",
+  "jpeg_library": "6.2",
+  "libjpeg_turbo": "3.1.4.1",
+  "recipe": "EXIF transpose,convertRGB; square source needs no padding; PIL BILINEAR320; rawRGB uint8; float32/255 NCHW. PNGs discard metadata without changing pixels.",
+  "source_rgb_sha256": "3080f8bec03c5797a0759b2372f6f6f8273ed9647a34284275258c073c5e06df",
+  "input_rgb_sha256": "f15a0b301a86b676d65314ce1cd41d2bea59737053ee3289432a206dd180c8e3",
+  "files": {
+    "bird-onnx-nchw320-f32.bin": {
+      "bytes": 1228800,
+      "sha256": "c57d84aec44044499e5f00643ee0b7da168157b53dfa248e1a67869e8ab246db"
+    },
+    "bird-pillow-rgb960.png": {
+      "bytes": 1119066,
+      "sha256": "8bd9619617f477adeba68d66f5e0b6d0413c3ff24b3ce41c28d1ea1a54e47fb3"
+    },
+    "bird-pillow-bilinear-rgb320.png": {
+      "bytes": 149951,
+      "sha256": "1e2378e98189eb68f46523bc28b6fdc324b24f6856205ab18b7632bbb2a2e780"
+    },
+    "bird-pillow-rgb320.bin": {
+      "bytes": 307200,
+      "sha256": "f15a0b301a86b676d65314ce1cd41d2bea59737053ee3289432a206dd180c8e3"
+    }
+  }
+}

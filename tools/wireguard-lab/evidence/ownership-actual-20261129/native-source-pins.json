@@ -1,0 +1,8 @@
+{
+  "pypi_metadata_url": "https://pypi.org/pypi/mitmproxy_rs/0.12.15/json",
+  "metadata_sha256": "1293541e3afe1c65bba7495e9b3cbc837d2bf28c50550cce891c1f56d89b32f3",
+  "sdist_sha256": "f1e7e3273a4ba25289a8060e2c7b2bca16d0cd59a25f0b61ca94be7938e88327",
+  "sdist_bytes": 1332240,
+  "installed_native_binary_sha256": "237c6ebcae03bfbd73650d769d9d468df2981e709ea4e35eb276a0fb0a1aead8",
+  "version": "0.12.15"
+}

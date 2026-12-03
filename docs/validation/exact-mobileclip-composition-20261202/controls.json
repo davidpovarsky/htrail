@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-02T17:53:48.561956+00:00",
+  "base": "e74db8a4bdd6328c262bf9d4873e169739ba7ecb",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/test_compose_qualified_mobileclip_source.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_exact_output_reuse_preserves_mtimes_but_still_checks_new_weight (__main__.CompositionControls.test_exact_output_reuse_preserves_mtimes_but_still_checks_new_weight) ... ok\ntest_input_change_during_copy_never_publishes_output (__main__.CompositionControls.test_input_change_during_copy_never_publishes_output) ... ok\ntest_missing_weight_fails_before_materialization (__main__.CompositionControls.test_missing_weight_fails_before_materialization) ... ok\ntest_modified_template_fails_without_output (__main__.CompositionControls.test_modified_template_fails_without_output) ... ok\ntest_output_inside_source_is_rejected (__main__.CompositionControls.test_output_inside_source_is_rejected) ... ok\ntest_unexpected_file_directory_or_symlink_is_rejected (__main__.CompositionControls.test_unexpected_file_directory_or_symlink_is_rejected) ... ok\ntest_unknown_existing_output_is_never_replaced (__main__.CompositionControls.test_unknown_existing_output_is_never_replaced) ... ok\ntest_valid_weight_restores_exact_source_without_changing_inputs (__main__.CompositionControls.test_valid_weight_restores_exact_source_without_changing_inputs) ... ok\ntest_wrong_weight_size_or_hash_never_writes_output (__main__.CompositionControls.test_wrong_weight_size_or_hash_never_writes_output) ... ok\ntest_six_original_files_are_exact_and_weights_remain_external (__main__.ProductionTemplateControl.test_six_original_files_are_exact_and_weights_remain_external) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.230s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/prepare_image_filter_models.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/collect_ios_build_diagnostics.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_hashes": {
+    "scripts/compose_qualified_mobileclip_source.py": "4004c7977ec16c348578dd32479a7ea6ac3d41fe75ff9351cac6a6f91019f656",
+    "scripts/test_compose_qualified_mobileclip_source.py": "80e0acd61e83568e5fa33a982b3b03b54f1330ba9b145b1427bacb7151dbd5a0",
+    "scripts/prepare_image_filter_models.sh": "a0075ec2a1e66b39e5535a4c4f2a6621bfc9a1adcdfabcb2dc676332bb23b300",
+    "scripts/collect_ios_build_diagnostics.sh": "cfaede2cf8f9e517b58afff7c7c889b3a977b833251fd216300c85205cb36dd4"
+  },
+  "modelConversions": 0,
+  "modelInferenceCalls": 0,
+  "status": " M scripts/collect_ios_build_diagnostics.sh\n M scripts/prepare_image_filter_models.sh\n?? scripts/compose_qualified_mobileclip_source.py\n?? scripts/qualified_mobileclip_source/\n?? scripts/test_compose_qualified_mobileclip_source.py\n"
+}

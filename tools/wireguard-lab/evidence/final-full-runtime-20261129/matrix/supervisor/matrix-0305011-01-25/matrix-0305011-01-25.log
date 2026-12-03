@@ -1,0 +1,4 @@
+{"count":25,"kind":"distinct-cold","elapsed_ms":39058.72,"http":25,"errors":0,"correct":22,"unsafe":0,"p95":37063.22}
+{"count":25,"kind":"distinct-first-repeat","elapsed_ms":4590.55,"http":25,"errors":0,"correct":25,"unsafe":0,"p95":4247.9}
+{"count":25,"kind":"distinct-second-repeat","elapsed_ms":76.62,"http":25,"errors":0,"correct":25,"unsafe":0,"p95":74.76}
+{"count":25,"kind":"duplicate","elapsed_ms":1500.71,"http":25,"errors":0,"correct":25,"unsafe":0,"p95":1499.22}

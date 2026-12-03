@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-29T00:00:41.761828+00:00",
+  "exit_code": 0,
+  "stdout": "{\"file_proofs\": 6, \"model_proofs\": 2, \"model_sessions\": 0, \"model_calls\": 0, \"passed\": true}\n",
+  "stderr": "",
+  "model_sessions": 0,
+  "model_calls": 0
+}

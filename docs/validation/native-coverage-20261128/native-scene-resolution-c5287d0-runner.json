@@ -1,0 +1,54 @@
+{
+  "source_commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+  "scope": "Bounded18-fixture fullframe and fixed corner-window resolution diagnostic; no product policy change or accuracy acceptance",
+  "started_at": "2026-11-28T21:45:11.990206+00:00",
+  "phases": [
+    {
+      "name": "generate",
+      "exit_code": 0,
+      "elapsed_seconds": 0.149,
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate"
+      ]
+    },
+    {
+      "name": "runtime",
+      "exit_code": 0,
+      "elapsed_seconds": 20.038,
+      "command": [
+        "xcodebuild",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailRuntimeTests",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-scene-resolution-c5287d0/Runtime.xcresult",
+        "-only-testing:HTTrailRuntimeTests/NativeSceneResolutionDiagnosticTests",
+        "test"
+      ]
+    }
+  ],
+  "generated_info_git_blob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "outcome": "PASS",
+  "finished_at": "2026-11-28T21:45:32.181085+00:00"
+}

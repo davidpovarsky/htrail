@@ -1,0 +1,37 @@
+{
+  "source_commit": "905263d1e4c9aa6a5ae173668929bea03fb65608",
+  "started_utc": "2026-11-28T23:05:04.926817+00:00",
+  "finished_utc": "2026-11-28T23:05:05.113308+00:00",
+  "elapsed_seconds": 0.186511792,
+  "exit_code": 0,
+  "stdout": "/Users/m1/builds/pureline-yolox-coreml-20261128/compiled-v2/PurelineYOLOXNanoDecoded416.mlmodelc/coremldata.bin\n",
+  "stderr": "",
+  "files": [
+    {
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/analytics/coremldata.bin",
+      "bytes": 243,
+      "sha256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f"
+    },
+    {
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/coremldata.bin",
+      "bytes": 536,
+      "sha256": "251c5f4dc007f21a52987102070486b91183d46901eecf9304459f9ae7b88656"
+    },
+    {
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/metadata.json",
+      "bytes": 2129,
+      "sha256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600"
+    },
+    {
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/model.mil",
+      "bytes": 203400,
+      "sha256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233"
+    },
+    {
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/weights/weight.bin",
+      "bytes": 3674688,
+      "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+    }
+  ],
+  "inference_calls": 0
+}

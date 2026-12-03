@@ -1,0 +1,155 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/probe_embedded_routing.py",
+        "--source",
+        "0c906fd843d6b858abfa4bcf712c54211164633a",
+        "--output",
+        "/mnt/development/projects/pureline-inline-routing-20261129-05"
+      ],
+      "elapsed_seconds": 18.985648171044886,
+      "exit": 0,
+      "finished_utc": "2026-11-30T11:21:31.851352+00:00",
+      "label": "routing",
+      "pid": 4153281,
+      "started_utc": "2026-11-30T11:21:12.857233+00:00",
+      "units_after": {
+        "inline-routing-29-05": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      }
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/run_filtered_webkit.py",
+        "--source",
+        "0c906fd843d6b858abfa4bcf712c54211164633a",
+        "--output",
+        "/mnt/development/projects/pureline-webkit-filtered-20261129-03",
+        "--tests",
+        "inline_blocked,misdeclared_blocked",
+        "--purpose",
+        "candidate-acceptance"
+      ],
+      "elapsed_seconds": 44.7556077092886,
+      "exit": 0,
+      "finished_utc": "2026-11-30T11:22:16.623248+00:00",
+      "label": "webkit",
+      "pid": 4154267,
+      "started_utc": "2026-11-30T11:21:31.851795+00:00",
+      "units_after": {
+        "wkfull29-03-inline-blocked": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        },
+        "wkfull29-03-misdeclared-blocked": {
+          "ActiveState": "inactive",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "ExecMainStatus": "0",
+          "FragmentPath": "",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryCurrent": "[not set]",
+          "MemoryHigh": "infinity",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "NRestarts": "0",
+          "Result": "success",
+          "SubState": "dead",
+          "TasksCurrent": "[not set]"
+        }
+      }
+    }
+  ],
+  "finished_utc": "2026-11-30T11:22:16.624121+00:00",
+  "host_after": {
+    "mem_available_bytes": 3340025856,
+    "mem_total_bytes": 12506689536,
+    "memory_psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.01,
+        "avg60": 0.0,
+        "total": 3296498172
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.03,
+        "avg60": 0.0,
+        "total": 4438110623
+      }
+    },
+    "monotonic": 7564808.454719881,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294684672
+  },
+  "host_before": {
+    "mem_available_bytes": 3601428480,
+    "mem_total_bytes": 12506689536,
+    "memory_psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.02,
+        "avg60": 0.0,
+        "total": 3296438522
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.04,
+        "avg60": 0.0,
+        "total": 4438034320
+      }
+    },
+    "monotonic": 7564744.680645131,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294733824
+  },
+  "passed": true,
+  "production_after": {
+    "ActiveState": "active",
+    "MainPID": "2286638",
+    "MemoryCurrent": "690909184",
+    "NRestarts": "2"
+  },
+  "production_before": {
+    "ActiveState": "active",
+    "MainPID": "2286638",
+    "MemoryCurrent": "690909184",
+    "NRestarts": "2"
+  },
+  "production_identity_unchanged": true,
+  "schema": 1,
+  "source": "0c906fd843d6b858abfa4bcf712c54211164633a",
+  "started_utc": "2026-11-30T11:21:12.850012+00:00"
+}

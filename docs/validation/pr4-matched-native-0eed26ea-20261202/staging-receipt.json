@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "owner": "native_release",
+  "state": "staged",
+  "started_at": "2026-12-02T19:44:28.442671+00:00",
+  "head": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+  "tree": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc",
+  "workspace": "/Users/m1/builds/pureline-wireguard-app-20261127",
+  "changed": [
+    {
+      "path": "Sources/HTTrailCore/SharedFlowStore.swift",
+      "new_sha256": "a84fcaeba5e027a1d350516c7d0afa60cb299670e01a8e8035cfdad8e40db8cb",
+      "prior_preserved": true
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "new_sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+      "prior_preserved": true
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "new_sha256": "85fc341f89ccfe7615cedf3509d6f33e87b03a291d3e839c81a4dbf6cebb3fff",
+      "prior_preserved": true
+    },
+    {
+      "path": "scripts/collect_ios_build_diagnostics.sh",
+      "new_sha256": "cfaede2cf8f9e517b58afff7c7c889b3a977b833251fd216300c85205cb36dd4",
+      "prior_preserved": true
+    },
+    {
+      "path": "scripts/compose_qualified_mobileclip_source.py",
+      "new_sha256": "4004c7977ec16c348578dd32479a7ea6ac3d41fe75ff9351cac6a6f91019f656",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/prepare_image_filter_models.sh",
+      "new_sha256": "a0075ec2a1e66b39e5535a4c4f2a6621bfc9a1adcdfabcb2dc676332bb23b300",
+      "prior_preserved": true
+    },
+    {
+      "path": "scripts/prepare_pureline_native_assets.py",
+      "new_sha256": "7c1c49267c00fd23d85d38c668fdd6afd6d1c7a8e2b35c538756cd313e7ba1bf",
+      "prior_preserved": true
+    },
+    {
+      "path": "scripts/prepare_qualified_mobileclip_assets.py",
+      "new_sha256": "0f82e6c60678f873b25d687742484c4cc9132119d4422d506b4e729649229599",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/pureline_native_assets.py",
+      "new_sha256": "a305acfa42fc04b7d42c360e4362c1326919c9cc312a522c9a4ccb5780259d27",
+      "prior_preserved": true
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2-MODEL-LICENSE.md",
+      "new_sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ConversionReport.json",
+      "new_sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "new_sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "new_sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ModelManifest.json",
+      "new_sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/qualified_mobileclip_source/MobileCLIP2S2PromptEmbeddings.json",
+      "new_sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/test_compose_qualified_mobileclip_source.py",
+      "new_sha256": "80e0acd61e83568e5fa33a982b3b03b54f1330ba9b145b1427bacb7151dbd5a0",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/test_prepare_qualified_mobileclip_assets.py",
+      "new_sha256": "42ff6bcb89c142c99a5b60dcaf3e4ee4e1b8942deffad3669522ff0efd34e9a3",
+      "prior_preserved": false
+    },
+    {
+      "path": "scripts/test_pureline_native_assets.py",
+      "new_sha256": "2621658a269542aae5126c8d9a157538f5e9e304631033679de80063056b0888",
+      "prior_preserved": true
+    }
+  ],
+  "removed": [],
+  "preserved_r3_binaries": [
+    {
+      "source": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/HTTrailiOS",
+      "preserved": "retained-r3-binaries/HTTrailiOS.app/HTTrailiOS",
+      "bytes": 40216,
+      "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a"
+    },
+    {
+      "source": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/HTTrailiOS.debug.dylib",
+      "preserved": "retained-r3-binaries/HTTrailiOS.app/HTTrailiOS.debug.dylib",
+      "bytes": 64938888,
+      "sha256": "69c6685f5cba8cb96eff6e0f99bc3e56279739daa89d0ceb1b89ebc0f6793916"
+    },
+    {
+      "source": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/__preview.dylib",
+      "preserved": "retained-r3-binaries/HTTrailiOS.app/__preview.dylib",
+      "bytes": 16760,
+      "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5"
+    },
+    {
+      "source": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailUITests-Runner.app/PlugIns/HTTrailUITests.xctest/HTTrailUITests",
+      "preserved": "retained-r3-binaries/HTTrailUITests-Runner.app/PlugIns/HTTrailUITests.xctest/HTTrailUITests",
+      "bytes": 452816,
+      "sha256": "86224013d5234d9ae5dd6ac4482ff7b2a1860f902f354462048387684c7c04f1"
+    }
+  ],
+  "verified_files": 209,
+  "manifest_sha256": "0cb1e47939293893dbd02b030080f07ace4c975df4e7739093a56a0ca7d7cd25",
+  "free_after": 16318345216,
+  "finished_at": "2026-12-02T19:44:28.588850+00:00",
+  "generation_command": [
+    "/opt/homebrew/bin/xcodegen",
+    "generate"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source_commit": "3cc9b555320c94730b56c06addf647626e3b1daf",
+  "previous_source_commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+  "verified_ios_blobs": 75,
+  "info_generated_blob_exception": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "files": [
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "sha256": "e8a38aed76a6cdde71fc7408dbbb9dcbcb537a0c5858a1deb8ac436822237434"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptExperimentSupport.swift",
+      "sha256": "c31a5381d1b9cd5f19b71f7a0f49c70df664aa7a5196d7c4347b9f1a55ae6aad"
+    },
+    {
+      "path": "iosapp/project.yml",
+      "sha256": "2cf636b950639171ad269d262e2f4164129ef9f2c303fe402564681c3f2e932b"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "vendor-reference.json",
+      "sha256": "4cde2ddd1e8e1a72d88682ed2a7841a61f50e493a737de567b0b831f70d77ec1"
+    },
+    {
+      "path": "ExperimentalBalancedDomainPromptEmbeddings.json",
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+    }
+  ],
+  "free_before": 17096118272,
+  "at": "2026-11-28T22:18:17.835281+00:00"
+}

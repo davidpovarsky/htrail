@@ -1,0 +1,1 @@
+{"affinity": [0], "limits": {"RLIMIT_AS": [201326592, 201326592], "RLIMIT_CPU": [10, 10], "RLIMIT_FSIZE": [262144, 262144], "RLIMIT_NOFILE": [64, 64]}, "pid": 5, "real_identity": {"euid": 1000, "gid": 1000, "uid": 1000}}

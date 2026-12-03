@@ -1,0 +1,96 @@
+{
+  "phase": "baseline",
+  "product_source": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored",
+  "inputs": [
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/Sources/HTTrailCore/Model/Flow.swift",
+      "sha256": "fbda15c830d710e6437d77ca60995a7b2710e037a0e1b6cd201908c1ebd8f5de",
+      "bytes": 6380,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/Sources/HTTrailCore/AppGroup.swift",
+      "sha256": "7820e27c14bfd29bb970aba7338a86573aa0042b40bf57a44922624105614b9c",
+      "bytes": 1241,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/Sources/HTTrailCore/SharedFlowStore.swift",
+      "sha256": "0b262db81536e4645dece4effc0da982ffcfae210bca3d82fca17d1bdab8385c",
+      "bytes": 3176,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "sha256": "12476ba5a4543d346d8d23e34389cfc1c32becafa094d102955527deb1a30c31",
+      "bytes": 6947,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "bytes": 1432,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/FlowClearProbe.swift",
+      "sha256": "e9dccf18652e2839b98da79f38b756e87e020224b4789c44b3d1bbdaed8d29a9",
+      "bytes": 2713,
+      "kind": "synthetic-process-probe"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Tests/HTTrailCoreTests/SharedFlowClearRegressionTests.swift",
+      "sha256": "d3956042c3ae4555e02cda3bec7ee20eb2b09359665a4787fe4b30bc87406868",
+      "bytes": 6417,
+      "kind": "new-core-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/BoundedFlowClearRegressionTests.swift",
+      "sha256": "7f3c0a02d6e24579c56f0ad4e5ffcbcc4416776613aede4e8591db64340f4b0a",
+      "bytes": 4326,
+      "kind": "new-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/FlowClearProcessTests.swift",
+      "sha256": "08f01653b5db3f4c572c739c550d8ac0ceb277582cccb274860685a582aadbe3",
+      "bytes": 4233,
+      "kind": "new-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/Tests/HTTrailCoreTests/FeatureTests.swift",
+      "sha256": "d3db323837af2d9c8e7ad95d9591ab7ead62150c5c89b18b8e9a589e31d0164b",
+      "kind": "existing-test-source",
+      "selected_declaration_sha256": "dfd173b4f06160942e3bf65d80a9f9c765d8de6567ba9eef1313b67c0eecee41"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored/iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "kind": "existing-test-source",
+      "selected_declaration_sha256": "61f1487aa2e9db6c3d145b32073fc08b1f48d3f4254426c23fa03bc70f7b344e"
+    }
+  ],
+  "scope": "Five exact product files in a focused native fixture; not a full HTTrailCore or app build",
+  "network": "No application network operations; no package dependencies",
+  "swift_language_mode": 5,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--build-tests",
+        "--package-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/baseline/fixture",
+        "--scratch-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/baseline/swift-build"
+      ],
+      "cwd": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/baseline/fixture",
+      "exit_code": 1,
+      "seconds": 6.74,
+      "log": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence/baseline/build.log",
+      "log_sha256": "a4b776d8f594cfd338f089c20f671e916f5fc50c51f274e3f695a5e63aaddf38"
+    }
+  ],
+  "status": "INCOMPLETE",
+  "harness_sha256": "d6bba2f4e8fb795de9b68d4d2d21361aa28277aee2f1696a527d2846a24b6107"
+}

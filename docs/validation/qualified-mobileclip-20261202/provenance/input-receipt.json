@@ -1,0 +1,153 @@
+{
+  "stage": "fetch-pinned-source-checkpoint",
+  "started_utc": "2026-11-27T14:39:06.806127+00:00",
+  "free_before_bytes": 5386932224,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "init",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/apple/ml-mobileclip.git"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "aecfb5453d022e9deff12f81a150ea8f35194baa"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "init",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/mlfoundations/open_clip.git"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "54c9754a94baacac5b2d9b1c76318078d48912af"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip",
+        "apply",
+        "--check",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip/mobileclip2/open_clip_inference_only.patch"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip",
+        "apply",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/ml-mobileclip/mobileclip2/open_clip_inference_only.patch"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/uv",
+        "pip",
+        "install",
+        "--python",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/bin/python",
+        "--no-cache",
+        "--no-deps",
+        "-e",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/open_clip"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-source/tools/MobileCLIPConversion/download_model.sh",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/checkpoint"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_tool_hashes": {
+    "download_model.sh": "6f594d9eacaa4d7407ce45c187a1907ad53ed9589e76c4d5ce724e597ac68265",
+    "inspect_mil_program.py": "7b5116dc386c77f18245de5b04f7d8c748e9d722cd23a72e7f98a1870b315166",
+    "requirements.txt": "42e921aef6e5a084fe3bd66bcc5f63fdd65b555da928a90925b8f8a57d45708e",
+    "README.md": "d7d83a511b212f39f415484c00c735513fc3763ca7e1e1b2e0326f62bb48b07c",
+    "MODEL_LICENSE.md": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef",
+    "convert_mobileclip2_s2.py": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d",
+    "verify_conversion.py": "e55600060d8aa63b8944b46fba24aa7f90064c582c90b6574bcb95c6a6703b09",
+    "write_manifest.py": "294f127b4a6b60e427dbb79529c9b18111984edf1665e003158fdbbedc4ad4a5",
+    "export_partial_image_encoder.py": "9ad489cbab8b068aa64b20cc572dd45ffd432e2292cee4a62b61c966a31e3817",
+    "model_manifest.json": "db04b8ae0dfc1dcf0a88154c8a38a6a4a1f6c970ea5f63ae4ea42a574dc1bf72"
+  },
+  "status": "passed",
+  "checkpoint_sha256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f",
+  "checkpoint_bytes": 398071149,
+  "free_after_bytes": 4943515648,
+  "finished_utc": "2026-11-27T14:39:16.758408+00:00"
+}

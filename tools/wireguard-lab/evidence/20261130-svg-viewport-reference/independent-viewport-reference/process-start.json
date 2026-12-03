@@ -1,0 +1,11 @@
+{
+  "pid": 27622,
+  "started_utc": "2026-11-30T12:39:34.280994+00:00",
+  "command": [
+    "/Users/m1/builds/pureline-svg-viewport-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels",
+    "--plan",
+    "/Users/m1/builds/pureline-svg-viewport-calibration-20261130/plan.json",
+    "--output",
+    "/Users/m1/builds/pureline-svg-viewport-calibration-20261130/render-attempt-01"
+  ]
+}

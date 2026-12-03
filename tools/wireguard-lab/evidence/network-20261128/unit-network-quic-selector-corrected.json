@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-network-20261128/deploy/pureline-wireguard-20261128/check_network_controls.py",
+    "ProtocolPolicyTests.test_fast_refusal_only_for_selected_quic_in_tcp_mode"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_fast_refusal_only_for_selected_quic_in_tcp_mode (__main__.ProtocolPolicyTests.test_fast_refusal_only_for_selected_quic_in_tcp_mode) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\n",
+  "utc": "2026-11-28T19:04:01.198131+00:00",
+  "source_sha256": {
+    "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+    "pureline_quic_fallback.py": "ba19fbcdfd73fe0c3c5e9ea6016478c3da26c0907e6c08332a5418a8ed3a9f47",
+    "check_quic_fallback.py": "a85748d0e2746b0009a13c6a0ff4e9ceedd00f79a31945c3742cc4b4ef42cb51",
+    "check_network_controls.py": "b6ef30ff1feedd54f22df90b0662fd10814738ce1d837bfac777a46347ea5f5d",
+    "network_policy.py": "6cfce6e6ea73898bd1f89c96d78c11d5ab84d191a41d34329d729b5eeb86615b",
+    "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463"
+  }
+}

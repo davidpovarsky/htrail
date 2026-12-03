@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "test_sha256": "557d6937d6b34583c7538a306eb35677ec8377f431b0acc3b640e9e6f14d3e3b",
+  "repair_sha256": "a34480eeee7dffa8f808b747617c970873323eb10af43b9ec313fdb1fd88d84e",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.028s\n\nOK\n",
+  "model_sessions": 0,
+  "model_forwards": 0
+}

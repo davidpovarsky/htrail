@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-30T12:48:34.570587+00:00",
+  "distributionIdentitySummary": [
+    "0 valid identities found"
+  ],
+  "helperSequenceExit": 0,
+  "privateMaterialPrinted": false,
+  "schema": 1,
+  "scope": "existing shared signing helper and public identity readiness only; no signing, archive or upload",
+  "signingConcurrentProcessCount": 0
+}

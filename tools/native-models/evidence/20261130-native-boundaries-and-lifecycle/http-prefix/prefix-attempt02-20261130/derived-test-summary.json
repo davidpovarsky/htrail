@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "source_commit": "5b672216cb3d4cdac6c2f50a4773b62db1cc0774",
+  "derived_from_retained_log_without_reexecution": true,
+  "original_runner_parser_failure_preserved": true,
+  "distinct_cases": [
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterAndSVGBothRequireBoundedInspectionBeforeDelivery",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause",
+      "passed"
+    ],
+    [
+      "LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testAggregateAndOwnerCapsReleaseOnAllOwnedDestructionPaths",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testCodecIntersectionRespectsQValuesAndOffCallerCanPreserveOriginal",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testCompressedBombAndUnknownEncodingDoNotBecomeOriginalStreams",
+      "failed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testCompressedImageDecodedBodyAndEndIntegrityAreBounded",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testDeadlineIsImmutableAcrossProgressAndTinyPrefixFragments",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testEverySplitOfRasterAndSVGSignaturesRequiresInspection",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testNonImageEncodedPrefixIsByteIdenticalAndNotAnImageVerdict",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testPrologLimitAndMalformedUTF16CannotReleaseUnclassifiedOriginal",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.RequiredImagePrefixTests testTruncatedAndConcatenatedCompressedImagesCannotComplete",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testCompressedMisdeclaredAndDeclaredImageInspectExactDecodedBytes",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testDisabledCapturePreservesExactAcceptEncodingAndBody",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testEncodedNonImageStreamsExactBytesBeforeCompletionAndPreservesPolicies",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testHeaderlessImagePrefixWithholdsHeadForAbsentEmptyAndWildcardIntent",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testPendingPrefixDisconnectAndStalledOriginReleaseOwners",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testRequiredPrefixMissingInspectorAndUnknownEncodingAreSafe",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testSyntheticHeaderlessImageCannotBypassCommonFinalPrefixPolicy",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe",
+      "passed"
+    ],
+    [
+      "HTTrailCoreTests.ResponseSafetyTests testThirtyTwoCriticalResourcesStreamBeforeOriginCompletion",
+      "passed"
+    ]
+  ],
+  "tests": 49,
+  "failed": [
+    "HTTrailCoreTests.RequiredImagePrefixTests testCompressedBombAndUnknownEncodingDoNotBecomeOriginalStreams"
+  ],
+  "passed": false
+}

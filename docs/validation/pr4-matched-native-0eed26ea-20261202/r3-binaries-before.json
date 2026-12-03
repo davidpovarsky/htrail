@@ -1,0 +1,22 @@
+{
+  "HTTrailiOS.app/HTTrailiOS": {
+    "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a",
+    "mtime_ns": 1796223147718966784,
+    "size": 40216
+  },
+  "HTTrailiOS.app/HTTrailiOS.debug.dylib": {
+    "sha256": "69c6685f5cba8cb96eff6e0f99bc3e56279739daa89d0ceb1b89ebc0f6793916",
+    "mtime_ns": 1796223147625911331,
+    "size": 64938888
+  },
+  "HTTrailiOS.app/__preview.dylib": {
+    "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5",
+    "mtime_ns": 1796222650436834280,
+    "size": 16760
+  },
+  "HTTrailUITests-Runner.app/PlugIns/HTTrailUITests.xctest/HTTrailUITests": {
+    "sha256": "86224013d5234d9ae5dd6ac4482ff7b2a1860f902f354462048387684c7c04f1",
+    "mtime_ns": 1796223371803564833,
+    "size": 452816
+  }
+}

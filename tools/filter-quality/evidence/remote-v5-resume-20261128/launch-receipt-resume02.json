@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-28T21:26:39.879027+00:00",
+  "unit": "pureline-v5-acceptance-20261128-02",
+  "written": [
+    {
+      "name": "preflight_v5_continuation.py",
+      "bytes": 5198,
+      "sha256": "32afc8f5b00c6d866f0907eec8da658c2d9f9c03928a8127f1044222c3633846"
+    },
+    {
+      "name": "run_v5_continuation.py",
+      "bytes": 8053,
+      "sha256": "a8ef999a2f1fe2cc415bcc8fade434656dd07aece6d2f336c63b84a08ec68040"
+    },
+    {
+      "name": "remote-v5-continuation-prepared-20261128.json",
+      "bytes": 16686,
+      "sha256": "6246bf33df24b1723009d5fd7bf31e7f4878a00e800bc509f12677d521a03842"
+    }
+  ],
+  "argv": [
+    "systemd-run",
+    "--unit=pureline-v5-acceptance-20261128-02",
+    "--service-type=exec",
+    "--uid=chatgpt-agent",
+    "--gid=chatgpt-agent",
+    "--property=RemainAfterExit=yes",
+    "--property=CPUAccounting=yes",
+    "--property=MemoryAccounting=yes",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "--setenv=PYTHONNOUSERSITE=1",
+    "--property=CPUQuota=100%",
+    "--property=MemoryMax=1G",
+    "--property=MemoryHigh=768M",
+    "--property=OOMScoreAdjust=700",
+    "--property=OOMPolicy=stop",
+    "--property=TasksMax=128",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=15s",
+    "--property=RuntimeMaxSec=45min",
+    "/srv/pureline-poc/.venv/bin/python",
+    "/srv/pureline-poc/quality-20261128/v5-continuation-inputs-02-20261128/run_v5_continuation.py",
+    "--plan",
+    "/srv/pureline-poc/quality-20261128/v5-continuation-inputs-02-20261128/remote-v5-continuation-prepared-20261128.json",
+    "--preflight-script",
+    "/srv/pureline-poc/quality-20261128/v5-continuation-inputs-02-20261128/preflight_v5_continuation.py",
+    "--cpu-slot-label",
+    "root-explicit-grant-after-network-release-20261128T212032Z"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-v5-acceptance-20261128-02.service; invocation ID: 948dfa3be5544e01a89ca5ae16740022\n"
+}

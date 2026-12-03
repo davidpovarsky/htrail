@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T03:13:03.664457+00:00",
+  "finished_utc": "2026-11-29T03:13:04.178732+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "check_final_acceptance_contract",
+    "check_final_acceptance_runner",
+    "check_v6_load_expectations",
+    "check_load_expectations"
+  ],
+  "methods": 55,
+  "returncode": 0,
+  "log_sha256": "2d70aa9b0c903f7bd74f2a710a7e9df1e5e84aba4a85b8fcff8258346bbce515",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "listeners": 0,
+  "source_sha256": {
+    "final_acceptance_contract.py": "564a7687e2839dab313c8418ef9e73932c1a0021cad150d543ccb86a32408ce0",
+    "lab_cancellation_observer.py": "ae2b5eca8d94c8f31ab5f3f56f3604fe35b0146a791a221b80282929308b5fe2",
+    "run_final_acceptance.py": "19185fa159b126b07b072f4c2c3d665eb86d50a083bc50ecd04290144d6792e2",
+    "prepare_v6_load_expectations.py": "170ef3e9b02ed9778d1a527f7d580a3bd66c6547ffd2f38d452c3a0c1dfa0d57",
+    "check_final_acceptance_contract.py": "83caf69fc90b46382e11f00525c6f95d4d9babe7900e40f79e725c3cc4b7d532",
+    "check_final_acceptance_runner.py": "0def652a17b5124d3f4fd6684a8fbd4ab5afa46db682830664bac5ccbf2b063e",
+    "check_v6_load_expectations.py": "1929a48c68c8e70c6b8c43db7cf4256786caf4c50ddf1405de72bc96bb2ccefc"
+  }
+}

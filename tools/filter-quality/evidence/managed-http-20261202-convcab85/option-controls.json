@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "controls": [
+    "missing-option-preserves-default-factory",
+    "explicit-true-preserves-default-factory",
+    "invalid-flag-types-rejected",
+    "only-qualified-scheduling-options-set",
+    "non-cpu-rejected-before-constructor",
+    "overlap-rejected",
+    "factory-restored",
+    "actual-pinned-constructor-failure-no-fallback-restored"
+  ],
+  "passed_count": 8,
+  "real_native_constructors": 0,
+  "real_model_forwards": 0
+}

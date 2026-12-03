@@ -1,0 +1,44 @@
+{
+  "analysis_kind": "source-and-retained-evidence-only",
+  "causal_fix_claim": false,
+  "navigation_limit": "The repeat navigation did not commit and has separately recorded upstream transport errors; no causal equivalence with either image failure is established.",
+  "new_model_executions": 0,
+  "new_public_requests": 0,
+  "observed": {
+    "completed_pipeline_inspections": 82,
+    "image_pipeline_failure": 2,
+    "inspection_timeout": 1,
+    "oom_events": 0,
+    "worker_failure": 1,
+    "worker_reported_module_failures": 0
+  },
+  "phase_retention": "Existing candidate stores acquisition directly or pool callback phase in flow.metadata; the frozen collection does not archive per-flow terminal metadata.",
+  "retained_evidence_limit": "The aggregate enum does not establish which timeout phase or worker failure origin occurred. Completed image events do not cover every pre-completion failure; worker stderr is discarded by the existing worker launcher.",
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "schema": 1,
+  "source": "58f11f3551b9acc1ba46d89d0819316832084d7f",
+  "source_files": {
+    "pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+    "process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+    "pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+    "pureline_addon_v2.py": "c9dc37a5bc0bc637a233e51018efdf4e5787c97af1311988bf6d4d5d6a2ec761",
+    "pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae"
+  },
+  "timeout_phase_origins": [
+    "acquisition",
+    "dispatch",
+    "service",
+    "pool-queue",
+    "execution"
+  ],
+  "worker_failure_scope": [
+    "closed pool or slot",
+    "readiness",
+    "protocol mismatch or invalid response",
+    "stale response identity",
+    "overlap",
+    "sanitized pipeline failure",
+    "transport exception"
+  ]
+}

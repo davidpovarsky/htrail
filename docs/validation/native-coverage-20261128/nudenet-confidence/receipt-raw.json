@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "run_exit": 0,
+  "elapsed": 0.8272199630737305,
+  "platform": "macOS standalone, not iOS simulator acceptance",
+  "source_sha256": "794b4a7c5d53b09a97fa4e1d1a860bb2f2c376e3c0973062ced38da86d8c6fc6",
+  "archive_sha256": "8b3ed2529178abf1649c70f67fc8591b4e720df22a2cdf320c5e6c4f576d624c",
+  "free_after": 25330790400
+}

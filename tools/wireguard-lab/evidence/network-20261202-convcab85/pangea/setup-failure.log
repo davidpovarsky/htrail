@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/probe_pangea_two_threads.py", line 185, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/probe_pangea_two_threads.py", line 55, in main
+    before = resources()
+             ^^^^^^^^^^^
+  File "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/probe_pangea_two_threads.py", line 30, in resources
+    return {"cgroup": str(root), "values": {name: (root / name).read_text().strip() for name in names},
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/system.slice/pureline-pangea-intra2-20261202-convcab85-01.service/cpuset.cpus.effective'

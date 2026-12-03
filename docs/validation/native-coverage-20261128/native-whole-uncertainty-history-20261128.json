@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "readAtUTC": "2026-11-28T21:49:45.739851+00:00",
+  "scope": "Read-only pinned-source history; no model run or product policy edit",
+  "htrailHistoryShallow": false,
+  "vendorCheckoutHistoryShallow": true,
+  "githubCommitKeywordSearches": [
+    {
+      "query": "whole",
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "returnedCommits": 0
+    },
+    {
+      "query": "uncertain",
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "returnedCommits": 0
+    }
+  ],
+  "searchLimit": "Empty keyword searches and a shallow Vendor checkout do not prove absence of earlier intent or unseen user decisions. Htrail source history is not shallow.",
+  "files": [
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "d58f91677455ebae7e353d08e6907bfc9fb159de",
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "gitBlob": "47816cd23627347f1b3ca8aef3b1f9fc61c3af2f",
+      "sha256": "9b732930056ce869a61f409942e9000d70a7686999d8e1dcac464269f3ee3f9f",
+      "lineCount": 77,
+      "excerpts": [
+        {
+          "firstLine": 47,
+          "lastLine": 50,
+          "text": "    /// Runs the complete original image-safety pipeline. The current blocking\n    /// decision intentionally uses the classifier app's existing standard\n    /// NudeNet policy only; MobileCLIP2 still runs and its evidence is returned,\n    /// but no new woman-score threshold is invented by the integration layer."
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "03fa9206eb3140a83ca2b3c703cab1e9f3f69123",
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "gitBlob": "a36c705f8e46210fe90cff8a2c24a2769bf71c20",
+      "sha256": "0b74779783fb7d5a3a1b73cd620335fe7770b1bf505a85df2b377462a792e310",
+      "lineCount": 201,
+      "excerpts": [
+        {
+          "firstLine": 70,
+          "lastLine": 84,
+          "text": "    public static let builtIn = PurelineFilterConfiguration(\n        schemaVersion: 1,\n        name: \"combined-default\",\n        enabled: true,\n        models: Models(mobileCLIP2: true, nudeNet: true),\n        personDetection: PersonDetection(\n            enabled: true, useFaceFallback: true, useWholeImageFallback: true,\n            maximumPersonCrops: 12, horizontalCropPadding: 0.15, verticalCropPadding: 0.20\n        ),\n        mobileCLIP2Policy: MobileCLIP2Policy(\n            womanMinScore: 0.42, womanMinMarginOverMan: 0.10,\n            faceFallbackWomanMinScore: 0.48, wholeImageFallbackWomanMinScore: 0.58,\n            uncertainMinScore: 0.90, blockWomanWithoutMarginIfScoreAtLeast: 0.70\n        ),\n        nudeNet: NudeNet(runFullImage: true, runPersonCrops: true, thresholds: ["
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "1c172f5265ef2d1de8c9b6ad2b938bb15ffcea34",
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "gitBlob": "f4933bb0d844abf4f682eaa8731a9017f91c6b2f",
+      "sha256": "698713ffc1538fe27136db065de568be3feee643d787933f9139908e4b2498ba",
+      "lineCount": 259,
+      "excerpts": [
+        {
+          "firstLine": 23,
+          "lastLine": 34,
+          "text": "public nonisolated enum PurelineImageSafetyPolicy {\n    public static func mobileCLIPBlocks(_ evidence: PurelineMobileCLIPEvidence, policy: PurelineFilterConfiguration.MobileCLIP2Policy) -> Bool {\n        let threshold: Double\n        switch evidence.source {\n        case \"faceFallback\": threshold = policy.faceFallbackWomanMinScore\n        case \"wholeImageFallback\": threshold = policy.wholeImageFallbackWomanMinScore\n        default: threshold = policy.womanMinScore\n        }\n        return evidence.woman >= policy.blockWomanWithoutMarginIfScoreAtLeast\n            || (evidence.woman >= threshold && evidence.woman - evidence.man >= policy.womanMinMarginOverMan)\n            || evidence.uncertain >= policy.uncertainMinScore\n    }"
+        },
+        {
+          "firstLine": 169,
+          "lastLine": 175,
+          "text": "            detections = try humanDetector.detect(in: decoded, orientation: .up)\n            if detections.isEmpty && config.personDetection.useFaceFallback {\n                detections = try humanDetector.detectFaces(in: decoded, orientation: .up)\n            }\n            if detections.isEmpty && config.personDetection.useWholeImageFallback {\n                detections = [HumanDetection(id: UUID(), confidence: 0, boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]\n            }"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "1c172f5265ef2d1de8c9b6ad2b938bb15ffcea34",
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "gitBlob": "bddae01452e2b27966f56ed1e5cf20b78a29a9df",
+      "sha256": "c2965433763a9ab449635f92c1b5391574d6b6667d457c592bdd2b73f9885754",
+      "lineCount": 340,
+      "excerpts": [
+        {
+          "firstLine": 208,
+          "lastLine": 220,
+          "text": "    func testCombinedPolicyMatchesCrossPlatformORSemantics() {\n        let config = PurelineFilterConfiguration.builtIn\n        let woman = PurelineMobileCLIPEvidence(source: \"humanRectangle\", woman: 0.50, man: 0.20, uncertain: 0)\n        let allowPerson = PurelineMobileCLIPEvidence(source: \"humanRectangle\", woman: 0.41, man: 0.20, uncertain: 0)\n        let nude = PurelineNudeNetEvidence(label: \"FEMALE_BREAST_EXPOSED\", confidence: 0.31)\n        XCTAssertTrue(PurelineImageSafetyPolicy.blocks(mobileCLIP: [woman], nudeNet: [], configuration: config))\n        XCTAssertTrue(PurelineImageSafetyPolicy.blocks(mobileCLIP: [allowPerson], nudeNet: [nude], configuration: config))\n        XCTAssertFalse(PurelineImageSafetyPolicy.blocks(mobileCLIP: [allowPerson], nudeNet: [], configuration: config))\n        XCTAssertTrue(PurelineImageSafetyPolicy.mobileCLIPBlocks(.init(source: \"humanRectangle\", woman: 0.1, man: 0.1, uncertain: 0.91), policy: config.mobileCLIP2Policy))\n        XCTAssertFalse(PurelineImageSafetyPolicy.mobileCLIPBlocks(.init(source: \"humanRectangle\", woman: 0.50, man: 0.45, uncertain: 0), policy: config.mobileCLIP2Policy))\n        XCTAssertTrue(PurelineImageSafetyPolicy.mobileCLIPBlocks(.init(source: \"faceFallback\", woman: 0.49, man: 0.20, uncertain: 0), policy: config.mobileCLIP2Policy))\n        XCTAssertTrue(PurelineImageSafetyPolicy.mobileCLIPBlocks(.init(source: \"wholeImageFallback\", woman: 0.59, man: 0.20, uncertain: 0), policy: config.mobileCLIP2Policy))\n        XCTAssertTrue(PurelineImageSafetyPolicy.mobileCLIPBlocks(.init(source: \"humanRectangle\", woman: 0.71, man: 0.70, uncertain: 0), policy: config.mobileCLIP2Policy))"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "dd872a8cbdb67c418d40a9459591fd6fc4626ad2",
+      "path": "docs/PURELINE_DOWNSTREAM_INTEGRATION.md",
+      "gitBlob": "e08f0f2877e8da796d9f142c09d26a9d77182f1b",
+      "sha256": "317145942741447873c344981ca8198ac5f369e935fc5d812c53c810fd67f1fe",
+      "lineCount": 143,
+      "excerpts": [
+        {
+          "firstLine": 127,
+          "lastLine": 135,
+          "text": "# Pureline filter policy\n\nMobileCLIP2 classifies Vision-selected person/face/whole-image fallback crops as woman, man, uncertain, or not-person. NudeNet evaluates exposure classes on the normalized full image and, when enabled, sequentially on person crops. The downstream decision is a boolean OR: a configured MobileCLIP person-policy trigger or any configured NudeNet class threshold blocks.\n\nThe default MobileCLIP values come from `CrossPlatformImageFilter/config/default.toml`: woman 0.42, woman-over-man margin 0.10, face fallback 0.48, whole-image fallback 0.58, uncertain 0.90, and no-margin woman 0.70. NudeNet thresholds also come verbatim from that CrossPlatform combined policy.\n\nThis choice is deliberate because the vendor iOS `NudityFilterPolicy.swift` is a separate standard/strict UI policy and differs materially: exposed breast 0.45 vs 0.30, female/male genitalia 0.35 vs 0.30, anus 0.35 vs 0.30, buttocks 0.50 vs 0.35; its strict belly/armpit values are 0.90/0.95 vs CrossPlatform 0.75/disabled-at-1.01, and it does not include the combined profile's covered-class thresholds. These defaults are not silently merged.\n\n`shortCircuitOnBlock=true` may skip later work after either model produces a definitive block because the final rule is OR. `false` runs all enabled stages for diagnostic comparison. Model preparation uses independent retryable single-flight tasks for MobileCLIP and NudeNet; concurrent callers await one task and failures reset to unloaded."
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "d89d53106d5db87aaa4c9356c9114dbe76daa839",
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "gitBlob": "cb1e8cb4bdb7584f7ad14879949da0661505714c",
+      "sha256": "fec595744ae640af1997c70b0809811a0c3f59cc3fa0c82a6eb2e40126cd9cd2",
+      "lineCount": 295,
+      "excerpts": [
+        {
+          "firstLine": 22,
+          "lastLine": 33,
+          "text": "public nonisolated enum PurelineImageSafetyPolicy {\n    public static func mobileCLIPBlocks(_ evidence: PurelineMobileCLIPEvidence, policy: PurelineFilterConfiguration.MobileCLIP2Policy) -> Bool {\n        let threshold: Double\n        switch evidence.source {\n        case \"faceFallback\": threshold = policy.faceFallbackWomanMinScore\n        case \"wholeImageFallback\": threshold = policy.wholeImageFallbackWomanMinScore\n        default: threshold = policy.womanMinScore\n        }\n        return evidence.woman >= policy.blockWomanWithoutMarginIfScoreAtLeast\n            || (evidence.woman >= threshold && evidence.woman - evidence.man >= policy.womanMinMarginOverMan)\n            || evidence.uncertain >= policy.uncertainMinScore\n    }"
+        },
+        {
+          "firstLine": 214,
+          "lastLine": 220,
+          "text": "            detections = try humanDetector.detect(in: decoded, orientation: .up)\n            if detections.isEmpty && config.personDetection.useFaceFallback {\n                detections = try humanDetector.detectFaces(in: decoded, orientation: .up)\n            }\n            if detections.isEmpty && config.personDetection.useWholeImageFallback {\n                detections = [HumanDetection(id: UUID(), confidence: 0, boundingBox: CGRect(x: 0, y: 0, width: 1, height: 1), source: .wholeImageFallback)]\n            }"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "path": "AI-Image-Classifier/Configuration/PersonClassifierConfiguration.swift",
+      "gitBlob": "1f92cd6a6d45e453671f4c539c5de9f52a2c6142",
+      "sha256": "5f60991b4b13372dd512b419eee870045e524a8143c123ed9c6d925cc13a274d",
+      "lineCount": 15,
+      "excerpts": [
+        {
+          "firstLine": 1,
+          "lastLine": 15,
+          "text": "import Foundation\n\nnonisolated struct PersonClassifierConfiguration: Sendable {\n    let cropPaddingFraction: CGFloat\n    let logitScale: Float\n    let useFaceFallback: Bool\n    let useWholeImageFallback: Bool\n\n    static let `default` = PersonClassifierConfiguration(\n        cropPaddingFraction: 0.12,\n        logitScale: 100,\n        useFaceFallback: true,\n        useWholeImageFallback: false\n    )\n}"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "path": "AI-Image-Classifier/Configuration/MobileCLIPPromptConfiguration.swift",
+      "gitBlob": "adda5f12335c7543fb9616a0adba0ef06ca7dddf",
+      "sha256": "72868cdba37e9e713845b3ec756bb2a15d3a7778a9f4bf757d84b2924119efeb",
+      "lineCount": 30,
+      "excerpts": [
+        {
+          "firstLine": 1,
+          "lastLine": 30,
+          "text": "import Foundation\n\nnonisolated enum MobileCLIPPromptConfiguration {\n    static let prompts: [PersonVisualClass: [String]] = [\n        .woman: [\n            \"a photo of a woman\", \"a photo of a female person\", \"a photo of an adult woman\",\n            \"a photo of a girl\", \"a photo of a female child\", \"a full body photo of a woman\",\n            \"a cropped photo of a woman\", \"a person who appears female\"\n        ],\n        .man: [\n            \"a photo of a man\", \"a photo of a male person\", \"a photo of an adult man\",\n            \"a photo of a boy\", \"a photo of a male child\", \"a full body photo of a man\",\n            \"a cropped photo of a man\", \"a person who appears male\"\n        ],\n        .uncertain: [\n            \"a photo of a person whose gender is unclear\", \"a photo of an androgynous person\",\n            \"a photo of a partially visible person\", \"a photo of a person with an obscured face\",\n            \"a photo where the person's gender cannot be determined\"\n        ],\n        .notPerson: [\n            \"a photo with no person\", \"an object\", \"an animal\", \"a landscape\", \"a building\", \"a vehicle\"\n        ]\n    ]\n\n    static var configurationHash: String {\n        PersonVisualClass.allCases\n            .flatMap { prompts[$0, default: []] }\n            .joined(separator: \"\\n\")\n    }\n}"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "path": "CrossPlatformImageFilter/src/local_image_filter/policy/engine.py",
+      "gitBlob": "33df4209d50bb012b68676e8490385e1dcfa364d",
+      "sha256": "78c2634a72ed155c37adb2939a51283a30afd663dc04c6a1193435b4d2e560aa",
+      "lineCount": 80,
+      "excerpts": [
+        {
+          "firstLine": 20,
+          "lastLine": 49,
+          "text": "        evidence_ids: list[str] = []\n\n        for person in response.get(\"people\", []):\n            classification = person.get(\"mobileCLIP2\")\n            if not isinstance(classification, dict):\n                continue\n            scores = classification.get(\"scores\", {})\n            woman = float(scores.get(\"woman\", 0.0))\n            man = float(scores.get(\"man\", 0.0))\n            uncertain = float(scores.get(\"uncertain\", 0.0))\n            source = str(person.get(\"detection\", {}).get(\"source\", \"yoloPersonDetector\"))\n            threshold = float(self.policy.get(\"woman_min_score\", 0.42))\n            if source == \"faceFallback\":\n                threshold = float(self.policy.get(\"face_fallback_woman_min_score\", 0.48))\n            elif source == \"wholeImageFallback\":\n                threshold = float(self.policy.get(\"whole_image_fallback_woman_min_score\", 0.58))\n            margin = woman - man\n            very_high = float(self.policy.get(\"block_woman_without_margin_if_score_at_least\", 0.70))\n            person_id = str(person.get(\"personId\", \"unknown\"))\n            if woman >= very_high or (\n                woman >= threshold\n                and margin >= float(self.policy.get(\"woman_min_margin_over_man\", 0.10))\n            ):\n                reasons.append(\n                    f\"{person_id}: woman={woman:.4f}, man={man:.4f}, margin={margin:.4f}\"\n                )\n                evidence_ids.append(person_id)\n            elif uncertain >= float(self.policy.get(\"uncertain_min_score\", 0.90)):\n                reasons.append(f\"{person_id}: uncertain={uncertain:.4f}\")\n                evidence_ids.append(person_id)"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/AI-Image-Classifier",
+      "commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "path": "CrossPlatformImageFilter/tests/unit/test_policy_complete.py",
+      "gitBlob": "be56b0ea7335720841e99a5ed9c39c8b926222df",
+      "sha256": "6f2cf9650a4887009ef918b59df0358a81a0e924f7d34693b96d0dd4755f2965",
+      "lineCount": 92,
+      "excerpts": [
+        {
+          "firstLine": 25,
+          "lastLine": 40,
+          "text": "    *,\n    woman: float = 0,\n    man: float = 0,\n    uncertain: float = 0,\n    nude: float = 0,\n    module_status: str = \"success\",\n) -> dict:\n    return {\n        \"people\": [\n            {\n                \"personId\": \"person-1\",\n                \"detection\": {\"source\": \"yoloPersonDetector\"},\n                \"mobileCLIP2\": {\"scores\": {\"woman\": woman, \"man\": man, \"uncertain\": uncertain}},\n            }\n        ],\n        \"nudity\": {"
+        },
+        {
+          "firstLine": 59,
+          "lastLine": 72,
+          "text": "\n@pytest.mark.parametrize(\n    \"kwargs\",\n    [\n        {\"woman\": 0.55, \"man\": 0.2},\n        {\"woman\": 0.75, \"man\": 0.74},\n        {\"uncertain\": 0.95},\n        {\"nude\": 0.3},\n    ],\n)\ndef test_block_rules(kwargs: dict) -> None:\n    assert engine().evaluate(response(**kwargs)).action == FilterAction.BLUR\n\n"
+        },
+        {
+          "firstLine": 89,
+          "lastLine": 92,
+          "text": "    value = response()\n    value[\"people\"] = []\n    value[\"nudity\"][\"mergedDetections\"] = []\n    assert engine().evaluate(value).action == FilterAction.ALLOW"
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+      "path": "docs/validation/SCENE_EVIDENCE_V5_PROTOCOL_2026-11-28.md",
+      "gitBlob": "241aedb9e30c892cf531d6e753208a65b819f0fa",
+      "sha256": "2bba25da8323801a719e2885ae8c10f916ad9ccb3a886e93c8837f6c29d9bd41",
+      "lineCount": 47,
+      "excerpts": [
+        {
+          "firstLine": 1,
+          "lastLine": 29,
+          "text": "# Scoped scene evidence V5 \u2014 source freeze and acceptance protocol\n\n## Explicit behavior change\n\nThe pinned PolicyEngine literally applies uncertainty>=.90 to every item in people, including wholeImageFallback. Native already emitted that source; remote V2 did not. V3 activated it and produced new generic-object/SVG/blank-frame uncertainty false positives. The existing integration document groups person/face/whole-image crops together. V5 is therefore explicitly an evidence-type scope correction relative to V3 and the old literal whole-source behavior. It is not described as identical policy behavior.\n\nNo model weights, prompts, configured thresholds, source labels, candidate.toml or original policy parameter values change. No image ID, hash, site, format or known expected label participates in the decision. Actual detected-person/face uncertainty remains .90, their woman rules remain, and all configured NudeNet thresholds delegate unchanged to the pinned policy.\n\n## Typed decision evidence\n\nA zero-person scene probe has no independently detected person. Processing stays bounded to one whole-raster crop and one MobileCLIP call after the configured full-image and detector stages. The legacy crop interface internally carries a virtual wholeImageFallback unit with zero detection confidence. It is a processing unit, not a confirmed human.\n\nThe owned SceneEvidencePolicy adapter moves that unit into separate sceneEvidence before ordinary policy evaluation and before the top-level response is cached/published. The people array, personCount, hasPersonDetections and per-person classification count describe actual detected people. Separate scene counts preserve the additional work. Raw scores remain verbatim: uncertainty is not zeroed, reweighted, relabeled or hidden. Raw NudeNet labels/confidences/boxes remain; virtual crop associations are labeled sceneId instead of actual person IDs. Legacy per-module crop traces still identify the original virtual processing unit by its explicit wholeImageFallback source.\n\nScene block proof uses only the existing positive-woman condition: woman>=.58 with the existing .10 margin over man, or the existing .70 no-margin rule. Scene ambiguity alone does not prove an independently detected ambiguous person. The actual person/face and NudeNet evidence continues through the original engine. Relative to remote V2's zero-person ALLOW path, this adds positive woman coverage while keeping every actual-person and NudeNet rule.\n\nAmbiguous scenes without independent person detection or another configured positive may still be allowed. This is a measurable detection limitation, not universal coverage. Applying this scope correction to native local filtering would be a separate reviewed behavior change; this commit changes only the server lane.\n\n## Proof and failure handling\n\nThe virtual source must be unique, full-frame, zero-confidence and unaccompanied by actual detected people. Scene/classifier/crop identities must correspond. Every named model score must be finite in[0,1], with finite embedding evidence. Before normalization, mismatched original person/classification counts or presence flags are recorded as provenance failure. Migration cannot erase an already inconsistent ledger.\n\nA complete ALLOW requires successful configured stages plus valid scene evidence when no actual person was detected. Missing, malformed, failed, mismatched or duplicate scene evidence cannot ALLOW. Cache replay uses the same guard. A valid positive scene classification can protect the whole image even if another required stage failed: inputCoverage.complete remains false, blockEvidenceSufficient explicitly true, and the chosen action requires a non-original protected replacement. This is the established positive-block sufficiency rule, not a claim that missing inputs were inspected.\n\nThe coverage revision becomes face-preserving-input-and-scoped-scene-v5, invalidating prior cache namespaces. The geometry/source ledger remains scoped to a frame and bounded by the crop budget. No additional model calls beyond V4 are introduced.\n\n## Geometry and performance limits\n\nV4 aspect-fit RGB256/BICUBIC/centered-black preprocessing is retained only for nonsquare scene probes, preserving full context. Square scenes and actual person/face crops keep V3 geometry. Known contained face pixels cannot be discarded merely to keep the center square."
+        }
+      ]
+    },
+    {
+      "repository": "davidpovarsky/htrail",
+      "commit": "c5287d0fbc938d861b9b5a5ba1333607ba547a38",
+      "path": "tools/filter-quality/downstream/scene_evidence.py",
+      "gitBlob": "78b98a0dd5fa710adb9f2d8e879c5955df6bf5ce",
+      "sha256": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "lineCount": 246,
+      "excerpts": [
+        {
+          "firstLine": 108,
+          "lastLine": 132,
+          "text": "    if not isinstance(statuses, dict) or statuses.get(\"imageDecode\") != \"success\" or statuses.get(\"mobileCLIP2\") != \"success\":\n        return None\n    scene = response[\"sceneEvidence\"]\n    scores = scene[\"mobileCLIP2\"][\"scores\"]\n    woman, man = scores[\"woman\"], scores[\"man\"]\n    threshold = float(policy.get(\"whole_image_fallback_woman_min_score\", 0.58))\n    margin = float(policy.get(\"woman_min_margin_over_man\", 0.10))\n    very_high = float(policy.get(\"block_woman_without_margin_if_score_at_least\", 0.70))\n    if woman >= very_high or (woman >= threshold and woman - man >= margin):\n        return (scene[\"sceneId\"],\n                f\"{scene['sceneId']}: scene woman={woman:.4f}, man={man:.4f}, margin={woman-man:.4f}\")\n    return None\n\n\ndef separate_scene_evidence(response):\n    \"\"\"Migrate only the internal virtual crop before cache/output publication.\n\n    The pinned pipeline has a person-crop interface. That bounded processing\n    unit is not published as a detected human; raw classifier scores are kept\n    verbatim under the separate scene ledger. Repeated policy checks are\n    idempotent and do not rescore or rewrite evidence.\n    \"\"\"\n    people = response.get(\"people\")\n    if not isinstance(people, list):\n        return"
+        }
+      ]
+    }
+  ]
+}

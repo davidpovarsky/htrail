@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:25:01.026705+00:00",
+  "passed": true,
+  "cases": 27,
+  "actual_model_inference": false,
+  "independent_accuracy_samples": 0,
+  "coverage_revision": "face-preserving-input-and-decision-proof-v2",
+  "rows": [
+    {
+      "id": "tall-person-head-and-feet-retained-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "wide-crop-side-figures-retained-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "square-input-original-preprocessing-preserved",
+      "passed": true
+    },
+    {
+      "id": "uncovered-face-recovered-when-another-person-exists",
+      "passed": true
+    },
+    {
+      "id": "fully-covered-face-does-not-add-duplicate-inference",
+      "passed": true
+    },
+    {
+      "id": "face-center-or-partial-overlap-is-not-complete-coverage",
+      "passed": true
+    },
+    {
+      "id": "primary-person-overflow-preserved-for-bounded-positive-or-failclosed-allow",
+      "passed": true
+    },
+    {
+      "id": "known-uncovered-face-overflow-never-silently-truncates",
+      "passed": true
+    },
+    {
+      "id": "legacy-detector-callers-retain-explicit-default-behavior",
+      "passed": true
+    },
+    {
+      "id": "empty-face-pass-retains-primary-detections",
+      "passed": true
+    },
+    {
+      "id": "complete-people-and-zero-person-evidence-accepted",
+      "passed": true
+    },
+    {
+      "id": "unclassified-thirteenth-person-invalidates-completion",
+      "passed": true
+    },
+    {
+      "id": "failed-crop-nudenet-is-required-evidence",
+      "passed": true
+    },
+    {
+      "id": "identity-and-crop-correspondence-required",
+      "passed": true
+    },
+    {
+      "id": "nonfinite-or-invalid-model-scores-never-complete",
+      "passed": true
+    },
+    {
+      "id": "cached-unsafe-allow-becomes-valid-fail-closed-placeholder",
+      "passed": true
+    },
+    {
+      "id": "malformed-evidence-also-gets-valid-replacement",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-cap-complete-bit-bug-and-guard",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-stage-complete-bit-bug-and-guard",
+      "passed": true
+    },
+    {
+      "id": "faceless-edge-crop-retains-exact-original-center-preprocessing",
+      "passed": true
+    },
+    {
+      "id": "face-already-visible-in-center-square-retains-original-preprocessing",
+      "passed": true
+    },
+    {
+      "id": "clipped-yunet-face-preserved-without-extra-nudenet-and-scope-cleared",
+      "passed": true
+    },
+    {
+      "id": "frame-geometry-cleared-on-exception",
+      "passed": true
+    },
+    {
+      "id": "bounded-positive-block-retained-with-honest-partial-coverage",
+      "passed": true
+    },
+    {
+      "id": "uninspected-thirteenth-only-positive-cannot-produce-allow",
+      "passed": true
+    },
+    {
+      "id": "valid-positive-person-proof-survives-unrelated-crop-model-failure",
+      "passed": true
+    },
+    {
+      "id": "actual-recorded-public-model-proofs-validate-without-new-inference",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "coverage_pipeline.py": "8b0f29e331c8703716a56d38dff252e9471b389b3ec3274bfa8efddcf6e82c8e",
+    "face_fallback.py": "1f1fd06aa389d6b4766a32c221ba6263d55b237f7d5f7b9556891a5d7e8e25f2",
+    "runtime_factory.py": "00b03cc35e43d6ce8c6e49da5a96414c77963689d5a58de67582be9f5affeef2"
+  }
+}

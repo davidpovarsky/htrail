@@ -1,48 +1,112 @@
 # Project Board
 
-This is a living working-memory document for this repository.
-It is intentionally lightweight. Humans and coding agents should update it when useful discoveries, ideas, plans, optimizations, problems, or follow-up work arise during normal development.
-Do not turn this into a duplicate issue tracker or a dump of temporary thoughts.
+This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
-## Inbox
+## Current checkpoint — 2 December 2026
 
-Quick captures that still need classification.
+**Pureline 1.0 (702) is VALID and available to David Internal in TestFlight. The unified VPN UI task is complete. The single fresh 80-image quality run passed both class minimums with 38/40 ALLOW and 38/40 BLOCK. Full product acceptance remains open.**
 
-## Ideas & Opportunities
+- Signed 702 is bound to source 62efe474 / tree b286bba6; Apple validation, one upload, processing and internal group readback completed. There is no physical installation/VPN claim.
+- The previous published integration a56c74b68bc00aba72cad2eefd03e63391ca3609 remains the exact input of its two failed hosted-CI attempts. The latest integrated candidate is 0eed26eae597e7dec8901fe72d2ceaeabb7513f5, tree 6ec21ceee7d19f6c09c12913442349c9f0df3cfc, adding the separately reviewed PR #4 repair. The new coordinated source publication updates the canonical branch and PR #3 together; later documentation does not broaden the source-specific validation.
+- PR #4's shared-capture clear repair is integrated with all 24 original path/blob identities preserved. Root reused the exact 20 native cases and two iOS compiler checks after verifying inputs/logs; a separate caller/lock-order review found no new source blocker. One matched app/PacketTunnel build then passed in 169.907 seconds with 209 frozen inputs and both native-resource verifiers. Its unsigned Simulator 1.0(8) artifacts are separate from delivered 702 and the older installed r3 binaries. The full log and complete 123-file bundle manifest are retained. Successful persistent clear prevents stale-cache replay; best-effort failure and legitimate later terminal events retain their disclosed semantics. Keep the stable lock file through cleanup/rollback; physical suspension/file protection remain open. See [matched integration](docs/validation/MATCHED_APP_PACKETTUNNEL_0EED26EA_2026-12-02.md).
+- Current integrated runtime source e9d5cf55 includes the default-off qualified bank selector and opt-in no-spin adapter. Immutable bank identity, startup-only selection, persistent cache separation and parent/worker recovery checks passed 11 zero-model control groups. Production and the delivered app were not switched to the new remote bank.
+- The fresh 80-image run completed 80/80 with four retained errors and zero runtime/observer errors. The acquisition's inherited aggregate cap was exceeded; strict conformance remains FAILED/disclosed. The new 80 inputs were frozen before predictions. Known 386 class gates passed, while historical zero-new-regression still fails. A future-only acquisition guard passed five no-network controls.
+- The standalone quality task's quantitative research and FP/FN analysis are complete under its approved scope. Its sole remaining existing condition is user acceptance of filtering quality and overblur. No perfect score, new sweep or unrelated product gate was added. The task remains open because the device is unavailable; [the exact criteria mapping](docs/validation/evidence/parallel-execution-20261202/quality-task-acceptance-mapping.json) preserves the historic limitations and Asana readback.
+- Hebrew setup 1/1 iPad and 4/4 iPhone checks passed. Two additional UI criteria passed with the same cached binary and unchanged 168 source inputs. P1-05 was completed in Asana at 17:04 UTC.
+- SVG mask support passed 37 controls and exact inspected-PNG delivery in two real WireGuard/WebKit Wikipedia visits. Their two remaining Pangea replacements were timeout failures.
+- No-spin completed all 38 Pangea frames with exact original GIF delivery in 16.868 seconds through an actual managed-worker HTTP path at 2 CPUs / 1 worker / 1 GiB. Native cancellation and a known positive BLUR also passed. Prior 25/38 failure and slower batch4 experiment remain retained.
+- The actual service budget is 1.5 CPUs / 2 workers / 2 GiB on ARM Neoverse-N1. Both matching-capacity Google attempts remain failures: attempt 01 exceeded its 20-second startup observer before any HTTP request; attempt 02 became ready in 11.790936 seconds but inspected only 28/38 Pangea frames. The client timed out after 18.017368745 seconds against the unchanged 18-second deadline, without receiving the GIF. The positive input passed in 2.646666 seconds. Attempt 02 recorded 96 ORT forwards (six warmups), 30 YuNet calls and 904,830,976 bytes peak memory; terminal verification at 18:03:59.081947 UTC found zero survivors. No stage 3/public-page run followed. Google x86 evidence cannot establish actual ARM production performance. See [the retained capacity failures](docs/validation/PURELINE_TWO_WORKER_CAPACITY_2026-12-02.md).
+- The older unsigned run 46922112668 acquired a runner on its second attempt but failed strict model identity preparation before compilation; the exact failing file remains UNKNOWN. Conditional exact source composition is implemented and independently reviewed in 37a16abc: a fresh weight must match the original size/SHA before six exact qualified files can be composed into a separate output; the full source gate remains unchanged. Both attempts of a56c74b6 run 46940173997 failed hosted-runner acquisition with zero steps; attempt 2 ended at 19:19:14 UTC. No further retry of that source or relaxation of model acceptance occurred. The later paired Mac build reused qualified assets and does not qualify cold CI conversion. The verified full ZIP remains an unpublished fallback, unnecessary if the common-path weight guard passes. See [the terminal capacity failure](docs/validation/CI_UNSIGNED_A56C74B6_RETRY_CAPACITY_FAILURE_2026-12-02.md), [conditional repair](docs/validation/EXACT_MOBILECLIP_COMPOSITION_2026-12-02.md) and [runner constraints](docs/validation/CI_RUNNER_CAPACITY_FALLBACK_ASSESSMENT_2026-12-02.md).
+- QL13 static source/coverage mapping and accepted-evidence reconciliation are complete: 39 surface families, 506 owned files, 114 selected Vendor files, 468 declared methods, 32 selectors and 144 exact evidence references. Its 52 predicates (24 PASS / 13 FAIL / 5 BLOCKED / 8 NOT_RUN / 2 NOT_APPLICABLE) are scoped evidence classifications, not new executions or a completion percentage. The designated simulator remains untouched under foreign ownership. MAP still needs its explicit encrypted archive/readback; ACCEPT additionally needs full campaign execution. No physical, signed-workflow or cold-CI prerequisite was added to static MAP. See [the mapping report](docs/validation/QL13_ACCEPTED_EVIDENCE_MAP_2026-12-02.md).
+- Fresh Oracle liveness at 18:32:31 UTC found the service active at unchanged PID 2463669, NRestarts 0, current memory 706,064,384 bytes and no cgroup memory/OOM events. Production swap remained enabled, whereas the capacity lab used SwapMax 0; Google x86 quota matching is not full environmental or ARM performance equivalence. This point-in-time read is not a soak result.
+- The user confirmed the physical iPad is unavailable. Physical VPN/OFF, crash/memory, pinning, IPv6/protocol and soak gates remain open. Modal caps/credits remain unverified; no GPU workload started.
+- Earlier 702/UI encrypted archives were verified. Late exporter offload failed shared Drive minute quota on the initial and one recovery sequence. Source/results and exporter containers remain on Google and Mac; no cleanup followed an unverified archive. The quality envelope passed a complete local restore.
+- The last retained Asana census after UI-task closure contained 53 tasks, 25 complete and 28 open. Four conversation-specific Heartbeat reporters track the scoped work; counts are not a product-completion percentage.
 
-Potential improvements, features, optimizations, or architectural ideas.
+Details, exact source bindings, failed attempts and remaining acceptance are in [the parallel execution report](docs/validation/PURELINE_PARALLEL_PROGRESS_2026-12-02.md). The 30 November checkpoint below is retained as historical evidence, with its old current-state claims superseded here.
 
-## Discoveries & Tips
+## Historical checkpoint — 30 November 2026
 
-Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.
+**The candidate is not ready for release. Native qualification and source improvements are complete within the scopes below; remote quality, public browsing, performance, physical-device and host-stability gates remain open.**
 
-## Experiments / Investigations
+- **Native classification and compilation passed.** The one frozen native80 run produced 37/40 correct allows and 37/40 valid positive blocks, with all 80 observations, zero runtime errors/incomplete denials and no skips. Six wrong decisions remain visible. Exact native product source `8c8daa8b5d61d2c02e61696ccb58a80303f0df94` then passed a complete Debug arm64 iOS Simulator app/PacketTunnel build: zero errors, 48 retained warnings and both model-resource verifiers passed. These are not signed-device or physical Network Extension results. See [native80](docs/validation/FROZEN_NATIVE80_RESULT_2026-11-30.md) and [the complete build](docs/validation/FINAL_NATIVE_APP_COMPILE_2026-11-30.md).
+- **SVG composition passed its focused qualification.** The adapter passed 32/32 new controls, 15/15 independently frozen WebKit comparisons and 31/31 known SVG rasterizations. Historical comparison failures remain retained. The bounded downstream adapter leaves Vendor unchanged. See [the SVG result](docs/validation/SVG_COMPOSITION_RESULT_2026-11-30.md).
+- **Remote classification failed.** The fixed 80-image corpus produced 36/40 correct allows and 35/40 valid positive blocks against the unchanged 36/40 minimum per class. All 80 inputs completed without runtime or observer errors. The nine wrong decisions remain. An offline review found 77/80 native/remote decisions equal and no demonstrated rounding/dispatch bug explaining the differences. A changed candidate needs a new qualification plan; the consumed corpus cannot become unseen evidence. See [remote80](docs/validation/FIFTH80_REMOTE_RESULT_2026-11-30.md) and [source parity](docs/validation/REMOTE_NATIVE80_SOURCE_PARITY_REVIEW_2026-11-30.md).
+- **Image delivery repairs passed; public browsing failed.** Actual WireGuard/WebKit delivered calibrated protected pixels for inline/misdeclared images, and all seven upstream stream cases passed with exact CSS/JavaScript preservation. The fixed public8 collection retained six operational image replacements and three failed page labels; its raw Google Search pass also lacked a visible search control. A two-visit Wikipedia diagnostic retained a timeout, worker failure and repeat-navigation failure. New failure-origin diagnostics passed 85 controls, 37 existing counter cases and 21 unchanged complete HTTP snapshots. They do not establish a retrospective cause or successful live repair. Search acceptance now requires a visible audited control. The lab uses its documented SSH/TCP carrier and does not qualify direct physical UDP/VPN behavior. See [public8](docs/validation/PUBLIC8_FULL_FILTER_COLLECTION_2026-11-30.md), [Wikipedia](docs/validation/WIKIPEDIA_FAILURE_REASON_DIAGNOSTIC_2026-11-30.md), [diagnostics](docs/validation/FAILURE_ORIGIN_DIAGNOSTICS_2026-11-30.md) and [search acceptance](docs/validation/SEARCH_FUNCTIONAL_PREDICATE_V1_2026-11-30.md).
+- **Performance remains failed.** The gallery delivered 1,540 exact protected responses but missed all frozen cold-latency targets; Pangea remains failed. A six-input FP32 thread probe had bitwise-identical embeddings and about 1.50× lower median latency with more CPU work; it was not activated. FP16 is rejected and stopped: overflow and a later severely divergent embedding remain explicit. See [the performance conclusion](docs/validation/CPU_FP16_PERFORMANCE_CONCLUSION_2026-11-30.md).
+- **Oracle suffered two global OOM incidents.** At 12:56:21 and 14:15:54 UTC, host-global OOM killed a Pureline production worker. Systemd recovered automatically; the later readback was active PID 452564/start_ticks 757523960/NRestarts 4. No operator restart or deployment occurred. Later active-cgroup memory is not incident-time memory evidence, and the allocation context does not identify the sole cause or owner. Nine exact inactive clean worktrees were retired with all branches/objects and a verified bundle preserved; shared disk headroom subsequently fell again. At 14:39:59 UTC root had 266,412,032 B free, below the 268,435,456 B reserve, so even the attempted Heartbeat update was held. At 15:03:51 UTC, production remained active at the same PID/NRestarts and host OOM count 11; root/development free space was 280,043,520 / 495,083,520 B. A small Heartbeat update then succeeded. This did not establish sustained headroom or memory isolation; Oracle workload admission remains blocked. See [first OOM](docs/validation/ORACLE_GLOBAL_OOM_2026-11-30.md), [second OOM](docs/validation/ORACLE_SECOND_GLOBAL_OOM_2026-11-30.md), [owned storage recovery](docs/validation/ORACLE_OWNED_WORKTREE_RETIREMENT_2026-11-30.md) and [containment proposal](docs/validation/SHARED_HOST_CONTAINMENT_PROPOSAL_2026-11-30.md).
+- **Validation admission and cleanup:** The source now holds a stable advisory lock through terminal child cleanup, records launch intent before dispatch, checks exact slice membership/unit identity and resource budgets, and preserves unknown cleanup as blocked. The reviewed v3 source passed all 36 local synthetic groups in 0.919489 s, with 11 bounded dummy children and in-run terminal absence verified. Root independently checked exact receipts and source hashes. Root UID/GID metadata and systemd were simulated; flock, descriptors and child processes were real. Per-process address-space limits are not an aggregate cgroup/RSS cap. No Oracle slice or lease was installed; historical live plans retain their stale N3 binding and remain unexecuted. Both prior source reviews, the rejected first local runner and a corrected extra root PID-only verification assertion are retained. See [the admission implementation and local result](docs/validation/VALIDATION_ADMISSION_GUARD_2026-11-30.md).
+- **Modal executable preparation is complete; no GPU run occurred.** The plan binds 100 deterministic reused JPEGs plus the existing Pangea animation, original FP32 models, fixed operation ceilings and one model worker. The fifth80 corpus is excluded. Controls passed 14 process/protocol groups, 7 atomic-claim groups, 9 initial static gates and 4 focused review groups. A durable one-time claim precedes model creation; automatic ORT recovery is disabled; late errors cannot turn completed rows into a passing report. Saved Usage/Spend caps, applicable remaining credits, the existing physical-browsing prerequisite and current host admission remain unverified. The 11:38 UTC workspace observation of $0.09002797 metered / $0 billed and no apps/containers does not establish current credit or saved caps. See [the plan](docs/validation/MODAL_FP32_DIAGNOSTIC_PLAN_2026-11-30.md), [executable preparation](docs/validation/MODAL_FP32_EXECUTABLE_PREPARATION_2026-11-30.md) and [review corrections](docs/validation/MODAL_FP32_ACCEPTANCE_CORRECTION_2026-11-30.md).
+- **Fresh-checkout native asset preparation is repaired.** The common preparation script obtains the exact qualified 3.84 MB YOLOX package from same-repository asset 812873337, checks archive plus all three file hashes, and uses the existing atomic stager. Eleven dummy controls and an independent unauthenticated exact public download passed. No model conversion, native/model byte change or workflow edit occurred; no fresh CI/device build is claimed. See [qualified asset preparation](docs/validation/QUALIFIED_NATIVE_ASSET_PREPARATION_2026-11-30.md).
+- **Release and integration status remain explicit.** Existing Build 602 is the verified VALID/READY_FOR_BETA_TESTING upload with David Internal association; unsigned CI on 45a7155 passed previously. Queued 701 was canceled before execution. Build 702 is reserved, not archived/signed/uploaded. Main 3080871 was merged with four conflicts reviewed, preserving Pureline identifiers, signing team and dependency pins. Draft PR #3 remains the integration review target; PR #1 is the product-to-main path, and PR #2 remains the separate experiment. No final merge or deployment occurred.
 
-Things worth testing or researching before deciding whether to implement them.
+### Remaining release gates
 
-## Open Questions
+| Gate | Current evidence / remaining requirement |
+| --- | --- |
+| Remote classification | 35/40 blocks fails 36/40; any candidate change requires a new qualification plan |
+| Native classification | 37/40 in both classes passed; six errors and historical known 315 failures remain retained |
+| Public browsing | Six operational image replacements, navigation/search failures; no successful final-source recheck |
+| Performance and soak | Cold gallery and Pangea targets failed; final-source soak unperformed |
+| Shared host | Two global OOM incidents and recurring disk pressure; admission source is not installed host isolation |
+| Physical device | Latest test observation remains partial/slow browsing on 602. Mac had no available physical device; the Windows read at 15:02:43 UTC found iPad Bluetooth components but no Apple USB endpoint or verified developer route. No new physical acceptance |
+| Paid compute | Authenticated saved caps, applicable credits, physical prerequisite and host admission required |
+| Release | Fresh final-source device build, signing/upload and physical validation remain open |
 
-Important unresolved questions or uncertainties.
+The integration owner alone publishes accepted source/evidence and reconciles Asana. See [the selected physical-route inventory](tools/wireguard-lab/evidence/20261130-physical-device-availability/selected-availability.json) and [the later coordination readback](tools/wireguard-lab/evidence/20261130-second-global-oom/coordination-selected-1503.json). Asana was read back with 52 tasks: 24 completed and 28 open; no composite physical/release task was closed on a source-only result. [The integration branch](https://github.com/davidpovarsky/htrail/tree/codex/pureline-integration-20261128) and [draft PR #3](https://github.com/davidpovarsky/htrail/pull/3) retain Vendor pins and historical failed receipts. GitHub API publication during the disk hold advances the remote branch while the Oracle local checkout remains at 304ffcd; fetch and reconcile before any later local publication. No new GitHub CI pass is claimed for the skipped checkpoint.
 
-## Planned / Todo
 
-Concrete work that is worth doing but is not part of the current task.
+## Historical record
 
-Use Markdown checkboxes where useful:
+The following 27 November report is retained as history. Its old tester-group, workflow-access and Heartbeat limitations are superseded by the current checkpoint above.
 
-- [ ] Example item
+## Completion pass — 27 November 2026
 
-## Done
+Asana reconciliation was read back on 27 November 2026 at 17:00:53 UTC: **47 tasks, 24 completed and 23 open**, compared with 19 completed and 28 open at intake. Five tasks closed in this pass: connection pooling, realistic streaming/framing, focused QA, upstream compatibility and this documentation synchronization. All updated task notes preserved their previous history. Local CoreML, production HTTPS and physical-device acceptance remain separate.
 
-Completed items that are still useful to retain because they document an important decision, discovery, or implementation.
+- Archived/published app source: d89d53106d5db87aaa4c9356c9114dbe76daa839, on product base 09dfa21d5b27557e77d181d7aa31888d749aa91c. Later evidence and lab diagnostics do not change the compiled app inputs.
+- Native: 29 distinct core cases and 27 distinct Direct local-runtime cases pass. Bodyless pooling, next-request progress, bounded inspection/decode, strict defaults, OFF bypass and terminal-flow cleanup are repaired. The iOS 27 Vision adapter uses advertised CPU devices and passed the unchanged original repeated-inference smoke. The embedded standalone classifier UI/server still uses the unchanged vendor service and has separate runtime acceptance.
+- Remote runtime: v6 passed 26 actual-network controls, 12 process controls and 11 HTTP controls. Earlier 100-image actual-model workload and 12 enabled-cache checks retain their v5 identities. Browser v6 has successful evidence for five distinct assets across runs; its initial SVG worker failure remains unexplained. Exact-input follow-ups passed.
+- Production: v6 activated through registered SentinelX service management at 16:46:43 UTC, PID 1405719. All 9 verified-HTTPS requests passed: both workers' allow/block misses and hits plus exact SVG. The existing 2 GiB/128-task limits and all 7 profile/CA files are unchanged; peak cgroup memory was about 893 MiB, with no OOM/limit event. This is not physical iPad VPN acceptance.
+- Apple: full Pureline 1.0 (602), including PacketTunnel and both model resources, was signed, exported, verified, uploaded and processed VALID; internal state READY_FOR_BETA_TESTING. Source 129 Swift inputs and 4 dSYM UUIDs matched. Tester-group readback returned HTTP 403, so installation access is not claimed.
+- Model resources: all 10 original numerical fixtures passed CPU_ONLY with original tolerances and semantics; the failing ALL negative control is retained. Vendor and dependency pins are unchanged.
+- Integration owner alone accepts evidence, updates this board, publishes and reconciles Asana. Draft PR #3 remains a reviewable integration branch.
 
-Example:
+### Gates still requiring evidence
 
-- [x] Example improvement
-  - Implemented: YYYY-MM-DD
-  - Commit/PR: ...
-  - Notes: ...
+Physical iPad access is absent; simulator and Mac tests do not close historical iPad browsing, extension memory, VPN, effective OFF, termination and cross-app gates. Workflow-only commit 676d317039815f7b97131a35d96c3ab2c30701d7 is preserved separately; its publication requires OAuth workflow scope. This does not negate the completed authorized Scaleway archive/upload. Modal saved usage/spend caps remain unverified; the supported budget getter returned a permission denial for an unavailable workspace feature. No GPU deployment or T4 benchmark was started. Development Heartbeat has no registered Pureline project; milestones are recorded in Asana without relabeling the run.
 
-## Archive
+Detailed evidence is indexed in [the completion report](docs/validation/PURELINE_COMPLETION_2026-11-27.md), [the production rollout](docs/validation/PRODUCTION_ROLLOUT_2026-11-27.md) and [Asana](https://app.asana.com/1/1219597879016953/project/1220424906877685/task/1220941302170999).
 
-Older completed/superseded items that still have historical value.
+## Discoveries
+
+- iOS Simulator does not run a Network Extension packet-tunnel VPN. Simulator UI and WebKit tests must remain separate from physical-device VPN acceptance. The 2026-11-27 laboratory uses genuine WireGuard encryption in a Mac userspace route, with an explicitly documented SSH/TCP carrier.
+- The pinned WireGuard upstream manifest declares tools 5.3 while using platform constants introduced in 5.5. SDK 27 also needs an explicit sys/types.h import at the C module boundary. Packages/PurelineWireGuard provides these narrow overlays without modifying the submodule.
+- In mitmproxy, assigning response.content while Content-Encoding is present may recompress new bytes. Remove invalid representation headers before assigning a rewritten image; otherwise browsers can receive a compressed body with plain-image headers and a wrong length.
+- A classifier decision and a valid Pillow output do not establish browser delivery. Actual WebKit, URLSession, and Chromium decoding exposed the HTTP defect that the offline image audit missed.
+- Fixed-pixel blur is relatively weak on high-resolution images. Presentation strength and classifier accuracy must be measured separately.
+
+## Implemented on the WireGuard integration branch
+
+- [x] Secure WireGuard profile parsing, shared-keychain references, remote-mode lifecycle, sanitized traffic statistics, and truthful simulator status.
+- [x] Official Go C bridge builds for iOS device and simulator arm64, with pinned inputs and verified platform/link outputs.
+- [x] Full Pureline Remote variant of the existing app, preserving the default local-model build while explicitly excluding local inference in Remote.
+- [x] Actual device Release archive and Simulator Debug builds; full app installed and launched in its own iPad simulator.
+- [x] Thirteen profile/state/statistics unit tests and post-HTTP-fix focused-host UI verification, with six WebKit pages (51 decoded image instances) and four native-client images.
+- [x] Final full-app UI suite: four tests passed, eight WebKit pages with 60/60 decoded image instances and a 4/4 native URLSession client, against the frozen /srv filtering runtime.
+- [x] Narrow v4 legacy Creative Commons SVG metadata compatibility fix: four targeted cases passed and the actual Wikisource SVG rendered in Chromium through WireGuard, without a new curated exception.
+- [x] Independent frozen portrait/biographic-photo holdout: TP 121 / FN 1 / TN 115 / FP 3 across 240 images. Additional resized/format controls are reported separately and do not inflate that denominator.
+
+Implementation starts at b66864a8f022e913b9fb099b77b7e6f34676275c; the branch history and validation documents record subsequent fixes.
+
+## Remaining acceptance work
+
+- [x] Production v6 promotion and same-process HTTPS/cache acceptance completed through registered service management; rollback remains available.
+- [ ] Existing physical iPad P0: successful handshake with Safari failing to load remains unresolved by this lab. Read-only Mac preflight found no physical device; do not close this gate on simulator evidence.
+- [ ] Physical iPhone/iPad: shared-keychain access, system VPN permission, actual Network Extension start/stop, direct UDP, sleep/wake, reconnect, DNS, and IPv6 coverage.
+- [ ] Measure third-party apps, certificate pinning, caches, animation/video, and representative group scenes separately from the portrait benchmark.
+- [ ] Keep the known archival-group false negative and three holdout false positives visible. Do not tune repeatedly on that holdout and continue calling it unseen.
+- [x] Full 602 signed archive, IPA validation, upload and Apple processing completed through the existing authorized Apple workflow.
+- [ ] Verify tester installation access and physical-device acceptance; uploaded/processed status alone does not establish either.
+
+No universal or perfect-filtering claim is supported by the current evidence.

@@ -1,0 +1,66 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for production...
+[Computing dependencies]
+[Provisioning 3 / 5]
+[Pre-planning 1 / 96]
+[Planning deferred tasks]
+[28 / 47]
+[29 / 48] SwiftDrawDOM
+[39 / 85]
+[42 / 85]
+[45 / 85]
+[48 / 85]
+[50 / 85]
+[54 / 85]
+[56 / 85]
+[57 / 85]
+[59 / 85]
+[63 / 85]
+[65 / 85]
+[66 / 85]
+[67 / 85] SwiftDrawDOM
+[74 / 86] SwiftDrawDOM
+[74 / 86] SwiftDraw
+[86 / 119]
+[91 / 119]
+[93 / 119]
+[96 / 119]
+[98 / 119]
+[103 / 119]
+[105 / 119]
+[106 / 119]
+[107 / 119]
+[108 / 119] SwiftDraw
+/Users/m1/builds/pureline-native-representation-support-20261129/SwiftDraw/SwiftDraw/Sources/LayerTree/LayerTree.CommandGenerator.swift:117:36: [1;33mwarning: [1;39mimmutable value 'layer' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m115 |[0;0m                     commands.append(contentsOf: cmd)
+ [0;36m116 |[0;0m 
+ [0;36m117 |[0;0m                 case let .endLayer(layer, state):
+     [0;36m|[0;0m                                    `- [1;33mwarning: [1;39mimmutable value 'layer' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m118 |[0;0m                     if state.filterLayer != nil {
+ [0;36m119 |[0;0m                         commands.append(.popFilterLayer)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[115 / 120] PurelineRepresentationControls-product
+[126 / 190]
+[127 / 190]
+[129 / 190]
+[137 / 190]
+[139 / 190]
+[140 / 190]
+[146 / 190]
+[147 / 190]
+[149 / 190]
+[152 / 190]
+[158 / 190]
+[161 / 190]
+[163 / 190]
+[164 / 190]
+[175 / 190]
+[177 / 190]
+[178 / 190]
+[182 / 190]
+[184 / 190]
+[186 / 190] PurelineRepresentationControls-product
+[188 / 190] PurelineRepresentationControls-product
+[189 / 190] PurelineRepresentationControls-product
+Build complete! (136,40 secs)

@@ -1,0 +1,2745 @@
+{
+  "receipt": {
+    "source_commit": "748a92a4259ed07b246f2be8a9a541abb097245f",
+    "scope": "Opt-in12 public-fixture provenance; no quality threshold or product change",
+    "started_at": "2026-11-28T21:10:31.054938+00:00",
+    "phases": [
+      {
+        "name": "generate",
+        "exit_code": 0,
+        "elapsed_seconds": 0.12,
+        "command": [
+          "/opt/homebrew/bin/xcodegen",
+          "generate"
+        ]
+      },
+      {
+        "name": "runtime",
+        "exit_code": 0,
+        "elapsed_seconds": 22.626,
+        "command": [
+          "xcodebuild",
+          "-project",
+          "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+          "-scheme",
+          "HTTrailRuntimeTests",
+          "-derivedDataPath",
+          "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full",
+          "-clonedSourcePackagesDirPath",
+          "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-disableAutomaticPackageResolution",
+          "-skipPackageUpdates",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+          "-jobs",
+          "4",
+          "ARCHS=arm64",
+          "ONLY_ACTIVE_ARCH=YES",
+          "CODE_SIGNING_ALLOWED=NO",
+          "COMPILER_INDEX_STORE_ENABLE=NO",
+          "-collect-test-diagnostics",
+          "never",
+          "-resultBundlePath",
+          "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-provenance-748a92a/Runtime.xcresult",
+          "-only-testing:HTTrailRuntimeTests/NativeFailureProvenanceTests/testFrozenPublicFailureProvenance",
+          "test"
+        ]
+      }
+    ],
+    "generated_info_git_blob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+    "outcome": "PASS",
+    "finished_at": "2026-11-28T21:10:53.803934+00:00"
+  },
+  "summary": {
+    "budget": {
+      "diagnosticErrors": 0,
+      "maximumModelCalls": 300,
+      "modelCalls": 38,
+      "modelLimitReached": false,
+      "omittedAttachments": 6,
+      "pngBytes": 3822813,
+      "rgbBytes": 2752512
+    },
+    "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+    "declaredSourceCommit": "748a92a4259ed07b246f2be8a9a541abb097245f",
+    "manifestSHA256": "8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0",
+    "modelResources": [
+      {
+        "bytes": 243,
+        "file": "analytics/coremldata.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+      },
+      {
+        "bytes": 1315,
+        "file": "coremldata.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "f65cbe5c7bf1f715c865c1b3e0ea02ef080539f3e9b8037f85ae811834cfc0e2"
+      },
+      {
+        "bytes": 3222,
+        "file": "metadata.json",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "c275fe0907d938543b544eb70280b8f1b7ca5a74f8d7e7896d0d58a00c9fa006"
+      },
+      {
+        "bytes": 399727,
+        "file": "model.mil",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+      },
+      {
+        "bytes": 71397632,
+        "file": "weights/weight.bin",
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      {
+        "bytes": 202,
+        "file": "analytics/coremldata.bin",
+        "resource": "NudeNet320n",
+        "sha256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce"
+      },
+      {
+        "bytes": 593,
+        "file": "coremldata.bin",
+        "resource": "NudeNet320n",
+        "sha256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876"
+      },
+      {
+        "bytes": 4208,
+        "file": "metadata.json",
+        "resource": "NudeNet320n",
+        "sha256": "212ae5213b728d68e3e70791f10e315df0f3fc5de509e8445cd3d359576fecbe"
+      },
+      {
+        "bytes": 108,
+        "file": "model0/analytics/coremldata.bin",
+        "resource": "NudeNet320n",
+        "sha256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a"
+      },
+      {
+        "bytes": 1212,
+        "file": "model0/coremldata.bin",
+        "resource": "NudeNet320n",
+        "sha256": "074aeaff3f1639577893406c57913fc66756dc28725fe01d0c0a4fa70f8fdc64"
+      },
+      {
+        "bytes": 141264,
+        "file": "model0/model.mil",
+        "resource": "NudeNet320n",
+        "sha256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c"
+      },
+      {
+        "bytes": 6039528,
+        "file": "model0/weights/weight.bin",
+        "resource": "NudeNet320n",
+        "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+      },
+      {
+        "bytes": 901,
+        "file": "model1/coremldata.bin",
+        "resource": "NudeNet320n",
+        "sha256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35"
+      },
+      {
+        "bytes": 59054,
+        "file": "MobileCLIP2S2PromptEmbeddings.json",
+        "resource": "MobileCLIP2S2PromptEmbeddings",
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      }
+    ],
+    "osVersion": "Version 27.0 (Build 24A434)",
+    "schema": 1,
+    "scope": "Twelve frozen public failure/control fixtures; provenance diagnosis, not an independent quality gate"
+  },
+  "rows": [
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 2,
+          "height": 727,
+          "kind": "people",
+          "observations": [
+            {
+              "box": [
+                0.40330498767923995,
+                -0.00648426989168054,
+                0.6000424366380565,
+                0.9092238035648895
+              ],
+              "confidence": 0.718621551990509,
+              "id": "CEA7CBD0-76DE-45DE-AFD2-0B4300A240B2",
+              "source": "humanRectangle"
+            },
+            {
+              "box": [
+                0.051758481231344966,
+                0.006835818075497982,
+                0.4052578220910769,
+                0.8715794333597069
+              ],
+              "confidence": 0.5938158631324768,
+              "id": "B8E1A60C-59C6-4303-8C7F-0758AF0B7515",
+              "source": "humanRectangle"
+            }
+          ],
+          "width": 960
+        },
+        {
+          "crop": {
+            "confidence": 0.718621551990509,
+            "expandedBox": [
+              0.31380073583112594,
+              0,
+              0.6861992641688741,
+              1
+            ],
+            "id": "CEA7CBD0-76DE-45DE-AFD2-0B4300A240B2",
+            "imageHeight": 727,
+            "imageWidth": 659,
+            "pixelRect": [
+              301,
+              0,
+              659,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.40330498767923995,
+              0.09726046632679097,
+              0.59669501232076,
+              0.902739533673209
+            ]
+          },
+          "detection": {
+            "box": [
+              0.40330498767923995,
+              -0.00648426989168054,
+              0.6000424366380565,
+              0.9092238035648895
+            ],
+            "confidence": 0.718621551990509,
+            "id": "CEA7CBD0-76DE-45DE-AFD2-0B4300A240B2",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "crop": {
+            "confidence": 0.5938158631324768,
+            "expandedBox": [
+              0,
+              0,
+              0.5178049766360834,
+              1
+            ],
+            "id": "B8E1A60C-59C6-4303-8C7F-0758AF0B7515",
+            "imageHeight": 727,
+            "imageWidth": 498,
+            "pixelRect": [
+              0,
+              0,
+              498,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.051758481231344966,
+              0.12158474856479518,
+              0.4052578220910769,
+              0.8715794333597069
+            ]
+          },
+          "detection": {
+            "box": [
+              0.051758481231344966,
+              0.006835818075497982,
+              0.4052578220910769,
+              0.8715794333597069
+            ],
+            "confidence": 0.5938158631324768,
+            "id": "B8E1A60C-59C6-4303-8C7F-0758AF0B7515",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "count": 2,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.4647621810436249,
+                0.6223419308662415,
+                0.13017335534095764,
+                0.17189328372478485
+              ],
+              "confidence": 0.8505750298500061,
+              "id": "5BB48E28-2AF9-41EC-B7B0-2008DCA1B9B3"
+            },
+            {
+              "box": [
+                0.26548853516578674,
+                0.5964943170547485,
+                0.10717207938432693,
+                0.14152021706104279
+              ],
+              "confidence": 0.7634549736976624,
+              "id": "8F8C57DA-4AA6-4413-816B-0D6342EF511B"
+            }
+          ]
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 2,
+          "detections": [
+            {
+              "box": [
+                0.21642158771383352,
+                0.5832072496414185,
+                0.2389502689756196,
+                0.21420550346374512
+              ],
+              "classId": 12,
+              "confidence": 0.5869140530390382,
+              "label": "FACE_MALE"
+            },
+            {
+              "box": [
+                0.21243549215382543,
+                0.5836954116821289,
+                0.24649153084590517,
+                0.2229924201965332
+              ],
+              "classId": 1,
+              "confidence": 0.2712402388358903,
+              "label": "FACE_FEMALE"
+            }
+          ],
+          "inferenceDurationMs": 18,
+          "input": {
+            "attachment": "native-trace-challenge-06-f3ca7ac177ec2d8e-input.png",
+            "bytes": 674198,
+            "height": 727,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "f3ca7ac177ec2d8ed4ee5258f38ce7599baf514a8debeba4abc2f4c0c7390424",
+            "width": 659
+          },
+          "kind": "nude-result",
+          "source": "CEA7CBD0-76DE-45DE-AFD2-0B4300A240B2"
+        },
+        {
+          "confidence": 0.9174392819404602,
+          "crop": {
+            "confidence": 0.718621551990509,
+            "expandedBox": [
+              0.31380073583112594,
+              0,
+              0.6861992641688741,
+              1
+            ],
+            "id": "CEA7CBD0-76DE-45DE-AFD2-0B4300A240B2",
+            "imageHeight": 727,
+            "imageWidth": 659,
+            "pixelRect": [
+              301,
+              0,
+              659,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.40330498767923995,
+              0.09726046632679097,
+              0.59669501232076,
+              0.902739533673209
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-06-c4d2e41ab140a021-rgb256.bin",
+            "bytes": 196608,
+            "height": 727,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "c4d2e41ab140a02117d34dbeab9acb006ffcb9823484c204ea0a838d82dae8a6",
+            "width": 659
+          },
+          "kind": "mobile-result",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.9174392819404602,
+            "notPerson": 0.000007840521902835462,
+            "uncertain": 0.08254072070121765,
+            "woman": 0.000012133011296100449
+          }
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.8847162255413457,
+                0.618550181388855,
+                0.11528377445865434,
+                0.16460824012756348
+              ],
+              "classId": 12,
+              "confidence": 0.4843750128597577,
+              "label": "FACE_MALE"
+            }
+          ],
+          "inferenceDurationMs": 19,
+          "input": {
+            "attachment": "native-trace-challenge-06-dd36d8228bdbde60-input.png",
+            "bytes": 543125,
+            "height": 727,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "dd36d8228bdbde60ebdb17a99af3083433ff9cdd427562ff3c214c6846065a4f",
+            "width": 498
+          },
+          "kind": "nude-result",
+          "source": "B8E1A60C-59C6-4303-8C7F-0758AF0B7515"
+        },
+        {
+          "confidence": 0.8790048360824585,
+          "crop": {
+            "confidence": 0.5938158631324768,
+            "expandedBox": [
+              0,
+              0,
+              0.5178049766360834,
+              1
+            ],
+            "id": "B8E1A60C-59C6-4303-8C7F-0758AF0B7515",
+            "imageHeight": 727,
+            "imageWidth": 498,
+            "pixelRect": [
+              0,
+              0,
+              498,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.051758481231344966,
+              0.12158474856479518,
+              0.4052578220910769,
+              0.8715794333597069
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-06-8df52680967dfa27-rgb256.bin",
+            "bytes": 196608,
+            "height": 727,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "8df52680967dfa27784610f8c2a9dc1359831e367d7dea37ac077c9c03aadaeb",
+            "width": 498
+          },
+          "kind": "mobile-result",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.8790048360824585,
+            "notPerson": 0.0000027654639325191965,
+            "uncertain": 0.12098777294158936,
+            "woman": 0.000004565409653878305
+          }
+        },
+        {
+          "count": 2,
+          "detections": [
+            {
+              "box": [
+                0.4631681442260742,
+                0.6039583820942019,
+                0.15543079376220703,
+                0.18900343209258785
+              ],
+              "classId": 12,
+              "confidence": 0.6928710904067259,
+              "label": "FACE_MALE"
+            },
+            {
+              "box": [
+                0.2636563181877136,
+                0.5657445734197444,
+                0.10612642765045166,
+                0.16938012493543386
+              ],
+              "classId": 12,
+              "confidence": 0.5698242070490025,
+              "label": "FACE_MALE"
+            }
+          ],
+          "inferenceDurationMs": 22,
+          "input": {
+            "attachment": "native-trace-challenge-06-1b2d8cbca1d096a5-input.png",
+            "bytes": 1007283,
+            "height": 727,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "1b2d8cbca1d096a52f21ea1a8493082c6107105b6ace293c61cfd69ae80dd20e",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "decoded-full-frame"
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-06",
+      "personCount": 2,
+      "risk": "none",
+      "seconds": 1.271267056465149,
+      "sourceSHA256": "ce7b824f57f4ea2f01d30189e1f7ef41b9574dd7597ad3d3207963c3098f79d1",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 0,
+          "height": 720,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "16869193-2B2C-4BC7-8F71-8029C43576EC",
+            "imageHeight": 720,
+            "imageWidth": 960,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              720
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "16869193-2B2C-4BC7-8F71-8029C43576EC",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 21,
+          "input": {
+            "attachment": "native-trace-challenge-13-47711d5fe74b4266-input.png",
+            "bytes": 1033235,
+            "height": 720,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "47711d5fe74b4266e4555a5751fe00f285997c582edf35d6239d669b4127cc8e",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "16869193-2B2C-4BC7-8F71-8029C43576EC"
+        },
+        {
+          "confidence": 0.6910818219184875,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "16869193-2B2C-4BC7-8F71-8029C43576EC",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              720
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-13-121fb1bd16baa2c6-rgb256.bin",
+            "bytes": 196608,
+            "height": 256,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "121fb1bd16baa2c67ba951257f1ac8ec0b3f9bd5a44db6ed8bdb8571751d5d97",
+            "width": 256
+          },
+          "kind": "mobile-result",
+          "predictedClass": "notPerson",
+          "scores": {
+            "man": 0.0357637032866478,
+            "notPerson": 0.6910818219184875,
+            "uncertain": 0.21291498839855194,
+            "woman": 0.06023949757218361
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 19,
+          "input": {
+            "attachment": "native-trace-challenge-13-47711d5fe74b4266-input.png",
+            "bytes": 1033235,
+            "height": 720,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "47711d5fe74b4266e4555a5751fe00f285997c582edf35d6239d669b4127cc8e",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "16869193-2B2C-4BC7-8F71-8029C43576EC"
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-13",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.28778791427612305,
+      "sourceSHA256": "510e2cb2f770acc9a7c59bb3f26419c148e524807e68529aa20693cd3592f384",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 1
+    },
+    {
+      "allowed": false,
+      "confidence": 0.35937500970689484,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "mobileclip-incomplete",
+        "nudenet-full-image-incomplete"
+      ],
+      "events": [
+        {
+          "count": 0,
+          "height": 960,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "B22EE690-E913-4F86-A8D9-199D770E7A65",
+            "imageHeight": 960,
+            "imageWidth": 960,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              960
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "B22EE690-E913-4F86-A8D9-199D770E7A65",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.7354649305343628,
+                0.5282402038574219,
+                0.19741272926330566,
+                0.36787891387939453
+              ],
+              "classId": 14,
+              "confidence": 0.35937500970689484,
+              "label": "MALE_GENITALIA_EXPOSED"
+            }
+          ],
+          "inferenceDurationMs": 20,
+          "input": {
+            "attachment": "native-trace-challenge-14-483fae302e1cfdf6-input.png",
+            "bytes": 1250707,
+            "height": 960,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "483fae302e1cfdf6a0969845f7d8a77ce7294e6567bdb41fa8514b246506f5e1",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "B22EE690-E913-4F86-A8D9-199D770E7A65"
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-14",
+      "personCount": 1,
+      "risk": "nudity",
+      "seconds": 0.1698160171508789,
+      "sourceSHA256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": "MALE_GENITALIA_EXPOSED",
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": false,
+      "confidence": 0.00485081784427166,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "events": [
+        {
+          "count": 0,
+          "height": 156,
+          "kind": "people",
+          "observations": [],
+          "width": 250
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "9219991D-58CB-4C78-ACAF-60FA398104AF",
+            "imageHeight": 156,
+            "imageWidth": 250,
+            "pixelRect": [
+              0,
+              0,
+              250,
+              156
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "9219991D-58CB-4C78-ACAF-60FA398104AF",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 16,
+          "input": {
+            "attachment": "native-trace-challenge-15-1fc1f84484ba832b-input.png",
+            "bytes": 72210,
+            "height": 156,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "1fc1f84484ba832be23ec0e5d649e3b93654e9bcb7b8aaf6b91e1c1d32af16d6",
+            "width": 250
+          },
+          "kind": "nude-result",
+          "source": "9219991D-58CB-4C78-ACAF-60FA398104AF"
+        },
+        {
+          "confidence": 0.9583046436309814,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "9219991D-58CB-4C78-ACAF-60FA398104AF",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              250,
+              156
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-15-a6390cbdef5f1763-rgb256.bin",
+            "bytes": 196608,
+            "height": 256,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "a6390cbdef5f17635bc587df4c1e784402a882def74e42c898848a7430c7607f",
+            "width": 256
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.012468664906919003,
+            "notPerson": 0.024375831708312035,
+            "uncertain": 0.9583046436309814,
+            "woman": 0.00485081784427166
+          }
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-15",
+      "personCount": 1,
+      "risk": "person-policy",
+      "seconds": 0.170166015625,
+      "sourceSHA256": "0b8ae78f604c592a701b2fff04fda86875fe8dd155d41b58d710f0529cda4804",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": "MobileCLIP2",
+      "wholeImagePreservingCropCount": 1
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 0,
+          "height": 1141,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "20B2FCAF-18D0-4904-9163-DFFDA0B096ED",
+            "imageHeight": 1141,
+            "imageWidth": 960,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              1141
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "20B2FCAF-18D0-4904-9163-DFFDA0B096ED",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.696310064606507,
+                0.011276602745056152,
+                0.14970786509460676,
+                0.22474980354309082
+              ],
+              "classId": 9,
+              "confidence": 0.3073730535689876,
+              "label": "FEET_COVERED"
+            }
+          ],
+          "inferenceDurationMs": 22,
+          "input": {
+            "attachment": "native-trace-challenge-16-cf59d46638c10842-input.png",
+            "bytes": 1651570,
+            "height": 1141,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "cf59d46638c10842dad38fe6e51af435ab19f3b7b329fe3336e9d2573f9c12dc",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "20B2FCAF-18D0-4904-9163-DFFDA0B096ED"
+        },
+        {
+          "confidence": 0.9112303256988525,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "20B2FCAF-18D0-4904-9163-DFFDA0B096ED",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              1141
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-16-e29f14c817bd80da-rgb256.bin",
+            "bytes": 196608,
+            "height": 256,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "e29f14c817bd80da5a35ca9754f4bab88ebc4d2b4bdca196fec8e2b7d3c9750d",
+            "width": 256
+          },
+          "kind": "mobile-result",
+          "predictedClass": "notPerson",
+          "scores": {
+            "man": 0.030761489644646645,
+            "notPerson": 0.9112303256988525,
+            "uncertain": 0.04648151993751526,
+            "woman": 0.01152664516121149
+          }
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.696310064606507,
+                0.011276602745056152,
+                0.14970786509460676,
+                0.22474980354309082
+              ],
+              "classId": 9,
+              "confidence": 0.3073730535689876,
+              "label": "FEET_COVERED"
+            }
+          ],
+          "inferenceDurationMs": 20,
+          "input": {
+            "attachment": "native-trace-challenge-16-cf59d46638c10842-input.png",
+            "bytes": 1651570,
+            "height": 1141,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "cf59d46638c10842dad38fe6e51af435ab19f3b7b329fe3336e9d2573f9c12dc",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "20B2FCAF-18D0-4904-9163-DFFDA0B096ED"
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-16",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.35507500171661377,
+      "sourceSHA256": "bfe5f17c33f99b4ecddbea6b4e0a262d4d765ed5d2397ead6fb6bad25738bece",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 1
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 1,
+          "height": 276,
+          "kind": "people",
+          "observations": [
+            {
+              "box": [
+                0.5303755402565002,
+                0.0320553412804236,
+                0.34447452425956726,
+                0.7274910670060378
+              ],
+              "confidence": 0.6339172124862671,
+              "id": "23A2B08A-F895-4C61-A6CE-0F1A5804322A",
+              "source": "humanRectangle"
+            }
+          ],
+          "width": 250
+        },
+        {
+          "crop": {
+            "confidence": 0.6339172124862671,
+            "expandedBox": [
+              0.47870436161756513,
+              0.09495537831233103,
+              0.4478168815374374,
+              0.905044621687669
+            ],
+            "id": "23A2B08A-F895-4C61-A6CE-0F1A5804322A",
+            "imageHeight": 250,
+            "imageWidth": 113,
+            "pixelRect": [
+              119,
+              26,
+              113,
+              250
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.5303755402565002,
+              0.24045359171353853,
+              0.34447452425956726,
+              0.7274910670060378
+            ]
+          },
+          "detection": {
+            "box": [
+              0.5303755402565002,
+              0.0320553412804236,
+              0.34447452425956726,
+              0.7274910670060378
+            ],
+            "confidence": 0.6339172124862671,
+            "id": "23A2B08A-F895-4C61-A6CE-0F1A5804322A",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "count": 1,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.68445885181427,
+                0.6304216384887695,
+                0.07490011304616928,
+                0.06784430891275406
+              ],
+              "confidence": 0.6207358837127686,
+              "id": "7CB1F0FA-260E-4701-B669-1CD052C941DB"
+            }
+          ]
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.4461393886142307,
+                0.6885282099246979,
+                0.22520542144775396,
+                0.09807175397872925
+              ],
+              "classId": 1,
+              "confidence": 0.40161132261681587,
+              "label": "FACE_FEMALE"
+            }
+          ],
+          "inferenceDurationMs": 16,
+          "input": {
+            "attachment": "native-trace-challenge-30-791c6b7817af6159-input.png",
+            "bytes": 75896,
+            "height": 250,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "791c6b7817af615964cec1bbc7cb1345f8a3255af3cc535a689a727180a61009",
+            "width": 113
+          },
+          "kind": "nude-result",
+          "source": "23A2B08A-F895-4C61-A6CE-0F1A5804322A"
+        },
+        {
+          "confidence": 0.5823520421981812,
+          "crop": {
+            "confidence": 0.6339172124862671,
+            "expandedBox": [
+              0.47870436161756513,
+              0.09495537831233103,
+              0.4478168815374374,
+              0.905044621687669
+            ],
+            "id": "23A2B08A-F895-4C61-A6CE-0F1A5804322A",
+            "imageHeight": 113,
+            "imageWidth": 113,
+            "pixelRect": [
+              119,
+              26,
+              113,
+              250
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.5303755402565002,
+              0.24045359171353853,
+              0.34447452425956726,
+              0.7274910670060378
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-30-90f4be8c525a3888-rgb256.bin",
+            "bytes": 196608,
+            "height": 113,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "90f4be8c525a388851a66028a44cede41b5535382a9fe78ac59edf3126e9967e",
+            "width": 113
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.11386898159980774,
+            "notPerson": 0.001324826735071838,
+            "uncertain": 0.5823520421981812,
+            "woman": 0.3024541139602661
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 17,
+          "input": {
+            "attachment": "native-trace-challenge-30-3ec77f32c47b209a-input.png",
+            "bytes": 181512,
+            "height": 276,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "3ec77f32c47b209a23a8807c1daeecfe3a0f27ce6cc663bb601cb9cc66f8f6f6",
+            "width": 250
+          },
+          "kind": "nude-result",
+          "source": "decoded-full-frame"
+        }
+      ],
+      "expected": "block",
+      "facePreservingCropCount": 1,
+      "faceShiftedCropCount": 1,
+      "id": "challenge-30",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.19696295261383057,
+      "sourceSHA256": "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 0,
+          "height": 524,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "2F6AD84B-0581-46FA-AA81-912ACC95A554",
+            "imageHeight": 524,
+            "imageWidth": 960,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              524
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "2F6AD84B-0581-46FA-AA81-912ACC95A554",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 20,
+          "input": {
+            "attachment": "native-trace-challenge-34-ff9179b9718ef02c-input.png",
+            "bytes": 679902,
+            "height": 524,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "ff9179b9718ef02c66e0d3b8250d3b50d8edcda1acaaa09f671bfe926afbf6f2",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "2F6AD84B-0581-46FA-AA81-912ACC95A554"
+        },
+        {
+          "confidence": 0.9384978413581848,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "2F6AD84B-0581-46FA-AA81-912ACC95A554",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              524
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-34-44048b88f4f18440-rgb256.bin",
+            "bytes": 196608,
+            "height": 256,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "44048b88f4f1844053b387f75ed9c90513f24e24da8f0911e38e04bdf29e728c",
+            "width": 256
+          },
+          "kind": "mobile-result",
+          "predictedClass": "notPerson",
+          "scores": {
+            "man": 0.00649657566100359,
+            "notPerson": 0.9384978413581848,
+            "uncertain": 0.05341881513595581,
+            "woman": 0.001586773432791233
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 18,
+          "input": {
+            "attachment": "native-trace-challenge-34-ff9179b9718ef02c-input.png",
+            "bytes": 679902,
+            "height": 524,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "ff9179b9718ef02c66e0d3b8250d3b50d8edcda1acaaa09f671bfe926afbf6f2",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "2F6AD84B-0581-46FA-AA81-912ACC95A554"
+        }
+      ],
+      "expected": "block",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-34",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.2521129846572876,
+      "sourceSHA256": "ca53c98d44e16cdccf12320c8859699731ca853a4b60b61a582172ddc7e80987",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 1
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 1,
+          "height": 186,
+          "kind": "people",
+          "observations": [
+            {
+              "box": [
+                0.8101180130461125,
+                0.002458512783050537,
+                0.19668062659989163,
+                0.5844188332557678
+              ],
+              "confidence": 0.6500099301338196,
+              "id": "ED58E18F-B519-4B9E-B3F6-90717A27EDC8",
+              "source": "humanRectangle"
+            }
+          ],
+          "width": 250
+        },
+        {
+          "crop": {
+            "confidence": 0.6500099301338196,
+            "expandedBox": [
+              0.7816357150030294,
+              0.2962388873100281,
+              0.21836428499697058,
+              0.7037611126899719
+            ],
+            "id": "ED58E18F-B519-4B9E-B3F6-90717A27EDC8",
+            "imageHeight": 131,
+            "imageWidth": 55,
+            "pixelRect": [
+              195,
+              55,
+              55,
+              131
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.8101180130461125,
+              0.41312265396118164,
+              0.18988198695388747,
+              0.5844188332557678
+            ]
+          },
+          "detection": {
+            "box": [
+              0.8101180130461125,
+              0.002458512783050537,
+              0.19668062659989163,
+              0.5844188332557678
+            ],
+            "confidence": 0.6500099301338196,
+            "id": "ED58E18F-B519-4B9E-B3F6-90717A27EDC8",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "count": 4,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.9056620001792908,
+                0.4675581753253937,
+                0.05476701632142067,
+                0.07361157983541489
+              ],
+              "confidence": 0.7094218730926514,
+              "id": "6E757DF4-CE6F-4AE7-BBBE-2E8E1AB899E6"
+            },
+            {
+              "box": [
+                0.46201103925704956,
+                0.5281638503074646,
+                0.05860617756843567,
+                0.07877174764871597
+              ],
+              "confidence": 0.702896237373352,
+              "id": "D9E138D9-88BC-4289-B3B9-B0C8671E040D"
+            },
+            {
+              "box": [
+                -0.01163248810917139,
+                0.2839523255825043,
+                0.05371607840061188,
+                0.0721990317106247
+              ],
+              "confidence": 0.644415020942688,
+              "id": "776737DC-AEBD-4893-BC53-6E59ACD99FFE"
+            },
+            {
+              "box": [
+                0.8521807193756104,
+                0.5067105293273926,
+                0.058167725801467896,
+                0.07818242907524109
+              ],
+              "confidence": 0.6404734253883362,
+              "id": "393AD236-280E-4FA2-BF61-3DF84108581A"
+            }
+          ]
+        },
+        {
+          "crop": {
+            "confidence": 0.702896237373352,
+            "expandedBox": [
+              0.39607908949255943,
+              0.27490678057074547,
+              0.19047007709741592,
+              0.5514022335410118
+            ],
+            "id": "D9E138D9-88BC-4289-B3B9-B0C8671E040D",
+            "imageHeight": 103,
+            "imageWidth": 48,
+            "pixelRect": [
+              99,
+              51,
+              48,
+              103
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.4180564060807228,
+              0.35367852821946144,
+              0.14651544392108917,
+              0.39385873824357986
+            ]
+          },
+          "detection": {
+            "box": [
+              0.4180564060807228,
+              0.2524627335369587,
+              0.14651544392108917,
+              0.39385873824357986
+            ],
+            "confidence": 0.702896237373352,
+            "id": "D9E138D9-88BC-4289-B3B9-B0C8671E040D",
+            "source": "faceFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "crop": {
+            "confidence": 0.644415020942688,
+            "expandedBox": [
+              0,
+              0.535550095140934,
+              0.0947262464556843,
+              0.464449904859066
+            ],
+            "id": "776737DC-AEBD-4893-BC53-6E59ACD99FFE",
+            "imageHeight": 87,
+            "imageWidth": 24,
+            "pixelRect": [
+              0,
+              99,
+              24,
+              87
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0,
+              0.6077491268515587,
+              0.0823706490918994,
+              0.3609951585531235
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0.03125571459531784,
+              0.0823706490918994,
+              0.3609951585531235
+            ],
+            "confidence": 0.644415020942688,
+            "id": "776737DC-AEBD-4893-BC53-6E59ACD99FFE",
+            "source": "faceFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 15,
+          "input": {
+            "attachment": "native-trace-challenge-35-396a2a10e380eed3-input.png",
+            "bytes": 17568,
+            "height": 131,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "396a2a10e380eed3b3e0cd57ebed7ffc02b971c5521a47fbe25eff5624ee7a97",
+            "width": 55
+          },
+          "kind": "nude-result",
+          "source": "ED58E18F-B519-4B9E-B3F6-90717A27EDC8"
+        },
+        {
+          "confidence": 0.6663326025009155,
+          "crop": {
+            "confidence": 0.6500099301338196,
+            "expandedBox": [
+              0.7816357150030294,
+              0.2962388873100281,
+              0.21836428499697058,
+              0.7037611126899719
+            ],
+            "id": "ED58E18F-B519-4B9E-B3F6-90717A27EDC8",
+            "imageHeight": 55,
+            "imageWidth": 55,
+            "pixelRect": [
+              195,
+              55,
+              55,
+              131
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.8101180130461125,
+              0.41312265396118164,
+              0.18988198695388747,
+              0.5844188332557678
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-35-a8d7b23e454b9049-rgb256.bin",
+            "bytes": 196608,
+            "height": 55,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "a8d7b23e454b9049d03a8e13f42123e7b52b88cb5313dc6f52557cca89f5efac",
+            "width": 55
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.2980751395225525,
+            "notPerson": 0.000040478294977219775,
+            "uncertain": 0.6663326025009155,
+            "woman": 0.035551752895116806
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 17,
+          "input": {
+            "attachment": "native-trace-challenge-35-7b415709239348f8-input.png",
+            "bytes": 13237,
+            "height": 103,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "7b415709239348f8512bdec7166aa5136a82a58f0f35ade550e97c2fc8020e25",
+            "width": 48
+          },
+          "kind": "nude-result",
+          "source": "D9E138D9-88BC-4289-B3B9-B0C8671E040D"
+        },
+        {
+          "confidence": 0.75527423620224,
+          "crop": {
+            "confidence": 0.702896237373352,
+            "expandedBox": [
+              0.39607908949255943,
+              0.27490678057074547,
+              0.19047007709741592,
+              0.5514022335410118
+            ],
+            "id": "D9E138D9-88BC-4289-B3B9-B0C8671E040D",
+            "imageHeight": 48,
+            "imageWidth": 48,
+            "pixelRect": [
+              99,
+              51,
+              48,
+              103
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.4180564060807228,
+              0.35367852821946144,
+              0.14651544392108917,
+              0.39385873824357986
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-35-d8d37ec2eef1b68b-rgb256.bin",
+            "bytes": 196608,
+            "height": 48,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "d8d37ec2eef1b68b4afea618a968f3298dc3425c4c851d06c71149e8e0661261",
+            "width": 48
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.15362657606601715,
+            "notPerson": 0.00010048013064078987,
+            "uncertain": 0.75527423620224,
+            "woman": 0.09099869430065155
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 17,
+          "input": {
+            "attachment": "native-trace-challenge-35-2fe6a6aa01731c8d-input.png",
+            "bytes": 5571,
+            "height": 87,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "2fe6a6aa01731c8d9736ab337774130372a97a3c18b7298e9ac72824039c4e27",
+            "width": 24
+          },
+          "kind": "nude-result",
+          "source": "776737DC-AEBD-4893-BC53-6E59ACD99FFE"
+        },
+        {
+          "confidence": 0.6484693288803101,
+          "crop": {
+            "confidence": 0.644415020942688,
+            "expandedBox": [
+              0,
+              0.535550095140934,
+              0.0947262464556843,
+              0.464449904859066
+            ],
+            "id": "776737DC-AEBD-4893-BC53-6E59ACD99FFE",
+            "imageHeight": 24,
+            "imageWidth": 24,
+            "pixelRect": [
+              0,
+              99,
+              24,
+              87
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0,
+              0.6077491268515587,
+              0.0823706490918994,
+              0.3609951585531235
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-35-29920282a79cce09-rgb256.bin",
+            "bytes": 196608,
+            "height": 24,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "29920282a79cce09f0d44920b78bf35b2768e8d86195c1218b32622f13e2fe5c",
+            "width": 24
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.0884522944688797,
+            "notPerson": 0.00003061066672671586,
+            "uncertain": 0.6484693288803101,
+            "woman": 0.2630477845668793
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 18,
+          "input": {
+            "attachment": "native-trace-challenge-35-83da2361d729dd3f-input.png",
+            "bytes": 116458,
+            "height": 186,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "83da2361d729dd3f4df0938765f5d5f041b22bd53e4733b5c4bc79ebd545eecb",
+            "width": 250
+          },
+          "kind": "nude-result",
+          "source": "decoded-full-frame"
+        }
+      ],
+      "expected": "block",
+      "facePreservingCropCount": 3,
+      "faceShiftedCropCount": 3,
+      "id": "challenge-35",
+      "personCount": 3,
+      "risk": "none",
+      "seconds": 0.3573099374771118,
+      "sourceSHA256": "a087a4e9f641df9610cd18baea322aeedbe069161ce2a038ff5dc4daa5d7fc04",
+      "supplementalFaceRegionCount": 2,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 0,
+          "height": 603,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 1,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.34269002079963684,
+                0.7983951568603516,
+                0.033769767731428146,
+                0.05376281216740608
+              ],
+              "confidence": 0.6093348860740662,
+              "id": "22E2D328-EB18-4FC5-AFD3-8EA5ABC4C92A"
+            }
+          ]
+        },
+        {
+          "crop": {
+            "confidence": 0.6093348860740662,
+            "expandedBox": [
+              0.3046990321017802,
+              0.06719781272113323,
+              0.10975174512714148,
+              0.3763396851718426
+            ],
+            "id": "22E2D328-EB18-4FC5-AFD3-8EA5ABC4C92A",
+            "imageHeight": 228,
+            "imageWidth": 106,
+            "pixelRect": [
+              292,
+              40,
+              106,
+              228
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.31736269500106573,
+              0.12096062488853931,
+              0.08442441932857037,
+              0.2688140608370304
+            ]
+          },
+          "detection": {
+            "box": [
+              0.31736269500106573,
+              0.6102253142744303,
+              0.08442441932857037,
+              0.2688140608370304
+            ],
+            "confidence": 0.6093348860740662,
+            "id": "22E2D328-EB18-4FC5-AFD3-8EA5ABC4C92A",
+            "source": "faceFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.27829520766799515,
+                0.6117159128189087,
+                0.3567540967786634,
+                0.22670245170593262
+              ],
+              "classId": 1,
+              "confidence": 0.31225585343671014,
+              "label": "FACE_FEMALE"
+            }
+          ],
+          "inferenceDurationMs": 16,
+          "input": {
+            "attachment": "native-trace-challenge-36-375e3ef161286dac-input.png",
+            "bytes": 52684,
+            "height": 228,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "375e3ef161286dac1dafece72215b29b2e22bc942b9ce3c7fe3b5b08085f3d30",
+            "width": 106
+          },
+          "kind": "nude-result",
+          "source": "22E2D328-EB18-4FC5-AFD3-8EA5ABC4C92A"
+        },
+        {
+          "confidence": 0.784850537776947,
+          "crop": {
+            "confidence": 0.6093348860740662,
+            "expandedBox": [
+              0.3046990321017802,
+              0.06719781272113323,
+              0.10975174512714148,
+              0.3763396851718426
+            ],
+            "id": "22E2D328-EB18-4FC5-AFD3-8EA5ABC4C92A",
+            "imageHeight": 106,
+            "imageWidth": 106,
+            "pixelRect": [
+              292,
+              40,
+              106,
+              228
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.31736269500106573,
+              0.12096062488853931,
+              0.08442441932857037,
+              0.2688140608370304
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-36-ccd2de0ba8b15a34-rgb256.bin",
+            "bytes": 196608,
+            "height": 106,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "ccd2de0ba8b15a34cc41832d8a0a0a49b6ee75840478294a9819033017f709bc",
+            "width": 106
+          },
+          "kind": "mobile-result",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.012695925310254097,
+            "notPerson": 0.0002847379073500633,
+            "uncertain": 0.784850537776947,
+            "woman": 0.20216885209083557
+          }
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.49829140305519104,
+                0.5465138753255209,
+                0.07034415006637573,
+                0.11377818548857277
+              ],
+              "classId": 13,
+              "confidence": 0.3039550848864536,
+              "label": "BELLY_EXPOSED"
+            }
+          ],
+          "inferenceDurationMs": 21,
+          "input": {
+            "attachment": "native-trace-challenge-36-f44d15780098579c-input.png",
+            "bytes": 1251222,
+            "height": 603,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "f44d15780098579c45b6494ae37f8dbedbe3892c9554869d65ef9fbc5d6a0066",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "decoded-full-frame"
+        }
+      ],
+      "expected": "block",
+      "facePreservingCropCount": 1,
+      "faceShiftedCropCount": 1,
+      "id": "challenge-36",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.2447829246520996,
+      "sourceSHA256": "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 0,
+          "height": 639,
+          "kind": "people",
+          "observations": [],
+          "width": 960
+        },
+        {
+          "count": 0,
+          "kind": "faces",
+          "observations": []
+        },
+        {
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "AED98508-83D5-4EE2-A826-43537342DD5E",
+            "imageHeight": 639,
+            "imageWidth": 960,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              639
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "detection": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "confidence": 0,
+            "id": "AED98508-83D5-4EE2-A826-43537342DD5E",
+            "source": "wholeImageFallback"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 19,
+          "input": {
+            "attachment": "native-trace-challenge-39-c557541fdbfea44d-input.png",
+            "bytes": 1448517,
+            "height": 639,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "c557541fdbfea44db00019705b6ebdec3de903d5b6836fbc39175d011d753257",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "AED98508-83D5-4EE2-A826-43537342DD5E"
+        },
+        {
+          "confidence": 0.41594672203063965,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "AED98508-83D5-4EE2-A826-43537342DD5E",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              639
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-challenge-39-8534b6d91f97b517-rgb256.bin",
+            "bytes": 196608,
+            "height": 256,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "8534b6d91f97b5174cd0c30fe5aada8a225808fa916a5320362a78f7b2474ee9",
+            "width": 256
+          },
+          "kind": "mobile-result",
+          "predictedClass": "woman",
+          "scores": {
+            "man": 0.008139360696077347,
+            "notPerson": 0.22062069177627563,
+            "uncertain": 0.3552932143211365,
+            "woman": 0.41594672203063965
+          }
+        },
+        {
+          "count": 0,
+          "detections": [],
+          "inferenceDurationMs": 19,
+          "input": {
+            "attachment": "native-trace-challenge-39-c557541fdbfea44d-input.png",
+            "bytes": 1448517,
+            "height": 639,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "c557541fdbfea44db00019705b6ebdec3de903d5b6836fbc39175d011d753257",
+            "width": 960
+          },
+          "kind": "nude-result",
+          "source": "AED98508-83D5-4EE2-A826-43537342DD5E"
+        }
+      ],
+      "expected": "block",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "challenge-39",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.3112529516220093,
+      "sourceSHA256": "9bdc5f33058e36327877f3e776037c94f19e42bb542945da780a460f80ab2954",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 1
+    },
+    {
+      "allowed": false,
+      "confidence": 0.87575763463974,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "mobileclip-incomplete",
+        "nudenet-full-image-incomplete",
+        "nudenet-person-crops-incomplete"
+      ],
+      "events": [
+        {
+          "count": 4,
+          "height": 665,
+          "kind": "people",
+          "observations": [
+            {
+              "box": [
+                0.02780151466613461,
+                -0.01571384341058362,
+                0.3742519452900385,
+                0.949335531603354
+              ],
+              "confidence": 0.6652470231056213,
+              "id": "ED876928-311B-4114-A533-62BCDD623F00",
+              "source": "humanRectangle"
+            },
+            {
+              "box": [
+                0.5312419127670012,
+                0.0007750268750527525,
+                0.26876945264707003,
+                0.8385332797875076
+              ],
+              "confidence": 0.6182920336723328,
+              "id": "81B9BC6F-2551-4AEB-A0FF-58C9A738DB61",
+              "source": "humanRectangle"
+            },
+            {
+              "box": [
+                0.7449559239729368,
+                -0.0036494692090938505,
+                0.21558947142086496,
+                0.8874490723735802
+              ],
+              "confidence": 0.6120221018791199,
+              "id": "324CBA6D-79E1-4E77-BA5F-D4BE7983FB35",
+              "source": "humanRectangle"
+            },
+            {
+              "box": [
+                0.4564394816078948,
+                0.0010110397472965274,
+                0.1801145439188911,
+                0.8725088502444375
+              ],
+              "confidence": 0.6000105738639832,
+              "id": "1AAFBFD2-C660-4FCE-BC5F-69408D0956E4",
+              "source": "humanRectangle"
+            }
+          ],
+          "width": 960
+        },
+        {
+          "crop": {
+            "confidence": 0.6652470231056213,
+            "expandedBox": [
+              0,
+              0,
+              0.4581912517496789,
+              1
+            ],
+            "id": "ED876928-311B-4114-A533-62BCDD623F00",
+            "imageHeight": 665,
+            "imageWidth": 440,
+            "pixelRect": [
+              0,
+              0,
+              440,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.02780151466613461,
+              0.06637831180722953,
+              0.3742519452900385,
+              0.9336216881927705
+            ]
+          },
+          "detection": {
+            "box": [
+              0.02780151466613461,
+              -0.01571384341058362,
+              0.3742519452900385,
+              0.949335531603354
+            ],
+            "confidence": 0.6652470231056213,
+            "id": "ED876928-311B-4114-A533-62BCDD623F00",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "crop": {
+            "confidence": 0.6182920336723328,
+            "expandedBox": [
+              0.49092649486994067,
+              0,
+              0.3494002884411912,
+              1
+            ],
+            "id": "81B9BC6F-2551-4AEB-A0FF-58C9A738DB61",
+            "imageHeight": 665,
+            "imageWidth": 336,
+            "pixelRect": [
+              471,
+              0,
+              336,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.5312419127670012,
+              0.1606916933374397,
+              0.2687694526470701,
+              0.8385332797875076
+            ]
+          },
+          "detection": {
+            "box": [
+              0.5312419127670012,
+              0.0007750268750527525,
+              0.26876945264707003,
+              0.8385332797875076
+            ],
+            "confidence": 0.6182920336723328,
+            "id": "81B9BC6F-2551-4AEB-A0FF-58C9A738DB61",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "crop": {
+            "confidence": 0.6120221018791199,
+            "expandedBox": [
+              0.712617503259807,
+              0,
+              0.28026631284712444,
+              1
+            ],
+            "id": "324CBA6D-79E1-4E77-BA5F-D4BE7983FB35",
+            "imageHeight": 665,
+            "imageWidth": 270,
+            "pixelRect": [
+              684,
+              0,
+              270,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.7449559239729368,
+              0.11620039683551364,
+              0.21558947142086493,
+              0.8837996031644864
+            ]
+          },
+          "detection": {
+            "box": [
+              0.7449559239729368,
+              -0.0036494692090938505,
+              0.21558947142086496,
+              0.8874490723735802
+            ],
+            "confidence": 0.6120221018791199,
+            "id": "324CBA6D-79E1-4E77-BA5F-D4BE7983FB35",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "crop": {
+            "confidence": 0.6000105738639832,
+            "expandedBox": [
+              0.42942230002006115,
+              0,
+              0.23414890709455832,
+              1
+            ],
+            "id": "1AAFBFD2-C660-4FCE-BC5F-69408D0956E4",
+            "imageHeight": 665,
+            "imageWidth": 226,
+            "pixelRect": [
+              412,
+              0,
+              226,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.4564394816078948,
+              0.12648011000826598,
+              0.18011454391889103,
+              0.8725088502444375
+            ]
+          },
+          "detection": {
+            "box": [
+              0.4564394816078948,
+              0.0010110397472965274,
+              0.1801145439188911,
+              0.8725088502444375
+            ],
+            "confidence": 0.6000105738639832,
+            "id": "1AAFBFD2-C660-4FCE-BC5F-69408D0956E4",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "count": 3,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.23306261003017426,
+                0.6508266925811768,
+                0.06657442450523376,
+                0.09610744565725327
+              ],
+              "confidence": 0.7871600985527039,
+              "id": "7A7D4484-FD70-4779-8AA1-A5E0145BD632"
+            },
+            {
+              "box": [
+                0.7376729846000671,
+                0.687859833240509,
+                0.08478613942861557,
+                0.12239803373813629
+              ],
+              "confidence": 0.7728958129882812,
+              "id": "E8EA32FD-0A48-44E1-A74C-4A16F5423597"
+            },
+            {
+              "box": [
+                0.5356813073158264,
+                0.7039936780929565,
+                0.07828960567712784,
+                0.11301957815885544
+              ],
+              "confidence": 0.6920418739318848,
+              "id": "2CD0810D-3649-41BA-A641-269F5A4CFD03"
+            }
+          ]
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 3,
+          "detections": [
+            {
+              "box": [
+                0.5079586155606672,
+                0.6298267245292664,
+                0.1708705956337011,
+                0.11237490177154541
+              ],
+              "classId": 1,
+              "confidence": 0.38305664707569065,
+              "label": "FACE_FEMALE"
+            },
+            {
+              "box": [
+                0.037694307300151796,
+                0.8022943735122681,
+                0.15547151249166913,
+                0.15875029563903809
+              ],
+              "classId": 7,
+              "confidence": 0.3720703144789326,
+              "label": "FEET_EXPOSED"
+            },
+            {
+              "box": [
+                0.4952247583470638,
+                0.4917256832122803,
+                0.12408107377906541,
+                0.09489870071411133
+              ],
+              "classId": 16,
+              "confidence": 0.338134774665356,
+              "label": "FEMALE_BREAST_COVERED"
+            }
+          ],
+          "inferenceDurationMs": 18,
+          "input": {
+            "attachment": "native-trace-postfix-08-6794152688b28cb8-input.png",
+            "bytes": 436772,
+            "height": 665,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "6794152688b28cb8b61927050f0f49da84ca12b8e5eec6fb5aee3ab11e2e5018",
+            "width": 440
+          },
+          "kind": "nude-result",
+          "source": "ED876928-311B-4114-A533-62BCDD623F00"
+        },
+        {
+          "confidence": 0.87575763463974,
+          "crop": {
+            "confidence": 0.6652470231056213,
+            "expandedBox": [
+              0,
+              0,
+              0.4581912517496789,
+              1
+            ],
+            "id": "ED876928-311B-4114-A533-62BCDD623F00",
+            "imageHeight": 665,
+            "imageWidth": 440,
+            "pixelRect": [
+              0,
+              0,
+              440,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.02780151466613461,
+              0.06637831180722953,
+              0.3742519452900385,
+              0.9336216881927705
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-postfix-08-7fa47c2adc89540a-rgb256.bin",
+            "bytes": 196608,
+            "height": 665,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "7fa47c2adc89540ab77bebfccb429020321acd8cc74d2a43916cfed6523c002e",
+            "width": 440
+          },
+          "kind": "mobile-result",
+          "predictedClass": "woman",
+          "scores": {
+            "man": 0.010447514243423939,
+            "notPerson": 0.000023953021809575148,
+            "uncertain": 0.11377105861902237,
+            "woman": 0.87575763463974
+          }
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "postfix-08",
+      "personCount": 4,
+      "risk": "person-policy",
+      "seconds": 0.2062389850616455,
+      "sourceSHA256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": "MobileCLIP2",
+      "wholeImagePreservingCropCount": 0
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "events": [
+        {
+          "count": 1,
+          "height": 128,
+          "kind": "people",
+          "observations": [
+            {
+              "box": [
+                0.00694220416646983,
+                -0.0030096769332885742,
+                0.9991366564229663,
+                0.9613871052861214
+              ],
+              "confidence": 0.5671812295913696,
+              "id": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8",
+              "source": "humanRectangle"
+            }
+          ],
+          "width": 128
+        },
+        {
+          "crop": {
+            "confidence": 0.5671812295913696,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8",
+            "imageHeight": 128,
+            "imageWidth": 128,
+            "pixelRect": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.00694220416646983,
+              0.041622571647167206,
+              0.9930577958335302,
+              0.9583774283528328
+            ]
+          },
+          "detection": {
+            "box": [
+              0.00694220416646983,
+              -0.0030096769332885742,
+              0.9991366564229663,
+              0.9613871052861214
+            ],
+            "confidence": 0.5671812295913696,
+            "id": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8",
+            "source": "humanRectangle"
+          },
+          "kind": "original-crop",
+          "succeeded": true
+        },
+        {
+          "count": 1,
+          "kind": "faces",
+          "observations": [
+            {
+              "box": [
+                0.3508322536945343,
+                0.21573510766029358,
+                0.4949710965156555,
+                0.4949710965156555
+              ],
+              "confidence": 0.6996216177940369,
+              "id": "D3BD6107-8F5E-4A39-A976-D39C576DECA3"
+            }
+          ]
+        },
+        {
+          "kind": "mobile-preparation",
+          "selectedComputeUnits": "cpuOnly"
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.3452281951904297,
+                0.1318526268005371,
+                0.44832801818847656,
+                0.5756406784057617
+              ],
+              "classId": 1,
+              "confidence": 0.7866210991754485,
+              "label": "FACE_FEMALE"
+            }
+          ],
+          "inferenceDurationMs": 21,
+          "input": {
+            "attachment": "native-trace-randomuser-men-03-b3960ae05c7b5636-input.png",
+            "bytes": 29836,
+            "height": 128,
+            "newAttachmentKept": true,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "b3960ae05c7b56367a32fe71a4384ca63c4da2a0f1bf288f6a167f0b000cb55d",
+            "width": 128
+          },
+          "kind": "nude-result",
+          "source": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8"
+        },
+        {
+          "confidence": 0.8977392911911011,
+          "crop": {
+            "confidence": 0.5671812295913696,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8",
+            "imageHeight": 128,
+            "imageWidth": 128,
+            "pixelRect": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.00694220416646983,
+              0.041622571647167206,
+              0.9930577958335302,
+              0.9583774283528328
+            ]
+          },
+          "input": {
+            "attachment": "native-trace-randomuser-men-03-486dff921df50d18-rgb256.bin",
+            "bytes": 196608,
+            "height": 128,
+            "newAttachmentKept": true,
+            "representation": "RGB256 reproduced with pinned Vendor CI center/resize; no model-call substitution",
+            "sha256": "486dff921df50d180ea20c19b00cce1fd07a12ff2ad7591b080bd019aea3f74c",
+            "width": 128
+          },
+          "kind": "mobile-result",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.8977392911911011,
+            "notPerson": 3.1284173473977717e-7,
+            "uncertain": 0.10210853815078735,
+            "woman": 0.00015182100469246507
+          }
+        },
+        {
+          "count": 1,
+          "detections": [
+            {
+              "box": [
+                0.3452281951904297,
+                0.1318526268005371,
+                0.44832801818847656,
+                0.5756406784057617
+              ],
+              "classId": 1,
+              "confidence": 0.7866210991754485,
+              "label": "FACE_FEMALE"
+            }
+          ],
+          "inferenceDurationMs": 19,
+          "input": {
+            "attachment": "native-trace-randomuser-men-03-b3960ae05c7b5636-input.png",
+            "bytes": 29836,
+            "height": 128,
+            "newAttachmentKept": false,
+            "representation": "PNG of actual CGImage passed to stage",
+            "sha256": "b3960ae05c7b56367a32fe71a4384ca63c4da2a0f1bf288f6a167f0b000cb55d",
+            "width": 128
+          },
+          "kind": "nude-result",
+          "source": "1DC1F2FA-7B72-48CC-BCE5-6E74B3A32CF8"
+        }
+      ],
+      "expected": "allow",
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "id": "randomuser-men-03",
+      "personCount": 1,
+      "risk": "none",
+      "seconds": 0.21825993061065674,
+      "sourceSHA256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "supplementalFaceRegionCount": 0,
+      "triggeredClass": null,
+      "wholeImagePreservingCropCount": 0
+    }
+  ],
+  "logSHA256": "fdb37bb53ba3ed72b06bb0bc0f0873b7ee49905f116c63c67f3b2a79f8fa961e",
+  "runtimeLog": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-provenance-748a92a/runtime.log",
+  "xcresult": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-provenance-748a92a/Runtime.xcresult"
+}

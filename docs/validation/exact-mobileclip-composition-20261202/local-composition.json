@@ -1,0 +1,449 @@
+{
+  "utc": "2026-12-02T17:56:50.982250+00:00",
+  "status": "EXACT_COMPOSITION_AND_FULL_NATIVE_GUARD_PASS",
+  "command": [
+    "python3",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85/scripts/compose_qualified_mobileclip_source.py",
+    "--repo-root",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85",
+    "--converted-models",
+    "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/converted-synthetic-metadata",
+    "--output-models",
+    "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/composed-models"
+  ],
+  "composition": {
+    "convertedModels": "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/converted-synthetic-metadata",
+    "expectedSourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "modelConversions": 0,
+    "modelInferenceCalls": 0,
+    "outputAfter": [
+      {
+        "bytes": 6141,
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+      },
+      {
+        "bytes": 277,
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+      },
+      {
+        "bytes": 336826,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+      },
+      {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      {
+        "bytes": 617,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+      },
+      {
+        "bytes": 943,
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+      },
+      {
+        "bytes": 59054,
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      }
+    ],
+    "outputBefore": null,
+    "outputModelFilesWritten": true,
+    "outputModels": "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/composed-models",
+    "passed": true,
+    "phase": "exact-mobileclip-source-composition",
+    "restoredPaths": [
+      "MobileCLIP2S2-MODEL-LICENSE.md",
+      "MobileCLIP2S2ConversionReport.json",
+      "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "MobileCLIP2S2ModelManifest.json",
+      "MobileCLIP2S2PromptEmbeddings.json"
+    ],
+    "reusedExactOutput": false,
+    "schema": 1,
+    "sourceAfter": [
+      {
+        "bytes": 69,
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "sha256": "b21cf327b1a3feecf221a17435a24aebc0ab4c74d40059a67f054dae3ea5c830"
+      },
+      {
+        "bytes": 73,
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "sha256": "997970cc179a28ec3bc5be2672f0001e596a0ba63c3ee7a3ab154f0f28c5984d"
+      },
+      {
+        "bytes": 110,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "sha256": "54be31698136370d60afc14306fcd4025ad4f09ecedf7df4850870770a2cc176"
+      },
+      {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      {
+        "bytes": 88,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "sha256": "1bed5d48c4f80c842f326f2020aefb8e4c0ee056fbcead46326fa7b3ea8819ae"
+      },
+      {
+        "bytes": 70,
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "sha256": "a51218edbefc790920ae14f0cb2edb5f0b1c62324c00bffa2f2575936019cb23"
+      },
+      {
+        "bytes": 73,
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "sha256": "2b299fd607de3c79b15d9e004ca3a7c81a6030a15dd65c0f0659584a0dd16743"
+      }
+    ],
+    "sourceBefore": [
+      {
+        "bytes": 69,
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "sha256": "b21cf327b1a3feecf221a17435a24aebc0ab4c74d40059a67f054dae3ea5c830"
+      },
+      {
+        "bytes": 73,
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "sha256": "997970cc179a28ec3bc5be2672f0001e596a0ba63c3ee7a3ab154f0f28c5984d"
+      },
+      {
+        "bytes": 110,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "sha256": "54be31698136370d60afc14306fcd4025ad4f09ecedf7df4850870770a2cc176"
+      },
+      {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      {
+        "bytes": 88,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "sha256": "1bed5d48c4f80c842f326f2020aefb8e4c0ee056fbcead46326fa7b3ea8819ae"
+      },
+      {
+        "bytes": 70,
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "sha256": "a51218edbefc790920ae14f0cb2edb5f0b1c62324c00bffa2f2575936019cb23"
+      },
+      {
+        "bytes": 73,
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "sha256": "2b299fd607de3c79b15d9e004ca3a7c81a6030a15dd65c0f0659584a0dd16743"
+      }
+    ],
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "sourceUnchanged": true,
+    "templatesAfter": [
+      {
+        "bytes": 6141,
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+      },
+      {
+        "bytes": 277,
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+      },
+      {
+        "bytes": 336826,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+      },
+      {
+        "bytes": 617,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+      },
+      {
+        "bytes": 943,
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+      },
+      {
+        "bytes": 59054,
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      }
+    ],
+    "templatesBefore": [
+      {
+        "bytes": 6141,
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+      },
+      {
+        "bytes": 277,
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+      },
+      {
+        "bytes": 336826,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+      },
+      {
+        "bytes": 617,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+      },
+      {
+        "bytes": 943,
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+      },
+      {
+        "bytes": 59054,
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      }
+    ],
+    "templatesUnchanged": true,
+    "temporaryCompositionAttempted": true,
+    "weightGuard": {
+      "expected": {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      "observed": {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      "passed": true
+    }
+  },
+  "fixture_scope": "Only the copied weight is genuine qualified model data; all six other fresh input members are explicitly synthetic changed bytes. No model was loaded or run. Exact originals were restored from the verified Git templates. This does not measure the prior CI conversion.",
+  "import_command": [
+    "python3",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85/scripts/prepare_qualified_mobileclip_assets.py",
+    "--repo-root",
+    "/mnt/development/projects/pureline-native-ci-import-validation-20261202-convcab85",
+    "--models-dir",
+    "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/composed-models"
+  ],
+  "import_result": {
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "inputKind": "explicit-qualified-models",
+    "installedTargets": [],
+    "modelConversions": 0,
+    "modelInferenceCalls": 0,
+    "passed": true,
+    "phase": "qualified-mobileclip-source",
+    "reusedAllInputs": true,
+    "reusedTargets": [
+      "MobileCLIP2S2-MODEL-LICENSE.md",
+      "MobileCLIP2S2ConversionReport.json",
+      "MobileCLIP2S2ImageEncoder.mlpackage",
+      "MobileCLIP2S2ModelManifest.json",
+      "MobileCLIP2S2PromptEmbeddings.json"
+    ],
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+  },
+  "existing_exact_mtimes_preserved": true,
+  "full_guard_command": [
+    "python3",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85/scripts/prepare_pureline_native_assets.py",
+    "--repo-root",
+    "/mnt/development/projects/pureline-native-ci-import-validation-20261202-convcab85",
+    "--yolox-package",
+    "/mnt/development/projects/pureline-ci-qualified-mobileclip-20261202-convcab85/yolox-verifier-witness"
+  ],
+  "full_guard_result": {
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "inputKind": "explicit-qualified-package",
+    "modelInferenceCalls": 0,
+    "passed": true,
+    "phase": "stage",
+    "reusedExactPackage": false,
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+  },
+  "full_source_identity": {
+    "schema": 1,
+    "phase": "inspect-raw",
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "models": [
+      {
+        "resource": "MobileCLIP2S2ImageEncoder",
+        "sourcePath": "Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ImageEncoder.mlpackage",
+        "passed": true,
+        "expectedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 336826,
+            "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 71397632,
+            "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+          }
+        ],
+        "observedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 336826,
+            "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 71397632,
+            "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412"
+          }
+        ],
+        "differences": []
+      },
+      {
+        "resource": "NudeNet320n",
+        "sourcePath": "Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.mlpackage",
+        "passed": true,
+        "expectedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 121725,
+            "sha256": "6ffcc58d4e30264e027725ce22fbabefe5176be145d938e6e71832fd580ee27f"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 6039528,
+            "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "3703f76624dd375762f4622ded0bc119d8b9ab8e695eaacee71b1444f56fe429"
+          }
+        ],
+        "observedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 121725,
+            "sha256": "6ffcc58d4e30264e027725ce22fbabefe5176be145d938e6e71832fd580ee27f"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 6039528,
+            "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "3703f76624dd375762f4622ded0bc119d8b9ab8e695eaacee71b1444f56fe429"
+          }
+        ],
+        "differences": []
+      },
+      {
+        "resource": "PurelineYOLOXNanoDecoded416",
+        "sourcePath": "iosapp/GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage",
+        "passed": true,
+        "expectedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 167247,
+            "sha256": "530539728fa65ecf4b7a41b74536587e31a70cbb54e24eea5c216d24b44a794b"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 3674688,
+            "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "eda40b7827dfb6c3d551164374445e62c0a2254850da2da6b560b7cef41bd22e"
+          }
+        ],
+        "observedFiles": [
+          {
+            "path": "Data/com.apple.CoreML/model.mlmodel",
+            "bytes": 167247,
+            "sha256": "530539728fa65ecf4b7a41b74536587e31a70cbb54e24eea5c216d24b44a794b"
+          },
+          {
+            "path": "Data/com.apple.CoreML/weights/weight.bin",
+            "bytes": 3674688,
+            "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+          },
+          {
+            "path": "Manifest.json",
+            "bytes": 617,
+            "sha256": "eda40b7827dfb6c3d551164374445e62c0a2254850da2da6b560b7cef41bd22e"
+          }
+        ],
+        "differences": []
+      }
+    ],
+    "metadata": [
+      {
+        "path": "iosapp/ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json",
+        "expectedSHA256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+        "passed": true,
+        "expectedBytes": 59448,
+        "observedBytes": 59448,
+        "observedSHA256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+      },
+      {
+        "path": "Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2PromptEmbeddings.json",
+        "expectedSHA256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+        "passed": true,
+        "observedBytes": 59054,
+        "observedSHA256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+      },
+      {
+        "path": "Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json",
+        "expectedSHA256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac",
+        "passed": true,
+        "observedBytes": 943,
+        "observedSHA256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+      }
+    ],
+    "passed": true,
+    "modelInferenceCalls": 0
+  },
+  "known_weight_before": {
+    "bytes": 71397632,
+    "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9",
+    "mtime_ns": 1796233018484106800
+  },
+  "known_weight_after": {
+    "bytes": 71397632,
+    "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9",
+    "mtime_ns": 1796233018484106800
+  },
+  "source_hashes": {
+    "scripts/compose_qualified_mobileclip_source.py": "4004c7977ec16c348578dd32479a7ea6ac3d41fe75ff9351cac6a6f91019f656",
+    "scripts/test_compose_qualified_mobileclip_source.py": "80e0acd61e83568e5fa33a982b3b03b54f1330ba9b145b1427bacb7151dbd5a0",
+    "scripts/prepare_image_filter_models.sh": "a0075ec2a1e66b39e5535a4c4f2a6621bfc9a1adcdfabcb2dc676332bb23b300",
+    "scripts/collect_ios_build_diagnostics.sh": "cfaede2cf8f9e517b58afff7c7c889b3a977b833251fd216300c85205cb36dd4"
+  },
+  "source_unchanged": true,
+  "modelConversions": 0,
+  "modelInferenceCalls": 0,
+  "ciRuns": 0,
+  "free_before_bytes": 2574643200,
+  "free_after_bytes": 2421227520
+}

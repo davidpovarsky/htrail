@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-29T02:16:50.727787+00:00",
+  "units": {
+    "pureline-final-shutdown-5e252f1-01.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ControlGroup": "",
+      "ActiveState": "inactive"
+    },
+    "pureline-acceptance-shutdown-5e252f1-01-shutdown.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ControlGroup": "",
+      "ActiveState": "inactive"
+    }
+  }
+}

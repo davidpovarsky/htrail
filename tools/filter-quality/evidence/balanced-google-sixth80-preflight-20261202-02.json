@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-02T16:39:04.565041+00:00",
+  "plan_sha256": "0ee9e63aba529174ec01ab303640fc7145896472cd0a7eb14dbb1bb0d74f6641",
+  "manifest_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "returncode": 0,
+  "stdout": "{\"preflight_passed\": true, \"inputs\": 80, \"model_sessions\": 0, \"model_forwards\": 0, \"candidate_bank\": \"43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567\"}\n",
+  "stderr": "",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "real_model_calls_in_guard_controls": 0
+}

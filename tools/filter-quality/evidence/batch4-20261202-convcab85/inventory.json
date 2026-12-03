@@ -1,0 +1,42 @@
+{
+  "parity-run.log": {
+    "bytes": 171,
+    "sha256": "3abfa95ac309b537a112f97c8da1519da4c3c7c36156e697403ba19551cfb742"
+  },
+  "parity-launch.json": {
+    "bytes": 1814,
+    "sha256": "c0d6a944e1bfe89085eae4a21bd29a2f76edd8921ba521bccdf38aaeaa9d92be"
+  },
+  "acquisition-complete.json": {
+    "bytes": 49336,
+    "sha256": "79df329b7d097a3abeace74d8060a9e3c9594f741bbefbca70c1e10b8d892750"
+  },
+  "postflight-audit.json": {
+    "bytes": 1990,
+    "sha256": "6ef8e3a00aa3722d827542b074b96d10cc264b3a70f856afde56e5ff71c744e3"
+  },
+  "README.md": {
+    "bytes": 1760,
+    "sha256": "245cfb3562cfdeacba6c575aee2f29baa8fb0582d0b1aedbc1f52175d731d394"
+  },
+  "export-launch.json": {
+    "bytes": 1947,
+    "sha256": "4d68c22a7d296c1eb282939237cf67e10172d9fd1f5324fd8ed4bf9186ec085a"
+  },
+  "export-run.log": {
+    "bytes": 1938,
+    "sha256": "567340036f1a12f8a947cb60f037b39d8eb5112cd5bb26410975a3702b439a65"
+  },
+  "export-result/receipt.json": {
+    "bytes": 3569,
+    "sha256": "06503b101ee984c7bfa47fe4f840640d2e2c866c72d8737d2d0a52eac8b1dc09"
+  },
+  "parity-result/receipt.json": {
+    "bytes": 78096,
+    "sha256": "e29caa6e2c93e07fea52efdd3731c45db020f525e7928bed75a9dae52624db8f"
+  },
+  "parity-result/embeddings.npz": {
+    "bytes": 175827,
+    "sha256": "a3b567c79d48cc95e22f5bba63a52dba4e0c233f92f67b66ebc0c9fa27795762"
+  }
+}

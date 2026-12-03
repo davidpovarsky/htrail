@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "utc": "2026-11-30T12:35:11.934449+00:00",
+  "phase": "wkfull29-05-wikipedia",
+  "rows": [
+    {
+      "label": "relay",
+      "pid": 22289,
+      "phase": "wkfull29-05-wikipedia",
+      "already_absent": false,
+      "signal_sent": true,
+      "identity_sha256": "45aae13a41d35b0eaddbddb64e4ecd4e727065bd6f4d8675b2dbfd0990fa0261",
+      "owned_pid_absent": true
+    },
+    {
+      "label": "proxy",
+      "pid": 22290,
+      "phase": "wkfull29-05-wikipedia",
+      "already_absent": false,
+      "signal_sent": true,
+      "identity_sha256": "b2d92de6b284ae5021669fd842f7868f5347ed93699266dadd6e9f425dfbc836",
+      "owned_pid_absent": true
+    }
+  ],
+  "browser": {
+    "pid": 22387,
+    "owned_pid_absent": true,
+    "start_receipt_sha256": "290b6e026046a4c8bb80c5a0a66aa0a63554a29a6941fdb6910d98db9d24fa04"
+  },
+  "all_owned_absent": true,
+  "preexisting_oracle_carrier_modified": false
+}

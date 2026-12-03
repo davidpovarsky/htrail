@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:35:55.897324+00:00",
+  "project": "Pureline",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "accepted_runtime_commit": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+  "quality_retention_prepared": {
+    "at": "2026-12-02T17:18:08.150653+00:00",
+    "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/pureline-quality-retention-20261202-convcab85/pureline-sixth80-source-results-20261202-convcab85.tar.gz",
+    "bytes": 18223535,
+    "sha256": "d1feb745456a6e0e59452370603f4df19e9dab21bb3717bcea3040d562efccac",
+    "payload_files": 12,
+    "local_restore": {
+      "passed": true,
+      "source_files": 342,
+      "source_directories": 5,
+      "source_metadata_entries": 347,
+      "frozen_asset_cases": 80,
+      "freeze_evidence_hashes": 8,
+      "result_records": 5,
+      "model_calls": 0,
+      "original_data_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/sixth80-frozen-20261202-01",
+      "restored_data_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/pureline-quality-retention-20261202-convcab85/restore-preflight/sixth80-frozen-20261202-01",
+      "bundle_sha256": "07dd25eb9b27e0e525f329ae355c7cdb0b73314b923a8f229af0bedf4f6605f1"
+    },
+    "external_archive": "NOT_YET_ATTEMPTED",
+    "source_deleted": false
+  },
+  "quality_mac_mirror": {
+    "at": "2026-12-02T17:19:08.168342+00:00",
+    "path": "/Users/m1/builds/_artifacts/pureline-quality-retention-20261202-convcab85/pureline-sixth80-source-results-20261202-convcab85.tar.gz",
+    "bytes": 18223535,
+    "sha256": "d1feb745456a6e0e59452370603f4df19e9dab21bb3717bcea3040d562efccac",
+    "status": "MAC_MIRROR_VERIFIED; external encrypted archival blocked by shared provider quota",
+    "source_deleted": false
+  },
+  "external_encrypted_archive": "BLOCKED / provider403 RATE_LIMIT_EXCEEDED; no root put attempted",
+  "source_deleted": false,
+  "asana_ui": {
+    "task": "1220968866517969",
+    "completed": true,
+    "completed_at": "2026-12-02T17:04:05.842Z",
+    "census_total": 53,
+    "census_complete": 25,
+    "census_open": 28
+  },
+  "bank_review": {
+    "commit": "cec9a7f99f1c57fd6e01b65e7e3e7807b3170367",
+    "source_and_controls_reviewed": true,
+    "control_groups": 11,
+    "model_calls": 0,
+    "activation": false
+  },
+  "actual_http": {
+    "receipt_sha256": "b2fb6796d472cfaa9bd961b2c90fc3b5e18e5ab6599529c0f800e069c4ccb0dd",
+    "passed": true,
+    "pangea_seconds": 16.8680314719968,
+    "frames": 38,
+    "native_cancel_passed": true,
+    "production_envelope": false
+  },
+  "physical_device": "User explicitly confirmed unavailable"
+}

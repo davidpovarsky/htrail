@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "utc": "2026-12-01T00:24:10.877429+00:00",
+  "source_base": "17cca9fd3de136a025fc317417909fac670e469f",
+  "script_sha256": "f64eeae6b700d3bce8957e011f2f92b32b1a652a869f84c9f1e6202e3afb1167",
+  "checks": [
+    {
+      "check": "current-date",
+      "passed": true,
+      "returncode": 1,
+      "observed": "RuntimeError: clean expected source required"
+    },
+    {
+      "check": "historical-date",
+      "passed": true,
+      "returncode": 1,
+      "observed": "RuntimeError: clean expected source required"
+    },
+    {
+      "check": "invalid-date",
+      "passed": true,
+      "returncode": 1,
+      "observed": "ValueError: day is out of range for month"
+    },
+    {
+      "check": "path-traversal",
+      "passed": true,
+      "returncode": 1,
+      "observed": "ValueError: bounded explicit dated release name required"
+    },
+    {
+      "check": "unbounded-name",
+      "passed": true,
+      "returncode": 1,
+      "observed": "ValueError: bounded explicit dated release name required"
+    },
+    {
+      "check": "relative-source-rejected",
+      "passed": true,
+      "returncode": 2,
+      "observed": "prepare_verified_release.py: error: --source-root must be absolute"
+    }
+  ],
+  "models_started": false,
+  "production_changed": false,
+  "limitation": "Guard checks only; no real release staging, rollback activation, model acceptance or deployment."
+}

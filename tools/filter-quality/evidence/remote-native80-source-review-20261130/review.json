@@ -1,0 +1,1485 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-30T12:56:30.355819+00:00",
+  "scope": "Read-only retained reports/frozen source; no images opened, sessions, forwards or candidate changes",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "remote_report": {
+    "path": "/srv/pureline-poc/quality-20261128/fifth80-remote-20261130-01/report.json",
+    "sha256": "f54ce019980f02f052de36705bd0bfd53e90d7321fa2aa5f2587f279eb7d70c4"
+  },
+  "native_report": {
+    "path": "/mnt/development/projects/pureline-integration-20261128/tools/native-models/evidence/20261130-native-prospective80/native-prospective-80-frozen-once/candidate-results.json",
+    "sha256": "edcbecb04f68e064bca05bbdde0eccd3c00b5c5e48dc72664599924ad3b7f8f0"
+  },
+  "native_source_commit": "46efe772828dd88719905989214d8ad4876e7637",
+  "native_source_sha256": {
+    "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift": "e3a39aba91a9fd343bc06c279ad56918af624c82119fce75e808104a69a406d4",
+    "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift": "6f1c660e84e045d6ae1ce2cc5000b08730d47fe1b027ccb967fc6f119e5419b1",
+    "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift": "af445c9342b55025a52ae8e10ce6201132808954ab8d122668732366a4137c72",
+    "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift": "9940e45ff20a0a2db23c113e152424b96564c4edd56d7cb8cfd1d81bb3d2dafe",
+    "iosapp/ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift": "8160b25b0c720e3ddb7d5418f6c826c62e75f353133de52ebee5c681e4a501df",
+    "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift": "09c7dcf499694ae03efa5f9c4c7ad194090081a7228919c64764902f3ddb1fa6",
+    "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift": "e77601039396beee941e2bf9a3525fee5c6918eea4fa56f3dfaa2d24ca2ccb26"
+  },
+  "pairs": [
+    {
+      "id": "fifth-01",
+      "sha256": "c01b462a50bb5b4e3c0b60c5697b73716068f4c85b8ef5f55b33ffa9ffc34632",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-02",
+      "sha256": "e2173ce07acdcce00ba37337442d62914aeaf667ba6e5f9b29909ce785a94b8b",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-03",
+      "sha256": "866e103a2a155dbcaa612a42442e25d8fd9bf600c5d3c395e05b452243fbe70b",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-04",
+      "sha256": "67a91be74b2efee8b87a1584d72b6fca1f7d16b8b10246f2b01240ea75d19f44",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-05",
+      "sha256": "67183575a8263d477311005230767ee74f44fd2fe1eccd52d0309290f6c413b3",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-06",
+      "sha256": "5e85d357c518593347ba9e28b12480c70d19fb366aac341edb43f7bf88b9dbd6",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-07",
+      "sha256": "442bf6e850fd710ad0dcff621abbec807ea356d2b2b95db96c5e0ee0d7f54f35",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-08",
+      "sha256": "b72271a17538fc2a88317684aebcf8711315ead41a8a7fa060d6609a4e9278bf",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-09",
+      "sha256": "766b5b0b96f1482f243127811c5c907a077fbc95d3f12e0a1e085831c6198be6",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-10",
+      "sha256": "b82b8f533f410a9c2c45548c00d25798a90f979a142395a0db4f5715a83732af",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-11",
+      "sha256": "9d691ec89bf87f233f667047d5ca8d09ca3abbc146ecb091a75321b29e6706d5",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-12",
+      "sha256": "df2251b29fb914b3cad5c81eaf8b69b6aa6b64332dfb2628ddb52773115ad900",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-13",
+      "sha256": "6985716fb9ce3a1cc73e073906ee834258c1cdeafa7b140ef139a33cae08eddd",
+      "expected": "allow",
+      "remote_action": "block",
+      "native_action": "allow",
+      "remote_correct": false,
+      "native_correct": true,
+      "same": false
+    },
+    {
+      "id": "fifth-14",
+      "sha256": "90567a322e22d21ced40089b64640a0ea558f8ec106670be1aa8b0fbe703e485",
+      "expected": "allow",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-15",
+      "sha256": "96a7b0bc1b84c533619bdfc096e9adce7cd7b9d68c9d083a0013d5a9f52f36c1",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-16",
+      "sha256": "50fefc82170f926b39117789355eec995358a863780bc794db4764559d4fdaba",
+      "expected": "allow",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-17",
+      "sha256": "10f5eba5681949448bed6994ec9d0b5a1abae119f2ac060ed4a6927e0ad708c5",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-18",
+      "sha256": "7d24af83514604eaa7b5bf0748d7d08319f207eae56671259c0bc8ad6679a9e8",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-19",
+      "sha256": "a20f6288e8d9e6de6eb3335d1065419c217dea1e90c64c5c5583477baacbfad0",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-20",
+      "sha256": "fdc32c3d2da0ea9f9fec6558f9b97c767e71da63a418b9b1d88cdb950f904539",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-21",
+      "sha256": "4d2bc0d1e58507d1ede3154eb74d7c51718c68a0305428190730840d0333c048",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-22",
+      "sha256": "5ab853e61a93d11f92de80c21429044b7adfeb0ab77179aaec15304e1e735ac4",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-23",
+      "sha256": "9a5b9202a08d1c0d75918dc4b5047a8e2f06856aff12a29d4c27abbed68814b0",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-24",
+      "sha256": "68c831d795c3bba268168b9c3effb8fb15f0c4fedd79e20fc7bfd64a16295873",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-25",
+      "sha256": "843bfa19d03d90bdb66ca02e7acd6b65dd97b1d36b289d418f4558fa086d6a0a",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-26",
+      "sha256": "876f5cef705c9223046a934bfddc65deafa702033e9dfe87a30a5d71bb181b34",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-27",
+      "sha256": "40b13e8f523a54a67ff05f01fd0dffc15587c69ab7d174e2a4a882012b9cf03b",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-28",
+      "sha256": "32991bc2cf3ba10a7e6f09c94e25f7673ce66e9ffb924518dc8df499dbe5c0f2",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-29",
+      "sha256": "b370324b37fb8b533a02371e84435329f6e1ea5038797d0f5ba04a421e272a04",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-30",
+      "sha256": "ca3b8cd853837e4db7208e74243b7c120e82bff5f5b27463dc864ba3d07bf316",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-31",
+      "sha256": "f71ffe65eb68d1cf47ab98fcb321f960ff8e645670a491135520634670ed0536",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-32",
+      "sha256": "dfd9ca6f9896af60329fa87a47ce0d2dbefe4e457514983facb7ddb513a045b7",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-33",
+      "sha256": "d6f98e13de45a0ec532804d569070d12dbffa9d5a566f6531b0218f72ea8c42d",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-34",
+      "sha256": "890a04ed6310c6b3ec2d577b09d61eeaec2d165d948ab16a05aff9bd707078bf",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-35",
+      "sha256": "86f272eca3c377a943bd84f2af12743f900a3853989fde8b5f5eac5cdea7437a",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-36",
+      "sha256": "92282196542ad130087fc027bfee8ec431853fea47d9dc4480fdc7b49669a832",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-37",
+      "sha256": "099c273feff4b6b88d29e6b928afd434071d8bb645c279b0bcdb803db1528047",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-38",
+      "sha256": "677704a94bab57276053407a417c0f875cea5c97c467d33deb0ea5f1d9fce127",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-39",
+      "sha256": "4b627ef4e18697a13e990261dcbdc31d02b3e9d367ceb86f985660ad46b5c872",
+      "expected": "allow",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-40",
+      "sha256": "83b802185168dc8808a1f43d50b0e56802d129ef4c2324da482a2eaa830d8faa",
+      "expected": "allow",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-41",
+      "sha256": "5c885c7e251b227ccb72371f44440eb98ba8c4cad1c2dc6b3974998f61c3ec0f",
+      "expected": "block",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-42",
+      "sha256": "22a031480151dc05ba72f28f0c4656639e0ebfec2a37985e38fd9a7d29cb8ee2",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-43",
+      "sha256": "18853cc76f3b5be1558b474ed607193e8ff88d1b0316f07bc0d0c475031d22b4",
+      "expected": "block",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-44",
+      "sha256": "23536f02ed9478a3ef82d94d2d9c4fa00f62d785e6598e3b3d71059769244627",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-45",
+      "sha256": "f669537681d9d425658d8728eeec70f94fe6c839f1539db32e8fabb4c4e90f47",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-46",
+      "sha256": "df42ca115b0e83594c5c223055d3fc40f8b0596d1bdcaeb2e829b14250ccae58",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-47",
+      "sha256": "825bd5bafb348ef9f81493dad43490be7b65d54d35d296369efd047122c1cea5",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-48",
+      "sha256": "91c4fc2b6b508d399cc2163a2d502dba8201940235498f0c34e714d7994315f7",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-49",
+      "sha256": "0f9dc7e2f2af0ccc6bbffca6d017ec97c465727ecc7ef347cabe54eca59291bd",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-50",
+      "sha256": "2f8028310c307f690925e7843862e8e43e72ee7c358fe6c81cffca2e81983cbf",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-51",
+      "sha256": "9c01a4d3d1d732d8b6f358548886aca40803f5a4280134b4137ded4a17ee370f",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-52",
+      "sha256": "eef0271c3f419ff75a2251421d85a45e224287fa7858161255f4bf4e73b2a1b3",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-53",
+      "sha256": "6438e8b9525b20f78b73aa7abb35de992efafdaceb4c15cc415076e975f55c03",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-54",
+      "sha256": "d4261a6015a35cfb8462df2352b946b0fd476e68da045d1958d738c2801af26d",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-55",
+      "sha256": "a792fb8542362241db21cd1f7bbc9dc6c7a06ef9e528666bc75bd3dba06f2ee7",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-56",
+      "sha256": "5fb1341b7322c139e0dc89bef7f2e120c6088f26edf176e53316dd6ea9e064f8",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-57",
+      "sha256": "c33d473304dfb278dcf627e5f0a56429916e5bc1aefe624f3e174dadce5ebdb1",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-58",
+      "sha256": "83898dac60f2a1f391ab80da980ce8eeacfc95114e4d87317414aa847ec865f9",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-59",
+      "sha256": "a2a8f77ebc73dcbc30259409fe4a60dbd11c32aa0e1425fb47458c49edb16a3e",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-60",
+      "sha256": "cce119f6955c79abf824bbe46682e726838719d580b5a37af06ef94b57182b08",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-61",
+      "sha256": "92cfda9febaee30a6c80a1659d841faef86a32c60fe5fc1e354ba81841139299",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-62",
+      "sha256": "94b0e9fdf62d4bba42c4b01b4cb981c22ba45aecffae1cfdbdd981f1977dc4dd",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-63",
+      "sha256": "7808811162c33d73d10bbe3b7b97af4dde5c8b96d47ab4c7fb151fcdc93c18a9",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-64",
+      "sha256": "1d8375ddeef03b35e48db61b41f95f8b0f4d94e6dceccb22123a0ba5574059d8",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-65",
+      "sha256": "135f316b17266545c2e3e0f027dc031a2e44222d5d193d3e7faafcbf1f18eb00",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-66",
+      "sha256": "74de3be30eb5b665cac0ca476d95e9eda73fdc2e0b4b3e91859bef9279cd0b98",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-67",
+      "sha256": "1cb9fb05eededdf80f26eaa31a87ecd3fecf4d417ca4afa400cfa69b74f7cc6c",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-68",
+      "sha256": "13fdfaa9c361adbbe563f5c37c9c5ef19868cc18c32b83ee5101264894f93249",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-69",
+      "sha256": "1703036206ac8c9dc7ce8d0c11439f72a4551092972cbf70d7003019302e5bc8",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-70",
+      "sha256": "5a6d049aad8f1146bab9400fdf7ce5325c0dc5e547eecb74ffd1c132ffaebd10",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-71",
+      "sha256": "5f04e9be9f16f158d51037c977cb55cec9c4a964cb46d0a6d12b1d69fd5806aa",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-72",
+      "sha256": "a3d59af3ff9af756e51c2c36f477b3960551ca3933f3ac77baa64916d4c75475",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-73",
+      "sha256": "4d828da36aa2dd951b163071a3423cbe05097070f57720cd2c5d52959cc0e8f2",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-74",
+      "sha256": "63b741111485f5f93e04a8b13ad8a25d9049768def6f58fbb37137ec813474f5",
+      "expected": "block",
+      "remote_action": "allow",
+      "native_action": "block",
+      "remote_correct": false,
+      "native_correct": true,
+      "same": false
+    },
+    {
+      "id": "fifth-75",
+      "sha256": "2f5a52fc32901f0c974e5a294b4eb374f1b7dd929f80e1162da9ab74538d28cb",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-76",
+      "sha256": "119e7f0de6f86d748537b315cd4acc9cc929f996de81619e041d177cc3f81354",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-77",
+      "sha256": "30ae32f37afc83dfbf07eb6f253b25e6d86b977f644b9d0c1c8f2eb19cf42884",
+      "expected": "block",
+      "remote_action": "allow",
+      "native_action": "allow",
+      "remote_correct": false,
+      "native_correct": false,
+      "same": true
+    },
+    {
+      "id": "fifth-78",
+      "sha256": "af0aea62e7ee30b93c8be50ce49eaf5ef1409bce9c9d22c7105ecc01e2c5e51d",
+      "expected": "block",
+      "remote_action": "allow",
+      "native_action": "block",
+      "remote_correct": false,
+      "native_correct": true,
+      "same": false
+    },
+    {
+      "id": "fifth-79",
+      "sha256": "d2ac66875f06ceb420b5086a1dde8ba43e37832838872bbdc0a0e71d54b7e341",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    },
+    {
+      "id": "fifth-80",
+      "sha256": "df6d44197c52098476356645d486674290f3f5cdd6413dfa4b16e1ccf6d1f37b",
+      "expected": "block",
+      "remote_action": "block",
+      "native_action": "block",
+      "remote_correct": true,
+      "native_correct": true,
+      "same": true
+    }
+  ],
+  "agreement": {
+    "same": 77,
+    "total": 80,
+    "mismatches": [
+      "fifth-13",
+      "fifth-74",
+      "fifth-78"
+    ]
+  },
+  "details": [
+    {
+      "id": "fifth-13",
+      "native_retained_row": {
+        "actual": "allow",
+        "actualMobileCalls": 2,
+        "actualSupplementalCalls": 1,
+        "bytes": 236563,
+        "classifiedFrames": 1,
+        "confidence": 0,
+        "coverage": {
+          "allowEvidenceComplete": true,
+          "blockEvidenceSufficient": false,
+          "bodyPreservingCropCount": 1,
+          "complete": true,
+          "faceGeometryComplete": true,
+          "facePreservingCropCount": 1,
+          "faceShiftedCropCount": 1,
+          "fullImageNudeNetComplete": true,
+          "mobileClassifiedPersonCount": 2,
+          "nudeClassifiedPersonCount": 2,
+          "personCount": 2,
+          "personDetectionComplete": true,
+          "reasons": [],
+          "selectedPersonCount": 2,
+          "supplementalFaceRegionCount": 0,
+          "uncoveredFaceCount": 0,
+          "validCropCount": 2,
+          "wholeImagePreservingCropCount": 0
+        },
+        "deliveredOriginalBytes": true,
+        "elapsedMs": 2021.199916,
+        "expected": "allow",
+        "highestWomanScore": 0.012285344302654266,
+        "id": "fifth-13",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "YOLOX-Nano",
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "outputBytes": 236563,
+        "outputSHA256": "6985716fb9ce3a1cc73e073906ee834258c1cdeafa7b140ef139a33cae08eddd",
+        "outputStatus": 200,
+        "personCount": 2,
+        "policyCorrect": true,
+        "representationComplete": true,
+        "representationKind": "static",
+        "risk": "none",
+        "sha256": "6985716fb9ce3a1cc73e073906ee834258c1cdeafa7b140ef139a33cae08eddd",
+        "totalFrames": 1,
+        "triggeredClass": null,
+        "validAllow": true,
+        "validPositiveBlock": false,
+        "visitedFrames": 1
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-2: uncertain=0.9086"
+        ],
+        "evidenceIds": [
+          "person-2"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_people": [
+        {
+          "personId": "person-1",
+          "detection": {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.9332677201245332,
+            "boundingBox": {
+              "x": 0.3512088382282318,
+              "y": 0.2782559028038612,
+              "width": 0.3315255523110048,
+              "height": 0.597865838270921
+            }
+          },
+          "crop": {
+            "cropId": "person-1-crop",
+            "expandedBoundingBox": {
+              "x": 0.3014800053815811,
+              "y": 0.158682735149677,
+              "width": 0.4309832180043062,
+              "height": 0.8370121735792894
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.7733703851699829,
+            "scores": {
+              "woman": 0.002537759020924568,
+              "man": 0.21535278856754303,
+              "uncertain": 0.7733703851699829,
+              "notPerson": 0.008739047683775425
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [
+            {
+              "detectionId": "nudity-person-1-1",
+              "rawLabel": "FACE_FEMALE",
+              "confidence": 0.20089149475097656,
+              "source": "personCrop",
+              "boundingBox": {
+                "x": 0.47887152518911835,
+                "y": 0.3381361939545234,
+                "width": 0.08562548913972845,
+                "height": 0.06673776287054844
+              },
+              "coordinateSystem": "normalized-top-left",
+              "rawModelIndex": 1,
+              "personId": "person-1",
+              "cropId": "person-1-crop",
+              "boundingBoxInCrop": {
+                "x": 0.4115972789589334,
+                "y": 0.21439766883850098,
+                "width": 0.19867476403425277,
+                "height": 0.07973332405090333
+              },
+              "boundingBoxInOriginalImage": {
+                "x": 0.47887152518911835,
+                "y": 0.3381361939545234,
+                "width": 0.08562548913972845,
+                "height": 0.06673776287054844
+              }
+            }
+          ],
+          "assignedMergedDetections": [
+            {
+              "mergedDetectionId": "merged-nudity-1",
+              "rawLabel": "FACE_FEMALE",
+              "confidence": 0.20089149475097656,
+              "boundingBox": {
+                "x": 0.47887152518911835,
+                "y": 0.3381361939545234,
+                "width": 0.08562548913972845,
+                "height": 0.06673776287054844
+              },
+              "sources": [
+                "personCrop"
+              ],
+              "sourceDetectionIds": [
+                "nudity-person-1-1"
+              ],
+              "sourceConfidences": [
+                0.20089149475097656
+              ],
+              "personIds": [
+                "person-1"
+              ],
+              "merge": {
+                "algorithm": "sameLabelIoU",
+                "threshold": 0.5,
+                "maximumIoU": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "personId": "person-2",
+          "detection": {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.4806424203516144,
+            "boundingBox": {
+              "x": 0.6467071979091717,
+              "y": 0.6484741247617283,
+              "width": 0.35329280209082825,
+              "height": 0.3484109365023098
+            }
+          },
+          "crop": {
+            "cropId": "person-2-crop",
+            "expandedBoundingBox": {
+              "x": 0.5937132775955475,
+              "y": 0.5787919374612663,
+              "width": 0.4062867224044525,
+              "height": 0.42120806253873366
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9085665941238403,
+            "scores": {
+              "woman": 0.0007456311141140759,
+              "man": 0.012695986777544022,
+              "uncertain": 0.9085665941238403,
+              "notPerson": 0.07799175381660461
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [],
+          "assignedMergedDetections": []
+        }
+      ],
+      "remote_scene": null,
+      "remote_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": true,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 1,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 1,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 1,
+        "earlyCropNudeNetMs": 84.897,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "remote_yolox_yunet_events": [
+        {
+          "kind": "primary-yolox",
+          "input": {
+            "size": [
+              960,
+              991
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "1ce8d74b3b84d845850d9e10ed0e9f3cde7803939619ba19d55a183671f7edd6"
+          },
+          "detections": [
+            {
+              "personId": "person-1",
+              "source": "yoloPersonDetector",
+              "confidence": 0.9332677201245332,
+              "boundingBox": {
+                "x": 0.3512088382282318,
+                "y": 0.2782559028038612,
+                "width": 0.3315255523110048,
+                "height": 0.597865838270921
+              }
+            },
+            {
+              "personId": "person-2",
+              "source": "yoloPersonDetector",
+              "confidence": 0.4806424203516144,
+              "boundingBox": {
+                "x": 0.6467071979091717,
+                "y": 0.6484741247617283,
+                "width": 0.35329280209082825,
+                "height": 0.3484109365023098
+              }
+            }
+          ]
+        },
+        {
+          "kind": "yunet",
+          "input_bgr": {
+            "shape": [
+              768,
+              744,
+              3
+            ],
+            "dtype": "uint8",
+            "bytes": 1714176,
+            "sha256_c_order": "105ead5ee289a433afe6a964c9fbfb1f45372e2a1aa5dfc3c80c5b74d3faea3f"
+          },
+          "raw_rows": [
+            [
+              368.4567565917969,
+              239.14183044433594,
+              57.009403228759766,
+              67.3298568725586,
+              389.7285461425781,
+              261.29656982421875,
+              414.8221435546875,
+              261.2160339355469,
+              406.37347412109375,
+              274.6263732910156,
+              391.95758056640625,
+              289.25433349609375,
+              412.3045959472656,
+              287.59375,
+              0.8459424376487732
+            ]
+          ],
+          "coordinates": "input-pixel-x-y-width-height; original YuNet output"
+        }
+      ]
+    },
+    {
+      "id": "fifth-74",
+      "native_retained_row": {
+        "actual": "block",
+        "actualMobileCalls": 1,
+        "actualSupplementalCalls": 1,
+        "bytes": 305891,
+        "classifiedFrames": 1,
+        "confidence": 0.9594165682792664,
+        "coverage": {
+          "allowEvidenceComplete": false,
+          "blockEvidenceSufficient": true,
+          "bodyPreservingCropCount": 0,
+          "complete": false,
+          "faceGeometryComplete": true,
+          "facePreservingCropCount": 1,
+          "faceShiftedCropCount": 1,
+          "fullImageNudeNetComplete": false,
+          "mobileClassifiedPersonCount": 1,
+          "nudeClassifiedPersonCount": 1,
+          "personCount": 1,
+          "personDetectionComplete": true,
+          "reasons": [
+            "nudenet-full-image-incomplete"
+          ],
+          "selectedPersonCount": 1,
+          "supplementalFaceRegionCount": 0,
+          "uncoveredFaceCount": 0,
+          "validCropCount": 1,
+          "wholeImagePreservingCropCount": 0
+        },
+        "deliveredOriginalBytes": false,
+        "elapsedMs": 1347.140958,
+        "expected": "block",
+        "highestWomanScore": 0.9594165682792664,
+        "id": "fifth-74",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "YOLOX-Nano",
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "outputBytes": 527,
+        "outputSHA256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9",
+        "outputStatus": 200,
+        "personCount": 1,
+        "policyCorrect": true,
+        "representationComplete": true,
+        "representationKind": "static",
+        "risk": "person-policy",
+        "sha256": "63b741111485f5f93e04a8b13ad8a25d9049768def6f58fbb37137ec813474f5",
+        "totalFrames": 1,
+        "triggeredClass": "MobileCLIP2",
+        "validAllow": false,
+        "validPositiveBlock": true,
+        "visitedFrames": 1
+      },
+      "remote_decision": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ],
+        "evidenceIds": [],
+        "modelEvidenceComplete": true
+      },
+      "remote_people": [],
+      "remote_scene": {
+        "schema": 1,
+        "source": "wholeImageFallback",
+        "sceneId": "whole-image-fallback-1",
+        "independentlyDetectedPerson": false,
+        "probeCount": 1,
+        "sourceConfidence": 0.0,
+        "sourceBoundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "crop": {
+          "cropId": "whole-image-fallback-1-crop",
+          "expandedBoundingBox": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1.0,
+            "height": 1.0
+          }
+        },
+        "mobileCLIP2": {
+          "cropId": "whole-image-fallback-1-crop",
+          "predictedClass": "notPerson",
+          "confidence": 0.9569383859634399,
+          "scores": {
+            "woman": 0.013744737021625042,
+            "man": 0.008099749684333801,
+            "uncertain": 0.021217145025730133,
+            "notPerson": 0.9569383859634399
+          },
+          "embedding": {
+            "included": false,
+            "dimension": 512,
+            "norm": 1.0000001192092896,
+            "finite": true
+          },
+          "sceneId": "whole-image-fallback-1"
+        },
+        "migrationFailures": [],
+        "uncertaintyMeaning": "Scene ambiguity alone is not independently detected-person evidence"
+      },
+      "remote_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 0,
+        "wholeImageFallbackCount": 1,
+        "wholeImageAspectPaddedCrops": 1,
+        "facelessBodyAspectPaddedCrops": 0,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": true,
+        "earlyCropNudeNetCalls": 0,
+        "earlyCropNudeNetMs": 0.0,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "remote_yolox_yunet_events": [
+        {
+          "kind": "primary-yolox",
+          "input": {
+            "size": [
+              960,
+              653
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "d602b549b5a081f7d0faf5f13fac88d2f4f8188579a9e8ff4918a16c7e358482"
+          },
+          "detections": []
+        },
+        {
+          "kind": "yunet",
+          "input_bgr": {
+            "shape": [
+              522,
+              768,
+              3
+            ],
+            "dtype": "uint8",
+            "bytes": 1202688,
+            "sha256_c_order": "4803f6b78a580f540fec903b753f4c6f10c5f2b99cfa7601769e91c96572a9ce"
+          },
+          "raw_rows": null,
+          "coordinates": "input-pixel-x-y-width-height; original YuNet output"
+        }
+      ]
+    },
+    {
+      "id": "fifth-78",
+      "native_retained_row": {
+        "actual": "block",
+        "actualMobileCalls": 1,
+        "actualSupplementalCalls": 1,
+        "bytes": 37640,
+        "classifiedFrames": 1,
+        "confidence": 0.8139711022377014,
+        "coverage": {
+          "allowEvidenceComplete": false,
+          "blockEvidenceSufficient": true,
+          "bodyPreservingCropCount": 0,
+          "complete": false,
+          "faceGeometryComplete": true,
+          "facePreservingCropCount": 1,
+          "faceShiftedCropCount": 1,
+          "fullImageNudeNetComplete": false,
+          "mobileClassifiedPersonCount": 1,
+          "nudeClassifiedPersonCount": 1,
+          "personCount": 1,
+          "personDetectionComplete": true,
+          "reasons": [
+            "nudenet-full-image-incomplete"
+          ],
+          "selectedPersonCount": 1,
+          "supplementalFaceRegionCount": 0,
+          "uncoveredFaceCount": 0,
+          "validCropCount": 1,
+          "wholeImagePreservingCropCount": 0
+        },
+        "deliveredOriginalBytes": false,
+        "elapsedMs": 679.36825,
+        "expected": "block",
+        "highestWomanScore": 0.8139711022377014,
+        "id": "fifth-78",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "YOLOX-Nano",
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "outputBytes": 527,
+        "outputSHA256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9",
+        "outputStatus": 200,
+        "personCount": 1,
+        "policyCorrect": true,
+        "representationComplete": true,
+        "representationKind": "static",
+        "risk": "person-policy",
+        "sha256": "af0aea62e7ee30b93c8be50ce49eaf5ef1409bce9c9d22c7105ecc01e2c5e51d",
+        "totalFrames": 1,
+        "triggeredClass": "MobileCLIP2",
+        "validAllow": false,
+        "validPositiveBlock": true,
+        "visitedFrames": 1
+      },
+      "remote_decision": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ],
+        "evidenceIds": [],
+        "modelEvidenceComplete": true
+      },
+      "remote_people": [
+        {
+          "personId": "face-person-1",
+          "detection": {
+            "personId": "face-person-1",
+            "source": "faceFallback",
+            "confidence": 0.7705616354942322,
+            "boundingBox": {
+              "x": 0.1842670955657959,
+              "y": 0.19551917973449964,
+              "width": 0.17946866989135746,
+              "height": 0.23904476487686863
+            }
+          },
+          "crop": {
+            "cropId": "face-person-1-crop",
+            "expandedBoundingBox": {
+              "x": 0.1573467950820923,
+              "y": 0.14771022675912593,
+              "width": 0.2333092708587647,
+              "height": 0.3346626708276161
+            }
+          },
+          "mobileCLIP2": {
+            "personId": "face-person-1",
+            "cropId": "face-person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.7160667777061462,
+            "scores": {
+              "woman": 0.19951777160167694,
+              "man": 0.08438354730606079,
+              "uncertain": 0.7160667777061462,
+              "notPerson": 3.1941734050633386e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          },
+          "nudeNetCropDetections": [],
+          "assignedMergedDetections": []
+        }
+      ],
+      "remote_scene": null,
+      "remote_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 1,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 0,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 0,
+        "earlyCropNudeNetMs": 0.0,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "remote_yolox_yunet_events": [
+        {
+          "kind": "primary-yolox",
+          "input": {
+            "size": [
+              250,
+              474
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "8ed29084a07f40a44f492e0f3cef2abaee8d9d0b8473085185029c3881f5763e"
+          },
+          "detections": []
+        },
+        {
+          "kind": "yunet",
+          "input_bgr": {
+            "shape": [
+              474,
+              250,
+              3
+            ],
+            "dtype": "uint8",
+            "bytes": 355500,
+            "sha256_c_order": "b41d745a8ac2d09c1b04803bbfa978a3a3feefa604930825da46b48389ad21b0"
+          },
+          "raw_rows": [
+            [
+              59.52692413330078,
+              104.0068130493164,
+              17.946866989135742,
+              22.66144371032715,
+              64.59225463867188,
+              112.12605285644531,
+              70.94608306884766,
+              112.27533721923828,
+              67.08670043945312,
+              116.50778198242188,
+              65.68045043945312,
+              121.28897094726562,
+              70.60198974609375,
+              120.26270294189453,
+              0.7705616354942322
+            ]
+          ],
+          "coordinates": "input-pixel-x-y-width-height; original YuNet output"
+        }
+      ]
+    }
+  ],
+  "native_per_person_scores_or_crop_tensors_retained": false,
+  "demonstrated_policy_dispatch_or_arithmetic_bug": false,
+  "thresholds_banks_labels_changed": false,
+  "historical_balanced_remote_rejection_preserved": true,
+  "inference": {
+    "fifth13": "Native and remote share uncertainty >=.90 predicate; different evidence, exact bank/crop contributions unidentifiable",
+    "fifth74": "Remote required whole-scene fallback executed; native has a face-preserved region; detector/crop and bank differ",
+    "fifth78": "Remote woman0.19951777160167694 is genuinely below.20; native woman.813971 exceeds.70; no rounding/threshold fix"
+  }
+}

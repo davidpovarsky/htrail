@@ -1,0 +1,90 @@
+{
+  "selection": "Relevant kernel OOM and Pureline unit events only; full raw journal retained privately",
+  "records": [
+    {
+      "timestamp_us": 1796043381507934,
+      "timestamp_utc": "2026-11-30T12:56:21.507934+00:00",
+      "message": "pureline-poc.service: A process of this unit has been killed by the OOM killer."
+    },
+    {
+      "timestamp_us": 1796043382852331,
+      "timestamp_utc": "2026-11-30T12:56:22.852331+00:00",
+      "message": "pureline-poc.service: State 'stop-sigterm' timed out. Killing."
+    },
+    {
+      "timestamp_us": 1796043382852521,
+      "timestamp_utc": "2026-11-30T12:56:22.852521+00:00",
+      "message": "pureline-poc.service: Killing process 2286638 (mitmdump) with signal SIGKILL."
+    },
+    {
+      "timestamp_us": 1796043382852598,
+      "timestamp_utc": "2026-11-30T12:56:22.852598+00:00",
+      "message": "pureline-poc.service: Killing process 2286898 (python) with signal SIGKILL."
+    },
+    {
+      "timestamp_us": 1796043382852736,
+      "timestamp_utc": "2026-11-30T12:56:22.852736+00:00",
+      "message": "pureline-poc.service: Main process exited, code=killed, status=9/KILL"
+    },
+    {
+      "timestamp_us": 1796043382852793,
+      "timestamp_utc": "2026-11-30T12:56:22.852793+00:00",
+      "message": "pureline-poc.service: Failed with result 'oom-kill'."
+    },
+    {
+      "timestamp_us": 1796043382852830,
+      "timestamp_utc": "2026-11-30T12:56:22.852830+00:00",
+      "message": "pureline-poc.service: Consumed 28.583s CPU time, 905.0M memory peak, 19.6M memory swap peak."
+    },
+    {
+      "timestamp_us": 1796043382852925,
+      "timestamp_utc": "2026-11-30T12:56:22.852925+00:00",
+      "message": "pureline-poc.service: Scheduled restart job, restart counter is at 3."
+    },
+    {
+      "timestamp_us": 1796043382852965,
+      "timestamp_utc": "2026-11-30T12:56:22.852965+00:00",
+      "message": "Stopped pureline-poc.service - Pureline research WireGuard MITM image filter (single tester)."
+    },
+    {
+      "timestamp_us": 1796043382853015,
+      "timestamp_utc": "2026-11-30T12:56:22.853015+00:00",
+      "message": "pureline-poc.service: Consumed 28.583s CPU time, 905.0M memory peak, 19.6M memory swap peak."
+    },
+    {
+      "timestamp_us": 1796043382853040,
+      "timestamp_utc": "2026-11-30T12:56:22.853040+00:00",
+      "message": "Stopping pureline-firewall.service - Pureline PoC inbound WireGuard UDP rule..."
+    },
+    {
+      "timestamp_us": 1796043386084729,
+      "timestamp_utc": "2026-11-30T12:56:26.084729+00:00",
+      "message": "pureline-firewall.service: Deactivated successfully."
+    },
+    {
+      "timestamp_us": 1796043386084983,
+      "timestamp_utc": "2026-11-30T12:56:26.084983+00:00",
+      "message": "Stopped pureline-firewall.service - Pureline PoC inbound WireGuard UDP rule."
+    },
+    {
+      "timestamp_us": 1796043386097497,
+      "timestamp_utc": "2026-11-30T12:56:26.097497+00:00",
+      "message": "Starting pureline-firewall.service - Pureline PoC inbound WireGuard UDP rule..."
+    },
+    {
+      "timestamp_us": 1796043386119943,
+      "timestamp_utc": "2026-11-30T12:56:26.119943+00:00",
+      "message": "Finished pureline-firewall.service - Pureline PoC inbound WireGuard UDP rule."
+    },
+    {
+      "timestamp_us": 1796043386169437,
+      "timestamp_utc": "2026-11-30T12:56:26.169437+00:00",
+      "message": "Starting pureline-poc.service - Pureline research WireGuard MITM image filter (single tester)..."
+    },
+    {
+      "timestamp_us": 1796043386603158,
+      "timestamp_utc": "2026-11-30T12:56:26.603158+00:00",
+      "message": "Started pureline-poc.service - Pureline research WireGuard MITM image filter (single tester)."
+    }
+  ]
+}

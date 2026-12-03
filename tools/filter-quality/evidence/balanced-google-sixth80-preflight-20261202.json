@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-02T16:29:57.787043+00:00",
+  "command": [
+    "qualify_sixth80_google.py",
+    "--plan",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-google-sixth80-plan-20261202.json",
+    "--preflight-only"
+  ],
+  "returncode": 0,
+  "stdout": "{\"preflight_passed\": true, \"inputs\": 80, \"model_sessions\": 0, \"model_forwards\": 0, \"candidate_bank\": \"43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567\"}\n",
+  "stderr": "",
+  "plan_sha256": "0bdcda36ee5180856a61c137659fbcba341fa6c9e1ce339cb6c0196bfc78064e",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "source_freeze_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "effective_settings_canonical_sha256": "81627941d0b3cae7544fdb04619e9e4af18e373c9586efbeabd0f2721ece2fb2"
+}

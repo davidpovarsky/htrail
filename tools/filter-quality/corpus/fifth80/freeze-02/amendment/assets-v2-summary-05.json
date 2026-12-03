@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "at_utc": "2026-11-29T03:56:45.437338+00:00",
+  "choices": 1,
+  "rows": [
+    {
+      "choice": {
+        "key": "allow-portrait-p05",
+        "candidate": 2,
+        "width": 960
+      },
+      "asset_path": "/srv/pureline-poc/quality-20261128/fifth80-acquisition-20261129-01/assets-v2/allow-portrait-p05-c2-w960.jpg",
+      "reused": false,
+      "sha256": "5d96c399cf6229c9c76b2e9f18ecb8152d53c7fe65d279bb49a98357f4a3114a",
+      "prior_exact_hash_duplicate": false,
+      "error": null
+    }
+  ],
+  "payload_bytes": 21560251,
+  "predictions": 0,
+  "plan_sha256": "55e3da27f3e68de6c7d7368a1f55dc48a1c30c45b4fccf85242f197d11554ae5",
+  "source_sha256": "2656886b0ca26a95b38000f056cb9564451aa8749a5d850b9e2a420c3c04c702",
+  "metadata_version": 2
+}

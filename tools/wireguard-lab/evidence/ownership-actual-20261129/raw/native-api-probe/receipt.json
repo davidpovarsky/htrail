@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:52:56.551804+00:00",
+  "harness_sha256": "fb09d07e1b2a382c34f2dfba8162eb9f9ffc18c3f52b9a7c0869482a265aac77",
+  "native_version": "0.12.15",
+  "pinned_source_sha256": {
+    "stream.rs": "b68696682de1fa925fc0ad1e17c1af8bce7786dcbdaf84419a2ca9b5ca1ad13a",
+    "server-base.rs": "e74ad030b559859f956f9c517c33038b3f040195fc31fb1119160c003539343a",
+    "util.rs": "a6d09f172a29ea49a807e513bc2084dd331dcaaa4eb9fe5fd6d5e3f566685f8b"
+  },
+  "native_binary_sha256": {
+    "mitmproxy_rs.abi3.so": "237c6ebcae03bfbd73650d769d9d468df2981e709ea4e35eb276a0fb0a1aead8"
+  },
+  "servers_created": 1,
+  "public_datagrams_sent": 1,
+  "native_callbacks": 1,
+  "model_imports": 0,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "interpretation": "An exact native API ordering mechanism; not a relabelling of the earlier three untyped failures.",
+  "before_stream_wait_is_closing": false,
+  "after_stream_wait_is_closing": false,
+  "actual_server_join_completed": true,
+  "before_stream_close_is_closing": true,
+  "stream_close_exception": {
+    "type": "OSError",
+    "stage": "after-server-join"
+  },
+  "after_stream_close_is_closing": true,
+  "second_stream_close_completed": true,
+  "mechanism_observed": true,
+  "client_socket_closed": true,
+  "cleanup_server_join_completed": true,
+  "elapsed_ms": 4.411,
+  "passed": true,
+  "finished_utc": "2026-11-29T01:52:56.564882+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-29T00:22:37.561740+00:00",
+  "unit_before_stop": "MainPID=0\nResult=success\nExecMainStatus=0\nMemoryCurrent=[not set]\nMemoryPeak=10940416\nCPUUsageNSec=2133630000\nActiveState=active\nSubState=exited\n",
+  "returncode": 0,
+  "accounting_note": "Unit post-exit memory accounting is not the in-process recorded cgroup peak; both retained."
+}

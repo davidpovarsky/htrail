@@ -1,0 +1,1 @@
+{"phase": "wkfull29-01-inline-blocked", "processes": {"relay": 21378, "proxy": 21379}, "started_at": "2026-11-29T03:00:30.805089+00:00", "route": "real encrypted WireGuard, framed datagrams over pinned SSH carrier"}

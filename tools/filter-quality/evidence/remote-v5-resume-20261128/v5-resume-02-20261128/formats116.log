@@ -1,0 +1,7 @@
+[ WARN:0@0.133] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+{"stage": "formats", "complete": 20, "total": 116, "failed": 0}
+{"stage": "formats", "complete": 40, "total": 116, "failed": 0}
+{"stage": "formats", "complete": 60, "total": 116, "failed": 0}
+{"stage": "formats", "complete": 80, "total": 116, "failed": 0}
+{"stage": "formats", "complete": 100, "total": 116, "failed": 0}
+{"passed": false, "groups": {"animation": {"n": 4, "passed": 3, "p50_ms": 1994.198, "p95_ms": 18165.96}, "supplemental": {"n": 81, "passed": 81, "p50_ms": 1757.407, "p95_ms": 3073.928}, "svg": {"n": 31, "passed": 31, "p50_ms": 1795.089, "p95_ms": 2800.289}}}

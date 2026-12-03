@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/downstream/pureline_http_addon.py", line 116, in response
+    outcome = await self.inspect(content, result.mime_type, flow)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/downstream/pureline_addon_candidate.py", line 288, in inspect
+    raise InspectionTimeout("acquisition")
+downstream.process_pool.InspectionTimeout: inspection-timeout
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/check_failure_origin_responses.py", line 123, in <module>
+    receipt = asyncio.run(response_snapshots(diagnostics=bool(args.baseline)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/check_failure_origin_responses.py", line 83, in response_snapshots
+    await addon.response(item)
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/downstream/pureline_addon_candidate.py", line 316, in response
+    await super().response(flow)
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/downstream/pureline_addon_v2.py", line 197, in response
+    await super().response(flow, inspected_content=content)
+  File "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/downstream/pureline_http_addon.py", line 119, in response
+    ctx.log.error(f"Image filter pipeline error: {error.__class__.__name__}")
+    ^^^^^^^
+AttributeError: module 'mitmproxy.ctx' has no attribute 'log'

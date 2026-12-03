@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "controls": [
+    "actual-ORT-Python-constructor-propagates-one-fake-native-failure",
+    "actual-ORT-Python-run-propagates-one-fake-EPFail-without-retry",
+    "successful-forward-preserves-arguments-and-result-identity",
+    "one-thread-options-unchanged-no-spinning-option-added",
+    "explicit-fallback-rejected-before-construction",
+    "all-global-hooks-restored-after-success-and-error"
+  ],
+  "controls_passed": 6,
+  "real_native_constructors": 0,
+  "real_model_forwards": 0,
+  "controlled_fake_native_constructor_calls": 1,
+  "controlled_fake_forward_calls": 2,
+  "sample_images_loaded": 0
+}

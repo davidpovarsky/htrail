@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-11-30T13:57:40.314791+00:00",
+  "scope": "Read installed exact-version Python source without importing ORT",
+  "installed_distribution": "onnxruntime",
+  "installed_version": "1.27.0",
+  "gpu_wheel_downloaded": false,
+  "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py",
+  "source_bytes": 67367,
+  "source_sha256": "81646088212abab325ec003a2f04b0a6820f4ba0ec936194de69b6b13648627a",
+  "metadata_sha256": "81cc351dd2f56b3f8a86f0369215f3757c645f0cde45aa9e6d208747cb03aff8",
+  "official_current_source": "https://onnxruntime.ai/docs/api/python/modules/onnxruntime/capi/onnxruntime_inference_collection.html",
+  "release_tag_probe": {
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.27.0/onnxruntime/python/onnxruntime_inference_collection.py",
+    "http_status": 404
+  },
+  "license": "Microsoft ONNX Runtime source; MIT license",
+  "symbols": {
+    "Session.__init__": {
+      "sha256": "bd72417bff0552e6f4a49639bb64bd8df378f6248ceab43b53660a62dfb4f4c1",
+      "source": "def __init__(self, enable_fallback: bool = True):\n        # self._sess is managed by the derived class and relies on bindings from C.InferenceSession\n        self._sess = None\n        self._enable_fallback = enable_fallback"
+    },
+    "Session.disable_fallback": {
+      "sha256": "3de9dff8ea5260b3a2bf92c3a0913fcc1093df59d39982f35dd6058095573209",
+      "source": "def disable_fallback(self) -> None:\n        \"\"\"\n        Disable session.run() fallback mechanism.\n        \"\"\"\n        self._enable_fallback = False"
+    },
+    "Session.run": {
+      "sha256": "836a860376b8f7c6c6178da7faae728ca1a9cfb7ebd6abe67086e8d35b239e4b",
+      "source": "def run(self, output_names, input_feed, run_options=None) -> Sequence[np.ndarray | SparseTensor | list | dict]:\n        \"\"\"\n        Compute the predictions.\n\n        :param output_names: name of the outputs\n        :param input_feed: dictionary ``{ input_name: input_value }``\n        :param run_options: See :class:`onnxruntime.RunOptions`.\n        :return: list of results, every result is either a numpy array,\n            a sparse tensor, a list or a dictionary.\n\n        ::\n\n            sess.run([output_name], {input_name: x})\n        \"\"\"\n        self._validate_input(list(input_feed.keys()))\n        if not output_names:\n            output_names = [output.name for output in self._outputs_meta]\n        try:\n            return self._sess.run(output_names, input_feed, run_options)\n        except C.EPFail as err:\n            if self._enable_fallback:\n                print(f\"EP Error: {err!s} using {self._providers}\")\n                print(f\"Falling back to {self._fallback_providers} and retrying.\")\n                self.set_providers(self._fallback_providers)\n                # Fallback only once.\n                self.disable_fallback()\n                return self._sess.run(output_names, input_feed, run_options)\n            raise"
+    },
+    "InferenceSession.__init__": {
+      "sha256": "edf00da63e627b6c6dba499edccdda39086059c3641c6f9bcae06bb27066cfce",
+      "source": "def __init__(\n        self,\n        path_or_bytes: str | bytes | os.PathLike,\n        sess_options: C.SessionOptions | None = None,\n        providers: Sequence[str | tuple[str, dict[Any, Any]]] | None = None,\n        provider_options: Sequence[dict[Any, Any]] | None = None,\n        **kwargs,\n    ) -> None:\n        \"\"\"\n        :param path_or_bytes: Filename or serialized ONNX or ORT format model in a byte string.\n        :param sess_options: Session options.\n        :param providers: Optional sequence of providers in order of decreasing\n            precedence. Values can either be provider names or tuples of\n            (provider name, options dict). If not provided, then all available\n            providers are used with the default precedence.\n        :param provider_options: Optional sequence of options dicts corresponding\n            to the providers listed in 'providers'.\n\n        The model type will be inferred unless explicitly set in the SessionOptions.\n        To explicitly set:\n\n        ::\n\n            so = onnxruntime.SessionOptions()\n            # so.add_session_config_entry('session.load_model_format', 'ONNX') or\n            so.add_session_config_entry('session.load_model_format', 'ORT')\n\n        A file extension of '.ort' will be inferred as an ORT format model.\n        All other filenames are assumed to be ONNX format models.\n\n        'providers' can contain either names or names and options. When any options\n        are given in 'providers', 'provider_options' should not be used.\n\n        The list of providers is ordered by precedence. For example\n        `['CUDAExecutionProvider', 'CPUExecutionProvider']`\n        means execute a node using `CUDAExecutionProvider`\n        if capable, otherwise execute using `CPUExecutionProvider`.\n        \"\"\"\n        super().__init__(enable_fallback=int(kwargs.get(\"enable_fallback\", 1)) == 1)\n\n        if isinstance(path_or_bytes, (str, os.PathLike)):\n            self._model_path = os.fspath(path_or_bytes)\n            self._model_bytes = None\n        elif isinstance(path_or_bytes, bytes):\n            self._model_path = None\n            self._model_bytes = path_or_bytes  # TODO: This is bad as we're holding the memory indefinitely\n        else:\n            raise TypeError(f\"Unable to load from type '{type(path_or_bytes)}'\")\n\n        self._sess_options = sess_options\n        self._sess_options_initial = sess_options\n        if \"read_config_from_model\" in kwargs:\n            self._read_config_from_model = int(kwargs[\"read_config_from_model\"]) == 1\n        else:\n            self._read_config_from_model = os.environ.get(\"ORT_LOAD_CONFIG_FROM_MODEL\") == \"1\"\n\n        # internal parameters that we don't expect to be used in general so aren't documented\n        disabled_optimizers = kwargs.get(\"disabled_optimizers\")\n\n        try:\n            self._create_inference_session(providers, provider_options, disabled_optimizers)\n        except (ValueError, RuntimeError) as e:\n            if self._enable_fallback:\n                try:\n                    print(\"*************** EP Error ***************\")\n                    print(f\"EP Error {e} when using {providers}\")\n                    print(f\"Falling back to {self._fallback_providers} and retrying.\")\n                    print(\"****************************************\")\n                    self._create_inference_session(self._fallback_providers, None)\n                    # Fallback only once.\n                    self.disable_fallback()\n                    return\n                except Exception as fallback_error:\n                    raise fallback_error from e\n            # Fallback is disabled. Raise the original error.\n            raise e"
+    }
+  }
+}

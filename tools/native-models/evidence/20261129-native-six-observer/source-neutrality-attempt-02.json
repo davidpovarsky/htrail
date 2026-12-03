@@ -1,0 +1,7 @@
+{
+  "exit": 0,
+  "stdout": "{\"passed\": true, \"parser_controls\": 5, \"runtime_hook_files\": 4, \"entirely_debug_files\": 3, \"model_forwards\": 0}\n",
+  "stderr": "",
+  "modelCalls": 0,
+  "priorOutputPermissionFailureResolved": "Restored only our touched source/evidence paths to actual git owner ubuntu UID1001; preserved group/modes; no global Git config or runtime ownership changes"
+}

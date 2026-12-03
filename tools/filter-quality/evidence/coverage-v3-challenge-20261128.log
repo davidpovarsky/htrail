@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/check_independent_challenge.py", line 153, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/check_independent_challenge.py", line 60, in main
+    assert sha(args.data / record["path"]) == record["sha256"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/check_independent_challenge.py", line 27, in sha
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/srv/pureline-poc/quality-20261128/independent-challenge/images/images/challenge-01.image'

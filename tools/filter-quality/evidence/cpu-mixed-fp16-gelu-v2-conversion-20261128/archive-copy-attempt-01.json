@@ -1,0 +1,1 @@
+{"schema": 1, "outcome": "PermissionError reading runtime-owned directory as ubuntu; zero artifacts copied; source or ACL unchanged", "next_method": "Authorized host read passes exact bytes to ubuntu-owned repository writer", "model_sessions": 0}

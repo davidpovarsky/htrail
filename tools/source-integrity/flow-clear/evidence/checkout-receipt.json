@@ -1,0 +1,36 @@
+{
+  "status": "PASS_ISOLATED_CHECKOUT",
+  "head": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+  "tree": "857830920a4229ad3d7ad174af883167d460a613",
+  "branch": "source-integrity/pureline-f798ad97",
+  "status_porcelain": "",
+  "owner_uid": 501,
+  "git_dir": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/.git",
+  "shallow": "true",
+  "alternates_present": false,
+  "paths": {
+    "agent": "SOURCE-05",
+    "conversation_id": "conv-f798ad9722874d4bb242a6a119c5eb8a",
+    "created_at": "2026-12-02T16:48:40.315992+00:00",
+    "repository": "davidpovarsky/htrail",
+    "base": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+    "base_tree": "857830920a4229ad3d7ad174af883167d460a613",
+    "branch": "source-integrity/pureline-f798ad97",
+    "source": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source",
+    "build_cache": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache",
+    "evidence": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence",
+    "preservation": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation",
+    "scope": [
+      "Sources/HTTrailCore/SharedFlowStore.swift",
+      "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "Tests/HTTrailCoreTests/SharedFlowStoreTests.swift",
+      "tools/source-integrity/flow-clear",
+      "docs/validation/SOURCE_INTEGRITY_SHARED_FLOW_CLEAR_2026-12-02.md"
+    ],
+    "publication_owner": "PRO-01 parent, followed by existing Pureline integration owner acceptance",
+    "other_workspaces": "read-only",
+    "full_product_suites": false
+  },
+  "free_bytes_after": 59838595072,
+  "estimated_incremental_job_bytes": 1073741824
+}

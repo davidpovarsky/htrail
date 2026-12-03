@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-29T03:39:46.076280+00:00",
+  "rows": [
+    {
+      "factory": "default",
+      "suite": "budget",
+      "returncode": 0,
+      "passed": true,
+      "cases": 10,
+      "failure": null
+    },
+    {
+      "factory": "default",
+      "suite": "cancellation",
+      "returncode": 0,
+      "passed": true,
+      "cases": 17,
+      "failure": null
+    },
+    {
+      "factory": "eager",
+      "suite": "cancellation",
+      "returncode": 0,
+      "passed": true,
+      "cases": 17,
+      "failure": null
+    }
+  ],
+  "model_calls": 0
+}
