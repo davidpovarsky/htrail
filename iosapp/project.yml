@@ -109,7 +109,7 @@ targets:
       - name: Verify pinned SwiftDraw dependency
         basedOnDependencyAnalysis: false
         script: |
-          /usr/bin/python3 "$SRCROOT/../scripts/verify_native_svg_dependency.py" --project-directory "$SRCROOT" --receipt "$DERIVED_FILE_DIR/PurelineSVGDependency.json"
+          /usr/bin/python3 "$SRCROOT/../scripts/verify_native_svg_dependency.py" --project-directory "$SRCROOT" --source-packages-directory "${PURELINE_SVG_SOURCE_PACKAGES_DIR:-}" --receipt "$DERIVED_FILE_DIR/PurelineSVGDependency.json"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore
