@@ -1,0 +1,82 @@
+{
+  "manifest": "4e02cd589d040ab661f424a0b954bb998c340971e6c1383b08e2707e45145a3b",
+  "scope": "isolated relay with existing Modal EU app; production untouched",
+  "passed": true,
+  "rows": [
+    {
+      "fixture": "nature.jpg",
+      "expected": "allow",
+      "action": "allow",
+      "status": 200,
+      "ms": 580.99,
+      "verified": true,
+      "rpc_ms": 493.34,
+      "model_ms": 105.49,
+      "batch_size": 1
+    },
+    {
+      "fixture": "man_portrait_1.jpg",
+      "expected": "allow",
+      "action": "allow",
+      "status": 200,
+      "ms": 1718.33,
+      "verified": true,
+      "rpc_ms": 1123.53,
+      "model_ms": 96.27,
+      "batch_size": 3
+    },
+    {
+      "fixture": "woman_portrait_1.jpg",
+      "expected": "blur",
+      "action": "blur",
+      "status": 200,
+      "ms": 1718.98,
+      "verified": true,
+      "rpc_ms": 1123.53,
+      "model_ms": 179.72,
+      "batch_size": 3
+    },
+    {
+      "fixture": "woman_portrait_2.jpg",
+      "expected": "blur",
+      "action": "blur",
+      "status": 200,
+      "ms": 1701.78,
+      "verified": true,
+      "rpc_ms": 1123.53,
+      "model_ms": 183.64,
+      "batch_size": 3
+    },
+    {
+      "fixture": "static.svg",
+      "expected": "allow",
+      "action": "allow",
+      "status": 200,
+      "ms": 613.71,
+      "verified": true,
+      "rpc_ms": 575.64,
+      "model_ms": 469.52,
+      "batch_size": 1
+    },
+    {
+      "fixture": "normalized.svg",
+      "expected": "allow",
+      "action": "allow",
+      "status": 200,
+      "ms": 531.67,
+      "verified": true,
+      "rpc_ms": 490.45,
+      "model_ms": 382.62,
+      "batch_size": 1
+    }
+  ],
+  "startup_ms": 16005.03,
+  "unsafe": {
+    "status": 503,
+    "rejected": true,
+    "ms": 710.06
+  },
+  "health_after": true,
+  "fixture_terminated": true,
+  "elapsed_ms": 21640.61
+}
