@@ -1,0 +1,56 @@
+{
+  "at_utc": "2026-12-06T18:41:21.012095+00:00",
+  "scope": "relay-only activation, main proxy unchanged",
+  "proxy_manifest": "d8cbfffe3edfc86c6fcd1f49179ccbccc73c582534b7eb603ddc503119cd692c",
+  "relay_manifest": "4e02cd589d040ab661f424a0b954bb998c340971e6c1383b08e2707e45145a3b",
+  "proxy": {
+    "MainPID": "2120632",
+    "NRestarts": "0",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 13:38:12 UTC",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "relay": {
+    "MainPID": "2950470",
+    "NRestarts": "0",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 18:40:34 UTC",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "lab": {
+    "MainPID": "2565491",
+    "NRestarts": "3",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:20:48 UTC",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "rows": [
+    {
+      "fixture": "nature.jpg",
+      "expected": "allow",
+      "action": "allow",
+      "status": 200,
+      "verified": true,
+      "ms": 1351.57,
+      "rpc_ms": 1279.95,
+      "model_ms": 110.74
+    },
+    {
+      "fixture": "woman_portrait_1.jpg",
+      "expected": "blur",
+      "action": "blur",
+      "status": 200,
+      "verified": true,
+      "ms": 1351.1,
+      "rpc_ms": 1279.95,
+      "model_ms": 207.62
+    }
+  ],
+  "unsafe": {
+    "status": 503,
+    "rejected": true,
+    "ms": 722.19
+  },
+  "relay_ready_after": true,
+  "passed": true
+}
