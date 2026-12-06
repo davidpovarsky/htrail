@@ -16,9 +16,14 @@ def verify(directory, provider, server, issuer):
     raw = (directory / 'bloom_filter.plist').read_bytes()
     assert policy['schema'] == 1 and policy['purpose'] == 'production', 'production policy required'
     assert policy['providerBundleIdentifier'] == provider
+    assert provider.endswith('.URLFilter')
+    assert policy['applicationBundleIdentifier'] == provider[:-len('.URLFilter')]
+    assert policy['pirUsecase'] == policy['applicationBundleIdentifier'] + '.url.filtering'
+    shards = policy['shardCount']
+    assert type(shards) is int and 1 <= shards <= 65536 and shards & (shards - 1) == 0
     for key, value in [('pirServerURL', server), ('privacyPassIssuerURL', issuer)]:
         parts = urllib.parse.urlsplit(value)
-        assert parts.scheme == 'https' and parts.hostname and parts.username is None and parts.password is None and not parts.query and not parts.fragment, 'registered HTTPS endpoint required'
+        assert parts.scheme == 'https' and parts.hostname and parts.username is None and parts.password is None and not parts.query and not parts.fragment and not parts.path and parts.port is None and parts.netloc == parts.hostname, 'registered bare HTTPS endpoint required'
         assert parts.hostname not in ('example.com', 'example.org', 'example.net', 'localhost'), 'test endpoint prohibited'
         assert policy[key] == value, 'PIR configuration differs from dataset'
     assert sha(raw) == policy['bloomSHA256']

@@ -9,6 +9,9 @@ struct PurelineURLFilterPolicy: Decodable {
     let bloomSHA256: String
     let pirInputSHA256: String
     let providerBundleIdentifier: String
+    let applicationBundleIdentifier: String?
+    let pirUsecase: String?
+    let shardCount: Int?
     let pirServerURL: URL
     let privacyPassIssuerURL: URL
 }
@@ -34,11 +37,15 @@ struct PurelineURLFilterDataset {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
-    static func validEndpoint(_ url: URL) -> Bool {
+    static func validEndpoint(_ url: URL, production: Bool = false) -> Bool {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               parts.scheme == "https", let host = parts.host, !host.isEmpty,
               parts.user == nil, parts.password == nil, parts.fragment == nil,
               parts.query == nil else { return false }
+        if production {
+            guard parts.path.isEmpty, parts.port == nil, host == host.lowercased(),
+                  url.absoluteString == "https://" + host else { return false }
+        }
         return true
     }
 
@@ -53,8 +60,19 @@ struct PurelineURLFilterDataset {
               policy.purpose == "production" || (allowTest && policy.purpose == "test"),
               policy.providerBundleIdentifier == providerID,
               isHex(policy.datasetID), isHex(policy.bloomSHA256), isHex(policy.pirInputSHA256),
-              validEndpoint(policy.pirServerURL), validEndpoint(policy.privacyPassIssuerURL) else {
+              validEndpoint(policy.pirServerURL, production: policy.purpose == "production"),
+              validEndpoint(policy.privacyPassIssuerURL, production: policy.purpose == "production") else {
             throw PurelineURLFilterSetupError.invalidPolicy
+        }
+        if policy.purpose == "production" {
+            guard providerID.hasSuffix(".URLFilter"),
+                  let app = policy.applicationBundleIdentifier,
+                  app == String(providerID.dropLast(".URLFilter".count)),
+                  policy.pirUsecase == app + ".url.filtering",
+                  let shards = policy.shardCount, (1...65536).contains(shards),
+                  shards & (shards - 1) == 0 else {
+                throw PurelineURLFilterSetupError.invalidPolicy
+            }
         }
         let size = try bloomFile.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
         guard size > 0, size <= 12 * 1024 * 1024 else { throw PurelineURLFilterSetupError.invalidBloom }

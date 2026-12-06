@@ -42,3 +42,24 @@ Official references:
 - https://developer.apple.com/documentation/networkextension/setting-up-a-pir-server-for-url-filtering
 - https://developer.apple.com/documentation/networkextension/using-the-bloom-filter-tool
 - https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.networkextension
+
+## Signing and PIR onboarding continuation — 2026-12-06
+
+Apple Developer/App Store Connect readback confirmed the existing Pureline host and PacketTunnel distribution profiles are active and already contain url-filter-provider. Registered the new com.davidpovarsky.pureline.URLFilter bundle ID and created the matching Pureline URL Filter App Store profile (active, same existing distribution certificate; expires 2027-09-07). Mac 1: unsigned isolated lab build followed by explicit signing of both app and embedded extension with the matching profiles passed codesign strict/deep verification and entitlement readback. This was a test-policy-only validation build, not the full app, not uploaded or installed. Initial Xcode identity lookup failed; explicit signing succeeded without changing unrelated project settings.
+
+Current Apple PIRService onboarding specifies the application bundle identifier (not the control extension) for the NEURLFilter use case: com.davidpovarsky.pureline.url.filtering. The generator and release checks now enforce the corresponding metadata, bare HTTPS host URLs for production, power-of-two shard count, and inclusion of Apple's www.apple.com/url-filter-test validation row with value "1". A policy consisting only of the validation row is rejected. The changed Swift data loader typechecked for iPhoneOS 27 / iOS 26.5, and seven focused Python tests passed.
+
+Production prerequisites remain:
+- A reviewed, actual URL policy; an image-classification policy is not a URL denylist.
+- Public HTTPS service, token issuer, and Oblivious HTTP gateway (HTTP/2), with compatible PIR/Privacy Pass implementation. Apple explicitly labels its example service a testing backend, not a production service.
+- Owner-controlled DNS, including TXT apple-url-filter=com.davidpovarsky.pureline on the service hostname.
+- Matching dataset, configuration, test identity, onboarding bearer token stored securely, measured request/response sizes and regional traffic estimates. Complete Identity & Trust registration and verify Apple relay provisioning before distribution: https://icloud.developer.apple.com/dashboard/identity
+- Physical device acceptance and a complete signed production app archive/processing in TestFlight. No production policy or registration was established in this turn.
+
+Reference upstream testing commit: apple/pir-service-example 00d107f46d587a889f0d5555034c02b8a71e2bdb. The focused test under iosapp/URLFilterIntegration/Tests/PIRService uses only synthetic public fixtures and the upstream in-process HTTP integration harness; it is not shipped in the app. Its execution status is recorded separately, not implied by its existence.
+
+Reproduce by placing this test in Tests/PIRServiceTests of an isolated checkout of the pinned upstream, generating a purpose=test input.txtpb with three rows (example.com/pureline-urlfilter-test, example.org/pureline-urlfilter-test, www.apple.com/url-filter-test), and setting PURELINE_TEST_DATASET to its absolute path when running swift test --filter PurelineURLPolicyTests. No production token or browsing data is used.
+
+References:
+https://github.com/apple/pir-service-example/blob/main/Sources/PIRService/PIRService.docc/Onboarding.md
+https://github.com/apple/pir-service-example

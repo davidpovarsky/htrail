@@ -34,15 +34,30 @@ class URLFilterTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 gate.verify(d,"com.davidpovarsky.pureline.URLFilterLab.URLFilter","https://example.com/pir","https://example.com/issuer")
 
+    def test_production_endpoint_restrictions(self):
+        for bad in ("https://pir.pureline.invalid/path", "https://pir.pureline.invalid/", "https://pir.pureline.invalid:8443", "http://pir.pureline.invalid"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                generator.endpoint(bad,production=True)
+
+    def test_production_requires_actual_policy(self):
+        with tempfile.TemporaryDirectory() as t:
+            with self.assertRaises(ValueError):
+                generator.emit([generator.APPLE_VALIDATION_URL],pathlib.Path(t)/"policy","com.davidpovarsky.pureline.URLFilter","https://pir.pureline.invalid","https://issuer.pureline.invalid","production",1)
+
     def test_production_artifact_consistency_and_tamper(self):
         with tempfile.TemporaryDirectory() as t:
             d=pathlib.Path(t)/"policy"
             # These reserved, non-routable example names test the serialization only.
             provider="com.davidpovarsky.pureline.URLFilter"
-            server="https://pir.pureline.invalid/pir"
-            issuer="https://pir.pureline.invalid/issuer"
+            server="https://pir.pureline.invalid"
+            issuer="https://issuer.pureline.invalid"
             result=generator.emit(["example.com/pureline-test"],d,provider,server,issuer,"production",1)
             self.assertEqual(gate.verify(d,provider,server,issuer),result["datasetID"])
+            config=json.loads((d/"service-usecase.json").read_text())
+            self.assertEqual(config["name"], "com.davidpovarsky.pureline.url.filtering")
+            self.assertEqual(config["shardCount"], 1)
+            self.assertIn(generator.APPLE_VALIDATION_URL,(d/"input.txtpb").read_text())
+            self.assertEqual(plistlib.loads((d/"bloom_filter.plist").read_bytes())["itemCount"],2)
             with self.assertRaises(AssertionError):
                 gate.verify(d,provider,server,server)
             with self.assertRaises(AssertionError):

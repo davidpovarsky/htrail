@@ -17,6 +17,7 @@ import sys
 import urllib.parse
 
 MASK = 0xffffffff
+APPLE_VALIDATION_URL = "www.apple.com/url-filter-test"
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -87,29 +88,46 @@ def canonical_entries(source):
         raise ValueError('refuse empty policy')
     return sorted(result)
 
-def endpoint(value):
+def endpoint(value, *, production=False):
     p = urllib.parse.urlsplit(value)
     if p.scheme != 'https' or not p.hostname or p.username is not None or p.password is not None or p.query or p.fragment:
         raise ValueError('registered HTTPS endpoint required')
+    if production and (p.path or p.port is not None or p.netloc != p.hostname
+                       or not re.fullmatch(r"[a-z0-9-]+(?:[.][a-z0-9-]+)+", p.hostname)):
+        raise ValueError("production PIR endpoint must be a bare HTTPS hostname")
     return value
 
 def emit(entries, output, provider, server, issuer, purpose, seed):
     if not re.fullmatch(r'[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)+[.]URLFilter', provider):
         raise ValueError('provider bundle identifier required')
-    server, issuer = endpoint(server), endpoint(issuer)
+    server, issuer = endpoint(server, production=purpose == "production"), endpoint(issuer, production=purpose == "production")
     if purpose == 'production' and (provider.endswith('.URLFilterLab.URLFilter') or any(urllib.parse.urlsplit(v).hostname in {'example.com','example.org','example.net','localhost'} for v in (server,issuer))):
         raise ValueError('test configuration cannot be production')
+    # Use Apple's app identifier, not the control provider's identifier.
+    app = provider[:-len(".URLFilter")]
+    entries = canonical_entries("\n".join(entries))
+    if purpose == "production":
+        if not any(e != APPLE_VALIDATION_URL for e in entries):
+            raise ValueError("production policy requires actual entries beyond Apple validation")
+        entries = sorted(set(entries) | {APPLE_VALIDATION_URL})
+    # Choose a power-of-two shard count, bounded by Apple's current 65,536 limit.
+    target = max(1, math.ceil(len(entries) / 50000))
+    shard_count = 1 << (target - 1).bit_length()
+    if shard_count > 65536:
+        raise ValueError("too many PIR shards")
+    usecase = app + ".url.filtering"
     out = pathlib.Path(output)
     out.mkdir(parents=True, exist_ok=False)
     bloom = plistlib.dumps(make_bloom(entries, seed), fmt=plistlib.FMT_BINARY)
     db = ''.join('rows {\n  keyword: '+json.dumps(e,ensure_ascii=True)+'\n  value: "1"\n}\n' for e in entries).encode('ascii')
     identity = dict(schema=1,purpose=purpose,providerBundleIdentifier=provider,
+                    applicationBundleIdentifier=app,pirUsecase=usecase,shardCount=shard_count,
                     pirServerURL=server,privacyPassIssuerURL=issuer,bloomSHA256=sha(bloom),pirInputSHA256=sha(db))
     identity['datasetID'] = sha(json.dumps(identity,sort_keys=True,separators=(',',':')).encode())
     files = {'bloom_filter.plist':bloom,'input.txtpb':db,
              'policy_manifest.json':(json.dumps(identity,indent=2,sort_keys=True)+'\n').encode(),
-             'url-config.json':(json.dumps({'inputDatabase':'input.txtpb','outputDatabase':'url-SHARD_ID.bin','outputPirParameters':'url-SHARD_ID.params.txtpb','rlweParameters':'n_4096_logq_27_28_28_logt_5','sharding':{'entryCountPerShard':50000},'trialsPerShard':5},indent=2)+'\n').encode(),
-             'service-usecase.json':(json.dumps({'fileStem':'url','name':provider+'.url.filtering','note':'Set shardCount from PIRProcessDatabase output; configure Privacy Pass and service authentication via protected deployment settings. No credentials generated.'},indent=2)+'\n').encode()}
+             'url-config.json':(json.dumps({'inputDatabase':'input.txtpb','outputDatabase':'url-SHARD_ID.bin','outputPirParameters':'url-SHARD_ID.params.txtpb','rlweParameters':'n_4096_logq_27_28_28_logt_5','sharding':{'shardCount':shard_count},'databaseType':'keyword','trialsPerShard':5},indent=2)+'\n').encode(),
+             'service-usecase.json':(json.dumps({'fileStem':'url','name':usecase,'shardCount':shard_count,'note':'Verify generated shard files before deployment. Configure Privacy Pass and service authentication via protected deployment settings. No credentials generated.'},indent=2)+'\n').encode()}
     for n,v in files.items():
         (out/n).write_bytes(v)
     return {'datasetID':identity['datasetID'],'entries':len(entries),'bloomBytes':len(bloom),'purpose':purpose}
