@@ -1,0 +1,111 @@
+{
+  "include": [
+    "project.remote.yml"
+  ],
+  "targets": {
+    "HTTrailiOS": {
+      "sources": [
+        {
+          "path": "URLFilterIntegration/Shared"
+        },
+        {
+          "path": "URLFilterIntegration/App"
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "PurelineURLFilter",
+          "link": false,
+          "embed": true,
+          "copy": {
+            "destination": "productsDirectory",
+            "subpath": "$(EXTENSIONS_FOLDER_PATH)"
+          }
+        }
+      ],
+      "info": {
+        "path": "URLFilterIntegration/Configuration/RemoteInfo.plist",
+        "properties": {
+          "NSPIRConfiguration": {
+            "PIRServerURL": "$(PURELINE_PIR_SERVER_URL)",
+            "PrivacyPassIssuerURL": "$(PURELINE_PIR_ISSUER_URL)"
+          }
+        }
+      },
+      "entitlements": {
+        "path": "URLFilterIntegration/Configuration/PurelineRemoteURLFilterApp.entitlements",
+        "properties": {
+          "com.apple.developer.networking.networkextension": [
+            "url-filter-provider"
+          ]
+        }
+      },
+      "settings": {
+        "base": {
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) PURELINE_NATIVE_URL_FILTER PURELINE_REMOTE_BUILD"
+        }
+      },
+      "preBuildScripts": [
+        {
+          "name": "Verify native URL-filter deployment policy",
+          "basedOnDependencyAnalysis": false,
+          "script": "set -eu\n/usr/bin/python3 \"$SRCROOT/../scripts/verify_pureline_url_filter_release.py\" --directory \"$SRCROOT/URLFilterIntegration/Policy\" --provider-bundle-id \"$PRODUCT_BUNDLE_IDENTIFIER.URLFilter\" --pir-server \"$PURELINE_PIR_SERVER_URL\" --privacy-pass-issuer \"$PURELINE_PIR_ISSUER_URL\"\n"
+        }
+      ]
+    },
+    "PurelineURLFilter": {
+      "type": "app-extension",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "URLFilterIntegration/Extension/PurelineURLFilterProvider.swift"
+        },
+        {
+          "path": "URLFilterIntegration/Shared"
+        },
+        {
+          "path": "URLFilterIntegration/Policy/bloom_filter.plist",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "URLFilterIntegration/Policy/policy_manifest.json",
+          "buildPhase": "resources"
+        }
+      ],
+      "info": {
+        "path": "URLFilterIntegration/Configuration/ProviderInfo.plist",
+        "properties": {
+          "CFBundleDisplayName": "Pureline URL Filter",
+          "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+          "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+          "EXAppExtensionAttributes": {
+            "EXExtensionPointIdentifier": "com.apple.networkextension.url-filter-control"
+          }
+        }
+      },
+      "entitlements": {
+        "path": "URLFilterIntegration/Configuration/Provider.entitlements",
+        "properties": {
+          "com.apple.developer.networking.networkextension": [
+            "url-filter-provider"
+          ]
+        }
+      },
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.pureline.URLFilter",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(PURELINE_URL_FILTER_PROFILE_SPECIFIER)",
+          "SWIFT_VERSION": "5.0",
+          "IPHONEOS_DEPLOYMENT_TARGET": "26.5",
+          "APPLICATION_EXTENSION_API_ONLY": true,
+          "SKIP_INSTALL": true,
+          "MARKETING_VERSION": "1.0",
+          "CURRENT_PROJECT_VERSION": "8",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited)"
+        }
+      }
+    }
+  }
+}

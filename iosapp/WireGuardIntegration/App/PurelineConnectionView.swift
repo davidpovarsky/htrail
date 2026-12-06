@@ -65,6 +65,17 @@ struct PurelineConnectionView: View {
             connectionSection
             filteringSection
 
+            #if PURELINE_NATIVE_URL_FILTER
+            Section(PurelineL10n.text("Apple URL filtering")) {
+                NavigationLink {
+                    PurelineURLFilterView()
+                } label: {
+                    Label(PurelineL10n.text("URL filtering"), systemImage: "shield.checkered")
+                }
+                .accessibilityIdentifier("pureline.connection.url-filter")
+            }
+            #endif
+
             if let message = coordinator.error ?? importError {
                 Section(PurelineL10n.text("Connection issue")) {
                     Label(message, systemImage: "exclamationmark.triangle")

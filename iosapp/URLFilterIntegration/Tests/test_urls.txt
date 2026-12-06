@@ -1,0 +1,2 @@
+example.com/pureline-urlfilter-test
+example.org/pureline-urlfilter-test

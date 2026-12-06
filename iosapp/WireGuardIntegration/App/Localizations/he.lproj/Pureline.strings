@@ -145,3 +145,6 @@
 "Checking local requirements…" = "בודק את דרישות הסינון המקומי…";
 "Local filtering handles HTTP/HTTPS traffic that follows the system proxy on this device. Starting this mode does not send images to the remote filtering server." = "הסינון המקומי מטפל בתעבורת HTTP/HTTPS המשתמשת ב־proxy של המערכת במכשיר זה. הפעלת מצב זה אינה שולחת תמונות לשרת הסינון המרוחק.";
 "Setup actions are unavailable in this UI preview." = "פעולות ההגדרה אינן זמינות בתצוגת ההדגמה.";
+
+"Apple URL filtering" = "סינון כתובות של Apple";
+"URL filtering" = "סינון כתובות";

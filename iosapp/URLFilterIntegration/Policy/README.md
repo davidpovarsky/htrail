@@ -1,0 +1,1 @@
+Generate matched policy and PIR database files using scripts/pureline_url_filter_dataset.py. Copy only the verified bloom_filter.plist and policy_manifest.json here. No sample denylist or PIR credential ships by default.

@@ -1,0 +1,147 @@
+{
+  "name": "PurelineURLFilterLab",
+  "options": {
+    "deploymentTarget": {
+      "iOS": "26.5"
+    }
+  },
+  "settings": {
+    "base": {
+      "SWIFT_VERSION": "5.0",
+      "IPHONEOS_DEPLOYMENT_TARGET": "26.5",
+      "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+      "CODE_SIGN_STYLE": "Automatic",
+      "MARKETING_VERSION": "1.0",
+      "CURRENT_PROJECT_VERSION": "8"
+    }
+  },
+  "targets": {
+    "PurelineURLFilterLab": {
+      "type": "application",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "URLFilterIntegration/Lab/PurelineURLFilterLab.swift"
+        },
+        {
+          "path": "URLFilterIntegration/Shared"
+        },
+        {
+          "path": "URLFilterIntegration/App"
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "PurelineURLFilter",
+          "link": false,
+          "embed": true,
+          "copy": {
+            "destination": "productsDirectory",
+            "subpath": "$(EXTENSIONS_FOLDER_PATH)"
+          }
+        }
+      ],
+      "info": {
+        "path": "URLFilterIntegration/Configuration/LabInfo.plist",
+        "properties": {
+          "CFBundleDisplayName": "Pureline URL Filter Lab",
+          "UILaunchScreen": {},
+          "NSPIRConfiguration": {
+            "PIRServerURL": "$(PURELINE_PIR_SERVER_URL)",
+            "PrivacyPassIssuerURL": "$(PURELINE_PIR_ISSUER_URL)"
+          },
+          "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+          "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+          "UISupportedInterfaceOrientations": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight"
+          ],
+          "UISupportedInterfaceOrientations~ipad": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight"
+          ]
+        }
+      },
+      "entitlements": {
+        "path": "URLFilterIntegration/Configuration/Lab.entitlements",
+        "properties": {
+          "com.apple.developer.networking.networkextension": [
+            "url-filter-provider"
+          ]
+        }
+      },
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.pureline.URLFilterLab",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) PURELINE_URL_FILTER_LAB"
+        }
+      }
+    },
+    "PurelineURLFilter": {
+      "type": "app-extension",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "URLFilterIntegration/Extension/PurelineURLFilterProvider.swift"
+        },
+        {
+          "path": "URLFilterIntegration/Shared"
+        },
+        {
+          "path": "URLFilterIntegration/Tests/FixturePolicy/bloom_filter.plist",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "URLFilterIntegration/Tests/FixturePolicy/policy_manifest.json",
+          "buildPhase": "resources"
+        }
+      ],
+      "info": {
+        "path": "URLFilterIntegration/Configuration/ProviderInfo.plist",
+        "properties": {
+          "CFBundleDisplayName": "Pureline URL Filter",
+          "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+          "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+          "EXAppExtensionAttributes": {
+            "EXExtensionPointIdentifier": "com.apple.networkextension.url-filter-control"
+          }
+        }
+      },
+      "entitlements": {
+        "path": "URLFilterIntegration/Configuration/Provider.entitlements",
+        "properties": {
+          "com.apple.developer.networking.networkextension": [
+            "url-filter-provider"
+          ]
+        }
+      },
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.pureline.URLFilterLab.URLFilter",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "CODE_SIGN_STYLE": "Automatic",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(PURELINE_URL_FILTER_PROFILE_SPECIFIER)",
+          "SWIFT_VERSION": "5.0",
+          "IPHONEOS_DEPLOYMENT_TARGET": "26.5",
+          "APPLICATION_EXTENSION_API_ONLY": true,
+          "SKIP_INSTALL": true,
+          "MARKETING_VERSION": "1.0",
+          "CURRENT_PROJECT_VERSION": "8",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) PURELINE_URL_FILTER_LAB"
+        }
+      }
+    }
+  },
+  "schemes": {
+    "PurelineURLFilterLab": {
+      "build": {
+        "targets": {
+          "PurelineURLFilterLab": "all"
+        }
+      }
+    }
+  }
+}
