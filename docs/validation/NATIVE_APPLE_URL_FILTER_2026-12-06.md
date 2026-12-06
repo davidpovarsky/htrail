@@ -63,3 +63,7 @@ Reproduce by placing this test in Tests/PIRServiceTests of an isolated checkout 
 References:
 https://github.com/apple/pir-service-example/blob/main/Sources/PIRService/PIRService.docc/Onboarding.md
 https://github.com/apple/pir-service-example
+
+### Verified encrypted PIR integration result
+
+Mac 2: pinned Apple upstream 00d107f46d587a889f0d5555034c02b8a71e2bdb, focused test generatedURLDatasetPrivacyPass, exit 0. Actual localhost Hummingbird HTTP service, Privacy Pass issuance and authenticated /config, /key and /queries. Four encrypted keyword queries: three expected matches returned value 1, one nonmember returned nil. Test passed in 24.741s (debug host; not a production latency SLA). No public listener, Apple relay, production dataset or iPad activation was tested.
