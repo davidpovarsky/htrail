@@ -1,0 +1,25 @@
+{
+  "scope": "real deployed relay source with local stub SDK; deliberately hung remote call; supervised child restart, not a real Modal outage or systemd test",
+  "source_sha256": "bfc34475c1aff90ac633208486daf4cca1702a31c0f8efc20a934efb53bb4585",
+  "started_utc": "2026-12-08T03:23:14.222696+00:00",
+  "passed": true,
+  "hung_request": {
+    "status": 503,
+    "ok": false,
+    "elapsed_seconds": 22.059
+  },
+  "watchdog_exit": {
+    "rc": 75,
+    "elapsed_seconds": 36.351
+  },
+  "watchdog_event": true,
+  "recovered_request": {
+    "status": 200,
+    "action": "allow",
+    "digest_matches": true,
+    "elapsed_seconds": 0.117
+  },
+  "health_after": true,
+  "ended_utc": "2026-12-08T03:23:51.366462+00:00",
+  "child_stopped": true
+}
