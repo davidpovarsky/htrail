@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Pureline Cloudflare metadata refresh
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 UTC
+Persistent=true
+RandomizedDelaySec=15m
+Unit=pureline-cloudflare-catalog.service
+
+[Install]
+WantedBy=timers.target
