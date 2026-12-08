@@ -78,3 +78,31 @@ validation cases. The command remains on-demand and admin-only; the existing
 daily Resource Library timer continues unchanged. A matched catalog record,
 a readable Gateway account, or a successful readiness check does not establish
 data-plane connectivity, TLS compatibility, or native app acceptance.
+
+### Daily dual-catalogue QA (current Oracle deployment)
+
+The existing daily catalog service now loads a separate, read-only Gateway
+credential through systemd LoadCredential. The Resource Library refresh,
+catalog QA report and Gateway metadata comparison run in the same bounded
+oneshot. A dedicated private qa-gateway-report.json records the exact
+inventory digest, count, reconciliation results and operator-declared QA
+statuses. Metadata identity is not native acceptance. Drift is explicitly
+reported as failure, and a transport/authorization failure preserves the
+previous Gateway report while refresh-last.json records the failure and
+whether the primary catalogue and QA report were refreshed. Consumers must
+check the latest receipt and the inventory digest before trusting freshness.
+
+Use only the two existing read credentials. This deployment changes neither
+the Cloudflare account configuration nor network routing, TLS validation,
+image filtering, or the production proxy. No WARP, new VPN, or data-plane
+integration is required for the metadata QA service. The Gateway management
+preflight remains available on demand; daily reconciliation is now part of
+the existing timer. The service remains a DynamicUser oneshot with private
+state, temporary files, and resource limits. Credentials, live catalog
+snapshots, account identifiers, and private QA receipts are not committed.
+
+Regression tests: test_catalog.py, test_qa_catalog_report.py,
+test_vendor_readiness.py, test_gateway_reconciliation.py,
+test_daily_gateway_audit.py and test_scheduled_refresh.py. The two latter
+suites cover the combined refresh, credential handling, drift, failure
+preservation and temporary credential cleanup.
