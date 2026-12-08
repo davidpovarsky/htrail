@@ -1,0 +1,47 @@
+{
+  "scope": "full 120-second gallery budget; one existing public Wikipedia page, isolated Mac QA",
+  "start": "2026-12-08T03:27:06.017684+00:00",
+  "end": "2026-12-08T03:28:19.416243+00:00",
+  "rc": 0,
+  "passed": true,
+  "complete": true,
+  "receipt": "/Users/m1/builds/pureline-wireguard-lab-20261206/evidence/gallery-full-budget-20261208T032704Z.json",
+  "rows": [
+    {
+      "label": "wikipedia",
+      "passed": true,
+      "classification": "content_checks_passed",
+      "elapsed_ms": 67780.25507926941,
+      "navigation_status": 200,
+      "loaded": 62,
+      "total": 62,
+      "pending": 0,
+      "failed": 0,
+      "gallery": {
+        "bottomReached": true,
+        "complete": true,
+        "countingUnit": "observed_image_version",
+        "currentCandidates": 61,
+        "detachedUnresolved": 0,
+        "discovered": 61,
+        "elementScope": "all rendered article images",
+        "exceededLimit": false,
+        "failed": 0,
+        "limit": 200,
+        "loaded": 61,
+        "pending": 0,
+        "scope": "Observed source versions of current-document gallery images; no next-page navigation",
+        "stableBottomMs": 2759,
+        "stopReason": "complete",
+        "unvisited": 0
+      },
+      "first_content_ms": 1044,
+      "first_visible_image_ms": 1151
+    }
+  ],
+  "server_delta": {
+    "image_allow": 55,
+    "image_blur": 1,
+    "streamed_nonimage": 11
+  }
+}
