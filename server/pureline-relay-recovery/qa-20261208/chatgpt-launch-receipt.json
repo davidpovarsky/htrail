@@ -1,0 +1,163 @@
+{
+  "scope": "unmodified signed official app, dedicated existing QA route, no account login or trust changes",
+  "start": "2026-12-08T03:21:21.422729+00:00",
+  "passed": true,
+  "samples": [
+    {
+      "second": 1,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 2,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 3,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 4,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 5,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 6,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 7,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 8,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 9,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 10,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 11,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    },
+    {
+      "second": 12,
+      "launcher_exit": null,
+      "app": [
+        {
+          "pid": 53646,
+          "uid": 501,
+          "gid": 390
+        }
+      ]
+    }
+  ],
+  "alive_through_window": true,
+  "mac_delta": {
+    "utun_tcp": 5,
+    "utun_udp": 10,
+    "bytes_up": 53919,
+    "bytes_down": 5355,
+    "utun_errs": 0
+  },
+  "oracle_delta": {
+    "policy_decision|none|quic|handshake|quic_connection_refused|unknown|unknown|none": 10,
+    "policy_decision|none|tcp|connect|approved_tls_passthrough|unknown|unknown|none": 3,
+    "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_250ms": 2
+  },
+  "end": "2026-12-08T03:21:42.233535+00:00",
+  "cleanup_remaining_qa_apps": [],
+  "log_bytes": 1792,
+  "fixed_error_categories": {
+    "resource_unavailable": 0,
+    "console_detach": 0,
+    "permission": 0,
+    "dyld": 0,
+    "certificate": 0,
+    "launch": 0
+  }
+}
