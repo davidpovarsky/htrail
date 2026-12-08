@@ -13,6 +13,7 @@ UMask=0077
 WorkingDirectory=/opt/pureline-cloudflare-catalog
 LoadCredential=cloudflare-token:/etc/pureline-cloudflare-catalog/cloudflare-resource-library.token
 LoadCredential=account-id:/etc/pureline-cloudflare-catalog/account-id
+LoadCredential=gateway-token:/etc/pureline-cloudflare-catalog/gateway-read.token
 ExecStart=/opt/pureline-cloudflare-catalog/.venv/bin/python -E -s -B /opt/pureline-cloudflare-catalog/scheduled_refresh.py
 NoNewPrivileges=yes
 ProtectSystem=strict
