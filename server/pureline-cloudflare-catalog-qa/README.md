@@ -59,3 +59,22 @@ Run the diagnostic from the existing private SDK environment with
 vendor-readiness directory. Run `python -B test_vendor_readiness.py` for the
 nine synthetic validation tests. No live inventory, credentials or private
 receipts are committed.
+
+### Gateway identity reconciliation and deployment preflight
+
+The administrative `vendor_readiness.py` command also compares official
+Gateway app-type responses with the validated Resource Library inventory:
+exact application ID/name matches, missing/additional records, duplicate
+IDs, category-reference integrity, and selected QA case identities. Category
+membership, network identifiers, policy expressions and private provider
+details are not exported. The additional account preflight uses only GET
+requests and returns configuration presence and aggregate counts of DNS
+locations, rules, device profiles and registered devices. Empty results and
+authorization failures are distinguished. Partial pages are not assumed to
+be complete inventories.
+
+Run `python -B test_gateway_reconciliation.py` for the 14 synthetic
+validation cases. The command remains on-demand and admin-only; the existing
+daily Resource Library timer continues unchanged. A matched catalog record,
+a readable Gateway account, or a successful readiness check does not establish
+data-plane connectivity, TLS compatibility, or native app acceptance.
