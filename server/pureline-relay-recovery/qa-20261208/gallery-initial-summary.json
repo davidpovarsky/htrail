@@ -1,0 +1,42 @@
+{
+  "scope": "existing fixed public pages through isolated Mac WebKit lab, two visits each, no app or trust changes",
+  "start": "2026-12-08T03:24:02.286082+00:00",
+  "end": "2026-12-08T03:26:17.071845+00:00",
+  "rc": 1,
+  "receipt": "/Users/m1/builds/pureline-wireguard-lab-20261206/evidence/gallery-regression-20261208T032401Z.json",
+  "server_delta": {
+    "image_allow": 96,
+    "image_blur": 2,
+    "streamed_nonimage": 38
+  },
+  "receipt_exists": true,
+  "receipt_keys": [
+    "comparison",
+    "complete",
+    "engine",
+    "functional_predicate_versions",
+    "gallery_budget_seconds",
+    "gallery_limit",
+    "global_trust_modified",
+    "health",
+    "http3_browser_coverage",
+    "lab_ca_sha256",
+    "mode",
+    "not_physical_ipad_or_safari",
+    "os",
+    "passed",
+    "persistent_store",
+    "privacy",
+    "proxy_configured",
+    "proxy_failover",
+    "results",
+    "schema",
+    "timestamp",
+    "timing_scope",
+    "transport_scope",
+    "trust_challenges",
+    "trust_error_codes",
+    "trust_policy"
+  ],
+  "passed": false
+}
