@@ -39,3 +39,23 @@ freshness, and the enabled/waiting timer state rather than expecting a
 permanently running process. No changes to the existing filtering services
 are required. The catalog timer is administrative inventory maintenance, not
 a traffic-filtering or TLS-compatibility mechanism.
+
+## Vendor capability preflight
+
+`vendor_readiness.py` is a separately invoked, root-admin diagnostic on the
+Oracle deployment. It reads the validated private inventory and operator QA
+cases, then uses the official Resource Library API to query only id, name,
+and supported Cloudflare products. A second read-only request checks Gateway
+application/type management access. HTTP 401/403 is reported as not authorized;
+it is not evidence of a missing application or broken data plane. The optional
+separate credential `gateway-read.token` may be provisioned securely with
+only the required Zero Trust Read permission. The original Resource Library
+token remains unchanged. The diagnostic makes no policy changes, does not
+classify network traffic or exempt applications, and never treats vendor
+product support as native acceptance.
+
+Run the diagnostic from the existing private SDK environment with
+`python -E -s -B vendor_readiness.py`. Its receipt remains in the root-only
+vendor-readiness directory. Run `python -B test_vendor_readiness.py` for the
+nine synthetic validation tests. No live inventory, credentials or private
+receipts are committed.
