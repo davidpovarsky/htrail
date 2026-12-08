@@ -1,0 +1,31 @@
+[Unit]
+Description=Pureline read-only Cloudflare Resource Library and QA refresh
+After=network-online.target
+Wants=network-online.target
+ConditionFileNotEmpty=/etc/pureline-cloudflare-catalog/cloudflare-resource-library.token
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=pureline-cloudflare-catalog
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/pureline-cloudflare-catalog
+LoadCredential=cloudflare-token:/etc/pureline-cloudflare-catalog/cloudflare-resource-library.token
+LoadCredential=account-id:/etc/pureline-cloudflare-catalog/account-id
+ExecStart=/opt/pureline-cloudflare-catalog/.venv/bin/python -E -s -B /opt/pureline-cloudflare-catalog/scheduled_refresh.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+TimeoutStartSec=240
+MemoryMax=384M
+CPUQuota=50%
+Nice=10
