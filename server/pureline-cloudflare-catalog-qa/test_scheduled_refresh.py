@@ -19,7 +19,7 @@ class TestService(unittest.TestCase):
                 self.assertEqual(path.read_bytes(),b"synthetic-fixture-not-a-real-token")
                 if should_fail:raise ValueError("synthetic failure")
                 return {"count":1}
-            with patch.object(s,"STATE",state), patch.object(s,"ROOT",root), patch.dict(os.environ,{"CREDENTIALS_DIRECTORY":str(cred)}), patch.object(s.catalog,"refresh",side_effect=refresh), patch.object(s.catalog,"load",return_value=({},{})), patch.object(s.qa_catalog_report,"make_report",return_value={"cases":[],"native_acceptance_passed":0}):
+            with patch.object(s,"STATE",state), patch.object(s,"ROOT",root), patch.dict(os.environ,{"CREDENTIALS_DIRECTORY":str(cred)}), patch.object(s.catalog,"refresh",side_effect=refresh), patch.object(s.catalog,"load",return_value=({},{})), patch.object(s.qa_catalog_report,"make_report",return_value={"cases":[],"native_acceptance_passed":0}), patch.object(s.daily_gateway_audit,"run_audit",return_value={"success":True,"gateway_catalog":{"exact_id_and_name_matches":1},"inventory_sha256":"fixture"}):
                 rc=s.main()
             self.assertEqual(len(seen),1)
             self.assertFalse(seen[0].exists())
