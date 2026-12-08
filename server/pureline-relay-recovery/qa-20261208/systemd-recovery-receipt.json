@@ -1,0 +1,71 @@
+{
+  "scope": "transient development-only systemd service with deployed relay source and local fake Modal SDK; loopback, no cloud inference or production changes",
+  "unit": "pureline-relay-qa-20261208t032849z.service",
+  "started_utc": "2026-12-08T03:28:49.512749+00:00",
+  "passed": true,
+  "systemd_create_rc": 0,
+  "before": {
+    "Restart": "on-failure",
+    "RestartUSec": "20s",
+    "MainPID": "2508261",
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "StartLimitIntervalUSec": "10min",
+    "StartLimitBurst": "2"
+  },
+  "failed_request": {
+    "http": 503,
+    "ok": false,
+    "elapsed_seconds": 22.032
+  },
+  "after": {
+    "Restart": "on-failure",
+    "RestartUSec": "20s",
+    "MainPID": "2508803",
+    "NRestarts": "1",
+    "ActiveState": "active",
+    "SubState": "running",
+    "StartLimitIntervalUSec": "10min",
+    "StartLimitBurst": "2"
+  },
+  "recovery_elapsed_seconds": 56.833,
+  "recovered_request": {
+    "http": 200,
+    "action": "allow",
+    "digest_matches": true,
+    "elapsed_seconds": 0.049
+  },
+  "events": [
+    {
+      "event": "gpu_ready",
+      "ms": 0.02
+    },
+    {
+      "event": "relay_ready"
+    },
+    {
+      "event": "relay_error",
+      "reason": "TimeoutError"
+    },
+    {
+      "event": "relay_watchdog_exit",
+      "phase": "rpc_stalled"
+    },
+    {
+      "event": "gpu_ready",
+      "ms": 0.02
+    },
+    {
+      "event": "relay_ready"
+    },
+    {
+      "event": "image_result",
+      "action": "allow"
+    }
+  ],
+  "watchdog_observed": true,
+  "cleanup_rc": 0,
+  "final_state": "inactive",
+  "ended_utc": "2026-12-08T03:29:47.073828+00:00"
+}
