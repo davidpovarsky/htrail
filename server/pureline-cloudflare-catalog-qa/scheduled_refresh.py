@@ -1,6 +1,6 @@
 """Administrative read-only catalog and QA refresh. No network enforcement."""
 import datetime,json,os,pathlib,sys,tempfile
-import catalog,qa_catalog_report
+import catalog,qa_catalog_report,daily_gateway_audit
 STATE=pathlib.Path("/var/lib/pureline-cloudflare-catalog")
 ROOT=pathlib.Path(__file__).resolve().parent
 def atomic_json(path,obj):
@@ -14,7 +14,7 @@ def atomic_json(path,obj):
             if p.exists():p.unlink()
 def main():
     started=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    receipt={"started_at":started,"success":False,"catalog_refreshed":False}
+    receipt={"started_at":started,"success":False,"catalog_refreshed":False,"qa_report_refreshed":False,"gateway_audit_refreshed":False,"gateway_audit_success":False}
     try:
         credentials=pathlib.Path(os.environ["CREDENTIALS_DIRECTORY"])
         account=(credentials/"account-id").read_text().strip()
@@ -34,7 +34,14 @@ def main():
         cases=json.loads((ROOT/"qa-cases.json").read_text())
         report=qa_catalog_report.make_report(obj,cases)
         atomic_json(STATE/"qa-catalog-report.json",report)
-        receipt.update({"success":True,"matched":sum(c["catalog_status"]=="matched" for c in report["cases"]),"native_acceptance_passed":report["native_acceptance_passed"]})
+        receipt.update({"qa_report_refreshed":True,"matched":sum(c["catalog_status"]=="matched" for c in report["cases"]),"native_acceptance_passed":report["native_acceptance_passed"]})
+        audit=daily_gateway_audit.run_audit(account,credentials,obj,report)
+        atomic_json(STATE/"qa-gateway-report.json",audit)
+        receipt.update({"gateway_audit_refreshed":True,"gateway_audit_success":audit["success"],
+                        "gateway_audit_count":audit["gateway_catalog"]["exact_id_and_name_matches"],
+                        "gateway_audit_inventory_sha256":audit["inventory_sha256"],
+                        "success":audit["success"]})
+        if not audit["success"]:receipt["error"]="GatewayMetadataMismatch"
     except Exception as exc:
         receipt["error"]=type(exc).__name__
     receipt["finished_at"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
