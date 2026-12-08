@@ -10,4 +10,32 @@ Run catalog.py --help for refresh, status and lookup. Refresh reads the provider
 
 Test with python -B test_catalog.py and python -B test_qa_catalog_report.py. The 15 importer and 8 QA-report tests cover pagination, integrity, invalid records, atomic publication, freshness, and the distinction between launch, transport, and native acceptance.
 
-No vendor catalog data, account secrets or live receipts are included in this public branch. This code is not wired into the production proxy's traffic decisions. Scheduled refresh and physical-device acceptance are outside this delivered component.
+No vendor catalog data, account secrets or live receipts are included in this public branch. This code is not wired into the production proxy's traffic decisions. Physical-device acceptance remains outside this delivered component.
+
+## Oracle scheduled deployment
+
+The independent service and timer definitions are in `systemd/`. Install the
+component under `/opt/pureline-cloudflare-catalog` with the pinned SDK in its
+private virtual environment. Use root-owned credential files with mode 0600
+in `/etc/pureline-cloudflare-catalog`; provision the account identifier and
+read-only token through an authorized secret channel. Do not place either in
+source control. Supply an operator-maintained, private `qa-cases.json` under
+the component directory. The service uses DynamicUser, LoadCredential, a
+private temporary directory and a persistent systemd state directory.
+
+systemd may expose the loaded credential with mode 0440 and a restricted ACL.
+The scheduled wrapper creates a temporary mode-0600 copy within its private
+temporary directory to satisfy the importer's stricter mode validation; it
+unlinks that copy in a finally block. The synthetic wrapper tests cover both
+successful and failed refreshes, including temporary credential cleanup.
+
+After verifying the units and securely provisioning credentials, reload
+systemd, run `pureline-cloudflare-catalog.service` once, inspect its receipt,
+and only then enable `pureline-cloudflare-catalog.timer`. The timer runs
+daily at 02:00 UTC with up to fifteen minutes of randomized delay, including
+catch-up after downtime. The oneshot service normally returns to inactive
+after a successful run. Check its result, `refresh-last.json`, the snapshot's
+freshness, and the enabled/waiting timer state rather than expecting a
+permanently running process. No changes to the existing filtering services
+are required. The catalog timer is administrative inventory maintenance, not
+a traffic-filtering or TLS-compatibility mechanism.
