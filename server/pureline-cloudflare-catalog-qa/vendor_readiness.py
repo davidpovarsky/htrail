@@ -1,6 +1,7 @@
 """Pureline administrative vendor preflight. No policy or traffic mutations."""
 import datetime, json, os, pathlib, re, stat, tempfile
 import catalog
+from gateway_reconciliation import reconcile, account_preflight
 
 ROOT = pathlib.Path("/opt/pureline-cloudflare-catalog")
 CONF = pathlib.Path("/etc/pureline-cloudflare-catalog")
@@ -96,10 +97,15 @@ def probe():
         with Cloudflare(api_token=gateway_token,base_url="https://api.cloudflare.com/client/v4",http_client=http,max_retries=0,timeout=6.0) as c:
             try:
                 raw=c.zero_trust.gateway.app_types.with_raw_response.list(account_id=account)
-                report["gateway_api"]=gateway_status(raw.http_response.status_code,raw.http_response.json())
+                body=raw.http_response.json()
+                report["gateway_api"]=gateway_status(raw.http_response.status_code,body)
+                if report["gateway_api"]["management_readable"]:
+                    report["catalog_reconciliation"]=reconcile(snapshot,body,rows)
             except APIStatusError as exc:
                 report["gateway_api"]=gateway_status(exc.status_code)
     report["gateway_api"]["credential_scope"]="separate_read_token" if use_separate else "catalog_token"
+    with httpx.Client(verify=True,follow_redirects=False,trust_env=False,timeout=6.0,headers={"Authorization":"Bearer "+gateway_token}) as http:
+        report["account_preflight"]=account_preflight(http,account)
     atomic_report(EVIDENCE/"provider-readiness.json",report)
     return report
 
