@@ -1,0 +1,13 @@
+{
+  "observed_utc": "2026-12-10T15:23:56.635472+00:00",
+  "kind": "Direct-origin content marker diagnosis only; original WireGuard receipt is unchanged",
+  "curl_exit": 0,
+  "returned_bytes": 403442,
+  "request_for_comments_9000_header": true,
+  "quic_marker": true,
+  "original_marker_RFC_9000_in_first_4000": false,
+  "range_body_sha256": "f88aae47f8b18e102024916e975e919201d8dde689cba79b01079eaedd402e22",
+  "stderr": "",
+  "original_receipt_sha256": "77c73571004e469ca1acad9211526ae305cfdd63c6b003ee688fb9b273ac5cc2",
+  "adjudication": "Original same_payload is false because it combined identical body hashes with an incorrect RFC title marker. All three 403442-byte responses were HTTP200/h2 with TLS verification 0 and identical SHA256 f88aae47f8b18e102024916e975e919201d8dde689cba79b01079eaedd402e22. Treat large TCP transport and byte equality as PASS, preserve original semantic assertion failure."
+}

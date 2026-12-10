@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "conversation_id": "conv-ce5c921f71c6439aab62fbabf44d3433",
+  "host": "torah-social",
+  "tool": "mcp__codex_apps__remote_desktop_commander_start_process",
+  "device_id": "90c59e84-e301-46bd-b02f-bcd886ea1699",
+  "account": "Remote Desktop Commander",
+  "observation_date": "2026-12-10",
+  "denied_command_prefix": "sudo -n python3",
+  "exact_error_prefix": "Error: Command not allowed: sudo -n python3",
+  "error_code": "INVALID_ARGUMENT",
+  "evidence_kind": "Exact response prefix preserved from the observed tool rejection; the full rejected multi-line command is not reproduced.",
+  "followup": "No bypass attempted. Current reader continued unprivileged reads only. Config read confirmed sudo is in blockedCommands.",
+  "independent_deployment_guard": "Current Modal caps and credit not verified; modal profile list --json under the unprivileged reader returned []. No paid inference triggered.",
+  "production_changed": false
+}
