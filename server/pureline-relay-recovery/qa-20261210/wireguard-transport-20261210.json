@@ -1,0 +1,206 @@
+{
+  "evidence": "/Users/m1/builds/pureline-wireguard-lab-20261206/evidence/transport-ce5c921f-20261210.json",
+  "sha256": "effa1a82280d0ef688750b6aaab707eb4cdf6ea8081a8d22c0a718732a5b9676",
+  "scope": "Mac dedicated WireGuard QA peer; fixed public HTTP/HTTPS synthetic controls; not iOS Safari nor filtering acceptance",
+  "utc": "2026-12-10T15:02:25.376919+00:00",
+  "before": {
+    "bytes_down": 11390497,
+    "bytes_up": 394846,
+    "connected": 49,
+    "errors": 1,
+    "requests": 50,
+    "run_id": "pureline-wireguard-lab-20261206",
+    "transport": "wireguard-go-netstack",
+    "utun_errs": 0,
+    "utun_if": "utun5",
+    "utun_tcp": 42,
+    "utun_udp": 56,
+    "wireguard": {
+      "last_handshake_time_sec": "1796914931",
+      "rx_bytes": "12372437",
+      "tx_bytes": "2350276"
+    }
+  },
+  "server_before": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 1,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 1,
+      "http_request|none|tcp|request|none|h2|unknown|none": 1,
+      "http_request|none|tcp|request|none|http1|unknown|none": 4,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 1,
+      "http_response|none|tcp|response_body|2xx|http1|unknown|none": 4,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 4
+    },
+    "epoch_id": "23b93233b0134aeab3f3bf61568d0246",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "running",
+    "minute_buckets": [
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 2,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 2,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 2
+        },
+        "start_unix": 1796914860
+      }
+    ],
+    "pid": 213705,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1796798495.9563372,
+    "started_utc": "2026-12-09T06:41:35+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-12-10T15:02:24+00:00"
+  },
+  "tests": [
+    {
+      "name": "wg_http",
+      "exit": 0,
+      "meta": "200:1.1:0:0.414170",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "wg_https_h1",
+      "exit": 0,
+      "meta": "200:1.1:0:0.667651",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "wg_https_h2",
+      "exit": 0,
+      "meta": "200:2:0:0.634219",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "utun_https_h2",
+      "exit": 0,
+      "meta": "200:2:0:0.817730",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "wg_system_trust_negative",
+      "exit": 60,
+      "meta": "000:0:20:0.311025",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_content": false,
+      "stderr": "curl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.\n"
+    }
+  ],
+  "after": {
+    "bytes_down": 11401074,
+    "bytes_up": 396908,
+    "connected": 53,
+    "errors": 1,
+    "requests": 54,
+    "run_id": "pureline-wireguard-lab-20261206",
+    "transport": "wireguard-go-netstack",
+    "utun_errs": 0,
+    "utun_if": "utun5",
+    "utun_tcp": 43,
+    "utun_udp": 56,
+    "wireguard": {
+      "last_handshake_time_sec": "1796914931",
+      "rx_bytes": "12386583",
+      "tx_bytes": "2357652"
+    }
+  },
+  "server_after": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 5,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 5,
+      "http_request|none|tcp|request|none|h2|unknown|none": 3,
+      "http_request|none|tcp|request|none|http1|unknown|none": 6,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 3,
+      "http_response|none|tcp|response_body|2xx|http1|unknown|none": 6,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 3,
+      "tls_established|client|tcp|handshake|none|http1|ipv4|le_250ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 3,
+      "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_250ms": 1,
+      "tls_failed|client|tcp|handshake|unknown_ca|unknown|ipv4|le_250ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 3,
+      "upstream_reuse|upstream|tcp|none|first_response|http1|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 5
+    },
+    "epoch_id": "23b93233b0134aeab3f3bf61568d0246",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "running",
+    "minute_buckets": [
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 2,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 2,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 2
+        },
+        "start_unix": 1796914860
+      },
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 4,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 4,
+          "http_request|none|tcp|request|none|h2|unknown|none": 2,
+          "http_request|none|tcp|request|none|http1|unknown|none": 2,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 2,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 2,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 2,
+          "tls_established|client|tcp|handshake|none|http1|ipv4|le_250ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 2,
+          "tls_established|upstream|tcp|handshake|none|http1|ipv4|le_250ms": 1,
+          "tls_failed|client|tcp|handshake|unknown_ca|unknown|ipv4|le_250ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 2,
+          "upstream_reuse|upstream|tcp|none|first_response|http1|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1
+        },
+        "start_unix": 1796914920
+      }
+    ],
+    "pid": 213705,
+    "recent_errors": [
+      {
+        "category": "unknown_ca",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "client",
+        "stage": "handshake",
+        "transport": "tcp",
+        "utc": "2026-12-10T15:02:29+00:00"
+      }
+    ],
+    "schema": 3,
+    "started_unix": 1796798495.9563372,
+    "started_utc": "2026-12-09T06:41:35+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-12-10T15:02:30+00:00"
+  },
+  "ended_utc": "2026-12-10T15:02:30.548076+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-10T14:59:47.988966+00:00",
+  "scope": "Oracle loopback proxy transport only; not WireGuard nor physical Safari; no image requests",
+  "tests": [
+    {
+      "name": "local_http",
+      "exit": 0,
+      "meta": "200:1:0:0.032094",
+      "body_sha256": "79daa2f8a7422e18a2df87ddda984848b6883422bc4a872fbddd24497002d2cc",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "public_https_h1",
+      "exit": 0,
+      "meta": "200:1.1:0:0.280381",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    },
+    {
+      "name": "public_https_h2",
+      "exit": 0,
+      "meta": "200:2:0:0.240841",
+      "body_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "expected_content": true,
+      "stderr": ""
+    }
+  ]
+}
