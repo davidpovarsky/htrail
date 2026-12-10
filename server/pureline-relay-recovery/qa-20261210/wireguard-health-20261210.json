@@ -1,0 +1,10 @@
+{
+  "evidence": "/Users/m1/builds/pureline-wireguard-lab-20261206/evidence/health-ce5c921f-20261210.json",
+  "sha256": "0428453c318d5c07c181a97d86d23470fafee0e2c72c591d5c21d76b7699a9c0",
+  "scope": "existing dedicated Mac WireGuard QA peer, explicit proxy and scoped utun, readiness only; no GPU inference",
+  "utc": "2026-12-10T15:01:56.304273+00:00",
+  "exit": 0,
+  "elapsed_s": 0.584,
+  "stdout": "=== 1. Local WireGuard proxy health ===\n{\"bytes_down\":11389580,\"bytes_up\":394708,\"connected\":48,\"errors\":1,\"requests\":49,\"run_id\":\"pureline-wireguard-lab-20261206\",\"transport\":\"wireguard-go-netstack\",\"utun_errs\":0,\"utun_if\":\"utun5\",\"utun_tcp\":41,\"utun_udp\":56,\"wireguard\":{\"last_handshake_time_sec\":\"1796914901\",\"rx_bytes\":\"12370580\",\"tx_bytes\":\"2348896\"}}\n\n=== 2. Oracle Pureline health via explicit CONNECT proxy (127.0.0.1:18520) ===\n{\"coverage\":{\"ipv4\":\"filtered\",\"ipv6\":\"unsupported\",\"opaque_content_inspection\":false,\"tls_adaptive_active\":0,\"tls_adaptive_hosts\":30,\"tls_passthrough_hosts\":13,\"tls_policy_revision\":2026120602},\"nonce\":\"d01ae258c36459ab5a5bb234e0040ea3\",\"ready\":true,\"runtime_manifest\":\"d8cbfffe3edfc86c6fcd1f49179ccbccc73c582534b7eb603ddc503119cd692c\",\"schema\":1,\"timestamp\":1796914915}\n=== 3. Oracle Pureline health via isolated utun + pf group (no proxy flag) ===\n{\"coverage\":{\"ipv4\":\"filtered\",\"ipv6\":\"unsupported\",\"opaque_content_inspection\":false,\"tls_adaptive_active\":0,\"tls_adaptive_hosts\":30,\"tls_passthrough_hosts\":13,\"tls_policy_revision\":2026120602},\"nonce\":\"f2135b57ce650c86e27cdfccc7b6f14f\",\"ready\":true,\"runtime_manifest\":\"d8cbfffe3edfc86c6fcd1f49179ccbccc73c582534b7eb603ddc503119cd692c\",\"schema\":1,\"timestamp\":1796914916}\nHEALTH_OK\n",
+  "stderr": ""
+}

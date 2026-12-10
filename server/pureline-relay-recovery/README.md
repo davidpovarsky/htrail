@@ -1,3 +1,14 @@
+## Current evidence index — 10 December 2026
+
+The original relay candidate below was subsequently activated on 6 December;
+see `relay-only-production-receipt.json`. Later real failures are retained in
+Asana. The new bounded-backoff candidate and its isolated systemd evidence
+are documented in [AVAILABILITY_2026-12-10.md](AVAILABILITY_2026-12-10.md).
+That additional service-policy change is **not deployed**. Physical iPad
+and authenticated application acceptance remain open.
+
+The original 6 December staging narrative follows unchanged.
+
 # Pureline relay recovery — 2026-12-06
 
 Base production manifest: d8cbfffe3edfc86c6fcd1f49179ccbccc73c582534b7eb603ddc503119cd692c.

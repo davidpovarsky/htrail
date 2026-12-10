@@ -1,0 +1,13 @@
+Started pureline-relay-qa-ce5c921f-20261210-baseline.service - /usr/bin/python3 -B /tmp/pureline-relay-policy-m3iqgyvj/fixture.py /tmp/pureline-relay-policy-m3iqgyvj/baseline.count.
+{"attempt": 1, "at_monotonic": 854679.627817392}
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Main process exited, code=exited, status=75/TEMPFAIL
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Failed with result 'exit-code'.
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Scheduled restart job, restart counter is at 1.
+Started pureline-relay-qa-ce5c921f-20261210-baseline.service - /usr/bin/python3 -B /tmp/pureline-relay-policy-m3iqgyvj/fixture.py /tmp/pureline-relay-policy-m3iqgyvj/baseline.count.
+{"attempt": 2, "at_monotonic": 854680.398409639}
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Main process exited, code=exited, status=75/TEMPFAIL
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Failed with result 'exit-code'.
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Scheduled restart job, restart counter is at 2.
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Start request repeated too quickly.
+pureline-relay-qa-ce5c921f-20261210-baseline.service: Failed with result 'exit-code'.
+Failed to start pureline-relay-qa-ce5c921f-20261210-baseline.service - /usr/bin/python3 -B /tmp/pureline-relay-policy-m3iqgyvj/fixture.py /tmp/pureline-relay-policy-m3iqgyvj/baseline.count.

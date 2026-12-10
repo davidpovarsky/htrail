@@ -1,0 +1,146 @@
+{
+  "scope": "real systemd on isolated GCP; fake process exits75 twice; no Modal SDK, GPU, network, production mutation or rate-limit reset on production",
+  "systemd": "systemd 255 (255.4-1ubuntu8.19)",
+  "started_utc": "2026-12-10T15:06:32.311180+00:00",
+  "scale": {
+    "test_interval_seconds": 3,
+    "production_interval_seconds": 600,
+    "test_initial_restart_seconds": 0.1,
+    "production_initial_restart_seconds": 20,
+    "test_max_restart_seconds": 3.1,
+    "production_max_restart_seconds": 610,
+    "burst_unchanged": 2
+  },
+  "baseline": {
+    "unit": "pureline-relay-qa-ce5c921f-20261210-baseline.service",
+    "kind": "baseline",
+    "properties": [
+      "Restart=on-failure",
+      "RestartSec=100ms",
+      "StartLimitIntervalSec=3s",
+      "StartLimitBurst=2",
+      "RuntimeMaxSec=10s",
+      "MemoryMax=64M",
+      "CPUQuota=10%",
+      "NoNewPrivileges=yes",
+      "PrivateNetwork=yes",
+      "ProtectSystem=strict",
+      "ReadWritePaths=/tmp/pureline-relay-policy-m3iqgyvj"
+    ],
+    "create_rc": 0,
+    "observed": {
+      "RestartUSec": "100ms",
+      "RestartSteps": "0",
+      "RestartMaxDelayUSec": "infinity",
+      "RestartUSecNext": "100ms",
+      "MainPID": "0",
+      "Result": "exit-code",
+      "NRestarts": "2",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "StartLimitIntervalUSec": "3s",
+      "StartLimitBurst": "2"
+    },
+    "attempts": 2,
+    "elapsed_seconds": 4.285,
+    "attempt_events": [
+      {
+        "attempt": 1,
+        "at_monotonic": 854679.627817392
+      },
+      {
+        "attempt": 2,
+        "at_monotonic": 854680.398409639
+      }
+    ],
+    "passed": false,
+    "cleanup": {
+      "stop_rc": 0,
+      "after_stop": {
+        "RestartUSec": "100ms",
+        "RestartSteps": "0",
+        "RestartMaxDelayUSec": "infinity",
+        "RestartUSecNext": "100ms",
+        "MainPID": "0",
+        "Result": "exit-code",
+        "NRestarts": "2",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "StartLimitIntervalUSec": "3s",
+        "StartLimitBurst": "2"
+      },
+      "reset_owned_unit_rc": 0
+    },
+    "cleanup_passed": true
+  },
+  "candidate": {
+    "unit": "pureline-relay-qa-ce5c921f-20261210-backoff.service",
+    "kind": "backoff",
+    "properties": [
+      "Restart=on-failure",
+      "RestartSec=100ms",
+      "StartLimitIntervalSec=3s",
+      "StartLimitBurst=2",
+      "RuntimeMaxSec=10s",
+      "MemoryMax=64M",
+      "CPUQuota=10%",
+      "NoNewPrivileges=yes",
+      "PrivateNetwork=yes",
+      "ProtectSystem=strict",
+      "ReadWritePaths=/tmp/pureline-relay-policy-m3iqgyvj",
+      "RestartSteps=1",
+      "RestartMaxDelaySec=3100ms"
+    ],
+    "create_rc": 0,
+    "observed": {
+      "RestartUSec": "100ms",
+      "RestartSteps": "1",
+      "RestartMaxDelayUSec": "3.100000s",
+      "RestartUSecNext": "3.100000s",
+      "MainPID": "304718",
+      "Result": "success",
+      "NRestarts": "2",
+      "ActiveState": "active",
+      "SubState": "running",
+      "StartLimitIntervalUSec": "3s",
+      "StartLimitBurst": "2"
+    },
+    "attempts": 3,
+    "elapsed_seconds": 5.238,
+    "attempt_events": [
+      {
+        "attempt": 1,
+        "at_monotonic": 854683.957703018
+      },
+      {
+        "attempt": 2,
+        "at_monotonic": 854684.809291239
+      },
+      {
+        "attempt": 3,
+        "at_monotonic": 854688.625720978
+      }
+    ],
+    "passed": true,
+    "cleanup": {
+      "stop_rc": 0,
+      "after_stop": {
+        "RestartUSec": "100ms",
+        "RestartSteps": "0",
+        "RestartMaxDelayUSec": "infinity",
+        "RestartUSecNext": "100ms",
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "StartLimitIntervalUSec": "10s",
+        "StartLimitBurst": "5"
+      },
+      "reset_owned_unit_rc": 1
+    },
+    "cleanup_passed": true
+  },
+  "passed": false,
+  "ended_utc": "2026-12-10T15:06:41.988166+00:00"
+}
