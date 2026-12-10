@@ -1,0 +1,94 @@
+Building for debugging...
+[Planning deferred tasks]
+[27 / 50]
+[28 / 51] PurelineWireGuardValidation
+[33 / 99]
+[38 / 99]
+[44 / 99]
+[48 / 99]
+[49 / 99]
+[53 / 99]
+[55 / 99]
+[59 / 99]
+[62 / 99]
+[64 / 99]
+[65 / 99]
+[66 / 99]
+[70 / 99]
+[73 / 99] PurelineWireGuardValidation
+[81 / 99] PurelineWireGuardValidation
+[82 / 99] PurelineLocalReadinessHostTests-product
+[84 / 99] PurelineWireGuardValidation
+[89 / 100]
+[89 / 100] PurelineLocalReadinessHostTests-product
+[92 / 132]
+[96 / 132]
+[99 / 132]
+[101 / 132]
+[105 / 132]
+[108 / 132]
+[109 / 132]
+[112 / 132]
+[113 / 132]
+[114 / 132]
+[117 / 132]
+[118 / 132]
+[121 / 132] PurelineLocalReadinessHostTests-product
+[126 / 132] PurelineLocalReadinessHostTests-product
+[128 / 132] PurelineLocalReadinessHostTests-product
+Build complete! (16,14 secs)
+Test Suite 'Selected tests' started at 2026-12-10 16:08:56.673.
+Test Suite 'PurelineLocalReadinessHostTests.xctest' started at 2026-12-10 16:08:56.674.
+Test Suite 'PurelineVPNLifecycleTests' started at 2026-12-10 16:08:56.674.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testActiveProfileCannotBeReplaced]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testActiveProfileCannotBeReplaced]' passed (0.002 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testAllNEStatusesAreProjectedWithoutPretendingTheyAreConnected]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testAllNEStatusesAreProjectedWithoutPretendingTheyAreConnected]' passed (0.001 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testCancellationDuringAsyncStartCannotIssueStaleStart]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testCancellationDuringAsyncStartCannotIssueStaleStart]' passed (0.064 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testConnectedTunnelDoesNotImplyAvailableFilterServer]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testConnectedTunnelDoesNotImplyAvailableFilterServer]' passed (0.030 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testDisconnectingCanOutliveLegacyThreeSecondsWithoutCompetingStart]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testDisconnectingCanOutliveLegacyThreeSecondsWithoutCompetingStart]' passed (3.317 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testDuplicateOwnedProfileStopsBeforeSelectedProfileIsAccepted]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testDuplicateOwnedProfileStopsBeforeSelectedProfileIsAccepted]' passed (0.033 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testExpiredProviderReplyDoesNotRefreshCountersBeforeNextPoll]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testExpiredProviderReplyDoesNotRefreshCountersBeforeNextPoll]' passed (0.066 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testForegroundRefreshAdoptsRunningTunnelWithoutStartingAnother]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testForegroundRefreshAdoptsRunningTunnelWithoutStartingAnother]' passed (0.001 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testInitialConnectedLocalLoadRequiresCurrentHeartbeat]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testInitialConnectedLocalLoadRequiresCurrentHeartbeat]' passed (0.000 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLateStatisticsCannotReturnAfterDisconnect]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLateStatisticsCannotReturnAfterDisconnect]' passed (0.045 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalReadinessRequiresEnabledMatchingPolicyFreshEngineAndLocalTarget]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalReadinessRequiresEnabledMatchingPolicyFreshEngineAndLocalTarget]' passed (0.000 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalReconnectCannotReuseThePreviousSessionsReadiness]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalReconnectCannotReuseThePreviousSessionsReadiness]' passed (0.087 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalToRemoteWaitsForTerminalSystemEventAndClearsError]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testLocalToRemoteWaitsForTerminalSystemEventAndClearsError]' passed (0.072 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testOlderProviderReplyCannotOverwriteNewerTrafficSample]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testOlderProviderReplyCannotOverwriteNewerTrafficSample]' passed (0.063 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testOnDemandSaveFailurePreventsStartAndRetryClearsError]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testOnDemandSaveFailurePreventsStartAndRetryClearsError]' passed (0.055 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPausedLocalMonitoringRequiresFreshEvidenceAfterResume]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPausedLocalMonitoringRequiresFreshEvidenceAfterResume]' passed (0.000 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPreferenceFailureClearsStaleProfileAndStatistics]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPreferenceFailureClearsStaleProfileAndStatistics]' passed (0.001 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPreviewCannotMutateProfilesEvenWithPhysicalCapability]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testPreviewCannotMutateProfilesEvenWithPhysicalCapability]' passed (0.000 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRemoteToLocalHandlesEveryActiveRemoteStatus]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRemoteToLocalHandlesEveryActiveRemoteStatus]' passed (0.311 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRepeatedPreferenceRefreshDoesNotDuplicateConnectingStart]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRepeatedPreferenceRefreshDoesNotDuplicateConnectingStart]' passed (0.036 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRepeatedTapsKeepOnlyLatestIntent]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testRepeatedTapsKeepOnlyLatestIntent]' passed (0.047 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testSystemLocalReconnectRejectsThePreviousSessionsHeartbeat]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testSystemLocalReconnectRejectsThePreviousSessionsHeartbeat]' passed (0.001 seconds).
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testWatchdogDoesNotStartOverDisconnectingAndLateSuccessClearsError]' started.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testWatchdogDoesNotStartOverDisconnectingAndLateSuccessClearsError]' passed (0.079 seconds).
+Test Suite 'PurelineVPNLifecycleTests' passed at 2026-12-10 16:09:00.987.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 4.312 (4.313) seconds
+Test Suite 'PurelineLocalReadinessHostTests.xctest' passed at 2026-12-10 16:09:00.987.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 4.312 (4.313) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 16:09:00.987.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 4.312 (4.314) seconds

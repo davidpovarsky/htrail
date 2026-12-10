@@ -306,11 +306,36 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         if case .localPolicyApplied = subject.filtering {} else { XCTFail("New current evidence did not restore readiness") }
     }
 
+    func testInitialConnectedLocalLoadRequiresCurrentHeartbeat() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let previousSession = Date().addingTimeInterval(-1)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        XCTAssertEqual(subject.phase, .connected)
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: previousSession, engineHeartbeat: previousSession)
+        if case .localPending = subject.filtering {} else {
+            XCTFail("An initial connected load accepted a heartbeat from before observation")
+        }
+        let currentSession = Date()
+        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+            acknowledgementAt: currentSession, engineHeartbeat: currentSession)
+        if case .localPolicyApplied = subject.filtering {} else {
+            XCTFail("A current heartbeat did not establish readiness after initial load")
+        }
+        await subject.refresh()
+        if case .localPolicyApplied = subject.filtering {} else {
+            XCTFail("An unchanged connected preference refresh invalidated current evidence")
+        }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertEqual(fixture.onDemandSaves, 0)
+    }
+
     func testSystemLocalReconnectRejectsThePreviousSessionsHeartbeat() async {
         let fixture = VPNFixture(); fixture.emit(.local, .connected)
         let subject = coordinator(fixture, initial: .local)
         await subject.refresh()
-        let previous = Date().addingTimeInterval(-1)
+        let previous = Date() // Current evidence for the first observed session.
         func publish(_ heartbeat: Date) {
             subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
                 acknowledgementAt: previous, engineHeartbeat: heartbeat)

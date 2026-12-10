@@ -330,9 +330,9 @@ final class PurelineVPNCoordinator: ObservableObject {
             // iOS can stop or reassert the tunnel without an app intent. A
             // still-recent heartbeat on disk can belong to the old session.
             localEvidence = .localPending(PurelineL10n.text("Waiting for the local extension's current status."))
-            if oldLocal != .invalid || minimumLocalHeartbeat != nil {
-                minimumLocalHeartbeat = observedAt
-            }
+            // The first preference load is also a new observation epoch. It
+            // may follow an extension restart while the app was not running.
+            minimumLocalHeartbeat = observedAt
         }
         if intent == nil {
             if fresh.active.count == 1 { selectedMode = fresh.active[0].mode }
