@@ -1,0 +1,11 @@
+{
+  "pid": 23918,
+  "command": [
+    "/Users/m1/builds/pureline-placeholder-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels",
+    "--plan",
+    "/Users/m1/builds/pureline-svg-reference-20261130/plan-2.json",
+    "--output",
+    "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2"
+  ],
+  "started_utc": "2026-11-30T12:33:48.665772+00:00"
+}

@@ -1,0 +1,106 @@
+{
+  "modelDescriptions" : {
+    "all" : {
+      "inputs" : {
+        "image" : "image : Image (Color, 320 x 320)"
+      },
+      "outputs" : {
+        "var_848" : "var_848 : MultiArray (Float32, 2100 × 80)",
+        "var_850" : "var_850 : MultiArray (Float32, 2100 × 4)"
+      }
+    },
+    "cpuOnly" : {
+      "inputs" : {
+        "image" : "image : Image (Color, 320 x 320)"
+      },
+      "outputs" : {
+        "var_848" : "var_848 : MultiArray (Float32, 2100 × 80)",
+        "var_850" : "var_850 : MultiArray (Float32, 2100 × 4)"
+      }
+    }
+  },
+  "modelKind" : "raw",
+  "platform" : "Version 27.0 (Build 26A428)",
+  "results" : [
+    {
+      "kind" : "direct",
+      "seconds" : 0.03821110725402832,
+      "tag" : "raw-cpuOnly-golden320",
+      "tensors" : {
+        "var_848" : {
+          "count" : 168000,
+          "dtype" : "float32-little-endian",
+          "file" : "raw-cpuOnly-golden320-var_848.f32",
+          "maximum" : 0.327392578125,
+          "minimum" : 0,
+          "sha256" : "cf0f3384e90be1d508d1defd0352b306df71deb57586ed80563ca73372127298",
+          "shape" : [
+            2100,
+            80
+          ],
+          "strides" : [
+            80,
+            1
+          ]
+        },
+        "var_850" : {
+          "count" : 8400,
+          "dtype" : "float32-little-endian",
+          "file" : "raw-cpuOnly-golden320-var_850.f32",
+          "maximum" : 0.98876953125,
+          "minimum" : 0.00943756103515625,
+          "sha256" : "816e83eb1aae26c5aa17daf1a97340f7d58bbca3a337aa4eb740cc9bac0e0f60",
+          "shape" : [
+            2100,
+            4
+          ],
+          "strides" : [
+            4,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "kind" : "direct",
+      "seconds" : 0.034163117408752441,
+      "tag" : "raw-all-golden320",
+      "tensors" : {
+        "var_848" : {
+          "count" : 168000,
+          "dtype" : "float32-little-endian",
+          "file" : "raw-all-golden320-var_848.f32",
+          "maximum" : 0.3251953125,
+          "minimum" : 0,
+          "sha256" : "6e81cd0bdecc7213d814b69ec7ca160d6d276de0a2dd5be519664d7def9ae942",
+          "shape" : [
+            2100,
+            80
+          ],
+          "strides" : [
+            80,
+            1
+          ]
+        },
+        "var_850" : {
+          "count" : 8400,
+          "dtype" : "float32-little-endian",
+          "file" : "raw-all-golden320-var_850.f32",
+          "maximum" : 0.98876953125,
+          "minimum" : 0.00919342041015625,
+          "sha256" : "3b8644c2ff4a987198b663a53fefb817b1c96cad4a14b2b2f1d2f88ea873955f",
+          "shape" : [
+            2100,
+            4
+          ],
+          "strides" : [
+            4,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "schema" : 1,
+  "seconds" : 0.79710900783538818
+}

@@ -1,0 +1,14 @@
+[ WARN:0@0.031] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+{"stage": "holdout", "complete": 20, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 40, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 60, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 80, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 100, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 120, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 140, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 160, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 180, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 200, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 220, "total": 240, "errors": 0}
+{"stage": "holdout", "complete": 240, "total": 240, "errors": 0}
+{"passed": true, "summary": {"n": 240, "TP": 122, "TN": 115, "FP": 3, "FN": 0, "errors": 0, "prior_action_matches": 239, "prior_reason_matches": 217, "p50_ms": 918.059, "p95_ms": 1649.091, "p99_ms": 2683.655}, "onnx_profile": {"nudenet": {"calls": 594, "run_ms": 24406.96552954614, "identical_tensor_repeats": 312}, "person": {"calls": 240, "run_ms": 17287.20205835998}, "mobileclip": {"calls": 257, "run_ms": 183206.6839179024}}, "startup_ms": 1608.329}

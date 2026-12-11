@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "phase": "source-integrity-controls",
+  "createdUTC": "2026-11-29T00:07:53.505176+00:00",
+  "pythonExit": 0,
+  "stdout": "",
+  "stderr": "test_duplicate_inventory_and_traversal_fails (__main__.ProductAssetControls.test_duplicate_inventory_and_traversal_fails) ... ok\ntest_duplicate_or_wrong_model_set_fails (__main__.ProductAssetControls.test_duplicate_or_wrong_model_set_fails) ... ok\ntest_extra_or_missing_resource_fails (__main__.ProductAssetControls.test_extra_or_missing_resource_fails) ... ok\ntest_mutated_bank_fails (__main__.ProductAssetControls.test_mutated_bank_fails) ... ok\ntest_mutated_compiled_resource_fails (__main__.ProductAssetControls.test_mutated_compiled_resource_fails) ... ok\ntest_mutated_source_identity_fails (__main__.ProductAssetControls.test_mutated_source_identity_fails) ... ok\ntest_stale_compiler_manifest_source_fails (__main__.ProductAssetControls.test_stale_compiler_manifest_source_fails) ... ok\ntest_symlink_fails_without_following (__main__.ProductAssetControls.test_symlink_fails_without_following) ... ok\ntest_valid_identity_does_not_run_model (__main__.ProductAssetControls.test_valid_identity_does_not_run_model) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nOK\n",
+  "controls": 9,
+  "qualifiedYOLOXMathExactAfterTypeRename": true,
+  "modelInferenceCalls": 0,
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "bankSHA256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+  "remainingGates": [
+    "full Xcode compile and native contracts",
+    "actual live-driver 281 parity",
+    "separate frozen fourth34",
+    "actual native formats",
+    "Release/device build resource and signature checks"
+  ]
+}

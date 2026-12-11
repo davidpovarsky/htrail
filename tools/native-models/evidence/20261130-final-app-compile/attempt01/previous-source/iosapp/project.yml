@@ -1,0 +1,490 @@
+name: HTTrailiOS
+options:
+  bundleIdPrefix: com.davidpovarsky
+  deploymentTarget:
+    iOS: "26.5"
+  createIntermediateGroups: true
+packages:
+  HTTrail:
+    path: ".."
+  WireGuardKit:
+    path: "../Packages/PurelineWireGuard"
+  SwiftDraw:
+    url: https://github.com/swhitty/SwiftDraw.git
+    revision: 184372f0b9ca3f2b416e51e869ca93cfaed5c8a9
+  FlyingFox:
+    url: https://github.com/swhitty/FlyingFox.git
+    from: 0.27.0
+aggregateTargets:
+  WireGuardGoBridge:
+    targets: []
+    buildScripts:
+      - name: Build official WireGuard Go bridge
+        script: |
+          python3 "$PROJECT_DIR/../scripts/build_wireguard_bridge.py" --source-root "$PROJECT_DIR/.." --platform "$PLATFORM_NAME" --go "$HOME/toolchains/go1.26.5/bin/go" --minimum-ios "$IPHONEOS_DEPLOYMENT_TARGET" --output-root "$PURELINE_WIREGUARD_BUILD_ROOT"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  EmbeddedImageFilter:
+    type: framework
+    platform: iOS
+    sources:
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Configuration
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/LocalServer
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models
+        excludes:
+          - NudeNet320n.mlpackage
+          - NudeNet320n.labels.json
+          - MobileCLIP2S2ImageEncoder.mlpackage
+          - MobileCLIP2S2PromptEmbeddings.json
+          - MobileCLIP2S2ModelManifest.json
+          - MobileCLIP2S2ConversionReport.json
+          - MobileCLIP2S2-MODEL-LICENSE.md
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/ViewModels
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Views
+      - path: ImageFilterIntegration/EmbeddedImageFilterRootView.swift
+    dependencies:
+      - package: FlyingFox
+        product: FlyingFox
+      - package: FlyingFox
+        product: FlyingSocks
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.EmbeddedImageFilter
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        DEFINES_MODULE: YES
+
+  ImageFilterCore:
+    type: framework
+    platform: iOS
+    sources:
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Configuration/MobileCLIPPromptConfiguration.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Configuration/PersonClassifierConfiguration.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/ImageSafetyModels.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeDetection.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/PersonClassification.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/LocalServer/ServerConfiguration.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/CoreMLService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/DetectionMappingService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/DetectionMergeService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/HumanDetectionService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/ImageSafetyPipelineService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/MobileCLIPService.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/NudityFilterPolicy.swift
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Services/PersonCropService.swift
+      - path: ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift
+      - path: ImageFilterIntegration/Core/PurelineFilterConfiguration.swift
+      - path: ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift
+      - path: ImageFilterIntegration/Core/PurelineHumanDetectionService.swift
+      - path: ImageFilterIntegration/Core/PurelineInspectionEvidence.swift
+      - path: ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeAssets.swift
+      - path: ImageFilterIntegration/Core/PurelineMobileCLIPService.swift
+      - path: ImageFilterIntegration/Core/PurelineYOLOXCore.swift
+      - path: ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift
+      - path: ImageFilterIntegration/Core/PurelineNudeNetService.swift
+      - path: ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift
+      - path: ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift
+      - path: ImageFilterIntegration/Core/PurelineImageRepresentation.swift
+      - path: ImageFilterIntegration/Core/PurelineSVGPreflight.swift
+      - path: ImageFilterIntegration/Core/PurelineSVGRasterizer.swift
+    dependencies:
+      - package: SwiftDraw
+        product: SwiftDraw
+    preBuildScripts:
+      - name: Verify pinned SwiftDraw dependency
+        basedOnDependencyAnalysis: false
+        script: |
+          /usr/bin/python3 "$SRCROOT/../scripts/verify_native_svg_dependency.py" --project-directory "$SRCROOT" --receipt "$DERIVED_FILE_DIR/PurelineSVGDependency.json"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterCore
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        DEFINES_MODULE: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+
+
+  HTTrailiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: WireGuardIntegration/App
+      - path: WireGuardIntegration/Shared
+      - path: PurelineIntegration
+      - path: ../Resources/Fonts/JetBrainsMono.ttf
+        buildPhase: resources
+      - path: ../Resources/Localizations
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.labels.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ImageEncoder.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2PromptEmbeddings.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ConversionReport.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2-MODEL-LICENSE.md
+        buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
+    dependencies:
+      - package: WireGuardKit
+        product: WireGuardKit
+      - target: WireGuardGoBridge
+      - package: HTTrail
+        product: HTTrailCore
+      - target: EmbeddedImageFilter
+        embed: true
+      - target: ImageFilterCore
+        link: false
+        embed: true
+      - target: PacketTunnel
+        embed: true
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Pureline
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleLocalizations:
+          - en
+          - zh-Hans
+          - hi
+          - es
+          - ar
+          - fr
+          - bn
+          - pt-BR
+          - ru
+          - ur
+          - th
+        ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - JetBrainsMono.ttf
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: "HTTrail uses the local network to capture HTTP/HTTPS traffic on this device and to run the optional local image-classification server."
+        NSBonjourServices:
+          - _httrail._tcp
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSCameraUsageDescription: "The embedded image classifier uses the camera for live image classification."
+        NSMicrophoneUsageDescription: "The embedded image classifier uses the microphone for its voice features."
+        NSPhotoLibraryUsageDescription: "The embedded image classifier needs photo-library access to select images for classification."
+        NSSpeechRecognitionUsageDescription: "The embedded image classifier uses speech recognition for voice commands."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    entitlements:
+      path: HTTrailiOS.entitlements
+      properties:
+        com.apple.developer.networking.networkextension:
+          - packet-tunnel-provider
+        com.apple.security.application-groups:
+          - group.com.davidpovarsky.pureline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline
+        DEVELOPMENT_TEAM: NA6HPWARQ2
+        CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(HTTRAIL_APP_PROFILE_SPECIFIER)"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "8"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
+        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+  PacketTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PacketTunnel
+      - path: WireGuardIntegration/Shared
+      - path: WireGuardIntegration/Extension
+      - path: PurelineIntegration
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.labels.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ImageEncoder.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2PromptEmbeddings.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
+    dependencies:
+      - package: WireGuardKit
+        product: WireGuardKit
+      - target: WireGuardGoBridge
+      - package: HTTrail
+        product: HTTrailCore
+      - target: ImageFilterCore
+        embed: false
+    info:
+      path: PacketTunnel/Info.plist
+      properties:
+        CFBundleDisplayName: HTTrail Capture
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    entitlements:
+      path: PacketTunnel/PacketTunnel.entitlements
+      properties:
+        com.apple.developer.networking.networkextension:
+          - packet-tunnel-provider
+        com.apple.security.application-groups:
+          - group.com.davidpovarsky.pureline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.PacketTunnel
+        DEVELOPMENT_TEAM: NA6HPWARQ2
+        CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER)"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "8"
+        SWIFT_VERSION: "5.0"
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
+        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../../Frameworks"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+  ImageFilterRuntimeHost:
+    type: application
+    platform: iOS
+    sources:
+      - path: RuntimeHost
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.labels.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ImageEncoder.mlpackage
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2PromptEmbeddings.json
+        buildPhase: resources
+      - path: ../Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/MobileCLIP2S2ModelManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json
+        buildPhase: resources
+      - path: ImageFilterIntegration/Resources/SwiftDraw-LICENSE.txt
+        buildPhase: resources
+      - path: GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage
+        buildPhase: resources
+    postBuildScripts:
+      - name: Verify Pureline native assets before signing
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
+    dependencies:
+      - target: ImageFilterCore
+        embed: true
+    info:
+      path: RuntimeHost/Info.plist
+      properties:
+        CFBundleDisplayName: ImageFilter Runtime Host
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.ImageFilterRuntimeHost
+        SWIFT_VERSION: "6.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  HTTrailRuntimeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RuntimeTests
+      - path: PurelineIntegration
+      # Optional public corpus, staged only for the explicit native quality replay.
+      # No private browsing images are collected or bundled by this target.
+      - path: RuntimeFixtures/NativeCoverage20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeOriginal24020261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativePromptExperiment20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeYOLOXExperiment20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeProductAcceptance20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeFourth3420261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeProductDiagnostic20261129
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeCoverageCandidate20261129
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeProspective8020261130
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: RuntimeFixtures/NativeFormats20261128
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: ../Vendor/AI-Image-Classifier/Screenshots/ClassificationImageSelected.png
+        buildPhase: resources
+    dependencies:
+      - target: ImageFilterRuntimeHost
+      - target: ImageFilterCore
+      - package: HTTrail
+        product: HTTrailCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.RuntimeTests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ImageFilterRuntimeHost.app/ImageFilterRuntimeHost"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+
+
+  HTTrailUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+      - path: WireGuardUITests/PurelineConnectionUITests.swift
+      - path: ../Vendor/AI-Image-Classifier/Screenshots/ClassificationImageSelected.png
+        buildPhase: resources
+    dependencies:
+      - target: HTTrailiOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        TEST_TARGET_NAME: HTTrailiOS
+
+schemes:
+  HTTrailiOS:
+    build:
+      targets:
+        HTTrailiOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+  HTTrailRuntimeTests:
+    build:
+      targets:
+        ImageFilterRuntimeHost: all
+        ImageFilterCore: all
+        HTTrailRuntimeTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: HTTrailRuntimeTests
+
+  HTTrailUITests:
+    build:
+      targets:
+        HTTrailiOS: all
+        HTTrailUITests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: HTTrailUITests
+

@@ -1,0 +1,23 @@
+	Command being timed: "/srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py --plan /mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json --suite holdout240 --output /srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.json"
+	User time (seconds): 230.59
+	System time (seconds): 2.21
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:30.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 424628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 120
+	Minor (reclaiming a frame) page faults: 117004
+	Voluntary context switches: 1208
+	Involuntary context switches: 164609
+	Swaps: 0
+	File system inputs: 800056
+	File system outputs: 1024
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

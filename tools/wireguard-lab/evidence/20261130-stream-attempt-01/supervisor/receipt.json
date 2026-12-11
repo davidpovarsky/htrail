@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "9985e6672b04475ed3f71831d93fdb2cf2850781",
+  "harness_sha256": "24f77a7f3238a7e06a02d3096336d825efa5b64ae0e9ae253d3e04491cddaf5d",
+  "started_utc": "2026-11-30T11:37:26.836666+00:00",
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "690909184",
+    "ActiveState": "active"
+  },
+  "host_before": {
+    "monotonic": 7565718.686999597,
+    "mem_available_bytes": 3583303680,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294791168,
+    "memory_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.15,
+        "avg300": 0.28,
+        "total": 4441793411
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.11,
+        "avg300": 0.18,
+        "total": 3299367018
+      }
+    }
+  },
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/probe_streamed_mime.py",
+    "--source",
+    "9985e6672b04475ed3f71831d93fdb2cf2850781",
+    "--output",
+    "/mnt/development/projects/pureline-mime-stream-20261130-01"
+  ],
+  "passed": false,
+  "pid": 6117,
+  "exit": 1,
+  "unit_after": {
+    "MainPID": "0",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryCurrent": "[not set]",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "[not set]",
+    "TasksCurrent": "[not set]",
+    "MemoryHigh": "infinity",
+    "MemoryMax": "infinity",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "FragmentPath": ""
+  },
+  "cgroup_absent": true,
+  "supervised_process_absent": true,
+  "production_after": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "MemoryCurrent": "690909184",
+    "ActiveState": "active"
+  },
+  "production_identity_unchanged": true,
+  "host_after": {
+    "monotonic": 7565730.589446349,
+    "mem_available_bytes": 2794192896,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294791168,
+    "memory_psi": {
+      "some": {
+        "avg10": 0.48,
+        "avg60": 0.29,
+        "avg300": 0.3,
+        "total": 4441956420
+      },
+      "full": {
+        "avg10": 0.4,
+        "avg60": 0.24,
+        "avg300": 0.21,
+        "total": 3299498134
+      }
+    }
+  },
+  "finished_utc": "2026-11-30T11:37:38.759057+00:00"
+}

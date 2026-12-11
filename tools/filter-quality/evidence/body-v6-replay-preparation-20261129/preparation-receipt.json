@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T02:14:23.268860+00:00",
+  "runtime_identity": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+  "source_manifest_identity": "dc873aa111712a32984b74e23879ce0c0184389be2934d0d94262f732836e981",
+  "review_plan_sha256": "81e0cfb37e1b903c1c85e8094ee42fbae554e8608db2948165e59f51c4dcc99e",
+  "product_files": 30,
+  "stage_files": 53,
+  "changed_product_files": [
+    "downstream/coverage_pipeline.py"
+  ],
+  "corpus_rows": {
+    "holdout240": 240,
+    "challenge38": 38,
+    "postfix38": 38,
+    "third36": 36,
+    "fourth34_reused": 34,
+    "formats116": 116
+  },
+  "svg_dependency_files": 284,
+  "reader_uid": 0,
+  "writer_uid": 1001,
+  "source_permissions_modified": false,
+  "actual_model_sessions": 0,
+  "actual_model_forwards": 0
+}

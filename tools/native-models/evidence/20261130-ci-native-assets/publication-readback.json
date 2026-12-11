@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-30T13:48:18.298877+00:00",
+  "release": {
+    "id": 463435210,
+    "tag_name": "pureline-native-assets-20261130",
+    "target_commitish": "8c8daa8b5d61d2c02e61696ccb58a80303f0df94",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/davidpovarsky/htrail/releases/tag/pureline-native-assets-20261130",
+    "published_at": "2026-11-30T13:48:17Z",
+    "immutable": false
+  },
+  "asset": {
+    "id": 812873337,
+    "name": "pureline-yolox-nano-decoded416-source-v2.zip",
+    "size": 3843206,
+    "state": "uploaded",
+    "digest": "sha256:8f467df5c62fa64633d4d11cc6b731c5bc7555a4879c798bc63968c1dcda58a0",
+    "url": "https://api.github.com/repos/davidpovarsky/htrail/releases/assets/812873337",
+    "browser_download_url": "https://github.com/davidpovarsky/htrail/releases/download/pureline-native-assets-20261130/pureline-yolox-nano-decoded416-source-v2.zip",
+    "created_at": "2026-11-30T13:48:15Z"
+  },
+  "archive_sha256": "8f467df5c62fa64633d4d11cc6b731c5bc7555a4879c798bc63968c1dcda58a0",
+  "source_manifest_sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "initial_transfer_failure": "SCP to /srv private parent failed Permission denied before copying; retried only via new ubuntu-owned /mnt/development staging, no permissions weakened."
+}

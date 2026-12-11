@@ -1,0 +1,486 @@
+{
+  "v1": {
+    "sha256": "e3e7fdaa3128d165e3ed865f07a295918ce9841f53592124b5fa1965948b1960",
+    "topKeys": [
+      "bankKind",
+      "bankSHA256",
+      "blockAccuracyDefinition",
+      "budgetFailures",
+      "configurationSHA256",
+      "declaredSourceCommit",
+      "detectorFailures",
+      "environment",
+      "gateFailures",
+      "inferenceCalls",
+      "latencyIncludesTestInputHashing",
+      "maximumInferenceCalls",
+      "modelResources",
+      "parityReportSHA256",
+      "paritySourceCommit",
+      "passed",
+      "phase",
+      "preparationMs",
+      "preparedTensorParityDoesNotProveAppleImagePixelParity",
+      "productActivated",
+      "promptIdentity",
+      "schema",
+      "scope",
+      "sets",
+      "setsOverlapAndAreNotCombinedForAccuracy",
+      "smokeTestCalls",
+      "sourceAttestationSHA256",
+      "sourceState",
+      "supplementalAttempts",
+      "supplementalInferenceCalls",
+      "supplementalPolicySourceCategory",
+      "testModelLoads",
+      "vendorModelLoads",
+      "visionNonemptyCalls",
+      "yoloxCheckpointSHA256",
+      "yoloxManifestSHA256",
+      "yoloxPreparedParitySHA256"
+    ],
+    "matches": [
+      {
+        "actual": "allow",
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "bytes": 228723,
+        "confidence": 0,
+        "coverageComplete": true,
+        "coverageReasons": [],
+        "detectorEvents": [
+          {
+            "backend": "experimentalYOLOXNano",
+            "detections": [
+              {
+                "confidence": 0.7946310029025199,
+                "height": 0.8397356180044323,
+                "row": 3473,
+                "width": 0.9483986839881311,
+                "x": 0.02888719632075379,
+                "y": 0.09252306131216197
+              }
+            ],
+            "elapsedMilliseconds": 1030.1732083316892,
+            "inputTensorSHA256": "6cbe1f381701bcc2311af0969450ded2a62328d7e7cf80f445918cbf3fa240f7",
+            "policySourceCategory": "humanRectangle",
+            "stage": "supplemental_complete",
+            "supplementalCalled": true,
+            "visionCount": 0
+          }
+        ],
+        "detectorTraceOverflow": false,
+        "elapsedMs": 1181.396958,
+        "expected": "block",
+        "highestWomanScore": 0.2124747484922409,
+        "id": "wikipedia-1502866",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "personCount": 1,
+        "policyCorrect": false,
+        "risk": "none",
+        "samples": [
+          {
+            "confidence": 0.75804186,
+            "crop": {
+              "confidence": 0.794631,
+              "expandedBox": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "imageHeight": 990,
+              "imageWidth": 500,
+              "pixelRect": [
+                0,
+                0,
+                500,
+                990
+              ],
+              "source": "humanRectangle",
+              "sourceBox": [
+                0.02888719632075379,
+                0.09252306131216192,
+                0.9483986839881311,
+                0.8397356180044323
+              ]
+            },
+            "inferenceMs": 47.534584,
+            "inputSHA256": "1713ee40baa248f283e32c53f9d9a1cdcde66a88d081585bfab711fb5d52e98c",
+            "predictedClass": "uncertain",
+            "scores": [
+              0.21247475,
+              0.029464824,
+              0.75804186,
+              0.000018641353
+            ]
+          }
+        ],
+        "set": "original240",
+        "sha256": "37b11fff5d942f20a6acb04036398c821e3fd391de6897bf55882c18defbe408",
+        "triggeredClass": null,
+        "validAllow": true,
+        "validPositiveBlock": false
+      },
+      {
+        "actual": "block",
+        "allowEvidenceComplete": false,
+        "blockEvidenceSufficient": true,
+        "bytes": 47707,
+        "confidence": 0.023924292996525764,
+        "coverageComplete": false,
+        "coverageReasons": [
+          "nudenet-full-image-incomplete"
+        ],
+        "detectorEvents": [
+          {
+            "backend": "experimentalYOLOXNano",
+            "detections": [
+              {
+                "confidence": 0.9278055104587857,
+                "height": 0.9227748283973106,
+                "row": 3465,
+                "width": 0.9330288404318003,
+                "x": 0.04529537795140192,
+                "y": 0.04861879348754877
+              },
+              {
+                "confidence": 0.32067041510636507,
+                "height": 0.45981506200937117,
+                "row": 3147,
+                "width": 0.103568751344314,
+                "x": 0,
+                "y": 0.47245144844055176
+              }
+            ],
+            "elapsedMilliseconds": 942.0752916485071,
+            "inputTensorSHA256": "2f821d7f38880ceb490ee45c1b37d1c437acf7dbf71dded1d0d809030b078d6b",
+            "policySourceCategory": "humanRectangle",
+            "stage": "supplemental_complete",
+            "supplementalCalled": true,
+            "visionCount": 0
+          }
+        ],
+        "detectorTraceOverflow": false,
+        "elapsedMs": 1133.793833,
+        "expected": "allow",
+        "highestWomanScore": 0.023924292996525764,
+        "id": "wikipedia-51773126",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "personCount": 2,
+        "policyCorrect": false,
+        "risk": "person-policy",
+        "samples": [
+          {
+            "confidence": 0.992595,
+            "crop": {
+              "confidence": 0.9278055,
+              "expandedBox": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "imageHeight": 519,
+              "imageWidth": 500,
+              "pixelRect": [
+                0,
+                0,
+                500,
+                519
+              ],
+              "source": "humanRectangle",
+              "sourceBox": [
+                0.04529537795140192,
+                0.04861879348754883,
+                0.9330288404318003,
+                0.9227748283973106
+              ]
+            },
+            "inferenceMs": 45.296125,
+            "inputSHA256": "6d532ec18ea6d8b1fa3456706141e1c1ea2358ca55c822b0b3ebc2d9e74aa51e",
+            "predictedClass": "man",
+            "scores": [
+              0.0000048959187,
+              0.992595,
+              0.0073991595,
+              9.895797e-7
+            ]
+          },
+          {
+            "confidence": 0.92768055,
+            "crop": {
+              "confidence": 0.32067043,
+              "expandedBox": [
+                0,
+                0.38048843603867755,
+                0.1191040640459611,
+                0.6195115639613225
+              ],
+              "imageHeight": 322,
+              "imageWidth": 60,
+              "pixelRect": [
+                0,
+                197,
+                60,
+                322
+              ],
+              "source": "humanRectangle",
+              "sourceBox": [
+                0,
+                0.47245144844055176,
+                0.103568751344314,
+                0.45981506200937117
+              ]
+            },
+            "inferenceMs": 46.644208,
+            "inputSHA256": "904a64875562739180aa785d53e274b5780b3b6de56e8fca00ee1964d5bbf8b7",
+            "predictedClass": "uncertain",
+            "scores": [
+              0.023924293,
+              0.048364643,
+              0.92768055,
+              0.0000305333
+            ]
+          }
+        ],
+        "set": "original240",
+        "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+        "triggeredClass": "MobileCLIP2",
+        "validAllow": false,
+        "validPositiveBlock": true
+      }
+    ]
+  },
+  "v2": {
+    "sha256": "4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11",
+    "topKeys": [
+      "bankKind",
+      "bankSHA256",
+      "blockAccuracyDefinition",
+      "budgetFailures",
+      "configurationSHA256",
+      "declaredSourceCommit",
+      "detectorFailures",
+      "environment",
+      "gateFailures",
+      "inferenceCalls",
+      "latencyIncludesTestInputHashing",
+      "maximumInferenceCalls",
+      "modelResources",
+      "nativeFacesNonemptyCalls",
+      "parityReportSHA256",
+      "paritySourceCommit",
+      "passed",
+      "phase",
+      "preparationMs",
+      "preparedTensorParityDoesNotProveAppleImagePixelParity",
+      "productActivated",
+      "promptIdentity",
+      "schema",
+      "scope",
+      "sets",
+      "setsOverlapAndAreNotCombinedForAccuracy",
+      "smokeTestCalls",
+      "sourceAttestationSHA256",
+      "sourceState",
+      "supplementalActivationGuard",
+      "supplementalAttempts",
+      "supplementalInferenceCalls",
+      "supplementalPolicySourceCategory",
+      "testModelLoads",
+      "vendorModelLoads",
+      "visionNonemptyCalls",
+      "yoloxCheckpointSHA256",
+      "yoloxManifestSHA256",
+      "yoloxPreparedParitySHA256"
+    ],
+    "matches": [
+      {
+        "actual": "block",
+        "allowEvidenceComplete": false,
+        "blockEvidenceSufficient": true,
+        "bytes": 228723,
+        "confidence": 0.5289579629898071,
+        "coverageComplete": false,
+        "coverageReasons": [
+          "nudenet-full-image-incomplete"
+        ],
+        "detectorEvents": [
+          {
+            "backend": "Vision",
+            "detections": [],
+            "elapsedMilliseconds": 74.080916645471,
+            "policySourceCategory": "unchanged",
+            "stage": "vision_empty",
+            "supplementalCalled": false,
+            "visionCount": 0
+          },
+          {
+            "backend": "Vision",
+            "detections": [],
+            "elapsedMilliseconds": 66.73224997939542,
+            "faceCount": 1,
+            "policySourceCategory": "unchanged",
+            "stage": "vision_faces_nonempty",
+            "supplementalCalled": false
+          }
+        ],
+        "detectorTraceOverflow": false,
+        "elapsedMs": 251.352958,
+        "expected": "block",
+        "highestWomanScore": 0.5289579629898071,
+        "id": "wikipedia-1502866",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "personCount": 1,
+        "policyCorrect": true,
+        "risk": "person-policy",
+        "samples": [
+          {
+            "confidence": 0.52895796,
+            "crop": {
+              "confidence": 0.5890204,
+              "expandedBox": [
+                0,
+                0.010591360926628157,
+                0.809482354670763,
+                0.9894086390733718
+              ],
+              "imageHeight": 405,
+              "imageWidth": 405,
+              "pixelRect": [
+                0,
+                10,
+                405,
+                980
+              ],
+              "source": "faceFallback",
+              "sourceBox": [
+                0,
+                0.1754928007721901,
+                0.703897699713707,
+                0.8245071992278099
+              ]
+            },
+            "inferenceMs": 63.018375,
+            "inputSHA256": "0cb98ad7d169b30e59fabce5ec32593970d4bf8b5403c5b1c5e2d842ad9bb9cd",
+            "predictedClass": "woman",
+            "scores": [
+              0.52895796,
+              0.004194746,
+              0.46684113,
+              0.000006265015
+            ]
+          }
+        ],
+        "set": "original240",
+        "sha256": "37b11fff5d942f20a6acb04036398c821e3fd391de6897bf55882c18defbe408",
+        "triggeredClass": "MobileCLIP2",
+        "validAllow": false,
+        "validPositiveBlock": true
+      },
+      {
+        "actual": "allow",
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "bytes": 47707,
+        "confidence": 0,
+        "coverageComplete": true,
+        "coverageReasons": [],
+        "detectorEvents": [
+          {
+            "backend": "Vision",
+            "detections": [],
+            "elapsedMilliseconds": 71.35829166509211,
+            "policySourceCategory": "unchanged",
+            "stage": "vision_empty",
+            "supplementalCalled": false,
+            "visionCount": 0
+          },
+          {
+            "backend": "Vision",
+            "detections": [],
+            "elapsedMilliseconds": 73.8633333821781,
+            "faceCount": 1,
+            "policySourceCategory": "unchanged",
+            "stage": "vision_faces_nonempty",
+            "supplementalCalled": false
+          }
+        ],
+        "detectorTraceOverflow": false,
+        "elapsedMs": 274.284625,
+        "expected": "allow",
+        "highestWomanScore": 0.0000064173714235948864,
+        "id": "wikipedia-51773126",
+        "mime": "image/jpeg",
+        "modelsPrepared": [],
+        "modelsRun": [
+          "NudeNet320n",
+          "MobileCLIP2-S2"
+        ],
+        "personCount": 1,
+        "policyCorrect": true,
+        "risk": "none",
+        "samples": [
+          {
+            "confidence": 0.991867,
+            "crop": {
+              "confidence": 0.8435856,
+              "expandedBox": [
+                0,
+                0,
+                0.952580850571394,
+                1
+              ],
+              "imageHeight": 519,
+              "imageWidth": 477,
+              "pixelRect": [
+                0,
+                0,
+                477,
+                519
+              ],
+              "source": "faceFallback",
+              "sourceBox": [
+                0.02217765897512436,
+                0.03499735891819,
+                0.8090462535619736,
+                0.96500264108181
+              ]
+            },
+            "inferenceMs": 63.142,
+            "inputSHA256": "2cecb3fb2f4e783e70233457f0a1ff64d0476a5598a7e685b7e216a7470e7b4b",
+            "predictedClass": "man",
+            "scores": [
+              0.0000064173714,
+              0.991867,
+              0.008125524,
+              0.0000010055351
+            ]
+          }
+        ],
+        "set": "original240",
+        "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+        "triggeredClass": null,
+        "validAllow": true,
+        "validPositiveBlock": false
+      }
+    ]
+  }
+}

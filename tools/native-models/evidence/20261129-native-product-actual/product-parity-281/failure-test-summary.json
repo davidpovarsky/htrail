@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "deviceName" : "Pureline-WireGuard-QA-20261127",
+        "modelName" : "iPad Pro 13-inch (M5)",
+        "osBuildNumber" : "24A434",
+        "osVersion" : "27.0",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "HTTrailRuntimeTests · Built with macOS 27.0",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1795912636.143,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1795912475.587,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed: caught error: \"identity\"",
+      "targetName" : "HTTrailRuntimeTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "PurelineNativeProductReplayTests/testLiveProductParityOnFrozen41AndOriginal240()",
+      "testIdentifierURL" : "test://com.apple.xcode/HTTrailiOS/HTTrailRuntimeTests/PurelineNativeProductReplayTests/testLiveProductParityOnFrozen41AndOriginal240",
+      "testName" : "testLiveProductParityOnFrozen41AndOriginal240()"
+    }
+  ],
+  "title" : "Test - HTTrailRuntimeTests",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

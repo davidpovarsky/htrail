@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "read_only": true,
+  "searched_pid": 2284802,
+  "searched_process_name": "WPEWebProcess",
+  "scope_roots": [
+    "/mnt/development/projects/pureline-acceptance-lab-20261128",
+    "/mnt/development/projects/pureline-throughput-lab-20261128"
+  ],
+  "eligible_files": "JSON/JSONL/log browser, receipt, resource and process metadata plus start.json; no CA, keys, wireguard profile or fixture contents",
+  "max_file_bytes": 1000000,
+  "aggregate_budget_bytes": 20000000,
+  "files_scanned": 34,
+  "bytes_scanned": 380708,
+  "matches": [],
+  "budget_skips": 0,
+  "ownership_conclusion": "not established",
+  "process_actions": [],
+  "interpretation": "No match in this bounded Pureline receipt search does not prove that the process was unrelated to Pureline or attribute it to another project."
+}

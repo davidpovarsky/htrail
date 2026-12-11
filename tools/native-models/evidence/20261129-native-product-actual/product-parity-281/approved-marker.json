@@ -1,0 +1,8 @@
+{
+  "compiledManifestSHA256": "1835db77fb41675430b7cf0a4b981fd012982f34dbcac6a21de0285587a6a3b4",
+  "enabled": true,
+  "phase": "product-parity-281",
+  "schema": 1,
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+}

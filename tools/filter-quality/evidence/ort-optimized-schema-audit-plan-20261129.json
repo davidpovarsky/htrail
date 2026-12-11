@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "static_only": true,
+  "prepared_for_review_only": false,
+  "authorized_scope": "Root requested read-only schema/import inventory; queue yielded static interval; no import repair/model session/forward.",
+  "maximum_model_sessions": 0,
+  "maximum_forwards": 0,
+  "audit_script_sha256": "de56f298cba19d91490799219e9b90789a1339e4864e98a316b1ac33ea09e958",
+  "source_preparation_head": "ac0493afc91090c9053c4c54446c3b27eb1c95c4",
+  "reference_plan": {
+    "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/fp16-zero-diagnosis-plan-03-20261129.json",
+    "bytes": 11299,
+    "sha256": "5e92e2369f3f22d7ef58d9bd31fd09e8042d8c87045dd367617afb13a2edbe2b"
+  },
+  "optimized_graph": {
+    "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.optimized.onnx",
+    "bytes": 86158722,
+    "sha256": "0a7cd7171c14db979268db2875dce41d63b45278275898e6c26b2385c02f0791"
+  },
+  "frozen_boundaries": {
+    "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/frozen-boundaries.json",
+    "bytes": 5132,
+    "sha256": "d2b6738b5facdf5f89ef08e6170ef9fbd80a3030876f17f67e4f5e611778e340"
+  },
+  "audit_output_dir": "/srv/pureline-poc/quality-20261128/ort-optimized-schema-audit-20261129-01",
+  "cgroup": {
+    "unit": "pureline-ort-optimized-schema-audit-20261129-01",
+    "uid": 1002,
+    "gid": 1002,
+    "user": "chatgpt-agent",
+    "CPUQuota": "100%",
+    "MemoryHigh": "768M",
+    "MemoryMax": "1G",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 60
+  }
+}

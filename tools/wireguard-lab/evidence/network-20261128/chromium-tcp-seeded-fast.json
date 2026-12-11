@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "run": "tcp-seeded-fast-01",
+  "mode": "tcp",
+  "inference": false,
+  "scope": "Actual Chromium QUIC carried over private TCP/SSH to Oracle, then actual WireGuard direct-loopback UDP; not public WAN UDP or iOS NE",
+  "seeded_alternative_fixture": true,
+  "started_utc": "2026-11-28T19:04:24.611500+00:00",
+  "browser_exit": 0,
+  "browser": {
+    "schema": 1,
+    "run": "tcp-seeded-fast-01",
+    "force_h3": false,
+    "certificate_validation": "lab CA SPKI scoped to this isolated process",
+    "ignore_https_errors": false,
+    "resumed_isolated_test_profile": false,
+    "origin": "https://example.com/",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:04:32.307Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 873.5,
+          "duration_ms": 1049,
+          "dom_content_loaded_ms": 1049,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 920
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 1083.66
+      },
+      {
+        "iteration": 1,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:04:33.391Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 894.3000000119209,
+          "duration_ms": 1010.6000000238419,
+          "dom_content_loaded_ms": 1010.6000000238419,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 920
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 1041.62
+      },
+      {
+        "iteration": 2,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:04:34.432Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 867.0999999642372,
+          "duration_ms": 964.3999999761581,
+          "dom_content_loaded_ms": 964.3999999761581,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 884
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 1004.25
+      },
+      {
+        "iteration": 3,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:04:35.437Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 1214.800000011921,
+          "duration_ms": 1312,
+          "dom_content_loaded_ms": 1312,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 1228
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 1348.68
+      }
+    ],
+    "started_utc": "2026-11-28T19:04:31.877Z",
+    "cached_h3_entries_before": 0,
+    "browser_version": "159.0.8154.6",
+    "observed_h3": false,
+    "passed": true,
+    "cached_h3_entries_after": 0,
+    "finished_utc": "2026-11-28T19:04:36.808Z"
+  },
+  "wireguard_health": {
+    "bytes_down": 11182,
+    "bytes_up": 3248,
+    "errors": 0,
+    "requests": 2,
+    "transport": "wireguard-go-netstack-direct-udp",
+    "udp_datagrams_down": 0,
+    "udp_datagrams_up": 0,
+    "wireguard": {
+      "last_handshake_time_sec": "1795892665",
+      "rx_bytes": "14607",
+      "tx_bytes": "7316"
+    }
+  },
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 3,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+      "http_request|none|tcp|request|none|h2|unknown|none": 8,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 8,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 7
+    },
+    "epoch_id": "bcf8772e1e5041ca87801a0fbccbd3cd",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 3,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+          "http_request|none|tcp|request|none|h2|unknown|none": 8,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 8,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 7
+        },
+        "start_unix": 1795892640
+      }
+    ],
+    "pid": 1654290,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1795892665.4771538,
+    "started_utc": "2026-11-28T19:04:25+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T19:04:37+00:00"
+  },
+  "quic_failures_with_http2_continuity": false,
+  "isolated_processes_stopped": true,
+  "finished_utc": "2026-11-28T19:04:37.967097+00:00"
+}

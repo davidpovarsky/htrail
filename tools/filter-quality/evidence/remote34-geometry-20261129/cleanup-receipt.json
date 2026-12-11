@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T01:34:45.963306+00:00",
+  "unit": "pureline-remote34-geometry-20261129-01.service",
+  "observed_finished_state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryCurrent": "[not set]",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "1148498000",
+    "ActiveState": "active",
+    "SubState": "exited"
+  },
+  "ru_maxrss_kib": 86188,
+  "cgroup_peak_unavailable_after_exit": true,
+  "memory_event_counters_unavailable_after_exit": true,
+  "stop_returncode": 0,
+  "after": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+  "model_imports": 0,
+  "model_sessions": 0,
+  "model_forwards": 0
+}

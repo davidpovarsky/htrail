@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-11-29T01:16:52Z",
+  "method": "bounded normal-trust public HTTP fetch; no JavaScript executed; no challenge solved",
+  "neverssl": {
+    "status": 200,
+    "body_bytes": 3961,
+    "body_sha256": "3a85280212dfd59768f4653a0060063b19d979f9191e1746846df170b116533b",
+    "script_navigation": "http://<generated-lowercase-prefix>.neverssl.com/online"
+  },
+  "unsplash": {
+    "status": 401,
+    "final_path_family": "/.within.website",
+    "body_bytes": 9249,
+    "body_sha256": "27d3d71144efb745fe6505cba6891862cb123a879ac89cbf05bee49231c47e7f",
+    "challenge": "Anubis browser verification",
+    "tokens_ip_and_body_not_retained": true
+  }
+}

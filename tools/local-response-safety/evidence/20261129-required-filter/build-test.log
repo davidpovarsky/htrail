@@ -1,0 +1,162 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Provisioning 3 / 62]
+[Using on-disk description]
+[1 / 10]
+[2 / 11] ImageFilterCore
+[4 / 13] ImageFilterCore
+[7 / 17] NIOCore
+[7 / 15] HTTrailCore
+[7 / 13] ImageFilterCore
+[9 / 14] Atomics
+[9 / 14] CNIOBoringSSL
+[9 / 14] CCryptoBoringSSL
+[10 / 13] HTTrailCoreTests-product
+[12 / 15] HTTrailCoreTests-product
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:551:47: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m549 |[0;0m         guard let channel = takeForRelease(), channel.isActive else { return }
+[0;36m550 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m551 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+    [0;36m|[0;0m                                               `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m552 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+[0;36m553 |[0;0m     }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:552:27: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m550 |[0;0m         var buffer = channel.allocator.buffer(capacity: suffix.count); buffer.writeBytes(suffix)
+[0;36m551 |[0;0m         if buffer.readableBytes > 0 { channel.write(NIOAny(HTTPServerResponsePart.body(.byteBuffer(buffer))), promise: nil) }
+[0;36m552 |[0;0m         try await channel.writeAndFlush(NIOAny(HTTPServerResponsePart.end(nil))).get()
+    [0;36m|[0;0m                           `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m553 |[0;0m     }
+[0;36m554 |[0;0m     func ownedChannel() -> Channel? { lock.lock(); defer { lock.unlock() }; return channel }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:591:106: [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m554 |[0;0m     func ownedChannel() -> Channel? { lock.lock(); defer { lock.unlock() }; return channel }
+[0;36m555 |[0;0m }
+[0;36m556 |[0;0m private final class SafetyOriginHandler: ChannelInboundHandler {
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39mclass 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m557 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+[0;36m558 |[0;0m     private let gate: SafetyOriginGate
+    [0;36m:[0;0m
+[0;36m589 |[0;0m             origin = try await ServerBootstrap(group: group).serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+[0;36m590 |[0;0m                 .childChannelInitializer { [gate] channel in
+[0;36m591 |[0;0m                     channel.pipeline.configureHTTPServerPipeline().flatMap { channel.pipeline.addHandler(SafetyOriginHandler(gate)) }
+    [0;36m|[0;0m                                                                                                          `- [1;33mwarning: [1;39mtype 'SafetyOriginHandler' does not conform to the 'Sendable' protocol[0;0m
+[0;36m592 |[0;0m                 }.bind(host: "127.0.0.1", port: 0).get()
+[0;36m593 |[0;0m             try await proxy.start(); _ = try await newClient()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:610:28: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m608 |[0;0m             headers: HTTPHeaders([("Host", "127.0.0.1:\(port)"), ("Content-Length", String(body.count)), ("Connection", "close")]
+[0;36m609 |[0;0m                 + headers.map { ($0.name, $0.value) }))
+[0;36m610 |[0;0m         connection.channel.write(NIOAny(HTTPClientRequestPart.head(head)), promise: nil)
+    [0;36m|[0;0m                            `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m611 |[0;0m         if !body.isEmpty {
+[0;36m612 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:613:32: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m611 |[0;0m         if !body.isEmpty {
+[0;36m612 |[0;0m             var buffer = connection.channel.allocator.buffer(capacity: body.count); buffer.writeBytes(body)
+[0;36m613 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+    [0;36m|[0;0m                                `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m614 |[0;0m         }
+[0;36m615 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Tests/HTTrailCoreTests/ResponseSafetyTests.swift:615:38: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m613 |[0;0m             connection.channel.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(buffer))), promise: nil)
+[0;36m614 |[0;0m         }
+[0;36m615 |[0;0m         try await connection.channel.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil))).get()
+    [0;36m|[0;0m                                      `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m616 |[0;0m     }
+[0;36m617 |[0;0m     func close() async {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[13 / 16] HTTrailCoreTests-product
+[20 / 22] HTTrailCoreTests-product
+[21 / 22] HTTrailCoreTests-product
+[23 / 25] LocalPolicyTests-product
+[26 / 28] LocalPolicyTests-product
+[33 / 34] LocalPolicyTests-product
+[35 / 35] LocalPolicyTests-product
+Build complete! (8,61 secs)
+Test Suite 'Selected tests' started at 2026-11-29 04:41:06.114.
+Test Suite 'LocalPolicyTests.xctest' started at 2026-11-29 04:41:06.115.
+Test Suite 'PurelineLocalDocumentContainmentTests' started at 2026-11-29 04:41:06.115.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination]' passed (0.002 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults]' passed (0.002 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes]' passed (0.001 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage]' passed (0.001 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause]' passed (0.000 seconds).
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained]' started.
+Test Case '-[LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained]' passed (0.000 seconds).
+Test Suite 'PurelineLocalDocumentContainmentTests' passed at 2026-11-29 04:41:06.123.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'LocalPolicyTests.xctest' passed at 2026-11-29 04:41:06.124.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 04:41:06.124.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'Selected tests' started at 2026-11-29 04:41:06.237.
+Test Suite 'HTTrailCoreTests.xctest' started at 2026-11-29 04:41:06.238.
+Test Suite 'ResponseSafetyTests' started at 2026-11-29 04:41:06.238.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing]' passed (0.014 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions]' passed (0.004 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies]' passed (0.009 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff]' passed (0.004 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy]' passed (0.007 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages]' passed (0.009 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff]' passed (0.007 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference]' passed (0.013 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent]' passed (0.007 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes]' passed (0.012 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead]' passed (0.007 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal]' passed (0.006 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody]' passed (0.003 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST]' passed (0.006 seconds).
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe]' started.
+Test Case '-[HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe]' passed (0.006 seconds).
+Test Suite 'ResponseSafetyTests' passed at 2026-11-29 04:41:06.363.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.125) seconds
+Test Suite 'HTTrailCoreTests.xctest' passed at 2026-11-29 04:41:06.363.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.125) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 04:41:06.363.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.126) seconds

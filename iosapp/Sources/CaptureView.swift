@@ -20,14 +20,34 @@ struct CaptureView: View {
             ZStack {
                 Theme.appBackground
                 VStack(spacing: 0) {
+                    #if PURELINE_REMOTE_BUILD
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Saved captures", systemImage: "tray.full")
+                            .font(.headline)
+                        Text("Remote filtering does not record a local capture. Your saved sessions remain available here.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        NavigationLink("Manage remote filtering") { PurelineWireGuardView() }
+                            .accessibilityIdentifier("pureline.remote.capture-link")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    #else
                     controlBar
-                    if !vpn.isActive { capturePrivacyNotice }
+                    if !vpn.isActive || model.activeSessionID == nil { capturePrivacyNotice }
                     discoveredMacsBar
+                    #endif
                     Divider().overlay(Theme.color.hairline)
                     sessionsList
                 }
             }
-            .htScreenChrome("Capture") { LiveStatusPill(active: vpn.isActive) }
+            .htScreenChrome("Capture") {
+                #if PURELINE_REMOTE_BUILD
+                Text("Remote").font(.caption.weight(.semibold))
+                #else
+                LiveStatusPill(active: vpn.isActive)
+                #endif
+            }
             .navigationDestination(for: CaptureSession.self) { session in
                 sessionFlows(session)
             }
@@ -39,7 +59,11 @@ struct CaptureView: View {
                 Button("Save") { if let s = renaming { model.renameSession(s.id, to: renameText) }; renaming = nil }
             }
             .keyboardDismissButton()
-            .onAppear { resumeBrowsingIfDisclosed() }
+            .onAppear {
+                #if !PURELINE_REMOTE_BUILD
+                resumeBrowsingIfDisclosed()
+                #endif
+            }
             .onDisappear { model.stopBonjourBrowsing() }
             .sheet(isPresented: $showLocalNetInfo) {
                 LocalNetworkInfoSheet(onContinue: {
@@ -66,7 +90,11 @@ struct CaptureView: View {
                     )
                 }
             }
-            .safeAreaInset(edge: .top) { captureBanner }
+            .safeAreaInset(edge: .top) {
+                #if !PURELINE_REMOTE_BUILD
+                captureBanner
+                #endif
+            }
         }
     }
 
@@ -74,8 +102,17 @@ struct CaptureView: View {
         HStack {
             if vpn.isActive {
                 Button { stopCapture() } label: {
-                    Label("Stop", systemImage: "stop.circle.fill").font(.headline)
+                    Label(model.activeSessionID == nil ? "Stop VPN" : "Stop", systemImage: "stop.circle.fill").font(.headline)
                 }.tint(Theme.color.red)
+                if case .thisDevice = model.captureTarget, model.activeSessionID == nil, vpn.status == .connected {
+                    Button {
+                        model.beginCaptureSession()
+                        model.startCaptureMonitor(remote: nil)
+                    } label: {
+                        Label("Record session", systemImage: "record.circle").font(.headline)
+                    }
+                    .accessibilityIdentifier("pureline.capture.record-session")
+                }
             } else {
                 Button { model.captureTarget = .thisDevice; startCapture() } label: {
                     Label(checkingStartReadiness ? "Checking…" : "Start (\(localDeviceTitle))",
@@ -90,7 +127,7 @@ struct CaptureView: View {
                 .accessibilityLabel("Manual proxy")
             }
             Spacer()
-            if vpn.isActive {
+            if vpn.isActive && model.activeSessionID != nil {
                 HStack(spacing: 6) {
                     ConnectionDot(status: .error)
                     Text("REC").font(Theme.mono(11, .bold)).foregroundStyle(Theme.color.red)

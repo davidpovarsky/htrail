@@ -1,0 +1,74 @@
+{
+  "webkit-build.json": {
+    "bytes": 1566,
+    "sha256": "9f156896c37ca3334ef6d990db05b752f03838ea03eefcb3785ebd1390383266"
+  },
+  "plan.json": {
+    "bytes": 1605,
+    "sha256": "06f3e34cd1a3b826bd8c2bac143c4eb69056974e9e0c4863f28df491590476c5"
+  },
+  "process-start-attempt-01.json": {
+    "bytes": 434,
+    "sha256": "f7d60b9978413649d3009a06fd7c72e95b83830c0edc5127b3f388aa99ce07ab"
+  },
+  "build-attempt-02.json": {
+    "bytes": 969,
+    "sha256": "5ca6d8b854cce2cb548b708e541b8ff1a5aa59bcf1a58ee8066adac5b0954623"
+  },
+  "build-receipt.json": {
+    "bytes": 1554,
+    "sha256": "a5c075c83acb6f9e80bb123e56d88fb6d02cb579c7be18daca5ffcc3740d62ea"
+  },
+  "compile-attempt-02.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "process-attempt-01.json": {
+    "bytes": 5460,
+    "sha256": "8cc1759d002ebd9811ac3d39961d942a53b8665a5fd3abb2c0b2a51d4028f6e8"
+  },
+  "webkit-controls.json": {
+    "bytes": 7232,
+    "sha256": "69d64501af52e61338287bc88b1cf897805051c7e9c45a406f3cc7165fcbaa85"
+  },
+  "compile.log": {
+    "bytes": 697,
+    "sha256": "e094749055d4270b8099fc33b8244f53d20357725f06aaf1805b97a0b558928e"
+  },
+  "inputs/original-public-fixture.jpg": {
+    "bytes": 6322,
+    "sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+  },
+  "inputs/control-nested-clips.svg": {
+    "bytes": 331,
+    "sha256": "8fc8fb279e1b6dbecfccae44acd40b653533ad5abc9a3899f361f94808dfd6be"
+  },
+  "inputs/control-embedded-png.svg": {
+    "bytes": 276,
+    "sha256": "d8adf4bf6d86c768e06126da4b9eecdb33df71d2495d9a035f70beb62c9d0eba"
+  },
+  "inputs/qualified-public-replacement.jpg": {
+    "bytes": 1009,
+    "sha256": "c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd"
+  },
+  "render-attempt-01/control-nested-clips-1.rgba": {
+    "bytes": 65536,
+    "sha256": "dca9121ecf8cede97fe63a65e715a4f567c58f9f387cf2a79d0c5187b54b172c"
+  },
+  "render-attempt-01/control-embedded-png-1.png": {
+    "bytes": 952,
+    "sha256": "43d5e41c47a0a7a2d01a9a9c1091fcf474d2092a1cc15a18c944d053b3e8fa1a"
+  },
+  "render-attempt-01/control-nested-clips-1.png": {
+    "bytes": 1810,
+    "sha256": "1df091045cdca2f22ff05f04513a5f4de75ef3358a8c119cf9fa57c5839b471f"
+  },
+  "render-attempt-01/control-embedded-png-1.rgba": {
+    "bytes": 65536,
+    "sha256": "57de228897f3ee486beb2b6512fe3adb2b5c1f24ab1358e8eb1e9b4736c5c089"
+  },
+  "render-attempt-01/receipt.json": {
+    "bytes": 5162,
+    "sha256": "f5ae9035f907aba84d4e91f9baf32fb9413d224274ca3cda043ca7d3bd8c2102"
+  }
+}

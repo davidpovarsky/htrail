@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/MobileCLIP2S2PromptEmbeddings.json",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/actual-run/computed-original-bank.npz",
+      "bytes": 64422,
+      "sha256": "b0700f4efbbef0c18b51607134a5db586ee542981a87e851d011d898aa1f2554"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/actual-run/events.jsonl",
+      "bytes": 11714,
+      "sha256": "48a0a2927a377fa47b4d2cf8dc1695f8c8b5599465c2efb916d4b76e6d3a9fdf"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/actual-run/receipt.json",
+      "bytes": 16260,
+      "sha256": "b0882f6f070be092df40f0b6f5cec16ddf922dbb0edfd4d0553c0bcda4061b31"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/final-unit-observation.json",
+      "bytes": 349,
+      "sha256": "fa557754f14b34bfb2978d29f582d5347cfd7d1e1a3b8163234a685c9bbe408e"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/launch-receipt.json",
+      "bytes": 1358,
+      "sha256": "ce070eb3881d226853a4c489c6d60229a6458ce92f960b8d3a5102d5a5acab69"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/native-prompt-byte-receipt.json",
+      "bytes": 387,
+      "sha256": "c3a64b9bafb21a99d81bdd339d4911e68af045c29c85c83f02c13815246e1ada"
+    },
+    {
+      "path": "tools/filter-quality/evidence/text-encoder-qualification-20261128/source-freeze-receipt.json",
+      "bytes": 522,
+      "sha256": "99e394266b50334d87979ca3951dfc42608eedfe5972dd95e5bee660bb567838"
+    }
+  ]
+}

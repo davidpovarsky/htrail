@@ -1,0 +1,1 @@
+{"diagnostic_complete": true, "session_attempts": 1, "sessions": 1, "forward_attempts": 1, "forward_returns": 1, "all_three_anchors_match": true, "first_observed_nonfinite": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0", "error_type": null, "error_detail": null}

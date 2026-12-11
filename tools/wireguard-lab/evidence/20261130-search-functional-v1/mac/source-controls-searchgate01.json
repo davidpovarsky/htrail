@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "scope": "Deterministic JavaScript instrumentation controls only; native WebKit and public browsing remain pending",
+  "passed": true,
+  "count": 22,
+  "rows": [
+    {
+      "name": "six-empty-dom-elements-are-not-download-failures",
+      "passed": true
+    },
+    {
+      "name": "actual-requested-404-is-retained-without-url",
+      "passed": true
+    },
+    {
+      "name": "unselected-srcset-is-deferred-not-failed",
+      "passed": true
+    },
+    {
+      "name": "hidden-requested-image-is-counted-separately-from-displayed-image",
+      "passed": true
+    },
+    {
+      "name": "loaded-images-never-visited-prevent-full-gallery-claim",
+      "passed": true
+    },
+    {
+      "name": "bottom-plus-all-loaded-and-two-seconds-quiescence-is-complete",
+      "passed": true
+    },
+    {
+      "name": "entering-bottom-with-unchanged-image-ledger-starts-the-quiet-timer",
+      "passed": true
+    },
+    {
+      "name": "failed-gallery-image-never-passes",
+      "passed": true
+    },
+    {
+      "name": "pending-lazy-image-load-resets-stability-timer",
+      "passed": true
+    },
+    {
+      "name": "201-images-stop-at-limit-and-never-claim-completion",
+      "passed": true
+    },
+    {
+      "name": "detached-unresolved-image-remains-an-explicit-failure",
+      "passed": true
+    },
+    {
+      "name": "source-change-and-critical-resource-activity-reset-quiescence",
+      "passed": true
+    },
+    {
+      "name": "captcha-is-explicit-and-private-dom-text-is-not-exported",
+      "passed": true
+    },
+    {
+      "name": "javascript-and-stylesheet-errors-are-distinct-from-empty-images",
+      "passed": true
+    },
+    {
+      "name": "source-free-rendered-gallery-decorations-are-not-pending-downloads",
+      "passed": true
+    },
+    {
+      "name": "one-virtualized-element-cannot-escape-the-200-image-version-limit",
+      "passed": true
+    },
+    {
+      "name": "replacing-a-pending-source-retains-unresolved-retired-image",
+      "passed": true
+    },
+    {
+      "name": "new-image-version-must-enter-a-viewport-itself",
+      "passed": true
+    },
+    {
+      "name": "deferred-first-source-is-one-image-and-normalized-uri-is-stable",
+      "passed": true
+    },
+    {
+      "name": "removing-entire-gallery-cannot-be-called-current-gallery-completion",
+      "passed": true
+    },
+    {
+      "name": "article-scope-includes-rendered-images-outside-gallerybox-elements",
+      "passed": true
+    },
+    {
+      "name": "article-lazy-image-must-be-scrolled-to-and-decoded-before-completion",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-30T12:05:04.369807+00:00",
+  "unit": "pureline-fp16-stage3-archive-20261130-01.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "cgroup_absent": true,
+  "model_sessions": 0,
+  "model_forwards": 0
+}

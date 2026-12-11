@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-30T12:47:28.302183+00:00",
+  "scope": "Source and public-byte identity only; no import of model/Modal modules",
+  "files": {
+    "public-100-manifest.json": "576c59854ff7f7ccf092ad072822358375d2391dedb3982c012a781ccdd32f9e",
+    "source-audit.json": "f3a0c0d575bffc43e0d14087f8efbac3a279e64dd00aa312846935a0778d830a",
+    "benchmark-plan.json": "ca4e0c5276778ed2c4c3ac440abd09228dd8eff79e908ea45aa3639ac841cc1f"
+  },
+  "public_asset_files_hashed": 101,
+  "total_public_input_bytes": 5257927,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "modal_calls": 0,
+  "account_or_budget_changes": 0,
+  "source_or_production_changes": 0,
+  "launch_ready": false
+}

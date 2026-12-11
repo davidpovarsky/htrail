@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "passed": true,
+  "count": 24,
+  "rows": [
+    {
+      "label": "real-rows-1-byte-preservation-padding-identity-release",
+      "passed": true
+    },
+    {
+      "label": "real-rows-2-byte-preservation-padding-identity-release",
+      "passed": true
+    },
+    {
+      "label": "real-rows-3-byte-preservation-padding-identity-release",
+      "passed": true
+    },
+    {
+      "label": "real-rows-4-byte-preservation-padding-identity-release",
+      "passed": true
+    },
+    {
+      "label": "permuted-keys-and-independent-output-storage",
+      "passed": true
+    },
+    {
+      "label": "caller-input-mutation-cannot-change-owned-batch",
+      "passed": true
+    },
+    {
+      "label": "reject-input-empty",
+      "passed": true
+    },
+    {
+      "label": "reject-input-capacity",
+      "passed": true
+    },
+    {
+      "label": "reject-input-cross-request",
+      "passed": true
+    },
+    {
+      "label": "reject-input-duplicate-key",
+      "passed": true
+    },
+    {
+      "label": "reject-input-invalid-key",
+      "passed": true
+    },
+    {
+      "label": "reject-input-wrong-shape",
+      "passed": true
+    },
+    {
+      "label": "reject-input-wrong-dtype",
+      "passed": true
+    },
+    {
+      "label": "reject-input-nan",
+      "passed": true
+    },
+    {
+      "label": "reject-input-infinity",
+      "passed": true
+    },
+    {
+      "label": "capacity-check-stops-reading-input-iterator",
+      "passed": true
+    },
+    {
+      "label": "dispatch-cannot-cross-request-boundary",
+      "passed": true
+    },
+    {
+      "label": "cancelled-before-dispatch-releases-buffer-without-forward",
+      "passed": true
+    },
+    {
+      "label": "inflight-cancellation-remains-owned-token-responsibility",
+      "passed": true
+    },
+    {
+      "label": "reject-output-wrong-shape-without-retry-or-partial-results",
+      "passed": true
+    },
+    {
+      "label": "reject-output-wrong-dtype-without-retry-or-partial-results",
+      "passed": true
+    },
+    {
+      "label": "reject-output-nonfinite-padding-without-retry-or-partial-results",
+      "passed": true
+    },
+    {
+      "label": "forward-RuntimeError-propagates-clears-and-cannot-retry",
+      "passed": true
+    },
+    {
+      "label": "forward-Cancelled-propagates-clears-and-cannot-retry",
+      "passed": true
+    }
+  ],
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "network_requests": 0,
+  "fake_array_forwards": 13,
+  "scope": "Candidate array packing and association only; not numerical model parity, cancellation integration or performance acceptance.",
+  "helper_sha256": "231dc0975de5475124a20215873cf3ad9e909099970d3a90794b20757e91b263",
+  "checker_sha256": "923edffaac1803891684d88032379f77bd763e85cb5348ababbb7c58a45e9532"
+}

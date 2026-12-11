@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "record_type": "source_publication_and_final_evidence_reconciliation",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "pr": {
+    "number": 3,
+    "state": "open",
+    "draft": true,
+    "base": "09dfa21d5b27557e77d181d7aa31888d749aa91c",
+    "merge_preflight": "e80e64d5e82dad963a6dad389d3a117b513c6688",
+    "merge_preflight_tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+    "preflight_is_executed_checkout": false,
+    "previous_head_under_CI": "a56c74b68bc00aba72cad2eefd03e63391ca3609"
+  },
+  "signed_delivery_702": {
+    "source": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+    "tree": "b286bba6c44a505cc5a5478f5608647a740342fa",
+    "ipa_bytes": 179405588,
+    "ipa_sha256": "75bab653a733a01b8669646adfd73b0c0395bf8bbd75f73dc542c26e00ae5a1c",
+    "state": "VALID / IN_BETA_TESTING",
+    "internal_group": "David Internal",
+    "new_upload_during_evidence_reconciliation": false
+  },
+  "ci": {
+    "run_id": 46940173997,
+    "source": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "attempt_1": {
+      "job_id": 143672283691,
+      "completed_at_utc": "2026-12-02T18:41:50Z",
+      "run_conclusion": "failure",
+      "job_conclusion": "cancelled",
+      "runner_id": 0,
+      "steps": [],
+      "artifacts": [],
+      "cause": "Hosted macOS ARM runner not acquired; exact annotations retained."
+    },
+    "single_targeted_retry": {
+      "requested_at_utc": "2026-12-02T18:44:58Z",
+      "job_retried": 143672283691,
+      "additional_retry_limit": 1,
+      "preflight": "Root independently read raw run and jobs, verified exact head, terminal failure, runner_id0 and empty steps before retry.",
+      "generated_attempt": 2,
+      "generated_job_id": 143697794173,
+      "generated_at_utc": "2026-12-02T19:04:12Z"
+    },
+    "terminal_receipt": {
+      "path": "docs/validation/ci-unsigned-a56c74b6-attempt2-20261202/receipt.json",
+      "sha256": "5fa87a50539c2907ad99103d06ba89466aa212eba69d0342efaff959566bd149",
+      "commit": "a8cf86b47b98bf9869515d9e631e3e323de36031",
+      "root_terminal_run_and_jobs_readback": true
+    },
+    "new_source_conversion_or_compilation_pass": false,
+    "observation_interruption": "Two observer interruptions; previous g5:3 stale-generation loss confirmed after saved19:19:18.729UTC queued checkpoint. Terminal state recovered read-only; no lost observations asserted as retained.",
+    "attempt_2": {
+      "job_id": 143697794173,
+      "completed_at_utc": "2026-12-02T19:19:14Z",
+      "run_updated_at_utc": "2026-12-02T19:19:21Z",
+      "run_conclusion": "failure",
+      "job_conclusion": "cancelled",
+      "runner_id": 0,
+      "runner_name": "",
+      "steps": [],
+      "artifacts": [],
+      "log_request_status": 404,
+      "cause": "Hosted macOS ARM runner not acquired; exact annotations retained."
+    }
+  },
+  "retained_final_evidence": {
+    "quality_acceptance_mapping": {
+      "commit": "d84d08b36becb72b20bb8c17971634a4d2c464ef",
+      "path": "docs/validation/evidence/parallel-execution-20261202/quality-task-acceptance-mapping.json",
+      "bytes": 16159,
+      "sha256": "5142b981523d9bd201672dcfa35a96d24ddb30a1e2b854a4abc821bd0e749f7d"
+    },
+    "runner_assessment": {
+      "commit": "a358832f5a6438305ff8bc0ca85cf37cc3f3fa4c",
+      "path": "docs/validation/CI_RUNNER_CAPACITY_FALLBACK_ASSESSMENT_2026-12-02.md",
+      "bytes": 8954,
+      "sha256": "b13c0837fc6a43d635496f0a0b7915546978b861563c791d6948c0a3e3f41602"
+    },
+    "production_liveness": {
+      "commit": "a60f5760a746d2a1c00537a2e98039e7bdea942b",
+      "observed_at_utc": "2026-12-02T18:32:31.553373Z",
+      "receipt_sha256": "8e96d6c131589cccc9bc2f2f0df038a67b246a1dc9ffbed512fa2e1cae712ccc",
+      "production_changed": false
+    },
+    "ql13_mapping": {
+      "commit": "089ec2001c315bbea50d22234e5c80264ea5d31e",
+      "root_integration": "afcb7514fd4b890a9df56d8d34bfe21133aa26b0",
+      "source": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+      "report_path": "docs/validation/QL13_ACCEPTED_EVIDENCE_MAP_2026-12-02.md",
+      "report_bytes": 68043,
+      "report_sha256": "390e1c24845858d3edc6b3dd7f62f14fe6281ed6c3a8abbd6f14417b2cec2acc",
+      "gzip_path": "docs/validation/evidence/parallel-execution-20261202/ql13-accepted-evidence-map.json.gz",
+      "gzip_bytes": 319435,
+      "gzip_sha256": "7f04dd0faf2fa2b6d056eb54733d21ed0ea556b5512439f32a0b57a160781b08",
+      "decoded_bytes": 2210880,
+      "decoded_sha256": "1ad74595e791637b747a77b151f4abd84c7e6332e1cf531dc61832ed575b353f",
+      "round_trip_verified_by_root": true,
+      "surface_families": 39,
+      "owned_files": 506,
+      "selected_vendor_files": 114,
+      "declared_not_executed_test_methods": 468,
+      "selector_definitions": 32,
+      "exact_evidence_references": 144,
+      "predicate_counts": {
+        "PASS": 24,
+        "FAIL": 13,
+        "BLOCKED": 5,
+        "NOT_RUN": 8,
+        "NOT_APPLICABLE": 2
+      },
+      "new_executions": 0,
+      "static_mapping_complete": true,
+      "full_campaign_complete": false,
+      "required_encrypted_archive_readback_complete": false,
+      "MAP_task": "1221095796695165",
+      "ACCEPT_task": "1221095674571231",
+      "MAP_remaining_original_criterion": "Encrypted archive and verified SHA256/readback; no new physical/signed-workflow/cold-CI criterion",
+      "ACCEPT_remaining_original_criteria": "Full execution campaign and metadata-preserving archive/upload/readback receipt"
+    }
+  },
+  "asana": {
+    "project": "1220424906877685",
+    "master": "1220470755711164",
+    "rollup": "1220941302170999",
+    "ui_completed": true,
+    "quality_task": "1220467012829839",
+    "quality_remaining": "Existing user acceptance of filtering quality and overblur; quantitative research complete with retained limitations.",
+    "quality_comment": "1221107082156269",
+    "quality_comment_at_utc": "2026-12-02T18:43:47.710Z",
+    "publication_comment": "1221106147006409",
+    "publication_status": "1221106365096442",
+    "last_census": {
+      "observed_at_utc": "2026-12-02T19:00:21Z",
+      "total": 53,
+      "completed": 25,
+      "open": 28
+    },
+    "original_master_note_characters": 40150,
+    "original_rollup_note_characters": 8424,
+    "original_histories_preserved": true,
+    "release_CI_terminal_comment": "1221108797028178",
+    "release_CI_terminal_comment_at_utc": "2026-12-02T19:41:10.187Z"
+  },
+  "open_dependencies": [
+    "Physical iPad unavailable, including user quality acceptance",
+    "Actual service-budget full Pangea delivery failed",
+    "Actual ARM production/public browsing and soak unqualified",
+    "Both unsigned CI attempts on previous sourcea56 failed hosted runner allocation; updated source cold-CI acceptance remains unexecuted at this publication-preparation checkpoint",
+    "Separate signed GitHub workflow needs authenticated dispatch capability",
+    "Saved Modal caps/credits unverified",
+    "Late encrypted archive offload blocked by shared Drive query quota; originals and verified mirrors retained"
+  ],
+  "product_complete": false,
+  "previous_published_source": {
+    "repository": "davidpovarsky/htrail",
+    "commit": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+    "parent": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+    "exact_local_tree_commit": "2b88500383f06ad9b2abd21a24e82cf4f8dd6bc2",
+    "local_history_reconciliation": "213f64851a11ca6686d147cab1670c13a8f6da31",
+    "refs_readback": [
+      "codex/pureline-integration-20261128",
+      "codex/pureline-wireguard-integrated-20261127"
+    ],
+    "force_update": false
+  },
+  "integration_candidate": {
+    "source": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+    "tree": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc",
+    "accepted_PR4": "dc090e37b6575298e64a5424a4532a0d0325e745",
+    "exact_accepted_paths": 24,
+    "source_review": "PASS within scope; original20native checks and2iOS checks reused after11input hashes and4log hashes matched",
+    "matched_build": {
+      "state": "PASS",
+      "seconds": 169.907,
+      "receipt_sha256": "45e2ccf4afe6aa42ffb878b4a708542a0826ceeb81b6fbbd256a5ab3e28ab53a",
+      "evidence_commit": "4d5b420df6ab0c4b0a866374185436f7323f8cf4",
+      "source_inputs": 209,
+      "classifier_files": 180,
+      "wireguard_blobs": 228,
+      "bundle_manifest_sha256": "c2e1456e61ca5d5bf525f65c372e602970a0d4ee2d4e5a74bf5754e05f509e63",
+      "build_invocations": 1,
+      "tests_or_model_execution": 0,
+      "physical_or_cold_CI_claim": false
+    },
+    "public_unreferenced_tree_prepared_and_verified": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc"
+  },
+  "final_source_and_evidence_publication_policy": {
+    "advance": [
+      "codex/pureline-integration-20261128",
+      "codex/pureline-wireguard-integrated-20261127"
+    ],
+    "expected_previous_heads": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "primary_parent": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "additional_parent": "dc090e37b6575298e64a5424a4532a0d0325e745",
+    "scope": "Genuine reviewed PR4 product change plus source-bound evidence and reports. Later changes after frozen0eed are documentation/evidence only. Exact final server tree must match local integration before guarded ref updates.",
+    "existing_PR3_trigger": "One initial automatic CI may be generated for the genuinely changed product source; observe that actual run with one owner, no manual retry.",
+    "force_update": false,
+    "no_self_referential_final_commit_claim": true
+  },
+  "independent_final_draft_review": {
+    "owner": "network",
+    "result": "PASS within document consistency scope",
+    "new_tests_or_source_changes": false,
+    "scopes": [
+      "one-worker versus two-worker performance",
+      "702 versus new unsigned matched pair",
+      "physical device unavailable",
+      "PR4 best-effort clear semantics",
+      "historical source and task count boundaries"
+    ]
+  }
+}

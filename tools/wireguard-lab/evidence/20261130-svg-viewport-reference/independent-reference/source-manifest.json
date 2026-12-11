@@ -1,0 +1,131 @@
+{
+  "background": "white",
+  "cases": [
+    {
+      "bytes": 321,
+      "height": 128,
+      "id": "auto-group-backdrop",
+      "path": "auto-group-backdrop.svg",
+      "sha256": "fd40db92c0d73c1b0adbfa517b66390831ca31ccd1aae9dfed60c2830153e2b4",
+      "width": 128
+    },
+    {
+      "bytes": 402,
+      "height": 128,
+      "id": "display-and-inherited-opacity",
+      "path": "display-and-inherited-opacity.svg",
+      "sha256": "7a398ac1f8098491024d977ecdfcee6730365aeb5122ccf2b44c99eb73e21f66",
+      "width": 128
+    },
+    {
+      "bytes": 324,
+      "height": 128,
+      "id": "group-multiply",
+      "path": "group-multiply.svg",
+      "sha256": "521362f0f3b4dfedbac8b148c45e3a11e699c0a3eb94bb6afeb2c724f9ca9011",
+      "width": 128
+    },
+    {
+      "bytes": 359,
+      "height": 128,
+      "id": "group-opacity-once",
+      "path": "group-opacity-once.svg",
+      "sha256": "bee041ff8292117e24e3c605e72e5bfdb7192647a3fee028e13d07e2cabddfa2",
+      "width": 128
+    },
+    {
+      "bytes": 437,
+      "height": 128,
+      "id": "inherited-gradient",
+      "path": "inherited-gradient.svg",
+      "sha256": "55786f39b18a254fc45689efbb0e5c99e8ed1079068087f4293019f7f0e9b34a",
+      "width": 128
+    },
+    {
+      "bytes": 324,
+      "height": 128,
+      "id": "isolated-group-backdrop",
+      "path": "isolated-group-backdrop.svg",
+      "sha256": "b59ae33f88b314870869321f2b1e5637a26538c7bcc87a996e40b3046269d03b",
+      "width": 128
+    },
+    {
+      "bytes": 427,
+      "height": 128,
+      "id": "leaf-clip-transform-opacity",
+      "path": "leaf-clip-transform-opacity.svg",
+      "sha256": "f6d5794d24bc5b71429ed0ede6c725ad90cc2106717a922da130a72e6d7e0280",
+      "width": 128
+    },
+    {
+      "bytes": 258,
+      "height": 128,
+      "id": "multiply-alpha",
+      "path": "multiply-alpha.svg",
+      "sha256": "c2bf035a330fcfef68d2d4c7bbab229cb2082cb1358a5708092d750e735f2444",
+      "width": 128
+    },
+    {
+      "bytes": 232,
+      "height": 128,
+      "id": "multiply-opaque",
+      "path": "multiply-opaque.svg",
+      "sha256": "0abfe76185eaa332b210d397c3730a7cade25e96210db782673ef424b675d514",
+      "width": 128
+    },
+    {
+      "bytes": 508,
+      "height": 128,
+      "id": "nested-isolation",
+      "path": "nested-isolation.svg",
+      "sha256": "735b0a2d2c729e5cfec197f234f4c0d4b5b7653e9d25db72440fb157dceb4202",
+      "width": 128
+    },
+    {
+      "bytes": 318,
+      "height": 128,
+      "id": "normal-only-isolation",
+      "path": "normal-only-isolation.svg",
+      "sha256": "49b6393c2edef512c1fa3f8a0ea81fa3768cf588eafa87dacc66da7e1b8bdbf2",
+      "width": 128
+    },
+    {
+      "bytes": 484,
+      "height": 128,
+      "id": "ordinary-clip-transform",
+      "path": "ordinary-clip-transform.svg",
+      "sha256": "ade952b5b93ea8adb251c49808e7a60d4ce5f54b676d521a8836b35bb2600f88",
+      "width": 128
+    },
+    {
+      "bytes": 396,
+      "height": 128,
+      "id": "paint-order",
+      "path": "paint-order.svg",
+      "sha256": "21d7ee411f02a930957512e84fe97b8aea3321e131cf58b8cf71626a8a7b0cf2",
+      "width": 128
+    },
+    {
+      "bytes": 259,
+      "height": 128,
+      "id": "root-viewbox-opacity",
+      "path": "root-viewbox-opacity.svg",
+      "sha256": "e91545aed08fc6b1830574f4ef178f6e16a4ad1e4ceab9f2cb1ad233fa63dbe3",
+      "width": 128
+    }
+  ],
+  "kind": "frozen independent SVG semantics inputs before candidate implementation or output",
+  "knownSource": {
+    "height": 100,
+    "path": "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures/known-svg-00.svg",
+    "sha256": "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+    "width": 100
+  },
+  "maximumFractionPixelsOver32": 0.02,
+  "maximumMeanAbsoluteRGBError": 3.0,
+  "modelCalls": 0,
+  "pixelFormat": "RGBA8-sRGB",
+  "publicRequests": 0,
+  "rendersPerCase": 2,
+  "schema": 1
+}

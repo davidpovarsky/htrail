@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "controls_passed": 5,
+  "controls": [
+    "unchanged-historical140x14-vs408-protocol-rejected-before-output-or-network",
+    "consistent-plan-accepts-exact-aggregate-bound",
+    "new-oversized-seed-rejected-before-persistence",
+    "resume-cannot-replace-existing-membership",
+    "resumed-oversized-metadata-rejected"
+  ],
+  "network_calls": 0,
+  "acquisition_initializations": 0,
+  "real_model_calls": 0,
+  "sample_images_loaded": 0,
+  "original_v3_protocol_sha256": "15c1f56068c96cf068b5f6acb6ca4811abd11c9dacd441af35955af9e3368425",
+  "historical_acquisition_conformance": "FAILED / unchanged"
+}

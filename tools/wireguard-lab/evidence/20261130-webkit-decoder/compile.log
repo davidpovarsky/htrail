@@ -1,0 +1,13 @@
+/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.swift:167:1: error: 'main' attribute cannot be used in a module that contains top-level code
+  1 | // Offline decoder calibration for bounded, independently hash-qualified fixtures.
+    | |- note: top-level code defined in this source file
+    | `- note: pass '-parse-as-library' to compiler invocation if this is intentional
+  2 | // No candidate response may become a reference through this program.
+  3 | import AppKit
+    :
+165 | }
+166 | 
+167 | @main struct Main {
+    | `- error: 'main' attribute cannot be used in a module that contains top-level code
+168 |     @MainActor static func main() {
+169 |         do {

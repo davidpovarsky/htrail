@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T23:22:02.166072+00:00",
+  "scope": "source graph/protobuf and converter inspection only",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "production_activation": false,
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-gelu-source-inspection-20261128-01.service"
+  },
+  "script_sha256": "f86544fff3b1ce9607546956df93a4b57372dae8a5224efb4d20c3890c35c341",
+  "matcher_sha256": "8f041c1781af2f517c7b876628e48fe91751ed28190e4bacdb86eefb4d3ce3f0",
+  "model_sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+  "converter_sha256": "db615887c7362c866c2ab7f02aa7e4beac0f28052487079dfe0efb7dd053798d",
+  "converter_source_path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/transformers/float16.py",
+  "converter_signature": "(model, min_positive_val=5.96e-08, max_finite_val=65504.0, keep_io_types=False, disable_shape_infer=False, op_block_list=None, node_block_list=None, force_fp16_initializers=False, force_fp16_inputs=None, use_bfloat16_as_blocked_nodes_dtype=False)",
+  "onnx_version": "1.17.0",
+  "onnxruntime_version": "1.27.0",
+  "relevant_cpu_kernel_registry": [
+    {
+      "op": "BiasGelu",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Conv",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Conv",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Conv",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Conv",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "Conv",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "Erf",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Erf",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Erf",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "FastGelu",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "FusedConv",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "FusedConv",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "Gelu",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "Gelu",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "Gelu",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ],
+        "U": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(double)"
+        ],
+        "U": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ],
+        "U": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ],
+        "U": [
+          "tensor(float)"
+        ],
+        "V": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(double)"
+        ],
+        "U": [
+          "tensor(double)"
+        ],
+        "V": [
+          "tensor(double)"
+        ]
+      }
+    },
+    {
+      "op": "LayerNormalization",
+      "domain": "",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ],
+        "U": [
+          "tensor(float16)"
+        ],
+        "V": [
+          "tensor(float16)"
+        ]
+      }
+    },
+    {
+      "op": "SkipLayerNormalization",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float)"
+        ]
+      }
+    },
+    {
+      "op": "SkipLayerNormalization",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(double)"
+        ]
+      }
+    },
+    {
+      "op": "SkipLayerNormalization",
+      "domain": "com.microsoft",
+      "types": {
+        "T": [
+          "tensor(float16)"
+        ]
+      }
+    }
+  ],
+  "original_node_count": 930,
+  "original_op_counts": {
+    "Conv": 189,
+    "Constant": 223,
+    "Div": 59,
+    "Erf": 54,
+    "Add": 106,
+    "Mul": 167,
+    "ReduceMean": 3,
+    "Relu": 3,
+    "Sigmoid": 3,
+    "BatchNormalization": 4,
+    "Shape": 9,
+    "Slice": 8,
+    "Concat": 4,
+    "Reshape": 16,
+    "Transpose": 20,
+    "MatMul": 16,
+    "Split": 4,
+    "Squeeze": 12,
+    "Cast": 8,
+    "Sqrt": 12,
+    "Softmax": 4,
+    "GlobalAveragePool": 1,
+    "Flatten": 1,
+    "Gemm": 1,
+    "ReduceL2": 1,
+    "Clip": 1,
+    "Expand": 1
+  },
+  "topology": {
+    "topology_sha256": "ae71fab73dd5aa5053c1dc69c8d7c7fbf36066cfa7ee3a27c5fbe7e59108d14e",
+    "group_count": 54,
+    "arithmetic_node_count": 270,
+    "erf_count": 54,
+    "all_erf_nodes_covered": true,
+    "node_block_count": 432,
+    "layouts": {
+      "multiply-input-then-half": 54
+    }
+  },
+  "outcome": "SOURCE_INSPECTION_PASS_NOT_A_CONVERSION_OR_MODEL_TEST",
+  "finished_utc": "2026-11-28T23:22:06.758883+00:00",
+  "wall_seconds": 4.5925325164571404,
+  "cpu_seconds": 1.09891452,
+  "peak_rss_kib": 488524,
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "files": [
+    {
+      "name": "installed-float16.py.txt",
+      "bytes": 24681,
+      "sha256": "db615887c7362c866c2ab7f02aa7e4beac0f28052487079dfe0efb7dd053798d"
+    },
+    {
+      "name": "original-gelu-topology.json",
+      "bytes": 284606,
+      "sha256": "8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab"
+    },
+    {
+      "name": "original-graph-snapshot.json",
+      "bytes": 552414,
+      "sha256": "e46bedc5b1c8fbe9ff00d6a982f5ee0960650c54a8745c95965d7a713f2382a8"
+    }
+  ]
+}

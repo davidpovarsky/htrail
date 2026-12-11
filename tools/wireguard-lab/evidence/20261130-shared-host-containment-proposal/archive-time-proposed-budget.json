@@ -1,0 +1,15 @@
+{
+  "existing_emergency_floor_bytes": 1610612736,
+  "existing_production_current_bytes": 711344128,
+  "existing_production_max_bytes": 2147483648,
+  "host_owner_coordination_still_required": true,
+  "new_job_memory_max_bytes": 2147483648,
+  "observed_available_bytes": 3338055680,
+  "observed_utc": "2026-11-30T13:25:30.258145+00:00",
+  "required_available_bytes_proposed": 5261344768,
+  "reservation_test_would_pass": false,
+  "schema": 1,
+  "status": "proposal-only-not-applied",
+  "supervisor_allowance_bytes_proposed": 67108864,
+  "swap_counted_as_budget": false
+}

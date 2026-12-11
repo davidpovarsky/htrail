@@ -1,0 +1,150 @@
+{
+  "app": {
+    "name": "Local AI Image Filter",
+    "instance_id": "desktop-default"
+  },
+  "proxy": {
+    "listen_host": "127.0.0.1",
+    "listen_port": 8080,
+    "mode": "regular",
+    "max_body_bytes": 4194304,
+    "max_parallel_images": 2,
+    "request_timeout_seconds": 18,
+    "fail_action": "replace",
+    "ignore_hosts": [],
+    "allowed_content_types": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/avif",
+      "image/gif",
+      "image/heic",
+      "image/heif"
+    ],
+    "max_queued_images": 8
+  },
+  "processing": {
+    "minimum_width": 90,
+    "minimum_height": 90,
+    "minimum_area": 12000,
+    "maximum_dimension": 1536,
+    "maximum_total_pixels": 4194304,
+    "maximum_person_crops": 12,
+    "horizontal_crop_padding": 0.15,
+    "vertical_crop_padding": 0.2,
+    "jpeg_quality": 88,
+    "blur_radius": 32.0,
+    "placeholder_text": "Image hidden by local filter",
+    "animated_image_mode": "replace"
+  },
+  "runtime": {
+    "mock_models": false,
+    "intra_op_threads": 1,
+    "inter_op_threads": 1,
+    "max_concurrent_inference": 2,
+    "provider_priority": [
+      "CPUExecutionProvider"
+    ],
+    "process_workers": 2
+  },
+  "models": {
+    "person": {
+      "path": "/srv/pureline-poc/models/person_detector_official_decoded.onnx",
+      "adapter": "yolox",
+      "input_size": 416,
+      "confidence_threshold": 0.3,
+      "iou_threshold": 0.5,
+      "class_index": 0,
+      "class_count": 80,
+      "has_objectness": true,
+      "output_layout": "decoded-cxcywh-objectness-class-scores"
+    },
+    "mobileclip": {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_image_encoder.onnx",
+      "adapter": "mobileclip2-image",
+      "prompt_embeddings_path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+      "input_size": 256,
+      "input_name": "image",
+      "output_name": "embedding",
+      "image_scale": 0.00392156862745098,
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "temperature": 100.0,
+      "class_names": [
+        "woman",
+        "man",
+        "uncertain",
+        "notPerson"
+      ]
+    },
+    "nudenet": {
+      "path": "/srv/pureline-poc/models/nudenet320n.onnx",
+      "adapter": "nudenet-yolov8",
+      "labels_path": "/srv/pureline-poc/models/nudenet_labels.json",
+      "input_size": 320,
+      "confidence_threshold": 0.2,
+      "iou_threshold": 0.45,
+      "has_objectness": false,
+      "output_layout": "channels-first-cxcywh-class-scores"
+    },
+    "manifest": {
+      "path": "/srv/pureline-poc/models/runtime-manifest-fully-official.json"
+    }
+  },
+  "policy": {
+    "block_action": "blur",
+    "allow_manual_reveal": false,
+    "woman_min_score": 0.2,
+    "woman_min_margin_over_man": 0.1,
+    "face_fallback_woman_min_score": 0.2,
+    "whole_image_fallback_woman_min_score": 0.58,
+    "uncertain_min_score": 0.9,
+    "block_woman_without_margin_if_score_at_least": 0.7,
+    "nudity_thresholds": {
+      "FEMALE_GENITALIA_COVERED": 0.8,
+      "FACE_FEMALE": 1.01,
+      "BUTTOCKS_EXPOSED": 0.35,
+      "FEMALE_BREAST_EXPOSED": 0.3,
+      "FEMALE_GENITALIA_EXPOSED": 0.3,
+      "MALE_BREAST_EXPOSED": 1.01,
+      "ANUS_EXPOSED": 0.3,
+      "FEET_EXPOSED": 1.01,
+      "BELLY_COVERED": 1.01,
+      "FEET_COVERED": 1.01,
+      "ARMPITS_COVERED": 1.01,
+      "ARMPITS_EXPOSED": 1.01,
+      "FACE_MALE": 1.01,
+      "BELLY_EXPOSED": 0.75,
+      "MALE_GENITALIA_EXPOSED": 0.3,
+      "ANUS_COVERED": 0.9,
+      "FEMALE_BREAST_COVERED": 0.82,
+      "BUTTOCKS_COVERED": 0.82
+    }
+  },
+  "merge": {
+    "iou_threshold": 0.5,
+    "assignment_overlap_threshold": 0.5
+  },
+  "cache": {
+    "enabled": false,
+    "memory_entries": 256,
+    "sqlite_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/unused-cache.sqlite3",
+    "ttl_seconds": 86400
+  },
+  "diagnostics": {
+    "enabled": false,
+    "directory": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/disabled-product-diagnostics",
+    "store_urls": false,
+    "store_image_bytes": false,
+    "store_crops": false,
+    "max_jsonl_bytes": 5000000
+  }
+}

@@ -1,0 +1,1023 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T18:35:39.744403+00:00",
+  "passed": true,
+  "scope": "Alternating order in one warmed model process; shared-host microbenchmark, not browser/VPN timing",
+  "actual_models": true,
+  "cache_enabled": false,
+  "new_independent_accuracy_samples": 0,
+  "groups": {
+    "repeated_tensor": {
+      "pairs": 24,
+      "median_paired_improvement_pct": 7.952999999999999,
+      "baseline_p50_ms": 904.803,
+      "memo_p50_ms": 833.142,
+      "baseline_nudenet_p50_ms": 169.5,
+      "memo_nudenet_p50_ms": 94.5
+    },
+    "no_repeated_tensor": {
+      "pairs": 8,
+      "median_paired_improvement_pct": -1.963,
+      "baseline_p50_ms": 938.531,
+      "memo_p50_ms": 969.0260000000001,
+      "baseline_nudenet_p50_ms": 171.0,
+      "memo_nudenet_p50_ms": 173.0
+    }
+  },
+  "rows": [
+    {
+      "id": "randomuser-women-63",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 932.102,
+          "action": "blur",
+          "semantic_sha256": "892a39c5059821cc29566b365bb112a7a637fcf03b1ca07189f7a7060504b762",
+          "replacement_sha256": "fce1ff465cea7c346b7a4db0548637609ca939ae6c8e423afb114a374da93e28",
+          "nudenet_ms": 184,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 839.677,
+          "action": "blur",
+          "semantic_sha256": "892a39c5059821cc29566b365bb112a7a637fcf03b1ca07189f7a7060504b762",
+          "replacement_sha256": "fce1ff465cea7c346b7a4db0548637609ca939ae6c8e423afb114a374da93e28",
+          "nudenet_ms": 98,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 9.916
+    },
+    {
+      "id": "randomuser-men-42",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 816.35,
+          "action": "allow",
+          "semantic_sha256": "818a98db5633ee2399a0ee255d4d40cc5889454ca1b40c9e3e608d585b9aa64f",
+          "replacement_sha256": null,
+          "nudenet_ms": 93,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 916.281,
+          "action": "allow",
+          "semantic_sha256": "818a98db5633ee2399a0ee255d4d40cc5889454ca1b40c9e3e608d585b9aa64f",
+          "replacement_sha256": null,
+          "nudenet_ms": 178,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 10.906
+    },
+    {
+      "id": "randomuser-women-45",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 905.693,
+          "action": "blur",
+          "semantic_sha256": "8b18fe4cc84b0afe89a65b9ef9e34615287e5f80cc8bfe28c5a1504a8569d65f",
+          "replacement_sha256": "1e43ba3ef0abeeb24b59d4dce6018e2f59ff817833c50dbda3c1c3d6fdf59c8b",
+          "nudenet_ms": 166,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 841.365,
+          "action": "blur",
+          "semantic_sha256": "8b18fe4cc84b0afe89a65b9ef9e34615287e5f80cc8bfe28c5a1504a8569d65f",
+          "replacement_sha256": "1e43ba3ef0abeeb24b59d4dce6018e2f59ff817833c50dbda3c1c3d6fdf59c8b",
+          "nudenet_ms": 93,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.103
+    },
+    {
+      "id": "randomuser-women-94",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 915.226,
+          "action": "blur",
+          "semantic_sha256": "d4d8a7f6873291108f169901bdbac4353f6fec2c38cc2a0139c0e72a0c029717",
+          "replacement_sha256": "6a30483c6d5e6ffb11963b8926d1313ab749473feff7ffe6bc3bd12c40f9dbe8",
+          "nudenet_ms": 95,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 921.885,
+          "action": "blur",
+          "semantic_sha256": "d4d8a7f6873291108f169901bdbac4353f6fec2c38cc2a0139c0e72a0c029717",
+          "replacement_sha256": "6a30483c6d5e6ffb11963b8926d1313ab749473feff7ffe6bc3bd12c40f9dbe8",
+          "nudenet_ms": 169,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 0.722
+    },
+    {
+      "id": "randomuser-men-46",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 898.146,
+          "action": "allow",
+          "semantic_sha256": "c4ffef040be635db69a408cc6b52b43fec763ac9e2337b3810101e457cf80af0",
+          "replacement_sha256": null,
+          "nudenet_ms": 166,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 833.546,
+          "action": "allow",
+          "semantic_sha256": "c4ffef040be635db69a408cc6b52b43fec763ac9e2337b3810101e457cf80af0",
+          "replacement_sha256": null,
+          "nudenet_ms": 96,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.193
+    },
+    {
+      "id": "wikipedia-51518011",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 830.654,
+          "action": "allow",
+          "semantic_sha256": "d556ba523e923e448f8cf6a9a2d123dcfad2983961a89d175cd3fefe63cb03cc",
+          "replacement_sha256": null,
+          "nudenet_ms": 96,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 918.543,
+          "action": "allow",
+          "semantic_sha256": "d556ba523e923e448f8cf6a9a2d123dcfad2983961a89d175cd3fefe63cb03cc",
+          "replacement_sha256": null,
+          "nudenet_ms": 171,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 9.568
+    },
+    {
+      "id": "randomuser-women-66",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 893.026,
+          "action": "blur",
+          "semantic_sha256": "9ee32ad39bf1a71233701a34e687829d52c18fae13ca1a07828b1fdca598337f",
+          "replacement_sha256": "df53ff0cf6ffe7f519c2f9a1bb168b1acf14aef5a5dffae4acd76acf7a2eb347",
+          "nudenet_ms": 166,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 832.52,
+          "action": "blur",
+          "semantic_sha256": "9ee32ad39bf1a71233701a34e687829d52c18fae13ca1a07828b1fdca598337f",
+          "replacement_sha256": "df53ff0cf6ffe7f519c2f9a1bb168b1acf14aef5a5dffae4acd76acf7a2eb347",
+          "nudenet_ms": 95,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 6.775
+    },
+    {
+      "id": "randomuser-women-21",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 825.484,
+          "action": "blur",
+          "semantic_sha256": "be13f76a5c920949927a0bfd02f46a845477af554ad2d8d847f918bf4db1313c",
+          "replacement_sha256": "cb8aaf3e321e0fd482cf96398854b18b22da2c934b39c4a4169c4978fe6aaccb",
+          "nudenet_ms": 92,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 890.029,
+          "action": "blur",
+          "semantic_sha256": "be13f76a5c920949927a0bfd02f46a845477af554ad2d8d847f918bf4db1313c",
+          "replacement_sha256": "cb8aaf3e321e0fd482cf96398854b18b22da2c934b39c4a4169c4978fe6aaccb",
+          "nudenet_ms": 173,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.252
+    },
+    {
+      "id": "randomuser-women-33",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 889.224,
+          "action": "blur",
+          "semantic_sha256": "072ccb8c4725b354c51c3c35d2a0f94cfa2448f5a9295fdb14f4d63c24bd6555",
+          "replacement_sha256": "4d0bb8f95cfec329ed57e5c302ea856b0b0ec7429dd37160ada3cbd9ab34cc8b",
+          "nudenet_ms": 168,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 818.053,
+          "action": "blur",
+          "semantic_sha256": "072ccb8c4725b354c51c3c35d2a0f94cfa2448f5a9295fdb14f4d63c24bd6555",
+          "replacement_sha256": "4d0bb8f95cfec329ed57e5c302ea856b0b0ec7429dd37160ada3cbd9ab34cc8b",
+          "nudenet_ms": 92,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 8.004
+    },
+    {
+      "id": "wikipedia-105962",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 902.234,
+          "action": "allow",
+          "semantic_sha256": "14109c919a9cde036de59efb5582b083997abc968f0b473b2de7973f34e81a4d",
+          "replacement_sha256": null,
+          "nudenet_ms": 97,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 943.258,
+          "action": "allow",
+          "semantic_sha256": "14109c919a9cde036de59efb5582b083997abc968f0b473b2de7973f34e81a4d",
+          "replacement_sha256": null,
+          "nudenet_ms": 180,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 4.349
+    },
+    {
+      "id": "randomuser-men-62",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 921.1,
+          "action": "allow",
+          "semantic_sha256": "305c7aee1b47dfabecc4a9f50e6ad2180af98daa991f980f25a800e9c9c897d2",
+          "replacement_sha256": null,
+          "nudenet_ms": 167,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 832.738,
+          "action": "allow",
+          "semantic_sha256": "305c7aee1b47dfabecc4a9f50e6ad2180af98daa991f980f25a800e9c9c897d2",
+          "replacement_sha256": null,
+          "nudenet_ms": 93,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 9.593
+    },
+    {
+      "id": "wikipedia-56665392",
+      "repeat": 0,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 843.54,
+          "action": "allow",
+          "semantic_sha256": "564829744b9c8b5ef73b7487cda2083637b6a0c321b2309165d1f33d28400294",
+          "replacement_sha256": null,
+          "nudenet_ms": 103,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 901.783,
+          "action": "allow",
+          "semantic_sha256": "564829744b9c8b5ef73b7487cda2083637b6a0c321b2309165d1f33d28400294",
+          "replacement_sha256": null,
+          "nudenet_ms": 171,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 6.459
+    },
+    {
+      "id": "wikipedia-30092432",
+      "repeat": 0,
+      "has_duplicate": false,
+      "measurements": {
+        "baseline": {
+          "ms": 960.439,
+          "action": "blur",
+          "semantic_sha256": "55262f2d1fff5ef88f39de2971cea5adb13b233c0edbe821d3a171749b3075f5",
+          "replacement_sha256": "e4b6824b7e010f978eaf8c6bec7cf063227a2b51a69e2597bb031539e0fdad05",
+          "nudenet_ms": 171,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 962.308,
+          "action": "blur",
+          "semantic_sha256": "55262f2d1fff5ef88f39de2971cea5adb13b233c0edbe821d3a171749b3075f5",
+          "replacement_sha256": "e4b6824b7e010f978eaf8c6bec7cf063227a2b51a69e2597bb031539e0fdad05",
+          "nudenet_ms": 175,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": -0.195
+    },
+    {
+      "id": "wikipedia-953249",
+      "repeat": 0,
+      "has_duplicate": false,
+      "measurements": {
+        "memo": {
+          "ms": 975.744,
+          "action": "blur",
+          "semantic_sha256": "f5464080b7d82c2d65946c4dd69ae8cd5acd9f623c0cff0acd105458a4a5f4ce",
+          "replacement_sha256": "fbb8dff1d111d5135552a757a2a3098b5a3f5a91b89d3e4bc36b2ff79283d4ab",
+          "nudenet_ms": 170,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        },
+        "baseline": {
+          "ms": 969.374,
+          "action": "blur",
+          "semantic_sha256": "f5464080b7d82c2d65946c4dd69ae8cd5acd9f623c0cff0acd105458a4a5f4ce",
+          "replacement_sha256": "fbb8dff1d111d5135552a757a2a3098b5a3f5a91b89d3e4bc36b2ff79283d4ab",
+          "nudenet_ms": 169,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": -0.657
+    },
+    {
+      "id": "randomuser-women-18",
+      "repeat": 0,
+      "has_duplicate": false,
+      "measurements": {
+        "baseline": {
+          "ms": 891.653,
+          "action": "blur",
+          "semantic_sha256": "dc4fdd5e9beba63de78994bdd649d4a6a902c373876575dd3fa59cae52c370bf",
+          "replacement_sha256": "78b7428c89fd0e0caa80a101696cd16140eed34eef2fad168bcc1819f851c1ff",
+          "nudenet_ms": 165,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 945.112,
+          "action": "blur",
+          "semantic_sha256": "dc4fdd5e9beba63de78994bdd649d4a6a902c373876575dd3fa59cae52c370bf",
+          "replacement_sha256": "78b7428c89fd0e0caa80a101696cd16140eed34eef2fad168bcc1819f851c1ff",
+          "nudenet_ms": 169,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": -5.995
+    },
+    {
+      "id": "randomuser-women-42",
+      "repeat": 0,
+      "has_duplicate": false,
+      "measurements": {
+        "memo": {
+          "ms": 978.103,
+          "action": "blur",
+          "semantic_sha256": "29b06da100ad990862976379735c7aae3dca1368b246e197381319e499ef19e9",
+          "replacement_sha256": "d8f09d468bf1ac87cba6a214de249ff76b646011d4cd6c4fd5d5c3a1d310c865",
+          "nudenet_ms": 175,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        },
+        "baseline": {
+          "ms": 916.623,
+          "action": "blur",
+          "semantic_sha256": "29b06da100ad990862976379735c7aae3dca1368b246e197381319e499ef19e9",
+          "replacement_sha256": "d8f09d468bf1ac87cba6a214de249ff76b646011d4cd6c4fd5d5c3a1d310c865",
+          "nudenet_ms": 174,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": -6.707
+    },
+    {
+      "id": "randomuser-women-63",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 821.425,
+          "action": "blur",
+          "semantic_sha256": "892a39c5059821cc29566b365bb112a7a637fcf03b1ca07189f7a7060504b762",
+          "replacement_sha256": "fce1ff465cea7c346b7a4db0548637609ca939ae6c8e423afb114a374da93e28",
+          "nudenet_ms": 91,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 916.909,
+          "action": "blur",
+          "semantic_sha256": "892a39c5059821cc29566b365bb112a7a637fcf03b1ca07189f7a7060504b762",
+          "replacement_sha256": "fce1ff465cea7c346b7a4db0548637609ca939ae6c8e423afb114a374da93e28",
+          "nudenet_ms": 178,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 10.414
+    },
+    {
+      "id": "randomuser-men-42",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 926.987,
+          "action": "allow",
+          "semantic_sha256": "818a98db5633ee2399a0ee255d4d40cc5889454ca1b40c9e3e608d585b9aa64f",
+          "replacement_sha256": null,
+          "nudenet_ms": 202,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 849.656,
+          "action": "allow",
+          "semantic_sha256": "818a98db5633ee2399a0ee255d4d40cc5889454ca1b40c9e3e608d585b9aa64f",
+          "replacement_sha256": null,
+          "nudenet_ms": 94,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 8.342
+    },
+    {
+      "id": "randomuser-women-45",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 914.855,
+          "action": "blur",
+          "semantic_sha256": "8b18fe4cc84b0afe89a65b9ef9e34615287e5f80cc8bfe28c5a1504a8569d65f",
+          "replacement_sha256": "1e43ba3ef0abeeb24b59d4dce6018e2f59ff817833c50dbda3c1c3d6fdf59c8b",
+          "nudenet_ms": 99,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 895.253,
+          "action": "blur",
+          "semantic_sha256": "8b18fe4cc84b0afe89a65b9ef9e34615287e5f80cc8bfe28c5a1504a8569d65f",
+          "replacement_sha256": "1e43ba3ef0abeeb24b59d4dce6018e2f59ff817833c50dbda3c1c3d6fdf59c8b",
+          "nudenet_ms": 165,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": -2.19
+    },
+    {
+      "id": "randomuser-women-94",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 896.327,
+          "action": "blur",
+          "semantic_sha256": "d4d8a7f6873291108f169901bdbac4353f6fec2c38cc2a0139c0e72a0c029717",
+          "replacement_sha256": "6a30483c6d5e6ffb11963b8926d1313ab749473feff7ffe6bc3bd12c40f9dbe8",
+          "nudenet_ms": 168,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 825.496,
+          "action": "blur",
+          "semantic_sha256": "d4d8a7f6873291108f169901bdbac4353f6fec2c38cc2a0139c0e72a0c029717",
+          "replacement_sha256": "6a30483c6d5e6ffb11963b8926d1313ab749473feff7ffe6bc3bd12c40f9dbe8",
+          "nudenet_ms": 91,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.902
+    },
+    {
+      "id": "randomuser-men-46",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 834.407,
+          "action": "allow",
+          "semantic_sha256": "c4ffef040be635db69a408cc6b52b43fec763ac9e2337b3810101e457cf80af0",
+          "replacement_sha256": null,
+          "nudenet_ms": 91,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 899.94,
+          "action": "allow",
+          "semantic_sha256": "c4ffef040be635db69a408cc6b52b43fec763ac9e2337b3810101e457cf80af0",
+          "replacement_sha256": null,
+          "nudenet_ms": 172,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.282
+    },
+    {
+      "id": "wikipedia-51518011",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 960.894,
+          "action": "allow",
+          "semantic_sha256": "d556ba523e923e448f8cf6a9a2d123dcfad2983961a89d175cd3fefe63cb03cc",
+          "replacement_sha256": null,
+          "nudenet_ms": 176,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 814.551,
+          "action": "allow",
+          "semantic_sha256": "d556ba523e923e448f8cf6a9a2d123dcfad2983961a89d175cd3fefe63cb03cc",
+          "replacement_sha256": null,
+          "nudenet_ms": 95,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 15.23
+    },
+    {
+      "id": "randomuser-women-66",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 814.898,
+          "action": "blur",
+          "semantic_sha256": "9ee32ad39bf1a71233701a34e687829d52c18fae13ca1a07828b1fdca598337f",
+          "replacement_sha256": "df53ff0cf6ffe7f519c2f9a1bb168b1acf14aef5a5dffae4acd76acf7a2eb347",
+          "nudenet_ms": 92,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 888.31,
+          "action": "blur",
+          "semantic_sha256": "9ee32ad39bf1a71233701a34e687829d52c18fae13ca1a07828b1fdca598337f",
+          "replacement_sha256": "df53ff0cf6ffe7f519c2f9a1bb168b1acf14aef5a5dffae4acd76acf7a2eb347",
+          "nudenet_ms": 165,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 8.264
+    },
+    {
+      "id": "randomuser-women-21",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 892.46,
+          "action": "blur",
+          "semantic_sha256": "be13f76a5c920949927a0bfd02f46a845477af554ad2d8d847f918bf4db1313c",
+          "replacement_sha256": "cb8aaf3e321e0fd482cf96398854b18b22da2c934b39c4a4169c4978fe6aaccb",
+          "nudenet_ms": 164,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 816.811,
+          "action": "blur",
+          "semantic_sha256": "be13f76a5c920949927a0bfd02f46a845477af554ad2d8d847f918bf4db1313c",
+          "replacement_sha256": "cb8aaf3e321e0fd482cf96398854b18b22da2c934b39c4a4169c4978fe6aaccb",
+          "nudenet_ms": 92,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 8.476
+    },
+    {
+      "id": "randomuser-women-33",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 860.366,
+          "action": "blur",
+          "semantic_sha256": "072ccb8c4725b354c51c3c35d2a0f94cfa2448f5a9295fdb14f4d63c24bd6555",
+          "replacement_sha256": "4d0bb8f95cfec329ed57e5c302ea856b0b0ec7429dd37160ada3cbd9ab34cc8b",
+          "nudenet_ms": 95,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 882.132,
+          "action": "blur",
+          "semantic_sha256": "072ccb8c4725b354c51c3c35d2a0f94cfa2448f5a9295fdb14f4d63c24bd6555",
+          "replacement_sha256": "4d0bb8f95cfec329ed57e5c302ea856b0b0ec7429dd37160ada3cbd9ab34cc8b",
+          "nudenet_ms": 164,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 2.467
+    },
+    {
+      "id": "wikipedia-105962",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 903.913,
+          "action": "allow",
+          "semantic_sha256": "14109c919a9cde036de59efb5582b083997abc968f0b473b2de7973f34e81a4d",
+          "replacement_sha256": null,
+          "nudenet_ms": 170,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 839.912,
+          "action": "allow",
+          "semantic_sha256": "14109c919a9cde036de59efb5582b083997abc968f0b473b2de7973f34e81a4d",
+          "replacement_sha256": null,
+          "nudenet_ms": 101,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 7.08
+    },
+    {
+      "id": "randomuser-men-62",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "memo": {
+          "ms": 832.544,
+          "action": "allow",
+          "semantic_sha256": "305c7aee1b47dfabecc4a9f50e6ad2180af98daa991f980f25a800e9c9c897d2",
+          "replacement_sha256": null,
+          "nudenet_ms": 92,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        },
+        "baseline": {
+          "ms": 907.609,
+          "action": "allow",
+          "semantic_sha256": "305c7aee1b47dfabecc4a9f50e6ad2180af98daa991f980f25a800e9c9c897d2",
+          "replacement_sha256": null,
+          "nudenet_ms": 167,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 8.271
+    },
+    {
+      "id": "wikipedia-56665392",
+      "repeat": 1,
+      "has_duplicate": true,
+      "measurements": {
+        "baseline": {
+          "ms": 977.171,
+          "action": "allow",
+          "semantic_sha256": "564829744b9c8b5ef73b7487cda2083637b6a0c321b2309165d1f33d28400294",
+          "replacement_sha256": null,
+          "nudenet_ms": 181,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 837.401,
+          "action": "allow",
+          "semantic_sha256": "564829744b9c8b5ef73b7487cda2083637b6a0c321b2309165d1f33d28400294",
+          "replacement_sha256": null,
+          "nudenet_ms": 97,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 1,
+            "evictions": 0,
+            "peakRetainedBytes": 186348
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": 14.304
+    },
+    {
+      "id": "wikipedia-30092432",
+      "repeat": 1,
+      "has_duplicate": false,
+      "measurements": {
+        "memo": {
+          "ms": 1003.954,
+          "action": "blur",
+          "semantic_sha256": "55262f2d1fff5ef88f39de2971cea5adb13b233c0edbe821d3a171749b3075f5",
+          "replacement_sha256": "e4b6824b7e010f978eaf8c6bec7cf063227a2b51a69e2597bb031539e0fdad05",
+          "nudenet_ms": 178,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        },
+        "baseline": {
+          "ms": 970.852,
+          "action": "blur",
+          "semantic_sha256": "55262f2d1fff5ef88f39de2971cea5adb13b233c0edbe821d3a171749b3075f5",
+          "replacement_sha256": "e4b6824b7e010f978eaf8c6bec7cf063227a2b51a69e2597bb031539e0fdad05",
+          "nudenet_ms": 174,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": -3.41
+    },
+    {
+      "id": "wikipedia-953249",
+      "repeat": 1,
+      "has_duplicate": false,
+      "measurements": {
+        "baseline": {
+          "ms": 980.56,
+          "action": "blur",
+          "semantic_sha256": "f5464080b7d82c2d65946c4dd69ae8cd5acd9f623c0cff0acd105458a4a5f4ce",
+          "replacement_sha256": "fbb8dff1d111d5135552a757a2a3098b5a3f5a91b89d3e4bc36b2ff79283d4ab",
+          "nudenet_ms": 171,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 985.831,
+          "action": "blur",
+          "semantic_sha256": "f5464080b7d82c2d65946c4dd69ae8cd5acd9f623c0cff0acd105458a4a5f4ce",
+          "replacement_sha256": "fbb8dff1d111d5135552a757a2a3098b5a3f5a91b89d3e4bc36b2ff79283d4ab",
+          "nudenet_ms": 171,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": -0.538
+    },
+    {
+      "id": "randomuser-women-18",
+      "repeat": 1,
+      "has_duplicate": false,
+      "measurements": {
+        "memo": {
+          "ms": 892.854,
+          "action": "blur",
+          "semantic_sha256": "dc4fdd5e9beba63de78994bdd649d4a6a902c373876575dd3fa59cae52c370bf",
+          "replacement_sha256": "78b7428c89fd0e0caa80a101696cd16140eed34eef2fad168bcc1819f851c1ff",
+          "nudenet_ms": 166,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        },
+        "baseline": {
+          "ms": 914.962,
+          "action": "blur",
+          "semantic_sha256": "dc4fdd5e9beba63de78994bdd649d4a6a902c373876575dd3fa59cae52c370bf",
+          "replacement_sha256": "78b7428c89fd0e0caa80a101696cd16140eed34eef2fad168bcc1819f851c1ff",
+          "nudenet_ms": 175,
+          "reuse": null
+        }
+      },
+      "parity": true,
+      "improvement_pct": 2.416
+    },
+    {
+      "id": "randomuser-women-42",
+      "repeat": 1,
+      "has_duplicate": false,
+      "measurements": {
+        "baseline": {
+          "ms": 900.561,
+          "action": "blur",
+          "semantic_sha256": "29b06da100ad990862976379735c7aae3dca1368b246e197381319e499ef19e9",
+          "replacement_sha256": "d8f09d468bf1ac87cba6a214de249ff76b646011d4cd6c4fd5d5c3a1d310c865",
+          "nudenet_ms": 167,
+          "reuse": null
+        },
+        "memo": {
+          "ms": 930.002,
+          "action": "blur",
+          "semantic_sha256": "29b06da100ad990862976379735c7aae3dca1368b246e197381319e499ef19e9",
+          "replacement_sha256": "d8f09d468bf1ac87cba6a214de249ff76b646011d4cd6c4fd5d5c3a1d310c865",
+          "nudenet_ms": 180,
+          "reuse": {
+            "scope": "current-image-only",
+            "exactTensorCalls": 2,
+            "reusedTensorCalls": 0,
+            "evictions": 0,
+            "peakRetainedBytes": 372184
+          }
+        }
+      },
+      "parity": true,
+      "improvement_pct": -3.269
+    }
+  ],
+  "raw_execution_receipt_sha256": "ba3a01cb0edf68fdb5101d7483bf3cf410d78e5534e241c38a054e6bdf912807",
+  "raw_execution_receipt_path": "/srv/pureline-poc/quality-20261128/inference-memo-ab-20261128.json"
+}

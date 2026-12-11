@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "status": "source_preparation_only_not_executed",
+  "prepared_for_review_only": true,
+  "owner": "/root/asana_acceptance",
+  "candidate": "remote-no-face-body-aspect-v6-one-fixed-candidate",
+  "base_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "base_commit": "4b046452e7a1224528afae46e6e3a7524a973e3f",
+  "product_delta_files": {
+    "downstream/coverage_pipeline.py": {
+      "before_sha256": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a",
+      "candidate_sha256": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1"
+    }
+  },
+  "control_source": {
+    "path": "check_input_coverage.py",
+    "sha256": "72815911fa6dbb04a158fa375470380652f951574b3a7fa59640faf0da93e482",
+    "expected_cases": 49,
+    "additional_cases": 10,
+    "real_model_sessions": 0,
+    "real_model_forwards": 0
+  },
+  "rule": {
+    "required_source": "yoloPersonDetector",
+    "required_geometry": "non-square crop; no valid fully-contained face after the existing YuNet/NudeNet witness collection",
+    "transform": "RGB ImageOps.pad to existing256x256, BICUBIC, black(0,0,0), centered(.5,.5)",
+    "classification": "unchanged one classifier call; identical person/crop IDs and returned result",
+    "counter": "facelessBodyAspectPaddedCrops",
+    "not_changed": [
+      "known-face minimum-shift geometry",
+      "wholeImageFallback scene policy",
+      "faceFallback sources",
+      "detected people/order/count",
+      "YOLOX NMS/confidence/IoU",
+      "policy thresholds",
+      "weights",
+      "prompt bank",
+      "precision",
+      "thread settings",
+      "frame coverage",
+      "18s inspection /54s admission limits",
+      "production files"
+    ]
+  },
+  "quality_baseline": {
+    "original240": {
+      "allow": 115,
+      "allow_n": 118,
+      "block": 122,
+      "block_n": 122
+    },
+    "challenge38": {
+      "allow": 19,
+      "allow_n": 20,
+      "block": 17,
+      "block_n": 18
+    },
+    "postfix38": {
+      "allow": 19,
+      "allow_n": 20,
+      "block": 18,
+      "block_n": 18
+    },
+    "third36": {
+      "allow": 15,
+      "allow_n": 16,
+      "block": 18,
+      "block_n": 20
+    },
+    "fourth34": {
+      "allow": 16,
+      "allow_n": 18,
+      "block": 15,
+      "block_n": 16
+    },
+    "formats116": {
+      "passed": 115,
+      "n": 116,
+      "open_failure": "38-frame Pangea inspection deadline"
+    }
+  },
+  "phases": [
+    {
+      "id": "holdout240",
+      "n": 240,
+      "manifest": "corpus/main.json",
+      "membership_audit": "composition-audit.json",
+      "manifest_sha256": "592dd80686141d54da26dd84eb66d2e60a5dbadc3f3da75733283026a443182b",
+      "audit_sha256": "baba80f97104d7d2fe36185bb2529ce5bd0e2d78228c352c0c7aefd30e10f7f0",
+      "argv_fragment": [
+        "check_model_format_regression.py",
+        "--quality-only",
+        "--data",
+        "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data"
+      ],
+      "outer_seconds": 900
+    },
+    {
+      "id": "challenge38",
+      "n": 38,
+      "manifest": "corpus/independent-challenge-20261128.json",
+      "argv_fragment": [
+        "check_independent_challenge.py",
+        "--manifest",
+        "corpus/independent-challenge-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge"
+      ],
+      "outer_seconds": 300
+    },
+    {
+      "id": "postfix38",
+      "n": 38,
+      "manifest": "corpus/independent-challenge-postfix-20261128.json",
+      "argv_fragment": [
+        "check_independent_challenge.py",
+        "--manifest",
+        "corpus/independent-challenge-postfix-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-postfix"
+      ],
+      "outer_seconds": 300
+    },
+    {
+      "id": "third36",
+      "n": 36,
+      "manifest": "corpus/independent-challenge-final-20261128.json",
+      "argv_fragment": [
+        "check_independent_challenge.py",
+        "--manifest",
+        "corpus/independent-challenge-final-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-final"
+      ],
+      "outer_seconds": 300
+    },
+    {
+      "id": "fourth34_reused",
+      "n": 34,
+      "manifest": "corpus/independent-challenge-fourth-20261128.json",
+      "manifest_sha256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+      "argv_fragment": [
+        "check_independent_challenge.py",
+        "--manifest",
+        "corpus/independent-challenge-fourth-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-fourth"
+      ],
+      "outer_seconds": 300
+    },
+    {
+      "id": "formats116",
+      "n": 116,
+      "argv_fragment": [
+        "check_format_replay.py"
+      ],
+      "outer_seconds": 600
+    }
+  ],
+  "acceptance": {
+    "new_independent_samples": 0,
+    "all_memberships_order_and_bytes_unchanged": true,
+    "all_labels_unchanged": true,
+    "separate_per_class_minimum": 0.9,
+    "no_previously_correct_row_regressions": true,
+    "complete_or_valid_positive_proof_only": true,
+    "placeholder_not_correct": true,
+    "required_full_format_pass": 116,
+    "required_pangea_frames": 38,
+    "no_frame_skipping": true,
+    "prior_failed_cases_retained": true,
+    "fourth05": "Original allow label/failure remains; source has small background figures, annotation-validity ambiguity disclosed without relabel/exclusion.",
+    "fourth01": "Uncertainty failure remains separate; do not drop its evidence.",
+    "fourth40": "Full-aspect scene residual miss remains separate; no score/label change."
+  },
+  "resource_plan": {
+    "uid": 1002,
+    "cpu_percent": 100,
+    "memory_high_bytes": 805306368,
+    "memory_max_bytes": 1073741824,
+    "oom_score_adj": 700,
+    "oom_policy": "stop",
+    "tasks_max": 128,
+    "overall_seconds": 2880,
+    "sequential_only": true,
+    "exclusive_oracle_model_cpu_required": true,
+    "no_browser_overlap": true
+  },
+  "expected_compute": {
+    "delta_extra_model_calls_per_input": 0,
+    "per_static_frame_max": {
+      "person": 1,
+      "mobileclip": 12,
+      "nudenet": 25,
+      "yunet": 1
+    },
+    "static_reused_quality_rows": 386,
+    "static_forwards_max_without_warmups": 14668,
+    "session_loads": "One fresh runtime per suite; exact SVG child-session accounting and existing harness closure must be pinned before actual grant. No new model load path in this candidate.",
+    "formats": "Existing all-frame/sanitized-SVG pipeline and18-second internal deadline remain; no new frame or source acquisition."
+  },
+  "execution_preconditions": [
+    "Root reviews exact source and controls",
+    "Bind immutable full candidate runtime/model/config/source manifest and every corpus asset hash",
+    "Use unique output directories and fresh disabled verdict caches for each phase",
+    "Root explicitly grants actual model slot",
+    "Stop on infrastructure/resource failure; preserve completed genuine quality failures",
+    "No model retry or parameter sweep"
+  ],
+  "future_independent_gate": "Only after candidate is frozen and reused regressions are reviewed; acquire and freeze a genuinely unseen corpus with defensible source-level annotations, before its predictions. This plan contains no new corpus or authorization.",
+  "production_or_testflight_activation": false
+}

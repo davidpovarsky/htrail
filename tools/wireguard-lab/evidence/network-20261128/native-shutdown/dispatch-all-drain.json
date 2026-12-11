@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-11-28T22:06:57.213801+00:00",
+  "finished_utc": "2026-11-28T22:07:53.559720+00:00",
+  "exit": 0,
+  "stdout": "{\"summary\": \"/mnt/development/projects/pureline-ip-family-audit-20261128/lifecycle2/summary.json\", \"phases\": 2, \"completed\": 2}\n",
+  "stderr": ""
+}

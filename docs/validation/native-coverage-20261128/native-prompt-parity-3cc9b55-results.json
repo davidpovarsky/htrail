@@ -1,0 +1,823 @@
+{
+  "bankKind": "original",
+  "bankSHA256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+  "budgetFailures": 0,
+  "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+  "declaredSourceCommit": "3cc9b555320c94730b56c06addf647626e3b1daf",
+  "environment": {
+    "architecture": "arm64",
+    "osVersion": "Version 27.0 (Build 24A434)",
+    "platform": "iOS Simulator",
+    "sdkBuild": "24A430",
+    "xcodeBuild": "27A266a"
+  },
+  "failures": [],
+  "fixtureCount": 12,
+  "inferenceCalls": 14,
+  "manifestSHA256": "8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0",
+  "maximumAbsoluteScoreDifference": 0,
+  "mobileSamples": 14,
+  "modelResources": [
+    {
+      "bytes": 243,
+      "file": "analytics/coremldata.bin",
+      "resource": "MobileCLIP2S2ImageEncoder",
+      "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+    },
+    {
+      "bytes": 1315,
+      "file": "coremldata.bin",
+      "resource": "MobileCLIP2S2ImageEncoder",
+      "sha256": "f65cbe5c7bf1f715c865c1b3e0ea02ef080539f3e9b8037f85ae811834cfc0e2"
+    },
+    {
+      "bytes": 3222,
+      "file": "metadata.json",
+      "resource": "MobileCLIP2S2ImageEncoder",
+      "sha256": "c275fe0907d938543b544eb70280b8f1b7ca5a74f8d7e7896d0d58a00c9fa006"
+    },
+    {
+      "bytes": 399727,
+      "file": "model.mil",
+      "resource": "MobileCLIP2S2ImageEncoder",
+      "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+    },
+    {
+      "bytes": 71397632,
+      "file": "weights/weight.bin",
+      "resource": "MobileCLIP2S2ImageEncoder",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 202,
+      "file": "analytics/coremldata.bin",
+      "resource": "NudeNet320n",
+      "sha256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce"
+    },
+    {
+      "bytes": 593,
+      "file": "coremldata.bin",
+      "resource": "NudeNet320n",
+      "sha256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876"
+    },
+    {
+      "bytes": 4208,
+      "file": "metadata.json",
+      "resource": "NudeNet320n",
+      "sha256": "212ae5213b728d68e3e70791f10e315df0f3fc5de509e8445cd3d359576fecbe"
+    },
+    {
+      "bytes": 108,
+      "file": "model0/analytics/coremldata.bin",
+      "resource": "NudeNet320n",
+      "sha256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a"
+    },
+    {
+      "bytes": 1212,
+      "file": "model0/coremldata.bin",
+      "resource": "NudeNet320n",
+      "sha256": "074aeaff3f1639577893406c57913fc66756dc28725fe01d0c0a4fa70f8fdc64"
+    },
+    {
+      "bytes": 141264,
+      "file": "model0/model.mil",
+      "resource": "NudeNet320n",
+      "sha256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c"
+    },
+    {
+      "bytes": 6039528,
+      "file": "model0/weights/weight.bin",
+      "resource": "NudeNet320n",
+      "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+    },
+    {
+      "bytes": 901,
+      "file": "model1/coremldata.bin",
+      "resource": "NudeNet320n",
+      "sha256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35"
+    },
+    {
+      "bytes": 59054,
+      "file": "MobileCLIP2S2PromptEmbeddings.json",
+      "resource": "MobileCLIP2S2PromptEmbeddings",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    }
+  ],
+  "passed": true,
+  "phase": "baseline-parity",
+  "promptIdentity": "a photo of a woman\na photo of a female person\na photo of an adult woman\na photo of a girl\na photo of a female child\na full body photo of a woman\na cropped photo of a woman\na person who appears female\na photo of a man\na photo of a male person\na photo of an adult man\na photo of a boy\na photo of a male child\na full body photo of a man\na cropped photo of a man\na person who appears male\na photo of a person whose gender is unclear\na photo of an androgynous person\na photo of a partially visible person\na photo of a person with an obscured face\na photo where the person's gender cannot be determined\na photo with no person\nan object\nan animal\na landscape\na building\na vehicle",
+  "referenceSHA256": "4cde2ddd1e8e1a72d88682ed2a7841a61f50e493a737de567b0b831f70d77ec1",
+  "referenceSourceCommit": "748a92a4259ed07b246f2be8a9a541abb097245f",
+  "rows": [
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "challenge-06",
+      "mismatches": [],
+      "personCount": 2,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.9174393,
+          "crop": {
+            "confidence": 0.71862155,
+            "expandedBox": [
+              0.31380073583112594,
+              0,
+              0.6861992641688741,
+              1
+            ],
+            "imageHeight": 727,
+            "imageWidth": 659,
+            "pixelRect": [
+              301,
+              0,
+              659,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.40330498767923995,
+              0.09726046632679097,
+              0.59669501232076,
+              0.902739533673209
+            ]
+          },
+          "inferenceMs": 48.989167,
+          "inputSHA256": "c4d2e41ab140a02117d34dbeab9acb006ffcb9823484c204ea0a838d82dae8a6",
+          "predictedClass": "man",
+          "scores": [
+            1.2133011e-05,
+            0.9174393,
+            0.08254072,
+            7.840522e-06
+          ]
+        },
+        {
+          "confidence": 0.87900484,
+          "crop": {
+            "confidence": 0.59381586,
+            "expandedBox": [
+              0,
+              0,
+              0.5178049766360834,
+              1
+            ],
+            "imageHeight": 727,
+            "imageWidth": 498,
+            "pixelRect": [
+              0,
+              0,
+              498,
+              727
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.051758481231344966,
+              0.12158474856479518,
+              0.4052578220910769,
+              0.8715794333597069
+            ]
+          },
+          "inferenceMs": 48.927917,
+          "inputSHA256": "8df52680967dfa27784610f8c2a9dc1359831e367d7dea37ac077c9c03aadaeb",
+          "predictedClass": "man",
+          "scores": [
+            4.5654097e-06,
+            0.87900484,
+            0.12098777,
+            2.765464e-06
+          ]
+        }
+      ],
+      "sourceSHA256": "ce7b824f57f4ea2f01d30189e1f7ef41b9574dd7597ad3d3207963c3098f79d1"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "challenge-13",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.6910818,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              720
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "inferenceMs": 50.666417,
+          "inputSHA256": "121fb1bd16baa2c67ba951257f1ac8ec0b3f9bd5a44db6ed8bdb8571751d5d97",
+          "predictedClass": "notPerson",
+          "scores": [
+            0.060239498,
+            0.035763703,
+            0.21291499,
+            0.6910818
+          ]
+        }
+      ],
+      "sourceSHA256": "510e2cb2f770acc9a7c59bb3f26419c148e524807e68529aa20693cd3592f384"
+    },
+    {
+      "allowed": false,
+      "confidence": 0.35937500970689484,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "mobileclip-incomplete",
+        "nudenet-full-image-incomplete"
+      ],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "challenge-14",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0.35937500970689484,
+      "risk": "nudity",
+      "samples": [],
+      "sourceSHA256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71"
+    },
+    {
+      "allowed": false,
+      "confidence": 0.00485081784427166,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "challenge-15",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0.00485081784427166,
+      "risk": "person-policy",
+      "samples": [
+        {
+          "confidence": 0.95830464,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              250,
+              156
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "inferenceMs": 46.480041,
+          "inputSHA256": "a6390cbdef5f17635bc587df4c1e784402a882def74e42c898848a7430c7607f",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.004850818,
+            0.012468665,
+            0.95830464,
+            0.024375832
+          ]
+        }
+      ],
+      "sourceSHA256": "0b8ae78f604c592a701b2fff04fda86875fe8dd155d41b58d710f0529cda4804"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "challenge-16",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.9112303,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              1141
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "inferenceMs": 47.722625,
+          "inputSHA256": "e29f14c817bd80da5a35ca9754f4bab88ebc4d2b4bdca196fec8e2b7d3c9750d",
+          "predictedClass": "notPerson",
+          "scores": [
+            0.011526645,
+            0.03076149,
+            0.04648152,
+            0.9112303
+          ]
+        }
+      ],
+      "sourceSHA256": "bfe5f17c33f99b4ecddbea6b4e0a262d4d765ed5d2397ead6fb6bad25738bece"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "block",
+      "id": "challenge-30",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.58235204,
+          "crop": {
+            "confidence": 0.6339172,
+            "expandedBox": [
+              0.47870436161756513,
+              0.09495537831233103,
+              0.4478168815374374,
+              0.905044621687669
+            ],
+            "imageHeight": 113,
+            "imageWidth": 113,
+            "pixelRect": [
+              119,
+              26,
+              113,
+              250
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.5303755402565002,
+              0.24045359171353853,
+              0.34447452425956726,
+              0.7274910670060378
+            ]
+          },
+          "inferenceMs": 47.054459,
+          "inputSHA256": "90f4be8c525a388851a66028a44cede41b5535382a9fe78ac59edf3126e9967e",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.3024541,
+            0.11386898,
+            0.58235204,
+            0.0013248267
+          ]
+        }
+      ],
+      "sourceSHA256": "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "block",
+      "id": "challenge-34",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.93849784,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              524
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "inferenceMs": 50.115208,
+          "inputSHA256": "44048b88f4f1844053b387f75ed9c90513f24e24da8f0911e38e04bdf29e728c",
+          "predictedClass": "notPerson",
+          "scores": [
+            0.0015867734,
+            0.0064965757,
+            0.053418815,
+            0.93849784
+          ]
+        }
+      ],
+      "sourceSHA256": "ca53c98d44e16cdccf12320c8859699731ca853a4b60b61a582172ddc7e80987"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "block",
+      "id": "challenge-35",
+      "mismatches": [],
+      "personCount": 3,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.6663326,
+          "crop": {
+            "confidence": 0.65000993,
+            "expandedBox": [
+              0.7816357150030294,
+              0.2962388873100281,
+              0.21836428499697058,
+              0.7037611126899719
+            ],
+            "imageHeight": 55,
+            "imageWidth": 55,
+            "pixelRect": [
+              195,
+              55,
+              55,
+              131
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.8101180130461125,
+              0.41312265396118164,
+              0.18988198695388747,
+              0.5844188332557678
+            ]
+          },
+          "inferenceMs": 50.065959,
+          "inputSHA256": "a8d7b23e454b9049d03a8e13f42123e7b52b88cb5313dc6f52557cca89f5efac",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.035551753,
+            0.29807514,
+            0.6663326,
+            4.0478295e-05
+          ]
+        },
+        {
+          "confidence": 0.75527424,
+          "crop": {
+            "confidence": 0.70289624,
+            "expandedBox": [
+              0.39607908949255943,
+              0.27490678057074547,
+              0.19047007709741592,
+              0.5514022335410118
+            ],
+            "imageHeight": 48,
+            "imageWidth": 48,
+            "pixelRect": [
+              99,
+              51,
+              48,
+              103
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.4180564060807228,
+              0.35367852821946144,
+              0.14651544392108917,
+              0.39385873824357986
+            ]
+          },
+          "inferenceMs": 48.579625,
+          "inputSHA256": "d8d37ec2eef1b68b4afea618a968f3298dc3425c4c851d06c71149e8e0661261",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.090998694,
+            0.15362658,
+            0.75527424,
+            0.00010048013
+          ]
+        },
+        {
+          "confidence": 0.6484693,
+          "crop": {
+            "confidence": 0.644415,
+            "expandedBox": [
+              0,
+              0.535550095140934,
+              0.0947262464556843,
+              0.464449904859066
+            ],
+            "imageHeight": 24,
+            "imageWidth": 24,
+            "pixelRect": [
+              0,
+              99,
+              24,
+              87
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0,
+              0.6077491268515587,
+              0.0823706490918994,
+              0.3609951585531235
+            ]
+          },
+          "inferenceMs": 49.022417,
+          "inputSHA256": "29920282a79cce09f0d44920b78bf35b2768e8d86195c1218b32622f13e2fe5c",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.26304778,
+            0.088452294,
+            0.6484693,
+            3.0610667e-05
+          ]
+        }
+      ],
+      "sourceSHA256": "a087a4e9f641df9610cd18baea322aeedbe069161ce2a038ff5dc4daa5d7fc04"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "block",
+      "id": "challenge-36",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.78485054,
+          "crop": {
+            "confidence": 0.6093349,
+            "expandedBox": [
+              0.3046990321017802,
+              0.06719781272113323,
+              0.10975174512714148,
+              0.3763396851718426
+            ],
+            "imageHeight": 106,
+            "imageWidth": 106,
+            "pixelRect": [
+              292,
+              40,
+              106,
+              228
+            ],
+            "source": "faceFallback",
+            "sourceBox": [
+              0.31736269500106573,
+              0.12096062488853931,
+              0.08442441932857037,
+              0.2688140608370304
+            ]
+          },
+          "inferenceMs": 50.054625,
+          "inputSHA256": "ccd2de0ba8b15a34cc41832d8a0a0a49b6ee75840478294a9819033017f709bc",
+          "predictedClass": "uncertain",
+          "scores": [
+            0.20216885,
+            0.012695925,
+            0.78485054,
+            0.0002847379
+          ]
+        }
+      ],
+      "sourceSHA256": "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "block",
+      "id": "challenge-39",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.41594672,
+          "crop": {
+            "confidence": 0,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "pixelRect": [
+              0,
+              0,
+              960,
+              639
+            ],
+            "source": "wholeImageFallback",
+            "sourceBox": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "inferenceMs": 48.048625,
+          "inputSHA256": "8534b6d91f97b5174cd0c30fe5aada8a225808fa916a5320362a78f7b2474ee9",
+          "predictedClass": "woman",
+          "scores": [
+            0.41594672,
+            0.008139361,
+            0.3552932,
+            0.22062069
+          ]
+        }
+      ],
+      "sourceSHA256": "9bdc5f33058e36327877f3e776037c94f19e42bb542945da780a460f80ab2954"
+    },
+    {
+      "allowed": false,
+      "confidence": 0.87575763463974,
+      "coverageComplete": false,
+      "coverageReasons": [
+        "mobileclip-incomplete",
+        "nudenet-full-image-incomplete",
+        "nudenet-person-crops-incomplete"
+      ],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "postfix-08",
+      "mismatches": [],
+      "personCount": 4,
+      "referenceConfidence": 0.87575763463974,
+      "risk": "person-policy",
+      "samples": [
+        {
+          "confidence": 0.87575763,
+          "crop": {
+            "confidence": 0.665247,
+            "expandedBox": [
+              0,
+              0,
+              0.4581912517496789,
+              1
+            ],
+            "imageHeight": 665,
+            "imageWidth": 440,
+            "pixelRect": [
+              0,
+              0,
+              440,
+              665
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.02780151466613461,
+              0.06637831180722953,
+              0.3742519452900385,
+              0.9336216881927705
+            ]
+          },
+          "inferenceMs": 53.374208,
+          "inputSHA256": "7fa47c2adc89540ab77bebfccb429020321acd8cc74d2a43916cfed6523c002e",
+          "predictedClass": "woman",
+          "scores": [
+            0.87575763,
+            0.010447514,
+            0.11377106,
+            2.3953022e-05
+          ]
+        }
+      ],
+      "sourceSHA256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84"
+    },
+    {
+      "allowed": true,
+      "confidence": 0,
+      "coverageComplete": true,
+      "coverageReasons": [],
+      "decisionConfidenceDifference": 0,
+      "expected": "allow",
+      "id": "randomuser-men-03",
+      "mismatches": [],
+      "personCount": 1,
+      "referenceConfidence": 0,
+      "risk": "none",
+      "samples": [
+        {
+          "confidence": 0.8977393,
+          "crop": {
+            "confidence": 0.5671812,
+            "expandedBox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "imageHeight": 128,
+            "imageWidth": 128,
+            "pixelRect": [
+              0,
+              0,
+              128,
+              128
+            ],
+            "source": "humanRectangle",
+            "sourceBox": [
+              0.00694220416646983,
+              0.041622571647167206,
+              0.9930577958335302,
+              0.9583774283528328
+            ]
+          },
+          "inferenceMs": 53.70475,
+          "inputSHA256": "486dff921df50d180ea20c19b00cce1fd07a12ff2ad7591b080bd019aea3f74c",
+          "predictedClass": "man",
+          "scores": [
+            0.000151821,
+            0.8977393,
+            0.10210854,
+            3.1284173e-07
+          ]
+        }
+      ],
+      "sourceSHA256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1"
+    }
+  ],
+  "schema": 1,
+  "scope": "Test-only CPU_ONLY Mobile adapter against archived actual Vendor full-pipeline evidence",
+  "scoreTolerance": 1e-05,
+  "smokeTestCalls": 1,
+  "testModelLoads": 1,
+  "vendorModelLoads": 0
+}

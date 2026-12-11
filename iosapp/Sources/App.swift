@@ -11,7 +11,17 @@ struct HTTrailiOSApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootTabView()
+            Group {
+                #if DEBUG
+                if UserDefaults.standard.bool(forKey: "purelineLab") {
+                    NavigationStack { PurelineFilteringLabView() }
+                } else {
+                    RootTabView()
+                }
+                #else
+                RootTabView()
+                #endif
+            }
                 .environmentObject(model)
                 .environmentObject(vpn)
                 .preferredColorScheme(.dark)
@@ -179,7 +189,7 @@ extension View {
 
 /// Mobile-idiomatic layout that exposes the **same feature set** as the macOS
 /// app: Capture, Compose, Rules, Realtime, Setup, plus the downstream classifier.
-struct RootTabView: View {
+struct AdvancedToolsTabView: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         TabView(selection: $model.selectedTab) {

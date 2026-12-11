@@ -1,0 +1,44 @@
+{
+  "stage": "production-numerical-verify",
+  "status": "failed",
+  "started_utc": "2026-11-27T14:40:21.786855+00:00",
+  "free_before_bytes": 4811354112,
+  "estimated_increment_bytes": 629145600,
+  "swap_and_concurrency_margin_bytes": 2306867200,
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/bin/python",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-source/tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+        "--checkpoint",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/checkpoint/mobileclip2_s2.pt",
+        "--output",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/converted-production",
+        "--export-method",
+        "trace",
+        "--precision",
+        "float16",
+        "--deployment-target",
+        "iOS17"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/bin/python",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-source/tools/MobileCLIPConversion/verify_conversion.py",
+        "--checkpoint",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/checkpoint/mobileclip2_s2.pt",
+        "--models",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/converted-production",
+        "--output",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-verification.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "checkpoint_sha256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f",
+  "error": "conversion or verification command failed",
+  "finished_utc": "2026-11-27T14:40:53.334623+00:00",
+  "free_after_bytes": 4509433856
+}

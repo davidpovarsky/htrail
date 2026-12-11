@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "passed": true,
+  "at": "2026-12-02T17:11:21.746236+00:00",
+  "container": "pinned-SSH local transfer on Mac",
+  "container_sha256": "bf3f0080315d18c197ded3f4784fff59ee7be4f201bc4f4e68297ef46d31d524",
+  "inventory_entries_matched": 499,
+  "container_members": 501,
+  "payload_bytes": 803755634,
+  "member_hashes_modes_ids_mtimes_match": true,
+  "encrypted_remote_restore": false,
+  "local_retirement_permitted": false
+}

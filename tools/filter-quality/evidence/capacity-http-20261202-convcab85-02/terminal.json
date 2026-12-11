@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T18:03:59.081947+00:00",
+  "unit": "pureline-capacity-http-20261202-convcab85-02",
+  "show_returncode": 0,
+  "show_stderr": "",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "[not set]",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-capacity-http-20261202-convcab85-02.service",
+  "cgroup_exists": false,
+  "cgroup_processes": [],
+  "matching_processes": [],
+  "terminal": true
+}

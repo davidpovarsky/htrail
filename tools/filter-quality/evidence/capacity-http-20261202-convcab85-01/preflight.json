@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:50:56.246903+00:00",
+  "owner": "/root/network",
+  "source": "636af9fe7cafa6862589a012347863c3f2d5811a",
+  "source_base": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+  "plan_sha256": "a6b5a01ff52ca2385028ec3c5ac2cc144789a421a8ca63426a9c6a49fc18246f",
+  "file_bindings_verified": 66,
+  "ports": {
+    "18082": "available",
+    "18083": "available"
+  },
+  "unit_before": {
+    "MainPID": "0",
+    "LoadState": "not-found",
+    "ActiveState": "inactive"
+  },
+  "uid": 1000,
+  "disk": {
+    "total": 258906374144,
+    "used": 255513681920,
+    "free": 3375915008
+  },
+  "memory_available": "MemAvailable:   14133584 kB",
+  "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=485341218\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=397190609\n",
+  "cpu_pressure": "some avg10=0.84 avg60=0.38 avg300=1.08 total=14509282472\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "cpu_mapping": "CPU CORE SOCKET ONLINE\n  0    0      0    yes\n  1    1      0    yes\n  2    0      0    yes\n  3    1      0    yes\n",
+  "matching_pureline_model_jobs": [],
+  "passed": true
+}

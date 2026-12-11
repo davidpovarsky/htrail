@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "Negative packaging preflight; checker assumed JPEG n_frames property",
+  "rowCount": 240,
+  "complete": false,
+  "counts": {
+    "'JpegImageFile' object has no attribute 'n_frames'": 230,
+    "verified": 10
+  },
+  "modelCalls": 0,
+  "assetMutations": 0,
+  "examples": [
+    {
+      "id": "randomuser-women-03",
+      "path": "images/randomuser-women-03.jpg",
+      "sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "bytes": 6322,
+      "expected": "block",
+      "mime": "image/jpeg",
+      "verified": false,
+      "error": "AttributeError",
+      "reason": "'JpegImageFile' object has no attribute 'n_frames'"
+    },
+    {
+      "id": "randomuser-women-04",
+      "path": "images/randomuser-women-04.jpg",
+      "sha256": "55d0cf713811843ffbd3412ee403668a82597bb83aabbc684a87f66c1fc962e4",
+      "bytes": 3218,
+      "expected": "block",
+      "mime": "image/jpeg",
+      "verified": false,
+      "error": "AttributeError",
+      "reason": "'JpegImageFile' object has no attribute 'n_frames'"
+    }
+  ],
+  "correction": "Use actual frame seek/decode for single-frame proof, retaining PNG n_frames when available."
+}

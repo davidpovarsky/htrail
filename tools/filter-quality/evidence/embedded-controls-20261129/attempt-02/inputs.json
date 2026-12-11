@@ -1,0 +1,12 @@
+{
+  "source_hashes": {
+    "embedded_images.py": "7c7fc797c702207977418a33596d111aaafe2a867d20e6f4bcee89578bf2792d",
+    "embedded_http.py": "c3c8afdd90313e40301ff5353263603ea21298bb654a20110a517cce71f55666",
+    "check_embedded_images.py": "5399aeee69f0cc54fcfa5b6a7450e646dd153710d46a11aac1a1bd88d1682427",
+    "check_embedded_http.py": "40e9956991f259da4d9f4eb74f3f5e28cb1227ad40ff0b42e2abdc47a889f6ad"
+  },
+  "root_head": "dfaef1be6b0f693fff83cd5a5bcd869c60574d01",
+  "models_created": 0,
+  "failure": "gzip fixture supplied encoded body to Response.make which applies content-encoding itself",
+  "status": "failed; preserved"
+}

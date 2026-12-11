@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source_commit": "19bfc845093ba5a33d8e04d1c47de0564b974234",
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/approved-zero-plan.json",
+      "file": "approved-zero-plan.json",
+      "bytes": 4428,
+      "sha256": "ad8026e7baa44f97bb49155e0465bdb8fa67f6e9f55aa99215c88f3886c4777a"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-dispatch.json",
+      "file": "zero-dispatch.json",
+      "bytes": 2047,
+      "sha256": "ec4490b330e340a370801d264f853f702f7b4f3fb9025f44516a200d2347fa61"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen.stdout.log",
+      "file": "zero-screen.stdout.log",
+      "bytes": 687,
+      "sha256": "c5b705493d7e098eaa4552754a76034ad1e622a3cf5ef8ac206d8bb408c4fbe6"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen.stderr.log",
+      "file": "zero-screen.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-failed-unit-before-reset.json",
+      "file": "zero-failed-unit-before-reset.json",
+      "bytes": 308,
+      "sha256": "e3234e567c4c5bfc5f16b28b6ff6e8521479755a90dd88381e5b485399453c46"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-cleanup.json",
+      "file": "zero-cleanup.json",
+      "bytes": 605,
+      "sha256": "b33f1eb4058211f1593ea7b404bf900c7c0e8c2262bb9908db5a15fdc490b47f"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen/receipt.json",
+      "file": "receipt.json",
+      "bytes": 3401,
+      "sha256": "358a47cebd8f1b3b23f4a6132a163963a06f30ce379eea9455c86c2c445e2acd"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen/events.jsonl",
+      "file": "events.jsonl",
+      "bytes": 1514,
+      "sha256": "5d4cb234d1ab1989ad57752811ce840989df49bc3702eb130ffae6b229df9451"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/zero-screen/candidate-zero.embedding.npy",
+      "file": "candidate-zero.embedding.npy",
+      "bytes": 2176,
+      "sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49"
+    }
+  ],
+  "retained_candidate_graph": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/official-image-mixed-fp16-fp32-logits.onnx",
+  "candidate_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "numerical_screen_passed": false,
+  "image_calls": 0,
+  "forward_attempts": 1,
+  "production_activation": false
+}

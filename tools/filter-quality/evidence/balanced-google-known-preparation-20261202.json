@@ -1,0 +1,10 @@
+{
+  "scope": "No-model known-suite preparation",
+  "controls": {
+    "exit_code": 0,
+    "tests": 8
+  },
+  "preflight_01": "{\"rc\": 1, \"out\": \"\", \"err\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/qualify_balanced_known_google.py\\\", line 267, in <module>\\n    raise SystemExit(main())\\n                     ^^^^^^\\n  File \\\"/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/qualify_balanced_known_google.py\\\", line 138, in main\\n    proofs, loaded = verify_plan(plan)\\n                     ^^^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/qualify_balanced_known_google.py\\\", line 116, in verify_plan\\n    raise ValueError(\\\"fixture-missing-or-changed:\\\" + name + \\\":\\\" + row[\\\"id\\\"])\\nValueError: fixture-missing-or-changed:fourth34:fourth-02\\n\"}",
+  "model_sessions": 0,
+  "model_forwards": 0
+}

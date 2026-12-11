@@ -64,6 +64,24 @@ jobs:
       - name: Verify pinned classifier source
         run: test "$(git -C Vendor/AI-Image-Classifier rev-parse HEAD)" = "5291eedb9b46fa978e36ccec4f5504b017afe809"
 
+      - name: Set up pinned WireGuard Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+
+      - name: Expose pinned Go to Xcode
+        shell: bash
+        run: |
+          go_root="$(go env GOROOT)"
+          test "$(go env GOVERSION)" = 'go1.26.5'
+          # project.yml passes this absolute path to --go, independent of Xcode's PATH.
+          bridge_root="$HOME/toolchains/go1.26.5"
+          mkdir -p "$HOME/toolchains"
+          test -e "$bridge_root" || ln -s "$go_root" "$bridge_root"
+          test "$(PATH=/usr/bin:/bin "$bridge_root/bin/go" env GOVERSION)" = 'go1.26.5'
+          PATH=/usr/bin:/bin "$bridge_root/bin/go" version
+
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -220,6 +238,8 @@ jobs:
           github_token: ${{ github.token }}
       - name: Prepare verified image-filter models
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           chmod +x scripts/prepare_image_filter_models.sh
           scripts/prepare_image_filter_models.sh
@@ -341,20 +361,26 @@ jobs:
           mkdir -p "$BUILD_DIR/logs"
           cd iosapp
           xcodegen generate
+          # Reuse the exact ten-pin graph qualified by the local 802 build.
+          lock_path="HTTrailiOS.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          mkdir -p "$(dirname "$lock_path")"
+          cp DependencyPins/Package.resolved "$lock_path"
+          python3 ../scripts/verify_native_svg_dependency.py --project-directory . \
+            --receipt "$BUILD_DIR/logs/xcode-dependency-lock.json"
           xcodebuild -project HTTrailiOS.xcodeproj -target HTTrailiOS \
             -configuration Release -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
             HTTRAIL_APP_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER" \
             HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER="$TUNNEL_PROFILE_SPECIFIER" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            -showBuildSettings | tee "$BUILD_DIR/logs/app-signing-build-settings.log"
+            -onlyUsePackageVersionsFromResolvedFile -showBuildSettings | tee "$BUILD_DIR/logs/app-signing-build-settings.log"
           xcodebuild -project HTTrailiOS.xcodeproj -target PacketTunnel \
             -configuration Release -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
             HTTRAIL_APP_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER" \
             HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER="$TUNNEL_PROFILE_SPECIFIER" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            -showBuildSettings | tee "$BUILD_DIR/logs/tunnel-signing-build-settings.log"
+            -onlyUsePackageVersionsFromResolvedFile -showBuildSettings | tee "$BUILD_DIR/logs/tunnel-signing-build-settings.log"
           grep -F "PRODUCT_BUNDLE_IDENTIFIER = $APP_BUNDLE_ID" "$BUILD_DIR/logs/app-signing-build-settings.log"
           grep -F "DEVELOPMENT_TEAM = $TEAM_ID" "$BUILD_DIR/logs/app-signing-build-settings.log"
           grep -F "PROVISIONING_PROFILE_SPECIFIER = $APP_PROFILE_SPECIFIER" "$BUILD_DIR/logs/app-signing-build-settings.log"
@@ -374,10 +400,10 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          xcodebuild -resolvePackageDependencies \
+          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
             -project iosapp/HTTrailiOS.xcodeproj -scheme HTTrailiOS \
             -derivedDataPath "$BUILD_DIR/DerivedData"
-          xcodebuild archive \
+          xcodebuild archive -onlyUsePackageVersionsFromResolvedFile \
             -project iosapp/HTTrailiOS.xcodeproj -scheme HTTrailiOS \
             -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$BUILD_DIR/HTTrailiOS.xcarchive" \

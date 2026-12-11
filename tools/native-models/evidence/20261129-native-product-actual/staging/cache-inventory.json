@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-29T00:19:35.236840+00:00",
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 429076492   7738880    99% 6527770 77388800    8%   /System/Volumes/Data\n",
+  "items": [
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation",
+      "exists": true,
+      "symlink": false,
+      "ownerUID": 501,
+      "duExit": 0,
+      "kib": 143988,
+      "referencingCommands": [],
+      "children": [
+        "TestResults",
+        "SDKStatCaches.noindex",
+        "SourcePackages",
+        "SDKExplicitPrecompiledModules",
+        "Logs",
+        "ModuleCache.noindex",
+        "CompilationCache.noindex",
+        "Build",
+        "info.plist"
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/CoreNative",
+      "exists": true,
+      "symlink": false,
+      "ownerUID": 501,
+      "duExit": 0,
+      "kib": 410476,
+      "referencingCommands": [],
+      "children": [
+        "manifest.pif",
+        ".lock",
+        "artifacts",
+        "workspace-state.json",
+        "out",
+        "checkouts",
+        "CACHEDIR.TAG",
+        "repositories",
+        ".buildSystem_debug",
+        "debug"
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Remote",
+      "exists": true,
+      "symlink": false,
+      "ownerUID": 501,
+      "duExit": 0,
+      "kib": 343224,
+      "referencingCommands": [],
+      "children": [
+        "SourcePackages",
+        "Logs",
+        "Build",
+        "info.plist"
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/WireGuard",
+      "exists": true,
+      "symlink": false,
+      "ownerUID": 501,
+      "duExit": 0,
+      "kib": 305412,
+      "referencingCommands": [],
+      "children": [
+        "iphoneos",
+        "_gomodcache",
+        ".build.lock",
+        "_toolchains",
+        "iphonesimulator"
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128",
+      "exists": true,
+      "symlink": false,
+      "ownerUID": 501,
+      "duExit": 0,
+      "kib": 68848,
+      "referencingCommands": [],
+      "children": [
+        "ModuleCache"
+      ]
+    }
+  ]
+}

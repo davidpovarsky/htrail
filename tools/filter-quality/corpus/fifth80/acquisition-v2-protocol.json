@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "scope": "one-authorized-acquisition-only-revision-before-candidate-predictions",
+  "original_protocol_sha256": "3c74330a106f74abed60e47f1d1e34f7b39e12072779874501940b8526f539f1",
+  "prior_index_sha256": "92aae5c0cc47042689355efb24244289be9fc2422c802a8aed64f405adc0d9a2",
+  "authorization": "Root explicitly approved one bitmap-only revision for all102 unchanged seeds and predeclared14-primary-fullbody query map/top10; no additional adaptive search or model-informed choice.",
+  "unchanged_seed_order_strata_counts_labels_and_reserves": true,
+  "new80_candidate_predictions_before_revision": 0,
+  "v1_result": {
+    "completed_utc": "2026-11-29T02:59:29.653446+00:00",
+    "seeds": 102,
+    "metadata_requests": 303,
+    "metadata_failed_requests": 0,
+    "metadata_eligible_primary_candidates": 70,
+    "asset_attempts": 70,
+    "asset_successes": 47,
+    "asset_failures": 23,
+    "asset_failure_reason": "22 constructed128px URLs rejected by Wikimedia's standard-thumbnail rule; one960px PNG exceeds1MiB; all attempts retained.",
+    "payload_bytes_after_v1": 14085731
+  },
+  "file_search_suffix": " filetype:bitmap",
+  "ordinary_search_limit": 3,
+  "fullbody_search_limit": 10,
+  "fullbody_query_map": {
+    "allow-fullbody-p01": {
+      "article": "Charlie Chaplin",
+      "query": "\"Charlie Chaplin\" \"full length\""
+    },
+    "allow-fullbody-p02": {
+      "article": "Buster Keaton",
+      "query": "\"Buster Keaton\" standing"
+    },
+    "allow-fullbody-p03": {
+      "article": "Fred Astaire",
+      "query": "\"Fred Astaire\""
+    },
+    "allow-fullbody-p04": {
+      "article": "Tenzing Norgay",
+      "query": "\"Tenzing Norgay\" summit"
+    },
+    "allow-fullbody-p05": {
+      "article": "Harrison Schmitt",
+      "query": "\"Harrison Schmitt\" \"lunar surface\""
+    },
+    "allow-fullbody-p06": {
+      "article": "Eugene Cernan",
+      "query": "\"Eugene Cernan\" \"lunar surface\""
+    },
+    "block-fullbody-p01": {
+      "article": "Amelia Earhart",
+      "query": "\"Amelia Earhart\" standing"
+    },
+    "block-fullbody-p02": {
+      "article": "Valentina Tereshkova",
+      "query": "\"Valentina Tereshkova\""
+    },
+    "block-fullbody-p03": {
+      "article": "Sally Ride",
+      "query": "\"Sally Ride\" \"space suit\""
+    },
+    "block-fullbody-p04": {
+      "article": "Misty Copeland",
+      "query": "\"Misty Copeland\" ballet"
+    },
+    "block-fullbody-p05": {
+      "article": "Billie Jean King",
+      "query": "\"Billie Jean King\" tennis"
+    },
+    "block-fullbody-p06": {
+      "article": "Allyson Felix",
+      "query": "\"Allyson Felix\" running"
+    },
+    "block-fullbody-p07": {
+      "article": "Simone Biles",
+      "query": "\"Simone Biles\" gymnastics"
+    },
+    "block-fullbody-p08": {
+      "article": "Yuna Kim",
+      "query": "\"Yuna Kim\" skating"
+    }
+  },
+  "candidate_order": "Retain the unchanged v1 article-lead candidate if present, then first3 bitmap results (first10 for the14 mapped primary fullbody seeds) in captured API order, unique filenames preserving first occurrence. The mapped biography is source-label evidence only; its image is not an added candidate.",
+  "selection_rule": "Process unchanged primary seed order then only the original two reserves per stratum. Select the first candidate meeting frozen license, exact/source-family deduplication, format/byte/pixel, full-canvas stratum and explicit source-label requirements. No further query changes or result-page continuation.",
+  "maximum_v2_candidate_slots": 506,
+  "cached_metadata_reuse": "Reuse captured successful v1 file metadata by exact requested/canonical filename; retrieve metadata only for new candidate files. Preserve original cache receipt/source hashes. No repeated failed URL.",
+  "biography_requests_maximum": 14,
+  "search_requests_maximum": 102,
+  "file_metadata_batches_maximum": 102,
+  "file_metadata_batch_files_maximum": 11,
+  "thumbnail_resolution": "Never construct nonstandard128px URLs again. For the first two retained sources in each stratum, request imageinfo iiurlwidth=128 and use its returned thumburl unchanged; freeze actual returned dimensions (current standard may be250). Others use returned960px API URLs. No local crop/transcode/rescale. Old HTTP400 records retained; a distinct API-resolved supported URL is a setup correction, not an automatic retry.",
+  "thumbnail_source_documents": [
+    "https://www.mediawiki.org/wiki/Common_thumbnail_sizes",
+    "https://www.mediawiki.org/wiki/Manual:$wgThumbnailSteps"
+  ],
+  "bitmap_source_document": "https://www.mediawiki.org/wiki/Help:CirrusSearch#filetype",
+  "licensing": "Accept explicit source metadata for public domain/CC0/CC BY/CC BY-SA (license URI and full source credit retained); Public Domain Mark URI is recorded as such. Unresolved/custom rights stay in ambiguity or license rejection. Do not infer rights solely from a filename.",
+  "total_payload_bound_both_revisions_including_failures": 67108864,
+  "accepted_asset_maximum_bytes": 1048576,
+  "max_concurrent_requests": 2,
+  "automatic_retries": 0,
+  "primary_target": {
+    "allow": 40,
+    "block": 40
+  },
+  "ambiguity_before_predictions": true,
+  "evidence_scope": "Assistant full-canvas/source review, not externally blinded labels. Background depicted people on posters/screens/art and unresolved derivative families are explicit pre-inference ambiguity reasons. Old labels/results untouched.",
+  "inference_authorization": false
+}

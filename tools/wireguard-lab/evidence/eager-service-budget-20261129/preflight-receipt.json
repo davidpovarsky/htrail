@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "prepared_utc": "2026-11-29T03:48:28.577518+00:00",
+  "runtime_source_commit": "079f3adf277f123d00b2cdf5c18ffc3ef3cd7134",
+  "runtime_identity": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867",
+  "model_calls": 0,
+  "model_sessions": 0,
+  "source_image_bytes_read": 0,
+  "rows": 240,
+  "changed_delivery_rows_from_previous_v6": 0,
+  "changed_placeholder_rows_from_previous_v6": 0,
+  "quality_acceptance_passed": false,
+  "quality_new_regressions": [
+    "randomuser-men-03"
+  ],
+  "superseded_review_plan_sha256": "f4b89993baac238ba98f59ca041d47664ef8dbc7a3db9e4cda4e6f56134464fc",
+  "scope": "Metadata-only byte expectations and unexecuted matrix/soak review plan. No performance or quality pass.",
+  "files": [
+    {
+      "path": "tools/wireguard-lab/evidence/eager-service-budget-20261129/failure-placeholders.json",
+      "bytes": 28778,
+      "sha256": "c89f4630caf65712d25dac4c23491e72f9a5c153029438063e6be142c535ecb0"
+    },
+    {
+      "path": "tools/wireguard-lab/evidence/eager-service-budget-20261129/fixtures-public.json",
+      "bytes": 71568,
+      "sha256": "de3944951ea8c66849f28628c7d8de92a380b62f6202609f826c984327f77bf4"
+    },
+    {
+      "path": "tools/wireguard-lab/evidence/eager-service-budget-20261129/preparation-receipt.json",
+      "bytes": 11252,
+      "sha256": "5f12d00559a05c1c892ca3cea240882627f0fcbb80d220f42361f550b7525195"
+    },
+    {
+      "path": "tools/wireguard-lab/evidence/eager-service-budget-20261129/review-plan.json",
+      "bytes": 9283,
+      "sha256": "4f965360a135f54f0a7afe9d5643732ebcd3cb65c023768b806ea025461907cb"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "head": "b5649e678fc92e127fafa8efa17b55d81ecd2624",
+  "baseline": "b5649e678fc92e127fafa8efa17b55d81ecd2624",
+  "scope": "Native macOS coordinator logic with real Combine/NetworkExtension; injected backend only",
+  "excluded": [
+    "physical VPN",
+    "PacketTunnel execution",
+    "model inference",
+    "simulator UI",
+    "signing"
+  ],
+  "source_inputs": {
+    "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift": {
+      "sha256": "a9bcf60e39032a7eec7305430806c087a37a1cabe3539f038eee7363f11e4b75",
+      "bytes": 27093
+    },
+    "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift": {
+      "sha256": "662814cf2f46f0eb7af3aca66f28b1d86d919ce67faec1485c1fb1eaee6eadf3",
+      "bytes": 12010
+    },
+    "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift": {
+      "sha256": "a652e2ea599df21f365625b3c1516070713fef2b1da0c1a79c59eb4ecce8c61b",
+      "bytes": 11503
+    },
+    "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift": {
+      "sha256": "654fade024fba26749504fde984b63924c88b69f62280de4356f04343454ef35",
+      "bytes": 4681
+    },
+    "iosapp/WireGuardIntegration/App/PurelineL10n.swift": {
+      "sha256": "f77db6e39fad782dce6e554a21cf20b0f29a5c3752476163a1ae40f90c6d9f9e",
+      "bytes": 436
+    },
+    "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift": {
+      "sha256": "d7c619fc30649eecce81c0f14a01e3063372fca97555d55c5c5e618b1cc4bd29",
+      "bytes": 23115
+    }
+  },
+  "baseline_coordinator_sha256": "48c6fd863caf4061dfa3d53b4ab66f9059c77bcce8c31d6c8ae67642a191f053",
+  "candidate_coordinator_sha256": "a9bcf60e39032a7eec7305430806c087a37a1cabe3539f038eee7363f11e4b75",
+  "fixtures": {
+    "baseline": {
+      "Package.swift": {
+        "sha256": "ccd77425d149402f24e7f057e29914424cffa779323e5763eb8799f1a7b412e8",
+        "bytes": 394
+      },
+      "Sources/PurelineWireGuardValidation/PurelineVPNCoordinator.swift": {
+        "sha256": "48c6fd863caf4061dfa3d53b4ab66f9059c77bcce8c31d6c8ae67642a191f053",
+        "bytes": 27026
+      },
+      "Sources/PurelineWireGuardValidation/PurelineVPNStateFixture.swift": {
+        "sha256": "8a73aa4500636ee2158f72b0865da0812f1d07ca484bad325b06a44e3c132a40",
+        "bytes": 2880
+      },
+      "Sources/PurelineWireGuardValidation/PurelineWGStatistics.swift": {
+        "sha256": "52af008a2e217cac35bd2c63aef3283acfea2e01b80dfaeea41807d328dac7eb",
+        "bytes": 3625
+      },
+      "Sources/PurelineWireGuardValidation/PurelineFilterHealth.swift": {
+        "sha256": "654fade024fba26749504fde984b63924c88b69f62280de4356f04343454ef35",
+        "bytes": 4681
+      },
+      "Sources/PurelineWireGuardValidation/PurelineL10n.swift": {
+        "sha256": "f77db6e39fad782dce6e554a21cf20b0f29a5c3752476163a1ae40f90c6d9f9e",
+        "bytes": 436
+      },
+      "Tests/PurelineLocalReadinessHostTests/PurelineVPNLifecycleTests.swift": {
+        "sha256": "d7c619fc30649eecce81c0f14a01e3063372fca97555d55c5c5e618b1cc4bd29",
+        "bytes": 23115
+      }
+    },
+    "candidate": {
+      "Package.swift": {
+        "sha256": "ccd77425d149402f24e7f057e29914424cffa779323e5763eb8799f1a7b412e8",
+        "bytes": 394
+      },
+      "Sources/PurelineWireGuardValidation/PurelineVPNCoordinator.swift": {
+        "sha256": "a9bcf60e39032a7eec7305430806c087a37a1cabe3539f038eee7363f11e4b75",
+        "bytes": 27093
+      },
+      "Sources/PurelineWireGuardValidation/PurelineVPNStateFixture.swift": {
+        "sha256": "8a73aa4500636ee2158f72b0865da0812f1d07ca484bad325b06a44e3c132a40",
+        "bytes": 2880
+      },
+      "Sources/PurelineWireGuardValidation/PurelineWGStatistics.swift": {
+        "sha256": "52af008a2e217cac35bd2c63aef3283acfea2e01b80dfaeea41807d328dac7eb",
+        "bytes": 3625
+      },
+      "Sources/PurelineWireGuardValidation/PurelineFilterHealth.swift": {
+        "sha256": "654fade024fba26749504fde984b63924c88b69f62280de4356f04343454ef35",
+        "bytes": 4681
+      },
+      "Sources/PurelineWireGuardValidation/PurelineL10n.swift": {
+        "sha256": "f77db6e39fad782dce6e554a21cf20b0f29a5c3752476163a1ae40f90c6d9f9e",
+        "bytes": 436
+      },
+      "Tests/PurelineLocalReadinessHostTests/PurelineVPNLifecycleTests.swift": {
+        "sha256": "d7c619fc30649eecce81c0f14a01e3063372fca97555d55c5c5e618b1cc4bd29",
+        "bytes": 23115
+      }
+    }
+  }
+}

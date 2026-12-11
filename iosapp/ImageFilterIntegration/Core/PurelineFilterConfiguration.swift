@@ -38,7 +38,7 @@ public nonisolated struct PurelineFilterConfiguration: Codable, Equatable, Senda
         public var maximumTotalPixels: Int
     }
 
-    public enum OverflowAction: String, Codable, Sendable { case failOpen }
+    public enum OverflowAction: String, Codable, Sendable { case failOpen, block }
     public struct Runtime: Codable, Equatable, Sendable {
         public var maxConcurrentInference: Int
         public var maxConcurrentImageInspections: Int
@@ -98,13 +98,13 @@ public nonisolated struct PurelineFilterConfiguration: Codable, Equatable, Senda
         ),
         runtime: Runtime(
             maxConcurrentInference: 1, maxConcurrentImageInspections: 1,
-            maxQueuedImageInspections: 2, inspectionQueueOverflowAction: .failOpen,
+            maxQueuedImageInspections: 2, inspectionQueueOverflowAction: .block,
             minimumAvailableMemoryBytes: 32 * 1_024 * 1_024
         ),
         failurePolicy: FailurePolicy(
-            classifierError: .failOpen, modelUnavailable: .failOpen,
-            imageTooLarge: .failOpen, memoryPressure: .failOpen,
-            unsupportedEncoding: .failOpen
+            classifierError: .block, modelUnavailable: .block,
+            imageTooLarge: .block, memoryPressure: .block,
+            unsupportedEncoding: .block
         )
     )
 
@@ -156,6 +156,25 @@ public nonisolated enum PurelineFilterConfigurationValidator {
         require(value.schemaVersion == supportedSchemaVersion, "schemaVersion", "Unsupported schema version")
         require(!value.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && value.name.count <= 80,
                 "name", "Must contain 1...80 characters")
+        if value.enabled {
+            // An enabled product configuration cannot authorize unchecked
+            // images after an error or overload. Keep the encoded legacy enum
+            // values readable for disabled Capture configurations.
+            let failureActions: [(String, PurelineFilterConfiguration.FailureAction)] = [
+                ("classifierError", value.failurePolicy.classifierError),
+                ("modelUnavailable", value.failurePolicy.modelUnavailable),
+                ("imageTooLarge", value.failurePolicy.imageTooLarge),
+                ("memoryPressure", value.failurePolicy.memoryPressure),
+                ("unsupportedEncoding", value.failurePolicy.unsupportedEncoding)
+            ]
+            for (name, action) in failureActions {
+                require(action == .block, "failurePolicy.\(name)",
+                        "Enabled filtering requires block; failOpen could expose unchecked images")
+            }
+            require(value.runtime.inspectionQueueOverflowAction == .block,
+                    "runtime.inspectionQueueOverflowAction",
+                    "Enabled filtering requires block when inspection capacity is exhausted")
+        }
         let probabilities: [(String, Double)] = [
             ("mobileCLIP2Policy.womanMinScore", value.mobileCLIP2Policy.womanMinScore),
             ("mobileCLIP2Policy.womanMinMarginOverMan", value.mobileCLIP2Policy.womanMinMarginOverMan),
@@ -203,3 +222,4 @@ public nonisolated struct PurelineFilterRevision: Codable, Equatable, Sendable {
         self.importedFilename = importedFilename; self.validatedAt = validatedAt; self.appliedAt = appliedAt
     }
 }
+

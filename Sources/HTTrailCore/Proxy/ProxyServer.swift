@@ -42,6 +42,38 @@ public struct StreamingResponseMetadata: Sendable {
 }
 
 public typealias StreamingResponseInspectionPolicy = @Sendable (CapturedRequest, StreamingResponseMetadata) -> Int?
+/// Optional downstream policy applied before any origin response bytes reach
+/// the client. An inspection fallback is used for a size overflow, incomplete
+/// origin response, or inspector error; nil retains transparent fail-open.
+public enum StreamingResponseDisposition: Sendable {
+    case stream
+    /// Append response fields before forwarding the head, then stream every
+    /// original body byte. Existing fields (including duplicate policies) are
+    /// preserved. This does not reserve an inspection buffer or call an inspector.
+    case streamAppendingHeaders([HeaderPair])
+    /// Required filtering: withhold the head while a bounded decoded prefix
+    /// distinguishes a nonimage stream from an image that needs inspection.
+    /// These additions are applied only after a nonimage decision.
+    case probeImage(failureResponse: CapturedResponse, nonImageHeaders: [HeaderPair] = [], requiresImage: Bool = false)
+    case inspect(maximumBytes: Int, failureResponse: CapturedResponse? = nil)
+    case respond(CapturedResponse)
+}
+public typealias StreamingResponseDispositionPolicy = @Sendable (CapturedRequest, StreamingResponseMetadata) -> StreamingResponseDisposition
+/// Fixed causes for an opt-in response safety fallback. Callers can expose the
+/// cause without retaining a URL, header value, or response content.
+public enum StreamingResponseSafetyFailure: String, Sendable {
+    case advancedResponseEditing = "advanced-response-editing"
+    case inspectionUnavailable = "inspection-unavailable"
+    case inspectionIncomplete = "inspection-incomplete"
+    case inspectionFailed = "inspection-failed"
+    case prefixCapacity = "prefix-capacity"
+    case prefixLimit = "prefix-limit"
+    case prefixEncoding = "prefix-encoding"
+    case prefixDeadline = "prefix-deadline"
+}
+/// Returning a response requires safety for this request at the time of the
+/// call. Nil preserves Capture's existing editing/fail-open behavior.
+public typealias StreamingResponseFallbackPolicy = @Sendable (CapturedRequest, StreamingResponseSafetyFailure) -> CapturedResponse?
 public typealias StreamingResponseInspector = @Sendable (CapturedRequest, CapturedResponse) async throws -> CapturedResponse?
 public typealias StreamingResponseObserver = @Sendable (CapturedRequest, CapturedResponse) -> Void
 
@@ -88,6 +120,10 @@ public final class ProxyServer: @unchecked Sendable {
     /// Optional bounded response-inspection seam. A positive policy result is
     /// the maximum body bytes that may be held; nil streams immediately.
     public var streamingResponseInspectionPolicy: StreamingResponseInspectionPolicy?
+    /// Takes precedence over the legacy inspection policy when present. The
+    /// default is nil, preserving HTTrail's existing transparent behavior.
+    public var streamingResponseDispositionPolicy: StreamingResponseDispositionPolicy?
+    public var streamingResponseFallbackPolicy: StreamingResponseFallbackPolicy?
     public var streamingResponseInspector: StreamingResponseInspector?
     public var streamingResponseObserver: StreamingResponseObserver?
     public var runtimeEventHandler: (@Sendable (ProxyRuntimeEvent) -> Void)?
@@ -144,6 +180,8 @@ public final class ProxyServer: @unchecked Sendable {
         let requestInspectionBodyCap = self.requestInspectionBodyCap
         let requestCaptureBodyCap = self.requestCaptureBodyCap
         let responseInspectionPolicy = self.streamingResponseInspectionPolicy
+        let responseDispositionPolicy = self.streamingResponseDispositionPolicy
+        let responseFallbackPolicy = self.streamingResponseFallbackPolicy
         let responseInspector = self.streamingResponseInspector
         let responseObserver = self.streamingResponseObserver
         let runtimeEventHandler = self.runtimeEventHandler
@@ -167,6 +205,8 @@ public final class ProxyServer: @unchecked Sendable {
                                                   requestInspectionBodyCap: requestInspectionBodyCap,
                                                   requestCaptureBodyCap: requestCaptureBodyCap,
                                                   responseInspectionPolicy: responseInspectionPolicy,
+                                                  responseDispositionPolicy: responseDispositionPolicy,
+                                                  responseFallbackPolicy: responseFallbackPolicy,
                                                    responseInspector: responseInspector,
                                                    responseObserver: responseObserver,
                                                    runtimeEventHandler: runtimeEventHandler,

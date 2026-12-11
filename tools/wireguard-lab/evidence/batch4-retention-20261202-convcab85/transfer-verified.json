@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-02T17:00:27.911925+00:00",
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "d_povarsky",
+    "scp",
+    "-p",
+    "-o",
+    "BatchMode=yes",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-retention-01/batch4-reproducibility-20261202.tar.zst",
+    "scaleway-mac:/Users/m1/builds/_artifacts/pureline-network-batch4-convcab85-20261202/batch4-reproducibility-20261202.tar.zst"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "source": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-retention-01/batch4-reproducibility-20261202.tar.zst",
+  "mac_destination": "/Users/m1/builds/_artifacts/pureline-network-batch4-convcab85-20261202/batch4-reproducibility-20261202.tar.zst",
+  "expected_bytes": 752979738,
+  "expected_sha256": "bf3f0080315d18c197ded3f4784fff59ee7be4f201bc4f4e68297ef46d31d524",
+  "verification_returncode": 0,
+  "mac_file": {
+    "bytes": 752979738,
+    "sha256": "bf3f0080315d18c197ded3f4784fff59ee7be4f201bc4f4e68297ef46d31d524",
+    "regular": true
+  },
+  "verified": true,
+  "finished_at": "2026-12-02T17:01:17.521660+00:00"
+}

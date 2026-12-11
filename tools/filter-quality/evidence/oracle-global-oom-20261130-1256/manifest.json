@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "current-service.json",
+      "bytes": 580,
+      "sha256": "d6cfae731a11b5f9a3c83d4e479c5d5145834043aa279c96876e70bbfd292486"
+    },
+    {
+      "path": "kernel-selected.json",
+      "bytes": 3448,
+      "sha256": "6dcaf9d3476535f4b8b7e81b1e2322c665719baa0f5e99f0929d7e88c433c032"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1072,
+      "sha256": "04ae855afb8992b72c12b32cab29988a3b88e04bed8604313ddd9e3e99867052"
+    },
+    {
+      "path": "systemd-selected.json",
+      "bytes": 3683,
+      "sha256": "c9b189315ebc3f6a7f12546f3b56cbab5c05f02b3ce714d2775c9f40e6546350"
+    }
+  ]
+}

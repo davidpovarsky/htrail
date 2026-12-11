@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "dispatch_utc": "2026-11-29T02:16:53.935370+00:00",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-body-v6-replay-20261129-01.service; invocation ID: 68653e503e4447f3809671473097aa61\n",
+  "unit": "pureline-body-v6-replay-20261129-01.service",
+  "approved_plan_sha256": "4f1ff2f371496f25977e5a984f8c2e275e9f15a59f4aa3269b777823a8d06b05",
+  "review_plan_sha256": "81e0cfb37e1b903c1c85e8094ee42fbae554e8608db2948165e59f51c4dcc99e",
+  "runtime_identity": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+  "host_mem_available": 3899990016,
+  "host_memory_psi": "some avg10=0.00 avg60=0.06 avg300=0.06 total=4171515447\nfull avg10=0.00 avg60=0.04 avg300=0.04 total=3097141553\n",
+  "host_cpu_psi": "some avg10=4.22 avg60=5.29 avg300=5.27 total=88785093581\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "production_before": "MainPID=2286638\nNRestarts=2\nActiveState=active\n"
+}

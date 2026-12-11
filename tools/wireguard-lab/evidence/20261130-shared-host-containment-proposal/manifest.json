@@ -1,0 +1,34 @@
+{
+  "archived_utc": "2026-11-30T13:25:30.258145+00:00",
+  "files": [
+    {
+      "bytes": 569,
+      "path": "archive-time-proposed-budget.json",
+      "sha256": "75e3aa686bec08d7c257fc7ee9f462a3eb20bb518f681e862162d765794bbce3"
+    },
+    {
+      "bytes": 1064,
+      "path": "archive-time-read-only-observation.json",
+      "sha256": "987679110c02923451c3621f0d1621615d1e31f22373dfb25fe5c9ce1232fddf"
+    },
+    {
+      "bytes": 273,
+      "path": "copy-preparation-note.json",
+      "sha256": "47a9e017bdbe542924c237befcc256d570cf3cdf123ffd3a4ead425dd5b8b840"
+    },
+    {
+      "bytes": 12072,
+      "path": "proposal-original.md",
+      "sha256": "6cba5faffd91982a357160e6be79ad737fef7486d331c3c255bf676a78f42d6a"
+    },
+    {
+      "bytes": 1791,
+      "path": "sources.json",
+      "sha256": "c04ffcbfad504252788ffaa51523b0bfd79ee8d4ac6163385c947df45436b8b8"
+    }
+  ],
+  "payload_bytes": 15769,
+  "report_path": "docs/validation/SHARED_HOST_CONTAINMENT_PROPOSAL_2026-11-30.md",
+  "report_sha256": "eb342211e92e0dcbd9557d84fe243c9d36d81846cc9a990affbb04836de754eb",
+  "schema": 1
+}

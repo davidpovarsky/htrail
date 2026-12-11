@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-02T16:32:44.883754+00:00",
+  "source_manifest_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "source_evidence_gzip_sha256": "42ad16e73eaecfa10acf6e7df6a7a5bdb09e91ba10c2c1872a892b14cca72b86",
+  "source_evidence_gzip_bytes": 1241725,
+  "source_evidence_file_records": 413,
+  "raw_error_bodies_retained": 0,
+  "frozen_source_bundle": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/sixth80-frozen-20261202-01.tar",
+  "frozen_source_bundle_sha256": "a697881935d59ac65ce82ee65a22d0217d3c0807070b2a3f45f98e9e19665b71",
+  "frozen_source_bundle_bytes": 26327040,
+  "candidate_predictions": 0,
+  "archive_transfer_status": "Prepared locally; root owns verified external archive transfer. No source cleanup.",
+  "preparation_failures_retained": [
+    {
+      "script": "freeze_sources_01.py",
+      "reason": "Pre-freeze identity assertion exposed decoding of %3F before URL parsing. No source/sample changed; freeze_sources_02.py parses the URL before decoding its path and verified all80 canonical-original identities."
+    }
+  ],
+  "provenance_relative_paths_resolved": true
+}

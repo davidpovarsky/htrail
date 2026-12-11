@@ -1,0 +1,835 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio-ssl
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-certificates
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-system
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-collections
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-asn1
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-atomics
+[1/1225] Fetching swift-asn1
+[2/2931] Fetching swift-asn1, swift-atomics
+[2574/8145] Fetching swift-asn1, swift-atomics, swift-system
+[5175/12235] Fetching swift-asn1, swift-atomics, swift-system, swift-certificates
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-atomics (0.73s)
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-asn1 (0.75s)
+[9265/21017] Fetching swift-system, swift-certificates, swift-nio-ssl
+Fetching file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-crypto
+[9968/46406] Fetching swift-system, swift-certificates, swift-nio-ssl, swift-collections
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-certificates (0.95s)
+[6523/42316] Fetching swift-system, swift-nio-ssl, swift-collections
+[14276/73450] Fetching swift-system, swift-nio-ssl, swift-collections, swift-nio
+[16887/85302] Fetching swift-system, swift-nio-ssl, swift-collections, swift-nio, swift-crypto
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio-ssl (3.90s)
+[72167/73589] Fetching swift-system, swift-collections, swift-nio, swift-crypto
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-collections (4.29s)
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-system (4.29s)
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio (4.30s)
+Fetched file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-crypto (3.69s)
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-asn1
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio-ssl
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-certificates
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-system
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-collections
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-atomics
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio
+Creating working copy for file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-crypto
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-atomics resolved at 1.3.0
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-certificates resolved at 1.19.1
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-system resolved at 1.7.2
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-asn1 resolved at 1.7.1
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio-ssl resolved at 2.37.1
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-nio resolved at 2.101.0
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-collections resolved at 1.6.0
+Working copy of file:///Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages/checkouts/swift-crypto resolved at 3.15.1
+Building for debugging...
+[Computing dependencies]
+[Provisioning 61 / 62]
+[Pre-planning 1 / 1400]
+[Planning 783 / 1400]
+[Planning deferred tasks]
+[Constructing 657 / 3803]
+[Starting]
+[3 / 1355]
+[136 / 1355] NIOConcurrencyHelpers
+[267 / 1355] swift-crypto__CryptoExtras
+[281 / 1355] swift-nio_NIOPosix
+[291 / 1355] swift-crypto__CryptoExtras
+[297 / 1355] swift-crypto_CryptoBoringWrapper
+[306 / 1355]
+[311 / 1355]
+[313 / 1365] CNIOBoringSSL
+[316 / 1365] _CertificateInternals
+[318 / 1371] NIOConcurrencyHelpers
+[319 / 1389] InternalCollectionsUtilities
+[320 / 1397] ImageFilterCore
+[321 / 1408] CryptoBoringWrapper
+[322 / 1437] Crypto
+[323 / 1476] Atomics
+[323 / 1521] Atomics
+[326 / 1547]
+[330 / 1547]
+[335 / 1547] _NIOBase64
+[337 / 1547] InternalCollectionsUtilities
+[351 / 1547]
+[353 / 1547]
+[354 / 1547]
+[358 / 1547]
+[366 / 1547]
+[368 / 1547]
+[370 / 1547]
+[373 / 1547]
+[376 / 1547]
+[377 / 1547]
+[380 / 1547]
+[382 / 1547]
+[383 / 1547]
+[384 / 1547]
+[386 / 1547]
+[389 / 1547]
+[390 / 1547]
+[391 / 1547]
+[393 / 1547]
+[395 / 1547]
+[397 / 1547]
+[399 / 1547] Atomics
+[401 / 1547]
+[402 / 1547]
+[403 / 1547]
+[404 / 1547]
+[406 / 1547]
+[408 / 1547]
+[409 / 1547]
+[410 / 1547]
+[411 / 1547]
+[411 / 1547] Atomics
+[412 / 1547]
+[414 / 1547]
+[421 / 1547]
+[423 / 1547] NIOConcurrencyHelpers
+[424 / 1547]
+[424 / 1547] NIOConcurrencyHelpers
+[438 / 1547]
+[440 / 1547]
+[442 / 1547]
+[444 / 1547]
+[445 / 1547]
+[446 / 1547]
+[448 / 1547]
+[450 / 1547]
+[453 / 1547]
+[455 / 1547]
+[456 / 1547]
+[459 / 1547]
+[461 / 1547]
+[462 / 1547]
+[464 / 1547]
+[466 / 1547]
+[467 / 1547] ImageFilterCore
+[471 / 1547] ImageFilterCore
+[477 / 1547] CNIOBoringSSL
+[478 / 1547]
+[480 / 1547] SwiftASN1
+[480 / 1547]
+[482 / 1547]
+[483 / 1547]
+[485 / 1547]
+[487 / 1547] SwiftASN1
+[490 / 1547] SwiftASN1
+[494 / 1547]
+[497 / 1547]
+[499 / 1547]
+[505 / 1547] Crypto
+[506 / 1547] CNIOBoringSSL
+[508 / 1547] CNIOBoringSSL
+[514 / 1547] CNIOBoringSSL
+[516 / 1547] CNIOBoringSSL
+[519 / 1547] CNIOBoringSSL
+[523 / 1547] CNIOBoringSSL
+[525 / 1547] CNIOBoringSSL
+[527 / 1547] CNIOBoringSSL
+[529 / 1547] CNIOBoringSSL
+[531 / 1547] CNIOBoringSSL
+[533 / 1547] CNIOBoringSSL
+[534 / 1547] CNIOBoringSSL
+[535 / 1547] CNIOBoringSSL
+[537 / 1547] CNIOBoringSSL
+[539 / 1547] CNIOBoringSSL
+[540 / 1547] CNIOBoringSSL
+[544 / 1547] CNIOBoringSSL
+[546 / 1547] CNIOBoringSSL
+[554 / 1547] CNIOBoringSSL
+[556 / 1547] CNIOBoringSSL
+[558 / 1547] CNIOBoringSSL
+[560 / 1547] CNIOBoringSSL
+[562 / 1547] CNIOBoringSSL
+[563 / 1547] CNIOBoringSSL
+[565 / 1547] CNIOBoringSSL
+[568 / 1547] CNIOBoringSSL
+[570 / 1547] CNIOBoringSSL
+[572 / 1547] CNIOBoringSSL
+[574 / 1547] CNIOBoringSSL
+[576 / 1547] CNIOBoringSSL
+[577 / 1547] CNIOBoringSSL
+[578 / 1547] CNIOBoringSSL
+[581 / 1547] CNIOBoringSSL
+[582 / 1547] CNIOBoringSSL
+[585 / 1547] CNIOBoringSSL
+[587 / 1547] CNIOBoringSSL
+[589 / 1547] CNIOBoringSSL
+[590 / 1547] CNIOBoringSSL
+[593 / 1547] CNIOBoringSSL
+[594 / 1547] CNIOBoringSSL
+[597 / 1547] CNIOBoringSSL
+[598 / 1547] CNIOBoringSSL
+[600 / 1547] CNIOBoringSSL
+[602 / 1547] CNIOBoringSSL
+[603 / 1547] CNIOBoringSSL
+[604 / 1547] CNIOBoringSSL
+[605 / 1547] CNIOBoringSSL
+[606 / 1547] CNIOBoringSSL
+[608 / 1547] CNIOBoringSSL
+[610 / 1547] CNIOBoringSSL
+[612 / 1547] CNIOBoringSSL
+[614 / 1547] CNIOBoringSSL
+[616 / 1547] CNIOBoringSSL
+[619 / 1547] CNIOBoringSSL
+[620 / 1547] CNIOBoringSSL
+[622 / 1547] CNIOBoringSSL
+[625 / 1547] CNIOBoringSSL
+[628 / 1547] CNIOBoringSSL
+[632 / 1547] CNIOBoringSSL
+[636 / 1547] CNIOBoringSSL
+[640 / 1547] CNIOBoringSSL
+[645 / 1547] CNIOBoringSSL
+[648 / 1547] CNIOBoringSSL
+[651 / 1547] CNIOBoringSSL
+[654 / 1547] CNIOBoringSSL
+[655 / 1547] CNIOBoringSSL
+[658 / 1547] CNIOBoringSSL
+[660 / 1547] CNIOBoringSSL
+[661 / 1547] CNIOBoringSSL
+[664 / 1547] CNIOBoringSSL
+[667 / 1547] CNIOBoringSSL
+[669 / 1547] CNIOBoringSSL
+[672 / 1547] CNIOBoringSSL
+[673 / 1547] CNIOBoringSSL
+[675 / 1547] CNIOBoringSSL
+[677 / 1547] CNIOBoringSSL
+[679 / 1547] CNIOBoringSSL
+[681 / 1547] CNIOBoringSSL
+[683 / 1547] CNIOBoringSSL
+[684 / 1547] CNIOBoringSSL
+[687 / 1547] CNIOBoringSSL
+[689 / 1547] CNIOBoringSSL
+[691 / 1547] CNIOBoringSSL
+[692 / 1547] CNIOBoringSSL
+[693 / 1547] CNIOBoringSSL
+[695 / 1547] CNIOBoringSSL
+[697 / 1547] CNIOBoringSSL
+[699 / 1547] CNIOBoringSSL
+[700 / 1547] CNIOBoringSSL
+[702 / 1547] CNIOBoringSSL
+[705 / 1547] CNIOBoringSSL
+[706 / 1547] CNIOBoringSSL
+[707 / 1547] CNIOBoringSSL
+[712 / 1547] CNIOBoringSSL
+[714 / 1547] CNIOBoringSSL
+[719 / 1547] CNIOBoringSSL
+[720 / 1547] CNIOBoringSSL
+[721 / 1547] CNIOBoringSSL
+[724 / 1547] CNIOBoringSSL
+[727 / 1547] CNIOBoringSSL
+[731 / 1547] CNIOBoringSSL
+[732 / 1547] CNIOBoringSSL
+[735 / 1547] CNIOBoringSSL
+[736 / 1547] CNIOBoringSSL
+[737 / 1547] CNIOBoringSSL
+[738 / 1547] CNIOBoringSSL
+[740 / 1547] CNIOBoringSSL
+[742 / 1547] CNIOBoringSSL
+[744 / 1547] CNIOBoringSSL
+[753 / 1547] CNIOBoringSSL
+[760 / 1547] CNIOBoringSSL
+[762 / 1547] CNIOBoringSSL
+[767 / 1547] CNIOBoringSSL
+[770 / 1547] CNIOBoringSSL
+[772 / 1547] CNIOBoringSSL
+[774 / 1547] CNIOBoringSSL
+[775 / 1547] CNIOBoringSSL
+[778 / 1547] CNIOBoringSSL
+[779 / 1547] CNIOBoringSSL
+[782 / 1547] CNIOBoringSSL
+[785 / 1547] CNIOBoringSSL
+[787 / 1547] CNIOBoringSSL
+[789 / 1547] CNIOBoringSSL
+[791 / 1547] CNIOBoringSSL
+[793 / 1547] CNIOBoringSSL
+[795 / 1547] CNIOBoringSSL
+[796 / 1547] CNIOBoringSSL
+[799 / 1547] CNIOBoringSSL
+[801 / 1547] CNIOBoringSSL
+[803 / 1547] CNIOBoringSSL
+[804 / 1547] CNIOBoringSSL
+[805 / 1547] CNIOBoringSSL
+[806 / 1547] CNIOBoringSSL
+[807 / 1547] CNIOBoringSSL
+[809 / 1547] CNIOBoringSSL
+[811 / 1547] CNIOBoringSSL
+[813 / 1547] CNIOBoringSSL
+[814 / 1547] CNIOBoringSSL
+[816 / 1547] CNIOBoringSSL
+[818 / 1547] CNIOBoringSSL
+[819 / 1547] CNIOBoringSSL
+[822 / 1547] CNIOBoringSSL
+[829 / 1547] CNIOBoringSSL
+[834 / 1547] CNIOBoringSSL
+[838 / 1547] CNIOBoringSSL
+[841 / 1547] CNIOBoringSSL
+[843 / 1547] CNIOBoringSSL
+[847 / 1547] CNIOBoringSSL
+[851 / 1547] CNIOBoringSSL
+[852 / 1547] CNIOBoringSSL
+[853 / 1547] CNIOBoringSSL
+[854 / 1547] CNIOBoringSSL
+[856 / 1547] CNIOBoringSSL
+[857 / 1547] CNIOBoringSSL
+[859 / 1547] CNIOBoringSSL
+[861 / 1547] CNIOBoringSSL
+[867 / 1547] CNIOBoringSSL
+[872 / 1547] CNIOBoringSSL
+[875 / 1547] CNIOBoringSSL
+[883 / 1547] CNIOBoringSSL
+[887 / 1547] CNIOBoringSSL
+[889 / 1547] CNIOBoringSSL
+[891 / 1547] CNIOBoringSSL
+[893 / 1547] CNIOBoringSSL
+[894 / 1547] CNIOBoringSSL
+[895 / 1547] CNIOBoringSSL
+[897 / 1547] CNIOBoringSSL
+[899 / 1547] CNIOBoringSSL
+[901 / 1547] CNIOBoringSSL
+[903 / 1547] CCryptoBoringSSL
+[904 / 1547] CCryptoBoringSSL
+[906 / 1547] CCryptoBoringSSL
+[908 / 1547] CCryptoBoringSSL
+[909 / 1547] CCryptoBoringSSL
+[911 / 1547] CCryptoBoringSSL
+[914 / 1547] CCryptoBoringSSL
+[916 / 1547] CCryptoBoringSSL
+[920 / 1547] CCryptoBoringSSL
+[924 / 1547] CCryptoBoringSSL
+[925 / 1547] CCryptoBoringSSL
+[926 / 1547] CCryptoBoringSSL
+[927 / 1547] CCryptoBoringSSL
+[929 / 1547] CCryptoBoringSSL
+[930 / 1547] CCryptoBoringSSL
+[931 / 1547] CCryptoBoringSSL
+[932 / 1547] CCryptoBoringSSL
+[933 / 1547] CCryptoBoringSSL
+[935 / 1547] CCryptoBoringSSL
+[936 / 1547] CCryptoBoringSSL
+[937 / 1547] CCryptoBoringSSL
+[939 / 1547] CCryptoBoringSSL
+[940 / 1547] CCryptoBoringSSL
+[942 / 1547] CCryptoBoringSSL
+[944 / 1547] CCryptoBoringSSL
+[952 / 1547] CCryptoBoringSSL
+[953 / 1547] CCryptoBoringSSL
+[956 / 1547] CCryptoBoringSSL
+[958 / 1547] CCryptoBoringSSL
+[960 / 1547] CCryptoBoringSSL
+[962 / 1547] CCryptoBoringSSL
+[963 / 1547] CCryptoBoringSSL
+[964 / 1547] CCryptoBoringSSL
+[966 / 1547] CCryptoBoringSSL
+[968 / 1547] CCryptoBoringSSL
+[969 / 1547] CCryptoBoringSSL
+[972 / 1547] CCryptoBoringSSL
+[974 / 1547] CCryptoBoringSSL
+[975 / 1547] CCryptoBoringSSL
+[978 / 1547] CCryptoBoringSSL
+[980 / 1547] CCryptoBoringSSL
+[983 / 1547] CCryptoBoringSSL
+[984 / 1547] CCryptoBoringSSL
+[987 / 1547] CCryptoBoringSSL
+[989 / 1547] CCryptoBoringSSL
+[991 / 1547] CCryptoBoringSSL
+[993 / 1547] CCryptoBoringSSL
+[994 / 1547] CCryptoBoringSSL
+[997 / 1547] CCryptoBoringSSL
+[999 / 1547] CCryptoBoringSSL
+[1001 / 1547] CCryptoBoringSSL
+[1003 / 1547] CCryptoBoringSSL
+[1008 / 1547] CCryptoBoringSSL
+[1015 / 1547] CCryptoBoringSSL
+[1018 / 1547] CCryptoBoringSSL
+[1022 / 1547] CCryptoBoringSSL
+[1026 / 1547] CCryptoBoringSSL
+[1032 / 1547] CCryptoBoringSSL
+[1034 / 1547] CCryptoBoringSSL
+[1036 / 1547] CCryptoBoringSSL
+[1038 / 1547] CCryptoBoringSSL
+[1042 / 1547] CCryptoBoringSSL
+[1044 / 1547] CCryptoBoringSSL
+[1045 / 1547] CCryptoBoringSSL
+[1050 / 1547] CCryptoBoringSSL
+[1051 / 1547] CCryptoBoringSSL
+[1052 / 1547] CCryptoBoringSSL
+[1053 / 1547] CCryptoBoringSSL
+[1054 / 1547] CCryptoBoringSSL
+[1055 / 1547] CCryptoBoringSSL
+[1056 / 1547] CCryptoBoringSSL
+[1057 / 1547] CCryptoBoringSSL
+[1058 / 1547] CCryptoBoringSSL
+[1060 / 1547] CCryptoBoringSSL
+[1063 / 1547] CCryptoBoringSSL
+[1064 / 1547] CCryptoBoringSSL
+[1067 / 1547] CCryptoBoringSSL
+[1068 / 1547] CCryptoBoringSSL
+[1071 / 1547] CCryptoBoringSSL
+[1073 / 1547] CCryptoBoringSSL
+[1074 / 1547] CCryptoBoringSSL
+[1076 / 1547] CCryptoBoringSSL
+[1078 / 1547] CCryptoBoringSSL
+[1081 / 1547] CCryptoBoringSSL
+[1085 / 1547] CCryptoBoringSSL
+[1088 / 1547] CCryptoBoringSSL
+[1092 / 1547] CCryptoBoringSSL
+[1094 / 1547] CCryptoBoringSSL
+[1096 / 1547] CCryptoBoringSSL
+[1098 / 1547] CCryptoBoringSSL
+[1100 / 1547] CCryptoBoringSSL
+[1102 / 1547] CCryptoBoringSSL
+[1103 / 1547] CCryptoBoringSSL
+[1104 / 1547] CCryptoBoringSSL
+[1105 / 1547] CCryptoBoringSSL
+[1107 / 1547] CCryptoBoringSSL
+[1109 / 1547] CCryptoBoringSSL
+[1110 / 1547] CCryptoBoringSSL
+[1113 / 1547] CCryptoBoringSSL
+[1117 / 1547] CCryptoBoringSSL
+[1121 / 1547] CCryptoBoringSSL
+[1127 / 1547] CCryptoBoringSSL
+[1129 / 1547] CCryptoBoringSSL
+[1132 / 1547] CCryptoBoringSSL
+[1135 / 1547] CCryptoBoringSSL
+[1140 / 1547] CCryptoBoringSSL
+[1143 / 1547] CCryptoBoringSSL
+[1145 / 1547] CCryptoBoringSSL
+[1146 / 1547] CCryptoBoringSSL
+[1147 / 1547] CCryptoBoringSSL
+[1149 / 1547] CCryptoBoringSSL
+[1151 / 1547] CCryptoBoringSSL
+[1152 / 1547] CCryptoBoringSSL
+[1154 / 1547] CCryptoBoringSSL
+[1156 / 1547] CCryptoBoringSSL
+[1157 / 1547] CCryptoBoringSSL
+[1159 / 1547] CCryptoBoringSSL
+[1161 / 1547] CCryptoBoringSSL
+[1163 / 1547] CCryptoBoringSSL
+[1164 / 1547] CCryptoBoringSSL
+[1167 / 1547] CCryptoBoringSSL
+[1169 / 1547] CCryptoBoringSSL
+[1171 / 1547] CCryptoBoringSSL
+[1172 / 1547] CCryptoBoringSSL
+[1175 / 1547] CCryptoBoringSSL
+[1178 / 1547] CCryptoBoringSSL
+[1180 / 1547] CCryptoBoringSSL
+[1181 / 1547] CCryptoBoringSSL
+[1183 / 1547] CCryptoBoringSSL
+[1184 / 1547] CCryptoBoringSSL
+[1187 / 1547] CCryptoBoringSSL
+[1192 / 1547] CCryptoBoringSSL
+[1195 / 1547] CCryptoBoringSSL
+[1203 / 1547] CCryptoBoringSSL
+[1205 / 1547] CCryptoBoringSSL
+[1207 / 1547] CCryptoBoringSSL
+[1210 / 1547] CCryptoBoringSSL
+[1215 / 1547] CCryptoBoringSSL
+[1217 / 1547] CCryptoBoringSSL
+[1220 / 1547] CCryptoBoringSSL
+[1222 / 1547] CCryptoBoringSSL
+[1223 / 1547] CCryptoBoringSSL
+[1225 / 1547] CCryptoBoringSSL
+[1227 / 1547] CCryptoBoringSSL
+[1230 / 1547] CCryptoBoringSSL
+[1231 / 1547] CCryptoBoringSSL
+[1236 / 1547] CCryptoBoringSSL
+[1239 / 1547] CCryptoBoringSSL
+[1241 / 1547] CCryptoBoringSSL
+[1243 / 1547] CCryptoBoringSSL
+[1246 / 1547] CCryptoBoringSSL
+[1248 / 1547] CCryptoBoringSSL
+[1250 / 1547] CCryptoBoringSSL
+[1253 / 1547] CCryptoBoringSSL
+[1256 / 1547] CCryptoBoringSSL
+[1258 / 1547] CCryptoBoringSSL
+[1260 / 1547] CCryptoBoringSSL
+[1261 / 1547] CCryptoBoringSSL
+[1262 / 1547] CCryptoBoringSSL
+[1263 / 1547] CCryptoBoringSSL
+[1266 / 1547] CCryptoBoringSSL
+[1268 / 1547] CCryptoBoringSSL
+[1269 / 1547] CCryptoBoringSSL
+[1270 / 1547] _NIODataStructures
+[1271 / 1547] _NIODataStructures
+[1272 / 1547] CCryptoBoringSSL
+[1272 / 1547] _NIODataStructures
+[1274 / 1547] _NIOBase64
+[1275 / 1547] _CertificateInternals
+[1280 / 1547] _NIOBase64
+[1282 / 1556]
+[1286 / 1556]
+[1288 / 1556] SwiftASN1
+[1290 / 1556] SwiftASN1-product
+[1292 / 1556]
+[1295 / 1556] _AtomicsShims
+[1296 / 1556] SwiftASN1
+[1299 / 1556] SwiftASN1
+[1300 / 1556] SwiftASN1
+[1301 / 1556] NIOConcurrencyHelpers
+[1302 / 1556] NIOConcurrencyHelpers
+[1303 / 1556] NIOConcurrencyHelpers-product
+[1305 / 1556] NIOConcurrencyHelpers
+[1309 / 1556] InternalCollectionsUtilities
+[1313 / 1556] InternalCollectionsUtilities
+[1315 / 1556] InternalCollectionsUtilities
+[1317 / 1556] InternalCollectionsUtilities
+[1320 / 1556] ImageFilterCore
+[1322 / 1556] CryptoBoringWrapper
+[1326 / 1556] CryptoBoringWrapper
+[1328 / 1556] CryptoBoringWrapper
+[1330 / 1556] Crypto
+[1331 / 1556] Crypto
+[1332 / 1556] Crypto
+[1335 / 1556] Crypto
+[1337 / 1556] Crypto-product
+[1340 / 1556] Crypto
+[1351 / 1556] CNIOSHA1
+[1361 / 1566]
+[1369 / 1566] CNIOLinux
+[1379 / 1576]
+[1385 / 1576] CNIOPosix
+[1388 / 1576]
+[1389 / 1589] CNIOBoringSSLShims
+[1394 / 1593]
+[1399 / 1593]
+[1401 / 1593]
+[1405 / 1593] CNIOLLHTTP
+[1407 / 1593]
+[1410 / 1593] CNIOLLHTTP
+[1412 / 1593]
+[1417 / 1593] CNIODarwin
+[1420 / 1594] CCryptoBoringSSLShims
+[1421 / 1596] CNIOAtomics
+[1423 / 1596]
+[1424 / 1596] Atomics
+[1429 / 1596] Atomics
+[1430 / 1596] Atomics-product
+[1432 / 1596] Atomics
+[1434 / 1596] Atomics
+[1435 / 1596] Atomics
+[1435 / 1596]
+[1439 / 1596] _CertificateInternals
+[1446 / 1598] CNIOSHA1
+[1448 / 1609] ContainersPreview
+[1455 / 1609] ContainersPreview
+[1458 / 1621] ContainersPreview
+[1462 / 1621] _CryptoExtras
+[1464 / 1621] _CryptoExtras
+[1472 / 1621] _CryptoExtras
+[1473 / 1621] _CryptoExtras-product
+[1474 / 1621] _CryptoExtras-product
+[1475 / 1621] _CryptoExtras-product
+[1477 / 1621] _CryptoExtras
+[1477 / 1621] X509
+[1480 / 1621] ContainersPreview
+[1485 / 1622]
+[1486 / 1623] Crypto
+[1488 / 1634] DequeModule
+[1489 / 1645] X509
+[1490 / 1645] X509
+[1492 / 1645] X509
+[1505 / 1645] X509
+[1506 / 1645] X509
+[1507 / 1645] X509
+[1508 / 1645] X509
+[1509 / 1645] X509-product
+[1510 / 1645] X509-product
+[1513 / 1645] DequeModule
+[1514 / 1645] DequeModule
+[1515 / 1645] DequeModule
+[1518 / 1645] DequeModule
+[1519 / 1645] DequeModule-product
+[1521 / 1645] NIOCore
+[1525 / 1646] NIOConcurrencyHelpers
+[1529 / 1646] _CryptoExtras
+[1531 / 1658]
+[1534 / 1658] NIOCore
+[1535 / 1658] NIOCore
+[1536 / 1658] NIOCore
+[1537 / 1658] NIOCore
+[1538 / 1658] NIOCore
+[1540 / 1658] NIOCore
+[1546 / 1658] NIOCore
+[1547 / 1658] NIOPosix
+[1548 / 1658] NIOPosix
+[1549 / 1659]
+[1551 / 1660] NIOPosix
+[1555 / 1680]
+[1556 / 1680]
+[1559 / 1680]
+[1562 / 1680] NIOEmbedded
+[1568 / 1680] NIOPosix
+[1570 / 1680] NIOPosix
+[1576 / 1680] NIOPosix
+[1577 / 1680] NIOPosix-product
+[1578 / 1680] NIOPosix-product
+[1579 / 1680] NIOPosix
+[1581 / 1680] NIOPosix
+[1582 / 1680] NIOPosix
+[1583 / 1680] NIOEmbedded
+[1584 / 1680] NIOEmbedded
+[1586 / 1681] NIO
+[1597 / 1683] NIO
+[1600 / 1685]
+[1602 / 1703] NIOTLS
+[1611 / 1703] NIOTLS
+[1612 / 1703] NIOTLS-product
+[1613 / 1703] NIOTLS-product
+[1615 / 1703] NIOTLS
+[1622 / 1703] NIOHTTP1
+[1625 / 1703] NIOWebSocket
+[1627 / 1703] NIOHTTP1-product
+[1629 / 1703] NIOHTTP1
+[1631 / 1703] NIOHTTP1
+[1631 / 1703]
+[1634 / 1705]
+[1637 / 1717] NIOWebSocket
+[1637 / 1730] NIOWebSocket
+[1639 / 1730] NIOWebSocket
+[1648 / 1730] NIOWebSocket
+[1649 / 1730] NIOSSL
+[1650 / 1730] NIOWebSocket
+[1651 / 1730] NIOWebSocket-product
+[1654 / 1730] NIOWebSocket
+[1662 / 1730] NIOSSL
+[1663 / 1730] NIOSSL
+[1665 / 1730] NIOSSL
+[1666 / 1730] NIOSSL-product
+[1668 / 1730] NIOSSL-product
+[1669 / 1730] NIOSSL-product
+[1671 / 1730] NIOSSL
+[1672 / 1730] NIOSSL
+[1674 / 1731]
+[1679 / 1731] NIOHTTP1-product
+[1679 / 1732] HTTrailCore
+[1682 / 1783]
+[1684 / 1783]
+[1687 / 1783]
+[1690 / 1783]
+[1695 / 1783]
+[1697 / 1783]
+[1700 / 1783]
+[1702 / 1783]
+[1705 / 1783]
+[1707 / 1783]
+[1708 / 1783]
+[1711 / 1783]
+[1714 / 1783]
+[1717 / 1783]
+[1719 / 1783]
+[1723 / 1783] HTTrailCore
+[1724 / 1783] HTTrailCore
+[1725 / 1783] HTTrailCore
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CATrustProbe.swift:17:28: [1;33mwarning: [1;39minstance method 'syncShutdownGracefully' is unavailable from asynchronous contexts; this can end up blocking the calling thread; this is an error in the Swift 6 language mode[0;0m
+[0;36m15 |[0;0m     public static func check(ca: CertificateAuthority, timeout: TimeInterval = 5) async -> Bool {
+[0;36m16 |[0;0m         let group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+[0;36m17 |[0;0m         defer { try? group.syncShutdownGracefully() }
+   [0;36m|[0;0m                            `- [1;33mwarning: [1;39minstance method 'syncShutdownGracefully' is unavailable from asynchronous contexts; this can end up blocking the calling thread; this is an error in the Swift 6 language mode[0;0m
+[0;36m18 |[0;0m 
+[0;36m19 |[0;0m         // Mint a leaf for the loopback IP literal so URLSession's hostname check
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CATrustProbe.swift:61:45: [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m59 |[0;0m             .serverChannelOption(ChannelOptions.socketOption(.so_reuseaddr), value: 1)
+[0;36m60 |[0;0m             .childChannelInitializer { channel in
+[0;36m61 |[0;0m                 channel.pipeline.addHandler(NIOSSLServerHandler(context: context))
+   [0;36m|[0;0m                                             `- [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m62 |[0;0m                     .flatMap { channel.pipeline.configureHTTPServerPipeline() }
+[0;36m63 |[0;0m                     .flatMap { channel.pipeline.addHandler(ProbeResponder()) }
+
+NIOSSL.NIOSSLHandler:2:11: [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOSSLHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+[1732 / 1783] HTTrailCore
+[1733 / 1783] LocalPolicyTests-product
+[1734 / 1783] LocalPolicyTests-product
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/RealtimeTestServer.swift:83:21: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m81 |[0;0m             .childChannelInitializer { channel in
+ [0;36m82 |[0;0m                 channel.pipeline.addHandlers([
+ [0;36m83 |[0;0m                     ByteToMessageHandler(MQTTFrameDecoder()),
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+ [0;36m84 |[0;0m                     MQTTBrokerHandler()
+ [0;36m85 |[0;0m                 ])
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+[1736 / 1783] HTTrailCore
+error: SwiftCompile normal arm64 /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca
+    builtin-SwiftPerFileCompile DecryptedProxyHandler.swift
+[1737 / 1783] HTTrailCore
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:109:30: [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m107 |[0;0m             if streamingUpload {
+[0;36m108 |[0;0m                 if let upstream = streamingUpstream {
+[0;36m109 |[0;0m                     upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil)), promise: nil)
+    [0;36m|[0;0m                              `- [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m110 |[0;0m                     finishStreamingUploadState()
+[0;36m111 |[0;0m                     _ = context.channel.setOption(ChannelOptions.autoRead, value: true)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:145:16: [1;33mwarning: [1;39mvariable 'initialBody' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m143 |[0;0m         let capture = StreamingRequestCapture(request: request, cap: requestCaptureBodyCap)
+[0;36m144 |[0;0m         streamingCapture = capture
+[0;36m145 |[0;0m         if var initialBody { capture.append(initialBody) }
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mvariable 'initialBody' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+[0;36m146 |[0;0m 
+[0;36m147 |[0;0m         let flowID = UUID()
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:163:43: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m161 |[0;0m                         flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
+[0;36m162 |[0;0m                 }
+[0;36m163 |[0;0m                 clientEventLoop.execute { self.finishStreamingUploadState() }
+    [0;36m|[0;0m                                           `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m164 |[0;0m                 return
+[0;36m165 |[0;0m             }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:171:43: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m169 |[0;0m                 await finishFinalResponse(fallback, request: capture.snapshot(), channel: clientChannel,
+[0;36m170 |[0;0m                     flowID: flowID, startedAt: started, secure: secure, keepAlive: false)
+[0;36m171 |[0;0m                 clientEventLoop.execute { self.finishStreamingUploadState() }
+    [0;36m|[0;0m                                           `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m172 |[0;0m                 return
+[0;36m173 |[0;0m             }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:178:17: [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m10 |[0;0m /// the (possibly modified) request to the origin, runs the engine over the
+ [0;36m11 |[0;0m /// response, relays it, and records a ``Flow``.
+ [0;36m12 |[0;0m final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandler {
+    [0;36m|[0;0m             `- [1;39mnote: [1;39mclass 'DecryptedProxyHandler' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m13 |[0;0m     typealias InboundIn = HTTPServerRequestPart
+ [0;36m14 |[0;0m     typealias OutboundOut = HTTPServerResponsePart
+    [0;36m:[0;0m
+[0;36m176 |[0;0m             }
+[0;36m177 |[0;0m             clientEventLoop.execute {
+[0;36m178 |[0;0m                 self.connectStreamingUpload(
+    [0;36m|[0;0m                 `- [1;33mwarning: [1;39mcapture of 'self' with non-Sendable type 'DecryptedProxyHandler' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m179 |[0;0m                     clientChannel: clientChannel, clientEventLoop: clientEventLoop,
+[0;36m180 |[0;0m                     target: finalTarget, capture: capture,
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:240:34: [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m238 |[0;0m                     self.streamingUpstream = upstream
+[0;36m239 |[0;0m                     for chunk in self.pendingUploadChunks {
+[0;36m240 |[0;0m                         upstream.write(NIOAny(HTTPClientRequestPart.body(.byteBuffer(chunk))), promise: nil)
+    [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'write(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m241 |[0;0m                     }
+[0;36m242 |[0;0m                     self.pendingUploadChunks.removeAll(keepingCapacity: false)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:244:34: [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m242 |[0;0m                     self.pendingUploadChunks.removeAll(keepingCapacity: false)
+[0;36m243 |[0;0m                     if self.streamingEndPending {
+[0;36m244 |[0;0m                         upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.end(nil)), promise: nil)
+    [0;36m|[0;0m                                  `- [1;33mwarning: [1;39m'writeAndFlush(_:promise:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m245 |[0;0m                         self.finishStreamingUploadState()
+[0;36m246 |[0;0m                         _ = clientChannel.setOption(ChannelOptions.autoRead, value: true)
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:273:18: [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m271 |[0;0m         }
+[0;36m272 |[0;0m         _ = context.channel.setOption(ChannelOptions.autoRead, value: false)
+[0;36m273 |[0;0m         upstream.writeAndFlush(NIOAny(HTTPClientRequestPart.body(.byteBuffer(chunk))))
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39m'writeAndFlush(_:file:line:)' is deprecated: NIOAny is not Sendable. Avoid wrapping the value in NIOAny to silence this warning.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m274 |[0;0m             .hop(to: context.eventLoop).whenComplete { result in
+[0;36m275 |[0;0m                 if case .success = result { context.read() }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift:441:46: [1;31merror: [1;39mreference to property 'responseFallbackPolicy' in closure requires explicit use of 'self' to make capture semantics explicit[0;0m
+[0;36m427 |[0;0m         let bootstrap = ClientBootstrap(group: group)
+[0;36m428 |[0;0m             .connectTimeout(connectTimeout)
+[0;36m429 |[0;0m             .channelInitializer { channel in
+    [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcapture 'self' explicitly to enable implicit 'self' in this closure[0;0m
+[0;36m430 |[0;0m                 do {
+[0;36m431 |[0;0m                     var handlers: [ChannelHandler] = [
+    [0;36m:[0;0m
+[0;36m439 |[0;0m                     handlers.append(ByteToMessageHandler(HTTPResponseDecoder(leftOverBytesStrategy: .dropBytes)))
+[0;36m440 |[0;0m                     handlers.append(UpstreamCollector(head: head, body: bodyBuffer, promise: promise,
+[0;36m441 |[0;0m                         responseFallback: { [responseFallbackPolicy] in
+    [0;36m|[0;0m                                              |- [1;31merror: [1;39mreference to property 'responseFallbackPolicy' in closure requires explicit use of 'self' to make capture semantics explicit[0;0m
+    [0;36m|[0;0m                                              `- [1;39mnote: [1;39mreference 'self.' explicitly[0;0m
+[0;36m442 |[0;0m                             responseFallbackPolicy?(request, .advancedResponseEditing)
+[0;36m443 |[0;0m                         }))
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:258:50: [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m256 |[0;0m                     // tls then sensor at the head, in order, so the sensor sits
+[0;36m257 |[0;0m                     // just inboard of the TLS handler and sees its handshake events.
+[0;36m258 |[0;0m                     return pipeline.addHandlers([tls, sensor], position: .first)
+    [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m259 |[0;0m                         .flatMap {
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+
+NIOSSL.NIOSSLHandler:2:11: [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension NIOSSLHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'NIOSSLHandler' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:261:33: [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m259 |[0;0m                         .flatMap {
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+[0;36m261 |[0;0m                                 ByteToMessageHandler(HTTPRequestDecoder(leftOverBytesStrategy: .forwardBytes)),
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m262 |[0;0m                                 HTTPResponseEncoder(),
+[0;36m263 |[0;0m                                 proxy
+
+NIOCore.ByteToMessageHandler:2:11: [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension ByteToMessageHandler : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'ByteToMessageHandler<Decoder>' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift:262:33: [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m260 |[0;0m                             pipeline.addHandlers([
+[0;36m261 |[0;0m                                 ByteToMessageHandler(HTTPRequestDecoder(leftOverBytesStrategy: .forwardBytes)),
+[0;36m262 |[0;0m                                 HTTPResponseEncoder(),
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' is unavailable; this is an error in the Swift 6 language mode[0;0m
+[0;36m263 |[0;0m                                 proxy
+[0;36m264 |[0;0m                             ], position: .last)
+
+NIOHTTP1.HTTPResponseEncoder:2:11: [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m1 |[0;0m @available(*, unavailable)
+[0;36m2 |[0;0m extension HTTPResponseEncoder : Sendable {
+  [0;36m|[0;0m           `- [1;39mnote: [1;39mconformance of 'HTTPResponseEncoder' to 'Sendable' has been explicitly marked unavailable here[0;0m
+[0;36m3 |[0;0m }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/BodyEncoding.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/CodeGenerator.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/CurlConverter.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/Importers.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/RequestRunner.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/APIClient/ScriptRunner.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/AppGroup.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/AppPaths.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CATrustProbe.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/CertificateAuthority.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/BonjourService.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/CaptureTarget.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Discovery/PairingServer.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Export/HARExporter.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/LocalNetwork.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Model/CaptureSession.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Model/Flow.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Model/ImageSniffer.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Model/ResourceType.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Model/Workspace.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Persistence/CaptureSessionStore.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Persistence/JSONStore.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/ProfileGenerator.swift -primary-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/ProfileHTTPServer.swift -primary-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift -primary-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/GlueHandler.swift -primary-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/InterceptEngine.swift -primary-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyHandlers.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/ProxyServer.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Proxy/WebSocketProxy.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/MQTTClient.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/RealtimeTestServer.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/RealtimeURLSession.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/SSEClient.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/SocketIOClient.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/Realtime/WebSocketClient.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/SharedConfigStore.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/SharedFlowStore.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/SystemProxyController.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/AppModel.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/ExportSupport.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/HexViewer.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/SessionComponents.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/SharedComponents.swift /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source/Sources/HTTrailCore/UI/Theme.swift -supplementary-output-file-map /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/supplementaryOutputs-86 -target arm64-apple-macos14.0 -module-can-import-version AppKit 2775.10.103.1 2775.10.103 -module-can-import-version Darwin 428.0.10 0 -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/HTTrailCore-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOSHA1.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOLLHTTP.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-atomics/Sources/_AtomicsShims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOPosix.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOWASI.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOWindows/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOLinux.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIODarwin.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOFreeBSD.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOOpenBSD.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOAtomics.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/GeneratedModuleMaps/CNIOBoringSSLShims.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio-ssl/Sources/CNIOBoringSSL/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-crypto/Sources/CCryptoBoringSSLShims/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-crypto/Sources/CCryptoBoringSSL/include/module.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOSHA1/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOLLHTTP/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-atomics/Sources/_AtomicsShims/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOPosix/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOWASI/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOWindows/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOLinux/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIODarwin/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOFreeBSD/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOOpenBSD/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio/Sources/CNIOAtomics/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio-ssl/Sources/CNIOBoringSSLShims/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-nio-ssl/Sources/CNIOBoringSSL/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-crypto/Sources/CCryptoBoringSSLShims/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/checkouts/swift-crypto/Sources/CCryptoBoringSSL/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug/include -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name HTTrailCore -package-name source -const-gather-protocols-file /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/HTTrailCore_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/ProfileHTTPServer.o -o /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/DecryptedProxyHandler.o -o /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/GlueHandler.o -o /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/InterceptEngine.o -o /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/ProxyHandlers.o -debug-module-path /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Intermediates.noindex/PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/HTTrailCore.swiftmodule -index-unit-output-path /PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/ProfileHTTPServer.o -index-unit-output-path /PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/DecryptedProxyHandler.o -index-unit-output-path /PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/GlueHandler.o -index-unit-output-path /PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/InterceptEngine.o -index-unit-output-path /PurelineResponseSafetyLab.build/Debug/HTTrailCore-t.build/Objects-normal/arm64/ProxyHandlers.o -index-store-path /Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out -index-system-modules
+error: Build failed
+error: fatalError

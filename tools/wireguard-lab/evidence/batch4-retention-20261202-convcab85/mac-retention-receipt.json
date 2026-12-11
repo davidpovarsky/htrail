@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "owner": "/root/network",
+  "started_at": "2026-12-02T17:14:02.198393+00:00",
+  "source": "/Users/m1/builds/_artifacts/pureline-network-batch4-convcab85-20261202/batch4-reproducibility-20261202.tar.zst",
+  "logical_remote": "archives/pureline/network-batch4-convcab85-e989fd63/batch4-reproducibility-20261202.tar.zst",
+  "expected_sha256": "bf3f0080315d18c197ded3f4784fff59ee7be4f201bc4f4e68297ef46d31d524",
+  "expected_bytes": 752979738,
+  "passed": false,
+  "local_deleted": false,
+  "attempt": 2,
+  "prior_attempt_receipt": "retention-receipt-attempt01.json",
+  "error_type": "AssertionError",
+  "error_message": "archive-put-failed",
+  "finished_at": "2026-12-02T17:14:06.092931+00:00"
+}

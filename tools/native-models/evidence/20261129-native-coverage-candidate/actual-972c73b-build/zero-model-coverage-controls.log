@@ -1,0 +1,194 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj -scheme HTTrailRuntimeTests -derivedDataPath /Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b -clonedSourcePackagesDirPath /Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -skipPackageUpdates -configuration Debug -destination "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7" -jobs 4 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/CoverageControls.xcresult -parallel-testing-enabled NO "-only-testing:HTTrailRuntimeTests/PurelineNativeCoverageTests" "-only-testing:HTTrailRuntimeTests/PurelinePersonCropPreprocessorTests" "-only-testing:HTTrailRuntimeTests/PurelinePersonRegionPlannerTests" test-without-building
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    COMPILER_INDEX_STORE_ENABLE = NO
+    ONLY_ACTIVE_ARCH = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  HTTrail: /Users/m1/builds/pureline-wireguard-app-20261127
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.0
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.6.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 3.15.1
+  swift-nio-ssl: https://github.com/apple/swift-nio-ssl.git @ 2.37.1
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.27.0
+  swift-certificates: https://github.com/apple/swift-certificates.git @ 1.19.1
+  swift-system: https://github.com/apple/swift-system.git @ 1.7.2
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.101.0
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.7.1
+  WireGuardKit: /Users/m1/builds/pureline-wireguard-app-20261127/Packages/PurelineWireGuard
+
+Writing result bundle at path:
+	/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/CoverageControls.xcresult
+
+2026-11-29 03:08:49.155716+0100 ImageFilterRuntimeHost[1339:27060873] [UIKit App Config] Update the Info.plist: Support for all orientations will soon be required.
+Test Suite 'Selected tests' started at 2026-11-29 03:08:49.439.
+Test Suite 'HTTrailRuntimeTests.xctest' started at 2026-11-29 03:08:49.442.
+Test Suite 'PurelineNativeCoverageTests' started at 2026-11-29 03:08:49.442.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testBothNudeNetFaceLabelsTriggerSameGeometryWithoutExtraInference]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testBothNudeNetFaceLabelsTriggerSameGeometryWithoutExtraInference]' passed (0.094 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCancelledInspectionProducesAnIncompleteDenial]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCancelledInspectionProducesAnIncompleteDenial]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testClassificationBoxMustCorrespondToItsLinkedCrop]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testClassificationBoxMustCorrespondToItsLinkedCrop]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCompleteBenignInputAllowsOnlyAfterEveryConfiguredStage]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCompleteBenignInputAllowsOnlyAfterEveryConfiguredStage]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCropMetadataMustCorrespondToTheSelectedDetection]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testCropMetadataMustCorrespondToTheSelectedDetection]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDetectionFailureCannotBeErasedByWholeImageFallback]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDetectionFailureCannotBeErasedByWholeImageFallback]' passed (0.006 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDisabledFaceFallbackKeepsIncompleteGuardWithoutForcingExtraInference]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDisabledFaceFallbackKeepsIncompleteGuardWithoutForcingExtraInference]' passed (0.005 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDisabledNativeFaceFallbackDoesNotAuthorizeSupplementalDetection]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testDisabledNativeFaceFallbackDoesNotAuthorizeSupplementalDetection]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testEmptySupplementalResultPreservesWholeImageFallback]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testEmptySupplementalResultPreservesWholeImageFallback]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testEntirelyOutsideDegenerateAndNonFiniteBoxesRemainIncomplete]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testEntirelyOutsideDegenerateAndNonFiniteBoxesRemainIncomplete]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFaceCoveredByAnotherInspectedCropDoesNotForcePaddingOrDenial]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFaceCoveredByAnotherInspectedCropDoesNotForcePaddingOrDenial]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFaceGeometryFailureCannotApproveATallCrop]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFaceGeometryFailureCannotApproveATallCrop]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFacelessBodyPreservesMobileFrameAndOriginalNudeInput]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFacelessBodyPreservesMobileFrameAndOriginalNudeInput]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFailedNativeBodyNeverEntersSupplementalDetector]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFailedNativeBodyNeverEntersSupplementalDetector]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFailedOrInvalidNativeFacesNeverEnterSupplementalDetector]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFailedOrInvalidNativeFacesNeverEnterSupplementalDetector]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFiniteVisionEdgeBoxUsesVisibleCropAndPreservesIdentity]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testFiniteVisionEdgeBoxUsesVisibleCropAndPreservesIdentity]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testInvalidNudeDetectionCannotSupplyPositiveProof]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testInvalidNudeDetectionCannotSupplyPositiveProof]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMalformedSupplementalOutputCannotHideBehindBenignNativeBody]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMalformedSupplementalOutputCannotHideBehindBenignNativeBody]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMismatchedClassificationIdentityIsNotPositiveProof]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMismatchedClassificationIdentityIsNotPositiveProof]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMissingCropCannotAllowEvenWithConfiguredFailOpen]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testMissingCropCannotAllowEvenWithConfiguredFailOpen]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testNewLargeSupplementalBodyCannotEvictNativeFaceFromExistingBudget]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testNewLargeSupplementalBodyCannotEvictNativeFaceFromExistingBudget]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testNonFiniteScoresCannotBecomeAllowOrPositiveProof]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testNonFiniteScoresCannotBecomeAllowOrPositiveProof]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testOffSemanticsSkipAllDecodeAndInference]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testOffSemanticsSkipAllDecodeAndInference]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testPartiallyOffImageFaceUsesItsVisibleSourceRegion]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testPartiallyOffImageFaceUsesItsVisibleSourceRegion]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testPerCropModelFailureDeniesWithoutThrowingThroughFailOpen]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testPerCropModelFailureDeniesWithoutThrowingThroughFailOpen]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testRequiredNudeCropFailurePreventsAllow]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testRequiredNudeCropFailurePreventsAllow]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testRetainedThreeFaceGeometryGetsThreeIndependentlyLinkedInputs]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testRetainedThreeFaceGeometryGetsThreeIndependentlyLinkedInputs]' passed (0.024 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSuccessfulPartialNativeCoverageAddsSupplementalBodyWithoutReplacingFace]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSuccessfulPartialNativeCoverageAddsSupplementalBodyWithoutReplacingFace]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalDetectorCannotDisplaceExistingFacePolicy]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalDetectorCannotDisplaceExistingFacePolicy]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalDetectorRunsAfterBothSuccessfulEmptyPassesOnlyOncePerImage]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalDetectorRunsAfterBothSuccessfulEmptyPassesOnlyOncePerImage]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFaceCropFailureStillPreventsAllow]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFaceCropFailureStillPreventsAllow]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFaceModelFailureCannotBeHiddenByItsSuccessfulCrop]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFaceModelFailureCannotBeHiddenByItsSuccessfulCrop]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFailureCannotBeErasedByWholeImageFallback]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFailureCannotBeErasedByWholeImageFallback]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFailureCannotBeHiddenBySuccessfulNativeBody]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testSupplementalFailureCannotBeHiddenBySuccessfulNativeBody]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testThirteenthUninspectedPersonCannotBecomeAllow]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testThirteenthUninspectedPersonCannotBecomeAllow]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testTwoFacesInsideOneMixedBodyStillRequireTheirOwnBudget]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testTwoFacesInsideOneMixedBodyStillRequireTheirOwnBudget]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUnavailableModelDoesNotAllowAZeroEvidenceDecision]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUnavailableModelDoesNotAllowAZeroEvidenceDecision]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceCannotBeHiddenByAnOtherwiseValidSquarePersonCrop]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceCannotBeHiddenByAnOtherwiseValidSquarePersonCrop]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceDoesNotInvalidateARealPositiveDenial]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceDoesNotInvalidateARealPositiveDenial]' passed (0.003 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceIsActuallyInspectedWithinTheExistingCropBudget]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testUncoveredFaceIsActuallyInspectedWithinTheExistingCropBudget]' passed (0.002 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidMobilePositiveSurvivesOtherModelFailureAsPartialBlock]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidMobilePositiveSurvivesOtherModelFailureAsPartialBlock]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidNudePositiveSurvivesMissingPersonCrop]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidNudePositiveSurvivesMissingPersonCrop]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidPositiveCanDenyAnOverflowWithoutClaimingCompleteCoverage]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testValidPositiveCanDenyAnOverflowWithoutClaimingCompleteCoverage]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testWholeImageFallbackPassesTheFullFrameAndReportsItsOwnCounter]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testWholeImageFallbackPassesTheFullFrameAndReportsItsOwnCounter]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testZeroConfiguredCropBudgetDoesNotApproveKnownPeople]' started.
+Test Case '-[HTTrailRuntimeTests.PurelineNativeCoverageTests testZeroConfiguredCropBudgetDoesNotApproveKnownPeople]' passed (0.001 seconds).
+Test Suite 'PurelineNativeCoverageTests' passed at 2026-11-29 03:08:49.657.
+	 Executed 45 tests, with 0 failures (0 unexpected) in 0.202 (0.215) seconds
+Test Suite 'PurelinePersonCropPreprocessorTests' started at 2026-11-29 03:08:49.657.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testBodyRuleDoesNotChangeFacelessFaceFallback]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testBodyRuleDoesNotChangeFacelessFaceFallback]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testCropLocalFacesUseActualSourceCropOffset]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testCropLocalFacesUseActualSourceCropOffset]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testEdgeFacePixelMappingClipsOnlyPixelsOutsideTheSourceImage]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testEdgeFacePixelMappingClipsOnlyPixelsOutsideTheSourceImage]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testExistingCropLocalNudeFaceWitnessPreventsFacelessBodyRule]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testExistingCropLocalNudeFaceWitnessPreventsFacelessBodyRule]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFaceAlreadyInsideCenterSquareKeepsOriginalPreprocessing]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFaceAlreadyInsideCenterSquareKeepsOriginalPreprocessing]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFaceElsewhereDoesNotTurnFacelessBodyFitIntoFaceEvidence]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFaceElsewhereDoesNotTurnFacelessBodyFitIntoFaceEvidence]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFacelessBodyFitRetainsBothEndsAndOriginalIdentity]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testFacelessBodyFitRetainsBothEndsAndOriginalIdentity]' passed (0.006 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testMovingToOneFaceCannotDiscardAnotherAlreadyVisibleFace]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testMovingToOneFaceCannotDiscardAnotherAlreadyVisibleFace]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPaddedPortraitKeepsBothImageEndsAndBlackSideMargins]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPaddedPortraitKeepsBothImageEndsAndBlackSideMargins]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPartiallyContainedFaceIsNotMisrepresentedAsWholeFaceProof]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPartiallyContainedFaceIsNotMisrepresentedAsWholeFaceProof]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPortraitAndLandscapeShiftsKeepExactSourcePixels]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testPortraitAndLandscapeShiftsKeepExactSourcePixels]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testShiftRetainsAllKnownFacesIncludingThosePreviouslyCentered]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testShiftRetainsAllKnownFacesIncludingThosePreviouslyCentered]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSingleFaceUsesNearestContainingSquareAndPreservesSourceMetadata]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSingleFaceUsesNearestContainingSquareAndPreservesSourceMetadata]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSquareBodyPreservesExactInputObject]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSquareBodyPreservesExactInputObject]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSquareWholeImageFallbackPreservesExactInput]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testSquareWholeImageFallbackPreservesExactInput]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testVisionToTopLeftPixelMappingConservativelyIncludesFaceBounds]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testVisionToTopLeftPixelMappingConservativelyIncludesFaceBounds]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testWholeImageFallbackNeverTradesItsFrameForAFaceShift]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testWholeImageFallbackNeverTradesItsFrameForAFaceShift]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testWholeImageFallbackRetainsBothEndsWithoutARecognizedFace]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonCropPreprocessorTests testWholeImageFallbackRetainsBothEndsWithoutARecognizedFace]' passed (0.001 seconds).
+Test Suite 'PurelinePersonCropPreprocessorTests' passed at 2026-11-29 03:08:49.678.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.017 (0.021) seconds
+Test Suite 'PurelinePersonRegionPlannerTests' started at 2026-11-29 03:08:49.678.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testCrossDetectorDuplicateUsesExistingInclusiveIoUBoundary]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testCrossDetectorDuplicateUsesExistingInclusiveIoUBoundary]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testExistingFaceFallbackIsNotACompetingBodyProposal]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testExistingFaceFallbackIsNotACompetingBodyProposal]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testHighIoUProposalWithNewKnownFaceCannotBeSuppressed]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testHighIoUProposalWithNewKnownFaceCannotBeSuppressed]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testMixedBodyCannotOwnTwoIndependentKnownFaces]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testMixedBodyCannotOwnTwoIndependentKnownFaces]' passed (0.000 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testPartialSecondFaceIntersectionPreventsMixedBodyOwnership]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testPartialSecondFaceIntersectionPreventsMixedBodyOwnership]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testSingleFaceRequiresBothRawBodyAndActualCropOwnership]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testSingleFaceRequiresBothRawBodyAndActualCropOwnership]' passed (0.001 seconds).
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testSmallContainedFacelessProposalIsNotAssumedToBeDuplicate]' started.
+Test Case '-[HTTrailRuntimeTests.PurelinePersonRegionPlannerTests testSmallContainedFacelessProposalIsNotAssumedToBeDuplicate]' passed (0.000 seconds).
+Test Suite 'PurelinePersonRegionPlannerTests' passed at 2026-11-29 03:08:49.683.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Suite 'HTTrailRuntimeTests.xctest' passed at 2026-11-29 03:08:49.683.
+	 Executed 70 tests, with 0 failures (0 unexpected) in 0.223 (0.242) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 03:08:49.684.
+	 Executed 70 tests, with 0 failures (0 unexpected) in 0.223 (0.244) seconds
+2026-11-29 03:08:50.053 xcodebuild[1328:27060520] [MT] IDETestOperationsObserverDebug: 6.609 elapsed -- Testing started completed.
+2026-11-29 03:08:50.053 xcodebuild[1328:27060520] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-29 03:08:50.053 xcodebuild[1328:27060520] [MT] IDETestOperationsObserverDebug: 6.609 sec, +6.609 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/CoverageControls.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

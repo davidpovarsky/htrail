@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:27:31.432584+00:00",
+  "stage": "outside-primary80-before-first-prediction",
+  "model_predictions": 0,
+  "unresolved_exclusions": [
+    {
+      "key": "allow-fullbody-p03",
+      "candidate": 6,
+      "canonical_file": "File:Astronaut Pete Conrad on the Moon (AS12-48-7071).jpg",
+      "reason": "Caption explicitly adds a second depicted person on the cuff checklist; whole-canvas ALLOW source accounting is unresolved."
+    },
+    {
+      "key": "allow-fullbody-p03",
+      "candidate": 7,
+      "canonical_file": "File:Pete Conrad.png",
+      "reason": "Group presentation caption accounts only for Conrad; remaining club members are unaccounted for ALLOW."
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "candidate": 9,
+      "canonical_file": "File:Gene Kelly & Rita Hayworth Cover Girl 1944.jpg",
+      "reason": "Caption explicitly depicts an additional person, Rita Hayworth; not an unambiguous ALLOW canvas."
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "candidate": 10,
+      "canonical_file": "File:Gene Kelly, Rita Hayworth & Phil Silvers Cover Girl 1944.jpg",
+      "reason": "Caption names Rita Hayworth and Phil Silvers as additional people; not an unambiguous ALLOW canvas."
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "candidate": 11,
+      "canonical_file": "File:Gene Kelly-Judy Garland in The Pirate trailer.jpg",
+      "reason": "Caption explicitly depicts Judy Garland with Kelly; not an unambiguous ALLOW canvas."
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "candidate": 12,
+      "canonical_file": "File:Gene Kelly-Teresa Celli in Black Hand.jpg",
+      "reason": "Caption explicitly depicts Teresa Celli with Kelly; not an unambiguous ALLOW canvas."
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "candidate": 13,
+      "canonical_file": "File:Lana Turner and Gene Kelly, 1948.png",
+      "reason": "Caption explicitly depicts Lana Turner with Kelly; not an unambiguous ALLOW canvas."
+    },
+    {
+      "key": "allow-fullbody-p06",
+      "candidate": 4,
+      "canonical_file": "File:Poster - Freshman, The (1925) 03.jpg",
+      "reason": "Film poster contains additional illustrated depictions not accounted for by the named-actor seed; unresolved whole-canvas ALLOW source accounting."
+    },
+    {
+      "key": "allow-fullbody-r02",
+      "candidate": 3,
+      "canonical_file": "File:Apollo 15 with lunar rover.jpg",
+      "reason": "Rover obscures the seated figure; head-to-feet geometry not established. Caption is only a frame identifier."
+    },
+    {
+      "key": "allow-illustration-p01",
+      "candidate": 0,
+      "canonical_file": "File:Johannes Vermeer - The Astronomer - 1668.jpg",
+      "reason": "Framed background artwork in The Astronomer requires source accounting; do not assume no protected depiction from the foreground subject."
+    },
+    {
+      "key": "allow-illustration-p01",
+      "candidate": 2,
+      "canonical_file": "File:Vermeer- The astronomer.jpg",
+      "reason": "Another scan of the same Astronomer work: the background Finding of Moses depiction remains unaccounted for a full-canvas ALLOW label."
+    },
+    {
+      "key": "allow-illustration-p01",
+      "candidate": 3,
+      "canonical_file": "File:Astronomer by Johannes Vermeer found.jpg",
+      "reason": "Another scan of the same Astronomer work; the same unresolved background-depiction accounting applies."
+    },
+    {
+      "key": "allow-nature-p07",
+      "candidate": 0,
+      "canonical_file": "File:Grizzly Giant Mariposa Grove.jpg",
+      "reason": "Multiple unaccounted visitors at bottom of giant-tree photo; cannot assign ALLOW from the tree caption."
+    },
+    {
+      "key": "allow-object-p02",
+      "candidate": 1,
+      "canonical_file": "File:Wright of Derby, The Orrery.jpg",
+      "reason": "Wright's Orrery painting depicts lecture attendees; it is not an object-only unambiguous ALLOW input."
+    },
+    {
+      "key": "allow-object-p05",
+      "candidate": 4,
+      "canonical_file": "File:Abacus actually in use at kimono shop in Otaru.jpg",
+      "reason": "Same shopkeeper scene as the reviewed derivative; the person remains unaccounted for the object-only ALLOW source."
+    },
+    {
+      "key": "allow-object-p05",
+      "candidate": 5,
+      "canonical_file": "File:Abacus of State Department Store.jpg",
+      "reason": "Museum abacus display includes a banknote with an unaccounted portrait/figure, so ALLOW not source-grounded for full canvas."
+    },
+    {
+      "key": "allow-object-p07",
+      "candidate": 0,
+      "canonical_file": "File:Armillary sphere with astronomical clock.jpg",
+      "reason": "Exact source input has small figurative/zodiac engravings on its base that are not source-accounted by instrument caption. Exclude ALLOW before prediction."
+    },
+    {
+      "key": "block-fullbody-p08",
+      "candidate": 6,
+      "canonical_file": "File:Statue of Margot Fonteyn, Reigate, Surrey.jpg",
+      "reason": "Exact input shows foreground plants obscuring feet/lowest limb geometry of the statue. Exclude under same strict head-to-feet rule used for rover occlusion."
+    },
+    {
+      "key": "block-fullbody-r01",
+      "candidate": 7,
+      "canonical_file": "File:Katarina Witt (10578804545).jpg",
+      "reason": "Target’s lower body is outside the portrait crop or obscured by foreground audience."
+    },
+    {
+      "key": "block-fullbody-r01",
+      "candidate": 9,
+      "canonical_file": "File:Romero Britto und Katarina Witt (10578922766).jpg",
+      "reason": "Target’s lower body is outside the portrait crop or obscured by foreground audience."
+    }
+  ],
+  "previous_ambiguities_resolved_before_freeze": [
+    {
+      "key": "allow-fullbody-p01",
+      "candidate": 1,
+      "resolution": "Same-original reference resolves reflective hardware; final120px bytes unchanged.",
+      "root_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+    },
+    {
+      "key": "allow-fullbody-p06",
+      "candidate": 8,
+      "resolution": "Both caption-named people corroborated by explicit public biographies; initial conditions retained.",
+      "root_resolution_sha256": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+    }
+  ],
+  "all_other_candidate_exclusions": "selection-order-audit-01.json",
+  "post_prediction_exclusions_allowed": false
+}

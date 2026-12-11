@@ -13,6 +13,9 @@ on:
       - 'Package.resolved'
       - 'scripts/build_unsigned_ios.sh'
       - 'scripts/prepare_image_filter_models.sh'
+      - 'scripts/prepare_pureline_native_assets.py'
+      - 'scripts/pureline_native_assets.py'
+      - 'scripts/verify_image_filter_conversion.py'
       - 'scripts/collect_ios_build_diagnostics.sh'
       - '.github/workflows/build-ios-unsigned.yml'
   pull_request:
@@ -25,6 +28,9 @@ on:
       - 'Package.resolved'
       - 'scripts/build_unsigned_ios.sh'
       - 'scripts/prepare_image_filter_models.sh'
+      - 'scripts/prepare_pureline_native_assets.py'
+      - 'scripts/pureline_native_assets.py'
+      - 'scripts/verify_image_filter_conversion.py'
       - 'scripts/collect_ios_build_diagnostics.sh'
       - '.github/workflows/build-ios-unsigned.yml'
 
@@ -62,6 +68,24 @@ jobs:
       - name: Verify pinned classifier source
         run: |
           test "$(git -C Vendor/AI-Image-Classifier rev-parse HEAD)" = "5291eedb9b46fa978e36ccec4f5504b017afe809"
+
+      - name: Set up pinned WireGuard Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+
+      - name: Expose pinned Go to Xcode
+        shell: bash
+        run: |
+          go_root="$(go env GOROOT)"
+          test "$(go env GOVERSION)" = 'go1.26.5'
+          # project.yml passes this absolute path to --go, independent of Xcode's PATH.
+          bridge_root="$HOME/toolchains/go1.26.5"
+          mkdir -p "$HOME/toolchains"
+          test -e "$bridge_root" || ln -s "$go_root" "$bridge_root"
+          test "$(PATH=/usr/bin:/bin "$bridge_root/bin/go" env GOVERSION)" = 'go1.26.5'
+          PATH=/usr/bin:/bin "$bridge_root/bin/go" version
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -145,6 +169,8 @@ jobs:
           github_token: ${{ github.token }}
       - name: Prepare verified image-filter models
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: scripts/prepare_image_filter_models.sh
 
       - name: Live Activity · refresh

@@ -1,0 +1,1 @@
+{"phase": "wkfull29-04-wikipedia", "processes": {"relay": 12459, "proxy": 12460}, "started_at": "2026-11-30T12:06:56.288190+00:00", "route": "real encrypted WireGuard, framed datagrams over pinned SSH carrier"}

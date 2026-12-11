@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "binary-resource-manifest.json",
+      "bytes": 53994,
+      "sha256": "4c63b272ca526fd9135a44902188fef8a2fd2c738acd8689d822ada8bdd11f29"
+    },
+    {
+      "path": "build-receipt.json",
+      "bytes": 26276,
+      "sha256": "e9faafaf89a5d2b370db8330689bb1eb87dc8fe54b3e4d1d37501a7f701ebb26"
+    },
+    {
+      "path": "frozen-native-input-manifest-0eed26ea.json",
+      "bytes": 64840,
+      "sha256": "0cb1e47939293893dbd02b030080f07ace4c975df4e7739093a56a0ca7d7cd25"
+    },
+    {
+      "path": "generate-project.log",
+      "bytes": 182,
+      "sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+    },
+    {
+      "path": "generated-Info.plist",
+      "bytes": 2940,
+      "sha256": "ec352743b740e8bb409ba53c874650f183a3951cdb77aa90e2814a94b75ef0a4"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 262,
+      "sha256": "eb3c1299e331042f7b505d4c82747628be19e2f919187ea3e3a06bda4cf11532"
+    },
+    {
+      "path": "log-summary.json",
+      "bytes": 12544,
+      "sha256": "ff9e71aaf8a741bbd29236350288b50b374d0c2d64ea90f8be689703b897029e"
+    },
+    {
+      "path": "matched-build-log.json",
+      "bytes": 221052,
+      "sha256": "20f71c74da954e75bcf9927f83ddd78b077ac5b26f5622508b4d214e8532cace"
+    },
+    {
+      "path": "native-raw-postflight.log",
+      "bytes": 4312,
+      "sha256": "a9b77f020fa3f5ea9d0ec3de99cb345539361c84ba9cea1371d505fee67e453c"
+    },
+    {
+      "path": "native-raw-preflight.log",
+      "bytes": 4312,
+      "sha256": "a9b77f020fa3f5ea9d0ec3de99cb345539361c84ba9cea1371d505fee67e453c"
+    },
+    {
+      "path": "r3-binaries-before.json",
+      "bytes": 769,
+      "sha256": "39eb982ac83d17d1f4df55859a44e245298499cf77a64aabf743b5e9e5847f70"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 39648,
+      "sha256": "0955a2a725419f1bf20df7e457f2826c221d2b2d9b5f85499606f436eb9c702f"
+    },
+    {
+      "path": "run-build.py",
+      "bytes": 7912,
+      "sha256": "8c4171e1d830eefec09443df019cf17fedfe3c60c51e691559300c76f03c2778"
+    },
+    {
+      "path": "run-claim.json",
+      "bytes": 138,
+      "sha256": "810fdeda70c188eb8cb0e1572e812c00192be76983599c2b51f9e70852b13a73"
+    },
+    {
+      "path": "stage-source.py",
+      "bytes": 5171,
+      "sha256": "06806f0e78eca416d323929ae8b582efb2c0055545b740a6853b1829b6c39c03"
+    },
+    {
+      "path": "staging-receipt.json",
+      "bytes": 5739,
+      "sha256": "7645205747d8743a6bad048a3a34f11069a5ff9201f729def71f7b89214f344b"
+    },
+    {
+      "path": "terminal-postflight.json",
+      "bytes": 9651,
+      "sha256": "45e2ccf4afe6aa42ffb878b4a708542a0826ceeb81b6fbbd256a5ab3e28ab53a"
+    },
+    {
+      "path": "verify-app-native-assets.log",
+      "bytes": 357,
+      "sha256": "8e03846f60d85f0b9934680cb2df88ab421ca6cd6b048178eda7b354a6e90085"
+    },
+    {
+      "path": "verify-tunnel-native-assets.log",
+      "bytes": 357,
+      "sha256": "3cc2174c438264b2dc7d352f60b6259afcf0f6ea5b43d53933eded5f0d81e093"
+    }
+  ],
+  "excludes_self": true
+}

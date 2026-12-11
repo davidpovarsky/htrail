@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_commit": "e0339ff3318e4d4d48925041efcabb54dfe2460e",
+  "files": [
+    {
+      "name": "runner-receipt.json",
+      "bytes": 909,
+      "sha256": "76d46b1a971f09bf00ec2948b4263fbf574087fcb4dcdc302f6381eb03b6bc20"
+    },
+    {
+      "name": "run.py",
+      "bytes": 1960,
+      "sha256": "dc353969575e88cc143a63f656142c37d3cfa9fe37dc5c178fd793301f8f67d4"
+    },
+    {
+      "name": "build.json",
+      "bytes": 1570,
+      "sha256": "9a7591a38030a8e39545ff82de1f714201ecda84c12e7bade389e157d3af8874"
+    },
+    {
+      "name": "controls.json",
+      "bytes": 306041,
+      "sha256": "f5e93a839818408b444720dfb7065b46253607539230086fba0d969b97b43a69"
+    },
+    {
+      "name": "wikipedia.json",
+      "bytes": 96764,
+      "sha256": "ce03c0ea2f134d960d4fd5b5ad588afa65b098874099db959361eab08dc11c9e"
+    },
+    {
+      "name": "google_images_query.json",
+      "bytes": 7637,
+      "sha256": "1c6fe78187b045128855d702102c845668cdf36565643810e89ac1eee2898943"
+    }
+  ]
+}

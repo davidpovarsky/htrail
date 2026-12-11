@@ -1,0 +1,58 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[27 / 50]
+[28 / 51] PurelineWireGuardValidation
+[33 / 99]
+[37 / 99]
+[41 / 99]
+[45 / 99]
+[48 / 99]
+[49 / 99]
+[53 / 99]
+[55 / 99]
+[59 / 99]
+[62 / 99]
+[63 / 99]
+[64 / 99]
+[65 / 99]
+[66 / 99]
+[69 / 99]
+[70 / 99]
+[73 / 99] PurelineWireGuardValidation
+[76 / 99] PurelineWireGuardValidation
+[82 / 99] PurelineLocalReadinessHostTests-product
+[84 / 99] PurelineWireGuardValidation
+[89 / 100] PurelineLocalReadinessHostTests-product
+[92 / 132]
+[94 / 132]
+[95 / 132]
+[96 / 132]
+[98 / 132]
+[102 / 132]
+[104 / 132]
+[107 / 132]
+[109 / 132]
+[111 / 132]
+[113 / 132]
+[114 / 132]
+[117 / 132]
+[118 / 132]
+[121 / 132] PurelineLocalReadinessHostTests-product
+[126 / 132] PurelineLocalReadinessHostTests-product
+[128 / 132] PurelineLocalReadinessHostTests-product
+Build complete! (23,39 secs)
+Test Suite 'Selected tests' started at 2026-12-10 16:08:37.706.
+Test Suite 'PurelineLocalReadinessHostTests.xctest' started at 2026-12-10 16:08:37.707.
+Test Suite 'PurelineVPNLifecycleTests' started at 2026-12-10 16:08:37.707.
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testInitialConnectedLocalLoadRequiresCurrentHeartbeat]' started.
+/Users/m1/builds/pureline-final-ce5c921f-20261210/native-validation/.validation-local-readiness-20261210/baseline/Tests/PurelineLocalReadinessHostTests/PurelineVPNLifecycleTests.swift:318: error: -[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testInitialConnectedLocalLoadRequiresCurrentHeartbeat] : failed - An initial connected load accepted a heartbeat from before observation
+Test Case '-[PurelineLocalReadinessHostTests.PurelineVPNLifecycleTests testInitialConnectedLocalLoadRequiresCurrentHeartbeat]' failed (0.072 seconds).
+Test Suite 'PurelineVPNLifecycleTests' failed at 2026-12-10 16:08:37.779.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.072 (0.072) seconds
+Test Suite 'PurelineLocalReadinessHostTests.xctest' failed at 2026-12-10 16:08:37.779.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.072 (0.072) seconds
+Test Suite 'Selected tests' failed at 2026-12-10 16:08:37.779.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.072 (0.073) seconds
+Note: Some test targets reported failures:
+  - PurelineLocalReadinessHostTests (XCTest)

@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "name": "final-source-two-worker-capacity-20261202",
+  "owner": "/root/network",
+  "created_at": "2026-12-02T17:37:05.938772+00:00",
+  "source_base": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+  "source_tree": "7665a07a0a55bf633e0c3f34368c5e14c5bb2c5c",
+  "workspace": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85",
+  "candidate_attempts": 1,
+  "qualified_prompt_bank": "original",
+  "workers": 2,
+  "maximum_sessions": 6,
+  "maximum_initializations": 6,
+  "maximum_forwards": 126,
+  "warmup_forwards": 6,
+  "slot_budgets": {
+    "0": {
+      "role": "pangea",
+      "sessions": 3,
+      "forwards": 117,
+      "yunet_constructors": 1,
+      "yunet_detects": 38
+    },
+    "1": {
+      "role": "late-blocked",
+      "sessions": 3,
+      "forwards": 9,
+      "yunet_constructors": 1,
+      "yunet_detects": 2
+    }
+  },
+  "cpu_quota_percent": 150,
+  "cpu_period_microseconds": 100000,
+  "allowed_cpus": [
+    0,
+    1
+  ],
+  "memory_max_bytes": 2147483648,
+  "deadline_seconds": 18,
+  "runtime_max_seconds": 90,
+  "unit": "pureline-capacity-http-20261202-convcab85-01",
+  "python": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/python",
+  "driver": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/probe_capacity_http.py",
+  "addon": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/capacity_probe_addon.py",
+  "launcher": "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/launch_one.py",
+  "config": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/capacity-http-01/config.toml",
+  "output": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/capacity-http-01/result",
+  "origin_port": 18082,
+  "proxy_port": 18083,
+  "mitmdump": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/mitmdump",
+  "parity_manifest": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-inputs.json",
+  "original_embeddings": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-result/embeddings.npz",
+  "expected_blur_sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+  "inputs": {
+    "pangea": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/wikipedia-01/failed-public-inputs/21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd.bin",
+      "sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+      "bytes": 316480,
+      "frames": 38
+    },
+    "late-blocked": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/inputs/late-blocked-frame.gif",
+      "sha256": "d977849a99b8773aeeb7aeba69711b47badd1559de8d40baf88e3f6d8d86540f",
+      "bytes": 16619,
+      "frames": 2
+    }
+  },
+  "pangea_frame_bindings": [
+    {
+      "frame": 0,
+      "frame_png_sha256": "52de9311e0d23535d6264e1bcfb200c437093c5520d9c7dc52ce0e40b14e8806",
+      "tensor_sha256": "3c52e5b08fbaab8ac1f2fd7d2dd644105dd6d59309ad6b651b67b7fcea5b211e",
+      "embedding_sha256": "8f4caa2f77f11a6d6584903537d88221ddb34a279b62e6c4dd8caea013e074ce"
+    },
+    {
+      "frame": 1,
+      "frame_png_sha256": "a7edc0f7c61414e8f47522ca78662d4d5175d5ef588ffd2bd9226bc44d92cd07",
+      "tensor_sha256": "bb2e4d58b491edaabe636d2aa5ac6e96bb99582b1a73924d4e2522d9a7f96845",
+      "embedding_sha256": "a6fba968aa992c39bc0ee5c5163a1b941a763e332bc6e99111bb96ebb0dee0a5"
+    },
+    {
+      "frame": 2,
+      "frame_png_sha256": "ff6d0968392e1f08ef4e8d33de3b471e05ed097dfa5bb2a7f6685c2ad529c709",
+      "tensor_sha256": "124bcd82a75b76b7fc23502085fac7f5d8e1626c95343a6b07ac6ccaff301b68",
+      "embedding_sha256": "230f45272c7ef2a40718f4ad0ad6d922f151ec5c6aa0bd97050545a7effeb55a"
+    },
+    {
+      "frame": 3,
+      "frame_png_sha256": "b871dffde9610baee84adb39dee5fa39163c28f9d2f37df5a89cb3c8e5e25486",
+      "tensor_sha256": "67063b21e29c643ebf3f0e8c0fe2bacf06986f46127d33033e77b10e4596879e",
+      "embedding_sha256": "282a047440ee5665df64611fb01322fdd70830ddc03add4231535fddf69e88fc"
+    },
+    {
+      "frame": 4,
+      "frame_png_sha256": "4e4f2248760aeec2d10dccb2ba374855b539924a36223e2f34a6c8173e8f1847",
+      "tensor_sha256": "3c08405bc3697c168e438e4e3a0d876485d5cc4d4c001a770b30234977289358",
+      "embedding_sha256": "f5ec968f0f614f936d75d02423c152dc9a80454da631ad1c4a58fcdfbc9e9f38"
+    },
+    {
+      "frame": 5,
+      "frame_png_sha256": "4ddc0da93fa6626499697122be2fc690b75503dd781afa641d8545ebcfd58347",
+      "tensor_sha256": "cc613557601b7c3c4a738dc4804b653dfed879128f06bebd0595af5ca0f1fcf3",
+      "embedding_sha256": "8b4433e6eefb8fb5e1b1f0bb05d0347f9ea44c68f0e8969f446a25fcb876c66e"
+    },
+    {
+      "frame": 6,
+      "frame_png_sha256": "792aaca17bd31c35d6d0bba3a9e1837488c8a59ad8edded53511ad90ea802f9e",
+      "tensor_sha256": "7ce592d2aad4f68b032743ef4ed9821a9736bfdcc7b5eef4ef8fd0a9789903de",
+      "embedding_sha256": "a06f60762d1b985204480512ad4868905d9f9e9fb1479dc158a763fab77756f8"
+    },
+    {
+      "frame": 7,
+      "frame_png_sha256": "caafcd77c504a1583411e8dc15c18f7bd0720b9ca40b261b07a05aada4498f19",
+      "tensor_sha256": "1b66f8da126bd03035063a75aaa51b02099e57303de50a97197b8fdc1859da1b",
+      "embedding_sha256": "16315e58db04a87accb4561b2b87ba159796c615dd2d9ed259a0eaffdecea8db"
+    },
+    {
+      "frame": 8,
+      "frame_png_sha256": "144f275d6da3d430d927dcef73e500c0ffc00f9b8234aa81bcccb99652d8c75c",
+      "tensor_sha256": "8c87adadec45fc23210345a5bdef40094d330b4931fc199f2600c7876a3b9658",
+      "embedding_sha256": "4b3b886f26292d6d8c82a33cd1e22a76f64d1b4f3425faf5253b59e62e4c1550"
+    },
+    {
+      "frame": 9,
+      "frame_png_sha256": "db62eaf684e7e64f2ea4466336e3e4cbbc667ba221eafee5511db9ae551f1e3a",
+      "tensor_sha256": "6d09ea17a6434451ed3ba2dad5c0f38c7cc9a77e7fb1c39e2844dbe90f9c4b01",
+      "embedding_sha256": "0a7aa523529a6cc45e8e04a8fe2c76303f885b59667bf16222ffadfa61434b54"
+    },
+    {
+      "frame": 10,
+      "frame_png_sha256": "a92da5b315f17e33c2f52ccf69530e880658721447031dcc677c380893042289",
+      "tensor_sha256": "7fb7e5ae69c90074b19111c0025c7ab7b0f60898ad12511b58ab533e7d3073ff",
+      "embedding_sha256": "024120067650bff58ffb607f297ef3ce3bfe66270d9422b0970b10e92b03a65d"
+    },
+    {
+      "frame": 11,
+      "frame_png_sha256": "a5cf760e77bf62db9c12462c0f3064d19e9abdc2490678535b045997dce3f5e3",
+      "tensor_sha256": "8dd1826829f7a60dcafe5d5e79b1beb51393cef41b4ca841bce8fd27e26d7687",
+      "embedding_sha256": "b0b3f2fd2780c6f822786bde174296b80d4b3f288a795c3bd60e30e42dd9ba94"
+    },
+    {
+      "frame": 12,
+      "frame_png_sha256": "ad6671df5432ca83f2daade75230feabddd2b3d47930260ff8b9869b7c3f2d3e",
+      "tensor_sha256": "c0069ba973262c00a95eaa565e93530dbfb1b01305dc930fe763cac54e96644e",
+      "embedding_sha256": "8722b95d4c36d35ad0411e842c79b02892326efdcfcb10178c057a1037c12a95"
+    },
+    {
+      "frame": 13,
+      "frame_png_sha256": "f2827999f667bbe6ddaeba2fcc2077ccfc4ff860783494a6910c22673b790ba6",
+      "tensor_sha256": "2f91078a3eb62f8698b2dfe1986448f15751e26b3596fcd7d20622d23c31dc2f",
+      "embedding_sha256": "1306c5db5b1f745859c17fac256d0be5d7e0560fdd3de3f1e4e66abf5990cd51"
+    },
+    {
+      "frame": 14,
+      "frame_png_sha256": "9bf8b75175ef321ba9ef05691bfcf3894accd50418ae037b1e9835fbf1358161",
+      "tensor_sha256": "44e6281623fb62713016d9f1681742f37f810c45cb65fea64f5237203d3570fc",
+      "embedding_sha256": "3c139c598a44cc019e37b3c4069df1b4e4951ddc70894b26a736278bfa917df0"
+    },
+    {
+      "frame": 15,
+      "frame_png_sha256": "6d9964ea257ca09d7a1868a455a3e210ae5068f4bd3bd594b91dd2dcb611db8a",
+      "tensor_sha256": "8cbced5a77d56a86ff15f55a4ba881aa6834507c4f3ffa5010375ba8b4796ae1",
+      "embedding_sha256": "65fd16d038099110b4c867639eb9a2e0e03b719a049f9d96ce4e9b5886ab5463"
+    },
+    {
+      "frame": 16,
+      "frame_png_sha256": "2bf11b6118079825ce1a5d161b60e5c559318f7259cac2efcd88bec99cc8db72",
+      "tensor_sha256": "bd35498dc01d8d9e3824ef3ae1f6e14d5e5442be5b6586502225a0d4690e2e29",
+      "embedding_sha256": "bbe652cf2a8f9e5ccbacc79a98e50c0c54f035eb722bcc87cfd796adea419032"
+    },
+    {
+      "frame": 17,
+      "frame_png_sha256": "b82dbe87271441e7f96bae2f387800584f345ec0f47105aad53cab65a32549ea",
+      "tensor_sha256": "0c8bf2bf7f2d14c2b9fb3a66505ccb581fea0f27e11bedbef88b514848749db2",
+      "embedding_sha256": "ed1cac9b18d5dcd38e4a5633726da7ed4cc4a3b5cfe09e202989d1c9d5ba5d1d"
+    },
+    {
+      "frame": 18,
+      "frame_png_sha256": "1a0cdff4df0d958b2f2c93d9b896cc33c9732c20f1d941eb676bd5d381267a3b",
+      "tensor_sha256": "0efba9f1525ab1e0718665e45b9a33d5052692e3fcfc33bdd0870bd7d2a23ec9",
+      "embedding_sha256": "cf675b4e3c5f12c0280550a723788937a6abe73608fd864a1260c5a3ce398f24"
+    },
+    {
+      "frame": 19,
+      "frame_png_sha256": "b86292e9ed24c54e625ac8fa31cedd304683b209e08659b9d965b38030d680f4",
+      "tensor_sha256": "d6a2bce99a39e2129fdf52824e19cb481687711826afd643f3c8c91ddaee3007",
+      "embedding_sha256": "6e4c91297ed229af19c3b97d3a5714620fa0a805e55e5b0a36033aac8afa1b7c"
+    },
+    {
+      "frame": 20,
+      "frame_png_sha256": "b9dcba0357c4a5d0c82b8ed928b4c3578f3fbffd405de5a128f65904f3218b06",
+      "tensor_sha256": "5db1c8fa664e9d9294dff4aac83424e848027167107762ac50b74b067b0ef636",
+      "embedding_sha256": "9b163e2591a57042529dd4a3db40ec150dd552c3b2b16abee70bf56c502b00e7"
+    },
+    {
+      "frame": 21,
+      "frame_png_sha256": "13b0400df2f203910e098419f164aa015c67bc3225dc5db5321bfc33ad4f9c92",
+      "tensor_sha256": "c66761f984e430e2fd36c0cf2f895034b2fd4b6ca17376b064176dfbccf9d250",
+      "embedding_sha256": "32458705c54f66f735d4e9c3377e09b46ba8c9598b8849be817f543f1e390541"
+    },
+    {
+      "frame": 22,
+      "frame_png_sha256": "7048b7864cdf7bb1d7c528ab6c64bdf578b8ee45dfaf98b8642e24b95bba0735",
+      "tensor_sha256": "31dd0bb3cd334d225e056d9b6d1dd6e8cdaa3d30e48500bcaf8e93b3df89e33e",
+      "embedding_sha256": "07a2d4fb44c01d9b6b5c70d208395cbe49b57694b7c41cdabeeca733a981b0b6"
+    },
+    {
+      "frame": 23,
+      "frame_png_sha256": "892b842ac74795952e86e639b7d1efabfdb6cdf4cf1f4abfdbfce43092b5faf8",
+      "tensor_sha256": "2d51fdbff233c785ccab1a90b008142e127631012e0863098766ad3e5c022f8c",
+      "embedding_sha256": "591108661235d82246be320d1236492fe439ec8240501657a5df725ccf0264f5"
+    },
+    {
+      "frame": 24,
+      "frame_png_sha256": "28007d3748c583d49757466a8576de80e94ecb560d1f9d539747a63b0e430b97",
+      "tensor_sha256": "7bd20c650619589409e91e5f5e61b5d4e06394061aaa341d12230314706612c4",
+      "embedding_sha256": "cf17385fa0191912dff2473aecf4d733f8ebad79f2b7936e9026b4eeaec1234e"
+    },
+    {
+      "frame": 25,
+      "frame_png_sha256": "72954e6c6e21a8852370fc1f56f73ba9b45f03ee095ee913e28f8834d37ad0d6",
+      "tensor_sha256": "ca0e507f92c5851a6201ed28838b0db134714690882a2e08bbbd00a4b403f105",
+      "embedding_sha256": "97b1c806f7fc0891aac6e00710afeb8d65da214a42f9b8c1d1dd38252e02af0d"
+    },
+    {
+      "frame": 26,
+      "frame_png_sha256": "d02b9d8b1de5a790389884e0ca1b1622445da61aa2cf9b7f4dd36a2e1206e375",
+      "tensor_sha256": "88d7db049615287ccb9704de99ce10ec254695ffad18ce746e69b9cd9bcbcaed",
+      "embedding_sha256": "2902cb18e40aa6ed8c351c1a1984eea129de5e7c3b1ef11b372c1727750a0584"
+    },
+    {
+      "frame": 27,
+      "frame_png_sha256": "755e6755af9f55c9de22b7b6778e0a2174f82e79532c8c9e5c14ad4a70b09912",
+      "tensor_sha256": "b36c450f5de3b881af8d1f23e7219c3686bfac2b61946c7152f8fff6c27cf403",
+      "embedding_sha256": "253512ca6464cb84695744d6723b18b92355b8c822b4b7211e30befda5893fcb"
+    },
+    {
+      "frame": 28,
+      "frame_png_sha256": "bd7be00ab293c0b5e43e8ec902be3d7240089d0321c966c261f0a7062b2ed9d5",
+      "tensor_sha256": "ea0f0d40f31bd21da6c92b8628d7369a867776d16eeccbb0e805a917f9c352c8",
+      "embedding_sha256": "b016183bb8ecca79633d41db6cf4c1098c73994187fa9ba7816354b8323860b5"
+    },
+    {
+      "frame": 29,
+      "frame_png_sha256": "c798846e7b73294f626e897226d977fcd06f8e8895cd8dec361b0f26d9993ec9",
+      "tensor_sha256": "08c2a7ef400f2a071a4877d8925791c1bf34993f1357e80fa21e602530ce4dd1",
+      "embedding_sha256": "e591cb0d587b7ace91a8f082d498e807f8fe7d9ad69e9ca62f5119dc338b1e76"
+    },
+    {
+      "frame": 30,
+      "frame_png_sha256": "e3a7b0b3b54634d625eac0f16e7f2c821efd0f5ad466359bc9392bc451225de4",
+      "tensor_sha256": "ddbe5df041cdde8f12f3a34d15f20e89da36c66c514879ef1c7e42f3d0748be9",
+      "embedding_sha256": "0cf7d63fe5599583978e0b537100e9106a3163f48cb84ac5895e80468cb0e83c"
+    },
+    {
+      "frame": 31,
+      "frame_png_sha256": "97108f56a67f91e21c3d79414266336bfd5204f1fa024282ba3866ad47499a08",
+      "tensor_sha256": "c970c18d393719eedd4a871613b13164c79e196b469daf4b6127aa45c5b53c3c",
+      "embedding_sha256": "2bce3160eb81f7121acc1b11f8267c88fa2d73f505878ff088e975f38f7abdc5"
+    },
+    {
+      "frame": 32,
+      "frame_png_sha256": "c978b5359ac315455710912d2086d63f508010923f9a5258bbf58a537a754c9a",
+      "tensor_sha256": "f22f04ff9c04f747e3062ade9cde4756898ba1418567d646e0c257862881f8ba",
+      "embedding_sha256": "a072080cb02bbc9ba2035cc06a8cc6ea5ecacf2f1b94c0f27f5ad019d675009f"
+    },
+    {
+      "frame": 33,
+      "frame_png_sha256": "b6b9812eef5b78a93be9be7c1bc291fc18422910b994508a652d7f017f7c2f22",
+      "tensor_sha256": "8ba380285972a27badc712ec93998b2604963c2d3a11a3e9c463ec5571679574",
+      "embedding_sha256": "5df03bd1789ae67518aa6e163fe9b4dd41c4ab82011232cc6d0df1e4739594c7"
+    },
+    {
+      "frame": 34,
+      "frame_png_sha256": "4aeba43824208723c8c8422706580b3c1c71e65cf0d3fd99d9b1cbd8d969679d",
+      "tensor_sha256": "dcc27a970cf02c9d44e669e17d2dac5ee861b7f9dd78d44607d1631e25fc24dc",
+      "embedding_sha256": "0696fb7bf3e4687432269e88543da9757fe39e0961b5a028fa5b2abc612ee1f4"
+    },
+    {
+      "frame": 35,
+      "frame_png_sha256": "aa0267c8f5d78f3d14052b96fbe044dedb425609dade3208945cd3b0438461f3",
+      "tensor_sha256": "4b544bd7cd0d45bbd2fed2c4f4c8052aaf43273e7f8d79cfef3639b5e9baa76d",
+      "embedding_sha256": "18869334ee8a9d1be40980a6a65d4438cef2e2bffd74ed3e6ee045471f2472a9"
+    },
+    {
+      "frame": 36,
+      "frame_png_sha256": "e3765a9471f4d39bd8224fdf6170efdbb900a5acff381cd1e5c097cc31c21955",
+      "tensor_sha256": "8a4362ace1e7e3c264462d51fb1f908e158bfa744ec4968b2fbeec0de0b305e4",
+      "embedding_sha256": "2da2da1224f6f04407b8c3a7c6fab02339fcf120fb97e263ceebd7a68f192de1"
+    },
+    {
+      "frame": 37,
+      "frame_png_sha256": "39c818b4467e573baa325a7489ee4225352ecb1519ac2a873272d4bd572f2bc9",
+      "tensor_sha256": "116df413f1e8d2f3eff0d257809c054a7fd90e69229624f66a783e60f9d9e23b",
+      "embedding_sha256": "f896e6fa04ced8022f1e8c94fb878201fe50cfc719edf322a5cd37745b730f44"
+    }
+  ],
+  "files": {
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/option-controls.json": "29844f991d04fdcd2f0c77935eca65d45babbec598b5b9fe062bae25e7ce57e5",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml": "7c9b29b03b4060d2314f0a8b12abc6291e4970dd522a3e5254490a0cdcd05ab8",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-inputs.json": "6f1d4bf39ed0ddf8d7234a51eb67d222ff8f2b538af87bcfb04f3493b3a92540",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-result/embeddings.npz": "a3b567c79d48cc95e22f5bba63a52dba4e0c233f92f67b66ebc0c9fa27795762",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/result/result.json": "ab5eca6b6505cb2d7985fa5c681b615c0cedc3107a5b9cdb88783e637c10c977",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/runtime-manifest-fully-official.json": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/face_yunet_2026may.onnx": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/mitmdump": "6bdb557505178fe2619c330643faaf74793227a422194084c04c59e1b37b391e",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_image_encoder.onnx": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet_labels.json": "210c16b0553d0df0164b18e1da8940bdb819fb732dbe9ebae0730b631675cd72",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/person_detector_official_decoded.onnx": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/coco_labels.json": "f08397bddd84220539d4084eeff20b58d1a06260104af6f65aa6d286f00fdd52",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py": "81646088212abab325ec003a2f04b0a6820f4ba0ec936194de69b6b13648627a",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so": "5703f8e7b5f3185b088fcad623b59620f39d79b8b71c84b28d52285fc875ae23",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/wikipedia-01/failed-public-inputs/21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd.bin": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/inputs/late-blocked-frame.gif": "d977849a99b8773aeeb7aeba69711b47badd1559de8d40baf88e3f6d8d86540f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/http_body_bounds.py": "94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/mime_prefix.py": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/ort_cpu_options.py": "8604c36b8e2efa0fec912a609327c54488990c280d270f8c2ef96be2217ad4f7",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pipeline_worker.py": "d351b6bda6066a92ed90dcbd80fe3e84a0bcfcc69ff73a9891a5d6a379d6b638",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/process_pool.py": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_candidate.py": "ad67a65657aedb5b84d29a1e4677e747a97ef540e0e64ecc4eaba8d0b836e155",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_v2.py": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/qualified_prompt_bank.py": "8fdab4cb9f2f38790a27c30db4d71c9b291f52fe75a5d2b329990f3392e79999",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/runtime_factory.py": "c9552c80c81e972b7ea5c4db4f461730b88509bc24cba161144747eb8d0aa24d",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/svg_masks.py": "5a497a889a5e91aa8cffa9882cbab641417eb46e18004edd370f401703e14f07",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/svg_worker.py": "d35976602ac3bd846a553b71946bcf965bfa8adcb3d5c57cdaaeba723eb832d5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/managed_http_candidate/probe_managed_http.py": "fa2b8d40b3b27dee7d04bef747fc9cf00de9c4165a4ed5062d2e1876aff2c5cb",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/no_spin_candidate/ort_attempt_audit.py": "d69f7e9949a485528d5ab64f33f5573385b295939b41f63c360eedf280f5174b",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/audited_worker.py": "f0e98c52d9aff9e21bce987bf4ffc37ebfd49514ac5735980df20a80af96b3bc",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/capacity_contract.py": "b0075e44c24032fe0cc11dc1fed1bdc8f8d742d2ef4f22b88b051d61b196df93",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/capacity_probe_addon.py": "0cfd551e2df91ef67ef05be17de3e816419c0b9bd07307bc38a2e13916a01136",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/check_capacity_contract.py": "4c51c1707fd9ebe6ec5824a19d795bb9e979c63b1060da4a09d7639a7bf79865",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/freeze_plan.py": "125dda30e13d577f7bc28ea73363434665ca665949da357dd56b367aef4d0514",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/launch_one.py": "6e2c54ce34ec8f1f40bc5aeff46c41d1172746dd147990b29cc9ba59e6825faa",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/probe_capacity_http.py": "8e73340eaafb54dc19cead176fd84e532770eee575aa7e4adc8504cd4dadb904",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/controls.json": "22bb0ebe076c46727228cfabe660846ea5b51dcec5488021350aafa7e67c1ced",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/config.toml": "255eee53053a972363cbd7d0f7fa4734953bcda9c4caeead354eb2a9ed4219c6",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/topology.json": "fe0e6b57300d3df6df4962d124d7623ab7442ac70da07430da663d58264936ac",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/capacity-http-01/config.toml": "255eee53053a972363cbd7d0f7fa4734953bcda9c4caeead354eb2a9ed4219c6",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/python": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/yunet_attempt_audit.py": "14a9604bbd1d910da27e5ff063fc4ecb5165a549703e5d30bc0be4c89d1aed4d",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/check_yunet_attempt_audit.py": "0a3b321a0c57f67d5cff65f23367bf69c7f29a58d9d5153f7cc0ad07c4ba7088",
+    "/mnt/development/projects/agent-workspaces/pureline-network-capacity-20261202-convcab85/tools/filter-quality/capacity_http_candidate/yunet-controls.json": "ef57569c9300d76cd9487b27d3b110f87f3c4e3d5f8a7e2895764c790c56ed04",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/vendor/cv2/__init__.py": "69192904dead3ada37c8b305ee850ac7474924730881a9d5e0b2390944eb5aae",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/vendor/cv2/cv2.abi3.so": "9e29605abcc31c9942d0e7dffc53b4ccaa601676c794327b0ea71a570a0c26c2"
+  },
+  "session_options": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra_op_num_threads": 2,
+    "inter_op_num_threads": 1,
+    "execution_mode": "ORT_SEQUENTIAL",
+    "graph_optimization_level": "ORT_ENABLE_ALL",
+    "enable_mem_pattern": true,
+    "enable_cpu_mem_arena": true,
+    "session.intra_op.allow_spinning": "0",
+    "session.inter_op.allow_spinning": "0",
+    "enable_fallback_before_construction": false,
+    "read_config_from_model": false,
+    "other_options": "Unchanged defaults of pinned source/native ORT; observed scalar option snapshot retained per session."
+  },
+  "package_versions": {
+    "onnxruntime": "1.27.0",
+    "numpy": "2.3.5",
+    "Pillow": "12.3.0",
+    "mitmproxy": "12.2.3"
+  },
+  "environment": {
+    "PURELINE_CLASSIFIER_SOURCE": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier",
+    "PURELINE_RUNTIME_ROOT": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "sequence": [
+    "Warm exactly two real worker slots once: three native constructors and three model warmups per slot, original bank checked through the integrated parent-to-worker startup token.",
+    "One Pangea HTTP request goes to initial available slot0. At its first frame0 CLIP native-entry marker, launch the sole positive GIF request into slot1; no client reset is replayed.",
+    "Require actual overlapping worker request intervals and a parent state observing both active slot identities. Each input has one total18s HTTP deadline from connect through complete body/EOF; both inner animation and pool deadlines remain18s.",
+    "Pangea must inspect38 distinct frames in order with exact PNG/tensor binding, identical saved original FP32 embeddings and complete ALLOW. HTTP200 must deliver the original316480-byte GIF unchanged.",
+    "The existing positive control must execute ALLOW then actual policyBLUR with complete model evidence and the exact retained staticPNG; preserve no-store and invalidate origin representation headers. REPLACE/timeout/error never counts as BLOCK.",
+    "Observe actual ORT C.InferenceSession construction, initialization and every forward start/terminal at the C boundary. Require exactly6/6/126 on PASS, six warmups, no fallback, extra forward, respawn or recovery. Immutable slot claims reject a restarted slot before model imports.",
+    "Observe the separate unchanged OpenCV YuNet path: one FaceDetectorYN_create per worker and at most one detect API attempt for each of38+2 original frames. Failures consume their attempt; preserve real input/return identity and associate every detect with its request/frame. These are separate from ORT counts.",
+    "Close proxy/pool normally, reap owned workers, retain resource counters and the separate launcher terminal/cgroup/zero-survivor receipt. Preserve any failure; do not retry or extend budgets."
+  ],
+  "runtime_changes": "No product or Vendor edits. The final integrated e9d5cf55 runtime is unchanged. Added diagnostic wrappers observe the real addon, pool, worker main/protocol and model path; the new bank selection check/token is explicitly preserved and verified as original.",
+  "capacity_scope": "The2GiB limit covers driver, origin, mitmdump and both model workers. Previous accepted managed stage used1worker/2CPU/1GiB. This candidate uses2workers/1.5CPU/2GiB, matching production CPU quota/worker count/memory ceiling but on x86_64. Oracle production is aarch64 Neoverse-N1 and remains unmodified/unqualified by this stage. Worker caches remain disabled for these cold inputs; parent cache defaults are unchanged and cannot bypass the exact per-frame forward predicates. MemorySwapMax0 forbids transient swap; assert memory.swap.max0 before/after and retain optional peak/events. TasksMax128 matches the measured existing production service ceiling, not an arbitrary host process-count admission rule; record/assert pids.max128.",
+  "timing_bounds": "Startup20s, first-native marker5s, post-delivery state3s, normal proxy shutdown8s, unitRuntimeMax90s. Each complete client response uses one asyncio18s deadline; no per-read deadline renewal. Per-frame processing and original policy remain unchanged.",
+  "evidence_reuse": {
+    "managed_cancel_commit": "0e6e92263c75a19fb4919036a34d1e14b2e8be5d",
+    "managed_cancel_receipt_sha256": "b2fb6796d472cfaa9bd961b2c90fc3b5e18e5ab6599529c0f800e069c4ccb0dd",
+    "reason": "The actual C cancellation/HTTP-drain check already passed; cancellation.py, worker_service.py, process_pool.py and the HTTP seam are byte-identical. No cancellation replay or fresh quality samples. The selector adds checked startup binding only.",
+    "ort_guard_controls": "Six fake-native controls retained unchanged in no_spin_candidate/check_ort_attempt_audit.py; product options eight controls retained in managed_http_candidate/check_cpu_options.py.",
+    "new_controls": "Nine synthetic acceptance/slot groups plus four fake-native YuNet groups, no runtime imports or model calls; receipts controls.json and yunet-controls.json."
+  },
+  "stop": "Any operational replacement, over18s delivery, incomplete/wrong frame/output, positive control without policy evidence, hidden model attempt/recovery, missing overlap, memory pressure event/swap, or unsafe ownership cleanup fails this one stage. Stage3 stops after a stage2 failure; no quota/time increase, parameter matrix or inference rerun follows automatically.",
+  "conditional_next_stage": {
+    "authorized_by_this_plan": false,
+    "requires": "This capacity stage PASS including external terminal receipt, followed by separately frozen public-WG instrumentation/manifest and root GO.",
+    "proposal": "One cold and one warm visit of the same retained Wikipedia page through the existing real x86 WireGuard + pinned Mac WK/SSH carrier at1.5CPU/2workers/2GiB, original bank/no-spin and18s image budgets. Require exact Pangea original GIF and inspected SVG PNG with no operational placeholders; complete DOM/scroll/header/transport evidence. No broad public8/gallery rerun.",
+    "limitations": "This would qualify only that public lab path. Physical iPad is unavailable; direct public UDP/HTTP3 and actual ARM production acceptance remain separate root-owned work."
+  },
+  "retention": "No model export/download/archive-helper write. Retain scoped source, raw receipts and terminal evidence; exclude generated ephemeral proxy credentials. Existing exporter source and both verified local containers remain pinned after the external Drive403 failure.",
+  "resources_at_freeze": {
+    "at": "2026-12-02T17:37:03.853401+00:00",
+    "architecture": "x86_64",
+    "lscpu": {
+      "lscpu": [
+        {
+          "field": "Architecture:",
+          "data": "x86_64"
+        },
+        {
+          "field": "CPU op-mode(s):",
+          "data": "32-bit, 64-bit"
+        },
+        {
+          "field": "Address sizes:",
+          "data": "46 bits physical, 48 bits virtual"
+        },
+        {
+          "field": "Byte Order:",
+          "data": "Little Endian"
+        },
+        {
+          "field": "CPU(s):",
+          "data": "4"
+        },
+        {
+          "field": "On-line CPU(s) list:",
+          "data": "0-3"
+        },
+        {
+          "field": "Vendor ID:",
+          "data": "GenuineIntel"
+        },
+        {
+          "field": "Model name:",
+          "data": "Intel(R) Xeon(R) CPU @ 2.20GHz"
+        },
+        {
+          "field": "CPU family:",
+          "data": "6"
+        },
+        {
+          "field": "Model:",
+          "data": "79"
+        },
+        {
+          "field": "Thread(s) per core:",
+          "data": "2"
+        },
+        {
+          "field": "Core(s) per socket:",
+          "data": "2"
+        },
+        {
+          "field": "Socket(s):",
+          "data": "1"
+        },
+        {
+          "field": "Stepping:",
+          "data": "0"
+        },
+        {
+          "field": "BogoMIPS:",
+          "data": "4399.99"
+        },
+        {
+          "field": "Flags:",
+          "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities"
+        },
+        {
+          "field": "Hypervisor vendor:",
+          "data": "KVM"
+        },
+        {
+          "field": "Virtualization type:",
+          "data": "full"
+        },
+        {
+          "field": "L1d cache:",
+          "data": "64 KiB (2 instances)"
+        },
+        {
+          "field": "L1i cache:",
+          "data": "64 KiB (2 instances)"
+        },
+        {
+          "field": "L2 cache:",
+          "data": "512 KiB (2 instances)"
+        },
+        {
+          "field": "L3 cache:",
+          "data": "55 MiB (1 instance)"
+        },
+        {
+          "field": "NUMA node(s):",
+          "data": "1"
+        },
+        {
+          "field": "NUMA node0 CPU(s):",
+          "data": "0-3"
+        },
+        {
+          "field": "Vulnerability Gather data sampling:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Ghostwrite:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Indirect target selection:",
+          "data": "Mitigation; Aligned branch/return thunks"
+        },
+        {
+          "field": "Vulnerability Itlb multihit:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability L1tf:",
+          "data": "Mitigation; PTE Inversion"
+        },
+        {
+          "field": "Vulnerability Mds:",
+          "data": "Mitigation; Clear CPU buffers; SMT Host state unknown"
+        },
+        {
+          "field": "Vulnerability Meltdown:",
+          "data": "Mitigation; PTI"
+        },
+        {
+          "field": "Vulnerability Mmio stale data:",
+          "data": "Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown"
+        },
+        {
+          "field": "Vulnerability Old microcode:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Reg file data sampling:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Retbleed:",
+          "data": "Mitigation; IBRS"
+        },
+        {
+          "field": "Vulnerability Spec rstack overflow:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Spec store bypass:",
+          "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+        },
+        {
+          "field": "Vulnerability Spectre v1:",
+          "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+        },
+        {
+          "field": "Vulnerability Spectre v2:",
+          "data": "Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop"
+        },
+        {
+          "field": "Vulnerability Srbds:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Tsa:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Tsx async abort:",
+          "data": "Mitigation; Clear CPU buffers; SMT Host state unknown"
+        },
+        {
+          "field": "Vulnerability Vmscape:",
+          "data": "Not affected"
+        }
+      ]
+    },
+    "cpu_core_mapping": "CPU CORE SOCKET NODE ONLINE\n  0    0      0    0    yes\n  1    1      0    0    yes\n  2    0      0    0    yes\n  3    1      0    0    yes\n",
+    "siblings": {
+      "0": "0,2",
+      "1": "1,3",
+      "2": "0,2",
+      "3": "1,3"
+    },
+    "selected": [
+      0,
+      1
+    ],
+    "memory_available": "MemAvailable:   14161872 kB",
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.09 total=484339395\nfull avg10=0.00 avg60=0.00 avg300=0.07 total=396266252\n",
+    "disk": {
+      "total": 258906374144,
+      "used": 255438663680,
+      "free": 3450933248
+    },
+    "oracle_comparison": {
+      "architecture": "aarch64",
+      "cpu_model": "ARM Neoverse-N1",
+      "physical_cores": 2,
+      "logical_cpus": 2,
+      "cpu_max": "150000 100000",
+      "memory_max": 2147483648,
+      "evidence": "Root authorized production capacity read 2026-12-02 17:06:48 UTC; child read-only lscpu via approved unprivileged DC route. This x86 stage does not establish ARM performance."
+    }
+  },
+  "preparation_model_calls": 0,
+  "memory_swap_max_bytes": 0,
+  "tasks_max": 128,
+  "maximum_sessions_scope": "ORT C.InferenceSession attempts only; OpenCV YuNet is separate.",
+  "maximum_forwards_scope": "ORT C.run attempts only; separately observe up to40 OpenCV YuNet detect API attempts.",
+  "maximum_yunet_constructors": 2,
+  "maximum_yunet_detects": 40,
+  "yunet_model": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/face_yunet_2026may.onnx",
+  "cv2_module": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/vendor/cv2/__init__.py",
+  "review_revision": {
+    "at": "2026-12-02T17:47:09.105446+00:00",
+    "superseded_commit": "0409a965ac4db0f0311371b10dbe7bb161321096",
+    "superseded_plan_sha256": "0f7ff64c88e579a2b848bcf299da167707c472eef4f189aa34a6c6d313bef36d",
+    "superseded_model_runs": 0,
+    "reason": "Root and independent quality review close transient swap false-PASS risk, reproduce actual production TasksMax and account for unchanged OpenCV model work separately.",
+    "changes": [
+      "MemorySwapMax0 plus required before/after swap.max0; optional swap.peak/events retained.",
+      "TasksMax128 plus before/after pids.max128 and current/optional peak; copied actual production ceiling only.",
+      "A bounded pass-through YuNet create/detect observer prevents duplicate/replayed constructor/frame calls, counts attempts before native calls and binds every detection to its original request/frame.",
+      "Label6 constructors/126 forwards as ORT-only; YuNet separate\u22642 constructors/\u226440 detect API attempts.",
+      "Nine focused acceptance groups plus four fake-native YuNet guard groups PASS, zero real native/model calls."
+    ],
+    "unchanged": "Product and Vendor source, original models/bank, exact two input bytes,38 frame/output bindings,1.5CPU/2workers/2GiB,18s deadlines,90s unit,6 ORT sessions/126 ORT forwards and no automatic retry."
+  }
+}

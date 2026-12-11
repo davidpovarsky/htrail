@@ -1,0 +1,32 @@
+{
+  "actualPriorTestCount": 14,
+  "currentPrefixSourceCommit": "a8013c15ed44224844f920f1894e195d36dc02ab",
+  "noAdditionalTestExecutions": true,
+  "onlyChangedSourceFiles": [
+    "Sources/HTTrailCore/Proxy/RequiredImagePrefix.swift",
+    "Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift"
+  ],
+  "passed": true,
+  "priorSourceCommit": "5b672216cb3d4cdac6c2f50a4773b62db1cc0774",
+  "schema": 1,
+  "unchangedPolicyConfigurationAndTestFiles": [
+    {
+      "bytes": 12101,
+      "sha256": "e3a39aba91a9fd343bc06c279ad56918af624c82119fce75e808104a69a406d4",
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "staged": "Configuration/PurelineFilterConfiguration.swift"
+    },
+    {
+      "bytes": 15339,
+      "sha256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca",
+      "source": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "staged": "Tests/HTTrailCoreTests/ProductPolicy/PurelineImageResponsePolicy.swift"
+    },
+    {
+      "bytes": 22441,
+      "sha256": "88e4fe9547a2325b2cf9a27d1797bebeb2680feb4f6a36c2ad600f24ac0fcba6",
+      "source": "iosapp/RuntimeTests/PurelineLocalDocumentContainmentTests.swift",
+      "staged": "PolicyTests/PurelineLocalDocumentContainmentTests.swift"
+    }
+  ]
+}

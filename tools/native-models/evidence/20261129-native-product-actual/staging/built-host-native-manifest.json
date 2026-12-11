@@ -1,0 +1,116 @@
+{
+  "build": {
+    "platform": "iphonesimulator",
+    "sdk": "270000"
+  },
+  "identity": "pureline-native-balanced-yolox-v2-20261128",
+  "models": [
+    {
+      "files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+        },
+        {
+          "bytes": 1315,
+          "path": "coremldata.bin",
+          "sha256": "f65cbe5c7bf1f715c865c1b3e0ea02ef080539f3e9b8037f85ae811834cfc0e2"
+        },
+        {
+          "bytes": 3222,
+          "path": "metadata.json",
+          "sha256": "c275fe0907d938543b544eb70280b8f1b7ca5a74f8d7e7896d0d58a00c9fa006"
+        },
+        {
+          "bytes": 399727,
+          "path": "model.mil",
+          "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+        },
+        {
+          "bytes": 71397632,
+          "path": "weights/weight.bin",
+          "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+        }
+      ],
+      "resource": "MobileCLIP2S2ImageEncoder"
+    },
+    {
+      "files": [
+        {
+          "bytes": 202,
+          "path": "analytics/coremldata.bin",
+          "sha256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce"
+        },
+        {
+          "bytes": 593,
+          "path": "coremldata.bin",
+          "sha256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876"
+        },
+        {
+          "bytes": 4208,
+          "path": "metadata.json",
+          "sha256": "212ae5213b728d68e3e70791f10e315df0f3fc5de509e8445cd3d359576fecbe"
+        },
+        {
+          "bytes": 108,
+          "path": "model0/analytics/coremldata.bin",
+          "sha256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a"
+        },
+        {
+          "bytes": 1212,
+          "path": "model0/coremldata.bin",
+          "sha256": "074aeaff3f1639577893406c57913fc66756dc28725fe01d0c0a4fa70f8fdc64"
+        },
+        {
+          "bytes": 141264,
+          "path": "model0/model.mil",
+          "sha256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c"
+        },
+        {
+          "bytes": 6039528,
+          "path": "model0/weights/weight.bin",
+          "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+        },
+        {
+          "bytes": 901,
+          "path": "model1/coremldata.bin",
+          "sha256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35"
+        }
+      ],
+      "resource": "NudeNet320n"
+    },
+    {
+      "files": [
+        {
+          "bytes": 243,
+          "path": "analytics/coremldata.bin",
+          "sha256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f"
+        },
+        {
+          "bytes": 536,
+          "path": "coremldata.bin",
+          "sha256": "e9723b530b82ef8af78f3861e9e78aa6a9b13f68e5e3a9798e8f0ade53f0dbe4"
+        },
+        {
+          "bytes": 2129,
+          "path": "metadata.json",
+          "sha256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600"
+        },
+        {
+          "bytes": 203400,
+          "path": "model.mil",
+          "sha256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233"
+        },
+        {
+          "bytes": 3674688,
+          "path": "weights/weight.bin",
+          "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+        }
+      ],
+      "resource": "PurelineYOLOXNanoDecoded416"
+    }
+  ],
+  "schema": 1,
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+}

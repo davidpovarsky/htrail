@@ -1,0 +1,43 @@
+{
+  "source_commit": "d2f58ca30fcfd391e1ab514d1d192cd1b648839f",
+  "source_inventory_sha256": "41e5afedc5b803ad20c3004a4b039c5a92ce1099cedaa1c8f6d59183f43b4daa",
+  "source_files_verified": 57,
+  "dependencies": [
+    {
+      "identity": "swift-asn1",
+      "revision": "a9a5efd40eaf558a2bcd48d64b1d1646be686008"
+    },
+    {
+      "identity": "swift-atomics",
+      "revision": "b601256eab081c0f92f059e12818ac1d4f178ff7"
+    },
+    {
+      "identity": "swift-certificates",
+      "revision": "bde8ca32a096825dfce37467137c903418c1893d"
+    },
+    {
+      "identity": "swift-collections",
+      "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a"
+    },
+    {
+      "identity": "swift-crypto",
+      "revision": "95ba0316a9b733e92bb6b071255ff46263bbe7dc"
+    },
+    {
+      "identity": "swift-nio",
+      "revision": "77b84ac2cd2ac9e4ac67d19f045fd5b434f56967"
+    },
+    {
+      "identity": "swift-nio-ssl",
+      "revision": "407d82d5b6cc00e1c3fb83a81b1539b70c788c5e"
+    },
+    {
+      "identity": "swift-system",
+      "revision": "7502b711c92a17741fa625d722b0ccbd595d8ed1"
+    }
+  ],
+  "free_bytes": 2971353088,
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "global_trust_modified": false,
+  "model_calls": 0
+}

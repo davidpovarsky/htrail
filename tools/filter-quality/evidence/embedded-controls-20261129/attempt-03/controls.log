@@ -1,0 +1,12 @@
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 0.433s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.196s
+
+OK
+{"schema": 1, "passed": true, "tests": 31, "failures": 0, "errors": 0, "model_forwards": 0, "network_requests": 0}
+{"schema": 1, "passed": true, "tests": 14, "failures": 0, "errors": 0, "model_forwards": 0, "network_requests": 0}

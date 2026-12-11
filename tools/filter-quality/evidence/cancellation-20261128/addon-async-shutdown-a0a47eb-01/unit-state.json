@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "source_commit": "a0a47eb8a5532819ddfb75f568e937a543149018",
+  "observed_state": "MainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\nMemoryPeak=[not set]\nActiveState=inactive\n"
+}

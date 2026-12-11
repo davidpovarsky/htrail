@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "finished_utc": "2026-11-28T21:24:23.617155+00:00",
+  "plan_sha256": "8268a192fc8cde226a4dc6405b6eec73d97909f33703a314289eb085b0d17312",
+  "resource_context": {
+    "unit": "pureline-v5-acceptance-20261128-01",
+    "user": "chatgpt-agent",
+    "uid": 1002,
+    "group": "chatgpt-agent",
+    "properties": {
+      "CPUQuota": "100%",
+      "MemoryMax": "1G",
+      "MemoryHigh": "768M",
+      "OOMScoreAdjust": "700",
+      "OOMPolicy": "stop",
+      "TasksMax": "128",
+      "KillMode": "control-group",
+      "TimeoutStopSec": "15s",
+      "RuntimeMaxSec": "45min"
+    },
+    "no_concurrent_oracle_browser_or_node": true,
+    "timing_context": "One-CPU cgroup after global OOM; do not compare raw wall times to earlier unconstrained runs as causal speed changes."
+  },
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-v5-acceptance-20261128-01.service"
+  },
+  "phases": [],
+  "all_reused_suites_passed": false,
+  "fresh34_run": false,
+  "new_independent_accuracy_samples": 0,
+  "production_or_release_authorized": false
+}

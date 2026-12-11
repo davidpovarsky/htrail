@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T16:52:42.132600+00:00",
+  "unit": "pureline-managed-http-20261202-convcab85-01.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "ActiveState": "inactive"
+  },
+  "cgroup_exists": false,
+  "cgroup_pids": [],
+  "owned_pids": [
+    2431975,
+    2431986
+  ],
+  "owned_survivors": [],
+  "receipt_sha256": "b2fb6796d472cfaa9bd961b2c90fc3b5e18e5ab6599529c0f800e069c4ccb0dd",
+  "worker_audit_sha256": "e8a4d2975669e81602121ce0d90aa72c34432fb84bb666bc4e121dd4bef23b01",
+  "native_counts": {
+    "constructors": 3,
+    "initializations": 3,
+    "forward_attempts": 126,
+    "completed_forwards": 125,
+    "cancellable_request_forwards": 123,
+    "warmups": 3
+  },
+  "native_event_rows": 252,
+  "same_worker_generation": "68b02a0d6f5d471089a327cb9b8b63bc",
+  "pangea_original_bitwise_rows": 38,
+  "scope": "One worker/private loopbackHTTP; original bank/models. No production or physical/public-network/concurrency acceptance."
+}

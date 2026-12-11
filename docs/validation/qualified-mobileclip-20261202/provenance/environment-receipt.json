@@ -1,0 +1,36 @@
+{
+  "stage": "install-pinned-conversion-environment",
+  "started_utc": "2026-11-27T14:38:10.676065+00:00",
+  "free_before_bytes": 5744078848,
+  "estimated_increment_bytes": 1887436800,
+  "os_and_concurrent_growth_margin_bytes": 1258291200,
+  "requirements_sha256": "42e921aef6e5a084fe3bd66bcc5f63fdd65b555da928a90925b8f8a57d45708e",
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/.local/bin/uv",
+        "venv",
+        "--python",
+        "3.11",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/uv",
+        "pip",
+        "install",
+        "--python",
+        "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/bin/python",
+        "--no-cache",
+        "--requirement",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/Vendor/AI-Image-Classifier/tools/MobileCLIPConversion/requirements.txt"
+      ],
+      "exit": 0
+    }
+  ],
+  "status": "passed",
+  "free_after_bytes": 5164122112,
+  "finished_utc": "2026-11-27T14:38:15.870010+00:00"
+}

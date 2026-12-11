@@ -1,0 +1,46 @@
+{
+  "captured_at": "2026-11-28T21:09:26.700670+00:00",
+  "finished_at": "2026-11-28T21:09:28.318825+00:00",
+  "matches": [
+    {
+      "displayName": "torah-social",
+      "faultDomain": "FAULT-DOMAIN-2",
+      "instance_id_sha256": "26d0f00c604741a30e687ccc2b0b1dc2c0ba4f0f7fa622b389d8956bdf978570",
+      "lifecycleState": "RUNNING",
+      "network_interfaces": [
+        {
+          "isPrimary": true,
+          "lifecycleState": "AVAILABLE",
+          "publicIp": "130.110.238.163",
+          "skipSourceDestCheck": false
+        }
+      ],
+      "shape": "VM.Standard.A1.Flex",
+      "shape_config": {
+        "memoryInGBs": 12,
+        "ocpus": 2
+      },
+      "timeCreated": "2026-09-03T22:01:38.271Z"
+    }
+  ],
+  "region": "il-jerusalem-1",
+  "requests": [
+    {
+      "operation": "instances",
+      "service": "iaas",
+      "status": 200
+    },
+    {
+      "operation": "vnicAttachments",
+      "service": "iaas",
+      "status": 200
+    },
+    {
+      "operation": "get_single_resource",
+      "service": "iaas",
+      "status": 200
+    }
+  ],
+  "schema": 1,
+  "scope": "Existing OCI DEFAULT credentials, GET only, exact torah-social displayName filter; no cloud mutation or credentials exported"
+}

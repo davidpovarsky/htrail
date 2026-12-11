@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "scope": "Completed bounded known-source diagnostic; zero independent accuracy samples",
+  "process_start_utc": "2026-11-28T20:07:45.206Z",
+  "process_end_utc": "2026-11-28T20:08:07.793Z",
+  "quiescence_confirmed_utc": "2026-11-28T20:09:01Z",
+  "resources": {
+    "elapsed_s": 22.5,
+    "user_s": 21.83,
+    "system_s": 0.35,
+    "max_rss_kib": 393444,
+    "cpu_pct": "98%"
+  },
+  "inference_calls": {
+    "mobileclip": 30,
+    "nudenet_raw": 1
+  },
+  "cpu_overlap": "Network owner confirmed Chromium ended20:05:37, WebKit not yet started. No actual measured overlap; future slots require explicit parent release.",
+  "source_artifact_hashes": {
+    "whole-image-diagnostic-20261128.json": "cbcafe763431d3b13d6d35d4ae44c97ecb4b1e56e44587d2a5bff50cf2f8e49a",
+    "native-nudenet-static-weight-parity-20261128.json": "d209d8b220324916226fa72c1e5c90111f86e7e9823a7e4c03bb7099f0448b92",
+    "native-nudenet-raw-comparison-20261128.json": "9c0be00ea5a0f0e1d5ebb2a2ff022094f61ddcfcd7e9e1bc25270fc9197bd9af",
+    "native-nudenet-raw-extraction-20261128.json": "871abe0460e77ecfd26ea718d95a5c0a9ba173700bbaee14a0d66065d47aeb97",
+    "native-nudenet-golden-inputs-20261128.json": "f251cee436e8950ed6ef462c3cc9051276389ac29cf3e00b21201f3105428c76",
+    "native-nudenet-onnx-reference-20261128.json": "a16bfced70161bef935c77e44eb88cc36d6eec0bf92c623a7dda2dba345c83a5",
+    "synthetic-confidence-api-20261128.json": "cdbeb3c41fee92483e472658a6a2c9efb1af08551ab25325300d10d162d8a699",
+    "synthetic-confidence-api-v2-20261128.json": "161c308d439c47e20fb9bbd6f9725cf16dec5f58f344882c39a1c550d8a5ccc9",
+    "synthetic-confidence-api-20261128.mlmodel": "9b05bbeae9d79f8f8bce7701f3abdad2d3817870f68416d45550306d00de66e6",
+    "synthetic-confidence-api-v2-20261128.mlmodel": "b5702b52a9358c3afe923c0afb96d454f060fb775f695fd7880a6aa994e74222"
+  }
+}

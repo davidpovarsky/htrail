@@ -1,0 +1,29 @@
+{
+  "ad_hoc_signature_exit": 0,
+  "audit_script_sha256": "cc813eb133d79853d7f56d0d7b542ed57f94973701201cf3ffba2922b099166a",
+  "bundled_script_sha256": {
+    "OfflineControls.js": "163f03294ce80226b657731fa0a147fd681a9fbcf7a41cc3a724c7b0d7bcccd9",
+    "WebAudit.js": "cc813eb133d79853d7f56d0d7b542ed57f94973701201cf3ffba2922b099166a"
+  },
+  "bundled_scripts_match": true,
+  "compile_exit": 0,
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 423184036  10485152    98% 6881151 104851520    6%   /System/Volumes/Data",
+  "elapsed_s": 12.752036625,
+  "error_excerpt": null,
+  "plist_sha256": "040e100d6c822eb90546c5502e97db7b130b0942c1747f1cb7259b94e222b4a6",
+  "schema": 1,
+  "sdk": "27.0",
+  "signature_verification_exit": 0,
+  "snapshot_source_sha256": {
+    "Info.plist": "040e100d6c822eb90546c5502e97db7b130b0942c1747f1cb7259b94e222b4a6",
+    "OfflineControls.js": "163f03294ce80226b657731fa0a147fd681a9fbcf7a41cc3a724c7b0d7bcccd9",
+    "WebAudit.js": "cc813eb133d79853d7f56d0d7b542ed57f94973701201cf3ffba2922b099166a",
+    "WebKitLab.swift": "d4f313d39fed888ae7a3b7f997e050122bd3689f4dbda2900e93651dea2cf770",
+    "check_web_audit.cjs": "ef0854118c1d06ebd83225ce74c52cc8a9fb920d1626247f61751c74026028aa",
+    "offline_fixture.py": "ed01ff22fd44b6acb54b45f7bc79aedb27bfded88d3fa9960b5c5dcae2994aa5"
+  },
+  "source_controls_count": 22,
+  "source_controls_exit": 0,
+  "source_controls_passed": true,
+  "source_sha256": "d4f313d39fed888ae7a3b7f997e050122bd3689f4dbda2900e93651dea2cf770"
+}

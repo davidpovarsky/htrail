@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "event": "v2-source-transfer-refused-before-target-write",
+  "observation": {
+    "utc": "2026-11-30T14:25:16.422311+00:00",
+    "development_free_bytes": 189706240,
+    "root_free_bytes": 289927168,
+    "source_commit": "02d0454f054cffe1a4243f69589207a89e1ac747",
+    "source_status": "",
+    "production": {
+      "MainPID": "452564",
+      "NRestarts": "4",
+      "MemoryCurrent": "739504128",
+      "ActiveState": "active",
+      "SubState": "running",
+      "start_ticks": 757523960
+    }
+  },
+  "plan_sha256": "645a3b5df558bb0f841a1df44b2b64013d24ce5c701ac072612248609230635e",
+  "oracle_target_files_written": 0,
+  "controls_executed": false,
+  "models_public_mac_actions": 0,
+  "root_instruction": "Hold all controls and Oracle writes at the256MiB floor; preserve/review local v2 only; no updated pre/post identity until incident review",
+  "prepost_plan_identity_is_now_stale": true,
+  "attribution": "No cause attributed; root is investigating the changed production incarnation and disk pressure."
+}

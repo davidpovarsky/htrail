@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "source": "29237e2b2e16783f57f8575b100cf28acb071776",
+  "plan_sha256": "3800ba296cc13c1c2bcbfa60ecc290c04905ca0e1aa70fe98b065b87669a99c4",
+  "files": {
+    "README.md": {
+      "bytes": 2646,
+      "sha256": "9efcd45d9376441c89193551a0411f7f49f0b0dde7bd1704575321cdedaee687"
+    },
+    "config.toml": {
+      "bytes": 2384,
+      "sha256": "255eee53053a972363cbd7d0f7fa4734953bcda9c4caeead354eb2a9ed4219c6"
+    },
+    "execution-start.json": {
+      "bytes": 217,
+      "sha256": "ad7e259202644847ef448e5228d14e39b9008ef4a74571c38e4e6e9b1b190f26"
+    },
+    "launch.json": {
+      "bytes": 3219,
+      "sha256": "43caf1b15b3a8f9d752b8ca2f970c17fdeb750f9590bbaaadcc6bffd2a56c93f"
+    },
+    "preflight.json": {
+      "bytes": 1211,
+      "sha256": "93cfc05dfe33552b8f7bcf26fad5ce43ef0cc480c215e2a3ef89def3322678fd"
+    },
+    "result/native-events-0.jsonl": {
+      "bytes": 35625,
+      "sha256": "61a57af4e67f8103ecd08f391bbb04a11f0ffad1141cf252a4df7bddcab81cd0"
+    },
+    "result/native-events-1.jsonl": {
+      "bytes": 3685,
+      "sha256": "55109df2435cdcdbb08c81dd8674ff4b6a87a01f09b39f5cc0b446d66486bad3"
+    },
+    "result/pangea-first-native.json": {
+      "bytes": 142,
+      "sha256": "450d01afb4ad04e7b03041a7ff9851844287459ac32e0837db846ce93bf96a8d"
+    },
+    "result/proxy-events.jsonl": {
+      "bytes": 8216,
+      "sha256": "b9adb48714415330c47a80f824685009b3fb58021cec7abe941fda27a09c8712"
+    },
+    "result/proxy-state.json": {
+      "bytes": 1512,
+      "sha256": "d6f13747f54c36e23ca6170154dab01949de667eccce2f4c88c664ef9b64b35f"
+    },
+    "result/proxy.log": {
+      "bytes": 192,
+      "sha256": "292df722f3e0a28e050bd4ec9e10c724154d740c38f170c6b002b0254a29abf1"
+    },
+    "result/receipt.json": {
+      "bytes": 6759,
+      "sha256": "42287c042cf84c457df5e65022c58cd5e3de7293f71e2abd2071f7e39547948c"
+    },
+    "result/worker-audit-0.json": {
+      "bytes": 45429,
+      "sha256": "7bdbb9bb32855bd20be724c584ff34bbf3c5ce1929a23a27ec8331316d1ef017"
+    },
+    "result/worker-audit-1.json": {
+      "bytes": 7212,
+      "sha256": "ff04381dc4d75885a83b9813ed9df0a11facd82f9a9e0490bacfdd3eb66aa4db"
+    },
+    "result/worker-start-0.json": {
+      "bytes": 204,
+      "sha256": "70b1f1dfd7992fee941418c54e9553aa7849ceb5a7a8040d5e3486820598ddc7"
+    },
+    "result/worker-start-1.json": {
+      "bytes": 210,
+      "sha256": "f038fa2a9977e537d948fd51ff1237403ccc4d5f027b1bfead982cee43c50efc"
+    },
+    "terminal.json": {
+      "bytes": 633,
+      "sha256": "183f194990eaf37b4d0af62b1c0ad1c6db5e437631e363becef8298b187b8519"
+    },
+    "timing-summary.json": {
+      "bytes": 10703,
+      "sha256": "92a4ce02ae658e54cafddc8af3ddc01964347cfc795601a3e42d7de8019d8bfd"
+    }
+  }
+}

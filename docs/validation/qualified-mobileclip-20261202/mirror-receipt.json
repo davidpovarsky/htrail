@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-02T17:36:11.664601+00:00",
+  "status": "LOCAL_MIRROR_SHA256_VERIFIED",
+  "source_host": "scaleway-mac",
+  "source": "/Users/m1/builds/_artifacts/pureline-ci-qualified-mobileclip-20261202-convcab85/pureline-mobileclip2-s2-source-qualified-v1.zip",
+  "destination_host": "development-server",
+  "destination": "/mnt/development/projects/pureline-ci-qualified-mobileclip-20261202-convcab85/pureline-mobileclip2-s2-source-qualified-v1.zip",
+  "bytes": 71802694,
+  "sha256": "250b0879d18f23813641244ec37d69ef69d3f4c408f4098eca192ef3ad4fa0bb",
+  "owner_uid": 1001,
+  "owner_gid": 1003,
+  "free_before_bytes": 3598348288,
+  "free_after_bytes": 3523850240,
+  "archiveWriteCalls": 0,
+  "publicationCalls": 0,
+  "local_deleted": false
+}

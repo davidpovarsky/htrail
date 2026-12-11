@@ -1,0 +1,10 @@
+{
+  "compiledManifestSHA256": "d630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16",
+  "enabled": true,
+  "formatManifestSHA256": "1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768",
+  "phase": "product-formats",
+  "productParityReportSHA256": "53f78e2f9bab28a5c0aff63ef24c28b8f79c482a4c3f6b41618291f69aca9e90",
+  "schema": 1,
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+}

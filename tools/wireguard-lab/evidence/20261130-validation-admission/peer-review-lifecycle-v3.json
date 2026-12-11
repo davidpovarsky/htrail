@@ -1,0 +1,107 @@
+{
+  "decision": "accepted_in_assigned_source_scope",
+  "execution_admitted": false,
+  "execution_hold": {
+    "fresh_root_reviewed_execution_binding_required_after_recovery": true,
+    "historical_plan_production_identity": {
+      "pid": 229474,
+      "restarts": 3,
+      "start_ticks": 757045842
+    },
+    "plan_status": "frozen-not-executed-infrastructure-hold",
+    "source_acceptance_is_not_execution_admission": true
+  },
+  "frozen_inputs": {
+    "all_nine_manifest_member_hashes_verified": true,
+    "assigned_sources": [
+      {
+        "path": "tools/wireguard-lab/mac_transport_control.py",
+        "sha256": "5a7fd0c292f8fcd4322b460b1f4b14a2c836179677fb94801c66d1e499c5734f"
+      },
+      {
+        "path": "tools/wireguard-lab/run_filtered_webkit.py",
+        "sha256": "e3e5cf709925ce1a5ff958d44b7d1ef72cadbf4339f61a06a083b093a8432e38"
+      },
+      {
+        "path": "tools/wireguard-lab/webkit-lab/run_webkit_lab.py",
+        "sha256": "5e7976fbd531b0a012daa0ccf9e5b3cb64ba4d2b5966147769e85c0b0b1fef49"
+      }
+    ],
+    "control_plan": {
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/control-plan-v3.json",
+      "sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765"
+    },
+    "control_subcases_read": {
+      "cases": [
+        "14",
+        "32"
+      ],
+      "path": "tools/wireguard-lab/check_validation_admission.py",
+      "sha256": "1d03f436d0be3d48e3170829f4783357d1a0f3700aef6daaf41f9d435aff3bd3"
+    },
+    "prior_v2_manifest_sha256": "c9e45a434302f2b06432c07b0e29621acfdc3b919cf2d75b723e641a34e75613",
+    "prior_v2_plan_sha256": "645a3b5df558bb0f841a1df44b2b64013d24ce5c701ac072612248609230635e",
+    "source_manifest": {
+      "path": "tools/wireguard-lab/evidence/20261130-validation-admission/source-freeze-v3-local.json",
+      "sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+      "source_file_count": 9
+    }
+  },
+  "kind": "independent-source-only-lifecycle-peer-review",
+  "prior_fixes_retained": [
+    "ps errors distinguished from verified absence",
+    "full recorded PID/start/command/group rechecked before browser signals",
+    "recorded launchers quiesced before locking and rereading child set",
+    "independent cleanup stages retain errors and continue later layers"
+  ],
+  "recorded_utc": "2026-11-30T14:49:20.749097+00:00",
+  "reviewer": "/root/remote_performance",
+  "schema": 1,
+  "scope": {
+    "local_source_reads_only": true,
+    "mac_access_calls": 0,
+    "model_forwards": 0,
+    "model_sessions": 0,
+    "not_qualified": [
+      "real Mac lifecycle",
+      "distributed startup races",
+      "runtime cleanup",
+      "model quality",
+      "performance",
+      "whole admission implementation"
+    ],
+    "oracle_access_calls": 0,
+    "other_reviewer": "Native reviewer owns validation_admission, lab_phase, lab_host_guard and slice topology",
+    "public_requests": 0,
+    "review_receipt_files_written": 1,
+    "source_or_plan_changes": 0,
+    "tests_executed": 0
+  },
+  "v2_finding": {
+    "id": "missing-dispatch-acknowledgement-false-terminal-absence",
+    "incorrect_claim": "V2 could report all_owned_absent=true and browser_absent=true despite an unacknowledged remote launcher, allowing driver finish_phase after the original command error.",
+    "interleaving": "Preparation completes; transport or browser SSH launch is dispatched but stalls before recording its launcher identity; caller times out; stop observes pending=null and no recorded expected child.",
+    "qualification": "The stop marker prevented a future child fork, but did not prove absence of the unregistered launcher. No live occurrence was observed."
+  },
+  "v3_correction": {
+    "cleanup": "Still cleans known children and retains stop marker; failed native cleanup prevents finish_phase",
+    "control_source": "Cases14/32 include transport/browser missing-ack negatives and acknowledged-complete positive; read only, not executed",
+    "durable_pre_dispatch_intents": [
+      "mandatory transport_expected=true in prepare",
+      "browser_expected=true in prepare-browser"
+    ],
+    "expected_browser_success_requires": [
+      "acknowledged browser launcher",
+      "recorded browser child"
+    ],
+    "missing_acknowledgement": "unknown_expected_launchers retained; all_owned_absent=false",
+    "remaining_blockers_in_assigned_lifecycle_scope": [],
+    "transport_success_requires": [
+      "acknowledged transport launcher",
+      "recorded relay and proxy children",
+      "complete startup",
+      "no pending child",
+      "no cleanup error"
+    ]
+  }
+}

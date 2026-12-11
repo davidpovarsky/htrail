@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-30T13:27:48.013170+00:00",
+  "scope": "Synthetic source/protocol controls only",
+  "command": [
+    "systemd-run",
+    "--quiet",
+    "--wait",
+    "--pipe",
+    "--collect",
+    "--unit=pureline-modal-source-controls-20261130-01",
+    "--uid=chatgpt-agent",
+    "--gid=chatgpt-agent",
+    "--property=CPUQuota=25%",
+    "--property=MemoryHigh=96M",
+    "--property=MemoryMax=128M",
+    "--property=TasksMax=32",
+    "--property=RuntimeMaxSec=20",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=3",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "--setenv=MALLOC_ARENA_MAX=1",
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/pureline-performance-20261130/tools/filter-quality/modal_diagnostic/controls.py"
+  ],
+  "code": 0,
+  "stdout": "{\n  \"passed\": true,\n  \"controls\": [\n    {\n      \"id\": \"safe-import\",\n      \"passed\": true,\n      \"details\": {\n        \"forbidden_imports\": [],\n        \"sessions\": 0,\n        \"forwards\": 0\n      },\n      \"elapsed_ms\": 183.49284306168556\n    },\n    {\n      \"id\": \"unapproved-launch-gate\",\n      \"passed\": true,\n      \"details\": {\n        \"rejected_before_modal_import\": true\n      },\n      \"elapsed_ms\": 3.393299877643585\n    },\n    {\n      \"id\": \"frozen-source-policy-and-inputs\",\n      \"passed\": true,\n      \"details\": {\n        \"only_provider_config_changed\": true,\n        \"static_unique\": 100,\n        \"image_requests\": 101,\n        \"forward_ceiling\": 5247\n      },\n      \"elapsed_ms\": 8.455649949610233\n    },\n    {\n      \"id\": \"synthetic-success-and-no-duplicate\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": {\n          \"phase\": \"complete\",\n          \"terminal\": \"result\"\n        }\n      },\n      \"elapsed_ms\": 210.82680486142635\n    },\n    {\n      \"id\": \"foreign-byte-rejected-before-dispatch\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": null\n      },\n      \"elapsed_ms\": 201.4149883762002\n    },\n    {\n      \"id\": \"cooperative-cancel-and-reap\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": {\n          \"phase\": \"inspection-timeout\",\n          \"terminal\": \"cancelled\"\n        }\n      },\n      \"elapsed_ms\": 307.0144932717085\n    },\n    {\n      \"id\": \"noncooperative-cancel-kill-and-reap\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": {\n          \"phase\": \"inspection-timeout\",\n          \"terminal\": \"unacknowledged\"\n        }\n      },\n      \"elapsed_ms\": 253.1694145873189\n    },\n    {\n      \"id\": \"fatal-worker-fixed-category\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": {\n          \"phase\": \"complete\",\n          \"terminal\": \"failure\"\n        }\n      },\n      \"elapsed_ms\": 214.57302756607533\n    },\n    {\n      \"id\": \"wrong-generation-handshake-cleanup\",\n      \"passed\": true,\n      \"details\": {\n        \"reaped\": true,\n        \"proc_absent\": true,\n        \"returncode\": -15,\n        \"last_terminal\": null\n      },\n      \"elapsed_ms\": 213.63678108900785\n    },\n    {\n      \"id\": \"six-input-admission-ceiling\",\n      \"passed\": true,\n      \"details\": {\n        \"maximum_admitted\": 6,\n        \"maximum_dispatched\": 1,\n        \"cleanup\": {\n          \"reaped\": true,\n          \"proc_absent\": true,\n          \"returncode\": -15,\n          \"last_terminal\": {\n            \"phase\": \"inspection-timeout\",\n            \"terminal\": \"cancelled\"\n          }\n        }\n      },\n      \"elapsed_ms\": 466.4781540632248\n    },\n    {\n      \"id\": \"failed-spawn-descriptors-released\",\n      \"passed\": true,\n      \"details\": {\n        \"cancel_pipe_descriptors_released\": true\n      },\n      \"elapsed_ms\": 0.6125643849372864\n    },\n    {\n      \"id\": \"bounded-archive-no-write\",\n      \"passed\": true,\n      \"details\": {\n        \"no_file_written\": true\n      },\n      \"elapsed_ms\": 0.0890800729393959\n    },\n    {\n      \"id\": \"replacement-container-cannot-initialize\",\n      \"passed\": true,\n      \"details\": {\n        \"automatic_container_start_models\": 0,\n        \"explicit_ready_call_sites\": 1\n      },\n      \"elapsed_ms\": 6.9109611213207245\n    },\n    {\n      \"id\": \"nearest-rank-reporting\",\n      \"passed\": true,\n      \"details\": {\n        \"method\": \"nearest-rank\",\n        \"n\": 100,\n        \"p50\": 50,\n        \"p95\": 95,\n        \"p99\": 99\n      },\n      \"elapsed_ms\": 0.050679780542850494\n    }\n  ],\n  \"elapsed_ms\": 2070.160341449082,\n  \"model_sessions\": 0,\n  \"model_forwards\": 0,\n  \"modal_imported\": false,\n  \"assets_read\": 0,\n  \"scope\": \"Only synthetic byte payloads and owned stdlib child processes; no product inference\"\n}\n",
+  "stderr": "",
+  "plan_sha256": "2164e69657109d841c603db516553700af64a285c572ad2a4d0b138424ec029f",
+  "file_lock_sha256": "165e45b2bbae7d3be23219cc4b3d4b15f53b4c4b8bc4fa99b4421cb59ba62635",
+  "after": "MainPID=0\nControlGroup=\nLoadState=not-found\nActiveState=inactive\n"
+}

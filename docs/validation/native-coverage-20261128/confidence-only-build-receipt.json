@@ -1,0 +1,53 @@
+{
+  "error": "runtime failed",
+  "finished_at": "2026-11-28T20:29:07.702173+00:00",
+  "outcome": "FAIL",
+  "phases": [
+    {
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate"
+      ],
+      "elapsed_seconds": 0.151,
+      "exit_code": 0,
+      "name": "generate"
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailRuntimeTests",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-confidence-import/Runtime.xcresult",
+        "test"
+      ],
+      "elapsed_seconds": 33.339,
+      "exit_code": 65,
+      "name": "runtime"
+    }
+  ],
+  "scope": "Native completeness controls, unchanged41 quality replay and existing integrated runtime regressions",
+  "source_commit": "a0c8c452133954f94feed0d553fb555d9a34ed87",
+  "started_at": "2026-11-28T20:28:34.211256+00:00"
+}

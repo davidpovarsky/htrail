@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "source_receipt": "webkit-filtered-tcp-v2-recovered.json",
+  "raw_receipt_unchanged": true,
+  "overall_acceptance_passed": false,
+  "reason": "Failed provisional navigation may leave the previous document; no later target claim is supported by copied DOM metrics.",
+  "exclusions": [
+    {
+      "label": "neverssl",
+      "repeat": 2,
+      "original_classification": "content_checks_failed",
+      "current_http_document_observed": false,
+      "dom_metrics_usable": false,
+      "captcha_origin_for_target_proven": false,
+      "corrected_classification": "navigation_timeout_without_current_document"
+    },
+    {
+      "label": "google_images_query",
+      "repeat": 2,
+      "original_classification": "captcha",
+      "current_http_document_observed": false,
+      "dom_metrics_usable": false,
+      "captcha_origin_for_target_proven": false,
+      "corrected_classification": "navigation_timeout_without_current_document"
+    },
+    {
+      "label": "commons",
+      "repeat": 1,
+      "original_classification": "captcha",
+      "current_http_document_observed": false,
+      "dom_metrics_usable": false,
+      "captcha_origin_for_target_proven": false,
+      "corrected_classification": "navigation_timeout_without_current_document"
+    },
+    {
+      "label": "commons",
+      "repeat": 2,
+      "original_classification": "captcha",
+      "current_http_document_observed": false,
+      "dom_metrics_usable": false,
+      "captcha_origin_for_target_proven": false,
+      "corrected_classification": "navigation_timeout_without_current_document"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "exitCode": 1,
+  "filesModified": false,
+  "modelCalls": 0,
+  "observedError": "AssertionError: no map candidate with a com.github.apple.coremltools key for the NudeNet pipeline wrapper metadata",
+  "originalScriptRetained": true,
+  "schema": 1,
+  "scriptSHA256": "6d9bef74623dc5d9bcd3d022d855324184a4a47e321249720a3835347c0b2c73"
+}

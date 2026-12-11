@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/probe_embedded_routing.py", line 181, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('--source',required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();raise SystemExit(0 if run(a.output,a.source) else 1)
+                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-integration-20261128/tools/wireguard-lab/probe_embedded_routing.py", line 155, in run
+    raise RuntimeError('embedded-document-routing-gate')
+RuntimeError: embedded-document-routing-gate

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "plan_sha256": "8214ff91ee0a097a1bcf57fd19440e37e4640e8d4afd8dc48cd02f8229098533",
+  "files": {
+    "common.py": "537964ae68db8021583b5d17dddb2dc0ec54d5ada41be2b6ce0149720b8ff0c3",
+    "worker.py": "7201c2905a12714dd94297d1e383b8dbb37582ce41e9d4cc1a01d2f24d6ca2e3",
+    "launch.py": "e68e935a4e38cf3716cfcc95049faf4b4e38d74ab73be6e4120c84a4169611c4",
+    "controls.py": "2868512da1670a4d5f65e78c1b1cc97f6705b6ff7b12dd88897dece81d1447a7",
+    "dependencies.lock.json": "a814e0097cfafeadb2f4dfd15db5c564514609eda1130df98fd05d0e2ae5da44",
+    "requirements.lock": "e07b53f514f1c85f2355998fce4a091a51cc508e8833bafa4f6789c7880f2cd8",
+    "opencv.lock": "ae3a20d695e1e5a75854fbb266ad4db6a1784e36312f54e06521918e87436741",
+    "upload-manifest.json": "17dca4af4d412a18bebb70395715ea213a6092cee6885421138852f6cc65bcbc",
+    "public-inputs.json": "576c59854ff7f7ccf092ad072822358375d2391dedb3982c012a781ccdd32f9e",
+    "cpu-config.toml": "974267c490838d934a24628e2dcad802103b8e5d30f7b62307dede3bfafba92c",
+    "gpu-config.toml": "a9da9b047eaab42016a682fecb5e60a6e5cb74d40858109ba58e713c6f0c0f50",
+    "fp32-zero-reference.npy": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd",
+    "README.md": "49cd9d769dfef851a09c9db6156a08fca005ab0ae71beecee8513ff60e2c4e1a",
+    "guard_controls.py": "494cbf8c4f9961011a3d4ce20cc1695ca9f1325617f40c63f6b49545ebf8f0ea",
+    "review_controls.py": "83ed5251f2dcd62a8f62dd0a2fd3053c02c595c311b2dac7f936b8afea7cc9bb"
+  }
+}

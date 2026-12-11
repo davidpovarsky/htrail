@@ -1,0 +1,16 @@
+{
+  "actualModelCalls": 0,
+  "actualOwnedChildCleanup": true,
+  "capturedResult": "Ran 11 tests in 0.008s; OK",
+  "controlsSHA256": "ccf75e02beae936a68583c74b1eaac55b29948c6d6c21b58c7eeb0e957982e7d",
+  "errors": 0,
+  "executedCommand": "python3 tools/native-models/check_native_coverage_runner.py",
+  "failures": 0,
+  "passed": true,
+  "proofScope": "Local pure controls and one actually spawned owned subprocess; no Mac model or public browser traffic",
+  "recordedUTC": "2026-11-29T02:12:58.799091+00:00",
+  "reportedTestDurationSeconds": 0.008,
+  "runnerSHA256": "87e5080804c1b69247e1f709335c85c2b2ef359064fd519a3e0760d77c24aa48",
+  "schema": 1,
+  "tests": 11
+}

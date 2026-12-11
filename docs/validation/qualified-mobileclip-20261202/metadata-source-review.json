@@ -1,0 +1,327 @@
+{
+  "converter": {
+    "path": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-source/tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+    "sha256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d",
+    "excerpts": [
+      {
+        "line": 77,
+        "text": "    for path in sorted(item for item in root.rglob(\"*\") if item.is_file()):"
+      },
+      {
+        "line": 78,
+        "text": "        digest.update(path.relative_to(root).as_posix().encode())"
+      },
+      {
+        "line": 79,
+        "text": "        with path.open(\"rb\") as stream:"
+      },
+      {
+        "line": 80,
+        "text": "            for chunk in iter(lambda: stream.read(1024 * 1024), b\"\"):"
+      },
+      {
+        "line": 81,
+        "text": "                digest.update(chunk)"
+      },
+      {
+        "line": 82,
+        "text": "    return digest.hexdigest()"
+      },
+      {
+        "line": 83,
+        "text": ""
+      },
+      {
+        "line": 84,
+        "text": ""
+      },
+      {
+        "line": 85,
+        "text": "def metadata(checkpoint: pathlib.Path) -> dict[str, str]:"
+      },
+      {
+        "line": 86,
+        "text": "    return {"
+      },
+      {
+        "line": 87,
+        "text": "        \"com.github.apple.ml-mobileclip.source\": \"https://github.com/apple/ml-mobileclip\","
+      },
+      {
+        "line": 88,
+        "text": "        \"com.github.apple.ml-mobileclip.checkpoint\": f\"https://huggingface.co/{MODEL_ID}\","
+      },
+      {
+        "line": 89,
+        "text": "        \"com.github.apple.ml-mobileclip.license\": \"Apple ML Research Model License Agreement\","
+      },
+      {
+        "line": 90,
+        "text": "        \"com.github.apple.ml-mobileclip.conversion_date\": dt.datetime.now(dt.timezone.utc).isoformat(),"
+      },
+      {
+        "line": 91,
+        "text": "        \"com.github.apple.ml-mobileclip.coremltools\": ct.__version__,"
+      },
+      {
+        "line": 92,
+        "text": "        \"com.github.apple.ml-mobileclip.torch\": torch.__version__,"
+      },
+      {
+        "line": 93,
+        "text": "        \"com.github.apple.ml-mobileclip.input\": f\"image RGB {IMAGE_SIZE}x{IMAGE_SIZE}; text int32 [1,{CONTEXT_LENGTH}]\","
+      },
+      {
+        "line": 94,
+        "text": "        \"com.github.apple.ml-mobileclip.normalization\": \"image_mean=(0,0,0); image_std=(1,1,1); L2 embeddings\","
+      },
+      {
+        "line": 95,
+        "text": "        \"com.github.apple.ml-mobileclip.tokenizer\": \"OpenCLIP CLIP tokenizer, context length 77\","
+      },
+      {
+        "line": 138,
+        "text": "    )"
+      },
+      {
+        "line": 139,
+        "text": "    image_model = ct.convert("
+      },
+      {
+        "line": 140,
+        "text": "        exported_image,"
+      },
+      {
+        "line": 141,
+        "text": "        inputs=[ct.ImageType("
+      },
+      {
+        "line": 142,
+        "text": "            name=\"image\", shape=image_example.shape, scale=1 / 255.0,"
+      },
+      {
+        "line": 143,
+        "text": "            bias=[0.0, 0.0, 0.0], color_layout=ct.colorlayout.RGB,"
+      },
+      {
+        "line": 144,
+        "text": "        )],"
+      },
+      {
+        "line": 145,
+        "text": "        outputs=[ct.TensorType(name=\"embedding\")],"
+      },
+      {
+        "line": 146,
+        "text": "        **common,"
+      },
+      {
+        "line": 147,
+        "text": "    )"
+      },
+      {
+        "line": 148,
+        "text": "    for converted in (image_model,):"
+      },
+      {
+        "line": 149,
+        "text": "        converted.author = \"Converted from Apple MobileCLIP2-S2 by this repository\""
+      },
+      {
+        "line": 150,
+        "text": "        converted.license = \"Apple Machine Learning Research Model License Agreement\""
+      },
+      {
+        "line": 151,
+        "text": "        converted.short_description = \"MobileCLIP2-S2 normalized embedding encoder\""
+      },
+      {
+        "line": 152,
+        "text": "        converted.user_defined_metadata.update(metadata(args.checkpoint))"
+      },
+      {
+        "line": 153,
+        "text": ""
+      },
+      {
+        "line": 154,
+        "text": "    image_path = args.output / \"MobileCLIP2S2ImageEncoder.mlpackage\""
+      },
+      {
+        "line": 155,
+        "text": "    image_model.save(str(image_path))"
+      },
+      {
+        "line": 174,
+        "text": "        \"model\": MODEL_NAME,"
+      },
+      {
+        "line": 175,
+        "text": "        \"source\": MODEL_ID,"
+      },
+      {
+        "line": 176,
+        "text": "        \"revision\": \"72424e7025436db18f15c3eff6ee8c7c15ad4481\","
+      },
+      {
+        "line": 177,
+        "text": "        \"checkpoint\": args.checkpoint.name,"
+      },
+      {
+        "line": 178,
+        "text": "        \"checkpointSHA256\": \"37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f\","
+      },
+      {
+        "line": 179,
+        "text": "        \"imageEncoder\": image_path.name,"
+      },
+      {
+        "line": 180,
+        "text": "        \"imageEncoderSHA256\": sha256_tree(image_path),"
+      },
+      {
+        "line": 181,
+        "text": "        \"promptEmbeddingsSHA256\": sha256_file(prompt_path),"
+      },
+      {
+        "line": 182,
+        "text": "        \"textEncoderBundled\": False,"
+      },
+      {
+        "line": 183,
+        "text": "        \"precision\": args.precision,"
+      },
+      {
+        "line": 184,
+        "text": "        \"deploymentTarget\": args.deployment_target,"
+      },
+      {
+        "line": 185,
+        "text": "        \"exportMethod\": \"torch.jit.trace\" if args.export_method == \"trace\" else \"torch.export\","
+      }
+    ]
+  },
+  "/Users/m1/caches/pureline-mobileclip2s2-72424e7/conversion-source/tools/MobileCLIPConversion/requirements.txt": {
+    "sha256": "42e921aef6e5a084fe3bd66bcc5f63fdd65b555da928a90925b8f8a57d45708e",
+    "lines": [
+      "torch==2.8.0",
+      "torchvision==0.23.0",
+      "coremltools==9.0",
+      "numpy==2.0.2",
+      "pillow==11.3.0",
+      "huggingface_hub==0.34.4",
+      "open_clip_torch==3.2.0",
+      "timm==1.0.19"
+    ]
+  },
+  "/Users/m1/caches/pureline-mobileclip2s2-72424e7/converted-production/MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json": {
+    "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412",
+    "lines": [
+      "{",
+      "    \"fileFormatVersion\": \"1.0.0\",",
+      "    \"itemInfoEntries\": {",
+      "        \"9E16E893-5FB7-4ADF-959C-069B4D8E425B\": {",
+      "            \"author\": \"com.apple.CoreML\",",
+      "            \"description\": \"CoreML Model Weights\",",
+      "            \"name\": \"weights\",",
+      "            \"path\": \"com.apple.CoreML/weights\"",
+      "        },",
+      "        \"E7709D8B-34E8-4130-B985-AFE9ACF16467\": {",
+      "            \"author\": \"com.apple.CoreML\",",
+      "            \"description\": \"CoreML Model Specification\",",
+      "            \"name\": \"model.mlmodel\",",
+      "            \"path\": \"com.apple.CoreML/model.mlmodel\"",
+      "        }",
+      "    },",
+      "    \"rootModelIdentifier\": \"E7709D8B-34E8-4130-B985-AFE9ACF16467\"",
+      "}"
+    ]
+  },
+  "packageCreation": {
+    "path": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/lib/python3.11/site-packages/coremltools/models/utils.py",
+    "sha256": "bbcd76f44ca39a579d93fb41b3b8fb53c20e7bc276c905be4fb3851de736bfea",
+    "excerpts": [
+      "102: ",
+      "103:     weights_dir",
+      "104:         Copy weights from this path to the ``mlpackage``.",
+      "105: ",
+      "106:     package_path",
+      "107:         Place the created ``mlpackage`` at this path. Error out if this path is a non-empty directory.",
+      "108: ",
+      "109:     Returns",
+      "110:     -------",
+      "111:     path to the ``mlpackage``.",
+      "112:     \"\"\"",
+      "113:     if package_path is None:",
+      "114:         package_path = _tempfile.mkdtemp(suffix=_MLPACKAGE_EXTENSION)",
+      "115:     if _os.path.exists(package_path):",
+      "116:         if _os.listdir(package_path):",
+      "117:             raise FileExistsError(",
+      "118:                 f\"The package_path is invalid because it's a non-empty directory: {package_path}\"",
+      "119:             )",
+      "120:         # If package_path is an empty dir, the ModelPackage load will error out with `manifest.json not found` issue.",
+      "121:         _shutil.rmtree(package_path)",
+      "122: ",
+      "123:     _, ext = _os.path.splitext(package_path)",
+      "124:     if ext != _MLPACKAGE_EXTENSION:",
+      "125:         raise Exception(",
+      "126:             f\"For an ML Package, extension must be {_MLPACKAGE_EXTENSION} (not {ext})\"",
+      "127:         )",
+      "128: ",
+      "129:     package = _ModelPackage(package_path)",
+      "130: ",
+      "131:     # Save proto to disk as the root model file, and copy into the model package.",
+      "132:     spec_file = _tempfile.NamedTemporaryFile(suffix=_MLMODEL_EXTENSION)",
+      "133:     spec_file.write(proto_spec.SerializeToString())",
+      "134:     spec_file.flush()",
+      "135:     package.setRootModel(spec_file.name, _MODEL_FILE_NAME, _MLPACKAGE_AUTHOR_NAME,",
+      "136:                          \"CoreML Model Specification\")",
+      "137:     # Spec file is auto cleaned after close, which is fine because it is already added to the model package.",
+      "138:     spec_file.close()",
+      "139: ",
+      "140:     # Add weights bundle into the model package.",
+      "141:     if weights_dir is not None:",
+      "142:         package.addItem(",
+      "143:             weights_dir,",
+      "144:             _WEIGHTS_DIR_NAME,",
+      "145:             _MLPACKAGE_AUTHOR_NAME,",
+      "146:             \"CoreML Model Weights\",",
+      "147:         )",
+      "148: ",
+      "149:     return package_path"
+    ]
+  },
+  "coremlSave": {
+    "path": "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/lib/python3.11/site-packages/coremltools/models/model.py",
+    "sha256": "3395b8a3ae2bd8cf288fc4ced668a0cc1e78d5e8eb2edeadb75e89024f2b3721",
+    "excerpts": [
+      "693:     def save(self, save_path: str):",
+      "719:         if self.is_package:",
+      "729:             _shutil.copytree(self.package_path, save_path)",
+      "752:             saved_spec_path = _get_model_spec_path(save_path)",
+      "753:             _save_spec(self._spec, saved_spec_path)",
+      "754:         else:",
+      "755:             _save_spec(self._spec, save_path)"
+    ]
+  },
+  "/Users/m1/caches/pureline-mobileclip2s2-72424e7/venv/lib/python3.11/site-packages/coremltools/version.py": {
+    "sha256": "6475f3393615ac53ed98139339ff8bbfbed2130f652b8a101ba2730d0a733088",
+    "lines": [
+      "# Copyright (c) 2017, Apple Inc. All rights reserved.",
+      "#",
+      "# Use of this source code is governed by a BSD-3-clause license that can be",
+      "# found in the LICENSE.txt file or at https://opensource.org/licenses/BSD-3-Clause",
+      "",
+      "",
+      "__version__ = \"9.0\"  # VERSION_STRING"
+    ]
+  },
+  "scope": {
+    "kind": "read-only source review",
+    "modelImports": 0,
+    "modelConversions": 0,
+    "modelInferenceCalls": 0,
+    "ciRuns": 0,
+    "failedCiPerFileInventoryAvailable": false
+  }
+}

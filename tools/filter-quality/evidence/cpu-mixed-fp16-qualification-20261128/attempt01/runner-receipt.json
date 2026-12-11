@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T22:56:58.849445+00:00",
+  "plan_sha256": "c9fe427d124cd8b70b1dfee66ec66cbc61309cc37ddbfccb0c7579c37feb5ade",
+  "cpu_slot": "root-explicit-grant-after-17a1d821-review-20261128T2256Z",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-cpu-fp16-aba-20261128-01.service"
+  },
+  "memory_events_before": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "phases": [
+    {
+      "phase": "fp32_before",
+      "exit_code": 0,
+      "wall_seconds": 27.53550943545997,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "phase": "mixed_fp16",
+      "exit_code": 1,
+      "wall_seconds": 6.183286306448281,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "completed": false,
+  "production_activation": false,
+  "fresh34_run": false,
+  "error_type": "RuntimeError",
+  "error": "incomplete-phase:mixed_fp16",
+  "finished_utc": "2026-11-28T22:57:35.420806+00:00",
+  "memory_events_after": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

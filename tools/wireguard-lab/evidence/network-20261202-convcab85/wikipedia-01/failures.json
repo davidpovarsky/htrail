@@ -1,0 +1,50 @@
+[
+  {
+    "at": 1796222473.806918,
+    "category": null,
+    "elapsed_ms": 18011.473,
+    "encoding": "",
+    "input_bytes": 316480,
+    "input_sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "mime": "image/gif",
+    "phase": "execution",
+    "reason": "inspection-timeout",
+    "saved_public_input": true
+  },
+  {
+    "at": 1796222500.4107487,
+    "category": "pipeline",
+    "elapsed_ms": 3865.225,
+    "encoding": "gzip",
+    "input_bytes": 1595,
+    "input_sha256": "42bacc7d1ae442831112c7d6eaff834e9ad10dc749beba5a61d87d9fa2307d2e",
+    "mime": "image/svg+xml",
+    "phase": null,
+    "reason": "worker-failure",
+    "saved_public_input": true
+  },
+  {
+    "at": 1796222530.4611928,
+    "category": null,
+    "elapsed_ms": 18006.374,
+    "encoding": "",
+    "input_bytes": 316480,
+    "input_sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "mime": "image/gif",
+    "phase": "execution",
+    "reason": "inspection-timeout",
+    "saved_public_input": true
+  },
+  {
+    "at": 1796222556.029559,
+    "category": "pipeline",
+    "elapsed_ms": 890.247,
+    "encoding": "gzip",
+    "input_bytes": 1595,
+    "input_sha256": "42bacc7d1ae442831112c7d6eaff834e9ad10dc749beba5a61d87d9fa2307d2e",
+    "mime": "image/svg+xml",
+    "phase": null,
+    "reason": "worker-failure",
+    "saved_public_input": true
+  }
+]

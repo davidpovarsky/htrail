@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "passed": true,
+  "groups": [
+    "atomic-two-slot-claim-rejects-recovery-and-foreign-slot",
+    "complete-overlapping-synthetic-pair-accepted",
+    "extra-constructor-extra-forward-and-wrong-frame-rejected",
+    "wrong-output-incomplete-animation-and-deadline-rejected",
+    "operational-failure-cannot-count-as-policy-blur",
+    "serial-execution-missing-overlap-and-respawn-rejected",
+    "wrong-bank-fallback-and-spinning-rejected",
+    "yunet-replay-failure-and-extra-constructor-rejected",
+    "actual-native-start-terminal-pairs-required"
+  ],
+  "groups_passed": 9,
+  "real_native_constructors": 0,
+  "real_model_forwards": 0,
+  "recorded_at": "2026-12-02T17:47:09.105446+00:00",
+  "execution_environment": "ChatGPT scratch Python3; captured completed fake-control result; zero Google model execution",
+  "source_sha256": {
+    "capacity_contract.py": "b0075e44c24032fe0cc11dc1fed1bdc8f8d742d2ef4f22b88b051d61b196df93",
+    "check_capacity_contract.py": "4c51c1707fd9ebe6ec5824a19d795bb9e979c63b1060da4a09d7639a7bf79865"
+  }
+}

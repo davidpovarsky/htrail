@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "bytes": 1908,
+      "path": "archive-receipt.json",
+      "sha256": "771006e221826c11fa8375180faaa12f0f38164a0c8e5dee19babdcaddda262b"
+    },
+    {
+      "bytes": 1524,
+      "path": "dummy-controls.stderr.log",
+      "sha256": "9799ca9b329a8040c4f83bd032e22f4e07d3f160dd16a0951d3bbb2262bd4b9f"
+    },
+    {
+      "bytes": 0,
+      "path": "dummy-controls.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 438,
+      "path": "public-download-receipt.json",
+      "sha256": "d262b6c5002f801e70e06af779cbb59e345a036efe704f1dc306804a8a3b7fcb"
+    },
+    {
+      "bytes": 1333,
+      "path": "publication-readback.json",
+      "sha256": "e533b81ee7f62c09a0f231802625a71b967b197ad369237ce45e5ca7565bfcc0"
+    },
+    {
+      "bytes": 1839,
+      "path": "source-and-dummy-controls.json",
+      "sha256": "ed3885e972cd1b80b53164cab2f53a6b86de768e43dfbb7da28e59948c07b143"
+    }
+  ],
+  "modelBinaryCommitted": false,
+  "schema": 1,
+  "scope": "Existing qualified source-resource publication plus source/static/dummy preparation controls"
+}

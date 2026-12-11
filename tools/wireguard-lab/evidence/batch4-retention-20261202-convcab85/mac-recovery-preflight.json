@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:12:18.161904+00:00",
+  "sequence": 1,
+  "allowed_same_object_put": true,
+  "status": {
+    "returncode": 0,
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-02T17:12:26.625998+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"READY\", \"remote\": \"dev_archive_crypt:\", \"categories\": [\"IPA/\", \"archives/\", \"backups/\", \"builds/\", \"evidence/\"]}\n",
+    "stderr": ""
+  },
+  "object_stat": {
+    "returncode": 3,
+    "stdout": "",
+    "stderr": "2026/12/02 18:12:26 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/02 18:12:26 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/02 18:12:31 NOTICE: Failed to lsjson: directory not found\n"
+  },
+  "existing_object": "absent-at-read"
+}

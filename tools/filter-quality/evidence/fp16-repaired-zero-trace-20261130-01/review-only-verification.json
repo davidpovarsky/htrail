@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "stdout": "{\"verified\": true, \"plan_sha256\": \"9e108b1be70d5581f51bd47019b3faff7a39463ea9b5a61ab619e68634c430df\", \"sessions\": 0, \"forwards\": 0, \"image_calls\": 0, \"outputs\": 65, \"retained_tensor_bytes\": 12460040}\n",
+  "stderr": "",
+  "plan_sha256": "9e108b1be70d5581f51bd47019b3faff7a39463ea9b5a61ab619e68634c430df",
+  "runner_sha256": "f4e47bb77a8a49940dc432052d5d82c476efc07b6bcb5f69b34b6b38bc015850"
+}

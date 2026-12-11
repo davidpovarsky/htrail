@@ -1,0 +1,5 @@
+{
+  "scope": "Archive read only; public manifests require privileged read due to parent lab permissions. Retried by privileged read to ubuntu-owned destination through stdin, no permission changes.",
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-service-budget-a641354-01/failure-placeholders.json'",
+  "model_calls": 0
+}

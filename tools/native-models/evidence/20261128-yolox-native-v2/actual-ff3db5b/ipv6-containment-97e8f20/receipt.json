@@ -1,0 +1,56 @@
+{
+  "source_commit": "97e8f20e0c2a08c1286af355e1f790fbb72dc10f",
+  "scope": "Containment invariant and full existing WireGuard lifecycle unit suite; simulator cannot prove real NE/IPv6 routing",
+  "started_utc": "2026-11-28T23:22:43.325144+00:00",
+  "phases": [
+    {
+      "name": "generate",
+      "exit_code": 0,
+      "elapsed_seconds": 4.13,
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate",
+        "--spec",
+        "project.wireguard-validation.yml"
+      ]
+    },
+    {
+      "name": "unit",
+      "exit_code": 0,
+      "elapsed_seconds": 152.885,
+      "command": [
+        "xcodebuild",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineWireGuardValidation.xcodeproj",
+        "-scheme",
+        "PurelineWireGuardValidation",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SourcePackages",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/ipv6-containment-97e8f20/WireGuard.xcresult",
+        "-only-testing:PurelineWireGuardTests",
+        "test"
+      ]
+    }
+  ],
+  "outcome": "PASS",
+  "finished_utc": "2026-11-28T23:25:20.401004+00:00",
+  "disk_after": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 411005884  24760892    95% 6377597 247608920    3%   /System/Volumes/Data\n"
+}

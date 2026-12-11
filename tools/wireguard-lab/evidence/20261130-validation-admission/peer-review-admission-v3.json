@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/native_release",
+  "review_date_utc": "2026-11-30",
+  "scope": "Local source review of admission, lease ownership, unit lifecycle, slice topology and control 09; no runtime qualification",
+  "snapshots": {
+    "v2": {
+      "manifest": "source-freeze-v2-local.json",
+      "manifest_sha256": "c9e45a434302f2b06432c07b0e29621acfdc3b919cf2d75b723e641a34e75613",
+      "plan": "control-plan-v2.json",
+      "plan_sha256": "645a3b5df558bb0f841a1df44b2b64013d24ce5c701ac072612248609230635e",
+      "source_files_verified_during_original_review": 9
+    },
+    "v3": {
+      "manifest": "source-freeze-v3-local.json",
+      "manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+      "plan": "control-plan-v3.json",
+      "plan_sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765",
+      "actual_source_files_matching_frozen_size_and_hash": 9
+    }
+  },
+  "accepted_source_fixes": [
+    {
+      "area": "bounded_plan_read",
+      "finding": "read_plan performs one read(32769) and rejects more than 32768 bytes before JSON parsing."
+    },
+    {
+      "area": "fixed_directory_identity",
+      "finding": "Lease.check revalidates the fixed directory pathname against the held descriptor, including device/inode and trusted directory ownership, type and mode; post-open fstat is also checked."
+    },
+    {
+      "area": "owned_slice_inventory",
+      "finding": "Observation rejects unexpected child cgroups and direct tasks before aggregate validation memory is credited. The parent permits only the validation slice; that slice permits only the current journal-bound unit, or no child before startup."
+    },
+    {
+      "area": "continuous_unit_ownership",
+      "finding": "Running sampling checks captured PID, process start, transient fragment and cgroup identity. A separate post-stop branch accepts expected inactive state, while finish_phase still requires full unit, cgroup and observed-process absence before clearing intent."
+    }
+  ],
+  "control_09": {
+    "path": "tools/wireguard-lab/check_validation_admission.py",
+    "function": "test_09_replaced_lock_inode_refused",
+    "v2_source_sha256": "4b73a4cd405e5321b28a5e7da95f5d58e7efa90ab78757f96967a9e928e9311a",
+    "v2_defect": "After testing lock-inode replacement, the fixture retained the wrong inode in the held directory before replacing the directory pathname. The second refusal could therefore be caused by the original lock mismatch even without directory-path revalidation.",
+    "v3_source_sha256": "1d03f436d0be3d48e3170829f4783357d1a0f3700aef6daaf41f9d435aff3bd3",
+    "v3_correction": "The replacement lock is removed, old-inode is restored to lease.lock, and lease.check() must succeed before the directory is renamed and a new directory and lock are created. The following refusal now isolates directory-path replacement.",
+    "source_review_outcome": "accepted",
+    "test_executed_by_reviewer": false
+  },
+  "unchanged_v2_v3_admission_source_sha256": {
+    "tools/wireguard-lab/validation_admission.py": "1e0e3ffdc6cff7d2ce341ef6b7e5f6ca2320f12b14bb58dba0407346beb3ffc9",
+    "tools/wireguard-lab/lab_host_guard.py": "9baeb06807cf158121509b2efdb71921d5e1d122460e2ad0e18d1c8651b667af",
+    "tools/wireguard-lab/lab_phase.py": "c79a3d758d710ba69563e5b6c2501e7d7df9f1af7e29fd182879ff68fdca7da0",
+    "tools/wireguard-lab/run_filtered_webkit.py": "e3e5cf709925ce1a5ff958d44b7d1ef72cadbf4339f61a06a083b093a8432e38",
+    "tools/wireguard-lab/units/pureline.slice": "b00d50d292141df5e10876cfb36802c9e7305c34100b2c01b3ef54abe852e467",
+    "tools/wireguard-lab/units/pureline-validation.slice": "e6f6174d247b626f7b253c399c3600fbad73154aa186140ce5915014f0c82621"
+  },
+  "review_outcome": {
+    "four_admission_source_fixes": "accepted_in_scope",
+    "remaining_admission_source_blocker_found": false,
+    "control_09_source_defect": "corrected_in_v3",
+    "dirty_intent_preservation": "Closing the lease does not clear unfinished intent; finish_phase retains the strict terminal absence requirement.",
+    "mac_browser_lifecycle_review": "Separate performance-lane review; not cleared by this record.",
+    "execution_status": "Incident hold remains. V3 explicitly marks its retained PID229474/start757045842/N3 production binding stale and execution-prohibited. A fresh reviewed binding is required before any authorized run.",
+    "runtime_or_release_qualification_claimed": false
+  },
+  "review_actions": {
+    "local_source_and_manifest_reads": true,
+    "local_hash_comparisons": true,
+    "controls_or_tests_executed": 0,
+    "application_entrypoints_executed": 0,
+    "builds_or_model_calls": 0,
+    "oracle_accesses": 0,
+    "mac_accesses": 0,
+    "reviewed_source_or_plan_modifications": 0,
+    "artifact_written": "This peer-review JSON only"
+  }
+}

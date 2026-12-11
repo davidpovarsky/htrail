@@ -1,0 +1,20 @@
+{
+  "source_commit": "133fc026438286a0e981b0dee1c22fcb10a23c48",
+  "started_utc": "2026-11-29T00:04:51.095020+00:00",
+  "model_calls": 0,
+  "public_requests": 0,
+  "phases": [
+    {
+      "action": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 20.474176440387964
+    },
+    {
+      "action": "controls",
+      "exit_code": 0,
+      "elapsed_seconds": 39.950187048874795
+    }
+  ],
+  "finished_utc": "2026-11-29T00:05:51.520435+00:00",
+  "passed": true
+}

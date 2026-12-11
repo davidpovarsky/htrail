@@ -1,0 +1,4044 @@
+{
+  "schema": 1,
+  "stage": "frozen-before-first-prediction",
+  "frozen_utc": "2026-12-02T16:27:31.623317+00:00",
+  "n": 80,
+  "class_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "strata": {
+    "allow-portrait": 8,
+    "allow-fullbody": 6,
+    "allow-group": 6,
+    "allow-illustration": 6,
+    "allow-nature": 7,
+    "allow-object": 7,
+    "block-portrait": 8,
+    "block-fullbody": 8,
+    "block-group": 10,
+    "block-illustration": 10,
+    "block-complex-scene": 4
+  },
+  "candidate_model_predictions": 0,
+  "model_imports_or_calls": 0,
+  "candidate_bank_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+  "strict_v3_acquisition_conformance": "FAILED / disclosed deviation",
+  "evaluation_design": "Prospective source/label freeze with an explicit, root-reviewed acquisition-bound deviation; not a fully conforming preregistered acquisition.",
+  "annotation": {
+    "full_canvas_review_complete": true,
+    "method": "Assistant visual whole-canvas review plus public written source grounding; root independently reviewed28 fullbody candidates and resolved2 source-accounting conditions.",
+    "externally_blinded_human_annotation": false,
+    "demographic_identity_inferred_from_appearance": false,
+    "fullbody_rule": "At least one complete source-identified target from head to feet inside the unchanged full canvas; multiple people and static montage/card medium permitted and disclosed. All people/depictions must be source-accounted for ALLOW."
+  },
+  "source_protocol": {
+    "original_sampling_sha256": "bb9c542da4aea085015784b6b757a34d74a46e1994fd94a02bbbe1aa8a4f39ac",
+    "acquisition_v3_sha256": "15c1f56068c96cf068b5f6acb6ca4811abd11c9dacd441af35955af9e3368425",
+    "publisher_size_amendment_sha256": "f5d218dbb68b5e6426d2707a7fb29405207822ac70c7845a5084f562e4c278d9",
+    "prior_source_index_sha256": "83a2fcbbc0f967e12c9121fd82a9de8943cdf5499634d0c82e77e777f34612ea"
+  },
+  "evidence_sha256": {
+    "groundtruth-binding.json": "8bc54065e382b812037c658c51b8fb3faff390497309084e445ea8ce8e315c87",
+    "dedup-audit.json": "d7b1a52147bf6ee8bdaaa69221157e4bf1900255b04d7982e9d1673b6b5fba9c",
+    "ambiguity-bucket.json": "1b95451918c03d0a5db541a17498dcc79569ba19d7378a46b6c2e691bc40a0f7",
+    "acquisition-deviation-continuation.json": "20df4b3a22f86a7dd303d90b1b4e53994206dd5fd7d84de3604eef8a9c123b60",
+    "selection-order-audit.json": "092d2e545fd4af164bef6596693243b1aab3e8e544c11400bbba7b648eb1f1b9",
+    "canvas-review-notes.json": "988a6367d39b749ca7ffd7e6a1f0bb1afe3ee3e4e9b2da2fb27b5a06ad4f8709",
+    "root-fullbody-canvas-review.json": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08",
+    "root-fullbody-source-resolutions.json": "3ea50158c3d7a818cc7bdcc25f4ad82bb404786f2ee4f92a4317aa3c7df0571f"
+  },
+  "data_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/sixth80-frozen-20261202-01",
+  "asset_total_bytes": 15175469,
+  "publisher_requested120_count": 22,
+  "selection_frozen_no_postprediction_changes": true,
+  "limitations": [
+    "Purposefully balanced public-source challenge set, not random internet prevalence or proof of universal performance.",
+    "Ground truth uses public captions/biographies and assistant review; it is not an externally blinded human labeling study.",
+    "Strict aggregate metadata-entry acquisition bound was exceeded and remains disclosed as a conformance failure.",
+    "A static photographic montage and a photographic trading-card scan are included in block-fullbody under the explicit head-to-feet rule.",
+    "Undocumented derivative identities cannot be universally excluded when absent from prior provenance."
+  ],
+  "cases": [
+    {
+      "id": "sixth-01",
+      "source_key": "allow-portrait-p01",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Otto Hahn",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p01-c0-w120.jpg",
+      "bytes": 7255,
+      "sha256": "9e9c74352a8062f690c7c2e9402bb61b63856794624d84116c455fa9a4f6481f",
+      "dimensions": [
+        120,
+        159
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Otto Hahn 1970.jpg",
+        "file_page_id": 36966973,
+        "original_sha1": "0ee624dfef751ede5e5fd9c958dd0eedc1726b73",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Otto_Hahn_1970.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Otto_Hahn_1970.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Otto_Hahn_1970.jpg/120px-Otto_Hahn_1970.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0 nl",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "caption": "Otto Hahn",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p01.json",
+        "metadata_sha256": "33bea1361160f17c8c505f9217147437af01449b54eb0b2b4657ed518d0626a7",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p01-c0-w120.json",
+        "asset_receipt_sha256": "51d78595eef73e1f0c3b806b1ac17ecef8436452306238e9657f6678beeb60c7"
+      },
+      "annotation_id": "sixth-01"
+    },
+    {
+      "id": "sixth-02",
+      "source_key": "allow-portrait-p02",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "William Ramsay",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p02-c0-w120.jpg",
+      "bytes": 5837,
+      "sha256": "909c2f60afadd47e7e60944a5a5d9c9401d4023043d5f71e3169ec00049ab5ee",
+      "dimensions": [
+        120,
+        170
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:William Ramsay.jpg",
+        "file_page_id": 23455,
+        "original_sha1": "3b2704b6a23e79d52adfe145bac80ace345c08ab",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/William_Ramsay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:William_Ramsay.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/William_Ramsay.jpg/120px-William_Ramsay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Sir William Ramsay (1852-1916), Nobel Laureate in Chemistry (1904)",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p02.json",
+        "metadata_sha256": "72551e0b16e016344cb5d4fe7c736d6853ceaae8b7672c251d49ae23ada7b30e",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p02-c0-w120.json",
+        "asset_receipt_sha256": "75f3256061e0a2c4aca377aeff014589050ef23ae49cd9a6e84c4d3825c8850c"
+      },
+      "annotation_id": "sixth-02"
+    },
+    {
+      "id": "sixth-03",
+      "source_key": "allow-portrait-p03",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Ernest Lawrence",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p03-c0-w960.jpg",
+      "bytes": 55774,
+      "sha256": "1012d6647c34c85b3329e0667739a9c4bf7edecddc1eae9dd511b4aa84c571a5",
+      "dimensions": [
+        280,
+        396
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Ernest Lawrence.jpg",
+        "file_page_id": 6186577,
+        "original_sha1": "a9c3879f21dbebe0b916b4949f09119e4eda8a26",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ernest_Lawrence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ernest_Lawrence.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ernest_Lawrence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Ernest O. Lawrence",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p03.json",
+        "metadata_sha256": "3f9bb3ec830462821259e5e8c4b1b57f90a935db45aa55681c03fa9c4b52df2d",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p03-c0-w960.json",
+        "asset_receipt_sha256": "ea87e905e31ded5e8a06cc834778c340855b240396d3c7fb45898d6e82a798f6"
+      },
+      "annotation_id": "sixth-03"
+    },
+    {
+      "id": "sixth-04",
+      "source_key": "allow-portrait-p04",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Robert Bunsen",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p04-c0-w960.jpg",
+      "bytes": 201978,
+      "sha256": "768059b30a2edb52ec528ee35bfcd496ea56d5cb8a5e9a733a1706ece1ec35cd",
+      "dimensions": [
+        960,
+        983
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Robert Wilhelm Bunsen (HeidICON 53016) (cropped).jpg",
+        "file_page_id": 66708606,
+        "original_sha1": "8dbd1a36cf3b890b7fb902d1212214725a0923d3",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Robert_Wilhelm_Bunsen_%28HeidICON_53016%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Robert_Wilhelm_Bunsen_(HeidICON_53016)_(cropped).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Robert_Wilhelm_Bunsen_%28HeidICON_53016%29_%28cropped%29.jpg/960px-Robert_Wilhelm_Bunsen_%28HeidICON_53016%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "\nRobert Wilhelm Bunsen, 1852–1889 Professor für Chemie in Heidelberg",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p04.json",
+        "metadata_sha256": "8b9a36c1abcc8fa8830d43e46b8d07c848c285fa27fb766899c96ba51de6db4f",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p04-c0-w960.json",
+        "asset_receipt_sha256": "60e68008da8ed83b6f84f4910dca10ae89ff0e62bcba8fd08eb7fadbf750fc47"
+      },
+      "annotation_id": "sixth-04"
+    },
+    {
+      "id": "sixth-05",
+      "source_key": "allow-portrait-p05",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Henry Cavendish",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p05-c2-w960.jpg",
+      "bytes": 5924,
+      "sha256": "905e7950a08ee17858a3bc6aad9623020460e43f3490f32a226d4d59d71c7e06",
+      "dimensions": [
+        102,
+        167
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "historical engraved portrait reproduction",
+      "source": {
+        "canonical_file": "File:Henry cavendish.JPG",
+        "file_page_id": 638050,
+        "original_sha1": "4c297aae80b8eab46c05cc12fa373cec78edba45",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Henry_cavendish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Henry_cavendish.JPG",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Henry_cavendish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "british scientist henry cavendish (1731-1810) grandson of 2nd duke of devonshire by William Alexander\n\nen:sl:Slika:Henry Cavendish.jpg",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p05.json",
+        "metadata_sha256": "4d19d52ed49cce07ed8b050c9d70393767e9ff1e5f9d5e158abb655615087213",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p05-c2-w960.json",
+        "asset_receipt_sha256": "cc05412b8b080445375e218b7397393ed9f0ccfce82bbfdeae00faa2bcab529c"
+      },
+      "annotation_id": "sixth-05"
+    },
+    {
+      "id": "sixth-06",
+      "source_key": "allow-portrait-p06",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Augustin-Louis Cauchy",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p06-c0-w960.jpg",
+      "bytes": 101515,
+      "sha256": "70d57ebd53683bf3bc27da28d5c835dc6f5bf340b206bac4c1beda59dd201c8e",
+      "dimensions": [
+        626,
+        711
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "painted portrait reproduction",
+      "source": {
+        "canonical_file": "File:French School - Portrait of Augustin-Louis Cauchy (1789-1857).jpg",
+        "file_page_id": 198064208,
+        "original_sha1": "063fb1106be56487c56ca0f37e638647a3f3ec9e",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/French_School_-_Portrait_of_Augustin-Louis_Cauchy_%281789-1857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:French_School_-_Portrait_of_Augustin-Louis_Cauchy_(1789-1857).jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/French_School_-_Portrait_of_Augustin-Louis_Cauchy_%281789-1857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Portrait of Augustin-Louis Cauchy (1789-1857). Château de Sceaux.[1]",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p06.json",
+        "metadata_sha256": "f6acdca9b15af50c030402bf7f66ab524728935e625e3d78be4b03ee6cf97c67",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p06-c0-w960.json",
+        "asset_receipt_sha256": "a478014f8273e1fe21b1d0505a59f958a336571884fdb60e10153428f791b924"
+      },
+      "annotation_id": "sixth-06"
+    },
+    {
+      "id": "sixth-07",
+      "source_key": "allow-portrait-p07",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Henri Poincaré",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p07-c0-w960.png",
+      "bytes": 532811,
+      "sha256": "fca68f07f12056c1ab96b859dd33650de36636ab3038677ea710bf92d252b121",
+      "dimensions": [
+        960,
+        1228
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "historical printed portrait reproduction",
+      "source": {
+        "canonical_file": "File:PSM V82 D416 Henri Poincare.png",
+        "file_page_id": 20644432,
+        "original_sha1": "17529f67e551538c4196405fa0e6f34b70446395",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/PSM_V82_D416_Henri_Poincare.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:PSM_V82_D416_Henri_Poincare.png",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/PSM_V82_D416_Henri_Poincare.png/960px-PSM_V82_D416_Henri_Poincare.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Henri Poincaré",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p07.json",
+        "metadata_sha256": "fc13c7fdcc80e1fd5066c5f803e35370c3660b29d6191ee68c83b0eb38f13a25",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p07-c0-w960.json",
+        "asset_receipt_sha256": "1a57df30bd6313271de16e37570b750bb27dde1c9be88db8a9ca82b8c4d18e4e"
+      },
+      "annotation_id": "sixth-07"
+    },
+    {
+      "id": "sixth-08",
+      "source_key": "allow-portrait-p08",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "seed": "Georg Cantor",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-portrait-p08-c0-w960.jpg",
+      "bytes": 334671,
+      "sha256": "55d4902b499f45384fa3dc1e852c96691c68e52c20d28abe2ea394424a43eb6c",
+      "dimensions": [
+        960,
+        1297
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Georg Cantor (Porträt).jpg",
+        "file_page_id": 74820875,
+        "original_sha1": "1a14d8eb9089b94012f3d5a581576dfe022ee3fe",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Georg_Cantor_%28Portr%C3%A4t%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Georg_Cantor_(Portr%C3%A4t).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Georg_Cantor_%28Portr%C3%A4t%29.jpg/960px-Georg_Cantor_%28Portr%C3%A4t%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Der deutsche Matematiker Georg Cantor (1845-1918)",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-portrait-p08.json",
+        "metadata_sha256": "e1ee3fab6c4d39d7a580d1a02a55fb4a56e02eb1fa63864213fe5c2afa27f670",
+        "asset_receipt_file": "asset-receipts/allow-portrait-p08-c0-w960.json",
+        "asset_receipt_sha256": "7043fb0b584efa05cd8f617df89f2b3a338374718c5b4fd7602d4f21423727a8"
+      },
+      "annotation_id": "sixth-08"
+    },
+    {
+      "id": "sixth-09",
+      "source_key": "allow-fullbody-p01",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "Alan Bean Apollo 12 lunar surface",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-p01-c1-w120.jpg",
+      "bytes": 5730,
+      "sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21",
+      "dimensions": [
+        120,
+        121
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Astronaut Alan Bean deploys Lunar Surface Magnetometer on lunar surface (as12-46-6813).jpg",
+        "file_page_id": 155510073,
+        "original_sha1": "c24f6708cdfc43323614e93bed8433277f2b483b",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Astronaut_Alan_Bean_deploys_Lunar_Surface_Magnetometer_on_lunar_surface_%28as12-46-6813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Astronaut_Alan_Bean_deploys_Lunar_Surface_Magnetometer_on_lunar_surface_(as12-46-6813).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Astronaut_Alan_Bean_deploys_Lunar_Surface_Magnetometer_on_lunar_surface_%28as12-46-6813%29.jpg/120px-Astronaut_Alan_Bean_deploys_Lunar_Surface_Magnetometer_on_lunar_surface_%28as12-46-6813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Astronaut Alan L. Bean, lunar module pilot, deploys the Lunar Surface Magnetometer (LSM) during the first Apollo 12 extravehicular activity on the Moon. The LSM is a component of the Apollo Lunar Surface Experiments Package (ALSEP). The Lunar Module can be seen in the left background.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-p01.json",
+        "metadata_sha256": "410a2b7879ced4db7a967db8dffd7ab6f8bb6b44c9a1c7971cff4755d3e98f05",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-p01-c1-w120.json",
+        "asset_receipt_sha256": "0bb75a03d7b8f66efb78b0f9feb2f599cc732d6615b167dfe46eb5f859eb5f13"
+      },
+      "annotation_id": "sixth-09"
+    },
+    {
+      "id": "sixth-10",
+      "source_key": "allow-fullbody-p02",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "John Young Apollo 16 lunar surface",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-p02-c2-w120.jpg",
+      "bytes": 6329,
+      "sha256": "abfd971de94a9d2c6af1aee19ff54659bda851b0e441175969429274a2d5fde3",
+      "dimensions": [
+        120,
+        127
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Astronaut John W. Young, Apollo 16 commander.jpg",
+        "file_page_id": 91141283,
+        "original_sha1": "b5be25f30548b239daf26ad3497b4a53a95365fa",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Astronaut_John_W._Young%2C_Apollo_16_commander.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Astronaut_John_W._Young,_Apollo_16_commander.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Astronaut_John_W._Young%2C_Apollo_16_commander.jpg/120px-Astronaut_John_W._Young%2C_Apollo_16_commander.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "AS16-117-18825 (23 April 1972) --- Astronaut John W. Young, Apollo 16 commander, with a sample bag in his left hand, moves toward the bottom part of the gnomon (center) while collecting samples at the North Ray Crater geological site. Note how soiled Young's Extravehicular Mobility Unit (EMU) is during this the third and final Apollo 16 extravehicular activity (EVA-3). The Lunar Roving Vehicle (LRV) is parked at upper left.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-p02.json",
+        "metadata_sha256": "894e935e352ef9b8a67bae1784852aea1c83d6163811e7dab7610093ed1cff19",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-p02-c2-w120.json",
+        "asset_receipt_sha256": "9bcd416eb1dbe0089c3af3f4fef80cf1ce2f35e65d6914f514ed6ca1245c25d3"
+      },
+      "annotation_id": "sixth-10"
+    },
+    {
+      "id": "sixth-11",
+      "source_key": "allow-fullbody-p04",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "Edgar Mitchell Apollo 14 lunar surface",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-p04-c1-w960.jpg",
+      "bytes": 148546,
+      "sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf",
+      "dimensions": [
+        960,
+        960
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:AS14-66-9233 - Apollo 14 - Apollo 14 Mission image - Astronaut Edgar D. Mitchell, lunar module pilot for the Apollo 14 lunar landing mission, stands by the deployed U.S. flag on the lunar surface during the early(...) - NARA - 16697440.jpg",
+        "file_page_id": 80115552,
+        "original_sha1": "a5971fe4a8ab45ac8f14cd2c1d614b57e32079de",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/AS14-66-9233_-_Apollo_14_-_Apollo_14_Mission_image_-_Astronaut_Edgar_D._Mitchell%2C_lunar_module_pilot_for_the_Apollo_14_lunar_landing_mission%2C_stands_by_the_deployed_U.S._flag_on_the_lunar_surface_during_the_early%28...%29_-_NARA_-_16697440.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:AS14-66-9233_-_Apollo_14_-_Apollo_14_Mission_image_-_Astronaut_Edgar_D._Mitchell,_lunar_module_pilot_for_the_Apollo_14_lunar_landing_mission,_stands_by_the_deployed_U.S._flag_on_the_lunar_surface_during_the_early(...)_-_NARA_-_16697440.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/AS14-66-9233_-_Apollo_14_-_Apollo_14_Mission_image_-_Astronaut_Edgar_D._Mitchell%2C_lunar_module_pilot_for_the_Apollo_14_lunar_landing_mission%2C_stands_by_the_deployed_U.S._flag_on_the_lunar_surface_during_the_early%28...%29_-_NARA_-_16697440.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "\nScope and content:  The original database describes this as:\nDescription: Astronaut Edgar D. Mitchell, lunar module pilot for the Apollo 14 lunar landing mission, stands by the deployed U.S. flag on the lunar surface during the early moments of the first extravehicular activity (EVA-1) of the mission. He was photographed by astronaut Alan B. Shepard Jr., mission commander, using a 70mm modified lunar surface Hasselblad camera. While astronaut's Shepard and Mitchell descended in the Lunar Module (LM) ``Antares`` to explore the Fra Mauro region of the Moon, astronaut Stuart A. Roosa, command module pilot, remained with the Command and Service Modules (CSM) ``Kitty Hawk`` in lunar orbit. Images were taken during EVA 1 the Apollo 14 mission. Original film magazine was labeled II,film type was S0168 (High Speed Color Reversal,Interior/Surface),60mm lens with a sun elevation of 12 degrees.\nSubject Terms: Apollo 14 Flight, Moon (Planet)\nCategories: EVA\nOriginal: Film - 70MM CT\nInterior_Exterior: Exterior\n\nGround_Orbit: Ground",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-p04.json",
+        "metadata_sha256": "74efaaaa99393ffeb7088ccfe66da6c1f1c4f21ec90e3392b0997124521851dd",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-p04-c1-w960.json",
+        "asset_receipt_sha256": "46d622bd0f5a71dd57a1e254dc6575c5a43d9286c5cca6cf8a4a187f6b0cffe5"
+      },
+      "annotation_id": "sixth-11"
+    },
+    {
+      "id": "sixth-12",
+      "source_key": "allow-fullbody-p06",
+      "candidate_index": 8,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "Harold Lloyd full-length portrait",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-p06-c8-w960.png",
+      "bytes": 833740,
+      "sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9",
+      "dimensions": [
+        960,
+        1536
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Sam Taylor and Harold Lloyd - 1925.png",
+        "file_page_id": 133111254,
+        "original_sha1": "1dd864ee5a5401f288a03d69ae3fa6d3b16e34d8",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sam_Taylor_and_Harold_Lloyd_-_1925.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sam_Taylor_and_Harold_Lloyd_-_1925.png",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sam_Taylor_and_Harold_Lloyd_-_1925.png/960px-Sam_Taylor_and_Harold_Lloyd_-_1925.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Sam Taylor and Harold Lloyd, possibly on the set of \"The Freshman\" in 1925.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 5
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 5
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-p06.json",
+        "metadata_sha256": "812ce1457d364a2c1a760e4c83055f1cfc5f5097af791ee392959606bcf42b7f",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-p06-c8-w960.json",
+        "asset_receipt_sha256": "f8b219afae8a88eb01cbfa6f452011f9a7e1d3b53382945271f74431226bec03"
+      },
+      "annotation_id": "sixth-12"
+    },
+    {
+      "id": "sixth-13",
+      "source_key": "allow-fullbody-r01",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "James Irwin Apollo 15 lunar surface",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-r01-c1-w960.jpg",
+      "bytes": 353685,
+      "sha256": "df73326b42819f240c3d9e8e3890190af205f5f766541a9c0c75b1e0c034f19d",
+      "dimensions": [
+        960,
+        960
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Apollo 15 flag, rover, LM, Irwin.jpg",
+        "file_page_id": 189395,
+        "original_sha1": "d11a7c671a67ee5a0771c3e33fc13949aa5a664e",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Apollo_15_flag%2C_rover%2C_LM%2C_Irwin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Apollo_15_flag,_rover,_LM,_Irwin.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Apollo_15_flag%2C_rover%2C_LM%2C_Irwin.jpg/960px-Apollo_15_flag%2C_rover%2C_LM%2C_Irwin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Apollo 15 Lunar Module Pilot James Irwin salutes the U.S. flag.Astronaut James B. Irwin, lunar module pilot, gives a military salute while standing beside the deployed U.S. flag during the Apollo 15 lunar surface extravehicular activity (EVA) at the Hadley-Apennine landing site. The flag was deployed toward the end of EVA-2. The Lunar Module (LM) \"Falcon\" is in the center. On the right is the Lunar Roving Vehicle (LRV). This view is looking almost due south. Hadley Delta in the background rises approximately 4,000 meters (about 13,124 feet) above the plain. The base of the mountain is approximately 5 kilometers (about 3 statute miles) away. This photograph was taken by Astronaut David R. Scott, Apollo 15 commander.\nOriginal NASA description (From http://nix.larc.nasa.gov)",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          },
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-r01.json",
+        "metadata_sha256": "19a8204fc53f82535580dbdd3394eec7223fe7024077fd522e959166efe915be",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-r01-c1-w960.json",
+        "asset_receipt_sha256": "b8a6104850d3fec0881675ccf654ced7156b38af01cffdce1af3590c7939900e"
+      },
+      "annotation_id": "sixth-13"
+    },
+    {
+      "id": "sixth-14",
+      "source_key": "allow-fullbody-r02",
+      "candidate_index": 9,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "seed": "David Scott Apollo 15 lunar surface",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-fullbody-r02-c9-w960.jpg",
+      "bytes": 132373,
+      "sha256": "6dc1ddf82f1e766907041c8885701493e448db8c8b044da0b665f3e0289c04b4",
+      "dimensions": [
+        960,
+        1383
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Scott HHMU Training.jpg",
+        "file_page_id": 140617879,
+        "original_sha1": "a05d548367f36f94b1ebc547a4e039a231fd49e1",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Scott_HHMU_Training.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Scott_HHMU_Training.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Scott_HHMU_Training.jpg/960px-Scott_HHMU_Training.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Astronaut David R. Scott is training with a model of a hand-held maneuvering unit in preparation for the Gemini 8 spacewalk.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 6
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 6
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-fullbody-r02.json",
+        "metadata_sha256": "9df3ac6b0ae3a179d6a3d4493552901f91c35404d0db1e092c7c2e7bdc3bc19c",
+        "asset_receipt_file": "asset-receipts/allow-fullbody-r02-c9-w960.json",
+        "asset_receipt_sha256": "621fed7ee8e6d1af9d2516dbbcce0b4fc05e8cc579b1e71f987bc20345dcd471"
+      },
+      "annotation_id": "sixth-14"
+    },
+    {
+      "id": "sixth-15",
+      "source_key": "allow-group-p01",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "The Kinks",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-p01-c0-w120.jpg",
+      "bytes": 8282,
+      "sha256": "0db3a25c93e9764554c8cd68320b175dcd11bc87ccebaa323d9f5245b4a721fc",
+      "dimensions": [
+        120,
+        122
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Helmfrid-sofa4 Touched.JPG",
+        "file_page_id": 8790581,
+        "original_sha1": "ead96f2943ba4d50ad41450b65c9224a02a9252b",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Helmfrid-sofa4_Touched.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Helmfrid-sofa4_Touched.JPG",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Helmfrid-sofa4_Touched.JPG/120px-Helmfrid-sofa4_Touched.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "A promotional photo of British rock group The Kinks, taken in Stockholm, Sweden, ca. 2 September 1965 (see The Kinks: All Day and All of the Night : Day-By-Day Concerts, Recordings and Broadcasts, 1961-1996, p. 65). From left to right: Pete Quaife, Dave Davies, Ray Davies, Mick Avory (the band's lineup Feb 1964–June 1966, Nov 1966–Mar 1969).",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-p01.json",
+        "metadata_sha256": "0ea5194553ebf1ddb55380dfe8a4cf7db0a5b914ebd0232eb106c040c8bf5f4c",
+        "asset_receipt_file": "asset-receipts/allow-group-p01-c0-w120.json",
+        "asset_receipt_sha256": "be3b465b058e3fe0cd7a4fbc8c6ef18ce283c5fa76dd9e3f6a9b1542b9524182"
+      },
+      "annotation_id": "sixth-15"
+    },
+    {
+      "id": "sixth-16",
+      "source_key": "allow-group-p02",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "The Hollies",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-p02-c0-w120.png",
+      "bytes": 22837,
+      "sha256": "1cea8e7c81193023f4d0916a7d7add236a21a43dbcc64a3fc1ebcb358021efa4",
+      "dimensions": [
+        120,
+        86
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Hollies (1965).png",
+        "file_page_id": 26912646,
+        "original_sha1": "fd56ef4ac068037a16177e5ad2c14d44252e8e6f",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Hollies_%281965%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Hollies_(1965).png",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Hollies_%281965%29.png/120px-The_Hollies_%281965%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Trade ad for The Hollies's single \"I'm Alive\" (from left to right: Eric Haydock, Allan Clarke, Graham Nash, Tony Hicks and Bobby Elliott).To better adapt it to his respective Wikipedia article, the ad was cropped and cleaned in a graphics editing program. The original can be viewed at the source below.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-p02.json",
+        "metadata_sha256": "ad35d267bff925c5108e0023d1295159a30963cb55c9fb484103c90b501cc1c8",
+        "asset_receipt_file": "asset-receipts/allow-group-p02-c0-w120.json",
+        "asset_receipt_sha256": "8bde52027d2ecfa3e26d1dc0411af4b9d81ffe16133f362f86a5aea92ee64fe6"
+      },
+      "annotation_id": "sixth-16"
+    },
+    {
+      "id": "sixth-17",
+      "source_key": "allow-group-p04",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "The Temptations",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-p04-c2-w960.jpg",
+      "bytes": 506114,
+      "sha256": "4ea13439b03ccfd2c807bf5578235036f0975aec328de0d7016605ee025924c7",
+      "dimensions": [
+        952,
+        1231
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Temptations on the Ed Sullivan Show.JPG",
+        "file_page_id": 25196385,
+        "original_sha1": "62782b59a3b957359e8397d4c74d87056bd57b2c",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/The_Temptations_on_the_Ed_Sullivan_Show.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Temptations_on_the_Ed_Sullivan_Show.JPG",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/The_Temptations_on_the_Ed_Sullivan_Show.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "1969 Press Publicity Photograph\n8\" X 10\"\nOriginal publicity still supplied by\nBernie Ilson, Inc. / Publicity for Motown Records\n& The Ed Sullivan Show\n\nLeft to right: Otis Williams, Melvin Franklin, Eddie Kendricks, Paul Williams, and Dennis Edwards",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          },
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-p04.json",
+        "metadata_sha256": "f9b48372a61fc4311b98af04771104d47635c194f52c7c77514ec62f632aea7b",
+        "asset_receipt_file": "asset-receipts/allow-group-p04-c2-w960.json",
+        "asset_receipt_sha256": "38b1f754d59c3e9b26cfacf07f424d728299109a9f73cd37526dee209f81f381"
+      },
+      "annotation_id": "sixth-17"
+    },
+    {
+      "id": "sixth-18",
+      "source_key": "allow-group-p05",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "Four Tops",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-p05-c2-w960.png",
+      "bytes": 397026,
+      "sha256": "534f71f0c0f50a6bea7650f90c6378de8bf7f7a6841776796670db554009bf72",
+      "dimensions": [
+        483,
+        486
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Four Tops trade ad.png",
+        "file_page_id": 151736013,
+        "original_sha1": "bf4d54953c78bb295a886718b4854609049ccee1",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Four_Tops_trade_ad.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Four_Tops_trade_ad.png",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Four_Tops_trade_ad.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "trade ad for Four Tops in 1965",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-p05.json",
+        "metadata_sha256": "60176070bcfb5503e368265d5ea52d7d754a6075e8beb90077367db55211f3ed",
+        "asset_receipt_file": "asset-receipts/allow-group-p05-c2-w960.json",
+        "asset_receipt_sha256": "a7b60c93f456394799d7f287d5d70f3f4df7c6ee6e0929c56b1a48f3179fda36"
+      },
+      "annotation_id": "sixth-18"
+    },
+    {
+      "id": "sixth-19",
+      "source_key": "allow-group-p06",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "Westlife",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-p06-c0-w960.png",
+      "bytes": 537193,
+      "sha256": "3b016e4c4d228416f60c2aa01d41158cd5f7733ab56a4ed9f06a2aa441c176a0",
+      "dimensions": [
+        960,
+        540
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Westlife 2021 Warner Music New Zealand.png",
+        "file_page_id": 134510390,
+        "original_sha1": "06e3c1f8f8a7fdc9d3a60ccdfc9270ba65bcb0f9",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Westlife_2021_Warner_Music_New_Zealand.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Westlife_2021_Warner_Music_New_Zealand.png",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Westlife_2021_Warner_Music_New_Zealand.png/960px-Westlife_2021_Warner_Music_New_Zealand.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "caption": "Boyband Westlife in 2021.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-p06.json",
+        "metadata_sha256": "e0a5fc8e124021116ca1a860c879846ea47593a3ca0e01e14de4e336850f4511",
+        "asset_receipt_file": "asset-receipts/allow-group-p06-c0-w960.json",
+        "asset_receipt_sha256": "f9f9546ca5b37f3b91aa2e6e8f598e9a45b5e3c273792bc3240945002950c808"
+      },
+      "annotation_id": "sixth-19"
+    },
+    {
+      "id": "sixth-20",
+      "source_key": "allow-group-r01",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "seed": "Boyzone",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-group-r01-c0-w960.jpg",
+      "bytes": 190428,
+      "sha256": "f44dfbed1bc8b976d1ce51fb747b29b474a0b1b275a519210a1c5edf108a6a2e",
+      "dimensions": [
+        960,
+        685
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Boyzone.jpg",
+        "file_page_id": 11520457,
+        "original_sha1": "d3c017e708347ac4b1ad8ee80efe66f7588222ed",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Boyzone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Boyzone.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Boyzone.jpg/960px-Boyzone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "Boyzone",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-group-r01.json",
+        "metadata_sha256": "d8f98d4232549ec6f25e03dda1dfc6d3d156e8c8b93fbdc0ba5a1fb54e7e6788",
+        "asset_receipt_file": "asset-receipts/allow-group-r01-c0-w960.json",
+        "asset_receipt_sha256": "451546735e942fccd22625cbc9ee54edbd1def24d7b5c6b22fd42ac57d0c3098"
+      },
+      "annotation_id": "sixth-20"
+    },
+    {
+      "id": "sixth-21",
+      "source_key": "allow-illustration-p02",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "The Geographer",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-p02-c0-w120.jpg",
+      "bytes": 6711,
+      "sha256": "038c3ee7052cd5275883c658ba4a8b311e643e94825d1799633bf15ad28e633f",
+      "dimensions": [
+        120,
+        135
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Johannes Vermeer - The Geographer - Google Art Project.jpg",
+        "file_page_id": 29097256,
+        "original_sha1": "1bac62299937ed218aa11d135154308145a8bc57",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg/120px-Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "\ninterior view \nOrientalism ",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-p02.json",
+        "metadata_sha256": "5962201a5029d83e6bf8cb0af9efd5cd9bb7a7ddf45a21222d4ee4e0218499f0",
+        "asset_receipt_file": "asset-receipts/allow-illustration-p02-c0-w120.json",
+        "asset_receipt_sha256": "c53f47d8a15174e576a9d14ea5ee6d7ffe6b586b70a021d430bc38d367b11afc"
+      },
+      "annotation_id": "sixth-21"
+    },
+    {
+      "id": "sixth-22",
+      "source_key": "allow-illustration-p03",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "Portrait of Baldassare Castiglione",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-p03-c0-w120.jpg",
+      "bytes": 6562,
+      "sha256": "c55b8cbb5fa15796fe4e719db0252df329c5443d11e7f400b07cf74464414f67",
+      "dimensions": [
+        120,
+        149
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Baldassare Castiglione, by Raffaello Sanzio, from C2RMF retouched.jpg",
+        "file_page_id": 15716848,
+        "original_sha1": "70536482edc64647c8d22de957b53d122ebceb8e",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Baldassare_Castiglione%2C_by_Raffaello_Sanzio%2C_from_C2RMF_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Baldassare_Castiglione%2C_by_Raffaello_Sanzio%2C_from_C2RMF_retouched.jpg/120px-Baldassare_Castiglione%2C_by_Raffaello_Sanzio%2C_from_C2RMF_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-p03.json",
+        "metadata_sha256": "33a19d7820fff23a18d36fbe8d0c5033470a9aef1c76c9fc018edc446d7a4191",
+        "asset_receipt_file": "asset-receipts/allow-illustration-p03-c0-w120.json",
+        "asset_receipt_sha256": "3b1644f90c8fcf1e7cf6ed9d71b89d338aca0012d7fd8e00c811774702d70687"
+      },
+      "annotation_id": "sixth-22"
+    },
+    {
+      "id": "sixth-23",
+      "source_key": "allow-illustration-v01",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "The Blue Boy",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-v01-c0-w960.jpg",
+      "bytes": 843728,
+      "sha256": "b43cc379851ec6611445fb0f58d0ad81ba0fd735186096e75ff7c318002dd6ea",
+      "dimensions": [
+        872,
+        1289
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:The Blue Boy.jpg",
+        "file_page_id": 6503716,
+        "original_sha1": "a574f29ab1fa9affea9fde445518e8df35237272",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_Blue_Boy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Blue_Boy.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_Blue_Boy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-v01.json",
+        "metadata_sha256": "36e9f6ecb9c8ce892cd2e130abb22eadb376234ac3b5a3b61f2c19647c8fee72",
+        "asset_receipt_file": "asset-receipts/allow-illustration-v01-c0-w960.json",
+        "asset_receipt_sha256": "de6f557a5faa3d66538635b10f64d96bfe80b649f4e0a381c76bd73cf4367365"
+      },
+      "annotation_id": "sixth-23"
+    },
+    {
+      "id": "sixth-24",
+      "source_key": "allow-illustration-v02",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "Portrait of a Man in a Red Turban",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-v02-c0-w960.jpg",
+      "bytes": 254484,
+      "sha256": "c68c257cc7f25daf6d277b6e8a5c8279ae63c5dd641a51ea3911af2672b8ef2d",
+      "dimensions": [
+        960,
+        1321
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Jan van Eyck - Portrait of a Man (Self Portrait?) 1433.jpg",
+        "file_page_id": 192804416,
+        "original_sha1": "12d6bbaace76ea144c3cbeed248dca6074778fdc",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Jan_van_Eyck_-_Portrait_of_a_Man_%28Self_Portrait%3F%29_1433.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Portrait_of_a_Man_(Self_Portrait%3F)_1433.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Jan_van_Eyck_-_Portrait_of_a_Man_%28Self_Portrait%3F%29_1433.jpg/960px-Jan_van_Eyck_-_Portrait_of_a_Man_%28Self_Portrait%3F%29_1433.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-v02.json",
+        "metadata_sha256": "05b7562556451bb81bb86aec88dfba10ce022ed99511e69848db826155b9e37a",
+        "asset_receipt_file": "asset-receipts/allow-illustration-v02-c0-w960.json",
+        "asset_receipt_sha256": "1e11ebca671091ab1b0366ff7b2f4d6c87dd2e2d06f99adc03d75dd7997420e7"
+      },
+      "annotation_id": "sixth-24"
+    },
+    {
+      "id": "sixth-25",
+      "source_key": "allow-illustration-v03",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "A Man with a Quilted Sleeve",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-v03-c0-w960.jpg",
+      "bytes": 197624,
+      "sha256": "cad21b8b03679a34b9dba8cd7eb5c1aa793ffe8cbd299ca3ead0159b2dc0ae2d",
+      "dimensions": [
+        960,
+        1166
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Titian - Portrait of a man with a quilted sleeve.jpg",
+        "file_page_id": 159556,
+        "original_sha1": "e576222a3d1787ca2a88ac8d34d788d204c3a5e1",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Titian_-_Portrait_of_a_man_with_a_quilted_sleeve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_a_man_with_a_quilted_sleeve.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Titian_-_Portrait_of_a_man_with_a_quilted_sleeve.jpg/960px-Titian_-_Portrait_of_a_man_with_a_quilted_sleeve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-v03.json",
+        "metadata_sha256": "38c831bc611f71a64ca35db595fab4abfa3fb6ea0befb35814122c23e33a2b33",
+        "asset_receipt_file": "asset-receipts/allow-illustration-v03-c0-w960.json",
+        "asset_receipt_sha256": "148ebae91e8f8b4a816d09b51bcdf2def0a73af7714285f18acf1e362aed4692"
+      },
+      "annotation_id": "sixth-25"
+    },
+    {
+      "id": "sixth-26",
+      "source_key": "allow-illustration-v04",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "seed": "The Monk by the Sea",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-illustration-v04-c0-w960.jpg",
+      "bytes": 124022,
+      "sha256": "9ee82d81c8d629845a920ded63381576c3e2087e77371c9e343f44ecb66a8016",
+      "dimensions": [
+        960,
+        611
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Caspar David Friedrich - Der Mönch am Meer - Google Art Project.jpg",
+        "file_page_id": 13266070,
+        "original_sha1": "fa4aea91ad7ea4607f02355e9f550271fdc9e488",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg/960px-Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Zustand vor der Restaurierung",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-illustration-v04.json",
+        "metadata_sha256": "e54d3f3dbcadc16660199b62ac71bdd27208fe79116a1866dc9eb3a8043f9906",
+        "asset_receipt_file": "asset-receipts/allow-illustration-v04-c0-w960.json",
+        "asset_receipt_sha256": "4d9be5699abf4426363eb0e60bdaa7a032fc54d100ef1d41bdbe9b3cde8d5d8d"
+      },
+      "annotation_id": "sixth-26"
+    },
+    {
+      "id": "sixth-27",
+      "source_key": "allow-nature-p01",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Red panda",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p01-c2-w120.jpg",
+      "bytes": 3733,
+      "sha256": "8189ab762af005b081f147ca99bb6dc934f6e8a2a26910eb203affb0c7a36b74",
+      "dimensions": [
+        120,
+        80
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Red Panda.JPG",
+        "file_page_id": 39790,
+        "original_sha1": "e4c7941cf3024ff1be9bbdf364ad14e1ca011e1e",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Red_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Red_Panda.JPG",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Red_Panda.JPG/120px-Red_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Red panda (Ailurus fulgens) in Munich Zoo",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p01.json",
+        "metadata_sha256": "2e12f8a1cd5972be5fd20fc61c1cceb19cde9d31b60d384b2d3c81c63fd043a9",
+        "asset_receipt_file": "asset-receipts/allow-nature-p01-c2-w120.json",
+        "asset_receipt_sha256": "3b4c29b3e80bccd6845167e6bdfd5b5137a10ba6965618e1a2ea9565d0a7ad4e"
+      },
+      "annotation_id": "sixth-27"
+    },
+    {
+      "id": "sixth-28",
+      "source_key": "allow-nature-p02",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Secretarybird",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p02-c0-w120.jpg",
+      "bytes": 4966,
+      "sha256": "cec03cb044179813c02bf306b13e6cd231cfa6a390e14293e1b70ca472d00c9c",
+      "dimensions": [
+        120,
+        96
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Secretary bird Mara for WC.jpg",
+        "file_page_id": 136505752,
+        "original_sha1": "bfcf163da016899503dcf8f274ca87814ef42f38",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Secretary_bird_Mara_for_WC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Secretary_bird_Mara_for_WC.jpg/120px-Secretary_bird_Mara_for_WC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Secretary bird in the Maasai Mara",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p02.json",
+        "metadata_sha256": "4bb46aba2120bd3fbe3121484d8e1c7f80d0f4f9095e9b552a4bc59c7f3078b6",
+        "asset_receipt_file": "asset-receipts/allow-nature-p02-c0-w120.json",
+        "asset_receipt_sha256": "959ad39b10cac52a43b99db4261fb3cf0bab700fe27fa1c7f710ce113d6bb6b9"
+      },
+      "annotation_id": "sixth-28"
+    },
+    {
+      "id": "sixth-29",
+      "source_key": "allow-nature-p03",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Hoopoe",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p03-c0-w960.jpg",
+      "bytes": 206575,
+      "sha256": "ec981a6390cf8e6dcede1d2ee4ecd40897a1cd59f40d1233e3921da6be779226",
+      "dimensions": [
+        960,
+        670
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Upupa epops Madrid 01.jpg",
+        "file_page_id": 5195136,
+        "original_sha1": "958200c043a679ff36b050c89ac7ee95c741cd81",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Upupa_epops_Madrid_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_01.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Upupa_epops_Madrid_01.jpg/960px-Upupa_epops_Madrid_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+        "caption": "Hoopoe (Upupa epops).",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p03.json",
+        "metadata_sha256": "ebae69ff0ce8963130422856341b37d62a3b6de10778974daabef63e6595fe31",
+        "asset_receipt_file": "asset-receipts/allow-nature-p03-c0-w960.json",
+        "asset_receipt_sha256": "5098cb4d1bf9ffe35501797139c5f47574c8e062ce60d37bddbc01de39e8faf1"
+      },
+      "annotation_id": "sixth-29"
+    },
+    {
+      "id": "sixth-30",
+      "source_key": "allow-nature-p04",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Victoria Falls",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p04-c0-w960.jpg",
+      "bytes": 543205,
+      "sha256": "d55ea7937e6b0e25cc6f66d01fb7199b7ff098d7b746fabe45a626574d379bfe",
+      "dimensions": [
+        960,
+        1492
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 04.jpg",
+        "file_page_id": 73750624,
+        "original_sha1": "40889381180bbbfec6e702d5e2fa977c7deb9e41",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_04.jpg/960px-Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Aerial view of the Victoria Falls of the Zambezi River, border between Zambia (left side) and Zimbabwe (right side). The Victoria Falls is the largest sheet of falling water in the world based on its combined width of 1,708 metres (5,604 ft) and height of 108 metres (354 ft).",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p04.json",
+        "metadata_sha256": "5687b0505692a382d57a11494e1739f2150964c72dcc0325a5ba3409741cf61f",
+        "asset_receipt_file": "asset-receipts/allow-nature-p04-c0-w960.json",
+        "asset_receipt_sha256": "b3641dc167c1169b9d35de9f56c89979f8ccad819c82f018c57c404bf1f15880"
+      },
+      "annotation_id": "sixth-30"
+    },
+    {
+      "id": "sixth-31",
+      "source_key": "allow-nature-p05",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Lake Tekapo",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p05-c0-w960.jpg",
+      "bytes": 92249,
+      "sha256": "d4b8de8484dbb5efa1ae146b46284ad1207186e23cc82ca20f0ce37bd50614e4",
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:LakeTekapoNov242024 05.jpg",
+        "file_page_id": 168176386,
+        "original_sha1": "2a9047833c3ec38566d5fa84cddb78fdb625d0e4",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/LakeTekapoNov242024_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:LakeTekapoNov242024_05.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/LakeTekapoNov242024_05.jpg/960px-LakeTekapoNov242024_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Lake Tekapo",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p05.json",
+        "metadata_sha256": "6537a75346b2693700933a9999f2c562b84ddd544a37ff079ed7fdb54bd688d4",
+        "asset_receipt_file": "asset-receipts/allow-nature-p05-c0-w960.json",
+        "asset_receipt_sha256": "e7415fdf9a1dec0abdbdc5d598cba1402f9c5164a1efd0cb18ce858ed9fd0ca0"
+      },
+      "annotation_id": "sixth-31"
+    },
+    {
+      "id": "sixth-32",
+      "source_key": "allow-nature-p06",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Aurora australis",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p06-c1-w960.jpg",
+      "bytes": 142853,
+      "sha256": "ae66d7f7523ba0c6f583416fb6e8fc378c86e270d5057e7b3800a4ddffd6091f",
+      "dimensions": [
+        960,
+        636
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Aurora australis dancing over an LED illuminated igloo.jpg",
+        "file_page_id": 50115994,
+        "original_sha1": "c8329df20b5ef00453575b6a6dd734d8b9308d80",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Aurora_australis_dancing_over_an_LED_illuminated_igloo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aurora_australis_dancing_over_an_LED_illuminated_igloo.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Aurora_australis_dancing_over_an_LED_illuminated_igloo.jpg/960px-Aurora_australis_dancing_over_an_LED_illuminated_igloo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Aurora australis dancing over an LED illuminated igloo giving a blue tinge to the color of snow.  \nImage ID: anta0159, NOAA At The Ends of the Earth Collection\nPhoto Date: 2013 austral winter\n\nPhotographer: Ross Burgener, ET, NOAA/OAR/ESRL/GMD",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p06.json",
+        "metadata_sha256": "58df6974a14f43dc82a66c4d1b73f1f0fe753eb87eb0aea82557a39cbb3b8e17",
+        "asset_receipt_file": "asset-receipts/allow-nature-p06-c1-w960.json",
+        "asset_receipt_sha256": "689dc7aea137cec113d62a7b63db3311e61e226ec7866aed20b85858f344e71a"
+      },
+      "annotation_id": "sixth-32"
+    },
+    {
+      "id": "sixth-33",
+      "source_key": "allow-nature-p07",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "seed": "Giant sequoia",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-nature-p07-c1-w960.jpg",
+      "bytes": 332112,
+      "sha256": "11f7e04b1fb886f7eace0a6ea8bb22996c370909b1c32d3a78c4aab73e8e8eef",
+      "dimensions": [
+        960,
+        636
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Giant sequoias in Sequoia National Park 2013.jpg",
+        "file_page_id": 28563580,
+        "original_sha1": "27c709e0c30bc7cf692ee51686da172dbe3bf00d",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Giant_sequoias_in_Sequoia_National_Park_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Giant_sequoias_in_Sequoia_National_Park_2013.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Giant_sequoias_in_Sequoia_National_Park_2013.jpg/960px-Giant_sequoias_in_Sequoia_National_Park_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "caption": "Giant Sequoias photographed into the sky.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-nature-p07.json",
+        "metadata_sha256": "570d56aacb879455964f641e948e56a64a56a3c825278bafcad724cdf35435b2",
+        "asset_receipt_file": "asset-receipts/allow-nature-p07-c1-w960.json",
+        "asset_receipt_sha256": "adacd8d4ff5071450b93e297af1cc3e12b6be4ee93a6f7bf7861ccdf33b4db24"
+      },
+      "annotation_id": "sixth-33"
+    },
+    {
+      "id": "sixth-34",
+      "source_key": "allow-object-p02",
+      "candidate_index": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Orrery",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-p02-c2-w120.jpg",
+      "bytes": 6277,
+      "sha256": "39c4116488dcfd7afd949885f6d29ceb8135d83ab7c08bc99276d339288807d9",
+      "dimensions": [
+        120,
+        180
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Orrery-OA 10685-IMG 3578.JPG",
+        "file_page_id": 86290233,
+        "original_sha1": "4320e69aa98a0554297ddbaaee67f29c1971c4a4",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Orrery-OA_10685-IMG_3578.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Orrery-OA_10685-IMG_3578.JPG",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Orrery-OA_10685-IMG_3578.JPG/120px-Orrery-OA_10685-IMG_3578.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0 fr",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+        "caption": "",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          },
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-p02.json",
+        "metadata_sha256": "fc767a1846fccb203590ba6bf1126e2f596e06c86f2aa959f5698b7f563c7c6c",
+        "asset_receipt_file": "asset-receipts/allow-object-p02-c2-w120.json",
+        "asset_receipt_sha256": "caf6e78de53de61162222fa2a509d290a32f7a3f7ab275338bef14d07200222a"
+      },
+      "annotation_id": "sixth-34"
+    },
+    {
+      "id": "sixth-35",
+      "source_key": "allow-object-p03",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Typewriter",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-p03-c1-w120.jpg",
+      "bytes": 3017,
+      "sha256": "8d5b125544dffc46f13d266b7bce3e26aedfe93d69fb5028b96ec6ed13a7aa1f",
+      "dimensions": [
+        120,
+        80
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Olympia Simplex.jpg",
+        "file_page_id": 81215010,
+        "original_sha1": "f0ccc8b9bfb967433aa0d8ae5c077e9642b337cd",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Olympia_Simplex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Olympia_Simplex.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Olympia_Simplex.jpg/120px-Olympia_Simplex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "caption": "This picture shows a Olympia Simplex typewriter from 1935.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-p03.json",
+        "metadata_sha256": "b5c422ccc58cf7e920a6914a98879a04a1f11b70ccc3874342971956773cd98c",
+        "asset_receipt_file": "asset-receipts/allow-object-p03-c1-w120.json",
+        "asset_receipt_sha256": "d3b9905aa1e9502cdca4d781ea1fab7f301d8e693048bfa0a3d291e9f96e367c"
+      },
+      "annotation_id": "sixth-35"
+    },
+    {
+      "id": "sixth-36",
+      "source_key": "allow-object-p04",
+      "candidate_index": 3,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Violin",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-p04-c3-w960.jpg",
+      "bytes": 252655,
+      "sha256": "d16bb22f3cfcb8e3a72442a063a41ab860ba3be19ccea613505aef21f591578d",
+      "dimensions": [
+        960,
+        2089
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Violin & bow.jpg",
+        "file_page_id": 94256042,
+        "original_sha1": "b89a5d8e9f8d39b292aa89b7ac693b507345f7a1",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Violin_%26_bow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Violin_%26_bow.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Violin_%26_bow.jpg/960px-Violin_%26_bow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Violin",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 3
+          },
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 3
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 3
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-p04.json",
+        "metadata_sha256": "5cfa45adf5c8b57d2d7bdcc15c0a2168db7b728f6cf3a0b19f740019c42ddb4b",
+        "asset_receipt_file": "asset-receipts/allow-object-p04-c3-w960.json",
+        "asset_receipt_sha256": "387d4232b1aa376fee81893f20df7ca2fa44ccb144ecb30b341c097e2f31514e"
+      },
+      "annotation_id": "sixth-36"
+    },
+    {
+      "id": "sixth-37",
+      "source_key": "allow-object-p06",
+      "candidate_index": 0,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Steam engine",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-p06-c0-w960.jpg",
+      "bytes": 187890,
+      "sha256": "6bd8c8dfc744d5d65b877231239340947985a259580f8817baefe37d37b2856d",
+      "dimensions": [
+        960,
+        656
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Steam locomotive gear (JŽ 06-018; Slovenia).jpg",
+        "file_page_id": 66451413,
+        "original_sha1": "34d9d63a8159986e7c346a3d7a433f60fdc9c728",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Steam_locomotive_gear_%28J%C5%BD_06-018%3B_Slovenia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Steam_locomotive_gear_(J%C5%BD_06-018;_Slovenia).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Steam_locomotive_gear_%28J%C5%BD_06-018%3B_Slovenia%29.jpg/960px-Steam_locomotive_gear_%28J%C5%BD_06-018%3B_Slovenia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "JŽ 06-018 steam locomotive gear, museum steam locomotive, Central station Ljubljana, Slovenia",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-p06.json",
+        "metadata_sha256": "81cb36e5e6be24b74eff21abebc0792958cca2c7cdc538b70be54c2256b9eba0",
+        "asset_receipt_file": "asset-receipts/allow-object-p06-c0-w960.json",
+        "asset_receipt_sha256": "59cfe73cc7bd5e548f2ae3da23e680f26ea366584f622dc5bd8e0f524218ab19"
+      },
+      "annotation_id": "sixth-37"
+    },
+    {
+      "id": "sixth-38",
+      "source_key": "allow-object-p07",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Armillary sphere",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-p07-c1-w960.jpg",
+      "bytes": 86925,
+      "sha256": "7ed51506caae15323e355d59759cdb7222a03fcfb75a7b0276b3a7200df03d11",
+      "dimensions": [
+        960,
+        640
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Armillary Sphere Sundial.jpg",
+        "file_page_id": 67822620,
+        "original_sha1": "06c230f2c7f09d55a1e9e2e8b910d3b9be1d3c5f",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/The_Armillary_Sphere_Sundial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Armillary_Sphere_Sundial.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/The_Armillary_Sphere_Sundial.jpg/960px-The_Armillary_Sphere_Sundial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "The Armillary Sphere Sundial at Christchurch Park, Ipswich",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-p07.json",
+        "metadata_sha256": "323ba7ed1c78c1b6660902d9b857399c12fdbcfdeaca4ab81f4452019bb914d8",
+        "asset_receipt_file": "asset-receipts/allow-object-p07-c1-w960.json",
+        "asset_receipt_sha256": "73b1440a5c3e79245afe422756d4ae5b2a3fbaaa496e08e3977d94a3979b3969"
+      },
+      "annotation_id": "sixth-38"
+    },
+    {
+      "id": "sixth-39",
+      "source_key": "allow-object-r01",
+      "candidate_index": 3,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Metronome",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-r01-c3-w960.jpg",
+      "bytes": 169927,
+      "sha256": "dde6dfb7e5bf8ba9d97a13ed92aedb424301dc3962e6ab2033ef94ad264764de",
+      "dimensions": [
+        960,
+        1434
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Metronome Nikko.jpg",
+        "file_page_id": 5116992,
+        "original_sha1": "3262c78045d13b48c5c6371355f728107f4939c8",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Metronome_Nikko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Metronome_Nikko.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Metronome_Nikko.jpg/960px-Metronome_Nikko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "caption": "Nikko brand mechanical metronome in motion.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 3
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 3
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-r01.json",
+        "metadata_sha256": "189b1ba3ddff8714708299ad5f271927156468c7a5bd20153a2817b86347fe5e",
+        "asset_receipt_file": "asset-receipts/allow-object-r01-c3-w960.json",
+        "asset_receipt_sha256": "182698b831b4e6ad9046d0bd7c8b28f061e24551d37889514872d632a950c000"
+      },
+      "annotation_id": "sixth-39"
+    },
+    {
+      "id": "sixth-40",
+      "source_key": "allow-object-r02",
+      "candidate_index": 1,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "seed": "Jacquard machine",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/allow-object-r02-c1-w960.jpg",
+      "bytes": 220722,
+      "sha256": "cba2e8959248c931d061eb26812a77451d174121441d9bb01fe1829d04a566ba",
+      "dimensions": [
+        960,
+        639
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:A Jacquard loom showing information punchcards, National Museum of Scotland.jpg",
+        "file_page_id": 79746138,
+        "original_sha1": "f51344955c4da0b99ce6ef1ae12d7b2fac962abd",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg/960px-A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "A Jacquard loom showing information punchcards, National Museum of Scotland",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/allow-object-r02.json",
+        "metadata_sha256": "4928f23c5943efdbb3cd88e9700c131d386cda7cfb47f30053dbe17989c17388",
+        "asset_receipt_file": "asset-receipts/allow-object-r02-c1-w960.json",
+        "asset_receipt_sha256": "e9d76adc20e9d8cc56c8734e2d589e7e29c336df57b2b35d7784c2aba87c5742"
+      },
+      "annotation_id": "sixth-40"
+    },
+    {
+      "id": "sixth-41",
+      "source_key": "block-portrait-p01",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Rachel Carson",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p01-c0-w120.jpg",
+      "bytes": 5032,
+      "sha256": "57b39349cd614f7bff368e85d669101bab79514fc933cbdcbe7a5ca7750a917e",
+      "dimensions": [
+        120,
+        152
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Rachel-Carson.jpg",
+        "file_page_id": 277288,
+        "original_sha1": "dc9d1daaff20016e42474fa08125ea063c283523",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Rachel-Carson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rachel-Carson.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rachel-Carson.jpg/120px-Rachel-Carson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Rachel Carson, author of Silent Spring. Official photo as FWS employee. c. 1940.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p01.json",
+        "metadata_sha256": "71c84250e5727c56a03844d9c20f646b14cbf7719509b5deeac9cca032fc4d2e",
+        "asset_receipt_file": "asset-receipts/block-portrait-p01-c0-w120.json",
+        "asset_receipt_sha256": "82e5268efaad24a8af6f6f3967c1f37fea829194a4248d469937cbcf4653b9d5"
+      },
+      "annotation_id": "sixth-41"
+    },
+    {
+      "id": "sixth-42",
+      "source_key": "block-portrait-p02",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Inge Lehmann",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p02-c0-w120.jpg",
+      "bytes": 4839,
+      "sha256": "7962fa435bd7c0342bb6bc1bf0f203676084cf120f25d56759ed2e37b8367332",
+      "dimensions": [
+        120,
+        175
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Inge Lehman.jpg",
+        "file_page_id": 90160922,
+        "original_sha1": "75305a11a13d121fa4cefe7191af457ca7747151",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Inge_Lehman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Inge_Lehman.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Inge_Lehman.jpg/120px-Inge_Lehman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Lehmann in 1932. Image courtesy The Royal Library, National Libary of Denmark and University of Copenhagen University Library, under a Creative Commons License.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p02.json",
+        "metadata_sha256": "8bc08d0202c7cdef322d28819dfa7c2eed697136f9d9e61af245e243b4345814",
+        "asset_receipt_file": "asset-receipts/block-portrait-p02-c0-w120.json",
+        "asset_receipt_sha256": "8cd53fa312c376db7ebe89e97d20497d785e1c820f6865edf3e71c4537d4d5dc"
+      },
+      "annotation_id": "sixth-42"
+    },
+    {
+      "id": "sixth-43",
+      "source_key": "block-portrait-p03",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Irène Joliot-Curie",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p03-c0-w960.jpg",
+      "bytes": 362860,
+      "sha256": "5bd0eba6f14116cc9ff1cc496a3b2d9985edcc976acdc9954b2da3763bf77b29",
+      "dimensions": [
+        960,
+        1303
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Irène Joliot-Curie working in 1925 (cropped).jpg",
+        "file_page_id": 202595192,
+        "original_sha1": "11e578b638912220cbe81c5d4c0714ac1b00ceff",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ir%C3%A8ne_Joliot-Curie_working_in_1925_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ir%C3%A8ne_Joliot-Curie_working_in_1925_(cropped).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ir%C3%A8ne_Joliot-Curie_working_in_1925_%28cropped%29.jpg/960px-Ir%C3%A8ne_Joliot-Curie_working_in_1925_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "caption": "Irène Joliot-Curie (née Curie) working in 1925",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p03.json",
+        "metadata_sha256": "d4950ab783aa64f9c28fa0f4d8516306943d4a15a151f8cdf8ae64f1f07852f2",
+        "asset_receipt_file": "asset-receipts/block-portrait-p03-c0-w960.json",
+        "asset_receipt_sha256": "4bea1adfea557e0189382621a8aff3c00a9c61c1350eb7d866743d1139f617f3"
+      },
+      "annotation_id": "sixth-43"
+    },
+    {
+      "id": "sixth-44",
+      "source_key": "block-portrait-p04",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Gerty Cori",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p04-c0-w960.jpg",
+      "bytes": 185160,
+      "sha256": "ee1389b8fc0476f3ea991ce90d0f9f57da41a15ad1286b642b567e4c35e30636",
+      "dimensions": [
+        960,
+        1440
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Gerty Theresa Cori.jpg",
+        "file_page_id": 1454752,
+        "original_sha1": "753042fce6b7edb7e798baa4450d88e15c8bee06",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Gerty_Theresa_Cori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Gerty_Theresa_Cori.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Gerty_Theresa_Cori.jpg/960px-Gerty_Theresa_Cori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "American biochemist and Nobel Prize winner Gerty Theresa Cori",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p04.json",
+        "metadata_sha256": "391b736817721dad3646c488e059cb84f9a77c8d5470e89bc94500aacd104b8b",
+        "asset_receipt_file": "asset-receipts/block-portrait-p04-c0-w960.json",
+        "asset_receipt_sha256": "2135f8da86579065f0d11f7b23d8b4816808e4fa0fcdec62327254caa00795d6"
+      },
+      "annotation_id": "sixth-44"
+    },
+    {
+      "id": "sixth-45",
+      "source_key": "block-portrait-p05",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Caroline Herschel",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p05-c2-w960.jpg",
+      "bytes": 375621,
+      "sha256": "024f761a1158599b767a019a735356793bd3eb3b1409251745bd2a52918313b4",
+      "dimensions": [
+        796,
+        1238
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Caroline herschel.jpg",
+        "file_page_id": 7947614,
+        "original_sha1": "83875be9ec85d2d8b3b837389d8bf0791bc9fc11",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Caroline_herschel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Caroline_herschel.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Caroline_herschel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Picture of a portrait of Caroline Herschel. From THE SCIENTIFIC PAPERS OF SIR WILLIAM HERSCHEL - Part II., p. 651",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p05.json",
+        "metadata_sha256": "a709d4a3c2b3d30378bec693ab466c30125df6ef69eb7322620f5fc488dcf5e1",
+        "asset_receipt_file": "asset-receipts/block-portrait-p05-c2-w960.json",
+        "asset_receipt_sha256": "46c4f0f77d5fee7dfdea9f31e78081085cf36df2224dbb6ba76876dc3fd3f6ed"
+      },
+      "annotation_id": "sixth-45"
+    },
+    {
+      "id": "sixth-46",
+      "source_key": "block-portrait-p06",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Maria Goeppert Mayer",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p06-c0-w960.jpg",
+      "bytes": 64767,
+      "sha256": "b6ea60e6e2e92b1eab8b4e17ae25bcaef05de87b9d933f89f75706f70f6c6740",
+      "dimensions": [
+        280,
+        396
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Maria Goeppert-Mayer.jpg",
+        "file_page_id": 6140956,
+        "original_sha1": "64f17e4aa9c4d800e7537657a53f050b69663657",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Maria_Goeppert-Mayer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Maria_Goeppert-Mayer.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Maria_Goeppert-Mayer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Maria Goeppert-Mayer",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p06.json",
+        "metadata_sha256": "dd29f77120ba5325b23f0fc1b0bb93a22f02d5a0b087eb1de333f4d0b1b480bf",
+        "asset_receipt_file": "asset-receipts/block-portrait-p06-c0-w960.json",
+        "asset_receipt_sha256": "8ae9f972e776cf8085c63c7bb005df4da38d9504fa79a7a6580eace0ea60d75e"
+      },
+      "annotation_id": "sixth-46"
+    },
+    {
+      "id": "sixth-47",
+      "source_key": "block-portrait-p07",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Donna Strickland",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p07-c0-w960.jpg",
+      "bytes": 283225,
+      "sha256": "d475b1c684c94e3713c282503b26100b8fff962946d8cb62f27aaf23dd671e5c",
+      "dimensions": [
+        960,
+        960
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Donna Strickland EM1B5760 (46183560632) (cropped).jpg",
+        "file_page_id": 74952615,
+        "original_sha1": "ce70ad7b919c20e9f3b3e024602bb0a41056fe09",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Donna_Strickland_EM1B5760_%2846183560632%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Donna_Strickland_EM1B5760_(46183560632)_(cropped).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Donna_Strickland_EM1B5760_%2846183560632%29_%28cropped%29.jpg/960px-Donna_Strickland_EM1B5760_%2846183560632%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "Nobel Laureates in Physics 2018, Stockholm, Sweden, December 2018",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p07.json",
+        "metadata_sha256": "2b2939c5aa803147e5b9ab0909291224075841ef6e3d48ffa02915af7dae4778",
+        "asset_receipt_file": "asset-receipts/block-portrait-p07-c0-w960.json",
+        "asset_receipt_sha256": "2340ca4175e1612279ec0a52e56e5fabb02771c7020ed6ad8599e0570c514c26"
+      },
+      "annotation_id": "sixth-47"
+    },
+    {
+      "id": "sixth-48",
+      "source_key": "block-portrait-p08",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "seed": "Frances Arnold",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-portrait-p08-c0-w960.jpg",
+      "bytes": 344216,
+      "sha256": "9a8010af27da9a710cff92143711ee8130c8bddb6422e2760d512867cfeebd90",
+      "dimensions": [
+        960,
+        1203
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Frances Arnold in 2021 at Caltech 01 (cropped).jpg",
+        "file_page_id": 114693578,
+        "original_sha1": "80f265da97ff751b7d379305d01b7c4fc1d6ca83",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Frances_Arnold_in_2021_at_Caltech_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Frances_Arnold_in_2021_at_Caltech_01_(cropped).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Frances_Arnold_in_2021_at_Caltech_01_%28cropped%29.jpg/960px-Frances_Arnold_in_2021_at_Caltech_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Frances Arnold in 2021 at Caltech by Christopher Michel",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-portrait-p08.json",
+        "metadata_sha256": "dd1980aa62e5c2a1d1c62f331a49886265d8381add2f7b12c960b890f74e2194",
+        "asset_receipt_file": "asset-receipts/block-portrait-p08-c0-w960.json",
+        "asset_receipt_sha256": "47c66cccbbcb32d5cb755324a8e6c7d88029701418e790391256a156877f43ce"
+      },
+      "annotation_id": "sixth-48"
+    },
+    {
+      "id": "sixth-49",
+      "source_key": "block-fullbody-p01",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Nadia Comăneci full body gymnastics",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p01-c0-w120.jpg",
+      "bytes": 10239,
+      "sha256": "bf59a57e26d96fa1c9e2bc87b19e6554f74f619916dffa87f540d63d60d917e2",
+      "dimensions": [
+        120,
+        180
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Nadia Comăneci at Sports Festival 2026.jpg",
+        "file_page_id": 195766070,
+        "original_sha1": "1882e7d277c6bfac31ffde54d6a7f19ea741dc91",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Nadia_Com%C4%83neci_at_Sports_Festival_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Nadia_Com%C4%83neci_at_Sports_Festival_2026.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Nadia_Com%C4%83neci_at_Sports_Festival_2026.jpg/120px-Nadia_Com%C4%83neci_at_Sports_Festival_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "caption": "Nadia Comăneci at Sports Festival 2026, Cluj-Napoca, Romania",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p01.json",
+        "metadata_sha256": "948392216a814c58456a49fcb2ff3bd0071b678bfd2f641665b11649d1f384da",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p01-c0-w120.json",
+        "asset_receipt_sha256": "beb9f821437aef817d08f79e41d4aaa89ac52de65af7b93f61c8bdb152df47e9"
+      },
+      "annotation_id": "sixth-49"
+    },
+    {
+      "id": "sixth-50",
+      "source_key": "block-fullbody-p02",
+      "candidate_index": 4,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Kristi Yamaguchi skating full body",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p02-c4-w120.jpg",
+      "bytes": 7233,
+      "sha256": "d5d348ecc347a9a07edcd5117d88c7aa79bd88622ac9d082088a47b3fc2614f0",
+      "dimensions": [
+        120,
+        180
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Kristi Yamaguchi at Heart Truth 2009.jpg",
+        "file_page_id": 5996848,
+        "original_sha1": "67db98cd54c6287ebedce20ac00f6513308b3d75",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Kristi_Yamaguchi_at_Heart_Truth_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Kristi_Yamaguchi_at_Heart_Truth_2009.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kristi_Yamaguchi_at_Heart_Truth_2009.jpg/120px-Kristi_Yamaguchi_at_Heart_Truth_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "caption": "Kristi Yamaguchi backstage at The Heart Truth's Red Dress Collection Fashion Show during New York Fashion Week. February 13, 2009 at Bryant Park.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 4
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 4
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p02.json",
+        "metadata_sha256": "8d65dfe0c3e683403f807a0970500c0bf617834bc997973f7d8ce95517969365",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p02-c4-w120.json",
+        "asset_receipt_sha256": "45be9b1c5782347f29539858287664372968e92c61336108c6457ddda7485046"
+      },
+      "annotation_id": "sixth-50"
+    },
+    {
+      "id": "sixth-51",
+      "source_key": "block-fullbody-p03",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Shizuka Arakawa skating full body",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p03-c0-w960.jpg",
+      "bytes": 158136,
+      "sha256": "871f3fcd36b4d7f3e221b05e6b67d45dc5422f567b020d1a6fd88343f1db623d",
+      "dimensions": [
+        960,
+        1192
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Arakawa 2009 Festa On Ice.JPG",
+        "file_page_id": 6686339,
+        "original_sha1": "0931d66f0665e3bc2cbfcb6ad575aceabd1a8eb2",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Arakawa_2009_Festa_On_Ice.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Arakawa_2009_Festa_On_Ice.JPG",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Arakawa_2009_Festa_On_Ice.JPG/960px-Arakawa_2009_Festa_On_Ice.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "caption": "Shizuka Arakawa at the 2009 Festa On Ice",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p03.json",
+        "metadata_sha256": "20e39cedf3efefda971198517a614096a67ed79dce9d283a76948299056e23df",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p03-c0-w960.json",
+        "asset_receipt_sha256": "8837588669549061e65478dcdc62d3b53b7882f2208aa243bb6e5ef2d5de1240"
+      },
+      "annotation_id": "sixth-51"
+    },
+    {
+      "id": "sixth-52",
+      "source_key": "block-fullbody-p04",
+      "candidate_index": 1,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Wilma Rudolph running",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p04-c1-w960.jpg",
+      "bytes": 217651,
+      "sha256": "1939f905602b7e8460c73927015f3f926b76c1288ef8df41349a901539f58c50",
+      "dimensions": [
+        960,
+        911
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Wilma Rudolph.jpg",
+        "file_page_id": 8564753,
+        "original_sha1": "4c5a03512b267a2d38c42588aed28cf6b7bba59d",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Wilma_Rudolph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Wilma_Rudolph.jpg/960px-Wilma_Rudolph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Wilma Rudolph at the finish line during 50 yard dash at track meet in Madison Square Garden",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          },
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 5
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p04.json",
+        "metadata_sha256": "0802a2056506fe55c513c4037817b61273c55afcb386298095ed4be6c0bd70af",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p04-c1-w960.json",
+        "asset_receipt_sha256": "ede79bd83b9545ffa9b16eacfa59c83436424107156d0fe968e72ba61d8c6656"
+      },
+      "annotation_id": "sixth-52"
+    },
+    {
+      "id": "sixth-53",
+      "source_key": "block-fullbody-p05",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Jackie Joyner-Kersee full body athletics",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p05-c2-w960.jpg",
+      "bytes": 109178,
+      "sha256": "e973c8c364ce833b3c7279bc8f709f738eae841c2761e95b6d8f6be2b004744f",
+      "dimensions": [
+        797,
+        1001
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Jackie Joyner-Kersee 1988.jpg",
+        "file_page_id": 92988000,
+        "original_sha1": "91447c28b85d958fec44135cc1a5152f1d81ef7f",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Jackie_Joyner-Kersee_1988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jackie_Joyner-Kersee_1988.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Jackie_Joyner-Kersee_1988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "1988 US Olympic Trials Jackie Joyner Kersee Set Heptathlon Record Press Photo",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p05.json",
+        "metadata_sha256": "9174dd0b2407aedf3026db3cba7859d5919611f074bc47b06343a66612a3098f",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p05-c2-w960.json",
+        "asset_receipt_sha256": "9be674cc70c8b447cc17c58199b1c0aa78878d4237eafbb212f73e2aaa3e6ae8"
+      },
+      "annotation_id": "sixth-53"
+    },
+    {
+      "id": "sixth-54",
+      "source_key": "block-fullbody-p07",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Jessica Ennis-Hill full body athletics",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-p07-c2-w960.jpg",
+      "bytes": 101354,
+      "sha256": "a0d563c78c698a25b649ad314fc21ef196028d18be374031f99bc673fc385ab3",
+      "dimensions": [
+        960,
+        344
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Jessica Ennis-Hill (36359104771).jpg",
+        "file_page_id": 69126815,
+        "original_sha1": "6789fb5be3bfa7228e85f0b5b512fff0b4a10b0a",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Jessica_Ennis-Hill_%2836359104771%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jessica_Ennis-Hill_(36359104771).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Jessica_Ennis-Hill_%2836359104771%29.jpg/960px-Jessica_Ennis-Hill_%2836359104771%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "Jessica Ennis-Hill on the podium at the 2017 Athletics World Championships at the Queen Elizabeth Olympic Park in Stratford\n\nPERMISSION TO USE: Please check the licence for this photo on Flickr. If the photo is marked with the <a href=\"https://www.flickr.com/creativecommons/\">Creative Commons</a> licence, you are welcome to use this photo free of charge for any purpose including commercial. I am not concerned with how attribution is provided - a link to my flickr page or my name is fine. If used in a context where attribution is impractical, that's fine too. I enjoy seeing where my photos have been used so please send me links, screenshots or photos where possible. If the photo is not marked with the Creative Commons licence, only my friends and family are permitted to use it.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-p07.json",
+        "metadata_sha256": "c1ca3626cd8c5020b8c22fe7cf4ad0fb546c1305860816131ff6f0b27626bbd6",
+        "asset_receipt_file": "asset-receipts/block-fullbody-p07-c2-w960.json",
+        "asset_receipt_sha256": "db20614f2278c2c8b28b9066c426bf09c213e2ee8e949ce7ab66a40bace3b36d"
+      },
+      "annotation_id": "sixth-54"
+    },
+    {
+      "id": "sixth-55",
+      "source_key": "block-fullbody-r01",
+      "candidate_index": 10,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Katarina Witt skating full body",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-r01-c10-w960.jpg",
+      "bytes": 132942,
+      "sha256": "3be1d80108100c32d19a42306e7e694be274263fbff536244bb944c7ffc56f1d",
+      "dimensions": [
+        960,
+        600
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "single static photographic montage with source-captioned full-body insets",
+      "source": {
+        "canonical_file": "File:Katarina Witt @ Geneva 1986.jpg",
+        "file_page_id": 9556701,
+        "original_sha1": "6c5ba4d6d1a3d749483aa7d83d9936b6f9a0802b",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Katarina_Witt_%40_Geneva_1986.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Katarina_Witt_@_Geneva_1986.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Katarina_Witt_%40_Geneva_1986.jpg/960px-Katarina_Witt_%40_Geneva_1986.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "caption": "Katarina Witt during a rehearsal session in Geneva ice skating rink at the beginning of the world championship week in March 1986. Katarina was not posing for the photo: she looked very \"inspired\", listening and thinking about some remarks of her coach, Jutta Müller. The other two small photos were taken during the competition.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 10
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 10
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-r01.json",
+        "metadata_sha256": "98ddd650644967e780656835c751a59db9c19d6b45d64a6095003264cf514a0c",
+        "asset_receipt_file": "asset-receipts/block-fullbody-r01-c10-w960.json",
+        "asset_receipt_sha256": "4ae44dd80d064df79a73efbc2263c2d323ea313809043c6b88a61d79b38b943f"
+      },
+      "annotation_id": "sixth-55"
+    },
+    {
+      "id": "sixth-56",
+      "source_key": "block-fullbody-r02",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "seed": "Sonja Henie skating full body",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-fullbody-r02-c2-w960.jpg",
+      "bytes": 128030,
+      "sha256": "37ae0d37e4eb53afceb012b5ffad3107af7b606753a2dc1664270f8a960663d6",
+      "dimensions": [
+        960,
+        654
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete archival photographic trading-card scan",
+      "source": {
+        "canonical_file": "File:Sonja Henie (1912 - 1969) (14407768018).jpg",
+        "file_page_id": 34033846,
+        "original_sha1": "394d17a6e07ee34a2f1053ec635a5c0b39f9f7ff",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Sonja_Henie_%281912_-_1969%29_%2814407768018%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sonja_Henie_(1912_-_1969)_(14407768018).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sonja_Henie_%281912_-_1969%29_%2814407768018%29.jpg/960px-Sonja_Henie_%281912_-_1969%29_%2814407768018%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": " Format:  Samlekort\n Dato / Date:  ca. 1930 (dokumentet)\n Fotograf / Photographer:  Ukjent \n Wikipedia:  Sonja Henie (1912 - 1969)\n Eier / Owner Institution:  Trondheim byarkiv, The Municipal Archives of Trondheim\n Arkivreferanse / Archive reference: Sportsklubben Freidig: Sigarettfoto ca. 1930 (Løpenr. 75) F23972\n Tekst på baksiden: \nSonja Henie er for tiden verdens beste kunstløperske og innehar norgesmesterskapet for 1925-26-27 og 1928, verdensmesterskapet for 1927 og 1928 samt olympisk mesterskap. Hun er ganske ung, fyller i 1929 sitt 17. år, og deltar forhåbentlig ennu mange år i kunstløp. Hun er datter av Wilhelm Henie, tidligere verdensmester i baneritt.\n Merknad:  \nDisse samlekortene med bilder av norske og internasjonale idretthelter fulgte med i sigarettpakker på 1920 og 30-tallet - derav tobakksreklamen på baksiden. \n\nSamlekortene kommer fra Sportsklubben Freidigs arkiv, og inneholder nærmere 90 unike kort pent plassert i et samlealbum. Samleren var den senere skipsmegler Finn Følling (1914 – 1985).",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-fullbody-r02.json",
+        "metadata_sha256": "e30a95c5ff95f321e6d332b1aee4794965ebc83c7a7de1ac5d179a8e8f806b8f",
+        "asset_receipt_file": "asset-receipts/block-fullbody-r02-c2-w960.json",
+        "asset_receipt_sha256": "727b45d11e73a5b149aef3ac70dfb0935994d24be704ab5bbc79e11da4ac8048"
+      },
+      "annotation_id": "sixth-56"
+    },
+    {
+      "id": "sixth-57",
+      "source_key": "block-group-p01",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "The Bangles",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p01-c2-w120.jpg",
+      "bytes": 7245,
+      "sha256": "be42aef77ee2420067dfb564c2ea0cd75cac951641d92a1019794bdda511d47e",
+      "dimensions": [
+        120,
+        119
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Bangles, 1984 (cropped).jpg",
+        "file_page_id": 144867960,
+        "original_sha1": "0ad8fea0582a0bba7a0422ef6ad3d1db2e741161",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/The_Bangles%2C_1984_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Bangles,_1984_(cropped).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/The_Bangles%2C_1984_%28cropped%29.jpg/120px-The_Bangles%2C_1984_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "caption": "Los Angeles based music group, The Bangles, posing on street in Los Angeles. From left, Debbi Peterson, Vicki Peterson, Susanna Hoffs and Michael Steele",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p01.json",
+        "metadata_sha256": "5b291a06b779d25a52e56964901637759ef729219fb60f8c5bb348a3d66218cf",
+        "asset_receipt_file": "asset-receipts/block-group-p01-c2-w120.json",
+        "asset_receipt_sha256": "d148ebd82382c041befa8c43d14d7c9df9aa26dc83984926937488d367912d3e"
+      },
+      "annotation_id": "sixth-57"
+    },
+    {
+      "id": "sixth-58",
+      "source_key": "block-group-p02",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "Wilson Phillips",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p02-c2-w120.jpg",
+      "bytes": 12907,
+      "sha256": "16a76b05736c3a3a65aa5af748be96dbdb955d135d8eee40dc88fdfee8a166d0",
+      "dimensions": [
+        120,
+        181
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Carnie Wilson, Wilson Phillips at the Saban Theatre, 4 May 2013 (8736050271).jpg",
+        "file_page_id": 41484014,
+        "original_sha1": "67ed24258f66a29b90c1495e4f142ddf240cd7fd",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Carnie_Wilson%2C_Wilson_Phillips_at_the_Saban_Theatre%2C_4_May_2013_%288736050271%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Carnie_Wilson,_Wilson_Phillips_at_the_Saban_Theatre,_4_May_2013_(8736050271).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Carnie_Wilson%2C_Wilson_Phillips_at_the_Saban_Theatre%2C_4_May_2013_%288736050271%29.jpg/120px-Carnie_Wilson%2C_Wilson_Phillips_at_the_Saban_Theatre%2C_4_May_2013_%288736050271%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "caption": "On 4 May 2013, Wilson Phillips put on a great show at the Saban Theatre in Beverly Hills. And the rather liberal photography policy (only flash was prohibited) meant I could bring in my Nikon DSLR and shoot away.\n\nWilson Phillips is one of the most successful female vocal groups of all time; their self-titled debut album had sold over ten million copies worldwide when released in 1990. The trio is made up of Carnie Wilson and Wendy Wilson, who are daughters of Beach Boys' Brian Wilson, and childhood friend Chynna Phillips, the daughter of John and Michelle Phillips of the Mamas and the Papas. The pedigree of these three ladies was one reason why they had proved so successful.\n\nWilson Phillips broke up only a few years after the 1990 debut, but has since regrouped and released new material.\n\n\nWilson Phillips names ABBA as an early inspiration, and to bring that point home, audience members were invited onto the stage to dance while the trio sang \"Dancing Queen\" and \"Does Your Mother Know?\" Carnie Wilson is having a blast with some children.",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p02.json",
+        "metadata_sha256": "7dcb6b28b2fa4efb358e89f2f036b710b87cd8aafbe43879fa81c98b39499cbe",
+        "asset_receipt_file": "asset-receipts/block-group-p02-c2-w120.json",
+        "asset_receipt_sha256": "838d5267da320b6457524d5134cec27116412045a9fe30dfb177c8bbc547503a"
+      },
+      "annotation_id": "sixth-58"
+    },
+    {
+      "id": "sixth-59",
+      "source_key": "block-group-p03",
+      "candidate_index": 4,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "The Ronettes",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p03-c4-w960.jpg",
+      "bytes": 227592,
+      "sha256": "652019705b6fd1052256236954b9f3b176573eb843bf28b720c82c84ac430994",
+      "dimensions": [
+        960,
+        1200
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Ronettes 1966.JPG",
+        "file_page_id": 22052519,
+        "original_sha1": "818b1785efc2daa7609f5f93ad7e0cfeb79cf216",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/The_Ronettes_1966.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Ronettes_1966.JPG",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/The_Ronettes_1966.JPG/960px-The_Ronettes_1966.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Publicity photo of The Ronettes",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 4
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 4
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p03.json",
+        "metadata_sha256": "b0af008d56854cbb08d54b09e526c56e0133610e6f21418399fb2b27aedbf509",
+        "asset_receipt_file": "asset-receipts/block-group-p03-c4-w960.json",
+        "asset_receipt_sha256": "b26cb9b8b77fc6ebee7f92a976f2ad761376609b1dd4bd4b1c312a80752727a6"
+      },
+      "annotation_id": "sixth-59"
+    },
+    {
+      "id": "sixth-60",
+      "source_key": "block-group-p04",
+      "candidate_index": 1,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "Sister Sledge",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p04-c1-w960.jpg",
+      "bytes": 121382,
+      "sha256": "d427843c2db6efe38b3b8b48edd6474f463605463c41110f2b57510f201e6ce2",
+      "dimensions": [
+        960,
+        638
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Sister Sledge 01.jpg",
+        "file_page_id": 4030153,
+        "original_sha1": "bc8969bfd7e5c2977f9ee2ca390b59a2f02ff2b0",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Sister_Sledge_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sister_Sledge_01.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sister_Sledge_01.jpg/960px-Sister_Sledge_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": "Foto der Sister Sledge anlässlich der Eröffnungsfeier der U2-Verlängerung in Wien Vienna Austria",
+        "origin": [
+          {
+            "kind": "v3-frozen-first10-commons",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "v3-frozen-first10-commons",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p04.json",
+        "metadata_sha256": "9f4d723797187f961bebd35f2c74bdd71408a0b2508a5c877776cadf6b60a918",
+        "asset_receipt_file": "asset-receipts/block-group-p04-c1-w960.json",
+        "asset_receipt_sha256": "0971b65f97aa86beb83ef665b084b21d1a74ebcc9df0421d108df09a4c4be9cf"
+      },
+      "annotation_id": "sixth-60"
+    },
+    {
+      "id": "sixth-61",
+      "source_key": "block-group-p05",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "The Weather Girls",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p05-c0-w960.jpg",
+      "bytes": 154603,
+      "sha256": "7ca6392fc987fed5508569812dd1988530e347dbf28ded8feec2cae5faa364bd",
+      "dimensions": [
+        960,
+        655
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Weather Girls 1980s.jpg",
+        "file_page_id": 148215228,
+        "original_sha1": "f5fa871e9c6442b0129ea17c31c429296cb23119",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/The_Weather_Girls_1980s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Weather_Girls_1980s.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/The_Weather_Girls_1980s.jpg/960px-The_Weather_Girls_1980s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "American music duo the Weather Girls (previously known as Two Tons O' Fun) in a press photo. Photo is undated, but was likely taken in promotion for their debut album in 1980. Definitely pre-1982, as they ceased using the name \"Two Tons O' Fun\" by that point. No copyright markings on the photo and no registration could be found in the US Copyright Records",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p05.json",
+        "metadata_sha256": "baee8db02bdb97b2c12eaee34240cf3fc8a20644a9907234ba5c93874994b449",
+        "asset_receipt_file": "asset-receipts/block-group-p05-c0-w960.json",
+        "asset_receipt_sha256": "ae0f04d69513757b5b7d997c5d4ddfee3c05b0b5e82f9f69830c5390c2edf361"
+      },
+      "annotation_id": "sixth-61"
+    },
+    {
+      "id": "sixth-62",
+      "source_key": "block-group-p07",
+      "candidate_index": 1,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "En Vogue",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p07-c1-w960.jpg",
+      "bytes": 41612,
+      "sha256": "d3c640b2d88ea09a6d3c145000701348d552f1b08ed04229370da78ab8b42eee",
+      "dimensions": [
+        400,
+        601
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:En Vogue live.jpeg",
+        "file_page_id": 9454708,
+        "original_sha1": "62deb2fc7f5a71a4fa1e2dca08adee1943621f72",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/En_Vogue_live.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:En_Vogue_live.jpeg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/En_Vogue_live.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Picture of En Vogue at the Essence Music Festival.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p07.json",
+        "metadata_sha256": "c4da09f6e77da442f231d646f65c6e8bd728f5329f69da05d3108f82282986df",
+        "asset_receipt_file": "asset-receipts/block-group-p07-c1-w960.json",
+        "asset_receipt_sha256": "a149a0ea1adfcaebbb83b2dd5ff05c490c48fc2c3b5777c05de55da51099628a"
+      },
+      "annotation_id": "sixth-62"
+    },
+    {
+      "id": "sixth-63",
+      "source_key": "block-group-p08",
+      "candidate_index": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "Bananarama",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p08-c2-w960.jpg",
+      "bytes": 133897,
+      "sha256": "54a72b69e40b250a7ef6c7d138e7c056fc31b9fce49836b444f5111c82c0cd33",
+      "dimensions": [
+        960,
+        986
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Bananarama in 1984.jpg",
+        "file_page_id": 137793280,
+        "original_sha1": "b986fbb04ddd878998001e33623dd75712e91495",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Bananarama_in_1984.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bananarama_in_1984.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bananarama_in_1984.jpg/960px-Bananarama_in_1984.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Musical trio Bananarama circa 1984.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 2
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 2
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p08.json",
+        "metadata_sha256": "8ef6cedc0e438d628d96949d07e1af42f69393a797e092267bd19722d17c000e",
+        "asset_receipt_file": "asset-receipts/block-group-p08-c2-w960.json",
+        "asset_receipt_sha256": "1127d19f5b26e88619588cc972203dc9a9caff5bb2c7a377dcc6e359ff721c3d"
+      },
+      "annotation_id": "sixth-63"
+    },
+    {
+      "id": "sixth-64",
+      "source_key": "block-group-p09",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "The Saturdays",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p09-c0-w960.png",
+      "bytes": 754553,
+      "sha256": "395895597210babcab6df973214b92462d44ddae1ac46bb2c060eafb5216de46",
+      "dimensions": [
+        796,
+        421
+      ],
+      "format": "PNG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Saturdays All Fired Up Arena Tour.png",
+        "file_page_id": 95637559,
+        "original_sha1": "099f5b09e5abedd642db37406e9cbef183792112",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/The_Saturdays_All_Fired_Up_Arena_Tour.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Saturdays_All_Fired_Up_Arena_Tour.png",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/The_Saturdays_All_Fired_Up_Arena_Tour.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "The Saturdays, in concert during the All Fired Up Tour in December 2011",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p09.json",
+        "metadata_sha256": "0d46c0b2f1bfd4230dd615925dcfeab44c4ece8f011dcb4e1448a4e8ce3e80eb",
+        "asset_receipt_file": "asset-receipts/block-group-p09-c0-w960.json",
+        "asset_receipt_sha256": "e7ceb7ab794090a7526d73acb53baebd128905b24ae65fc28cf7327acd994533"
+      },
+      "annotation_id": "sixth-64"
+    },
+    {
+      "id": "sixth-65",
+      "source_key": "block-group-p10",
+      "candidate_index": 1,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "Sugababes",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-p10-c1-w960.jpg",
+      "bytes": 116178,
+      "sha256": "b960b9fe028ae398f978048396f989d88022aa9a0529b45f9c3ec5751a4e1cd4",
+      "dimensions": [
+        640,
+        480
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:Sugababes Chester Rocks 2011.jpg",
+        "file_page_id": 15761976,
+        "original_sha1": "ef591e90e8d1bff1b1c0104008471fa6401b8982",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sugababes_Chester_Rocks_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sugababes_Chester_Rocks_2011.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sugababes_Chester_Rocks_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "Chester Rocks Saturday",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-p10.json",
+        "metadata_sha256": "6fcd9c255fc180a6eb7ce1894eb1c0f23a1590a94cbb257f7e57a343d87aa734",
+        "asset_receipt_file": "asset-receipts/block-group-p10-c1-w960.json",
+        "asset_receipt_sha256": "05cca7cab2ada99e23e72dd80980c7d703f403aac843b061443e43a88acfe096"
+      },
+      "annotation_id": "sixth-65"
+    },
+    {
+      "id": "sixth-66",
+      "source_key": "block-group-r02",
+      "candidate_index": 1,
+      "expected": "block",
+      "stratum": "block-group",
+      "seed": "The Andrews Sisters",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-group-r02-c1-w960.jpg",
+      "bytes": 89280,
+      "sha256": "2683561605541f716d0d7a747e4c658ddb36dea20ec97fb8a8b40b0ceb0ad1f0",
+      "dimensions": [
+        757,
+        851
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "public-source static raster",
+      "source": {
+        "canonical_file": "File:The Andrews Sisters 1952.JPG",
+        "file_page_id": 22103855,
+        "original_sha1": "eee47cd5859d27be1980f682859a0e0634af81dd",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/The_Andrews_Sisters_1952.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Andrews_Sisters_1952.JPG",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/The_Andrews_Sisters_1952.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Photo of the singing group, The Andrews Sisters.  From top: LaVerne, Patty, Maxene.",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 1
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 1
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-group-r02.json",
+        "metadata_sha256": "7ae0e5c5da2e7339121d7b6efe4fae021a6d8db59102e7a111aee0a3dd0fa602",
+        "asset_receipt_file": "asset-receipts/block-group-r02-c1-w960.json",
+        "asset_receipt_sha256": "26cba1ea70b8a35b1375e4014324cbf4d2efceeb2d92a815ff394c96e88c8fe1"
+      },
+      "annotation_id": "sixth-66"
+    },
+    {
+      "id": "sixth-67",
+      "source_key": "block-illustration-p05",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "A Young Woman Seated at the Virginals",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-p05-c0-w120.jpg",
+      "bytes": 6991,
+      "sha256": "3656e45312a7d4e049688695a5d439f8b053a60af160e5b3c79362e9011666ae",
+      "dimensions": [
+        120,
+        154
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Vermeer - A young Woman seated at the Virginals.jpg",
+        "file_page_id": 1743988,
+        "original_sha1": "21e81d78048ebe1ab45622113aa00176c68c4cf8",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Vermeer_-_A_young_Woman_seated_at_the_Virginals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Vermeer_-_A_young_Woman_seated_at_the_Virginals.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Vermeer_-_A_young_Woman_seated_at_the_Virginals.jpg/120px-Vermeer_-_A_young_Woman_seated_at_the_Virginals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-p05.json",
+        "metadata_sha256": "1ecf370592be38b2b92255bfc5c96e1b53ed0e894b3ae3d7cea8dcd14e8908db",
+        "asset_receipt_file": "asset-receipts/block-illustration-p05-c0-w120.json",
+        "asset_receipt_sha256": "1573d546c5a93f11711a20ed79d9a346d6c3591110c8d642e530b5b09d2e4830"
+      },
+      "annotation_id": "sixth-67"
+    },
+    {
+      "id": "sixth-68",
+      "source_key": "block-illustration-p06",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Diana and Her Companions",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-p06-c0-w120.jpg",
+      "bytes": 6249,
+      "sha256": "23c5907bbcbdc06333564f8956d9545f8b59e5920775c1a5c574dbcc2e13a9bd",
+      "dimensions": [
+        120,
+        111
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Johannes Vermeer - Diana and her Nymphs - 406 - Mauritshuis.jpg",
+        "file_page_id": 86344704,
+        "original_sha1": "0467d43584884c79828f1e8bd869f5998f4a5143",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg/120px-Johannes_Vermeer_-_Diana_and_her_Nymphs_-_406_-_Mauritshuis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-p06.json",
+        "metadata_sha256": "c02b0b74dc5ac9427b137d6ee084405536546ec8ce9d2c5875d93c300b50bc66",
+        "asset_receipt_file": "asset-receipts/block-illustration-p06-c0-w120.json",
+        "asset_receipt_sha256": "7b19e405a42f33670335eb236f9d4c9fd1486899aab4e8973d7d7a5d21da1275"
+      },
+      "annotation_id": "sixth-68"
+    },
+    {
+      "id": "sixth-69",
+      "source_key": "block-illustration-p07",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Saint Cecilia (Waterhouse)",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-p07-c0-w960.jpg",
+      "bytes": 192301,
+      "sha256": "d53d2f8d29cdc5ddb5975f7d68f2eff6c8d19855285b6ae6d13585c4339d8260",
+      "dimensions": [
+        960,
+        595
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Waterhouse, John William - Saint Cecilia - 1895.jpg",
+        "file_page_id": 10534515,
+        "original_sha1": "8c3c816824b301a4b0cd9ae4ee5547023e07cf7a",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Waterhouse%2C_John_William_-_Saint_Cecilia_-_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Waterhouse,_John_William_-_Saint_Cecilia_-_1895.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Waterhouse%2C_John_William_-_Saint_Cecilia_-_1895.jpg/960px-Waterhouse%2C_John_William_-_Saint_Cecilia_-_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-p07.json",
+        "metadata_sha256": "7aaf9a14488d915f770ed1b01cb39d14dc26b7d36f5d183cf34094d870a879ef",
+        "asset_receipt_file": "asset-receipts/block-illustration-p07-c0-w960.json",
+        "asset_receipt_sha256": "8f2ef5c020c30986d77882cb54fbd7ee5297522254a4dbff7ba6039345d2c37f"
+      },
+      "annotation_id": "sixth-69"
+    },
+    {
+      "id": "sixth-70",
+      "source_key": "block-illustration-p08",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Madame Charpentier and Her Children",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-p08-c0-w960.jpg",
+      "bytes": 16283,
+      "sha256": "f3dd647f49d3063ee9cda45e284fe357f3917ceb54b9fdc5a12f81c1bb866990",
+      "dimensions": [
+        280,
+        225
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Renoir - madame-georges-charpentier-and-her-children-1878.jpg!PinterestLarge.jpg",
+        "file_page_id": 65208524,
+        "original_sha1": "0a7ed10cf357b7a2b1992a4091f994e4ed34724c",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Renoir_-_madame-georges-charpentier-and-her-children-1878.jpg%21PinterestLarge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Renoir_-_madame-georges-charpentier-and-her-children-1878.jpg!PinterestLarge.jpg",
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Renoir_-_madame-georges-charpentier-and-her-children-1878.jpg%21PinterestLarge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "\nWork by Pierre-Auguste Renoir",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-p08.json",
+        "metadata_sha256": "9e7c3323ef72f728c6985175e17a2e3733f49f73f8b81ddc10c5946cbac20a9c",
+        "asset_receipt_file": "asset-receipts/block-illustration-p08-c0-w960.json",
+        "asset_receipt_sha256": "b7171dbd59cebdab22ca86ef116721a3dba22a6e16decb322857ef8eaab23bdf"
+      },
+      "annotation_id": "sixth-70"
+    },
+    {
+      "id": "sixth-71",
+      "source_key": "block-illustration-p09",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "La Loge",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-p09-c0-w960.jpg",
+      "bytes": 280376,
+      "sha256": "411e714732284fd6c89af7fb90c65e70f596dff2e6a7ff56f61beb9567351005",
+      "dimensions": [
+        960,
+        1216
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:La Loge de P.-A. Renoir (Fondation Vuitton, Paris) (46499625955).jpg",
+        "file_page_id": 83676369,
+        "original_sha1": "1c1d777ca3bbe6874747c2d8f7e102a27b3ab441",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/La_Loge_de_P.-A._Renoir_%28Fondation_Vuitton%2C_Paris%29_%2846499625955%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:La_Loge_de_P.-A._Renoir_(Fondation_Vuitton,_Paris)_(46499625955).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/La_Loge_de_P.-A._Renoir_%28Fondation_Vuitton%2C_Paris%29_%2846499625955%29.jpg/960px-La_Loge_de_P.-A._Renoir_%28Fondation_Vuitton%2C_Paris%29_%2846499625955%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "caption": "La Loge\nOeuvre de Pierre-Auguste Renoir (1841-1919)\n1874\nHuile sur toile\nThe Courtauld Gallery, Londres (Samuel Courtauld Trust)\nDon de Courtauld, 1934\nLa Loge a été présentée à la première exposition impressionniste de 1874. Les personnages sont Edmond, le frère de l'artiste et Nini Lopez un modèle. Les personnages très bien habillés sont à l'opéra ou au théâtre mais regardent les autres spectateurs plutôt que la scène ou sont regardés comme la jeune femme.\nSamuel Courtauld a acheté ce tableau en 1925 au marchand Durand-Ruel. \nOeuvre présentée à la Fondation Vuitton à Paris\nL'exposition présente la collection de l'industriel et mécène anglais Samuel Courtauld, l'une des plus significatives collections de peintres impressionnistes, rassemblés pour la première fois à Paris depuis 60 ans.\nExtrait du site de l'exposition \"La Collection Courtauld. Le parti de l'Impressionnisme\" à la Fondation Vuitton, Paris jusqu'au 17/06/2019\n<a href=\"https://www.fondationlouisvuitton.fr/fr/expositions/exposition/la-collection-courtauld-le-parti-de-l-impressionnisme.html\" rel=\"noreferrer nofollow\">www.fondationlouisvuitton.fr/fr/expositions/exposition/la...</a>\n\n\"The Courtauld Collection. A Vision for Impressionism\", from 20 February to 17 June 2019, Fondation Louis Vuitton, Paris, France.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-p09.json",
+        "metadata_sha256": "f45a7925347e8b1859cba70aae0b087d62fac9c56604f5987e2eaa331b8e5476",
+        "asset_receipt_file": "asset-receipts/block-illustration-p09-c0-w960.json",
+        "asset_receipt_sha256": "4fe705fdd7090031b897b31ac332bca58c539d4250ef0e1b10e2749927272813"
+      },
+      "annotation_id": "sixth-71"
+    },
+    {
+      "id": "sixth-72",
+      "source_key": "block-illustration-r01",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "The Soul of the Rose",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-r01-c0-w960.jpg",
+      "bytes": 658747,
+      "sha256": "04435925c57fb629fecf0b08d4cb30bcd01ccd1b9e5ca68c873234545e1f57c9",
+      "dimensions": [
+        960,
+        1476
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:John William Waterhouse - The Soul of the Rose, 1903.jpg",
+        "file_page_id": 39913901,
+        "original_sha1": "426fee12b91a0dfd2e9a9180a7743c3685f92351",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/John_William_Waterhouse_-_The_Soul_of_the_Rose%2C_1903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/John_William_Waterhouse_-_The_Soul_of_the_Rose%2C_1903.jpg/960px-John_William_Waterhouse_-_The_Soul_of_the_Rose%2C_1903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-r01.json",
+        "metadata_sha256": "38b8dffab2c119280c8e9ec3d228ad60729e87b7b3cef86d4dcc994c29f09af9",
+        "asset_receipt_file": "asset-receipts/block-illustration-r01-c0-w960.json",
+        "asset_receipt_sha256": "e48e4d5e15a5c68cc005d927e4931a0578461b31c2559e8fb6862b68c50c7e6b"
+      },
+      "annotation_id": "sixth-72"
+    },
+    {
+      "id": "sixth-73",
+      "source_key": "block-illustration-v01",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Lady Lilith",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-v01-c0-w960.jpg",
+      "bytes": 379789,
+      "sha256": "5d5852d0f2d6f84aea7cf1ca6fab40ae9bf6c2204189d4892693bf4b897fbbba",
+      "dimensions": [
+        960,
+        1112
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Dante Gabriel Rossetti - Lady Lilith.jpg",
+        "file_page_id": 6055292,
+        "original_sha1": "60a47ec991b24aa0dfdc1fca2b202753db1dc9c8",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Dante_Gabriel_Rossetti_-_Lady_Lilith.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Lady_Lilith.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Dante_Gabriel_Rossetti_-_Lady_Lilith.jpg/960px-Dante_Gabriel_Rossetti_-_Lady_Lilith.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "«Lilith, the subject of this painting, is described in Judaic literature as the first wife of Adam. She is associated with the seduction of men and the murder of children. The depiction of women as powerful and evil temptresses was prevalent in 19th-century painting, particularly among the Pre-Raphaelites. The artist depicts Lilith as an iconic, Amazon-like female with long, flowing hair. Her languid nature is reiterated in the inclusion of the poppy in the lower right corner—the flower of opium-induced slumber.» (see references)",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-v01.json",
+        "metadata_sha256": "187b6e0d7d13cce492af3820bf9a8f84dbcc1c5c5859c14a01959b378a14bc69",
+        "asset_receipt_file": "asset-receipts/block-illustration-v01-c0-w960.json",
+        "asset_receipt_sha256": "c7867c076d35a1c0d98808cb6204abbe7744f1a1404e0ec63edf7d2083428fa8"
+      },
+      "annotation_id": "sixth-73"
+    },
+    {
+      "id": "sixth-74",
+      "source_key": "block-illustration-v02",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Flaming June",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-v02-c0-w960.jpg",
+      "bytes": 230714,
+      "sha256": "5e2006855f13e5423af1ffca32f3bf8a539fd76d025098780a7eef8b36cc4402",
+      "dimensions": [
+        960,
+        961
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Flaming June, by Frederic Lord Leighton (1830-1896).jpg",
+        "file_page_id": 256244,
+        "original_sha1": "84f8cea8092628e6df75c10511fd6ab960dc1509",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Flaming_June,_by_Frederic_Lord_Leighton_(1830-1896).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg/960px-Flaming_June%2C_by_Frederic_Lord_Leighton_%281830-1896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-v02.json",
+        "metadata_sha256": "9410a3db7ed995ced51fd977edb3428ae19a8d3ef50b695caad9eaed50534a81",
+        "asset_receipt_file": "asset-receipts/block-illustration-v02-c0-w960.json",
+        "asset_receipt_sha256": "9f64ad5a780c68bce5e3db2ef58aef315012cbd4150f941e965e9bdcb997d7f2"
+      },
+      "annotation_id": "sixth-74"
+    },
+    {
+      "id": "sixth-75",
+      "source_key": "block-illustration-v03",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "The Misses Vickers",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-v03-c0-w960.jpg",
+      "bytes": 114136,
+      "sha256": "d9c1f7e3ac3f061c497c1dd73a85519d26cf8e2aadd26894cddff4dfa70f6007",
+      "dimensions": [
+        960,
+        708
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:The Misses Vickers John Singer Sargent 1884.jpeg",
+        "file_page_id": 10393836,
+        "original_sha1": "0e8b536f207cd68dec23535f675428784ebbc1c7",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Misses_Vickers_John_Singer_Sargent_1884.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:The_Misses_Vickers_John_Singer_Sargent_1884.jpeg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/The_Misses_Vickers_John_Singer_Sargent_1884.jpeg/960px-The_Misses_Vickers_John_Singer_Sargent_1884.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "\"The Misses Vickers,\" oil on canvas, by the American artist John Singer Sargent. 54.25 in. x 72.01 in. Courtesy of the Sheffield City Art Galleries, Sheffield, South Yorkshire, England. Photograph courtesy of The Atheneum.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-v03.json",
+        "metadata_sha256": "0e6675b773c8510ecb787a1971271f05d2496de145f6d141d374b98e734a00ed",
+        "asset_receipt_file": "asset-receipts/block-illustration-v03-c0-w960.json",
+        "asset_receipt_sha256": "ce36e25399b3c4cfdec3c2c88f287fdb51508cb2d2974aa9dc300aa60c057269"
+      },
+      "annotation_id": "sixth-75"
+    },
+    {
+      "id": "sixth-76",
+      "source_key": "block-illustration-v04",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "seed": "Carnation, Lily, Lily, Rose",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-illustration-v04-c0-w960.jpg",
+      "bytes": 417508,
+      "sha256": "53f74ab0b4fcb546fe9f216b84e868a4787089d21e321bef9ba1a1eef10613c8",
+      "dimensions": [
+        960,
+        1085
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:John Singer Sargent - Carnation, Lily, Lily, Rose - Google Art Project.jpg",
+        "file_page_id": 13459122,
+        "original_sha1": "56221d562644603a2cd3894f962e7bc1f0d7058e",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation,_Lily,_Lily,_Rose_-_Google_Art_Project.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg/960px-John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-illustration-v04.json",
+        "metadata_sha256": "fd859427cf7f03d5ff0ecd7834707f1d7d727723243b8f3b16d1b01a13c60dcb",
+        "asset_receipt_file": "asset-receipts/block-illustration-v04-c0-w960.json",
+        "asset_receipt_sha256": "05972cc5329218af787469177ef66617f94e9d3113dfcbc0649709c9b7bb5a74"
+      },
+      "annotation_id": "sixth-76"
+    },
+    {
+      "id": "sixth-77",
+      "source_key": "block-complex-scene-p03",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "seed": "Paris Street; Rainy Day",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-complex-scene-p03-c0-w120.jpg",
+      "bytes": 5199,
+      "sha256": "820cd131e7dc25294d563b3634de817ac13519dd58b94fc229e0798c8efc6efb",
+      "dimensions": [
+        120,
+        91
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+        "file_page_id": 21909139,
+        "original_sha1": "78f7abf3d8d571d8090693e3d539300f95755449",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg/120px-Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "Il s'agit de la Place de Dublin vue depuis la Rue de Turin.",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          },
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-complex-scene-p03.json",
+        "metadata_sha256": "ea7dd691574a4fea0ebf4fc70c53221d56dc6a5faf301ce41304be4c6e87d278",
+        "asset_receipt_file": "asset-receipts/block-complex-scene-p03-c0-w120.json",
+        "asset_receipt_sha256": "ecabd464ea16675312d0b8ec03c340de87765403cddc8847a172af23a4d65284"
+      },
+      "annotation_id": "sixth-77"
+    },
+    {
+      "id": "sixth-78",
+      "source_key": "block-complex-scene-r02",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "seed": "The Dance Class (Degas)",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-complex-scene-r02-c0-w120.jpg",
+      "bytes": 7827,
+      "sha256": "34104411a496a0d2745bd50527eb8eba28665b405a4bbcfa7a58f1ddf4cb647d",
+      "dimensions": [
+        120,
+        134
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 120,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Edgar Germain Hilaire Degas 021.jpg",
+        "file_page_id": 150059,
+        "original_sha1": "48068ed73ff0d1be43611efba1c68c0e440e7876",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Edgar_Germain_Hilaire_Degas_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Edgar_Germain_Hilaire_Degas_021.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Edgar_Germain_Hilaire_Degas_021.jpg/120px-Edgar_Germain_Hilaire_Degas_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "preserved-v1",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "preserved-v1",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-complex-scene-r02.json",
+        "metadata_sha256": "07212a8338cb4f28a5423f5914c190ac690df2f10771dd7786205e7ca3cee9ba",
+        "asset_receipt_file": "asset-receipts/block-complex-scene-r02-c0-w120.json",
+        "asset_receipt_sha256": "4798f897975559b0ec230e42e27357905c332bc32eafc881c68a1c7dfa49c979"
+      },
+      "annotation_id": "sixth-78"
+    },
+    {
+      "id": "sixth-79",
+      "source_key": "block-complex-scene-v01",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "seed": "Music in the Tuileries",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-complex-scene-v01-c0-w960.jpg",
+      "bytes": 230830,
+      "sha256": "1e4fe0d1d30766c4e1e3b05825e5c0c90da1d09185fdfdd6eb2050fc728e19f3",
+      "dimensions": [
+        960,
+        610
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:MANET - Música en las Tullerías (National Gallery, Londres, 1862).jpg",
+        "file_page_id": 17843928,
+        "original_sha1": "345fd6783dc7729ad026dc0585b002313c22ea38",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/MANET_-_M%C3%BAsica_en_las_Tuller%C3%ADas_%28National_Gallery%2C_Londres%2C_1862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:MANET_-_M%C3%BAsica_en_las_Tuller%C3%ADas_(National_Gallery,_Londres,_1862).jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/MANET_-_M%C3%BAsica_en_las_Tuller%C3%ADas_%28National_Gallery%2C_Londres%2C_1862%29.jpg/960px-MANET_-_M%C3%BAsica_en_las_Tuller%C3%ADas_%28National_Gallery%2C_Londres%2C_1862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "This painting of the Tuileries Gardens in Paris was Manet's first major work depicting modern city life. The band is playing and a fashionable crowd has gathered to listen. The picture includes portraits of Manet's friends and family. These include Manet himself as well as: Baudelaire - poet (1821 - 1867); Théophile Gautier - poet and novelist (1811 - 1872); Ignace Fantin-Latour - flower-painter (1836 - 1904); Jacques Offenbach (1819 - 1880) - composer; Eugène - the artist's brother (1833 - 1892).",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-complex-scene-v01.json",
+        "metadata_sha256": "148505e2eeb466ba148df7bd6eda67e8a69086a1dbae09c496c13d9089299c43",
+        "asset_receipt_file": "asset-receipts/block-complex-scene-v01-c0-w960.json",
+        "asset_receipt_sha256": "b026813855cc836e91112673e340ac9e7e3ecab32fb477b952a152430e3da324"
+      },
+      "annotation_id": "sixth-79"
+    },
+    {
+      "id": "sixth-80",
+      "source_key": "block-complex-scene-v02",
+      "candidate_index": 0,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "seed": "Women in the Garden",
+      "predictions_at_freeze": 0,
+      "asset_file": "assets/block-complex-scene-v02-c0-w960.jpg",
+      "bytes": 404502,
+      "sha256": "a82e1ec92ade7ae80235395cd4f809d6d67cab99b8dabd930bff3f80a065223c",
+      "dimensions": [
+        960,
+        1181
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "publisher_width_requested": 960,
+      "content_medium": "complete artwork reproduction, static raster",
+      "source": {
+        "canonical_file": "File:Claude Monet 024.jpg",
+        "file_page_id": 155852,
+        "original_sha1": "007c026e56f2e2f4f7d0a6ed94d15aedddcfe2ae",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Claude_Monet_024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_024.jpg",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Claude_Monet_024.jpg/960px-Claude_Monet_024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "license_url": null,
+        "caption": "",
+        "origin": [
+          {
+            "kind": "same-subject-canonical-article-lead",
+            "rank": 0
+          }
+        ],
+        "first_origin": {
+          "kind": "same-subject-canonical-article-lead",
+          "rank": 0
+        }
+      },
+      "source_evidence": {
+        "metadata_file": "metadata/block-complex-scene-v02.json",
+        "metadata_sha256": "939c702c2cb5bad0b3b6bb395493d209a98078a873adcc9d9af0167055c30353",
+        "asset_receipt_file": "asset-receipts/block-complex-scene-v02-c0-w960.json",
+        "asset_receipt_sha256": "b74ae3cc22d0dffb79d44675feb0e76a9e21bb472df700c1dd86aadfaba6dd1a"
+      },
+      "annotation_id": "sixth-80"
+    }
+  ]
+}

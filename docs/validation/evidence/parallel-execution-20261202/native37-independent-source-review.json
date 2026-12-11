@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "phase": "independent-native-source-composition-review",
+  "recordedAtUTC": "2026-12-02T18:20:38Z",
+  "reviewer": "/root/quality_ai",
+  "agentId": "agent-febef1e754b24974806a1d575023c6c7",
+  "conversationId": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "reviewedCommit": "37a16abc953f42b3b335d0367a1fc71470d4348a",
+  "comparisonBase": "51e4f25d1375d0173c40ff7168332e278dec7789",
+  "documentationBase": "e162ed76723533e946eb27ade2477f32ded388ee",
+  "verdict": "PASS_SOURCE_REVIEW_ONLY",
+  "blockingFindings": [],
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "reviewedSourceSHA256": {
+    "scripts/compose_qualified_mobileclip_source.py": "4004c7977ec16c348578dd32479a7ea6ac3d41fe75ff9351cac6a6f91019f656",
+    "scripts/prepare_image_filter_models.sh": "a0075ec2a1e66b39e5535a4c4f2a6621bfc9a1adcdfabcb2dc676332bb23b300",
+    "scripts/collect_ios_build_diagnostics.sh": "cfaede2cf8f9e517b58afff7c7c889b3a977b833251fd216300c85205cb36dd4",
+    "scripts/test_compose_qualified_mobileclip_source.py": "80e0acd61e83568e5fa33a982b3b03b54f1330ba9b145b1427bacb7151dbd5a0",
+    "scripts/prepare_qualified_mobileclip_assets.py": "0f82e6c60678f873b25d687742484c4cc9132119d4422d506b4e729649229599",
+    "scripts/pureline_native_assets.py": "a305acfa42fc04b7d42c360e4362c1326919c9cc312a522c9a4ccb5780259d27",
+    "scripts/prepare_pureline_native_assets.py": "7c1c49267c00fd23d85d38c668fdd6afd6d1c7a8e2b35c538756cd313e7ba1bf"
+  },
+  "checks": [
+    {
+      "requirement": "Exact fresh weight identity before model writes",
+      "result": "PASS",
+      "source": "scripts/compose_qualified_mobileclip_source.py: compose",
+      "observed": "The generated tree is inventoried and the weight row must match the frozen path, size and SHA before TemporaryDirectory, model copy or final output publication. A missing, wrong-size or wrong-hash weight returns passed=false and the CLI exits 1."
+    },
+    {
+      "requirement": "Six exact qualified non-weight members",
+      "result": "PASS",
+      "source": "scripts/qualified_mobileclip_source",
+      "observed": "All six Git blobs were freshly compared byte-for-byte with the corresponding members of the retained qualified ZIP. Their lengths and SHA-256 values also match the frozen importer pins. The graph/specification descriptor is explicitly identified as more than metadata; the large weight is not added to Git."
+    },
+    {
+      "requirement": "Separate owned output and immutable input content",
+      "result": "PASS",
+      "source": "scripts/compose_qualified_mobileclip_source.py: compose",
+      "observed": "The input and template inventories are recorded before and after copying; the complete seven-file staged tree is verified before rename. Output inside either input tree is rejected, and an existing unrecognized output is never replaced. Final output and input identity checks must pass."
+    },
+    {
+      "requirement": "Common preparation retains all existing gates",
+      "result": "PASS",
+      "source": "scripts/prepare_image_filter_models.sh",
+      "observed": "The original conversion and numerical verification remain. Conditional composition is followed by the exact importer and the unchanged full raw native source gate. The explicit whole-package import path remains available."
+    },
+    {
+      "requirement": "Unchanged strict model and prompt identities",
+      "result": "PASS",
+      "source": "scripts/pureline_native_assets.py: source_at, verify_raw, stage",
+      "observed": "The frozen source manifest SHA and all three native package inventories, original prompt/sidecar identities and product bank verification remain unchanged. No workflow permission or trigger changes appear in the reviewed delta."
+    },
+    {
+      "requirement": "Retained failures and honest validation scope",
+      "result": "PASS",
+      "source": "scripts/collect_ios_build_diagnostics.sh and docs/validation/EXACT_MOBILECLIP_COMPOSITION_2026-12-02.md",
+      "observed": "Composition receipts survive guard failure. The retained local fixture explicitly uses known qualified weights and synthetic changed small files; it is not described as a reproduction of the earlier CI output or a new CI/build success. The prior failed CI's exact mismatching file remains UNKNOWN."
+    }
+  ],
+  "weightGuard": {
+    "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "bytes": 71397632,
+    "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+  },
+  "qualifiedArchiveReview": {
+    "path": "/mnt/development/projects/pureline-ci-qualified-mobileclip-20261202-convcab85/pureline-mobileclip2-s2-source-qualified-v1.zip",
+    "observedBytes": 71802694,
+    "expectedSHA256": "250b0879d18f23813641244ec37d69ef69d3f4c408f4098eca192ef3ad4fa0bb",
+    "outerHashQualification": "Prior independently verified outer ZIP identity reused; not freshly recomputed during this review.",
+    "freshReadScope": "Only the six small ZIP members were read for exact comparison with Git blobs.",
+    "smallMemberBytes": 403858,
+    "members": [
+      {
+        "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+        "bytes": 6141,
+        "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef",
+        "git_identical": true,
+        "pin_match": true
+      },
+      {
+        "path": "MobileCLIP2S2ConversionReport.json",
+        "bytes": 277,
+        "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce",
+        "git_identical": true,
+        "pin_match": true
+      },
+      {
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 336826,
+        "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad",
+        "git_identical": true,
+        "pin_match": true
+      },
+      {
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412",
+        "git_identical": true,
+        "pin_match": true
+      },
+      {
+        "path": "MobileCLIP2S2ModelManifest.json",
+        "bytes": 943,
+        "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac",
+        "git_identical": true,
+        "pin_match": true
+      },
+      {
+        "path": "MobileCLIP2S2PromptEmbeddings.json",
+        "bytes": 59054,
+        "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+        "git_identical": true,
+        "pin_match": true
+      }
+    ]
+  },
+  "retainedValidationReadOnly": {
+    "rerun": false,
+    "controls": {
+      "path": "docs/validation/exact-mobileclip-composition-20261202/controls.json",
+      "sha256": "4a427e5546054f53dd73509af9cbe01cfda2c8986ce5280a22c9bbe40974f2c5",
+      "recordedDummyControlsPassed": 10,
+      "recordedCodeHashesMatchReviewedCommit": true
+    },
+    "negativeCLI": {
+      "path": "docs/validation/exact-mobileclip-composition-20261202/cli-negative.json",
+      "sha256": "c78917f91fc124d6b28008885ccf1674fb5450b9aafcc20afeb79a5a4cc37f01",
+      "recordedExit": 1,
+      "recordedTemporaryCompositionAttempted": false,
+      "recordedOutputAbsent": true
+    },
+    "localComposition": {
+      "path": "docs/validation/exact-mobileclip-composition-20261202/local-composition.json",
+      "sha256": "f9f60eeb9bf823e442102438f916e4907de845fd3328c2e0dc4b1f7881e89d8b",
+      "recordedStatus": "EXACT_COMPOSITION_AND_FULL_NATIVE_GUARD_PASS",
+      "recordedSourceAndTemplatesUnchanged": true,
+      "scope": "Known qualified weight plus six synthetic changed input members; exact reconstructed output passed the native source gate. This does not measure the earlier failed CI conversion."
+    },
+    "smallFileManifest": {
+      "path": "docs/validation/exact-mobileclip-composition-20261202/qualified-small-files.json",
+      "sha256": "095555f37ace19177f6da4e156dfab66f11efd5fc8dea166b42e8f3912816d95"
+    }
+  },
+  "reviewExecutions": {
+    "controlTests": 0,
+    "modelConstructors": 0,
+    "modelInferenceCalls": 0,
+    "modelConversions": 0,
+    "appleBuilds": 0,
+    "ciDispatches": 0,
+    "networkQualificationRuns": 0,
+    "productionMutations": 0
+  },
+  "limitations": {
+    "newCIOutcomeObserved": false,
+    "priorFailedCIExactMismatchingFile": "UNKNOWN",
+    "qualifiedZIPPublished": false,
+    "qualifiedZIPRole": "Retained whole-package fallback; its publication is not required if the next common-path fresh weight guard and subsequent strict gates pass.",
+    "successfulSignedAppSource": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+    "signedAppBuild": "1.0 (702)",
+    "signedAppChangedByThisReview": false,
+    "nativeModelQualificationRepeated": false,
+    "physicalDeviceAcceptance": false
+  }
+}

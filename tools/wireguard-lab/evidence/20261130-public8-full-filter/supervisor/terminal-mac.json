@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "utc": "2026-11-30T12:13:36.534163+00:00",
+  "phase": "wkfull29-04-nature",
+  "verification": "fresh read-only ps after earlier owned stop signals",
+  "transport_receipt_sha256": "450785e5aa897ef21d7129c5079081b67661851691cfc00cdb912f2174dfbee0",
+  "rows": [
+    {
+      "label": "relay",
+      "pid": 15234,
+      "owned_pid_absent": true
+    },
+    {
+      "label": "proxy",
+      "pid": 15235,
+      "owned_pid_absent": true
+    }
+  ],
+  "browser_rows": [
+    {
+      "index": 0,
+      "pid": 11041,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "35691c7b70a62c064f021247187aa5f4211f2af89581ced499f3403fadffaff8"
+    },
+    {
+      "index": 1,
+      "pid": 11259,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "e9a66f617ddcc9e2c7844c743d80eda4ffa9ff88bea54a170c123ffd6d9e04ae"
+    },
+    {
+      "index": 2,
+      "pid": 11951,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "b891fec14008cdebaa08c3affa031ae05dbd6d6fff21a5846b8cb547231a42eb"
+    },
+    {
+      "index": 3,
+      "pid": 12153,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "d0d07b95c1c4fb0160bf289f247e08e03b89d3c8c2b557a9bfb82dd1d201eeb7"
+    },
+    {
+      "index": 4,
+      "pid": 12375,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "db49e79f9161f857a0be64123ffde2698e4b527a2ca2b1850a604b14f3d6597a"
+    },
+    {
+      "index": 5,
+      "pid": 12562,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "b096fbab9baab3e49593a3e3fd4f61239b10c499a370d51f285667dd301aa917"
+    },
+    {
+      "index": 6,
+      "pid": 13761,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "ce44f9aede4e75ed31511794a3d64781db84254b21e1810ad1fd2fa725f4be2d"
+    },
+    {
+      "index": 7,
+      "pid": 15348,
+      "owned_pid_absent": true,
+      "start_receipt_sha256": "12deca46d418cbae4fd0ad9dce5ac26c4ad0dcb0ff782eb989b339547ff09b28"
+    }
+  ],
+  "all_owned_absent": true,
+  "initial_stop_wrapper_returncode": 1,
+  "initial_stop_wrapper_stderr_not_preserved": true,
+  "initial_stop_wrapper_error": "Oracle subprocess check raised after remote nonzero; exact remote exception unavailable",
+  "preexisting_oracle_carrier_modified": false
+}

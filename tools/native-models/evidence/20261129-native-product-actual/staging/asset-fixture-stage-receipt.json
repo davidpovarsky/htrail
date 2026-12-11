@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "phase": "raw-assets-and-fixtures",
+  "startedUTC": "2026-11-29T00:19:22.877611+00:00",
+  "modelInferenceCalls": 0,
+  "steps": [
+    {
+      "name": "raw-assets",
+      "exit": 0,
+      "output": "{\"identity\": \"pureline-native-balanced-yolox-v2-20261128\", \"modelInferenceCalls\": 0, \"passed\": true, \"phase\": \"stage\", \"reusedExactPackage\": false, \"sourceManifestSHA256\": \"5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "freeze-formats",
+      "exit": 0,
+      "output": "{\"formatManifestSHA256\": \"1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768\", \"modelInferenceCalls\": 0, \"passed\": true, \"phase\": \"freeze-format-inputs\", \"rows\": 14, \"sourceIDs\": [\"randomuser-men-00\", \"randomuser-women-03\"]}\n",
+      "stderr": ""
+    },
+    {
+      "name": "no-model-python-controls",
+      "exit": 0,
+      "output": "",
+      "stderr": "test_duplicate_inventory_and_traversal_fails (__main__.ProductAssetControls) ... ok\ntest_duplicate_or_wrong_model_set_fails (__main__.ProductAssetControls) ... ok\ntest_extra_or_missing_resource_fails (__main__.ProductAssetControls) ... ok\ntest_mutated_bank_fails (__main__.ProductAssetControls) ... ok\ntest_mutated_compiled_resource_fails (__main__.ProductAssetControls) ... ok\ntest_mutated_source_identity_fails (__main__.ProductAssetControls) ... ok\ntest_stale_compiler_manifest_source_fails (__main__.ProductAssetControls) ... ok\ntest_symlink_fails_without_following (__main__.ProductAssetControls) ... ok\ntest_valid_identity_does_not_run_model (__main__.ProductAssetControls) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.066s\n\nOK\n"
+    }
+  ],
+  "fourth": {
+    "count": 34,
+    "imageBytes": 7611279,
+    "manifestSHA256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c"
+  },
+  "priorMarkers": [],
+  "passed": true,
+  "finishedUTC": "2026-11-29T00:19:24.771101+00:00",
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 429015676   7799696    99% 6526974 77996960    8%   /System/Volumes/Data\n"
+}

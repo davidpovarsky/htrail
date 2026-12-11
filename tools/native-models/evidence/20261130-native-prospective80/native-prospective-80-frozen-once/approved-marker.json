@@ -1,0 +1,10 @@
+{
+  "compiledManifestSHA256": "135c68eefcdc3015c97006b2849c6a08d7823a59e0f261d5300892fc14fe8dc7",
+  "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+  "corpusManifestSHA256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "enabled": true,
+  "phase": "native-prospective-80",
+  "schema": 1,
+  "sourceCommit": "46efe772828dd88719905989214d8ad4876e7637",
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+}

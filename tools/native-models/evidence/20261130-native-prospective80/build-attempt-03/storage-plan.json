@@ -1,0 +1,11 @@
+{
+  "derived": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301",
+  "job_key": "dba988bf1f980ff6fe2eb301",
+  "package_key": "148efeab947413034e1f0440",
+  "packages": "/Users/m1/caches/managed/packages/148efeab947413034e1f0440",
+  "profile": "native-prospective80-7405261",
+  "project": "pureline",
+  "sources": "/Users/m1/caches/managed/sources/dba988bf1f980ff6fe2eb301",
+  "workspace": "/Users/m1/builds/pureline-wireguard-app-20261127",
+  "workspace_lock_key": "2bf477f6a7560eb41b8d7758.workspace.lock"
+}

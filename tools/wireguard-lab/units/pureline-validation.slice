@@ -1,0 +1,12 @@
+[Unit]
+Description=Pureline admitted validation aggregate
+
+[Slice]
+CPUAccounting=yes
+CPUQuota=150%
+MemoryAccounting=yes
+MemoryHigh=1536M
+MemoryMax=2G
+MemorySwapMax=0
+TasksAccounting=yes
+TasksMax=128

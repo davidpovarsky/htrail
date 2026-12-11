@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "startedUTC": "2026-11-29T00:22:44.018312+00:00",
+  "scope": "inactive Validation intermediate/compiler caches only; Full, SourcePackages, products and evidence protected",
+  "diskBefore": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 427659452   9155920    98% 6520977 91559200    7%   /System/Volumes/Data\n",
+  "removed": [
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/Build/Intermediates.noindex",
+      "allocatedBytesBefore": 18051072,
+      "reason": "owned inactive compiler/intermediate cache; source/package inputs and completed receipts retained"
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/ModuleCache.noindex",
+      "allocatedBytesBefore": 18722816,
+      "reason": "owned inactive compiler/intermediate cache; source/package inputs and completed receipts retained"
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SDKExplicitPrecompiledModules",
+      "allocatedBytesBefore": 94253056,
+      "reason": "owned inactive compiler/intermediate cache; source/package inputs and completed receipts retained"
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/CompilationCache.noindex",
+      "allocatedBytesBefore": 28672,
+      "reason": "owned inactive compiler/intermediate cache; source/package inputs and completed receipts retained"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache",
+      "reason": "planned WebKit rebuild or outside exact cleanup scope"
+    }
+  ],
+  "complete": true,
+  "finishedUTC": "2026-11-29T00:23:09.895738+00:00",
+  "removedAllocatedBytes": 131055616,
+  "diskAfter": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 427654156   9161224    98% 6522416 91612240    7%   /System/Volumes/Data\n"
+}

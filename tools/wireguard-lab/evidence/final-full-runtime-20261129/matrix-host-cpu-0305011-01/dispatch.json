@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-29T00:54:48.625890+00:00",
+  "returncode": 0,
+  "script_sha256": "4e674c3aa3f016f285e7fa03eb4a6c47591c52a819626a52154e16984aefa31f",
+  "directory": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01",
+  "supervisor_pid": 2567712,
+  "sampling_seconds": 2,
+  "max_samples": 600,
+  "error": "Running as unit: pureline-matrix-host-cpu-0305011-01.service; invocation ID: c58fb01034df41b192a16238e3f6a384\n"
+}

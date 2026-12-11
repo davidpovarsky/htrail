@@ -1,0 +1,55 @@
+{
+  "selection": "Relevant kernel OOM and Pureline unit events only; full raw journal retained privately",
+  "records": [
+    {
+      "timestamp_us": 1796043315557382,
+      "timestamp_utc": "2026-11-30T12:55:15.557382+00:00",
+      "message": "tsc invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0"
+    },
+    {
+      "timestamp_us": 1796043381210573,
+      "timestamp_utc": "2026-11-30T12:56:21.210573+00:00",
+      "message": "CPU: 1 UID: 1001 PID: 228905 Comm: tsc Not tainted 6.17.0-1020-oracle #20-Ubuntu NONE "
+    },
+    {
+      "timestamp_us": 1796043381211361,
+      "timestamp_utc": "2026-11-30T12:56:21.211361+00:00",
+      "message": "active_anon:1352892 inactive_anon:1346972 isolated_anon:0\n active_file:3928 inactive_file:15981 isolated_file:0\n unevictable:8125 dirty:459 writeback:9\n slab_reclaimable:131605 slab_unreclaimable:115182\n mapped:99340 shmem:694955 pagetables:31939\n sec_pagetables:0 bounce:0\n kernel_misc_reclaimable:0\n free:20276 free_pcp:251 free_cma:20"
+    },
+    {
+      "timestamp_us": 1796043381211384,
+      "timestamp_utc": "2026-11-30T12:56:21.211384+00:00",
+      "message": "Node 0 active_anon:5411568kB inactive_anon:5387888kB active_file:15712kB inactive_file:63792kB unevictable:32500kB isolated(anon):0kB isolated(file):0kB mapped:397360kB dirty:1836kB writeback:36kB shmem:2779820kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:102400kB kernel_stack:36544kB shadow_call_stack:9172kB pagetables:127756kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB"
+    },
+    {
+      "timestamp_us": 1796043381211407,
+      "timestamp_utc": "2026-11-30T12:56:21.211407+00:00",
+      "message": "Node 0 DMA free:46496kB boost:0kB min:11432kB low:14512kB high:17592kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1608208kB inactive_anon:1163064kB active_file:2452kB inactive_file:21308kB unevictable:1852kB writepending:228kB present:3145728kB managed:3080064kB mlocked:1852kB bounce:0kB free_pcp:1004kB local_pcp:1004kB free_cma:80kB"
+    },
+    {
+      "timestamp_us": 1796043381211458,
+      "timestamp_utc": "2026-11-30T12:56:21.211458+00:00",
+      "message": "Node 0 Normal free:34608kB boost:2048kB min:35668kB low:44724kB high:53780kB reserved_highatomic:0KB free_highatomic:0KB active_anon:3803412kB inactive_anon:4224772kB active_file:13320kB inactive_file:42552kB unevictable:30648kB writepending:1644kB present:9437184kB managed:9133500kB mlocked:26648kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB"
+    },
+    {
+      "timestamp_us": 1796043381211683,
+      "timestamp_utc": "2026-11-30T12:56:21.211683+00:00",
+      "message": "Free swap  = 40kB"
+    },
+    {
+      "timestamp_us": 1796043381211705,
+      "timestamp_utc": "2026-11-30T12:56:21.211705+00:00",
+      "message": "Total swap = 4194300kB"
+    },
+    {
+      "timestamp_us": 1796043381220338,
+      "timestamp_utc": "2026-11-30T12:56:21.220338+00:00",
+      "message": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=sentinelx-cloud-core.service,mems_allowed=0,global_oom,task_memcg=/system.slice/pureline-poc.service,task=python,pid=2286897,uid=1002"
+    },
+    {
+      "timestamp_us": 1796043381220358,
+      "timestamp_utc": "2026-11-30T12:56:21.220358+00:00",
+      "message": "Out of memory: Killed process 2286897 (python) total-vm:651964kB, anon-rss:311568kB, file-rss:2552kB, shmem-rss:0kB, UID:1002 pgtables:964kB oom_score_adj:500"
+    }
+  ]
+}

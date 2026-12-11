@@ -1,0 +1,818 @@
+{
+  "schema": 1,
+  "record_type": "narrow-ui-task-acceptance",
+  "task_id": "1220968866517969",
+  "status": "PASS",
+  "closure_recommendation": "Complete only the named UI task; root owns completion",
+  "source_commit": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+  "published_release_source": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+  "current_integrated_ui_path_bindings": {
+    "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift": {
+      "current_sha256": "022cd9f3cc54d5a03df4ac750ce7ae9563896ae8dfe0cf60911e7021c0633f45",
+      "matches_integrated_current": true
+    },
+    "iosapp/Sources/PurelineRootConnectionView.swift": {
+      "current_sha256": "511328501fd132edad4f4606e535f7dcbfc374f3ab25bffa69af37e75a8d0940",
+      "matches_integrated_current": true
+    },
+    "iosapp/WireGuardUITests/PurelineConnectionUITests.swift": {
+      "current_sha256": "8494b0aec388c47d4ea8fa390c7f52126e26a7646e7be0ec9153607d0bca5500",
+      "matches_integrated_current": true
+    },
+    "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift": {
+      "current_sha256": "d70d67b81c6149c159391298791c178f39afb5dca4b7212c6f770d5baf97b86c",
+      "matches_integrated_current": true
+    },
+    "iosapp/WireGuardIntegration/App/Localizations/en.lproj/Pureline.strings": {
+      "current_sha256": "17f82b0105c2152aa3d460d1658a7b92e4ebac933abac25aa3d52f8705527b9c",
+      "matches_integrated_current": true
+    },
+    "iosapp/WireGuardIntegration/App/Localizations/he.lproj/Pureline.strings": {
+      "current_sha256": "0471762f166f067d66c633d8fb0c9385b8959c4df345dd8d80bf195f8938d3b1",
+      "matches_integrated_current": true
+    },
+    "docs/validation/APP_VPN_LIFECYCLE_2026-11-28.md": {
+      "current_sha256": "b055d530e64a8177f3459400233daff54100a821202a760fe66e76e3772807e1",
+      "matches_integrated_current": true
+    }
+  },
+  "current_integrated_binding_head": "cd79ef22cbdb977f316c804fe64abb7e9abbad2f",
+  "new_two_test_run": {
+    "raw_receipt_sha256": "d3c730be77d6ee0f671a87c3327138483205ffe661b369d828a825821ef2b40f",
+    "raw": {
+      "state": "test-command-completed",
+      "started_at": "2026-12-02T16:39:51.679726+00:00",
+      "scope": "exact two existing UI criteria; no source/build/archive/upload changes",
+      "reference_source": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+      "published_release_source": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+      "simulator": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+      "tests": [
+        "HTTrailUITests/PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection",
+        "HTTrailUITests/PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate"
+      ],
+      "source_manifest_sha256": "670722813af9d98b16a8468820a97eaa791abf0013844aa9bdb9deab437ae15e",
+      "driver_sha256": "900d7e5e2e3d8810ea99bb08676fabb743032b39a294e622639ceec5f4c096d2",
+      "pid": 58592,
+      "simulator_before": {
+        "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/44906CD2-5060-4DBA-B692-4A2D1099645F/data",
+        "dataPathSize": 2368856064,
+        "logPath": "/Users/m1/Library/Logs/CoreSimulator/44906CD2-5060-4DBA-B692-4A2D1099645F",
+        "udid": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+        "lastUsedAt": "2026-12-02T14:41:18Z",
+        "isAvailable": true,
+        "logPathSize": 270336,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB",
+        "state": "Shutdown",
+        "name": "Pureline-Hebrew-iPad-20261202-cab85"
+      },
+      "source_verified_count": 168,
+      "binary_identity_verified": true,
+      "boot": {
+        "command": [
+          "/usr/bin/xcrun",
+          "simctl",
+          "boot",
+          "44906CD2-5060-4DBA-B692-4A2D1099645F"
+        ],
+        "exit_code": 0,
+        "seconds": 1.398,
+        "log": "boot.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "bootstatus": {
+        "command": [
+          "/usr/bin/xcrun",
+          "simctl",
+          "bootstatus",
+          "44906CD2-5060-4DBA-B692-4A2D1099645F",
+          "-b"
+        ],
+        "exit_code": 0,
+        "seconds": 6.964,
+        "log": "bootstatus.log",
+        "log_sha256": "a66455d15114a068f6c83ff8d9768b70ee4a3dffd62937b4d80bf3d2a3a81c66"
+      },
+      "test": {
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/pureline-wireguard-app-20261127",
+          "--project",
+          "pureline",
+          "--profile",
+          "native-prospective80-7405261",
+          "--dependency-file",
+          "/Users/m1/builds/pureline-wireguard-app-20261127/Package.resolved",
+          "--dependency-file",
+          "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/DependencyPins/SwiftDraw.json",
+          "--need-gib",
+          "2",
+          "--margin-gib",
+          "2",
+          "--",
+          "-project",
+          "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+          "-scheme",
+          "HTTrailUITests",
+          "-configuration",
+          "Debug",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-disableAutomaticPackageResolution",
+          "-skipPackageUpdates",
+          "-jobs",
+          "4",
+          "ARCHS=arm64",
+          "ONLY_ACTIVE_ARCH=YES",
+          "CODE_SIGNING_ALLOWED=NO",
+          "COMPILER_INDEX_STORE_ENABLE=NO",
+          "-parallel-testing-enabled",
+          "NO",
+          "-collect-test-diagnostics",
+          "never",
+          "-destination",
+          "platform=iOS Simulator,id=44906CD2-5060-4DBA-B692-4A2D1099645F",
+          "-resultBundlePath",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85/TwoCriteria.xcresult",
+          "-only-testing:HTTrailUITests/PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection",
+          "-only-testing:HTTrailUITests/PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate",
+          "test-without-building"
+        ],
+        "exit_code": 0,
+        "seconds": 190.082,
+        "log": "test-without-building.log",
+        "log_sha256": "a08a43091fa2ff447f8ae6a54ca044039e2987cc173fbeacea0410d51eba475e"
+      },
+      "compile_action_lines": [],
+      "xcresult_summary": {
+        "command": [
+          "/usr/bin/xcrun",
+          "xcresulttool",
+          "get",
+          "test-results",
+          "summary",
+          "--path",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85/TwoCriteria.xcresult",
+          "--format",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.206,
+        "log": "test-summary.json",
+        "log_sha256": "a682f85e6c4c22b87552ad1572a7e53efe67ffda8c7b11534628ff3cb5384ce2"
+      },
+      "xcresult_tests": {
+        "command": [
+          "/usr/bin/xcrun",
+          "xcresulttool",
+          "get",
+          "test-results",
+          "tests",
+          "--path",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85/TwoCriteria.xcresult",
+          "--format",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.043,
+        "log": "test-results.json",
+        "log_sha256": "84504f835f2569b09d16c753381595ce9f4c973483234cdf07dbc659f1499e3b"
+      },
+      "attachments": {
+        "command": [
+          "/usr/bin/xcrun",
+          "xcresulttool",
+          "export",
+          "attachments",
+          "--path",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85/TwoCriteria.xcresult",
+          "--output-path",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85/attachments"
+        ],
+        "exit_code": 0,
+        "seconds": 0.084,
+        "log": "attachments-export.log",
+        "log_sha256": "efb58eee1f545cb70cf3e03d07531299f2e01a4968508d55611128f22db2d8db"
+      },
+      "source_unchanged": true,
+      "binaries_unchanged": true,
+      "test_exit_zero": true,
+      "shutdown": {
+        "command": [
+          "/usr/bin/xcrun",
+          "simctl",
+          "shutdown",
+          "44906CD2-5060-4DBA-B692-4A2D1099645F"
+        ],
+        "exit_code": 0,
+        "seconds": 3.628,
+        "log": "shutdown.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "finished_at": "2026-12-02T16:43:14.632630+00:00"
+    },
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+            "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+            "modelName": "iPad Pro 13-inch (M5)",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 2,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796229784.751,
+      "passedTests": 2,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796229618.882,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - HTTrailUITests",
+      "topInsights": [],
+      "totalTestCount": 2
+    },
+    "tests": {
+      "devices": [
+        {
+          "architecture": "arm64",
+          "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+          "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+          "modelName": "iPad Pro 13-inch (M5)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        }
+      ],
+      "testNodes": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "duration": "29s",
+                      "durationInSeconds": 29.563678979873657,
+                      "name": "testConnectedTunnelAndUnavailableFilterRemainSeparate()",
+                      "nodeIdentifier": "PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    }
+                  ],
+                  "name": "PurelineConnectionUITests",
+                  "nodeIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineConnectionUITests",
+                  "nodeType": "Test Suite",
+                  "result": "Passed"
+                },
+                {
+                  "children": [
+                    {
+                      "duration": "17s",
+                      "durationInSeconds": 17.020069003105164,
+                      "name": "testAdvancedCaptureRemainsSeparateFromPrimaryConnection()",
+                      "nodeIdentifier": "PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    }
+                  ],
+                  "name": "PurelineFullAppConnectionUITests",
+                  "nodeIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineFullAppConnectionUITests",
+                  "nodeType": "Test Suite",
+                  "result": "Passed"
+                }
+              ],
+              "name": "HTTrailUITests",
+              "nodeIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests",
+              "nodeType": "UI test bundle",
+              "result": "Passed"
+            }
+          ],
+          "name": "HTTrailUITests",
+          "nodeType": "Test Plan",
+          "result": "Passed"
+        }
+      ],
+      "testPlanConfigurations": [
+        {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      ]
+    },
+    "attachments": [
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+            "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+            "exportedFileName": "144B4A78-7045-4800-BFCD-FAAD88F83494.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-tunnel-without-filter-verification-UI-preview_0_3C5329D7-A0A2-422B-9C8F-127918F500E4.png",
+            "timestamp": 1796229753.962
+          }
+        ],
+        "testIdentifier": "PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate()",
+        "testIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+            "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+            "exportedFileName": "A9FECA68-ABB7-4B65-9C80-1EF817762756.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-full-app-advanced-tools_0_21021D22-FD23-4C3C-970E-78BC36405459.png",
+            "timestamp": 1796229781.932
+          }
+        ],
+        "testIdentifier": "PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection()",
+        "testIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection"
+      }
+    ]
+  },
+  "visual_review": {
+    "schema": 1,
+    "reviewer": "native_release",
+    "source": "actual exported XCTest screenshots, viewed through SentinelX media",
+    "physical_vpn_claim": false,
+    "images": [
+      {
+        "file": "attachments/144B4A78-7045-4800-BFCD-FAAD88F83494.png",
+        "sha256": "c59ee95c2ffdaa876a2f37fcd60fc8fe1c31b495cb5820fdc254d8eef2317c56",
+        "finding": "Visible simulation banner, Remote server selection and explanation, VPN connected with one Disconnect control, separate Filtering could not be verified explanation, IPv4 default route configured and IPv6 server route not verified, profiles/certificates and diagnostics navigation. No clipping of these tested criteria."
+      },
+      {
+        "file": "attachments/A9FECA68-ABB7-4B65-9C80-1EF817762756.png",
+        "sha256": "5896a1d6c175d122806f8a0a0ab037435f477d6b6840271c53be663e632e2d9a",
+        "finding": "Advanced tools sheet visibly contains Capture and Compose tabs, a Done button, and the product connection home behind it. Test then closes the sheet and confirms exactly one hittable primary connection control. Capture was not started; no claim that Capture traffic was exercised."
+      }
+    ],
+    "review_recorded_at": "2026-12-02T16:47:44.687248+00:00"
+  },
+  "retention": {
+    "schema": 1,
+    "owner": "native_release",
+    "status": "PASS",
+    "started_at": "2026-12-02T16:47:44.682628+00:00",
+    "local_deleted": false,
+    "objects": {
+      "evidence": {
+        "schema": 1,
+        "at": "2026-12-02T16:48:31.752918+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/native-ui-criteria-44843bf-20261202.tar.gz",
+        "remote": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-criteria-44843bf/native-ui-criteria-44843bf-20261202.tar.gz",
+        "bytes": 4020899,
+        "sha256": "2787ef570dfeaaaee8438cccb5b9e15b0b787a11d3e67f2ac0dbfb636f8d6eb5",
+        "local_deleted": false
+      }
+    },
+    "qualification": {
+      "status": "PASS",
+      "at": "2026-12-02T16:47:44.687248+00:00",
+      "raw_receipt_sha256": "d3c730be77d6ee0f671a87c3327138483205ffe661b369d828a825821ef2b40f",
+      "summary_sha256": "a682f85e6c4c22b87552ad1572a7e53efe67ffda8c7b11534628ff3cb5384ce2",
+      "tests_sha256": "84504f835f2569b09d16c753381595ce9f4c973483234cdf07dbc659f1499e3b",
+      "actual_tests": [
+        {
+          "id": "PurelineConnectionUITests/testConnectedTunnelAndUnavailableFilterRemainSeparate()",
+          "result": "Passed"
+        },
+        {
+          "id": "PurelineFullAppConnectionUITests/testAdvancedCaptureRemainsSeparateFromPrimaryConnection()",
+          "result": "Passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "source_unchanged": true,
+      "binaries_unchanged": true,
+      "compile_actions": 0,
+      "owned_simulator_shutdown": true,
+      "visual_review_sha256": "d2b77b8d56214a7870c8958d1dc06170ac3f3bf58ed14f81326df1e0251c3e73",
+      "physical_vpn_acceptance": false
+    },
+    "source_entries": 89,
+    "source_bytes": 4978336,
+    "free_before": 59935555584,
+    "source_entry_manifest_sha256": "22d114e610f39434da9010c8eebebdd6ddbe2e909484e9944a41c3a6dcd11978",
+    "restore_entries": 91,
+    "operations": [
+      {
+        "name": "archive-status",
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "status"
+        ],
+        "log_sha256": "c1ad24886a752e7c625d330435751023c9fa53b591e43a107f5e4c8d161585bc"
+      },
+      {
+        "name": "package",
+        "exit_code": 0,
+        "command": [
+          "/usr/bin/tar",
+          "-c",
+          "--format",
+          "pax",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/native-ui-criteria-44843bf-20261202.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts",
+          "pureline-ui-criteria-20261202-convcab85",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-fixes-20261128",
+          "ui-contrast-ad70e8e",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention",
+          "source-entry-manifest.json",
+          "restore-recipe.md"
+        ],
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "restore",
+        "exit_code": 0,
+        "command": [
+          "/usr/bin/tar",
+          "-x",
+          "-p",
+          "--acls",
+          "--xattrs",
+          "-z",
+          "-f",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/native-ui-criteria-44843bf-20261202.tar.gz",
+          "-C",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/restore-check"
+        ],
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "put",
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-criteria-44843bf",
+          "--source",
+          "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/native-ui-criteria-44843bf-20261202.tar.gz"
+        ],
+        "log_sha256": "5da79294014ee34565c97b17fcc6033b0c0d557b1803bba1b6994c59863af69f"
+      }
+    ],
+    "restore_verified": true,
+    "packed": {
+      "path": "/Users/m1/builds/_artifacts/pureline-ui-criteria-20261202-convcab85-retention/native-ui-criteria-44843bf-20261202.tar.gz",
+      "bytes": 4020899,
+      "sha256": "2787ef570dfeaaaee8438cccb5b9e15b0b787a11d3e67f2ac0dbfb636f8d6eb5"
+    },
+    "free_after": 59993997312,
+    "finished_at": "2026-12-02T16:48:31.764321+00:00"
+  },
+  "prior_r3": {
+    "source": "44843bf9c56437d553c3dbaa07cebc8438824f97",
+    "raw_receipt_sha256": "944c529cac8bb4bc331cc84ec2e37ef27baf818710f6f95fe2f7165985c81106",
+    "ipad_summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+            "deviceName": "Pureline-Hebrew-iPad-20261202-cab85",
+            "modelName": "iPad Pro 13-inch (M5)",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796223394.279,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796223364.604,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - HTTrailUITests",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "iphone_summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9",
+            "deviceName": "Pureline-Hebrew-iPhone-20261202-cab85-r3",
+            "modelName": "iPhone 17",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 4,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796223540.195,
+      "passedTests": 4,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796223432.802,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - HTTrailUITests",
+      "topInsights": [],
+      "totalTestCount": 4
+    },
+    "retention": {
+      "schema": 1,
+      "at": "2026-12-02T15:06:31.045709+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "source": "/Users/m1/builds/_artifacts/pureline-native-20261202-convcab85-evidence/native-ui-44843bf-20261202.tar.gz",
+      "remote": "dev_archive_crypt:evidence/Pureline/conv-cab85dc4595447eb8efc17881a36b56b/native-ui-44843bf/native-ui-44843bf-20261202.tar.gz",
+      "bytes": 33394390,
+      "sha256": "ab0e743f4f59671bc641974d858d7ee9a9d7509c23bda86e18e775530fe01188",
+      "local_deleted": false
+    },
+    "visual_review": {
+      "iPad_setup": {
+        "file": "r3/iPad-attachments/6099872E-BEEF-4DFD-8E8A-C58F0AFB923F.png",
+        "sha256": "0a64ecd5e35712141b64ec9334304bc05e0e8fa8dfb5ae28401bb8f07b0b052b"
+      },
+      "iPhone_home": {
+        "file": "r3/iPhone-attachments/23D68B71-5C01-4735-BB34-CBAED7536C7E.png",
+        "sha256": "72b9f753e4a53a43908484194d8f24cdbb18c2aa6089b062c14c2f75fc3f672d"
+      },
+      "iPhone_setup": {
+        "file": "r3/iPhone-attachments/F9239699-7676-4ADF-8513-5202C3FD24E7.png",
+        "sha256": "0ac25a38a6776071f3e8e6deeff13c14688555ac55d74a35964c4b14e6dd27b9"
+      },
+      "iPhone_large_text": {
+        "file": "r3/iPhone-attachments/0BA79CE2-F439-4B35-AE37-CF5B64D8D98A.png",
+        "sha256": "6b04fad201da827cb7079f75ec17ea5e413078035ff22a9314841c51d2d42e65"
+      },
+      "notes": [
+        "Reviewed actual test screenshots: Hebrew RTL home, native setup sheet and wrapped prerequisite explanation.",
+        "Maximum accessibility size is a scrolling layout; test confirms safety detail and profile navigation remain reachable.",
+        "No landscape, VoiceOver, physical PacketTunnel, network switching or universal filtering claim."
+      ]
+    }
+  },
+  "reused_nov28": {
+    "source": "ad70e8ed01ada17d0d39f12aaaebc24424933719",
+    "test": "PurelineConnectionUITests/testTransitionStatesAreDistinctAndHaveOneCentralControl",
+    "not_rerun": true,
+    "receipt_sha256": "d342d0b0e8dc078bcbe8d24d8bf5449d0447459f2483975d575779bdbe76ae4e",
+    "log_sha256": "b942d0a0074feba8deb66f0b450365b9bb90e2c9a49b8f3fca4129703434c629",
+    "attachments": [
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+            "deviceName": "Pureline-WireGuard-QA-20261127",
+            "exportedFileName": "BC74E8A6-D6BE-4221-AC01-3F2069C86F7F.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-reconnecting-UI-preview_0_77440225-0862-41EB-B200-EFC11E939631.png",
+            "timestamp": 1795897284.207
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+            "deviceName": "Pureline-WireGuard-QA-20261127",
+            "exportedFileName": "F0792AF1-D940-43A2-B676-112A66C52412.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-disconnecting-UI-preview_0_DBA8EACE-21E3-4F2D-A3AF-4FABF639C899.png",
+            "timestamp": 1795897277.215
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+            "deviceName": "Pureline-WireGuard-QA-20261127",
+            "exportedFileName": "E1056FE1-97DB-4DD3-A837-00769AA093EC.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-connecting-UI-preview_0_01DF9B21-C7BE-40AF-BF36-56070D6F8615.png",
+            "timestamp": 1795897270.158
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+            "deviceName": "Pureline-WireGuard-QA-20261127",
+            "exportedFileName": "A79DEAFA-A871-467C-A1E0-6A29ADE08E22.png",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "Pureline-disconnected-UI-preview_0_D5B26C5D-9BC5-4D5B-8E11-44E3361C83CA.png",
+            "timestamp": 1795897263.148
+          }
+        ],
+        "testIdentifier": "PurelineConnectionUITests/testTransitionStatesAreDistinctAndHaveOneCentralControl()",
+        "testIdentifierURL": "test://com.apple.xcode/HTTrailiOS/HTTrailUITests/PurelineConnectionUITests/testTransitionStatesAreDistinctAndHaveOneCentralControl"
+      }
+    ],
+    "inventory": [
+      {
+        "path": "ui.log",
+        "bytes": 204758,
+        "sha256": "b942d0a0074feba8deb66f0b450365b9bb90e2c9a49b8f3fca4129703434c629"
+      },
+      {
+        "path": "run.py",
+        "bytes": 1809,
+        "sha256": "b1a0afe54817f4621e091d914f06bb10f744fc9a4d9258cd85edaf6508b14abf"
+      },
+      {
+        "path": "runner.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "export.log",
+        "bytes": 828,
+        "sha256": "004354aab68846ec6402b585b5d01828ae096d6c023f2dbba583fa98c5eb610f"
+      },
+      {
+        "path": "stage.json",
+        "bytes": 204,
+        "sha256": "8541dea0c004d00d71713201f0b6aab675e10900d85d4e8e690d1af36cb90899"
+      },
+      {
+        "path": "receipt.json",
+        "bytes": 283,
+        "sha256": "d342d0b0e8dc078bcbe8d24d8bf5449d0447459f2483975d575779bdbe76ae4e"
+      },
+      {
+        "path": "attachments/BC74E8A6-D6BE-4221-AC01-3F2069C86F7F.png",
+        "bytes": 281635,
+        "sha256": "4ff0346604e6f1201fb660b0f99721bf287d98adb119e54093a0f8488f5f5a3d"
+      },
+      {
+        "path": "attachments/E1056FE1-97DB-4DD3-A837-00769AA093EC.png",
+        "bytes": 281842,
+        "sha256": "c6a2df01753a7dffb66ff19b1e861fc64981787875393bf5035745e59468a5ea"
+      },
+      {
+        "path": "attachments/A79DEAFA-A871-467C-A1E0-6A29ADE08E22.png",
+        "bytes": 280644,
+        "sha256": "ab4e5dc0d6872444ab967aeff9bf08033724ef552c4271baae8c3e49fc630c82"
+      },
+      {
+        "path": "attachments/F0792AF1-D940-43A2-B676-112A66C52412.png",
+        "bytes": 285530,
+        "sha256": "23e919a1674e197390cac19ed90933a4c94f73372923e71b3081502d69fce249"
+      },
+      {
+        "path": "attachments/manifest.json",
+        "bytes": 2139,
+        "sha256": "ceb2af6c9dfa69fefafa37b9a241181d5929ba49d791d6c855d8eaa38ca8d148"
+      }
+    ],
+    "equivalence": {
+      "private var connectionSection": {
+        "byte_equal": false,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "c138dce7b16c4f8e38634541e7b3ab400d5f0c67cfd405dfee19445ff270ff6c",
+        "current_sha256": "1b6f8eb1bdae3129d8856a249b965b17ca2404086334af1b3933f4cb803f054c"
+      },
+      "private var primaryTitle": {
+        "byte_equal": false,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "9e8267bb9d1951aa13989eedd6a2a4d3845ac8e669e1c24912e33f0258a2e2bf",
+        "current_sha256": "9613764b0b94e7c5daeeca9c5a8fcc43d8a26b5a6b95848f4366cb741ded464d"
+      },
+      "private var primaryDisabled": {
+        "byte_equal": true,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "98f05a266b9a8635d58c4b741fa597a77721ddd360180122e7bb85b3150d49bb",
+        "current_sha256": "98f05a266b9a8635d58c4b741fa597a77721ddd360180122e7bb85b3150d49bb"
+      },
+      "private func primaryAction": {
+        "byte_equal": true,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "81c90fe4d94b5c61735845f6bcbb7f271228a58810c1dc6d0cc1475cfb32cd89",
+        "current_sha256": "81c90fe4d94b5c61735845f6bcbb7f271228a58810c1dc6d0cc1475cfb32cd89"
+      },
+      "private func openAdvanced": {
+        "byte_equal": true,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "69d71dd0dc97d108eb47d1b5d1f6754fed7359a87929081b09bb164eb1a835fd",
+        "current_sha256": "69d71dd0dc97d108eb47d1b5d1f6754fed7359a87929081b09bb164eb1a835fd"
+      },
+      "private struct PurelineAdvancedToolsSheet": {
+        "byte_equal": false,
+        "equal_after_literal_localization_wrappers": true,
+        "old_sha256": "13e0863d1635a98bb6e01c6defa3014cd68c3b3b2f698eca0054b961990362e8",
+        "current_sha256": "39eab2d6acf21e49ede3d7035c083d2794c7eba62d57db2091c6268c56cee327"
+      }
+    }
+  },
+  "supplementary_dec1": {
+    "source": "7778ba3741ddfb1e1869cc771ddbe44bba6eb8a9",
+    "not_rerun": true,
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+            "deviceName": "Pureline-WireGuard-QA-20261127",
+            "modelName": "iPad Pro 13-inch (M5)",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 5,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "HTTrailUITests · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796085035.597,
+      "passedTests": 5,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796084830.269,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - HTTrailUITests",
+      "topInsights": [],
+      "totalTestCount": 5
+    },
+    "source_diff": "diff --git a/iosapp/Sources/PurelineRootConnectionView.swift b/iosapp/Sources/PurelineRootConnectionView.swift\nindex 3b6eb56..4f48194 100644\n--- a/iosapp/Sources/PurelineRootConnectionView.swift\n+++ b/iosapp/Sources/PurelineRootConnectionView.swift\n@@ -12,3 +12,2 @@ struct RootTabView: View {\n     @State private var presented: Destination?\n-    @State private var localReadiness: CaptureStartReadiness?\n     @State private var checkingLocal = false\n@@ -16,5 +15,12 @@ struct RootTabView: View {\n \n-    private enum Destination: String, Identifiable {\n-        case advanced, localSetup\n-        var id: String { rawValue }\n+    private enum Destination: Identifiable {\n+        case advanced\n+        case localSetup(CaptureStartReadiness)\n+\n+        var id: String {\n+            switch self {\n+            case .advanced: return \"advanced\"\n+            case .localSetup: return \"localSetup\"\n+            }\n+        }\n     }\n@@ -37,16 +43,14 @@ struct RootTabView: View {\n                 PurelineAdvancedToolsSheet()\n-            case .localSetup:\n-                if let readiness = localReadiness {\n-                    CaptureSetupGateSheet(\n-                        readiness: readiness, targetLabel: PurelineL10n.text(\"On this device\"),\n-                        isChecking: checkingLocal,\n-                        onInstallProfile: {\n-                            if let url = model.captureProfileInstallURL() { openURL(url) }\n-                        },\n-                        onRecheck: { Task { await connectLocal() } },\n-                        onOpenSettings: {\n-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }\n-                        }\n-                    )\n-                }\n+            case .localSetup(let readiness):\n+                PurelineLocalSetupSheet(\n+                    readiness: readiness, isChecking: checkingLocal,\n+                    isPreview: coordinator.previewName != nil,\n+                    onInstallProfile: {\n+                        if let url = model.captureProfileInstallURL() { openURL(url) }\n+                    },\n+                    onRecheck: { Task { await connectLocal() } },\n+                    onOpenSettings: {\n+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }\n+                    }\n+                )\n             }\n@@ -88,2 +92,9 @@ struct RootTabView: View {\n         guard !checkingLocal else { return }\n+        #if DEBUG\n+        if coordinator.previewName != nil {\n+            presented = .localSetup(.evaluate(\n+                vpnConfigurationInstalled: false, certificateTrusted: false))\n+            return\n+        }\n+        #endif\n         checkingLocal = true\n@@ -92,6 +103,6 @@ struct RootTabView: View {\n         await model.checkCATrust()\n-        localReadiness = CaptureStartReadiness.evaluate(\n+        let readiness = CaptureStartReadiness.evaluate(\n             vpnConfigurationInstalled: vpn.hasConfiguration,\n             certificateTrusted: model.caTrusted)\n-        presented = .localSetup\n+        presented = .localSetup(readiness)\n     }\n@@ -112,4 +123,3 @@ struct RootTabView: View {\n         guard readiness.canStart else {\n-            localReadiness = readiness\n-            presented = .localSetup\n+            presented = .localSetup(readiness)\n             return\n@@ -179 +189,84 @@ private struct PurelineAdvancedToolsSheet: View {\n }\n+\n+\n+private struct PurelineLocalSetupSheet: View {\n+    let readiness: CaptureStartReadiness\n+    let isChecking: Bool\n+    let isPreview: Bool\n+    let onInstallProfile: () -> Void\n+    let onRecheck: () -> Void\n+    let onOpenSettings: () -> Void\n+\n+    @Environment(\\.dismiss) private var dismiss\n+    @Environment(\\.colorScheme) private var colorScheme\n+\n+    var body: some View {\n+        NavigationStack {\n+            Form {\n+                if isPreview {\n+                    Section {\n+                        Label(PurelineL10n.text(\"Setup actions are unavailable in this UI preview.\"),\n+                              systemImage: \"testtube.2\").foregroundStyle(.orange)\n+                    }\n+                }\n+                Section(PurelineL10n.text(\"Before connecting\")) {\n+                    requirement(\"Local VPN profile\",\n+                                satisfied: !readiness.contains(.vpnProfileMissing),\n+                                detail: \"Install and approve the local HTTrail VPN profile in Settings.\",\n+                                success: \"Installed\")\n+                    if readiness.contains(.vpnProfileMissing) {\n+                        Button(PurelineL10n.text(\"Install local profile\"), action: onInstallProfile)\n+                            .accessibilityIdentifier(\"pureline.local-setup.install\")\n+                            .disabled(isChecking || isPreview)\n+                    }\n+                    requirement(\"Local certificate trust\",\n+                                satisfied: !readiness.contains(.certificateUntrusted),\n+                                detail: \"Enable full trust for the local HTTrail root certificate.\",\n+                                success: \"Trusted\")\n+                    if readiness.contains(.certificateUntrusted) {\n+                        Button(PurelineL10n.text(\"Open Settings\"), action: onOpenSettings)\n+                            .accessibilityIdentifier(\"pureline.local-setup.settings\")\n+                            .disabled(isChecking || isPreview)\n+                    }\n+                }\n+                Section {\n+                    Text(PurelineL10n.text(\"After installing the local profile, approve it in Settings → General → VPN & Device Management. Then enable full trust in Settings → General → About → Certificate Trust Settings.\"))\n+                    Text(PurelineL10n.text(\"The local certificate is separate from the remote server certificate. Each filtering mode uses its own VPN profile.\"))\n+                        .foregroundStyle(.secondary)\n+                }\n+                Section {\n+                    Button(action: onRecheck) {\n+                        HStack {\n+                            if isChecking { ProgressView() }\n+                            Text(PurelineL10n.text(isChecking ? \"Checking local requirements…\" : \"Re-check and connect\"))\n+                        }\n+                    }\n+                    .disabled(isChecking || isPreview)\n+                    .accessibilityIdentifier(\"pureline.local-setup.recheck\")\n+                } footer: {\n+                    Text(PurelineL10n.text(\"Local filtering handles HTTP/HTTPS traffic that follows the system proxy on this device. Starting this mode does not send images to the remote filtering server.\"))\n+                }\n+            }\n+            .navigationTitle(PurelineL10n.text(\"Local filtering setup\"))\n+            .navigationBarTitleDisplayMode(.inline)\n+            .toolbarColorScheme(colorScheme, for: .navigationBar)\n+            .toolbar {\n+                ToolbarItem(placement: .confirmationAction) {\n+                    Button(PurelineL10n.text(\"Done\")) { dismiss() }\n+                }\n+            }\n+        }\n+    }\n+\n+    private func requirement(_ title: String, satisfied: Bool, detail: String, success: String) -> some View {\n+        VStack(alignment: .leading, spacing: 6) {\n+            Label(PurelineL10n.text(title),\n+                  systemImage: satisfied ? \"checkmark.circle.fill\" : \"exclamationmark.triangle.fill\")\n+                .foregroundStyle(satisfied ? Color.green : Color.orange)\n+                .font(.headline)\n+            Text(PurelineL10n.text(satisfied ? success : detail))\n+                .font(.subheadline).foregroundStyle(.secondary)\n+        }\n+        .padding(.vertical, 4)\n+    }\n+}\ndiff --git a/iosapp/WireGuardIntegration/App/PurelineConnectionView.swift b/iosapp/WireGuardIntegration/App/PurelineConnectionView.swift\nindex 1ead34c..4c4b934 100644\n--- a/iosapp/WireGuardIntegration/App/PurelineConnectionView.swift\n+++ b/iosapp/WireGuardIntegration/App/PurelineConnectionView.swift\n@@ -266,2 +266,3 @@ struct PurelineConnectionView: View {\n                     Button(PurelineL10n.text(\"Set up local filtering\"), systemImage: \"doc.badge.gearshape\", action: onLocalSetup)\n+                        .accessibilityIdentifier(\"pureline.connection.local-setup\")\n                     Text(PurelineL10n.text(\"Approve the local VPN and CA profile in Settings, and enable full certificate trust before connecting.\"))\n@@ -277,2 +278,3 @@ struct PurelineConnectionView: View {\n         .navigationTitle(PurelineL10n.text(\"Profiles and certificates\"))\n+        .toolbarColorScheme(colorScheme, for: .navigationBar)\n     }\n@@ -301,2 +303,3 @@ struct PurelineConnectionDiagnosticsView: View {\n     @ObservedObject var coordinator: PurelineVPNCoordinator\n+    @Environment(\\.colorScheme) private var colorScheme\n     var body: some View {\n@@ -328,2 +331,3 @@ struct PurelineConnectionDiagnosticsView: View {\n         .navigationTitle(PurelineL10n.text(\"Connection diagnostics\"))\n+        .toolbarColorScheme(colorScheme, for: .navigationBar)\n     }\ndiff --git a/iosapp/WireGuardUITests/PurelineConnectionUITests.swift b/iosapp/WireGuardUITests/PurelineConnectionUITests.swift\nindex 3ae8963..4d27b30 100644\n--- a/iosapp/WireGuardUITests/PurelineConnectionUITests.swift\n+++ b/iosapp/WireGuardUITests/PurelineConnectionUITests.swift\n@@ -213,2 +213,27 @@ final class PurelineHebrewConnectionUITests: XCTestCase {\n     }\n+\n+    @MainActor\n+    func testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites() {\n+        let app = launch(\"disconnected\", mode: \"local\")\n+        defer { app.terminate() }\n+        let profiles = app.buttons[\"pureline.connection.profiles\"]\n+        for _ in 0..<6 where !profiles.isHittable { app.swipeUp() }\n+        XCTAssertTrue(profiles.isHittable)\n+        profiles.tap()\n+        let setup = app.buttons[\"pureline.connection.local-setup\"]\n+        for _ in 0..<8 where !setup.isHittable { app.swipeUp() }\n+        XCTAssertTrue(setup.isHittable)\n+        setup.tap()\n+        XCTAssertTrue(app.navigationBars[\"הגדרת סינון במכשיר\"].waitForExistence(timeout: 5))\n+        XCTAssertTrue(app.staticTexts[\"פרופיל VPN מקומי\"].exists)\n+        XCTAssertTrue(app.staticTexts[\"אמון בתעודה המקומית\"].exists)\n+        XCTAssertFalse(app.buttons[\"pureline.local-setup.install\"].isEnabled)\n+        let distinction = app.staticTexts.containing(NSPredicate(format: \"label CONTAINS %@\", \"התעודה המקומית נפרדת מתעודת השרת המרוחק\")).firstMatch\n+        for _ in 0..<5 where !distinction.isHittable { app.swipeUp() }\n+        XCTAssertTrue(distinction.isHittable)\n+        let recheck = app.buttons[\"pureline.local-setup.recheck\"]\n+        for _ in 0..<4 where !recheck.isHittable { app.swipeUp() }\n+        XCTAssertFalse(recheck.isEnabled)\n+        capture(app, \"Pureline-Hebrew-local-setup\")\n+    }\n }\n",
+    "scope_note": "Coordinator unchanged. Current ConnectionView adds setup identifier and navigation color-scheme handling; new local setup is separately covered by r3. Existing English stale/retry classes unchanged. Dec1 screenshots remain at their original retained local paths; they are not part of the new4,020,899B object."
+  },
+  "profile_decision": {
+    "path": "docs/validation/APP_VPN_LIFECYCLE_2026-11-28.md",
+    "heading": "Why two saved profiles remain",
+    "sha256": "b055d530e64a8177f3459400233daff54100a821202a760fe66e76e3772807e1",
+    "decision": "Preserve the existing local and remote saved profiles, certificates and key references behind one serialized coordinator and one primary connection control; no migration or deletion"
+  },
+  "boundaries": {
+    "physical_network_extension": false,
+    "physical_device": "iPad unavailable; waiting for device",
+    "capture_traffic_exercised": false,
+    "landscape_or_voiceover_claim": false,
+    "release_rebuild_or_upload": false,
+    "old_results_counted_as_new": false
+  }
+}

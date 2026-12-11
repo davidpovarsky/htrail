@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-30T12:19:27.581439+00:00",
+  "unit": "pureline-fp16-repaired-prepare-20261130-01.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "cgroup_absent": true,
+  "sessions": 0,
+  "forwards": 0
+}

@@ -1,0 +1,5 @@
+[ WARN:0@1.429] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+{"stage": "new-independent", "complete": 10, "total": 34}
+{"stage": "new-independent", "complete": 20, "total": 34}
+{"stage": "new-independent", "complete": 30, "total": 34}
+{"passed": true, "accuracy_pct": 94.1176, "by_label": {"allow": {"n": 18, "correct_complete": 17, "success_pct": 94.4444, "errors_or_incomplete": 0}, "block": {"n": 16, "correct_complete": 15, "success_pct": 93.75, "errors_or_incomplete": 0}}, "confusion": {"TP": 15, "TN": 17, "FP": 1, "FN": 1, "errors_or_incomplete": 0}, "latency": {"p50_ms": 1597.975, "p95_ms": 7895.91}}

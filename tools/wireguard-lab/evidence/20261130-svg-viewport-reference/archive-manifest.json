@@ -1,0 +1,108 @@
+{
+  "archived_utc": "2026-11-30T12:51:13.077686+00:00",
+  "files": [
+    {
+      "bytes": 320,
+      "path": "independent-reference/process-receipt-1.json",
+      "sha256": "9a7d4b2bbeb97ce4e9b39ef5c884229f7a768edf4a265718e9b1dc8cbf78e348"
+    },
+    {
+      "bytes": 11246,
+      "path": "independent-reference/process-receipt-fresh-1.json",
+      "sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd"
+    },
+    {
+      "bytes": 8596,
+      "path": "independent-reference/process-receipt-fresh-2.json",
+      "sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1"
+    },
+    {
+      "bytes": 3842,
+      "path": "independent-reference/source-manifest.json",
+      "sha256": "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003"
+    },
+    {
+      "bytes": 908,
+      "path": "independent-viewport-reference/build-receipt.json",
+      "sha256": "bf32ccc959983df203b986d5574717666206c432935db7bdf62ca60634a4018a"
+    },
+    {
+      "bytes": 425,
+      "path": "independent-viewport-reference/plan.json",
+      "sha256": "f8075db16e3f271ae3523c57dcb44767ae4b7f5285deac03544d159b820e4c85"
+    },
+    {
+      "bytes": 3308,
+      "path": "independent-viewport-reference/process-receipt.json",
+      "sha256": "db887969f2f4f50f8ad53d97f95989542124f72e51401f307a62fd4b9552edab"
+    },
+    {
+      "bytes": 415,
+      "path": "independent-viewport-reference/process-start.json",
+      "sha256": "e1776726e197c690d332dc475311569d2df1d4c2dff191f4263bf60b8f04b10e"
+    },
+    {
+      "bytes": 89,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/bridge-attempt-02.log",
+      "sha256": "f72b5dc3df5e7d755fb257bbb3d786eeccf3cc2f0bba2cbfe4423a5b58908f63"
+    },
+    {
+      "bytes": 109,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/bridge-receipt-attempt-02.json",
+      "sha256": "91176ea2361bba3105b03069199767e34ca1b654f592db3f37e72759c747cdd1"
+    },
+    {
+      "bytes": 109,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/bridge-receipt.json",
+      "sha256": "f194281103eef84a12dc719f6705f29ac591f42a3dfdd80b2b5bff835e54e641"
+    },
+    {
+      "bytes": 89,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/bridge.log",
+      "sha256": "8dcf27049081692b55c9855ae13bfdccacf15dd7bbadbe202537c7e06816d4c0"
+    },
+    {
+      "bytes": 4723,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/mac-runner-attempt-02.py",
+      "sha256": "c9c2e233d2e0b5be02479eb418ebca1493b44b8764506e4b89dbfc98d18cf3ec"
+    },
+    {
+      "bytes": 5912,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/mac-runner.py",
+      "sha256": "2d1a2d0b1a18c44a47611781cf6b3734f2580592444b261500efd7cf62baa2ef"
+    },
+    {
+      "bytes": 995,
+      "path": "oracle-runner-evidence/pureline-svg-reference-20261130/reference-completion.json",
+      "sha256": "671791b391ad1f906f6e6401e6f18d5a24fa9f48a172c15d4bef32955075f751"
+    },
+    {
+      "bytes": 2750,
+      "path": "oracle-runner-evidence/pureline-svg-viewport-calibration-20261130/bridge.log",
+      "sha256": "646c3cf8ebff5318f0ff86244d5cbd987122a814112f843da859d9a5fb286681"
+    },
+    {
+      "bytes": 20032,
+      "path": "oracle-runner-evidence/pureline-svg-viewport-calibration-20261130/mac-runner.py",
+      "sha256": "89d3417acfd816e1c70293e27be52bcda4fc0970861a9187b5c25013b146805f"
+    },
+    {
+      "bytes": 3308,
+      "path": "oracle-runner-evidence/pureline-svg-viewport-calibration-20261130/process-receipt.json",
+      "sha256": "db887969f2f4f50f8ad53d97f95989542124f72e51401f307a62fd4b9552edab"
+    },
+    {
+      "bytes": 21095,
+      "path": "reference-archive-link.json",
+      "sha256": "83f1ef0e27c169946f9f0d69dd0edf34540a8e6e0e6be6e669c26450d1f30e12"
+    },
+    {
+      "bytes": 12481,
+      "path": "reference-complete-v1.json",
+      "sha256": "c7f3598978353ac3bc08423e8382ad677ddead15105cbd91af107f4b26ae8b61"
+    }
+  ],
+  "reference_complete_sha256": "c7f3598978353ac3bc08423e8382ad677ddead15105cbd91af107f4b26ae8b61",
+  "reference_source_commit": "9be0a51eb3665f7c8980158e85679f99970a7ee9",
+  "schema": 1
+}

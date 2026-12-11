@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source_sha256": "24f77a7f3238a7e06a02d3096336d825efa5b64ae0e9ae253d3e04491cddaf5d",
+  "python_source_compiled": true,
+  "generated_clients_compiled": 7,
+  "generated_cleanup_compiled": true,
+  "servers_started": 0,
+  "network_requests": 0,
+  "model_calls": 0,
+  "cases": [
+    {
+      "label": "headerless",
+      "mime": null,
+      "encoding": null,
+      "positive": true,
+      "encoded_bytes": 6322,
+      "encoded_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+    },
+    {
+      "label": "text-plain",
+      "mime": "text/plain",
+      "encoding": null,
+      "positive": true,
+      "encoded_bytes": 6322,
+      "encoded_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+    },
+    {
+      "label": "gzip",
+      "mime": "application/octet-stream",
+      "encoding": "gzip",
+      "positive": true,
+      "encoded_bytes": 6031,
+      "encoded_sha256": "9b45f31628691ff6d1b7b54718147c21b4bab33c6a80409f2df0cf67f32b4cd7"
+    },
+    {
+      "label": "double-gzip",
+      "mime": "text/plain",
+      "encoding": "gzip, gzip",
+      "positive": true,
+      "encoded_bytes": 6054,
+      "encoded_sha256": "d30c66179e59e6f6526f69a308b9ead192d3be80b224c05008298d75cd3f75cb"
+    },
+    {
+      "label": "deflate-html",
+      "mime": "text/html",
+      "encoding": "deflate",
+      "positive": true,
+      "encoded_bytes": 6021,
+      "encoded_sha256": "09cd0079261b3219fd51acf331a3afa85b1c44d88bebe2de6ba16ce4f5031f0e"
+    },
+    {
+      "label": "gzip-css",
+      "mime": null,
+      "encoding": "gzip",
+      "positive": false,
+      "encoded_bytes": 84,
+      "encoded_sha256": "5217e25d4367f63119eb707f4fae0f59ee04684b86b9a6d918e36d09c03a0d57"
+    },
+    {
+      "label": "identity-script",
+      "mime": "application/javascript",
+      "encoding": null,
+      "positive": false,
+      "encoded_bytes": 42,
+      "encoded_sha256": "3953104e3fbd63d3c0caa7a31789a809467eb40f95de42db76660a27340a75b2"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{"passed": false, "methods": 11, "failures": 5, "errors": 8, "real_model_calls": 0, "network_requests": 0, "pinned_eager_task_factory": true, "finished_utc": "2026-11-29T04:09:13.713649+00:00"}
+EFEFEEFEFEEE.F.
+======================================================================
+ERROR: test_actual_byte_split_headerless_image_withholds_headers_and_original (__main__.PrefixHookControls.test_actual_byte_split_headerless_image_withholds_headers_and_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 93, in test_actual_byte_split_headerless_image_withholds_headers_and_original
+    flow,stream=await self.transfer(ORIGINAL)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 420, in state_wait_for_response_headers
+    if (yield from self.check_invalid(False)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 660, in check_invalid
+    elif self.context.options.validate_inbound_headers:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: validate_inbound_headers
+
+======================================================================
+ERROR: test_brotli_misdeclared_image_and_exact_encoded_nonimage (__main__.PrefixHookControls.test_brotli_misdeclared_image_and_exact_encoded_nonimage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 113, in test_brotli_misdeclared_image_and_exact_encoded_nonimage
+    await self.transfer(brotli.compress(ORIGINAL),encoding='br',chunk=1)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 420, in state_wait_for_response_headers
+    if (yield from self.check_invalid(False)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 660, in check_invalid
+    elif self.context.options.validate_inbound_headers:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: validate_inbound_headers
+
+======================================================================
+ERROR: test_critical_destination_wrong_mime_is_inspected (__main__.PrefixHookControls.test_critical_destination_wrong_mime_is_inspected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 104, in test_critical_destination_wrong_mime_is_inspected
+    await self.transfer(ORIGINAL,destination='script',accept='application/javascript',mime='text/css',chunk=65536)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 420, in state_wait_for_response_headers
+    if (yield from self.check_invalid(False)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 660, in check_invalid
+    elif self.context.options.validate_inbound_headers:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: validate_inbound_headers
+
+======================================================================
+ERROR: test_empty_destination_cannot_exempt_misdeclared_raster (__main__.PrefixHookControls.test_empty_destination_cannot_exempt_misdeclared_raster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 100, in test_empty_destination_cannot_exempt_misdeclared_raster
+    await self.transfer(ORIGINAL,destination='empty',accept='*/*',mime='application/javascript',chunk=7)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 420, in state_wait_for_response_headers
+    if (yield from self.check_invalid(False)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 660, in check_invalid
+    elif self.context.options.validate_inbound_headers:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: validate_inbound_headers
+
+======================================================================
+ERROR: test_gzip_misdeclared_image_uses_decoded_bounded_inspection (__main__.PrefixHookControls.test_gzip_misdeclared_image_uses_decoded_bounded_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 108, in test_gzip_misdeclared_image_uses_decoded_bounded_inspection
+    await self.transfer(gzip.compress(ORIGINAL),encoding='gzip',chunk=1)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 420, in state_wait_for_response_headers
+    if (yield from self.check_invalid(False)):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 660, in check_invalid
+    elif self.context.options.validate_inbound_headers:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: validate_inbound_headers
+
+======================================================================
+ERROR: test_normal_css_stream_keeps_exact_bytes (__main__.PrefixHookControls.test_normal_css_stream_keeps_exact_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 122, in test_normal_css_stream_keeps_exact_bytes
+    await self.transfer(raw,mime='text/css',accept='text/css',destination='style',chunk=65536)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 418, in state_wait_for_response_headers
+    if not event.end_stream and (yield from self.check_body_size(False)):
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 112, in check_size
+    return (yield from original_check(stream, request))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 575, in check_body_size
+    self.context.options.stream_large_bodies
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: stream_large_bodies
+
+======================================================================
+ERROR: test_normal_gzip_javascript_preserves_wire_representation (__main__.PrefixHookControls.test_normal_gzip_javascript_preserves_wire_representation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 127, in test_normal_gzip_javascript_preserves_wire_representation
+    await self.transfer(raw,mime='application/javascript',accept='application/javascript',encoding='gzip',chunk=17)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 86, in transfer
+    await self.drive(stream.server_state(transport.ResponseData(1,body[start:start+chunk])))
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 71, in drive
+    for command in generator:
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 214, in prefix_body
+    yield from finish_prefix(stream, result, data[consumed:], final=final)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 180, in finish_prefix
+    yield from original_response_headers(stream, header)
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 153, in original_response_headers
+    yield from original_headers(stream, event)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 418, in state_wait_for_response_headers
+    if not event.end_stream and (yield from self.check_body_size(False)):
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/downstream/http_body_bounds.py", line 112, in check_size
+    return (yield from original_check(stream, request))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/http/__init__.py", line 575, in check_body_size
+    self.context.options.stream_large_bodies
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/optmanager.py", line 192, in __getattr__
+    raise AttributeError("No such option: %s" % attr)
+AttributeError: No such option: stream_large_bodies
+
+======================================================================
+ERROR: test_prefix_capacity_is_bounded_and_wakeups_reap_all (__main__.PrefixHookControls.test_prefix_capacity_is_bounded_and_wakeups_reap_all)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1982, in _run_once
+    logger.warning('Executing %s took %.3f seconds',
+  File "/usr/lib/python3.12/logging/__init__.py", line 1551, in warning
+    self._log(WARNING, msg, args, **kwargs)
+  File "/usr/lib/python3.12/logging/__init__.py", line 1684, in _log
+    self.handle(record)
+  File "/usr/lib/python3.12/logging/__init__.py", line 1700, in handle
+    self.callHandlers(record)
+  File "/usr/lib/python3.12/logging/__init__.py", line 1762, in callHandlers
+    hdlr.handle(record)
+  File "/usr/lib/python3.12/logging/__init__.py", line 1028, in handle
+    self.emit(record)
+  File "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/log.py", line 221, in emit
+    self.master.event_loop.call_soon_threadsafe(
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 840, in call_soon_threadsafe
+    self._check_closed()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+======================================================================
+FAIL: test_actual_byte_split_headerless_image_withholds_headers_and_original (__main__.PrefixHookControls.test_actual_byte_split_headerless_image_withholds_headers_and_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 95, in _callTearDown
+    self._callAsync(self.asyncTearDown)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 53, in asyncTearDown
+    self.assertFalse(self.addon.reserved_images)
+AssertionError: {'e53feb8c-e700-4cf7-bf94-5a13f20f271e': ('63dd58dc-9215-4c59-8b53-c89da24740bd', 7452442.517307752)} is not false
+
+======================================================================
+FAIL: test_brotli_misdeclared_image_and_exact_encoded_nonimage (__main__.PrefixHookControls.test_brotli_misdeclared_image_and_exact_encoded_nonimage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 95, in _callTearDown
+    self._callAsync(self.asyncTearDown)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 53, in asyncTearDown
+    self.assertFalse(self.addon.reserved_images)
+AssertionError: {'387f197e-6727-4301-8f7d-4c7549831741': ('5f793e6c-c702-4d2e-b5b2-b4573009addc', 7452442.527140769)} is not false
+
+======================================================================
+FAIL: test_empty_destination_cannot_exempt_misdeclared_raster (__main__.PrefixHookControls.test_empty_destination_cannot_exempt_misdeclared_raster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 95, in _callTearDown
+    self._callAsync(self.asyncTearDown)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 53, in asyncTearDown
+    self.assertFalse(self.addon.reserved_images)
+AssertionError: {'168648ab-9f93-4c12-b7f7-0638c5c28d17': ('43cce5ee-a836-4691-b717-db7b55b1f687', 7452442.538308354)} is not false
+
+======================================================================
+FAIL: test_gzip_misdeclared_image_uses_decoded_bounded_inspection (__main__.PrefixHookControls.test_gzip_misdeclared_image_uses_decoded_bounded_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 95, in _callTearDown
+    self._callAsync(self.asyncTearDown)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 53, in asyncTearDown
+    self.assertFalse(self.addon.reserved_images)
+AssertionError: {'bd6f2bb3-a21f-4cb0-b75b-8ee90dde3e45': ('f3cf0700-aec3-4cdb-968d-7cb7c525920d', 7452442.543805026)} is not false
+
+======================================================================
+FAIL: test_synthetic_misdeclared_and_compressed_body_uses_same_gate (__main__.PrefixHookControls.test_synthetic_misdeclared_and_compressed_body_uses_same_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-headerless-mime-20261129/tools/filter-quality/check_mime_prefix_hooks.py", line 166, in test_synthetic_misdeclared_and_compressed_body_uses_same_gate
+    self.assertEqual(flow.response.raw_content,SAFE)
+AssertionError: b'\x1f\x8b\x08\x00\x00\x00\x00\x00\x04\xff\x0[209 chars]\x00' != b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00[156 chars]\x82'
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.047s
+
+FAILED (failures=5, errors=8)

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T16:52:30Z",
+  "run_url": "https://github.com/davidpovarsky/htrail/actions/runs/46922112668",
+  "head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+  "workflow": ".github/workflows/build-ios-unsigned.yml",
+  "event": "pull_request",
+  "first_attempt": {
+    "run_id": 46922112668,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "updated_at": "2026-12-02T16:19:47Z",
+    "job": {
+      "id": 143606308190,
+      "run_id": 46922112668,
+      "workflow_name": "Build Unsigned iOS IPA",
+      "head_branch": "codex/pureline-wireguard-integrated-20261127",
+      "run_url": "https://api.github.com/repos/davidpovarsky/htrail/actions/runs/46922112668",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTWing88AAAAhb5pdXg",
+      "head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+      "url": "https://api.github.com/repos/davidpovarsky/htrail/actions/jobs/143606308190",
+      "html_url": "https://github.com/davidpovarsky/htrail/actions/runs/46922112668/job/143606308190",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-02T16:04:45Z",
+      "started_at": "2026-12-02T16:04:45Z",
+      "completed_at": "2026-12-02T16:19:46Z",
+      "name": "build",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143606308190",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    }
+  },
+  "annotations": {
+    "observed_at": "2026-12-02T16:27 UTC",
+    "method": "Unauthenticated read-only GET to public GitHub REST API",
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143606308190",
+    "http_status": 200,
+    "id": 143606308190,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "output": {
+      "title": null,
+      "summary": null,
+      "text": null,
+      "annotations_count": 2,
+      "annotations_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143606308190/annotations"
+    },
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/davidpovarsky/htrail/blob/60521c1ed99c6d2314ba475d8c5a5fe6757f8f47/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/davidpovarsky/htrail/blob/60521c1ed99c6d2314ba475d8c5a5fe6757f8f47/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ]
+  },
+  "root_owned_retry": {
+    "requested_at": "2026-12-02T16:36:43Z",
+    "requested_once": true,
+    "observer_only": "native_release",
+    "state": "queued",
+    "api_run_attempt": 1,
+    "new_job_id": null,
+    "latest_jobs_empty": true,
+    "no_additional_retry": true,
+    "observed_queue_seconds": 947
+  },
+  "scope_note": "Unsigned CI source60521c1 differs from signed candidate62efe474 by source-bound reporting/tool preparation; no assertion that this CI compiled702."
+}

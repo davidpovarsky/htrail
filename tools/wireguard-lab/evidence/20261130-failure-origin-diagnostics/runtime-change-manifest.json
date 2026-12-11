@@ -1,0 +1,23 @@
+{
+  "baseline_runtime_identity": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "models_loaded": 0,
+  "network_requests": 0,
+  "new_files": [],
+  "runtime_identity": "670fb88422b83a94edf97f3b84232291946f6fef8f53d0400f84880bdb963fff",
+  "schema": 1,
+  "source_changes": {
+    "downstream/process_pool.py": {
+      "after": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+      "before": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905"
+    },
+    "downstream/pureline_addon_candidate.py": {
+      "after": "0f9bab848a51b4737778fa1a4727a35f9c0b2f6ba12ee84a6c57fb0d44020a08",
+      "before": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0"
+    },
+    "downstream/pureline_addon_v2.py": {
+      "after": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+      "before": "c9dc37a5bc0bc637a233e51018efdf4e5787c97af1311988bf6d4d5d6a2ec761"
+    }
+  },
+  "worker_service_and_protocol_unchanged": true
+}

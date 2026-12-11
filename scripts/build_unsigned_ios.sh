@@ -70,6 +70,7 @@ xcodebuild \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY='' \
   DEVELOPMENT_TEAM='' \
+  PURELINE_SVG_SOURCE_PACKAGES_DIR="$DERIVED_DATA/SourcePackages" \
   build \
   2>&1 | tee "$LOG_DIR/xcodebuild.log"
 status=${PIPESTATUS[0]}

@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "owner": "native_release",
+  "record_type": "terminal-unsigned-ci-attempt2",
+  "observed_outcome": "FAIL",
+  "run_id": 46922112668,
+  "run_attempt": 2,
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "run_updated_at": "2026-12-02T16:56:53Z",
+  "run_url": "https://github.com/davidpovarsky/htrail/actions/runs/46922112668",
+  "event": "pull_request",
+  "workflow": ".github/workflows/build-ios-unsigned.yml",
+  "reported_head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+  "actual_checkout": {
+    "sha": "593012dca315a3bba5d92c1f69410564f7af2e47",
+    "tree": "857830920a4229ad3d7ad174af883167d460a613",
+    "parents": [
+      "09dfa21d5b27557e77d181d7aa31888d749aa91c",
+      "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47"
+    ],
+    "same_tree_as_reported_head": true
+  },
+  "job": {
+    "id": 143634060152,
+    "run_id": 46922112668,
+    "workflow_name": "Build Unsigned iOS IPA",
+    "head_branch": "codex/pureline-wireguard-integrated-20261127",
+    "run_url": "https://api.github.com/repos/davidpovarsky/htrail/actions/runs/46922112668",
+    "run_attempt": 2,
+    "node_id": "CR_kwDOTWing88AAAAhcUHTeA",
+    "head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+    "url": "https://api.github.com/repos/davidpovarsky/htrail/actions/jobs/143634060152",
+    "html_url": "https://github.com/davidpovarsky/htrail/actions/runs/46922112668/job/143634060152",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-02T16:53:32Z",
+    "started_at": "2026-12-02T16:53:35Z",
+    "completed_at": "2026-12-02T16:56:52Z",
+    "name": "build",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-02T16:53:37Z",
+        "completed_at": "2026-12-02T16:53:40Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-02T16:53:40Z",
+        "completed_at": "2026-12-02T16:53:42Z"
+      },
+      {
+        "name": "Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-02T16:53:42Z",
+        "completed_at": "2026-12-02T16:53:54Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-02T16:53:54Z",
+        "completed_at": "2026-12-02T16:53:56Z"
+      },
+      {
+        "name": "Verify pinned classifier source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-02T16:53:56Z",
+        "completed_at": "2026-12-02T16:53:56Z"
+      },
+      {
+        "name": "Set up pinned WireGuard Go",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-02T16:53:56Z",
+        "completed_at": "2026-12-02T16:54:20Z"
+      },
+      {
+        "name": "Expose pinned Go to Xcode",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-02T16:54:20Z",
+        "completed_at": "2026-12-02T16:54:20Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-02T16:54:20Z",
+        "completed_at": "2026-12-02T16:54:21Z"
+      },
+      {
+        "name": "Select Xcode",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-02T16:54:21Z",
+        "completed_at": "2026-12-02T16:54:26Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-02T16:54:26Z",
+        "completed_at": "2026-12-02T16:54:27Z"
+      },
+      {
+        "name": "Install XcodeGen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-02T16:54:27Z",
+        "completed_at": "2026-12-02T16:54:36Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-02T16:54:36Z",
+        "completed_at": "2026-12-02T16:54:37Z"
+      },
+      {
+        "name": "Set up model conversion Python",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-02T16:54:37Z",
+        "completed_at": "2026-12-02T16:54:38Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-02T16:54:38Z",
+        "completed_at": "2026-12-02T16:54:39Z"
+      },
+      {
+        "name": "Cache SwiftPM and converted MobileCLIP",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-02T16:54:39Z",
+        "completed_at": "2026-12-02T16:54:40Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-02T16:54:40Z",
+        "completed_at": "2026-12-02T16:54:41Z"
+      },
+      {
+        "name": "Prepare build scripts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-02T16:54:41Z",
+        "completed_at": "2026-12-02T16:54:41Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-02T16:54:41Z",
+        "completed_at": "2026-12-02T16:54:42Z"
+      },
+      {
+        "name": "Prepare verified image-filter models",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 19,
+        "started_at": "2026-12-02T16:54:42Z",
+        "completed_at": "2026-12-02T16:56:27Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 20,
+        "started_at": "2026-12-02T16:56:27Z",
+        "completed_at": "2026-12-02T16:56:27Z"
+      },
+      {
+        "name": "Build unsigned IPA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21,
+        "started_at": "2026-12-02T16:56:27Z",
+        "completed_at": "2026-12-02T16:56:27Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-02T16:56:27Z",
+        "completed_at": "2026-12-02T16:56:29Z"
+      },
+      {
+        "name": "Collect diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-02T16:56:29Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 24,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Verify embedded classifier products",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 25,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 26,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Verify unsigned IPA exists",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 28,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Upload unsigned IPA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 29,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 30,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Upload app bundle and dSYMs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 31,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:39Z"
+      },
+      {
+        "name": "Live Activity · refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 32,
+        "started_at": "2026-12-02T16:56:39Z",
+        "completed_at": "2026-12-02T16:56:42Z"
+      },
+      {
+        "name": "Upload build diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 33,
+        "started_at": "2026-12-02T16:56:42Z",
+        "completed_at": "2026-12-02T16:56:43Z"
+      },
+      {
+        "name": "Post Cache SwiftPM and converted MobileCLIP",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 63,
+        "started_at": "2026-12-02T16:56:43Z",
+        "completed_at": "2026-12-02T16:56:43Z"
+      },
+      {
+        "name": "Post Set up model conversion Python",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 64,
+        "started_at": "2026-12-02T16:56:43Z",
+        "completed_at": "2026-12-02T16:56:43Z"
+      },
+      {
+        "name": "Post Set up pinned WireGuard Go",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 65,
+        "started_at": "2026-12-02T16:56:43Z",
+        "completed_at": "2026-12-02T16:56:43Z"
+      },
+      {
+        "name": "Post Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 66,
+        "started_at": "2026-12-02T16:56:43Z",
+        "completed_at": "2026-12-02T16:56:45Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 67,
+        "started_at": "2026-12-02T16:56:45Z",
+        "completed_at": "2026-12-02T16:56:48Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/htrail/check-runs/143634060152",
+    "labels": [
+      "macos-latest"
+    ],
+    "runner_id": 1000028396,
+    "runner_name": "GitHub Actions 1000028396",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "failure": {
+    "step": "Prepare verified image-filter models",
+    "at": "2026-12-02T16:56:27.676368Z",
+    "message": "Qualified native asset staging failed: Model file identity mismatch",
+    "exit_code": 1,
+    "failed_file_identified": false,
+    "model_bytes_or_manifest_relaxed": false
+  },
+  "conversion_check": {
+    "model": "MobileCLIP2-S2",
+    "samples": 10,
+    "minimumImageEmbeddingCosine": 0.9998938020431135,
+    "sameTopCategorySamples": 10,
+    "maximumAbsoluteEmbeddingDifference": 0.004003971815109253,
+    "meanAbsoluteEmbeddingDifference": 0.0004088090441655368,
+    "maximumScoreDifference": 0.0008919004067799163,
+    "finite": true,
+    "normalizationVerified": true,
+    "softmaxVerified": true,
+    "passed": true,
+    "verificationContext": {
+      "computeUnits": "CPU_ONLY",
+      "defaultProductPolicy": "iOS27AndLaterCPUOnly",
+      "upstreamVerifierSHA256": "e55600060d8aa63b8944b46fba24aa7f90064c582c90b6574bcb95c6a6703b09",
+      "upstreamConverterSHA256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d",
+      "upstreamExitCode": 0,
+      "fixtureCountRequired": 10,
+      "thresholdsUnchanged": true,
+      "hostPlatform": "macOS-26.7.2-arm64-arm-64bit"
+    }
+  },
+  "diagnostic_artifact": {
+    "id": 15632827463,
+    "name": "HTTrail-ios-diagnostics-20",
+    "size_in_bytes": 7652,
+    "url": "https://api.github.com/repos/davidpovarsky/htrail/actions/artifacts/15632827463",
+    "archive_download_url": "https://api.github.com/repos/davidpovarsky/htrail/actions/artifacts/15632827463/zip",
+    "expired": false,
+    "created_at": "2026-12-02T16:56:44Z",
+    "expires_at": "2027-01-01T16:56:42Z",
+    "updated_at": "2026-12-02T16:56:44Z",
+    "digest": "sha256:aecc1e6de7533a04f3eae7b2b23acaba72900c50b9e23d2b080fd4358b3f20c1",
+    "workflow_run": {
+      "id": 46922112668,
+      "repository_id": 1298704259,
+      "head_repository_id": 1298704259,
+      "head_branch": "codex/pureline-wireguard-integrated-20261127",
+      "head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47"
+    }
+  },
+  "diagnostic_inventory": [
+    {
+      "name": "build/unsigned-ios/diagnostics/Package.resolved",
+      "bytes": 2295
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics/build-settings.txt",
+      "bytes": 683
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics/file-inventory.txt",
+      "bytes": 4424
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics/show-destinations.txt",
+      "bytes": 473
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics/toolchain.txt",
+      "bytes": 270
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics/xcodebuild-list.txt",
+      "bytes": 442
+    },
+    {
+      "name": "build/unsigned-ios/diagnostics.zip",
+      "bytes": 4047
+    },
+    {
+      "name": ".model-cache/conversion-verification.json",
+      "bytes": 859
+    }
+  ],
+  "diagnostic_contents_limitation": "The eight-file artifact has toolchain/project diagnostics and conversion-verification.json but no converted model-package inventory or bytes. It cannot identify the mismatching file.",
+  "read_only_source_review": {
+    "prepare_script": "scripts/prepare_image_filter_models.sh",
+    "behavior": "On a cold cache, converts MobileCLIP, verifies10fixtures, copies its generated package, bank and manifest, then invokes the supplemental stager. The stager also validates all three model inventories and original bank/manifest identities.",
+    "asset_checker": "scripts/pureline_native_assets.py",
+    "verify_raw_order": [
+      "MobileCLIP2S2ImageEncoder",
+      "NudeNet320n",
+      "PurelineYOLOXNanoDecoded416",
+      "originalVendorPromptSHA256",
+      "originalVendorManifestSHA256"
+    ],
+    "inference": "Fresh generated CoreML serialization may differ from frozen qualified source bytes. Exact affected file is not present in retained CI diagnostics, so this is a source-based explanation to investigate, not an observed file-level diagnosis.",
+    "repair_direction": "Reuse the exact already-qualified immutable model package/bank/manifest in cold CI, keep all existing identity checks; do not substitute numerical fixture pass for byte identity."
+  },
+  "release702_effect": "No702 archive/IPA/source/model bytes changed or reuploaded; its prior delivery remains PASS.",
+  "retry_ownership": {
+    "root_targeted_retry_count": 1,
+    "native_dispatch_or_retry_count": 0,
+    "additional_retry_issued": false
+  },
+  "followup_state": "Native lane assigned a minimal immutable qualified-asset retrieval repair; code review required before another CI execution. Previous one-retry authorization exhausted."
+}

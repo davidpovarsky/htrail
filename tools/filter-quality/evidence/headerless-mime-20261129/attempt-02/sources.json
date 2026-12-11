@@ -1,0 +1,22 @@
+[
+  {
+    "path": "tools/filter-quality/downstream/mime_prefix.py",
+    "sha256": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b"
+  },
+  {
+    "path": "tools/filter-quality/downstream/http_body_bounds.py",
+    "sha256": "c8233c2b55347e357089f4a0652822949867420a4cb9c1a7b4ec782bc5986688"
+  },
+  {
+    "path": "tools/filter-quality/downstream/pureline_addon_v2.py",
+    "sha256": "2167c082bfd4ae1e3dec3bcd5484e0bcd8ae5d402167571adcca816a00f2d982"
+  },
+  {
+    "path": "tools/filter-quality/check_mime_prefix.py",
+    "sha256": "be2fca56c21302812ceeb1d5438af65dfc545e91914331075503eeb27f7440d9"
+  },
+  {
+    "path": "tools/filter-quality/check_mime_prefix_hooks.py",
+    "sha256": "9960c0d1b31070a3acfa40b1aaf512eac7d8a57ac1ffd15b4924e5571b80dc48"
+  }
+]

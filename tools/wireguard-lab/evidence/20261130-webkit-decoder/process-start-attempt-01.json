@@ -1,0 +1,11 @@
+{
+  "pid": 81280,
+  "command": [
+    "/Users/m1/builds/pureline-network-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels",
+    "--plan",
+    "/Users/m1/builds/pureline-network-calibration-20261130/plan.json",
+    "--output",
+    "/Users/m1/builds/pureline-network-calibration-20261130/render-attempt-01"
+  ],
+  "binary_sha256": "fb5273fcee34c53d6bf67a7bc8a310e9a460cd89851d47223389e039f16c7359"
+}

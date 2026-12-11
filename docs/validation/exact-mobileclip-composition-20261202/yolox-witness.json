@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-02T17:55:43.220496+00:00",
+  "status": "SHA256_VERIFIED_WITNESS",
+  "source": "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/GeneratedNativeModels/PurelineYOLOXNanoDecoded416.mlpackage",
+  "destination": "/mnt/development/projects/pureline-ci-qualified-mobileclip-20261202-convcab85/yolox-verifier-witness",
+  "files": [
+    {
+      "path": "Data/com.apple.CoreML/model.mlmodel",
+      "bytes": 167247,
+      "sha256": "530539728fa65ecf4b7a41b74536587e31a70cbb54e24eea5c216d24b44a794b"
+    },
+    {
+      "path": "Data/com.apple.CoreML/weights/weight.bin",
+      "bytes": 3674688,
+      "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+    },
+    {
+      "path": "Manifest.json",
+      "bytes": 617,
+      "sha256": "eda40b7827dfb6c3d551164374445e62c0a2254850da2da6b560b7cef41bd22e"
+    }
+  ],
+  "modelInferenceCalls": 0,
+  "archiveWriteCalls": 0
+}

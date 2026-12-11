@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "candidate",
+  "generation": "ownership-dfaef1b-01-ownership",
+  "unit": "pureline-acceptance-ownership-dfaef1b-01-ownership.service",
+  "phase": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership",
+  "runtime": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/runtime",
+  "runtime_manifest": "4323901a0aa489b704d49112a6b150293b5ba0cc8f978c24e1a8dc5d6c55f5fa",
+  "base_port": 18820,
+  "http3_mode": "tcp",
+  "config_sha256": "8ed64c7c5cb013480b57e089b88a51506bdecfeea853d421282c36898f579199",
+  "source": "dfaef1be6b0f693fff83cd5a5bcd869c60574d01",
+  "cancellation_observer_sha256": "9b201c6f774ec8d748350d984a0c8de655acb239e4bf08d69a6838f4f829123a",
+  "exit_recorder_sha256": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946",
+  "cpu_quota_percent": 150,
+  "cpu_weight": 1000,
+  "memory_max_bytes": 2147483648,
+  "memory_high_bytes": 1610612736,
+  "oom_score_adjust": 700,
+  "oom_policy": "stop",
+  "started_at": "2026-11-29T01:43:17.822539+00:00"
+}

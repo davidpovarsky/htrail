@@ -1,0 +1,49 @@
+{
+  "canonical_head_at_archive": "217c00025ae2d97d4bde8c99f24cf7d794ad9fd2",
+  "canonical_source_files": [
+    {
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "7632f74d5372105b24cd3b55129026bf64733967ccb28016be0438d245d5c530"
+    },
+    {
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "46c7e841ac3124591eb6159e59bf29d36731e98fb7ed7100b2c1740330b210b2"
+    },
+    {
+      "path": "deploy/pureline-wireguard-20261129/prepare_verified_release.py",
+      "sha256": "cf40f121de4303d84e1555c2eb57fc583e44fa099d68c092fe499a29de8200d0"
+    },
+    {
+      "path": "docs/validation/SHARED_HOST_AND_PUBLIC_TRANSPORT_PLAN_2026-11-29.md",
+      "sha256": "1467f701cb227df0625f4d07557fddb001a493a55cf00663746b31ce5956b8dd"
+    }
+  ],
+  "incident_directory": "tools/filter-quality/evidence/oracle-global-oom-20261130-1256",
+  "incident_files": [
+    {
+      "bytes": 580,
+      "path": "current-service.json",
+      "sha256": "d6cfae731a11b5f9a3c83d4e479c5d5145834043aa279c96876e70bbfd292486"
+    },
+    {
+      "bytes": 3448,
+      "path": "kernel-selected.json",
+      "sha256": "6dcaf9d3476535f4b8b7e81b1e2322c665719baa0f5e99f0929d7e88c433c032"
+    },
+    {
+      "bytes": 1072,
+      "path": "provenance.json",
+      "sha256": "04ae855afb8992b72c12b32cab29988a3b88e04bed8604313ddd9e3e99867052"
+    },
+    {
+      "bytes": 3683,
+      "path": "systemd-selected.json",
+      "sha256": "c9b189315ebc3f6a7f12546f3b56cbab5c05f02b3ce714d2775c9f40e6546350"
+    }
+  ],
+  "incident_manifest_sha256": "0bafcd03a0c89524a3b24c1b643fe0976cac6cd427c647c566069ae731b2cde7",
+  "incident_raw_files_modified_or_duplicated": false,
+  "original_draft_bytes": 12072,
+  "original_draft_sha256": "6cba5faffd91982a357160e6be79ad737fef7486d331c3c255bf676a78f42d6a",
+  "schema": 1
+}

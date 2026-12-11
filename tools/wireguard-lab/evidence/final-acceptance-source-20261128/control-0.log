@@ -1,0 +1,127 @@
+test_exact_floor_is_allowed (check_lab_host_guard.GuardTests.test_exact_floor_is_allowed) ... ok
+test_immediate_low_memory_and_sticky_failure (check_lab_host_guard.GuardTests.test_immediate_low_memory_and_sticky_failure) ... ok
+test_inactive_is_no_action_and_retained_process_is_failure (check_lab_host_guard.GuardTests.test_inactive_is_no_action_and_retained_process_is_failure) ... ok
+test_missing_or_nonfinite_host_fields_fail (check_lab_host_guard.GuardTests.test_missing_or_nonfinite_host_fields_fail) ... ok
+test_owned_transient_identity_captured (check_lab_host_guard.GuardTests.test_owned_transient_identity_captured) ... ERROR
+test_pid_reuse_or_new_main_pid_refuses_stop (check_lab_host_guard.GuardTests.test_pid_reuse_or_new_main_pid_refuses_stop) ... ok
+test_pressure_dip_resets_sustained_clock (check_lab_host_guard.GuardTests.test_pressure_dip_resets_sustained_clock) ... ok
+test_production_and_mismatched_phase_refused (check_lab_host_guard.GuardTests.test_production_and_mismatched_phase_refused) ... ERROR
+test_sampling_gap_and_clock_reversal_fail (check_lab_host_guard.GuardTests.test_sampling_gap_and_clock_reversal_fail) ... ok
+test_stop_targets_only_its_exact_unit (check_lab_host_guard.GuardTests.test_stop_targets_only_its_exact_unit) ... ok
+test_sustained_full_pressure_requires_ten_seconds (check_lab_host_guard.GuardTests.test_sustained_full_pressure_requires_ten_seconds) ... ok
+test_wrong_fragment_or_cgroup_cannot_be_owned (check_lab_host_guard.GuardTests.test_wrong_fragment_or_cgroup_cannot_be_owned) ... ERROR
+test_arguments_results_and_accepted_ack_exception_are_unchanged (check_final_acceptance_contract.ObserverTests.test_arguments_results_and_accepted_ack_exception_are_unchanged) ... ok
+test_non_ack_error_and_task_cancel_are_not_relabelled (check_final_acceptance_contract.ObserverTests.test_non_ack_error_and_task_cancel_are_not_relabelled) ... ok
+test_cache_claim_needs_every_real_parent_hit_and_zero_inspections (check_final_acceptance_contract.ReceiptTests.test_cache_claim_needs_every_real_parent_hit_and_zero_inspections) ... ok
+test_client_reset_without_worker_ack_fails (check_final_acceptance_contract.ReceiptTests.test_client_reset_without_worker_ack_fails) ... ok
+test_critical_p95_and_maximum_have_independent_fixed_gates (check_final_acceptance_contract.ReceiptTests.test_critical_p95_and_maximum_have_independent_fixed_gates) ... ok
+test_duplicate_requires_one_actual_completed_inspection_without_restart (check_final_acceptance_contract.ReceiptTests.test_duplicate_requires_one_actual_completed_inspection_without_restart) ... ok
+test_exit_recorder_filters_environment_and_refuses_production (check_final_acceptance_contract.ReceiptTests.test_exit_recorder_filters_environment_and_refuses_production) ... ERROR
+test_fixed_cold_and_primed_targets_are_not_relaxed (check_final_acceptance_contract.ReceiptTests.test_fixed_cold_and_primed_targets_are_not_relaxed) ... ok
+test_full_correct_matrix_and_all_sixty_critical_requests_pass (check_final_acceptance_contract.ReceiptTests.test_full_correct_matrix_and_all_sixty_critical_requests_pass) ... ok
+test_protocol_requires_both_real_generation_ack_rows (check_final_acceptance_contract.ReceiptTests.test_protocol_requires_both_real_generation_ack_rows) ... ok
+test_real_matched_ack_with_all_released_ownership_passes (check_final_acceptance_contract.ReceiptTests.test_real_matched_ack_with_all_released_ownership_passes) ... ok
+test_safe_placeholder_is_never_a_gallery_completion_pass (check_final_acceptance_contract.ReceiptTests.test_safe_placeholder_is_never_a_gallery_completion_pass) ... ok
+test_shutdown_requires_both_pool_and_native_close_proof (check_final_acceptance_contract.ReceiptTests.test_shutdown_requires_both_pool_and_native_close_proof) ... ok
+test_staged_identity_rejects_changed_extra_or_missing_bytes (check_final_acceptance_contract.ReceiptTests.test_staged_identity_rejects_changed_extra_or_missing_bytes) ... ok
+test_stale_duplicate_boolean_and_late_acks_fail (check_final_acceptance_contract.ReceiptTests.test_stale_duplicate_boolean_and_late_acks_fail) ... ok
+test_transport_unsafe_unknown_or_missing_rows_stop_later_phases (check_final_acceptance_contract.ReceiptTests.test_transport_unsafe_unknown_or_missing_rows_stop_later_phases) ... ok
+test_unaccepted_terminal_recovery_or_retained_charge_fails (check_final_acceptance_contract.ReceiptTests.test_unaccepted_terminal_recovery_or_retained_charge_fails) ... ok
+test_capture_failure_after_start_still_attempts_verified_owned_cleanup (check_final_acceptance_runner.SequencingTests.test_capture_failure_after_start_still_attempts_verified_owned_cleanup) ... ok
+test_latency_failure_is_retained_while_remaining_predeclared_counts_run (check_final_acceptance_runner.SequencingTests.test_latency_failure_is_retained_while_remaining_predeclared_counts_run) ... ok
+test_resource_failure_cannot_be_overridden_by_passed_traffic (check_final_acceptance_runner.SequencingTests.test_resource_failure_cannot_be_overridden_by_passed_traffic) ... ok
+test_safety_failure_stops_without_running_larger_counts (check_final_acceptance_runner.SequencingTests.test_safety_failure_stops_without_running_larger_counts) ... ok
+test_existing_active_phase_is_not_stopped_or_replaced (check_final_acceptance_runner.StartupTests.test_existing_active_phase_is_not_stopped_or_replaced) ... ok
+test_exit_receipt_from_another_unit_cannot_prove_shutdown (check_final_acceptance_runner.StartupTests.test_exit_receipt_from_another_unit_cannot_prove_shutdown) ... ok
+test_nonzero_starter_preserves_negative_and_stops_only_new_owned_unit (check_final_acceptance_runner.StartupTests.test_nonzero_starter_preserves_negative_and_stops_only_new_owned_unit) ... ok
+test_starter_timeout_preserves_cleanup_failure_and_original_exception (check_final_acceptance_runner.StartupTests.test_starter_timeout_preserves_cleanup_failure_and_original_exception) ... ok
+
+======================================================================
+ERROR: test_owned_transient_identity_captured (check_lab_host_guard.GuardTests.test_owned_transient_identity_captured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/check_lab_host_guard.py", line 83, in test_owned_transient_identity_captured
+    unit = OwnedUnit.capture(phase(), "a" * 64, "b" * 40,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_host_guard.py", line 161, in capture
+    _, unit = validate_phase(phase, expected_manifest=expected_manifest, expected_source=expected_source)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_host_guard.py", line 119, in validate_phase
+    path.is_symlink() or phase.get("runtime") != str(path / "runtime") or
+    ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 916, in is_symlink
+    return S_ISLNK(self.lstat().st_mode)
+                   ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 849, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-throughput-lab-20261128/phases/test-final'
+
+======================================================================
+ERROR: test_production_and_mismatched_phase_refused (check_lab_host_guard.GuardTests.test_production_and_mismatched_phase_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/check_lab_host_guard.py", line 80, in test_production_and_mismatched_phase_refused
+    validate_phase(candidate, expected_manifest="a" * 64, expected_source="b" * 40)
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_host_guard.py", line 119, in validate_phase
+    path.is_symlink() or phase.get("runtime") != str(path / "runtime") or
+    ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 916, in is_symlink
+    return S_ISLNK(self.lstat().st_mode)
+                   ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 849, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-throughput-lab-20261128/phases/test-final'
+
+======================================================================
+ERROR: test_wrong_fragment_or_cgroup_cannot_be_owned (check_lab_host_guard.GuardTests.test_wrong_fragment_or_cgroup_cannot_be_owned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/check_lab_host_guard.py", line 93, in test_wrong_fragment_or_cgroup_cannot_be_owned
+    OwnedUnit.capture(phase(), "a" * 64, "b" * 40,
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_host_guard.py", line 161, in capture
+    _, unit = validate_phase(phase, expected_manifest=expected_manifest, expected_source=expected_source)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_host_guard.py", line 119, in validate_phase
+    path.is_symlink() or phase.get("runtime") != str(path / "runtime") or
+    ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 916, in is_symlink
+    return S_ISLNK(self.lstat().st_mode)
+                   ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 849, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-throughput-lab-20261128/phases/test-final'
+
+======================================================================
+ERROR: test_exit_recorder_filters_environment_and_refuses_production (check_final_acceptance_contract.ReceiptTests.test_exit_recorder_filters_environment_and_refuses_production)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/check_final_acceptance_contract.py", line 194, in test_exit_recorder_filters_environment_and_refuses_production
+    value = exit_receipt(phase, 'pureline-acceptance-unit-control.service', 'a' * 64,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/pureline-acceptance-final-20261128/tools/wireguard-lab/lab_unit_exit.py", line 21, in exit_receipt
+    if observed.is_file() and observed.stat().st_size <= 65536:
+       ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 894, in is_file
+    return S_ISREG(self.stat().st_mode)
+                   ^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-throughput-lab-20261128/phases/unit-control/diagnostics/cancellation/cancellation-observer.json'
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.097s
+
+FAILED (errors=4)

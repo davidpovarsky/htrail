@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "phase": "quality-task-acceptance-mapping",
+  "purpose": "Reconstruction of previously completed report preparation lost when the functions runtime was replaced; no new quality evaluation.",
+  "reviewer": "/root/quality_ai",
+  "conversationId": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "publishedSourceCommit": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+  "publishedSourceTree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+  "isolatedDocumentationParent": "5c90b87b3338aabf87a44f6d52002afded73e631",
+  "taskReadback": {
+    "gid": "1220467012829839",
+    "url": "https://app.asana.com/0/0/1220467012829839",
+    "name": "P0 — דיוק סינון: 95% בכל צד במדגם החדש; נדרשת קבלת משתמש",
+    "completed": false,
+    "modifiedAtUTC": "2026-12-02T18:43:47.710Z",
+    "subtaskCount": 0
+  },
+  "rootReconciliation": {
+    "commentGid": "1221107082156269",
+    "createdAtUTC": "2026-12-02T18:43:47.710Z",
+    "taskTitleUpdated": true,
+    "commentText": "מיפוי תנאי סגירה — 2.12.2026\n\nתוצרי המחקר והדוח הושלמו בתחום שאושר: מדגם חדש שהוקפא מראש, 40 ALLOW ו־40 BLOCK ב־11 שכבות, 38/40 בכל מחלקה (TP38/TN38/FP2/FN2), כל 80 התמונות הושלמו פעם אחת, וניתוח כל ארבע השגיאות עם crop/score/policy נשמר. בדיקות הספים המאושרות בקבוצות הידועות עברו; אין איחוד מדגמים חופפים לאומדן חדש. בורר הבנק המאומת שולב כברירת מחדל כבויה, עם 11 קבוצות בקרות ללא ריצת מודלים.\n\nהמשימה נשארת פתוחה בגלל תנאי קיים ומפורש שלה: ״דוח דיוק מייצג ותוצאות בדיקת משתמש, עם תיעוד מגבלות״; ובהמשך ״אין עדיין בדיקת משתמש המאשרת את רמת הסינון וה־overblur במכשיר״. חסרה קבלת משתמש מתועדת של איכות הסינון והטשטוש עבור המועמד/מסלול המוצר הרלוונטי. המשתמש אישר שהאייפד אינו זמין כרגע.\n\nמגבלות הדוח נשמרות: 6/8 בלבד בתת־קבוצת BLOCK full-body; ארבע טעויות; חריגת האיסוף מ־408 ל־1,048 רשומות מתועדת כ־FAILED. שער ה־zero-new-regression ההיסטורי נשאר FAILED בהיסטוריה, אך אינו תנאי סגירה חדש נוסף מעבר לשער הכמותי המעודכן שאושר מראש. לא נדרש מדגם נוסף או sweep חדש כתנאי מומצא. ביצועי Pangea, VPN/OFF, soak, CI ו־Modal מנוהלים במשימותיהם הנפרדות.\n\nהכותרת עודכנה כדי לשקף שהמחקר הנדרש כבר הושלם ושהחסר הממשי הוא קבלת המשתמש. אין הפעלת בנק בייצור, שינוי ספים או הרצת איכות נוספת.\n\nהמקור שפורסם: a56c74b68bc00aba72cad2eefd03e63391ca3609\nתוצאות וניתוח: https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/docs/validation/SIXTH80_REMOTE_RESULT_2026-12-02.md\nאינטגרציית הבנק: https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/docs/validation/QUALIFIED_PROMPT_BANK_STARTUP_2026-12-02.md"
+  },
+  "recommendation": "KEEP_TASK_OPEN_FOR_EXISTING_USER_QUALITY_ACCEPTANCE",
+  "researchAndReportingDeliverables": "COMPLETE_WITH_RETAINED_LIMITATIONS",
+  "criteria": [
+    {
+      "id": "representative_labeled_corpus",
+      "criterion": "Diverse, clearly annotated, legally obtained non-sensitive public-source research corpus.",
+      "evidence": {
+        "primaryAllow": 40,
+        "primaryBlock": 40,
+        "strata": 11,
+        "publisherSmallInputs": 22,
+        "priorProvenanceRecordsCompared": 4197,
+        "annotation": "Written source biographies/captions/work descriptions and full-canvas review; ambiguity exclusions and source deduplication frozen before predictions.",
+        "sourceManifestSHA256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+        "references": [
+          "docs/validation/SIXTH80_SOURCE_FREEZE_2026-12-02.md",
+          "docs/validation/SIXTH80_REMOTE_RESULT_2026-12-02.md"
+        ]
+      },
+      "state": "MET_IN_DECLARED_SAMPLING_SCOPE",
+      "limitation": "Deliberately stratified public-source challenge; not a probability sample or population-wide accuracy guarantee."
+    },
+    {
+      "id": "original_and_known_suite_gates",
+      "criterion": "Preserve original results and satisfy the prospectively approved per-class floors in every named known suite.",
+      "evidence": {
+        "knownCases": 386,
+        "original240": {
+          "correctAllow": 115,
+          "totalAllow": 118,
+          "validPositiveBlock": 122,
+          "totalBlock": 122,
+          "correctTotal": 237,
+          "total": 240,
+          "requiredCorrectTotal": 236
+        },
+        "otherSuites": [
+          {
+            "name": "fourth34",
+            "correctAllow": 18,
+            "totalAllow": 18,
+            "validPositiveBlock": 15,
+            "totalBlock": 16
+          },
+          {
+            "name": "third36",
+            "correctAllow": 15,
+            "totalAllow": 16,
+            "validPositiveBlock": 18,
+            "totalBlock": 20
+          },
+          {
+            "name": "postfix38",
+            "correctAllow": 19,
+            "totalAllow": 20,
+            "validPositiveBlock": 17,
+            "totalBlock": 18
+          },
+          {
+            "name": "challenge38",
+            "correctAllow": 19,
+            "totalAllow": 20,
+            "validPositiveBlock": 17,
+            "totalBlock": 18
+          }
+        ],
+        "eachApplicableClassAtLeast90Percent": true,
+        "pooledIndependentAccuracyClaim": false,
+        "rawReportSHA256": "f253bf8fa843ecf35a1ad1b192dcf8299f455a0b6ea5eccd913115174fde5c95",
+        "references": [
+          "docs/validation/PROSPECTIVE_QUALITY_GATE_2026-11-29.md",
+          "docs/validation/BALANCED_KNOWN_RESULT_2026-12-02.md"
+        ]
+      },
+      "state": "MET_UNDER_APPROVED_PROSPECTIVE_GATE",
+      "limitation": "Historical zero-new-regression remains FAILED, including postfix-29. It is not silently relabeled or reintroduced as an additional closure gate."
+    },
+    {
+      "id": "independent_holdout_and_metrics",
+      "criterion": "Independent frozen holdout with confusion matrix, precision/recall and false-positive/false-negative reporting; at least 36/40 separately per class.",
+      "evidence": {
+        "onceObserved": 80,
+        "correctAllow": 38,
+        "totalAllow": 40,
+        "validPositiveBlock": 38,
+        "totalBlock": 40,
+        "requiredCorrectPerClass": 36,
+        "confusionMatrix": {
+          "TP": 38,
+          "TN": 38,
+          "FP": 2,
+          "FN": 2
+        },
+        "precision": 0.95,
+        "recall": 0.95,
+        "specificity": 0.95,
+        "runtimeErrors": 0,
+        "incompleteDecisions": 0,
+        "unrunCases": 0,
+        "observerFailures": 0,
+        "fullBodyBlock": {
+          "correct": 6,
+          "total": 8
+        },
+        "smallInputCorrect": 22,
+        "smallInputTotal": 22,
+        "rawReportSHA256": "9a59d7d8e52b150d1fdb65a16e9aa4356093bedb36b713913d4d1f0db9c3823c",
+        "reference": "docs/validation/SIXTH80_REMOTE_RESULT_2026-12-02.md"
+      },
+      "state": "MET",
+      "limitation": "No extra per-stratum minimum or perfect-score requirement was declared. These 80 are now consumed regression evidence."
+    },
+    {
+      "id": "error_crop_and_policy_analysis",
+      "criterion": "Analyze FP/FN, person/face crops, uncertainty, NudeNet decisions and overblur.",
+      "evidence": {
+        "retainedErrors": [
+          {
+            "id": "sixth-11",
+            "type": "FP",
+            "trace": "Lower detection uncertain 0.909580 crosses 0.90; the shadow/non-person explanation remains a hypothesis."
+          },
+          {
+            "id": "sixth-26",
+            "type": "FP",
+            "trace": "27×80 expanded crop: woman 0.392433, man 0.042214, margin 0.350219 triggers the existing rule."
+          },
+          {
+            "id": "sixth-53",
+            "type": "FN",
+            "trace": "Body favors man; face woman 0.171258 and uncertain 0.769094 do not trigger their rules; covered-foot/belly detections do not trigger the nudity policy."
+          },
+          {
+            "id": "sixth-56",
+            "type": "FN",
+            "trace": "Face woman 0.349260 exceeds 0.20, but man 0.477658 produces a negative margin, failing the required 0.10. Person/face detection is present."
+          }
+        ],
+        "allOriginalLabelsAndOutputsRetained": true,
+        "postResultTuning": false,
+        "reference": "docs/validation/SIXTH80_REMOTE_RESULT_2026-12-02.md"
+      },
+      "state": "MET",
+      "limitation": "Recorded scores/policy paths do not establish a unique causal model defect or calibrated probabilities."
+    },
+    {
+      "id": "threshold_and_policy_comparison",
+      "criterion": "Compare original 0.42/0.48 and experimental 0.20/0.20 thresholds, uncertainty 0.90 and NudeNet policy behavior.",
+      "evidence": {
+        "reference": "docs/validation/REMOTE_NATIVE80_SOURCE_PARITY_REVIEW_2026-11-30.md",
+        "comparison": "Retained outcomes for the same 80 source/label pairs and frozen implementation policies explicitly compare threshold boundaries, margin/uncertainty rules, detector/crop differences and observed disagreements.",
+        "causalThresholdOnlyClaim": false,
+        "newThresholdSweepRequiredByExplicitTask": false
+      },
+      "state": "DOCUMENTED_WITH_CAUSAL_LIMITS",
+      "limitation": "Different backends, banks and detectors prevent a threshold-only causal comparison. No new controlled sweep is invented as a closure requirement."
+    },
+    {
+      "id": "holdout_integrity_and_acquisition_limits",
+      "criterion": "Separate calibration/holdout, freeze candidate/source/labels before predictions, preserve errors and state limitations.",
+      "evidence": {
+        "evaluationSource": "79a8480ad3f2b9ff5d3e502002022a42455669ce",
+        "planSHA256": "0ee9e63aba529174ec01ab303640fc7145896472cd0a7eb14dbb1bb0d74f6641",
+        "candidateBankSHA256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+        "predictionsBeforeFreeze": 0,
+        "postPredictionSourceLabelOrThresholdChange": false,
+        "acquisition": {
+          "declaredAggregateMetadataMaximum": 408,
+          "observedMetadataEntries": 1048,
+          "seedPoolMaximum": 140,
+          "maximumPerSeed": 14,
+          "distinctDownloadedChoices": 172,
+          "successfulImageFiles": 174,
+          "directPayloadBytes": 44165379,
+          "payloadCapBytes": 67108864,
+          "strictConformance": "FAILED",
+          "continuation": "Disclosed deviation accepted by root before predictions without changing the frozen 80 or class gates."
+        },
+        "futureGuardNoNetworkControlGroups": 5,
+        "references": [
+          "docs/validation/SIXTH80_SOURCE_FREEZE_2026-12-02.md",
+          "docs/validation/SIXTH80_REMOTE_RESULT_2026-12-02.md",
+          "docs/validation/SIXTH80_ACQUISITION_BOUND_FIX_2026-12-02.md"
+        ]
+      },
+      "state": "MET_FOR_APPROVED_EVALUATION_WITH_ACQUISITION_FAILURE_RETAINED",
+      "limitation": "The result is not claimed to be a fully conforming preregistered acquisition. Future guard repair does not retroactively change the failed bound."
+    },
+    {
+      "id": "live_policy_restraint_and_owned_integration",
+      "criterion": "Do not change live policy before sufficient labeled QA; accepted additional deliverable makes the exact bank available through owned startup.",
+      "criterionScope": "Existing live-policy restraint plus additional accepted integration, not a newly invented requirement for production activation.",
+      "evidence": {
+        "commit": "cec9a7f99f1c57fd6e01b65e7e3e7807b3170367",
+        "lifecycleReceiptCommit": "ee2dc85a7d17f55eed60758d668062080e922271",
+        "defaultSelector": "original",
+        "optInSelector": "balanced-domain-v1",
+        "effectiveMatrixSHA256": "35581a825258e2ccb9b479d9cc62d3cc2a7ca69b24ed657bd9cf1e9a14c67a5e",
+        "verifiedProperties": [
+          "NPZ/spec/class/matrix identity",
+          "bank-bound persistent cache",
+          "startup-only selection",
+          "fresh parent and worker pool",
+          "replacement-worker selector drift rejection"
+        ],
+        "fakeSessionControlGroups": 11,
+        "controlsSHA256": "c7c193026211881ee8f0ffef70c9e37be25de53e2609f36c260c812c0ac678e7",
+        "productionActivated": false,
+        "reference": "docs/validation/QUALIFIED_PROMPT_BANK_STARTUP_2026-12-02.md"
+      },
+      "state": "MET",
+      "limitation": "No retained 80-image embedding replay or production activation is claimed or required for research closure."
+    },
+    {
+      "id": "user_quality_acceptance",
+      "criterion": "Documented user acceptance of actual filtering quality and overblur for the relevant candidate/product path, with limitations.",
+      "exactTaskWordings": [
+        {
+          "section": "עדכון 22.11.2026 (ישראל)",
+          "quote": "תנאי השלמה: דוח דיוק מייצג ותוצאות בדיקת משתמש, עם תיעוד מגבלות."
+        },
+        {
+          "section": "עדכון ביצוע — 27.11.2026 (שעון ישראל)",
+          "quote": "אין עדיין בדיקת משתמש המאשרת את רמת הסינון וה־overblur במכשיר."
+        },
+        {
+          "section": "עדכון ביצוע — 27.11.2026 (שעון ישראל)",
+          "quote": "תנאי הסגירה שנותרו: השלמת קבלת המשתמש ודוח הייצוג/קטגוריות וניתוח FP/FN בהתאם לקריטריונים; לשמר הפרדת calibration/holdout ולא לכוונן על בדיקות הקבלה."
+        }
+      ],
+      "evidence": {
+        "currentRootComment": "1221107082156269",
+        "currentRootCommentAtUTC": "2026-12-02T18:43:47.710Z",
+        "userConfirmedPhysicalIPadUnavailable": true,
+        "currentCandidateUserQualityAcceptanceRecorded": false,
+        "priorV3OverblurComplaintsRetained": true
+      },
+      "state": "UNMET",
+      "remainingPredicate": "Obtain and record the user's acceptance of filtering quality and overblur for the relevant candidate/product path. Device unavailability is the current dependency; no additional sample, threshold sweep or broader product gate is invented."
+    }
+  ],
+  "historicalFailuresPreserved": [
+    {
+      "failure": "Strict v3 acquisition aggregate bound",
+      "state": "FAILED",
+      "treatment": "Retained explicit deviation; prospective continuation approved before candidate predictions."
+    },
+    {
+      "failure": "Historical zero-new-regression",
+      "state": "FAILED",
+      "treatment": "Retained under the expressly revised prospective arithmetic gates; not an extra new closure condition."
+    }
+  ],
+  "separatelyOwnedProductGates": [
+    "Pangea, concurrency, public browsing and gallery performance",
+    "VPN/OFF, keychain, IPv6/protocol and other physical technical acceptance",
+    "Crash/Jetsam and memory/lifecycle stability",
+    "Sustained-use soak",
+    "CI, signing and distribution",
+    "External archive offload",
+    "Modal saved budgets, credits and GPU continuation"
+  ],
+  "scopeBoundary": "The standalone task remains open only for its existing user-quality acceptance clause. The separate product gates above are not additional blockers on this research task once its own criterion is satisfied.",
+  "reconstructionActions": {
+    "asanaReads": 1,
+    "asanaWrites": 0,
+    "newModelsOrInference": 0,
+    "tests": 0,
+    "tuning": 0,
+    "acquisition": 0,
+    "builds": 0,
+    "ciDispatches": 0,
+    "boardChanges": 0,
+    "rootReportChanges": 0,
+    "nativeFileChanges": 0,
+    "newEvidenceFiles": 1
+  },
+  "recordedAtUTC": "2026-12-02T19:12:20.079671+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "oldBuild": {
+    "platform": "iphonesimulator",
+    "sdk": "270000"
+  },
+  "newBuild": {
+    "platform": "iphonesimulator",
+    "sdk": "270000"
+  },
+  "oldIdentity": "pureline-native-balanced-yolox-v2-20261128",
+  "newIdentity": "pureline-native-balanced-yolox-v2-20261128",
+  "sourceManifestSame": true,
+  "fileDifferences": [
+    {
+      "model": "MobileCLIP2S2ImageEncoder",
+      "file": "coremldata.bin",
+      "before": {
+        "bytes": 1315,
+        "path": "coremldata.bin",
+        "sha256": "f65cbe5c7bf1f715c865c1b3e0ea02ef080539f3e9b8037f85ae811834cfc0e2"
+      },
+      "after": {
+        "bytes": 1315,
+        "path": "coremldata.bin",
+        "sha256": "1a543814ca0fbe9a597d63cb0cb45da1511fac0e2a4185fd48bb4982e5d87b3d"
+      }
+    },
+    {
+      "model": "MobileCLIP2S2ImageEncoder",
+      "file": "metadata.json",
+      "before": {
+        "bytes": 3222,
+        "path": "metadata.json",
+        "sha256": "c275fe0907d938543b544eb70280b8f1b7ca5a74f8d7e7896d0d58a00c9fa006"
+      },
+      "after": {
+        "bytes": 3222,
+        "path": "metadata.json",
+        "sha256": "d2fab1abebb45f8d52a861c61bde5a03992670267feff11e31f6ea8f6f8ee81d"
+      }
+    },
+    {
+      "model": "NudeNet320n",
+      "file": "coremldata.bin",
+      "before": {
+        "bytes": 593,
+        "path": "coremldata.bin",
+        "sha256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876"
+      },
+      "after": {
+        "bytes": 593,
+        "path": "coremldata.bin",
+        "sha256": "f76821cb65851bf946cd0505abf46ec94450d1f09fc7cac4b9ba3ee53aee0c4f"
+      }
+    },
+    {
+      "model": "NudeNet320n",
+      "file": "model0/coremldata.bin",
+      "before": {
+        "bytes": 1212,
+        "path": "model0/coremldata.bin",
+        "sha256": "074aeaff3f1639577893406c57913fc66756dc28725fe01d0c0a4fa70f8fdc64"
+      },
+      "after": {
+        "bytes": 1212,
+        "path": "model0/coremldata.bin",
+        "sha256": "ecba0f12933ef35d99f8b74d74d8f32b36ce2f738392175535407e539b439912"
+      }
+    },
+    {
+      "model": "PurelineYOLOXNanoDecoded416",
+      "file": "coremldata.bin",
+      "before": {
+        "bytes": 536,
+        "path": "coremldata.bin",
+        "sha256": "e9723b530b82ef8af78f3861e9e78aa6a9b13f68e5e3a9798e8f0ade53f0dbe4"
+      },
+      "after": {
+        "bytes": 536,
+        "path": "coremldata.bin",
+        "sha256": "f8eb1a08c3d092d6fa3c6b964d8867c748c2bfe94cde5cb1c659b895df65dedf"
+      }
+    }
+  ],
+  "newSHA256": "d630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16"
+}

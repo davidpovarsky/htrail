@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2-MODEL-LICENSE.md",
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "bytes": 6141,
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef",
+      "git_blob_sha1": "4fabaec9eb0df2292d6538770e76521a49ac7e7b"
+    },
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ConversionReport.json",
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "bytes": 277,
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce",
+      "git_blob_sha1": "d794473758b243ae1db453074c4788f3a86fdf6d"
+    },
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "bytes": 336826,
+      "sha256": "b664729faa99f8c8ecdaac2f729435ff11d370abb2b3ee469e78a439bc21a5ad",
+      "git_blob_sha1": "5df1287f93be054a46fec53116795192c983d1c0"
+    },
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "path": "MobileCLIP2S2ImageEncoder.mlpackage/Manifest.json",
+      "bytes": 617,
+      "sha256": "e57ac590814c8ba5b6606e457b6171a4d1ec11dfaa04dd7f9860d44cb9179412",
+      "git_blob_sha1": "8030e21e1d380fb7c5eea222d82fdf592ed0380e"
+    },
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2ModelManifest.json",
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "bytes": 943,
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac",
+      "git_blob_sha1": "345ea74cf60d67ec3aaf900f4bf1b5818aa34a33"
+    },
+    {
+      "repository_path": "scripts/qualified_mobileclip_source/MobileCLIP2S2PromptEmbeddings.json",
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+      "git_blob_sha1": "2a226fff5fde6d24a6101e78c4c8ffa9888cec31"
+    }
+  ],
+  "total_bytes": 403858,
+  "weight_present": false
+}

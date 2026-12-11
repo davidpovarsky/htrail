@@ -1,0 +1,189 @@
+{
+  "phase": "PR4 integration mechanical review",
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "candidate": "dc090e37b6575298e64a5424a4532a0d0325e745",
+  "tree": "a2566756f5768721832460435853bebb730c550c",
+  "parents": [
+    "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47"
+  ],
+  "source_gate": {
+    "candidate": "dc090e37b6575298e64a5424a4532a0d0325e745",
+    "current": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "input_equivalence": [
+      {
+        "path": "Sources/HTTrailCore/Model/Flow.swift",
+        "kind": "actual-product",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "a338d62bec691d34e600ba3cdf36e4246ae1d841",
+        "current_a56_blob": "a338d62bec691d34e600ba3cdf36e4246ae1d841",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "Sources/HTTrailCore/AppGroup.swift",
+        "kind": "actual-product",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "6e46d3e8b1518a68994440cd1bf4c45933bfbb4b",
+        "current_a56_blob": "6e46d3e8b1518a68994440cd1bf4c45933bfbb4b",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "Sources/HTTrailCore/SharedFlowStore.swift",
+        "kind": "actual-product",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "d94378c7da3b5339c51ffdc99a5268340c15213e",
+        "current_a56_blob": "d94378c7da3b5339c51ffdc99a5268340c15213e",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+        "kind": "actual-product",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+        "current_a56_blob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+        "kind": "unchanged-capture-constants-only-on-macOS",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+        "current_a56_blob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/FlowClearProbe.swift",
+        "kind": "synthetic-process-probe",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": null,
+        "current_a56_blob": null,
+        "base_to_current_equal": null
+      },
+      {
+        "path": "Tests/HTTrailCoreTests/SharedFlowClearRegressionTests.swift",
+        "kind": "new-core-regression",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": null,
+        "current_a56_blob": null,
+        "base_to_current_equal": null
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/BoundedFlowClearRegressionTests.swift",
+        "kind": "new-regression",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": null,
+        "current_a56_blob": null,
+        "base_to_current_equal": null
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/FlowClearProcessTests.swift",
+        "kind": "new-regression",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": null,
+        "current_a56_blob": null,
+        "base_to_current_equal": null
+      },
+      {
+        "path": "Tests/HTTrailCoreTests/FeatureTests.swift",
+        "kind": "existing-test-source",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "d7c54c43801a4b87588bc59c40e2772fcdb5086c",
+        "current_a56_blob": "d7c54c43801a4b87588bc59c40e2772fcdb5086c",
+        "base_to_current_equal": true
+      },
+      {
+        "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+        "kind": "existing-test-source",
+        "candidate_receipt_hash_matches": true,
+        "base_blob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+        "current_a56_blob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+        "base_to_current_equal": true
+      }
+    ],
+    "logs_verified": [
+      {
+        "path": "tools/source-integrity/flow-clear/evidence/fixed/build.log",
+        "bytes": 809,
+        "sha256": "1fed1fbff1dd07612693948022e3018983091abad12a8d026ec7ae0f3f6128fe",
+        "exit_code": 0
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/evidence/fixed/tests.log",
+        "bytes": 9429,
+        "sha256": "fc9f1a569c882ca1f548c9120ace9343f514eb94bd681a750d124c1d287de9f6",
+        "exit_code": 0
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/evidence/fixed/ios-core.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0
+      },
+      {
+        "path": "tools/source-integrity/flow-clear/evidence/fixed/ios-capture.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0
+      }
+    ],
+    "reexecuted_tests": 0,
+    "models": 0,
+    "source_changed": false
+  },
+  "ownership": "Immutable commit explicitly handed off in Asana1220424906967724 for established coordinator review; original author's files untouched.",
+  "distinct_network_review": {
+    "outcome": "PASS_WITHIN_SCOPE",
+    "reviewer": "/root/network",
+    "source": "dc090e37b6575298e64a5424a4532a0d0325e745",
+    "current_callers": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+    "findings": [
+      "Stable sibling lock retained across atomic writes and clear",
+      "Successful clear prevents unrelated cached-row replay; later terminal events remain legitimate",
+      "Failure preserves persisted data and does not advance sink snapshot/counters",
+      "Actual AppModel callers do not recursively write shared store during refresh",
+      "Sink NSLock -> store queue -> flock; store locks released before diagnostics callback; no reverse acquisition found",
+      "Request cleanup precedes downstream capture even if persistence fails"
+    ],
+    "limits": [
+      "Best-effort failed clear may show preserved rows on refresh",
+      "Session history is separate; local diagnostics update on next successful write",
+      "Matched updated app and extension required",
+      "Physical suspension, file protection and responsiveness remain unqualified"
+    ],
+    "new_tests": 0,
+    "new_models": 0
+  },
+  "integration": {
+    "head": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+    "tree": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc",
+    "parents": [
+      "62024fc4f820c6d261e33eff43ab3873ddd7a9fe",
+      "dc090e37b6575298e64a5424a4532a0d0325e745"
+    ],
+    "status": "",
+    "candidate_exact_paths": 24,
+    "full_whitespace_check": {
+      "returncode": 2,
+      "output": "tools/source-integrity/flow-clear/evidence/baseline/build.log:21: trailing whitespace.\n+\u001b[0;36m29 |\u001b[0;0m \ntools/source-integrity/flow-clear/evidence/baseline/build.log:33: trailing whitespace.\n+\u001b[0;36m88 |\u001b[0;0m \n",
+      "error": ""
+    },
+    "source_whitespace_check": {
+      "returncode": 0,
+      "output": "",
+      "error": ""
+    },
+    "public_refs_changed": false,
+    "tests_reexecuted": 0,
+    "models": 0
+  },
+  "matched_build": {
+    "source": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+    "receipt": "docs/validation/pr4-matched-native-0eed26ea-20261202/terminal-postflight.json",
+    "receipt_sha256": "45e2ccf4afe6aa42ffb878b4a708542a0826ceeb81b6fbbd256a5ab3e28ab53a",
+    "native_evidence_commit": "4d5b420df6ab0c4b0a866374185436f7323f8cf4",
+    "root_accepted": true,
+    "seconds": 169.907,
+    "build_invocations": 1,
+    "test_invocations": 0
+  },
+  "mechanical_review_source_mutation": false
+}

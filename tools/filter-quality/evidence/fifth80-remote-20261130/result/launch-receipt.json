@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-11-30T11:26:30.451157+00:00",
+  "unit": "pureline-fifth80-remote-20261130-01",
+  "approved_plan_sha256": "d9b150b9ac2b4286c3fbe5c2555bf68883523a535299c48d06855659f68b79b3",
+  "approval_delta": [
+    "prepared_for_review_only:false"
+  ],
+  "pre_mem_available": 3464953856,
+  "production_before": "MainPID=2286638\nNRestarts=2\nActiveState=active\nSubState=running\n",
+  "command": [
+    "systemd-run",
+    "--unit=pureline-fifth80-remote-20261130-01",
+    "--uid=chatgpt-agent",
+    "--gid=chatgpt-agent",
+    "--property=CPUQuota=100%",
+    "--property=MemoryHigh=768M",
+    "--property=MemoryMax=1G",
+    "--property=TasksMax=128",
+    "--property=OOMScoreAdjust=700",
+    "--property=OOMPolicy=stop",
+    "--property=RuntimeMaxSec=900",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=15",
+    "--property=StandardOutput=append:/mnt/development/artifacts/pureline-fifth80-20261130/run.log",
+    "--property=StandardError=inherit",
+    "/srv/pureline-poc/.venv/bin/python",
+    "-B",
+    "/mnt/development/projects/pureline-fifth80-20261130/check_fifth80.py",
+    "--plan",
+    "/mnt/development/projects/pureline-fifth80-20261130/approved-plan.json"
+  ],
+  "code": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fifth80-remote-20261130-01.service; invocation ID: c177de3190d34997a3aba7dd039c0cd5\n",
+  "protocol_commit": "0611f75c2ebadfb01a222fcce11c2e989bfdded2"
+}

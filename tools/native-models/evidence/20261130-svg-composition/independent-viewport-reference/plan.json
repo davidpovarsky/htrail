@@ -1,0 +1,16 @@
+{
+  "fixtures": [
+    {
+      "background": "white",
+      "height": 100,
+      "label": "known-svg-00",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-viewport-calibration-20261130/known-svg-00.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+      "sizing": "svg-viewport",
+      "width": 100
+    }
+  ]
+}

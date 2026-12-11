@@ -1,0 +1,12 @@
+{
+  "unit": "pureline-fp16-repaired-inventory-20261130-01.service",
+  "launch_unix": 1796040478.683947,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fp16-repaired-inventory-20261130-01.service; invocation ID: 8392750e0d4040b09afd0e480a667583\n",
+  "script_sha256": "fc634a55416f5211de7ca130711ef9f7c273db222b17e8a3096d5714c598e346",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "graph_rewrites": 0,
+  "maximum_memory_bytes": 134217728
+}

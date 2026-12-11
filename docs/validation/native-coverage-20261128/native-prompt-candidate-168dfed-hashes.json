@@ -1,0 +1,9 @@
+{
+  "hashes": {
+    "candidate-results.json": "56cfa8a6bee669c7356954380868b867000818ed1a82e2142548606adaca270a",
+    "stage.json": "64e10a5e0adbb0ee4a58cb521fb406edfcab698d4665e0b9f9bd897ac8cb1fcd",
+    "receipt.json": "f309a9e06cfd4428816f5df0d1ba4055a390ccea9a686b7295c0b1e426d4a83a",
+    "runtime.log": "3c484b14966e5fe09aa85da31e2fac7d1f566279f93086efb0074ae541b46d48"
+  },
+  "sourceDirectory": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prompt-candidate-168dfed"
+}

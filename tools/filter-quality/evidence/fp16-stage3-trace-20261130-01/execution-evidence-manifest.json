@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/execution-plan.json",
+      "destination": "execution-plan.json",
+      "bytes": 5251,
+      "sha256": "8b1a937cd3fc5d12c4cb882beb65dab025f94018c0db814ba78831dba645af3b"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/trace-dispatch.json",
+      "destination": "trace-dispatch.json",
+      "bytes": 2453,
+      "sha256": "c2794f8fb99a718f5922e41caaa1944aca485467a25ae9260c60563c35b689c7"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/trace.stdout.log",
+      "destination": "trace.stdout.log",
+      "bytes": 286,
+      "sha256": "6eec4025315fc1043f0dd5ca8c2ef7a8414e05ece133000f29f350adcc503c38"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/trace.stderr.log",
+      "destination": "trace.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/cleanup-receipt.json",
+      "destination": "cleanup-receipt.json",
+      "bytes": 1127,
+      "sha256": "c4b839a1099e471b99dd041e6c94961fca91f16ef68c5f685662533ebca3e0c5"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/zero-trace/receipt.json",
+      "destination": "trace-receipt.json",
+      "bytes": 73035,
+      "sha256": "a424d9284fd83fc99535ca8b0e07b0e11e751bf3fc0eeb741081596c364c9b9a"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/zero-trace/events.jsonl",
+      "destination": "trace-events.jsonl",
+      "bytes": 1246,
+      "sha256": "f55d5a4d330ce0b5bb4e194bec64a455780c28879501b1929c6e2da022fed2cf"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/analysis-archive/analysis.json",
+      "destination": "retained-tensor-analysis.json",
+      "bytes": 35974,
+      "sha256": "e72500196fec689646470a278ae6dfa18ebcb889a20af3f9bd9b284b9272dd8e"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/analysis-archive/raw-outputs.tar.gz",
+      "destination": "raw-outputs.tar.gz",
+      "bytes": 5292468,
+      "sha256": "485f61c03d2eb859b5829ff7e29f1211ef8b28b4769cca9d755827ba78e90cba"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/analysis-dispatch.json",
+      "destination": "analysis-dispatch.json",
+      "bytes": 450,
+      "sha256": "fefbafc496e42f87b750b4f5b51fcbfdac4da70b0d4b5be89eb86a9c09533d68"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/analysis.stdout.log",
+      "destination": "analysis.stdout.log",
+      "bytes": 2016,
+      "sha256": "35338a7ad61d99ac266d2b8ed3199fe8277ec4948f07db0b229553fdc0f7c182"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-stage3-trace-20261130-01/analysis.stderr.log",
+      "destination": "analysis.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

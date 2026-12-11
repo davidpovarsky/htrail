@@ -1,0 +1,72 @@
+{
+  "archived_utc": "2026-11-30T12:49:47.618114+00:00",
+  "binary_sha256": "f4482e22c268bb268e16be91a66fb182570101f706a3806282b396e1f3360b74",
+  "files": [
+    {
+      "bytes": 1487,
+      "path": "build-bridge.log",
+      "sha256": "2eae205adf594da77fae0c0042a1f7ceaf4a1975d29896c64282d0231ee7a8a4"
+    },
+    {
+      "bytes": 1563,
+      "path": "build-receipt.json",
+      "sha256": "edeb575f504ae79bd9c111dd5ad6502caae9624fd79f45bec4172eaf0bc7dd26"
+    },
+    {
+      "bytes": 7586,
+      "path": "comparison-bridge.log",
+      "sha256": "50dadcdaa15289f62b60340d2d064e74cfcee8169416de8bba8fb00bb17ce9c2"
+    },
+    {
+      "bytes": 10972,
+      "path": "comparison-process-receipt.json",
+      "sha256": "0e38b7119afbd39b582069c045bc48082d65fcb796e0ba1a15a393f5685990de"
+    },
+    {
+      "bytes": 1563,
+      "path": "mac/build-searchgate01-receipt.json",
+      "sha256": "edeb575f504ae79bd9c111dd5ad6502caae9624fd79f45bec4172eaf0bc7dd26"
+    },
+    {
+      "bytes": 0,
+      "path": "mac/build-searchgate01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10972,
+      "path": "mac/comparison-process-receipt.json",
+      "sha256": "0e38b7119afbd39b582069c045bc48082d65fcb796e0ba1a15a393f5685990de"
+    },
+    {
+      "bytes": 372,
+      "path": "mac/comparison-process-start.json",
+      "sha256": "6fa82db9a659235425378acb1f2bbbf33848abfeb6330eb25b37a974bc34299a"
+    },
+    {
+      "bytes": 10057,
+      "path": "mac/comparison-search-v1.json",
+      "sha256": "a37e25f443ababf4c2a6b71f8ad2351153b9cf445e6815d86f820a17046a2640"
+    },
+    {
+      "bytes": 2571,
+      "path": "mac/source-controls-searchgate01.json",
+      "sha256": "2a3e148f91c1b54e7fa9c160bfc8fce3c1ca37f671380c21470b3d59ffece68a"
+    },
+    {
+      "bytes": 180,
+      "path": "preparation-note.json",
+      "sha256": "1fb8c7d72775eeae46201fcdb2f8a1a0d8e7662b78f97bd00307f15905d0d184"
+    },
+    {
+      "bytes": 633,
+      "path": "retained-negative-audit.json",
+      "sha256": "aa28297017902eb8786ebd927b0b4df41e7f32bd59285f660e31184162108efa"
+    }
+  ],
+  "functional_predicate_version": 1,
+  "new_model_calls": 0,
+  "new_public_requests": 0,
+  "prior_public_receipts_modified": false,
+  "schema": 1,
+  "source_sha256": "92a15808af8474f6dca24753957975266c1350b83c09f0c7b18bed97200d22b3"
+}

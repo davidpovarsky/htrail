@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-11-29T03:00:58.634773+00:00",
+  "source_commit": "9e5901cac459336634b8637e81139f17be6d4198",
+  "runtime_source_commit": "7aae7f43153ff354e954a453ab2963d4fea3e7d4",
+  "source_inventory_sha256": "fe1bb122f4223b3d0f92e0f5c2bf7821adad992cc9aa825faf581002fe2871b1",
+  "source_files_verified": 57,
+  "distinct_passed": 18,
+  "actual_loopback_test_methods": 12,
+  "pure_policy_test_methods": 6,
+  "historical_test_failures_retained": 1,
+  "compiler_failure_retained": true,
+  "model_calls": 0,
+  "public_requests": 0,
+  "active_owned_processes": [],
+  "full_ios_extension_compiled": false,
+  "physical_device_test": false,
+  "cases": [
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testBothFilterFlagsMustBeEnabled",
+      "status": "passed",
+      "seconds": 0.002,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged",
+      "status": "passed",
+      "seconds": 0.0,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation",
+      "status": "passed",
+      "seconds": 0.0,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder",
+      "status": "passed",
+      "seconds": 0.001,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause",
+      "status": "passed",
+      "seconds": 0.0,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "LocalPolicyTests.PurelineLocalDocumentContainmentTests",
+      "method": "testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained",
+      "status": "passed",
+      "seconds": 0.0,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testBufferedRuleOutputIsInspectedAfterEditing",
+      "status": "passed",
+      "seconds": 0.012,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions",
+      "status": "passed",
+      "seconds": 0.004,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies",
+      "status": "passed",
+      "seconds": 0.008,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff",
+      "status": "passed",
+      "seconds": 0.004,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy",
+      "status": "passed",
+      "seconds": 0.006,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix",
+      "status": "passed",
+      "seconds": 0.003,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testOFFToONDuringResponseEditorRejectsEditedOutput",
+      "status": "passed",
+      "seconds": 0.003,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead",
+      "status": "passed",
+      "seconds": 0.006,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal",
+      "status": "passed",
+      "seconds": 0.006,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testSyntheticHEADDoesNotTransmitUninspectedBody",
+      "status": "passed",
+      "seconds": 0.018,
+      "phase": "compile-controls-attempt03-head-fixture"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST",
+      "status": "passed",
+      "seconds": 0.007,
+      "phase": "compile-controls-attempt02"
+    },
+    {
+      "class": "HTTrailCoreTests.ResponseSafetyTests",
+      "method": "testSyntheticInspectionSizeAndThrowFailuresRemainSafe",
+      "status": "passed",
+      "seconds": 0.005,
+      "phase": "compile-controls-attempt02"
+    }
+  ],
+  "receipts": [
+    {
+      "phase": "compile-controls-attempt01",
+      "receipt": {
+        "schema_version": 1,
+        "phase": "model-free-local-response-controls",
+        "source_commit": "d2f58ca30fcfd391e1ab514d1d192cd1b648839f",
+        "source_inventory_sha256": "41e5afedc5b803ad20c3004a4b039c5a92ce1099cedaa1c8f6d59183f43b4daa",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source",
+          "--scratch-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build",
+          "--disable-automatic-resolution",
+          "--disable-dependency-cache",
+          "--skip-update",
+          "--jobs",
+          "2",
+          "--filter",
+          "ResponseSafetyTests|PurelineLocalDocumentContainmentTests",
+          "--xunit-output",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/compile-controls-attempt01/tests.xml"
+        ],
+        "started_at": "2026-11-29T02:49:42.602595+00:00",
+        "model_calls": 0,
+        "public_requests": 0,
+        "free_before": 2867343360,
+        "complete": true,
+        "reaped": true,
+        "pid": 15232,
+        "minimum_free_bytes": 471986176,
+        "returncode": 1,
+        "ended_at": "2026-11-29T02:53:19.001416+00:00",
+        "wall_seconds": 216.387769666,
+        "free_after": 458862592,
+        "passed": false
+      },
+      "sha256": "340239f82cac170b8957a674ce18adb0f273e979ae8bb4cf5daa0eff4a1f3c60"
+    },
+    {
+      "phase": "compile-controls-attempt02",
+      "receipt": {
+        "schema_version": 1,
+        "phase": "model-free-local-response-controls",
+        "source_commit": "7aae7f43153ff354e954a453ab2963d4fea3e7d4",
+        "source_inventory_sha256": "b57d5f322527434865de4154ac8f85aa21f4a10a437a350ceaf99357d8dc9115",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source",
+          "--scratch-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build",
+          "--disable-automatic-resolution",
+          "--disable-dependency-cache",
+          "--skip-update",
+          "--jobs",
+          "2",
+          "--filter",
+          "ResponseSafetyTests|PurelineLocalDocumentContainmentTests",
+          "--xunit-output",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/compile-controls-attempt02/tests.xml"
+        ],
+        "started_at": "2026-11-29T02:56:32.099142+00:00",
+        "model_calls": 0,
+        "public_requests": 0,
+        "free_before": 3958022144,
+        "complete": true,
+        "reaped": true,
+        "pid": 20139,
+        "minimum_free_bytes": 3798294528,
+        "returncode": 1,
+        "ended_at": "2026-11-29T02:56:50.873445+00:00",
+        "wall_seconds": 18.773844040999997,
+        "free_after": 3797798912,
+        "passed": false
+      },
+      "sha256": "403c08fe63eebbb2a4b0b8d84d4bc1975c79276d1e491b6b9fa589aa06ceab50"
+    },
+    {
+      "phase": "compile-controls-attempt03-head-fixture",
+      "receipt": {
+        "schema_version": 1,
+        "phase": "model-free-local-response-controls",
+        "source_commit": "9e5901cac459336634b8637e81139f17be6d4198",
+        "source_inventory_sha256": "fe1bb122f4223b3d0f92e0f5c2bf7821adad992cc9aa825faf581002fe2871b1",
+        "command": [
+          "xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source",
+          "--scratch-path",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build",
+          "--disable-automatic-resolution",
+          "--disable-dependency-cache",
+          "--skip-update",
+          "--jobs",
+          "2",
+          "--filter",
+          "testSyntheticHEADDoesNotTransmitUninspectedBody",
+          "--xunit-output",
+          "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/compile-controls-attempt03-head-fixture/tests.xml"
+        ],
+        "started_at": "2026-11-29T02:58:36.324675+00:00",
+        "model_calls": 0,
+        "public_requests": 0,
+        "free_before": 3808436224,
+        "complete": true,
+        "reaped": true,
+        "pid": 20987,
+        "minimum_free_bytes": 3573121024,
+        "returncode": 0,
+        "ended_at": "2026-11-29T02:58:50.720880+00:00",
+        "wall_seconds": 14.394632167,
+        "free_after": 3568455680,
+        "passed": true
+      },
+      "sha256": "34ffb09964632279bdae160e98f993c860a0baac955cc684b796e70803d85bf7"
+    }
+  ],
+  "dependencies": [
+    {
+      "identity": "swift-asn1",
+      "revision": "a9a5efd40eaf558a2bcd48d64b1d1646be686008"
+    },
+    {
+      "identity": "swift-atomics",
+      "revision": "b601256eab081c0f92f059e12818ac1d4f178ff7"
+    },
+    {
+      "identity": "swift-certificates",
+      "revision": "bde8ca32a096825dfce37467137c903418c1893d"
+    },
+    {
+      "identity": "swift-collections",
+      "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a"
+    },
+    {
+      "identity": "swift-crypto",
+      "revision": "95ba0316a9b733e92bb6b071255ff46263bbe7dc"
+    },
+    {
+      "identity": "swift-nio",
+      "revision": "77b84ac2cd2ac9e4ac67d19f045fd5b434f56967"
+    },
+    {
+      "identity": "swift-nio-ssl",
+      "revision": "407d82d5b6cc00e1c3fb83a81b1539b70c788c5e"
+    },
+    {
+      "identity": "swift-system",
+      "revision": "7502b711c92a17741fa625d722b0ccbd595d8ed1"
+    }
+  ],
+  "test_products": [
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug/HTTrailCoreTests.xctest/Contents/MacOS/HTTrailCoreTests",
+      "bytes": 31343440,
+      "sha256": "150ab828cdce035d5d33ca40f063e8714a6320ad01299d32ec21b0610fd3c6dd"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build/out/Products/Debug/LocalPolicyTests.xctest/Contents/MacOS/LocalPolicyTests",
+      "bytes": 31468704,
+      "sha256": "cb2bd7bfb51cce1680d6a9a9c9f8d0397c609faed97f91bad59a6358b8b1b829"
+    }
+  ],
+  "free_bytes": 3821473792
+}

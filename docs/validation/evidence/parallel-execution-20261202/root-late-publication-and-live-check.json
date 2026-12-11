@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+  "publication": {
+    "published_commit": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+    "published_tree": "857830920a4229ad3d7ad174af883167d460a613",
+    "canonical_branch": "codex/pureline-integration-20261128",
+    "pr": 3,
+    "pr_branch": "codex/pureline-wireguard-integrated-20261127",
+    "google_reconciled_head": "f3b1cecce9ddb2e90df5614e8bc6ee77a741533b",
+    "google_worktree_clean": true,
+    "application_release_source": "62efe47463c259e63f3df1f121f0e226ae2d6adb",
+    "application_release_tree": "b286bba6c44a505cc5a5478f5608647a740342fa"
+  },
+  "production": {
+    "observed_at": "2026-12-02T16:11:08.250796+00:00",
+    "service_query_exit": 0,
+    "service": {
+      "MainPID": "2463669",
+      "NRestarts": "0",
+      "MemoryCurrent": "707231744",
+      "MemoryPeak": "905146368",
+      "MemoryMax": "2147483648",
+      "WorkingDirectory": "/srv/pureline-poc",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Wed 2026-12-02 07:00:01 UTC"
+    },
+    "disk": {
+      "free": 11188064256,
+      "total": 50884108288
+    },
+    "memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=7646882112\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6142457289",
+    "scope": "Point-in-time read-only observation; matching current PID and zero restarts since current 07:00 UTC incarnation do not erase historical OOM events."
+  },
+  "ci": {
+    "run_id": 46922112668,
+    "job_id": 143606308190,
+    "head_sha": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+    "status": "queued",
+    "conclusion": null,
+    "runner_name": null,
+    "executed_steps": 0,
+    "created_at": "2026-12-02T16:04:44Z",
+    "scope": "Native release owner continues low-frequency read-only observation; no pass or failure reason has been observed."
+  },
+  "asana": {
+    "master_comment": "1221100155667551",
+    "created_at": "2026-12-02T16:10:37.283Z"
+  },
+  "physical_access": {
+    "windows_device": "david_and_goldy",
+    "status": "Offline",
+    "last_seen_reported": "46h ago",
+    "read_at": "2026-12-02T16:11 UTC",
+    "scope": "No verified remote physical iPad developer route. Pending user availability answer."
+  }
+}

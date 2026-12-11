@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-02T16:00:38.518803+00:00",
+  "plan_path": "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/batch4_candidate/plan.json",
+  "plan_sha256": "fe7e77deec33a7575ee8d5d0ba3d51abd5f641c8faa746a1aa16a7577099a45d",
+  "exporter_sha256": "e8fa4f72471ef29f4637c262751f577bff809a287ff5a7094b5b58091fabd5ed",
+  "parity_harness_sha256": "c66543ecc32ae38ef74d5e38232891e23e03ee1f2f6a098e93c56ae2ae4ee7be",
+  "batch_helper_sha256": "231dc0975de5475124a20215873cf3ad9e909099970d3a90794b20757e91b263",
+  "patched_source_lock_sha256": "9beb5d675190aa7e590ee0a5b82a49bde6838da0cc26ace82adc0ec2d008a4c2",
+  "vendor_exporter_path": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/tools/model_export/export_mobileclip2_onnx.py",
+  "vendor_exporter_sha256": "a1c5b0f014a8a51b1f0dfa937422a2e4ececae46607850eb6eb8f0cd61b0b360",
+  "vendor_converter_path": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+  "vendor_converter_sha256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d",
+  "prompt_bank_paths": [
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261202-convcab85/tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz"
+  ],
+  "onnxruntime_version": "1.27.0",
+  "acquisition_complete_sha256": "79df329b7d097a3abeace74d8060a9e3c9594f741bbefbca70c1e10b8d892750",
+  "memory_disclosure": "Source export4GiB is not runtime memory evidence. Numerical/full pipeline1.5GiB cap exceeds the prior1GiB probe; one worker does not prove fit for unchanged production2-worker/2GiB service.",
+  "full_pipeline_still_staged": "Before any runtime probe, freeze and pass serial adapter/replay controls and one exact known-positive animated protected-delivery fixture plus Pangea. Numerical parity alone is insufficient."
+}

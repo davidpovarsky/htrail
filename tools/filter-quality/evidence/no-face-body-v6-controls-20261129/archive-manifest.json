@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/controls.json",
+      "path": "controls.json",
+      "bytes": 5844,
+      "sha256": "f49656ee3d63e9d7103bfafeeb625dfaabf018cdb21f14ccbadd3b3d3ebde799"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/runner-receipt.json",
+      "path": "runner-receipt.json",
+      "bytes": 244,
+      "sha256": "081fbbb634e0d19108d33e0bd2c5a4d3f9b40719fa0ec7d32624e6a8919b398e"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/cleanup-receipt.json",
+      "path": "cleanup-receipt.json",
+      "bytes": 473,
+      "sha256": "fc13a2138319cea1abcea8883842c90acd0d32eeb3ae85ff2e9fb30112a29cec"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/runner.py",
+      "path": "runner.py",
+      "bytes": 1279,
+      "sha256": "c78e191155ff53bca077eb4839ce45a98576927c63bbdfec028fed68c348d618"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/stdout.log",
+      "path": "stdout.log",
+      "bytes": 30,
+      "sha256": "bbe8af16b85d12ac180721fbaba690758bde2d2cc1b5957528744326cc9ac763"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/no-face-body-v6-controls-20261129-01/stderr.log",
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

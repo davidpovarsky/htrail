@@ -1,0 +1,177 @@
+{
+  "cases": [
+    "test_01_lease_exclusive_live_owner",
+    "test_02_concurrent_second_holder_refused",
+    "test_03_shared_fd_lifetime_retained_until_child_close",
+    "test_04_fixed_inode_survives_releases",
+    "test_05_symlink_directory_refused",
+    "test_06_symlink_lock_refused",
+    "test_07_unexpected_owner_or_mode_refused",
+    "test_08_hardlinked_or_nonregular_lock_refused",
+    "test_09_replaced_lock_inode_refused",
+    "test_10_lease_record_tamper_or_unrecognized_fields_refused",
+    "test_11_inherited_lease_source_manifest_mismatch_refused",
+    "test_12_inherited_lease_parent_pid_start_boot_mismatch_refused",
+    "test_13_missing_or_unlocked_inherited_fd_refused",
+    "test_14_launch_intent_saved_before_spawn",
+    "test_15_stale_unclean_intent_blocks_even_if_owner_dead",
+    "test_16_surviving_unit_or_cgroup_blocks_reacquire",
+    "test_17_unknown_start_outcome_requires_manual_reconciliation",
+    "test_18_clean_release_requires_unit_cgroup_pid_absence",
+    "test_19_guard_failure_retained_after_successful_cleanup",
+    "test_20_repeated_cleanup_idempotent_and_no_second_release_fault",
+    "test_21_host_budget_exact_boundary_accepted",
+    "test_22_host_budget_shortfall_or_nonfinite_limit_refused",
+    "test_23_disk_floor_and_output_budget_refused",
+    "test_24_preflight_duration_and_sampling_gap_enforced",
+    "test_25_production_pid_change_sticky",
+    "test_26_production_start_or_restart_change_sticky",
+    "test_27_boot_change_or_host_oom_increment_sticky",
+    "test_28_malformed_or_decreasing_counter_refused",
+    "test_29_exact_validation_slice_and_source_caps_accepted",
+    "test_30_missing_misconfigured_or_wrong_owner_installed_slice_refused",
+    "test_31_wrong_slice_parent_cgroup_refused",
+    "test_32_production_or_other_unit_cleanup_refused",
+    "test_33_owned_unit_pid_reuse_or_fragment_change_refused",
+    "test_34_historical_topology_separate_from_admitted_path",
+    "test_35_admitted_startup_argv_bound_and_no_stop_owned",
+    "test_36_protocol_requires_lease_and_unadapted_launcher_fails_before_spawn"
+  ],
+  "cpu_affinity": 0,
+  "dummy_programs": [
+    {
+      "kind": "inherit",
+      "sha256": "ec4fb6f577d6a8ec0a3377718a4f23dd3e7ef71c9426b78ea98d4992174a4585",
+      "source": "import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import validation_admission as v;v.LEASE_DIR=Path(sys.argv[2]);v.verify_source=lambda p:None;p=v.inherited_lease(int(sys.argv[3]),sys.argv[4],generation=sys.argv[5],source=sys.argv[6],runtime_manifest=sys.argv[7]);print('verified')"
+    },
+    {
+      "kind": "flock",
+      "sha256": "f60f6442cd2b822bade1bca1e9a8e2f347b3a3fd6fd83e0fd9c4549ba6172200",
+      "source": "import os,sys,fcntl;f=os.open(sys.argv[1],os.O_RDWR)\ntry:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);print('unsafe')\nexcept BlockingIOError:print('refused')"
+    },
+    {
+      "kind": "hold",
+      "sha256": "fa78bf6549e492ae4f79f241f3d7e59e8a727e1e3cef0e5be766482e0cda2df4",
+      "source": "import sys;print('holding',flush=True);sys.stdin.read(1)"
+    }
+  ],
+  "failure_policy": "One fixed attempt. Preserve bootstrap/guard/test failures and bounded cleanup evidence; no retry or source adjustment without additive freeze/root review.",
+  "hard_limits": {
+    "claimed_periodic_cpu_quota": false,
+    "dummy_after_bootstrap": {
+      "as_bytes": 134217728,
+      "cpu_seconds": 3,
+      "file_size_bytes": 131072,
+      "open_files": 32
+    },
+    "kill_grace_seconds": 3,
+    "reap_seconds": 0.2,
+    "rlimit_nproc": "UID-wide readout only; not used as an owned-task cap",
+    "startup_transitions": "watchdog192+test192 before barrier; watchdog64+test192+dummy192 before dummy lowers to128; maximum448MiB known user address-space ceilings",
+    "term_grace_seconds": 2,
+    "test": {
+      "as_bytes": 201326592,
+      "cpu_seconds": 10,
+      "file_size_bytes": 262144,
+      "open_files": 64
+    },
+    "watchdog_after_barrier": {
+      "as_bytes": 67108864,
+      "cpu_seconds": 5,
+      "file_size_bytes": 262144,
+      "open_files": 64
+    },
+    "work_deadline_seconds": 50
+  },
+  "kind": "local-nonroot-synthetic-admission-plan",
+  "launch_shell": "replace launch shell with exec python3; max3 owned processes means watchdog/test/dummy, excludes execution platform services",
+  "max_concurrent_dummy_children": 1,
+  "max_dummy_spawns": 11,
+  "max_owned_concurrent_processes": 3,
+  "max_retained_bytes": 786432,
+  "oracle_mac_model_public_calls": 0,
+  "output": "/workspace/scratch/8848599f358a/admission-source/tools/wireguard-lab/evidence/20261130-validation-admission/local-execution-v2/attempt01",
+  "ownership_qualification": "Real UID/EUID/GID1000 and capabilities unchanged. Simulate uid/gid stat metadata only for fresh owned test fixtures and fixed ancestors, virtual chown only inside those fixtures, Python geteuid0 for subject checks. Inodes/devices/links/modes/flock/FD/process identities remain real. No live root ownership, Oracle topology, installed-slice or privilege qualification.",
+  "prior_unexecuted_local_plan_sha256": "75f6d2429645d115fc122d8585cb763bcb175196ff51782ed32ea75c64e9e5b2",
+  "resource_qualification": "AS is per-process virtual address space. Known concurrent sum is at most448MiB during transition/384MiB steady. This is not aggregate cgroup/RSS enforcement; page cache, kernel and unrelated processes are excluded. Popen count/concurrency and network/process allowlists are application guards on frozen source.",
+  "runner_source_files": [
+    {
+      "bytes": 2891,
+      "path": "fixture_adapter.py",
+      "sha256": "db012a401e94cca88f382eeef93b19403b3b0e611cdad477a6eac385e9c0ce74"
+    },
+    {
+      "bytes": 6789,
+      "path": "bootstrap.py",
+      "sha256": "da2fd0ba68ac425a8baffc95847bab2a59774a603adb9a00488a0734915e8e1c"
+    },
+    {
+      "bytes": 14510,
+      "path": "watchdog.py",
+      "sha256": "f0436867da16920017b3bcfb3ab8d8844b71ed9ad10484f097fc61162493437a"
+    }
+  ],
+  "schema": 1,
+  "stale_oracle_preconditions": "v1/v2/v3 retain229474/start757045842/N3; this local plan neither rebinds nor executes them. No Oracle access required.",
+  "status": "prepared-awaiting-root-execution-admission",
+  "subject_root": "/workspace/scratch/8848599f358a/admission-source",
+  "subject_source_files": [
+    {
+      "bytes": 30410,
+      "path": "tools/wireguard-lab/validation_admission.py",
+      "sha256": "1e0e3ffdc6cff7d2ce341ef6b7e5f6ca2320f12b14bb58dba0407346beb3ffc9"
+    },
+    {
+      "bytes": 17119,
+      "path": "tools/wireguard-lab/mac_transport_control.py",
+      "sha256": "5a7fd0c292f8fcd4322b460b1f4b14a2c836179677fb94801c66d1e499c5734f"
+    },
+    {
+      "bytes": 10640,
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "9baeb06807cf158121509b2efdb71921d5e1d122460e2ad0e18d1c8651b667af"
+    },
+    {
+      "bytes": 16365,
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "c79a3d758d710ba69563e5b6c2501e7d7df9f1af7e29fd182879ff68fdca7da0"
+    },
+    {
+      "bytes": 20620,
+      "path": "tools/wireguard-lab/run_filtered_webkit.py",
+      "sha256": "e3e5cf709925ce1a5ff958d44b7d1ef72cadbf4339f61a06a083b093a8432e38"
+    },
+    {
+      "bytes": 35798,
+      "path": "tools/wireguard-lab/check_validation_admission.py",
+      "sha256": "1d03f436d0be3d48e3170829f4783357d1a0f3700aef6daaf41f9d435aff3bd3"
+    },
+    {
+      "bytes": 197,
+      "path": "tools/wireguard-lab/units/pureline.slice",
+      "sha256": "b00d50d292141df5e10876cfb36802c9e7305c34100b2c01b3ef54abe852e467"
+    },
+    {
+      "bytes": 199,
+      "path": "tools/wireguard-lab/units/pureline-validation.slice",
+      "sha256": "e6f6174d247b626f7b253c399c3600fbad73154aa186140ce5915014f0c82621"
+    },
+    {
+      "bytes": 20715,
+      "path": "tools/wireguard-lab/webkit-lab/run_webkit_lab.py",
+      "sha256": "5e7976fbd531b0a012daa0ccf9e5b3cb64ba4d2b5966147769e85c0b0b1fef49"
+    }
+  ],
+  "subject_v3_manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+  "subject_v3_plan_sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765",
+  "version": 2,
+  "watchdog_lifecycle": {
+    "census": "bounded512 /proc entries, exact reserved group/session; independent of child journal; incomplete census sticky failure",
+    "failure_evidence": "fixed failure code and bounded4096byte traceback; all errors retained after successful cleanup",
+    "journal": "bounded validated rows retained in separate trusted cache; malformed/truncated entries sticky but cannot skip safe cleanup",
+    "leader": "waitid WNOWAIT reserves PID/PGID/session identity until group quiescent; no poll/reap before cleanup",
+    "reaping": "exact observed adopted child PIDs only; no waitpid(-1); reserved leader reaped last",
+    "retained_evidence": "measured aggregate bytes including terminal receipt; pass refused above786432",
+    "subreaper": "unprivileged PR_SET_CHILD_SUBREAPER plus readback required before barrier; unsupported/refused stops without fallback"
+  }
+}

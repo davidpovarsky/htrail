@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "unsigned-ci-terminal-attempt",
+  "outcome": "INFRASTRUCTURE_FAILURE_BEFORE_RUNNER",
+  "run_id": 46940173997,
+  "run_attempt": 2,
+  "workflow": ".github/workflows/build-ios-unsigned.yml",
+  "event": "pull_request",
+  "run_conclusion": "failure",
+  "reported_head": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+  "expected_head": "a56c74b68bc00aba72cad2eefd03e63391ca3609",
+  "expected_tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+  "head_matches": true,
+  "pr_merge_preflight": {
+    "sha": "e80e64d5e82dad963a6dad389d3a117b513c6688",
+    "tree": "a05182f45d30d4c89b986d6aa591e4381b5900bf",
+    "parents": [
+      "09dfa21d5b27557e77d181d7aa31888d749aa91c",
+      "a56c74b68bc00aba72cad2eefd03e63391ca3609"
+    ],
+    "tree_matches": true,
+    "actual_checkout_executed": false
+  },
+  "actual_checkout_sha": null,
+  "run_started_at": "2026-12-02T18:44:58Z",
+  "run_updated_at": "2026-12-02T19:19:21Z",
+  "jobs": [
+    {
+      "id": 143697794173,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "macos-latest"
+      ],
+      "created_at": "2026-12-02T19:04:12Z",
+      "started_at": "2026-12-02T19:04:12Z",
+      "completed_at": "2026-12-02T19:19:14Z",
+      "steps": []
+    }
+  ],
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/htrail/blob/a56c74b68bc00aba72cad2eefd03e63391ca3609/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "log_request": {
+    "schema": 1,
+    "observed_at": "2026-12-02T19:28:25.894200+00:00",
+    "repo": "davidpovarsky/htrail",
+    "run_id": 46940173997,
+    "attempt": 2,
+    "job_id": 143697794173,
+    "request_count": 1,
+    "result": {
+      "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:363b2e7b-c01e-0092-1e93-821c52000000\nTime:2026-12-02T19:28:28.6164038Z</Message></Error>",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:363b2e7b-c01e-0092-1e93-821c52000000\nTime:2026-12-02T19:28:28.6164038Z</Message></Error>"
+      }
+    },
+    "lossless_error": true,
+    "fabricated_job_log": false
+  },
+  "artifact_response": {
+    "schema": 1,
+    "observed_at": "2026-12-02T19:28:25.894200+00:00",
+    "repo": "davidpovarsky/htrail",
+    "run_id": 46940173997,
+    "result": {
+      "artifacts": []
+    }
+  },
+  "observer": {
+    "final_state": "terminal_recovered_after_runtime_loss",
+    "initial_cell": "g4:278",
+    "replacement_cell": "g5:3",
+    "simultaneous_observers": 1,
+    "runtime_losses": 2,
+    "replacement_only_after_loss_confirmation": true,
+    "third_watcher_started": false,
+    "retained_full_observations": 16,
+    "first_loss_last_transcript_checkpoint": "2026-12-02T19:03:20.678Z",
+    "last_persisted_queued_checkpoint": "2026-12-02T19:19:18.729Z",
+    "terminal_recovery": {
+      "schema": 1,
+      "observed_at": "2026-12-02T19:28:04.949Z",
+      "lost_cell": "g5:3",
+      "loss_confirmation": "cell belongs to a stale code-mode host generation",
+      "preceding_wait_result": "aborted by user after 30.7s",
+      "last_persisted_checkpoint": "2026-12-02T19:19:18.729Z",
+      "last_reported_state": "attempt2 queued; job143697794173 queued; runner null; steps[]",
+      "runtime_gap": "Last persisted checkpoint to this terminal recovery; no intervening observations are claimed.",
+      "server_reported_job_completed_at": "2026-12-02T19:19:14Z",
+      "server_reported_run_updated_at": "2026-12-02T19:19:21Z",
+      "temporal_note": "The last queued snapshot was received after the server's retrospective job completion timestamp. Both are preserved as API observations; no unobserved execution is inferred.",
+      "replacement_watcher_created": false,
+      "reason": "Recovery read found the run already terminal; no further watcher needed.",
+      "ci_mutations": 0
+    }
+  },
+  "execution": {
+    "checkout": false,
+    "conversion": false,
+    "fresh_weight_guard": false,
+    "six_file_composition": false,
+    "full_strict_source_stage": false,
+    "compiler": false,
+    "artifact_upload": false
+  },
+  "actions": {
+    "root_authorized_targeted_retry_count": 1,
+    "native_dispatches": 0,
+    "native_reruns": 0,
+    "cancellations": 0,
+    "drive_writes": 0,
+    "new_testflight_uploads": 0
+  },
+  "previous_attempt_evidence_commit": "6ab002b26530f19cab3c276f0b6b5c346a570f24",
+  "limits": [
+    "No hosted runner or implementation step executed; cold CI repair remains unqualified.",
+    "Preflight merge tree is not an actual checkout.",
+    "Earlier in-memory observer responses lost on runtime replacement are not claimed as retained.",
+    "702 internal TestFlight delivery and completed UI scope remain unchanged.",
+    "Physical acceptance waits for the user device; historical signed-workflow criterion remains open.",
+    "Exactly one root-authorized targeted retry was observed; no further retry."
+  ]
+}

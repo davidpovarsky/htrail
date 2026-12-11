@@ -1,0 +1,27 @@
+FF.
+======================================================================
+FAIL: test_every_supervisor_owned_root_reaches_actual_cli_git_boundary (__main__.SourceRootBoundaryTests.test_every_supervisor_owned_root_reaches_actual_cli_git_boundary) (source='/mnt/development/projects/pureline-service-budget-acceptance-20261129')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f2fed73a8679/service-budget-src/tools/wireguard-lab/check_lab_phase_source_roots.py", line 38, in test_every_supervisor_owned_root_reaches_actual_cli_git_boundary
+    lab_phase.main()
+  File "/workspace/scratch/f2fed73a8679/service-budget-src/tools/wireguard-lab/lab_phase.py", line 92, in main
+    assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_new_owned_root_still_requires_the_exact_approved_source_commit (__main__.SourceRootBoundaryTests.test_new_owned_root_still_requires_the_exact_approved_source_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f2fed73a8679/service-budget-src/tools/wireguard-lab/check_lab_phase_source_roots.py", line 64, in test_new_owned_root_still_requires_the_exact_approved_source_commit
+    lab_phase.main()
+  File "/workspace/scratch/f2fed73a8679/service-budget-src/tools/wireguard-lab/lab_phase.py", line 92, in main
+    assert ROOT.as_posix() in ['/mnt/development/projects/pureline-integration-20261128',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (failures=2)

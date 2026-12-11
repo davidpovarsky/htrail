@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "cancellation-rejection-controls.json": "81be64e49f85b36d408dc3cce75b0e99ba5b74890076f6e117f34e8060f6b0ee",
+    "runtime.log": "eb517fb94c1cdfc8527cc29da76a90c3e86a5c942ca3075bd13d914341e35596",
+    "prior-unit-prestart-failure.json": "be089c84d2f49318c38fb4bc5c634977f578f6d06ad66505a63826e51f4ab938"
+  },
+  "unit_state": "RuntimeMaxUSec=infinity\nResult=success\nExecMainStatus=0\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nActiveState=inactive\nSubState=dead\n"
+}

@@ -1,0 +1,2 @@
+[ WARN:0@0.163] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+{"passed": false, "error_type": "AnimationInspectionError", "elapsed_seconds": 18.444678618980106, "process_cpu_seconds": 34.031844285999995, "completed_frames": 25, "warmups": 3, "forward_counts": {"person_detector_official_decoded.onnx": 26, "official_mobileclip2_s2_image_encoder.onnx": 26, "nudenet320n.onnx": 26}}

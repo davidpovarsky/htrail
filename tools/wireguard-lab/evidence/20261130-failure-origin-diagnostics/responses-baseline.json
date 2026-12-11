@@ -1,0 +1,1044 @@
+{
+  "case_groups": {
+    "private": 2,
+    "queue": 1,
+    "timeout": 5,
+    "worker": 13
+  },
+  "cases": 21,
+  "child_processes": 0,
+  "cleanup_passed": true,
+  "model_calls": 0,
+  "network_requests": 0,
+  "rows": [
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-timeout"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-terminal-phase",
+          "acquisition"
+        ]
+      ],
+      "id": "acquisition",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-timeout"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-terminal-phase",
+          "dispatch"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "dispatch",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-timeout"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-terminal-phase",
+          "service"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "service",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-timeout"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-terminal-phase",
+          "pool-queue"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "pool-queue",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-timeout"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-terminal-phase",
+          "execution"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "execution",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-slot-closed",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-pool-closed",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-not-ready",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-protocol-mismatch",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-overlapping-request",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-invalid-response",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-stale-response",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-dispatch-not-observed",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-drain-ownership",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-cancel-control-unavailable",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "image-service-budget-missing",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "worker-transport-failure",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "private-pipeline",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "private-control",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "worker-failure"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "unknown-origin",
+      "status": 200
+    },
+    {
+      "body_bytes": 1989,
+      "body_sha256": "630121b70d7668be1b699ebb9da59d3ff12fd76e71945e6200ed99fdb80f88c1",
+      "headers": [
+        [
+          "cache-control",
+          "no-store"
+        ],
+        [
+          "content-length",
+          "1989"
+        ],
+        [
+          "content-type",
+          "image/png"
+        ],
+        [
+          "x-local-image-filter",
+          "replace"
+        ],
+        [
+          "x-local-image-filter-cache",
+          "miss"
+        ],
+        [
+          "x-local-image-filter-reason",
+          "inspection-queue-full"
+        ],
+        [
+          "x-pureline-cache",
+          "miss"
+        ],
+        [
+          "x-pureline-inspection-ms",
+          "0.0"
+        ],
+        [
+          "x-pureline-queue-ms",
+          "0"
+        ],
+        [
+          "x-pureline-worker-ms",
+          "0"
+        ]
+      ],
+      "id": "queue-capacity",
+      "status": 200
+    }
+  ],
+  "schema": 1,
+  "source_sha256": {
+    "check_failure_origin_responses.py": "95ecef7b9ec001249f8aea8e39c7177b4fe5ca9e9db5f21001a07c8c2b4cc83e",
+    "downstream/process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+    "downstream/pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+    "downstream/pureline_addon_v2.py": "c9dc37a5bc0bc637a233e51018efdf4e5787c97af1311988bf6d4d5d6a2ec761",
+    "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead"
+  },
+  "terminal_response_counts_once": true
+}

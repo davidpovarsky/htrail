@@ -1,0 +1,430 @@
+[
+  {
+    "newBytes": 1315,
+    "newSHA256": "93b29de9219db236c2ef49f49ce6a057a702befe64bffb63574ebed956da7f43",
+    "oldBytes": 1315,
+    "oldSHA256": "f92a1822f8a6d16470db53f6a57dd3e46d719b0cf295ec249e1d0e79735d28f0",
+    "parsers": [
+      {
+        "label": "old",
+        "mapProof": {
+          "entries": [
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-11-27"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.8.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.checkpoint",
+              "https://huggingface.co/apple/MobileCLIP2-S2"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.checkpoint_file",
+              "mobileclip2_s2.pt"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.conversion_date",
+              "2026-11-27T14:40:41.899739+00:00"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.coremltools",
+              "9.0"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.input",
+              "image RGB 256x256; text int32 [1,77]"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.license",
+              "Apple ML Research Model License Agreement"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.normalization",
+              "image_mean=(0,0,0); image_std=(1,1,1); L2 embeddings"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.source",
+              "https://github.com/apple/ml-mobileclip"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.tokenizer",
+              "OpenCLIP CLIP tokenizer, context length 77"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.torch",
+              "2.8.0"
+            ]
+          ],
+          "entryCount": 14,
+          "prefixBytes": 292,
+          "prefixSHA256": "958d54938348be48732a695a8c218487b04125b26f217ef05b43faa9e5efc70c",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      },
+      {
+        "label": "new",
+        "mapProof": {
+          "entries": [
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-11-27"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.8.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.checkpoint",
+              "https://huggingface.co/apple/MobileCLIP2-S2"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.checkpoint_file",
+              "mobileclip2_s2.pt"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.conversion_date",
+              "2026-11-27T14:40:41.899739+00:00"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.coremltools",
+              "9.0"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.input",
+              "image RGB 256x256; text int32 [1,77]"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.license",
+              "Apple ML Research Model License Agreement"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.normalization",
+              "image_mean=(0,0,0); image_std=(1,1,1); L2 embeddings"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.source",
+              "https://github.com/apple/ml-mobileclip"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.tokenizer",
+              "OpenCLIP CLIP tokenizer, context length 77"
+            ],
+            [
+              "com.github.apple.ml-mobileclip.torch",
+              "2.8.0"
+            ]
+          ],
+          "entryCount": 14,
+          "prefixBytes": 292,
+          "prefixSHA256": "958d54938348be48732a695a8c218487b04125b26f217ef05b43faa9e5efc70c",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      }
+    ],
+    "path": "coremldata.bin",
+    "resource": "MobileCLIP2S2ImageEncoder"
+  },
+  {
+    "newBytes": 593,
+    "newSHA256": "f76821cb65851bf946cd0505abf46ec94450d1f09fc7cac4b9ba3ee53aee0c4f",
+    "oldBytes": 593,
+    "oldSHA256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876",
+    "parsers": [
+      {
+        "error": "AssertionError",
+        "field100Segments": [
+          {
+            "error": "AssertionError",
+            "start": 520
+          },
+          {
+            "end": 577,
+            "keys": [
+              "IoU threshold",
+              "Confidence threshold"
+            ],
+            "start": 523
+          },
+          {
+            "error": "AssertionError",
+            "start": 546
+          }
+        ],
+        "label": "old",
+        "parsed": false
+      },
+      {
+        "error": "AssertionError",
+        "field100Segments": [
+          {
+            "error": "AssertionError",
+            "start": 520
+          },
+          {
+            "end": 577,
+            "keys": [
+              "Confidence threshold",
+              "IoU threshold"
+            ],
+            "start": 523
+          },
+          {
+            "error": "AssertionError",
+            "start": 554
+          }
+        ],
+        "label": "new",
+        "parsed": false
+      }
+    ],
+    "path": "coremldata.bin",
+    "resource": "NudeNet320n"
+  },
+  {
+    "newBytes": 1212,
+    "newSHA256": "24401ca18baf259a1ec438329138e09a030f16abf28874dab200eaa8248fc01b",
+    "oldBytes": 1212,
+    "oldSHA256": "0f23271aa015879dd0ddf5e0932fe49e42033aa6eb1a1eb7ef932ccd468a72aa",
+    "parsers": [
+      {
+        "label": "old",
+        "mapProof": {
+          "entries": [
+            [
+              "args",
+              "{'batch': 1, 'quantize': 16, 'dynamic': False, 'nms': True}"
+            ],
+            [
+              "batch",
+              "1"
+            ],
+            [
+              "channels",
+              "3"
+            ],
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-07-13"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.13.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ],
+            [
+              "date",
+              "2026-07-13T22:44:25.441654"
+            ],
+            [
+              "docs",
+              "https://docs.ultralytics.com"
+            ],
+            [
+              "end2end",
+              "False"
+            ],
+            [
+              "head",
+              "Detect"
+            ],
+            [
+              "imgsz",
+              "[320, 320]"
+            ],
+            [
+              "names",
+              "{0: 'FEMALE_GENITALIA_COVERED', 1: 'FACE_FEMALE', 2: 'BUTTOCKS_EXPOSED', 3: 'FEMALE_BREAST_EXPOSED', 4: 'FEMALE_GENITALIA_EXPOSED', 5: 'MALE_BREAST_EXPOSED', 6: 'ANUS_EXPOSED', 7: 'FEET_EXPOSED', 8: 'BELLY_COVERED', 9: 'FEET_COVERED', 10: 'ARMPITS_COVERED', 11: 'ARMPITS_EXPOSED', 12: 'FACE_MALE', 13: 'BELLY_EXPOSED', 14: 'MALE_GENITALIA_EXPOSED', 15: 'ANUS_COVERED', 16: 'FEMALE_BREAST_COVERED', 17: 'BUTTOCKS_COVERED'}"
+            ],
+            [
+              "stride",
+              "32"
+            ],
+            [
+              "task",
+              "detect"
+            ]
+          ],
+          "entryCount": 15,
+          "prefixBytes": 273,
+          "prefixSHA256": "a75f8e6cad86ef289222b2ad2babe0bb49656f490282c3afc4d9aa9182623df5",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      },
+      {
+        "label": "new",
+        "mapProof": {
+          "entries": [
+            [
+              "args",
+              "{'batch': 1, 'quantize': 16, 'dynamic': False, 'nms': True}"
+            ],
+            [
+              "batch",
+              "1"
+            ],
+            [
+              "channels",
+              "3"
+            ],
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-07-13"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.13.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ],
+            [
+              "date",
+              "2026-07-13T22:44:25.441654"
+            ],
+            [
+              "docs",
+              "https://docs.ultralytics.com"
+            ],
+            [
+              "end2end",
+              "False"
+            ],
+            [
+              "head",
+              "Detect"
+            ],
+            [
+              "imgsz",
+              "[320, 320]"
+            ],
+            [
+              "names",
+              "{0: 'FEMALE_GENITALIA_COVERED', 1: 'FACE_FEMALE', 2: 'BUTTOCKS_EXPOSED', 3: 'FEMALE_BREAST_EXPOSED', 4: 'FEMALE_GENITALIA_EXPOSED', 5: 'MALE_BREAST_EXPOSED', 6: 'ANUS_EXPOSED', 7: 'FEET_EXPOSED', 8: 'BELLY_COVERED', 9: 'FEET_COVERED', 10: 'ARMPITS_COVERED', 11: 'ARMPITS_EXPOSED', 12: 'FACE_MALE', 13: 'BELLY_EXPOSED', 14: 'MALE_GENITALIA_EXPOSED', 15: 'ANUS_COVERED', 16: 'FEMALE_BREAST_COVERED', 17: 'BUTTOCKS_COVERED'}"
+            ],
+            [
+              "stride",
+              "32"
+            ],
+            [
+              "task",
+              "detect"
+            ]
+          ],
+          "entryCount": 15,
+          "prefixBytes": 273,
+          "prefixSHA256": "a75f8e6cad86ef289222b2ad2babe0bb49656f490282c3afc4d9aa9182623df5",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      }
+    ],
+    "path": "model0/coremldata.bin",
+    "resource": "NudeNet320n"
+  },
+  {
+    "newBytes": 536,
+    "newSHA256": "71937e08be21fc410754a9ac811520517b29b525a0c08b64d5400d811223c95a",
+    "oldBytes": 536,
+    "oldSHA256": "168b630f20442d81843cd8a568b66f28272d775e1ad590cf9df2fb5c9b1b0c3c",
+    "parsers": [
+      {
+        "label": "old",
+        "mapProof": {
+          "entries": [
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-11-28"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.7.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ]
+          ],
+          "entryCount": 4,
+          "prefixBytes": 298,
+          "prefixSHA256": "5dc4a6837c8284ae9bed4e384c89eb1f5a84d60fd68a9a38b1c2292592a2f8e9",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      },
+      {
+        "label": "new",
+        "mapProof": {
+          "entries": [
+            [
+              "com.github.apple.coremltools.conversion_date",
+              "2026-11-28"
+            ],
+            [
+              "com.github.apple.coremltools.source",
+              "torch==2.7.0"
+            ],
+            [
+              "com.github.apple.coremltools.source_dialect",
+              "TorchScript"
+            ],
+            [
+              "com.github.apple.coremltools.version",
+              "9.0"
+            ]
+          ],
+          "entryCount": 4,
+          "prefixBytes": 298,
+          "prefixSHA256": "5dc4a6837c8284ae9bed4e384c89eb1f5a84d60fd68a9a38b1c2292592a2f8e9",
+          "suffixBytes": 16,
+          "suffixSHA256": "05e790e044c2aa8fc266c169c1d3f12529e7ced031c469774ac7f1328d682f51"
+        },
+        "parsed": true
+      }
+    ],
+    "path": "coremldata.bin",
+    "resource": "PurelineYOLOXNanoDecoded416"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-29T01:49:18.053906+00:00",
+  "finished_state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryCurrent": "[not set]",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "609699000",
+    "ActiveState": "active",
+    "SubState": "exited"
+  },
+  "stop_returncode": 0,
+  "after": "MainPID=0\nActiveState=inactive\nSubState=dead\n",
+  "cgroup_peak_and_events_unavailable_after_collection": true
+}

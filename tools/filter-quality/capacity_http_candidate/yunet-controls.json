@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "passed": true,
+  "groups_passed": 4,
+  "groups": [
+    "exact-input-return-pass-through-and-constructor-detect-bounds",
+    "failed-native-constructor-consumes-attempt",
+    "failed-native-detect-consumes-frame-and-attempt",
+    "wrong-model-and-outside-frame-work-rejected-before-native-call"
+  ],
+  "real_yunet_constructors": 0,
+  "real_yunet_detects": 0,
+  "real_ort_constructors": 0,
+  "real_ort_forwards": 0,
+  "recorded_at": "2026-12-02T17:47:09.105446+00:00",
+  "execution_environment": "ChatGPT scratch Python3; captured completed fake-control result; zero Google model execution",
+  "source_sha256": {
+    "yunet_attempt_audit.py": "14a9604bbd1d910da27e5ff063fc4ecb5165a549703e5d30bc0be4c89d1aed4d",
+    "check_yunet_attempt_audit.py": "0a3b321a0c57f67d5cff65f23367bf69c7f29a58d9d5153f7cc0ad07c4ba7088"
+  }
+}

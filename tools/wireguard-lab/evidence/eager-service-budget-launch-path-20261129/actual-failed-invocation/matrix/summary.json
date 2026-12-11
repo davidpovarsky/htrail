@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "mode": "matrix",
+  "started_utc": "2026-11-29T03:56:12.737438+00:00",
+  "plan_sha256": "922e963bf1a6d4b5f5143846c2a6df529b7c22b616fa538bbb01f9e21cb7edb2",
+  "approved_cpu_slot": "root-oracle-eager-matrix-20261129-01",
+  "source_commit": "079f3adf277f123d00b2cdf5c18ffc3ef3cd7134",
+  "runtime_manifest": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867",
+  "passed": false,
+  "phases": [
+    {
+      "generation": "eager-budget-v6-29-01-10",
+      "passed": false,
+      "continuation_safe": false,
+      "error_class": "RuntimeError",
+      "error_code": "phase-start-failed",
+      "startup_receipt": "/mnt/development/projects/pureline-throughput-lab-20261128/final-eager-budget-v6-29-01-matrix/eager-budget-v6-29-01-10/startup.json",
+      "startup_sha256": "38f62d22b17a8e50fa3b777c6364a2275e727842698f49391505fdeed8d6dd5f"
+    }
+  ],
+  "critical_resources": {
+    "passed": false,
+    "count": 0,
+    "p95_ms": null,
+    "maximum_ms": null,
+    "scope": "all 60 HTML/CSS/JavaScript requests across the five four-burst matrix phases"
+  },
+  "finished_utc": "2026-11-29T03:56:12.949093+00:00"
+}

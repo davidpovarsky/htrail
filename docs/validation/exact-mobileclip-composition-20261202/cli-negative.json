@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-02T17:58:55.620558+00:00",
+  "command": [
+    "python3",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85/scripts/compose_qualified_mobileclip_source.py",
+    "--repo-root",
+    "/mnt/development/projects/agent-workspaces/pureline-native-20261202-convcab85",
+    "--converted-models",
+    "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/cli-negative-input",
+    "--output-models",
+    "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/cli-negative-output"
+  ],
+  "exit": 1,
+  "result": {
+    "convertedModels": "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/cli-negative-input",
+    "error": "Converted weight size/SHA does not match the exact qualified weight",
+    "expectedSourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "identity": "pureline-native-balanced-yolox-v2-20261128",
+    "modelConversions": 0,
+    "modelInferenceCalls": 0,
+    "outputModelFilesWritten": false,
+    "outputModels": "/mnt/development/projects/pureline-native-source-composition-20261202-convcab85/cli-negative-output",
+    "passed": false,
+    "phase": "exact-mobileclip-source-composition",
+    "schema": 1,
+    "sourceBefore": [
+      {
+        "bytes": 28,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "15c9f62dde36eb47985b0e924553e0a53698ce95186b6abcc08af2efd06e5b35"
+      }
+    ],
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "temporaryCompositionAttempted": false,
+    "weightGuard": {
+      "expected": {
+        "bytes": 71397632,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+      },
+      "observed": {
+        "bytes": 28,
+        "path": "MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "sha256": "15c9f62dde36eb47985b0e924553e0a53698ce95186b6abcc08af2efd06e5b35"
+      },
+      "passed": false
+    }
+  },
+  "output_absent": true,
+  "stdout_sha256": "7ea530f9376e43081f97ca3013b481e549d66b0227f51b4a11ac04ef59989378",
+  "modelConversions": 0,
+  "modelInferenceCalls": 0
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "started": 1795896654.923427,
+  "source_sha256": "794b4a7c5d53b09a97fa4e1d1a860bb2f2c376e3c0973062ced38da86d8c6fc6",
+  "platform": "macOS standalone, not iOS simulator acceptance",
+  "free_before": 25451012096,
+  "inputs": {
+    "bird-pillow-rgb320.bin": "f15a0b301a86b676d65314ce1cd41d2bea59737053ee3289432a206dd180c8e3",
+    "bird-pillow-bilinear-rgb320.png": "1e2378e98189eb68f46523bc28b6fdc324b24f6856205ab18b7632bbb2a2e780",
+    "bird-pillow-rgb960.png": "8bd9619617f477adeba68d66f5e0b6d0413c3ff24b3ce41c28d1ea1a54e47fb3",
+    "manifest.json": "f251cee436e8950ed6ef462c3cc9051276389ac29cf3e00b21201f3105428c76",
+    "bird-original.jpg": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71"
+  },
+  "model_files": {
+    "Manifest.json": "3703f76624dd375762f4622ded0bc119d8b9ab8e695eaacee71b1444f56fe429",
+    "Data/com.apple.CoreML/model.mlmodel": "6ffcc58d4e30264e027725ce22fbabefe5176be145d938e6e71832fd580ee27f",
+    "Data/com.apple.CoreML/weights/weight.bin": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+  },
+  "compile_command": [
+    "xcrun",
+    "swiftc",
+    "-module-cache-path",
+    "/Users/m1/builds/_preflight/pureline-native-nudenet-queue-d4a16d8/ModuleCache",
+    "-O",
+    "-o",
+    "/Users/m1/builds/_preflight/pureline-native-nudenet-queue-d4a16d8/nudenet-probe",
+    "/Users/m1/builds/_preflight/pureline-native-nudenet-queue-d4a16d8/NudeNetInputProbe.swift"
+  ],
+  "compile_exit": 0,
+  "run_command": [
+    "/Users/m1/builds/_preflight/pureline-native-nudenet-queue-d4a16d8/nudenet-probe",
+    "/Users/m1/builds/pureline-wireguard-app-20261127/Vendor/AI-Image-Classifier/AI-Image-Classifier/Models/NudeNet320n.mlpackage",
+    "/Users/m1/builds/_preflight/pureline-native-nudenet-queue-d4a16d8",
+    "full"
+  ],
+  "run_exit": 0,
+  "finished": 1795896662.243979,
+  "free_after": 25355804672
+}

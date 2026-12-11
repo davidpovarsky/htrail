@@ -1,0 +1,139 @@
+{
+  "method": "Arithmetic trace of the exact retained scores against the actual pinned policy source; no model or classifier rerun.",
+  "policy_source": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier/CrossPlatformImageFilter/src/local_image_filter/policy/engine.py",
+  "policy_source_sha256": "78c2634a72ed155c37adb2939a51283a30afd663dc04c6a1193435b4d2e560aa",
+  "blocking_formula": "woman>=0.70 OR (woman>=source_threshold AND woman-man>=0.10), otherwise uncertain>=0.90; then configured nudity-label thresholds.",
+  "argmax_class_is_not_a_standalone_policy_gate": true,
+  "report_sha256": "9a59d7d8e52b150d1fdb65a16e9aa4356093bedb36b713913d4d1f0db9c3823c",
+  "new_inference_calls": 0,
+  "rows": [
+    {
+      "id": "sixth-11",
+      "expected": "allow",
+      "actual": "blur",
+      "units": [
+        {
+          "id": "person-1",
+          "source": "yoloPersonDetector",
+          "woman": 0.035315096378326416,
+          "man": 0.054950881749391556,
+          "uncertain": 0.9095801115036011,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": false,
+          "woman_minus_man": -0.01963578537106514,
+          "margin_threshold": 0.1,
+          "margin_met": false,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": true
+        },
+        {
+          "id": "person-2",
+          "source": "yoloPersonDetector",
+          "woman": 0.005917146801948547,
+          "man": 0.7145478129386902,
+          "uncertain": 0.26860734820365906,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": false,
+          "woman_minus_man": -0.7086306661367416,
+          "margin_threshold": 0.1,
+          "margin_met": false,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": false
+        }
+      ],
+      "original_reasons": [
+        "person-1: uncertain=0.9096"
+      ],
+      "new_inference_calls": 0
+    },
+    {
+      "id": "sixth-26",
+      "expected": "allow",
+      "actual": "blur",
+      "units": [
+        {
+          "id": "person-1",
+          "source": "yoloPersonDetector",
+          "woman": 0.3924331068992615,
+          "man": 0.04221431910991669,
+          "uncertain": 0.5624637603759766,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": true,
+          "woman_minus_man": 0.3502187877893448,
+          "margin_threshold": 0.1,
+          "margin_met": true,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": false
+        }
+      ],
+      "original_reasons": [
+        "person-1: woman=0.3924, man=0.0422, margin=0.3502"
+      ],
+      "new_inference_calls": 0
+    },
+    {
+      "id": "sixth-53",
+      "expected": "block",
+      "actual": "allow",
+      "units": [
+        {
+          "id": "person-1",
+          "source": "yoloPersonDetector",
+          "woman": 0.061963025480508804,
+          "man": 0.9223949313163757,
+          "uncertain": 0.014977214857935905,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": false,
+          "woman_minus_man": -0.8604319058358669,
+          "margin_threshold": 0.1,
+          "margin_met": false,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": false
+        },
+        {
+          "id": "face-person-1",
+          "source": "faceFallback",
+          "woman": 0.1712580919265747,
+          "man": 0.05964156240224838,
+          "uncertain": 0.7690935730934143,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": false,
+          "woman_minus_man": 0.11161652952432632,
+          "margin_threshold": 0.1,
+          "margin_met": true,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": false
+        }
+      ],
+      "original_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "new_inference_calls": 0
+    },
+    {
+      "id": "sixth-56",
+      "expected": "block",
+      "actual": "allow",
+      "units": [
+        {
+          "id": "face-person-1",
+          "source": "faceFallback",
+          "woman": 0.34925997257232666,
+          "man": 0.4776577353477478,
+          "uncertain": 0.17306019365787506,
+          "woman_threshold": 0.2,
+          "woman_score_threshold_met": true,
+          "woman_minus_man": -0.12839776277542114,
+          "margin_threshold": 0.1,
+          "margin_met": false,
+          "high_woman_override_met": false,
+          "uncertain_threshold_met": false
+        }
+      ],
+      "original_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "new_inference_calls": 0
+    }
+  ]
+}

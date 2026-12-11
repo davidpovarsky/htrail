@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-11-30T13:49:13.173798+00:00",
+  "authenticated": false,
+  "asset_id": 812873337,
+  "status": 200,
+  "final_host": "release-assets.githubusercontent.com",
+  "content_type": "application/octet-stream",
+  "bytes": 3843206,
+  "sha256": "8f467df5c62fa64633d4d11cc6b731c5bc7555a4879c798bc63968c1dcda58a0",
+  "model_executions": 0,
+  "conversion_calls": 0,
+  "build_calls": 0,
+  "signed_redirect_url_retained": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/official-image-mixed-fp16-gelu-fp32-v2.onnx",
+  "source_sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+  "candidate_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/official-image-mixed-fp16-fp32-logits.onnx",
+  "candidate_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "candidate_bytes": 86269569,
+  "script_sha256": "a34480eeee7dffa8f808b747617c970873323eb10af43b9ec313fdb1fd88d84e",
+  "onnx_version": "1.17.0",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "onnxruntime_imported": false,
+  "structural_checker_passed": true,
+  "numerically_qualified": false,
+  "production_activation": false,
+  "proof": {
+    "removed_generated_casts": 8,
+    "rewired_softmax_inputs": 4,
+    "all_other_nodes_attributes_order_byte_identical": true,
+    "all_initializer_data_types_values_order_byte_identical": true,
+    "inputs_outputs_opsets_functions_model_graph_metadata_byte_identical": true,
+    "only_unused_removed_cast_value_info_omitted": true,
+    "initializer_count": 456,
+    "unchanged_remainder_sha256": "e2dc3a0dcfafc54dfa6440bafadafe0a4e90e64e586c76454a674b57ecdbc9a4",
+    "cuts": [
+      {
+        "matmul": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul",
+        "softmax": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax",
+        "removed_casts": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16_node",
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32_node"
+        ],
+        "removed_values": [
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0",
+          "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "original_softmax_input": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp32",
+        "preserved_fp32_logits": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16",
+        "dtype": 1,
+        "shape": [
+          1,
+          20,
+          64,
+          64
+        ]
+      },
+      {
+        "matmul": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul",
+        "softmax": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax",
+        "removed_casts": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16_node",
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32_node"
+        ],
+        "removed_values": [
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0",
+          "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "original_softmax_input": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp32",
+        "preserved_fp32_logits": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16",
+        "dtype": 1,
+        "shape": [
+          1,
+          20,
+          64,
+          64
+        ]
+      },
+      {
+        "matmul": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul",
+        "softmax": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax",
+        "removed_casts": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16_node",
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32_node"
+        ],
+        "removed_values": [
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0",
+          "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "original_softmax_input": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp32",
+        "preserved_fp32_logits": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16",
+        "dtype": 1,
+        "shape": [
+          1,
+          20,
+          64,
+          64
+        ]
+      },
+      {
+        "matmul": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul",
+        "softmax": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax",
+        "removed_casts": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16_node",
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32_node"
+        ],
+        "removed_values": [
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0",
+          "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32"
+        ],
+        "original_softmax_input": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp32",
+        "preserved_fp32_logits": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16",
+        "dtype": 1,
+        "shape": [
+          1,
+          20,
+          64,
+          64
+        ]
+      }
+    ]
+  },
+  "peak_rss_kib": 658600
+}

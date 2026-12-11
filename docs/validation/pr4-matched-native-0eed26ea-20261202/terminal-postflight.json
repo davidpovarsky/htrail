@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-02T19:51:43.611578+00:00",
+  "head": "0eed26eae597e7dec8901fe72d2ceaeabb7513f5",
+  "tree": "6ec21ceee7d19f6c09c12913442349c9f0df3cfc",
+  "state": "PASS",
+  "build_receipt_sha256": "e9faafaf89a5d2b370db8330689bb1eb87dc8fe54b3e4d1d37501a7f701ebb26",
+  "driver_sha256": "8c4171e1d830eefec09443df019cf17fedfe3c60c51e691559300c76f03c2778",
+  "build_log": {
+    "bytes": 4659367,
+    "sha256": "ffca16d697abb5df4e511aee89db5e598f59e563f2613b182c5065d8b1d62baa"
+  },
+  "app": {
+    "bundle_id": "com.davidpovarsky.pureline",
+    "version": "1.0",
+    "build": "8",
+    "executable": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/HTTrailiOS",
+    "executable_sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a",
+    "architecture": "arm64",
+    "native_assets": {
+      "compiledBytes": 81871151,
+      "compiledManifestSHA256": "0dc66aca80d9c2e27fad89c1480f16e7ae505a16241df897e80078658b21840b",
+      "identity": "pureline-native-balanced-yolox-v2-20261128",
+      "modelCount": 3,
+      "modelInferenceCalls": 0,
+      "passed": true,
+      "phase": "verify-bundle",
+      "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+    },
+    "mach_o_files": [
+      {
+        "path": "HTTrailiOS",
+        "bytes": 40216,
+        "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a"
+      },
+      {
+        "path": "HTTrailiOS.debug.dylib",
+        "bytes": 42427464,
+        "sha256": "fd2caa105d78a97dd84b67047cbb358857672cec9f2c3ed63d0b7eaea109421d"
+      },
+      {
+        "path": "__preview.dylib",
+        "bytes": 16760,
+        "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5"
+      }
+    ]
+  },
+  "tunnel": {
+    "bundle_id": "com.davidpovarsky.pureline.PacketTunnel",
+    "version": "1.0",
+    "build": "8",
+    "executable": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app/PlugIns/PacketTunnel.appex/PacketTunnel",
+    "executable_sha256": "77972bfa19b7fc200e188ff6ad67f02087ba143df9487fdcfcc67321d23a8ed7",
+    "architecture": "arm64",
+    "native_assets": {
+      "compiledBytes": 81871151,
+      "compiledManifestSHA256": "374c880bfc94de06769632e2ce73a71c6c584c7d16b5ea82385093139087c594",
+      "identity": "pureline-native-balanced-yolox-v2-20261128",
+      "modelCount": 3,
+      "modelInferenceCalls": 0,
+      "passed": true,
+      "phase": "verify-bundle",
+      "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+    },
+    "mach_o_files": [
+      {
+        "path": "PacketTunnel",
+        "bytes": 37584,
+        "sha256": "77972bfa19b7fc200e188ff6ad67f02087ba143df9487fdcfcc67321d23a8ed7"
+      },
+      {
+        "path": "__preview.dylib",
+        "bytes": 16760,
+        "sha256": "b684ed6da79cc0a8bb5c93754fa9994eb5cb27642a56e5cad9cb9aeca9102ec7"
+      },
+      {
+        "path": "PacketTunnel.debug.dylib",
+        "bytes": 35379320,
+        "sha256": "e5819cae2e27335a45126d1e1aa9e32d7f577f686ca02a557579c6393704f266"
+      }
+    ]
+  },
+  "scope": {
+    "build_invocations": 1,
+    "test_invocations": 0,
+    "model_conversion": 0,
+    "model_inference": 0,
+    "signing_archive_export_upload": 0,
+    "simulator_changes": 0,
+    "github_dispatches": 0
+  },
+  "phases": [
+    {
+      "name": "generate-project",
+      "exit_code": 0,
+      "seconds": 0.152
+    },
+    {
+      "name": "native-raw-preflight",
+      "exit_code": 0,
+      "seconds": 0.151
+    },
+    {
+      "name": "matched-build",
+      "exit_code": 0,
+      "seconds": 169.907
+    },
+    {
+      "name": "verify-app-native-assets",
+      "exit_code": 0,
+      "seconds": 0.214
+    },
+    {
+      "name": "verify-tunnel-native-assets",
+      "exit_code": 0,
+      "seconds": 0.264
+    },
+    {
+      "name": "native-raw-postflight",
+      "exit_code": 0,
+      "seconds": 0.154
+    }
+  ],
+  "retained_products": {
+    "app": "/Users/m1/builds/_artifacts/pureline-pr4-matched-0eed26ea-20261202-convcab85/products/HTTrailiOS.app",
+    "tunnel": "/Users/m1/builds/_artifacts/pureline-pr4-matched-0eed26ea-20261202-convcab85/products/HTTrailiOS.app/PlugIns/PacketTunnel.appex",
+    "manifest_sha256": "c2e1456e61ca5d5bf525f65c372e602970a0d4ee2d4e5a74bf5754e05f509e63",
+    "manifest_file_sha256": "4c63b272ca526fd9135a44902188fef8a2fd2c738acd8689d822ada8bdd11f29",
+    "files": 123,
+    "bytes": 258641644
+  },
+  "source_after": {
+    "verified_files": 209,
+    "generated_only_differences": [
+      {
+        "path": "iosapp/Info.plist",
+        "expected_sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+        "actual_sha256": "ec352743b740e8bb409ba53c874650f183a3951cdb77aa90e2814a94b75ef0a4"
+      }
+    ]
+  },
+  "free_after": 13454544896,
+  "vendors": [
+    {
+      "path": "Vendor/AI-Image-Classifier",
+      "files": 180,
+      "pin": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+      "mismatches": []
+    }
+  ],
+  "wireguard": {
+    "blobs": 228,
+    "tree": "ebaa103174a51e5738124bbf7dd064c33f3ad313",
+    "mismatches": []
+  },
+  "installed_ui_witnesses": [
+    {
+      "udid": "44906CD2-5060-4DBA-B692-4A2D1099645F",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/44906CD2-5060-4DBA-B692-4A2D1099645F/data/Containers/Bundle/Application/7F4C61BF-2559-4799-A9DA-59842674F78D/HTTrailiOS.app",
+      "state": 1,
+      "device_plist_sha256": "d65558e722c5091bf4300efb29f0a135997eb9f8f462befd8d03e3a9d4fa4413",
+      "binaries": [
+        {
+          "relative": "HTTrailiOS.app/HTTrailiOS",
+          "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a",
+          "matches": true
+        },
+        {
+          "relative": "HTTrailiOS.app/HTTrailiOS.debug.dylib",
+          "sha256": "69c6685f5cba8cb96eff6e0f99bc3e56279739daa89d0ceb1b89ebc0f6793916",
+          "matches": true
+        },
+        {
+          "relative": "HTTrailiOS.app/__preview.dylib",
+          "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "udid": "1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/1121CCCF-A6B0-47F4-88B1-E2C96F4D2CE9/data/Containers/Bundle/Application/170DF862-FE6D-4133-9267-7F88F31E1C74/HTTrailiOS.app",
+      "state": 1,
+      "device_plist_sha256": "a7e4aa3385ffa44a1f18db1666bf7ecaa2ff471490b96b900bc1fdd6467b8ad6",
+      "binaries": [
+        {
+          "relative": "HTTrailiOS.app/HTTrailiOS",
+          "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a",
+          "matches": true
+        },
+        {
+          "relative": "HTTrailiOS.app/HTTrailiOS.debug.dylib",
+          "sha256": "69c6685f5cba8cb96eff6e0f99bc3e56279739daa89d0ceb1b89ebc0f6793916",
+          "matches": true
+        },
+        {
+          "relative": "HTTrailiOS.app/__preview.dylib",
+          "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "compile_evidence": [
+    "SwiftCompile normal arm64 Compiling\\ WebSocketClient.swift,\\ SharedConfigStore.swift,\\ SharedFlowStore.swift,\\ SystemProxyController.swift,\\ AppModel.swift /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/Realtime/WebSocketClient.swift /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/SharedConfigStore.swift /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/SharedFlowStore.swift /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/SystemProxyController.swift /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/UI/AppModel.swift (in target 'HTTrailCore' from project 'HTTrail')",
+    "SwiftCompile normal arm64 /Users/m1/builds/pureline-wireguard-app-20261127/Sources/HTTrailCore/SharedFlowStore.swift (in target 'HTTrailCore' from project 'HTTrail')",
+    "SwiftCompile normal arm64 Compiling\\ PurelineAntiBotCompatibilityStore.swift,\\ PurelineBoundedFlowSink.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift (in target 'PacketTunnel' from project 'HTTrailiOS')",
+    "SwiftCompile normal arm64 /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift (in target 'PacketTunnel' from project 'HTTrailiOS')",
+    "SwiftCompile normal arm64 Compiling\\ ImageFilterTabHostView.swift,\\ PurelineAntiBotCompatibilityStore.swift,\\ PurelineBoundedFlowSink.swift,\\ PurelineCompatibilityBypassStore.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/Sources/ImageFilterTabHostView.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift (in target 'HTTrailiOS' from project 'HTTrailiOS')",
+    "SwiftCompile normal arm64 /Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift (in target 'HTTrailiOS' from project 'HTTrailiOS')"
+  ],
+  "codesign_action_lines": [],
+  "new_build_commands": 1,
+  "postflight_checks_passed": true
+}

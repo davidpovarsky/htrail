@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-28T21:46:41.626455+00:00",
+  "units": {
+    "pureline-v5-acceptance-20261128-01.service": "MainPID=0\nResult=exit-code\nExecMainStartTimestamp=Sat 2026-11-28 21:24:23 UTC\nExecMainExitTimestamp=Sat 2026-11-28 21:24:23 UTC\nMemoryPeak=8802304\nCPUUsageNSec=236772000\nActiveState=failed\nSubState=failed\n",
+    "pureline-v5-acceptance-20261128-02.service": "MainPID=0\nResult=exit-code\nExecMainStartTimestamp=Sat 2026-11-28 21:26:39 UTC\nExecMainExitTimestamp=Sat 2026-11-28 21:40:21 UTC\nMemoryPeak=641835008\nCPUUsageNSec=672707559000\nActiveState=failed\nSubState=failed\n",
+    "pureline-v5-pangea-diagnostic-20261128-01.service": "MainPID=0\nResult=success\nExecMainStartTimestamp=Sat 2026-11-28 21:45:30 UTC\nExecMainExitTimestamp=Sat 2026-11-28 21:45:56 UTC\nMemoryPeak=10268672\nCPUUsageNSec=20089391000\nActiveState=active\nSubState=exited\n"
+  }
+}

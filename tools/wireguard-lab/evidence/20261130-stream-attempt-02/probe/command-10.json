@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"label\": \"gzip-css\", \"passed\": true, \"positive_image\": false, \"curl_exit\": 0, \"http_status\": \"200\", \"first_response_byte_seconds\": 0.186922, \"elapsed_seconds\": 0.19799441599999998, \"bytes\": 84, \"sha256\": \"5217e25d4367f63119eb707f4fae0f59ee04684b86b9a6d918e36d09c03a0d57\", \"expected_sha256\": \"5217e25d4367f63119eb707f4fae0f59ee04684b86b9a6d918e36d09c03a0d57\", \"headers\": {\"content-encoding\": \"gzip\"}, \"error_bytes_discarded\": 0, \"curl_pid\": 7142, \"owned_process_reaped\": true}\n"
+}

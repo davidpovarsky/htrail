@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/pureline-embedded-controls-20261129-01/run.py", line 4, in <module>
+    import onnxruntime,cv2
+ModuleNotFoundError: No module named 'cv2'

@@ -1,0 +1,266 @@
+{
+  "files": [
+    {
+      "bytes": 613,
+      "path": "retained-qualified-binary.json",
+      "sha256": "9efd55066fb57f0e127854bb96c1f602ea74790562f53ab284d3ca3fdf38070a"
+    },
+    {
+      "bytes": 143282,
+      "path": "candidate-results.json",
+      "sha256": "edcbecb04f68e064bca05bbdde0eccd3c00b5c5e48dc72664599924ad3b7f8f0"
+    },
+    {
+      "bytes": 132792,
+      "path": "partial-public-rows.json",
+      "sha256": "e78661e86bac34d18b306ac3b51f5edf1cfa8b2dad895e8f2afc838f9f9e8a89"
+    },
+    {
+      "bytes": 292406,
+      "path": "fixed-input-ledger.json",
+      "sha256": "89355479fa7d09a7556e06942cc8aa6b1ec7802c309e283045bd3f5b465ff644"
+    },
+    {
+      "bytes": 1002,
+      "path": "test-summary.json",
+      "sha256": "817afeba3bae829e1c25eb8d812555141f8d9aa2a33ea30b52f1d58a8f0a8283"
+    },
+    {
+      "bytes": 1174,
+      "path": "post-run-ownership-audit.json",
+      "sha256": "74c431bd52cc897256a5527495f39a9ef7a5764bc11e25d0dff04da4cc50e2ff"
+    },
+    {
+      "bytes": 132792,
+      "path": "fixed80-accounting.json",
+      "sha256": "e78661e86bac34d18b306ac3b51f5edf1cfa8b2dad895e8f2afc838f9f9e8a89"
+    },
+    {
+      "bytes": 132841,
+      "path": "runtime.log",
+      "sha256": "35b2afb65dccc54789f0027c3e9aba1e453e1957776f844eda7c88a48fe87df2"
+    },
+    {
+      "bytes": 512,
+      "path": "approved-marker.json",
+      "sha256": "4e0a94b64d40bd1f8164706db361fe9837fb491cfa72f91eaa469dc81cb1e452"
+    },
+    {
+      "bytes": 2474,
+      "path": "receipt.json",
+      "sha256": "12ae2be17c48257541fbf2ff6008cd23d5f79a952350e0ef5a4dcc3d8d866a2a"
+    },
+    {
+      "bytes": 245760,
+      "path": "Runtime.xcresult/database.sqlite3",
+      "sha256": "ed85ac6c5f7b4b47700703c76cac5bf99e993b1e98938214f64e5e147b1217dd"
+    },
+    {
+      "bytes": 776,
+      "path": "Runtime.xcresult/Info.plist",
+      "sha256": "11d616adda969401a1b4a28d92e0ce69b4d3401ddba215d4d457952730433324"
+    },
+    {
+      "bytes": 16909,
+      "path": "Runtime.xcresult/Data/data.0~_CXwiv_My73vsIQKOZweXcaM4x5GDt8yVpITyIerpLgu7imZmWHAeCbomx9C8wSUVi2u6Huov45xgbzwB1UaJA==",
+      "sha256": "6e4d3f896c811668c646c47d5c3af42204b0faac37eabbad28f93b11c0adce35"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 133,
+      "path": "Runtime.xcresult/Data/refs.0~DuOI1Gsq7LmIICPOtRuauhzf-xslzmbjRHCvzhto_XMSDyT0TwKya_jDmT9-akBF0DrNowRoNKL_WTNfiUaetA==",
+      "sha256": "c2915e0fd45036ed5001972b9681c1342e76f4be0372b0149aa81fa9752ba2dc"
+    },
+    {
+      "bytes": 119,
+      "path": "Runtime.xcresult/Data/data.0~0_GfJ8moylk6nRLQk7N0ykl3YGzs9iq6YLb4uYoBbduFOiURV93E09QFQTXkp57v5WOgVMseWNk9Yv4ynIPEAQ==",
+      "sha256": "163df76da29dfec3efba1819ea897d53d6548259cd5066acc8dddd331b763dba"
+    },
+    {
+      "bytes": 67,
+      "path": "Runtime.xcresult/Data/refs.0~uigII0TsUImZDft5P0m3Gvk4C2-qJUlRo2movKOjuUImFoL6yBi4uLbj2zUxaJLwl-KguwC2yI9_8bBlTHje4Q==",
+      "sha256": "96ea621733b9ba5e5e8503c018a8efc7533684b34e6190990f7a009501cb87e2"
+    },
+    {
+      "bytes": 307,
+      "path": "Runtime.xcresult/Data/data.0~aEtvEBJoTk6Kbst1YML5DROes2bvdhzN7OsSdsoTZVqcUV2p3Wyt11LiRAJCP4X8WDHNtsvq2tzE379vpMwxww==",
+      "sha256": "bdb75dd33bf1c1d9913d6e09951d92718650d7bbdf8ddf6dd76cd16c2dc7b192"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~1_ukq_n8f0-UtOoyfCzJX-1jttKR3vcGQzy6EJReGNNs427tldjVH0_PeM1JrfOdfc0dGR1FBM-h7AeNzJ58lA==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 9249,
+      "path": "Runtime.xcresult/Data/data.0~OWjzmuLo7w40SlxNKGH28J1EP06X0qiB4ADegLCR79UZvopERYYZDMghQmVKrRIQ44SgU2xIjZgEZ3qvIkGavw==",
+      "sha256": "ba9a789bfdae56d3d4ee7460c39b282ecdcb780b70520b6252191a4569242ee8"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~oRMi0sbQLktfDDDGUS-SqBKpdDiD6HCztVES_ShfGr0KVcYENoIq7y9oUSDWL5B_P2gkdtWG8JEsJLxPbdWOZA==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 69182,
+      "path": "Runtime.xcresult/Data/data.0~Uq4Gkr-4d-bEGY1sF8YI0TXNGvGBtZlU2V7ttZa9qpyKYz5kgf1DEnf34qysfXAIsRAxBgiwRYVs6gSV0I3vWg==",
+      "sha256": "a4385cf5f5108b5d9caa633e8d083863965c286132e3a5ff5e5f361d30537457"
+    },
+    {
+      "bytes": 787,
+      "path": "Runtime.xcresult/Data/data.0~zM44QmjrmSRMuzkwRGkyQSUmO7o4xOWpUeH6U6dBI3AUQAWvYCkKWxS9Ds3UEmenAiMCTPmsLHWAdDkWId_MFg==",
+      "sha256": "f23bd70f43ef8a7588891fec1ff76915765f4e2b646ca9c2a9f88671574e0994"
+    },
+    {
+      "bytes": 199,
+      "path": "Runtime.xcresult/Data/data.0~oRMi0sbQLktfDDDGUS-SqBKpdDiD6HCztVES_ShfGr0KVcYENoIq7y9oUSDWL5B_P2gkdtWG8JEsJLxPbdWOZA==",
+      "sha256": "75fb7c443d41c504b005c3117dbf9a0162852456d3601744b4d1c95c5a246e9c"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~Uq4Gkr-4d-bEGY1sF8YI0TXNGvGBtZlU2V7ttZa9qpyKYz5kgf1DEnf34qysfXAIsRAxBgiwRYVs6gSV0I3vWg==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~zM44QmjrmSRMuzkwRGkyQSUmO7o4xOWpUeH6U6dBI3AUQAWvYCkKWxS9Ds3UEmenAiMCTPmsLHWAdDkWId_MFg==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~OWjzmuLo7w40SlxNKGH28J1EP06X0qiB4ADegLCR79UZvopERYYZDMghQmVKrRIQ44SgU2xIjZgEZ3qvIkGavw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 949,
+      "path": "Runtime.xcresult/Data/data.0~uigII0TsUImZDft5P0m3Gvk4C2-qJUlRo2movKOjuUImFoL6yBi4uLbj2zUxaJLwl-KguwC2yI9_8bBlTHje4Q==",
+      "sha256": "8b148f5c758f48699a17618ea02b4be968fdfa9dc2a09595061574901cfcf770"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~aEtvEBJoTk6Kbst1YML5DROes2bvdhzN7OsSdsoTZVqcUV2p3Wyt11LiRAJCP4X8WDHNtsvq2tzE379vpMwxww==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 10692,
+      "path": "Runtime.xcresult/Data/data.0~1_ukq_n8f0-UtOoyfCzJX-1jttKR3vcGQzy6EJReGNNs427tldjVH0_PeM1JrfOdfc0dGR1FBM-h7AeNzJ58lA==",
+      "sha256": "ce7bade603bed4f5d1ab08206a0b61765297ab7dda42a0502e18effb7b732022"
+    },
+    {
+      "bytes": 133,
+      "path": "Runtime.xcresult/Data/refs.0~0_GfJ8moylk6nRLQk7N0ykl3YGzs9iq6YLb4uYoBbduFOiURV93E09QFQTXkp57v5WOgVMseWNk9Yv4ynIPEAQ==",
+      "sha256": "aaeedc3ba72971b17ee85cc9eaa7782983319c4ab10bc8a5c7bb6ca2fbb59f1f"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~_CXwiv_My73vsIQKOZweXcaM4x5GDt8yVpITyIerpLgu7imZmWHAeCbomx9C8wSUVi2u6Huov45xgbzwB1UaJA==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 2,
+      "path": "Runtime.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "bytes": 113,
+      "path": "Runtime.xcresult/Data/data.0~DuOI1Gsq7LmIICPOtRuauhzf-xslzmbjRHCvzhto_XMSDyT0TwKya_jDmT9-akBF0DrNowRoNKL_WTNfiUaetA==",
+      "sha256": "6a92ffd9bd19ce521fb1b1e60c93b4c5ef098e05a70eb5428f6fd9d8aff87c65"
+    },
+    {
+      "bytes": 19694,
+      "path": "Runtime.xcresult/Data/data.0~oBQK5cRTMWXybIbAIgpOA4Aze7oEPFtwg51dzZJKoEycdISbvF4U65SbLpNVLxn5zuQFBwbIU46SVwmOesHEVw==",
+      "sha256": "4f6f16161095a5621c4bf5829eb3b927d8178104eef7b3907a1605bd86a98c96"
+    },
+    {
+      "bytes": 206,
+      "path": "Runtime.xcresult/Data/data.0~r9fwzJwVpK0e8MGfs-c9UROUDkNoPazjanm5Yr9tY5mWKwB80CRbmMI0ALSu0F3g59KoO1un-j6ktTOErvp68w==",
+      "sha256": "b8fc4eab381097d09cdebf6a80965b5db1dd9a839101f41e2088c8137bf529c6"
+    },
+    {
+      "bytes": 72,
+      "path": "Runtime.xcresult/Data/data.0~7T-Jolfwm74WbldNcQuY3qbrxGDZn6pm06-g5bF1dtxkGlkEZS8JyuuQkn9Vfo2E0AC5kEwSO-xekHciQiAdKg==",
+      "sha256": "3136b37211c82f7d1b1f8c44bf4e6e93da10e1e18a5228cfeb24c8de3cd6bee7"
+    },
+    {
+      "bytes": 9032,
+      "path": "Runtime.xcresult/Data/data.0~R8mJOyrIU7iGtOOYGtwPIYgTGIOW-psV2pd8Q-EZSCht2L_2Thb5faKzxp-jfBWdQGqlrFxnojscI2eYAIQWrw==",
+      "sha256": "f64ad1f3200fb80880573815e91126d887dec39278672c950b7ae611a6f33b79"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~HW-M-joVqrjPBtqPi4tviPes0QCjOTOUlekuCuidJ4BF_aAn8Hywn1PM-9lewYuDg2EV-_EBbi9r9UBHtnRmKw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 1939,
+      "path": "Runtime.xcresult/Data/data.0~QJJiyL_zlKpIYYJbXm-G5ZhGyvHKh2W_LrGrvGixaBs5d3rgrjxZ-t4DZ5JD5E1MxBNWDf61qjZkEku5EPey_w==",
+      "sha256": "3e6811876a13a27b7f53576428e3a62a4cf93000059b9af4e7cf55e645c64c3a"
+    },
+    {
+      "bytes": 314,
+      "path": "Runtime.xcresult/Data/data.0~YNSIAPMUgxTOtQsSwW5_iR5RgSwf0OZA5lkc8ybLSO7Fs7_dm6bZ9AYApDDaLO7oQLhJ9KiXy5qKpfSsRxvvvw==",
+      "sha256": "38b74ee01247debb95dca4278fb2d2ea5abec954c4aeb2e776e86ffcb354bd1f"
+    },
+    {
+      "bytes": 67,
+      "path": "Runtime.xcresult/Data/refs.0~wHDyKuVnqXnW5MlgtMOvYRRAVAArhESZVQ-0HjtPBCyvV4-Ih5wD607pLDVbzkUPLjQA98mQOI_W10wsJcGehQ==",
+      "sha256": "14331a7792ca9ff2161b4519bd374163afc99d63d8cefc593286f163046c1b08"
+    },
+    {
+      "bytes": 965,
+      "path": "Runtime.xcresult/Data/data.0~2M4cGAqxr_9RU8RbseUotC7vNqZdsg0nVYKgTffuWvR0XJpvjJ32iXVu765qbQW5m1UfB-TqKIrPXeyrlt_EPA==",
+      "sha256": "ec39b7eff230a4d2ffd836fa9b6563badb493a2e0b36ade88fb5dc1cf83a263a"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~YNSIAPMUgxTOtQsSwW5_iR5RgSwf0OZA5lkc8ybLSO7Fs7_dm6bZ9AYApDDaLO7oQLhJ9KiXy5qKpfSsRxvvvw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 38,
+      "path": "Runtime.xcresult/Data/data.0~wHDyKuVnqXnW5MlgtMOvYRRAVAArhESZVQ-0HjtPBCyvV4-Ih5wD607pLDVbzkUPLjQA98mQOI_W10wsJcGehQ==",
+      "sha256": "0a3e38a7ee2f4a7971fb4853eb1fdbd6acbeae91d43fcf4a6e70f65e3371434d"
+    },
+    {
+      "bytes": 67,
+      "path": "Runtime.xcresult/Data/refs.0~2M4cGAqxr_9RU8RbseUotC7vNqZdsg0nVYKgTffuWvR0XJpvjJ32iXVu765qbQW5m1UfB-TqKIrPXeyrlt_EPA==",
+      "sha256": "db837b00bd2b625043cb1518a6947d2e6bc4180d59c6ae4c2c88c903abadaa9c"
+    },
+    {
+      "bytes": 2639,
+      "path": "Runtime.xcresult/Data/data.0~HW-M-joVqrjPBtqPi4tviPes0QCjOTOUlekuCuidJ4BF_aAn8Hywn1PM-9lewYuDg2EV-_EBbi9r9UBHtnRmKw==",
+      "sha256": "44b87660601a38eaee4b52ce7e4f4db7862bc532cf0642ec8ec67c0279d2e179"
+    },
+    {
+      "bytes": 397,
+      "path": "Runtime.xcresult/Data/refs.0~QJJiyL_zlKpIYYJbXm-G5ZhGyvHKh2W_LrGrvGixaBs5d3rgrjxZ-t4DZ5JD5E1MxBNWDf61qjZkEku5EPey_w==",
+      "sha256": "c94da4f17264c10eed2f8b9e4024909f8d04d98b0a9a1e32cf02e6e79a6cc19d"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~R8mJOyrIU7iGtOOYGtwPIYgTGIOW-psV2pd8Q-EZSCht2L_2Thb5faKzxp-jfBWdQGqlrFxnojscI2eYAIQWrw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 199,
+      "path": "Runtime.xcresult/Data/refs.0~7T-Jolfwm74WbldNcQuY3qbrxGDZn6pm06-g5bF1dtxkGlkEZS8JyuuQkn9Vfo2E0AC5kEwSO-xekHciQiAdKg==",
+      "sha256": "02174d20ed92a7ef29e071cacaf3d7d14c06443ffa3e8714a11e00483d94f62f"
+    },
+    {
+      "bytes": 1,
+      "path": "Runtime.xcresult/Data/refs.0~oBQK5cRTMWXybIbAIgpOA4Aze7oEPFtwg51dzZJKoEycdISbvF4U65SbLpNVLxn5zuQFBwbIU46SVwmOesHEVw==",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "bytes": 199,
+      "path": "Runtime.xcresult/Data/refs.0~r9fwzJwVpK0e8MGfs-c9UROUDkNoPazjanm5Yr9tY5mWKwB80CRbmMI0ALSu0F3g59KoO1un-j6ktTOErvp68w==",
+      "sha256": "be83ee108bdd022c9fe8a2150f5512b4740b7a13139d0eebc008661b5e6d23c9"
+    }
+  ],
+  "retainedMacDirectory": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/native-prospective-80-frozen-once",
+  "schema": 1
+}

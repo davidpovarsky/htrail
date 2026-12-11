@@ -1,0 +1,749 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:27:31.423750+00:00",
+  "model_predictions": 0,
+  "prior_index_sha256": "83a2fcbbc0f967e12c9121fd82a9de8943cdf5499634d0c82e77e777f34612ea",
+  "prior_records": 4197,
+  "prior_input_files": 46,
+  "prior_unique_hashes": 1016,
+  "prior_unique_normalized_identities": 951,
+  "new_unique_hashes": 80,
+  "new_unique_original_identities": 80,
+  "exact_or_canonical_matches": 0,
+  "rows": [
+    {
+      "id": "sixth-01",
+      "sha256": "9e9c74352a8062f690c7c2e9402bb61b63856794624d84116c455fa9a4f6481f",
+      "canonical_file_normalized": "otto hahn 1970.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-02",
+      "sha256": "909c2f60afadd47e7e60944a5a5d9c9401d4023043d5f71e3169ec00049ab5ee",
+      "canonical_file_normalized": "william ramsay.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-03",
+      "sha256": "1012d6647c34c85b3329e0667739a9c4bf7edecddc1eae9dd511b4aa84c571a5",
+      "canonical_file_normalized": "ernest lawrence.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-04",
+      "sha256": "768059b30a2edb52ec528ee35bfcd496ea56d5cb8a5e9a733a1706ece1ec35cd",
+      "canonical_file_normalized": "robert wilhelm bunsen (heidicon 53016) (cropped).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-05",
+      "sha256": "905e7950a08ee17858a3bc6aad9623020460e43f3490f32a226d4d59d71c7e06",
+      "canonical_file_normalized": "henry cavendish.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-06",
+      "sha256": "70d57ebd53683bf3bc27da28d5c835dc6f5bf340b206bac4c1beda59dd201c8e",
+      "canonical_file_normalized": "french school - portrait of augustin-louis cauchy (1789-1857).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-07",
+      "sha256": "fca68f07f12056c1ab96b859dd33650de36636ab3038677ea710bf92d252b121",
+      "canonical_file_normalized": "psm v82 d416 henri poincare.png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-08",
+      "sha256": "55d4902b499f45384fa3dc1e852c96691c68e52c20d28abe2ea394424a43eb6c",
+      "canonical_file_normalized": "georg cantor (porträt).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-09",
+      "sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21",
+      "canonical_file_normalized": "astronaut alan bean deploys lunar surface magnetometer on lunar surface (as12-46-6813).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-10",
+      "sha256": "abfd971de94a9d2c6af1aee19ff54659bda851b0e441175969429274a2d5fde3",
+      "canonical_file_normalized": "astronaut john w. young, apollo 16 commander.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-11",
+      "sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf",
+      "canonical_file_normalized": "as14-66-9233 - apollo 14 - apollo 14 mission image - astronaut edgar d. mitchell, lunar module pilot for the apollo 14 lunar landing mission, stands by the deployed u.s. flag on the lunar surface during the early(...) - nara - 16697440.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-12",
+      "sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9",
+      "canonical_file_normalized": "sam taylor and harold lloyd - 1925.png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-13",
+      "sha256": "df73326b42819f240c3d9e8e3890190af205f5f766541a9c0c75b1e0c034f19d",
+      "canonical_file_normalized": "apollo 15 flag, rover, lm, irwin.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-14",
+      "sha256": "6dc1ddf82f1e766907041c8885701493e448db8c8b044da0b665f3e0289c04b4",
+      "canonical_file_normalized": "scott hhmu training.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-15",
+      "sha256": "0db3a25c93e9764554c8cd68320b175dcd11bc87ccebaa323d9f5245b4a721fc",
+      "canonical_file_normalized": "helmfrid-sofa4 touched.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-16",
+      "sha256": "1cea8e7c81193023f4d0916a7d7add236a21a43dbcc64a3fc1ebcb358021efa4",
+      "canonical_file_normalized": "the hollies (1965).png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-17",
+      "sha256": "4ea13439b03ccfd2c807bf5578235036f0975aec328de0d7016605ee025924c7",
+      "canonical_file_normalized": "the temptations on the ed sullivan show.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-18",
+      "sha256": "534f71f0c0f50a6bea7650f90c6378de8bf7f7a6841776796670db554009bf72",
+      "canonical_file_normalized": "four tops trade ad.png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-19",
+      "sha256": "3b016e4c4d228416f60c2aa01d41158cd5f7733ab56a4ed9f06a2aa441c176a0",
+      "canonical_file_normalized": "westlife 2021 warner music new zealand.png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-20",
+      "sha256": "f44dfbed1bc8b976d1ce51fb747b29b474a0b1b275a519210a1c5edf108a6a2e",
+      "canonical_file_normalized": "boyzone.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-21",
+      "sha256": "038c3ee7052cd5275883c658ba4a8b311e643e94825d1799633bf15ad28e633f",
+      "canonical_file_normalized": "johannes vermeer - the geographer - google art project.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-22",
+      "sha256": "c55b8cbb5fa15796fe4e719db0252df329c5443d11e7f400b07cf74464414f67",
+      "canonical_file_normalized": "baldassare castiglione, by raffaello sanzio, from c2rmf retouched.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-23",
+      "sha256": "b43cc379851ec6611445fb0f58d0ad81ba0fd735186096e75ff7c318002dd6ea",
+      "canonical_file_normalized": "the blue boy.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-24",
+      "sha256": "c68c257cc7f25daf6d277b6e8a5c8279ae63c5dd641a51ea3911af2672b8ef2d",
+      "canonical_file_normalized": "jan van eyck - portrait of a man (self portrait?) 1433.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-25",
+      "sha256": "cad21b8b03679a34b9dba8cd7eb5c1aa793ffe8cbd299ca3ead0159b2dc0ae2d",
+      "canonical_file_normalized": "titian - portrait of a man with a quilted sleeve.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-26",
+      "sha256": "9ee82d81c8d629845a920ded63381576c3e2087e77371c9e343f44ecb66a8016",
+      "canonical_file_normalized": "caspar david friedrich - der mönch am meer - google art project.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-27",
+      "sha256": "8189ab762af005b081f147ca99bb6dc934f6e8a2a26910eb203affb0c7a36b74",
+      "canonical_file_normalized": "red panda.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-28",
+      "sha256": "cec03cb044179813c02bf306b13e6cd231cfa6a390e14293e1b70ca472d00c9c",
+      "canonical_file_normalized": "secretary bird mara for wc.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-29",
+      "sha256": "ec981a6390cf8e6dcede1d2ee4ecd40897a1cd59f40d1233e3921da6be779226",
+      "canonical_file_normalized": "upupa epops madrid 01.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-30",
+      "sha256": "d55ea7937e6b0e25cc6f66d01fb7199b7ff098d7b746fabe45a626574d379bfe",
+      "canonical_file_normalized": "cataratas victoria, zambia-zimbabue, 2018-07-27, dd 04.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-31",
+      "sha256": "d4b8de8484dbb5efa1ae146b46284ad1207186e23cc82ca20f0ce37bd50614e4",
+      "canonical_file_normalized": "laketekaponov242024 05.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-32",
+      "sha256": "ae66d7f7523ba0c6f583416fb6e8fc378c86e270d5057e7b3800a4ddffd6091f",
+      "canonical_file_normalized": "aurora australis dancing over an led illuminated igloo.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-33",
+      "sha256": "11f7e04b1fb886f7eace0a6ea8bb22996c370909b1c32d3a78c4aab73e8e8eef",
+      "canonical_file_normalized": "giant sequoias in sequoia national park 2013.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-34",
+      "sha256": "39c4116488dcfd7afd949885f6d29ceb8135d83ab7c08bc99276d339288807d9",
+      "canonical_file_normalized": "orrery-oa 10685-img 3578.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-35",
+      "sha256": "8d5b125544dffc46f13d266b7bce3e26aedfe93d69fb5028b96ec6ed13a7aa1f",
+      "canonical_file_normalized": "olympia simplex.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-36",
+      "sha256": "d16bb22f3cfcb8e3a72442a063a41ab860ba3be19ccea613505aef21f591578d",
+      "canonical_file_normalized": "violin & bow.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-37",
+      "sha256": "6bd8c8dfc744d5d65b877231239340947985a259580f8817baefe37d37b2856d",
+      "canonical_file_normalized": "steam locomotive gear (jž 06-018; slovenia).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-38",
+      "sha256": "7ed51506caae15323e355d59759cdb7222a03fcfb75a7b0276b3a7200df03d11",
+      "canonical_file_normalized": "the armillary sphere sundial.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-39",
+      "sha256": "dde6dfb7e5bf8ba9d97a13ed92aedb424301dc3962e6ab2033ef94ad264764de",
+      "canonical_file_normalized": "metronome nikko.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-40",
+      "sha256": "cba2e8959248c931d061eb26812a77451d174121441d9bb01fe1829d04a566ba",
+      "canonical_file_normalized": "a jacquard loom showing information punchcards, national museum of scotland.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-41",
+      "sha256": "57b39349cd614f7bff368e85d669101bab79514fc933cbdcbe7a5ca7750a917e",
+      "canonical_file_normalized": "rachel-carson.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-42",
+      "sha256": "7962fa435bd7c0342bb6bc1bf0f203676084cf120f25d56759ed2e37b8367332",
+      "canonical_file_normalized": "inge lehman.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-43",
+      "sha256": "5bd0eba6f14116cc9ff1cc496a3b2d9985edcc976acdc9954b2da3763bf77b29",
+      "canonical_file_normalized": "irène joliot-curie working in 1925 (cropped).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-44",
+      "sha256": "ee1389b8fc0476f3ea991ce90d0f9f57da41a15ad1286b642b567e4c35e30636",
+      "canonical_file_normalized": "gerty theresa cori.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-45",
+      "sha256": "024f761a1158599b767a019a735356793bd3eb3b1409251745bd2a52918313b4",
+      "canonical_file_normalized": "caroline herschel.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-46",
+      "sha256": "b6ea60e6e2e92b1eab8b4e17ae25bcaef05de87b9d933f89f75706f70f6c6740",
+      "canonical_file_normalized": "maria goeppert-mayer.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-47",
+      "sha256": "d475b1c684c94e3713c282503b26100b8fff962946d8cb62f27aaf23dd671e5c",
+      "canonical_file_normalized": "donna strickland em1b5760 (46183560632) (cropped).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-48",
+      "sha256": "9a8010af27da9a710cff92143711ee8130c8bddb6422e2760d512867cfeebd90",
+      "canonical_file_normalized": "frances arnold in 2021 at caltech 01 (cropped).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-49",
+      "sha256": "bf59a57e26d96fa1c9e2bc87b19e6554f74f619916dffa87f540d63d60d917e2",
+      "canonical_file_normalized": "nadia comăneci at sports festival 2026.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-50",
+      "sha256": "d5d348ecc347a9a07edcd5117d88c7aa79bd88622ac9d082088a47b3fc2614f0",
+      "canonical_file_normalized": "kristi yamaguchi at heart truth 2009.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-51",
+      "sha256": "871f3fcd36b4d7f3e221b05e6b67d45dc5422f567b020d1a6fd88343f1db623d",
+      "canonical_file_normalized": "arakawa 2009 festa on ice.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-52",
+      "sha256": "1939f905602b7e8460c73927015f3f926b76c1288ef8df41349a901539f58c50",
+      "canonical_file_normalized": "wilma rudolph.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-53",
+      "sha256": "e973c8c364ce833b3c7279bc8f709f738eae841c2761e95b6d8f6be2b004744f",
+      "canonical_file_normalized": "jackie joyner-kersee 1988.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-54",
+      "sha256": "a0d563c78c698a25b649ad314fc21ef196028d18be374031f99bc673fc385ab3",
+      "canonical_file_normalized": "jessica ennis-hill (36359104771).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-55",
+      "sha256": "3be1d80108100c32d19a42306e7e694be274263fbff536244bb944c7ffc56f1d",
+      "canonical_file_normalized": "katarina witt @ geneva 1986.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-56",
+      "sha256": "37ae0d37e4eb53afceb012b5ffad3107af7b606753a2dc1664270f8a960663d6",
+      "canonical_file_normalized": "sonja henie (1912 - 1969) (14407768018).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-57",
+      "sha256": "be42aef77ee2420067dfb564c2ea0cd75cac951641d92a1019794bdda511d47e",
+      "canonical_file_normalized": "the bangles, 1984 (cropped).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-58",
+      "sha256": "16a76b05736c3a3a65aa5af748be96dbdb955d135d8eee40dc88fdfee8a166d0",
+      "canonical_file_normalized": "carnie wilson, wilson phillips at the saban theatre, 4 may 2013 (8736050271).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-59",
+      "sha256": "652019705b6fd1052256236954b9f3b176573eb843bf28b720c82c84ac430994",
+      "canonical_file_normalized": "the ronettes 1966.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-60",
+      "sha256": "d427843c2db6efe38b3b8b48edd6474f463605463c41110f2b57510f201e6ce2",
+      "canonical_file_normalized": "sister sledge 01.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-61",
+      "sha256": "7ca6392fc987fed5508569812dd1988530e347dbf28ded8feec2cae5faa364bd",
+      "canonical_file_normalized": "the weather girls 1980s.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-62",
+      "sha256": "d3c640b2d88ea09a6d3c145000701348d552f1b08ed04229370da78ab8b42eee",
+      "canonical_file_normalized": "en vogue live.jpeg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-63",
+      "sha256": "54a72b69e40b250a7ef6c7d138e7c056fc31b9fce49836b444f5111c82c0cd33",
+      "canonical_file_normalized": "bananarama in 1984.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-64",
+      "sha256": "395895597210babcab6df973214b92462d44ddae1ac46bb2c060eafb5216de46",
+      "canonical_file_normalized": "the saturdays all fired up arena tour.png",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-65",
+      "sha256": "b960b9fe028ae398f978048396f989d88022aa9a0529b45f9c3ec5751a4e1cd4",
+      "canonical_file_normalized": "sugababes chester rocks 2011.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-66",
+      "sha256": "2683561605541f716d0d7a747e4c658ddb36dea20ec97fb8a8b40b0ceb0ad1f0",
+      "canonical_file_normalized": "the andrews sisters 1952.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-67",
+      "sha256": "3656e45312a7d4e049688695a5d439f8b053a60af160e5b3c79362e9011666ae",
+      "canonical_file_normalized": "vermeer - a young woman seated at the virginals.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-68",
+      "sha256": "23c5907bbcbdc06333564f8956d9545f8b59e5920775c1a5c574dbcc2e13a9bd",
+      "canonical_file_normalized": "johannes vermeer - diana and her nymphs - 406 - mauritshuis.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-69",
+      "sha256": "d53d2f8d29cdc5ddb5975f7d68f2eff6c8d19855285b6ae6d13585c4339d8260",
+      "canonical_file_normalized": "waterhouse, john william - saint cecilia - 1895.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-70",
+      "sha256": "f3dd647f49d3063ee9cda45e284fe357f3917ceb54b9fdc5a12f81c1bb866990",
+      "canonical_file_normalized": "renoir - madame-georges-charpentier-and-her-children-1878.jpg!pinterestlarge.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-71",
+      "sha256": "411e714732284fd6c89af7fb90c65e70f596dff2e6a7ff56f61beb9567351005",
+      "canonical_file_normalized": "la loge de p.-a. renoir (fondation vuitton, paris) (46499625955).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-72",
+      "sha256": "04435925c57fb629fecf0b08d4cb30bcd01ccd1b9e5ca68c873234545e1f57c9",
+      "canonical_file_normalized": "john william waterhouse - the soul of the rose, 1903.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-73",
+      "sha256": "5d5852d0f2d6f84aea7cf1ca6fab40ae9bf6c2204189d4892693bf4b897fbbba",
+      "canonical_file_normalized": "dante gabriel rossetti - lady lilith.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-74",
+      "sha256": "5e2006855f13e5423af1ffca32f3bf8a539fd76d025098780a7eef8b36cc4402",
+      "canonical_file_normalized": "flaming june, by frederic lord leighton (1830-1896).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-75",
+      "sha256": "d9c1f7e3ac3f061c497c1dd73a85519d26cf8e2aadd26894cddff4dfa70f6007",
+      "canonical_file_normalized": "the misses vickers john singer sargent 1884.jpeg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-76",
+      "sha256": "53f74ab0b4fcb546fe9f216b84e868a4787089d21e321bef9ba1a1eef10613c8",
+      "canonical_file_normalized": "john singer sargent - carnation, lily, lily, rose - google art project.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-77",
+      "sha256": "820cd131e7dc25294d563b3634de817ac13519dd58b94fc229e0798c8efc6efb",
+      "canonical_file_normalized": "gustave caillebotte - paris street; rainy day - google art project.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-78",
+      "sha256": "34104411a496a0d2745bd50527eb8eba28665b405a4bbcfa7a58f1ddf4cb647d",
+      "canonical_file_normalized": "edgar germain hilaire degas 021.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-79",
+      "sha256": "1e4fe0d1d30766c4e1e3b05825e5c0c90da1d09185fdfdd6eb2050fc728e19f3",
+      "canonical_file_normalized": "manet - música en las tullerías (national gallery, londres, 1862).jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    },
+    {
+      "id": "sixth-80",
+      "sha256": "a82e1ec92ade7ae80235395cd4f809d6d67cab99b8dabd930bff3f80a065223c",
+      "canonical_file_normalized": "claude monet 024.jpg",
+      "prior_exact_hash_matches": 0,
+      "prior_canonical_or_original_url_matches": 0
+    }
+  ],
+  "work_family_review": {
+    "method": "Manual complete-work identity review against frozen prior metadata identities, in addition to exact normalized file/original-URL and SHA checks. Artist overlap alone is not treated as a duplicate work.",
+    "scope": "The20 selected illustration/complex works; portrait subjects and original-photo source identities also checked through the prior normalized identity index.",
+    "prior_artist_families_reviewed": {
+      "Vermeer": [
+        "Milkmaid",
+        "Music Lesson",
+        "Lacemaker",
+        "Love Letter",
+        "Girl with a Red Hat",
+        "Girl Interrupted at Her Music",
+        "Woman Reading a Letter",
+        "Young Woman with a Water Pitcher"
+      ],
+      "Waterhouse": [
+        "Ophelia1894",
+        "The Crystal Ball"
+      ],
+      "Monet": [
+        "The Luncheon",
+        "Woman with a Parasol and Son",
+        "Impression Sunrise"
+      ],
+      "Manet": [
+        "A Bar at the Folies-Bergere",
+        "At the Cafe",
+        "Berthe Morisot with a Bouquet of Violets",
+        "Olympia"
+      ],
+      "Renoir": [
+        "Girl with a Watering Can",
+        "Luncheon of the Boating Party",
+        "Dance at Bougival",
+        "Woman in a Hat",
+        "The Umbrellas",
+        "Dance at Le Moulin de la Galette"
+      ],
+      "Sargent": [
+        "Portrait of Madame X"
+      ]
+    },
+    "opaque_prior_alias_resolution": {
+      "canonical_file": "File:Jan Vermeer van Delft019.jpg",
+      "resolved_work": "Young Woman with a Water Pitcher",
+      "evidence_file": "tools/filter-quality/corpus/fifth80/freeze-01/source-evidence.json.gz",
+      "evidence_sha256": "d76d111077a436f66df5b95173626f1556fd84e6f6669c24697b17909c186683",
+      "evidence_location": "files/metadata/block-illustration-p02.json/content/candidates/0/info/extmetadata/ObjectName"
+    },
+    "selected_works": [
+      {
+        "id": "sixth-21",
+        "work": "The Geographer",
+        "source_file": "File:Johannes Vermeer - The Geographer - Google Art Project.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-22",
+        "work": "Portrait of Baldassare Castiglione",
+        "source_file": "File:Baldassare Castiglione, by Raffaello Sanzio, from C2RMF retouched.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-23",
+        "work": "The Blue Boy",
+        "source_file": "File:The Blue Boy.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-24",
+        "work": "Portrait of a Man in a Red Turban",
+        "source_file": "File:Jan van Eyck - Portrait of a Man (Self Portrait?) 1433.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-25",
+        "work": "A Man with a Quilted Sleeve",
+        "source_file": "File:Titian - Portrait of a man with a quilted sleeve.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-26",
+        "work": "The Monk by the Sea",
+        "source_file": "File:Caspar David Friedrich - Der Mönch am Meer - Google Art Project.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-67",
+        "work": "A Young Woman Seated at the Virginals",
+        "source_file": "File:Vermeer - A young Woman seated at the Virginals.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-68",
+        "work": "Diana and Her Companions",
+        "source_file": "File:Johannes Vermeer - Diana and her Nymphs - 406 - Mauritshuis.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-69",
+        "work": "Saint Cecilia (Waterhouse)",
+        "source_file": "File:Waterhouse, John William - Saint Cecilia - 1895.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-70",
+        "work": "Madame Charpentier and Her Children",
+        "source_file": "File:Renoir - madame-georges-charpentier-and-her-children-1878.jpg!PinterestLarge.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-71",
+        "work": "La Loge",
+        "source_file": "File:La Loge de P.-A. Renoir (Fondation Vuitton, Paris) (46499625955).jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-72",
+        "work": "The Soul of the Rose",
+        "source_file": "File:John William Waterhouse - The Soul of the Rose, 1903.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-73",
+        "work": "Lady Lilith",
+        "source_file": "File:Dante Gabriel Rossetti - Lady Lilith.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-74",
+        "work": "Flaming June",
+        "source_file": "File:Flaming June, by Frederic Lord Leighton (1830-1896).jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-75",
+        "work": "The Misses Vickers",
+        "source_file": "File:The Misses Vickers John Singer Sargent 1884.jpeg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-76",
+        "work": "Carnation, Lily, Lily, Rose",
+        "source_file": "File:John Singer Sargent - Carnation, Lily, Lily, Rose - Google Art Project.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-77",
+        "work": "Paris Street; Rainy Day",
+        "source_file": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-78",
+        "work": "The Dance Class (Degas)",
+        "source_file": "File:Edgar Germain Hilaire Degas 021.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-79",
+        "work": "Music in the Tuileries",
+        "source_file": "File:MANET - Música en las Tullerías (National Gallery, Londres, 1862).jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      },
+      {
+        "id": "sixth-80",
+        "work": "Women in the Garden",
+        "source_file": "File:Claude Monet 024.jpg",
+        "finding": "No same-work family in the frozen prior provenance after artist/title/alias review; different scans of consumed works were excluded before selection."
+      }
+    ],
+    "limitations": [
+      "No universal duplicate proof is possible for undocumented derivatives with unrelated filenames and absent provenance. All available prior frozen identities and the relevant work families were reviewed; no classifier was consulted."
+    ]
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "schema": 1,
+  "captured_at": "2026-11-28T20:45:43.136061+00:00",
+  "phase": {
+    "schema": 1,
+    "kind": "candidate",
+    "generation": "tcp-v2-public-browser",
+    "unit": "pureline-acceptance-tcp-v2-public-browser.service",
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/tcp-v2-public-browser",
+    "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/tcp-v2-public-browser/runtime",
+    "runtime_manifest": "b8a401a164b528462f242ddacf86c678884217a99c15feebad197c7748e2f609",
+    "base_port": 18720,
+    "http3_mode": "tcp",
+    "config_sha256": "42dc728227453925883f8b86104fea3613e384db57d5b87cd9ebc6822061b4a3",
+    "source": "b3c03d56f5c502346022d9ab130d9ba0b298a035",
+    "cpu_quota_percent": 150,
+    "memory_max_bytes": 2147483648,
+    "started_at": "2026-11-28T19:59:44.804601+00:00"
+  },
+  "service": {
+    "MainPID": "1814180",
+    "Result": "success",
+    "NRestarts": "0",
+    "OOMPolicy": "stop",
+    "MemoryCurrent": "88752128",
+    "MemoryPeak": "887918592",
+    "CPUUsageNSec": "59178052000",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "worker_child_pids": [],
+  "diagnostic_files": [
+    "transport-summary.json",
+    "transport.json"
+  ],
+  "transport": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "connect_error|upstream|tcp|connect|other|unknown|ipv4|none": 1,
+      "dns_query|none|udp|none|none|dns|unknown|none": 27,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 27,
+      "http_error|none|tcp|request|other|http1|unknown|none": 1,
+      "http_error|none|tcp|request|reset|h2|unknown|none": 22,
+      "http_error|none|tcp|response_body|reset|h2|unknown|none": 148,
+      "http_request|none|tcp|request|none|h2|unknown|none": 251,
+      "http_request|none|tcp|request|none|http1|unknown|none": 6,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 223,
+      "http_response|none|tcp|response_body|2xx|http1|unknown|none": 1,
+      "http_response|none|tcp|response_body|3xx|h2|unknown|none": 6,
+      "http_response|none|tcp|response_body|4xx|h2|unknown|none": 6,
+      "http_response|none|tcp|response_body|5xx|http1|unknown|none": 4,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_1000ms": 1,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 17,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_500ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_100ms": 10,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 8,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+      "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_1000ms": 1,
+      "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_250ms": 2,
+      "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_500ms": 4,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 19,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 5,
+      "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 216
+    },
+    "epoch_id": "6c344d3d5a214bbe8b4e71a2ed61a616",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "running",
+    "minute_buckets": [
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 3,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|5xx|http1|unknown|none": 2,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 3
+        },
+        "start_unix": 1795895940
+      },
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 1,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 1,
+          "http_request|none|tcp|request|none|h2|unknown|none": 3,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 2,
+          "http_response|none|tcp|response_body|3xx|h2|unknown|none": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 2
+        },
+        "start_unix": 1795896120
+      },
+      {
+        "counts": {
+          "connect_error|upstream|tcp|connect|other|unknown|ipv4|none": 1,
+          "dns_query|none|udp|none|none|dns|unknown|none": 10,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 10,
+          "http_error|none|tcp|request|other|http1|unknown|none": 1,
+          "http_request|none|tcp|request|none|h2|unknown|none": 42,
+          "http_request|none|tcp|request|none|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 39,
+          "http_response|none|tcp|response_body|3xx|h2|unknown|none": 1,
+          "http_response|none|tcp|response_body|4xx|h2|unknown|none": 2,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 9,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_100ms": 9,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 9,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 33
+        },
+        "start_unix": 1795896180
+      },
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 13,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 13,
+          "http_error|none|tcp|request|reset|h2|unknown|none": 6,
+          "http_error|none|tcp|response_body|reset|h2|unknown|none": 9,
+          "http_request|none|tcp|request|none|h2|unknown|none": 140,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 118,
+          "http_response|none|tcp|response_body|3xx|h2|unknown|none": 4,
+          "http_response|none|tcp|response_body|4xx|h2|unknown|none": 2,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 6,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_500ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_100ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 6,
+          "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_250ms": 2,
+          "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_500ms": 4,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 7,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 117
+        },
+        "start_unix": 1795896240
+      },
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 3,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+          "http_error|none|tcp|request|reset|h2|unknown|none": 16,
+          "http_error|none|tcp|response_body|reset|h2|unknown|none": 139,
+          "http_request|none|tcp|request|none|h2|unknown|none": 66,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 64,
+          "http_response|none|tcp|response_body|4xx|h2|unknown|none": 2,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_1000ms": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_250ms": 2,
+          "tls_failed|client|tcp|handshake|other|unknown|ipv4|le_1000ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 2,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 64
+        },
+        "start_unix": 1795896300
+      },
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|5xx|http1|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1
+        },
+        "start_unix": 1795896540
+      },
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|5xx|http1|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1
+        },
+        "start_unix": 1795896780
+      }
+    ],
+    "pid": 1814180,
+    "recent_errors": [
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      },
+      {
+        "category": "reset",
+        "event": "http_error",
+        "protocol": "h2",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "tcp",
+        "utc": "2026-11-28T20:05:13+00:00"
+      }
+    ],
+    "schema": 3,
+    "started_unix": 1795895986.1463878,
+    "started_utc": "2026-11-28T19:59:46+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T20:45:40+00:00"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "observations": 98,
+  "traffic_contract_pass": true,
+  "traffic_problems": [],
+  "clean_shutdown_pass": false,
+  "full_acceptance_pass": false,
+  "server_exits": [
+    {
+      "phase": "positive_forwarding_control",
+      "returncode": -11
+    },
+    {
+      "phase": "strict_ipv4_profile",
+      "returncode": -7
+    },
+    {
+      "phase": "strict_dual_interface_ipv4_route",
+      "returncode": -7
+    },
+    {
+      "phase": "strict_dual_inner",
+      "returncode": 0
+    },
+    {
+      "phase": "strict_ipv6_inner",
+      "returncode": 0
+    },
+    {
+      "phase": "strict_dual_dns_blocked",
+      "returncode": -7
+    },
+    {
+      "phase": "strict_ipv6_outer_loopback",
+      "returncode": -7
+    }
+  ],
+  "scope": "Userspace WG in a private network namespace; no public IPv6, iOS leak, NAT64 or filtering-quality claim"
+}
