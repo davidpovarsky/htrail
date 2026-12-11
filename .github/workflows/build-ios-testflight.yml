@@ -361,20 +361,26 @@ jobs:
           mkdir -p "$BUILD_DIR/logs"
           cd iosapp
           xcodegen generate
+          # Reuse the exact ten-pin graph qualified by the local 802 build.
+          lock_path="HTTrailiOS.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          mkdir -p "$(dirname "$lock_path")"
+          cp DependencyPins/Package.resolved "$lock_path"
+          python3 ../scripts/verify_native_svg_dependency.py --project-directory . \
+            --receipt "$BUILD_DIR/logs/xcode-dependency-lock.json"
           xcodebuild -project HTTrailiOS.xcodeproj -target HTTrailiOS \
             -configuration Release -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
             HTTRAIL_APP_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER" \
             HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER="$TUNNEL_PROFILE_SPECIFIER" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            -showBuildSettings | tee "$BUILD_DIR/logs/app-signing-build-settings.log"
+            -onlyUsePackageVersionsFromResolvedFile -showBuildSettings | tee "$BUILD_DIR/logs/app-signing-build-settings.log"
           xcodebuild -project HTTrailiOS.xcodeproj -target PacketTunnel \
             -configuration Release -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
             HTTRAIL_APP_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER" \
             HTTRAIL_PACKET_TUNNEL_PROFILE_SPECIFIER="$TUNNEL_PROFILE_SPECIFIER" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            -showBuildSettings | tee "$BUILD_DIR/logs/tunnel-signing-build-settings.log"
+            -onlyUsePackageVersionsFromResolvedFile -showBuildSettings | tee "$BUILD_DIR/logs/tunnel-signing-build-settings.log"
           grep -F "PRODUCT_BUNDLE_IDENTIFIER = $APP_BUNDLE_ID" "$BUILD_DIR/logs/app-signing-build-settings.log"
           grep -F "DEVELOPMENT_TEAM = $TEAM_ID" "$BUILD_DIR/logs/app-signing-build-settings.log"
           grep -F "PROVISIONING_PROFILE_SPECIFIER = $APP_PROFILE_SPECIFIER" "$BUILD_DIR/logs/app-signing-build-settings.log"
@@ -394,10 +400,10 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          xcodebuild -resolvePackageDependencies \
+          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
             -project iosapp/HTTrailiOS.xcodeproj -scheme HTTrailiOS \
             -derivedDataPath "$BUILD_DIR/DerivedData"
-          xcodebuild archive \
+          xcodebuild archive -onlyUsePackageVersionsFromResolvedFile \
             -project iosapp/HTTrailiOS.xcodeproj -scheme HTTrailiOS \
             -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$BUILD_DIR/HTTrailiOS.xcarchive" \
