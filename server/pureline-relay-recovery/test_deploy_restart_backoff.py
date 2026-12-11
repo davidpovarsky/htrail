@@ -44,6 +44,23 @@ class RolloutTests(unittest.TestCase):
     def test_valid_current_guard_accepted(self):
         rollout.verify_cost_guard(self.valid_guard())
 
+    def test_exhausted_credit_or_usage_above_reviewed_limit_rejected(self):
+        for key, value in [("remaining_applicable_credit_usd", "0"),
+                           ("remaining_applicable_credit_usd", "-0.01"),
+                           ("workspace_usage_limit_usd", "30.01"),
+                           ("workspace_usage_limit_usd", "0")]:
+            with self.subTest(key=key, value=value):
+                data = self.valid_guard()
+                data[key] = value
+                with self.assertRaises(RuntimeError):
+                    rollout.verify_cost_guard(data)
+
+    def test_reviewed_30_dollar_usage_with_positive_credit_accepted(self):
+        data = self.valid_guard()
+        data["workspace_usage_limit_usd"] = "30"
+        data["remaining_applicable_credit_usd"] = "0.01"
+        rollout.verify_cost_guard(data)
+
     def test_atomic_no_clobber_and_idempotence(self):
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "candidate.conf"

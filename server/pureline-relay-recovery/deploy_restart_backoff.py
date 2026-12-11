@@ -20,6 +20,7 @@ import tempfile
 UNIT = "pureline-modal-relay.service"
 APP = "ap-OUVGoSShdfXUw4XePoKyam"
 WORKSPACE = "davidpovarski1"
+MAXIMUM_USAGE_USD = Decimal("30")
 CANDIDATE_SHA = "db59c2106f03e69475ccd78fdef2b6ebfce1fdf3eb853ccd141b845e7a9a6ca3"
 BASELINE = {
     "pureline-modal-relay.service": "c9c2b0bea6ff1ee8a57940be95ed22054bd083dceda72335e5e66128b3564617",
@@ -78,10 +79,10 @@ def verify_cost_guard(receipt, now=None):
         cap = Decimal(str(receipt["net_spend_limit_usd"]))
         credit = Decimal(str(receipt["remaining_applicable_credit_usd"]))
         usage = Decimal(str(receipt["workspace_usage_limit_usd"]))
-        valid = all(x.is_finite() for x in (cap, credit, usage)) and cap == 0 and credit >= 0 and usage > 0
+        valid = all(x.is_finite() for x in (cap, credit, usage)) and cap == 0 and credit > 0 and 0 < usage <= MAXIMUM_USAGE_USD
     except (KeyError, InvalidOperation, ValueError):
         valid = False
-    require(valid, "Verified zero net-spend cap and credit/usage values are required")
+    require(valid, "Verified zero net-spend cap, positive credit and usage limit at most $30 are required")
 
 
 def state():
