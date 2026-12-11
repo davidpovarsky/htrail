@@ -16,6 +16,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 Useful technical discoveries, undocumented behavior, shortcuts, implementation tricks, platform behavior, or reusable knowledge discovered while working.
 
+- 2026-12-11: The current explicit Oracle admin connector resolves the old relay administration-route blocker. Current Modal billing of $0 and max_containers=1 do not prove a future zero net-spend cap. Guarded rollout tooling and read-only evidence are documented in [the relay handoff](server/pureline-relay-recovery/ROLLOUT_2026-12-11.md); activation remains blocked on current account-budget evidence.
+
 ## Experiments / Investigations
 
 Things worth testing or researching before deciding whether to implement them.
