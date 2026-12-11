@@ -2,7 +2,20 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
-## Current checkpoint — 2 December 2026
+## Current checkpoint — 11 December 2026
+
+**Pureline 1.0 (1001) is VALID / IN_BETA_TESTING in David Internal. Original signed CI succeeded; independent artifact inspection passed 45/45. Exact-source 802 simulator UI passed 10/10, and the merged Python decoder candidate passed the original 38-frame / 18-second CPU gate in 16.1617 seconds. Full product acceptance remains open.**
+
+- Signed CI run [48698061406](https://github.com/davidpovarsky/htrail/actions/runs/48698061406), source `9f3ae5c9297fc9159585a762321634775cb7cf2d`, one upload. App/PacketTunnel identity, signatures, model assets and all four dSYMs were independently verified. The retained CI ZIP is not a full xcarchive.
+- [PR #12](https://github.com/davidpovarsky/htrail/pull/12) repaired missing generated dependency lock input. [PR #14](https://github.com/davidpovarsky/htrail/pull/14) carries its exact three files into this canonical lineage while retaining the stronger verifier and cache-expiry changes. No additional build was claimed for that port. Draft PR #3 remains open.
+- Simulator acceptance is actual UI on the exact 802 binary, with explicit preview-backend state fixtures and separately inspected regular HE/EN launches. It is not physical VPN acceptance or a test of the 1001 IPA.
+- Classifier PR #1 is merged at `3c5edba7e915b76f47f1c91651d7c69be94485b2`. Decoder parity 152/152 and focused tests 41/41 passed. The single full x86 capacity run preserved all 38 FP32 bindings, delivered the original GIF in 16.1617s and passed the positive blur control. No application pin or production runtime was changed; gallery/cache/burst and soak gates remain separate.
+- Relay PR #13 is merged but not deployed. Current Modal billing caps/credit are unverified. Oracle ARM isolation works, but its first measured attempt failed exact embedding parity; no ARM throughput PASS is claimed.
+- Physical iPad browsing, effective OFF ACK, NE memory/lifecycle, IPv6, full provider connections and long stress/soak gates remain open. Historical failures are retained.
+
+Detailed source identities, receipts and scope: [recovery report](docs/validation/PURELINE_RECOVERY_2026-12-11.md).
+
+## Historical checkpoint — 2 December 2026
 
 **Pureline 1.0 (702) is VALID and available to David Internal in TestFlight. The unified VPN UI task is complete. The single fresh 80-image quality run passed both class minimums with 38/40 ALLOW and 38/40 BLOCK. Full product acceptance remains open.**
 
