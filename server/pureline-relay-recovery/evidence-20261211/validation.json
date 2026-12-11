@@ -1,0 +1,21 @@
+{
+  "deploy_restart_backoff.py": {
+    "syntax": "PASS",
+    "sha256": "df808125e2eca4a0de0a423f65ef643c9add15855a443255e6838477b6f0d430"
+  },
+  "test_deploy_restart_backoff.py": {
+    "syntax": "PASS",
+    "sha256": "959aab0640ba9ade7e35969dff15d17abd2be8150a4b97b413936326fd518ea4"
+  },
+  "tests": {
+    "rc": 0,
+    "out": "",
+    "err": "test_atomic_no_clobber_and_idempotence (test_deploy_restart_backoff.RolloutTests.test_atomic_no_clobber_and_idempotence) ... ok\ntest_hash_drift_and_unexpected_dropin_rejected (test_deploy_restart_backoff.RolloutTests.test_hash_drift_and_unexpected_dropin_rejected) ... ok\ntest_missing_verified_guard_rejects_before_mutation (test_deploy_restart_backoff.RolloutTests.test_missing_verified_guard_rejects_before_mutation) ... ok\ntest_nonzero_nan_or_infinite_cap_rejected (test_deploy_restart_backoff.RolloutTests.test_nonzero_nan_or_infinite_cap_rejected) ... ok\ntest_stale_future_or_wrong_workspace_guard_rejected (test_deploy_restart_backoff.RolloutTests.test_stale_future_or_wrong_workspace_guard_rejected) ... ok\ntest_symlink_never_written_through (test_deploy_restart_backoff.RolloutTests.test_symlink_never_written_through) ... ok\ntest_valid_current_guard_accepted (test_deploy_restart_backoff.RolloutTests.test_valid_current_guard_accepted) ... ok\ntest_wrong_effective_dropins_are_rejected (test_deploy_restart_backoff.RolloutTests.test_wrong_effective_dropins_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.011s\n\nOK\n"
+  },
+  "systemd_syntax": {
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "candidate_sha256": "db59c2106f03e69475ccd78fdef2b6ebfce1fdf3eb853ccd141b845e7a9a6ca3"
+  }
+}

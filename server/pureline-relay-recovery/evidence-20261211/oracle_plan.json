@@ -1,0 +1,47 @@
+{
+  "staged": "/srv/pureline-poc/rollout-staging/relay-backoff-4cc72eec-20261211",
+  "candidate_sha256": "db59c2106f03e69475ccd78fdef2b6ebfce1fdf3eb853ccd141b845e7a9a6ca3",
+  "plan_rc": 0,
+  "plan": {
+    "ok": true,
+    "action": "plan",
+    "installed": false,
+    "pending_reload": false,
+    "baseline": {
+      "pureline-modal-relay.service": {
+        "sha256": "c9c2b0bea6ff1ee8a57940be95ed22054bd083dceda72335e5e66128b3564617",
+        "mode": 384,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 1794438274224901400,
+        "size": 607
+      },
+      "pureline-modal-relay.service.d/90-v6-modal.conf": {
+        "sha256": "e63e4e7cf51c6e856b7fb7256aeda811912103da4980bf0e2fe8e80a99df0cdb",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 1796582408511857200,
+        "size": 547
+      }
+    },
+    "before": {
+      "Restart": "on-failure",
+      "RestartUSec": "20s",
+      "RestartSteps": "0",
+      "RestartMaxDelayUSec": "infinity",
+      "MainPID": "212057",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "SubState": "running",
+      "DropInPaths": "/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf",
+      "NeedDaemonReload": "no",
+      "StartLimitIntervalUSec": "10min",
+      "StartLimitBurst": "2"
+    },
+    "activation": "BLOCKED until independently verified current cost guard",
+    "changed": false
+  },
+  "stderr": "",
+  "production_mutation": false
+}

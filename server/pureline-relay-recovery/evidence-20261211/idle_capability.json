@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-11T02:07:18.557394+00:00",
+  "unit": "pureline-arm-caps-4cc72eec-probe01.service",
+  "scope": "idle process only; no model files loaded; no network",
+  "pre": {
+    "rc": 0,
+    "out": "MainPID=0\nLoadState=not-found\n",
+    "err": ""
+  },
+  "create": {
+    "rc": 0,
+    "out": "",
+    "err": "Running as unit: pureline-arm-caps-4cc72eec-probe01.service; invocation ID: 89ab1bf4d65f40d8a547d14f91749f8d\n"
+  },
+  "state": {
+    "rc": 0,
+    "out": "RuntimeMaxUSec=1min 30s\nMainPID=3120445\nMemoryCurrent=2854912\nCPUQuotaPerSecUSec=1.500000s\nMemoryMax=2147483648\nMemorySwapMax=0\nUser=chatgpt-agent\nPrivateNetwork=yes\nNoNewPrivileges=yes\nActiveState=active\nSubState=running\n",
+    "err": ""
+  },
+  "cgroup": {
+    "cpu.max": "150000 100000",
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.current": "3117056",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "stop": {
+    "rc": 0,
+    "out": "",
+    "err": ""
+  },
+  "after": {
+    "rc": 0,
+    "out": "MainPID=0\nLoadState=not-found\nActiveState=inactive\n",
+    "err": ""
+  }
+}

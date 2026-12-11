@@ -1,0 +1,84 @@
+{
+  "source": "Existing service-configured Modal CLI and official SDK read-only",
+  "workspace": "davidpovarski1",
+  "billing_2026_12": {
+    "metered_cost": "0.72043631",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "reservation_adjustment": "-0E-8",
+      "credits": "-0.72000000",
+      "free_storage": "-0E-8",
+      "network_egress_allowance": "-0.00043631",
+      "plan_cost": "0E-8"
+    },
+    "metered_cost_breakdown": {
+      "network_egress": "0.00043631",
+      "volumes": "0E-8",
+      "deployed_apps": "0.71583326",
+      "ephemeral_apps": "0.00052028",
+      "llm_tokens": "0E-8"
+    }
+  },
+  "autoscaler": {
+    "current_settings": {
+      "min_containers": null,
+      "max_containers": 1,
+      "scaledown_window": 45,
+      "buffer_containers": null
+    },
+    "override_events": []
+  },
+  "function": {
+    "name": "PurelineGPU.*",
+    "object_id": "fu-4Q8uyeuvIfN4Uh9YrfFajX",
+    "app_id": "ap-OUVGoSShdfXUw4XePoKyam",
+    "cpu": [
+      2,
+      2
+    ],
+    "memory_mib": 4096,
+    "gpus": [
+      [
+        "T4",
+        1
+      ]
+    ],
+    "ephemeral_disk_mib": null,
+    "image_info": {
+      "image_name": null,
+      "image_id": "im-kRVKce54o4VlDTjiGxDE6h"
+    },
+    "startup_timeout": 0,
+    "timeout": 18,
+    "max_retries": 0,
+    "nonpreemptible": false,
+    "regions": null,
+    "routing_region": "",
+    "cloud": null,
+    "cluster_info": null,
+    "batching_info": null,
+    "concurrency_info": null,
+    "schedule": null,
+    "restrict_modal_access": false,
+    "block_network": false,
+    "single_use_containers": false,
+    "volumes": {},
+    "cloud_bucket_mounts": {},
+    "secrets": [],
+    "web_info": null,
+    "method_names": [
+      "ready",
+      "inspect_batch"
+    ],
+    "method_details": {},
+    "min_containers": null,
+    "max_containers": 1,
+    "scaledown_window": 45,
+    "buffer_containers": null
+  },
+  "zero_net_spend_cap_verified": false,
+  "remaining_applicable_credit_verified": false,
+  "activation": "BLOCKED",
+  "provider_mutations": 0,
+  "inference_requests": 0
+}
