@@ -19,7 +19,7 @@ from downstream.process_pool import (BoundedProcessPool, InspectionFailure, Insp
                                      WORKER_FAILURE_CATEGORIES)
 from downstream.worker_protocol import decode_outcome
 from downstream.qualified_prompt_bank import selection_name
-from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
+from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_destination, image_response
 from downstream.http_body_bounds import install_http_body_bounds
 from downstream.service_budget import ServiceBudget, ServicePolicy, BODY_COMPLETE_KEY, finite_number
 from downstream.fair_admission import (
@@ -238,6 +238,13 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     def responseheaders(self, flow):
         super().responseheaders(flow)
+        if (flow.response is not None and flow.response.status_code == 304
+                and flow.request.method == "GET" and image_destination(flow.request)):
+            # Origin validators cannot attest to this runtime's inspection.
+            # Terminate before a 304 can reuse a client's uninspected cache.
+            self._replace(flow, "image-origin-not-modified")
+            self._count("image_origin_not_modified")
+            return
         if not image_response(flow):
             self._release(flow.id)
             flow.metadata.pop(DEADLINE_KEY, None)
