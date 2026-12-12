@@ -110,6 +110,12 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         # This server does not inspect or rewrite upload bodies. Use the public
         # streaming seam instead of retaining complete uploads in the parent.
         flow.request.stream = True
+        if flow.request.method == "GET" and image_destination(flow.request):
+            # A client validator may refer to bytes never inspected here, and a
+            # range is not a complete image. Inspect a full representation before
+            # allowing it; preserve the client's other cache-control directives.
+            for header in ("if-none-match", "if-modified-since", "range", "if-range"):
+                flow.request.headers.pop(header, None)
         if 'accept-encoding' in flow.request.headers:
             from downstream.mime_prefix import supported_accept_encoding
             flow.request.headers['accept-encoding'] = supported_accept_encoding(flow.request.headers['accept-encoding'])
