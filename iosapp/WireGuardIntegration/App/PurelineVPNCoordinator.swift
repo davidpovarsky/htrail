@@ -320,13 +320,16 @@ final class PurelineVPNCoordinator: ObservableObject {
     }
 
     private func publish(_ fresh: PurelineVPNSystemState) {
-        let oldRemote = system.status(.remote)
-        let oldLocal = system.status(.local)
+        let oldRemote = system.selected(.remote)
+        let oldLocal = system.selected(.local)
         let observedAt = Date()
         system = fresh
         refreshedAt = observedAt
-        if oldRemote != fresh.status(.remote) { invalidateTelemetry() }
-        if oldLocal != fresh.status(.local) {
+        // Settings can select another profile or change its server while both
+        // snapshots remain connected. Evidence and in-flight replies belong to
+        // the observed profile, not merely to its NEVPNStatus.
+        if !PurelineVPNProfileState.representsSameConnection(oldRemote, fresh.selected(.remote)) { invalidateTelemetry() }
+        if !PurelineVPNProfileState.representsSameConnection(oldLocal, fresh.selected(.local)) {
             // iOS can stop or reassert the tunnel without an app intent. A
             // still-recent heartbeat on disk can belong to the old session.
             localEvidence = .localPending(PurelineL10n.text("Waiting for the local extension's current status."))

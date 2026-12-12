@@ -24,6 +24,25 @@ struct PurelineVPNProfileState: Equatable {
     let selected: Bool
     var endpoint = ""
     var routesIPv6 = false
+    // Opaque keychain persistent reference, compared only in app memory.
+    // Never load its key material, log it, or serialize it as diagnostics.
+    // Legacy and local profiles may have no reference; no identity is invented.
+    var configurationReference: Data? = nil
+
+    static func representsSameConnection(_ previous: Self?, _ current: Self?) -> Bool {
+        guard let previous, let current else { return previous == nil && current == nil }
+        let sameIdentity: Bool
+        if previous.configurationReference != nil || current.configurationReference != nil {
+            // Manager array order can change on a preference reload. The same
+            // opaque reference is stronger evidence than the ordinal-based id.
+            sameIdentity = previous.configurationReference == current.configurationReference
+        } else {
+            sameIdentity = previous.id == current.id
+        }
+        return sameIdentity && previous.mode == current.mode
+            && previous.status == current.status && previous.selected == current.selected
+            && previous.endpoint == current.endpoint && previous.routesIPv6 == current.routesIPv6
+    }
 }
 
 struct PurelineVPNSystemState: Equatable {
@@ -100,7 +119,8 @@ final class PurelineVPNSystem: PurelineVPNManaging {
                 let proto = manager.protocolConfiguration as? NETunnelProviderProtocol
                 return PurelineVPNProfileState(id: id, mode: mode, status: manager.connection.status,
                     selected: manager === selected[mode], endpoint: proto?.serverAddress ?? "",
-                    routesIPv6: proto?.providerConfiguration?["routesIPv6"] as? Bool ?? false)
+                    routesIPv6: proto?.providerConfiguration?["routesIPv6"] as? Bool ?? false,
+                    configurationReference: mode == .remote ? proto?.passwordReference : nil)
             }
             return PurelineVPNSystemState(profiles: profiles)
         } catch {
