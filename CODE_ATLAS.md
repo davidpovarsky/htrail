@@ -1,0 +1,81 @@
+# HTTrail · יישום וכלי ליבה
+
+[תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
+
+**בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
+
+**davidpovarsky/htrail** · [עץ הגרסה](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/) · 186 נתיבים
+
+`main` · `3080871a39489ce7f2c0ca4d6356991640788a90`
+
+מקור ההשוואה — [anusoft/htrail](https://github.com/anusoft/htrail/tree/53b2e1e9a4d6e3995ffa70a046cff28276d61fa1) · 53b2e1e9a4d6e3995ffa70a046cff28276d61fa1
+
+## משימה לדוגמה · הצגת פריט קיים בממשק
+
+| תפקיד | מקום בעץ | דוגמה או הצהרה | השוואת הדוגמה |
+|---|---|---|---|
+| מודל | [`Sources/HTTrailCore/Model`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Model) | [`Sources/HTTrailCore/Model/Flow.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Model/Flow.swift) [Flow](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Model/Flow.swift#L118) | זהה למקור |
+| אחסון | [`Sources/HTTrailCore/Persistence`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Persistence) | [`Sources/HTTrailCore/Persistence/JSONStore.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Persistence/JSONStore.swift) [JSONStore](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Persistence/JSONStore.swift#L4) | זהה למקור |
+| רכיבים | [`Sources/HTTrailCore/UI`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI) | [`Sources/HTTrailCore/UI/Theme.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI/Theme.swift) [Theme](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI/Theme.swift#L43) | זהה למקור |
+| מסכי iOS | [`iosapp/Sources`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources) | [`iosapp/Sources/App.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources/App.swift) [HTTrailiOSApp](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources/App.swift#L6) | זהה למקור |
+| בדיקות | [`Tests/HTTrailCoreTests`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests) | [`Tests/HTTrailCoreTests/FeatureTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/FeatureTests.swift) [ProfileGeneratorTests](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/FeatureTests.swift#L4) | זהה למקור |
+
+הפרידו טקסט תצוגה ממבנה הנתונים. השתמשו בדוגמה סינתטית לבדיקת רשימה ריקה ופריט שמור.
+
+## איפה משלבים שינוי
+
+| תפקיד | מקום בעץ | דוגמה או הצהרה | השוואת הדוגמה |
+|---|---|---|---|
+| ייצוא | [`Sources/HTTrailCore/Export`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Export) | [`Sources/HTTrailCore/Export/HARExporter.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Export/HARExporter.swift) [HARExporter](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Export/HARExporter.swift#L5) | זהה למקור |
+| כלי שורת פקודה | [`Sources/HTTrail`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrail) | [`Sources/HTTrail/HTTrailApp.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrail/HTTrailApp.swift) [HTTrailApp](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrail/HTTrailApp.swift#L6) | זהה למקור |
+| אתר ותיעוד | [`site`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/site) | [`site/404.html`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/site/404.html)  | זהה למקור |
+
+הטבלה מתארת סדר בדיקה מומלץ. הדוגמאות בתיקיות הן נקודות עיון. התאימו את השינוי למחלקה או לממשק הקיימים לאחר בדיקת הקריאות והבעלות.
+
+## לפני כתיבה ובדיקות
+
+1. בדקו את הענף ואת השינויים המקומיים. קראו את הוראות המאגר והוראות התיקיות החלות על הקובץ. [`AGENTS.md`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/AGENTS.md)
+2. השוו את שורות היעד למקור ולהיסטוריה. שמרו את קוד המקור ואת החוזים הקיימים. הרחבה מקומית שייכת לשכבת הפורק. נתיב חדש או שונה אינו הוכחת בעלות.
+3. ודאו שהקובץ נכלל ביעד, בחבילה או ברישום הנכון. [`Package.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Package.swift)
+4. התחילו בבדיקה הקרובה לפעולה, שחזרו את המקרה המקורי והוסיפו מקרה גבול. [`Tests/HTTrailCoreTests`](https://github.com/davidpovarsky/htrail/tree/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests) · [`Tests/HTTrailCoreTests/FeatureTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/FeatureTests.swift) · [`Tests/HTTrailCoreTests/BodyEncodingTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/BodyEncodingTests.swift) · [`Tests/HTTrailCoreTests/ImageSnifferTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/ImageSnifferTests.swift) · [`Tests/HTTrailCoreTests/ResourceTypeTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/ResourceTypeTests.swift)
+5. ודאו שההפרש כולל רק את השינוי שלכם. תעדו גרסה, קבצים ובדיקות בפועל.
+
+```sh
+git status --short --branch
+git rev-parse HEAD
+git log -5 --oneline -- "Sources/HTTrailCore/Model"
+git diff --check
+```
+
+## עץ ברמה העליונה
+
+```text
+  .github/  (5)
+  .serena/  (2)
+  AGENTS.md
+  Package.swift
+  Resources/  (38)
+  Sources/  (55)
+  Tests/  (25)
+  branding/  (3)
+  docs/  (9)
+  ios/  (1)
+  iosapp/  (19)
+  scripts/  (6)
+  site/  (13)
+```
+
+## אינדקס לפי שמות ונתיבים
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בנייה וכלים | 19 | [`Package.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Package.swift) · [`Package.resolved`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Package.resolved) |
+| מימוש נוסף | 27 | [`iosapp/Sources/App.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources/App.swift) · [`Sources/HTTrail/HTTrailApp.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrail/HTTrailApp.swift) |
+| מסכים ותצוגה | 15 | [`iosapp/Sources/RulesView.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources/RulesView.swift) · [`iosapp/Sources/SetupView.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/iosapp/Sources/SetupView.swift) |
+| שירותים וגישור | 14 | [`Sources/HTTrailCore/LocalNetwork.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/LocalNetwork.swift) · [`Sources/HTTrailCore/ProfileHTTPServer.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/ProfileHTTPServer.swift) |
+| מודלים וחוזים | 6 | [`Sources/HTTrailCore/Model/Flow.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Model/Flow.swift) · [`Sources/HTTrailCore/UI/AppModel.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI/AppModel.swift) |
+| מצב ובקרים | 7 | [`Sources/HTTrailCore/Persistence/JSONStore.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Persistence/JSONStore.swift) · [`Sources/HTTrailCore/Persistence/CaptureSessionStore.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/Persistence/CaptureSessionStore.swift) |
+| רכיבי ממשק | 4 | [`Sources/HTTrailCore/UI/Theme.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI/Theme.swift) · [`Sources/HTTrailCore/UI/SharedComponents.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Sources/HTTrailCore/UI/SharedComponents.swift) |
+| בדיקות | 25 | [`Tests/HTTrailCoreTests/FeatureTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/FeatureTests.swift) · [`Tests/HTTrailCoreTests/BodyEncodingTests.swift`](https://github.com/davidpovarsky/htrail/blob/3080871a39489ce7f2c0ca4d6356991640788a90/Tests/HTTrailCoreTests/BodyEncodingTests.swift) |
+
+העץ משקף את גרסת המקור שלפני הוספת המדריך. הסיווג האוטומטי הוא כלי איתור. סימוני ההצהרות נלקחו מסריקה טקסטואלית של קובצי מפתח לפי מזהה Git. היקף הבדיקות במדריך הוא המלצה בלבד.

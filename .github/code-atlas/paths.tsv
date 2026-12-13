@@ -1,0 +1,187 @@
+path	category	comparison	object	mode	bytes
+.github/workflows/build-ios-testflight.yml	בנייה וכלים	ללא התאמה במקור	6d67a2d19113ced53ed2ad478492c5b7f3cd2842	100644	25256
+.github/workflows/build-ios-unsigned.yml	בנייה וכלים	ללא התאמה במקור	f8f64040735542b34865ef53d7548e81d0fdc62d	100644	6847
+.github/workflows/deploy.yml	בנייה וכלים	נתיב משותף שהשתנה	bf63ba94dd49d41632cc62c113f688e715af6274	100644	6703
+.github/workflows/live-activity-bridge.yml	בנייה וכלים	ללא התאמה במקור	55f243db9956960112bfa75ca5f2122384240fad	100644	1385
+.github/workflows/pages.yml	בנייה וכלים	נתיב משותף שהשתנה	ff589ababa3ab6a2250fb6f6d6b070414f3c567b	100644	2295
+.gitignore	אחר	זהה למקור	fbe3a87664c66123f16623e1c1fd45dd5507abaf	100644	819
+.serena/.gitignore	אחר	זהה למקור	2e510aff5855ba46f96cbcd10991d9d588f77e6c	100644	26
+.serena/project.yml	בנייה וכלים	זהה למקור	5531d4a516e4f07c4f357305a1fee35340a5e4fb	100644	7516
+AGENTS.md	תיעוד וראיות	נתיב משותף שהשתנה	038187dcd600e05df1bff4d3981d861b92c3e315	100644	6815
+CLAUDE.md	תיעוד וראיות	נתיב משותף שהשתנה	f24fed20e4262ab2051ef38d41f670427ae3d356	100644	8853
+HTTrail-redesign-brief.md	תיעוד וראיות	זהה למקור	630c02eefc8113b0acc7293bbc71a4c33518c4ef	100644	11284
+PROJECT_AGENT_GUIDANCE.md	תיעוד וראיות	תוכן מקור בנתיב אחר	fad7489445ba6a5e846d2472f77c960fce6f7b6b	100644	7479
+PROJECT_BOARD.md	תיעוד וראיות	ללא התאמה במקור	720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08	100644	1330
+Package.resolved	בנייה וכלים	זהה למקור	5068e7f81a5c751e9c5ff798f6b4e8969d4e7e83	100644	2295
+Package.swift	בנייה וכלים	זהה למקור	2a51b69282854796695c50faff258e27683b10a7	100644	1927
+README.md	תיעוד וראיות	זהה למקור	2d85b7a88830093f586ba62db7f19423892115dc	100644	5340
+Resources/AppIcon.icns	משאבים ותרגום	זהה למקור	4b2aa1f80d28dcfdcdcb50a66c7aafd19764943a	100644	515035
+Resources/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	e4fc045e787d9cb72fc4af7481a184c4c1d6232f	100644	874
+Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128.png	משאבים ותרגום	זהה למקור	7249e68f64d570b663dfc991815d9337533e399b	100644	13520
+Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png	משאבים ותרגום	זהה למקור	f5fd091b3cb8a8e294bd324bea8d2a23a2b90f1f	100644	37176
+Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16.png	משאבים ותרגום	זהה למקור	d0c586159c0ec8dfb11bbe77e19f29cac22b7c48	100644	613
+Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png	משאבים ותרגום	זהה למקור	33216a8b55883c2b5583c9d6167b112130e00905	100644	1612
+Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png	משאבים ותרגום	זהה למקור	f5fd091b3cb8a8e294bd324bea8d2a23a2b90f1f	100644	37176
+Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png	משאבים ותרגום	זהה למקור	337682847f961046cf8236d0bfe661be2c6e7b06	100644	95241
+Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32.png	משאבים ותרגום	זהה למקור	33216a8b55883c2b5583c9d6167b112130e00905	100644	1612
+Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png	משאבים ותרגום	זהה למקור	a087632be3c3c563236e4a698fe78149abba075a	100644	4711
+Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png	משאבים ותרגום	זהה למקור	337682847f961046cf8236d0bfe661be2c6e7b06	100644	95241
+Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png	משאבים ותרגום	זהה למקור	9221102b4862d5175f926a526b38b620f986d018	100644	140570
+Resources/Fonts/JetBrainsMono.ttf	משאבים ותרגום	זהה למקור	aa310be8b717fe3774f9444dd89d5f4101cc6d10	100644	187208
+Resources/HTTrail.mas.appstore.entitlements	משאבים ותרגום	זהה למקור	cf6770dc309ef853121998be6c40daf7484a35b2	100644	1006
+Resources/HTTrail.mas.entitlements	משאבים ותרגום	זהה למקור	dceca4f870d028dd265133f0b45790e93c9e5a3f	100644	1152
+Resources/Info.plist	משאבים ותרגום	זהה למקור	273c9b870995669176d035d2ee14429572074882	100644	1903
+Resources/Localizations/ar.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	60a3857c935dc7d5dea33861c9a7e0158ef9c63a	100644	500
+Resources/Localizations/ar.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	f3db8e18db2f1de89fbbe7853fdc60d214d4b6da	100644	21533
+Resources/Localizations/bn.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	c6029277ce4916d4ca7a20b708282a949d565bbc	100644	697
+Resources/Localizations/bn.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	c51b54394ba1bdf42282a1dc7c468515d6a48e6b	100644	29055
+Resources/Localizations/en.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	7a97bf43890c77a09784a115932bd62414a51f45	100644	385
+Resources/Localizations/en.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	984e1f8c3efec35f0fb18099e67dc4fa8eb50531	100644	16118
+Resources/Localizations/es.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	06d3294bd25f76715aced7b9d38defe64ba2234d	100644	423
+Resources/Localizations/es.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	2be46c4eb6f6d923e15fb19b43163fc9165a0fe6	100644	17751
+Resources/Localizations/fr.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	be98b2a85497209a8c63318b03c8a5014a846446	100644	415
+Resources/Localizations/fr.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	a8e18ce1ca3eb39d471067ad30a6b3eba086f875	100644	18331
+Resources/Localizations/hi.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	c7d7a6237011787287373c8c160ea9324893dc51	100644	754
+Resources/Localizations/hi.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	e9d1814a77cbd461464e1c1573360b9259671e1c	100644	28953
+Resources/Localizations/pt-BR.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	4fc2f6dcd43e6b7cd25eec7cc701be8009956fb5	100644	415
+Resources/Localizations/pt-BR.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	597212f0d5f10af40095d882b15021607ef6643d	100644	17703
+Resources/Localizations/ru.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	033208721876e40fb0c4d4c4f627e11170763716	100644	585
+Resources/Localizations/ru.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	ddf93a35d22653cb9885edc40860bb4ed28c8b7e	100644	24531
+Resources/Localizations/th.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	b9c66f8d0cd51a7445de2ef9d5616a881e185b21	100644	675
+Resources/Localizations/th.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	71bf802080d3b68c6f474290c46d33d9c67014bc	100644	27653
+Resources/Localizations/ur.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	d6af3216324dc2e9d18ba0cbbb9daf31bf250032	100644	545
+Resources/Localizations/ur.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	f6345c13f95a259d1ac5f126ef03c4c7e666a2c6	100644	22785
+Resources/Localizations/zh-Hans.lproj/InfoPlist.strings	משאבים ותרגום	זהה למקור	4165153d13588db4f3d27060d9051568ecb0e500	100644	375
+Resources/Localizations/zh-Hans.lproj/Localizable.strings	משאבים ותרגום	זהה למקור	dab9dc5fc92db0fd4c05abc2486748c6e779e9ac	100644	16159
+Sources/HTTrail/HTTrailApp.swift	מימוש נוסף	זהה למקור	a98ed8dd8f014d11e699609270361e35cea270e5	100644	1885
+Sources/HTTrail/Views/CaptureView.swift	מסכים ותצוגה	זהה למקור	e4328a89741c84267329b1db2f39b71fc9def3c4	100644	23178
+Sources/HTTrail/Views/ComposeView.swift	מסכים ותצוגה	זהה למקור	de19c07835e085477279a80fce01ace674059b64	100644	33486
+Sources/HTTrail/Views/HTMLPreview.swift	מסכים ותצוגה	זהה למקור	0e4f0dd3561ddae71219f07c37ff821b0627693f	100644	1736
+Sources/HTTrail/Views/RealtimeView.swift	מסכים ותצוגה	זהה למקור	e00956a57a8f2441bf0e3b2b90a5d2bc6c4eee60	100644	14698
+Sources/HTTrail/Views/RootView.swift	מסכים ותצוגה	זהה למקור	fffaa6f1f9d5c971eee77bcf221412537f60a894	100644	49187
+Sources/HTTrail/Views/RulesView.swift	מסכים ותצוגה	זהה למקור	f6f51973f68baf6aaedc8b2d67010d2aedf398e3	100644	27371
+Sources/HTTrailCore/APIClient/BodyEncoding.swift	מימוש נוסף	זהה למקור	20830bc34140326dc9accca63bcbad39b9e089bc	100644	5090
+Sources/HTTrailCore/APIClient/CodeGenerator.swift	מימוש נוסף	זהה למקור	7806f062243e2208a72ee62ead2db91dee03e238	100644	4043
+Sources/HTTrailCore/APIClient/CurlConverter.swift	מימוש נוסף	זהה למקור	4dfa1b715c262c97e8d57efa2ecf40bc4f140e57	100644	22907
+Sources/HTTrailCore/APIClient/Importers.swift	מימוש נוסף	זהה למקור	6a3f20081fd43bb0e1e9b7ddd005a147c8a6b630	100644	30459
+Sources/HTTrailCore/APIClient/RequestRunner.swift	מימוש נוסף	זהה למקור	43c50029a39b9e868fb6f422e1426ad2aebcb008	100644	15412
+Sources/HTTrailCore/APIClient/ScriptRunner.swift	מימוש נוסף	זהה למקור	91b7715d923d67c881085a3f8f2263c7dcf1cce2	100644	6812
+Sources/HTTrailCore/AppGroup.swift	מימוש נוסף	זהה למקור	31d9b4fafe6437baa94b73da68d2a0ed517132ee	100644	1232
+Sources/HTTrailCore/AppPaths.swift	מימוש נוסף	זהה למקור	5949d68cc95e2f326fcd624c908db9ae9a5e40b3	100644	1500
+Sources/HTTrailCore/CATrustProbe.swift	מימוש נוסף	זהה למקור	434acdc64ec64663a103d1103fd2850e6af3ae26	100644	4445
+Sources/HTTrailCore/CertificateAuthority.swift	מימוש נוסף	זהה למקור	7260e2aa0709727971a6cfd2ef143a4987ce442f	100644	8796
+Sources/HTTrailCore/Discovery/BonjourService.swift	שירותים וגישור	זהה למקור	587edf2adc3c0d23c1639cfd685c4c962ca3d872	100644	6442
+Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift	מימוש נוסף	זהה למקור	8bbec2dea5e83b9f9ee5a2a76a521815fb800521	100644	5713
+Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift	מימוש נוסף	זהה למקור	1d760eb2178688f6f09d63ff39295a4fb9264a96	100644	1311
+Sources/HTTrailCore/Discovery/CaptureTarget.swift	מימוש נוסף	זהה למקור	02be03fcc5e644be490f4ecb0ffec13726c11c5b	100644	758
+Sources/HTTrailCore/Discovery/PairingServer.swift	שירותים וגישור	זהה למקור	ee721c0067495468bd01bd9b474cdeecae3b70e1	100644	5885
+Sources/HTTrailCore/Export/HARExporter.swift	מימוש נוסף	זהה למקור	102981840fba0b438cfbd0b3336347aba2588e9a	100644	2778
+Sources/HTTrailCore/LocalNetwork.swift	שירותים וגישור	זהה למקור	87d472bdd34440e7dbd18c78092adad0420ad5b8	100644	1470
+Sources/HTTrailCore/Model/CaptureSession.swift	מודלים וחוזים	זהה למקור	eb414da2ab6115d0d56baa3ec9c577dff6c23ee3	100644	1271
+Sources/HTTrailCore/Model/Flow.swift	מודלים וחוזים	זהה למקור	e530292c31f599ecc43a093996d3efd3d55c83b1	100644	6123
+Sources/HTTrailCore/Model/ImageSniffer.swift	מודלים וחוזים	זהה למקור	51eee57b316b25e0c1426418bc41257fe3d07042	100644	4176
+Sources/HTTrailCore/Model/ResourceType.swift	מודלים וחוזים	זהה למקור	f3afd941a6331599221f8ded503f5f05d2300549	100644	2539
+Sources/HTTrailCore/Model/Workspace.swift	מודלים וחוזים	זהה למקור	67145fece7d18427857d736d3c0fc992930ab356	100644	3953
+Sources/HTTrailCore/Persistence/CaptureSessionStore.swift	מצב ובקרים	זהה למקור	7b559ed6399d78cdc362b2f02cdc4dc02c534acd	100644	5893
+Sources/HTTrailCore/Persistence/JSONStore.swift	מצב ובקרים	זהה למקור	213c53fa87c00426130f3320b313ae926eacc8df	100644	1003
+Sources/HTTrailCore/ProfileGenerator.swift	מימוש נוסף	זהה למקור	2e89124d0620c7c23c646bdaaa971472132965f0	100644	6950
+Sources/HTTrailCore/ProfileHTTPServer.swift	שירותים וגישור	זהה למקור	396597b4a2e8b9c0f0b6162ab60ebc838ede5815	100644	3012
+Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift	שירותים וגישור	זהה למקור	2a67cca20bafd567a456c76650625f9abf5dde9c	100644	20099
+Sources/HTTrailCore/Proxy/GlueHandler.swift	שירותים וגישור	זהה למקור	343252eccf8fd16600381080a362744475ac95a8	100644	2571
+Sources/HTTrailCore/Proxy/InterceptEngine.swift	מימוש נוסף	זהה למקור	ff6e5bbf5ed5b9e6043a0f5a9a2ef3d44f393bcf	100644	18150
+Sources/HTTrailCore/Proxy/ProxyHandlers.swift	שירותים וגישור	זהה למקור	049955ae57b3c29d8be4c712eaa11cfb46bffdf9	100644	12559
+Sources/HTTrailCore/Proxy/ProxyServer.swift	שירותים וגישור	זהה למקור	e38fd6248470b83f4129ba23c09ba2cb8a4e6423	100644	6343
+Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift	שירותים וגישור	זהה למקור	63d3297fa54c0f07172763d01c620c6dd01d7df0	100644	10322
+Sources/HTTrailCore/Proxy/WebSocketProxy.swift	מימוש נוסף	זהה למקור	84fedcb3a000f86536a2e4440feb7e647caea010	100644	18983
+Sources/HTTrailCore/Realtime/MQTTClient.swift	שירותים וגישור	זהה למקור	81bf4384cbbae36fb95bdceceaffa47b31c36021	100644	8561
+Sources/HTTrailCore/Realtime/RealtimeTestServer.swift	שירותים וגישור	זהה למקור	d129a41c6468386a9460273a72cc817efe116097	100644	20006
+Sources/HTTrailCore/Realtime/RealtimeURLSession.swift	מימוש נוסף	זהה למקור	8fc44788b8ab66ab15eb04d3998d398b4747216c	100644	847
+Sources/HTTrailCore/Realtime/SSEClient.swift	שירותים וגישור	זהה למקור	63170b1c287bdea3415d1ae28655bc5c16947b5b	100644	3495
+Sources/HTTrailCore/Realtime/SocketIOClient.swift	שירותים וגישור	זהה למקור	6ab6ccd8a858f615e5927fb0a3b9e9a059c4d74d	100644	8007
+Sources/HTTrailCore/Realtime/WebSocketClient.swift	שירותים וגישור	זהה למקור	faf80b3e91796a2d0d1818dc163a8a5e5020784c	100644	3357
+Sources/HTTrailCore/SharedConfigStore.swift	מצב ובקרים	זהה למקור	5477fe6e80aec53eefdc6efe8749c910e85579b6	100644	5024
+Sources/HTTrailCore/SharedFlowStore.swift	מצב ובקרים	זהה למקור	d94378c7da3b5339c51ffdc99a5268340c15213e	100644	3176
+Sources/HTTrailCore/SystemProxyController.swift	מצב ובקרים	זהה למקור	3b836bbb8aea3bebb4850b15da22432f650ecda3	100644	7431
+Sources/HTTrailCore/UI/AppModel.swift	מודלים וחוזים	זהה למקור	762ba0f1066ae3ff3831ed5210fb6085344f497c	100644	85303
+Sources/HTTrailCore/UI/ExportSupport.swift	מסכים ותצוגה	זהה למקור	ebda25c6ba9433fa9deb550918905880fced6dd8	100644	3078
+Sources/HTTrailCore/UI/HexViewer.swift	מסכים ותצוגה	זהה למקור	17c81a229cf59a45e5871b4134b8f07ecd752701	100644	5382
+Sources/HTTrailCore/UI/SessionComponents.swift	רכיבי ממשק	זהה למקור	fb030d0783da872fdb41e90f9a610783cb03c18e	100644	3042
+Sources/HTTrailCore/UI/SharedComponents.swift	רכיבי ממשק	זהה למקור	55e01451551958de8d4c9ff3b641a4f1bf3bd618	100644	37771
+Sources/HTTrailCore/UI/Theme.swift	רכיבי ממשק	זהה למקור	61488c3ff0f3d1b4d6c7353c86a318bf81d74aaa	100644	14578
+Tests/HTTrailCoreTests/AppModelPairingTests.swift	בדיקות	זהה למקור	fe1ffdc17085c2a775b1fa684a94856b10abc3fc	100644	3432
+Tests/HTTrailCoreTests/BodyEncodingTests.swift	בדיקות	זהה למקור	504d1fa8dfb768c67b75d0311b334baf54ee6e0e	100644	4146
+Tests/HTTrailCoreTests/BonjourPairPortTests.swift	בדיקות	זהה למקור	7d0cbf9e37c0174e475e6e36cb731684a866d8ee	100644	1480
+Tests/HTTrailCoreTests/BonjourPublishStateTests.swift	בדיקות	זהה למקור	9d690023e43cd6333197b482979e9613145c07a4	100644	808
+Tests/HTTrailCoreTests/BonjourServiceTests.swift	בדיקות	זהה למקור	b96831d7864c81b67ce44c70c0881bffdc749bea	100644	1574
+Tests/HTTrailCoreTests/CaptureHealthCheckTests.swift	בדיקות	זהה למקור	b949f1521b8e704cbed41370ec285a375a138fde	100644	1485
+Tests/HTTrailCoreTests/CaptureLiveStatusTests.swift	בדיקות	זהה למקור	f8dd72eba6884f98bbd419839a15259c1fababf5	100644	2671
+Tests/HTTrailCoreTests/CaptureSessionModelTests.swift	בדיקות	זהה למקור	968ff14ffdbf1e12e310f3c1d7fc33b326a5ec82	100644	5531
+Tests/HTTrailCoreTests/CaptureSessionStoreTests.swift	בדיקות	זהה למקור	c3b6e3e2595e5c081909ea4f57af537e20f5b37b	100644	4407
+Tests/HTTrailCoreTests/CertificateAuthorityReconstructTests.swift	בדיקות	זהה למקור	1f3f198a3280d6e7dd5d08706e4e1514ca10ac2f	100644	962
+Tests/HTTrailCoreTests/CertificateAuthorityTests.swift	בדיקות	זהה למקור	18a6422b01fc05599952ab934a30fbc7047aebff	100644	905
+Tests/HTTrailCoreTests/ComposeHistoryTests.swift	בדיקות	זהה למקור	b0935576c06cbd2de6487a1fc9b2138908665c5e	100644	6474
+Tests/HTTrailCoreTests/ExportSupportTests.swift	בדיקות	זהה למקור	8507f1bfadb3e9608d5854453b07e0dbe414d9b7	100644	2739
+Tests/HTTrailCoreTests/FeatureTests.swift	בדיקות	זהה למקור	a725fb9bdd0411a46648b6b151033b7005618609	100644	8286
+Tests/HTTrailCoreTests/ImageSnifferTests.swift	בדיקות	זהה למקור	b2882f358af6571c1fca59a18240485caf506a84	100644	2924
+Tests/HTTrailCoreTests/PairingServerTests.swift	בדיקות	זהה למקור	8e3cab7613e53dcc8099567d538d2119973fd3bf	100644	1627
+Tests/HTTrailCoreTests/ProfileServerAndConfigTests.swift	בדיקות	זהה למקור	0b1187f2cde86b6cdd50a35e6d89115af352beff	100644	2720
+Tests/HTTrailCoreTests/ProxyIntegrationTests.swift	בדיקות	זהה למקור	0292f273205a4d8a313649db0593cafb41158098	100644	7517
+Tests/HTTrailCoreTests/ProxyServerBoundPortTests.swift	בדיקות	זהה למקור	aff8369d89a99531e50959053db8fb129033b8d5	100644	512
+Tests/HTTrailCoreTests/RealtimeTestServerTests.swift	בדיקות	זהה למקור	7853949dd519d0fd8251ac43f150ac52bd86228b	100644	13779
+Tests/HTTrailCoreTests/ResourceTypeTests.swift	בדיקות	זהה למקור	cf6d2d27c497ceb72e6f78efeb6513da779718a7	100644	2342
+Tests/HTTrailCoreTests/RulesAndConvertersTests.swift	בדיקות	זהה למקור	95d6c0f6debe3e4eaf6119a6252daa377a6d2b6e	100644	15827
+Tests/HTTrailCoreTests/ScriptingAndImportTests.swift	בדיקות	זהה למקור	bb43dfec21af383db66166df5ac5f73eb75f26a2	100644	8215
+Tests/HTTrailCoreTests/StreamingProxyTests.swift	בדיקות	זהה למקור	782337cf5eadf2c08222d0f2a974d2a792934464	100644	10268
+Tests/HTTrailCoreTests/WebSocketCaptureTests.swift	בדיקות	זהה למקור	b10d1d1ed35cc2769ebab36b4bfd72520136993b	100644	11315
+branding/icon-1024.png	משאבים ותרגום	זהה למקור	9221102b4862d5175f926a526b38b620f986d018	100644	140570
+branding/logo-preview.png	משאבים ותרגום	זהה למקור	b756c0ca0579185709a39461545cca1a817ab23a	100644	52860
+branding/logo.svg	משאבים ותרגום	זהה למקור	f0da0563150096c239897342d99dfae0b4c7ed94	100644	3585
+docs/DEPLOY.md	תיעוד וראיות	זהה למקור	2d406849fd9c77d7e3d0840161b3da518ece3f67	100644	4459
+docs/superpowers/plans/2026-06-20-bonjour-capture-to-mac.md	תיעוד וראיות	זהה למקור	73ddab2354d0451a026e1675d05636f4920d0a64	100644	57352
+docs/superpowers/plans/2026-06-20-capture-sessions.md	תיעוד וראיות	זהה למקור	1f3b6692a86b0ffff6d0eaf05a6831a37b3a8e0c	100644	64064
+docs/superpowers/plans/2026-06-21-byo-ca-bonjour-capture.md	תיעוד וראיות	זהה למקור	12624f1562c48d1af3bb0a5c43152c06ac8a3062	100644	43617
+docs/superpowers/plans/2026-06-22-localization-appstore-release.md	תיעוד וראיות	זהה למקור	ccfd8e39987402e2c1b42f13444cfd83ed22dd20	100644	6950
+docs/superpowers/specs/2026-06-20-bonjour-capture-to-mac-design.md	תיעוד וראיות	זהה למקור	9ef85578d5a80a2c5a1bf038daf8f5e9dc2816eb	100644	10700
+docs/superpowers/specs/2026-06-20-capture-sessions-design.md	תיעוד וראיות	זהה למקור	a5b89709b02f014d95750b06d4046d39cff69e07	100644	13658
+docs/superpowers/specs/2026-06-21-byo-ca-bonjour-capture-design.md	תיעוד וראיות	זהה למקור	d01f25b609dad3f352cccc6b4f5fa81076f361b5	100644	11273
+docs/ui-prompt.md	תיעוד וראיות	זהה למקור	49af2b01ce726f001e916dd3efb4e377ab882c7d	100644	19565
+ios/README.md	תיעוד וראיות	זהה למקור	bc46fe55f5836ba3f692badea5c7eb5bc214d928	100644	2547
+iosapp/CLAUDE.md	תיעוד וראיות	זהה למקור	44ce1fa0dbf0c5f44b29699b7200f61e5f9ae369	100644	6560
+iosapp/HTTrailiOS.entitlements	בנייה וכלים	זהה למקור	3f8a9624cf66c04caf513a8cc73c2a29ffe35d13	100644	421
+iosapp/Info.plist	בנייה וכלים	זהה למקור	7f2971b4e563d3ce837ea13342841a52d91a1dbd	100644	2262
+iosapp/PacketTunnel/Info.plist	בנייה וכלים	זהה למקור	a10004524a0b1913adab632d6617591fea028bd8	100644	1010
+iosapp/PacketTunnel/PacketTunnel.entitlements	בנייה וכלים	זהה למקור	3f8a9624cf66c04caf513a8cc73c2a29ffe35d13	100644	421
+iosapp/PacketTunnel/PacketTunnelProvider.swift	מצב ובקרים	זהה למקור	358623d51a074abd80f75c2816852470a1222a20	100644	6510
+iosapp/Sources/App.swift	מימוש נוסף	זהה למקור	c751a4b0d1c22ce0810ac6b4ead0e3a58b6dcf1f	100644	12704
+iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	df8b22adf57978d55591d18b9e01e0026e4fa1ae	100644	175
+iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png	משאבים ותרגום	זהה למקור	9221102b4862d5175f926a526b38b620f986d018	100644	140570
+iosapp/Sources/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	46cba7dff03f1ab04c920fb8f00e73588f5e5aa2	100644	51
+iosapp/Sources/CaptureSetupGateView.swift	מסכים ותצוגה	זהה למקור	abd703bba46a209bac4a5e13cbdcc9d55751e2fa	100644	7197
+iosapp/Sources/CaptureView.swift	מסכים ותצוגה	זהה למקור	97fd9dc816fcec4fc468528041c2d81b075c3f0f	100644	30089
+iosapp/Sources/ComposeView.swift	מסכים ותצוגה	זהה למקור	f8e3b761c5289eeeb139e79cca932c02b050cc7e	100644	32141
+iosapp/Sources/RealtimeView.swift	מסכים ותצוגה	זהה למקור	a43db3dc6912972b4ea9bc89df352fb5bf97c7d9	100644	9119
+iosapp/Sources/RulesView.swift	מסכים ותצוגה	זהה למקור	37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6	100644	16767
+iosapp/Sources/SetupView.swift	מסכים ותצוגה	זהה למקור	8085dd50481aa12ee4ce70a97c638fce31ef4d72	100644	19954
+iosapp/Sources/VPNController.swift	מצב ובקרים	זהה למקור	300dd12dd2bd8468e5482bf3d2f1e806998e8e4f	100644	7390
+iosapp/Sources/WebPreview.swift	מסכים ותצוגה	זהה למקור	2946ca532c3fa42b8802d4ae04ab06a94b75a96b	100644	1550
+iosapp/project.yml	בנייה וכלים	זהה למקור	be6422852f00d073f559d0a51dd4de863a955719	100644	3883
+logo.svg	משאבים ותרגום	זהה למקור	f0da0563150096c239897342d99dfae0b4c7ed94	100644	3585
+scripts/build_unsigned_ios.sh	בנייה וכלים	ללא התאמה במקור	cbc6f57ba817a8e1e45619635ddb60fd6f87ab5f	100644	3333
+scripts/collect_ios_build_diagnostics.sh	בנייה וכלים	ללא התאמה במקור	5e1739f43f2dc96e84f6a326d94e5bd31e4d1241	100644	1839
+scripts/make_app.sh	בנייה וכלים	זהה למקור	da92ad0f9fc08c2f9bc02bae4fd1904808bd7a25	100755	1529
+scripts/make_icons.sh	בנייה וכלים	זהה למקור	30bd3f162b550300260865e1bb0fe5372b542192	100755	2034
+scripts/make_mas.sh	בנייה וכלים	זהה למקור	6c6d7b133a353019c772039194258b78dbfdb040	100755	7777
+scripts/validate-project-board.sh	בנייה וכלים	ללא התאמה במקור	830231a8479d23b1b6cc86c17317d73b11289f81	100755	500
+site/.nojekyll	אחר	זהה למקור	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	100644	0
+site/404.html	מימוש נוסף	זהה למקור	c476e6ef1bc5518d3dcc081897c8eea29326ece8	100644	1631
+site/assets/icon-1024.png	משאבים ותרגום	זהה למקור	9221102b4862d5175f926a526b38b620f986d018	100644	140570
+site/assets/logo.svg	משאבים ותרגום	זהה למקור	f0da0563150096c239897342d99dfae0b4c7ed94	100644	3585
+site/assets/og-image.png	משאבים ותרגום	זהה למקור	b756c0ca0579185709a39461545cca1a817ab23a	100644	52860
+site/index.html	מימוש נוסף	זהה למקור	7638f7381e04c53f8bbafb0344c369cb52661fa8	100644	21096
+site/index.th.html	מימוש נוסף	זהה למקור	c99232432da180e08633d2817bfe495deacb204d	100644	28237
+site/privacy.html	מימוש נוסף	זהה למקור	810c45ef29782e326686b156bef23830661438d4	100644	11953
+site/privacy.th.html	מימוש נוסף	זהה למקור	4390c920571cb59c53aff88982433a636a7db41c	100644	24624
+site/robots.txt	אחר	זהה למקור	c2a49f4fb82f19ffa9089fcf8630e5a2870d3feb	100644	23
+site/styles.css	רכיבי ממשק	זהה למקור	ec646b52cb9dbaece914221a5971407630bc586f	100644	17476
+site/terms.html	מימוש נוסף	זהה למקור	71e72d377617a4dbe2b2ace96b923590df61010e	100644	11342
+site/terms.th.html	מימוש נוסף	זהה למקור	0b68c49b19d59eb4ee28fa44c4a722d18fcc1e1a	100644	24178
