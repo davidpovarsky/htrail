@@ -37,7 +37,9 @@ class Writer:
 class Controls(unittest.IsolatedAsyncioTestCase):
     def test_reviewed_runtime_sources(self):
         self.assertTrue(lifecycle.verify_lifecycle_sources())
-        with patch.object(lifecycle, 'NATIVE_EXTENSION_SHA256', '0' * 64):
+        platform_key = (lifecycle.platform.system(), lifecycle.platform.machine())
+        with patch.dict(lifecycle.NATIVE_EXTENSION_SHA256_BY_PLATFORM,
+                        {platform_key: '0' * 64}):
             self.assertFalse(lifecycle.verify_lifecycle_sources())
 
     async def test_streams_close_before_listeners_and_handlers_and_server_join_finishes(self):
