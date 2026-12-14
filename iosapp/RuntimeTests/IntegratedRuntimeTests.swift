@@ -289,6 +289,10 @@ final class IntegratedRuntimeTests: XCTestCase {
         XCTAssertEqual(attempts, 0)
     }
 
+    func testBundledMobileCLIPPrecision() {
+        XCTAssertEqual(LocalServerConfiguration.modelPrecision, "float32")
+    }
+
     func testOriginalFullVendorPipelineRemainsAvailable() async {
         _ = await ImageSafetyPipelineService.shared.readiness()
     }

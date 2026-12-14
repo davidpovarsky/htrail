@@ -79,9 +79,10 @@ resource limits, and image-filter choices remain in `iosapp/PurelineIntegration`
 
 # AI-Image-Classifier upstream modifications
 
-No source file under `Vendor/AI-Image-Classifier` is modified. The submodule remains pinned at
-`5291eedb9b46fa978e36ccec4f5504b017afe809`. Its original UI, local server, MobileCLIP pipeline,
-NudeNet pipeline, diagnostics, and tests remain intact.
+HTTrail consumes the classifier through a submodule pinned at
+`eda56c1ff3c416ef93b1d7c635b59e6e3d1256cd`. The classifier selects supported CPU devices for Vision requests on the simulator and reads model precision from the bundled manifest. Physical devices retain Vision’s default device selection.
+
+Model preparation uses an isolated FP32 cache. In the ten-sample conversion check, FP16 failed the existing numerical tolerance and FP32 passed with the same top category for all ten inputs. The converted package grows from roughly 68 to 137 MiB. Check device memory and latency before release.
 
 # Pureline-owned integration files
 

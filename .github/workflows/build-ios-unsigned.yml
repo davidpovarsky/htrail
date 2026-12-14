@@ -61,7 +61,7 @@ jobs:
           github_token: ${{ github.token }}
       - name: Verify pinned classifier source
         run: |
-          test "$(git -C Vendor/AI-Image-Classifier rev-parse HEAD)" = "5291eedb9b46fa978e36ccec4f5504b017afe809"
+          test "$(git -C Vendor/AI-Image-Classifier rev-parse HEAD)" = "eda56c1ff3c416ef93b1d7c635b59e6e3d1256cd"
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -118,10 +118,10 @@ jobs:
             ~/Library/Caches/org.swift.swiftpm
             ~/Library/Developer/Xcode/DerivedData/SourcePackages
             .model-cache/mobileclip2-s2
-            .model-cache/coreml-mobileclip2-s2
-          key: ${{ runner.os }}-httrail-image-filter-${{ hashFiles('Package.resolved', 'Package.swift', 'Vendor/AI-Image-Classifier/tools/MobileCLIPConversion/**') }}
+            .model-cache/coreml-mobileclip2-s2-fp32
+          key: ${{ runner.os }}-httrail-image-filter-fp32-${{ hashFiles('Package.resolved', 'Package.swift', 'Vendor/AI-Image-Classifier/tools/MobileCLIPConversion/**') }}
           restore-keys: |
-            ${{ runner.os }}-httrail-image-filter-
+            ${{ runner.os }}-httrail-image-filter-fp32-
             ${{ runner.os }}-swiftpm-
 
       - name: Live Activity · refresh

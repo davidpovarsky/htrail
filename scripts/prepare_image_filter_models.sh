@@ -7,7 +7,7 @@ TOOLS_DIR="$VENDOR_DIR/tools/MobileCLIPConversion"
 MODELS_DIR="$VENDOR_DIR/AI-Image-Classifier/Models"
 CACHE_ROOT="${IMAGE_FILTER_MODEL_CACHE:-$ROOT_DIR/.model-cache}"
 CHECKPOINT_DIR="$CACHE_ROOT/mobileclip2-s2"
-CONVERTED_DIR="$CACHE_ROOT/coreml-mobileclip2-s2"
+CONVERTED_DIR="$CACHE_ROOT/coreml-mobileclip2-s2-fp32"
 MOBILECLIP_COMMIT="aecfb5453d022e9deff12f81a150ea8f35194baa"
 OPEN_CLIP_COMMIT="54c9754a94baacac5b2d9b1c76318078d48912af"
 
@@ -26,9 +26,7 @@ mkdir -p "$CHECKPOINT_DIR" "$CONVERTED_DIR" "$MODELS_DIR"
 python -m pip install --upgrade pip
 python -m pip install -r "$TOOLS_DIR/requirements.txt"
 
-WORK_ROOT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/httrail-image-filter-models"
-rm -rf "$WORK_ROOT"
-mkdir -p "$WORK_ROOT"
+WORK_ROOT="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/httrail-image-filter-models.XXXXXXXX")"
 
 git clone -q https://github.com/apple/ml-mobileclip.git "$WORK_ROOT/ml-mobileclip"
 git -C "$WORK_ROOT/ml-mobileclip" checkout -q --detach "$MOBILECLIP_COMMIT"
@@ -59,7 +57,7 @@ if [ ! -d "$IMAGE_PACKAGE" ] || [ ! -s "$PROMPTS" ] || [ ! -s "$MANIFEST" ] || [
     cd "$VENDOR_DIR"
     python tools/MobileCLIPConversion/convert_mobileclip2_s2.py \
       --checkpoint "$CHECKPOINT_DIR/mobileclip2_s2.pt" \
-      --output "$CONVERTED_DIR"
+      --precision float32 --output "$CONVERTED_DIR"
   )
 fi
 
