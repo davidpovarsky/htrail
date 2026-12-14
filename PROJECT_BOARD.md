@@ -6,6 +6,10 @@ This is the living project record for useful discoveries, decisions and remainin
 
 The isolated VPN resume patch on `52275c3` requires local filtering evidence to follow the first preference observation after monitoring resumes. It rejects pre-pause and during-pause heartbeats, while preserving current evidence on ordinary unchanged refreshes and retaining existing profile-change invalidation. Two focused XCTest source scenarios cover those boundaries. `git diff --check` passed; native XCTest remains **NOT_RUN** for Codex, including the four prior profile-change tests. No device, filtering-performance or release acceptance is inferred. See [the source validation note](docs/validation/PURELINE_VPN_RESUME_2026-12-14.md).
 
+## VPN session-observation checkpoint — 14 December 2026
+
+A further P1-06 source fix reads the system's `NEVPNConnection.connectedDate` into the profile snapshot and compares it as part of connection identity. A missed reconnect of the same saved profile now invalidates cached evidence and old callbacks; an ordinary refresh with the same date preserves the epoch. The default remains nil for existing callers. Three focused native test sources cover cached/late remote evidence and local heartbeat reuse; all are **NOT_RUN** for Codex. P1-08 source labels distinguish an IPv6 request and server-reported support, while physical IPv6 and Local/Remote acceptance stay open. See [the source validation note](docs/validation/PURELINE_VPN_SESSION_2026-12-14.md).
+
 ## Current checkpoint — 11 December 2026
 
 **Pureline 1.0 (1001) is VALID / IN_BETA_TESTING in David Internal. Original signed CI succeeded; independent artifact inspection passed 45/45. Exact-source 802 simulator UI passed 10/10, and the merged Python decoder candidate passed the original 38-frame / 18-second CPU gate in 16.1617 seconds. Native launch measurement and a target-bound running-home CPU trace also completed. The first10 gallery passed, but cold25 failed 14.400s against 12s; higher tiers stopped. Full product acceptance remains open.**

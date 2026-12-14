@@ -28,6 +28,10 @@ struct PurelineVPNProfileState: Equatable {
     // Never load its key material, log it, or serialize it as diagnostics.
     // Legacy and local profiles may have no reference; no identity is invented.
     var configurationReference: Data? = nil
+    // The system connection date distinguishes reconnects of the same saved
+    // profile when intermediate statuses were not observed. Kept in app memory
+    // only; a missing system value does not invent a session identifier.
+    var connectedAt: Date? = nil
 
     static func representsSameConnection(_ previous: Self?, _ current: Self?) -> Bool {
         guard let previous, let current else { return previous == nil && current == nil }
@@ -42,6 +46,7 @@ struct PurelineVPNProfileState: Equatable {
         return sameIdentity && previous.mode == current.mode
             && previous.status == current.status && previous.selected == current.selected
             && previous.endpoint == current.endpoint && previous.routesIPv6 == current.routesIPv6
+            && previous.connectedAt == current.connectedAt
     }
 }
 
@@ -120,7 +125,8 @@ final class PurelineVPNSystem: PurelineVPNManaging {
                 return PurelineVPNProfileState(id: id, mode: mode, status: manager.connection.status,
                     selected: manager === selected[mode], endpoint: proto?.serverAddress ?? "",
                     routesIPv6: proto?.providerConfiguration?["routesIPv6"] as? Bool ?? false,
-                    configurationReference: mode == .remote ? proto?.passwordReference : nil)
+                    configurationReference: mode == .remote ? proto?.passwordReference : nil,
+                    connectedAt: manager.connection.connectedDate)
             }
             return PurelineVPNSystemState(profiles: profiles)
         } catch {

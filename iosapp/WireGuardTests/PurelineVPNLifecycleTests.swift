@@ -48,7 +48,8 @@ private final class VPNFixture: PurelineVPNManaging {
         state.profiles = state.profiles.map {
             $0.id == id ? PurelineVPNProfileState(id: $0.id, mode: $0.mode, status: status,
                 selected: $0.selected, endpoint: $0.endpoint, routesIPv6: $0.routesIPv6,
-                configurationReference: $0.configurationReference) : $0
+                configurationReference: $0.configurationReference,
+                connectedAt: status == .disconnected ? nil : $0.connectedAt) : $0
         }
         onChange?()
     }
@@ -350,6 +351,116 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         XCTAssertEqual(subject.statistics.receivedBytes, 11)
         XCTAssertEqual(subject.remoteHealth, health)
         XCTAssertTrue(subject.isStatisticsFresh)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
+    }
+
+    func testConnectedRemoteSessionChangeInvalidatesCachedEvidenceAndOldReply() async throws {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        func observeSession(_ date: Date) {
+            fixture.state.profiles = fixture.state.profiles.map {
+                var profile = $0
+                if profile.mode == .remote {
+                    profile.configurationReference = Data([1, 2])
+                    profile.connectedAt = date
+                }
+                return profile
+            }
+        }
+        observeSession(Date(timeIntervalSince1970: 1_000))
+        let health = PurelineRemoteHealth(schema: 1, nonce: String(repeating: "a", count: 32),
+            ready: true, runtime_manifest: String(repeating: "b", count: 64),
+            timestamp: Int(Date().timeIntervalSince1970),
+            coverage: .init(ipv4: "filtered", ipv6: "unsupported"))
+        let subject = PurelineVPNCoordinator(backend: fixture, supportsTunnel: true,
+            healthLoader: { health }, initialMode: .remote, useLaunchPreview: false)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        fixture.statisticsReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 7, sentBytes: 3, latestHandshake: 1)))
+        await eventually { subject.remoteHealth == health && subject.statistics.receivedBytes == 7 }
+        await subject.refresh()
+        XCTAssertEqual(subject.remoteHealth, health, "An unchanged connection date must preserve current evidence")
+        XCTAssertEqual(subject.statistics.receivedBytes, 7)
+        subject.refreshTelemetry()
+        let previousReply = try XCTUnwrap(fixture.statisticsReply)
+
+        // The app missed intermediate statuses. The profile, opaque reference
+        // and endpoint are unchanged, but the system reports a new session.
+        observeSession(Date(timeIntervalSince1970: 2_000))
+        await subject.refresh()
+        XCTAssertEqual(subject.phase, .connected)
+        XCTAssertNil(subject.remoteHealth)
+        XCTAssertNil(subject.statisticsAt)
+        XCTAssertEqual(subject.filtering, .off)
+        previousReply(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
+        await Task { @MainActor in }.value
+        XCTAssertEqual(subject.statistics, PurelineWGStatistics())
+        XCTAssertNil(subject.statisticsAt)
+
+        subject.refreshTelemetry()
+        fixture.statisticsReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 11, sentBytes: 5, latestHandshake: 1)))
+        await eventually { subject.remoteHealth == health && subject.statistics.receivedBytes == 11 }
+        await subject.refresh()
+        XCTAssertEqual(subject.remoteHealth, health)
+        XCTAssertEqual(subject.statistics.receivedBytes, 11)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
+    }
+
+    func testConnectedRemoteSessionChangeRejectsLateHealthReply() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let index = fixture.state.profiles.firstIndex { $0.mode == .remote }!
+        fixture.state.profiles[index].connectedAt = Date(timeIntervalSince1970: 1_000)
+        let oldHealth = PurelineRemoteHealth(schema: 1, nonce: String(repeating: "a", count: 32),
+            ready: true, runtime_manifest: String(repeating: "b", count: 64),
+            timestamp: Int(Date().timeIntervalSince1970),
+            coverage: .init(ipv4: "filtered", ipv6: "filtered"))
+        var reply: CheckedContinuation<PurelineRemoteHealth, Never>?
+        var returned = false
+        let subject = PurelineVPNCoordinator(backend: fixture, supportsTunnel: true,
+            healthLoader: {
+                let value = await withCheckedContinuation { reply = $0 }
+                returned = true
+                return value
+            }, initialMode: .remote, useLaunchPreview: false)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        await eventually { reply != nil }
+        fixture.state.profiles[index].connectedAt = Date(timeIntervalSince1970: 2_000)
+        await subject.refresh()
+        reply?.resume(returning: oldHealth)
+        reply = nil
+        await eventually { returned }
+        await Task { @MainActor in }.value
+        XCTAssertNil(subject.remoteHealth, "A late old-session capability reply must not become current")
+        XCTAssertEqual(subject.filtering, .off)
+        XCTAssertEqual(subject.phase, .connected)
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
+    }
+
+    func testConnectedLocalSessionChangeRequiresNewHeartbeat() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let index = fixture.state.profiles.firstIndex { $0.mode == .local }!
+        fixture.state.profiles[index].connectedAt = Date(timeIntervalSince1970: 1_000)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        let previous = Date()
+        func publish(_ heartbeat: Date) {
+            subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+                acknowledgementAt: previous, engineHeartbeat: heartbeat)
+        }
+        publish(previous)
+        guard case .localPolicyApplied = subject.filtering else { return XCTFail("Initial evidence missing") }
+        fixture.state.profiles[index].connectedAt = Date(timeIntervalSince1970: 2_000)
+        await subject.refresh()
+        if case .localPending = subject.filtering {} else { XCTFail("Readiness crossed an unobserved reconnect") }
+        publish(previous)
+        if case .localPending = subject.filtering {} else { XCTFail("Previous session heartbeat was accepted") }
+        publish(Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("New session evidence did not restore readiness") }
+        await subject.refresh()
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Unchanged session discarded current evidence") }
         XCTAssertTrue(fixture.starts.isEmpty)
         XCTAssertTrue(fixture.stops.isEmpty)
     }
