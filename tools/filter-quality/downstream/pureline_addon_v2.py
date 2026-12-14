@@ -11,7 +11,7 @@ from pathlib import Path
 from time import monotonic
 
 from mitmproxy import http
-from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement
+from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement, invalidate_representation_headers
 from downstream.embedded_http import EmbeddedHTTP
 from downstream.fair_admission import TERMINAL_KEY
 from downstream.process_pool import WORKER_FAILURE_CATEGORIES
@@ -175,8 +175,8 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             # Preserve the redirect and Location, but there is no reason to
             # transfer an uninspected image body on the intermediate response.
             response.raw_content = b""
-            for name in ("content-encoding", "transfer-encoding", "content-range", "etag", "content-md5", "digest"):
-                response.headers.pop(name, None)
+            invalidate_representation_headers(response)
+            response.headers.pop("transfer-encoding", None)
             response.headers["content-length"] = "0"
             self._count("image_redirect_body_removed")
             return

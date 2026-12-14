@@ -127,3 +127,10 @@ Implementation starts at b66864a8f022e913b9fb099b77b7e6f34676275c; the branch hi
 - [ ] Verify tester installation access and physical-device acceptance; uploaded/processed status alone does not establish either.
 
 No universal or perfect-filtering claim is supported by the current evidence.
+
+
+## Pureline V4 — rewritten response metadata (2026-12-14)
+
+- Preserved prior HTTP0b296 branch; isolated Erez fix removes stale origin digests from rewritten image headers/trailers and maintains Trailer announcements.
+- Focused actual-addon synthetic regression: baseline 9 FAIL / 3 PASS, candidate 12 PASS; no network/model operations, original bounded supervisor retained.
+- See docs/validation/pureline-http-digest-v4-20261214.md. Browser/device/performance acceptance and release remain separate; no production change.

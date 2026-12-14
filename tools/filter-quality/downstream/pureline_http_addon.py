@@ -19,8 +19,29 @@ INVALIDATED_HEADERS = (
     "accept-ranges",
     "etag",
     "content-md5",
+    "digest",
+    "content-digest",
+    "repr-digest",
     "last-modified",
 )
+
+
+def invalidate_representation_headers(response: Any) -> None:
+    """Remove integrity metadata for bytes replaced by this filter."""
+    for fields in (response.headers, getattr(response, "trailers", None)):
+        if fields is not None:
+            for header in INVALIDATED_HEADERS:
+                fields.pop(header, None)
+    declared = response.headers.get("trailer")
+    if declared is not None:
+        names = declared.split(",")
+        retained = [name.strip() for name in names
+                    if name.strip().lower() not in INVALIDATED_HEADERS]
+        if len(retained) != len(names):
+            if retained:
+                response.headers["trailer"] = ", ".join(retained)
+            else:
+                response.headers.pop("trailer", None)
 
 
 def apply_replacement(
@@ -34,8 +55,7 @@ def apply_replacement(
     response.status_code = 200
     # Clear origin representation headers BEFORE the content setter; mitmproxy
     # otherwise re-encodes replacement bytes using the obsolete Content-Encoding.
-    for header in INVALIDATED_HEADERS:
-        response.headers.pop(header, None)
+    invalidate_representation_headers(response)
     response.content = body
     response.headers["content-type"] = mime_type
     response.headers["content-length"] = str(len(body))
@@ -139,8 +159,7 @@ class LocalImageFilterAddon:
                 apply_replacement(response, body, mime_type, reason="missing-rewrite")
                 return
             # Invalidate the original encoding before assigning decoded pixels.
-            for header in INVALIDATED_HEADERS:
-                response.headers.pop(header, None)
+            invalidate_representation_headers(response)
             response.content = outcome.replacement_bytes
             response.headers["content-type"] = outcome.replacement_mime_type or "image/png"
             response.headers["content-length"] = str(len(outcome.replacement_bytes))
@@ -148,8 +167,7 @@ class LocalImageFilterAddon:
         elif (outcome.decision.action == FilterAction.ALLOW
               and outcome.replacement_bytes is not None
               and outcome.response.get("pipeline", {}).get("svgPresentation") == "rasterized_allow"):
-            for header in INVALIDATED_HEADERS:
-                response.headers.pop(header, None)
+            invalidate_representation_headers(response)
             response.content = outcome.replacement_bytes
             response.headers["content-type"] = "image/png"
             response.headers["content-length"] = str(len(outcome.replacement_bytes))
