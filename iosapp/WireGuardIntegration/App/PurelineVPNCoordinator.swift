@@ -329,7 +329,8 @@ final class PurelineVPNCoordinator: ObservableObject {
         // snapshots remain connected. Evidence and in-flight replies belong to
         // the observed profile, not merely to its NEVPNStatus.
         if !PurelineVPNProfileState.representsSameConnection(oldRemote, fresh.selected(.remote)) { invalidateTelemetry() }
-        if !PurelineVPNProfileState.representsSameConnection(oldLocal, fresh.selected(.local)) {
+        if minimumLocalHeartbeat == nil
+            || !PurelineVPNProfileState.representsSameConnection(oldLocal, fresh.selected(.local)) {
             // iOS can stop or reassert the tunnel without an app intent. A
             // still-recent heartbeat on disk can belong to the old session.
             localEvidence = .localPending(PurelineL10n.text("Waiting for the local extension's current status."))
@@ -432,6 +433,10 @@ final class PurelineVPNCoordinator: ObservableObject {
     func pauseMonitoring() {
         guard previewName == nil else { return }
         invalidateTelemetry()
+        // A complete reconnect may happen while observation is suspended.
+        // The next preference read must establish a new heartbeat boundary,
+        // even if its profile and status match the previous snapshot.
+        minimumLocalHeartbeat = nil
     }
 
     func setLocalEvidence(enabled: Bool, isLocalTarget: Bool, revisionMatches: Bool,
@@ -444,7 +449,7 @@ final class PurelineVPNCoordinator: ObservableObject {
         } else if !revisionMatches || acknowledgementAt == nil {
             localEvidence = .localPending(PurelineL10n.text("Waiting for the extension to acknowledge the current filtering policy."))
         } else if let heartbeat = engineHeartbeat,
-                  minimumLocalHeartbeat.map({ heartbeat >= $0 }) ?? true,
+                  minimumLocalHeartbeat.map({ heartbeat >= $0 }) ?? false,
                   (0...6).contains(Date().timeIntervalSince(heartbeat)) {
             localEvidence = .localPolicyApplied(heartbeat)
         } else {

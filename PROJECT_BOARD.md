@@ -2,6 +2,10 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## Development checkpoint — 14 December 2026
+
+The isolated VPN resume patch on `52275c3` requires local filtering evidence to follow the first preference observation after monitoring resumes. It rejects pre-pause and during-pause heartbeats, while preserving current evidence on ordinary unchanged refreshes and retaining existing profile-change invalidation. Two focused XCTest source scenarios cover those boundaries. `git diff --check` passed; native XCTest remains **NOT_RUN** for Codex, including the four prior profile-change tests. No device, filtering-performance or release acceptance is inferred. See [the source validation note](docs/validation/PURELINE_VPN_RESUME_2026-12-14.md).
+
 ## Current checkpoint — 11 December 2026
 
 **Pureline 1.0 (1001) is VALID / IN_BETA_TESTING in David Internal. Original signed CI succeeded; independent artifact inspection passed 45/45. Exact-source 802 simulator UI passed 10/10, and the merged Python decoder candidate passed the original 38-frame / 18-second CPU gate in 16.1617 seconds. Native launch measurement and a target-bound running-home CPU trace also completed. The first10 gallery passed, but cold25 failed 14.400s against 12s; higher tiers stopped. Full product acceptance remains open.**

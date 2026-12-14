@@ -526,11 +526,49 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         let fixture = VPNFixture(); fixture.emit(.local, .connected)
         let subject = coordinator(fixture, initial: .local)
         await subject.refresh()
-        subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
-            acknowledgementAt: Date(), engineHeartbeat: Date())
+        let previous = Date()
+        func publish(_ heartbeat: Date) {
+            subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+                acknowledgementAt: previous, engineHeartbeat: heartbeat)
+        }
+        publish(previous)
+        if case .localPolicyApplied = subject.filtering {} else { return XCTFail("Initial evidence missing") }
         subject.pauseMonitoring()
         await subject.refresh()
         if case .localPending = subject.filtering {} else { XCTFail("Resume republished cached readiness") }
+        // The view can reread the same still-recent App Group heartbeat after
+        // foregrounding. It must not revive the epoch that was just discarded.
+        publish(previous)
+        if case .localPending = subject.filtering {} else { XCTFail("Pre-pause heartbeat became current after resume") }
+        publish(Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Current evidence did not restore readiness") }
+        await subject.refresh()
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Ordinary refresh discarded current evidence") }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
+    }
+
+    func testPausedLocalMonitoringRejectsEvidenceUntilPreferenceRead() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        subject.pauseMonitoring()
+        let whilePaused = Date()
+        func publish(_ heartbeat: Date) {
+            subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
+                acknowledgementAt: whilePaused, engineHeartbeat: heartbeat)
+        }
+        publish(whilePaused)
+        if case .localPending = subject.filtering {} else { XCTFail("Evidence was accepted without a resumed observation") }
+        await subject.refresh()
+        // A tunnel can restart unseen during suspension. Even a heartbeat
+        // written after pause must follow the resumed preference observation.
+        publish(whilePaused)
+        if case .localPending = subject.filtering {} else { XCTFail("Unobserved-session heartbeat survived resume") }
+        publish(Date())
+        if case .localPolicyApplied = subject.filtering {} else { XCTFail("Resumed-session evidence was rejected") }
+        XCTAssertTrue(fixture.starts.isEmpty)
+        XCTAssertTrue(fixture.stops.isEmpty)
     }
 
     func testActiveProfileCannotBeReplaced() async {
