@@ -142,3 +142,11 @@ No universal or perfect-filtering claim is supported by the current evidence.
 - Preserved prior HTTP0b296 branch; isolated Erez fix removes stale origin digests from rewritten image headers/trailers and maintains Trailer announcements.
 - Focused actual-addon synthetic regression: baseline 9 FAIL / 3 PASS, candidate 12 PASS; no network/model operations, original bounded supervisor retained.
 - See docs/validation/pureline-http-digest-v4-20261214.md. Browser/device/performance acceptance and release remain separate; no production change.
+
+## WireGuard qualification-test checkpoint — 14 December 2026
+
+The lifecycle runtime test now corrupts the current platform dictionary binding instead of an obsolete scalar alias. On the exact approved Linux x86_64 runtime (mitmproxy 12.2.3, mitmproxy_rs / mitmproxy-linux 0.12.15), the original method failed its negative assertion and the corrected method passed: baseline **1 FAIL** → candidate **1 PASS**, no errors or skips. Production source and all pins are unchanged. The shared V4 environment was left intact; the test used a verified private overlay. See [the focused validation record](docs/validation/WIREGUARD_PIN_TEST_2026-12-14.md). Transport/device/release gates are not closed by this test.
+
+## Pureline V5 native lifecycle checkpoint — 14 December 2026
+
+The merged development candidate passed 33/33 native macOS tests, including all nine previously unexecuted V4 profile/resume/session regressions. Source hashes matched before and after transfer and integration. See [the validation record](docs/validation/PURELINE_V5_NATIVE_2026-12-14.md). Physical VPN, Combined50, model memory and release acceptance remain separate open gates.
