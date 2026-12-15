@@ -65,13 +65,7 @@ struct PurelineConnectionView: View {
             connectionSection
             filteringSection
 
-            if let message = coordinator.error ?? importError {
-                Section(PurelineL10n.text("Connection issue")) {
-                    Label(message, systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("pureline.connection.error")
-                }
-            }
+            connectionIssueSection
 
             Section(PurelineL10n.text("Setup and coverage")) {
                 NavigationLink {
@@ -209,6 +203,17 @@ struct PurelineConnectionView: View {
         } else { onLocalConnect?() }
     }
 
+    @ViewBuilder
+    private var connectionIssueSection: some View {
+        if let message = coordinator.error ?? importError {
+            Section(PurelineL10n.text("Connection issue")) {
+                Label(message, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.red)
+                    .accessibilityIdentifier("pureline.connection.error")
+            }
+        }
+    }
+
     private var filteringSection: some View {
         Section(PurelineL10n.text("Filtering status")) {
             Label(coordinator.filtering.title, systemImage: coordinator.filtering.symbol)
@@ -256,6 +261,7 @@ struct PurelineConnectionView: View {
                 Text(PurelineL10n.text("Your private key stays in the existing shared Keychain. Disconnect before replacing a profile."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
+            connectionIssueSection
             Section(PurelineL10n.text("Remote certificate")) {
                 Text(PurelineL10n.text("Install the CA supplied by your filtering server, then enable full trust in Settings → General → About → Certificate Trust Settings."))
                 Text(PurelineL10n.text("Server readiness does not confirm certificate trust in Safari or other apps. The server CA and the local HTTrail CA are separate."))
@@ -273,7 +279,6 @@ struct PurelineConnectionView: View {
                 Text(PurelineL10n.text("Certificate-pinned apps, app caches, unsupported traffic, and apps that ignore proxy settings need separate checks. A connected tunnel or available server does not prove that every image was inspected."))
                     .font(.footnote)
             }
-            if let importError { Section { Text(importError).foregroundStyle(.red) } }
         }
         .navigationTitle(PurelineL10n.text("Profiles and certificates"))
         .toolbarColorScheme(colorScheme, for: .navigationBar)
