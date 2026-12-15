@@ -333,7 +333,8 @@ public final class InterceptEngine: @unchecked Sendable {
     /// body-dependent rewrite/breakpoint work is skipped while header-only rules
     /// and routing behavior continue normally.
     public func processRequest(_ request: CapturedRequest, target: UpstreamTarget,
-                               inspectBody: Bool) async -> RequestOutcome {
+                               inspectBody: Bool,
+                               localFileResponseFallback: (@Sendable (CapturedRequest) -> CapturedResponse?)? = nil) async -> RequestOutcome {
         var current = request
         var currentTarget = target
         var throttle = ThrottleConfig()
@@ -345,6 +346,9 @@ public final class InterceptEngine: @unchecked Sendable {
                                                   body: Data("Blocked by HTTrail".utf8),
                                                   contentType: "text/plain"))
             case .mapLocal:
+                // Opt-in callers can reject this unbounded local-file read
+                // before allocating bytes. Saved Capture rules remain intact.
+                if let response = localFileResponseFallback?(current) { return .respond(response) }
                 if let data = try? Data(contentsOf: URL(fileURLWithPath: rule.localFilePath)) {
                     return .respond(syntheticResponse(status: 200, body: data,
                                                       contentType: rule.localContentType))

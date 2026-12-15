@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": true,
+  "prepared_utc": "2026-11-29T02:12:20.755040+00:00",
+  "source_worktree": "/mnt/development/projects/pureline-integration-20261128",
+  "source_commit": "5e252f1f0ea6ab8eb2c1a97cd944171b69b64a45",
+  "runtime_recipe": {
+    "schema": 1,
+    "files": {
+      "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "downstream/coverage_pipeline.py": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a",
+      "downstream/pureline_addon_candidate.py": "1aab69b066037d4b13bc41d0c480ecc9cf8d9b9f76a7de2b47a3c58aa844251c",
+      "downstream/pureline_addon_v2.py": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+      "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "downstream/http_input.py": "089f3f7f86fbca039f4d01bfc277382f9b02887d4ebe30f5277be7249e99cde4",
+      "downstream/http-serialization.patch": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "downstream/process_pool.py": "8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58",
+      "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "downstream/http_body_bounds.py": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+      "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+      "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "requirements-svg.lock": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+      "network_policy.py": "885bd3b68c98ac482bde458dc82f05258a86534259ca4f382c1042e365dce98a",
+      "pureline_quic_fallback.py": "c1c4e6a9054a8812a655ebd21eb7a5cb99379c74a2322bbef237f8e4d492248f",
+      "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463",
+      "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+      "wireguard_lifecycle.py": "6e2658fcd99c5e04d5236d20a4fd95bda88043b030865acfc70b2d321ac01a0a"
+    },
+    "identity": "76d1a4f6ac07ac2aa67883e1a50b1883f1522d0c83dfda3a3962952e7bb90e07"
+  },
+  "fixture_manifest_sha256": "5b5c8d828db43eda0e256e06a5d314044d0e5e6269211c715de71d5d7b6406ce",
+  "placeholder_manifest_sha256": "d8c4a52894cc28173feeaf386c35179bbb31770d4b6638453437d505f12cde7e",
+  "expectations": {
+    "directory": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01",
+    "public_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/fixtures-public.json",
+    "placeholder_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/failure-placeholders.json",
+    "public_sha256": "5b5c8d828db43eda0e256e06a5d314044d0e5e6269211c715de71d5d7b6406ce",
+    "placeholder_sha256": "d8c4a52894cc28173feeaf386c35179bbb31770d4b6638453437d505f12cde7e",
+    "preparation_receipt_sha256": "4ca99d3b092855012e0906802d19df8d41a8b2e465f21b54d20771622033e792",
+    "private_manifest_sha256": "eed58ca45cf605ef123811a3d8211995a424a08eded7ad703e37134f5ed4cf80",
+    "qualified_receipt_sha256": "04b7fed24c6409da7cb4e4675b4f904fb1c2e6b9e4be34923b8f1a1ec5712646",
+    "qualified_source": "7d24f151e2080dd9a3d1fa70b7a3c56aac9399f2"
+  },
+  "lab_root": "/mnt/development/projects/pureline-throughput-lab-20261128",
+  "base_port": 18820,
+  "http3_mode": "tcp",
+  "cpu_weight": 1000,
+  "cpu_quota_percent": 150,
+  "memory_high_bytes": 1610612736,
+  "memory_max_bytes": 2147483648,
+  "ownership_protocol": {
+    "schema": 1,
+    "active_fixture_indices": [
+      16,
+      24
+    ],
+    "queued_fixture_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "waiting_fixture_indices": [
+      8,
+      9
+    ],
+    "shared_fixture_index": 239,
+    "header_capacity": 10,
+    "observed_waiters": 2,
+    "race_image_request_limit": 14,
+    "active_stop_image_request_limit": 10,
+    "total_image_request_limit": 24,
+    "request_deadline_ms": 30000,
+    "matching_cancelled_ack_limit_ms": 2000
+  },
+  "inspection_deadline_seconds": 18,
+  "header_queue_deadline_seconds": 54,
+  "client_observation_deadline_ms": 180000,
+  "counts": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "soak_seconds": 1800,
+  "host_guard": {
+    "minimum_available_bytes": 1610612736,
+    "full_avg10_percent": 10.0,
+    "full_sustained_seconds": 10.0,
+    "maximum_sample_gap_seconds": 5.0
+  },
+  "performance_gates": {
+    "cold_complete_ms": {
+      "10": 5500,
+      "25": 12000,
+      "50": 25000,
+      "100": 50000,
+      "200": 100000
+    },
+    "fully_primed_repeat_ms": 3000,
+    "critical_p95_ms": 250,
+    "critical_max_ms": 1000,
+    "critical_p95_scope": "all 60 HTML/CSS/JavaScript requests across the five four-burst matrix phases",
+    "gallery_placeholders_allowed": 0,
+    "gallery_transport_errors_allowed": 0
+  },
+  "base_configuration": {
+    "path": "/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml",
+    "sha256": "8198c25521d3064a636215cf399a000dd4dd6030b91f463221d8ba609bc6d4eb",
+    "inspection_seconds": 18,
+    "queue_wait_seconds": 54,
+    "workers": 2,
+    "body_bytes": 4194304,
+    "header_capacity": 10,
+    "payload_free_waiters": 256
+  },
+  "candidate_model": "Pinned runtime sources determine the model; no precision/prompt override is enabled by this harness.",
+  "harness_sha256": {
+    "lab_phase.py": "e2052028a3395cff6896b55df4dca7e3da152c8a5732ef0eda25c110df76d96b",
+    "lab_host_guard.py": "7632f74d5372105b24cd3b55129026bf64733967ccb28016be0438d245d5c530",
+    "lab_unit_exit.py": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946",
+    "final_acceptance_contract.py": "baa4eecd4541cc254ae88a2b053c3cef8f30252a9d5e77deb324cf63f521716b",
+    "lab_cancellation_observer.py": "9b201c6f774ec8d748350d984a0c8de655acb239e4bf08d69a6838f4f829123a",
+    "final_cancellation_control.cjs": "22cdccef6331d074cb2e0e854919ed96194bb2748955fe0c632f6e7b6b5671f5",
+    "run_final_acceptance.py": "b1aa06c711488d703797fb64fde4aba32da4abdb0896e89bf292e177fcc44965",
+    "run_native_load_matrix.py": "3d15a70c833083a56a4750fc3f41c0a1a4733d8f0e535a9ab549d6ec34ee7702",
+    "h2_load_acceptance.cjs": "f700ef7462e579401e1d01ea3d396cc1fea0564ad6ad4cda154318692bda8a02",
+    "native_stability_soak.cjs": "c1d0b343c83d7af1a651c94c76a70e4c418093bd39ddd777cb91f2add8b3d424",
+    "acceptance_fixtures.py": "abbb711e526aef418f0279fa61a1574f1ae1eaed95720f22cc47a5c04839bbd2",
+    "prepare_load_expectations.py": "ebad5a36f0e9f089fce2163fc211e68ca91bf27587ebd07662f54337a59082a3",
+    "fixture_manifests.cjs": "e71859f640aa3431e0edea2a831209cd5873febb8ba1504c1cdc13350458a9a4"
+  }
+}

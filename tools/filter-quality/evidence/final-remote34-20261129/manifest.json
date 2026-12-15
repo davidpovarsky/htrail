@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T01:26:51.136722+00:00",
+  "all34_preserved": true,
+  "quality_passed": false,
+  "report_sha256": "b2e94a3e5e5b6e8dd05126c6e310fa967ab7f79b2e50b2bc9a3049c0bfb14e49",
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/cleanup-receipt.json",
+      "source_bytes": 1010,
+      "source_sha256": "73016c3e1e1f4140db1633fff177fddf637ee46968df007557656804b8726bca",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/cleanup-receipt.json",
+      "encoding": "identity",
+      "archive_bytes": 1010,
+      "archive_sha256": "73016c3e1e1f4140db1633fff177fddf637ee46968df007557656804b8726bca"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/effective-settings.json",
+      "source_bytes": 4152,
+      "source_sha256": "469909eb65a30dda818f21503decbc031d51c1b6711a16c9ca92a42cb358be70",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/effective-settings.json",
+      "encoding": "identity",
+      "archive_bytes": 4152,
+      "archive_sha256": "469909eb65a30dda818f21503decbc031d51c1b6711a16c9ca92a42cb358be70"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/progress.jsonl",
+      "source_bytes": 1627301,
+      "source_sha256": "f00f3ab0e539b0992ff4e2eae8d02fa9d8966cb2fc8d7fd523ee38248e43e7d7",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/progress.jsonl.gz",
+      "encoding": "gzip",
+      "archive_bytes": 182502,
+      "archive_sha256": "17bc766f2b83f38c3185ebb460b2bf2ba05631f8b49d2eb1cf4982e5040b3067"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/public-input-proofs.json",
+      "source_bytes": 6604,
+      "source_sha256": "3e44c17837712942100cfc91cef41baa365850b3b5f843781b1dcc0d8df19d39",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/public-input-proofs.json",
+      "encoding": "identity",
+      "archive_bytes": 6604,
+      "archive_sha256": "3e44c17837712942100cfc91cef41baa365850b3b5f843781b1dcc0d8df19d39"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/quality-config.toml",
+      "source_bytes": 1890,
+      "source_sha256": "5c49a8347fb23dc99f3e49234765f876e1cd21dda1c2e8793cf0a81b4ed405b1",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/quality-config.toml",
+      "encoding": "identity",
+      "archive_bytes": 1890,
+      "archive_sha256": "5c49a8347fb23dc99f3e49234765f876e1cd21dda1c2e8793cf0a81b4ed405b1"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/report.json",
+      "source_bytes": 2898776,
+      "source_sha256": "b2e94a3e5e5b6e8dd05126c6e310fa967ab7f79b2e50b2bc9a3049c0bfb14e49",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/report.json.gz",
+      "encoding": "gzip",
+      "archive_bytes": 250435,
+      "archive_sha256": "ce76cffa9ec6939c41b59563df293339abe29bef8c00ad6c4dd4f2d0131678b7"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01/tensor-reuse-audit.json",
+      "source_bytes": 6480,
+      "source_sha256": "22d4a320fe42dd8f2ed24c638b1ff94d89c5c70accb28425fea25e7987dfbf9b",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/tensor-reuse-audit.json",
+      "encoding": "identity",
+      "archive_bytes": 6480,
+      "archive_sha256": "22d4a320fe42dd8f2ed24c638b1ff94d89c5c70accb28425fea25e7987dfbf9b"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-plan-approved-20261129-01.json",
+      "source_bytes": 15135,
+      "source_sha256": "c5633d68418f081c1b8fb1d4c1249770de26c29a2221557086fef9b11b9c8d96",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/final-remote34-plan-approved-20261129-01.json",
+      "encoding": "identity",
+      "archive_bytes": 15135,
+      "archive_sha256": "c5633d68418f081c1b8fb1d4c1249770de26c29a2221557086fef9b11b9c8d96"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-preflight-20261129-01.json",
+      "source_bytes": 2786,
+      "source_sha256": "bba0720d2ebf31b2703df1bb603deca0b1ffff2fce12f341a99ec0f2632d3c83",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/final-remote34-preflight-20261129-01.json",
+      "encoding": "identity",
+      "archive_bytes": 2786,
+      "archive_sha256": "bba0720d2ebf31b2703df1bb603deca0b1ffff2fce12f341a99ec0f2632d3c83"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-dispatch-preflight-failure-20261129-01.json",
+      "source_bytes": 1807,
+      "source_sha256": "e7b634fc5174ba3bbf6e382525fbaf3478ba0ef5bb8dd14040ef34120f0b432a",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/final-remote34-dispatch-preflight-failure-20261129-01.json",
+      "encoding": "identity",
+      "archive_bytes": 1807,
+      "archive_sha256": "e7b634fc5174ba3bbf6e382525fbaf3478ba0ef5bb8dd14040ef34120f0b432a"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01.log",
+      "source_bytes": 3597,
+      "source_sha256": "679db7817ca347297f0f86399300899d9deacb76f2c282d10387e5d37e999b86",
+      "archive_path": "tools/filter-quality/evidence/final-remote34-20261129/final-remote34-20261129-01.log",
+      "encoding": "identity",
+      "archive_bytes": 3597,
+      "archive_sha256": "679db7817ca347297f0f86399300899d9deacb76f2c282d10387e5d37e999b86"
+    }
+  ]
+}

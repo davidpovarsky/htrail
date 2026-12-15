@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T22:03:52.791321+00:00",
+  "scope": "read-only IPv6 guest capability metadata",
+  "ipv6_default_routes": 0,
+  "address_classes": [
+    {
+      "interface": "tailscale0",
+      "global_unicast": 0,
+      "unique_local": 1,
+      "unknown_address_records": [
+        []
+      ]
+    }
+  ],
+  "kernel": {
+    "all.disable_ipv6": 0,
+    "all.accept_ra": 1,
+    "all.autoconf": 1,
+    "default.disable_ipv6": 0,
+    "default.accept_ra": 1,
+    "default.autoconf": 1
+  },
+  "netplan_flags": [
+    {
+      "file": "50-cloud-init.yaml",
+      "flags": [
+        {
+          "key": "dhcp4",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

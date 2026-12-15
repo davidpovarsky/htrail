@@ -1,0 +1,39 @@
+{
+  "source": {
+    "schema": 1,
+    "source_commit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+    "model_calls": 0,
+    "files": [
+      {
+        "source": "iosapp/ImageFilterIntegration/Core/PurelineImageRepresentation.swift",
+        "staged": "Sources/PurelineImageRepresentation.swift",
+        "sha256": "51c3ef7f4923b538f7be9bc5fe63d3372e50d7ce2c811c6edfe431c63e9cba8c",
+        "bytes": 29902
+      },
+      {
+        "source": "iosapp/ImageFilterIntegration/Core/PurelineSVGPreflight.swift",
+        "staged": "Sources/PurelineSVGPreflight.swift",
+        "sha256": "bcc091525db046989819edb7e078ae96a55bcef3fddf0daa195ebcb6ea55460f",
+        "bytes": 27746
+      },
+      {
+        "source": "iosapp/ImageFilterIntegration/Core/PurelineSVGRasterizer.swift",
+        "staged": "Sources/PurelineSVGRasterizer.swift",
+        "sha256": "3918e258d71c6e1946c2ce323689c9d68e4abd4b69f7771b25fe2051bf7e5e51",
+        "bytes": 4265
+      },
+      {
+        "source": "tools/native-models/native_representation_controls.swift",
+        "staged": "Sources/native_representation_controls.swift",
+        "sha256": "4145c65628a395f540922b1685a9c9c686f3ddddffabb82bd10e49455760710b",
+        "bytes": 25167
+      }
+    ]
+  },
+  "fixture_manifest_sha256": "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+  "models": 0,
+  "expected_controls": 64,
+  "frozen_Cairo_controls_unchanged": true,
+  "build_seconds": 180,
+  "control_seconds": 90
+}

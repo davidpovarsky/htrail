@@ -1,0 +1,12 @@
+{
+  "allHashesMatch": true,
+  "app": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/app-compile-8c8daa8b-20261130/retained-product-8c8daa8b/HTTrailiOS.app",
+  "at": "2026-11-30T13:00:53.807429+00:00",
+  "copyMethod": "APFS clone",
+  "fileCount": 121,
+  "inventorySHA256": "cff11ee0f0e6935c8df4d769aa1cb7588dfaf0d54bb3c9d7b1656dca63216b75",
+  "modelCalls": 0,
+  "noNewBuild": true,
+  "schema": 1,
+  "sourceCommit": "8c8daa8b5d61d2c02e61696ccb58a80303f0df94"
+}

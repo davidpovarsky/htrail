@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:23:20.249149+00:00",
+  "actual_model_inference": false,
+  "scope": "Static comparison of previously produced exact public golden320 raw outputs; no thresholds or graph edits",
+  "source_image_sha256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+  "onnx_raw_sha256": "597c7a0409e2c6fdd7ad2de45d138c74900a30860c7ca3e9e783c16db76a7c6c",
+  "comparisons": [
+    {
+      "compute_units": "cpuOnly",
+      "path": "/mnt/development/projects/pureline-native-nudenet-probe-20261128/raw-cpuOnly-golden320-var_848.f32",
+      "sha256": "cf0f3384e90be1d508d1defd0352b306df71deb57586ed80563ca73372127298",
+      "extra_62_nonzero": 0,
+      "all_finite": true,
+      "confidence_abs_error_max": 0.005188196897506714,
+      "confidence_abs_error_mean": 7.772008757456206e-06,
+      "confidence_abs_error_p99": 0.00010675890371203423,
+      "coordinate_abs_error_max": 0.008675187826156616,
+      "class_maxima": [
+        {
+          "class": 0,
+          "onnx": 0.0019215941429138184,
+          "native": 0.00183868408203125
+        },
+        {
+          "class": 1,
+          "onnx": 0.017537802457809448,
+          "native": 0.0167236328125
+        },
+        {
+          "class": 2,
+          "onnx": 0.0060582756996154785,
+          "native": 0.006191253662109375
+        },
+        {
+          "class": 3,
+          "onnx": 0.05442291498184204,
+          "native": 0.0531005859375
+        },
+        {
+          "class": 4,
+          "onnx": 0.00935906171798706,
+          "native": 0.00881195068359375
+        },
+        {
+          "class": 5,
+          "onnx": 0.0016876757144927979,
+          "native": 0.00165557861328125
+        },
+        {
+          "class": 6,
+          "onnx": 0.027990221977233887,
+          "native": 0.02606201171875
+        },
+        {
+          "class": 7,
+          "onnx": 0.03983291983604431,
+          "native": 0.039398193359375
+        },
+        {
+          "class": 8,
+          "onnx": 0.0005430281162261963,
+          "native": 0.0005230903625488281
+        },
+        {
+          "class": 9,
+          "onnx": 0.1012454628944397,
+          "native": 0.10308837890625
+        },
+        {
+          "class": 10,
+          "onnx": 0.0003002285957336426,
+          "native": 0.0002982616424560547
+        },
+        {
+          "class": 11,
+          "onnx": 0.021695196628570557,
+          "native": 0.021942138671875
+        },
+        {
+          "class": 12,
+          "onnx": 0.0003113746643066406,
+          "native": 0.00030040740966796875
+        },
+        {
+          "class": 13,
+          "onnx": 0.02024364471435547,
+          "native": 0.0217437744140625
+        },
+        {
+          "class": 14,
+          "onnx": 0.3223143219947815,
+          "native": 0.327392578125
+        },
+        {
+          "class": 15,
+          "onnx": 0.00013145804405212402,
+          "native": 0.00013244152069091797
+        },
+        {
+          "class": 16,
+          "onnx": 0.009185314178466797,
+          "native": 0.0089874267578125
+        },
+        {
+          "class": 17,
+          "onnx": 0.0028520822525024414,
+          "native": 0.00274658203125
+        }
+      ]
+    },
+    {
+      "compute_units": "all",
+      "path": "/mnt/development/projects/pureline-native-nudenet-probe-20261128/raw-all-golden320-var_848.f32",
+      "sha256": "6e81cd0bdecc7213d814b69ec7ca160d6d276de0a2dd5be519664d7def9ae942",
+      "extra_62_nonzero": 0,
+      "all_finite": true,
+      "confidence_abs_error_max": 0.011666834354400635,
+      "confidence_abs_error_mean": 7.263939914992079e-05,
+      "confidence_abs_error_p99": 0.0004836618900299072,
+      "coordinate_abs_error_max": 0.016218185424804688,
+      "class_maxima": [
+        {
+          "class": 0,
+          "onnx": 0.0019215941429138184,
+          "native": 0.001953125
+        },
+        {
+          "class": 1,
+          "onnx": 0.017537802457809448,
+          "native": 0.0166015625
+        },
+        {
+          "class": 2,
+          "onnx": 0.0060582756996154785,
+          "native": 0.005859375
+        },
+        {
+          "class": 3,
+          "onnx": 0.05442291498184204,
+          "native": 0.0576171875
+        },
+        {
+          "class": 4,
+          "onnx": 0.00935906171798706,
+          "native": 0.009765625
+        },
+        {
+          "class": 5,
+          "onnx": 0.0016876757144927979,
+          "native": 0.001953125
+        },
+        {
+          "class": 6,
+          "onnx": 0.027990221977233887,
+          "native": 0.029296875
+        },
+        {
+          "class": 7,
+          "onnx": 0.03983291983604431,
+          "native": 0.0361328125
+        },
+        {
+          "class": 8,
+          "onnx": 0.0005430281162261963,
+          "native": 0.0009765625
+        },
+        {
+          "class": 9,
+          "onnx": 0.1012454628944397,
+          "native": 0.1103515625
+        },
+        {
+          "class": 10,
+          "onnx": 0.0003002285957336426,
+          "native": 0.0
+        },
+        {
+          "class": 11,
+          "onnx": 0.021695196628570557,
+          "native": 0.0224609375
+        },
+        {
+          "class": 12,
+          "onnx": 0.0003113746643066406,
+          "native": 0.0
+        },
+        {
+          "class": 13,
+          "onnx": 0.02024364471435547,
+          "native": 0.01953125
+        },
+        {
+          "class": 14,
+          "onnx": 0.3223143219947815,
+          "native": 0.3251953125
+        },
+        {
+          "class": 15,
+          "onnx": 0.00013145804405212402,
+          "native": 0.0
+        },
+        {
+          "class": 16,
+          "onnx": 0.009185314178466797,
+          "native": 0.009765625
+        },
+        {
+          "class": 17,
+          "onnx": 0.0028520822525024414,
+          "native": 0.0029296875
+        }
+      ]
+    }
+  ],
+  "interpretation": "Native FP16 and ONNX FP32 are close but not numerically identical. Extra 62 native class columns are zero across all 2100 anchors for this input. Both raw class14 maxima are near .32, not .99. This isolates severe Vision label inflation from small implementation precision differences for this one source; not broad quality proof."
+}

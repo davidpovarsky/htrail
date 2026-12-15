@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "log": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product-stage-57bcbb8-20261129/build-for-testing.log",
+  "logSHA256": "92e623e4689d75cc387c437e15f415e0f8e59655574bea14649df6e4a30e6701",
+  "commands": [
+    {
+      "module": "ImageFilterCore",
+      "DEBUGDefined": true,
+      "commandSHA256": "1f586953fd4e5b6c3f04b37a52018ddc8c9b4f0225c67d459a28959afe95e4b4",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    },
+    {
+      "module": "ImageFilterCore",
+      "DEBUGDefined": true,
+      "commandSHA256": "0e721f3a43c105fe5e158dc70d1c7d85259718d56f9c1f98608905156474b00e",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    },
+    {
+      "module": "ImageFilterCore",
+      "DEBUGDefined": true,
+      "commandSHA256": "ba6019824004aeee9b71d481cef240f2f8d41068e32df8afbac837476623166b",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    },
+    {
+      "module": "HTTrailRuntimeTests",
+      "DEBUGDefined": true,
+      "commandSHA256": "2c14786e7a9c4f0f9b854c6c47d2350e26d9f37e28b4ac54481ea36dc0c2140d",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    },
+    {
+      "module": "HTTrailRuntimeTests",
+      "DEBUGDefined": true,
+      "commandSHA256": "91e57665a60bfe48bd6c82abe9d5d9e6dfaccc28ce5591ee7f8b456f8316cdca",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    },
+    {
+      "module": "HTTrailRuntimeTests",
+      "DEBUGDefined": true,
+      "commandSHA256": "29f9baa7d093ee8ca2d767721cfa2f0968e3ee3a330a2123fdd46cb353a62b2a",
+      "debugFlagSnippets": [
+        " -DDEBUG",
+        " -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG",
+        " -DDEBUG\\=1"
+      ]
+    }
+  ],
+  "priorSourceDebugBranches": [],
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 428598576   8216796    99% 6486303 82167960    7%   /System/Volumes/Data\n",
+  "priorReadAttempt": {
+    "failedBeforeMutation": true,
+    "reason": "rg not in direct Sentinel PATH; bounded Python source scan used instead",
+    "modelCalls": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "phase": "guarded-source-stage",
+  "startedUTC": "2026-11-29T00:17:59.325283+00:00",
+  "finishedUTC": "2026-11-29T00:18:01.354799+00:00",
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "baselineCommit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "verifiedExistingTrackedIOS": 81,
+  "targetTrackedIOS": 89,
+  "payloadFiles": 18,
+  "generatedExceptions": [
+    {
+      "path": "iosapp/Info.plist",
+      "gitBlob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+      "sha256": "31e2118654ab133127e79d4bd21e9e35d0e542ca67485e3ee70879627257ac5a"
+    }
+  ],
+  "backupSHA256": "e2132e0ffa72a674d2d05e852805fa6f163d4e51263d29afb88c4d667cc67753",
+  "backupBytes": 310850,
+  "sourcePlanSHA256": "63982882bc07cc90b309b30222703db7dfb716c3665ea01b570cddd76b5d832f",
+  "diskBefore": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 429260888   7554472    99% 6538300 75544720    8%   /System/Volumes/Data\n",
+  "diskAfter": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 429328520   7486852    99% 6538396 74868520    8%   /System/Volumes/Data\n",
+  "modelInferenceCalls": 0,
+  "passed": true
+}

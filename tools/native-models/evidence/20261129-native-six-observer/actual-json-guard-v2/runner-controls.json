@@ -1,0 +1,12 @@
+{
+  "actualOwnedChildCleanupControl": true,
+  "checkSourceSHA256": "725f3196f0454b62ed45069256ad44fe2ab4b50ec79b0656e4f2a0d5cb4081b6",
+  "controls": 5,
+  "modelCalls": 0,
+  "passed": true,
+  "returncode": 0,
+  "runnerSHA256": "0a32ee5b58ade8c0350e6b5eba4638fe69f9e296ff3340864640a898bb04b056",
+  "schema": 1,
+  "stderr": "test_fixed_fixture_and_forward_budget_cannot_be_expanded (__main__.RunnerControls.test_fixed_fixture_and_forward_budget_cannot_be_expanded) ... ok\ntest_foreign_marker_is_never_deleted (__main__.RunnerControls.test_foreign_marker_is_never_deleted) ... ok\ntest_partial_rows_are_retained_without_final_success (__main__.RunnerControls.test_partial_rows_are_retained_without_final_success) ... ok\ntest_receipt_error_after_popen_reaps_owned_real_child_and_markers (__main__.RunnerControls.test_receipt_error_after_popen_reaps_owned_real_child_and_markers) ... ok\ntest_unknown_hash_and_nonexact_behavior_source_are_refused (__main__.RunnerControls.test_unknown_hash_and_nonexact_behavior_source_are_refused) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nOK\n",
+  "stdout": ""
+}

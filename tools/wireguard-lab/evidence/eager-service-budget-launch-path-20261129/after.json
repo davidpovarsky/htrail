@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T03:58:24.252407+00:00",
+  "returncode": 0,
+  "source_sha256": "35fd6d9004a8a0bff1293b0fa01a538531f450643900648f05d754c342d8105b",
+  "test_sha256": "0a4eca8d0178d82f60ea3bd9b95028abcc6ef3cbe65e663cf709f3c087411861",
+  "model_calls": 0,
+  "service_starts": 0,
+  "cases": 3,
+  "interpretation": "Actual CLI validates exact owned source paths, denies similar/unowned paths, and still requires exact source commit before any stage."
+}

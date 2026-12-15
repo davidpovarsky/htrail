@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-30T13:19:40.190769+00:00",
+  "canonical_before": "217c00025ae2d97d4bde8c99f24cf7d794ad9fd2",
+  "free_before": 640626688,
+  "scope": "Only nine exact inactive clean Pureline worktrees; preserve every branch and object. No ignored/untracked file, model/cache, shared worktree, production file or Mac witness deletion.",
+  "entries": [
+    {
+      "path": "/mnt/development/projects/pureline-native-prefix-20261129",
+      "head": "64439c1bb506c23dbaf12683d679a10e8c6622c3",
+      "branch": "refs/heads/codex/pureline-native-prefix-20261129",
+      "tree": "9468f5d62b602e85288a348b9440cf078a0d0d08",
+      "status_including_ignored": "clean",
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true
+    },
+    {
+      "path": "/mnt/development/projects/pureline-native-format-support-20261129",
+      "head": "4678e5a4abe763c32ad3116d7b09ce6eadbd0216",
+      "branch": "refs/heads/codex/pureline-native-format-support-20261129",
+      "tree": "76d4c77b2e76db5017b7f33a1062bb84036f7280",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 2124,
+        "remaining_verified_blobs": 2094,
+        "mismatches": []
+      },
+      "free_before_removal": 711569408,
+      "prior_remove_exit": 1,
+      "prior_remove_error": "Permission denied after .git registration removal; no blob mismatches in remaining2094 files.",
+      "recovery_method": "Exact verified orphan directory removal after recorded git worktree permission failure",
+      "branch_preserved": true,
+      "free_after_removal": 796020736,
+      "completed_utc": "2026-11-30T13:28:31.464709+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-local-containment-20261129",
+      "head": "cc8177c1431867482ee8eaed3dff14ad86f4e826",
+      "branch": "refs/heads/codex/pureline-local-containment-20261129",
+      "tree": "a3490ab9f9071554327e432e237d7c26bebe49c4",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1819,
+        "remaining_verified_blobs": 1817,
+        "mismatches": []
+      },
+      "free_before_removal": 796020736,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 875548672,
+      "completed_utc": "2026-11-30T13:28:33.572937+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-service-budget-20261129",
+      "head": "ea21fb7065b9ab05e0dbea9d2751d16662e2495e",
+      "branch": "refs/heads/codex/pureline-service-budget-20261129",
+      "tree": "280f0cdb93ecd77472ea266de1d49e29926eeb84",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1811,
+        "remaining_verified_blobs": 1809,
+        "mismatches": []
+      },
+      "free_before_removal": 875544576,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 954646528,
+      "completed_utc": "2026-11-30T13:28:35.477450+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-queue-ownership-20261129",
+      "head": "e9b9a0b756534c582db5b2a82e9d2392429c6c14",
+      "branch": "refs/heads/codex/pureline-queue-ownership-20261129",
+      "tree": "272247e196e0cc6517b5e80e588b417cabc80d88",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1450,
+        "remaining_verified_blobs": 1448,
+        "mismatches": []
+      },
+      "free_before_removal": 954646528,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 1023275008,
+      "completed_utc": "2026-11-30T13:28:37.065709+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-native-coverage-20261129",
+      "head": "fc0b3cb88ced85676d8784b704964c15156256d7",
+      "branch": "refs/heads/codex/pureline-native-coverage-20261129",
+      "tree": "e95941448d6401017ca1042366e45b134e6f9045",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1285,
+        "remaining_verified_blobs": 1283,
+        "mismatches": []
+      },
+      "free_before_removal": 1023266816,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 1088966656,
+      "completed_utc": "2026-11-30T13:28:38.569952+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-yolox-adapter-20261128",
+      "head": "84d17af70c993183af8770f679b7388f9f143021",
+      "branch": "refs/heads/codex/pureline-yolox-adapter-20261128",
+      "tree": "152c2905544980ee351ff7263f30dea659330e74",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1053,
+        "remaining_verified_blobs": 1051,
+        "mismatches": []
+      },
+      "free_before_removal": 1088778240,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 1147867136,
+      "completed_utc": "2026-11-30T13:28:39.972801+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-ipv6-guard-20261128",
+      "head": "76cf758ef4cc311c6411a3f0d7fded16200d9869",
+      "branch": "refs/heads/codex/pureline-ipv6-guard-20261128",
+      "tree": "438a593fe9302b80415a270ab2eecb0bdd310f19",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1039,
+        "remaining_verified_blobs": 1037,
+        "mismatches": []
+      },
+      "free_before_removal": 1147785216,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 1205972992,
+      "completed_utc": "2026-11-30T13:28:41.162261+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-cancellation-20261128",
+      "head": "27d82e555f9f63ee4527db4d011c2f7c7d5b9b68",
+      "branch": "refs/heads/codex/pureline-cancellation-20261128",
+      "tree": "b2c4595661e9d35690048d5f06e9bbcc9d9fb3ad",
+      "status_including_ignored": "clean",
+      "recovery_verification": {
+        "expected_tracked_blobs": 1046,
+        "remaining_verified_blobs": 1044,
+        "mismatches": []
+      },
+      "free_before_removal": 1205972992,
+      "remove_exit": 0,
+      "remove_error": "",
+      "branch_preserved": true,
+      "free_after_removal": 1259016192,
+      "completed_utc": "2026-11-30T13:28:42.298736+00:00"
+    }
+  ],
+  "exclusive_commits": 52,
+  "bundle": {
+    "path": "/tmp/pureline-retired-worktrees-20261130-01.bundle",
+    "bytes": 501892,
+    "sha256": "45dcf34a8630a28f64ff3aefefe114855a6929ffd6d3a2c361d7d6e0029d1df0",
+    "verification": "The bundle contains these 9 refs:\n64439c1bb506c23dbaf12683d679a10e8c6622c3 refs/heads/codex/pureline-native-prefix-20261129\n4678e5a4abe763c32ad3116d7b09ce6eadbd0216 refs/heads/codex/pureline-native-format-support-20261129\ncc8177c1431867482ee8eaed3dff14ad86f4e826 refs/heads/codex/pureline-local-containment-20261129\nea21fb7065b9ab05e0dbea9d2751d16662e2495e refs/heads/codex/pureline-service-budget-20261129\ne9b9a0b756534c582db5b2a82e9d2392429c6c14 refs/heads/codex/pureline-queue-ownership-20261129\nfc0b3cb88ced85676d8784b704964c15156256d7 refs/heads/codex/pureline-native-coverage-20261129\n84d17af70c993183af8770f679b7388f9f143021 refs/heads/codex/pureline-yolox-adapter-20261128\n76cf758ef4cc311c6411a3f0d7fded16200d9869 refs/heads/codex/pureline-ipv6-guard-20261128\n27d82e555f9f63ee4527db4d011c2f7c7d5b9b68 refs/heads/codex/pureline-cancellation-20261128\nThe bundle requires these 8 refs:\n168dfed8b72bce5a0d9b969759a9ea035a7f8627 \n905263d1e4c9aa6a5ae173668929bea03fb65608 \na7dbdef72b673366973432dd331a208f5a08425a \n133fc026438286a0e981b0dee1c22fcb10a23c48 \n794af151fe028283699309e1967f383e642da7e5 \n324347b846726df2307546d69114a571009ca772 \na641354731c1e890619d3424f9871787da19bc78 \n220f4bea7e61301ebc8898651272caea441327b8 \nThe bundle uses this hash algorithm: sha1\n/tmp/pureline-retired-worktrees-20261130-01.bundle is okay\n"
+  },
+  "repeat_active_references": [],
+  "recovery_started_utc": "2026-11-30T13:28:28.967740+00:00",
+  "canonical_after": "217c00025ae2d97d4bde8c99f24cf7d794ad9fd2",
+  "canonical_status": "",
+  "free_after": 1259016192,
+  "completed_utc": "2026-11-30T13:28:42.325588+00:00"
+}

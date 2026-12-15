@@ -1,0 +1,33 @@
+{
+  "head": "ad694cd7d930ee711c714b475d17ce19a64b4812",
+  "prior_attempts": "Preflight failed before inference due duplicated images path; logs preserved",
+  "runs": [
+    {
+      "case": "challenge",
+      "start_utc": "2026-11-28T20:30:34.817486+00:00",
+      "end_utc": "2026-11-28T20:32:09.623398+00:00",
+      "returncode": 0,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128-corrected-root.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-challenge-20261128-corrected-root.time"
+    },
+    {
+      "case": "postfix-challenge",
+      "start_utc": "2026-11-28T20:32:09.623831+00:00",
+      "end_utc": "2026-11-28T20:33:55.926741+00:00",
+      "returncode": 0,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128-corrected-root.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-postfix-challenge-20261128-corrected-root.time"
+    },
+    {
+      "case": "final-challenge",
+      "start_utc": "2026-11-28T20:33:55.927930+00:00",
+      "end_utc": "2026-11-28T20:35:27.446700+00:00",
+      "returncode": 0,
+      "result": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128.json",
+      "log": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128-corrected-root.log",
+      "time": "/srv/pureline-poc/quality-20261128/coverage-v3-final-challenge-20261128-corrected-root.time"
+    }
+  ]
+}

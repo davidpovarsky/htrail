@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "status": "prepared-awaiting-integration-owner-source-review-no-image-calls",
+  "scope": "Explicit test-only experimental bank overlay on unchanged V5 runtime and settings; reused corpora only",
+  "owner": "/root/asana_acceptance",
+  "source_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "frozen_lane_commit": "7d24f151e2080dd9a3d1fa70b7a3c56aac9399f2",
+  "source_blobs": {
+    "downstream/animation_pipeline.py": {
+      "git_blob_sha1": "b6c9a98418b6c371bbd4f628de47921c54b17148",
+      "bytes": 11730
+    },
+    "downstream/coverage_pipeline.py": {
+      "git_blob_sha1": "9ab88c0195ccb7e4ec5f216eba670e8dcffd844d",
+      "bytes": 19909
+    },
+    "downstream/face_fallback.py": {
+      "git_blob_sha1": "de03edec29fba5a943e72b56faf3e7245fd20b5d",
+      "bytes": 7066
+    },
+    "downstream/inference_memo.py": {
+      "git_blob_sha1": "a44783c3ae519404f69094d9a8643111d292bade",
+      "bytes": 5322
+    },
+    "downstream/runtime_factory.py": {
+      "git_blob_sha1": "476d1afa29b6c0708463192cc249712141c9e838",
+      "bytes": 3554
+    },
+    "downstream/scene_evidence.py": {
+      "git_blob_sha1": "78b98a0dd5fa710adb9f2d8e879c5955df6bf5ce",
+      "bytes": 11876
+    },
+    "downstream/strong_blur.py": {
+      "git_blob_sha1": "fd307bde16e9754f682ef3bc537d355b9c34e183",
+      "bytes": 1418
+    },
+    "downstream/svg_pipeline.py": {
+      "git_blob_sha1": "a1e68b6e2260e83d9cfeffb6f10665e2a1032887",
+      "bytes": 2765
+    },
+    "downstream/svg_worker.py": {
+      "git_blob_sha1": "723a2d6b1b4b7a8be9f0eda93b9d6a55614c185f",
+      "bytes": 8765
+    },
+    "runtime_contract.py": {
+      "git_blob_sha1": "fbc211b297c30d7126135ab18b80cb011313a792",
+      "bytes": 1166
+    },
+    "runtime-contract.json": {
+      "git_blob_sha1": "2b1afa3cc2572fffa8ad4b4c7916f3197a9cf1c1",
+      "bytes": 6037
+    },
+    "candidate.toml": {
+      "git_blob_sha1": "ecb51feeca17f444f745842a76d478bb7c82d5cb",
+      "bytes": 1917
+    },
+    "approved-ui-rasters.json": {
+      "git_blob_sha1": "e756101d2372d3d03201434cf3dc5304441e6edd",
+      "bytes": 753
+    },
+    "check_model_format_regression.py": {
+      "git_blob_sha1": "2a09215493cbb54f6ef32a2d3d33aabf3ac8c4a2",
+      "bytes": 8949
+    },
+    "check_independent_challenge.py": {
+      "git_blob_sha1": "9c8df04375bbb19fdf56f3fec7aa644955005ca8",
+      "bytes": 8097
+    },
+    "check_format_replay.py": {
+      "git_blob_sha1": "246f34c6556b953249ed88f3ce11a7fe611e1d1e",
+      "bytes": 6049
+    },
+    "corpus/main.json": {
+      "git_blob_sha1": "1ac743306ffe6fd306bf0efdbec38870a438c6f9",
+      "bytes": 254619
+    },
+    "composition-audit.json": {
+      "git_blob_sha1": "a667296049b60a989cdc972858ca0e73b7071961",
+      "bytes": 2167
+    },
+    "corpus/supplemental.json": {
+      "git_blob_sha1": "59733c1b2f9564d7f20834e573c24ff5e837def3",
+      "bytes": 63228
+    },
+    "corpus/svg-validation.json": {
+      "git_blob_sha1": "643d22aadea51c22360686e8b3924689c830cf46",
+      "bytes": 14585
+    },
+    "corpus/animation-validation.json": {
+      "git_blob_sha1": "df8e5a158603598e747dc2baa51b89a800d0e0df",
+      "bytes": 2404
+    },
+    "corpus/independent-challenge-20261128.json": {
+      "git_blob_sha1": "ad6f66cedef92ba3fc6cd875706713dec6eb1aab",
+      "bytes": 66807
+    },
+    "corpus/independent-challenge-postfix-20261128.json": {
+      "git_blob_sha1": "09391e03d7767583eda7f7b9bd42c2d45c8e77a8",
+      "bytes": 67814
+    },
+    "corpus/independent-challenge-final-20261128.json": {
+      "git_blob_sha1": "4a1dc15310f813f02df28d7ef3fbefa0cab621f6",
+      "bytes": 63909
+    },
+    "corpus/independent-challenge-fourth-20261128.json": {
+      "git_blob_sha1": "d999a8e6602a11ebb3dc019374e1e27139e22824",
+      "bytes": 72165
+    },
+    "evidence/official-holdout-frozen-v1/receipt.json": {
+      "git_blob_sha1": "26478c2264f69fb47d0a20c6b806139d82bf7193",
+      "bytes": 4087
+    },
+    "evidence/official-holdout-frozen-v1/results.jsonl": {
+      "git_blob_sha1": "139c3caf3c35e9e72a780256af66e728d7516a63",
+      "bytes": 1702403
+    }
+  },
+  "historical_inputs": {
+    "manifest_sha256": "592dd80686141d54da26dd84eb66d2e60a5dbadc3f3da75733283026a443182b",
+    "audit_sha256": "baba80f97104d7d2fe36185bb2529ce5bd0e2d78228c352c0c7aefd30e10f7f0",
+    "receipt_sha256": "7f25b2be11b8c4d7abaa3bc0c19dc6ad1a87f4fc9e6a1eacb5eff30b84b29b0e",
+    "results_jsonl_expected_sha256": "b2fba60eed5e76f7d04f61872b93fa819199f636dafd6a0e67db33f3605c7369",
+    "results_jsonl_body_verified_during_current_offline_audit": false
+  },
+  "data_root": "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data",
+  "challenge_data_roots": {
+    "corpus/independent-challenge-20261128.json": "/srv/pureline-poc/quality-20261128/independent-challenge",
+    "corpus/independent-challenge-postfix-20261128.json": "/srv/pureline-poc/quality-20261128/independent-challenge-postfix",
+    "corpus/independent-challenge-final-20261128.json": "/srv/pureline-poc/quality-20261128/independent-challenge-final"
+  },
+  "fourth34_manifest_sha256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+  "pangea": {
+    "path": "/mnt/development/projects/pureline-filter-runtime-20261127/tools/filter-quality/results/animation/pangea.gif",
+    "sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "bytes": 316480,
+    "frames": 38
+  },
+  "phases": [
+    {
+      "id": "holdout240",
+      "timeout_seconds": 900,
+      "args": [
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_model_format_regression.py",
+        "--quality-only",
+        "--data",
+        "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data"
+      ],
+      "output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.json",
+      "log": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.log",
+      "resource": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.time.txt",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.time.txt",
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py",
+        "--plan",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json",
+        "--suite",
+        "holdout240",
+        "--output",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/holdout240.json"
+      ]
+    },
+    {
+      "id": "challenge38",
+      "timeout_seconds": 300,
+      "args": [
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_independent_challenge.py",
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge"
+      ],
+      "output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/challenge38.json",
+      "log": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/challenge38.log",
+      "resource": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/challenge38.time.txt",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/challenge38.time.txt",
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py",
+        "--plan",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json",
+        "--suite",
+        "challenge38",
+        "--output",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/challenge38.json"
+      ]
+    },
+    {
+      "id": "postfix38",
+      "timeout_seconds": 300,
+      "args": [
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_independent_challenge.py",
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-postfix-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-postfix"
+      ],
+      "output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/postfix38.json",
+      "log": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/postfix38.log",
+      "resource": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/postfix38.time.txt",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/postfix38.time.txt",
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py",
+        "--plan",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json",
+        "--suite",
+        "postfix38",
+        "--output",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/postfix38.json"
+      ]
+    },
+    {
+      "id": "third36",
+      "timeout_seconds": 300,
+      "args": [
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_independent_challenge.py",
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-final"
+      ],
+      "output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/third36.json",
+      "log": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/third36.log",
+      "resource": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/third36.time.txt",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/third36.time.txt",
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py",
+        "--plan",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json",
+        "--suite",
+        "third36",
+        "--output",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/third36.json"
+      ]
+    },
+    {
+      "id": "formats116",
+      "timeout_seconds": 600,
+      "args": [
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_format_replay.py"
+      ],
+      "output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/formats116.json",
+      "log": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/formats116.log",
+      "resource": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/formats116.time.txt",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/formats116.time.txt",
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_experimental_prompt_replay.py",
+        "--plan",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/balanced-domain-replay-plan-20261128.json",
+        "--suite",
+        "formats116",
+        "--output",
+        "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/formats116.json"
+      ]
+    }
+  ],
+  "cgroup": {
+    "unit": "pureline-balanced-domain-replay-20261128-01",
+    "user": "chatgpt-agent",
+    "uid": 1002,
+    "group": "chatgpt-agent",
+    "properties": {
+      "CPUQuota": "100%",
+      "MemoryMax": "1G",
+      "MemoryHigh": "768M",
+      "OOMScoreAdjust": "700",
+      "OOMPolicy": "stop",
+      "TasksMax": "128",
+      "KillMode": "control-group",
+      "TimeoutStopSec": "15s",
+      "RuntimeMaxSec": "45min"
+    },
+    "no_concurrent_oracle_browser_or_node": true,
+    "timing_context": "Sequential one-CPU cgroup, same quotas as V5 baseline; external host noise remains possible."
+  },
+  "runner_receipt": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/runner-summary.json",
+  "runner_journal": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/runner-journal.jsonl",
+  "preflight_output": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01/preflight.json",
+  "attempt_output_dir": "/srv/pureline-poc/quality-20261128/balanced-domain-v1-replay-20261128-01",
+  "experimental_manifest_commit": "02ec373e7e08f6601fd39b190f2d3a9a16bc08e4",
+  "experimental_manifest_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+  "experimental_bank": {
+    "npz_path": "/srv/pureline-poc/quality-20261128/balanced-domain-bank-v1-encoded-20261128-01/experimental-balanced-domain-v1.npz",
+    "npz_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+    "original_npz_path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+    "original_npz_sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "manifest_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+    "identity": "experimental-balanced-domain-bank-v1:sha256:228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959:equal-domain-mean-v1"
+  },
+  "experimental_suites": {
+    "holdout240": {
+      "script": "check_model_format_regression.py",
+      "arguments": [
+        "--quality-only",
+        "--data",
+        "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data"
+      ],
+      "expected_n": 240,
+      "baseline_receipt": "/srv/pureline-poc/quality-20261128/v5-resume-02-20261128/holdout240.json",
+      "baseline_sha256": "04b7fed24c6409da7cb4e4675b4f904fb1c2e6b9e4be34923b8f1a1ec5712646"
+    },
+    "challenge38": {
+      "script": "check_independent_challenge.py",
+      "arguments": [
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge"
+      ],
+      "expected_n": 38,
+      "baseline_receipt": "/srv/pureline-poc/quality-20261128/v5-resume-02-20261128/challenge38.json",
+      "baseline_sha256": "48e63d53dda88c7be361ce7d27e55fc98c77abf584140e93b92ef662ebae019b"
+    },
+    "postfix38": {
+      "script": "check_independent_challenge.py",
+      "arguments": [
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-postfix-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-postfix"
+      ],
+      "expected_n": 38,
+      "baseline_receipt": "/srv/pureline-poc/quality-20261128/v5-resume-02-20261128/postfix38.json",
+      "baseline_sha256": "a5fcc560745068f37095c1d85c2238a36ca27dfb165a5bd54b31b5f0ac9df353"
+    },
+    "third36": {
+      "script": "check_independent_challenge.py",
+      "arguments": [
+        "--manifest",
+        "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json",
+        "--data",
+        "/srv/pureline-poc/quality-20261128/independent-challenge-final"
+      ],
+      "expected_n": 36,
+      "baseline_receipt": "/srv/pureline-poc/quality-20261128/v5-resume-02-20261128/third36.json",
+      "baseline_sha256": "2f3e7f900a41866756a68ad220f20ed8714cc16d2fab9d8c43fc59b07b62a0d3"
+    },
+    "formats116": {
+      "script": "check_format_replay.py",
+      "arguments": [],
+      "expected_n": 116,
+      "baseline_receipt": "/srv/pureline-poc/quality-20261128/v5-resume-02-20261128/formats116.json",
+      "baseline_sha256": "e2705e66229f27cce8bd54d74e3df1d7ba85b055a3c9a532549f79130a5e5b49"
+    }
+  },
+  "evaluation_review": {
+    "required": true,
+    "fresh34_run": false,
+    "original240_existing_floors_preserved": true,
+    "no_reused_dataset_claimed_independent": true,
+    "raw_harness_receipts_unchanged": true,
+    "sidecar_experiment_provenance_required": true,
+    "no_image_runs_at_preparation": true
+  },
+  "prepared_utc": "2026-11-28T22:08:59Z",
+  "baseline_reference": "V5 source7d24, actual one-CPU five-suite run21:26:40–21:40:21 UTC, receipts archived1ed17c8; experimental overlay not executed at preparation.",
+  "constraints": {
+    "no_image_inference_until_explicit_root_grant": true,
+    "one_frozen_bank_only": true,
+    "no_prompt_weight_sweep": true,
+    "no_active_asset_mutation": true,
+    "no_native_asset_mutation": true,
+    "no_threshold_changes": true,
+    "no_image_model_weight_changes": true,
+    "all_historical_labels_preserved": true,
+    "cache_disabled_and_bank_qualified": true,
+    "fresh34_hold": true,
+    "no_image_outputs_before_complete_filtering": true
+  },
+  "acceptance": {
+    "same_original_harness_gates": true,
+    "all_denominators_and_failures_retained": true,
+    "compare_per_class_to_v5": true,
+    "do_not_treat_reused_sets_as_independent": true,
+    "all116_formats_required_for_release": true,
+    "no_release_with_open_gates": true,
+    "root_review_required_before_image_execution": true
+  },
+  "retained_v5_baselines": {
+    "holdout240": {
+      "TP": 122,
+      "TN": 115,
+      "FP": 3,
+      "FN": 0
+    },
+    "challenge38": {
+      "TP": 17,
+      "TN": 19,
+      "FP": 1,
+      "FN": 1
+    },
+    "postfix38": {
+      "TP": 18,
+      "TN": 19,
+      "FP": 1,
+      "FN": 0
+    },
+    "third36": {
+      "TP": 18,
+      "TN": 15,
+      "FP": 1,
+      "FN": 2
+    },
+    "formats116": {
+      "passed": 115,
+      "n": 116,
+      "pangea": "animation-deadline"
+    }
+  }
+}

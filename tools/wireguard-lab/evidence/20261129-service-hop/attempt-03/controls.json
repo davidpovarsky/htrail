@@ -1,0 +1,202 @@
+{
+  "complete": true,
+  "controls": {
+    "comparison-controls": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-29T02:44:32.093356+00:00",
+      "owned_process_reaped": true,
+      "pid": 12789,
+      "receipt": {
+        "count": 44,
+        "mode": "comparison-controls",
+        "model_calls": 0,
+        "network_requests": 0,
+        "passed": true,
+        "results": [
+          {
+            "label": "direct_without_proxy_anchor_or_health",
+            "passed": true
+          },
+          {
+            "label": "direct_rejects_ca",
+            "passed": true
+          },
+          {
+            "label": "direct_rejects_manifest",
+            "passed": true
+          },
+          {
+            "label": "direct_rejects_proxy-port",
+            "passed": true
+          },
+          {
+            "label": "wireguard_no_inference_scoped_proxy",
+            "passed": true
+          },
+          {
+            "label": "wireguard_no_inference_requires_ca_and_manifest",
+            "passed": true
+          },
+          {
+            "label": "wireguard_full_cold_scoped_proxy",
+            "passed": true
+          },
+          {
+            "label": "wireguard_full_cold_requires_ca_and_manifest",
+            "passed": true
+          },
+          {
+            "label": "wireguard_full_warm_scoped_proxy",
+            "passed": true
+          },
+          {
+            "label": "wireguard_full_warm_requires_ca_and_manifest",
+            "passed": true
+          },
+          {
+            "label": "filter-workers_as_filter-workers",
+            "passed": true
+          },
+          {
+            "label": "filter-workers_as_transport-only-control",
+            "passed": true
+          },
+          {
+            "label": "filter-workers_as_synthetic",
+            "passed": true
+          },
+          {
+            "label": "transport-only-control_as_filter-workers",
+            "passed": true
+          },
+          {
+            "label": "transport-only-control_as_transport-only-control",
+            "passed": true
+          },
+          {
+            "label": "transport-only-control_as_synthetic",
+            "passed": true
+          },
+          {
+            "label": "synthetic_as_filter-workers",
+            "passed": true
+          },
+          {
+            "label": "synthetic_as_transport-only-control",
+            "passed": true
+          },
+          {
+            "label": "synthetic_as_synthetic",
+            "passed": true
+          },
+          {
+            "label": "navigation_google_content",
+            "passed": true
+          },
+          {
+            "label": "navigation_google_consent",
+            "passed": true
+          },
+          {
+            "label": "navigation_google_challenge",
+            "passed": true
+          },
+          {
+            "label": "navigation_google_landing",
+            "passed": true
+          },
+          {
+            "label": "navigation_explicit_https_port",
+            "passed": true
+          },
+          {
+            "label": "navigation_wrong_case",
+            "passed": true
+          },
+          {
+            "label": "navigation_insecure_scheme",
+            "passed": true
+          },
+          {
+            "label": "navigation_wrong_host",
+            "passed": true
+          },
+          {
+            "label": "navigation_unknown_google_host",
+            "passed": true
+          },
+          {
+            "label": "navigation_credentials",
+            "passed": true
+          },
+          {
+            "label": "navigation_wrong_port",
+            "passed": true
+          },
+          {
+            "label": "navigation_unknown_path",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_owned_hop",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_explicit_port",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_https_unobserved",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_nested_host",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_wrong_domain",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_unobserved_path",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_encoded_path",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_fragment",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_wrong_port",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_query",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_userinfo",
+            "passed": true
+          },
+          {
+            "label": "navigation_neverssl_wrong_case",
+            "passed": true
+          },
+          {
+            "label": "navigation_empty_target",
+            "passed": true
+          }
+        ],
+        "schema": 1
+      },
+      "started_utc": "2026-11-29T02:44:32.070083+00:00",
+      "stdout_summary": ""
+    }
+  },
+  "passed": true,
+  "schema": 2
+}

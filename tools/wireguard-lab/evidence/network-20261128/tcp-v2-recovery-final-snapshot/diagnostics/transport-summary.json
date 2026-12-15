@@ -1,0 +1,10 @@
+{
+  "image_admission_cancelled": 133,
+  "image_allow": 102,
+  "image_blur": 9,
+  "image_pipeline_failure": 4,
+  "image_replace": 4,
+  "image_unanticipated_capacity_placeholders": 3,
+  "streamed_nonimage": 212,
+  "transport_errors": 142
+}

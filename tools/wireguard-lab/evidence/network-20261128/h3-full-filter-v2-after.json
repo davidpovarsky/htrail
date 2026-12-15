@@ -1,0 +1,150 @@
+{
+  "captured_utc": "2026-11-28T19:57:59.842669+00:00",
+  "counter_scope": "isolated phase process lifetime; includes parent setup before this H3 probe",
+  "runtime_manifest": "b8a401a164b528462f242ddacf86c678884217a99c15feebad197c7748e2f609",
+  "transport-summary.json": {
+    "image_admission_cancelled": 5,
+    "image_allow": 15,
+    "image_blur": 14,
+    "image_pipeline_failure": 3,
+    "image_replace": 3,
+    "streamed_nonimage": 5,
+    "transport_errors": 5
+  },
+  "transport.json": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "http_error|none|quic|response_body|local_cancel|h3|unknown|none": 5,
+      "http_request|none|quic|request|none|h3|unknown|none": 45,
+      "http_request|none|tcp|request|none|http1|unknown|none": 5,
+      "http_response|none|quic|response_body|2xx|h3|unknown|none": 45,
+      "http_response|none|tcp|response_body|2xx|http1|unknown|none": 2,
+      "http_response|none|tcp|response_body|5xx|http1|unknown|none": 3,
+      "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+      "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 5,
+      "upstream_reuse|upstream|udp|none|first_response|unknown|unknown|none": 1,
+      "upstream_reuse|upstream|udp|none|reused|unknown|unknown|none": 44
+    },
+    "epoch_id": "491f9aec539f41edb4eea8d41bdb8c62",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "running",
+    "minute_buckets": [
+      {
+        "counts": {
+          "http_request|none|tcp|request|none|http1|unknown|none": 4,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|5xx|http1|unknown|none": 3,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 4
+        },
+        "start_unix": 1795895640
+      },
+      {
+        "counts": {
+          "http_error|none|quic|response_body|local_cancel|h3|unknown|none": 5,
+          "http_request|none|quic|request|none|h3|unknown|none": 45,
+          "http_request|none|tcp|request|none|http1|unknown|none": 1,
+          "http_response|none|quic|response_body|2xx|h3|unknown|none": 45,
+          "http_response|none|tcp|response_body|2xx|http1|unknown|none": 1,
+          "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+          "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1,
+          "upstream_reuse|upstream|udp|none|first_response|unknown|unknown|none": 1,
+          "upstream_reuse|upstream|udp|none|reused|unknown|unknown|none": 44
+        },
+        "start_unix": 1795895700
+      }
+    ],
+    "pid": 1800187,
+    "recent_errors": [
+      {
+        "category": "local_cancel",
+        "event": "http_error",
+        "protocol": "h3",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "quic",
+        "utc": "2026-11-28T19:55:20+00:00"
+      },
+      {
+        "category": "local_cancel",
+        "event": "http_error",
+        "protocol": "h3",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "quic",
+        "utc": "2026-11-28T19:55:20+00:00"
+      },
+      {
+        "category": "local_cancel",
+        "event": "http_error",
+        "protocol": "h3",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "quic",
+        "utc": "2026-11-28T19:55:20+00:00"
+      },
+      {
+        "category": "local_cancel",
+        "event": "http_error",
+        "protocol": "h3",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "quic",
+        "utc": "2026-11-28T19:55:20+00:00"
+      },
+      {
+        "category": "local_cancel",
+        "event": "http_error",
+        "protocol": "h3",
+        "side": "none",
+        "stage": "response_body",
+        "transport": "quic",
+        "utc": "2026-11-28T19:55:20+00:00"
+      }
+    ],
+    "schema": 3,
+    "started_unix": 1795895690.1660933,
+    "started_utc": "2026-11-28T19:54:50+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T19:57:58+00:00"
+  },
+  "systemd": {
+    "MainPID": "1800187",
+    "Result": "success",
+    "NRestarts": "0",
+    "MemoryCurrent": "795222016",
+    "MemoryPeak": "797446144",
+    "CPUUsageNSec": "45579200000",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "worker_processes": "    PID    PPID %CPU   RSS     ELAPSED COMMAND\n1801686 1800187 11.9 381480      02:39 python\n1801688 1800187 11.2 388200      02:39 python\n",
+  "cache_file_counts": {
+    ".json": 0,
+    ".jsonl": 0,
+    ".log": 0,
+    ".png": 0,
+    ".jpg": 0
+  },
+  "quiescence_sample": {
+    "captured_utc": "2026-11-28T19:58:54.974767+00:00",
+    "systemd": {
+      "MainPID": "1800187",
+      "NRestarts": "0",
+      "MemoryCurrent": "795222016",
+      "CPUUsageNSec": "45613409000",
+      "ActiveState": "active"
+    },
+    "cpu_delta_ns_since_prior": 34209000
+  }
+}

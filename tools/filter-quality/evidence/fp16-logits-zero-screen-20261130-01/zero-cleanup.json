@@ -1,0 +1,9 @@
+{
+  "at_unix": 1796038541.7235816,
+  "archived_failed_state": "MainPID=0\nResult=exit-code\nExecMainPID=4191719\nExecMainStatus=1\nMemoryPeak=313798656\nCPUUsageNSec=1438674000\nLoadState=loaded\nActiveState=failed\nSubState=failed\n",
+  "final_owned_unit_state": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "cgroup_exists": false,
+  "matching_owned_processes": [],
+  "production_after": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=690909184\nActiveState=active\nSubState=running\n",
+  "receipt_sha256": "358a47cebd8f1b3b23f4a6132a163963a06f30ce379eea9455c86c2c445e2acd"
+}

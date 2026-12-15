@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "frozen-before-text-inference",
+  "scope": "Original 27 prompt text-only qualification; no images, augmentation, new classifier or deployment",
+  "unit": "pureline-text-parity-20261128-01",
+  "uid": 1002,
+  "model_provenance": {
+    "repository": "RuteNL/MobileCLIP2-S2-OpenCLIP-ONNX",
+    "revision": "5ee5cc157edb6159c20e8d72b14a1a59feea3310",
+    "official_reference": "apple/MobileCLIP2-S2@72424e7025436db18f15c3eff6ee8c7c15ad4481"
+  },
+  "files": {
+    "text.onnx": {
+      "path": "/srv/pureline-poc/models/mobileclip/text.onnx",
+      "bytes": 1517435,
+      "sha256": "c7046e2a3c4078fd0b10865f3063bfa8e89c0808de3bd2fcaf89ba0d0a2fe90f"
+    },
+    "text.onnx.data": {
+      "path": "/srv/pureline-poc/models/mobileclip/text.onnx.data",
+      "bytes": 253755392,
+      "sha256": "b0e6225b1a9e8b15b1abedcc430ebb369c9695831c9b0922acf9e83906e03e47"
+    },
+    "tokenizer.json": {
+      "path": "/srv/pureline-poc/models/mobileclip/tokenizer.json",
+      "bytes": 3642035,
+      "sha256": "43d4281659ce30b6aca2c7485944b3d73925bb7f87c7234daf3b6b094a6d618c"
+    },
+    "official_prompt_npz": {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+      "bytes": 8864,
+      "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+    },
+    "native_prompt_json": {
+      "path": "/srv/pureline-poc/quality-20261128/text-parity-controls-20261128-01/MobileCLIP2S2PromptEmbeddings.json",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    },
+    "converter": {
+      "path": "/srv/pureline-poc/source/tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+      "sha256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d"
+    }
+  },
+  "classes": [
+    "woman",
+    "man",
+    "uncertain",
+    "notPerson"
+  ],
+  "class_counts": [
+    8,
+    8,
+    5,
+    6
+  ],
+  "prompt_count": 27,
+  "input_contract": [
+    {
+      "name": "input_ids",
+      "onnx_element_type": 7,
+      "shape": [
+        "batch_size",
+        77
+      ]
+    }
+  ],
+  "output_contract": [
+    {
+      "name": "text_embeddings",
+      "onnx_element_type": 1,
+      "shape": [
+        "batch_size",
+        512
+      ]
+    }
+  ],
+  "tokenization": {
+    "source": "Existing pinned tokenizer.json; special-token processor; reject >77 tokens, no truncation, zero-pad to77",
+    "bos": 49406,
+    "eos": 49407,
+    "pad": 0,
+    "dtype": "int64",
+    "batch": 1,
+    "context": 77,
+    "padding_reference": "https://github.com/mlfoundations/open_clip/blob/v3.2.0/src/open_clip/tokenizer.py",
+    "padding_reference_git_blob": "a910e53fce90fe8c4901176314b597eb96e9d21c"
+  },
+  "comparison": {
+    "normalization": "Per-prompt L2, arithmetic float32 class mean, L2 mean; compare every class against officialNPZ and nativeJSON",
+    "minimum_cosine": 0.999999,
+    "maximum_absolute_error": 0.00001,
+    "maximum_rms_error": 0.000001,
+    "all_classes_and_both_references_required": true,
+    "scope_limit": "Original bank reproduction only; no prospective domain/quality claim"
+  },
+  "resources": {
+    "CPUQuota": "100%",
+    "MemoryHigh": "1G",
+    "MemoryMax": "1536M",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 120,
+    "intra_op_num_threads": 1,
+    "inter_op_num_threads": 1,
+    "execution_mode": "ORT_SEQUENTIAL",
+    "graph_optimization": "ORT_ENABLE_ALL"
+  },
+  "constraints": {
+    "images": 0,
+    "new_prompts": 0,
+    "new_downloads": 0,
+    "package_installs": 0,
+    "production_mutations": 0,
+    "fourth34_calls": 0
+  }
+}

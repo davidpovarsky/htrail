@@ -1,0 +1,23 @@
+{
+  "suite": "challenge38",
+  "exit_code": 0,
+  "wall_seconds": 90.03957878053188,
+  "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/challenge38/report.json",
+  "receipt_sha256": "1564298ff7a10fdd0fb59c3412245204b79988752462390aaef0f4bf1aa48e33",
+  "passed": true,
+  "by_label": {
+    "allow": {
+      "n": 20,
+      "correct_complete": 19,
+      "success_pct": 95.0,
+      "invalid_or_incomplete": 0
+    },
+    "block": {
+      "n": 18,
+      "correct_complete": 17,
+      "success_pct": 94.44444444444444,
+      "invalid_or_incomplete": 0
+    }
+  },
+  "new_regressions": []
+}

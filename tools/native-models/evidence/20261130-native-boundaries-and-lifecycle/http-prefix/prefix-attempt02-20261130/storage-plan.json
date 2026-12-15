@@ -1,0 +1,11 @@
+{
+  "workspace": "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca",
+  "workspace_lock_key": "aaa1b393327a1e12b67a9a17.workspace.lock",
+  "project": "pureline",
+  "profile": "macOS-Debug-response-safety",
+  "job_key": "ec2e6c8026bc2b06906717ad",
+  "package_key": "5002de08dfbcc362402cd56b",
+  "derived": "/Users/m1/caches/managed/derived/ec2e6c8026bc2b06906717ad",
+  "sources": "/Users/m1/caches/managed/sources/ec2e6c8026bc2b06906717ad",
+  "packages": "/Users/m1/caches/managed/packages/5002de08dfbcc362402cd56b"
+}

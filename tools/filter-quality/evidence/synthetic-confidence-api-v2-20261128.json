@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:27:57.881447+00:00",
+  "actual_model_inference": false,
+  "diagnostic_only": true,
+  "artifact": "/srv/pureline-poc/quality-20261128/coreml-spec-tools/synthetic-confidence-api-v2-20261128.mlmodel",
+  "sha256": "b5702b52a9358c3afe923c0afb96d454f060fb775f695fd7880a6aa994e74222",
+  "bytes": 4490,
+  "source_nms_model_sha256": "6ffcc58d4e30264e027725ce22fbabefe5176be145d938e6e71832fd580ee27f",
+  "learned_weights": false,
+  "constant_rows": [
+    {
+      "confidence_FACE_FEMALE": 0.800000011920929,
+      "confidence_FACE_MALE": 0.699999988079071,
+      "sum": 1.5,
+      "cxcywh": [
+        0.5,
+        0.5,
+        0.20000000298023224,
+        0.20000000298023224
+      ]
+    },
+    {
+      "confidence_FACE_FEMALE": 0.6000000238418579,
+      "confidence_FACE_MALE": 0.10000000149011612,
+      "sum": 0.7000000476837158,
+      "cxcywh": [
+        0.019999999552965164,
+        0.10000000149011612,
+        0.11999999731779099,
+        0.20000000298023224
+      ]
+    }
+  ],
+  "nms": "Same 80-label source NMS configuration, per-class .25 confidence and .7 IoU; independent nonoverlapping boxes",
+  "expected": "Vision normalized label score multiplied by observation confidence should recover raw class scores even sum>1; preserve partial box evidence for source intersection",
+  "notes": [
+    "Image now passes global-average pooling into zero-weight inner-product heads with declared constant biases and exact2D reshapes.",
+    "No learned weights; static protobuf serialization only, pending Mac compilation/actual Vision API execution."
+  ],
+  "version": "v2-connected-image",
+  "prior_failure": "V1 unused-image constant graph rejected on Mac with Error in declaring input image -1; exact prior artifact preserved"
+}

@@ -1,0 +1,173 @@
+{
+  "schema": 2,
+  "prepared_for_review_only": true,
+  "prepared_utc": "2026-11-29T03:47:39.532182+00:00",
+  "source_worktree": "/mnt/development/projects/pureline-service-budget-acceptance-20261129",
+  "source_commit": "079f3adf277f123d00b2cdf5c18ffc3ef3cd7134",
+  "runtime_recipe": {
+    "schema": 1,
+    "files": {
+      "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+      "downstream/pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+      "downstream/pureline_addon_v2.py": "5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163",
+      "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+      "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+      "downstream/http-serialization.patch": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "downstream/process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+      "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "downstream/http_body_bounds.py": "44489ecfc84e0317a462e9d31e64af6479909c6bc240057df92a793cc58eaf4d",
+      "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+      "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+      "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+      "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "requirements-svg.lock": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+      "network_policy.py": "885bd3b68c98ac482bde458dc82f05258a86534259ca4f382c1042e365dce98a",
+      "pureline_quic_fallback.py": "c1c4e6a9054a8812a655ebd21eb7a5cb99379c74a2322bbef237f8e4d492248f",
+      "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463",
+      "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+      "wireguard_lifecycle.py": "6e2658fcd99c5e04d5236d20a4fd95bda88043b030865acfc70b2d321ac01a0a"
+    },
+    "identity": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867"
+  },
+  "fixture_manifest_sha256": "de3944951ea8c66849f28628c7d8de92a380b62f6202609f826c984327f77bf4",
+  "placeholder_manifest_sha256": "c89f4630caf65712d25dac4c23491e72f9a5c153029438063e6be142c535ecb0",
+  "expectations": {
+    "directory": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-eager-f34f605-01",
+    "public_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-eager-f34f605-01/fixtures-public.json",
+    "placeholder_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-eager-f34f605-01/failure-placeholders.json",
+    "public_sha256": "de3944951ea8c66849f28628c7d8de92a380b62f6202609f826c984327f77bf4",
+    "placeholder_sha256": "c89f4630caf65712d25dac4c23491e72f9a5c153029438063e6be142c535ecb0",
+    "preparation_receipt_sha256": "5f12d00559a05c1c892ca3cea240882627f0fcbb80d220f42361f550b7525195",
+    "private_manifest_sha256": "eed58ca45cf605ef123811a3d8211995a424a08eded7ad703e37134f5ed4cf80",
+    "qualified_receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+    "qualified_source": "dc873aa111712a32984b74e23879ce0c0184389be2934d0d94262f732836e981",
+    "qualified_runtime": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+    "quality_acceptance_passed": false,
+    "quality_new_regressions": [
+      "randomuser-men-03"
+    ],
+    "scope": "Complete recorded delivery bytes only; this does not pass quality, latency, format or browser gates."
+  },
+  "lab_root": "/mnt/development/projects/pureline-throughput-lab-20261128",
+  "base_port": 18820,
+  "http3_mode": "tcp",
+  "cpu_weight": 1000,
+  "cpu_quota_percent": 150,
+  "memory_high_bytes": 1610612736,
+  "memory_max_bytes": 2147483648,
+  "ownership_protocol": {
+    "schema": 1,
+    "active_fixture_indices": [
+      16,
+      24
+    ],
+    "queued_fixture_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "waiting_fixture_indices": [
+      8,
+      9
+    ],
+    "shared_fixture_index": 239,
+    "header_capacity": 10,
+    "observed_waiters": 2,
+    "race_image_request_limit": 14,
+    "active_stop_image_request_limit": 10,
+    "total_image_request_limit": 24,
+    "request_deadline_ms": 30000,
+    "matching_cancelled_ack_limit_ms": 2000
+  },
+  "image_service_limits": {
+    "schema": 1,
+    "dispatch_seconds": 100,
+    "finish_seconds": 120,
+    "acquisition_seconds": 18,
+    "execution_seconds": 18,
+    "aggregate_queue_seconds": 72
+  },
+  "client_observation_deadline_ms": 180000,
+  "counts": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "soak_seconds": 1800,
+  "host_guard": {
+    "minimum_available_bytes": 1610612736,
+    "full_avg10_percent": 10.0,
+    "full_sustained_seconds": 10.0,
+    "maximum_sample_gap_seconds": 5.0
+  },
+  "performance_gates": {
+    "cold_complete_ms": {
+      "10": 5500,
+      "25": 12000,
+      "50": 25000,
+      "100": 50000,
+      "200": 100000
+    },
+    "fully_primed_repeat_ms": 3000,
+    "critical_p95_ms": 250,
+    "critical_max_ms": 1000,
+    "critical_p95_scope": "all 60 HTML/CSS/JavaScript requests across the five four-burst matrix phases",
+    "gallery_placeholders_allowed": 0,
+    "gallery_transport_errors_allowed": 0
+  },
+  "base_configuration": {
+    "path": "/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml",
+    "sha256": "8198c25521d3064a636215cf399a000dd4dd6030b91f463221d8ba609bc6d4eb",
+    "legacy_image_queue_wait_seconds": 54,
+    "effective_image_service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100,
+      "finish_seconds": 120,
+      "acquisition_seconds": 18,
+      "execution_seconds": 18,
+      "aggregate_queue_seconds": 72
+    },
+    "workers": 2,
+    "body_bytes": 4194304,
+    "header_capacity": 10,
+    "payload_free_waiters": 256
+  },
+  "candidate_model": "Pinned runtime sources determine the model; no precision/prompt override is enabled by this harness.",
+  "harness_sha256": {
+    "lab_phase.py": "e2052028a3395cff6896b55df4dca7e3da152c8a5732ef0eda25c110df76d96b",
+    "lab_host_guard.py": "7632f74d5372105b24cd3b55129026bf64733967ccb28016be0438d245d5c530",
+    "lab_unit_exit.py": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946",
+    "final_acceptance_contract.py": "564a7687e2839dab313c8418ef9e73932c1a0021cad150d543ccb86a32408ce0",
+    "lab_cancellation_observer.py": "ae2b5eca8d94c8f31ab5f3f56f3604fe35b0146a791a221b80282929308b5fe2",
+    "final_cancellation_control.cjs": "22cdccef6331d074cb2e0e854919ed96194bb2748955fe0c632f6e7b6b5671f5",
+    "run_final_acceptance.py": "19185fa159b126b07b072f4c2c3d665eb86d50a083bc50ecd04290144d6792e2",
+    "run_native_load_matrix.py": "3d15a70c833083a56a4750fc3f41c0a1a4733d8f0e535a9ab549d6ec34ee7702",
+    "h2_load_acceptance.cjs": "f700ef7462e579401e1d01ea3d396cc1fea0564ad6ad4cda154318692bda8a02",
+    "native_stability_soak.cjs": "c1d0b343c83d7af1a651c94c76a70e4c418093bd39ddd777cb91f2add8b3d424",
+    "acceptance_fixtures.py": "fa13b766ebb4dc55336ef6ca3323fe201bc3cbe4539acf007ae094c95954af72",
+    "prepare_load_expectations.py": "ebad5a36f0e9f089fce2163fc211e68ca91bf27587ebd07662f54337a59082a3",
+    "prepare_v6_load_expectations.py": "c6eaf0cde1b3c19a452a23ada1347b0438f24b57f61979fdef4dc96861f1dd72",
+    "fixture_manifests.cjs": "e71859f640aa3431e0edea2a831209cd5873febb8ba1504c1cdc13350458a9a4"
+  }
+}

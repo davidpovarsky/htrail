@@ -1,0 +1,6 @@
+{"event": "forward-start", "index": 0, "model": "person_detector_official_decoded.onnx", "request_id": null, "frame": null, "monotonic": 173390.954744712, "cancellable_options": false}
+{"event": "forward-terminal", "index": 0, "monotonic": 173391.10040847, "row": {"model": "person_detector_official_decoded.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 144.27338799578138, "cpu_ms": 97.4891220000007}}
+{"event": "forward-start", "index": 1, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": null, "frame": null, "monotonic": 173391.101529781, "cancellable_options": false}
+{"event": "forward-terminal", "index": 1, "monotonic": 173392.399452003, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 1294.750175991794, "cpu_ms": 932.1722979999994}}
+{"event": "forward-start", "index": 2, "model": "nudenet320n.onnx", "request_id": null, "frame": null, "monotonic": 173392.404146822, "cancellable_options": false}
+{"event": "forward-terminal", "index": 2, "monotonic": 173392.61584175, "row": {"model": "nudenet320n.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 210.1952219964005, "cpu_ms": 142.46614900000054}}

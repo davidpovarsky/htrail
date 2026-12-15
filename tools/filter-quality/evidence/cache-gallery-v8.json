@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:17:03.641299+00:00",
+  "passed": true,
+  "cases": 5,
+  "real_processes": true,
+  "actual_mitmproxy_objects": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "rows": [
+    {
+      "id": "200-distinct-gallery-second-pass-all-parent-hits",
+      "cold_worker_computations": 200,
+      "warm_parent_hits": 200,
+      "warm_worker_computations": 0,
+      "cache_bytes": 70545,
+      "entry_limit": 512,
+      "encoded_byte_limit": 16777216
+    },
+    {
+      "id": "512-entry-lru-evicts-oldest",
+      "entries": 512,
+      "evictions": 2,
+      "evicted_entry_recomputed": true
+    },
+    {
+      "id": "large-verdicts-hit-16mib-ceiling-before-entry-limit",
+      "entries": 11,
+      "cache_bytes": 15383113,
+      "peak_bytes": 15383113,
+      "evictions": 5
+    },
+    {
+      "id": "image-admission-timeout-reports-real-wait",
+      "queue_ms": 40.258,
+      "observed_elapsed_ms": 55.642,
+      "safe_placeholder": true
+    },
+    {
+      "id": "image-admission-cancelled-reports-real-wait",
+      "queue_ms": 30.256,
+      "observed_elapsed_ms": 37.263,
+      "safe_placeholder": true
+    }
+  ],
+  "sources": {
+    "downstream/process_pool.py": "55d30578ba865199b172643b2d5fdaf586c26281857f04fb4aafcd198144ab69",
+    "downstream/pureline_addon_candidate.py": "a2ed900bb90163cd50f981782b99e4b6bbcb8e363bbbf0d678b5845973dc51ae",
+    "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+    "tests/fake_pipeline_worker.py": "b65e5b0561415fa8b5a44f6c334f00244b85854a33fc707da2210247f6fbfd5a",
+    "check_cache_gallery.py": "60a49fc16bc01b8d4e929a56c3b1f8b685120b48c201c8fb524e09736b2e757e"
+  }
+}

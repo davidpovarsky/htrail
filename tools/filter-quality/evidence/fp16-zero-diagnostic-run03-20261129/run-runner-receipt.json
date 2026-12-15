@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T00:25:05.805245+00:00",
+  "plan_sha256": "3fae7d2fd23bce0be7aed0b6aab84b584893e14bf5b977e41a80404aa4c31650",
+  "cpu_slot": "root-conditional-run03-after-836a-static-proof-and-13aea-plan-2026-11-29T00:24:58.326434+00:00",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-zero-diagnostic-20261129-03.service"
+  },
+  "phases": [
+    {
+      "phase": "static",
+      "exit_code": 0,
+      "complete": true,
+      "receipt_sha256": "a7f699d5769c74d7157c6b0c68197a267bb496268c166e8d1dc3d09038348fb1"
+    },
+    {
+      "phase": "fp32",
+      "exit_code": 0,
+      "complete": true,
+      "receipt_sha256": "ebb0cac6b8a2cc2461e2b0556a0fefad192a650741ea8e71b24c9e019e1211e7"
+    },
+    {
+      "phase": "candidate",
+      "exit_code": 0,
+      "complete": true,
+      "receipt_sha256": "e2a062d8531d5260397c3e20c7dd8e78516a7965c835200de150a6183045470f"
+    },
+    {
+      "phase": "instrumented",
+      "exit_code": 1,
+      "complete": false,
+      "receipt_sha256": "4093b6e12e97aeb5eb0e1cabe18141d60d3426952e25caafc90cea7178a27fe7"
+    }
+  ],
+  "model_session_attempts": 2,
+  "forward_attempts": 2,
+  "image_calls": 0,
+  "production_activation": false,
+  "precision_variant_change": false,
+  "complete": false,
+  "error_type": "RuntimeError",
+  "error": "incomplete-phase:instrumented",
+  "finished_utc": "2026-11-29T00:25:30.822233+00:00",
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

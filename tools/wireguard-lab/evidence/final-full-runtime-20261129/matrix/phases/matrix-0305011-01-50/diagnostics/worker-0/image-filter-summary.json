@@ -1,0 +1,74 @@
+{
+  "cacheHitRate": 0.0,
+  "cacheHits": 0,
+  "lastErrorByModule": {},
+  "moduleDurations": {
+    "coordinateMapping": {
+      "averageMs": 0.0,
+      "count": 25,
+      "totalMs": 0
+    },
+    "detectionMerge": {
+      "averageMs": 0.0,
+      "count": 25,
+      "totalMs": 0
+    },
+    "imageDecode": {
+      "averageMs": 2.76,
+      "count": 25,
+      "totalMs": 69
+    },
+    "imageRewrite": {
+      "averageMs": 0.0,
+      "count": 25,
+      "totalMs": 0
+    },
+    "mobileCLIP2": {
+      "averageMs": 1990.08,
+      "count": 25,
+      "totalMs": 49752
+    },
+    "nudeNetFullImage": {
+      "averageMs": 355.68,
+      "count": 25,
+      "totalMs": 8892
+    },
+    "nudeNetPersonCrops": {
+      "averageMs": 33.72,
+      "count": 25,
+      "totalMs": 843
+    },
+    "personCrops": {
+      "averageMs": 0.04,
+      "count": 25,
+      "totalMs": 1
+    },
+    "personDetection": {
+      "averageMs": 249.4,
+      "count": 25,
+      "totalMs": 6235
+    },
+    "policy": {
+      "averageMs": 0.0,
+      "count": 25,
+      "totalMs": 0
+    }
+  },
+  "moduleFailureCounts": {},
+  "providerSelection": {
+    "mobileCLIP2": [
+      "CPUExecutionProvider"
+    ],
+    "nudeNet": [
+      "CPUExecutionProvider"
+    ],
+    "personDetector": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "totalAllowed": 1,
+  "totalBlurred": 24,
+  "totalInspected": 25,
+  "totalReplaced": 0,
+  "updatedAt": "2026-11-29T00:54:32.751067+00:00"
+}

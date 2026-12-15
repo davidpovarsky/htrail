@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "phase": "candidate",
+  "started_utc": "2026-11-29T00:25:27.059399+00:00",
+  "complete": true,
+  "model_session_attempts": 1,
+  "model_sessions": 1,
+  "forward_attempts": 1,
+  "forward_returns": 1,
+  "image_calls": 0,
+  "source_script_sha256": "86d8933b587cee5fc324042d1852bac48621b6e34b8a82ad4d6f7c763ed3918f",
+  "plan_sha256": "3fae7d2fd23bce0be7aed0b6aab84b584893e14bf5b977e41a80404aa4c31650",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-zero-diagnostic-20261129-03.service"
+  },
+  "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "tooling": {
+    "dependency_manifest_sha256": "18869d2e92c7c6e905ce9e1f25445f63b0c4d8d2928c00a5a3938bc2f0d301ca",
+    "importable_files_verified": 1061,
+    "onnx_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx/__init__.py",
+    "onnx_source_sha256": "d2a331a929d3697ab293c03c6e12a5483703965cff6dcfb435fb89981b3e9850",
+    "onnx_version": "1.17.0",
+    "distribution_metadata_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx-1.17.0.dist-info/METADATA",
+    "distribution_metadata_sha256": "b1a48597a3dad5c3e62a70a914a9ceb10020366af0e54ccc4c1c3a282b615f57",
+    "runtime_modules_before": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_after": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_unchanged": true,
+    "package_install_or_active_environment_mutation": false
+  },
+  "session_load_wall_ms": 648.5694674775004,
+  "session": {
+    "file": "official-image-mixed-fp16-gelu-fp32-v2.onnx",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "inputs": [
+      {
+        "name": "image",
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "embedding",
+        "shape": [
+          1,
+          512
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  },
+  "session_options": {
+    "intra_op_threads": 1,
+    "inter_op_threads": 1,
+    "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "execution": "ExecutionMode.ORT_SEQUENTIAL",
+    "enable_mem_pattern": true,
+    "enable_cpu_mem_arena": true,
+    "optimized_model_filepath": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.optimized.onnx"
+  },
+  "input_sha256": "599c1bb5ffd4b87229a81958f33f1060821cd01cd7aa7ccafa0d862f4522f3f6",
+  "forward_wall_ms": 551.062143407762,
+  "forward_cpu_ms": 504.9758000000002,
+  "embedding_file_sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49",
+  "outputs": [
+    {
+      "dtype": "float32",
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "elements": 512,
+      "finite_count": 0,
+      "nan_count": 512,
+      "positive_infinity_count": 0,
+      "negative_infinity_count": 0,
+      "finite_zero_count": 0,
+      "all_finite": false,
+      "norm_l2_float64": null,
+      "finite_min": null,
+      "finite_max": null,
+      "zero_norm": false,
+      "finite_positive_norm": false,
+      "raw_tensor_sha256": "34f4b3efd43fd77d16449c5a4fbf63efdf2ed14022e3f5619f8f3ced7a50e104",
+      "name": "embedding"
+    }
+  ],
+  "finite_positive_norm": false,
+  "optimized_model_sha256": "0a7cd7171c14db979268db2875dce41d63b45278275898e6c26b2385c02f0791",
+  "finished_utc": "2026-11-29T00:25:29.141970+00:00",
+  "wall_seconds": 2.0803054170683026,
+  "peak_rss_kib": 350976,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

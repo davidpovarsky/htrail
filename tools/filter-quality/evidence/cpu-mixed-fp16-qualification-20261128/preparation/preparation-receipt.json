@@ -1,0 +1,101 @@
+{
+  "scope": "Off-line graph/kernel inspection only; no model sessions or image inference",
+  "started_utc": "2026-11-28T22:20:21.827717+00:00",
+  "active_environment_mutated": false,
+  "image_calls": 0,
+  "package_install_exit": 0,
+  "onnx_version": "1.17.0",
+  "original_model_sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+  "ops": {
+    "Conv": 189,
+    "Constant": 223,
+    "Div": 59,
+    "Erf": 54,
+    "Add": 106,
+    "Mul": 167,
+    "ReduceMean": 3,
+    "Relu": 3,
+    "Sigmoid": 3,
+    "BatchNormalization": 4,
+    "Shape": 9,
+    "Slice": 8,
+    "Concat": 4,
+    "Reshape": 16,
+    "Transpose": 20,
+    "MatMul": 16,
+    "Split": 4,
+    "Squeeze": 12,
+    "Cast": 8,
+    "Sqrt": 12,
+    "Softmax": 4,
+    "GlobalAveragePool": 1,
+    "Flatten": 1,
+    "Gemm": 1,
+    "ReduceL2": 1,
+    "Clip": 1,
+    "Expand": 1
+  },
+  "opsets": [
+    {
+      "domain": "",
+      "version": 18
+    }
+  ],
+  "initializer_types": {
+    "FLOAT": 456
+  },
+  "inputs": [
+    {
+      "name": "image",
+      "type": 1,
+      "shape": [
+        1,
+        3,
+        256,
+        256
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "embedding",
+      "type": 1,
+      "shape": [
+        1,
+        512
+      ]
+    }
+  ],
+  "registered_float16_ops": [
+    "Add",
+    "Cast",
+    "Clip",
+    "Concat",
+    "Conv",
+    "Div",
+    "Erf",
+    "Expand",
+    "Flatten",
+    "GlobalAveragePool",
+    "Mul",
+    "Relu",
+    "Reshape",
+    "Shape",
+    "Slice",
+    "Split",
+    "Squeeze",
+    "Transpose"
+  ],
+  "registered_without_float16": [
+    "BatchNormalization",
+    "Gemm",
+    "MatMul",
+    "ReduceL2",
+    "ReduceMean",
+    "Sigmoid",
+    "Softmax",
+    "Sqrt"
+  ],
+  "outcome": "PASS",
+  "finished_utc": "2026-11-28T22:20:41.065493+00:00"
+}

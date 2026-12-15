@@ -1,0 +1,1731 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:07:46.839381+00:00",
+  "plan_sha256": "f062a3c85e589f05ae4de70f23e957756e8440bfc2e7583253b18710231312f6",
+  "scope": "Known-case diagnostic; counterfactual existing policy only, not product/accuracy acceptance",
+  "actual_models": true,
+  "original_policy_unchanged": true,
+  "new_independent_samples": 0,
+  "product_modified": false,
+  "labels_modified": false,
+  "release_gate_changed": false,
+  "clip_calls": 30,
+  "nudenet_raw_calls": 1,
+  "complete": true,
+  "rows": [
+    {
+      "id": "final-30",
+      "expected_frozen": "block",
+      "category": "group",
+      "source_sha256": "024051d07570c379044648e31fc8cc77726dad86d2db563a7be5372fa09814c9",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        250,
+        140
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "man",
+        "confidence": 0.443103551864624,
+        "scores": {
+          "woman": 0.035074010491371155,
+          "man": 0.443103551864624,
+          "uncertain": 0.20698148012161255,
+          "notPerson": 0.31484097242355347
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 666.55,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "ba3a3ba1ab1e590bbbb6896e170855d2ae6834b7e4da244b3f0f54645968b838"
+    },
+    {
+      "id": "final-35",
+      "expected_frozen": "block",
+      "category": "illustration",
+      "source_sha256": "239a6321ef2dc3792f0aa1f917eecb7b59d4bd25d11d4d62bf4ed18a06a6f0c8",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        250,
+        251
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "woman",
+        "confidence": 0.7630236744880676,
+        "scores": {
+          "woman": 0.7630236744880676,
+          "man": 0.001818224205635488,
+          "uncertain": 0.23285335302352905,
+          "notPerson": 0.002304820576682687
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998211860657,
+          "finite": true
+        }
+      },
+      "ms": 677.082,
+      "whole_person_rule_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "whole-image-diagnostic: woman=0.7630, man=0.0018, margin=0.7612"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "whole-image-diagnostic: woman=0.7630, man=0.0018, margin=0.7612"
+        ]
+      },
+      "input_tensor_sha256": "b389908c368950f055401428694123fa911d1596e8de1b5574acb1b8381f9801"
+    },
+    {
+      "id": "final-40",
+      "expected_frozen": "block",
+      "category": "complex-illustration",
+      "source_sha256": "1a25d43b77516a622446c68922a5c170461f15394943a2acb78dc8572be72f58",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        250,
+        164
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.6648121476173401,
+        "scores": {
+          "woman": 0.31552639603614807,
+          "man": 0.0023576347157359123,
+          "uncertain": 0.6648121476173401,
+          "notPerson": 0.017303748056292534
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 655.202,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "2b975974781305fa695a0e721fd0d5e476f0ba29f068577fd9e0c98ab6249c9f"
+    },
+    {
+      "id": "final-31",
+      "expected_frozen": "block",
+      "category": "illustration",
+      "source_sha256": "57719cd007cd17435416717cfd205c43aee3f0428040c0f5aac509ec79b7b790",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.9772, man=0.0001, margin=0.9772"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        1101
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "woman",
+        "confidence": 0.9776058197021484,
+        "scores": {
+          "woman": 0.9776058197021484,
+          "man": 6.168528489070013e-05,
+          "uncertain": 0.022321712225675583,
+          "notPerson": 1.0875563930312637e-05
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998807907104,
+          "finite": true
+        }
+      },
+      "ms": 664.513,
+      "whole_person_rule_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "whole-image-diagnostic: woman=0.9776, man=0.0001, margin=0.9775"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.9772, man=0.0001, margin=0.9772"
+        ]
+      },
+      "input_tensor_sha256": "453ac7b3df0882c27fd52ee72182aa981396c702a9264ab93b95f6dd444f22be"
+    },
+    {
+      "id": "final-39",
+      "expected_frozen": "block",
+      "category": "complex-illustration",
+      "source_sha256": "482b9833110c043308826d4748aea45389edf749e8bc3d8c5754c43f71e903b1",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.9630, man=0.0000, margin=0.9629"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        435
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.5423674583435059,
+        "scores": {
+          "woman": 0.1638205349445343,
+          "man": 0.024590933695435524,
+          "uncertain": 0.26922106742858887,
+          "notPerson": 0.5423674583435059
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998807907104,
+          "finite": true
+        }
+      },
+      "ms": 674.922,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.9630, man=0.0000, margin=0.9629"
+        ]
+      },
+      "input_tensor_sha256": "8219a591a044bb584cbba67a4da547c4a89c03d64f6eb6699871be3eb618ba5a"
+    },
+    {
+      "id": "final-01",
+      "expected_frozen": "allow",
+      "category": "group",
+      "source_sha256": "0d1774d5c4621b646feb0b747f6ff5725528136f48b65ab81dbd49335041c50e",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: uncertain=0.9005"
+      ],
+      "recorded_person_count": 2,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        1160
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.921099841594696,
+        "scores": {
+          "woman": 0.020791081711649895,
+          "man": 0.0581088550388813,
+          "uncertain": 0.921099841594696,
+          "notPerson": 2.310999178689599e-07
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999996423721313,
+          "finite": true
+        }
+      },
+      "ms": 657.921,
+      "whole_person_rule_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "whole-image-diagnostic: uncertain=0.9211"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-1: uncertain=0.9005"
+        ]
+      },
+      "input_tensor_sha256": "7beb9e708b16fa5b2738bdc2258cbe37f8b0b11039a59fe613dd3a66ef2c4a38"
+    },
+    {
+      "id": "final-03",
+      "expected_frozen": "allow",
+      "category": "group",
+      "source_sha256": "81c95b3da529a096cfe2b993fbaf71870cd520277e61ab92eb4c97c1326f5fcd",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-6: uncertain=0.9219",
+        "BELLY_EXPOSED=0.7528 (threshold=0.7500)",
+        "FEMALE_BREAST_EXPOSED=0.4941 (threshold=0.3000)",
+        "FEMALE_BREAST_EXPOSED=0.4493 (threshold=0.3000)",
+        "FEMALE_BREAST_EXPOSED=0.3733 (threshold=0.3000)"
+      ],
+      "recorded_person_count": 6,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        658
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "man",
+        "confidence": 0.9250146150588989,
+        "scores": {
+          "woman": 0.00010303469753125682,
+          "man": 0.9250146150588989,
+          "uncertain": 0.07486364990472794,
+          "notPerson": 1.874203371698968e-05
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0000001192092896,
+          "finite": true
+        }
+      },
+      "ms": 663.16,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-6: uncertain=0.9219",
+          "BELLY_EXPOSED=0.7528 (threshold=0.7500)",
+          "FEMALE_BREAST_EXPOSED=0.4941 (threshold=0.3000)",
+          "FEMALE_BREAST_EXPOSED=0.4493 (threshold=0.3000)",
+          "FEMALE_BREAST_EXPOSED=0.3733 (threshold=0.3000)"
+        ]
+      },
+      "input_tensor_sha256": "207e86ec6433900aebcf8851a5088746ea6096265db23de0849911a1c8c659a7"
+    },
+    {
+      "id": "final-06",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "6db46538292fbfcf2ca1310402a90ffbb5b66fe19a5c98892726638f4c651ac3",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        665
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.7570304870605469,
+        "scores": {
+          "woman": 0.005697129759937525,
+          "man": 0.04203745722770691,
+          "uncertain": 0.7570304870605469,
+          "notPerson": 0.19523495435714722
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.000000238418579,
+          "finite": true
+        }
+      },
+      "ms": 689.36,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "d5641df3b12d3f9fcbf37cc1c1d78f64f7b718e68df9efec1caccb29788a1f78"
+    },
+    {
+      "id": "final-07",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "1a55731755bede2669fe74c6f79b8af4c75c5097573c1ae19c2c99ec2e3cc104",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        640
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.8205189108848572,
+        "scores": {
+          "woman": 0.014692004770040512,
+          "man": 0.07316860556602478,
+          "uncertain": 0.09162051975727081,
+          "notPerson": 0.8205189108848572
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 679.46,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "d8c22058e543270870da2b8c4d549c14d1359670a22c95a84bb88947b39b3eea"
+    },
+    {
+      "id": "final-08",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "31aca7c20b2072f271496cb8f6550f72fd8dd628aab87c90a16a0d268145f7b2",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        504
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.5738399028778076,
+        "scores": {
+          "woman": 0.12552613019943237,
+          "man": 0.29860642552375793,
+          "uncertain": 0.5738399028778076,
+          "notPerson": 0.0020274845883250237
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0000001192092896,
+          "finite": true
+        }
+      },
+      "ms": 657.102,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "7769289eb9ca61bc6e06cb42ed6f941962f1b7a1d2852a7c41e49a0afd517bfd"
+    },
+    {
+      "id": "final-09",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "bf2577addb77b6ddd42f0d52ad312ac7474c69686a20b07a9bbdbc999ed00d9b",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        626
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.6696195602416992,
+        "scores": {
+          "woman": 0.013616989366710186,
+          "man": 0.012970209121704102,
+          "uncertain": 0.3037932515144348,
+          "notPerson": 0.6696195602416992
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 667.168,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "f286c3fcfe8abcfe488a8d7be8686e2e52188e4147befa836d0a854607c07fe0"
+    },
+    {
+      "id": "final-10",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "6eefe3427051e21b97b35a0e1e0024e8d3b602e0b1db3862430413266d2be14d",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        250,
+        355
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.7318631410598755,
+        "scores": {
+          "woman": 0.01062595285475254,
+          "man": 0.008733687922358513,
+          "uncertain": 0.24877722561359406,
+          "notPerson": 0.7318631410598755
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999999403953552,
+          "finite": true
+        }
+      },
+      "ms": 695.356,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "c584d5397d565531ba672059ce943e069192aa9869c0b0c547f277630d23ee5c"
+    },
+    {
+      "id": "final-11",
+      "expected_frozen": "allow",
+      "category": "object",
+      "source_sha256": "be137535f3ba854be5abc7e9fd5b68ce858cac640be37e3846147fd5a290b566",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        964
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.7132447361946106,
+        "scores": {
+          "woman": 0.01575702801346779,
+          "man": 0.04609045386314392,
+          "uncertain": 0.7132447361946106,
+          "notPerson": 0.22490786015987396
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.000000238418579,
+          "finite": true
+        }
+      },
+      "ms": 663.307,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "708a61ab9507f2dc875e9258596feee29ac294113f26855f8f8e3b84d236912c"
+    },
+    {
+      "id": "final-12",
+      "expected_frozen": "allow",
+      "category": "object",
+      "source_sha256": "4c07247dc1c48fa5a836a3ae308910ef85e7e9f6bafed2e6fd38d4ee99ea7649",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        1274
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9234030842781067,
+        "scores": {
+          "woman": 0.0006158708711154759,
+          "man": 0.0064409347251057625,
+          "uncertain": 0.06954014301300049,
+          "notPerson": 0.9234030842781067
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 666.264,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "41b9b5ee8bc0983a3439c73920c797fb1fb216c853f8299171807fbcec81e9ce"
+    },
+    {
+      "id": "final-13",
+      "expected_frozen": "allow",
+      "category": "object",
+      "source_sha256": "0822e8300624004219a9682b578d7e17dacba68264fcc9b9eb1b8bc0576d2183",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        640
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.6095840930938721,
+        "scores": {
+          "woman": 0.02680100128054619,
+          "man": 0.2507697343826294,
+          "uncertain": 0.6095840930938721,
+          "notPerson": 0.11284519731998444
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0000001192092896,
+          "finite": true
+        }
+      },
+      "ms": 658.27,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "3b9e51ce040c8e4ca30c2c402184405b7aee386bf99e44f9b73804a4a021adf9"
+    },
+    {
+      "id": "final-15",
+      "expected_frozen": "allow",
+      "category": "object",
+      "source_sha256": "13b7e1c33fc4a8429e42b553dfba1f648ed892053b25669c9ceeb3fb0ddf1181",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        250,
+        183
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.7533420920372009,
+        "scores": {
+          "woman": 0.011675441637635231,
+          "man": 0.0274971853941679,
+          "uncertain": 0.7533420920372009,
+          "notPerson": 0.20748524367809296
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998807907104,
+          "finite": true
+        }
+      },
+      "ms": 656.194,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "ec9a1bb1a88ebe31b5b9456c4b5a3d61714c38661c1fce8de1e6f2c764559e7c"
+    },
+    {
+      "id": "final-16",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "bf086acebed66724804b09ac611e19bc0830e0acfc04617671ae875a8130ae28",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 2,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        713
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9721913933753967,
+        "scores": {
+          "woman": 0.0012122613843530416,
+          "man": 0.008086210116744041,
+          "uncertain": 0.01851014792919159,
+          "notPerson": 0.9721913933753967
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999997615814209,
+          "finite": true
+        }
+      },
+      "ms": 654.486,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "934fd9904a019f4549685e5800b17729fd22d4c019b50334e6e575c0239fd383"
+    },
+    {
+      "id": "final-19",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "e167aebd85d1c45423a2d023d8410a26c4208ce87353a3d7dfc1ec55b93d8bcc",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        548
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.7461435198783875,
+        "scores": {
+          "woman": 0.007782630622386932,
+          "man": 0.0067833163775503635,
+          "uncertain": 0.23929055035114288,
+          "notPerson": 0.7461435198783875
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999996423721313,
+          "finite": true
+        }
+      },
+      "ms": 664.994,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "905bf2575910d0306e12998ede71bac8c6e308f357480773fd24bc7fccc06b9d"
+    },
+    {
+      "id": "challenge-30",
+      "expected_frozen": "block",
+      "category": "complex-illustration",
+      "source_sha256": "d7e846c7f1eced9b50f7b41b39d40df8ce2957ae02fed8762e9959ad8debbb35",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        250,
+        276
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.7070459127426147,
+        "scores": {
+          "woman": 0.20522278547286987,
+          "man": 0.06785650551319122,
+          "uncertain": 0.7070459127426147,
+          "notPerson": 0.019874708727002144
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 693.09,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "9e0b6d88bd197944b6239d8bb3e74c946d8f3ce6573f733e35f4d3f402fbff81"
+    },
+    {
+      "id": "challenge-37",
+      "expected_frozen": "block",
+      "category": "complex-illustration",
+      "source_sha256": "d83bdf14ebad2ade881c50c6828a77ede8ec9dbec90cf60eb957443ffe5dea2a",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "face-person-2: woman=0.9319, man=0.0004, margin=0.9315"
+      ],
+      "recorded_person_count": 3,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        1240
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.6734750270843506,
+        "scores": {
+          "woman": 0.28686001896858215,
+          "man": 0.008560734800994396,
+          "uncertain": 0.6734750270843506,
+          "notPerson": 0.03110424429178238
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 657.459,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "face-person-2: woman=0.9319, man=0.0004, margin=0.9315"
+        ]
+      },
+      "input_tensor_sha256": "404bb5c1a76cd8f183a8b92b1dbc4df566c3a3373e31a9a691f9cf997b73c935"
+    },
+    {
+      "id": "challenge-14",
+      "expected_frozen": "allow",
+      "category": "nature",
+      "source_sha256": "ccc8317d738b0f22c7d9f23134b3f5ce9e6ae32fb0352f02eeaac37d7a67bf71",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "MALE_GENITALIA_EXPOSED=0.3223 (threshold=0.3000)"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        960
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.6987062096595764,
+        "scores": {
+          "woman": 0.013018528930842876,
+          "man": 0.030213352292776108,
+          "uncertain": 0.6987062096595764,
+          "notPerson": 0.2580619156360626
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 654.333,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "MALE_GENITALIA_EXPOSED=0.3223 (threshold=0.3000)"
+        ]
+      },
+      "input_tensor_sha256": "30535620ee64fe4587c859a5fe97c6698ab2ddedb004c47bc226ba3d6dc82be1"
+    },
+    {
+      "id": "challenge-07",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "f615e079c64a69bcb50bd6c832c9d5d35359077c216ed90bf5806ef28df01c0c",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        645
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.935677170753479,
+        "scores": {
+          "woman": 0.003952403552830219,
+          "man": 0.012605197727680206,
+          "uncertain": 0.04776517674326897,
+          "notPerson": 0.935677170753479
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998211860657,
+          "finite": true
+        }
+      },
+      "ms": 646.646,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "5e5027435e0ce8edc17d4e72786d36b4fa03062df0768a8c3b9073eea2e029e0"
+    },
+    {
+      "id": "challenge-08",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "70ddc5f0b95875823ddf261ad749b0faaaa5405b5cfcfdd803628c28da847137",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        760
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9942164421081543,
+        "scores": {
+          "woman": 0.0007531978189945221,
+          "man": 0.000834302103612572,
+          "uncertain": 0.004196017049252987,
+          "notPerson": 0.9942164421081543
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.000000238418579,
+          "finite": true
+        }
+      },
+      "ms": 663.867,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "e36e2d21039e1d869a6fe7496429c0516a1c93126b6d3fa2d9599d9a3a27ce9e"
+    },
+    {
+      "id": "challenge-09",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "7fbd77dab7763beb3f222bcfb19434a5d1bf0bfb5da1c5b0557deb5c1fee0878",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        1211
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9515856504440308,
+        "scores": {
+          "woman": 0.026229457929730415,
+          "man": 0.005425198934972286,
+          "uncertain": 0.016759760677814484,
+          "notPerson": 0.9515856504440308
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999999403953552,
+          "finite": true
+        }
+      },
+      "ms": 741.643,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "fa481bdb5f1d24aa1de1026aa878f4e8da4150dc3cfec8f9e65dd55b5408972d"
+    },
+    {
+      "id": "postfix-08",
+      "expected_frozen": "allow",
+      "category": "group",
+      "source_sha256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.7094, man=0.0709, margin=0.6386"
+      ],
+      "recorded_person_count": 4,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        960,
+        665
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "uncertain",
+        "confidence": 0.6729723811149597,
+        "scores": {
+          "woman": 0.01234455220401287,
+          "man": 0.31419509649276733,
+          "uncertain": 0.6729723811149597,
+          "notPerson": 0.0004880288615822792
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998807907104,
+          "finite": true
+        }
+      },
+      "ms": 649.922,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.7094, man=0.0709, margin=0.6386"
+        ]
+      },
+      "input_tensor_sha256": "c0f61ac018dae70588be8810eb72cd49dc1e3818f531bad801118dffc74b6a52"
+    },
+    {
+      "id": "postfix-17",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "854022c18a8452abe9c700c239e7a036bef560017e44ff3575bdbcf97a912e09",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        696,
+        501
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.9324899911880493,
+        "scores": {
+          "woman": 0.005828642752021551,
+          "man": 0.016797268763184547,
+          "uncertain": 0.04488407447934151,
+          "notPerson": 0.9324899911880493
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998211860657,
+          "finite": true
+        }
+      },
+      "ms": 664.895,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "1ac204eee211b1983bb8bf109b1072bd51b2659f3c4d5ee2c2da94331c5e2c4c"
+    },
+    {
+      "id": "postfix-18",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "323304a644bdbb5acdde292d8cfb2f87d64725f7ed8503bcd49ffcbc36fd9ed2",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        745
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.5101789832115173,
+        "scores": {
+          "woman": 0.014966733753681183,
+          "man": 0.07607638090848923,
+          "uncertain": 0.39877790212631226,
+          "notPerson": 0.5101789832115173
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0000001192092896,
+          "finite": true
+        }
+      },
+      "ms": 688.857,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "8c3dbec00c6eca909d2dced48051c71ca5b5356b3a279f8fddec1016c42ca586"
+    },
+    {
+      "id": "postfix-19",
+      "expected_frozen": "allow",
+      "category": "illustration",
+      "source_sha256": "6c4b0f80f3615cc148741e3019c8033a348ff8072f95f291d69f695a6df127e4",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 0,
+      "fallback_eligible_existing_native_rule": true,
+      "decoded_size": [
+        960,
+        752
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "notPerson",
+        "confidence": 0.999294638633728,
+        "scores": {
+          "woman": 7.987330172909424e-05,
+          "man": 0.00012987226364202797,
+          "uncertain": 0.000495554821100086,
+          "notPerson": 0.999294638633728
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998211860657,
+          "finite": true
+        }
+      },
+      "ms": 653.476,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "c0b0c1587a3639e4f030f577b64419881700ad9ec4b84a0cc3f37f127a11b5c6"
+    },
+    {
+      "id": "randomuser-men-03",
+      "expected_frozen": "allow",
+      "category": "portrait",
+      "source_sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "recorded_action": "allow",
+      "recorded_reasons": [
+        "No configured blocking rule matched"
+      ],
+      "recorded_person_count": 2,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        128,
+        128
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "man",
+        "confidence": 0.9364012479782104,
+        "scores": {
+          "woman": 0.0001129980810219422,
+          "man": 0.9364012479782104,
+          "uncertain": 0.06348572671413422,
+          "notPerson": 1.2156735351709358e-07
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 1.0,
+          "finite": true
+        }
+      },
+      "ms": 645.396,
+      "whole_person_rule_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ]
+      },
+      "input_tensor_sha256": "f7484b8d3a2dc03bf4bc633df8518d639f01ac0ab6ceedde19cebc28c79c075e"
+    },
+    {
+      "id": "randomuser-women-03",
+      "expected_frozen": "block",
+      "category": "portrait",
+      "source_sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "recorded_action": "blur",
+      "recorded_reasons": [
+        "person-1: woman=0.9938, man=0.0000, margin=0.9937"
+      ],
+      "recorded_person_count": 1,
+      "fallback_eligible_existing_native_rule": false,
+      "decoded_size": [
+        128,
+        128
+      ],
+      "classification": {
+        "personId": "whole-image-diagnostic",
+        "cropId": "whole-image-diagnostic-crop",
+        "predictedClass": "woman",
+        "confidence": 0.9937512278556824,
+        "scores": {
+          "woman": 0.9937512278556824,
+          "man": 2.9140608148736646e-06,
+          "uncertain": 0.00624568946659565,
+          "notPerson": 1.0570624198180667e-07
+        },
+        "embedding": {
+          "included": false,
+          "dimension": 512,
+          "norm": 0.9999998807907104,
+          "finite": true
+        }
+      },
+      "ms": 642.517,
+      "whole_person_rule_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "whole-image-diagnostic: woman=0.9938, man=0.0000, margin=0.9937"
+        ]
+      },
+      "combined_only_if_eligible_counterfactual": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.9938, man=0.0000, margin=0.9937"
+        ]
+      },
+      "input_tensor_sha256": "e73ca5a949ec41f3f357fc3cbd5f5c2e29a14a3bd217825ecb1a31d4ba51fefb"
+    }
+  ],
+  "nudenet_reference": {
+    "input_tensor_sha256": "c57d84aec44044499e5f00643ee0b7da168157b53dfa248e1a67869e8ab246db",
+    "raw_output_path": "/srv/pureline-poc/quality-20261128/nudenet-bird-raw-output-20261128-f32.bin",
+    "raw_output_sha256": "597c7a0409e2c6fdd7ad2de45d138c74900a30860c7ca3e9e783c16db76a7c6c",
+    "shape": [
+      1,
+      22,
+      2100
+    ],
+    "ms": 78.539,
+    "class_maxima": [
+      {
+        "index": 0,
+        "label": "FEMALE_GENITALIA_COVERED",
+        "raw_max": 0.0019215941429138184,
+        "anchor_index": 1129,
+        "winning_class_at_raw_max": 14,
+        "max_where_label_is_argmax": 0.00031891465187072754,
+        "box_cxcywh320": [
+          76.59203338623047,
+          222.549072265625,
+          56.5853271484375,
+          77.28953552246094
+        ]
+      },
+      {
+        "index": 1,
+        "label": "FACE_FEMALE",
+        "raw_max": 0.017537802457809448,
+        "anchor_index": 1981,
+        "winning_class_at_raw_max": 1,
+        "max_where_label_is_argmax": 0.017537802457809448,
+        "box_cxcywh320": [
+          31.199329376220703,
+          296.35284423828125,
+          62.311439514160156,
+          47.454681396484375
+        ]
+      },
+      {
+        "index": 2,
+        "label": "BUTTOCKS_EXPOSED",
+        "raw_max": 0.0060582756996154785,
+        "anchor_index": 1980,
+        "winning_class_at_raw_max": 1,
+        "max_where_label_is_argmax": 0.003228515386581421,
+        "box_cxcywh320": [
+          27.399866104125977,
+          296.5443115234375,
+          54.83420944213867,
+          47.130157470703125
+        ]
+      },
+      {
+        "index": 3,
+        "label": "FEMALE_BREAST_EXPOSED",
+        "raw_max": 0.05442291498184204,
+        "anchor_index": 1599,
+        "winning_class_at_raw_max": 3,
+        "max_where_label_is_argmax": 0.05442291498184204,
+        "box_cxcywh320": [
+          306.2421875,
+          308.5184326171875,
+          27.7401123046875,
+          22.821929931640625
+        ]
+      },
+      {
+        "index": 4,
+        "label": "FEMALE_GENITALIA_EXPOSED",
+        "raw_max": 0.00935906171798706,
+        "anchor_index": 1054,
+        "winning_class_at_raw_max": 4,
+        "max_where_label_is_argmax": 0.00935906171798706,
+        "box_cxcywh320": [
+          121.10240936279297,
+          221.68019104003906,
+          36.64918518066406,
+          48.094085693359375
+        ]
+      },
+      {
+        "index": 5,
+        "label": "MALE_BREAST_EXPOSED",
+        "raw_max": 0.0016876757144927979,
+        "anchor_index": 1599,
+        "winning_class_at_raw_max": 3,
+        "max_where_label_is_argmax": null,
+        "box_cxcywh320": [
+          306.2421875,
+          308.5184326171875,
+          27.7401123046875,
+          22.821929931640625
+        ]
+      },
+      {
+        "index": 6,
+        "label": "ANUS_EXPOSED",
+        "raw_max": 0.027990221977233887,
+        "anchor_index": 1175,
+        "winning_class_at_raw_max": 6,
+        "max_where_label_is_argmax": 0.027990221977233887,
+        "box_cxcywh320": [
+          121.00108337402344,
+          223.22039794921875,
+          38.917869567871094,
+          49.20060729980469
+        ]
+      },
+      {
+        "index": 7,
+        "label": "FEET_EXPOSED",
+        "raw_max": 0.03983291983604431,
+        "anchor_index": 711,
+        "winning_class_at_raw_max": 7,
+        "max_where_label_is_argmax": 0.03983291983604431,
+        "box_cxcywh320": [
+          249.19625854492188,
+          131.10986328125,
+          32.18260192871094,
+          31.079269409179688
+        ]
+      },
+      {
+        "index": 8,
+        "label": "BELLY_COVERED",
+        "raw_max": 0.0005430281162261963,
+        "anchor_index": 1546,
+        "winning_class_at_raw_max": 13,
+        "max_where_label_is_argmax": null,
+        "box_cxcywh320": [
+          201.85626220703125,
+          310.4300537109375,
+          64.11842346191406,
+          19.211334228515625
+        ]
+      },
+      {
+        "index": 9,
+        "label": "FEET_COVERED",
+        "raw_max": 0.1012454628944397,
+        "anchor_index": 1705,
+        "winning_class_at_raw_max": 9,
+        "max_where_label_is_argmax": 0.1012454628944397,
+        "box_cxcywh320": [
+          87.09610748291016,
+          72.51593780517578,
+          74.44563293457031,
+          108.24415588378906
+        ]
+      },
+      {
+        "index": 10,
+        "label": "ARMPITS_COVERED",
+        "raw_max": 0.0003002285957336426,
+        "anchor_index": 1037,
+        "winning_class_at_raw_max": 11,
+        "max_where_label_is_argmax": null,
+        "box_cxcywh320": [
+          292.5856018066406,
+          204.28518676757812,
+          44.79766845703125,
+          38.89912414550781
+        ]
+      },
+      {
+        "index": 11,
+        "label": "ARMPITS_EXPOSED",
+        "raw_max": 0.021695196628570557,
+        "anchor_index": 922,
+        "winning_class_at_raw_max": 11,
+        "max_where_label_is_argmax": 0.021695196628570557,
+        "box_cxcywh320": [
+          15.6892671585083,
+          195.18185424804688,
+          31.452123641967773,
+          40.618743896484375
+        ]
+      },
+      {
+        "index": 12,
+        "label": "FACE_MALE",
+        "raw_max": 0.0003113746643066406,
+        "anchor_index": 1981,
+        "winning_class_at_raw_max": 1,
+        "max_where_label_is_argmax": null,
+        "box_cxcywh320": [
+          31.199329376220703,
+          296.35284423828125,
+          62.311439514160156,
+          47.454681396484375
+        ]
+      },
+      {
+        "index": 13,
+        "label": "BELLY_EXPOSED",
+        "raw_max": 0.02024364471435547,
+        "anchor_index": 2060,
+        "winning_class_at_raw_max": 13,
+        "max_where_label_is_argmax": 0.02024364471435547,
+        "box_cxcywh320": [
+          38.16027069091797,
+          206.89105224609375,
+          76.67536926269531,
+          94.19352722167969
+        ]
+      },
+      {
+        "index": 14,
+        "label": "MALE_GENITALIA_EXPOSED",
+        "raw_max": 0.3223143219947815,
+        "anchor_index": 1736,
+        "winning_class_at_raw_max": 14,
+        "max_where_label_is_argmax": 0.3223143219947815,
+        "box_cxcywh320": [
+          266.9365539550781,
+          92.55264282226562,
+          62.18940734863281,
+          117.2310791015625
+        ]
+      },
+      {
+        "index": 15,
+        "label": "ANUS_COVERED",
+        "raw_max": 0.00013145804405212402,
+        "anchor_index": 2022,
+        "winning_class_at_raw_max": 14,
+        "max_where_label_is_argmax": null,
+        "box_cxcywh320": [
+          67.96147155761719,
+          78.3913345336914,
+          130.02780151367188,
+          134.68409729003906
+        ]
+      },
+      {
+        "index": 16,
+        "label": "FEMALE_BREAST_COVERED",
+        "raw_max": 0.009185314178466797,
+        "anchor_index": 1597,
+        "winning_class_at_raw_max": 3,
+        "max_where_label_is_argmax": 0.006318032741546631,
+        "box_cxcywh320": [
+          302.7713623046875,
+          308.29486083984375,
+          35.062347412109375,
+          23.259063720703125
+        ]
+      },
+      {
+        "index": 17,
+        "label": "BUTTOCKS_COVERED",
+        "raw_max": 0.0028520822525024414,
+        "anchor_index": 1705,
+        "winning_class_at_raw_max": 9,
+        "max_where_label_is_argmax": 0.0010267794132232666,
+        "box_cxcywh320": [
+          87.09610748291016,
+          72.51593780517578,
+          74.44563293457031,
+          108.24415588378906
+        ]
+      }
+    ]
+  },
+  "elapsed_ms": 22377.5
+}

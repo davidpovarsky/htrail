@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:48:52.272266+00:00",
+  "finished_utc": "2026-11-29T01:48:52.804430+00:00",
+  "exit_code": 0,
+  "model_load_attempts": [],
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "ru_maxrss_kib": 79520
+}

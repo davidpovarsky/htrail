@@ -1,0 +1,26 @@
+{
+  "backupApp": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-diagnostic-stage-58c97e-20261129/frozen-d630/ImageFilterRuntimeHost.app",
+  "bytes": 182705633,
+  "compiledManifestSHA256": "d630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16",
+  "diskAfter": 5144047616,
+  "diskBefore": 5137657856,
+  "fileEntries": 430,
+  "finishedUTC": "2026-11-29T01:28:27.676182+00:00",
+  "historicalBinaryProvenance": "installed-owned-simulator-container; original DerivedData product absent",
+  "inventorySHA256": "fd64b71a9b21b6d23a91d65d8ba91b27c0f24350b3195340ec83e05b2f64a71f",
+  "modelCalls": 0,
+  "passed": true,
+  "priorBackupAttempt": {
+    "exitCode": 1,
+    "job": "job_ae52711b68a1",
+    "modelCalls": 0,
+    "reason": "prior-derived-runtime-host-and-Debug-iphonesimulator-directory-absent",
+    "sourceMutation": false
+  },
+  "schema": 1,
+  "sourceApp": "/Users/m1/Library/Developer/CoreSimulator/Devices/6A58D1EB-9CA4-4714-9151-2FE8B54214D7/data/Containers/Bundle/Application/25030803-AE6A-4F83-8582-B4C15DA4DE0B/ImageFilterRuntimeHost.app",
+  "sourceMutation": false,
+  "sourceRuntimeFiles": 149,
+  "startedUTC": "2026-11-29T01:28:18.846295+00:00",
+  "vendorFiles": 180
+}

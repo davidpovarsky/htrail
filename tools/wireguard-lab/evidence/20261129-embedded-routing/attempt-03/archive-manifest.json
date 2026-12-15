@@ -1,0 +1,70 @@
+{
+  "source": "/mnt/development/projects/pureline-inline-routing-20261129-03",
+  "files": [
+    {
+      "relative": "command-0.json",
+      "sha256": "664a311cc51f004403a1f906dd1d5180c952a22e3490090d76332093b1235953",
+      "bytes": 996
+    },
+    {
+      "relative": "command-1.json",
+      "sha256": "e7ef15a3e70dc7850107c678c2b329666565489039f22b9e8959285bf274fe6e",
+      "bytes": 277
+    },
+    {
+      "relative": "command-10.json",
+      "sha256": "2aa0c79cf99a5ab1a259715b91380b68847fa9c931063c44bc9f5ac4ac7f1b45",
+      "bytes": 503
+    },
+    {
+      "relative": "command-2.json",
+      "sha256": "b77ae44f8082a157e2bca7eca134f5ec32b191cc495d0541e710a9e01965864a",
+      "bytes": 48
+    },
+    {
+      "relative": "command-3.json",
+      "sha256": "56ac18eb0d1f914046b3df338517a065378eeb2a5cbadd4a760fc2ad8479c51d",
+      "bytes": 594
+    },
+    {
+      "relative": "command-4.json",
+      "sha256": "5700e4fc9745e96cd5ed3767bb6fe6645df0f5d30a1c421751ff5c2dfa24c194",
+      "bytes": 593
+    },
+    {
+      "relative": "command-5.json",
+      "sha256": "cd13d70d2cd986bba65d2024c8f69b093ccfbc543705eb55ed2ba79808b51e70",
+      "bytes": 706
+    },
+    {
+      "relative": "command-6.json",
+      "sha256": "0fb1c23fe114166189e6c25598f7f84dcfdc0297910cc685c1ce17e3d5bb4889",
+      "bytes": 500
+    },
+    {
+      "relative": "command-7.json",
+      "sha256": "2d70965488b8bd53823610c684369c31c2d3c5021e97f34340f564fbb903e842",
+      "bytes": 545
+    },
+    {
+      "relative": "command-8.json",
+      "sha256": "669759f9c7eeae80fd6bf496dc46e811db94daf9cfb5675ea840a31e50dd7654",
+      "bytes": 513
+    },
+    {
+      "relative": "command-9.json",
+      "sha256": "eaf8b87cf19ede139bb68b8a4bc1ebbb05a3ee18bad023ba4208b3d0b0b21e59",
+      "bytes": 500
+    },
+    {
+      "relative": "receipt.json",
+      "sha256": "53d5e14b950be71cfa15b310790002a2ee142a88761534b3a685084f9c8c13d9",
+      "bytes": 8174
+    },
+    {
+      "relative": "resources.jsonl",
+      "sha256": "8d3c6a2793c1efb11f7683277ea9f04397968e1a8a1fb4d86fe49e7706b29426",
+      "bytes": 41820
+    }
+  ]
+}

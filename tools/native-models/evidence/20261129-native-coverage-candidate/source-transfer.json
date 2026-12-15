@@ -1,0 +1,80 @@
+{
+  "actualImageForwards": 0,
+  "baseCommit": "b6745a09ec76e149be67f9d5a6a0a2156aca25d9",
+  "files": [
+    {
+      "bytes": 19617,
+      "path": "iosapp/project.yml",
+      "previousSHA256": "60e5bf54a7ee4b763562b53fbcb0ca5445dda138078487ef2201ff39c1449fbe",
+      "sha256": "d5c82012c07e4519f3f4c7faba8394ea09e8b3345e32173c1e12d5f42decebaa"
+    },
+    {
+      "bytes": 6469,
+      "path": "docs/validation/NATIVE_COVERAGE_CANDIDATE_2026-11-29.md",
+      "previousSHA256": null,
+      "sha256": "276a3a7f30dfc7ead63c353aa3e07edadccca5e38cb0e79f82bd205a119d1fc2"
+    },
+    {
+      "bytes": 44920,
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "previousSHA256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "sha256": "c872bc007525358fe1a0894b50e7e34aafb6fe1cd1c7c913a7fc607a6ab8603a"
+    },
+    {
+      "bytes": 25755,
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageCandidateReplayTests.swift",
+      "previousSHA256": null,
+      "sha256": "0ee552a866dbdf5a048381a9bceee047986600568d71c3ce33635917ee24860d"
+    },
+    {
+      "bytes": 4547,
+      "path": "iosapp/RuntimeTests/PurelinePersonRegionPlannerTests.swift",
+      "previousSHA256": null,
+      "sha256": "ac9c617fcf7a023f4f3cabebb2ca77074106342f34c9d8329101f6406cddc1b4"
+    },
+    {
+      "bytes": 16597,
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "previousSHA256": "d75d1c0a5f3d7c0160438c666a33039c84102c66dd2000b267e26cef5406ae17",
+      "sha256": "dce2bd6c409cd7f781215da796f9222d5438e16d7bddfce896984f722070150b"
+    },
+    {
+      "bytes": 6973,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "previousSHA256": "32475ec2f7b3f25bb51718b71f2c1c1697bdc9c14c37dbd423805b5c8c89d74e",
+      "sha256": "e77601039396beee941e2bf9a3525fee5c6918eea4fa56f3dfaa2d24ca2ccb26"
+    },
+    {
+      "bytes": 2716,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "previousSHA256": "e701c10cb22d952dc5045458ed21b7cc2bf46d703480eb8c8e34d49039a5b6fc",
+      "sha256": "672d9ecdc77e98d024558d6b65ce4a0ecde9d17f85860f3fd024916460ea11bd"
+    },
+    {
+      "bytes": 6036,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonRegionPlanner.swift",
+      "previousSHA256": null,
+      "sha256": "8160b25b0c720e3ddb7d5418f6c826c62e75f353133de52ebee5c681e4a501df"
+    },
+    {
+      "bytes": 12859,
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "previousSHA256": "6dcda5724e4f408602512ec6c22e33c385248b64079ce51fbc53993fa1719fe4",
+      "sha256": "7238994b522bc6eaac7e146f1bfac93ed2e9af0bd046c2ba895c18cfb035828f"
+    },
+    {
+      "bytes": 28743,
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "previousSHA256": "9a22170fd20f5bc6cbe2dd9852e0a5e720ae43cc9fd920058f422aef3ef319f8",
+      "sha256": "6f1c660e84e045d6ae1ce2cc5000b08730d47fe1b027ccb967fc6f119e5419b1"
+    },
+    {
+      "bytes": 3496,
+      "path": "tools/native-models/evidence/20261129-native-coverage-candidate/prepared-regression-plan.json",
+      "previousSHA256": null,
+      "sha256": "1c4e12c65f3e76276bbc47bef7adc3ec83d47079632e69bdbdb32a5cac85873d"
+    }
+  ],
+  "schema": 1,
+  "utc": "2026-11-29T02:01:59.018928+00:00"
+}

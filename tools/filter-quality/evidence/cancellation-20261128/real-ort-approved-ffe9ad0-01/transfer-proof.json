@@ -1,0 +1,11 @@
+{
+  "sha256": {
+    "run/events.jsonl": "490c73cdf0133c430064e2329d1a4e1feb2a93aacf42164c2f2988a8987abab9",
+    "run/receipt-incomplete.json": "e8520d71d2e603e921a2db2e2d77ab85476a17b7711a3182c526623ca2b87bde",
+    "run/receipt.json": "6288c8b69129df4e68869b87e93375835fead883b5b0affd7f9561d170bc89f7",
+    "runner.py": "227d58d076f4f2716b00c671bd8f43fdf5e53c15b2460d0ce0818e4bbe072408",
+    "runtime.log": "b33653e5ff0ceb86d918bc3b64c86f3f5bddbfee8c62a84c0734ecb3fb445011",
+    "unit-receipt.json": "caeaf55b34836f7526480e335f30cbddd3203c930353ed33d366a051928765f9"
+  },
+  "unit_state": "Result=success\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n"
+}

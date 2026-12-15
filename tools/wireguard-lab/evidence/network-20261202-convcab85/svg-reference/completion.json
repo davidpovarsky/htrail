@@ -1,0 +1,17 @@
+{
+  "build_exit": 0,
+  "build_seconds": 5.306351184844971,
+  "source_sha256": "10ca7d45388f2e26c849cf953a9115fd2d6708e94acd04b505d03eb470fe1f99",
+  "free_before": 125144326144,
+  "plan_exit": 0,
+  "reference_started_at": 1796223135.2734048,
+  "rows": 16,
+  "run_exit": 0,
+  "stderr_bytes": 0,
+  "owned_process_reaped": true,
+  "passed": true,
+  "receipt_sha256": "380954690419b47be05df23bed3299f0137c9ae37a0876ccffb06f0efa75e16e",
+  "failure": null,
+  "binary_sha256": "a5a4ea11d0ca9406615d06b67499d9d97ac18a7c983dd9c34560b397c7e37f3c",
+  "reference_finished_at": 1796223137.4951391
+}

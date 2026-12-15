@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T03:58:55.273958+00:00",
+  "unit_state": "MainPID=0\nControlGroup=\nLoadState=not-found\nActiveState=inactive\n",
+  "phase_created": false,
+  "model_loads": 0,
+  "image_requests": 0,
+  "wrapper_exited": true,
+  "supervisor_exited": true,
+  "cause": "Exact owned source path omitted from lab_phase allowlist; reproduced by CLI boundary controls. Original starter stderr was counted (506 bytes), not retained."
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS_SOURCE_AND_LOG_BINDINGS",
+  "native_tests": {
+    "executed": 20,
+    "failures": 0,
+    "exit_code": 0,
+    "process_proofs": [
+      "PROCESS_CONCURRENT_PROOF first=67586 second=67587 count=80",
+      "PROCESS_CLEAR_PROOF kind=bounded writer=67588 clearer=67589 hosts=[\"after-clear.invalid\"]",
+      "PROCESS_CLEAR_PROOF kind=shared writer=67590 clearer=67591 hosts=[\"after-clear.invalid\"]"
+    ]
+  },
+  "ios_checks": [
+    {
+      "exit_code": 0,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+        "-target",
+        "arm64-apple-ios17.0",
+        "-application-extension",
+        "-module-cache-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/module-cache",
+        "-parse-as-library",
+        "-emit-module",
+        "-module-name",
+        "HTTrailCore",
+        "-emit-module-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/HTTrailCore.swiftmodule",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/Model/Flow.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/AppGroup.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/SharedFlowStore.swift"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+        "-target",
+        "arm64-apple-ios17.0",
+        "-application-extension",
+        "-module-cache-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/module-cache",
+        "-typecheck",
+        "-I",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift"
+      ]
+    }
+  ],
+  "warnings": [],
+  "free_bytes_after": 50227634176
+}

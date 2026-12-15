@@ -1,0 +1,2049 @@
+{
+  "schema": 1,
+  "graph_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-logits-20261130-01/candidate/official-image-mixed-fp16-fp32-logits.onnx",
+  "graph_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "script_sha256": "fc634a55416f5211de7ca130711ef9f7c273db222b17e8a3096d5714c598e346",
+  "onnx_version": "1.17.0",
+  "node_count": 1124,
+  "initializer_header_count": 456,
+  "initializer_payloads_loaded": false,
+  "graph_rewrites": 0,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "selected_stage3_checkpoints": [
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.0.norm.weight",
+        "model.visual.trunk.stages.3.blocks.0.norm.bias",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_var"
+      ],
+      "node_sha256": "7c845071d6b45159be8c78ca232c5272e3a316f8e589e52e55f0f19316794efc",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.running_var"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2030"
+      ],
+      "node_sha256": "6b8225de4b3d5bcb1ae7a81e6e314222d5b119f0d92d9ad15eaf346f26b2dffb",
+      "initializer_inputs": {
+        "onnx::MatMul_2030": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2030"
+        }
+      },
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "79933549e516ff49e321067e570776dffb2f2e59cfd28f73830652dc66ec86e7",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "d2397e84e94178a86413d15f9930a4a2493048d36e918a3003aa991ce2aaa7e0",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2041"
+      ],
+      "node_sha256": "b5918eb3a5d7b0dc54e223b1a2aad6f3bf9722655efa2ffd5fbfe4818de304c5",
+      "initializer_inputs": {
+        "onnx::MatMul_2041": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2041"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "e924ad3866ad90f8f6f61f38471d4858585fb146d4aab8964b046b338ac9214a",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "onnx::Conv_2019",
+        "onnx::Conv_2020"
+      ],
+      "node_sha256": "cfc2ff1db188c5e688c8360f094d8bb1c388d48fe0ed4922a72087e1eea0ff07",
+      "initializer_inputs": {
+        "onnx::Conv_2019": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2019"
+        },
+        "onnx::Conv_2020": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2020"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias"
+      ],
+      "node_sha256": "927bfdbde3a58de1cc33e0f0e05842158ff245af68215be5b3c5bfa5e63c7b80",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9b7bb4309d079bd177dbf5cb43d55eecadc66d37044d9f2fccb16743cdd8aa75",
+      "initializer_inputs": {},
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias"
+      ],
+      "node_sha256": "aca5f15941ef93b71bfe79d866afa2d1dc65350d06976b19cfa3236ee5e00e0b",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "b57de890e93d85646c2b404e938c3d66f64f203cce9a83b187bda6b40aae578d",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.1.norm.weight",
+        "model.visual.trunk.stages.3.blocks.1.norm.bias",
+        "model.visual.trunk.stages.3.blocks.1.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.1.norm.running_var"
+      ],
+      "node_sha256": "5f632daa596e5816e1ab42d2cfd32cb2a0f3a1d527173ed5ea21a77f313f880d",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.running_var"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2047"
+      ],
+      "node_sha256": "c13ee4af607cfce75c2e4dc87fe15ee9480e351596159e01a7f42547d6586fa0",
+      "initializer_inputs": {
+        "onnx::MatMul_2047": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2047"
+        }
+      },
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "e1b311b1de243027ef9b23fbc47883c5f92b9707bf3d3c72f6fd637e542363b3",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "11e3c1ace1e6f5fef3fbe351349fdaf6af26c7f1ad7449a90aa03012177e61fe",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2058"
+      ],
+      "node_sha256": "93043ebf47d45305825643b6978d66a611f6e1d05b0ba7704f58fb3872142694",
+      "initializer_inputs": {
+        "onnx::MatMul_2058": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2058"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.1/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "d18524d73f1a9f2d6c6e9d829dbcd7225ef9511286da667135ff5c5fa14167d9",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+        "onnx::Conv_2022",
+        "onnx::Conv_2023"
+      ],
+      "node_sha256": "ad03da2ffa75c7df583a7ea0226b99636dab5d81afbdfa1d2f8a5f5c2af6e40e",
+      "initializer_inputs": {
+        "onnx::Conv_2022": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2022"
+        },
+        "onnx::Conv_2023": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2023"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias"
+      ],
+      "node_sha256": "1747ebad5687fa745b5be09eeaf51e849dff95c42c58bea48210b8430ffd318d",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "0bbb3dc67fd276bcd8a5292cada5ff0b8cfcc3d4b3e8ebd07f51ffa7a32f7115",
+      "initializer_inputs": {},
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias"
+      ],
+      "node_sha256": "6d0fc771319876beef45b5e8d8003b152bd53bdf6f5e62bc077985654e92058b",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.1/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "277008427614016d9b097abf90182e07364b72873393262c12ee98762b2572b1",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.2.norm.weight",
+        "model.visual.trunk.stages.3.blocks.2.norm.bias",
+        "model.visual.trunk.stages.3.blocks.2.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.2.norm.running_var"
+      ],
+      "node_sha256": "006957cecc31eccdac963381ef3386de8cb72c1d7363854e8d44f0a5930a3305",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.running_var"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2064"
+      ],
+      "node_sha256": "ad4ffd98dbee92ae4cadd8af40ff54af8cebf50a9af361bcbbb75bc4d82b62ac",
+      "initializer_inputs": {
+        "onnx::MatMul_2064": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2064"
+        }
+      },
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "7c5144b5e118eb0937e3ef452c305d0ca92a4f55f10637e141859ffbc76992a4",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "e851c1785080c0e723540aec89e770416e447687c2c26caec34e7594cbb0ad7b",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2075"
+      ],
+      "node_sha256": "3ee7225250f38fa0fd3a0f1ae65af537a9f919a9b2ec4b7899e30404b706a5c3",
+      "initializer_inputs": {
+        "onnx::MatMul_2075": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2075"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.2/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "c5ac1e9f0b4d619e533c5cd0b98b96e136332b7f429108a7043d21711671d21b",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+        "onnx::Conv_2025",
+        "onnx::Conv_2026"
+      ],
+      "node_sha256": "95447312539410a787066c60b62e1245234487d5a6261be22ba2612c089d3cb2",
+      "initializer_inputs": {
+        "onnx::Conv_2025": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2025"
+        },
+        "onnx::Conv_2026": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2026"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias"
+      ],
+      "node_sha256": "9035b19ce23489cb6fa86e2a75092b13fc905aba06d32fb2939eca3d0baf0ed0",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9ee9eb391d47361bd5eb5d5fbb04177a553f9a414e16d6b560f5c3bcd259f1cd",
+      "initializer_inputs": {},
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias"
+      ],
+      "node_sha256": "fea0efabfe340c8bbbd623e20a69c50871778f22d596e8264b14f0207e7e1501",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.2/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "5ac68e7e1eb6250960f92751a167ea4712e4808a0eefdcd5beaacbfd32bb65c6",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.3.norm.weight",
+        "model.visual.trunk.stages.3.blocks.3.norm.bias",
+        "model.visual.trunk.stages.3.blocks.3.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.3.norm.running_var"
+      ],
+      "node_sha256": "bd145dafb28d036d3fbdbcb8c65497994e61aeb4057b73d9a484ea9a0b38ab07",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.running_var"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2081"
+      ],
+      "node_sha256": "44ee0168aa8a534f95fcf65d47347b5bd6145b46bc8fd844b777e8d5f34771fc",
+      "initializer_inputs": {
+        "onnx::MatMul_2081": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2081"
+        }
+      },
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "fbb1e917f24d2cc44d603ebb114cc250c115791ac0543f530855df4e7f8a67cd",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "e0a5f9164488b7c0ac1c232725bccd6d840024457720465849794ebaa526279b",
+      "initializer_inputs": {},
+      "bytes": 327680
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2092"
+      ],
+      "node_sha256": "b03c1aaa60047a20816eca660c35fb0420a812880fcf924ddda5611c0f93f80d",
+      "initializer_inputs": {
+        "onnx::MatMul_2092": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2092"
+        }
+      },
+      "bytes": 163840
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.3/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "0bd7233307dddb5a455dad38953ef28554a9c98a508caf2e6e0447d7f12574a1",
+      "initializer_inputs": {},
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+        "onnx::Conv_2028",
+        "onnx::Conv_2029"
+      ],
+      "node_sha256": "aa4d5400fc40c17bea86f0bef408cc31919796d44b93ee0defe2939c867c1a6b",
+      "initializer_inputs": {
+        "onnx::Conv_2028": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2028"
+        },
+        "onnx::Conv_2029": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2029"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias"
+      ],
+      "node_sha256": "d6ad1406b7f49125246619c5f27e1e2f957d0793449d54facb5f8785f83d5ecc",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "a0975e7ff31269b7d73f3d428a0a60b92d083a3e232d9f851e9a1f7293588d96",
+      "initializer_inputs": {},
+      "bytes": 491520
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias"
+      ],
+      "node_sha256": "3711f2c9b194d2991265cbc4a3d0adf945816a69262120af59f4567246ed6455",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.3/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "8a132a4edf00d0ae07361a748d5efed1caf232ce6712747afb85311a6bd09101",
+      "initializer_inputs": {},
+      "bytes": 81920
+    }
+  ],
+  "stage3_checkpoint_count": 44,
+  "stage3_checkpoint_bytes": 10158080,
+  "qkv_shape_derivations": [
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "declared_shape": [
+        "unk__0",
+        "unk__2",
+        1920
+      ],
+      "derived_shape": [
+        1,
+        64,
+        1920
+      ],
+      "following_reshape_shape": [
+        1,
+        64,
+        3,
+        20,
+        32
+      ],
+      "matmul_weight": {
+        "dims": [
+          640,
+          1920
+        ],
+        "dtype": 1,
+        "name": "onnx::MatMul_2030"
+      },
+      "fixed_norm_descriptor": {
+        "dtype": 10,
+        "shape": [
+          1,
+          640,
+          8,
+          8
+        ]
+      },
+      "chain_node_sha256": {
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape": "a8bb4c80205e3c09f1ca666098b3cb0e063dd2fd9d1d76552f9bcc11bb236608",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose": "117b24f0025859ead7a6cdabbc2e688a6adabc59dc25c6390b36b185457ea428",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32_node": "7e940b923bb0b900b67c48d7ef438ef8202982cf818929cf389af0f3ca0c1daa"
+      },
+      "following_cast_sha256": "9908f2a9cd137a46e633406b480aef6bbfaef400d3456d571723ec9d98eacabf",
+      "following_reshape_sha256": "cc5c15acf9e9b5747258c7a07548d03161449aaac0b890f2b3d9589dd136f995"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "declared_shape": [
+        "unk__3",
+        "unk__5",
+        1920
+      ],
+      "derived_shape": [
+        1,
+        64,
+        1920
+      ],
+      "following_reshape_shape": [
+        1,
+        64,
+        3,
+        20,
+        32
+      ],
+      "matmul_weight": {
+        "dims": [
+          640,
+          1920
+        ],
+        "dtype": 1,
+        "name": "onnx::MatMul_2047"
+      },
+      "fixed_norm_descriptor": {
+        "dtype": 10,
+        "shape": [
+          1,
+          640,
+          8,
+          8
+        ]
+      },
+      "chain_node_sha256": {
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Reshape": "a0666fa94adb8099739f8adf1c2dd5b30bb734ac2446c997826054fadc0b4824",
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Transpose": "aaa801b63da70407b9e4145ab0dd94e7e65d836605a484564da49bd0d58ae0f7",
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Transpose_output_0_cast_to_fp32_node": "1854e826b5b97ff7813899f2bd65592bfda7071494f9adc6c3e39c481f61f02e"
+      },
+      "following_cast_sha256": "f30c268e61168c2e2ca03e907f52907ab871574274eb37cf125bb27c7a6c03a6",
+      "following_reshape_sha256": "867f0e2be1fb56bbd2ef41edc085fd5cd53d07a0d0feebb9d0d37f4091aca374"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "declared_shape": [
+        "unk__6",
+        "unk__8",
+        1920
+      ],
+      "derived_shape": [
+        1,
+        64,
+        1920
+      ],
+      "following_reshape_shape": [
+        1,
+        64,
+        3,
+        20,
+        32
+      ],
+      "matmul_weight": {
+        "dims": [
+          640,
+          1920
+        ],
+        "dtype": 1,
+        "name": "onnx::MatMul_2064"
+      },
+      "fixed_norm_descriptor": {
+        "dtype": 10,
+        "shape": [
+          1,
+          640,
+          8,
+          8
+        ]
+      },
+      "chain_node_sha256": {
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Reshape": "cdc997f1812379034aeffc8d5fb28b669efbf32c8e8bdf533e71a91ac05f80f1",
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Transpose": "b643e656a30687a1015ca3cc2114011f54a82428db7bee5be867e30794c4d214",
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Transpose_output_0_cast_to_fp32_node": "46453f52ad792b5648e921f3bd0a4976fcfc71778c156acae7d4ae7e30973114"
+      },
+      "following_cast_sha256": "ca814b25dcc3182923c722d72753a2286a938c76788f9d626ab886cb70f57243",
+      "following_reshape_sha256": "7004bab0cefe424d21d7f7e7ca4ff595054d9ad9a1237f33384f65c9bb3f8fe4"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "declared_shape": [
+        "unk__9",
+        "unk__11",
+        1920
+      ],
+      "derived_shape": [
+        1,
+        64,
+        1920
+      ],
+      "following_reshape_shape": [
+        1,
+        64,
+        3,
+        20,
+        32
+      ],
+      "matmul_weight": {
+        "dims": [
+          640,
+          1920
+        ],
+        "dtype": 1,
+        "name": "onnx::MatMul_2081"
+      },
+      "fixed_norm_descriptor": {
+        "dtype": 10,
+        "shape": [
+          1,
+          640,
+          8,
+          8
+        ]
+      },
+      "chain_node_sha256": {
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Reshape": "88367d5ddbe98df10411de1ed98320149f4cd9d67c66967ee1d8b034729ad1c5",
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Transpose": "dc44a3044218999ebac27aab205fb77fecdcf32bb08c94be53fc220f35973d0d",
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Transpose_output_0_cast_to_fp32_node": "4f73ea8239eaa701a4a8c03b40ba1cd3a7d2808a6f98522c5763139fce00b498"
+      },
+      "following_cast_sha256": "9ca7d459e6a83caf15edcd97349b308c8bbd6f5521bdc24e7fe1225d60158852",
+      "following_reshape_sha256": "9c3520b7d7dcd2a08d59a541b7db4fcc1cee2969b70cea24f0c35ccbd72b6339"
+    }
+  ],
+  "final_path_available_descriptors": [
+    {
+      "name": "/visual/trunk/final_conv/se/Constant_output_0",
+      "dtype": 7,
+      "shape": [
+        2
+      ],
+      "producer": "/visual/trunk/final_conv/se/Constant",
+      "op": "Constant",
+      "domain": "",
+      "inputs": [],
+      "node_sha256": "86f5778b94b45b6d6abdf67b0f98308b4801d78449f793cd58664fddb9a0ca54",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Constant_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [],
+      "producer": "/visual/trunk/final_conv/act/Constant",
+      "op": "Constant",
+      "domain": "",
+      "inputs": [],
+      "node_sha256": "b9ffcc7287d14ef52990b077be4c131b1740708ace0f50962b214c3231a62d21",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Constant_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [],
+      "producer": "/visual/trunk/final_conv/act/Constant_1",
+      "op": "Constant",
+      "domain": "",
+      "inputs": [],
+      "node_sha256": "5ce1935b2157cc42df1e9af9ffca467d8034597cd2b4be1225723f9f83b21b85",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Constant_2_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [],
+      "producer": "/visual/trunk/final_conv/act/Constant_2",
+      "op": "Constant",
+      "domain": "",
+      "inputs": [],
+      "node_sha256": "881832cc5d11d434ef2e7e731e2b01414dff79d80ce7b6e514a4276adce4833b",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/reparam_conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/reparam_conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+        "model.visual.trunk.final_conv.reparam_conv.weight",
+        "model.visual.trunk.final_conv.reparam_conv.bias"
+      ],
+      "node_sha256": "ea43755a3ac39b7266fb69a1cc587b52846735b0beb826f3a2de580b674296f6",
+      "initializer_inputs": {
+        "model.visual.trunk.final_conv.reparam_conv.weight": {
+          "dims": [
+            1280,
+            1,
+            3,
+            3
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.reparam_conv.weight"
+        },
+        "model.visual.trunk.final_conv.reparam_conv.bias": {
+          "dims": [
+            1280
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.reparam_conv.bias"
+        }
+      }
+    },
+    {
+      "name": "/visual/trunk/final_conv/reparam_conv/Conv_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/reparam_conv/Conv_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/reparam_conv/Conv_output_0"
+      ],
+      "node_sha256": "0a27955eb793fd1e05e926650116b6e09d6db43bf45690f0673f26881fa521d0",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/ReduceMean_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/ReduceMean",
+      "op": "ReduceMean",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/reparam_conv/Conv_output_0_cast_to_fp32",
+        "/visual/trunk/final_conv/se/Constant_output_0"
+      ],
+      "node_sha256": "9a1a7893552f7519668fc0858a260557afc8eb403f38550766cd3bb9f00c3e70",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/ReduceMean_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/ReduceMean_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/ReduceMean_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "98792413c2f4f02a290eb96baa54e89bcbcbeba29492e622a6c0092d2b6db712",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        80,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/ReduceMean_output_0",
+        "model.visual.trunk.final_conv.se.fc1.weight",
+        "model.visual.trunk.final_conv.se.fc1.bias"
+      ],
+      "node_sha256": "1c700f4b4ac563496e35754f5c5eb44a8d8a4619cdcbc8cc0f65087d298d62a1",
+      "initializer_inputs": {
+        "model.visual.trunk.final_conv.se.fc1.weight": {
+          "dims": [
+            80,
+            1280,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.se.fc1.weight"
+        },
+        "model.visual.trunk.final_conv.se.fc1.bias": {
+          "dims": [
+            80
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.se.fc1.bias"
+        }
+      }
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/act/Relu_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        80,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/act/Relu",
+      "op": "Relu",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/fc1/Conv_output_0"
+      ],
+      "node_sha256": "9bbd3dbec05fe48cc5c2b2a963a56090c68fa5186a5cadd880f6a6886b05a145",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/act/Relu_output_0",
+        "model.visual.trunk.final_conv.se.fc2.weight",
+        "model.visual.trunk.final_conv.se.fc2.bias"
+      ],
+      "node_sha256": "393d30539506936ae0d7f04017d52a9763b24f0cd996ee1860a60b3a5a526fdc",
+      "initializer_inputs": {
+        "model.visual.trunk.final_conv.se.fc2.weight": {
+          "dims": [
+            1280,
+            80,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.se.fc2.weight"
+        },
+        "model.visual.trunk.final_conv.se.fc2.bias": {
+          "dims": [
+            1280
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.se.fc2.bias"
+        }
+      }
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/fc2/Conv_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/fc2/Conv_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/fc2/Conv_output_0"
+      ],
+      "node_sha256": "e55ffabee01e9d245a7b1e28ae9700b856bab1e7e9688c5147e87325ad3f10fd",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/gate/Sigmoid_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/gate/Sigmoid",
+      "op": "Sigmoid",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/fc2/Conv_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "f05a4cc4b81753745e24ddb74f149cb12d1482cbb98c109ac39c47ec7415487c",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/gate/Sigmoid_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        1,
+        1
+      ],
+      "producer": "/visual/trunk/final_conv/se/gate/Sigmoid_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/gate/Sigmoid_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "e403563e58f0310fed3c1dacf9487dd890a3b837e4a7b8b328214f5b2da54609",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/Mul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/se/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/reparam_conv/Conv_output_0",
+        "/visual/trunk/final_conv/se/gate/Sigmoid_output_0"
+      ],
+      "node_sha256": "f583b10733c6dbe628b48b4ec3756651a28ea53bdfaa2491811cd57134d26e56",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/Mul_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/se/Mul_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/Mul_output_0"
+      ],
+      "node_sha256": "b770b824c0690c93858ff776e79bbdfa0c305ded12b3f6038198120410fedcd7",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Div_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Div",
+      "op": "Div",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/final_conv/act/Constant_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "4065cb5651e13b080c346d41ecf1cf783f2abad64cc5890d76616b2ac1cfeeed",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Erf_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Erf",
+      "op": "Erf",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Div_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "70ff070b7526ea962077cf5a1a2ec2fee79eb686f6faf1d8297da015d1eb7495",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Add_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Erf_output_0_cast_to_fp16",
+        "/visual/trunk/final_conv/act/Constant_1_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "fc20564f0f9c72f48c4b760b22335c0a43e16a11c63ef74633ce13f97c5311d7",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/se/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/final_conv/act/Add_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "539442c878795c181dbfbbf16b641046d5f73531ed986f9d223744829c8f9cca",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/final_conv/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "f7ec4b96b4ce4f9f9f094bc80586d951b4a84ef95f9d644bc754071ec3aa06de",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "d5418d556075abaab7ba5b37042ecff6a8f2263b6be2f4d66ad7197e16c6d785",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/visual/trunk/head/fc/Gemm",
+      "op": "Gemm",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/global_pool/flatten/Flatten_output_0_cast_to_fp32",
+        "model.visual.trunk.head.fc.weight",
+        "model.visual.trunk.head.fc.bias"
+      ],
+      "node_sha256": "90b4f71d89f2d06874669d2effb0e6e6e1a8f0f1f3fdc678f78a4d26caa2b317",
+      "initializer_inputs": {
+        "model.visual.trunk.head.fc.weight": {
+          "dims": [
+            512,
+            1280
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.head.fc.weight"
+        },
+        "model.visual.trunk.head.fc.bias": {
+          "dims": [
+            512
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.head.fc.bias"
+        }
+      }
+    },
+    {
+      "name": "/ReduceL2_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "producer": "/ReduceL2",
+      "op": "ReduceL2",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32",
+        "/Constant_output_0"
+      ],
+      "node_sha256": "fe5402cd005a5ed19004da8bfb84aadd90cf5ea9182fdcab69fb7a4d3f5bece0",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/Clip_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "producer": "/Clip",
+      "op": "Clip",
+      "domain": "",
+      "inputs": [
+        "/ReduceL2_output_0",
+        "/Constant_1_output_0",
+        ""
+      ],
+      "node_sha256": "8e7a06f9b49568868c27a8f8f7d6f9a14b8367d60c624cada3a79d8123ff1885",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "/Expand_output_0",
+      "dtype": 10,
+      "shape": [
+        "unk__12",
+        "unk__13"
+      ],
+      "producer": "/Expand",
+      "op": "Expand",
+      "domain": "",
+      "inputs": [
+        "/Clip_output_0",
+        "/Shape_output_0"
+      ],
+      "node_sha256": "ac6c3fd82f554db5ad27cc80022d15568880d3c8e1d2c9fb5701cf66ad8d4299",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "graph_output_cast_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/Div",
+      "op": "Div",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0",
+        "/Expand_output_0"
+      ],
+      "node_sha256": "05d73ec2cb4c9635282d4d75730574d7e0b31b73b3c4a77953835265a9ddbaff",
+      "initializer_inputs": {}
+    },
+    {
+      "name": "embedding",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "graph_output_cast0",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "graph_output_cast_0"
+      ],
+      "node_sha256": "e1580a8858fad76bf46cd6ed8958b7a43f5276f8b8dbd56b568ab4dbb13f3faf",
+      "initializer_inputs": {}
+    }
+  ],
+  "ru_maxrss_kib": 40936
+}

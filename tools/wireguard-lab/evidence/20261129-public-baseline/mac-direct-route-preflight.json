@@ -1,0 +1,10 @@
+{
+  "system_proxy_enable_flags": {},
+  "enabled_proxy_detected": false,
+  "default_route_interfaces": [
+    "en0"
+  ],
+  "system_network_connections_connected_count": 0,
+  "full_proxy_configuration_retained": false,
+  "default_route_exit": 0
+}

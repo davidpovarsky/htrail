@@ -1,0 +1,45 @@
+{
+  "files": {
+    "CalibrateOfflinePixels.swift": {
+      "bytes": 10890,
+      "sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566"
+    },
+    "build-receipt.json": {
+      "bytes": 1068,
+      "sha256": "88a6b4e97a56c851957a564120f486f38ed32f06e2eeab4e7bf7ab2fe5b8e849"
+    },
+    "compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-placeholder.svg": {
+      "bytes": 527,
+      "sha256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9"
+    },
+    "original-renderer-512.swift": {
+      "bytes": 10888,
+      "sha256": "4edae5cb448a23e441b6dd5680b15acfcfa897425e6b579aabb42df0217f72e5"
+    },
+    "plan.json": {
+      "bytes": 404,
+      "sha256": "fbbf642dadceec8928bf0ae45189df9a0686160f699c5641a1ca92aea1f66938"
+    },
+    "process-receipt.json": {
+      "bytes": 1918,
+      "sha256": "1f6d4e632d12d9cc97d6f3dbae6d6f4d35c1c3bcfae9b1bbcd8dbe0581f265f9"
+    },
+    "process-start.json": {
+      "bytes": 445,
+      "sha256": "6197191abb3daefa18adfa24fa287769228d7d5a75a930669fbcad8caecd798e"
+    },
+    "render-attempt-01/receipt.json": {
+      "bytes": 1714,
+      "sha256": "e9c3493f7c7f5eb1a3d278446aef58c28b68c78b0700d54a6e34a02172281d56"
+    },
+    "rendered-manifest.json": {
+      "bytes": 561,
+      "sha256": "b0aa33c706d704488911e52ec34abf52f787b59690ebaebd14261e82914727c7"
+    }
+  },
+  "schema": 1
+}

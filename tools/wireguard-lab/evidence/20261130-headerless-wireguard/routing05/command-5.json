@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"mode\": \"inline\", \"curl_exit\": 0, \"http_status\": \"200\", \"bytes\": 254, \"sha256\": \"5d97ce79416dbbdb55c826ed5635fff75a58834d41e9a8cef5d5195917db680f\", \"headers\": {\"content-security-policy\": \"img-src http: https:\", \"content-type\": \"text/html; charset=utf-8\", \"x-pureline-embedded-images\": \"routed-and-contained\", \"x-pureline-inline-fixture-sha256\": \"7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98\"}, \"elapsed_seconds\": 0.231789333, \"error_bytes_discarded\": 0, \"embedded_original_hashes\": [], \"unmodified_original_delivered\": false, \"routed_image_count\": 1, \"document_routed_and_contained\": true}\n"
+}

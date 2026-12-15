@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-30T12:47:28.302183+00:00",
+  "read_only": true,
+  "legacy_files": [
+    {
+      "path": "/srv/pureline-poc/modal-client/pureline_t4_clip_benchmark.py",
+      "bytes": 3395,
+      "sha256": "67c9b18f5b4b8677d431824aceac0d19572fffcef9ab47672be381b751926ac1"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/pureline_t4_full_benchmark.py",
+      "bytes": 4851,
+      "sha256": "9ac8371991b70bd3cfb90e7dfb6431c8326a33c33af41c6fada37f6906b87bec"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/pureline_t4_burst_benchmark.py",
+      "bytes": 6741,
+      "sha256": "73068128ec96ebf79c6cede88f708a3b956686a0d8e6cdd3b0492d73b729e0cb"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/pureline_t4_vpn_worker.py",
+      "bytes": 12154,
+      "sha256": "5b734c191fd6db436213a818462f1c4ecb1cb36aa9e2c0f386f46cc8a063a74b"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/pureline_t4_private_filter_trial.py",
+      "bytes": 12151,
+      "sha256": "30bac6c83aa49d46ea464f365797702ea1f7beb0aebaa61198c9698cfa38687b"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/modal_filter_relay.py",
+      "bytes": 3166,
+      "sha256": "9b335dd4b80c18aa2ecea9c10db8092c027e7361a9b3925f7f39ae141ceb5bd1"
+    },
+    {
+      "path": "/srv/pureline-poc/modal-client/private_t4_trial_report.json",
+      "bytes": 11244,
+      "sha256": "2d3de60d108bd29d7f010bcc01a559962305acc1457f490839bef2ba2fe1283b"
+    }
+  ],
+  "legacy_runtime": {
+    "cuda_base": "nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04",
+    "python": "3.11",
+    "onnxruntime_gpu": "1.23.2",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0",
+    "opencv_python_headless": "4.11.0.86",
+    "factory": "legacy build_runtime plus legacy FaceFallbackPersonDetector; not current downstream/runtime_factory.py",
+    "pipeline_difference": "Current CoverageChecked, SceneEvidence, strong blur, animation, SVG, memo and cancellation wrappers must not be omitted"
+  },
+  "canonical_observed_commit": "58f11f3551b9acc1ba46d89d0819316832084d7f",
+  "runtime_lock": {
+    "schema": 1,
+    "files": {
+      "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+      "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+      "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+      "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+      "downstream/http-serialization.patch": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "downstream/http_body_bounds.py": "94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253",
+      "downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+      "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "downstream/mime_prefix.py": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b",
+      "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "downstream/process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+      "downstream/pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+      "downstream/pureline_addon_v2.py": "2167c082bfd4ae1e3dec3bcd5484e0bcd8ae5d402167571adcca816a00f2d982",
+      "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+      "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "requirements-svg.lock": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03"
+    },
+    "identity": "cd25adbdaf5aa5ddee35429332fafb611183d1a0ed75e404dbfd88fca1487131",
+    "source_commit": "0c906fd843d6b858abfa4bcf712c54211164633a",
+    "scope": "Complete canonical downstream source for direct image-quality invocation only"
+  },
+  "direct_pipeline_matches_current_canonical": [
+    "downstream/animation_pipeline.py",
+    "downstream/cancellation.py",
+    "downstream/coverage_pipeline.py",
+    "downstream/face_fallback.py",
+    "downstream/inference_memo.py",
+    "downstream/runtime_factory.py",
+    "downstream/scene_evidence.py",
+    "downstream/strong_blur.py",
+    "downstream/svg_pipeline.py",
+    "downstream/svg_worker.py",
+    "downstream/worker_protocol.py",
+    "runtime_contract.py",
+    "runtime-contract.json",
+    "approved-ui-rasters.json",
+    "requirements-svg.lock"
+  ],
+  "config": {
+    "path": "/mnt/development/projects/pureline-fifth80-20261130/candidate.toml",
+    "sha256": "974267c490838d934a24628e2dcad802103b8e5d30f7b62307dede3bfafba92c"
+  },
+  "model_contract": {
+    "path": "/srv/pureline-poc/models/runtime-manifest-fully-official.json",
+    "sha256": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+    "content": {
+      "schemaVersion": 1,
+      "models": [
+        {
+          "name": "MobileCLIP2-S2 (official Apple)",
+          "role": "mobileCLIP2",
+          "adapter": "mobileclip2-image",
+          "runtimeFile": "official_mobileclip2_s2_image_encoder.onnx",
+          "runtimeSHA256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+          "bytes": 143048878,
+          "inputs": [
+            {
+              "name": "image",
+              "type": "tensor(float)",
+              "shape": [
+                1,
+                3,
+                256,
+                256
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "embedding",
+              "type": "tensor(float)",
+              "shape": [
+                1,
+                512
+              ]
+            }
+          ],
+          "classNames": [
+            "woman",
+            "man",
+            "uncertain",
+            "notPerson"
+          ],
+          "artifacts": [
+            {
+              "file": "official_mobileclip2_s2_prompt_embeddings.npz",
+              "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+              "bytes": 8864
+            }
+          ],
+          "source": "apple/MobileCLIP2-S2",
+          "revision": "72424e7025436db18f15c3eff6ee8c7c15ad4481",
+          "sourceSHA256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f"
+        },
+        {
+          "name": "nudenet320n.onnx",
+          "role": "nudeNet",
+          "adapter": "nudenet-yolov8",
+          "runtimeFile": "nudenet320n.onnx",
+          "runtimeSHA256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+          "bytes": 12150158,
+          "inputs": [
+            {
+              "name": "images",
+              "type": "tensor(float)",
+              "shape": [
+                "batch",
+                3,
+                "height",
+                "width"
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "output0",
+              "type": "tensor(float)",
+              "shape": [
+                "batch",
+                22,
+                "(floor(floor(floor(height/2 - 1/2)/2)/2) + 1)*(floor(floor(floor(width/2 - 1/2)/2)/2) + 1) + (floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2) + 1) + (floor(floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2)/2) + 1)"
+              ]
+            }
+          ],
+          "classNames": [
+            "FEMALE_GENITALIA_COVERED",
+            "FACE_FEMALE",
+            "BUTTOCKS_EXPOSED",
+            "FEMALE_BREAST_EXPOSED",
+            "FEMALE_GENITALIA_EXPOSED",
+            "MALE_BREAST_EXPOSED",
+            "ANUS_EXPOSED",
+            "FEET_EXPOSED",
+            "BELLY_COVERED",
+            "FEET_COVERED",
+            "ARMPITS_COVERED",
+            "ARMPITS_EXPOSED",
+            "FACE_MALE",
+            "BELLY_EXPOSED",
+            "MALE_GENITALIA_EXPOSED",
+            "ANUS_COVERED",
+            "FEMALE_BREAST_COVERED",
+            "BUTTOCKS_COVERED"
+          ],
+          "artifacts": [
+            {
+              "file": "nudenet_labels.json",
+              "sha256": "210c16b0553d0df0164b18e1da8940bdb819fb732dbe9ebae0730b631675cd72",
+              "bytes": 398
+            }
+          ]
+        },
+        {
+          "name": "YOLOX Nano (official decoded export)",
+          "role": "personDetector",
+          "adapter": "yolox",
+          "runtimeFile": "person_detector_official_decoded.onnx",
+          "runtimeSHA256": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+          "bytes": 3815630,
+          "inputs": [
+            {
+              "name": "images",
+              "type": "tensor(float)",
+              "shape": [
+                1,
+                3,
+                416,
+                416
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "name": "output",
+              "type": "tensor(float)",
+              "shape": [
+                1,
+                3549,
+                85
+              ]
+            }
+          ],
+          "classNames": [
+            "person",
+            "bicycle",
+            "car",
+            "motorcycle",
+            "airplane",
+            "bus",
+            "train",
+            "truck",
+            "boat",
+            "traffic light",
+            "fire hydrant",
+            "stop sign",
+            "parking meter",
+            "bench",
+            "bird",
+            "cat",
+            "dog",
+            "horse",
+            "sheep",
+            "cow",
+            "elephant",
+            "bear",
+            "zebra",
+            "giraffe",
+            "backpack",
+            "umbrella",
+            "handbag",
+            "tie",
+            "suitcase",
+            "frisbee",
+            "skis",
+            "snowboard",
+            "sports ball",
+            "kite",
+            "baseball bat",
+            "baseball glove",
+            "skateboard",
+            "surfboard",
+            "tennis racket",
+            "bottle",
+            "wine glass",
+            "cup",
+            "fork",
+            "knife",
+            "spoon",
+            "bowl",
+            "banana",
+            "apple",
+            "sandwich",
+            "orange",
+            "broccoli",
+            "carrot",
+            "hot dog",
+            "pizza",
+            "donut",
+            "cake",
+            "chair",
+            "couch",
+            "potted plant",
+            "bed",
+            "dining table",
+            "toilet",
+            "tv",
+            "laptop",
+            "mouse",
+            "remote",
+            "keyboard",
+            "cell phone",
+            "microwave",
+            "oven",
+            "toaster",
+            "sink",
+            "refrigerator",
+            "book",
+            "clock",
+            "vase",
+            "scissors",
+            "teddy bear",
+            "hair drier",
+            "toothbrush"
+          ],
+          "artifacts": [
+            {
+              "file": "coco_labels.json",
+              "sha256": "f08397bddd84220539d4084eeff20b58d1a06260104af6f65aa6d286f00fdd52",
+              "bytes": 888
+            }
+          ],
+          "source": "https://github.com/Megvii-BaseDetection/YOLOX",
+          "revision": "419778480ab6ec0590e5d3831b3afb3b46ab2aa3",
+          "sourceSHA256": "cd28f55fbbc1829f99d9ac9b38a16d259a22889739c8728ea877610201feff7b"
+        }
+      ],
+      "note": "Research POC: third-party ONNX port, parity with original CoreML not yet verified"
+    }
+  },
+  "classifier_contract": {
+    "classifier_repository": "https://github.com/davidpovarsky/AI-Image-Classifier.git",
+    "classifier_base_commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+    "classifier_files": {
+      "CrossPlatformImageFilter/src/local_image_filter/__init__.py": "21b17bd96757e4fccdd50583ff383bf736213280307d671f009a5c7524b50291",
+      "CrossPlatformImageFilter/src/local_image_filter/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+      "CrossPlatformImageFilter/src/local_image_filter/cache/__init__.py": "65b45f0a0b5b2331893e99314642c78d0cb716f51a6236062f752412a9abaaff",
+      "CrossPlatformImageFilter/src/local_image_filter/cache/store.py": "db1e691b468628c96d4c8d193bc5afe62bc936648b9eedf3a9ee9844ad5ab55b",
+      "CrossPlatformImageFilter/src/local_image_filter/cli.py": "4cfb05df3e2255a9392d5b89f3fcc424660454fa042e16864152ec343ccaa8fa",
+      "CrossPlatformImageFilter/src/local_image_filter/config.py": "4c7a0ec859a4f6f9a4fae782af5b913d685fc15f0480e632b537ef35ad25fca0",
+      "CrossPlatformImageFilter/src/local_image_filter/diagnostics/__init__.py": "67d920ff58843e21e52d39b6d4dcbcd09083f3371d6c7247cf7824da8c3989c7",
+      "CrossPlatformImageFilter/src/local_image_filter/diagnostics/logger.py": "6ed3e347458c5d20ad2c1fc360a766ecfd77cafe083b078e378536cc6ebac892",
+      "CrossPlatformImageFilter/src/local_image_filter/domain/__init__.py": "e1b402e1f04e5bd36da9e53a21cac0bef5753c367ff2117c540a27299242aaa7",
+      "CrossPlatformImageFilter/src/local_image_filter/domain/models.py": "d840f687498be2b2a12f58e0ec62402a9e1b0f2da2f5a291b07ff422cfe0482f",
+      "CrossPlatformImageFilter/src/local_image_filter/geometry.py": "6f86a902ecf70d16fd024546b719102cb98100d9403bab683b16b9296878a629",
+      "CrossPlatformImageFilter/src/local_image_filter/image/__init__.py": "197d4e4666990c481ba24477d453a11083af393a98877cb23d90df78355c8c1a",
+      "CrossPlatformImageFilter/src/local_image_filter/image/crops.py": "ecba534f0d5ec084b5d25a4ab4476b86d343dde98d2e14cd5906c62146173d74",
+      "CrossPlatformImageFilter/src/local_image_filter/image/decode.py": "87707789503d7dfd4cc6add79c85b3c62403fdc3c2c026c22a94e7587ce058b6",
+      "CrossPlatformImageFilter/src/local_image_filter/image/rewrite.py": "0f3ee2d19c3389f5934ac6c422feff5b0afffd591b4c3aeff4f43ebb16b6f64f",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/__init__.py": "a13569eb3c38769dcdc791fcdf8a2f023d2910664184626fd99131b306e7edd0",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/base.py": "4ac3b92b5c0fb8e97b830dff53b75008d4a454db2bb9348d26288fa69bd0265a",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/detection_utils.py": "f5f5c8c0c9270e28c9e0ee08f39c4016ea0ac07a44a0bda0dfdc89edb2639aad",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/mobileclip.py": "e68d0a1d337e4b41cde945f2a61c349a24217fbe87c9f4565a3d82b6057398ea",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/mock.py": "7159aceb55853f3e89e8dd54216a488e8833cb785d8edb18ced75153d2dbe82e",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/model_metadata.py": "3c18eb3b67d4eaf7a2d7a59cfe4389d68480f57bdd3ddf583e30c6541f9d09c7",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/nudenet.py": "be06969bac9f80b8b5bb583747c5f696e3330a6e7271d40662e31a961493d689",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/nudenet_decoder.py": "4ef96b8a0e0ac88f791bb5f45624c96c404fdf6ed6cfb3f71a7bd2c79cd74325",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/onnx_session.py": "a31512b78666ab7ce6cd3cc5dd5417e6be539edd5e2e131fd682f24726c8467c",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/person_detector.py": "edc50b0c2c6a6fa8d5c4614fc82778fe447e3c9c3b971020b66bc4612def982d",
+      "CrossPlatformImageFilter/src/local_image_filter/inference/yolox_decoder.py": "4b84be76d31bae17f7d604193d899f09ca2fdad11481b8c58578a695f00f1900",
+      "CrossPlatformImageFilter/src/local_image_filter/pipeline/__init__.py": "9b8947127b86835a223286063f21793ec1119192038aff3f3d2eb9db03f9b415",
+      "CrossPlatformImageFilter/src/local_image_filter/pipeline/service.py": "772cd5ed67952e04576eacbb96a2486deaa756afff0f0722bc60625195df75cf",
+      "CrossPlatformImageFilter/src/local_image_filter/pipeline/timing.py": "2f1d18b96629a2e972fbf8c51c74b43b0d2907bec14ce1f970b2466d40060ccf",
+      "CrossPlatformImageFilter/src/local_image_filter/policy/__init__.py": "47e064f27eb46796339e88fe738201d87826a491213daa581e9523e4ec50fdfe",
+      "CrossPlatformImageFilter/src/local_image_filter/policy/engine.py": "78c2634a72ed155c37adb2939a51283a30afd663dc04c6a1193435b4d2e560aa",
+      "CrossPlatformImageFilter/src/local_image_filter/proxy/__init__.py": "3b530b876bb1a906968bbed60f03574b1eb67c26cc989655800b62ba0b71aa08",
+      "CrossPlatformImageFilter/src/local_image_filter/proxy/addon.py": "99623a0a768dcac250dc319732a91c4ea2ab4e6a5acf9afedf98548fff36c4e0",
+      "CrossPlatformImageFilter/src/local_image_filter/proxy/filters.py": "0a85ddb20ead63c1f85975a72fb2e967874ac8f91703c00a62edfac1d28f0941",
+      "CrossPlatformImageFilter/src/local_image_filter/resources/__init__.py": "68415f4ed5fdbd1b3ebf0cf51a0fa61ee6858c18101bd39abadc615b4932c667",
+      "CrossPlatformImageFilter/src/local_image_filter/resources/default.toml": "354539b4c824d99bcf6bb51161d3e028961d0ea0c85579ea282e96b22fad98a9",
+      "CrossPlatformImageFilter/src/local_image_filter/runtime/__init__.py": "fd8358f6077b53422b78dd5e995868c9290adc499fdc6080f9431bc69ca48119",
+      "CrossPlatformImageFilter/src/local_image_filter/runtime/container.py": "44d982f1e3efae37cad163654359691407827e61beb0119f051844401fadf629"
+    },
+    "external_files": {
+      "models/runtime-manifest-fully-official.json": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+      "official-candidate/face_yunet_2026may.onnx": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+      "official-candidate/vendor/opencv_python_headless-5.0.0.93.dist-info/METADATA": "f8e9104b4dce58f708d4cc7af95ebd8a5d65a3e36209d42386eb61065ae50e1a"
+    },
+    "environment": {}
+  },
+  "installed_client_modal": "1.6.3",
+  "observed_cpu_dependencies": {
+    "python": "3.12",
+    "onnxruntime": "1.27.0",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "opencv_python_headless": "5.0.0.93",
+    "cffi": "2.1.1"
+  },
+  "gpu_dependency_lock": null,
+  "gpu_dependency_blocker": "Official current ORT CUDA docs specify default 1.27 PyPI GPU uses CUDA13.0; separate CUDA12 build requires >=12.8. Legacy12.6.3 must not be assumed compatible. Freeze exact same-version GPU wheel, compatible image digest, x86_64 dependencies and matching truthful runtime-contract METADATA before any build/launch.",
+  "no_modules_imported": [
+    "modal",
+    "onnxruntime",
+    "cv2",
+    "legacy benchmark modules"
+  ],
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "modal_calls": 0,
+  "public_asset_hashing_only": true,
+  "installed_modal_resource_source": {
+    "path": "/srv/pureline-poc/modal-client/.venv/lib/python3.12/site-packages/modal/_resources.py",
+    "sha256": "7b89041123e1cf8dc8ba4429c1add75783e889a384fcca8f87b1f39707a348f5",
+    "inspection": "AST/text only, no import or RPC; explicit cpu(request,limit) and memory(request,limit) supported"
+  }
+}

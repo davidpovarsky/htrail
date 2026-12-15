@@ -1,0 +1,24 @@
+{
+  "sdk": "iPhoneOS27.0.sdk",
+  "source_sha256": {
+    "NEVPNProtocol.h": "2ece95faa07004334501b2aefc4ce8d467526549601881af9c329ae0e5b43523",
+    "NEPacketTunnelNetworkSettings.h": "10458cb613977678f5b89222abfdca15a4b534b4648281874471d3e9820981eb",
+    "DNSResolver.swift": "ac9e8b3d57819f1d5efeca5b7058a8807be11c66c393efe662edb9dcb834e8c7",
+    "PacketTunnelSettingsGenerator.swift": "815aefb42925006ab60785a5c178e98b99e34e2d5f62fe0af36e3a99e308805b",
+    "WireGuardAdapter.swift": "58db1ee2e256aeddfaa1c021acae7995e4f3152e1dcdaab16389cecf91e61177"
+  },
+  "observations": {
+    "profile_includeAllNetworks": "BOOL; iOS14+",
+    "profile_excludeLocalNetworks": "BOOL; iOS14.2+; defaultYESonIOS",
+    "network_settings_includeAllNetworks": "IPFamily; API_UNAVAILABLE(macos,ios,tvos,watchos)",
+    "profile_excludeAPNs": "BOOL; iOS16.4+; defaultYES",
+    "profile_excludeCellularServices": "BOOL; iOS16.4+; defaultYES",
+    "wireguard_ios_reresolve": "getaddrinfo AF_UNSPEC flags0 for DNS64 on numeric or hostname endpoint",
+    "wireguard_mac_reresolve": "returns self; no DNS64 test equivalence",
+    "wireguard_path_change": "NWPathMonitor reruns endpointUapiConfiguration"
+  },
+  "schema": 1,
+  "utc": "2026-11-28T18:35:56.209128+00:00",
+  "scope": "Read-only SDK and pinned WireGuard source inspection; no physical IPv6-only network test",
+  "vendor_gitlink": "160000 commit 2fec12a6e1f6e3460b6ee483aa00ad29cddadab1\tVendor/WireGuard"
+}

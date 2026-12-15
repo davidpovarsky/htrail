@@ -1,0 +1,15 @@
+{
+  "authenticated": true,
+  "banner_timeout": false,
+  "completed_utc": "2026-11-28T21:17:09.168906+00:00",
+  "elapsed_ms": 360,
+  "exit_code": 0,
+  "host_key_checking": "strict-existing-alias",
+  "hostkey_failure": false,
+  "mutations": false,
+  "operation": "single-pinned-public-ssh-30s",
+  "permission_denied": false,
+  "public_endpoint_verified_from_oci": true,
+  "started_utc": "2026-11-28T21:17:08.804363+00:00",
+  "timeout": false
+}

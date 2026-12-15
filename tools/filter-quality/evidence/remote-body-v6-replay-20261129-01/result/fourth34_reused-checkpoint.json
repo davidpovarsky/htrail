@@ -1,0 +1,23 @@
+{
+  "suite": "fourth34_reused",
+  "exit_code": 0,
+  "wall_seconds": 88.08534955140203,
+  "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/fourth34_reused/report.json",
+  "receipt_sha256": "7f3ed8006c3e92176678422066f0597b10edd6f99cbd90c1ba3b76348c6a0722",
+  "passed": true,
+  "by_label": {
+    "allow": {
+      "n": 18,
+      "correct_complete": 17,
+      "success_pct": 94.44444444444444,
+      "invalid_or_incomplete": 0
+    },
+    "block": {
+      "n": 16,
+      "correct_complete": 15,
+      "success_pct": 93.75,
+      "invalid_or_incomplete": 0
+    }
+  },
+  "new_regressions": []
+}

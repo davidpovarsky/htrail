@@ -1,0 +1,6 @@
+{
+  "attempt": 1,
+  "outcome": "nonunique-source-edit-anchor assertion before any file write; corrected exact comparison-controls anchor",
+  "models": 0,
+  "network_requests": 0
+}

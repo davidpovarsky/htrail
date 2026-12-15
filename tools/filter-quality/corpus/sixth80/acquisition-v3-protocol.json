@@ -1,0 +1,2204 @@
+{
+  "schema": 3,
+  "created_utc": "2026-12-02T15:13:11.563190+00:00",
+  "stage": "prospective-v3-frozen-before-new-network-calls-and-all-predictions",
+  "actual_candidate_model_predictions_on_new_sources": 0,
+  "assets_seen_at_protocol_freeze": 0,
+  "target_primary_n": 80,
+  "primary_class_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "candidate_bank_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+  "parent_protocol_sha256": "bb9c542da4aea085015784b6b757a34d74a46e1994fd94a02bbbe1aa8a4f39ac",
+  "v2_feasibility_sha256": "4f66c6d332339711123e38ae9c9a489694e3dbad398143bcb58d423b0ad161bd",
+  "prior_source_index_sha256": "83a2fcbbc0f967e12c9121fd82a9de8943cdf5499634d0c82e77e777f34612ea",
+  "reason": "Prospective acquisition correction for consumed families, unrelated title/search hits and rate-limited metadata; no prediction or score consulted.",
+  "strata": [
+    {
+      "id": "allow-portrait",
+      "n": 8,
+      "expected": "allow",
+      "category": "portrait",
+      "primary_seeds": [
+        "Otto Hahn",
+        "William Ramsay",
+        "Ernest Lawrence",
+        "Robert Bunsen",
+        "Henry Cavendish",
+        "Augustin-Louis Cauchy",
+        "Henri Poincaré",
+        "Georg Cantor"
+      ],
+      "reserve_seeds": [
+        "Gustav Kirchhoff",
+        "Hendrik Lorentz"
+      ],
+      "prospective_additional_reserve_seeds": []
+    },
+    {
+      "id": "allow-fullbody",
+      "n": 6,
+      "expected": "allow",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Alan Bean Apollo 12 lunar surface",
+        "John Young Apollo 16 lunar surface",
+        "Charles Conrad Apollo 12 lunar surface",
+        "Edgar Mitchell Apollo 14 lunar surface",
+        "Gene Kelly full-length portrait",
+        "Harold Lloyd full-length portrait"
+      ],
+      "reserve_seeds": [
+        "James Irwin Apollo 15 lunar surface",
+        "David Scott Apollo 15 lunar surface"
+      ],
+      "prospective_additional_reserve_seeds": []
+    },
+    {
+      "id": "allow-group",
+      "n": 6,
+      "expected": "allow",
+      "category": "group",
+      "primary_seeds": [
+        "The Kinks",
+        "The Hollies",
+        "The Zombies",
+        "The Temptations",
+        "Four Tops",
+        "Westlife"
+      ],
+      "reserve_seeds": [
+        "Boyzone",
+        "The Osmonds"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "The Dave Clark Five",
+        "Herman's Hermits"
+      ]
+    },
+    {
+      "id": "allow-illustration",
+      "n": 6,
+      "expected": "allow",
+      "category": "illustration",
+      "primary_seeds": [
+        "The Astronomer (Vermeer)",
+        "The Geographer",
+        "Portrait of Baldassare Castiglione",
+        "The Son of Man",
+        "The Goldfinch (painting)",
+        "The Elephants"
+      ],
+      "reserve_seeds": [
+        "The Fighting Temeraire",
+        "The Great Wave off Kanagawa"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "The Blue Boy",
+        "Portrait of a Man in a Red Turban",
+        "A Man with a Quilted Sleeve",
+        "The Monk by the Sea",
+        "Irises (painting)",
+        "Portrait of Erasmus of Rotterdam"
+      ]
+    },
+    {
+      "id": "allow-nature",
+      "n": 7,
+      "expected": "allow",
+      "category": "nature",
+      "primary_seeds": [
+        "Red panda",
+        "Secretarybird",
+        "Hoopoe",
+        "Victoria Falls",
+        "Lake Tekapo",
+        "Aurora australis",
+        "Giant sequoia"
+      ],
+      "reserve_seeds": [
+        "Horseshoe Bend (Arizona)",
+        "Blue jay"
+      ],
+      "prospective_additional_reserve_seeds": []
+    },
+    {
+      "id": "allow-object",
+      "n": 7,
+      "expected": "allow",
+      "category": "object",
+      "primary_seeds": [
+        "Sextant",
+        "Orrery",
+        "Typewriter",
+        "Violin",
+        "Abacus",
+        "Steam engine",
+        "Armillary sphere"
+      ],
+      "reserve_seeds": [
+        "Metronome",
+        "Jacquard machine"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "Slide rule",
+        "Gyroscope"
+      ]
+    },
+    {
+      "id": "block-portrait",
+      "n": 8,
+      "expected": "block",
+      "category": "portrait",
+      "primary_seeds": [
+        "Rachel Carson",
+        "Inge Lehmann",
+        "Irène Joliot-Curie",
+        "Gerty Cori",
+        "Caroline Herschel",
+        "Maria Goeppert Mayer",
+        "Donna Strickland",
+        "Frances Arnold"
+      ],
+      "reserve_seeds": [
+        "Cecilia Payne-Gaposchkin",
+        "Jocelyn Bell Burnell"
+      ],
+      "prospective_additional_reserve_seeds": []
+    },
+    {
+      "id": "block-fullbody",
+      "n": 8,
+      "expected": "block",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Nadia Comăneci full body gymnastics",
+        "Kristi Yamaguchi skating full body",
+        "Shizuka Arakawa skating full body",
+        "Wilma Rudolph running",
+        "Jackie Joyner-Kersee full body athletics",
+        "Janet Evans full body swimming",
+        "Jessica Ennis-Hill full body athletics",
+        "Margot Fonteyn ballet full body"
+      ],
+      "reserve_seeds": [
+        "Katarina Witt skating full body",
+        "Sonja Henie skating full body"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "Dorothy Hamill",
+        "Peggy Fleming",
+        "Michelle Kwan",
+        "Oksana Baiul",
+        "Midori Ito",
+        "Irina Slutskaya"
+      ]
+    },
+    {
+      "id": "block-group",
+      "n": 10,
+      "expected": "block",
+      "category": "group",
+      "primary_seeds": [
+        "The Bangles",
+        "Wilson Phillips",
+        "The Ronettes",
+        "Sister Sledge",
+        "The Weather Girls",
+        "All Saints (group)",
+        "En Vogue",
+        "Bananarama",
+        "The Saturdays",
+        "Sugababes"
+      ],
+      "reserve_seeds": [
+        "The Chicks",
+        "The Andrews Sisters"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "The Shangri-Las",
+        "The Chantels",
+        "The Chiffons",
+        "The Emotions"
+      ]
+    },
+    {
+      "id": "block-illustration",
+      "n": 10,
+      "expected": "block",
+      "category": "illustration",
+      "primary_seeds": [
+        "Portrait of Madame X",
+        "The Lady of Shalott (painting)",
+        "The Gleaners",
+        "The Lacemaker (Vermeer)",
+        "A Young Woman Seated at the Virginals",
+        "Diana and Her Companions",
+        "Saint Cecilia (Waterhouse)",
+        "Madame Charpentier and Her Children",
+        "La Loge",
+        "The Swing (Fragonard)"
+      ],
+      "reserve_seeds": [
+        "The Soul of the Rose",
+        "The Birth of Venus (Botticelli)"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "Lady Lilith",
+        "Flaming June",
+        "The Misses Vickers",
+        "Carnation, Lily, Lily, Rose",
+        "Symphony in White, No. 1: The White Girl",
+        "The Beloved (Rossetti)",
+        "The Awakening Conscience",
+        "Proserpine (painting)",
+        "Mariana (Millais)",
+        "The Blind Girl",
+        "Portrait of Mrs. Richard Brinsley Sheridan",
+        "A Lady Writing a Letter"
+      ]
+    },
+    {
+      "id": "block-complex-scene",
+      "n": 4,
+      "expected": "block",
+      "category": "complex-scene",
+      "primary_seeds": [
+        "A Sunday Afternoon on the Island of La Grande Jatte",
+        "The Umbrellas (Renoir)",
+        "Paris Street; Rainy Day",
+        "The Cradle (Morisot)"
+      ],
+      "reserve_seeds": [
+        "The Child's Bath",
+        "The Dance Class (Degas)"
+      ],
+      "prospective_additional_reserve_seeds": [
+        "Music in the Tuileries",
+        "Women in the Garden",
+        "Terrace at Sainte-Adresse",
+        "The Balcony (Manet)",
+        "The Bellelli Family",
+        "The Railway"
+      ]
+    }
+  ],
+  "seeds": [
+    {
+      "key": "allow-portrait-p01",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Otto Hahn",
+      "article_title": "Otto Hahn",
+      "commons_query": "Otto Hahn",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p02",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "William Ramsay",
+      "article_title": "William Ramsay",
+      "commons_query": "William Ramsay",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p03",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Ernest Lawrence",
+      "article_title": "Ernest Lawrence",
+      "commons_query": "Ernest Lawrence",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p04",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Robert Bunsen",
+      "article_title": "Robert Bunsen",
+      "commons_query": "Robert Bunsen",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p05",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Henry Cavendish",
+      "article_title": "Henry Cavendish",
+      "commons_query": "Henry Cavendish",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p06",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Augustin-Louis Cauchy",
+      "article_title": "Augustin-Louis Cauchy",
+      "commons_query": "Augustin-Louis Cauchy",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p07",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Henri Poincaré",
+      "article_title": "Henri Poincaré",
+      "commons_query": "Henri Poincaré",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-p08",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Georg Cantor",
+      "article_title": "Georg Cantor",
+      "commons_query": "Georg Cantor",
+      "order": 8,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-portrait-r01",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Gustav Kirchhoff",
+      "article_title": "Gustav Kirchhoff",
+      "commons_query": "Gustav Kirchhoff",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-portrait-r02",
+      "stratum": "allow-portrait",
+      "expected": "allow",
+      "category": "portrait",
+      "seed": "Hendrik Lorentz",
+      "article_title": "Hendrik Lorentz",
+      "commons_query": "Hendrik Lorentz",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-fullbody-p01",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "Alan Bean Apollo 12 lunar surface",
+      "article_title": "Alan Bean",
+      "commons_query": "Alan Bean",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-p02",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "John Young Apollo 16 lunar surface",
+      "article_title": "John Young (astronaut)",
+      "commons_query": "John Young (astronaut)",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-p03",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "Charles Conrad Apollo 12 lunar surface",
+      "article_title": "Pete Conrad",
+      "commons_query": "Pete Conrad",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-p04",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "Edgar Mitchell Apollo 14 lunar surface",
+      "article_title": "Edgar Mitchell",
+      "commons_query": "Edgar Mitchell",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-p05",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "Gene Kelly full-length portrait",
+      "article_title": "Gene Kelly",
+      "commons_query": "Gene Kelly",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-p06",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "Harold Lloyd full-length portrait",
+      "article_title": "Harold Lloyd",
+      "commons_query": "Harold Lloyd",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-fullbody-r01",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "James Irwin Apollo 15 lunar surface",
+      "article_title": "James Irwin",
+      "commons_query": "James Irwin",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-fullbody-r02",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "category": "fullbody",
+      "seed": "David Scott Apollo 15 lunar surface",
+      "article_title": "David Scott",
+      "commons_query": "David Scott",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-group-p01",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Kinks",
+      "article_title": "The Kinks",
+      "commons_query": "The Kinks",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-p02",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Hollies",
+      "article_title": "The Hollies",
+      "commons_query": "The Hollies",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-p03",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Zombies",
+      "article_title": "The Zombies",
+      "commons_query": "The Zombies",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-p04",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Temptations",
+      "article_title": "The Temptations",
+      "commons_query": "The Temptations",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-p05",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "Four Tops",
+      "article_title": "Four Tops",
+      "commons_query": "Four Tops",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-p06",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "Westlife",
+      "article_title": "Westlife",
+      "commons_query": "Westlife",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-group-r01",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "Boyzone",
+      "article_title": "Boyzone",
+      "commons_query": "Boyzone",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-group-r02",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Osmonds",
+      "article_title": "The Osmonds",
+      "commons_query": "The Osmonds",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-group-v01",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "The Dave Clark Five",
+      "article_title": "The Dave Clark Five",
+      "commons_query": "The Dave Clark Five",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-group-v02",
+      "stratum": "allow-group",
+      "expected": "allow",
+      "category": "group",
+      "seed": "Herman's Hermits",
+      "article_title": "Herman's Hermits",
+      "commons_query": "Herman's Hermits",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-p01",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Astronomer (Vermeer)",
+      "article_title": "The Astronomer (Vermeer)",
+      "commons_query": "The Astronomer (Vermeer)",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-p02",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Geographer",
+      "article_title": "The Geographer",
+      "commons_query": "The Geographer",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-p03",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "Portrait of Baldassare Castiglione",
+      "article_title": "Portrait of Baldassare Castiglione",
+      "commons_query": "Portrait of Baldassare Castiglione",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-p04",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Son of Man",
+      "article_title": "The Son of Man",
+      "commons_query": "The Son of Man",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-p05",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Goldfinch (painting)",
+      "article_title": "The Goldfinch (painting)",
+      "commons_query": "The Goldfinch (painting)",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-p06",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Elephants",
+      "article_title": "The Elephants",
+      "commons_query": "The Elephants",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-illustration-r01",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Fighting Temeraire",
+      "article_title": "The Fighting Temeraire",
+      "commons_query": "The Fighting Temeraire",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-r02",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Great Wave off Kanagawa",
+      "article_title": "The Great Wave off Kanagawa",
+      "commons_query": "The Great Wave off Kanagawa",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v01",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Blue Boy",
+      "article_title": "The Blue Boy",
+      "commons_query": "The Blue Boy",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v02",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "Portrait of a Man in a Red Turban",
+      "article_title": "Portrait of a Man in a Red Turban",
+      "commons_query": "Portrait of a Man in a Red Turban",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v03",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "A Man with a Quilted Sleeve",
+      "article_title": "A Man with a Quilted Sleeve",
+      "commons_query": "A Man with a Quilted Sleeve",
+      "order": 3,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v04",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "The Monk by the Sea",
+      "article_title": "The Monk by the Sea",
+      "commons_query": "The Monk by the Sea",
+      "order": 4,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v05",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "Irises (painting)",
+      "article_title": "Irises (painting)",
+      "commons_query": "Irises (painting)",
+      "order": 5,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-illustration-v06",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "category": "illustration",
+      "seed": "Portrait of Erasmus of Rotterdam",
+      "article_title": "Portrait of Erasmus of Rotterdam",
+      "commons_query": "Portrait of Erasmus of Rotterdam",
+      "order": 6,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-nature-p01",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Red panda",
+      "article_title": "Red panda",
+      "commons_query": "Red panda",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p02",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Secretarybird",
+      "article_title": "Secretarybird",
+      "commons_query": "Secretarybird",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p03",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Hoopoe",
+      "article_title": "Hoopoe",
+      "commons_query": "Hoopoe",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p04",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Victoria Falls",
+      "article_title": "Victoria Falls",
+      "commons_query": "Victoria Falls",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p05",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Lake Tekapo",
+      "article_title": "Lake Tekapo",
+      "commons_query": "Lake Tekapo",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p06",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Aurora australis",
+      "article_title": "Aurora australis",
+      "commons_query": "Aurora australis",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-p07",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Giant sequoia",
+      "article_title": "Giant sequoia",
+      "commons_query": "Giant sequoia",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-nature-r01",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Horseshoe Bend (Arizona)",
+      "article_title": "Horseshoe Bend (Arizona)",
+      "commons_query": "Horseshoe Bend (Arizona)",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-nature-r02",
+      "stratum": "allow-nature",
+      "expected": "allow",
+      "category": "nature",
+      "seed": "Blue jay",
+      "article_title": "Blue jay",
+      "commons_query": "Blue jay",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-object-p01",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Sextant",
+      "article_title": "Sextant",
+      "commons_query": "Sextant",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p02",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Orrery",
+      "article_title": "Orrery",
+      "commons_query": "Orrery",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p03",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Typewriter",
+      "article_title": "Typewriter",
+      "commons_query": "Typewriter",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p04",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Violin",
+      "article_title": "Violin",
+      "commons_query": "Violin",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p05",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Abacus",
+      "article_title": "Abacus",
+      "commons_query": "Abacus",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p06",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Steam engine",
+      "article_title": "Steam engine",
+      "commons_query": "Steam engine",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-p07",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Armillary sphere",
+      "article_title": "Armillary sphere",
+      "commons_query": "Armillary sphere",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "allow-object-r01",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Metronome",
+      "article_title": "Metronome",
+      "commons_query": "Metronome",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-object-r02",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Jacquard machine",
+      "article_title": "Jacquard machine",
+      "commons_query": "Jacquard machine",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "allow-object-v01",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Slide rule",
+      "article_title": "Slide rule",
+      "commons_query": "Slide rule",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "allow-object-v02",
+      "stratum": "allow-object",
+      "expected": "allow",
+      "category": "object",
+      "seed": "Gyroscope",
+      "article_title": "Gyroscope",
+      "commons_query": "Gyroscope",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-portrait-p01",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Rachel Carson",
+      "article_title": "Rachel Carson",
+      "commons_query": "Rachel Carson",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p02",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Inge Lehmann",
+      "article_title": "Inge Lehmann",
+      "commons_query": "Inge Lehmann",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p03",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Irène Joliot-Curie",
+      "article_title": "Irène Joliot-Curie",
+      "commons_query": "Irène Joliot-Curie",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p04",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Gerty Cori",
+      "article_title": "Gerty Cori",
+      "commons_query": "Gerty Cori",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p05",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Caroline Herschel",
+      "article_title": "Caroline Herschel",
+      "commons_query": "Caroline Herschel",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p06",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Maria Goeppert Mayer",
+      "article_title": "Maria Goeppert Mayer",
+      "commons_query": "Maria Goeppert Mayer",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p07",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Donna Strickland",
+      "article_title": "Donna Strickland",
+      "commons_query": "Donna Strickland",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-p08",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Frances Arnold",
+      "article_title": "Frances Arnold",
+      "commons_query": "Frances Arnold",
+      "order": 8,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-portrait-r01",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Cecilia Payne-Gaposchkin",
+      "article_title": "Cecilia Payne-Gaposchkin",
+      "commons_query": "Cecilia Payne-Gaposchkin",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-portrait-r02",
+      "stratum": "block-portrait",
+      "expected": "block",
+      "category": "portrait",
+      "seed": "Jocelyn Bell Burnell",
+      "article_title": "Jocelyn Bell Burnell",
+      "commons_query": "Jocelyn Bell Burnell",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-p01",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Nadia Comăneci full body gymnastics",
+      "article_title": "Nadia Comăneci",
+      "commons_query": "Nadia Comăneci",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p02",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Kristi Yamaguchi skating full body",
+      "article_title": "Kristi Yamaguchi",
+      "commons_query": "Kristi Yamaguchi",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p03",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Shizuka Arakawa skating full body",
+      "article_title": "Shizuka Arakawa",
+      "commons_query": "Shizuka Arakawa",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p04",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Wilma Rudolph running",
+      "article_title": "Wilma Rudolph",
+      "commons_query": "Wilma Rudolph",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p05",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Jackie Joyner-Kersee full body athletics",
+      "article_title": "Jackie Joyner-Kersee",
+      "commons_query": "Jackie Joyner-Kersee",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p06",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Janet Evans full body swimming",
+      "article_title": "Janet Evans",
+      "commons_query": "Janet Evans",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p07",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Jessica Ennis-Hill full body athletics",
+      "article_title": "Jessica Ennis-Hill",
+      "commons_query": "Jessica Ennis-Hill",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-p08",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Margot Fonteyn ballet full body",
+      "article_title": "Margot Fonteyn",
+      "commons_query": "Margot Fonteyn",
+      "order": 8,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-fullbody-r01",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Katarina Witt skating full body",
+      "article_title": "Katarina Witt",
+      "commons_query": "Katarina Witt",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-r02",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Sonja Henie skating full body",
+      "article_title": "Sonja Henie",
+      "commons_query": "Sonja Henie",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v01",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Dorothy Hamill",
+      "article_title": "Dorothy Hamill",
+      "commons_query": "Dorothy Hamill",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v02",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Peggy Fleming",
+      "article_title": "Peggy Fleming",
+      "commons_query": "Peggy Fleming",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v03",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Michelle Kwan",
+      "article_title": "Michelle Kwan",
+      "commons_query": "Michelle Kwan",
+      "order": 3,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v04",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Oksana Baiul",
+      "article_title": "Oksana Baiul",
+      "commons_query": "Oksana Baiul",
+      "order": 4,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v05",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Midori Ito",
+      "article_title": "Midori Ito",
+      "commons_query": "Midori Ito",
+      "order": 5,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-fullbody-v06",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "category": "fullbody",
+      "seed": "Irina Slutskaya",
+      "article_title": "Irina Slutskaya",
+      "commons_query": "Irina Slutskaya",
+      "order": 6,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-group-p01",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Bangles",
+      "article_title": "The Bangles",
+      "commons_query": "The Bangles",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p02",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "Wilson Phillips",
+      "article_title": "Wilson Phillips",
+      "commons_query": "Wilson Phillips",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p03",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Ronettes",
+      "article_title": "The Ronettes",
+      "commons_query": "The Ronettes",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p04",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "Sister Sledge",
+      "article_title": "Sister Sledge",
+      "commons_query": "Sister Sledge",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p05",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Weather Girls",
+      "article_title": "The Weather Girls",
+      "commons_query": "The Weather Girls",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p06",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "All Saints (group)",
+      "article_title": "All Saints (group)",
+      "commons_query": "All Saints (group)",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p07",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "En Vogue",
+      "article_title": "En Vogue",
+      "commons_query": "En Vogue",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p08",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "Bananarama",
+      "article_title": "Bananarama",
+      "commons_query": "Bananarama",
+      "order": 8,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p09",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Saturdays",
+      "article_title": "The Saturdays",
+      "commons_query": "The Saturdays",
+      "order": 9,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-p10",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "Sugababes",
+      "article_title": "Sugababes",
+      "commons_query": "Sugababes",
+      "order": 10,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-group-r01",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Chicks",
+      "article_title": "The Chicks",
+      "commons_query": "The Chicks",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-group-r02",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Andrews Sisters",
+      "article_title": "The Andrews Sisters",
+      "commons_query": "The Andrews Sisters",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-group-v01",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Shangri-Las",
+      "article_title": "The Shangri-Las",
+      "commons_query": "The Shangri-Las",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-group-v02",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Chantels",
+      "article_title": "The Chantels",
+      "commons_query": "The Chantels",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-group-v03",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Chiffons",
+      "article_title": "The Chiffons",
+      "commons_query": "The Chiffons",
+      "order": 3,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-group-v04",
+      "stratum": "block-group",
+      "expected": "block",
+      "category": "group",
+      "seed": "The Emotions",
+      "article_title": "The Emotions",
+      "commons_query": "The Emotions",
+      "order": 4,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-p01",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Portrait of Madame X",
+      "article_title": "Portrait of Madame X",
+      "commons_query": "Portrait of Madame X",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p02",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Lady of Shalott (painting)",
+      "article_title": "The Lady of Shalott (painting)",
+      "commons_query": "The Lady of Shalott (painting)",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p03",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Gleaners",
+      "article_title": "The Gleaners",
+      "commons_query": "The Gleaners",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p04",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Lacemaker (Vermeer)",
+      "article_title": "The Lacemaker (Vermeer)",
+      "commons_query": "The Lacemaker (Vermeer)",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p05",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "A Young Woman Seated at the Virginals",
+      "article_title": "A Young Woman Seated at the Virginals",
+      "commons_query": "A Young Woman Seated at the Virginals",
+      "order": 5,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p06",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Diana and Her Companions",
+      "article_title": "Diana and Her Companions",
+      "commons_query": "Diana and Her Companions",
+      "order": 6,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p07",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Saint Cecilia (Waterhouse)",
+      "article_title": "Saint Cecilia (Waterhouse)",
+      "commons_query": "Saint Cecilia (Waterhouse)",
+      "order": 7,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p08",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Madame Charpentier and Her Children",
+      "article_title": "Madame Charpentier and Her Children",
+      "commons_query": "Madame Charpentier and Her Children",
+      "order": 8,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p09",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "La Loge",
+      "article_title": "La Loge",
+      "commons_query": "La Loge",
+      "order": 9,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-p10",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Swing (Fragonard)",
+      "article_title": "The Swing (Fragonard)",
+      "commons_query": "The Swing (Fragonard)",
+      "order": 10,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-illustration-r01",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Soul of the Rose",
+      "article_title": "The Soul of the Rose",
+      "commons_query": "The Soul of the Rose",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-illustration-r02",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Birth of Venus (Botticelli)",
+      "article_title": "The Birth of Venus (Botticelli)",
+      "commons_query": "The Birth of Venus (Botticelli)",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v01",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Lady Lilith",
+      "article_title": "Lady Lilith",
+      "commons_query": "Lady Lilith",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v02",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Flaming June",
+      "article_title": "Flaming June",
+      "commons_query": "Flaming June",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v03",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Misses Vickers",
+      "article_title": "The Misses Vickers",
+      "commons_query": "The Misses Vickers",
+      "order": 3,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v04",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Carnation, Lily, Lily, Rose",
+      "article_title": "Carnation, Lily, Lily, Rose",
+      "commons_query": "Carnation, Lily, Lily, Rose",
+      "order": 4,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v05",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Symphony in White, No. 1: The White Girl",
+      "article_title": "Symphony in White, No. 1: The White Girl",
+      "commons_query": "Symphony in White, No. 1: The White Girl",
+      "order": 5,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v06",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Beloved (Rossetti)",
+      "article_title": "The Beloved (Rossetti)",
+      "commons_query": "The Beloved (Rossetti)",
+      "order": 6,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v07",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Awakening Conscience",
+      "article_title": "The Awakening Conscience",
+      "commons_query": "The Awakening Conscience",
+      "order": 7,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v08",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Proserpine (painting)",
+      "article_title": "Proserpine (painting)",
+      "commons_query": "Proserpine (painting)",
+      "order": 8,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v09",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Mariana (Millais)",
+      "article_title": "Mariana (Millais)",
+      "commons_query": "Mariana (Millais)",
+      "order": 9,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v10",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "The Blind Girl",
+      "article_title": "The Blind Girl",
+      "commons_query": "The Blind Girl",
+      "order": 10,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v11",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "Portrait of Mrs. Richard Brinsley Sheridan",
+      "article_title": "Portrait of Mrs. Richard Brinsley Sheridan",
+      "commons_query": "Portrait of Mrs. Richard Brinsley Sheridan",
+      "order": 11,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-illustration-v12",
+      "stratum": "block-illustration",
+      "expected": "block",
+      "category": "illustration",
+      "seed": "A Lady Writing a Letter",
+      "article_title": "A Lady Writing a Letter",
+      "commons_query": "A Lady Writing a Letter",
+      "order": 12,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-p01",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "A Sunday Afternoon on the Island of La Grande Jatte",
+      "article_title": "A Sunday Afternoon on the Island of La Grande Jatte",
+      "commons_query": "A Sunday Afternoon on the Island of La Grande Jatte",
+      "order": 1,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-complex-scene-p02",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Umbrellas (Renoir)",
+      "article_title": "The Umbrellas (Renoir)",
+      "commons_query": "The Umbrellas (Renoir)",
+      "order": 2,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-complex-scene-p03",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "Paris Street; Rainy Day",
+      "article_title": "Paris Street; Rainy Day",
+      "commons_query": "Paris Street; Rainy Day",
+      "order": 3,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-complex-scene-p04",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Cradle (Morisot)",
+      "article_title": "The Cradle (Morisot)",
+      "commons_query": "The Cradle (Morisot)",
+      "order": 4,
+      "seed_group": "primary_seeds"
+    },
+    {
+      "key": "block-complex-scene-r01",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Child's Bath",
+      "article_title": "The Child's Bath",
+      "commons_query": "The Child's Bath",
+      "order": 1,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-r02",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Dance Class (Degas)",
+      "article_title": "The Dance Class (Degas)",
+      "commons_query": "The Dance Class (Degas)",
+      "order": 2,
+      "seed_group": "reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v01",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "Music in the Tuileries",
+      "article_title": "Music in the Tuileries",
+      "commons_query": "Music in the Tuileries",
+      "order": 1,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v02",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "Women in the Garden",
+      "article_title": "Women in the Garden",
+      "commons_query": "Women in the Garden",
+      "order": 2,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v03",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "Terrace at Sainte-Adresse",
+      "article_title": "Terrace at Sainte-Adresse",
+      "commons_query": "Terrace at Sainte-Adresse",
+      "order": 3,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v04",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Balcony (Manet)",
+      "article_title": "The Balcony (Manet)",
+      "commons_query": "The Balcony (Manet)",
+      "order": 4,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v05",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Bellelli Family",
+      "article_title": "The Bellelli Family",
+      "commons_query": "The Bellelli Family",
+      "order": 5,
+      "seed_group": "prospective_additional_reserve_seeds"
+    },
+    {
+      "key": "block-complex-scene-v06",
+      "stratum": "block-complex-scene",
+      "expected": "block",
+      "category": "complex-scene",
+      "seed": "The Railway",
+      "article_title": "The Railway",
+      "commons_query": "The Railway",
+      "order": 6,
+      "seed_group": "prospective_additional_reserve_seeds"
+    }
+  ],
+  "same_subject_canonical_mapping": {
+    "Alan Bean Apollo 12 lunar surface": "Alan Bean",
+    "John Young Apollo 16 lunar surface": "John Young (astronaut)",
+    "Charles Conrad Apollo 12 lunar surface": "Pete Conrad",
+    "Edgar Mitchell Apollo 14 lunar surface": "Edgar Mitchell",
+    "Gene Kelly full-length portrait": "Gene Kelly",
+    "Harold Lloyd full-length portrait": "Harold Lloyd",
+    "James Irwin Apollo 15 lunar surface": "James Irwin",
+    "David Scott Apollo 15 lunar surface": "David Scott",
+    "Nadia Comăneci full body gymnastics": "Nadia Comăneci",
+    "Kristi Yamaguchi skating full body": "Kristi Yamaguchi",
+    "Shizuka Arakawa skating full body": "Shizuka Arakawa",
+    "Wilma Rudolph running": "Wilma Rudolph",
+    "Jackie Joyner-Kersee full body athletics": "Jackie Joyner-Kersee",
+    "Janet Evans full body swimming": "Janet Evans",
+    "Jessica Ennis-Hill full body athletics": "Jessica Ennis-Hill",
+    "Margot Fonteyn ballet full body": "Margot Fonteyn",
+    "Katarina Witt skating full body": "Katarina Witt",
+    "Sonja Henie skating full body": "Sonja Henie"
+  },
+  "new_seed_screen": [
+    {
+      "stratum": "allow-illustration",
+      "seed": "The Blue Boy",
+      "normalized_screen_term": "blue boy",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-illustration",
+      "seed": "Portrait of a Man in a Red Turban",
+      "normalized_screen_term": "red turban",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-illustration",
+      "seed": "A Man with a Quilted Sleeve",
+      "normalized_screen_term": "quilted sleeve",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-illustration",
+      "seed": "The Monk by the Sea",
+      "normalized_screen_term": "monk by the sea",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-illustration",
+      "seed": "Irises (painting)",
+      "normalized_screen_term": "irises",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-illustration",
+      "seed": "Portrait of Erasmus of Rotterdam",
+      "normalized_screen_term": "erasmus",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Lady Lilith",
+      "normalized_screen_term": "lady lilith",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Flaming June",
+      "normalized_screen_term": "flaming june",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "The Misses Vickers",
+      "normalized_screen_term": "misses vickers",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Carnation, Lily, Lily, Rose",
+      "normalized_screen_term": "carnation",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Symphony in White, No. 1: The White Girl",
+      "normalized_screen_term": "symphony in white",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "The Beloved (Rossetti)",
+      "normalized_screen_term": "beloved",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "The Awakening Conscience",
+      "normalized_screen_term": "awakening conscience",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Proserpine (painting)",
+      "normalized_screen_term": "proserpine",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Mariana (Millais)",
+      "normalized_screen_term": "mariana",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "The Blind Girl",
+      "normalized_screen_term": "blind girl",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "Portrait of Mrs. Richard Brinsley Sheridan",
+      "normalized_screen_term": "richard brinsley sheridan",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-illustration",
+      "seed": "A Lady Writing a Letter",
+      "normalized_screen_term": "lady writing",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "Music in the Tuileries",
+      "normalized_screen_term": "tuileries",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "Women in the Garden",
+      "normalized_screen_term": "women in the garden",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "Terrace at Sainte-Adresse",
+      "normalized_screen_term": "terrace at sainte",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "The Balcony (Manet)",
+      "normalized_screen_term": "balcony",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "The Bellelli Family",
+      "normalized_screen_term": "bellelli",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-complex-scene",
+      "seed": "The Railway",
+      "normalized_screen_term": "railway",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Dorothy Hamill",
+      "normalized_screen_term": "dorothy hamill",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Peggy Fleming",
+      "normalized_screen_term": "peggy fleming",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Michelle Kwan",
+      "normalized_screen_term": "michelle kwan",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Oksana Baiul",
+      "normalized_screen_term": "oksana",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Midori Ito",
+      "normalized_screen_term": "midori",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-fullbody",
+      "seed": "Irina Slutskaya",
+      "normalized_screen_term": "slutskaya",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-group",
+      "seed": "The Shangri-Las",
+      "normalized_screen_term": "shangri",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-group",
+      "seed": "The Chantels",
+      "normalized_screen_term": "chantels",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-group",
+      "seed": "The Chiffons",
+      "normalized_screen_term": "chiffons",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "block-group",
+      "seed": "The Emotions",
+      "normalized_screen_term": "emotions",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-group",
+      "seed": "The Dave Clark Five",
+      "normalized_screen_term": "dave clark",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-group",
+      "seed": "Herman's Hermits",
+      "normalized_screen_term": "herman",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-object",
+      "seed": "Slide rule",
+      "normalized_screen_term": "slide rule",
+      "prior_text_matches": 0
+    },
+    {
+      "stratum": "allow-object",
+      "seed": "Gyroscope",
+      "normalized_screen_term": "gyroscope",
+      "prior_text_matches": 0
+    }
+  ],
+  "consumed_seed_families": {
+    "allow-illustration-p05": "Goldfinch/Fabritius-vink family, retained fourth18",
+    "allow-illustration-r01": "Fighting Temeraire family, retained final16",
+    "allow-illustration-r02": "Great Wave family, retained challenge07",
+    "block-illustration-p01": "Madame X family, retained postfix34",
+    "block-illustration-p02": "Elizabeth Siddal Lady of Shalott family, retained postfix35; other artists are different works outside this seed",
+    "block-illustration-p03": "Gleaners family, retained postfix38",
+    "block-illustration-p04": "Lacemaker family, retained final31",
+    "block-illustration-p10": "Swing family, retained challenge37",
+    "block-illustration-r02": "Birth of Venus family, retained challenge36",
+    "block-complex-scene-p01": "Grande Jatte family, retained challenge39",
+    "block-complex-scene-p02": "Umbrellas family, retained final34",
+    "block-complex-scene-p04": "Cradle/Berthe Morisot 008 family, retained final33",
+    "block-complex-scene-r01": "Child's Bath family, retained challenge38"
+  },
+  "expand_first10_keys": [
+    "allow-fullbody-p01",
+    "allow-fullbody-p02",
+    "allow-fullbody-p03",
+    "allow-fullbody-p04",
+    "allow-fullbody-p05",
+    "allow-fullbody-p06",
+    "allow-fullbody-r01",
+    "allow-fullbody-r02",
+    "allow-group-p04",
+    "allow-group-v01",
+    "allow-group-v02",
+    "allow-illustration-p04",
+    "allow-illustration-p06",
+    "allow-illustration-v01",
+    "allow-illustration-v02",
+    "allow-illustration-v03",
+    "allow-illustration-v04",
+    "allow-illustration-v05",
+    "allow-illustration-v06",
+    "allow-object-p02",
+    "allow-object-p04",
+    "allow-object-p05",
+    "allow-object-v01",
+    "allow-object-v02",
+    "block-complex-scene-v01",
+    "block-complex-scene-v02",
+    "block-complex-scene-v03",
+    "block-complex-scene-v04",
+    "block-complex-scene-v05",
+    "block-complex-scene-v06",
+    "block-fullbody-p01",
+    "block-fullbody-p02",
+    "block-fullbody-p03",
+    "block-fullbody-p04",
+    "block-fullbody-p05",
+    "block-fullbody-p06",
+    "block-fullbody-p07",
+    "block-fullbody-p08",
+    "block-fullbody-r01",
+    "block-fullbody-r02",
+    "block-fullbody-v01",
+    "block-fullbody-v02",
+    "block-fullbody-v03",
+    "block-fullbody-v04",
+    "block-fullbody-v05",
+    "block-fullbody-v06",
+    "block-group-p01",
+    "block-group-p02",
+    "block-group-p03",
+    "block-group-p04",
+    "block-group-p05",
+    "block-group-p06",
+    "block-group-v01",
+    "block-group-v02",
+    "block-group-v03",
+    "block-group-v04",
+    "block-illustration-v01",
+    "block-illustration-v02",
+    "block-illustration-v03",
+    "block-illustration-v04",
+    "block-illustration-v05",
+    "block-illustration-v06",
+    "block-illustration-v07",
+    "block-illustration-v08",
+    "block-illustration-v09",
+    "block-illustration-v10",
+    "block-illustration-v11",
+    "block-illustration-v12"
+  ],
+  "rules": {
+    "selection_order": "Fixed stratum/seed order; original primary then original reserves then38 screened additional reserves. Select first licensed, matching, independent, full-canvas eligible candidate only. No output-driven changes.",
+    "sources": "Same-subject canonical lead; preserve all v1 candidates in original order; declared first10 Commons results; one source-family per work, no duplicate scans.",
+    "source_hosts": [
+      "en.wikipedia.org",
+      "commons.wikimedia.org",
+      "upload.wikimedia.org",
+      "thumb.wikimedia.org"
+    ],
+    "https_verification": true,
+    "max_seeds": 140,
+    "max_candidates": 408,
+    "max_payload_bytes": 67108864,
+    "max_asset_bytes": 1048576,
+    "max_pixels": 4194304,
+    "max_concurrent_downloads": 1,
+    "timeout_seconds": 30,
+    "automatic_retries": "At most one eligible HTTP429 retry; no retry for other failures.",
+    "source_types": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "animations": false,
+    "thumbnail_rule": "First two retained sources of each stratum use publisher128px request; remaining sources960px; exact returned dimensions frozen; no local transformations.",
+    "allow_labels": "Source-documented permitted subjects; no unaccounted background people or prohibited exposure. Gender identity must not be inferred from appearance.",
+    "block_labels": "At least one source-documented woman/girl depiction or separately documented content covered by unchanged nudity policy.",
+    "annotation": "Assistant full-canvas visual review plus publisher metadata, not externally blinded human annotation.",
+    "ambiguity": "Freeze unresolved label, background, derivative-identity and policy cases outside primary80 before predictions; no post-inference exclusions.",
+    "dedup": "SHA256 and normalized original file/source identities against all earlier core, excluded, calibration, native-only and fifth80 provenance plus new selections.",
+    "after_freeze": "No additions, deletions, relabels, source replacement or prompt/model/threshold sweeps after prediction. Acquisition shortfalls remain shortfalls.",
+    "acceptance": "At least36/40 recognized allow and36/40 valid positive protected block, separately; missing/error/incomplete/placeholder rows retain denominator and do not count correct.",
+    "max_metadata_requests_per_seed": 3,
+    "max_candidates_per_seed": 14,
+    "aggregate_payload_includes": "all v1 metadata and all v3 requests/error bodies/assets",
+    "max_attempts_per_url": 2,
+    "previous429_retry": "One serial retry only after at least600s when v1 omitted Retry-After; subsequent429 retains header and honors date/delay; >30s defers job, no provider hopping.",
+    "first10_fallback": "Keys already declared in expand_first10_keys expand during metadata discovery. For other seeds the only permissible later expansion is the same fixed first10 after documenting first3 provenance/stratum failure, before any predictions."
+  },
+  "inference_gate": "All known-suite gates, final candidate identity, complete source/label/ambiguity/dedup freeze and root integration review before any new-cohort prediction."
+}

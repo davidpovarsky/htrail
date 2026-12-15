@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T22:19:08.302207+00:00",
+  "rows": [
+    {
+      "label": "idle_sigterm",
+      "idle_only": true,
+      "exit": 0,
+      "client_exit": null,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": null,
+      "hold_after_stop": null,
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 0,
+        "elapsed_ms": 3,
+        "epoch_id": "43ac01962f3844a09c4a8f505e4ba8e9",
+        "handler_tasks_cancelled": 0,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 0,
+        "native_waits_completed": 1,
+        "native_waits_requested": 1,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2148250,
+        "schema": 1,
+        "started_unix": 1795904180.2130766,
+        "success": true,
+        "utc": "2026-11-28T22:16:21.254861+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "idle_sigint",
+      "idle_only": true,
+      "exit": 0,
+      "client_exit": null,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": null,
+      "hold_after_stop": null,
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 0,
+        "elapsed_ms": 3,
+        "epoch_id": "01c96b5e5e6f4f6fbfc7512fb3196e45",
+        "handler_tasks_cancelled": 0,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 0,
+        "native_waits_completed": 1,
+        "native_waits_requested": 1,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2148524,
+        "schema": 1,
+        "started_unix": 1795904189.9300559,
+        "success": true,
+        "utc": "2026-11-28T22:16:30.939915+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigterm_1",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 85,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9602,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 11,
+        "epoch_id": "9bb1b782d5b94f479551860ad7cdbb5a",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2149138,
+        "schema": 1,
+        "started_unix": 1795904198.5291634,
+        "success": true,
+        "utc": "2026-11-28T22:16:43.074721+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigint_1",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 75,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8703,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 24,
+        "epoch_id": "f27dae287a6e447d90c139ae81e1919f",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2149988,
+        "schema": 1,
+        "started_unix": 1795904217.8363438,
+        "success": true,
+        "utc": "2026-11-28T22:17:02.146982+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigterm_2",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 81,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9551,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 52,
+        "epoch_id": "95e5bae007b64faa97202150d711dfbb",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2150937,
+        "schema": 1,
+        "started_unix": 1795904235.4393644,
+        "success": true,
+        "utc": "2026-11-28T22:17:19.717196+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigint_2",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 62,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 4,
+          "dns_failure": 3,
+          "dns_success": 1,
+          "http_failure": 3,
+          "http_success": 1
+        },
+        "elapsed_ms": 9530,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 13,
+        "epoch_id": "a135ee6ce00046eaa539d0acff5b3739",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2151727,
+        "schema": 1,
+        "started_unix": 1795904253.7515996,
+        "success": true,
+        "utc": "2026-11-28T22:17:37.979274+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigterm_3",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 63,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8688,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 68,
+        "epoch_id": "808031a2944545d9a4fb29e77a1973d4",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2152650,
+        "schema": 1,
+        "started_unix": 1795904272.538379,
+        "success": true,
+        "utc": "2026-11-28T22:17:56.832187+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    },
+    {
+      "label": "active_sigint_3",
+      "idle_only": false,
+      "exit": 0,
+      "client_exit": 0,
+      "forced": false,
+      "reaped": true,
+      "active_before_stop": {
+        "client_alive": true,
+        "tcp_clients": 1,
+        "udp_clients": 10,
+        "hold": {
+          "counts": {
+            "cycles": 1,
+            "dns_failure": 0,
+            "dns_success": 1,
+            "http_failure": 0,
+            "http_success": 1
+          },
+          "elapsed_ms": 74,
+          "tls_verification_disabled": false
+        }
+      },
+      "hold_after_stop": {
+        "counts": {
+          "cycles": 5,
+          "dns_failure": 4,
+          "dns_success": 1,
+          "http_failure": 4,
+          "http_success": 1
+        },
+        "elapsed_ms": 8732,
+        "tls_verification_disabled": false
+      },
+      "native_lifecycle": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "connections_start": 11,
+        "elapsed_ms": 49,
+        "epoch_id": "b68c258c34d94fb9b2130e4b9de8bc4d",
+        "handler_tasks_cancelled": 11,
+        "listeners_closed": 1,
+        "loop_running": true,
+        "native_servers": 1,
+        "native_streams": 11,
+        "native_waits_completed": 12,
+        "native_waits_requested": 12,
+        "pending_tasks": 0,
+        "phase": "stopped",
+        "pid": 2153473,
+        "schema": 1,
+        "started_unix": 1795904290.7281973,
+        "success": true,
+        "utc": "2026-11-28T22:18:15.127367+00:00",
+        "wait_errors": 0
+      },
+      "harness_error": null
+    }
+  ],
+  "owned_processes_remaining": [],
+  "candidate_apport_files": [],
+  "runtime_core_files": []
+}

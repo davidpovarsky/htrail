@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:35:09.936415+00:00",
+  "base": "478ab6030bb8677266d6764c5567b9d8b950eeb8",
+  "passed": true,
+  "cases": 71,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "sources": {
+    "tools/filter-quality/downstream/process_pool.py": "56adab819c7f506797d774e1d6b8946358d589b1ae26a08c1132e312ca846141",
+    "tools/filter-quality/check_process_recovery.py": "85ddb3e711aadc2ff021867626d1b0c3859fe23dde2758a7672721e94fa50b11",
+    "tools/filter-quality/tests/recovery_pipeline_worker.py": "8175b438d4b926fc48668b7cb81eacd316aa51bf67e56df3bed99bd986ea57de",
+    "tools/filter-quality/check_process_bounds.py": "db4795be27347b29e07acda667ca75a2e254fdf77e601b2449babf6699412d90",
+    "tools/filter-quality/check_queue_admission.py": "45628d226f7a27512a93eb861c97dcdceb06046809a5ab9cf92dde65e088f8e3",
+    "docs/validation/PROCESS_POOL_RECOVERY_2026-11-28.md": "789d82e29cc01194a91fd573c5131e6f68c2fb35c0b64621cde485a538ed79f4"
+  },
+  "suites": [
+    {
+      "receipt": "process-recovery-v1.json",
+      "cases": 8,
+      "passed": true,
+      "sha256": "62393025c6b3ee1652b8cfcc6e9359564f1c6d1d17f3b6f665e8eb9cfe9f7233"
+    },
+    {
+      "receipt": "process-bounds-v7-regression.json",
+      "cases": 12,
+      "passed": true,
+      "sha256": "3e80d395242a7aadb827ecf94d33c71db5c4143ee45c5fb46807e64c9aaeb5a9"
+    },
+    {
+      "receipt": "queue-admission-v7.json",
+      "cases": 11,
+      "passed": true,
+      "sha256": "701a74225d4689b951d05f950f1bc339fb86cf1271cc5d8469184100b1698c50"
+    },
+    {
+      "receipt": "http-network-admission-v7.json",
+      "cases": 40,
+      "passed": true,
+      "sha256": "01c68c8b845b08f2f5328de5195f0ca327083ea5d60f3825dbd3cc01b42ac42f"
+    }
+  ],
+  "integration_gate": "Fresh full-model browser cancellation -> idle readiness recovery -> native WebKit remains for the integration owner"
+}

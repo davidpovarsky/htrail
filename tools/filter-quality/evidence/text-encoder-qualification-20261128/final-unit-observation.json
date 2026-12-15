@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-28T21:57:32.274693+00:00",
+  "before_stop": "MainPID=0\nResult=success\nExecMainStartTimestamp=Sat 2026-11-28 21:55:30 UTC\nExecMainExitTimestamp=Sat 2026-11-28 21:55:43 UTC\nMemoryPeak=9355264\nCPUUsageNSec=6269601000\nActiveState=active\nSubState=exited\n",
+  "stopped_owned_exited_unit": {
+    "rc": 0,
+    "stderr": ""
+  }
+}

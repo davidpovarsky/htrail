@@ -1,0 +1,252 @@
+{"event": "forward-start", "index": 0, "model": "person_detector_official_decoded.onnx", "request_id": null, "frame": null, "cancellable_options": false}
+{"event": "forward-terminal", "index": 0, "row": {"model": "person_detector_official_decoded.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 42.40819299593568, "cpu_ms": 69.49738399999994}}
+{"event": "forward-start", "index": 1, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": null, "frame": null, "cancellable_options": false}
+{"event": "forward-terminal", "index": 1, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 260.344868991524, "cpu_ms": 484.25042699999966}}
+{"event": "forward-start", "index": 2, "model": "nudenet320n.onnx", "request_id": null, "frame": null, "cancellable_options": false}
+{"event": "forward-terminal", "index": 2, "row": {"model": "nudenet320n.onnx", "request_id": null, "frame": null, "completed": true, "wall_ms": 43.37914800271392, "cpu_ms": 74.03180799999998}}
+{"event": "forward-start", "index": 3, "model": "nudenet320n.onnx", "request_id": 1, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 3, "row": {"model": "nudenet320n.onnx", "request_id": 1, "frame": 0, "completed": true, "wall_ms": 50.53250398486853, "cpu_ms": 86.70457799999997}}
+{"event": "forward-start", "index": 4, "model": "person_detector_official_decoded.onnx", "request_id": 1, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 4, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 1, "frame": 0, "completed": true, "wall_ms": 41.717247979249805, "cpu_ms": 67.99140299999974}}
+{"event": "forward-start", "index": 5, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 1, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 5, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 1, "frame": 0, "completed": false, "wall_ms": 15.126242011319846, "cpu_ms": 24.742507000000025, "native_exception_type": "Fail", "run_options_terminated_on_error": true}}
+{"event": "forward-start", "index": 6, "model": "nudenet320n.onnx", "request_id": 2, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 6, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 0, "completed": true, "wall_ms": 46.0262710112147, "cpu_ms": 79.38907800000017}}
+{"event": "forward-start", "index": 7, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 7, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 0, "completed": true, "wall_ms": 41.46491299616173, "cpu_ms": 64.88200800000055}}
+{"event": "forward-start", "index": 8, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 8, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 0, "completed": true, "wall_ms": 266.1557639949024, "cpu_ms": 493.9720149999998}}
+{"event": "forward-start", "index": 9, "model": "nudenet320n.onnx", "request_id": 2, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 9, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 1, "completed": true, "wall_ms": 34.50807899935171, "cpu_ms": 59.686164000000375}}
+{"event": "forward-start", "index": 10, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 10, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 1, "completed": true, "wall_ms": 46.0336179821752, "cpu_ms": 71.19702500000002}}
+{"event": "forward-start", "index": 11, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 11, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 1, "completed": true, "wall_ms": 324.4001689890865, "cpu_ms": 595.3942130000005}}
+{"event": "forward-start", "index": 12, "model": "nudenet320n.onnx", "request_id": 2, "frame": 2, "cancellable_options": true}
+{"event": "forward-terminal", "index": 12, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 2, "completed": true, "wall_ms": 44.132746988907456, "cpu_ms": 74.49594100000034}}
+{"event": "forward-start", "index": 13, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 2, "cancellable_options": true}
+{"event": "forward-terminal", "index": 13, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 2, "completed": true, "wall_ms": 53.97240800084546, "cpu_ms": 85.78522100000008}}
+{"event": "forward-start", "index": 14, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 2, "cancellable_options": true}
+{"event": "forward-terminal", "index": 14, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 2, "completed": true, "wall_ms": 294.7577089944389, "cpu_ms": 549.6404940000001}}
+{"event": "forward-start", "index": 15, "model": "nudenet320n.onnx", "request_id": 2, "frame": 3, "cancellable_options": true}
+{"event": "forward-terminal", "index": 15, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 3, "completed": true, "wall_ms": 36.56895097810775, "cpu_ms": 62.177295000000576}}
+{"event": "forward-start", "index": 16, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 3, "cancellable_options": true}
+{"event": "forward-terminal", "index": 16, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 3, "completed": true, "wall_ms": 28.059839009074494, "cpu_ms": 46.99224400000013}}
+{"event": "forward-start", "index": 17, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 3, "cancellable_options": true}
+{"event": "forward-terminal", "index": 17, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 3, "completed": true, "wall_ms": 328.20247299969196, "cpu_ms": 613.951321}}
+{"event": "forward-start", "index": 18, "model": "nudenet320n.onnx", "request_id": 2, "frame": 4, "cancellable_options": true}
+{"event": "forward-terminal", "index": 18, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 4, "completed": true, "wall_ms": 35.02413400565274, "cpu_ms": 59.72277900000034}}
+{"event": "forward-start", "index": 19, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 4, "cancellable_options": true}
+{"event": "forward-terminal", "index": 19, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 4, "completed": true, "wall_ms": 26.78595797624439, "cpu_ms": 45.100045000000755}}
+{"event": "forward-start", "index": 20, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 4, "cancellable_options": true}
+{"event": "forward-terminal", "index": 20, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 4, "completed": true, "wall_ms": 218.7703480012715, "cpu_ms": 412.02610099999947}}
+{"event": "forward-start", "index": 21, "model": "nudenet320n.onnx", "request_id": 2, "frame": 5, "cancellable_options": true}
+{"event": "forward-terminal", "index": 21, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 5, "completed": true, "wall_ms": 31.157838995568454, "cpu_ms": 53.06498200000043}}
+{"event": "forward-start", "index": 22, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 5, "cancellable_options": true}
+{"event": "forward-terminal", "index": 22, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 5, "completed": true, "wall_ms": 29.673307988559827, "cpu_ms": 50.43340199999946}}
+{"event": "forward-start", "index": 23, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 5, "cancellable_options": true}
+{"event": "forward-terminal", "index": 23, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 5, "completed": true, "wall_ms": 232.11112600984052, "cpu_ms": 434.13352399999997}}
+{"event": "forward-start", "index": 24, "model": "nudenet320n.onnx", "request_id": 2, "frame": 6, "cancellable_options": true}
+{"event": "forward-terminal", "index": 24, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 6, "completed": true, "wall_ms": 37.745957990409806, "cpu_ms": 62.92111099999964}}
+{"event": "forward-start", "index": 25, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 6, "cancellable_options": true}
+{"event": "forward-terminal", "index": 25, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 6, "completed": true, "wall_ms": 29.75919799064286, "cpu_ms": 48.926949000000164}}
+{"event": "forward-start", "index": 26, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 6, "cancellable_options": true}
+{"event": "forward-terminal", "index": 26, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 6, "completed": true, "wall_ms": 261.8481210083701, "cpu_ms": 486.79917100000125}}
+{"event": "forward-start", "index": 27, "model": "nudenet320n.onnx", "request_id": 2, "frame": 7, "cancellable_options": true}
+{"event": "forward-terminal", "index": 27, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 7, "completed": true, "wall_ms": 41.032098000869155, "cpu_ms": 67.11148800000011}}
+{"event": "forward-start", "index": 28, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 7, "cancellable_options": true}
+{"event": "forward-terminal", "index": 28, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 7, "completed": true, "wall_ms": 36.733731016283855, "cpu_ms": 60.59473899999901}}
+{"event": "forward-start", "index": 29, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 7, "cancellable_options": true}
+{"event": "forward-terminal", "index": 29, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 7, "completed": true, "wall_ms": 234.03428701567464, "cpu_ms": 443.88608399999896}}
+{"event": "forward-start", "index": 30, "model": "nudenet320n.onnx", "request_id": 2, "frame": 8, "cancellable_options": true}
+{"event": "forward-terminal", "index": 30, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 8, "completed": true, "wall_ms": 35.838055977365, "cpu_ms": 59.551037000000306}}
+{"event": "forward-start", "index": 31, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 8, "cancellable_options": true}
+{"event": "forward-terminal", "index": 31, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 8, "completed": true, "wall_ms": 41.40127400751226, "cpu_ms": 69.10972699999895}}
+{"event": "forward-start", "index": 32, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 8, "cancellable_options": true}
+{"event": "forward-terminal", "index": 32, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 8, "completed": true, "wall_ms": 342.16752101201564, "cpu_ms": 642.348342}}
+{"event": "forward-start", "index": 33, "model": "nudenet320n.onnx", "request_id": 2, "frame": 9, "cancellable_options": true}
+{"event": "forward-terminal", "index": 33, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 9, "completed": true, "wall_ms": 46.048437972785905, "cpu_ms": 82.22849500000073}}
+{"event": "forward-start", "index": 34, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 9, "cancellable_options": true}
+{"event": "forward-terminal", "index": 34, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 9, "completed": true, "wall_ms": 39.59660601685755, "cpu_ms": 67.91813399999924}}
+{"event": "forward-start", "index": 35, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 9, "cancellable_options": true}
+{"event": "forward-terminal", "index": 35, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 9, "completed": true, "wall_ms": 335.4429430037271, "cpu_ms": 638.6803820000005}}
+{"event": "forward-start", "index": 36, "model": "nudenet320n.onnx", "request_id": 2, "frame": 10, "cancellable_options": true}
+{"event": "forward-terminal", "index": 36, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 10, "completed": true, "wall_ms": 50.86653199396096, "cpu_ms": 91.66780700000032}}
+{"event": "forward-start", "index": 37, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 10, "cancellable_options": true}
+{"event": "forward-terminal", "index": 37, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 10, "completed": true, "wall_ms": 40.65180799807422, "cpu_ms": 72.6343749999998}}
+{"event": "forward-start", "index": 38, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 10, "cancellable_options": true}
+{"event": "forward-terminal", "index": 38, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 10, "completed": true, "wall_ms": 361.39072201331146, "cpu_ms": 673.9754569999992}}
+{"event": "forward-start", "index": 39, "model": "nudenet320n.onnx", "request_id": 2, "frame": 11, "cancellable_options": true}
+{"event": "forward-terminal", "index": 39, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 11, "completed": true, "wall_ms": 48.49541198927909, "cpu_ms": 84.51269000000039}}
+{"event": "forward-start", "index": 40, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 11, "cancellable_options": true}
+{"event": "forward-terminal", "index": 40, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 11, "completed": true, "wall_ms": 39.78515099151991, "cpu_ms": 68.7674549999997}}
+{"event": "forward-start", "index": 41, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 11, "cancellable_options": true}
+{"event": "forward-terminal", "index": 41, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 11, "completed": true, "wall_ms": 329.7303229919635, "cpu_ms": 620.804403000001}}
+{"event": "forward-start", "index": 42, "model": "nudenet320n.onnx", "request_id": 2, "frame": 12, "cancellable_options": true}
+{"event": "forward-terminal", "index": 42, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 12, "completed": true, "wall_ms": 31.82944399304688, "cpu_ms": 53.84828600000091}}
+{"event": "forward-start", "index": 43, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 12, "cancellable_options": true}
+{"event": "forward-terminal", "index": 43, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 12, "completed": true, "wall_ms": 27.61652201297693, "cpu_ms": 46.81132199999993}}
+{"event": "forward-start", "index": 44, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 12, "cancellable_options": true}
+{"event": "forward-terminal", "index": 44, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 12, "completed": true, "wall_ms": 255.03948901314288, "cpu_ms": 481.95941200000016}}
+{"event": "forward-start", "index": 45, "model": "nudenet320n.onnx", "request_id": 2, "frame": 13, "cancellable_options": true}
+{"event": "forward-terminal", "index": 45, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 13, "completed": true, "wall_ms": 42.76353100431152, "cpu_ms": 74.4372809999998}}
+{"event": "forward-start", "index": 46, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 13, "cancellable_options": true}
+{"event": "forward-terminal", "index": 46, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 13, "completed": true, "wall_ms": 45.80586199881509, "cpu_ms": 77.12360800000084}}
+{"event": "forward-start", "index": 47, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 13, "cancellable_options": true}
+{"event": "forward-terminal", "index": 47, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 13, "completed": true, "wall_ms": 213.79750297637656, "cpu_ms": 408.28686799999934}}
+{"event": "forward-start", "index": 48, "model": "nudenet320n.onnx", "request_id": 2, "frame": 14, "cancellable_options": true}
+{"event": "forward-terminal", "index": 48, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 14, "completed": true, "wall_ms": 34.238819003803656, "cpu_ms": 60.71584300000055}}
+{"event": "forward-start", "index": 49, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 14, "cancellable_options": true}
+{"event": "forward-terminal", "index": 49, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 14, "completed": true, "wall_ms": 35.00621599960141, "cpu_ms": 60.16637199999941}}
+{"event": "forward-start", "index": 50, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 14, "cancellable_options": true}
+{"event": "forward-terminal", "index": 50, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 14, "completed": true, "wall_ms": 216.96100200642832, "cpu_ms": 408.71463500000084}}
+{"event": "forward-start", "index": 51, "model": "nudenet320n.onnx", "request_id": 2, "frame": 15, "cancellable_options": true}
+{"event": "forward-terminal", "index": 51, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 15, "completed": true, "wall_ms": 32.719172013457865, "cpu_ms": 55.377699000001}}
+{"event": "forward-start", "index": 52, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 15, "cancellable_options": true}
+{"event": "forward-terminal", "index": 52, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 15, "completed": true, "wall_ms": 32.542417000513524, "cpu_ms": 56.025705999999786}}
+{"event": "forward-start", "index": 53, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 15, "cancellable_options": true}
+{"event": "forward-terminal", "index": 53, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 15, "completed": true, "wall_ms": 213.06837000884116, "cpu_ms": 407.4700359999994}}
+{"event": "forward-start", "index": 54, "model": "nudenet320n.onnx", "request_id": 2, "frame": 16, "cancellable_options": true}
+{"event": "forward-terminal", "index": 54, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 16, "completed": true, "wall_ms": 36.000719002913684, "cpu_ms": 61.79553599999821}}
+{"event": "forward-start", "index": 55, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 16, "cancellable_options": true}
+{"event": "forward-terminal", "index": 55, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 16, "completed": true, "wall_ms": 26.056752016302198, "cpu_ms": 44.40222600000254}}
+{"event": "forward-start", "index": 56, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 16, "cancellable_options": true}
+{"event": "forward-terminal", "index": 56, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 16, "completed": true, "wall_ms": 230.43711698846892, "cpu_ms": 432.5853419999994}}
+{"event": "forward-start", "index": 57, "model": "nudenet320n.onnx", "request_id": 2, "frame": 17, "cancellable_options": true}
+{"event": "forward-terminal", "index": 57, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 17, "completed": true, "wall_ms": 35.91841901652515, "cpu_ms": 62.610110000001384}}
+{"event": "forward-start", "index": 58, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 17, "cancellable_options": true}
+{"event": "forward-terminal", "index": 58, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 17, "completed": true, "wall_ms": 27.204877987969667, "cpu_ms": 45.70467499999964}}
+{"event": "forward-start", "index": 59, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 17, "cancellable_options": true}
+{"event": "forward-terminal", "index": 59, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 17, "completed": true, "wall_ms": 224.04010701575316, "cpu_ms": 419.58533400000067}}
+{"event": "forward-start", "index": 60, "model": "nudenet320n.onnx", "request_id": 2, "frame": 18, "cancellable_options": true}
+{"event": "forward-terminal", "index": 60, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 18, "completed": true, "wall_ms": 43.49779000040144, "cpu_ms": 77.82409600000051}}
+{"event": "forward-start", "index": 61, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 18, "cancellable_options": true}
+{"event": "forward-terminal", "index": 61, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 18, "completed": true, "wall_ms": 27.864991017850116, "cpu_ms": 46.06032399999904}}
+{"event": "forward-start", "index": 62, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 18, "cancellable_options": true}
+{"event": "forward-terminal", "index": 62, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 18, "completed": true, "wall_ms": 204.21618898399174, "cpu_ms": 391.31094800000096}}
+{"event": "forward-start", "index": 63, "model": "nudenet320n.onnx", "request_id": 2, "frame": 19, "cancellable_options": true}
+{"event": "forward-terminal", "index": 63, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 19, "completed": true, "wall_ms": 32.05644100671634, "cpu_ms": 53.99452600000032}}
+{"event": "forward-start", "index": 64, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 19, "cancellable_options": true}
+{"event": "forward-terminal", "index": 64, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 19, "completed": true, "wall_ms": 29.173860006267205, "cpu_ms": 49.086642000002456}}
+{"event": "forward-start", "index": 65, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 19, "cancellable_options": true}
+{"event": "forward-terminal", "index": 65, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 19, "completed": true, "wall_ms": 208.74984600231983, "cpu_ms": 397.1544570000027}}
+{"event": "forward-start", "index": 66, "model": "nudenet320n.onnx", "request_id": 2, "frame": 20, "cancellable_options": true}
+{"event": "forward-terminal", "index": 66, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 20, "completed": true, "wall_ms": 31.005444994661957, "cpu_ms": 54.13833400000101}}
+{"event": "forward-start", "index": 67, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 20, "cancellable_options": true}
+{"event": "forward-terminal", "index": 67, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 20, "completed": true, "wall_ms": 25.723924016347155, "cpu_ms": 43.376712000000595}}
+{"event": "forward-start", "index": 68, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 20, "cancellable_options": true}
+{"event": "forward-terminal", "index": 68, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 20, "completed": true, "wall_ms": 211.64918399881572, "cpu_ms": 399.3259699999996}}
+{"event": "forward-start", "index": 69, "model": "nudenet320n.onnx", "request_id": 2, "frame": 21, "cancellable_options": true}
+{"event": "forward-terminal", "index": 69, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 21, "completed": true, "wall_ms": 33.31411900580861, "cpu_ms": 57.0432409999988}}
+{"event": "forward-start", "index": 70, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 21, "cancellable_options": true}
+{"event": "forward-terminal", "index": 70, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 21, "completed": true, "wall_ms": 26.342288008891046, "cpu_ms": 44.693045999999015}}
+{"event": "forward-start", "index": 71, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 21, "cancellable_options": true}
+{"event": "forward-terminal", "index": 71, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 21, "completed": true, "wall_ms": 221.3755490083713, "cpu_ms": 412.89536300000054}}
+{"event": "forward-start", "index": 72, "model": "nudenet320n.onnx", "request_id": 2, "frame": 22, "cancellable_options": true}
+{"event": "forward-terminal", "index": 72, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 22, "completed": true, "wall_ms": 39.41577402292751, "cpu_ms": 66.14781299999706}}
+{"event": "forward-start", "index": 73, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 22, "cancellable_options": true}
+{"event": "forward-terminal", "index": 73, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 22, "completed": true, "wall_ms": 31.034923973493278, "cpu_ms": 51.56036300000011}}
+{"event": "forward-start", "index": 74, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 22, "cancellable_options": true}
+{"event": "forward-terminal", "index": 74, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 22, "completed": true, "wall_ms": 228.27998900902458, "cpu_ms": 430.27358400000185}}
+{"event": "forward-start", "index": 75, "model": "nudenet320n.onnx", "request_id": 2, "frame": 23, "cancellable_options": true}
+{"event": "forward-terminal", "index": 75, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 23, "completed": true, "wall_ms": 41.13228802452795, "cpu_ms": 69.04572299999856}}
+{"event": "forward-start", "index": 76, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 23, "cancellable_options": true}
+{"event": "forward-terminal", "index": 76, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 23, "completed": true, "wall_ms": 26.845686021260917, "cpu_ms": 45.79266300000029}}
+{"event": "forward-start", "index": 77, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 23, "cancellable_options": true}
+{"event": "forward-terminal", "index": 77, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 23, "completed": true, "wall_ms": 245.31015800312161, "cpu_ms": 461.74339100000236}}
+{"event": "forward-start", "index": 78, "model": "nudenet320n.onnx", "request_id": 2, "frame": 24, "cancellable_options": true}
+{"event": "forward-terminal", "index": 78, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 24, "completed": true, "wall_ms": 36.97700798511505, "cpu_ms": 63.16786400000041}}
+{"event": "forward-start", "index": 79, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 24, "cancellable_options": true}
+{"event": "forward-terminal", "index": 79, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 24, "completed": true, "wall_ms": 35.4796200117562, "cpu_ms": 56.06209699999809}}
+{"event": "forward-start", "index": 80, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 24, "cancellable_options": true}
+{"event": "forward-terminal", "index": 80, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 24, "completed": true, "wall_ms": 365.2150639973115, "cpu_ms": 674.5848790000011}}
+{"event": "forward-start", "index": 81, "model": "nudenet320n.onnx", "request_id": 2, "frame": 25, "cancellable_options": true}
+{"event": "forward-terminal", "index": 81, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 25, "completed": true, "wall_ms": 56.10416000126861, "cpu_ms": 98.14681699999994}}
+{"event": "forward-start", "index": 82, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 25, "cancellable_options": true}
+{"event": "forward-terminal", "index": 82, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 25, "completed": true, "wall_ms": 47.98681702231988, "cpu_ms": 70.40698799999845}}
+{"event": "forward-start", "index": 83, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 25, "cancellable_options": true}
+{"event": "forward-terminal", "index": 83, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 25, "completed": true, "wall_ms": 339.30064499145374, "cpu_ms": 615.2130820000003}}
+{"event": "forward-start", "index": 84, "model": "nudenet320n.onnx", "request_id": 2, "frame": 26, "cancellable_options": true}
+{"event": "forward-terminal", "index": 84, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 26, "completed": true, "wall_ms": 36.63216801942326, "cpu_ms": 63.401979000001774}}
+{"event": "forward-start", "index": 85, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 26, "cancellable_options": true}
+{"event": "forward-terminal", "index": 85, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 26, "completed": true, "wall_ms": 52.20324301626533, "cpu_ms": 82.58574499999938}}
+{"event": "forward-start", "index": 86, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 26, "cancellable_options": true}
+{"event": "forward-terminal", "index": 86, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 26, "completed": true, "wall_ms": 301.38677000650205, "cpu_ms": 555.5502339999982}}
+{"event": "forward-start", "index": 87, "model": "nudenet320n.onnx", "request_id": 2, "frame": 27, "cancellable_options": true}
+{"event": "forward-terminal", "index": 87, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 27, "completed": true, "wall_ms": 43.20865101180971, "cpu_ms": 72.0884770000012}}
+{"event": "forward-start", "index": 88, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 27, "cancellable_options": true}
+{"event": "forward-terminal", "index": 88, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 27, "completed": true, "wall_ms": 49.17917100829072, "cpu_ms": 81.29618699999952}}
+{"event": "forward-start", "index": 89, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 27, "cancellable_options": true}
+{"event": "forward-terminal", "index": 89, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 27, "completed": true, "wall_ms": 346.31976098171435, "cpu_ms": 629.5432289999994}}
+{"event": "forward-start", "index": 90, "model": "nudenet320n.onnx", "request_id": 2, "frame": 28, "cancellable_options": true}
+{"event": "forward-terminal", "index": 90, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 28, "completed": true, "wall_ms": 57.193756016204134, "cpu_ms": 93.99637499999969}}
+{"event": "forward-start", "index": 91, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 28, "cancellable_options": true}
+{"event": "forward-terminal", "index": 91, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 28, "completed": true, "wall_ms": 63.41813600738533, "cpu_ms": 104.105165}}
+{"event": "forward-start", "index": 92, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 28, "cancellable_options": true}
+{"event": "forward-terminal", "index": 92, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 28, "completed": true, "wall_ms": 308.78558501717634, "cpu_ms": 561.4094119999997}}
+{"event": "forward-start", "index": 93, "model": "nudenet320n.onnx", "request_id": 2, "frame": 29, "cancellable_options": true}
+{"event": "forward-terminal", "index": 93, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 29, "completed": true, "wall_ms": 40.5117119953502, "cpu_ms": 71.26446899999905}}
+{"event": "forward-start", "index": 94, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 29, "cancellable_options": true}
+{"event": "forward-terminal", "index": 94, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 29, "completed": true, "wall_ms": 60.23394598742016, "cpu_ms": 97.61873400000098}}
+{"event": "forward-start", "index": 95, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 29, "cancellable_options": true}
+{"event": "forward-terminal", "index": 95, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 29, "completed": true, "wall_ms": 398.1528089789208, "cpu_ms": 693.7102939999988}}
+{"event": "forward-start", "index": 96, "model": "nudenet320n.onnx", "request_id": 2, "frame": 30, "cancellable_options": true}
+{"event": "forward-terminal", "index": 96, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 30, "completed": true, "wall_ms": 70.35295199602842, "cpu_ms": 105.8692360000002}}
+{"event": "forward-start", "index": 97, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 30, "cancellable_options": true}
+{"event": "forward-terminal", "index": 97, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 30, "completed": true, "wall_ms": 54.31496998062357, "cpu_ms": 81.69271599999917}}
+{"event": "forward-start", "index": 98, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 30, "cancellable_options": true}
+{"event": "forward-terminal", "index": 98, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 30, "completed": true, "wall_ms": 352.264169981936, "cpu_ms": 626.2645389999975}}
+{"event": "forward-start", "index": 99, "model": "nudenet320n.onnx", "request_id": 2, "frame": 31, "cancellable_options": true}
+{"event": "forward-terminal", "index": 99, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 31, "completed": true, "wall_ms": 52.15879701427184, "cpu_ms": 84.3106270000007}}
+{"event": "forward-start", "index": 100, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 31, "cancellable_options": true}
+{"event": "forward-terminal", "index": 100, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 31, "completed": true, "wall_ms": 43.3251759968698, "cpu_ms": 70.9556950000021}}
+{"event": "forward-start", "index": 101, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 31, "cancellable_options": true}
+{"event": "forward-terminal", "index": 101, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 31, "completed": true, "wall_ms": 283.870935003506, "cpu_ms": 521.5212240000006}}
+{"event": "forward-start", "index": 102, "model": "nudenet320n.onnx", "request_id": 2, "frame": 32, "cancellable_options": true}
+{"event": "forward-terminal", "index": 102, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 32, "completed": true, "wall_ms": 44.74460001802072, "cpu_ms": 76.77094800000006}}
+{"event": "forward-start", "index": 103, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 32, "cancellable_options": true}
+{"event": "forward-terminal", "index": 103, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 32, "completed": true, "wall_ms": 50.93657202087343, "cpu_ms": 85.28078300000175}}
+{"event": "forward-start", "index": 104, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 32, "cancellable_options": true}
+{"event": "forward-terminal", "index": 104, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 32, "completed": true, "wall_ms": 337.8492850170005, "cpu_ms": 629.4299549999992}}
+{"event": "forward-start", "index": 105, "model": "nudenet320n.onnx", "request_id": 2, "frame": 33, "cancellable_options": true}
+{"event": "forward-terminal", "index": 105, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 33, "completed": true, "wall_ms": 51.02953701862134, "cpu_ms": 85.36061300000242}}
+{"event": "forward-start", "index": 106, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 33, "cancellable_options": true}
+{"event": "forward-terminal", "index": 106, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 33, "completed": true, "wall_ms": 52.71023200475611, "cpu_ms": 81.55558200000002}}
+{"event": "forward-start", "index": 107, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 33, "cancellable_options": true}
+{"event": "forward-terminal", "index": 107, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 33, "completed": true, "wall_ms": 419.2985200206749, "cpu_ms": 726.5471130000024}}
+{"event": "forward-start", "index": 108, "model": "nudenet320n.onnx", "request_id": 2, "frame": 34, "cancellable_options": true}
+{"event": "forward-terminal", "index": 108, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 34, "completed": true, "wall_ms": 38.400363991968334, "cpu_ms": 65.28300499999773}}
+{"event": "forward-start", "index": 109, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 34, "cancellable_options": true}
+{"event": "forward-terminal", "index": 109, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 34, "completed": true, "wall_ms": 39.61717398487963, "cpu_ms": 63.09725299999869}}
+{"event": "forward-start", "index": 110, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 34, "cancellable_options": true}
+{"event": "forward-terminal", "index": 110, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 34, "completed": true, "wall_ms": 231.82489900500514, "cpu_ms": 433.7082059999986}}
+{"event": "forward-start", "index": 111, "model": "nudenet320n.onnx", "request_id": 2, "frame": 35, "cancellable_options": true}
+{"event": "forward-terminal", "index": 111, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 35, "completed": true, "wall_ms": 39.91069001494907, "cpu_ms": 71.07883299999784}}
+{"event": "forward-start", "index": 112, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 35, "cancellable_options": true}
+{"event": "forward-terminal", "index": 112, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 35, "completed": true, "wall_ms": 39.90881101344712, "cpu_ms": 69.66742399999859}}
+{"event": "forward-start", "index": 113, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 35, "cancellable_options": true}
+{"event": "forward-terminal", "index": 113, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 35, "completed": true, "wall_ms": 321.13253901479766, "cpu_ms": 599.5353889999997}}
+{"event": "forward-start", "index": 114, "model": "nudenet320n.onnx", "request_id": 2, "frame": 36, "cancellable_options": true}
+{"event": "forward-terminal", "index": 114, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 36, "completed": true, "wall_ms": 40.45588700682856, "cpu_ms": 67.57525600000136}}
+{"event": "forward-start", "index": 115, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 36, "cancellable_options": true}
+{"event": "forward-terminal", "index": 115, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 36, "completed": true, "wall_ms": 32.83963102148846, "cpu_ms": 54.17250500000037}}
+{"event": "forward-start", "index": 116, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 36, "cancellable_options": true}
+{"event": "forward-terminal", "index": 116, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 36, "completed": true, "wall_ms": 233.88286799308844, "cpu_ms": 441.93206500000315}}
+{"event": "forward-start", "index": 117, "model": "nudenet320n.onnx", "request_id": 2, "frame": 37, "cancellable_options": true}
+{"event": "forward-terminal", "index": 117, "row": {"model": "nudenet320n.onnx", "request_id": 2, "frame": 37, "completed": true, "wall_ms": 45.8760580222588, "cpu_ms": 76.33131400000082}}
+{"event": "forward-start", "index": 118, "model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 37, "cancellable_options": true}
+{"event": "forward-terminal", "index": 118, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 2, "frame": 37, "completed": true, "wall_ms": 31.534904992440715, "cpu_ms": 52.41863999999907}}
+{"event": "forward-start", "index": 119, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 37, "cancellable_options": true}
+{"event": "forward-terminal", "index": 119, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 2, "frame": 37, "completed": true, "wall_ms": 297.41822299547493, "cpu_ms": 556.0242780000024}}
+{"event": "forward-start", "index": 120, "model": "nudenet320n.onnx", "request_id": 3, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 120, "row": {"model": "nudenet320n.onnx", "request_id": 3, "frame": 0, "completed": true, "wall_ms": 49.32170099345967, "cpu_ms": 86.4660339999972}}
+{"event": "forward-start", "index": 121, "model": "person_detector_official_decoded.onnx", "request_id": 3, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 121, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 3, "frame": 0, "completed": true, "wall_ms": 32.09447700646706, "cpu_ms": 53.661075000000835}}
+{"event": "forward-start", "index": 122, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 3, "frame": 0, "cancellable_options": true}
+{"event": "forward-terminal", "index": 122, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 3, "frame": 0, "completed": true, "wall_ms": 234.91669099894352, "cpu_ms": 441.3934740000016}}
+{"event": "forward-start", "index": 123, "model": "nudenet320n.onnx", "request_id": 3, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 123, "row": {"model": "nudenet320n.onnx", "request_id": 3, "frame": 1, "completed": true, "wall_ms": 46.13712301943451, "cpu_ms": 82.86383899999805}}
+{"event": "forward-start", "index": 124, "model": "person_detector_official_decoded.onnx", "request_id": 3, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 124, "row": {"model": "person_detector_official_decoded.onnx", "request_id": 3, "frame": 1, "completed": true, "wall_ms": 39.88967402256094, "cpu_ms": 69.70808299999476}}
+{"event": "forward-start", "index": 125, "model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 3, "frame": 1, "cancellable_options": true}
+{"event": "forward-terminal", "index": 125, "row": {"model": "official_mobileclip2_s2_image_encoder.onnx", "request_id": 3, "frame": 1, "completed": true, "wall_ms": 255.7244100025855, "cpu_ms": 467.3171519999997}}

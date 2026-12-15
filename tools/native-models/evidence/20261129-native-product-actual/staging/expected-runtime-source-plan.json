@@ -1,0 +1,1984 @@
+{
+  "schema": 1,
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "runtimeFiles": [
+    {
+      "path": "Package.resolved",
+      "gitBlob": "5068e7f81a5c751e9c5ff798f6b4e8969d4e7e83",
+      "sha256": "fa869fcaf1ce81c2850bb0b303ca12ab9ea409b8304f32b153623f411ec2195c",
+      "bytes": 2295
+    },
+    {
+      "path": "Package.swift",
+      "gitBlob": "2a51b69282854796695c50faff258e27683b10a7",
+      "sha256": "904986ec446a0e3f2ac9ea77f8b2212057dccd1820a59b85ea46a637a1ede2bd",
+      "bytes": 1927
+    },
+    {
+      "path": "Sources/HTTrail/HTTrailApp.swift",
+      "gitBlob": "a98ed8dd8f014d11e699609270361e35cea270e5",
+      "sha256": "f1dcd74cf658a8f8325bdd93f6b53947ccd686ebed2bcf3ee262a5d1b25b1f02",
+      "bytes": 1885
+    },
+    {
+      "path": "Sources/HTTrail/Views/CaptureView.swift",
+      "gitBlob": "e4328a89741c84267329b1db2f39b71fc9def3c4",
+      "sha256": "d23475177dcc82b283eb7d73859096ee60c3591a698593d501d9d97487ac61bb",
+      "bytes": 23178
+    },
+    {
+      "path": "Sources/HTTrail/Views/ComposeView.swift",
+      "gitBlob": "de19c07835e085477279a80fce01ace674059b64",
+      "sha256": "fc5aa1b5f5e4ba6c0849e2b815a79978cfbb8d025723fe3917e1d52546796f0b",
+      "bytes": 33486
+    },
+    {
+      "path": "Sources/HTTrail/Views/HTMLPreview.swift",
+      "gitBlob": "0e4f0dd3561ddae71219f07c37ff821b0627693f",
+      "sha256": "1a1e61b28b78126f6be9b74a07895c526ef6b755737b188e6c86984f89a14a80",
+      "bytes": 1736
+    },
+    {
+      "path": "Sources/HTTrail/Views/RealtimeView.swift",
+      "gitBlob": "e00956a57a8f2441bf0e3b2b90a5d2bc6c4eee60",
+      "sha256": "ad63894d9b76066609754398a890080fcd36d04b4b98adee908cabfe1d6a8e05",
+      "bytes": 14698
+    },
+    {
+      "path": "Sources/HTTrail/Views/RootView.swift",
+      "gitBlob": "fffaa6f1f9d5c971eee77bcf221412537f60a894",
+      "sha256": "62512e616fba45dba7912bb0e687fa6b8af6fd4941d224d38201929f7097261e",
+      "bytes": 49187
+    },
+    {
+      "path": "Sources/HTTrail/Views/RulesView.swift",
+      "gitBlob": "f6f51973f68baf6aaedc8b2d67010d2aedf398e3",
+      "sha256": "f5e4306e6c830fd984d6361e53220be38043133a42700717046860a84ace3c89",
+      "bytes": 27371
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/BodyEncoding.swift",
+      "gitBlob": "20830bc34140326dc9accca63bcbad39b9e089bc",
+      "sha256": "bbefdb29707c3bb91a478b1d23b44e4845e6ef7f2b6471fbfb40ca05f0923911",
+      "bytes": 5090
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/CodeGenerator.swift",
+      "gitBlob": "7806f062243e2208a72ee62ead2db91dee03e238",
+      "sha256": "ae7bca2f7d112b68318dc0982188d57d8b5736348a31d045984af9afe994b945",
+      "bytes": 4043
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/CurlConverter.swift",
+      "gitBlob": "4dfa1b715c262c97e8d57efa2ecf40bc4f140e57",
+      "sha256": "7d17858c5b7118ab33a7bc2a0bb5c3f40e94b434effc291e2ad9df815945e90c",
+      "bytes": 22907
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/Importers.swift",
+      "gitBlob": "6a3f20081fd43bb0e1e9b7ddd005a147c8a6b630",
+      "sha256": "a472fb06e00deba2cd41b988315ce597ca0b83a6ac01ae842dae49a12256542f",
+      "bytes": 30459
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/RequestRunner.swift",
+      "gitBlob": "43c50029a39b9e868fb6f422e1426ad2aebcb008",
+      "sha256": "a0e4593bb85c52945274e44e8e1674bde07d75568563f647c99697f687ca2521",
+      "bytes": 15412
+    },
+    {
+      "path": "Sources/HTTrailCore/APIClient/ScriptRunner.swift",
+      "gitBlob": "91b7715d923d67c881085a3f8f2263c7dcf1cce2",
+      "sha256": "5942e36d8a9a17676c70c58de6ea3469e6f28c7e04ed9fc98820ccc4369bd7f2",
+      "bytes": 6812
+    },
+    {
+      "path": "Sources/HTTrailCore/AppGroup.swift",
+      "gitBlob": "6e46d3e8b1518a68994440cd1bf4c45933bfbb4b",
+      "sha256": "7820e27c14bfd29bb970aba7338a86573aa0042b40bf57a44922624105614b9c",
+      "bytes": 1241
+    },
+    {
+      "path": "Sources/HTTrailCore/AppPaths.swift",
+      "gitBlob": "5949d68cc95e2f326fcd624c908db9ae9a5e40b3",
+      "sha256": "2fd54d96c80bbebd3c3672cc2ece929812723a53a52c88d5b7c8b9d1aebe9ab0",
+      "bytes": 1500
+    },
+    {
+      "path": "Sources/HTTrailCore/CATrustProbe.swift",
+      "gitBlob": "434acdc64ec64663a103d1103fd2850e6af3ae26",
+      "sha256": "a4715c8e1e6ffe6141f9acb4f29afbb205a5564eaf9d46ac75ad68d1d7b39349",
+      "bytes": 4445
+    },
+    {
+      "path": "Sources/HTTrailCore/CertificateAuthority.swift",
+      "gitBlob": "7260e2aa0709727971a6cfd2ef143a4987ce442f",
+      "sha256": "1756d6a0ea0c6b0e26c8948eaafee2777eb2e4e66aeb8f87966445af44f6cf02",
+      "bytes": 8796
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/BonjourService.swift",
+      "gitBlob": "587edf2adc3c0d23c1639cfd685c4c962ca3d872",
+      "sha256": "d1a9df5039c028750ef3237d7dcc6a8647c9c62bd34c67f46b4e2811a3e5875d",
+      "bytes": 6442
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift",
+      "gitBlob": "8bbec2dea5e83b9f9ee5a2a76a521815fb800521",
+      "sha256": "2caec049ff46132a319d14bbafe346279b9efae69887e63f6fb2b55092cd8016",
+      "bytes": 5713
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift",
+      "gitBlob": "1d760eb2178688f6f09d63ff39295a4fb9264a96",
+      "sha256": "15e1101dd71da5eadc89cd2cab25b796a96e1cb57fc2f42b9a5259d502506027",
+      "bytes": 1311
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/CaptureTarget.swift",
+      "gitBlob": "02be03fcc5e644be490f4ecb0ffec13726c11c5b",
+      "sha256": "dffa6ac152773c96e5dddc1827645e7e0937e1fb9221b7b95983bc851b03e93f",
+      "bytes": 758
+    },
+    {
+      "path": "Sources/HTTrailCore/Discovery/PairingServer.swift",
+      "gitBlob": "ee721c0067495468bd01bd9b474cdeecae3b70e1",
+      "sha256": "17d6fa19b43988308afa7f3b0340ca3e0ebdb0be1f33eeec5aedfdce492f1236",
+      "bytes": 5885
+    },
+    {
+      "path": "Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift",
+      "gitBlob": "5a98ea3c0584041dc1dea05e562f8ce0af8ba74c",
+      "sha256": "20fb662bc7f10bdbdd4e12510159a1dbb1eb4910e940ed6a36be1747dabb307b",
+      "bytes": 704
+    },
+    {
+      "path": "Sources/HTTrailCore/Export/HARExporter.swift",
+      "gitBlob": "102981840fba0b438cfbd0b3336347aba2588e9a",
+      "sha256": "efe45c40fa13295379e16a345f4bdf31cc523723358691c479dd7bc45fea7262",
+      "bytes": 2778
+    },
+    {
+      "path": "Sources/HTTrailCore/LocalNetwork.swift",
+      "gitBlob": "87d472bdd34440e7dbd18c78092adad0420ad5b8",
+      "sha256": "ef2eabf32a55ababae32235924ea08319530edb0e47697b316fbb0b9880de711",
+      "bytes": 1470
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/CaptureSession.swift",
+      "gitBlob": "eb414da2ab6115d0d56baa3ec9c577dff6c23ee3",
+      "sha256": "f2ca4c04f599967542a10f4f91c79d22edfb68d55ec317cc64b441435caa7c6d",
+      "bytes": 1271
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/Flow.swift",
+      "gitBlob": "a338d62bec691d34e600ba3cdf36e4246ae1d841",
+      "sha256": "fbda15c830d710e6437d77ca60995a7b2710e037a0e1b6cd201908c1ebd8f5de",
+      "bytes": 6380
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/ImageSniffer.swift",
+      "gitBlob": "51eee57b316b25e0c1426418bc41257fe3d07042",
+      "sha256": "178ac275112954d653ec14e3221877e7e0f39f40b574259df373a62dce8f4660",
+      "bytes": 4176
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/ResourceType.swift",
+      "gitBlob": "f3afd941a6331599221f8ded503f5f05d2300549",
+      "sha256": "77aad0a2aecb4cd3c14089bdd4d8aef0980b4d1be5c95e4d28c74ff3bbed40fe",
+      "bytes": 2539
+    },
+    {
+      "path": "Sources/HTTrailCore/Model/Workspace.swift",
+      "gitBlob": "67145fece7d18427857d736d3c0fc992930ab356",
+      "sha256": "111fb9073e2cebc54f885d3e1e6cd02a2f526d1873605e1728729d2890199034",
+      "bytes": 3953
+    },
+    {
+      "path": "Sources/HTTrailCore/Persistence/CaptureSessionStore.swift",
+      "gitBlob": "7b559ed6399d78cdc362b2f02cdc4dc02c534acd",
+      "sha256": "acc1666f93baddcb28d0d3efaee8124d61b7c50bdb69a7b4fa4f1b98fa0bcaee",
+      "bytes": 5893
+    },
+    {
+      "path": "Sources/HTTrailCore/Persistence/JSONStore.swift",
+      "gitBlob": "213c53fa87c00426130f3320b313ae926eacc8df",
+      "sha256": "ba261c42876462917b36c5974e32a3453024b7975559aae03e4b8e0f5c3cab21",
+      "bytes": 1003
+    },
+    {
+      "path": "Sources/HTTrailCore/ProfileGenerator.swift",
+      "gitBlob": "3d726fa81afdc1a5b387d671610fa29b07244bfb",
+      "sha256": "0bbe25d8afbce25b31a0de6bf6fc41cd9915a9302255688dde35f1b1eda7ee03",
+      "bytes": 7040
+    },
+    {
+      "path": "Sources/HTTrailCore/ProfileHTTPServer.swift",
+      "gitBlob": "396597b4a2e8b9c0f0b6162ab60ebc838ede5815",
+      "sha256": "099146903f104a11644d10986e051484f419f0787eeb4721ddcf50385db9b7f5",
+      "bytes": 3012
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift",
+      "gitBlob": "497f864aedfeca67cc9c1bccafc42793dc794812",
+      "sha256": "258b5de5d80608b216ff93f3673845b3a2db9f6bf546c6e4835296ff2d88618f",
+      "bytes": 36316
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/GlueHandler.swift",
+      "gitBlob": "343252eccf8fd16600381080a362744475ac95a8",
+      "sha256": "cfd6500c3c2af07777d6001652c0eca9fa23ca29914ae4b7577e64740091fc41",
+      "bytes": 2571
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/InterceptEngine.swift",
+      "gitBlob": "dec2b3ebfb6b28f1e97347b9d7581742fd82e4d7",
+      "sha256": "853fe18278ab5df2147ba669bbed0a461c38b6051c7de3bce42907ecb0b21b45",
+      "bytes": 22767
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyHandlers.swift",
+      "gitBlob": "a37f8b9a8913566dffd04e95656e6fd0729664c5",
+      "sha256": "169d3fb9840f0de8c03d2b788ae9f29885529b3be51d813b3b268cb6233425d6",
+      "bytes": 16060
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift",
+      "gitBlob": "6825067579b6865f77c0faad6dd06fcbf0a33961",
+      "sha256": "a6c0727e6a5ca98f9dded6ed6b4cd7e908587605a087cb78c6624f6edd2afe3f",
+      "bytes": 2120
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/ProxyServer.swift",
+      "gitBlob": "d083cf19daae427f0050d8d00cde27ddfb3d00e6",
+      "sha256": "b90ed826fea960eff220613e52b4ab1282008252d11b63877f084e5e85c1a6e5",
+      "bytes": 10898
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift",
+      "gitBlob": "4e95dbfe0b59c47adf850169cc52f54481442144",
+      "sha256": "9f2194eaa6640b1d2ab5230dfa6e001dc697b3b7c3afc5a931a38ef3a633bb8b",
+      "bytes": 26027
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift",
+      "gitBlob": "839778a04a00280869f1087a48d830b612c993e1",
+      "sha256": "84efc220ee9f0d8a239208a1fb6c822eec0c0dec76260488d7f75c2c0af9e86d",
+      "bytes": 4428
+    },
+    {
+      "path": "Sources/HTTrailCore/Proxy/WebSocketProxy.swift",
+      "gitBlob": "84fedcb3a000f86536a2e4440feb7e647caea010",
+      "sha256": "4f96f680453fb7522fa4efda0100e72971a18653f94d8f34632e3f13e2a2380b",
+      "bytes": 18983
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/MQTTClient.swift",
+      "gitBlob": "81bf4384cbbae36fb95bdceceaffa47b31c36021",
+      "sha256": "c9224820e7f95badb7e5f1a27f49a5c7ea1b6cf0798e59707a6fc259ac668961",
+      "bytes": 8561
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/RealtimeTestServer.swift",
+      "gitBlob": "d129a41c6468386a9460273a72cc817efe116097",
+      "sha256": "18270cbac7d793da145560d2a8f27b7af20e16f4dd438c6082f511283e508a5c",
+      "bytes": 20006
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/RealtimeURLSession.swift",
+      "gitBlob": "8fc44788b8ab66ab15eb04d3998d398b4747216c",
+      "sha256": "ee643176f86c80ca809a30c836fe4d9b8fba174ca9d5051da7e98515c0c9c993",
+      "bytes": 847
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/SSEClient.swift",
+      "gitBlob": "63170b1c287bdea3415d1ae28655bc5c16947b5b",
+      "sha256": "0fcc65e849e9e5b0548ef4c1d7a75c589d7e3627a1e16439fe0139737b20883b",
+      "bytes": 3495
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/SocketIOClient.swift",
+      "gitBlob": "6ab6ccd8a858f615e5927fb0a3b9e9a059c4d74d",
+      "sha256": "4fea8b561e116db0cd0c47128b21ca86da8228705a60e8f2f841d9b71d5ac47e",
+      "bytes": 8007
+    },
+    {
+      "path": "Sources/HTTrailCore/Realtime/WebSocketClient.swift",
+      "gitBlob": "faf80b3e91796a2d0d1818dc163a8a5e5020784c",
+      "sha256": "d4e96175c0a4a5b3f622acbd1411c0c370081bcd1ad9f24f8b5b5f5cca4430de",
+      "bytes": 3357
+    },
+    {
+      "path": "Sources/HTTrailCore/SharedConfigStore.swift",
+      "gitBlob": "5477fe6e80aec53eefdc6efe8749c910e85579b6",
+      "sha256": "714e13d4946221d3e74e5fb66b0b5fb1adb06d8381262141c42e784df978fad3",
+      "bytes": 5024
+    },
+    {
+      "path": "Sources/HTTrailCore/SharedFlowStore.swift",
+      "gitBlob": "d94378c7da3b5339c51ffdc99a5268340c15213e",
+      "sha256": "0b262db81536e4645dece4effc0da982ffcfae210bca3d82fca17d1bdab8385c",
+      "bytes": 3176
+    },
+    {
+      "path": "Sources/HTTrailCore/SystemProxyController.swift",
+      "gitBlob": "3b836bbb8aea3bebb4850b15da22432f650ecda3",
+      "sha256": "238bb506ed18d4c0bf30d736014bf836b08173b13e0a81fa53370950dc12dde6",
+      "bytes": 7431
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/AppModel.swift",
+      "gitBlob": "f465fb5b4c4330a169b6d81b6c57d219b6fcfda2",
+      "sha256": "454c923e36c0a2d67d1587e37ead23aeda11e8ba3e104b54de54ef08b235c092",
+      "bytes": 85312
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/ExportSupport.swift",
+      "gitBlob": "ebda25c6ba9433fa9deb550918905880fced6dd8",
+      "sha256": "8a531425e8e287e8ce3ab4e97d1ea96aeb3b03280a90fc58e0a1cb71021ce1ba",
+      "bytes": 3078
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/HexViewer.swift",
+      "gitBlob": "17c81a229cf59a45e5871b4134b8f07ecd752701",
+      "sha256": "0d63555fa931896aa40a170b4339d6976852eda4d49990b2cc97d75e8c00ed7c",
+      "bytes": 5382
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/SessionComponents.swift",
+      "gitBlob": "fb030d0783da872fdb41e90f9a610783cb03c18e",
+      "sha256": "5b46de325ba3a331203723161cb22a63e808cfce3c2f77ab47ddc865ea810ca1",
+      "bytes": 3042
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/SharedComponents.swift",
+      "gitBlob": "55e01451551958de8d4c9ff3b641a4f1bf3bd618",
+      "sha256": "f59c336c8288cc5fb8269ca9c471a068738aae9272a42c7c73a8295d80ed8411",
+      "bytes": 37771
+    },
+    {
+      "path": "Sources/HTTrailCore/UI/Theme.swift",
+      "gitBlob": "61488c3ff0f3d1b4d6c7353c86a318bf81d74aaa",
+      "sha256": "94e81c9741871cf877a2d7ca95a2cd362c54075c9e7bb9b9210a402ef068021b",
+      "bytes": 14578
+    },
+    {
+      "path": "iosapp/CLAUDE.md",
+      "gitBlob": "3f18ecd602da52cf049c0a0f36733746810cd2a9",
+      "sha256": "03353427159a7e47633d55a42f67547c337148d4f8d55494730182f3e5d8c10a",
+      "bytes": 6605
+    },
+    {
+      "path": "iosapp/HTTrailiOS.entitlements",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "gitBlob": "fb79c4ad163600207bf886c47c8858736ca14d4d",
+      "sha256": "f4f55540b90b1c868983b88e15ed5f9ce71a51638682d43a0f61ea2cbae80110",
+      "bytes": 23382
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift",
+      "gitBlob": "c9f61d5569ba16d596504f0eb3bf709f3d8187e5",
+      "sha256": "f9028ca26628236aed65d48fb638e1485d1d5c3e665fb448a36d615e12770d49",
+      "bytes": 3412
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "gitBlob": "23712b845ab474c0709c6feba2ff6649c7796953",
+      "sha256": "9ecf839fa57484ce8c435bcfe91189b62321da53639abe6c27c647e3a7a97120",
+      "bytes": 10902
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift",
+      "gitBlob": "6974e3d36415a9c048be900c82fb9585773b1b86",
+      "sha256": "af445c9342b55025a52ae8e10ce6201132808954ab8d122668732366a4137c72",
+      "bytes": 3646
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "gitBlob": "8a9c0ede9721323b2e590b3bafb002bf00df018e",
+      "sha256": "6dcda5724e4f408602512ec6c22e33c385248b64079ce51fbc53993fa1719fe4",
+      "bytes": 13075
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "gitBlob": "45d53e730b87b805c415362180f3abc921836a20",
+      "sha256": "07d84bb237e3eee6d941f5d1020acf7f12948d361494d06435f80adc367bea9d",
+      "bytes": 7372
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeAssets.swift",
+      "gitBlob": "c634d06c3d197872a05b75c2ca312e6ca31c9f7e",
+      "sha256": "46b97ea0c6bce60373e5afb63ee184ee23eaef6da2bca702e069038ffe0ced8a",
+      "bytes": 7477
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "gitBlob": "6da8440e759cd1d6d8740a6d6571a7fa37a47abb",
+      "sha256": "e701c10cb22d952dc5045458ed21b7cc2bf46d703480eb8c8e34d49039a5b6fc",
+      "bytes": 2678
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "gitBlob": "203c2efa1443c756de61bf2bdbd57859a72f3869",
+      "sha256": "d2be2195e67e91087a1b81a8fa888922e25e768ca797f5eddcef33d5ef8e091a",
+      "bytes": 5170
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "gitBlob": "f00c604c05ae2e9dd73cd9e4a1461b043f0635b1",
+      "sha256": "32475ec2f7b3f25bb51718b71f2c1c1697bdc9c14c37dbd423805b5c8c89d74e",
+      "bytes": 6556
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "gitBlob": "d2d24cce1dca0d577a335d7abaa9acc7e1617c36",
+      "sha256": "53965c1ef86e2ad8ac53c6399015673564e7c6eafaa3ddc5259e34e7b406217c",
+      "bytes": 3199
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineYOLOXCore.swift",
+      "gitBlob": "85c0c577172bf8eb64669a6302aed5e80457634a",
+      "sha256": "e666b423646484d5fbead37e50cbf093c8c6ab903a5cc8741e257c052fc39546",
+      "bytes": 10025
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift",
+      "gitBlob": "9ad8e186384672dc40adabde6f7bdbf00d310c5e",
+      "sha256": "5fcc563e94cdcf25a769328aac89d0c10b25d3643320d80cac6de7c4970999c5",
+      "bytes": 1924
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json",
+      "gitBlob": "269960e6f0d071d9cf4d05a03a593398beb918de",
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+      "bytes": 59448
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json",
+      "gitBlob": "89836424f6cbebd27f7afe990c3a7873fcd432be",
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+      "bytes": 4249
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "gitBlob": "f02ded189464ec925a464fd25249d68f08840ace",
+      "sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+      "bytes": 2288
+    },
+    {
+      "path": "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+      "gitBlob": "55beb1eb97ab81dcc4b4ced53bd971d2066847be",
+      "sha256": "39d103147f13fe20d0231bb00046db66eb7f7f8356264cabf133aee1a1ace569",
+      "bytes": 13852
+    },
+    {
+      "path": "iosapp/PacketTunnel/Info.plist",
+      "gitBlob": "dff72c99a31b11ed3119cd388c63305a73e9bda2",
+      "sha256": "b626785f9f4686770f21815f7890b5d9801ea260662dfcf7f805242e2a61f8f3",
+      "bytes": 1035
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnel.entitlements",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnelProvider.swift",
+      "gitBlob": "5521ee162257e0b8b4e0d79214bd11c652c02cad",
+      "sha256": "2ddc7017a7c55669efa58b77584d334cfd8496255b3021a34050f268c8eb308f",
+      "bytes": 15161
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "gitBlob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+      "sha256": "12476ba5a4543d346d8d23e34389cfc1c32becafa094d102955527deb1a30c31",
+      "bytes": 6947
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift",
+      "gitBlob": "ea26c19f955ca0f2c6ab6308d3d15e0cfa50fdb7",
+      "sha256": "530790373a0029c11a1e2f00e84363f69b35cd13b730524347f0509686141166",
+      "bytes": 2334
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift",
+      "gitBlob": "9a9b2a8eeda5297577d8a001170f03485664e811",
+      "sha256": "d20282143e2205e1b5bbc78674ad3ca73054b4e4f036f5b0104c19d63706d8a0",
+      "bytes": 456
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json",
+      "gitBlob": "8157cb7e7fcda64616def52b3e12a5ea73552edd",
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8",
+      "bytes": 1796
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift",
+      "gitBlob": "049faa5b8e86c73b1c63ef87deb8105d76120db6",
+      "sha256": "942f987d7799b3f155d12d1d0a06206df52bcb1be2d7228ce694642495213cf9",
+      "bytes": 6582
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift",
+      "gitBlob": "8761a750a507647f6b05da7e94c8eaf34522b0e0",
+      "sha256": "b49a877c30e5879fa6e20650400b033ac65fde4952963ed63a6ed8d0dd929479",
+      "bytes": 1846
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift",
+      "gitBlob": "4dd2e46cc4b8278587605a0cbff26e3741395dea",
+      "sha256": "a50ffb6ca76b5b3e4db7a8658dea471e420c38230f40318362d897f69c30c81d",
+      "bytes": 4128
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift",
+      "gitBlob": "d461c70727b41861066d12a9e82a13eb5a8a4523",
+      "sha256": "fc228e290246c371d4d473c682b222b7b66e9c9fbfef757cacbf6ddb85fe8d1b",
+      "bytes": 6743
+    },
+    {
+      "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "gitBlob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "bytes": 1432
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "gitBlob": "02295207fbd4ecbc8cbbb5da7881c07c4fb4c514",
+      "sha256": "2aa47f76985f9a7825db837db5082653d22fef478d44a1812dfe2ee4c00b43e4",
+      "bytes": 6533
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "gitBlob": "243865897f1911659ea51b9fc3f7066dd3d2e66f",
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242",
+      "bytes": 4955
+    },
+    {
+      "path": "iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift",
+      "gitBlob": "226817e59fc4aa302d4969ab618ae95ab1bde5bf",
+      "sha256": "872056e437fa4223409e25094de722b8635f3504cf44bb4f80b70d31f27604f3",
+      "bytes": 1774
+    },
+    {
+      "path": "iosapp/RemoteIntegration/App/ImageFilterTabHostView.swift",
+      "gitBlob": "4e23323519bb3fc8e3d22a7b0a00bbe973ea12b2",
+      "sha256": "c1d5252abe18ee63fb11d634499ff8cba2753574dcdab870e03114efed1ae8c5",
+      "bytes": 1091
+    },
+    {
+      "path": "iosapp/RemoteIntegration/Extension/PacketTunnelProvider.swift",
+      "gitBlob": "f7d8f6025a6844f7a7b6d08a7fcfb5b99f0cb563",
+      "sha256": "4724c49e317f9b6bfcb44826d857ebf2ac68872a1ce8f5fd1af40b7be02e480e",
+      "bytes": 1604
+    },
+    {
+      "path": "iosapp/RuntimeHost/RuntimeHostApp.swift",
+      "gitBlob": "bb0e01110fd20d571f4caa5077fdd848dd06105c",
+      "sha256": "e9f626537ffc16f6c7f3197766606891c41cbc68a936ae369b5346f68d429927",
+      "bytes": 527
+    },
+    {
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "gitBlob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "bytes": 31299
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeCorpusReplayTests.swift",
+      "gitBlob": "50a1aa51df5131a401937fbfb237d4071ce50643",
+      "sha256": "763d46aee27f3083b72c3d7a4974db739c38b9dfa08ca38e567fdee0ce94cabb",
+      "bytes": 9618
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeFailureProvenanceTests.swift",
+      "gitBlob": "adb04f551fc1e7326645596c11092564a3940e19",
+      "sha256": "6cc607b68b5915231131e8dd062df4109de2ce2656fa3f20597efe6601e8ade0",
+      "bytes": 18684
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeOriginal240ReplayTests.swift",
+      "gitBlob": "38e5778dc5fcad521637644f8bb0dc287e4d040f",
+      "sha256": "fd84b8ceb2460973dfce20d3a3af97efa7ad77a640ab251f135feb2f10ae4dc0",
+      "bytes": 11656
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "gitBlob": "89a306f5e744a6af6ef58edd77e4ae4c437796c5",
+      "sha256": "1efde403e48cb0fe68a43947215747607ec5305ed975cc2a0b57776be382fec8",
+      "bytes": 14918
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "gitBlob": "493f153299e7d842fd32fa746b01bee29c7deabf",
+      "sha256": "0cb3a096bc7e9ff6508ef59fcfbf40d63502c1b25ef3dd3812021eac184dddc9",
+      "bytes": 11284
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptExperimentSupport.swift",
+      "gitBlob": "f977e2c7c9fb8955a2424b882e5fe0a3b1d5609b",
+      "sha256": "c31a5381d1b9cd5f19b71f7a0f49c70df664aa7a5196d7c4347b9f1a55ae6aad",
+      "bytes": 18725
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+      "gitBlob": "0fac2f770701a1359a1ecf7eb9fc56d94af5ae8e",
+      "sha256": "7660fd8c42161ef14d6d7f8e2ff7d6c208f6d89bc27cd9d36e631140cbe71754",
+      "bytes": 20357
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "gitBlob": "cbb2fc3f4ebece55bb0bfc2dfa649d4977feaa2a",
+      "sha256": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+      "bytes": 21802
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "gitBlob": "e92ae7695a8f4ac9a1d49ce2de7d08357f47af65",
+      "sha256": "a5cb4fbc923a31f89dd58eb9c54f7cf809a90cef48b95146c4f8a443c2013f54",
+      "bytes": 8663
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCore.swift",
+      "gitBlob": "433a0dca5f59f69e4d3ab2425f6c4dcd64fb5a23",
+      "sha256": "a59de80b1eb82f8a8dd89cd2ceeddeccf4992f844edd75fadd65667b43cedcea",
+      "bytes": 14110
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "gitBlob": "a5fde7f70d16c3ef4074a5079773fbe56b6fc479",
+      "sha256": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+      "bytes": 6228
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXReferenceParity.swift",
+      "gitBlob": "0ff037da8876afce7ac1e55d5d8a143826806c11",
+      "sha256": "762f3a4b4d841c04e0d6d449351ec72451ff25f82b754a19b691f5ea041f918a",
+      "bytes": 8190
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeAssetContractTests.swift",
+      "gitBlob": "ce4eceb399ab75a80814b64f8e5437936c68a60c",
+      "sha256": "f7ca8e7e288f0c6711527adaf1c17ad982c6d26641827b8a69f447c37789c4bb",
+      "bytes": 5739
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "gitBlob": "c7939605fcea423f424343522f4c8bd76595d277",
+      "sha256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "bytes": 36716
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeProductReplayTests.swift",
+      "gitBlob": "e2b6e2681717e76bb304d15da1801bbecb75d936",
+      "sha256": "d68b66b6c959859e711ad98fd1067931ee3d55cc9a8260ed06375614e0c64561",
+      "bytes": 22723
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNudeNetDecoderTests.swift",
+      "gitBlob": "7b3790e174f92587034fe72e528513ef011ac258",
+      "sha256": "c966c987d2ea74eed03c64465fecd195f2a9e2ad70717aadfe1c7c96fd9d7fd2",
+      "bytes": 4453
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "gitBlob": "843e432602a643a214e6a5e05a86424791faca1c",
+      "sha256": "d75d1c0a5f3d7c0160438c666a33039c84102c66dd2000b267e26cef5406ae17",
+      "bytes": 14249
+    },
+    {
+      "path": "iosapp/Sources/App.swift",
+      "gitBlob": "07154ee41b0fce6b2b1113278798b8dd7eebdc6e",
+      "sha256": "a1e8dae8a9df72356dcefc2701e4338a4af5cb033dd21a0ae809129bb33d073b",
+      "bytes": 13203
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "gitBlob": "df8b22adf57978d55591d18b9e01e0026e4fa1ae",
+      "sha256": "27aecacf98f513a962dd8d24512d61baf3c36b21f893680714880576e412fc94",
+      "bytes": 175
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "gitBlob": "9221102b4862d5175f926a526b38b620f986d018",
+      "sha256": "83c44bcb5c1aa590ea75fba30affe66af9d9dacd870b4eff026309b4c15739b5",
+      "bytes": 140570
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/Contents.json",
+      "gitBlob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+      "sha256": "80b0b2e5ce5f42d06c9cea0234147e7f2bea58ef205c47ce3a82f0abe4b64465",
+      "bytes": 51
+    },
+    {
+      "path": "iosapp/Sources/CaptureSetupGateView.swift",
+      "gitBlob": "abd703bba46a209bac4a5e13cbdcc9d55751e2fa",
+      "sha256": "249a8a49fe59debb8548beeaaeda9bb61efe19050a04c736c2042d1fbf33f2ae",
+      "bytes": 7197
+    },
+    {
+      "path": "iosapp/Sources/CaptureView.swift",
+      "gitBlob": "3a9a6d9457c210b6b9e590e509f7566440fa3a2c",
+      "sha256": "7fbceee97fec14ceab3186fdfa4aacb25f65fc162e812c587dacd2633a9349c6",
+      "bytes": 31876
+    },
+    {
+      "path": "iosapp/Sources/ComposeView.swift",
+      "gitBlob": "f8e3b761c5289eeeb139e79cca932c02b050cc7e",
+      "sha256": "f31c8c2c70707067b82f547e90406c73b0c910331ce48692ba7296f283105da1",
+      "bytes": 32141
+    },
+    {
+      "path": "iosapp/Sources/ImageFilterTabHostView.swift",
+      "gitBlob": "08f6ab55e5183d75c7119b4eba643fda080421ff",
+      "sha256": "11cf99d844e76ce778518e00b400d0016d30e7ab321fba17f54f2faeb93f7d83",
+      "bytes": 4862
+    },
+    {
+      "path": "iosapp/Sources/PurelineRootConnectionView.swift",
+      "gitBlob": "156474a2c300ddf8574822f9fe2890febb7efc66",
+      "sha256": "e3bcc6dd3507e0373c764ec4cc04098fa05b3b3047d9e62a16166f8c12df0fbc",
+      "bytes": 7146
+    },
+    {
+      "path": "iosapp/Sources/RealtimeView.swift",
+      "gitBlob": "a43db3dc6912972b4ea9bc89df352fb5bf97c7d9",
+      "sha256": "c23863dd805d6e481fb5d5e919f6b90895efcef8ec8c22fb1f150ce45bc88264",
+      "bytes": 9119
+    },
+    {
+      "path": "iosapp/Sources/RulesView.swift",
+      "gitBlob": "37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6",
+      "sha256": "8676d8b95c6bc753aa4234ac26759ae6153a67109d32d182b048d8dfcb4d1700",
+      "bytes": 16767
+    },
+    {
+      "path": "iosapp/Sources/SetupView.swift",
+      "gitBlob": "05e390906fca195070781c58d51a116bb4493538",
+      "sha256": "e688b236fd93fe8f42e6959d0aa3f01dd491f62dd26f89571f4cc3730ef8800d",
+      "bytes": 21520
+    },
+    {
+      "path": "iosapp/Sources/VPNController.swift",
+      "gitBlob": "cbb5566f99619ab3cad5d91ae2a7b59719826448",
+      "sha256": "85fd952f8fc4b6cd75249f8947ae50edd1c3cc25ceddbd193ac20b9f271cc4f7",
+      "bytes": 2116
+    },
+    {
+      "path": "iosapp/Sources/WebPreview.swift",
+      "gitBlob": "2946ca532c3fa42b8802d4ae04ab06a94b75a96b",
+      "sha256": "f2e705d4340dff8c76c0873fc6acccfa890465904b6c561dbc1690c4f50314fe",
+      "bytes": 1550
+    },
+    {
+      "path": "iosapp/UITests/HTTrailFullStackUITests.swift",
+      "gitBlob": "91671fde524fc9cc038cfd9cca87952dab00cf76",
+      "sha256": "6214fd856ca7dcddafe8943f5c525dbe85d4ba3f86a0330197aa98e1c6f01a01",
+      "bytes": 16051
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "gitBlob": "3c64dd1a98a3972428cbb3bdb74a0fbb502a4a16",
+      "sha256": "04f5d450874437e37338ac2aa671d75167b0a5908eb2509b2681e4f767e3b4b8",
+      "bytes": 18096
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "gitBlob": "df8c5ce917c6dc5f371ee83e6a822c23e86be083",
+      "sha256": "2a4935723302a3f960aa0c2aa48119f3a7f072f53d6eaa9e70957e7529e533c3",
+      "bytes": 4415
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "gitBlob": "fdf1a56c059c0c1a9a2748d842744993d1bc870b",
+      "sha256": "4a55de3c387d1bfbd3171a5e44dd7a22877998f488ed724b2a134746d20d5c77",
+      "bytes": 6953
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "gitBlob": "be5ecd24d3bee92b1cd52b24f40342f71f8170e6",
+      "sha256": "c1c964e6861e1b0c67a1f84b9a59f3ef793bca3a865326ca8709cb7aec207b2e",
+      "bytes": 25071
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "gitBlob": "472ec739bf56f7d2ed917c3f9ea97568d0ca9df0",
+      "sha256": "878b63bc0bdfbfae914f92247d32e21c63e5edaa1cde7fbdbeeab0273926ce63",
+      "bytes": 11839
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "gitBlob": "d5da56f37b07dfe84d0bbc4331c513d031e5fd57",
+      "sha256": "5724270386d80175b2a23644f0c01a0f562521aaffdc05e60e68254f52db1d4d",
+      "bytes": 1630
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "gitBlob": "1415441a34f6a0b0295a4fe3733e1961aa2966eb",
+      "sha256": "6e25967944846e88293d7e1d0e767ea609827a26fb065a4c698750bafa191643",
+      "bytes": 255
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "gitBlob": "964e6c1c91571773bc36fd3db55d3e377494a2ab",
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2",
+      "bytes": 3847
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "gitBlob": "db7f04b2d9806fb4e855407e977ec8cded0b5d8f",
+      "sha256": "ec22fe60629dba15ea552b049606bea291e79db52d9e42ca3e12b1fbd2a33779",
+      "bytes": 2205
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "gitBlob": "b554ad7c3b3e307297f9e80aff15f2127d430d75",
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38",
+      "bytes": 10394
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "gitBlob": "c98e106489490a8888edab39abe26060ab970082",
+      "sha256": "4701efe0e18b2e3467ad4ec4da30bfdd63b0d3dcff1b7a3c45444271fab82521",
+      "bytes": 17223
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "gitBlob": "f615dc2726b832aa7bc338210e810f3a939840c8",
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d",
+      "bytes": 8958
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "gitBlob": "96985a0efc72215887ace110c832c4f57b937b76",
+      "sha256": "18a0d08aba041868c2d43a115cf57410c2984e67e00e94695ef61462e95d5dc7",
+      "bytes": 6513
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "gitBlob": "f23e4bf0c875263ace50b172413a5fe92fb3ba42",
+      "sha256": "4bc3dad9f1fe3449d9436dd8240b7665272d36ed6291de69c5ec0b93cb20f7c2",
+      "bytes": 3629
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "gitBlob": "ceb2b898802827d7f87246f99e97772ee3672e61",
+      "sha256": "7d9f48789aa62d5201792805c6eb940ead59ff36dd946314d7d7c5ba9e5409cd",
+      "bytes": 494
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "gitBlob": "645554d05030564eaa5f1c7dbdf076d6bab510cf",
+      "sha256": "5fce5201c1a02c429bfb063ecf07e5d3d47bf168124c8e1651a3237f6a59535a",
+      "bytes": 1053
+    },
+    {
+      "path": "iosapp/project.remote.yml",
+      "gitBlob": "a0802e1e53b52ec9137524a082a41e8d67502afc",
+      "sha256": "d85f0c4d60f10f1749c4c34251ac92d2b4cc47fd18c8afd22d70eccb2ef79ed1",
+      "bytes": 10628
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "gitBlob": "044dbd71a4e1b38d78c4e04f50797d52ed36f5ed",
+      "sha256": "0f9f2d63086a59565977fdd3a633e529d498ab527770d217f84fecdf0ec6f15d",
+      "bytes": 4793
+    },
+    {
+      "path": "iosapp/project.yml",
+      "gitBlob": "caa8ca0479a75394ccad7998933e405a1fd1960c",
+      "sha256": "072e087f2d3e928ec63457e555c400f7d44f55098edfecd71cb983b476f1c87a",
+      "bytes": 18990
+    }
+  ],
+  "vendorGitlink": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+  "generatedInfoExceptionGitBlob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "vendorFiles": [
+    {
+      "path": ".github/workflows/build-desktop-image-filter.yml",
+      "mode": "100644",
+      "gitBlob": "ab12a3f9bda00487636557b02ae3cf0a57e29852",
+      "bytes": 16537
+    },
+    {
+      "path": ".github/workflows/build-unsigned-ipa.yml",
+      "mode": "100644",
+      "gitBlob": "a0f4ec2781ee95f806c4084e033eb8a64868f41c",
+      "bytes": 22503
+    },
+    {
+      "path": ".github/workflows/regenerate-nudenet-model.yml",
+      "mode": "100644",
+      "gitBlob": "be49e507b73b7bd07c9993f87bb3e2ed0a695146",
+      "bytes": 1775
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "gitBlob": "d401a296ecebea53b5067e188b3f45b0a211b8e9",
+      "bytes": 666
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "gitBlob": "86ba5c27f36ca3eb43e7dfd9341599b38ee24c00",
+      "bytes": 12954
+    },
+    {
+      "path": "AI-Image-Classifier.xcodeproj/project.pbxproj",
+      "mode": "100644",
+      "gitBlob": "76757396c79e1f31f85da9c4653c7d74e3cd47af",
+      "bytes": 19021
+    },
+    {
+      "path": "AI-Image-Classifier.xcodeproj/xcuserdata/goutam.xcuserdatad/xcschemes/xcschememanagement.plist",
+      "mode": "100644",
+      "gitBlob": "e17aae03a47b0bcdfd24b2b27cfc41762ae9368a",
+      "bytes": 354
+    },
+    {
+      "path": "AI-Image-Classifier/App/AI_Image_ClassifierApp.swift",
+      "mode": "100644",
+      "gitBlob": "5163dcf6cc85ad4c0c479be38bb2b1ebb9eb7a1d",
+      "bytes": 1377
+    },
+    {
+      "path": "AI-Image-Classifier/Configuration/MobileCLIPPromptConfiguration.swift",
+      "mode": "100644",
+      "gitBlob": "adda5f12335c7543fb9616a0adba0ef06ca7dddf",
+      "bytes": 1297
+    },
+    {
+      "path": "AI-Image-Classifier/Configuration/PersonClassifierConfiguration.swift",
+      "mode": "100644",
+      "gitBlob": "1f92cd6a6d45e453671f4c539c5de9f52a2c6142",
+      "bytes": 404
+    },
+    {
+      "path": "AI-Image-Classifier/LocalServer/APIModels.swift",
+      "mode": "100644",
+      "gitBlob": "96af5c19ef6562d5733325e3e151fc16c2bd3fe0",
+      "bytes": 4191
+    },
+    {
+      "path": "AI-Image-Classifier/LocalServer/HTTPResponse+JSON.swift",
+      "mode": "100644",
+      "gitBlob": "41300bf41d93bfccb66e25740fd64156aba1f895",
+      "bytes": 1044
+    },
+    {
+      "path": "AI-Image-Classifier/LocalServer/LocalInferenceServer.swift",
+      "mode": "100644",
+      "gitBlob": "658e7fea3b3d08ef5d36f9175c8c332eb3ad4b62",
+      "bytes": 17007
+    },
+    {
+      "path": "AI-Image-Classifier/LocalServer/LocalServerView.swift",
+      "mode": "100644",
+      "gitBlob": "6c58cb327e09aa7c9576ef5e66a5e11ddea6a30b",
+      "bytes": 4257
+    },
+    {
+      "path": "AI-Image-Classifier/LocalServer/ServerConfiguration.swift",
+      "mode": "100644",
+      "gitBlob": "9f9841d9d1ae130e21c1120059875c3f933a0059",
+      "bytes": 1027
+    },
+    {
+      "path": "AI-Image-Classifier/Models/ImageSafetyModels.swift",
+      "mode": "100644",
+      "gitBlob": "44170f524b24b1cffa4f5f0fe2cef8ce111234ad",
+      "bytes": 6977
+    },
+    {
+      "path": "AI-Image-Classifier/Models/NudeDetection.swift",
+      "mode": "100644",
+      "gitBlob": "12817ba915ddec6a331e9a0afa37b96064404878",
+      "bytes": 1638
+    },
+    {
+      "path": "AI-Image-Classifier/Models/NudeNet320n.labels.json",
+      "mode": "100644",
+      "gitBlob": "0df56f3a7acdfec4d96d0d8e3a0bc47dfdbccc93",
+      "bytes": 498
+    },
+    {
+      "path": "AI-Image-Classifier/Models/NudeNet320n.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+      "mode": "100644",
+      "gitBlob": "8ef5de446de44f4d1dea6d09006adb83d221794a",
+      "bytes": 121725
+    },
+    {
+      "path": "AI-Image-Classifier/Models/NudeNet320n.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+      "mode": "100644",
+      "gitBlob": "e9484226d6754232aafa87e5c547bf73aea0a8ad",
+      "bytes": 6039528
+    },
+    {
+      "path": "AI-Image-Classifier/Models/NudeNet320n.mlpackage/Manifest.json",
+      "mode": "100644",
+      "gitBlob": "fa95b8402d39bfa214dca20e3f7145285a6ec9a3",
+      "bytes": 617
+    },
+    {
+      "path": "AI-Image-Classifier/Models/PersonClassification.swift",
+      "mode": "100644",
+      "gitBlob": "50291f26da0fdd6320263b53eefb98a25931e4eb",
+      "bytes": 3080
+    },
+    {
+      "path": "AI-Image-Classifier/Models/PredictionResult.swift",
+      "mode": "100644",
+      "gitBlob": "f4b003cca402c39682d9bd6c749a70952b0f2d2e",
+      "bytes": 444
+    },
+    {
+      "path": "AI-Image-Classifier/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "mode": "100644",
+      "gitBlob": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+      "bytes": 123
+    },
+    {
+      "path": "AI-Image-Classifier/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "mode": "100644",
+      "gitBlob": "2305880107db52fdcc2a49e2cd1cd14ced699c85",
+      "bytes": 607
+    },
+    {
+      "path": "AI-Image-Classifier/Resources/Assets.xcassets/Contents.json",
+      "mode": "100644",
+      "gitBlob": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "bytes": 63
+    },
+    {
+      "path": "AI-Image-Classifier/Services/CameraService.swift",
+      "mode": "100644",
+      "gitBlob": "fba5805d628b44f5316d9e97731affac87c99c02",
+      "bytes": 2511
+    },
+    {
+      "path": "AI-Image-Classifier/Services/CoreMLService.swift",
+      "mode": "100644",
+      "gitBlob": "51dd05e50c949099ac6c71f3d386fda87f5489e3",
+      "bytes": 6797
+    },
+    {
+      "path": "AI-Image-Classifier/Services/DetectionMappingService.swift",
+      "mode": "100644",
+      "gitBlob": "6fda27ec1948fccb402375a869bb5491067b9ade",
+      "bytes": 1415
+    },
+    {
+      "path": "AI-Image-Classifier/Services/DetectionMergeService.swift",
+      "mode": "100644",
+      "gitBlob": "4a5a88354cbd8d8469ef1e63b5d65cce92970894",
+      "bytes": 3626
+    },
+    {
+      "path": "AI-Image-Classifier/Services/DiagnosticLogService.swift",
+      "mode": "100644",
+      "gitBlob": "bdd79a5a5b6cc9080fe934d0a477e211886eb037",
+      "bytes": 13428
+    },
+    {
+      "path": "AI-Image-Classifier/Services/HumanDetectionService.swift",
+      "mode": "100644",
+      "gitBlob": "51365eab72d61897e82d713a2bf60b002d93b011",
+      "bytes": 1781
+    },
+    {
+      "path": "AI-Image-Classifier/Services/ImageSafetyPipelineService.swift",
+      "mode": "100644",
+      "gitBlob": "f6620f5ccd20f9bf2b789b7723ed0a083527ea41",
+      "bytes": 19105
+    },
+    {
+      "path": "AI-Image-Classifier/Services/MobileCLIPService.swift",
+      "mode": "100644",
+      "gitBlob": "65a26359f433b2a97c019bd0a503280a432dcda5",
+      "bytes": 20903
+    },
+    {
+      "path": "AI-Image-Classifier/Services/NudityFilterPolicy.swift",
+      "mode": "100644",
+      "gitBlob": "dff6617894119570363f4cd83f1430409e58884a",
+      "bytes": 2623
+    },
+    {
+      "path": "AI-Image-Classifier/Services/PersonClassificationService.swift",
+      "mode": "100644",
+      "gitBlob": "e6855b13a564e8a88e73c03cc486600cfe55ac02",
+      "bytes": 3857
+    },
+    {
+      "path": "AI-Image-Classifier/Services/PersonCropService.swift",
+      "mode": "100644",
+      "gitBlob": "3193e8fe613c0f11681be3d8a7b2914e302c3d27",
+      "bytes": 2271
+    },
+    {
+      "path": "AI-Image-Classifier/Services/SpeechService.swift",
+      "mode": "100644",
+      "gitBlob": "18c788bc181572645ef2498c0f05c3737a1e33e0",
+      "bytes": 2343
+    },
+    {
+      "path": "AI-Image-Classifier/ViewModels/CameraViewModel.swift",
+      "mode": "100644",
+      "gitBlob": "4e8238feb1f66e7a97b992cf281e86f3a812b9a3",
+      "bytes": 1077
+    },
+    {
+      "path": "AI-Image-Classifier/ViewModels/ImageRecognitionViewModel.swift",
+      "mode": "100644",
+      "gitBlob": "64d3674db452daf544e1101c346d3e910f011f74",
+      "bytes": 927
+    },
+    {
+      "path": "AI-Image-Classifier/ViewModels/VoiceViewModel.swift",
+      "mode": "100644",
+      "gitBlob": "dcb5cdedafa2e51eeb30970c7100aa1092204862",
+      "bytes": 814
+    },
+    {
+      "path": "AI-Image-Classifier/Views/CameraView.swift",
+      "mode": "100644",
+      "gitBlob": "3351f2e22d4fae3139eb6f89ae282917c57697f9",
+      "bytes": 2228
+    },
+    {
+      "path": "AI-Image-Classifier/Views/ContentView.swift",
+      "mode": "100644",
+      "gitBlob": "f65f2767e46f3ee38a49df6a2a7f1b61fd6d8fbd",
+      "bytes": 1706
+    },
+    {
+      "path": "AI-Image-Classifier/Views/DiagnosticsView.swift",
+      "mode": "100644",
+      "gitBlob": "b511704b93de8bb6e6382fa638276230c49c5555",
+      "bytes": 5727
+    },
+    {
+      "path": "AI-Image-Classifier/Views/Helpers/Utilities/ImagePicker.swift",
+      "mode": "100644",
+      "gitBlob": "b35095d647a089ed48f2df474f0ccf920851d123",
+      "bytes": 1238
+    },
+    {
+      "path": "AI-Image-Classifier/Views/ImageRecognitionView.swift",
+      "mode": "100644",
+      "gitBlob": "300e9fd299229b31cd01a68c968a9e48bd5fcfbe",
+      "bytes": 4843
+    },
+    {
+      "path": "AI-Image-Classifier/Views/VoiceView.swift",
+      "mode": "100644",
+      "gitBlob": "0e5162a6df99cdb70aa03db4e37469eabae05f81",
+      "bytes": 767
+    },
+    {
+      "path": "AI-Image-ClassifierTests/PersonClassifierTests.swift",
+      "mode": "100644",
+      "gitBlob": "1d45b0f5086e47da1950d05a2baea10b1e0b0ebf",
+      "bytes": 15294
+    },
+    {
+      "path": "CrossPlatformImageFilter/.gitignore",
+      "mode": "100644",
+      "gitBlob": "5db9938d8a89d4a717ccf0b244fc1510d78457bd",
+      "bytes": 291
+    },
+    {
+      "path": "CrossPlatformImageFilter/BUILD_REPORT.md",
+      "mode": "100644",
+      "gitBlob": "6cb9051f52f535f78b166d4d3537548374ab518f",
+      "bytes": 1575
+    },
+    {
+      "path": "CrossPlatformImageFilter/LICENSE",
+      "mode": "100644",
+      "gitBlob": "4c34b5d59066777b270398e464ce3ad4a3157185",
+      "bytes": 1169
+    },
+    {
+      "path": "CrossPlatformImageFilter/MANIFEST.sha256",
+      "mode": "100644",
+      "gitBlob": "938d20831e8ffcab0a619641ae5d48808e8a1572",
+      "bytes": 13200
+    },
+    {
+      "path": "CrossPlatformImageFilter/README.md",
+      "mode": "100644",
+      "gitBlob": "100f439e65cc0b2df49ab309063fbad23c0558cd",
+      "bytes": 5188
+    },
+    {
+      "path": "CrossPlatformImageFilter/config/default.toml",
+      "mode": "100644",
+      "gitBlob": "a26df55ded6723aa971ec0098502b139892308b6",
+      "bytes": 3058
+    },
+    {
+      "path": "CrossPlatformImageFilter/config/local-capture.toml",
+      "mode": "100644",
+      "gitBlob": "01948b0dfe9f08cc6b7a503864059c0d549a4440",
+      "bytes": 23
+    },
+    {
+      "path": "CrossPlatformImageFilter/config/mock.toml",
+      "mode": "100644",
+      "gitBlob": "b65ba499554819cd63dd334f5990829789697c40",
+      "bytes": 85
+    },
+    {
+      "path": "CrossPlatformImageFilter/config/policy-balanced.toml",
+      "mode": "100644",
+      "gitBlob": "2b164ae94e9e78b0e8118a501b74f2a67cb17df2",
+      "bytes": 463
+    },
+    {
+      "path": "CrossPlatformImageFilter/config/policy-strict.toml",
+      "mode": "100644",
+      "gitBlob": "fb3a6d429499a144689ea8223fa76f04adb1d2e2",
+      "bytes": 484
+    },
+    {
+      "path": "CrossPlatformImageFilter/constraints/runtime.txt",
+      "mode": "100644",
+      "gitBlob": "5751f3d2fbd34f38aca7d1f30b579244dc958d21",
+      "bytes": 327
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/ARCHITECTURE.md",
+      "mode": "100644",
+      "gitBlob": "1ded8d3f9a2909573c6f5ae6e994e1d146ca06dc",
+      "bytes": 2913
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/DIAGNOSTICS_SCHEMA.md",
+      "mode": "100644",
+      "gitBlob": "ce8ee1776bd5f258f33414d97a9aa7a5aad90d58",
+      "bytes": 1160
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/INTEGRATION_WITH_EXISTING_REPO.md",
+      "mode": "100644",
+      "gitBlob": "0ef9699d9c1f6c183d245281e533ed2529ff8794",
+      "bytes": 1195
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/LINUX.md",
+      "mode": "100644",
+      "gitBlob": "f2c462a84381b36effc5316053e5968f0f43770b",
+      "bytes": 1184
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/MACOS.md",
+      "mode": "100644",
+      "gitBlob": "eddcc4f63fb7ac01f714e9cd88b0fd50246d713b",
+      "bytes": 1079
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/MODELS.md",
+      "mode": "100644",
+      "gitBlob": "896c5b47b04a03a81ba95dd4ca3c13810fa88deb",
+      "bytes": 2794
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/POLICY.md",
+      "mode": "100644",
+      "gitBlob": "ac5c1b05d87b43cf372a3a96eeb4d88b6cbcfc81",
+      "bytes": 1321
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/PROXY_LIFECYCLE.md",
+      "mode": "100644",
+      "gitBlob": "6c499dbf5fa202d83416d64925e62e2aac6888e2",
+      "bytes": 1444
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/SECURITY_AND_LIMITATIONS.md",
+      "mode": "100644",
+      "gitBlob": "9f5e58f183801219482582654d357c1668c8741f",
+      "bytes": 1883
+    },
+    {
+      "path": "CrossPlatformImageFilter/docs/WINDOWS.md",
+      "mode": "100644",
+      "gitBlob": "4d2c7f8ac6f93671c147e640f9574c06b8763bae",
+      "bytes": 1607
+    },
+    {
+      "path": "CrossPlatformImageFilter/models/README.md",
+      "mode": "100644",
+      "gitBlob": "c56a98110256f8d58caf595a7b932423653069bd",
+      "bytes": 1145
+    },
+    {
+      "path": "CrossPlatformImageFilter/models/coco_labels.json",
+      "mode": "100644",
+      "gitBlob": "ebfe7952aa62b0de514c0ad32b4a694a4d6ef108",
+      "bytes": 888
+    },
+    {
+      "path": "CrossPlatformImageFilter/models/model-sources.json",
+      "mode": "100644",
+      "gitBlob": "8ba2b0e5f37d79859cb1c2bde3ac67b3269090bc",
+      "bytes": 1798
+    },
+    {
+      "path": "CrossPlatformImageFilter/models/nudenet_labels.json",
+      "mode": "100644",
+      "gitBlob": "b2ea608ce0f5b14d8e59f8978686b2d9567bf3d6",
+      "bytes": 398
+    },
+    {
+      "path": "CrossPlatformImageFilter/models/runtime-manifest.example.json",
+      "mode": "100644",
+      "gitBlob": "53e133b441ce1bc90590570603cca9db7aba5077",
+      "bytes": 820
+    },
+    {
+      "path": "CrossPlatformImageFilter/pyproject.toml",
+      "mode": "100644",
+      "gitBlob": "7b29c485632af870683ad3fe43b370956b2852f9",
+      "bytes": 1728
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/linux/disable-system-proxy.sh",
+      "mode": "100644",
+      "gitBlob": "59523851855a8005cfab36ebd82d42b894c5a4bb",
+      "bytes": 759
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/linux/enable-system-proxy.sh",
+      "mode": "100644",
+      "gitBlob": "2578d34d56fd6639468554f18841ab1995057715",
+      "bytes": 1686
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/linux/trust-mitm-ca.sh",
+      "mode": "100644",
+      "gitBlob": "372b510defb6917f523c6ebdc0f72d04e05df9aa",
+      "bytes": 523
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/macos/disable-system-proxy.sh",
+      "mode": "100644",
+      "gitBlob": "3e5f26c449eab50e2a2c2fdea036f3342a8410f7",
+      "bytes": 914
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/macos/enable-system-proxy.sh",
+      "mode": "100644",
+      "gitBlob": "8d707c72513b0235feb6bae2e4b55dff65041452",
+      "bytes": 1807
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/macos/remove-mitm-ca.sh",
+      "mode": "100644",
+      "gitBlob": "6c8df2487077d40d0989894cf25e456152c70e96",
+      "bytes": 535
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/macos/trust-mitm-ca.sh",
+      "mode": "100644",
+      "gitBlob": "0806371fec943e0ccde093bfec7a2a2e79793a1e",
+      "bytes": 635
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/disable-system-proxy.ps1",
+      "mode": "100644",
+      "gitBlob": "42491d94b3a974915f752ecd049d34c4126e9943",
+      "bytes": 975
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/enable-system-proxy.ps1",
+      "mode": "100644",
+      "gitBlob": "54f1b74d6876dfdfe13fcc0874025a631062e712",
+      "bytes": 1479
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/remove-mitm-ca.ps1",
+      "mode": "100644",
+      "gitBlob": "7b856efe2a388ead5802297354824979cfa842cc",
+      "bytes": 785
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/start-filter.ps1",
+      "mode": "100644",
+      "gitBlob": "b2da921eb1e9dbd799a379ad12fc8e3e65d28c94",
+      "bytes": 1296
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/status-filter.ps1",
+      "mode": "100644",
+      "gitBlob": "2048768fe268b5d626ed2a0327aa4e6ff37e8f65",
+      "bytes": 525
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/stop-filter.ps1",
+      "mode": "100644",
+      "gitBlob": "6417d8de5d820f81625eb68f5540802eba9a9682",
+      "bytes": 670
+    },
+    {
+      "path": "CrossPlatformImageFilter/scripts/windows/trust-mitm-ca.ps1",
+      "mode": "100644",
+      "gitBlob": "88db587ab2416465a4fae49589d70a581bc6191b",
+      "bytes": 1033
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/__init__.py",
+      "mode": "100644",
+      "gitBlob": "d3d4c703ae89571a9e130c8419d370ee29b88ab6",
+      "bytes": 67
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/__main__.py",
+      "mode": "100644",
+      "gitBlob": "9ae637f13cd528a1823ec240ed01b3bdaaa19967",
+      "bytes": 61
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/cache/__init__.py",
+      "mode": "100644",
+      "gitBlob": "7928973fbffa2d1f7a5c3f89e4c138dc6f8940aa",
+      "bytes": 62
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/cache/store.py",
+      "mode": "100644",
+      "gitBlob": "c4a627cab871c5df6e4580ac613044a9e0a1512c",
+      "bytes": 8347
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/cli.py",
+      "mode": "100644",
+      "gitBlob": "ac437e5875cf4a155f62bff1d4a85edb9d084951",
+      "bytes": 12282
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/config.py",
+      "mode": "100644",
+      "gitBlob": "2350d87535fc606cc325ee04f3f3651ebd66b76e",
+      "bytes": 5961
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/diagnostics/__init__.py",
+      "mode": "100644",
+      "gitBlob": "36b27405485eddcffd4ee0ae9c60df84c073ed67",
+      "bytes": 71
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/diagnostics/logger.py",
+      "mode": "100644",
+      "gitBlob": "8e21c04ff75b0ebbb99e487562536f194e9a540e",
+      "bytes": 5471
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/domain/__init__.py",
+      "mode": "100644",
+      "gitBlob": "514aa18b34a23fd7016a3a840e2982e35b733e52",
+      "bytes": 399
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/domain/models.py",
+      "mode": "100644",
+      "gitBlob": "11b608c54c7b5133f17291eb8fbbcd9b70db12fd",
+      "bytes": 6894
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/geometry.py",
+      "mode": "100644",
+      "gitBlob": "a022d39acc9aa3a8159a4616631c371e637c8da2",
+      "bytes": 3973
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/image/__init__.py",
+      "mode": "100644",
+      "gitBlob": "024044ae0240037e141028a69b61001de1847f09",
+      "bytes": 342
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/image/crops.py",
+      "mode": "100644",
+      "gitBlob": "2400179cebd4c5050c6f96603a2b7f680cfe09a8",
+      "bytes": 1235
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/image/decode.py",
+      "mode": "100644",
+      "gitBlob": "ebd5757dc2e117502aac03353c04df4452a5bf64",
+      "bytes": 2844
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/image/rewrite.py",
+      "mode": "100644",
+      "gitBlob": "a1aecf8555fd6e44910e70a0e09a2a775aa60175",
+      "bytes": 2880
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/__init__.py",
+      "mode": "100644",
+      "gitBlob": "f57811aa064f24bfac55d2fb54e79c17bed053d5",
+      "bytes": 250
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/base.py",
+      "mode": "100644",
+      "gitBlob": "d99aa50576c9eace76b7c029d87282d77d06a73d",
+      "bytes": 945
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/detection_utils.py",
+      "mode": "100644",
+      "gitBlob": "20a6d6e766cc11254716d03022bf98131d596e15",
+      "bytes": 966
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/mobileclip.py",
+      "mode": "100644",
+      "gitBlob": "86fe9383de3cf3eced97306dff1faa0f3dbd5c89",
+      "bytes": 4866
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/mock.py",
+      "mode": "100644",
+      "gitBlob": "cd5a40c96db3a3e17bbb9be7fdae5f64703de5d4",
+      "bytes": 1053
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/model_metadata.py",
+      "mode": "100644",
+      "gitBlob": "e6641943331f558d58c262f88a4e1763605026d4",
+      "bytes": 4155
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/nudenet.py",
+      "mode": "100644",
+      "gitBlob": "37926a6bd811b79a13a5f3c97d82bba839160b93",
+      "bytes": 2630
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/nudenet_decoder.py",
+      "mode": "100644",
+      "gitBlob": "cf1909f50a1b69f573809561e98441b7d8cbdab6",
+      "bytes": 3600
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/onnx_session.py",
+      "mode": "100644",
+      "gitBlob": "188b6460a6a8f34d2f5bbcddb2d560cdff079e4b",
+      "bytes": 5978
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/person_detector.py",
+      "mode": "100644",
+      "gitBlob": "4ced2bcb17b9824e2f3c7d6ab69b90c91dc1ff6a",
+      "bytes": 1508
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/inference/yolox_decoder.py",
+      "mode": "100644",
+      "gitBlob": "c2db3a90ce07cb2d4e0457b2e6b39de54ad6114f",
+      "bytes": 3780
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/pipeline/__init__.py",
+      "mode": "100644",
+      "gitBlob": "68fdb4484e74976b60ef657ac5a2e78315a57101",
+      "bytes": 76
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/pipeline/service.py",
+      "mode": "100644",
+      "gitBlob": "738879209f13f7d878279ee4f0c4c52855d30568",
+      "bytes": 18946
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/pipeline/timing.py",
+      "mode": "100644",
+      "gitBlob": "13ad33ca1b8f59c31cc78cdfdc3ef28ceac4c670",
+      "bytes": 353
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/policy/__init__.py",
+      "mode": "100644",
+      "gitBlob": "f023bbeb06a2ede4ab226b65b903142244b07e31",
+      "bytes": 61
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/policy/engine.py",
+      "mode": "100644",
+      "gitBlob": "33df4209d50bb012b68676e8490385e1dcfa364d",
+      "bytes": 3740
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/proxy/__init__.py",
+      "mode": "100644",
+      "gitBlob": "9ae00aa5bb3e254fa6ed5a56a08e04bc7ddd257d",
+      "bytes": 29
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/proxy/addon.py",
+      "mode": "100644",
+      "gitBlob": "0752bac8fa87bfd3adff8a723a99b5d628493263",
+      "bytes": 5843
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/proxy/filters.py",
+      "mode": "100644",
+      "gitBlob": "be3e43a084e20c617cfcf6d240ddee7923d8cc44",
+      "bytes": 2629
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/resources/__init__.py",
+      "mode": "100644",
+      "gitBlob": "d5e9bdd61ceae8bb2d138f8580e12443e2316e71",
+      "bytes": 77
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/resources/default.toml",
+      "mode": "100644",
+      "gitBlob": "a26df55ded6723aa971ec0098502b139892308b6",
+      "bytes": 3058
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/runtime/__init__.py",
+      "mode": "100644",
+      "gitBlob": "4863cfaf5ff0cf8415dc2ffa6b1c22bf68e531a4",
+      "bytes": 104
+    },
+    {
+      "path": "CrossPlatformImageFilter/src/local_image_filter/runtime/container.py",
+      "mode": "100644",
+      "gitBlob": "62fe3f610140027611917aa8f94292ca204997d5",
+      "bytes": 7746
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/fixtures/required_response_fields.json",
+      "mode": "100644",
+      "gitBlob": "9db63669a99e9b5fe5599b33e3ba3891b76a44d1",
+      "bytes": 484
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/integration/test_pipeline_formats.py",
+      "mode": "100644",
+      "gitBlob": "d43cf93af9fcee88f109bc78c1ed1e52a6fec02c",
+      "bytes": 3153
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/integration/test_proxy_process.py",
+      "mode": "100644",
+      "gitBlob": "550fb54c9be8785e8b64d7fe79f103c40f181ba4",
+      "bytes": 4574
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/model/test_adapters.py",
+      "mode": "100644",
+      "gitBlob": "47583bc0ca0416c2782b8c8d5038c35466e3d556",
+      "bytes": 5693
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/test_config.py",
+      "mode": "100644",
+      "gitBlob": "bba2b747cd830c9d203121024cc3f7c779b12dfa",
+      "bytes": 365
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/test_geometry.py",
+      "mode": "100644",
+      "gitBlob": "8f197013c5d38df0ed1c90149d938613d18d7a9a",
+      "bytes": 1267
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/test_pipeline_mock.py",
+      "mode": "100644",
+      "gitBlob": "36b1f7b1931a1190b9e6138a551ccc1ec5249b55",
+      "bytes": 864
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/test_policy.py",
+      "mode": "100644",
+      "gitBlob": "eb80d4d12d9eb4164418007d3d2ba8f02c552cd2",
+      "bytes": 1735
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/unit/test_config_and_cache.py",
+      "mode": "100644",
+      "gitBlob": "40bcb42a79921c2663946f4385e4a68696948875",
+      "bytes": 3900
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/unit/test_geometry_complete.py",
+      "mode": "100644",
+      "gitBlob": "ebe30dac63965441609b05585797fc739bbb5599",
+      "bytes": 3121
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/unit/test_policy_complete.py",
+      "mode": "100644",
+      "gitBlob": "be56b0ea7335720841e99a5ed9c39c8b926222df",
+      "bytes": 2747
+    },
+    {
+      "path": "CrossPlatformImageFilter/tests/unit/test_proxy_and_rewrite.py",
+      "mode": "100644",
+      "gitBlob": "8dc01d6534acd673f0eede19da4c2ba9376e995c",
+      "bytes": 2674
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/generate_source_manifest.py",
+      "mode": "100644",
+      "gitBlob": "ea1950fbefd6f67e15e6c06c6702d463e5b1f3fe",
+      "bytes": 2151
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_download/acquire_nudenet.py",
+      "mode": "100644",
+      "gitBlob": "75519b89e6990f171307aad181297486d6e83fbe",
+      "bytes": 2360
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_download/acquire_yolox.py",
+      "mode": "100644",
+      "gitBlob": "9b1787b4fbb4756db73d165884f6e74cccb6cf76",
+      "bytes": 1222
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/README.md",
+      "mode": "100644",
+      "gitBlob": "9c6188fd32b002fb74471917d7d40dca438fe18b",
+      "bytes": 1111
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/build_runtime_manifest.py",
+      "mode": "100644",
+      "gitBlob": "de18fb37d8147412496d75a5e7bbab089721eb1e",
+      "bytes": 5696
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/export_mobileclip2_onnx.py",
+      "mode": "100644",
+      "gitBlob": "740d91cc2ddd6b3e782a0d0f945689aef4c62285",
+      "bytes": 3086
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/export_yolox_onnx.py",
+      "mode": "100644",
+      "gitBlob": "76ef003ba22fc7969698a5d9f28aa48e60ed18ca",
+      "bytes": 1312
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/mobileclip_contract.py",
+      "mode": "100644",
+      "gitBlob": "50367e1e87dc06604c33e5710f2bf1a7746df451",
+      "bytes": 1776
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/real_model_smoke.py",
+      "mode": "100644",
+      "gitBlob": "1080054b5a443b3ad95ad0f22f3ee659b86374c4",
+      "bytes": 4548
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/verify_mobileclip_parity.py",
+      "mode": "100644",
+      "gitBlob": "d1ed052d6d3f027637e7d89ffef8f905530f43a7",
+      "bytes": 4718
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/model_export/verify_onnx_models.py",
+      "mode": "100644",
+      "gitBlob": "0275a734ebc796169ab41d34d36daadddcd4c746",
+      "bytes": 1730
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/packaging/create_bundle.py",
+      "mode": "100644",
+      "gitBlob": "bb28134f477bcd8442feb028ed848ea4aaacf531",
+      "bytes": 2440
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/packaging/wheel_smoke.py",
+      "mode": "100644",
+      "gitBlob": "b0c8f8ad6d64e731197cf8c7c28d3d64b35faa24",
+      "bytes": 2479
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/schema_parity/check_mobileclip_contract.py",
+      "mode": "100644",
+      "gitBlob": "6b79f1006603670c73a71ffa8759c71e8f931873",
+      "bytes": 1670
+    },
+    {
+      "path": "CrossPlatformImageFilter/tools/schema_parity/check_swift_schema.py",
+      "mode": "100644",
+      "gitBlob": "f238bc16267c0d951fd5d8b86da1e7145091970f",
+      "bytes": 1341
+    },
+    {
+      "path": "LOCAL_SERVER.md",
+      "mode": "100644",
+      "gitBlob": "3c3263c4f821c803d08b397ba1e5d174eab282f9",
+      "bytes": 3738
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "gitBlob": "48295eb745058bf7cefad4693d56a7a0a344413b",
+      "bytes": 5908
+    },
+    {
+      "path": "Screenshots/ClassificationImagePredictionResultDisplay.png",
+      "mode": "100644",
+      "gitBlob": "9e0ce339aa415593fe9b76466f8ddf2b83266fb7",
+      "bytes": 2156368
+    },
+    {
+      "path": "Screenshots/ClassificationImageSelected.png",
+      "mode": "100644",
+      "gitBlob": "33c516f1fbd08aadf8ae5addc7924240fee68e8f",
+      "bytes": 2088388
+    },
+    {
+      "path": "Screenshots/VoiceAssistant.png",
+      "mode": "100644",
+      "gitBlob": "d92017c6bb06f611b9d9bacd367f8a1e9b7525f7",
+      "bytes": 113960
+    },
+    {
+      "path": "Screenshots/classification.png",
+      "mode": "100644",
+      "gitBlob": "19fbc18e2fe4fbdd658a71c977a21c8580f54584",
+      "bytes": 130989
+    },
+    {
+      "path": "Screenshots/home.png",
+      "mode": "100644",
+      "gitBlob": "5996920d537088e0257a313363075220dba54761",
+      "bytes": 137590
+    },
+    {
+      "path": "docs/image-safety-api.md",
+      "mode": "100644",
+      "gitBlob": "dd85e7a3b9eb9020301313bc7f31827a7dd61fdb",
+      "bytes": 3879
+    },
+    {
+      "path": "scripts/test-local-server.sh",
+      "mode": "100755",
+      "gitBlob": "46e40a07d68171fa77955288e0a415b2e078cdff",
+      "bytes": 2682
+    },
+    {
+      "path": "tools/MobileCLIPConversion/MODEL_LICENSE.md",
+      "mode": "100644",
+      "gitBlob": "4fabaec9eb0df2292d6538770e76521a49ac7e7b",
+      "bytes": 6141
+    },
+    {
+      "path": "tools/MobileCLIPConversion/README.md",
+      "mode": "100644",
+      "gitBlob": "cc43a79c7d5ddb54cc3ae6886e508a5453797efd",
+      "bytes": 1754
+    },
+    {
+      "path": "tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+      "mode": "100755",
+      "gitBlob": "079a114afc11803e5f7a16836f2a3ef2e75e6446",
+      "bytes": 8781
+    },
+    {
+      "path": "tools/MobileCLIPConversion/download_model.sh",
+      "mode": "100755",
+      "gitBlob": "051d92a6962d572bc5fcc54445297de3c4aaeffb",
+      "bytes": 749
+    },
+    {
+      "path": "tools/MobileCLIPConversion/export_partial_image_encoder.py",
+      "mode": "100644",
+      "gitBlob": "80a6cf8306c8c3eadeb239cb2fdb54419beab5af",
+      "bytes": 2678
+    },
+    {
+      "path": "tools/MobileCLIPConversion/inspect_mil_program.py",
+      "mode": "100644",
+      "gitBlob": "578f102b0b9b977298677e2807ffafbd1bda107e",
+      "bytes": 3398
+    },
+    {
+      "path": "tools/MobileCLIPConversion/model_manifest.json",
+      "mode": "100644",
+      "gitBlob": "4e5101f5d60522564bc50186ad4de84e368b8b5a",
+      "bytes": 325
+    },
+    {
+      "path": "tools/MobileCLIPConversion/requirements.txt",
+      "mode": "100644",
+      "gitBlob": "687f72c1654fe627c9020d830cdd0fc426efb8b5",
+      "bytes": 138
+    },
+    {
+      "path": "tools/MobileCLIPConversion/verify_conversion.py",
+      "mode": "100755",
+      "gitBlob": "3e99c29c36180e039e5cf54cb0c5256d5022d7a0",
+      "bytes": 3679
+    },
+    {
+      "path": "tools/MobileCLIPConversion/write_manifest.py",
+      "mode": "100755",
+      "gitBlob": "4d0c432cdc7e6198d62582e878ceed0378ab9195",
+      "bytes": 513
+    },
+    {
+      "path": "tools/model_conversion/README.md",
+      "mode": "100644",
+      "gitBlob": "476d42a972ab7fd9e44614a931888dc997df1c13",
+      "bytes": 1715
+    },
+    {
+      "path": "tools/model_conversion/convert_nudenet_320n.py",
+      "mode": "100644",
+      "gitBlob": "e872f97a723b37571a3a24ba44be2b7026398812",
+      "bytes": 1971
+    },
+    {
+      "path": "tools/model_conversion/download_model.sh",
+      "mode": "100755",
+      "gitBlob": "34c43a022514195557a022f29f2d9203c154e773",
+      "bytes": 1023
+    },
+    {
+      "path": "tools/model_conversion/model.sha256",
+      "mode": "100644",
+      "gitBlob": "230a89377dc44a5e9929384cfee3714cc6d7c250",
+      "bytes": 74
+    },
+    {
+      "path": "tools/model_conversion/requirements.txt",
+      "mode": "100644",
+      "gitBlob": "74535d7f536d8e694c541186c4e75b0baae5a445",
+      "bytes": 99
+    },
+    {
+      "path": "tools/model_conversion/validate_committed_model.py",
+      "mode": "100755",
+      "gitBlob": "2781ab8abb49bb35426842f838b167be1c5f8c21",
+      "bytes": 1445
+    },
+    {
+      "path": "tools/model_conversion/verify_model.py",
+      "mode": "100644",
+      "gitBlob": "9d3d61c72835a84e6ec3053d067713c417bdfb1e",
+      "bytes": 2832
+    }
+  ]
+}

@@ -1,0 +1,779 @@
+{
+  "endedUTC" : "2026-11-30T11:19:19Z",
+  "knownSVGInventory" : [
+    {
+      "id" : "wiki-svg-00",
+      "inputSHA256" : "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+      "modelCalls" : 0,
+      "preflightPassed" : false,
+      "rasterized" : false,
+      "unsupportedCategory" : "unsupportedStyle"
+    },
+    {
+      "id" : "wiki-svg-01",
+      "inputSHA256" : "400508c091b4e9cd71f55512b8c871e08e4ad6ddfc54597c6ec0733d67d064ca",
+      "modelCalls" : 0,
+      "nodes" : 7,
+      "pathSegments" : 894,
+      "pngBytes" : 1933,
+      "pngSHA256" : "5d9260f52f92dd766020e2ca4c3f1b38f516f475f6b5bcb8bdff434da57d4bc8",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-02",
+      "inputSHA256" : "169241aebac0b1222230274878e82c34fd51865f825c29516386810fcdbf6fc2",
+      "modelCalls" : 0,
+      "nodes" : 7,
+      "pathSegments" : 523,
+      "pngBytes" : 2899,
+      "pngSHA256" : "bbfbe54d80c7bc47fea23411c5e6e6316c5d45c8ebf3858bbd06ea0ade6c2ccd",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-03",
+      "inputSHA256" : "c9d48fe94fcc8b35c3365f8f10cb8bda421b34413d1ddf7d77238955de52c8cb",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 14,
+      "pngBytes" : 281,
+      "pngSHA256" : "385fb10893d30d4261d05194b3bb8a77f295a34f5af9a03430e80f4812f9a546",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-04",
+      "inputSHA256" : "d4b3557c4c558f63ad70775cf2df2946c3908f935d9072bf560a99a5efddcf6d",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 41,
+      "pngBytes" : 567,
+      "pngSHA256" : "cf4cfc4778892b3fd9b32cdf30ab8ad94927aaae9727df0b9df67c551cddfe51",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-05",
+      "inputSHA256" : "b665bdf3802a04109a9c5aac7ad6a085856250bb64b6276e997d6f7e55199ac6",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 41,
+      "pngBytes" : 699,
+      "pngSHA256" : "b035c52b48fea035409a6903259c02193dce7e86688217b571bf65b2950aa7d6",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-06",
+      "inputSHA256" : "f95bdd835f49a42def318ad8c291d14b46a3fdfb12b4a69031c94367dc663765",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 15,
+      "pngBytes" : 203,
+      "pngSHA256" : "f8f216a4d87e7d860de080b9b3f5d33524984430b57a705675d5d6b368089b41",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-07",
+      "inputSHA256" : "e3c3f409daed8b352e66c602eacaa02e8e553ffa8909868ca7b79089bbcf7a51",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 9,
+      "pngBytes" : 458,
+      "pngSHA256" : "99b2ddd6cbb08292e7b7ff13876562d3d99c5096f7f0b256258331a453fba2c6",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-08",
+      "inputSHA256" : "988b2eaf8eebb08e0569bb54b30712e3b3aaf84c27c879c5dba88d81012829bb",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 27,
+      "pngBytes" : 530,
+      "pngSHA256" : "51a019139f7166c01e7af97afbe8ccfd7a7b5b6dd677b9204b2159ca22df0ae1",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-09",
+      "inputSHA256" : "38fc8ec3eda14fdfccc26a0ef0297217f728b8469466153eeded3c9aaad3e363",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 15,
+      "pngBytes" : 242,
+      "pngSHA256" : "3e1eb319589505c449dc936147e77d13da49d025e35dec02499aa8e65ec3eb34",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-10",
+      "inputSHA256" : "0fc126a7378b4558f339153300eab86781c694f8ff241af2051ac93146ab818e",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 45,
+      "pngBytes" : 270,
+      "pngSHA256" : "69dfdb0d900d8c2078df774e7ab7cf08550c2a3300eb7b078c9814a22d04b468",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-11",
+      "inputSHA256" : "ee31a752fe8d629efef36be01c36187b098ab8e32dd55aa27f38aaec0999cbfd",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 12,
+      "pngBytes" : 380,
+      "pngSHA256" : "486170bb9f5538ab3f8414b51d9ed75f2c3a7d98f8f60e4953222a9023727a04",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-12",
+      "inputSHA256" : "ba897bd82fd111b177c3845e855c7df1c8efefb868f23963ca4e826ef0f00c65",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 26,
+      "pngBytes" : 374,
+      "pngSHA256" : "06517622291153bdf63f6f8d3e461c53030ca39a5540cc8ba6e69891fd867d2a",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-13",
+      "inputSHA256" : "421a48d0136750c92543dc811d7f677192733d4e29d045776810036eff6c29be",
+      "modelCalls" : 0,
+      "nodes" : 5,
+      "pathSegments" : 20,
+      "pngBytes" : 569,
+      "pngSHA256" : "2af4e86e9978148d8c8f032d64eebb9f6f28c75ed733f4228e28e65f6219698c",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-14",
+      "inputSHA256" : "526a5b1b8e27b825ba3f23aabac139355878f71591d3e0b5403b6490a66d0244",
+      "modelCalls" : 0,
+      "nodes" : 5,
+      "pathSegments" : 27,
+      "pngBytes" : 349,
+      "pngSHA256" : "4a675ac0c782f33c7cb827e2b01a79bb2682cead95d909ddabe329ca53f8ba39",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-15",
+      "inputSHA256" : "547d8760d5506ab46737054f7ce32560f9c8cd90d3ce7548da05e42a6429181e",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 29,
+      "pngBytes" : 360,
+      "pngSHA256" : "3acca1f9ad4fc0982d68d78b15493825ff22f834215b015a13722138b6815dc5",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-16",
+      "inputSHA256" : "b8346820e0e25b4551156800900ebb1555420742cb3a2c7d6c861acf745feeae",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 36,
+      "pngBytes" : 239,
+      "pngSHA256" : "b514b0415f2d7a807e6f12d3e5309e25698c507b23fcb925246d54530419f93e",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-17",
+      "inputSHA256" : "78f5ef3e585b3073c58b955ace7c662e51ee29bb2ff4ef4b0769bc46e8d7110c",
+      "modelCalls" : 0,
+      "nodes" : 4,
+      "pathSegments" : 10,
+      "pngBytes" : 340,
+      "pngSHA256" : "a1cdf54537461db08a37a2b4f41b3cdbc5908fae14694efefb5bcf3e5007d0ba",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-18",
+      "inputSHA256" : "57e3ab07391cd97b6b0c95e7d0142f34af796bff0932d8a83179b0638256a188",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 7,
+      "pngBytes" : 309,
+      "pngSHA256" : "f9347d55d924eecd8151e94074bed5968f1a78fd829e6bd16661f37989ee6d93",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-19",
+      "inputSHA256" : "b324430a72a978ffc29853c1dbb95679833c58b30e5b5d10e5063f96f98c5ba2",
+      "modelCalls" : 0,
+      "nodes" : 3,
+      "pathSegments" : 22,
+      "pngBytes" : 332,
+      "pngSHA256" : "ee1aeb124188eca1b3e0859d838c5f056a48446b3adb85a077e51caa7fcc4ad5",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-20",
+      "inputSHA256" : "494500174898f04b1f826584221b2a88220bf1ee130221fe6b1ad892dbd84b8d",
+      "modelCalls" : 0,
+      "nodes" : 5,
+      "pathSegments" : 3,
+      "pngBytes" : 43796,
+      "pngSHA256" : "46e0944ca45a92dfc819c42121ae446b2827bd54cd1e34f8e16e01e2f3e5196e",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "wiki-svg-21",
+      "inputSHA256" : "173faf34d7d2cf53a5c015af700edef3baf779a910acbdcbb0b22c61b211e7ab",
+      "modelCalls" : 0,
+      "preflightPassed" : false,
+      "rasterized" : false,
+      "unsupportedCategory" : "unsupportedAttribute"
+    },
+    {
+      "id" : "wiki-svg-22",
+      "inputSHA256" : "05f4643b05b101110bfb1883843ce6f6b41dc88d289e6e8eff73590d1b0765cc",
+      "modelCalls" : 0,
+      "nodes" : 5,
+      "pathSegments" : 7,
+      "pngBytes" : 33024,
+      "pngSHA256" : "c43d980102f787c2a3e8091041b2b4c153a1743ce418fcf151d28d6eff14fb6f",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-men-28-svg",
+      "inputSHA256" : "28d95570f1075c5897251b65aacb2a2e1300b41dff0dad21b307ec371d121130",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 27095,
+      "pngSHA256" : "572c4d4e487e5ea6b4d55ed9ee37ec66bc7ebaa5b4c0678b7a5d7dc6d7a195c7",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-men-31-svg",
+      "inputSHA256" : "a74c9841e112cd01160ff3cefafbd65ea5bec91bc8f2c7eca78cc0e227ff0aba",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 31971,
+      "pngSHA256" : "11b54fd53b40f1a184a81e9946f7ac1e612a166ca1db908aa809040d5f8a30a0",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-men-44-svg",
+      "inputSHA256" : "7ab5aedcd9a033724dae6a1597e0112a7b004337200e3c3d2d0813b6b7cb07d1",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 30532,
+      "pngSHA256" : "dd3c10a1f8dc0365955582244212d4b263b143d1b5b0651e9bec7438f6b38d5a",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-men-54-svg",
+      "inputSHA256" : "c020161c24527213b385fa4f62148ab98be700db69b518ef6499801f118769a4",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 29702,
+      "pngSHA256" : "35c097d995182acb0f9361dbf66fd09b8d73ecebc9708d5058a31be77cfb59aa",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-women-02-svg",
+      "inputSHA256" : "ef57c6b4f041b0fdb588b06b72b02b1c90208fe27c3bcaa649f2e88f59ea9a5f",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 28704,
+      "pngSHA256" : "060d4f1482b71dc6f12b89db79f43b0f343b3a8dc618abb9f3ecb89bb41ab7fe",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-women-26-svg",
+      "inputSHA256" : "8076ecdf7913ec8e64c391d9ab341e04fb3db295cf12290ace482a1c7389ed02",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 26202,
+      "pngSHA256" : "52bc1198435298f488b840bd0830111a04b061bfec07b7fc10662d87e2109083",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-women-48-svg",
+      "inputSHA256" : "fb0f1088482cb6f7defedfbce9b52491813a11d9a19481dca06416cdd6419f12",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 18646,
+      "pngSHA256" : "cd53b1701a5597e40b6ae4742506475485e74af2a96d7ab79b8b832b8fba91bc",
+      "preflightPassed" : true,
+      "rasterized" : true
+    },
+    {
+      "id" : "randomuser-women-77-svg",
+      "inputSHA256" : "f3e33f152876775df5174e2e1a3c494a60c8ea822df06c5993cc530d928bb227",
+      "modelCalls" : 0,
+      "nodes" : 2,
+      "pathSegments" : 0,
+      "pngBytes" : 29885,
+      "pngSHA256" : "b1a83950ebfe68ea16bd67c7ac28e30c85c2d2d07faed890862a4e3af88869ab",
+      "preflightPassed" : true,
+      "rasterized" : true
+    }
+  ],
+  "knownSVGRecognitionClaim" : false,
+  "knownSVGUnsupportedRowsRemainInAccuracyDenominator" : true,
+  "manifestSHA256" : "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+  "modelCalls" : 0,
+  "passed" : false,
+  "publicRequests" : 0,
+  "schema" : 1,
+  "scope" : "actual Apple decoder\/encoder\/renderer with synthetic verdict closure; no classifier accuracy, physical device or NE lifecycle claim",
+  "startedUTC" : "2026-11-30T11:19:17Z",
+  "tests" : [
+    {
+      "classifierCalls" : 1,
+      "inputSHA256" : "0a03eae74f6ddcb9e8b1218b515e067ed081904fdb11703b0f7a5c25eeda7131",
+      "name" : "static-original-byte-path",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 4,
+      "frames" : 4,
+      "name" : "complete-animation-gif-disposal.gif",
+      "outputBytes" : 1017,
+      "outputSHA256" : "5e0a57c43e4190cf59052479e93c099b05acc99edee6ed7d3913f6cf66c61876",
+      "passed" : true,
+      "pixelHashes" : [
+        "a27a50c72e45c4f5a44249d2913d9c56b43815d800757303c49dd643c5f40818",
+        "15d9428b43efc1b0843841588a436960226225fbee9d132912948f2179208a2f",
+        "ee22b9cdb20af9bdb8a220ad9e8184d0641584c2d3228e1ed9a7423ae4dfb26a",
+        "63641a918e48a6ba5b7352c5c6709825141aa121634ec6e04f3ab04fa0a30334"
+      ],
+      "reused" : 0
+    },
+    {
+      "classifierCalls" : 4,
+      "frames" : 4,
+      "name" : "complete-animation-apng-blend.png",
+      "outputBytes" : 1017,
+      "outputSHA256" : "5e0a57c43e4190cf59052479e93c099b05acc99edee6ed7d3913f6cf66c61876",
+      "passed" : true,
+      "pixelHashes" : [
+        "a27a50c72e45c4f5a44249d2913d9c56b43815d800757303c49dd643c5f40818",
+        "15d9428b43efc1b0843841588a436960226225fbee9d132912948f2179208a2f",
+        "ee22b9cdb20af9bdb8a220ad9e8184d0641584c2d3228e1ed9a7423ae4dfb26a",
+        "63641a918e48a6ba5b7352c5c6709825141aa121634ec6e04f3ab04fa0a30334"
+      ],
+      "reused" : 0
+    },
+    {
+      "classifierCalls" : 4,
+      "frames" : 4,
+      "name" : "complete-animation-webp-lossless.webp",
+      "outputBytes" : 1017,
+      "outputSHA256" : "5e0a57c43e4190cf59052479e93c099b05acc99edee6ed7d3913f6cf66c61876",
+      "passed" : true,
+      "pixelHashes" : [
+        "a27a50c72e45c4f5a44249d2913d9c56b43815d800757303c49dd643c5f40818",
+        "15d9428b43efc1b0843841588a436960226225fbee9d132912948f2179208a2f",
+        "ee22b9cdb20af9bdb8a220ad9e8184d0641584c2d3228e1ed9a7423ae4dfb26a",
+        "63641a918e48a6ba5b7352c5c6709825141aa121634ec6e04f3ab04fa0a30334"
+      ],
+      "reused" : 0
+    },
+    {
+      "classifierCalls" : 38,
+      "frames" : 38,
+      "name" : "complete-animation-pangea.gif",
+      "outputBytes" : 671017,
+      "outputSHA256" : "d11b100d141d697b7ae7d4984903b76d731db6b13d19a8e2a598b11e6765c19d",
+      "passed" : true,
+      "pixelHashes" : [
+        "ec991d5681b9b0b8da57c83b20e149d65283fd7042ccfc73e8d571404d111eaa",
+        "fe214287c5c9bfad63453de331d9e8609ecf6429753f838c2539e304fa465682",
+        "69c8bbaf3aa021e82e41f1d8342657d61af9d0a6120e83b21d9f214d566ec0c6",
+        "5103c49d49493477d208db2d0c0008f793d34ccd7ad8143ac8176b14871a12d0",
+        "2d9d62fb0aa580e5ce1c63107bb7cc63442ae220571dd78375142e7a89fc5750",
+        "4e6c1a6e83ddc50c9e29d475fcaf1f83b32496ec88c08bbbca04bbd69d0e6046",
+        "079b12367b07fe8408ef57c32ae2c46028eaa014252453245c2a18ed1a041543",
+        "79567d04289859c69a0531539596609572dcc6e29510c228b1d1f1218d587c53",
+        "d1573eee2ce7d5583e8e673160f1d533f1e39e543f41acd88dd5ef6cafc12ac6",
+        "baa5a87fdc574b06e3406137b0e671d4d9bae5e0f1939539b63e6aebcf17207c",
+        "2f93b9d9ade668573940e4ab7cbb38ee3a02d83dd38157059a345bca7644960c",
+        "57a60079bc21afa33939950b85dbffc645079f263f0cd89efd75c1ee0adb8589",
+        "93d2d88502bfe77ad2adf9ce074c2cbe8e4394df669eb89d7045c244981e4a7c",
+        "7385af3b3767d8de124ffe7b052c80021cb2e3901cd264141cca6eb423fb5d95",
+        "d6a9755aad14f0f5bde743198fc0aeb53ce672ee778fd55d921c00ac6023e83e",
+        "0d5b2736142a474936139d257bd9aa966bc5e51875f3f396709fcf6397666ac7",
+        "3ed2288cadfd698f907e8facb4dd73d9ac393f4b19e88a215efed29464d052d4",
+        "b1c2860cc614558bbab317e79e094a4b0b3d883cdb82a496dd332b954d685972",
+        "67a29e17e4465eccbef7c24512cd5b1d2edc31a22bbd1bfd7c5af5c1b33d7572",
+        "9c10004975dc881a8f79f5b96bb8bfbc99cd40bad05704a841ad9260b44db52a",
+        "de04424fec6555d3a68ab641eed35bc686e2ba77a99b3fd60f9e3ca64e3a6921",
+        "a8a4b89d83754d5d0cbb5c8ea8b986027b5f3b95ce8873b956d63e3381271df0",
+        "eaaac133ae14313833bc9dd09f1c0c39507c3e492f5b10844fd373cfa54f68b1",
+        "7f92844993a03792786c246526d3cd1e1770842854adf84445161a1591c05373",
+        "8b7594af1a687d41bf84798b3f3d99e9d3e2e62f19f170dfde33e97d0019bf93",
+        "ae516bfd9bad7fe75c5e975bbd78a178dcbfe30ca8a4b41017a9cec44c6da4a2",
+        "7178753b9708adc6d2eca763f045530da84cc95d01d07e4d02bfebe2921cefd4",
+        "838770c06a4d3ec34efe13fb234bd15f09f893b5eb2bfdf071ccc4e8da0269e9",
+        "698f786616e522e77dd40ee23ba1dcc12439ac38cbc06b8a584362db5fc43392",
+        "ed23d8d9756e18dc30399b81481da1e2ed95477f3eef23b57b23d8fd928f6866",
+        "5ee586083864cf6e17bba25d30630fddfcc9cef28a9418d6ed3eea953ae511a1",
+        "0f54b60f1eae610e79918d73f33441d92aa0b42ef0eec5bea8e8327565a8a4be",
+        "6ae9bae2145666301c05d59dd7a3102f82ae2eb52ca212b885859a00a8862c27",
+        "f33ae79981d1aabf83a23f485269fcc26581553aba331dc858c69066063573ac",
+        "2312e6e68ccf6443842209478493f79ed6d459db7eb94c17e8cb83f4c01a7369",
+        "14f1549ede14ae3bbefc95e636f9a95d344dcaeb8fde7b860a456e6bcb9780c4",
+        "18933b70454323778251e0d1a98c82b37dcddc0368b563407f97e1528fda90a8",
+        "a24fa186d30f95fb5f101c9e8e30855eeda74485927f8766b91a7d116ab2d87c"
+      ],
+      "reused" : 0
+    },
+    {
+      "classifierCalls" : 2,
+      "frames" : 4,
+      "name" : "complete-animation-duplicates.png",
+      "outputBytes" : 488,
+      "outputSHA256" : "51f6f8a1c0d5711f1b71958113804c5bdaf35b8ec08c58c65cabf84319b91ae8",
+      "passed" : true,
+      "pixelHashes" : [
+        "fa8dc828bdf11c88a2f25d1ffc454a0dce698bd7ebe1338bd1402966b43b50c1",
+        "fa8dc828bdf11c88a2f25d1ffc454a0dce698bd7ebe1338bd1402966b43b50c1",
+        "acaaacac1ab48cf37dbe7f72c4b329294b983a88011ed505b9fb7e3877701f50",
+        "fa8dc828bdf11c88a2f25d1ffc454a0dce698bd7ebe1338bd1402966b43b50c1"
+      ],
+      "reused" : 2
+    },
+    {
+      "classifierCalls" : 1,
+      "name" : "static-incomplete-evidence-never-becomes-allow",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "container-terminal-and-midstream-truncation-gif-disposal.gif",
+      "passed" : true,
+      "truncations" : 2
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "container-terminal-and-midstream-truncation-apng-blend.png",
+      "passed" : true,
+      "truncations" : 2
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "container-terminal-and-midstream-truncation-webp-lossless.webp",
+      "passed" : true,
+      "truncations" : 2
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "container-terminal-and-midstream-truncation-pangea.gif",
+      "passed" : true,
+      "truncations" : 2
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "container-terminal-and-midstream-truncation-duplicates.png",
+      "passed" : true,
+      "truncations" : 2
+    },
+    {
+      "classifierCalls" : 4,
+      "name" : "late-positive-block-inspects-last-frame",
+      "passed" : true,
+      "visitedFrames" : 4
+    },
+    {
+      "classifierCalls" : 2,
+      "name" : "incomplete-evidence-never-becomes-allow",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "limit-before-classifier-input",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "limit-before-classifier-frames",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "limit-before-classifier-pixels",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "limit-before-classifier-aggregate",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 4,
+      "name" : "bounded-encoded-output",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "malformed-container-no-verdict",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "truncated-animation-no-allow",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "memory-pressure-before-decoding",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "cancel-before-input-no-classifier",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 4,
+      "name" : "cancel-after-last-classifier-no-output",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 2,
+      "name" : "revision-change-no-mixed-policy-allow",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "name" : "immutable-deadline-no-detached-work",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0,
+      "name" : "svg-independent-reference-coordinates",
+      "outputSHA256" : "ec8fa8588aaf426ad048343602422748292574f711e1bf9c46352d8aa3d30e29",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0,
+      "name" : "svg-independent-reference-fill-rules",
+      "outputSHA256" : "30ae3cf0ec9e4dadf457b945fcd1d9d5e80d3f2fee2f5c07af42c404fc05287f",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0,
+      "name" : "svg-independent-reference-group-opacity",
+      "outputSHA256" : "05878207034fd32420cb64dcac6ec5892305d2d876de4d125e5d5ddce31126c4",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0.040445963541666664,
+      "name" : "svg-independent-reference-transform",
+      "outputSHA256" : "c35874c4474cd0422c17b0b9079f34f2b1144c68908209e6dfa2dc616b6c44f8",
+      "passed" : true
+    },
+    {
+      "error" : "assertion(\"independent render disagreement: mean=18.785603841145832 over32=0.2237548828125\")",
+      "name" : "svg-independent-reference-nested-clips",
+      "passed" : false
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0.31852213541666669,
+      "name" : "svg-independent-reference-linear-gradient",
+      "outputSHA256" : "6990cb5a6894792b7d71dcc9e1b5ced3aee4a33d06a8fe93f9e8c752ef545c21",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0.66802978515625,
+      "name" : "svg-independent-reference-radial-gradient",
+      "outputSHA256" : "afe9e0b90cb941e8721907448c6e95f9f4a888090e5224e50d00d57bd07d58ef",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0.31754557291666669,
+      "name" : "svg-independent-reference-gradient-reference",
+      "outputSHA256" : "b41462d3f3b593bac81f8897923af24d0e12e90b941eae2e14f5c88fd9d01fe2",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0,
+      "meanAbsoluteRGBError" : 0,
+      "name" : "svg-independent-reference-css-cascade",
+      "outputSHA256" : "02b6d68be3c758684c159f21899631538d7ff198c9f3516f55f5dfbf40fbb7e9",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 1,
+      "fractionPixelsOver32" : 0.003662109375,
+      "meanAbsoluteRGBError" : 0.64713541666666663,
+      "name" : "svg-independent-reference-stroke-style",
+      "outputSHA256" : "9980e191092840d76b5f5da74b59ac8452a65fddf51e885e0604caea5d33d44d",
+      "passed" : true
+    },
+    {
+      "error" : "assertion(\"independent render disagreement: mean=12.227376302083334 over32=0.2080078125\")",
+      "name" : "svg-independent-reference-embedded-png",
+      "passed" : false
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-script",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-event",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-network-image",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-file-image",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-relative-image",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-external-css",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-font",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-font-face",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-foreign-object",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-mask",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-filter",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-pattern",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-unknown-style",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-unknown-attribute",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-bad-path",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-bad-transform",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-non-finite",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-missing-reference",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-cycle",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-mutual-cycle",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-nested-viewport",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-node-limit",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-depth-limit",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-rejected-path-limit",
+      "passed" : true
+    },
+    {
+      "classifierCalls" : 0,
+      "name" : "svg-entity-declaration-rejected-before-parser",
+      "passed" : true
+    }
+  ]
+}

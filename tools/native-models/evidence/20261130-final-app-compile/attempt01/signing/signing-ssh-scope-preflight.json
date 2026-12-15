@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-30T12:54:55.466822+00:00",
+  "credentialContentsPrinted": false,
+  "establishedWorkflowSource": "docs/validation/pureline-release-602-20261127/release-report.md",
+  "exitCode": 0,
+  "publicIdentitySummary": [
+    "1) 644940FCF25D1730DBD1BF7596AEBA7229E2B8FD \"Apple Distribution: David Povarsky (NA6HPWARQ2)\"",
+    "1 valid identities found"
+  ],
+  "schema": 1,
+  "scope": "existing documented pinned SSH security session and explicit shared keychain public identity preflight; no signing or upload"
+}

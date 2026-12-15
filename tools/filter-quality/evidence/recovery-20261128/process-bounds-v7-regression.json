@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:28:27.676992+00:00",
+  "passed": true,
+  "cases": 12,
+  "real_processes": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "source_sha256": "56adab819c7f506797d774e1d6b8946358d589b1ae26a08c1132e312ca846141",
+  "rows": [
+    {
+      "id": "100-distinct-direct-pool-burst",
+      "completed": 10,
+      "bounded_rejections": 90,
+      "maximum_latency_ms": 104,
+      "metrics": {
+        "capacity_rejections": 90,
+        "admitted": 10,
+        "peak_admitted": 10,
+        "active": 0,
+        "peak_active": 2,
+        "pool_wait_ms_total": 411.344,
+        "worker_ms_total": 205.878,
+        "completed": 10,
+        "last_elapsed_ms": 103,
+        "parent_cache_bytes": 3547,
+        "peak_parent_cache_bytes": 3547
+      }
+    },
+    {
+      "id": "100-image-bounded-sustained",
+      "completed": 100,
+      "elapsed_ms": 542,
+      "peak_active": 2
+    },
+    {
+      "id": "shutdown-reaps-workers",
+      "terminated": 2
+    },
+    {
+      "id": "deadline-kills-and-recovers",
+      "elapsed_ms": 253,
+      "old_pid_terminated": true,
+      "new_pid": 1892790
+    },
+    {
+      "id": "queue-time-counts-in-deadline",
+      "timed_out": 2
+    },
+    {
+      "id": "cancel-kills-worker-and-descendants",
+      "descendants": 1,
+      "old_pid_terminated": true,
+      "recovered": true
+    },
+    {
+      "id": "cancel-queued-preserves-other-client",
+      "active_worker_preserved": true
+    },
+    {
+      "id": "crash-recovery",
+      "recovered": true
+    },
+    {
+      "id": "invalid-message-recovery",
+      "recovered": true
+    },
+    {
+      "id": "startup-timeout-reaps-every-worker",
+      "terminated": 2
+    },
+    {
+      "id": "cancel-during-spawn-retains-ownership",
+      "reaped": true
+    },
+    {
+      "id": "remaining-header-budget-enforced",
+      "expired_budget_spawns": 0,
+      "worker_killed_and_recovered": true
+    }
+  ]
+}

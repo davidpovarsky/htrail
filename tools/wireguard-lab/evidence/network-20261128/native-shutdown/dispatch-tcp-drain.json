@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T22:03:05.482205+00:00",
+  "build_exit": 0,
+  "build_stderr": "",
+  "bounds": {
+    "cpu_quota": "20%",
+    "memory_max": "384M",
+    "oom_score_adjust": 700,
+    "core_soft": 0
+  },
+  "binary_sha256": "117745f4ece8019967e0e42e779b0857b62125f07cbe5315d0aac807577c2eb7",
+  "run_exit": 0,
+  "run_stdout": "{\"summary\": \"/mnt/development/projects/pureline-ip-family-audit-20261128/lifecycle1/summary.json\", \"phases\": 8, \"completed\": 6}\n",
+  "run_stderr": "",
+  "finished_utc": "2026-11-28T22:04:17.945020+00:00"
+}

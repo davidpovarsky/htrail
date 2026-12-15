@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "candidate": "balanced-domain-bank-v1",
+  "state": "proposed-unencoded-requires-integration-owner-review",
+  "source_converter_commit": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+  "source_converter_sha256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d",
+  "native_reference_sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf",
+  "original_joined_prompts_sha256": "432d00220e696b47fdb3b22ffb1b93caf27aeda56b136d9acc8ebdfe6bad72ff",
+  "generator_sha256": "2d1d2895f718b6f47ec61c4d837e1a64253d5c47548db4dbc152848d6a2c7c10",
+  "domains": [
+    "original",
+    "painting",
+    "drawing",
+    "illustration"
+  ],
+  "class_names": [
+    "woman",
+    "man",
+    "uncertain",
+    "notPerson"
+  ],
+  "per_domain_class_counts": {
+    "woman": 8,
+    "man": 8,
+    "uncertain": 5,
+    "notPerson": 6
+  },
+  "total_prompts": 108,
+  "transformation": {
+    "photo_templates": "Replace standalone photo with the domain noun; change leading a illustration to an illustration. Preserve every other character.",
+    "other_templates": "Prefix a painting of, a drawing of, or an illustration of to the exact original prompt.",
+    "scope": "Identical rule for all four classes; no image, person, artist, site or fixture identities are inputs."
+  },
+  "aggregation": {
+    "prompt": "L2-normalize each encoder output in float32.",
+    "domain_class": "Take the arithmetic mean of the original per-class prompt count within each domain, then L2-normalize.",
+    "final_class": "Take the equal arithmetic mean of the four normalized domain-class vectors, then L2-normalize.",
+    "domain_weights": {
+      "original": 0.25,
+      "painting": 0.25,
+      "drawing": 0.25,
+      "illustration": 0.25
+    },
+    "output": "Four float32[512] class vectors in original class order; same runtime score/softmax contract."
+  },
+  "constraints": {
+    "image_inference_calls": 0,
+    "text_inference_calls": 0,
+    "prompt_candidate_count": 1,
+    "threshold_changes": false,
+    "image_weight_changes": false,
+    "native_or_remote_activation": false,
+    "fresh34_calls": 0,
+    "no_post_result_prompt_weight_selection": true
+  },
+  "rows": [
+    {
+      "id": "original-woman-01",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a woman",
+      "prompt": "a photo of a woman",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-02",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a female person",
+      "prompt": "a photo of a female person",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-03",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult woman",
+      "prompt": "a photo of an adult woman",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-04",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a girl",
+      "prompt": "a photo of a girl",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-05",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a female child",
+      "prompt": "a photo of a female child",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-06",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a woman",
+      "prompt": "a full body photo of a woman",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-07",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a woman",
+      "prompt": "a cropped photo of a woman",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-woman-08",
+      "domain": "original",
+      "class": "woman",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears female",
+      "prompt": "a person who appears female",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-01",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a man",
+      "prompt": "a photo of a man",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-02",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a male person",
+      "prompt": "a photo of a male person",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-03",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult man",
+      "prompt": "a photo of an adult man",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-04",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a boy",
+      "prompt": "a photo of a boy",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-05",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a male child",
+      "prompt": "a photo of a male child",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-06",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a man",
+      "prompt": "a full body photo of a man",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-07",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a man",
+      "prompt": "a cropped photo of a man",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-man-08",
+      "domain": "original",
+      "class": "man",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears male",
+      "prompt": "a person who appears male",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-uncertain-01",
+      "domain": "original",
+      "class": "uncertain",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a person whose gender is unclear",
+      "prompt": "a photo of a person whose gender is unclear",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-uncertain-02",
+      "domain": "original",
+      "class": "uncertain",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of an androgynous person",
+      "prompt": "a photo of an androgynous person",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-uncertain-03",
+      "domain": "original",
+      "class": "uncertain",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of a partially visible person",
+      "prompt": "a photo of a partially visible person",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-uncertain-04",
+      "domain": "original",
+      "class": "uncertain",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a person with an obscured face",
+      "prompt": "a photo of a person with an obscured face",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-uncertain-05",
+      "domain": "original",
+      "class": "uncertain",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo where the person's gender cannot be determined",
+      "prompt": "a photo where the person's gender cannot be determined",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-01",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo with no person",
+      "prompt": "a photo with no person",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-02",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 1,
+      "original_prompt": "an object",
+      "prompt": "an object",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-03",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 2,
+      "original_prompt": "an animal",
+      "prompt": "an animal",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-04",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 3,
+      "original_prompt": "a landscape",
+      "prompt": "a landscape",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-05",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 4,
+      "original_prompt": "a building",
+      "prompt": "a building",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "original-notPerson-06",
+      "domain": "original",
+      "class": "notPerson",
+      "original_index_in_class": 5,
+      "original_prompt": "a vehicle",
+      "prompt": "a vehicle",
+      "transformation": "unchanged-original"
+    },
+    {
+      "id": "painting-woman-01",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a woman",
+      "prompt": "a painting of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-02",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a female person",
+      "prompt": "a painting of a female person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-03",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult woman",
+      "prompt": "a painting of an adult woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-04",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a girl",
+      "prompt": "a painting of a girl",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-05",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a female child",
+      "prompt": "a painting of a female child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-06",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a woman",
+      "prompt": "a full body painting of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-07",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a woman",
+      "prompt": "a cropped painting of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-woman-08",
+      "domain": "painting",
+      "class": "woman",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears female",
+      "prompt": "a painting of a person who appears female",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-man-01",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a man",
+      "prompt": "a painting of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-02",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a male person",
+      "prompt": "a painting of a male person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-03",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult man",
+      "prompt": "a painting of an adult man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-04",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a boy",
+      "prompt": "a painting of a boy",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-05",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a male child",
+      "prompt": "a painting of a male child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-06",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a man",
+      "prompt": "a full body painting of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-07",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a man",
+      "prompt": "a cropped painting of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-man-08",
+      "domain": "painting",
+      "class": "man",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears male",
+      "prompt": "a painting of a person who appears male",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-uncertain-01",
+      "domain": "painting",
+      "class": "uncertain",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a person whose gender is unclear",
+      "prompt": "a painting of a person whose gender is unclear",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-uncertain-02",
+      "domain": "painting",
+      "class": "uncertain",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of an androgynous person",
+      "prompt": "a painting of an androgynous person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-uncertain-03",
+      "domain": "painting",
+      "class": "uncertain",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of a partially visible person",
+      "prompt": "a painting of a partially visible person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-uncertain-04",
+      "domain": "painting",
+      "class": "uncertain",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a person with an obscured face",
+      "prompt": "a painting of a person with an obscured face",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-uncertain-05",
+      "domain": "painting",
+      "class": "uncertain",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo where the person's gender cannot be determined",
+      "prompt": "a painting where the person's gender cannot be determined",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-notPerson-01",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo with no person",
+      "prompt": "a painting with no person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "painting-notPerson-02",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 1,
+      "original_prompt": "an object",
+      "prompt": "a painting of an object",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-notPerson-03",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 2,
+      "original_prompt": "an animal",
+      "prompt": "a painting of an animal",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-notPerson-04",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 3,
+      "original_prompt": "a landscape",
+      "prompt": "a painting of a landscape",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-notPerson-05",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 4,
+      "original_prompt": "a building",
+      "prompt": "a painting of a building",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "painting-notPerson-06",
+      "domain": "painting",
+      "class": "notPerson",
+      "original_index_in_class": 5,
+      "original_prompt": "a vehicle",
+      "prompt": "a painting of a vehicle",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-woman-01",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a woman",
+      "prompt": "a drawing of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-02",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a female person",
+      "prompt": "a drawing of a female person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-03",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult woman",
+      "prompt": "a drawing of an adult woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-04",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a girl",
+      "prompt": "a drawing of a girl",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-05",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a female child",
+      "prompt": "a drawing of a female child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-06",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a woman",
+      "prompt": "a full body drawing of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-07",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a woman",
+      "prompt": "a cropped drawing of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-woman-08",
+      "domain": "drawing",
+      "class": "woman",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears female",
+      "prompt": "a drawing of a person who appears female",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-man-01",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a man",
+      "prompt": "a drawing of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-02",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a male person",
+      "prompt": "a drawing of a male person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-03",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult man",
+      "prompt": "a drawing of an adult man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-04",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a boy",
+      "prompt": "a drawing of a boy",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-05",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a male child",
+      "prompt": "a drawing of a male child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-06",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a man",
+      "prompt": "a full body drawing of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-07",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a man",
+      "prompt": "a cropped drawing of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-man-08",
+      "domain": "drawing",
+      "class": "man",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears male",
+      "prompt": "a drawing of a person who appears male",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-uncertain-01",
+      "domain": "drawing",
+      "class": "uncertain",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a person whose gender is unclear",
+      "prompt": "a drawing of a person whose gender is unclear",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-uncertain-02",
+      "domain": "drawing",
+      "class": "uncertain",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of an androgynous person",
+      "prompt": "a drawing of an androgynous person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-uncertain-03",
+      "domain": "drawing",
+      "class": "uncertain",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of a partially visible person",
+      "prompt": "a drawing of a partially visible person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-uncertain-04",
+      "domain": "drawing",
+      "class": "uncertain",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a person with an obscured face",
+      "prompt": "a drawing of a person with an obscured face",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-uncertain-05",
+      "domain": "drawing",
+      "class": "uncertain",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo where the person's gender cannot be determined",
+      "prompt": "a drawing where the person's gender cannot be determined",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-notPerson-01",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo with no person",
+      "prompt": "a drawing with no person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "drawing-notPerson-02",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 1,
+      "original_prompt": "an object",
+      "prompt": "a drawing of an object",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-notPerson-03",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 2,
+      "original_prompt": "an animal",
+      "prompt": "a drawing of an animal",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-notPerson-04",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 3,
+      "original_prompt": "a landscape",
+      "prompt": "a drawing of a landscape",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-notPerson-05",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 4,
+      "original_prompt": "a building",
+      "prompt": "a drawing of a building",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "drawing-notPerson-06",
+      "domain": "drawing",
+      "class": "notPerson",
+      "original_index_in_class": 5,
+      "original_prompt": "a vehicle",
+      "prompt": "a drawing of a vehicle",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-woman-01",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a woman",
+      "prompt": "an illustration of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-02",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a female person",
+      "prompt": "an illustration of a female person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-03",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult woman",
+      "prompt": "an illustration of an adult woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-04",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a girl",
+      "prompt": "an illustration of a girl",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-05",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a female child",
+      "prompt": "an illustration of a female child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-06",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a woman",
+      "prompt": "a full body illustration of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-07",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a woman",
+      "prompt": "a cropped illustration of a woman",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-woman-08",
+      "domain": "illustration",
+      "class": "woman",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears female",
+      "prompt": "an illustration of a person who appears female",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-man-01",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a man",
+      "prompt": "an illustration of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-02",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of a male person",
+      "prompt": "an illustration of a male person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-03",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of an adult man",
+      "prompt": "an illustration of an adult man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-04",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a boy",
+      "prompt": "an illustration of a boy",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-05",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo of a male child",
+      "prompt": "an illustration of a male child",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-06",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 5,
+      "original_prompt": "a full body photo of a man",
+      "prompt": "a full body illustration of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-07",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 6,
+      "original_prompt": "a cropped photo of a man",
+      "prompt": "a cropped illustration of a man",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-man-08",
+      "domain": "illustration",
+      "class": "man",
+      "original_index_in_class": 7,
+      "original_prompt": "a person who appears male",
+      "prompt": "an illustration of a person who appears male",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-uncertain-01",
+      "domain": "illustration",
+      "class": "uncertain",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo of a person whose gender is unclear",
+      "prompt": "an illustration of a person whose gender is unclear",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-uncertain-02",
+      "domain": "illustration",
+      "class": "uncertain",
+      "original_index_in_class": 1,
+      "original_prompt": "a photo of an androgynous person",
+      "prompt": "an illustration of an androgynous person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-uncertain-03",
+      "domain": "illustration",
+      "class": "uncertain",
+      "original_index_in_class": 2,
+      "original_prompt": "a photo of a partially visible person",
+      "prompt": "an illustration of a partially visible person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-uncertain-04",
+      "domain": "illustration",
+      "class": "uncertain",
+      "original_index_in_class": 3,
+      "original_prompt": "a photo of a person with an obscured face",
+      "prompt": "an illustration of a person with an obscured face",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-uncertain-05",
+      "domain": "illustration",
+      "class": "uncertain",
+      "original_index_in_class": 4,
+      "original_prompt": "a photo where the person's gender cannot be determined",
+      "prompt": "an illustration where the person's gender cannot be determined",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-notPerson-01",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 0,
+      "original_prompt": "a photo with no person",
+      "prompt": "an illustration with no person",
+      "transformation": "replace-photo-noun-and-correct-leading-indefinite-article"
+    },
+    {
+      "id": "illustration-notPerson-02",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 1,
+      "original_prompt": "an object",
+      "prompt": "an illustration of an object",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-notPerson-03",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 2,
+      "original_prompt": "an animal",
+      "prompt": "an illustration of an animal",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-notPerson-04",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 3,
+      "original_prompt": "a landscape",
+      "prompt": "an illustration of a landscape",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-notPerson-05",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 4,
+      "original_prompt": "a building",
+      "prompt": "an illustration of a building",
+      "transformation": "prefix-domain-of-unchanged-original"
+    },
+    {
+      "id": "illustration-notPerson-06",
+      "domain": "illustration",
+      "class": "notPerson",
+      "original_index_in_class": 5,
+      "original_prompt": "a vehicle",
+      "prompt": "an illustration of a vehicle",
+      "transformation": "prefix-domain-of-unchanged-original"
+    }
+  ]
+}

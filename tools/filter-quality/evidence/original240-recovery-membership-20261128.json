@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "Offline canonical membership proof; no fetch, decode, or inference",
+  "input_sha256": {
+    "main.json": "592dd80686141d54da26dd84eb66d2e60a5dbadc3f3da75733283026a443182b",
+    "composition-audit.json": "baba80f97104d7d2fe36185bb2529ce5bd0e2d78228c352c0c7aefd30e10f7f0",
+    "receipt.json": "7f25b2be11b8c4d7abaa3bc0c19dc6ad1a87f4fc9e6a1eacb5eff30b84b29b0e"
+  },
+  "input_identity_matches_historical_receipt": true,
+  "composition_audit_created_utc": "2026-11-27T01:13:35Z",
+  "composition_audit_holdout_inference_seen": false,
+  "source_manifest_rows": 325,
+  "source_holdout_rows_before_exclusions": 243,
+  "all_original_exclusion_count": 6,
+  "holdout_exclusions": [
+    "wikipedia-689839",
+    "wikipedia-80598007",
+    "wikipedia-31943597"
+  ],
+  "selected_rows": 240,
+  "preserved_order_and_all_original_row_fields": true,
+  "class_counts": {
+    "allow": 118,
+    "block": 122
+  },
+  "mime_counts": {
+    "image/jpeg": 230,
+    "image/png": 10
+  },
+  "source_counts": {
+    "randomuser": 137,
+    "wikipedia": 103
+  },
+  "source_host_counts": {
+    "randomuser.me": 137,
+    "thumb.wikimedia.org": 96,
+    "upload.wikimedia.org": 7
+  },
+  "original_asset_bytes": 11272063,
+  "largest_original_asset_bytes": 1124409,
+  "canonical_ids_in_order_sha256": "5f9377ac326827ccd7399d5778af8f403863b2bd80fe654ddf168598c80f45f1",
+  "asset_identity_lines_sha256": "dd29f7d80f9a574aaa9b0188843544d69bfa460d7cac2514597c3bc91150b230",
+  "recovery_manifest_sha256": "5f9d4a0bca24774828c146451a08bfeb1272864f699fd597fcdbbb81e6c96598",
+  "results_jsonl_body_verified": false,
+  "image_bytes_recovered": 0,
+  "real_model_calls": 0,
+  "pending": [
+    "Root review before fetch",
+    "Byte-identical public source recovery",
+    "PNG frame-count check",
+    "Separate native replay authorization"
+  ]
+}

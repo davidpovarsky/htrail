@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T23:39:53.873140+00:00",
+  "source_commit": "c50ced4e9a4111bf51e91746d471aa17819a86be",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-gelu-v2-conversion-20261128-01.service"
+  },
+  "before": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.current": "7901184",
+    "memory.peak": "8921088",
+    "cpu.stat": "usage_usec 46274\nuser_usec 33563\nsystem_usec 12711\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "model_sessions": 0,
+  "image_calls": 0,
+  "argv": [
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/prepare_mixed_fp16_candidate.py",
+    "--source-commit",
+    "c50ced4e9a4111bf51e91746d471aa17819a86be",
+    "--gelu-fp32-v2",
+    "--attempt",
+    "1"
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T23:40:08.912216+00:00",
+  "wall_seconds": 15.038884609006345,
+  "child_peak_rss_kib": 768256,
+  "after": {
+    "memory.events": "low 0\nhigh 416\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.current": "151363584",
+    "memory.peak": "805740544",
+    "cpu.stat": "usage_usec 5772259\nuser_usec 4106821\nsystem_usec 1665437\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 151\nnr_throttled 1\nthrottled_usec 19798\nnr_bursts 0\nburst_usec 0"
+  }
+}

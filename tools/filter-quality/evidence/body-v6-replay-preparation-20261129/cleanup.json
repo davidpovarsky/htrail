@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-11-29T02:16:27.514516+00:00",
+  "units": {
+    "pureline-body-v6-prepare-20261129-02.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "pureline-body-v6-preflight-20261129-01.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "stage_owner_and_readonly": true
+}

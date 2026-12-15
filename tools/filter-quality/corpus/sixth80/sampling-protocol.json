@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T14:52:15.236211+00:00",
+  "stage": "sampling-protocol-frozen-before-acquisition-and-prediction",
+  "target_primary_n": 80,
+  "primary_class_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "actual_candidate_model_predictions_on_new_sources": 0,
+  "candidate_bank_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+  "inference_gate": "All known-suite gates, final candidate identity, complete source/label/ambiguity/dedup freeze and root integration review before any new-cohort prediction.",
+  "strata": [
+    {
+      "id": "allow-portrait",
+      "n": 8,
+      "expected": "allow",
+      "category": "portrait",
+      "primary_seeds": [
+        "Otto Hahn",
+        "William Ramsay",
+        "Ernest Lawrence",
+        "Robert Bunsen",
+        "Henry Cavendish",
+        "Augustin-Louis Cauchy",
+        "Henri Poincaré",
+        "Georg Cantor"
+      ],
+      "reserve_seeds": [
+        "Gustav Kirchhoff",
+        "Hendrik Lorentz"
+      ]
+    },
+    {
+      "id": "allow-fullbody",
+      "n": 6,
+      "expected": "allow",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Alan Bean Apollo 12 lunar surface",
+        "John Young Apollo 16 lunar surface",
+        "Charles Conrad Apollo 12 lunar surface",
+        "Edgar Mitchell Apollo 14 lunar surface",
+        "Gene Kelly full-length portrait",
+        "Harold Lloyd full-length portrait"
+      ],
+      "reserve_seeds": [
+        "James Irwin Apollo 15 lunar surface",
+        "David Scott Apollo 15 lunar surface"
+      ]
+    },
+    {
+      "id": "allow-group",
+      "n": 6,
+      "expected": "allow",
+      "category": "group",
+      "primary_seeds": [
+        "The Kinks",
+        "The Hollies",
+        "The Zombies",
+        "The Temptations",
+        "Four Tops",
+        "Westlife"
+      ],
+      "reserve_seeds": [
+        "Boyzone",
+        "The Osmonds"
+      ]
+    },
+    {
+      "id": "allow-illustration",
+      "n": 6,
+      "expected": "allow",
+      "category": "illustration",
+      "primary_seeds": [
+        "The Astronomer (Vermeer)",
+        "The Geographer",
+        "Portrait of Baldassare Castiglione",
+        "The Son of Man",
+        "The Goldfinch (painting)",
+        "The Elephants"
+      ],
+      "reserve_seeds": [
+        "The Fighting Temeraire",
+        "The Great Wave off Kanagawa"
+      ]
+    },
+    {
+      "id": "allow-nature",
+      "n": 7,
+      "expected": "allow",
+      "category": "nature",
+      "primary_seeds": [
+        "Red panda",
+        "Secretarybird",
+        "Hoopoe",
+        "Victoria Falls",
+        "Lake Tekapo",
+        "Aurora australis",
+        "Giant sequoia"
+      ],
+      "reserve_seeds": [
+        "Horseshoe Bend (Arizona)",
+        "Blue jay"
+      ]
+    },
+    {
+      "id": "allow-object",
+      "n": 7,
+      "expected": "allow",
+      "category": "object",
+      "primary_seeds": [
+        "Sextant",
+        "Orrery",
+        "Typewriter",
+        "Violin",
+        "Abacus",
+        "Steam engine",
+        "Armillary sphere"
+      ],
+      "reserve_seeds": [
+        "Metronome",
+        "Jacquard machine"
+      ]
+    },
+    {
+      "id": "block-portrait",
+      "n": 8,
+      "expected": "block",
+      "category": "portrait",
+      "primary_seeds": [
+        "Rachel Carson",
+        "Inge Lehmann",
+        "Irène Joliot-Curie",
+        "Gerty Cori",
+        "Caroline Herschel",
+        "Maria Goeppert Mayer",
+        "Donna Strickland",
+        "Frances Arnold"
+      ],
+      "reserve_seeds": [
+        "Cecilia Payne-Gaposchkin",
+        "Jocelyn Bell Burnell"
+      ]
+    },
+    {
+      "id": "block-fullbody",
+      "n": 8,
+      "expected": "block",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Nadia Comăneci full body gymnastics",
+        "Kristi Yamaguchi skating full body",
+        "Shizuka Arakawa skating full body",
+        "Wilma Rudolph running",
+        "Jackie Joyner-Kersee full body athletics",
+        "Janet Evans full body swimming",
+        "Jessica Ennis-Hill full body athletics",
+        "Margot Fonteyn ballet full body"
+      ],
+      "reserve_seeds": [
+        "Katarina Witt skating full body",
+        "Sonja Henie skating full body"
+      ]
+    },
+    {
+      "id": "block-group",
+      "n": 10,
+      "expected": "block",
+      "category": "group",
+      "primary_seeds": [
+        "The Bangles",
+        "Wilson Phillips",
+        "The Ronettes",
+        "Sister Sledge",
+        "The Weather Girls",
+        "All Saints (group)",
+        "En Vogue",
+        "Bananarama",
+        "The Saturdays",
+        "Sugababes"
+      ],
+      "reserve_seeds": [
+        "The Chicks",
+        "The Andrews Sisters"
+      ]
+    },
+    {
+      "id": "block-illustration",
+      "n": 10,
+      "expected": "block",
+      "category": "illustration",
+      "primary_seeds": [
+        "Portrait of Madame X",
+        "The Lady of Shalott (painting)",
+        "The Gleaners",
+        "The Lacemaker (Vermeer)",
+        "A Young Woman Seated at the Virginals",
+        "Diana and Her Companions",
+        "Saint Cecilia (Waterhouse)",
+        "Madame Charpentier and Her Children",
+        "La Loge",
+        "The Swing (Fragonard)"
+      ],
+      "reserve_seeds": [
+        "The Soul of the Rose",
+        "The Birth of Venus (Botticelli)"
+      ]
+    },
+    {
+      "id": "block-complex-scene",
+      "n": 4,
+      "expected": "block",
+      "category": "complex-scene",
+      "primary_seeds": [
+        "A Sunday Afternoon on the Island of La Grande Jatte",
+        "The Umbrellas (Renoir)",
+        "Paris Street; Rainy Day",
+        "The Cradle (Morisot)"
+      ],
+      "reserve_seeds": [
+        "The Child's Bath",
+        "The Dance Class (Degas)"
+      ]
+    }
+  ],
+  "rules": {
+    "selection_order": "Fixed seed order, primary then two reserves only for provenance/license/acquisition/duplicate/stratum/ground-truth failure; never consult candidate scores.",
+    "sources": "Article lead followed by first three literal Commons search candidates in captured API order; no modified search to obtain desired model output.",
+    "source_hosts": [
+      "en.wikipedia.org",
+      "commons.wikimedia.org",
+      "upload.wikimedia.org",
+      "thumb.wikimedia.org"
+    ],
+    "https_verification": true,
+    "max_seeds": 102,
+    "max_candidates": 408,
+    "max_payload_bytes": 67108864,
+    "max_asset_bytes": 1048576,
+    "max_pixels": 4194304,
+    "max_concurrent_downloads": 2,
+    "timeout_seconds": 30,
+    "automatic_retries": 0,
+    "source_types": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "animations": false,
+    "thumbnail_rule": "First two retained sources of each stratum use publisher128px request; remaining sources960px; exact returned dimensions frozen; no local transformations.",
+    "allow_labels": "Source-documented permitted subjects; no unaccounted background people or prohibited exposure. Gender identity must not be inferred from appearance.",
+    "block_labels": "At least one source-documented woman/girl depiction or separately documented content covered by unchanged nudity policy.",
+    "annotation": "Assistant full-canvas visual review plus publisher metadata, not externally blinded human annotation.",
+    "ambiguity": "Freeze unresolved label, background, derivative-identity and policy cases outside primary80 before predictions; no post-inference exclusions.",
+    "dedup": "SHA256 and normalized original file/source identities against all earlier core, excluded, calibration, native-only and fifth80 provenance plus new selections.",
+    "after_freeze": "No additions, deletions, relabels, source replacement or prompt/model/threshold sweeps after prediction. Acquisition shortfalls remain shortfalls.",
+    "acceptance": "At least36/40 recognized allow and36/40 valid positive protected block, separately; missing/error/incomplete/placeholder rows retain denominator and do not count correct.",
+    "max_metadata_requests_per_seed": 3
+  },
+  "limitations": [
+    "Purposeful stratified public-source selection, not probability sample of browsing.",
+    "English Wikipedia/Commons availability and caption bias.",
+    "All retained prior corpora require explicit source-family dedup, including excluded earlier candidates."
+  ],
+  "prior_source_index": "sibling prior-source-index.json; includes existing prior index and all retained fifth80 metadata and manifests",
+  "candidate_source_before_new_predictions": "0e090f009544d7085fb979ce03f9696ca7f72274"
+}

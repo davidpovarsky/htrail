@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:09:54.229904+00:00",
+  "source_stage": {
+    "base": "32dea049a1d7a64cc2198ec9272852cf7222ec64",
+    "bundle_sha256": "d1fcaf0b41f4ed64aa9e3bae7b5581d10a5055bfcf7e5e3189c71a150320f603",
+    "files": {
+      "deploy/pureline-wireguard-20261128/check_wireguard_lifecycle.py": "b70f48df0c4f65ce67931e4792b845ac93aac5291e54510ec5ccbbcb40e5f812",
+      "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py": "6e2658fcd99c5e04d5236d20a4fd95bda88043b030865acfc70b2d321ac01a0a",
+      "docs/validation/NATIVE_STREAM_CLOSE_ORDER_CORRECTION_2026-11-29.md": "a6b9d40369b83eed994693aa71682ae88e9b6b35184843d7278f870774f72833",
+      "tools/wireguard-lab/check_final_acceptance_contract.py": "b798ec6bec6c1568defe04ce051806f8b57d1eb50c8b153df3033cf11c596b4c",
+      "tools/wireguard-lab/check_final_acceptance_runner.py": "500be3bd39d3d34d7c0c71eaa422add96e12973a75ba6df7175815b4d62af1dd",
+      "tools/wireguard-lab/final_acceptance_contract.py": "baa4eecd4541cc254ae88a2b053c3cef8f30252a9d5e77deb324cf63f521716b",
+      "tools/wireguard-lab/run_final_acceptance.py": "b1aa06c711488d703797fb64fde4aba32da4abdb0896e89bf292e177fcc44965"
+    },
+    "late_callback_control_added": true
+  },
+  "model_calls": 0,
+  "network_connections": 0,
+  "passed": true,
+  "commands": [
+    {
+      "name": "lifecycle",
+      "exit_code": 0,
+      "seconds": 0.4659015592187643,
+      "log_sha256": "a05e0364e183ba09eac90308faf1579f7ffd9be09c17e4d2e64ffb40a045ce98"
+    },
+    {
+      "name": "acceptance",
+      "exit_code": 0,
+      "seconds": 0.2951705865561962,
+      "log_sha256": "d4fd08d2d80c58fb058054f79b1642ec038e440d55e472876103f54c5a9cd1ba"
+    }
+  ],
+  "finished_utc": "2026-11-29T02:09:54.991480+00:00",
+  "child_peak_rss_kib": 35664,
+  "cgroup": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "41644032",
+    "cpu.stat": "usage_usec 548315\nuser_usec 455444\nsystem_usec 92870\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "mode": "baseline",
+  "inference": false,
+  "scope": "Real WireGuard encryption over direct loopback UDP; not iOS NE or Internet UDP reachability",
+  "started_utc": "2026-11-28T18:17:37.849792+00:00",
+  "cases": [],
+  "runner_error_class": "FileNotFoundError",
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {},
+    "epoch_id": "c6a1075272214340bec9296e3d0d1868",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [],
+    "pid": 1522322,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1795889862.0191524,
+    "started_utc": "2026-11-28T18:17:42+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T18:17:43+00:00"
+  },
+  "finished_utc": "2026-11-28T18:17:44.817364+00:00",
+  "isolated_processes_stopped": true
+}

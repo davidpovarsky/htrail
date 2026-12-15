@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T00:44:25.129771+00:00",
+  "source_base": "dd55eecaffb07e062726f73d4bcc5df7ef375e2a",
+  "files": [
+    {
+      "path": "tools/wireguard-lab/lab_cancellation_observer.py",
+      "sha256": "96ddf7089e1c51f3e0969a9a44fea3f589358525453c960a0bbaca996f798ba9"
+    },
+    {
+      "path": "tools/wireguard-lab/check_final_acceptance_contract.py",
+      "sha256": "1a171d885c61de1825fd2b3d55c2e8dd232d8ac08ca5bd0c6eb207aad05019d0"
+    }
+  ],
+  "model_sessions": 0,
+  "model_calls": 0,
+  "network_requests": 0,
+  "service_starts": 0,
+  "finished_utc": "2026-11-29T00:44:25.468315+00:00",
+  "returncode": 0,
+  "passed": true,
+  "tests_expected": 47,
+  "log_sha256": "efb679473335a5c31ab30bbff820c0090364bd6267105a5bdeb280d12fb46f7a"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T23:35:20.526428+00:00",
+  "passed": true,
+  "actual_models": false,
+  "actual_processes": false,
+  "actual_worker_service_and_control_pipe": true,
+  "cases": 6,
+  "rows": [
+    {
+      "id": "ValueError-from-inner-filter-remains-fatal",
+      "terminal": "failure",
+      "next_request_executed": false
+    },
+    {
+      "id": "IndexError-from-inner-filter-remains-fatal",
+      "terminal": "failure",
+      "next_request_executed": false
+    },
+    {
+      "id": "OSError-from-inner-filter-remains-fatal",
+      "terminal": "failure",
+      "next_request_executed": false
+    },
+    {
+      "id": "animation-byte-limit-remains-reusable",
+      "terminal": "rejected",
+      "next_request_executed": true
+    },
+    {
+      "id": "animation-frame-limit-remains-reusable",
+      "terminal": "rejected",
+      "next_request_executed": true
+    },
+    {
+      "id": "animation-decoded-pixel-limit-remains-reusable",
+      "terminal": "rejected",
+      "next_request_executed": true
+    }
+  ],
+  "source_sha256": {
+    "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+    "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+    "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "check_cancellation_rejections.py": "a6ad779f099ecf38946dc2b5dc136a241fb2ba10fcb98f997a445a7ba49796c1"
+  }
+}

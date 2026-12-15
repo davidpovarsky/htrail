@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T11:55:05.167889+00:00",
+  "source_only_units": {
+    "pureline-fp16-stage3-prepare-20261130-01.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "pureline-fp16-stage3-topology-20261130-01.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "production": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ActiveState": "active",
+    "SubState": "running"
+  }
+}

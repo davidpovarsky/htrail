@@ -1,0 +1,102 @@
+{
+  "assetSourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "bankSHA256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+  "behaviorBase": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "candidate": "native-independent-face-and-body-coverage-v1",
+  "configurationSHA256": "846bdaac889bad362bef681e2db6e3dab574c46e0255d462b5f82e8909754d1f",
+  "formats": {
+    "automaticRetry": false,
+    "freshHost": true,
+    "manifestSHA256": "1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768",
+    "maximumSeconds": 300,
+    "phase": "coverage-formats",
+    "requiresKnownRegressionPass": true,
+    "rows": 14,
+    "sameCompiledManifest": true,
+    "selector": "PurelineNativeCoverageCandidateReplayTests/testLiveCoverageCandidateFormatsAfterKnownRegression",
+    "staticRecognitionCases": 8,
+    "unsupportedRejectionCases": 6
+  },
+  "knownRegression": {
+    "automaticRetry": false,
+    "freshHost": true,
+    "gates": [
+      "all exact rows retained",
+      "zero runtime errors",
+      "zero incomplete denials",
+      "each class in each set >=90%",
+      "no previously correct row regressed",
+      "one Mobile owner/smoke",
+      "one YOLOX owner and one call per successful image",
+      "Vendor Mobile remains unloaded"
+    ],
+    "maximumMobileCalls": 3780,
+    "maximumNudeCalls": 4095,
+    "maximumSeconds": 1200,
+    "mobileSmokeTests": 1,
+    "newIndependentSample": false,
+    "nudeWarmups": 1,
+    "phase": "coverage-known-315",
+    "referenceSHA256": [
+      "4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11",
+      "86c2b4914fd61b9067ed3582bae7484107bd1dc97e536098cd12ec377c193f76"
+    ],
+    "selector": "PurelineNativeCoverageCandidateReplayTests/testSingleLiveCoverageCandidateOnKnown315",
+    "sets": [
+      {
+        "allow": 118,
+        "block": 122,
+        "manifestSHA256": "5f9d4a0bca24774828c146451a08bfeb1272864f699fd597fcdbbb81e6c96598",
+        "name": "original240",
+        "rows": 240
+      },
+      {
+        "allow": 22,
+        "block": 19,
+        "manifestSHA256": "8cd668879ea132a1a83a6500d5ef46df02971d6433e260bc8feff1a636c607d0",
+        "name": "challenge41",
+        "rows": 41
+      },
+      {
+        "allow": 18,
+        "block": 16,
+        "manifestSHA256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+        "name": "fourth34",
+        "rows": 34
+      }
+    ],
+    "supplementalCalls": 315
+  },
+  "nextUnseenValidation": "Held until this exact candidate passes known regression and formats; no unseen selector or labels are inferred here",
+  "noModelControls": {
+    "existingSuites": [
+      "PurelineNativeCoverageTests",
+      "PurelinePersonCropPreprocessorTests"
+    ],
+    "newInjectedDriverCases": 6,
+    "newPlannerCases": 7,
+    "realForwards": 0
+  },
+  "preInferenceRequired": [
+    "candidate commit",
+    "successful zero-model control receipt",
+    "full source/Vendor attestation hash",
+    "compiled manifest hash",
+    "frozen runner hash",
+    "frozen execution manifest and explicit parent CPU-slot grant"
+  ],
+  "schema": 1,
+  "sourceBase": "b6745a09ec76e149be67f9d5a6a0a2156aca25d9",
+  "state": "source-prepared-no-image-inference",
+  "unchanged": [
+    "models",
+    "prompt bank",
+    "thresholds",
+    "policy configuration",
+    "YOLOX decoder",
+    "crop cap12",
+    "Vendor sources",
+    "existing known-face/faceFallback preprocessing"
+  ],
+  "vendorGitlink": "5291eedb9b46fa978e36ccec4f5504b017afe809"
+}

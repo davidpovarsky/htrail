@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T03:35:50.942797+00:00",
+  "passed": false,
+  "model_calls": 0,
+  "model_sessions": 0,
+  "sockets": 0,
+  "rows": [
+    {
+      "factory": "default",
+      "calls": 1,
+      "terminal_proof_received": 1,
+      "drains": 0,
+      "drain_leases": 0,
+      "admitted": 0,
+      "retained_bytes": 0,
+      "cache_entries": 0,
+      "release_settled": true,
+      "passed": true,
+      "same_worker_reused": true
+    },
+    {
+      "factory": "eager",
+      "calls": 1,
+      "terminal_proof_received": 1,
+      "drains": 1,
+      "drain_leases": 0,
+      "admitted": 0,
+      "retained_bytes": 0,
+      "cache_entries": 0,
+      "release_settled": true,
+      "passed": false
+    }
+  ],
+  "failure_class": "AssertionError",
+  "finished_utc": "2026-11-29T03:35:51.029325+00:00",
+  "source_sha256": {
+    "check_eager_terminal_cancel.py": "64e41b4b966a7a274b28d2603b01264ba6607baf8c456220419e6d2c367afff9",
+    "downstream/process_pool.py": "0cd84f910593cd86de4b978b3cae9878a354f1340bfe0ee3a37dc809cc2ffd81",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

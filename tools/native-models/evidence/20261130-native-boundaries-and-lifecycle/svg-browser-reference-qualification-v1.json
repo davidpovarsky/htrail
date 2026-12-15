@@ -1,0 +1,91 @@
+{
+  "currentCandidateBinarySHA256": "0c2a26cc10b4b79edc0d237ec7a04584f9d22be54e089440b3167c5cb7b80dfe",
+  "knownSVGFormats": {
+    "excludedFromDenominator": false,
+    "rasterized": 30,
+    "total": 31,
+    "unsupported": 1,
+    "unsupportedFeature": "CSS mix-blend-mode:multiply plus isolation:isolate"
+  },
+  "knownSVGRecognitionClaim": false,
+  "modelCalls": 0,
+  "oracleVersion": "independent-wk-two-svg-controls-v1",
+  "originalCairoFailuresRetained": [
+    "svg-independent-reference-nested-clips",
+    "svg-independent-reference-embedded-png"
+  ],
+  "originalControlPassed": false,
+  "originalControlResultSHA256": "89f27af0c485d27bd1191e4111c0bde4322158abf23d3129f2ff2277e1c0e8ea",
+  "originalFixtureManifestSHA256": "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+  "originalPassCount": 62,
+  "originalTotal": 64,
+  "publicRequests": 0,
+  "rows": [
+    {
+      "background": "white",
+      "height": 128,
+      "independentWKPixelSHA256": "dca9121ecf8cede97fe63a65e715a4f567c58f9f387cf2a79d0c5187b54b172c",
+      "name": "nested-clips",
+      "nativeComparedWithOriginalCairo": {
+        "fractionPixelsOver32": 0.2237548828125,
+        "meanAbsoluteRGBError": 18.785603841145832,
+        "passedUnchangedTolerance": false
+      },
+      "nativeComparedWithWK": {
+        "fractionPixelsOver32": 0.0,
+        "meanAbsoluteRGBError": 0.00048828125,
+        "passedUnchangedTolerance": true
+      },
+      "nativeOutputSHA256": "4966011991c0d7e1425dedaee6aac85e91a7b4ee7b6ceed98421c9cab3ca17b3",
+      "originalCairoComparedWithWK": {
+        "fractionPixelsOver32": 0.2237548828125,
+        "meanAbsoluteRGBError": 18.7855224609375,
+        "passedUnchangedTolerance": false
+      },
+      "originalCairoReferenceSHA256": "15fad67be256026e3155b749f503c4d5548d840d642a26be1e326b9281750e01",
+      "pixelFormat": "RGBA8-sRGB",
+      "repeatPixelExactMatch": true,
+      "unchangedInputSHA256": "8fc8fb279e1b6dbecfccae44acd40b653533ad5abc9a3899f361f94808dfd6be",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "independentWKPixelSHA256": "57de228897f3ee486beb2b6512fe3adb2b5c1f24ab1358e8eb1e9b4736c5c089",
+      "name": "embedded-png",
+      "nativeComparedWithOriginalCairo": {
+        "fractionPixelsOver32": 0.2080078125,
+        "meanAbsoluteRGBError": 12.227376302083334,
+        "passedUnchangedTolerance": false
+      },
+      "nativeComparedWithWK": {
+        "fractionPixelsOver32": 0.0,
+        "meanAbsoluteRGBError": 0.043782552083333336,
+        "passedUnchangedTolerance": true
+      },
+      "nativeOutputSHA256": "c0ece8dae46ed0e10cf603810025cd19d58f2ac04371dbafd446366beb738465",
+      "originalCairoComparedWithWK": {
+        "fractionPixelsOver32": 0.2080078125,
+        "meanAbsoluteRGBError": 12.1943359375,
+        "passedUnchangedTolerance": false
+      },
+      "originalCairoReferenceSHA256": "958a4d61977bd0fc6ee9cf8b556599cd5ea4c750b8f87a14cc6ff1f2e45189f0",
+      "pixelFormat": "RGBA8-sRGB",
+      "repeatPixelExactMatch": true,
+      "unchangedInputSHA256": "d8adf4bf6d86c768e06126da4b9eecdb33df71d2495d9a035f70beb62c9d0eba",
+      "width": 128
+    }
+  ],
+  "schema": 1,
+  "scope": "Synthetic decoder/render fidelity and containment only; no classifier accuracy, physical device or universal SVG support claim",
+  "separatelyQualifiedSyntheticControlCount": 64,
+  "sourceCommit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+  "synthetic64PassedUnderVersionedBrowserOracle": true,
+  "tolerancesUnchanged": {
+    "fractionPixelsOver32Maximum": 0.02,
+    "meanAbsoluteRGBErrorMaximum": 3.0
+  },
+  "wkPlanSHA256": "06f3e34cd1a3b826bd8c2bac143c4eb69056974e9e0c4863f28df491590476c5",
+  "wkReceiptSHA256": "f5ae9035f907aba84d4e91f9baf32fb9413d224274ca3cda043ca7d3bd8c2102",
+  "wkRendererSourceSHA256": "4edae5cb448a23e441b6dd5680b15acfcfa897425e6b579aabb42df0217f72e5"
+}

@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "name": "check_mime_prefix.py",
+      "exit": 0,
+      "seconds": 0.17015622928738594,
+      "summary": "{\"passed\": true, \"methods\": 11, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0}\n"
+    },
+    {
+      "name": "check_mime_prefix_hooks.py",
+      "exit": 0,
+      "seconds": 2.435912163928151,
+      "summary": "{\"passed\": true, \"methods\": 11, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0, \"pinned_eager_task_factory\": true, \"finished_utc\": \"2026-11-29T04:11:15.905503+00:00\"}\n"
+    },
+    {
+      "name": "check_image_destination.py",
+      "exit": 0,
+      "seconds": 0.4885410415008664,
+      "summary": "{\"passed\": true, \"tests\": 13, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0}\n"
+    }
+  ],
+  "passed": true,
+  "models": 0,
+  "network": 0
+}

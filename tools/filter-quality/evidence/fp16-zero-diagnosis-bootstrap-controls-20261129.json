@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T00:06:45.448626+00:00",
+  "scope": "Local pure controls plus setup-only plan field equality; no graph parse/model call",
+  "test_count": 16,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_duplicate_wrong_size_and_bool_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_duplicate_wrong_size_and_bool_rejected) ... ok\ntest_entire_normalization_chain_includes_downcasts (test_fp16_zero_diagnosis.BoundaryTests.test_entire_normalization_chain_includes_downcasts) ... ok\ntest_missing_norm_type_rejected_before_any_session (test_fp16_zero_diagnosis.BoundaryTests.test_missing_norm_type_rejected_before_any_session) ... ok\ntest_over_budget_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_over_budget_rejected) ... ok\ntest_scalar_and_exact_byte_limit (test_fp16_zero_diagnosis.BoundaryTests.test_scalar_and_exact_byte_limit) ... ok\ntest_shared_gemm_is_selected_once (test_fp16_zero_diagnosis.BoundaryTests.test_shared_gemm_is_selected_once) ... ok\ntest_terminal_chain_wins_over_large_stage (test_fp16_zero_diagnosis.BoundaryTests.test_terminal_chain_wins_over_large_stage) ... ok\ntest_unexpected_terminal_architecture_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_unexpected_terminal_architecture_rejected) ... ok\ntest_only_output_declarations_are_ignored_and_restored (test_fp16_zero_diagnosis.CoreIdentityTests.test_only_output_declarations_are_ignored_and_restored) ... ok\ntest_restore_on_serialization_exception (test_fp16_zero_diagnosis.CoreIdentityTests.test_restore_on_serialization_exception) ... ok\ntest_code_and_metadata_pinned_bundled_test_models_excluded (test_fp16_zero_diagnosis.DependencyInventoryTests.test_code_and_metadata_pinned_bundled_test_models_excluded) ... ok\ntest_importable_symlink_rejected (test_fp16_zero_diagnosis.DependencyInventoryTests.test_importable_symlink_rejected) ... ok\ntest_finite_nonzero (test_fp16_zero_diagnosis.SummaryTests.test_finite_nonzero) ... ok\ntest_finite_zero_is_distinct (test_fp16_zero_diagnosis.SummaryTests.test_finite_zero_is_distinct) ... ok\ntest_integer_observation_rejected (test_fp16_zero_diagnosis.SummaryTests.test_integer_observation_rejected) ... ok\ntest_nonfinite_categories_are_separate_and_json_finite (test_fp16_zero_diagnosis.SummaryTests.test_nonfinite_categories_are_separate_and_json_finite) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+  "script_sha256": "66050b8a692f64fbc48658cad1ba96b1e4871ca490c8aa9f37b1050c922278d6",
+  "unchanged_plan_fields": [
+    "maximum_model_sessions",
+    "maximum_forwards",
+    "maximum_selected_output_bytes",
+    "maximum_selected_outputs",
+    "models",
+    "input",
+    "supervisor_timeout_seconds",
+    "phase_timeout_seconds",
+    "phase_order",
+    "third_phase_condition",
+    "scope",
+    "no_retry",
+    "gelu_audit_sha256"
+  ],
+  "model_sessions": 0,
+  "model_calls": 0
+}

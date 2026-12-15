@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:10:46.756389+00:00",
+  "passed": true,
+  "actual_processes": true,
+  "actual_models": false,
+  "actual_network": false,
+  "rows": [
+    {
+      "id": "normal-cache-early-rejection-typed-rejection-fatal-release",
+      "passed": true
+    },
+    {
+      "id": "timeout-signal-remains-pending-through-real-terminal-ack",
+      "passed": true
+    },
+    {
+      "id": "departing-duplicate-releases-without-waiting-for-live-survivor",
+      "passed": true
+    },
+    {
+      "id": "last-subscriber-signal-survives-repeated-cancellation",
+      "passed": true
+    },
+    {
+      "id": "new-rejected-job-cannot-release-another-jobs-drain-charge",
+      "passed": true
+    },
+    {
+      "id": "worker-eof-reaps-process-before-charge-signal",
+      "passed": true
+    },
+    {
+      "id": "hard-fallback-signal-follows-actual-process-reaping",
+      "passed": true
+    },
+    {
+      "id": "close-before-job-first-instruction-settles-uncharged-signal",
+      "passed": true
+    },
+    {
+      "id": "close-before-drain-first-instruction-settles-charged-signal",
+      "passed": true
+    },
+    {
+      "id": "registration-failure-settles-unstarted-job-without-leak",
+      "passed": true
+    },
+    {
+      "id": "noncoalesced-normal-and-deferred-release-contract",
+      "passed": true
+    }
+  ],
+  "finished_utc": "2026-11-29T01:10:48.640411+00:00",
+  "cases": 11,
+  "source_sha256": {
+    "check_inspection_release.py": "d087ab432b5ff46dad88541fc180ab9c847aeee0f7803cb796cdcaa054f15651",
+    "downstream/process_pool.py": "8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

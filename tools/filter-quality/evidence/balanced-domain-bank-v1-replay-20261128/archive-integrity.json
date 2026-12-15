@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/challenge38.experiment.json",
+      "bytes": 2453,
+      "sha256": "278caa5a0de4c5019295a5af1ef1d6c2565694d52247f674ac1d99364e49aeae"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/challenge38.json",
+      "bytes": 1235062,
+      "sha256": "06c43b93dc4f3bb4ca1a027f05ac0e9887edba564149e8df712aa18f0abf8700"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/challenge38.log",
+      "bytes": 676,
+      "sha256": "204c2f5f53f41773597f64936f6f24a76587b9e8a1f4d105dc6bda719d2931c7"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/challenge38.time.txt",
+      "bytes": 1139,
+      "sha256": "f9380767de85a0ff9f21f8041e409103a3efe7bda527707aefe64d749013476c"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/final-unit-observation.json",
+      "bytes": 394,
+      "sha256": "b099163e311c274b4c779f9682eb99d474a8f61e062a6b61e2810dd3d3a31ca0"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/formats116.experiment.json",
+      "bytes": 2454,
+      "sha256": "460a519b72cb21fc1f5113210c3e28756d15f945a7bab20ae8d2b3b5438585b6"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/formats116.json",
+      "bytes": 253672,
+      "sha256": "ec6bf64873366d1c678ba8d67b4c3476687e61f17f59e09abdd92444a96da3ae"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/formats116.log",
+      "bytes": 705,
+      "sha256": "b4fa7de20ec400387848eb5e513deb5ebd63e6eca8834a676f11cdc644524448"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/formats116.time.txt",
+      "bytes": 1176,
+      "sha256": "acd8bb01cf62e8e81f9cec586d3522de39bb67140c48ff4bf1851179c07540ab"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/holdout240.experiment.json",
+      "bytes": 2932,
+      "sha256": "2df67acab3b552a8f10151be131abf4862fe04498d2b4a8f48b1e7bcceaadc17"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/holdout240.json",
+      "bytes": 483561,
+      "sha256": "d2d17ba6b9ba92c6c18ef378b352e442a050b6b16194909644607ba9a93c8249"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/holdout240.log",
+      "bytes": 1360,
+      "sha256": "fbf2c9355e926f3008abf3acf367719f4700bbff09a4bac8896838b015767f1b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/holdout240.time.txt",
+      "bytes": 1141,
+      "sha256": "6683d8115d3624974f30deb8ff3c27f359c3a7c6804f4b41599b2fd75456d5fa"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/launch-receipt.json",
+      "bytes": 1718,
+      "sha256": "05d54d585dd940afc7f7c58bbcbb2f534f584a4b101c1a37a922812a51781fa2"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/postfix38.experiment.json",
+      "bytes": 2848,
+      "sha256": "f11385950acb74f7e560d4cfb8a6231415cde65ac88a1ae5dc7ff2021f5c53d7"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/postfix38.json",
+      "bytes": 1012174,
+      "sha256": "ddaa12b061d25c66a9d51b24435c297798d9df6eef436377ca66b4f8757cc700"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/postfix38.log",
+      "bytes": 676,
+      "sha256": "0a7749b1a317cf23b61afda91878fff86e45f1dce546ce0680c7a39dbf927672"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/postfix38.time.txt",
+      "bytes": 1135,
+      "sha256": "3971a65271d82c17639f8d87e4f2839246a5c7c44d5393d25bc40e41fc10b58e"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/preflight.json",
+      "bytes": 222015,
+      "sha256": "de00c3907f1b6c5b60e42b20531453a80da3bdd3f0b85ce0825f94a6d16880f2"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/preflight.log",
+      "bytes": 65,
+      "sha256": "667d4e2bbf7cf221141c9a4512418cb491ae59ed71eb56df0d4cfbe977b5f3ba"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/runner-journal.jsonl",
+      "bytes": 6701,
+      "sha256": "96c4b9c0fa7901708f16f2308a965a56d90656deb2547e662372c89b5b2c6685"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/runner-summary.json",
+      "bytes": 3394,
+      "sha256": "197112d04040add52a406d1bfea6242a43660638b2ed958b49b20b6fc9fea10d"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/third36.experiment.json",
+      "bytes": 2449,
+      "sha256": "7b4d04b01be1ba5aa0be75c6543108f04d1ab52eaf3c9b5eadb9b18954e34e62"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/third36.json",
+      "bytes": 1231541,
+      "sha256": "5b7239bf1147c19a419ba6a1d3b2fa36ce8f89a1b2f1b5eb727b880e8742b174"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/third36.log",
+      "bytes": 673,
+      "sha256": "e766a4e6219449582942cdbbfca37925366d90e4277cb19b15aad037dc6a260b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/balanced-domain-bank-v1-replay-20261128/third36.time.txt",
+      "bytes": 1131,
+      "sha256": "b075b0dad7abb06573e709ab25972cc8ae298edc62e7ac95f40f51e78d7e0529"
+    }
+  ]
+}

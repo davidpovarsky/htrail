@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-02T14:54:16.450974+00:00",
+  "unit": "pureline-quality-known386-20261202-convcab85.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryPeak": "[not set]",
+    "CPUUsageNSec": "[not set]",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "cgroup_exists": false,
+  "remaining_cgroup_pids": [],
+  "terminal": true,
+  "zero_survivors": true
+}

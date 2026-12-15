@@ -1,0 +1,177 @@
+{
+  "archiveBytes": 325190,
+  "archiveSHA256": "27138c0cf79648afd107de5ac936f2a81f13d4af2ef55fb84cfce4d3f82c6392",
+  "files": [
+    {
+      "bytes": 22335,
+      "path": "attempt01/app-bundle-inventory.json",
+      "sha256": "cff11ee0f0e6935c8df4d769aa1cb7588dfaf0d54bb3c9d7b1656dca63216b75"
+    },
+    {
+      "bytes": 3623,
+      "path": "attempt01/app-compiled-native-manifest.json",
+      "sha256": "559a8ffd3850a276e765a21fa82237cd937f7bb7e69ff0d39564f30c2e6dee8a"
+    },
+    {
+      "bytes": 12114,
+      "path": "attempt01/app-native80-model-equivalence.json",
+      "sha256": "8acf3541e8d8109da8303dc2276b5d5446041690caccc28893472eec50fa3a48"
+    },
+    {
+      "bytes": 24063,
+      "path": "attempt01/build-summary.json",
+      "sha256": "248bd1b68a3d03eeb43005784c78364c26e13b112c0dbdb35913bfd66589c856"
+    },
+    {
+      "bytes": 4162,
+      "path": "attempt01/compare-app-native80-models.py",
+      "sha256": "57c0c07a4a9443a2fbc867792ca61d67299569b0a378107558af8f4bf923b388"
+    },
+    {
+      "bytes": 5149,
+      "path": "attempt01/compare-packet-tunnel-native80-models-v2.py",
+      "sha256": "c2fb1a5d12677f7207f06c54db9a0640d37c2bc656990c4e12fced5ebbb0ef2f"
+    },
+    {
+      "bytes": 4199,
+      "path": "attempt01/compare-packet-tunnel-native80-models.py",
+      "sha256": "6d9bef74623dc5d9bcd3d022d855324184a4a47e321249720a3835347c0b2c73"
+    },
+    {
+      "bytes": 2651,
+      "path": "attempt01/declared-xcode-package-lock.json",
+      "sha256": "fd47bc68ef12e8f693408abee226f124a0fb6f8698421558a5e2a37c263fd6ff"
+    },
+    {
+      "bytes": 95518,
+      "path": "attempt01/full-source-attestation.json",
+      "sha256": "c62c3bfa701bb4e890b7b53b14b6a958107d05973392c5c4da96291109306376"
+    },
+    {
+      "bytes": 182,
+      "path": "attempt01/generate.log",
+      "sha256": "31fe6079193702122d387f02c5af601833733bf57642a82e5e2a510accead4c8"
+    },
+    {
+      "bytes": 4859580,
+      "path": "attempt01/managed-app-build.log",
+      "sha256": "9f18d5b097732dd6d43a32a617a230e040f36b894127b449a488704cd37f5b4b"
+    },
+    {
+      "bytes": 337,
+      "path": "attempt01/packet-model-comparison-attempt01.json",
+      "sha256": "64733cda6faff2b3d80808daef924639b3bc6b2f23722f4a905cbea26cffd04c"
+    },
+    {
+      "bytes": 2885,
+      "path": "attempt01/packet-model-comparison-attempt02.json",
+      "sha256": "5ba917ddcea54cfb4dc97919ff3d7307b0a635c39576af94c9f342228402a06e"
+    },
+    {
+      "bytes": 12750,
+      "path": "attempt01/packet-model-comparison-diagnostic.json",
+      "sha256": "400767f94dd91ee2a02f0c6143f9badd822520475b603e5fc0708974160c8dd9"
+    },
+    {
+      "bytes": 7964,
+      "path": "attempt01/packet-tunnel-bundle-inventory.json",
+      "sha256": "d4daaf327204ce087f06e2fda04dee672e5658a9bfedb6c2775df4a5875e91b0"
+    },
+    {
+      "bytes": 3623,
+      "path": "attempt01/packet-tunnel-compiled-native-manifest.json",
+      "sha256": "1a5728a6adabb8a549a2cd7cd3df780e0421036aa3a8631dccf01c547ff554d3"
+    },
+    {
+      "bytes": 12956,
+      "path": "attempt01/packet-tunnel-native80-model-equivalence-v2.json",
+      "sha256": "4c8fac0a3dbbdf6224381de77029b53f75806771eb7d4ba442b26244eb85b4db"
+    },
+    {
+      "bytes": 150137,
+      "path": "attempt01/previous-project.pbxproj",
+      "sha256": "31635b1a4458b34b7e3115684e35e0ea744eb41e4f0003da10cf234cc4b6975b"
+    },
+    {
+      "bytes": 27746,
+      "path": "attempt01/previous-source/iosapp/ImageFilterIntegration/Core/PurelineSVGPreflight.swift",
+      "sha256": "bcc091525db046989819edb7e078ae96a55bcef3fddf0daa195ebcb6ea55460f"
+    },
+    {
+      "bytes": 4265,
+      "path": "attempt01/previous-source/iosapp/ImageFilterIntegration/Core/PurelineSVGRasterizer.swift",
+      "sha256": "3918e258d71c6e1946c2ce323689c9d68e4abd4b69f7771b25fe2051bf7e5e51"
+    },
+    {
+      "bytes": 2918,
+      "path": "attempt01/previous-source/iosapp/Info.plist",
+      "sha256": "31e2118654ab133127e79d4bd21e9e35d0e542ca67485e3ee70879627257ac5a"
+    },
+    {
+      "bytes": 20750,
+      "path": "attempt01/previous-source/iosapp/project.yml",
+      "sha256": "bb59ce62caaa432752c23ef4f867efddd7306bcfbca6ba14906308fbef005615"
+    },
+    {
+      "bytes": 5185,
+      "path": "attempt01/receipt.json",
+      "sha256": "9bf16ff38b31bb716d3aa52d39c73ebac856fd07bb9d53c6c3035855b8e85a9d"
+    },
+    {
+      "bytes": 465,
+      "path": "attempt01/retained-product.json",
+      "sha256": "164ed736ad794d912cb043df06ddda6700c738ec9a9ab752e025d5638f34acf7"
+    },
+    {
+      "bytes": 257,
+      "path": "attempt01/signing/managed-pre-app-maintenance.json",
+      "sha256": "70f8d42f2061ae05cde28262fe453710e2e373ca43e891bb3e1c34f468ca3430"
+    },
+    {
+      "bytes": 874,
+      "path": "attempt01/signing/pre-app-storage-status.json",
+      "sha256": "eecc8e08ac704197392b1f8baffcd94638bed00ee5e5d25ca7d1a1fa4d5d59bc"
+    },
+    {
+      "bytes": 794,
+      "path": "attempt01/signing/signing-public-metadata.json",
+      "sha256": "371c2bf10b67080a253a881691772f7e06a11e6dc785887541bf1c74b5a4963e"
+    },
+    {
+      "bytes": 344,
+      "path": "attempt01/signing/signing-readiness.json",
+      "sha256": "15310f95b98e8bf61c1ed7f8691819d0a6e38bb0d3e30cbf7727793b0308b936"
+    },
+    {
+      "bytes": 517,
+      "path": "attempt01/storage-plan.json",
+      "sha256": "a39807778f8cab057fca98071a7404564ef2ea11a880c1ff65e957062be13912"
+    },
+    {
+      "bytes": 365,
+      "path": "attempt01/storage-status-public-summary.json",
+      "sha256": "8c74627d8463822414723d7a82adb47dea3c8f36455fa9e19c828120e3ef4920"
+    },
+    {
+      "bytes": 357,
+      "path": "attempt01/verify-app-assets.log",
+      "sha256": "78b4895f6f11fbf21fca8120fcf65416fce47320169bf8baa696a57d51224ef1"
+    },
+    {
+      "bytes": 357,
+      "path": "attempt01/verify-packet-tunnel-assets.log",
+      "sha256": "a09492669827922086c718100140c50aa7d29deb812d920148c046e2d61aaf4c"
+    },
+    {
+      "bytes": 16626,
+      "path": "source-delta.tar.gz",
+      "sha256": "f5de4ce62a345ca41498259f903e878ccfe3ebf18d8d25192bc75ea56fd26cf1"
+    },
+    {
+      "bytes": 121135,
+      "path": "source-plan.json",
+      "sha256": "228e0a5a31eeb318094d8ad133ce6b067e175982b913ba2c4054fd7acda95dec"
+    }
+  ],
+  "schema": 1
+}

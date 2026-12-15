@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T03:40:57.775792+00:00",
+  "passed": true,
+  "actual_processes": true,
+  "actual_models": false,
+  "cases": 17,
+  "rows": [
+    {
+      "id": "pending-stale-duplicate-generation-and-boolean-token-controls",
+      "passed": true
+    },
+    {
+      "id": "client-deadline-precedes-safe-drain-and-same-process-reuse",
+      "client_ms": 60.752,
+      "retained_until_ack": true,
+      "models_reloaded": 0,
+      "fresh_options": 2
+    },
+    {
+      "id": "single-subscriber-cancel-preserves-shared-verdict",
+      "worker_cancel_requests": 0,
+      "computations": 1
+    },
+    {
+      "id": "last-subscriber-only-cancels-one-owned-job",
+      "cancel_requests": 1,
+      "partial_cache_entries": 0
+    },
+    {
+      "id": "ignore-hard-fallback",
+      "old_generation_rejected": true,
+      "worker_and_descendants_reaped": true
+    },
+    {
+      "id": "descendant-hard-fallback",
+      "old_generation_rejected": true,
+      "worker_and_descendants_reaped": true
+    },
+    {
+      "id": "bad-ack-hard-fallback",
+      "old_generation_rejected": true,
+      "worker_and_descendants_reaped": true
+    },
+    {
+      "id": "typed-bounded-input-rejection-keeps-warm-worker",
+      "models_reloaded": 0
+    },
+    {
+      "id": "fatal-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "provider-error-cancel-text-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "stale-id-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "stale-generation-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "boolean-id-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "unknown-rejection-is-fatal",
+      "no_exception_string_guessing": true
+    },
+    {
+      "id": "duplicate-terminal-cannot-be-next-request-result",
+      "stale_response_delivered": false
+    },
+    {
+      "id": "shutdown-owns-all-drains-with-worker-count-bound",
+      "peak_draining": 2,
+      "leaked_bytes": 0
+    },
+    {
+      "id": "close-before-drain-first-step-releases-explicit-lease-and-reader",
+      "leaked_bytes": 0
+    }
+  ],
+  "source_sha256": {
+    "process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+    "cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c"
+  }
+}

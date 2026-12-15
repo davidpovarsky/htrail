@@ -1,0 +1,739 @@
+{
+  "commit": "184372f0b9ca3f2b416e51e869ca93cfaed5c8a9",
+  "tag": "0.30.0",
+  "package_sha256": "3305cba215aaedc531a1714530492fab28af9a4c27797109fd9a164a071072f1",
+  "archive_sha256": "4670fc4193ff938e423d9307ae988ec77865707312b74bec6818121ba6c753aa",
+  "archive_bytes": 4421672,
+  "source_bytes": 999340,
+  "source_files": [
+    {
+      "path": "DOM/Sources/DOM+Extensions.swift",
+      "bytes": 3043,
+      "sha256": "cb4fa1ca4d80cb6278608b199455c3dbce71824208fe5f9bb9c4caa8d5f7c897"
+    },
+    {
+      "path": "DOM/Sources/DOM.Color.swift",
+      "bytes": 12707,
+      "sha256": "a6f90c8e373982dee49d8dcb4b3d7e4315cbdd5d5b9f17df7eb16f8f955b449f"
+    },
+    {
+      "path": "DOM/Sources/DOM.Element.swift",
+      "bytes": 4127,
+      "sha256": "f061efe4aec8e12fc72e1eed720dd710a011481e8bfc45e759528c931a927889"
+    },
+    {
+      "path": "DOM/Sources/DOM.Filter.swift",
+      "bytes": 7169,
+      "sha256": "9b3f384cff44e6caf3ef84af4da7fe0673620dd506441b8c031e3cca5fd2cabe"
+    },
+    {
+      "path": "DOM/Sources/DOM.FontFace.swift",
+      "bytes": 2811,
+      "sha256": "ba151035746718a83192d2de54e157a5de6722cf313b3a46821573d8fcd574cd"
+    },
+    {
+      "path": "DOM/Sources/DOM.Image.swift",
+      "bytes": 1535,
+      "sha256": "7a5ee739994ec6d360ce5510f62a06e12334b3c5f391f57d97dea46f2ca0011b"
+    },
+    {
+      "path": "DOM/Sources/DOM.LinearGradient.swift",
+      "bytes": 2758,
+      "sha256": "5d41d008000fa313a94c10f0eca05a9aed475fffc4f65bc5c2b0ffa558494f68"
+    },
+    {
+      "path": "DOM/Sources/DOM.Marker.swift",
+      "bytes": 2296,
+      "sha256": "1bb00fa14bca8b820fbff5e12a611ef5a66652243cadf09eeb9b6f772e6c5266"
+    },
+    {
+      "path": "DOM/Sources/DOM.Path.swift",
+      "bytes": 4245,
+      "sha256": "cb3b88f8351dce0152a8e8a99a53e8ea93c05821ed1094979426997b478e80e5"
+    },
+    {
+      "path": "DOM/Sources/DOM.Pattern.swift",
+      "bytes": 2317,
+      "sha256": "6a78df7207568129869b60d54fa13cc67d11a6ac06ef123afd63d1705189145b"
+    },
+    {
+      "path": "DOM/Sources/DOM.PresentationAttributes.swift",
+      "bytes": 9524,
+      "sha256": "b79674fc3676a4623e11b7637318aaab405fb45f18c6af2687f296a937630e6f"
+    },
+    {
+      "path": "DOM/Sources/DOM.PreserveAspectRatio.swift",
+      "bytes": 3481,
+      "sha256": "c7ebfea95d59d5efdeed70866628749d01e0b33a15d46da8198f60cfa7e9bcf6"
+    },
+    {
+      "path": "DOM/Sources/DOM.RadialGradient.swift",
+      "bytes": 2576,
+      "sha256": "fe26493d5d5c7bb3dd48ffa2e9a7eeb7b0fe47827b8f320f43c7e31ca0366bfa"
+    },
+    {
+      "path": "DOM/Sources/DOM.SVG+Parse.swift",
+      "bytes": 1902,
+      "sha256": "99e75c89437ddb48a1580d99e3e30fc341633b5b51a9850fa0f9ca10efd13680"
+    },
+    {
+      "path": "DOM/Sources/DOM.SVG.swift",
+      "bytes": 4726,
+      "sha256": "34605aaa4adbb635b2b14ec387a46d9a7e71ed6a0d4f8349c45bf24e3dc24292"
+    },
+    {
+      "path": "DOM/Sources/DOM.StyleSheet.Selector.swift",
+      "bytes": 24313,
+      "sha256": "8630aa7f67bc014862cad884a7c0fd0d07134b1651e25c93ebde058c3ac444af"
+    },
+    {
+      "path": "DOM/Sources/DOM.Switch.swift",
+      "bytes": 1275,
+      "sha256": "13c701b40d37f5717ba47c9e45611b32bffb09b5adfa6d045e0f5b1ad80142bb"
+    },
+    {
+      "path": "DOM/Sources/DOM.Symbol.swift",
+      "bytes": 2267,
+      "sha256": "ce627c87e8d8331174a7e791574e057041b63a5ff6c67c06720466191bf1c682"
+    },
+    {
+      "path": "DOM/Sources/DOM.Text.swift",
+      "bytes": 2935,
+      "sha256": "d98fe434249941cdb043661d964f727745936896d2dd49b4b36baa2e13ca7596"
+    },
+    {
+      "path": "DOM/Sources/DOM.Use.swift",
+      "bytes": 2295,
+      "sha256": "2448052164c8d78b01da624386e3060f5cb1f954c947e0cedb9a313a6d7440c4"
+    },
+    {
+      "path": "DOM/Sources/DOM.swift",
+      "bytes": 7170,
+      "sha256": "8b38b2f98d1819a912cc3317b9db98c4461cfb6391b48d2ac0727fe3c0c97d13"
+    },
+    {
+      "path": "DOM/Sources/LogSink.swift",
+      "bytes": 3832,
+      "sha256": "c21d6f0b967cff2a4398c7e676af47b6185d7d9174b408826a5dd8845eb69fb9"
+    },
+    {
+      "path": "DOM/Sources/Mutex.swift",
+      "bytes": 4741,
+      "sha256": "eea721f911f189d793798ddda172af82b4ffd58e4f8934538c47f3235c8f692f"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Attributes.swift",
+      "bytes": 7582,
+      "sha256": "b09e72c269a48a9b9baaff34ad0d1192eb9bd0d9158bd50d4b2b6ff7f878d5e6"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Color.swift",
+      "bytes": 10495,
+      "sha256": "fcafd2212ffc5b251914d8f0b0d8bf69e03e68db1e39c95a5bc9e2a49d0e0db1"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Element.swift",
+      "bytes": 24627,
+      "sha256": "8408ac944feaf7875d1f905098e2b1ec57eba5da5ce2a623b286b1ad1e83e098"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Filter.swift",
+      "bytes": 15583,
+      "sha256": "13ce06b823a3ddb7bcdaef8f61ecb14d60a211c9b2a05a832a251929102f66e7"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Image.swift",
+      "bytes": 1770,
+      "sha256": "3030cce10fbb3deeee3ebb869349e5c955e387cd03e1be71f24892dc3b2c1786"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Length.swift",
+      "bytes": 4281,
+      "sha256": "9ddc08c97273434f991df8af178041d16c91deb407daca299d58e4a899a1cfbf"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.LinearGradient.swift",
+      "bytes": 4151,
+      "sha256": "28368822368eec87fec464385a2930a282312fc2517625d1a0defeecdd3bf567"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Marker.swift",
+      "bytes": 4440,
+      "sha256": "fd2487a94d990f17b602d719ed17aa8f92d6714b5f767437e8c1e70f312af52f"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Path.swift",
+      "bytes": 8785,
+      "sha256": "306bea2055ac7d280946add62dae8536d5f75bb56038b07bc735864d1887d6bb"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Pattern.swift",
+      "bytes": 2925,
+      "sha256": "2c13f543a2c677757dccfa08c61d71595d8437170430ddfc9fbae7ddb4efa11e"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.RadialGradient.swift",
+      "bytes": 3625,
+      "sha256": "8d7858dbc9a7846b897b42dd4f66be45a66b872db7cdce92ea5d4ac1243e25fc"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.SVG.swift",
+      "bytes": 15729,
+      "sha256": "eee9b4fa3607980b5ab3b83df9a1657043934f08f3463c010dd910e52c77a640"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Scanner.swift",
+      "bytes": 15876,
+      "sha256": "fab0bebf2c1e246aaa641ad50aad89d22f976a6afc5b3ae095dffcd5af117cf8"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.StyleSheet.swift",
+      "bytes": 21234,
+      "sha256": "3fd96771803514f6f385a04d44dabd7d4d85d3db8c6379e84538d0e1e425c805"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Symbol.swift",
+      "bytes": 1992,
+      "sha256": "6541499a56364b701927eb752511c4392b652f8d9ecf33954a42f6028ddda0c7"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Text.swift",
+      "bytes": 7789,
+      "sha256": "f8877089022ec0ba18a94f5e0265da925e5c31018741d79bc33a70fa2d329f0f"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Transform.swift",
+      "bytes": 5021,
+      "sha256": "32c661301741222c1f11074da4594abcd9953fd058ecaa2b472e28796fc42d66"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.Use.swift",
+      "bytes": 2067,
+      "sha256": "ebf823eef528f595987b0f37d2553043f640778e214df418e65c3d76974ee9d0"
+    },
+    {
+      "path": "DOM/Sources/Parser.XML.swift",
+      "bytes": 10456,
+      "sha256": "dd0c84bbc272d230e3fa299a94f50120b9ed8b908d05d0ba0544ea2a6774449f"
+    },
+    {
+      "path": "DOM/Sources/TextOutputStream+StandardError.swift",
+      "bytes": 1861,
+      "sha256": "9c507ae4f942ac2ef4d0a21bd694c499fecc3548eea6aff7092322eba9153d32"
+    },
+    {
+      "path": "DOM/Sources/URL+Data.swift",
+      "bytes": 2257,
+      "sha256": "0dba8addbc49b87a30a807ed2d3abd0aa93659c0d78807ca9aee93a7fd6dbdb0"
+    },
+    {
+      "path": "DOM/Sources/URL+Fragment.swift",
+      "bytes": 1733,
+      "sha256": "313b79ced4469ce3471e20f875dff34e128d4ef4a0c2da46a254c90c18d2a529"
+    },
+    {
+      "path": "DOM/Sources/XML.Element.swift",
+      "bytes": 2464,
+      "sha256": "2bef1ecc5df886d90bace6cb1f73d8533e2ad19e166f2dfbbb3840099892f023"
+    },
+    {
+      "path": "DOM/Sources/XML.SAXParser.swift",
+      "bytes": 4540,
+      "sha256": "b3512768f2973fff07e09c4881013b4bbe248b037c8d9ad3e5db8f34e72c4a74"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 852,
+      "sha256": "0952fa14f101b00996c24fd6a678611feef5cb0902e8ce28949cea7cb0eb2aa7"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 1871,
+      "sha256": "3305cba215aaedc531a1714530492fab28af9a4c27797109fd9a164a071072f1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12977,
+      "sha256": "c677f8177c7858cff2c59fcab2a87629635d0dc2b636b3cdeec83ae0359a7667"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "bytes": 8555,
+      "sha256": "ee1d2ad39c64b2d183939b45f58841c022713f27afd8666cad737094b07dc64a"
+    },
+    {
+      "path": "SwiftDraw/Sources/CanvasNSView.swift",
+      "bytes": 2718,
+      "sha256": "789b5253359a47f414d7be589af5450781b8b2e053e849c3ae5798d68d955ed4"
+    },
+    {
+      "path": "SwiftDraw/Sources/CanvasUIView.swift",
+      "bytes": 2555,
+      "sha256": "ef8174c71fc0e9676d261f1515e303cde696bd6c54e5b4c51b0d6b2c944dde33"
+    },
+    {
+      "path": "SwiftDraw/Sources/CommandLine/CommandLine+Process.swift",
+      "bytes": 6312,
+      "sha256": "845b4b2b50b6ede3a5b1ae5454eef4fcfc13e69e7e9c6770eb2be7abd854bde7"
+    },
+    {
+      "path": "SwiftDraw/Sources/CommandLine/CommandLine.Arguments.swift",
+      "bytes": 3908,
+      "sha256": "576256a30738b623beb637ae97e760b28f06f080f4fc02ee48f39500262024ca"
+    },
+    {
+      "path": "SwiftDraw/Sources/CommandLine/CommandLine.Configuration.swift",
+      "bytes": 11487,
+      "sha256": "b6952168db2b702883aae374cb5a62978c490597f42f192eb4e1ea33e3eca009"
+    },
+    {
+      "path": "SwiftDraw/Sources/CommandLine/CommandLine.swift",
+      "bytes": 1188,
+      "sha256": "39d5acc3807e4f867ceaa459061b7e0ae4825188e780ef2634412ee2076daa34"
+    },
+    {
+      "path": "SwiftDraw/Sources/Formatter/CoordinateFormatter.swift",
+      "bytes": 3552,
+      "sha256": "1a3a2e8f8ddb5663c81201b374b908972772bd991f62011d2722031c7cc13ffc"
+    },
+    {
+      "path": "SwiftDraw/Sources/Formatter/XML.Formatter.SVG.swift",
+      "bytes": 20277,
+      "sha256": "6a4868b2978b8f39f32f9db2d07cbbd25d544a4f4365642b47b224521ef27167"
+    },
+    {
+      "path": "SwiftDraw/Sources/Formatter/XML.Formatter.swift",
+      "bytes": 3897,
+      "sha256": "6ffb94681af5facfee75af4c49161829b4799cc2a87227a7502b6b79cbea22c3"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Clip.swift",
+      "bytes": 19104,
+      "sha256": "4ade22dc0445698f7368b371fa79113f2161b34426891d36682f245203eecc15"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Layer.swift",
+      "bytes": 7685,
+      "sha256": "fec8fce3527fc67d991f19a15563d2c3fe60c7cb1d1896e2bef386edf98aa900"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Marker.swift",
+      "bytes": 15486,
+      "sha256": "57807a9a3086b44d7e1ac4b70157aabb5204265103fcbdf8a0bc9ecf033969ff"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Path.Arc.swift",
+      "bytes": 6444,
+      "sha256": "09c365c13cca3cd45ceb0077e866e95d53fbc63c2dea366cec626d232135c18e"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Path.swift",
+      "bytes": 9247,
+      "sha256": "622cb0a14d35031ed4e1efe4ea688dc51d5f6ab8632e57dbf83669fa4df3cbe3"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Shape.swift",
+      "bytes": 3470,
+      "sha256": "8ed5700931e66890efca85f3aa9f3b2d51bc94e81e2efbbbd1fda86c9ecd41bd"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.Text.swift",
+      "bytes": 3272,
+      "sha256": "ecc09f366df397efc0b14ae154ce04aabbc8e335c635d0861c02e1022d493800"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.TextPath.swift",
+      "bytes": 7970,
+      "sha256": "aae4788f85099adc855978357c66527b953af99fd20794678a5d253cb92b8ce4"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Builder.swift",
+      "bytes": 48047,
+      "sha256": "8305fbc91a084607f1d9e531d265d885a6bd15f60f3130f3669fb0a4ba48c0c2"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Color.swift",
+      "bytes": 5716,
+      "sha256": "db0de1f0ce08116b9ca088249dc19c54d36ece5a0657eb675838be4776070143"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.CommandGenerator.swift",
+      "bytes": 56622,
+      "sha256": "c85571e6ee137ee53d56b85a568ad0a78998a80a8eca505abda85fa6a32ddadd"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.CommandOptimizer.swift",
+      "bytes": 6159,
+      "sha256": "f208a880f43bb95ca4f013d3e97e2d4a83d678c45b7699e1b6b76308e675226a"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Filter.swift",
+      "bytes": 10922,
+      "sha256": "c603dce99f90e023dc5a17f2f4e0c51c72cc7d82a9eb571ed3f5a2d0ba2543c7"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Gradient.swift",
+      "bytes": 3018,
+      "sha256": "ca5d32f482f57eefe17bb556f226fd74d7cd72f97eb74094b72152deec9240dd"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Image.swift",
+      "bytes": 2048,
+      "sha256": "683397f00bd192f61a346739decf1a436acb74e177c4c44869fdf6c70f11f76e"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Layer.swift",
+      "bytes": 8783,
+      "sha256": "d6c5279a388166096da05025b1895a3eedf63bde8918adf107bec5d3ba89889e"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Path+Bounds.swift",
+      "bytes": 6628,
+      "sha256": "9fcb6c8993dd3dbc78c9a5aab6f6efb054c44786e98ec0f0edc953ab48c047b5"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Path+Length.swift",
+      "bytes": 5261,
+      "sha256": "dd63bd0d8f39d5947158844e46e72cccbb43db086f69d25c50f56fe1e4638b0a"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Path+Reversed.swift",
+      "bytes": 5296,
+      "sha256": "e4ba6a7718d37e18849f4420fd8fe3ddff36c8d77fd7189ef244964ac217adf0"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Path+Subpath.swift",
+      "bytes": 3319,
+      "sha256": "92bf96c227ae5f69a039cda2e274384cd97d2e46fc4059c033355496cc121b25"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Path.swift",
+      "bytes": 5354,
+      "sha256": "02c3a66eb5bffba19fdde7c95fab3b25028dc8451bd13df8673480c3756bbed1"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Pattern.swift",
+      "bytes": 2879,
+      "sha256": "e9b0478a75ca3886bde2c119ab9fd91dbd14d25d2aa9aa1886261fd54f600793"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Shape.swift",
+      "bytes": 4834,
+      "sha256": "3ee8285e19dc8b052cb60301f906a1f92903eca3187096885f81b006d07fe5d7"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.Transform.swift",
+      "bytes": 4529,
+      "sha256": "b1b7d391ed89910996b4833c4d659429b9584842a0002577a26529d2e6379537"
+    },
+    {
+      "path": "SwiftDraw/Sources/LayerTree/LayerTree.swift",
+      "bytes": 3422,
+      "sha256": "fc8ad9f1ff6cb6f22256ce5f0e616482d5bcd18c18b516172e49d26be43acbdd"
+    },
+    {
+      "path": "SwiftDraw/Sources/Log.swift",
+      "bytes": 3909,
+      "sha256": "7d631b8f2be2420bd06b2063bb022f94c6b5527cc902c8c74b8874c4f0d62f50"
+    },
+    {
+      "path": "SwiftDraw/Sources/NSImage+SVG.swift",
+      "bytes": 5827,
+      "sha256": "f5d880517d912544f264199016e8d8d30ea94b3fda7eec54e5be38eb5cce49fd"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/CGFilterLayerCache.swift",
+      "bytes": 12014,
+      "sha256": "09b653e98c77a619bb323a4e15024cd7d096d34a546bb9b1082b65e2e7143f25"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/CGTextRenderer+Code.swift",
+      "bytes": 5347,
+      "sha256": "665641ba02da0edbce4ac0757bd55d7c090cb40b14b2653a904e63daec626989"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.CGText+Path.swift",
+      "bytes": 4492,
+      "sha256": "bdffa9240a33c45b0fb6981e1211f9217e7e7f2db106777c4675901c12af62d9"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.CGText.swift",
+      "bytes": 25488,
+      "sha256": "294e940aa3f37eb06f7994dea4c39dc258176be500a759dd76276bbb6ebdf8ef"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.CoreGraphics+Cost.swift",
+      "bytes": 3620,
+      "sha256": "58198e33433c915fa80e6ae095edc32eb1ed995acff070bc2a4df69809310066"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.CoreGraphics.swift",
+      "bytes": 48119,
+      "sha256": "261c5dbb791ba0d6524ca4f8a0ad4415054a17aabf151204a3b526e45193fcf0"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.LayerTree.swift",
+      "bytes": 3808,
+      "sha256": "c17686470de9db15765c77972fa6c07277cf61ee1c7987201367979fb35066ad"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.SFSymbol+CGPath.swift",
+      "bytes": 2219,
+      "sha256": "73e58290f2e79ad8bc903b894c207b66fb1f2931ec96549c3bfad32c6c9c3dab"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.SFSymbol+ClipPath.swift",
+      "bytes": 4564,
+      "sha256": "278033e9a39a07a80354ec784134b3d6973946349c0590d5f4aaa4a0da1fad7e"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.SFSymbol+StrokeScale.swift",
+      "bytes": 6594,
+      "sha256": "5dd61a3f30bce67129de95ee28800646b060cfdd5e27471d2ddf9bc9e0ce596f"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.SFSymbol.swift",
+      "bytes": 34668,
+      "sha256": "df781e52a4800c44a32bdb6e03a16e6f42b7a6cac85281260bf56cc9c8f6e4f3"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.SVG.swift",
+      "bytes": 3100,
+      "sha256": "6eb33b08d96572226034bf745252e1fd5aaba61c3a2e4617a00b2d55f0eecf7d"
+    },
+    {
+      "path": "SwiftDraw/Sources/Renderer/Renderer.swift",
+      "bytes": 8637,
+      "sha256": "a09d788854010972bc84b5254aa5a0e22c1969be625cfab6d353133dcc94bfc9"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVG+CoreGraphics.swift",
+      "bytes": 13474,
+      "sha256": "e8393317f01947d4cd51c5a6a1edca40e8dd800c01d69121a914b31d0de73e81"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVG+Deprecated.swift",
+      "bytes": 3346,
+      "sha256": "c93810f30be252ca06581b6d9a86134f6a94a6f5a5e12f5f52810bf4278fc1ac"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVG+Insets.swift",
+      "bytes": 1825,
+      "sha256": "f47241095124a2f780a39b930241680bb5f5cde672a052915f33c98a54dfcbfc"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVG+UIKit.swift",
+      "bytes": 1706,
+      "sha256": "5bfb16d1bf8bbea5c435a6285684a6c9469444a1c80cacedffdac2e6d8d19d1e"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVG.swift",
+      "bytes": 8703,
+      "sha256": "8d167541075758e65d02f5fc1f14cc8b52fffe7936f6804df3c4c39113628b3a"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVGCache.swift",
+      "bytes": 2192,
+      "sha256": "3dcff085bd26cadee577fd11aaa2abfd6d6c9b1682982030a2899bc13d610449"
+    },
+    {
+      "path": "SwiftDraw/Sources/SVGView.swift",
+      "bytes": 11390,
+      "sha256": "0c279d6d0b6b7c996827a7ced8da222888c4ed4dba0f506047f078198e15c778"
+    },
+    {
+      "path": "SwiftDraw/Sources/UIImage+SVG.swift",
+      "bytes": 4839,
+      "sha256": "a28e9e57cf617ad69ffc5cedff08a23770cd97a3c7d4b8de0afe6f2db1ee1676"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/CGImage+Mask.swift",
+      "bytes": 3734,
+      "sha256": "8aae0f8f29b5ed04c17752600cea5825803307258ca44ea8527c4c6995ed9351"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/CGPath+Segment.swift",
+      "bytes": 9013,
+      "sha256": "402be7e2967945e5d1931dfed85d7c17f03fb9bebecc314fe2ca9167739fab7b"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/CGPattern+Closure.swift",
+      "bytes": 2462,
+      "sha256": "36bb575771ea213150b2722cd335f3df98f6d7f929d44332f6126423fcd04ecb"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/FilterBitmap.swift",
+      "bytes": 39278,
+      "sha256": "f3b558f2e726c63b6e2abf099df6b3781270c475f2d54bfd5f59d3a10c38f292"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/PairedSequence.swift",
+      "bytes": 3438,
+      "sha256": "12ad09bad5cd1d5162dc8bd0c7f78767e5874fb962166a4b342e65a4dc6e83d5"
+    },
+    {
+      "path": "SwiftDraw/Sources/Utilities/Stack.swift",
+      "bytes": 1820,
+      "sha256": "0867d9a6d0646f54b05ba03aeae9dc9848657dd06a11b21566a8d6fc660f9302"
+    },
+    {
+      "path": "SwiftDraw/Sources/View+Task.swift",
+      "bytes": 2750,
+      "sha256": "7c5a6c5be5a3b7e547c90d71bda153f7e49a0c8092f978499d63ed42a80b8634"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/Data+Brotli.swift",
+      "bytes": 4440,
+      "sha256": "9f58a61eb159618814310145a9fdb5dce14f9f0b0784c0ef0529a1e5ee63fd9e"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/FontDataProvider.swift",
+      "bytes": 2286,
+      "sha256": "b675442f2189cb6358d6d5eaa842d42804045d9e9edac0f89beaba233b142fdd"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/GlyfTransform.swift",
+      "bytes": 23813,
+      "sha256": "cd9ea20c9da83a2d4bd472af5da60106c3e4cc3b3e153571ff2e25f18db7d058"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/TTF.swift",
+      "bytes": 9298,
+      "sha256": "521096f760093466af17b5d98ae82208e933ff1a9d5fd9775505da7ddbbc1881"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/WOFF.swift",
+      "bytes": 17368,
+      "sha256": "3e4715c3a95f067136e5a620ebea5d84bd740a71403e714878eacab076fbbb07"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/WOFF2.swift",
+      "bytes": 28767,
+      "sha256": "9e0822a35683a6bb5257cdaa3a0525b0fd02d83997132a92aa13ce546f407058"
+    }
+  ],
+  "source_scan": [
+    {
+      "path": "DOM/Sources/Parser.XML.Element.swift",
+      "line": 140,
+      "text": "try Task.checkCancellation()"
+    },
+    {
+      "path": "DOM/Sources/XML.SAXParser.swift",
+      "line": 85,
+      "text": "let data = try Data(contentsOf: url)"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 37,
+      "text": "@Entry var asyncSVGURLSession: URLSession = .shared"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 42,
+      "text": "func asyncSVGURLSession(_ session: URLSession) -> some View {"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 43,
+      "text": "environment(\\.asyncSVGURLSession, session)"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 74,
+      "text": "private let request: URLRequest?"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 80,
+      "text": "@Environment(\\.asyncSVGURLSession) private var session"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 89,
+      "text": "self.init(request: url.map { URLRequest(url: $0) }, options: options)"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 94,
+      "text": "request: URLRequest?,"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 126,
+      "text": "request: url.map { URLRequest(url: $0) },"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 136,
+      "text": "request: URLRequest?,"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 158,
+      "text": "request: url.map { URLRequest(url: $0) },"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 168,
+      "text": "request: URLRequest?,"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 197,
+      "text": "private func loadIfNeeded(for requestID: RequestID, session: URLSession) async {"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 215,
+      "text": "try Task.checkCancellation()"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 232,
+      "text": "var request: URLRequest?"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 254,
+      "text": "from request: URLRequest,"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 256,
+      "text": "session: URLSession = .shared"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 258,
+      "text": "try Task.checkCancellation()"
+    },
+    {
+      "path": "SwiftDraw/Sources/AsyncSVGView.swift",
+      "line": 261,
+      "text": "try Task.checkCancellation()"
+    },
+    {
+      "path": "SwiftDraw/Sources/CommandLine/CommandLine+Process.swift",
+      "line": 40,
+      "text": "guard FileManager.default.fileExists(atPath: config.input.path) else {"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/TTF.swift",
+      "line": 60,
+      "text": "try self.init(data: Data(contentsOf: url))"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/WOFF.swift",
+      "line": 63,
+      "text": "try self.init(data: Data(contentsOf: url))"
+    },
+    {
+      "path": "SwiftDraw/Sources/WOFF/WOFF2.swift",
+      "line": 57,
+      "text": "try self.init(data: Data(contentsOf: url))"
+    }
+  ],
+  "executed_dependency_code": false,
+  "models": 0
+}

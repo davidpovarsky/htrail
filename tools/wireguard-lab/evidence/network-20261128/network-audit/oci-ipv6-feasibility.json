@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "at_utc": "2026-11-28T21:49:48.966910+00:00",
+  "scope": "existing DEFAULT signed GETs only; no cloud or host mutations",
+  "instance": {
+    "id_sha256": "26d0f00c604741a30e687ccc2b0b1dc2c0ba4f0f7fa622b389d8956bdf978570",
+    "state": "RUNNING",
+    "shape": "VM.Standard.A1.Flex"
+  },
+  "vnics": [
+    {
+      "vnic_id_sha256": "9edc4c8fbe4a816d8de9833d8ab95819591dcdacf9f02c53c04e9d1c09efd142",
+      "state": "AVAILABLE",
+      "is_primary": true,
+      "has_public_ipv4": true,
+      "skip_source_dest_check": false,
+      "vnic_ipv6_field_names": [],
+      "vnic_ipv6_values_count": {},
+      "subnet": {
+        "id_sha256": "9d98885e2dc476187288cb52504aec139738a3ebd1b5ac256cf94cf85a0f6f5d",
+        "state": "AVAILABLE",
+        "prohibit_public_ip": false,
+        "ipv6_prefixes": []
+      },
+      "vcn": {
+        "id_sha256": "5293c3ac91ccd05ad0e0018296e40300f7df4a460efbd0461d467ccd97acfca0",
+        "state": "AVAILABLE",
+        "ipv6_prefixes": [],
+        "ipv6_private_prefixes": []
+      },
+      "routes": [
+        {
+          "destination_family": 4,
+          "default": true,
+          "target_type": "internetgateway",
+          "destination_type": "CIDR_BLOCK"
+        }
+      ],
+      "security_lists": [
+        {
+          "id_sha256": "c1e2e3ca64365b41792b5399238d08340a066489ae9389d4e59517b78050a8b9",
+          "ingress": [
+            {
+              "family": 4,
+              "all_addresses": true,
+              "protocol": "6",
+              "stateless": false,
+              "tcp_destination_ports": {
+                "max": 22,
+                "min": 22
+              },
+              "udp_destination_ports": null,
+              "icmp_type": null,
+              "icmp_code": null
+            },
+            {
+              "family": 4,
+              "all_addresses": true,
+              "protocol": "6",
+              "stateless": false,
+              "tcp_destination_ports": {
+                "max": 80,
+                "min": 80
+              },
+              "udp_destination_ports": null,
+              "icmp_type": null,
+              "icmp_code": null
+            },
+            {
+              "family": 4,
+              "all_addresses": true,
+              "protocol": "6",
+              "stateless": false,
+              "tcp_destination_ports": {
+                "max": 443,
+                "min": 443
+              },
+              "udp_destination_ports": null,
+              "icmp_type": null,
+              "icmp_code": null
+            }
+          ],
+          "egress": [
+            {
+              "family": 4,
+              "all_addresses": true,
+              "protocol": "all",
+              "stateless": false,
+              "tcp_destination_ports": null,
+              "udp_destination_ports": null,
+              "icmp_type": null,
+              "icmp_code": null
+            }
+          ]
+        }
+      ],
+      "nsg_count": 1
+    }
+  ],
+  "api_trace": [
+    {
+      "service": "iaas",
+      "operation": "instances",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "vnicAttachments",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    }
+  ]
+}

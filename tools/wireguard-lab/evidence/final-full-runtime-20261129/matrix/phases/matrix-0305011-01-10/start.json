@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "candidate",
+  "generation": "matrix-0305011-01-10",
+  "unit": "pureline-acceptance-matrix-0305011-01-10.service",
+  "phase": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10",
+  "runtime": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/runtime",
+  "runtime_manifest": "7dbb1d6c0f86bf8f37cd94c97ccf5970c0236af1314cc4d76bea648126d2db47",
+  "base_port": 18820,
+  "http3_mode": "tcp",
+  "config_sha256": "1bc75396556208655cdf3c992ac5129b4d4d98c36354fe61d09435ef4f0130d5",
+  "source": "03050115a4730e51eed20892411cc8b66b26ea6e",
+  "cancellation_observer_sha256": "96ddf7089e1c51f3e0969a9a44fea3f589358525453c960a0bbaca996f798ba9",
+  "exit_recorder_sha256": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946",
+  "cpu_quota_percent": 150,
+  "memory_max_bytes": 2147483648,
+  "memory_high_bytes": 1610612736,
+  "oom_score_adjust": 700,
+  "oom_policy": "stop",
+  "started_at": "2026-11-29T00:51:28.241229+00:00"
+}

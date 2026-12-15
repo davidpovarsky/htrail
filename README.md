@@ -98,3 +98,5 @@ The major Hoppscotch + Charles feature surface is implemented, including the iOS
 on-device capture VPN (`iosapp/PacketTunnel`). Still optional: drag-and-drop
 collection re-organisation, request-level CA/cert pinning config, and a visual
 diff between two flows.
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "dispatch": {
+    "job": "job_e8ced4d4e377",
+    "result": "timeout",
+    "deadline_seconds": 20,
+    "duplicate_build_started": false
+  },
+  "mac_build_receipt_recovered_read_only": {
+    "schema": 1,
+    "compile_exit": 0,
+    "ad_hoc_signature_exit": 0,
+    "elapsed_s": 11.11453025,
+    "sdk": "27.0",
+    "source_sha256": "d00a7b8c4d2f6aef2ec0cbaaddef13ea3b9b8207ceb3c59f73974820ba47a296",
+    "plist_sha256": "040e100d6c822eb90546c5502e97db7b130b0942c1747f1cb7259b94e222b4a6",
+    "audit_script_sha256": "d171bffec2050ddd1fbda7e2835dde09f11eab360d0b307a357c62d5a4e3d2a1",
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 430357856   5408920    99% 6681215 54089200   11%   /System/Volumes/Data",
+    "error_excerpt": null
+  },
+  "public_browser_started": false,
+  "model_run_started": false
+}

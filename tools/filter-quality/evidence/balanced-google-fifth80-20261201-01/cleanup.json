@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-01T00:30:44.456013+00:00",
+  "systemctl": "MainPID=0\nResult=success\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n",
+  "cgroup_absent": true,
+  "scope": "Owned model unit only; no production operation"
+}

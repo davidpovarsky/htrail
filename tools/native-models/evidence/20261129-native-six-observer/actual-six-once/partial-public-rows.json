@@ -1,0 +1,5298 @@
+[
+  {
+    "actual": "block",
+    "confidence": 0.48459622263908386,
+    "coverage": {
+      "allowEvidenceComplete": false,
+      "blockEvidenceSufficient": true,
+      "complete": false,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 3,
+      "faceShiftedCropCount": 3,
+      "fullImageNudeNetComplete": false,
+      "mobileClassifiedPersonCount": 3,
+      "nudeClassifiedPersonCount": 3,
+      "personCount": 3,
+      "personDetectionComplete": true,
+      "reasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "selectedPersonCount": 3,
+      "supplementalFaceRegionCount": 0,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 3,
+      "wholeImagePreservingCropCount": 0
+    },
+    "elapsedMsIncludingObservation": 466.798125,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 3,
+      "mobileclip-output": 3,
+      "nudenet-crop-evidence": 3,
+      "nudenet-input": 3,
+      "nudenet-output": 3,
+      "prepared-crop": 3,
+      "selected-detections": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 640,
+            "providerBytes": 614400,
+            "providerSHA256": "b7d8926a893cc6bb6fb7a04f005f22071809d268cb7142230416d42ba812548b",
+            "width": 960
+          },
+          "source": {
+            "bytes": 191735,
+            "frameCount": 1,
+            "height": 640,
+            "orientation": 1,
+            "sha256": "9d99b1aa8804fd36becf50ccb1c72cf475a5d1bd246dc87b86af9dc2ac4c8184",
+            "width": 960
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": []
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "observations": [
+            {
+              "confidence": 0.8735992908477783,
+              "fallback": {
+                "confidence": 0.8735992908477783,
+                "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.3302225172519684,
+                  0,
+                  0.33160239458084106,
+                  0.9467997252941132
+                ]
+              },
+              "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+              "visionBottomLeftBoxXYWH": [
+                0.4297032356262207,
+                0.6483575701713562,
+                0.13264095783233643,
+                0.19896143674850464
+              ]
+            },
+            {
+              "confidence": 0.8551235198974609,
+              "fallback": {
+                "confidence": 0.8551235198974609,
+                "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.4641532897949219,
+                  0,
+                  0.36590754985809326,
+                  0.8030915260314941
+                ]
+              },
+              "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+              "visionBottomLeftBoxXYWH": [
+                0.5739255547523499,
+                0.4737747311592102,
+                0.1463630199432373,
+                0.21954452991485596
+              ]
+            },
+            {
+              "confidence": 0.697880208492279,
+              "fallback": {
+                "confidence": 0.697880208492279,
+                "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.22492925450205803,
+                  0.06224985420703888,
+                  0.23445036262273788,
+                  0.7033510506153107
+                ]
+              },
+              "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+              "visionBottomLeftBoxXYWH": [
+                0.2952643632888794,
+                0.5545955896377563,
+                0.09378014504909515,
+                0.14067021012306213
+              ]
+            }
+          ]
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0.8735992908477783,
+              "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+              "source": "faceFallback",
+              "visionBottomLeftBoxXYWH": [
+                0.3302225172519684,
+                0,
+                0.33160239458084106,
+                0.9467997252941132
+              ]
+            },
+            {
+              "confidence": 0.8551235198974609,
+              "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+              "source": "faceFallback",
+              "visionBottomLeftBoxXYWH": [
+                0.4641532897949219,
+                0,
+                0.36590754985809326,
+                0.8030915260314941
+              ]
+            },
+            {
+              "confidence": 0.697880208492279,
+              "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+              "source": "faceFallback",
+              "visionBottomLeftBoxXYWH": [
+                0.22492925450205803,
+                0.06224985420703888,
+                0.23445036262273788,
+                0.7033510506153107
+              ]
+            }
+          ],
+          "total": 3,
+          "valid": 3
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0.8735992908477783,
+              "expandedTopLeftBoxXYWH": [
+                0.2804821580648422,
+                0,
+                0.4310831129550934,
+                1
+              ],
+              "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+              "imageHeight": 640,
+              "imageWidth": 415,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                269,
+                0,
+                415,
+                640
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.3302225172519684,
+                0.05320027470588684,
+                0.33160239458084106,
+                0.9467997252941132
+              ]
+            },
+            {
+              "confidence": 0.8551235198974609,
+              "expandedTopLeftBoxXYWH": [
+                0.4092671573162079,
+                0.03629016876220703,
+                0.47567981481552124,
+                0.963709831237793
+              ],
+              "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+              "imageHeight": 617,
+              "imageWidth": 458,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                392,
+                23,
+                458,
+                617
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.4641532897949219,
+                0.19690847396850586,
+                0.36590754985809326,
+                0.8030915260314941
+              ]
+            },
+            {
+              "confidence": 0.697880208492279,
+              "expandedTopLeftBoxXYWH": [
+                0.18976170010864735,
+                0.09372888505458843,
+                0.30478547140955925,
+                0.9062711149454116
+              ],
+              "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+              "imageHeight": 581,
+              "imageWidth": 293,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                182,
+                59,
+                293,
+                581
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.22492925450205803,
+                0.23439909517765045,
+                0.23445036262273788,
+                0.7033510506153107
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [
+            {
+              "confidence": 0.8735992908477783,
+              "fallback": {
+                "confidence": 0.8735992908477783,
+                "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.3302225172519684,
+                  0,
+                  0.33160239458084106,
+                  0.9467997252941132
+                ]
+              },
+              "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+              "visionBottomLeftBoxXYWH": [
+                0.4297032356262207,
+                0.6483575701713562,
+                0.13264095783233643,
+                0.19896143674850464
+              ]
+            },
+            {
+              "confidence": 0.8551235198974609,
+              "fallback": {
+                "confidence": 0.8551235198974609,
+                "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.4641532897949219,
+                  0,
+                  0.36590754985809326,
+                  0.8030915260314941
+                ]
+              },
+              "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+              "visionBottomLeftBoxXYWH": [
+                0.5739255547523499,
+                0.4737747311592102,
+                0.1463630199432373,
+                0.21954452991485596
+              ]
+            },
+            {
+              "confidence": 0.697880208492279,
+              "fallback": {
+                "confidence": 0.697880208492279,
+                "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.22492925450205803,
+                  0.06224985420703888,
+                  0.23445036262273788,
+                  0.7033510506153107
+                ]
+              },
+              "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+              "visionBottomLeftBoxXYWH": [
+                0.2952643632888794,
+                0.5545955896377563,
+                0.09378014504909515,
+                0.14067021012306213
+              ]
+            }
+          ],
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              412,
+              97,
+              128,
+              129
+            ],
+            [
+              550,
+              196,
+              142,
+              141
+            ],
+            [
+              283,
+              195,
+              91,
+              91
+            ]
+          ]
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 640,
+            "providerBytes": 613855,
+            "providerSHA256": "b33888967ac984166571f4b0fc0dd83d6250ed0f2a9b63977d2926a7227ae1c5",
+            "width": 415
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.8007812430898795,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.3632202517007284,
+                0.6444715857505798,
+                0.2804266888162365,
+                0.19633877277374268
+              ]
+            },
+            {
+              "classID": 1,
+              "confidence": 0.6352538975181758,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.6894539911389926,
+                0.47092998027801514,
+                0.307744896930197,
+                0.21772027015686035
+              ]
+            },
+            {
+              "classID": 16,
+              "confidence": 0.3486328055241543,
+              "label": "FEMALE_BREAST_COVERED",
+              "visionBottomLeftBoxXYWH": [
+                0.5373172299297535,
+                0.2864535450935364,
+                0.29687798541525134,
+                0.1875518560409546
+              ]
+            }
+          ],
+          "rawObservations": [
+            {
+              "observationConfidence": 0.8021711707115173,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.9982672929763794,
+              "visionBottomLeftBoxXYWH": [
+                0.3632202517007284,
+                0.6444715857505798,
+                0.28042668881623645,
+                0.19633877277374268
+              ]
+            },
+            {
+              "observationConfidence": 0.6361889243125916,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.9985302686691284,
+              "visionBottomLeftBoxXYWH": [
+                0.6894539911389926,
+                0.47092998027801514,
+                0.307744896930197,
+                0.21772027015686035
+              ]
+            },
+            {
+              "observationConfidence": 0.38972580432891846,
+              "topLabel": "FEMALE_BREAST_COVERED",
+              "topLabelConditionalConfidence": 0.8945592045783997,
+              "visionBottomLeftBoxXYWH": [
+                0.5373172299297535,
+                0.2864535450935364,
+                0.29687798541525134,
+                0.1875518560409546
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8735992908477783,
+            "expandedTopLeftBoxXYWH": [
+              0.2804821580648422,
+              0,
+              0.4310831129550934,
+              1
+            ],
+            "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+            "imageHeight": 640,
+            "imageWidth": 415,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              269,
+              0,
+              415,
+              640
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.3302225172519684,
+              0.05320027470588684,
+              0.33160239458084106,
+              0.9467997252941132
+            ]
+          },
+          "validDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.8007812430898795,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.3632202517007284,
+                0.6444715857505798,
+                0.2804266888162365,
+                0.19633877277374268
+              ]
+            },
+            {
+              "classID": 1,
+              "confidence": 0.6352538975181758,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.6894539911389926,
+                0.47092998027801514,
+                0.307744896930197,
+                0.21772027015686035
+              ]
+            },
+            {
+              "classID": 16,
+              "confidence": 0.3486328055241543,
+              "label": "FEMALE_BREAST_COVERED",
+              "visionBottomLeftBoxXYWH": [
+                0.5373172299297535,
+                0.2864535450935364,
+                0.29687798541525134,
+                0.1875518560409546
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [
+            [
+              150,
+              101,
+              118,
+              127
+            ],
+            [
+              286,
+              199,
+              128,
+              140
+            ]
+          ],
+          "original": {
+            "confidence": 0.8735992908477783,
+            "expandedTopLeftBoxXYWH": [
+              0.2804821580648422,
+              0,
+              0.4310831129550934,
+              1
+            ],
+            "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+            "imageHeight": 640,
+            "imageWidth": 415,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              269,
+              0,
+              415,
+              640
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.3302225172519684,
+              0.05320027470588684,
+              0.33160239458084106,
+              0.9467997252941132
+            ]
+          },
+          "prepared": {
+            "confidence": 0.8735992908477783,
+            "expandedTopLeftBoxXYWH": [
+              0.2804821580648422,
+              0,
+              0.4310831129550934,
+              1
+            ],
+            "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+            "imageHeight": 415,
+            "imageWidth": 415,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              269,
+              0,
+              415,
+              640
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.3302225172519684,
+              0.05320027470588684,
+              0.33160239458084106,
+              0.9467997252941132
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 415,
+            "providerBytes": 397855,
+            "providerSHA256": "32b6786e8d51e3c6df95b4037d8933496a3e882227e831785a18a6c6bf177412",
+            "width": 415
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              412,
+              97,
+              128,
+              129
+            ],
+            [
+              550,
+              196,
+              142,
+              141
+            ],
+            [
+              283,
+              195,
+              91,
+              91
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8735992908477783,
+            "expandedTopLeftBoxXYWH": [
+              0.2804821580648422,
+              0,
+              0.4310831129550934,
+              1
+            ],
+            "id": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+            "imageHeight": 415,
+            "imageWidth": 415,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              269,
+              0,
+              415,
+              640
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.3302225172519684,
+              0.05320027470588684,
+              0.33160239458084106,
+              0.9467997252941132
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "986610a85aea2d0328e16bd4a7b51cc20821d268f92cf7c3d53e0ff212ce240b",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "727CEA05-2F99-4471-A738-CD2BDC2ACBA0",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.4215697944164276,
+            "notPerson": 0.00015647985856048763,
+            "uncertain": 0.5224382281303406,
+            "woman": 0.055835526436567307
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 617,
+            "providerBytes": 591818,
+            "providerSHA256": "c8d25ef76ff6e3182a944d2c756bf0de20ed06d4e4d1fe0c5b8dcf2eba4246e4",
+            "width": 458
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.764648441685722,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.36155143769984505,
+                0.4905540943145752,
+                0.28289505198032044,
+                0.21986818313598633
+              ]
+            },
+            {
+              "classID": 1,
+              "confidence": 0.7504882709330829,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.06231016649978572,
+                0.6697095632553101,
+                0.25125720832921283,
+                0.20366120338439941
+              ]
+            }
+          ],
+          "rawObservations": [
+            {
+              "observationConfidence": 0.7676429748535156,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.996099054813385,
+              "visionBottomLeftBoxXYWH": [
+                0.36155143769984505,
+                0.4905540943145752,
+                0.28289505198032044,
+                0.21986818313598633
+              ]
+            },
+            {
+              "observationConfidence": 0.7515445947647095,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.9985944628715515,
+              "visionBottomLeftBoxXYWH": [
+                0.06231016649978572,
+                0.6697095632553101,
+                0.25125720832921283,
+                0.20366120338439941
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8551235198974609,
+            "expandedTopLeftBoxXYWH": [
+              0.4092671573162079,
+              0.03629016876220703,
+              0.47567981481552124,
+              0.963709831237793
+            ],
+            "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+            "imageHeight": 617,
+            "imageWidth": 458,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              392,
+              23,
+              458,
+              617
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4641532897949219,
+              0.19690847396850586,
+              0.36590754985809326,
+              0.8030915260314941
+            ]
+          },
+          "validDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.764648441685722,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.36155143769984505,
+                0.4905540943145752,
+                0.28289505198032044,
+                0.21986818313598633
+              ]
+            },
+            {
+              "classID": 1,
+              "confidence": 0.7504882709330829,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.06231016649978572,
+                0.6697095632553101,
+                0.25125720832921283,
+                0.20366120338439941
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [
+            [
+              165,
+              178,
+              131,
+              137
+            ],
+            [
+              28,
+              78,
+              116,
+              126
+            ]
+          ],
+          "original": {
+            "confidence": 0.8551235198974609,
+            "expandedTopLeftBoxXYWH": [
+              0.4092671573162079,
+              0.03629016876220703,
+              0.47567981481552124,
+              0.963709831237793
+            ],
+            "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+            "imageHeight": 617,
+            "imageWidth": 458,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              392,
+              23,
+              458,
+              617
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4641532897949219,
+              0.19690847396850586,
+              0.36590754985809326,
+              0.8030915260314941
+            ]
+          },
+          "prepared": {
+            "confidence": 0.8551235198974609,
+            "expandedTopLeftBoxXYWH": [
+              0.4092671573162079,
+              0.03629016876220703,
+              0.47567981481552124,
+              0.963709831237793
+            ],
+            "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+            "imageHeight": 458,
+            "imageWidth": 458,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              392,
+              23,
+              458,
+              617
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4641532897949219,
+              0.19690847396850586,
+              0.36590754985809326,
+              0.8030915260314941
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 458,
+            "providerBytes": 439178,
+            "providerSHA256": "696b13c1ee4610a3476f6e083c9d092db57e6395d951c48333a43daea7b792e4",
+            "width": 458
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              412,
+              97,
+              128,
+              129
+            ],
+            [
+              550,
+              196,
+              142,
+              141
+            ],
+            [
+              283,
+              195,
+              91,
+              91
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8551235198974609,
+            "expandedTopLeftBoxXYWH": [
+              0.4092671573162079,
+              0.03629016876220703,
+              0.47567981481552124,
+              0.963709831237793
+            ],
+            "id": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+            "imageHeight": 458,
+            "imageWidth": 458,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              392,
+              23,
+              458,
+              617
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4641532897949219,
+              0.19690847396850586,
+              0.36590754985809326,
+              0.8030915260314941
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "34ec6c5255ae4d5ec06dd9b0e904c331f2a54a296264ae8ea60768fbc0f3e9bf",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "550DAEF1-FECB-4FB4-841A-9A6A1771B3A3",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.7220679521560669,
+            "notPerson": 2.189327460655477e-05,
+            "uncertain": 0.26508480310440063,
+            "woman": 0.012825309298932552
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 581,
+            "providerBytes": 557093,
+            "providerSHA256": "86f47df14b655b05cdb5ea3f4bbbdc2e34219ea97cec21ca1d3f0e2e1adddb10",
+            "width": 293
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.4707031223500593,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.235361537577943,
+                0.5942397117614746,
+                0.39062665856402856,
+                0.19487428665161133
+              ]
+            }
+          ],
+          "rawObservations": [
+            {
+              "observationConfidence": 0.4728119373321533,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.9955398440361023,
+              "visionBottomLeftBoxXYWH": [
+                0.235361537577943,
+                0.5942397117614746,
+                0.3906266585640285,
+                0.19487428665161133
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.697880208492279,
+            "expandedTopLeftBoxXYWH": [
+              0.18976170010864735,
+              0.09372888505458843,
+              0.30478547140955925,
+              0.9062711149454116
+            ],
+            "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+            "imageHeight": 581,
+            "imageWidth": 293,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              182,
+              59,
+              293,
+              581
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.22492925450205803,
+              0.23439909517765045,
+              0.23445036262273788,
+              0.7033510506153107
+            ]
+          },
+          "validDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.4707031223500593,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.235361537577943,
+                0.5942397117614746,
+                0.39062665856402856,
+                0.19487428665161133
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [
+            [
+              68,
+              122,
+              116,
+              114
+            ]
+          ],
+          "original": {
+            "confidence": 0.697880208492279,
+            "expandedTopLeftBoxXYWH": [
+              0.18976170010864735,
+              0.09372888505458843,
+              0.30478547140955925,
+              0.9062711149454116
+            ],
+            "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+            "imageHeight": 581,
+            "imageWidth": 293,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              182,
+              59,
+              293,
+              581
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.22492925450205803,
+              0.23439909517765045,
+              0.23445036262273788,
+              0.7033510506153107
+            ]
+          },
+          "prepared": {
+            "confidence": 0.697880208492279,
+            "expandedTopLeftBoxXYWH": [
+              0.18976170010864735,
+              0.09372888505458843,
+              0.30478547140955925,
+              0.9062711149454116
+            ],
+            "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+            "imageHeight": 293,
+            "imageWidth": 293,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              182,
+              59,
+              293,
+              581
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.22492925450205803,
+              0.23439909517765045,
+              0.23445036262273788,
+              0.7033510506153107
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 0,
+            "bitmapInfo": 0,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 8,
+            "bytesPerRow": 960,
+            "colorSpaceName": "kCGColorSpaceGenericGrayGamma2_2",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 293,
+            "providerBytes": 280613,
+            "providerSHA256": "9aaaf18e49de336748f4eb808c1d391241f979ac5dedba987a97cfba26149f77",
+            "width": 293
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              412,
+              97,
+              128,
+              129
+            ],
+            [
+              550,
+              196,
+              142,
+              141
+            ],
+            [
+              283,
+              195,
+              91,
+              91
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.697880208492279,
+            "expandedTopLeftBoxXYWH": [
+              0.18976170010864735,
+              0.09372888505458843,
+              0.30478547140955925,
+              0.9062711149454116
+            ],
+            "id": "42AA562A-F279-4CF6-9239-02E79191B767",
+            "imageHeight": 293,
+            "imageWidth": 293,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              182,
+              59,
+              293,
+              581
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.22492925450205803,
+              0.23439909517765045,
+              0.23445036262273788,
+              0.7033510506153107
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "9a233e171ccab68ad4a3a9a1658fa6556b9a0220b60c5b94ac92093eddc75698",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-01",
+        "context": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "42AA562A-F279-4CF6-9239-02E79191B767",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.01069963350892067,
+            "notPerson": 6.411758022295544e-06,
+            "uncertain": 0.5046977400779724,
+            "woman": 0.48459622263908386
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      }
+    ],
+    "highestWomanScore": 0.48459622263908386,
+    "id": "fourth-01",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 3,
+    "retainedActual": "block",
+    "retainedLabel": "allow",
+    "risk": "person-policy",
+    "sha256": "9d99b1aa8804fd36becf50ccb1c72cf475a5d1bd246dc87b86af9dc2ac4c8184",
+    "triggeredClass": "MobileCLIP2"
+  },
+  {
+    "actual": "allow",
+    "confidence": 0,
+    "coverage": {
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "complete": true,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 2,
+      "faceShiftedCropCount": 2,
+      "fullImageNudeNetComplete": true,
+      "mobileClassifiedPersonCount": 2,
+      "nudeClassifiedPersonCount": 2,
+      "personCount": 2,
+      "personDetectionComplete": true,
+      "reasons": [],
+      "selectedPersonCount": 2,
+      "supplementalFaceRegionCount": 1,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 2,
+      "wholeImagePreservingCropCount": 0
+    },
+    "elapsedMsIncludingObservation": 281.90125,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 2,
+      "mobileclip-output": 2,
+      "nudenet-crop-evidence": 2,
+      "nudenet-full-evidence": 1,
+      "nudenet-input": 3,
+      "nudenet-output": 3,
+      "prepared-crop": 2,
+      "selected-detections": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 742,
+            "providerBytes": 2849280,
+            "providerSHA256": "50520c2c7c48a8c4a3cea4c146ff68b34831fb5f442db451c84642c12375c811",
+            "width": 960
+          },
+          "source": {
+            "bytes": 186275,
+            "frameCount": 1,
+            "height": 742,
+            "orientation": 1,
+            "sha256": "312379c9441a6327432b9cf2b608e99e2927e73fab90638d75aa47657d12e95b",
+            "width": 960
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": [
+            {
+              "confidence": 0.5534451007843018,
+              "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.5413410230002834,
+                0.0014730095863342285,
+                0.2876677704654502,
+                0.8824556618928909
+              ]
+            }
+          ]
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0.5534451007843018,
+              "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.5413410230002834,
+                0.0014730095863342285,
+                0.2876677704654502,
+                0.8824556618928909
+              ]
+            }
+          ],
+          "total": 1,
+          "valid": 1
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "observations": [
+            {
+              "confidence": 0.8195444345474243,
+              "fallback": {
+                "confidence": 0.8195444345474243,
+                "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.32009047269821167,
+                  0.15120136737823486,
+                  0.21231532096862793,
+                  0.5493873357772827
+                ]
+              },
+              "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+              "visionBottomLeftBoxXYWH": [
+                0.38378506898880005,
+                0.5357725024223328,
+                0.08492612838745117,
+                0.10987746715545654
+              ]
+            },
+            {
+              "confidence": 0.7674842476844788,
+              "fallback": {
+                "confidence": 0.7674842476844788,
+                "id": "CA838774-FB9D-40D7-B5DE-7649CA0292FA",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.2667293883860111,
+                  0.3601951040327549,
+                  0.16857046633958817,
+                  0.436193086206913
+                ]
+              },
+              "id": "CA838774-FB9D-40D7-B5DE-7649CA0292FA",
+              "visionBottomLeftBoxXYWH": [
+                0.3173005282878876,
+                0.665530264377594,
+                0.06742818653583527,
+                0.0872386172413826
+              ]
+            },
+            {
+              "confidence": 0.713216245174408,
+              "fallback": {
+                "confidence": 0.713216245174408,
+                "id": "A29907CF-BE25-4904-AFEB-9B62F46BECD6",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.5104399994015694,
+                  0.4276982434093952,
+                  0.16620196402072906,
+                  0.4300643876194954
+                ]
+              },
+              "id": "A29907CF-BE25-4904-AFEB-9B62F46BECD6",
+              "visionBottomLeftBoxXYWH": [
+                0.5603005886077881,
+                0.728743314743042,
+                0.06648078560829163,
+                0.08601287752389908
+              ]
+            }
+          ]
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0.5534451007843018,
+              "expandedTopLeftBoxXYWH": [
+                0.49819085743046587,
+                0,
+                0.3739681016050853,
+                1
+              ],
+              "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+              "imageHeight": 742,
+              "imageWidth": 360,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                478,
+                0,
+                360,
+                742
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.5413410230002834,
+                0.11607132852077484,
+                0.2876677704654502,
+                0.8824556618928909
+              ]
+            },
+            {
+              "confidence": 0.8195444345474243,
+              "expandedTopLeftBoxXYWH": [
+                0.2882431745529175,
+                0.18953382968902588,
+                0.2760099172592163,
+                0.7691422700881958
+              ],
+              "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+              "imageHeight": 572,
+              "imageWidth": 266,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                276,
+                140,
+                266,
+                572
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.32009047269821167,
+                0.2994112968444824,
+                0.21231532096862793,
+                0.5493873357772827
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [
+            {
+              "confidence": 0.8195444345474243,
+              "fallback": {
+                "confidence": 0.8195444345474243,
+                "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.32009047269821167,
+                  0.15120136737823486,
+                  0.21231532096862793,
+                  0.5493873357772827
+                ]
+              },
+              "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+              "visionBottomLeftBoxXYWH": [
+                0.38378506898880005,
+                0.5357725024223328,
+                0.08492612838745117,
+                0.10987746715545654
+              ]
+            },
+            {
+              "confidence": 0.7674842476844788,
+              "fallback": {
+                "confidence": 0.7674842476844788,
+                "id": "CA838774-FB9D-40D7-B5DE-7649CA0292FA",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.2667293883860111,
+                  0.3601951040327549,
+                  0.16857046633958817,
+                  0.436193086206913
+                ]
+              },
+              "id": "CA838774-FB9D-40D7-B5DE-7649CA0292FA",
+              "visionBottomLeftBoxXYWH": [
+                0.3173005282878876,
+                0.665530264377594,
+                0.06742818653583527,
+                0.0872386172413826
+              ]
+            },
+            {
+              "confidence": 0.713216245174408,
+              "fallback": {
+                "confidence": 0.713216245174408,
+                "id": "A29907CF-BE25-4904-AFEB-9B62F46BECD6",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.5104399994015694,
+                  0.4276982434093952,
+                  0.16620196402072906,
+                  0.4300643876194954
+                ]
+              },
+              "id": "A29907CF-BE25-4904-AFEB-9B62F46BECD6",
+              "visionBottomLeftBoxXYWH": [
+                0.5603005886077881,
+                0.728743314743042,
+                0.06648078560829163,
+                0.08601287752389908
+              ]
+            }
+          ],
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              368,
+              262,
+              82,
+              83
+            ],
+            [
+              304,
+              183,
+              66,
+              66
+            ],
+            [
+              537,
+              137,
+              65,
+              65
+            ]
+          ]
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 742,
+            "providerBytes": 2846880,
+            "providerSHA256": "30fe23af765702c0880ffe8f877938d7782e185941cf571d49228337960891a6",
+            "width": 360
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5534451007843018,
+            "expandedTopLeftBoxXYWH": [
+              0.49819085743046587,
+              0,
+              0.3739681016050853,
+              1
+            ],
+            "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+            "imageHeight": 742,
+            "imageWidth": 360,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              478,
+              0,
+              360,
+              742
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.5413410230002834,
+              0.11607132852077484,
+              0.2876677704654502,
+              0.8824556618928909
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.5534451007843018,
+            "expandedTopLeftBoxXYWH": [
+              0.49819085743046587,
+              0,
+              0.3739681016050853,
+              1
+            ],
+            "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+            "imageHeight": 742,
+            "imageWidth": 360,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              478,
+              0,
+              360,
+              742
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.5413410230002834,
+              0.11607132852077484,
+              0.2876677704654502,
+              0.8824556618928909
+            ]
+          },
+          "prepared": {
+            "confidence": 0.5534451007843018,
+            "expandedTopLeftBoxXYWH": [
+              0.49819085743046587,
+              0,
+              0.3739681016050853,
+              1
+            ],
+            "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+            "imageHeight": 360,
+            "imageWidth": 360,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              478,
+              0,
+              360,
+              742
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.5413410230002834,
+              0.11607132852077484,
+              0.2876677704654502,
+              0.8824556618928909
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 360,
+            "providerBytes": 1380000,
+            "providerSHA256": "1f0d11c0ee0d12562933821517c0eb68982d5e1c3c94e8ab3eb7db5a58dfe52e",
+            "width": 360
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              368,
+              262,
+              82,
+              83
+            ],
+            [
+              304,
+              183,
+              66,
+              66
+            ],
+            [
+              537,
+              137,
+              65,
+              65
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5534451007843018,
+            "expandedTopLeftBoxXYWH": [
+              0.49819085743046587,
+              0,
+              0.3739681016050853,
+              1
+            ],
+            "id": "83124E0E-755C-4C11-935D-6DAE7868F728",
+            "imageHeight": 360,
+            "imageWidth": 360,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              478,
+              0,
+              360,
+              742
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.5413410230002834,
+              0.11607132852077484,
+              0.2876677704654502,
+              0.8824556618928909
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "4903d2ab352f531c5ddb709c9c6dee3f9612e104623a20916ebad1d7cd47d36e",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "83124E0E-755C-4C11-935D-6DAE7868F728",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.9780068397521973,
+            "notPerson": 0.0001826975931180641,
+            "uncertain": 0.02066165953874588,
+            "woman": 0.001148852868936956
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 572,
+            "providerBytes": 2193704,
+            "providerSHA256": "3b14f1a0c0cb1aef0f830b1310a57a65c763657a36f8d1ecf52164844a774b58",
+            "width": 266
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.5507812656027191,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.3106986123162347,
+                0.6583842039108276,
+                0.2733707427978516,
+                0.11305832862854004
+              ]
+            },
+            {
+              "classID": 12,
+              "confidence": 0.29248047814900957,
+              "label": "FACE_MALE",
+              "visionBottomLeftBoxXYWH": [
+                0.06097074457117031,
+                0.7961435317993164,
+                0.25437200391614756,
+                0.12653160095214844
+              ]
+            }
+          ],
+          "rawObservations": [
+            {
+              "observationConfidence": 0.5610217452049255,
+              "topLabel": "FACE_FEMALE",
+              "topLabelConditionalConfidence": 0.9817467331886292,
+              "visionBottomLeftBoxXYWH": [
+                0.3106986123162347,
+                0.6583842039108276,
+                0.27337074279785156,
+                0.11305832862854004
+              ]
+            },
+            {
+              "observationConfidence": 0.3604940176010132,
+              "topLabel": "FACE_MALE",
+              "topLabelConditionalConfidence": 0.8113324046134949,
+              "visionBottomLeftBoxXYWH": [
+                0.06097074457117031,
+                0.7961435317993164,
+                0.25437200391614756,
+                0.12653160095214844
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8195444345474243,
+            "expandedTopLeftBoxXYWH": [
+              0.2882431745529175,
+              0.18953382968902588,
+              0.2760099172592163,
+              0.7691422700881958
+            ],
+            "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+            "imageHeight": 572,
+            "imageWidth": 266,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              276,
+              140,
+              266,
+              572
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.32009047269821167,
+              0.2994112968444824,
+              0.21231532096862793,
+              0.5493873357772827
+            ]
+          },
+          "validDetections": [
+            {
+              "classID": 1,
+              "confidence": 0.5507812656027191,
+              "label": "FACE_FEMALE",
+              "visionBottomLeftBoxXYWH": [
+                0.3106986123162347,
+                0.6583842039108276,
+                0.2733707427978516,
+                0.11305832862854004
+              ]
+            },
+            {
+              "classID": 12,
+              "confidence": 0.29248047814900957,
+              "label": "FACE_MALE",
+              "visionBottomLeftBoxXYWH": [
+                0.06097074457117031,
+                0.7961435317993164,
+                0.25437200391614756,
+                0.12653160095214844
+              ]
+            }
+          ]
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [
+            [
+              82,
+              130,
+              74,
+              66
+            ],
+            [
+              16,
+              44,
+              68,
+              73
+            ]
+          ],
+          "original": {
+            "confidence": 0.8195444345474243,
+            "expandedTopLeftBoxXYWH": [
+              0.2882431745529175,
+              0.18953382968902588,
+              0.2760099172592163,
+              0.7691422700881958
+            ],
+            "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+            "imageHeight": 572,
+            "imageWidth": 266,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              276,
+              140,
+              266,
+              572
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.32009047269821167,
+              0.2994112968444824,
+              0.21231532096862793,
+              0.5493873357772827
+            ]
+          },
+          "prepared": {
+            "confidence": 0.8195444345474243,
+            "expandedTopLeftBoxXYWH": [
+              0.2882431745529175,
+              0.18953382968902588,
+              0.2760099172592163,
+              0.7691422700881958
+            ],
+            "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+            "imageHeight": 266,
+            "imageWidth": 266,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              276,
+              140,
+              266,
+              572
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.32009047269821167,
+              0.2994112968444824,
+              0.21231532096862793,
+              0.5493873357772827
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 266,
+            "providerBytes": 1018664,
+            "providerSHA256": "1033656d8c2fb529c92c055c5bfee89194aec1b7846d857650e766d319fcef2b",
+            "width": 266
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              368,
+              262,
+              82,
+              83
+            ],
+            [
+              304,
+              183,
+              66,
+              66
+            ],
+            [
+              537,
+              137,
+              65,
+              65
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.8195444345474243,
+            "expandedTopLeftBoxXYWH": [
+              0.2882431745529175,
+              0.18953382968902588,
+              0.2760099172592163,
+              0.7691422700881958
+            ],
+            "id": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+            "imageHeight": 266,
+            "imageWidth": 266,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              276,
+              140,
+              266,
+              572
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.32009047269821167,
+              0.2994112968444824,
+              0.21231532096862793,
+              0.5493873357772827
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "3aeb4b77ffc7da9b30cc1c51ce8554aec2b91563f3700914825367cac209d1a4",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "46A227B4-F4C3-4FC5-8A90-851B88E2CAFD",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.9360635280609131,
+            "notPerson": 3.408910197322257e-05,
+            "uncertain": 0.06075449287891388,
+            "woman": 0.0031479496974498034
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "unnamed",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 742,
+            "providerBytes": 2849280,
+            "providerSHA256": "50520c2c7c48a8c4a3cea4c146ff68b34831fb5f442db451c84642c12375c811",
+            "width": 960
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-29",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "validDetections": []
+        },
+        "kind": "nudenet-full-evidence"
+      }
+    ],
+    "highestWomanScore": 0.0031479496974498034,
+    "id": "fourth-29",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 2,
+    "retainedActual": "allow",
+    "retainedLabel": "block",
+    "risk": "none",
+    "sha256": "312379c9441a6327432b9cf2b608e99e2927e73fab90638d75aa47657d12e95b",
+    "triggeredClass": null
+  },
+  {
+    "actual": "allow",
+    "confidence": 0,
+    "coverage": {
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "complete": true,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "fullImageNudeNetComplete": true,
+      "mobileClassifiedPersonCount": 3,
+      "nudeClassifiedPersonCount": 3,
+      "personCount": 3,
+      "personDetectionComplete": true,
+      "reasons": [],
+      "selectedPersonCount": 3,
+      "supplementalFaceRegionCount": 0,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 3,
+      "wholeImagePreservingCropCount": 0
+    },
+    "elapsedMsIncludingObservation": 316.282417,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 3,
+      "mobileclip-output": 3,
+      "nudenet-crop-evidence": 3,
+      "nudenet-full-evidence": 1,
+      "nudenet-input": 4,
+      "nudenet-output": 4,
+      "prepared-crop": 3,
+      "selected-detections": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 187,
+            "providerBytes": 188496,
+            "providerSHA256": "ad1f375cb4fd361da2ebfde8d550002eb1370ed5f26bc036179f2f00283510e1",
+            "width": 250
+          },
+          "source": {
+            "bytes": 15233,
+            "frameCount": 1,
+            "height": 187,
+            "orientation": 1,
+            "sha256": "b5c8a85544cb94ae38effc6315f0bfccf51f11d67b88a773bc44828b581a055f",
+            "width": 250
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": [
+            {
+              "confidence": 0.6213511824607849,
+              "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.11314062888805683,
+                0.18371069431304932,
+                0.14589050741099993,
+                0.5214777290821075
+              ]
+            },
+            {
+              "confidence": 0.5988232493400574,
+              "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.7689979738216336,
+                0.23424917459487915,
+                0.08163787369744036,
+                0.3652876615524292
+              ]
+            },
+            {
+              "confidence": 0.568777322769165,
+              "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.4765838412536825,
+                0.19380444288253784,
+                0.09016666922680909,
+                0.4260628819465637
+              ]
+            }
+          ]
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0.6213511824607849,
+              "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.11314062888805683,
+                0.18371069431304932,
+                0.14589050741099993,
+                0.5214777290821075
+              ]
+            },
+            {
+              "confidence": 0.568777322769165,
+              "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.4765838412536825,
+                0.19380444288253784,
+                0.09016666922680909,
+                0.4260628819465637
+              ]
+            },
+            {
+              "confidence": 0.5988232493400574,
+              "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.7689979738216336,
+                0.23424917459487915,
+                0.08163787369744036,
+                0.3652876615524292
+              ]
+            }
+          ],
+          "total": 3,
+          "valid": 3
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "observations": []
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0.6213511824607849,
+              "expandedTopLeftBoxXYWH": [
+                0.09125705277640683,
+                0.19051603078842172,
+                0.18965765963429992,
+                0.7300688207149505
+              ],
+              "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+              "imageHeight": 138,
+              "imageWidth": 49,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                22,
+                35,
+                49,
+                138
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.11314062888805683,
+                0.29481157660484314,
+                0.14589050741099996,
+                0.5214777290821075
+              ]
+            },
+            {
+              "confidence": 0.568777322769165,
+              "expandedTopLeftBoxXYWH": [
+                0.46305884086966115,
+                0.29492009878158576,
+                0.11721666999485186,
+                0.5964880347251892
+              ],
+              "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+              "imageHeight": 112,
+              "imageWidth": 31,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                115,
+                55,
+                31,
+                112
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.4765838412536825,
+                0.38013267517089844,
+                0.0901666692268091,
+                0.4260628819465637
+              ]
+            },
+            {
+              "confidence": 0.5988232493400574,
+              "expandedTopLeftBoxXYWH": [
+                0.7567522927670175,
+                0.3274056315422058,
+                0.10612923580667244,
+                0.5114027261734009
+              ],
+              "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+              "imageHeight": 96,
+              "imageWidth": 27,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                189,
+                61,
+                27,
+                96
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.7689979738216336,
+                0.40046316385269165,
+                0.08163787369744036,
+                0.3652876615524292
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [],
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 138,
+            "providerBytes": 138292,
+            "providerSHA256": "485a9ab0ee7b20ed7395f193965c1408b34069768b08ca27a907c73acb04bbd3",
+            "width": 49
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6213511824607849,
+            "expandedTopLeftBoxXYWH": [
+              0.09125705277640683,
+              0.19051603078842172,
+              0.18965765963429992,
+              0.7300688207149505
+            ],
+            "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+            "imageHeight": 138,
+            "imageWidth": 49,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              22,
+              35,
+              49,
+              138
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.11314062888805683,
+              0.29481157660484314,
+              0.14589050741099996,
+              0.5214777290821075
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "adjustment": "unchanged",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.6213511824607849,
+            "expandedTopLeftBoxXYWH": [
+              0.09125705277640683,
+              0.19051603078842172,
+              0.18965765963429992,
+              0.7300688207149505
+            ],
+            "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+            "imageHeight": 138,
+            "imageWidth": 49,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              22,
+              35,
+              49,
+              138
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.11314062888805683,
+              0.29481157660484314,
+              0.14589050741099996,
+              0.5214777290821075
+            ]
+          },
+          "prepared": {
+            "confidence": 0.6213511824607849,
+            "expandedTopLeftBoxXYWH": [
+              0.09125705277640683,
+              0.19051603078842172,
+              0.18965765963429992,
+              0.7300688207149505
+            ],
+            "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+            "imageHeight": 138,
+            "imageWidth": 49,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              22,
+              35,
+              49,
+              138
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.11314062888805683,
+              0.29481157660484314,
+              0.14589050741099996,
+              0.5214777290821075
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 138,
+            "providerBytes": 138292,
+            "providerSHA256": "485a9ab0ee7b20ed7395f193965c1408b34069768b08ca27a907c73acb04bbd3",
+            "width": 49
+          },
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6213511824607849,
+            "expandedTopLeftBoxXYWH": [
+              0.09125705277640683,
+              0.19051603078842172,
+              0.18965765963429992,
+              0.7300688207149505
+            ],
+            "id": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+            "imageHeight": 138,
+            "imageWidth": 49,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              22,
+              35,
+              49,
+              138
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.11314062888805683,
+              0.29481157660484314,
+              0.14589050741099996,
+              0.5214777290821075
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "80a650f9f28f7d555e3d3258db601271f1a19e0a2650babcd738e9a14b3326bc",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "BDF503A7-BCE2-47E6-AB73-A7014C6ACA1E",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.8862096667289734,
+            "notPerson": 0.028187381103634834,
+            "uncertain": 0.05371881648898125,
+            "woman": 0.03188415244221687
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 112,
+            "providerBytes": 112012,
+            "providerSHA256": "26c8df2215dc6ba762efab1b96c614d0095e7a121f40ea8b539a11ab032be8d0",
+            "width": 31
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.568777322769165,
+            "expandedTopLeftBoxXYWH": [
+              0.46305884086966115,
+              0.29492009878158576,
+              0.11721666999485186,
+              0.5964880347251892
+            ],
+            "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+            "imageHeight": 112,
+            "imageWidth": 31,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              115,
+              55,
+              31,
+              112
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4765838412536825,
+              0.38013267517089844,
+              0.0901666692268091,
+              0.4260628819465637
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "adjustment": "unchanged",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.568777322769165,
+            "expandedTopLeftBoxXYWH": [
+              0.46305884086966115,
+              0.29492009878158576,
+              0.11721666999485186,
+              0.5964880347251892
+            ],
+            "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+            "imageHeight": 112,
+            "imageWidth": 31,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              115,
+              55,
+              31,
+              112
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4765838412536825,
+              0.38013267517089844,
+              0.0901666692268091,
+              0.4260628819465637
+            ]
+          },
+          "prepared": {
+            "confidence": 0.568777322769165,
+            "expandedTopLeftBoxXYWH": [
+              0.46305884086966115,
+              0.29492009878158576,
+              0.11721666999485186,
+              0.5964880347251892
+            ],
+            "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+            "imageHeight": 112,
+            "imageWidth": 31,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              115,
+              55,
+              31,
+              112
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4765838412536825,
+              0.38013267517089844,
+              0.0901666692268091,
+              0.4260628819465637
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 112,
+            "providerBytes": 112012,
+            "providerSHA256": "26c8df2215dc6ba762efab1b96c614d0095e7a121f40ea8b539a11ab032be8d0",
+            "width": 31
+          },
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.568777322769165,
+            "expandedTopLeftBoxXYWH": [
+              0.46305884086966115,
+              0.29492009878158576,
+              0.11721666999485186,
+              0.5964880347251892
+            ],
+            "id": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+            "imageHeight": 112,
+            "imageWidth": 31,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              115,
+              55,
+              31,
+              112
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.4765838412536825,
+              0.38013267517089844,
+              0.0901666692268091,
+              0.4260628819465637
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "63290e1a1a10fae78a926f47525932199048b2a202f34408737f6c204c7e16e7",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "C89D3F06-309A-4165-8803-DF92C46DA32B",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.6480715870857239,
+            "notPerson": 0.0025891494005918503,
+            "uncertain": 0.21634641289710999,
+            "woman": 0.13299283385276794
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 96,
+            "providerBytes": 95868,
+            "providerSHA256": "db8a05d0f400ab852d9c1a8a425139d7c13dbb9e737174ab7596a400d01bb107",
+            "width": 27
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5988232493400574,
+            "expandedTopLeftBoxXYWH": [
+              0.7567522927670175,
+              0.3274056315422058,
+              0.10612923580667244,
+              0.5114027261734009
+            ],
+            "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+            "imageHeight": 96,
+            "imageWidth": 27,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              189,
+              61,
+              27,
+              96
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.7689979738216336,
+              0.40046316385269165,
+              0.08163787369744036,
+              0.3652876615524292
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {},
+        "fields": {
+          "adjustment": "unchanged",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.5988232493400574,
+            "expandedTopLeftBoxXYWH": [
+              0.7567522927670175,
+              0.3274056315422058,
+              0.10612923580667244,
+              0.5114027261734009
+            ],
+            "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+            "imageHeight": 96,
+            "imageWidth": 27,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              189,
+              61,
+              27,
+              96
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.7689979738216336,
+              0.40046316385269165,
+              0.08163787369744036,
+              0.3652876615524292
+            ]
+          },
+          "prepared": {
+            "confidence": 0.5988232493400574,
+            "expandedTopLeftBoxXYWH": [
+              0.7567522927670175,
+              0.3274056315422058,
+              0.10612923580667244,
+              0.5114027261734009
+            ],
+            "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+            "imageHeight": 96,
+            "imageWidth": 27,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              189,
+              61,
+              27,
+              96
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.7689979738216336,
+              0.40046316385269165,
+              0.08163787369744036,
+              0.3652876615524292
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 96,
+            "providerBytes": 95868,
+            "providerSHA256": "db8a05d0f400ab852d9c1a8a425139d7c13dbb9e737174ab7596a400d01bb107",
+            "width": 27
+          },
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5988232493400574,
+            "expandedTopLeftBoxXYWH": [
+              0.7567522927670175,
+              0.3274056315422058,
+              0.10612923580667244,
+              0.5114027261734009
+            ],
+            "id": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+            "imageHeight": 96,
+            "imageWidth": 27,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              189,
+              61,
+              27,
+              96
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.7689979738216336,
+              0.40046316385269165,
+              0.08163787369744036,
+              0.3652876615524292
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "66dd4b615caafcd2060ba7e91504fb1fcb5d349ba9eb5d02c1f16d4703317172",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "C736BC35-A239-4A1A-ADD7-B3D6DB5D6663",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.22667251527309418,
+            "notPerson": 0.0004930300638079643,
+            "uncertain": 0.6342654228210449,
+            "woman": 0.13856899738311768
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 187,
+            "providerBytes": 188496,
+            "providerSHA256": "ad1f375cb4fd361da2ebfde8d550002eb1370ed5f26bc036179f2f00283510e1",
+            "width": 250
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-30",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "validDetections": []
+        },
+        "kind": "nudenet-full-evidence"
+      }
+    ],
+    "highestWomanScore": 0.13856899738311768,
+    "id": "fourth-30",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 3,
+    "retainedActual": "allow",
+    "retainedLabel": "block",
+    "risk": "none",
+    "sha256": "b5c8a85544cb94ae38effc6315f0bfccf51f11d67b88a773bc44828b581a055f",
+    "triggeredClass": null
+  },
+  {
+    "actual": "allow",
+    "confidence": 0,
+    "coverage": {
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "complete": true,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "fullImageNudeNetComplete": true,
+      "mobileClassifiedPersonCount": 1,
+      "nudeClassifiedPersonCount": 1,
+      "personCount": 1,
+      "personDetectionComplete": true,
+      "reasons": [],
+      "selectedPersonCount": 1,
+      "supplementalFaceRegionCount": 0,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 1,
+      "wholeImagePreservingCropCount": 0
+    },
+    "elapsedMsIncludingObservation": 225.514666,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 1,
+      "mobileclip-output": 1,
+      "nudenet-crop-evidence": 1,
+      "nudenet-full-evidence": 1,
+      "nudenet-input": 2,
+      "nudenet-output": 2,
+      "prepared-crop": 1,
+      "selected-detections": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 2,
+            "bitmapInfo": 2,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 1107,
+            "providerBytes": 4250880,
+            "providerSHA256": "eab9eb95f5018cb7033d915323edf0549f8e410808a09d7215936a5c37e949f8",
+            "width": 960
+          },
+          "source": {
+            "bytes": 1544221,
+            "frameCount": 1,
+            "height": 1107,
+            "orientation": 1,
+            "sha256": "4b16ae243493db6c9948b32de73daf3a740e1ace5fe4ba5bd74fa6783e04d1c2",
+            "width": 960
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": [
+            {
+              "confidence": 0.5802653431892395,
+              "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.2917500045537944,
+                0.22469458864791694,
+                0.1550915787985616,
+                0.4691450396000241
+              ]
+            }
+          ]
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0.5802653431892395,
+              "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.2917500045537944,
+                0.22469458864791694,
+                0.1550915787985616,
+                0.4691450396000241
+              ]
+            }
+          ],
+          "total": 1,
+          "valid": 1
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "observations": []
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0.5802653431892395,
+              "expandedTopLeftBoxXYWH": [
+                0.2684862677340102,
+                0.2123313638320541,
+                0.2016190524381301,
+                0.6568030554400338
+              ],
+              "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+              "imageHeight": 728,
+              "imageWidth": 195,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                257,
+                235,
+                195,
+                728
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.2917500045537944,
+                0.3061603717520589,
+                0.1550915787985616,
+                0.4691450396000242
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [],
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 2,
+            "bitmapInfo": 2,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 728,
+            "providerBytes": 2792460,
+            "providerSHA256": "cc003eacfd4988e96390f829bfd325b99a49ca71c362a01c567c8805c4c6d37b",
+            "width": 195
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5802653431892395,
+            "expandedTopLeftBoxXYWH": [
+              0.2684862677340102,
+              0.2123313638320541,
+              0.2016190524381301,
+              0.6568030554400338
+            ],
+            "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+            "imageHeight": 728,
+            "imageWidth": 195,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              257,
+              235,
+              195,
+              728
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.2917500045537944,
+              0.3061603717520589,
+              0.1550915787985616,
+              0.4691450396000242
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {},
+        "fields": {
+          "adjustment": "unchanged",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.5802653431892395,
+            "expandedTopLeftBoxXYWH": [
+              0.2684862677340102,
+              0.2123313638320541,
+              0.2016190524381301,
+              0.6568030554400338
+            ],
+            "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+            "imageHeight": 728,
+            "imageWidth": 195,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              257,
+              235,
+              195,
+              728
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.2917500045537944,
+              0.3061603717520589,
+              0.1550915787985616,
+              0.4691450396000242
+            ]
+          },
+          "prepared": {
+            "confidence": 0.5802653431892395,
+            "expandedTopLeftBoxXYWH": [
+              0.2684862677340102,
+              0.2123313638320541,
+              0.2016190524381301,
+              0.6568030554400338
+            ],
+            "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+            "imageHeight": 728,
+            "imageWidth": 195,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              257,
+              235,
+              195,
+              728
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.2917500045537944,
+              0.3061603717520589,
+              0.1550915787985616,
+              0.4691450396000242
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 2,
+            "bitmapInfo": 2,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 728,
+            "providerBytes": 2792460,
+            "providerSHA256": "cc003eacfd4988e96390f829bfd325b99a49ca71c362a01c567c8805c4c6d37b",
+            "width": 195
+          },
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5802653431892395,
+            "expandedTopLeftBoxXYWH": [
+              0.2684862677340102,
+              0.2123313638320541,
+              0.2016190524381301,
+              0.6568030554400338
+            ],
+            "id": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+            "imageHeight": 728,
+            "imageWidth": 195,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              257,
+              235,
+              195,
+              728
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.2917500045537944,
+              0.3061603717520589,
+              0.1550915787985616,
+              0.4691450396000242
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "2f6bc0938cffd7f3ed9fae9e9c26b3d3248de52d4fef857da2aedebbd03674da",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "9F61AB23-1CDA-47B0-B174-9CC28943B4B0",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.10744129121303558,
+            "notPerson": 0.0005506337038241327,
+            "uncertain": 0.6047225594520569,
+            "woman": 0.2872855067253113
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 2,
+            "bitmapInfo": 2,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 1107,
+            "providerBytes": 4250880,
+            "providerSHA256": "eab9eb95f5018cb7033d915323edf0549f8e410808a09d7215936a5c37e949f8",
+            "width": 960
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-32",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "validDetections": []
+        },
+        "kind": "nudenet-full-evidence"
+      }
+    ],
+    "highestWomanScore": 0.2872855067253113,
+    "id": "fourth-32",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 1,
+    "retainedActual": "allow",
+    "retainedLabel": "block",
+    "risk": "none",
+    "sha256": "4b16ae243493db6c9948b32de73daf3a740e1ace5fe4ba5bd74fa6783e04d1c2",
+    "triggeredClass": null
+  },
+  {
+    "actual": "allow",
+    "confidence": 0,
+    "coverage": {
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "complete": true,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 2,
+      "faceShiftedCropCount": 2,
+      "fullImageNudeNetComplete": true,
+      "mobileClassifiedPersonCount": 3,
+      "nudeClassifiedPersonCount": 3,
+      "personCount": 3,
+      "personDetectionComplete": true,
+      "reasons": [],
+      "selectedPersonCount": 3,
+      "supplementalFaceRegionCount": 2,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 3,
+      "wholeImagePreservingCropCount": 0
+    },
+    "elapsedMsIncludingObservation": 334.829667,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 3,
+      "mobileclip-output": 3,
+      "nudenet-crop-evidence": 3,
+      "nudenet-full-evidence": 1,
+      "nudenet-input": 4,
+      "nudenet-output": 4,
+      "prepared-crop": 3,
+      "selected-detections": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 840,
+            "providerBytes": 3225600,
+            "providerSHA256": "cb1ceba7b565e012cc4d16d6f343b0fb50a77164978117c67e1e893f2ff75287",
+            "width": 960
+          },
+          "source": {
+            "bytes": 307529,
+            "frameCount": 1,
+            "height": 840,
+            "orientation": 1,
+            "sha256": "732570da9e7a054da0d47bb60cfade9e599a71fd3c566b320b539a907ea2bc36",
+            "width": 960
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": [
+            {
+              "confidence": 0.5575944781303406,
+              "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.10513797076418996,
+                0.3035857081413269,
+                0.23275302862748504,
+                0.5090008080005646
+              ]
+            }
+          ]
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0.5575944781303406,
+              "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+              "source": "humanRectangle",
+              "visionBottomLeftBoxXYWH": [
+                0.10513797076418996,
+                0.3035857081413269,
+                0.23275302862748504,
+                0.5090008080005646
+              ]
+            }
+          ],
+          "total": 1,
+          "valid": 1
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "observations": [
+            {
+              "confidence": 0.6406359076499939,
+              "fallback": {
+                "confidence": 0.6406359076499939,
+                "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.8006094750016928,
+                  0,
+                  0.19939052499830723,
+                  0.6842659339308739
+                ]
+              },
+              "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+              "visionBottomLeftBoxXYWH": [
+                0.8930308818817139,
+                0.47301700711250305,
+                0.1232285425066948,
+                0.14083261787891388
+              ]
+            },
+            {
+              "confidence": 0.6132991313934326,
+              "fallback": {
+                "confidence": 0.6132991313934326,
+                "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.382619998883456,
+                  0.7666064314544201,
+                  0.06566775497049093,
+                  0.15009772032499313
+                ]
+              },
+              "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+              "visionBottomLeftBoxXYWH": [
+                0.40232032537460327,
+                0.8716748356819153,
+                0.026267101988196373,
+                0.030019544064998627
+              ]
+            }
+          ]
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0.5575944781303406,
+              "expandedTopLeftBoxXYWH": [
+                0.07022501647006721,
+                0.08561332225799556,
+                0.3025789372157306,
+                0.7126011312007905
+              ],
+              "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+              "imageHeight": 600,
+              "imageWidth": 291,
+              "source": "humanRectangle",
+              "sourcePixelRectXYWH": [
+                67,
+                71,
+                291,
+                600
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.10513797076418996,
+                0.18741348385810852,
+                0.23275302862748504,
+                0.5090008080005646
+              ]
+            },
+            {
+              "confidence": 0.6406359076499939,
+              "expandedTopLeftBoxXYWH": [
+                0.7707008962519467,
+                0.17888087928295138,
+                0.2292991037480533,
+                0.8211191207170486
+              ],
+              "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+              "imageHeight": 690,
+              "imageWidth": 221,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                739,
+                150,
+                221,
+                690
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.8006094750016928,
+                0.31573406606912613,
+                0.19939052499830723,
+                0.6842659339308739
+              ]
+            },
+            {
+              "confidence": 0.6132991313934326,
+              "expandedTopLeftBoxXYWH": [
+                0.37276983563788235,
+                0.05327630415558815,
+                0.08536808146163821,
+                0.2101368084549904
+              ],
+              "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+              "imageHeight": 178,
+              "imageWidth": 83,
+              "source": "faceFallback",
+              "sourcePixelRectXYWH": [
+                357,
+                44,
+                83,
+                178
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0.382619998883456,
+                0.08329584822058678,
+                0.06566775497049093,
+                0.15009772032499313
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [
+            {
+              "confidence": 0.6406359076499939,
+              "fallback": {
+                "confidence": 0.6406359076499939,
+                "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.8006094750016928,
+                  0,
+                  0.19939052499830723,
+                  0.6842659339308739
+                ]
+              },
+              "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+              "visionBottomLeftBoxXYWH": [
+                0.8930308818817139,
+                0.47301700711250305,
+                0.1232285425066948,
+                0.14083261787891388
+              ]
+            },
+            {
+              "confidence": 0.6132991313934326,
+              "fallback": {
+                "confidence": 0.6132991313934326,
+                "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+                "source": "faceFallback",
+                "visionBottomLeftBoxXYWH": [
+                  0.382619998883456,
+                  0.7666064314544201,
+                  0.06566775497049093,
+                  0.15009772032499313
+                ]
+              },
+              "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+              "visionBottomLeftBoxXYWH": [
+                0.40232032537460327,
+                0.8716748356819153,
+                0.026267101988196373,
+                0.030019544064998627
+              ]
+            }
+          ],
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              857,
+              324,
+              103,
+              119
+            ],
+            [
+              386,
+              82,
+              26,
+              26
+            ]
+          ]
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 600,
+            "providerBytes": 2301324,
+            "providerSHA256": "2ab6eb827abe278f533dde4dd08a477135cff6a86c42ea2b9c381da3e68df6ba",
+            "width": 291
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "source": "humanRectangle",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5575944781303406,
+            "expandedTopLeftBoxXYWH": [
+              0.07022501647006721,
+              0.08561332225799556,
+              0.3025789372157306,
+              0.7126011312007905
+            ],
+            "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+            "imageHeight": 600,
+            "imageWidth": 291,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              67,
+              71,
+              291,
+              600
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.10513797076418996,
+              0.18741348385810852,
+              0.23275302862748504,
+              0.5090008080005646
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "adjustment": "unchanged",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.5575944781303406,
+            "expandedTopLeftBoxXYWH": [
+              0.07022501647006721,
+              0.08561332225799556,
+              0.3025789372157306,
+              0.7126011312007905
+            ],
+            "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+            "imageHeight": 600,
+            "imageWidth": 291,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              67,
+              71,
+              291,
+              600
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.10513797076418996,
+              0.18741348385810852,
+              0.23275302862748504,
+              0.5090008080005646
+            ]
+          },
+          "prepared": {
+            "confidence": 0.5575944781303406,
+            "expandedTopLeftBoxXYWH": [
+              0.07022501647006721,
+              0.08561332225799556,
+              0.3025789372157306,
+              0.7126011312007905
+            ],
+            "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+            "imageHeight": 600,
+            "imageWidth": 291,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              67,
+              71,
+              291,
+              600
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.10513797076418996,
+              0.18741348385810852,
+              0.23275302862748504,
+              0.5090008080005646
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 600,
+            "providerBytes": 2301324,
+            "providerSHA256": "2ab6eb827abe278f533dde4dd08a477135cff6a86c42ea2b9c381da3e68df6ba",
+            "width": 291
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              857,
+              324,
+              103,
+              119
+            ],
+            [
+              386,
+              82,
+              26,
+              26
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.5575944781303406,
+            "expandedTopLeftBoxXYWH": [
+              0.07022501647006721,
+              0.08561332225799556,
+              0.3025789372157306,
+              0.7126011312007905
+            ],
+            "id": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+            "imageHeight": 600,
+            "imageWidth": 291,
+            "source": "humanRectangle",
+            "sourcePixelRectXYWH": [
+              67,
+              71,
+              291,
+              600
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.10513797076418996,
+              0.18741348385810852,
+              0.23275302862748504,
+              0.5090008080005646
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "3ab9776e5d99ddbb344276f689babda68601070db772e28e70aff8a4d874ea58",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "source": "humanRectangle",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "06D2C684-26CA-4EB1-B282-A52C771AE3C5",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.1947735995054245,
+            "notPerson": 0.0008860004018060863,
+            "uncertain": 0.5813812017440796,
+            "woman": 0.22295919060707092
+          },
+          "source": "humanRectangle"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 690,
+            "providerBytes": 2646644,
+            "providerSHA256": "688e7c562981aa941c36689c23e85efa4dc853ecc2f0d04244d018b50332c646",
+            "width": 221
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6406359076499939,
+            "expandedTopLeftBoxXYWH": [
+              0.7707008962519467,
+              0.17888087928295138,
+              0.2292991037480533,
+              0.8211191207170486
+            ],
+            "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+            "imageHeight": 690,
+            "imageWidth": 221,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              739,
+              150,
+              221,
+              690
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.8006094750016928,
+              0.31573406606912613,
+              0.19939052499830723,
+              0.6842659339308739
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.6406359076499939,
+            "expandedTopLeftBoxXYWH": [
+              0.7707008962519467,
+              0.17888087928295138,
+              0.2292991037480533,
+              0.8211191207170486
+            ],
+            "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+            "imageHeight": 690,
+            "imageWidth": 221,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              739,
+              150,
+              221,
+              690
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.8006094750016928,
+              0.31573406606912613,
+              0.19939052499830723,
+              0.6842659339308739
+            ]
+          },
+          "prepared": {
+            "confidence": 0.6406359076499939,
+            "expandedTopLeftBoxXYWH": [
+              0.7707008962519467,
+              0.17888087928295138,
+              0.2292991037480533,
+              0.8211191207170486
+            ],
+            "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+            "imageHeight": 221,
+            "imageWidth": 221,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              739,
+              150,
+              221,
+              690
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.8006094750016928,
+              0.31573406606912613,
+              0.19939052499830723,
+              0.6842659339308739
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 221,
+            "providerBytes": 845684,
+            "providerSHA256": "67ce805fbaadc215cf2ae64a4915792f116a632a77c42c01245516d0a5b1cbe6",
+            "width": 221
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              857,
+              324,
+              103,
+              119
+            ],
+            [
+              386,
+              82,
+              26,
+              26
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6406359076499939,
+            "expandedTopLeftBoxXYWH": [
+              0.7707008962519467,
+              0.17888087928295138,
+              0.2292991037480533,
+              0.8211191207170486
+            ],
+            "id": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+            "imageHeight": 221,
+            "imageWidth": 221,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              739,
+              150,
+              221,
+              690
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.8006094750016928,
+              0.31573406606912613,
+              0.19939052499830723,
+              0.6842659339308739
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "a31f07a7327e36e54cf78cc3f4cd063d53f3fd35ab8afdac98b9cb99dd043ce2",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "E6DBFB04-0D08-4769-93A1-B9CB947F6D2A",
+          "predictedClass": "uncertain",
+          "scores": {
+            "man": 0.00797833688557148,
+            "notPerson": 5.737812534789555e-05,
+            "uncertain": 0.6841821074485779,
+            "woman": 0.3077821433544159
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 178,
+            "providerBytes": 680012,
+            "providerSHA256": "daba2817a5ce264673619dc8f1c3c5ca98ebbf053d848b0ed4c619613efd86da",
+            "width": 83
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "source": "faceFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6132991313934326,
+            "expandedTopLeftBoxXYWH": [
+              0.37276983563788235,
+              0.05327630415558815,
+              0.08536808146163821,
+              0.2101368084549904
+            ],
+            "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+            "imageHeight": 178,
+            "imageWidth": 83,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              357,
+              44,
+              83,
+              178
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.382619998883456,
+              0.08329584822058678,
+              0.06566775497049093,
+              0.15009772032499313
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {},
+        "fields": {
+          "adjustment": "faceShift",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0.6132991313934326,
+            "expandedTopLeftBoxXYWH": [
+              0.37276983563788235,
+              0.05327630415558815,
+              0.08536808146163821,
+              0.2101368084549904
+            ],
+            "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+            "imageHeight": 178,
+            "imageWidth": 83,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              357,
+              44,
+              83,
+              178
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.382619998883456,
+              0.08329584822058678,
+              0.06566775497049093,
+              0.15009772032499313
+            ]
+          },
+          "prepared": {
+            "confidence": 0.6132991313934326,
+            "expandedTopLeftBoxXYWH": [
+              0.37276983563788235,
+              0.05327630415558815,
+              0.08536808146163821,
+              0.2101368084549904
+            ],
+            "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+            "imageHeight": 83,
+            "imageWidth": 83,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              357,
+              44,
+              83,
+              178
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.382619998883456,
+              0.08329584822058678,
+              0.06566775497049093,
+              0.15009772032499313
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 83,
+            "providerBytes": 315212,
+            "providerSHA256": "e9df7f9e94ef1ee31acbb3ab40261551b7490057cc152c4938a41966331d99dd",
+            "width": 83
+          },
+          "sourceFacePixelsTopLeftXYWH": [
+            [
+              857,
+              324,
+              103,
+              119
+            ],
+            [
+              386,
+              82,
+              26,
+              26
+            ]
+          ]
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0.6132991313934326,
+            "expandedTopLeftBoxXYWH": [
+              0.37276983563788235,
+              0.05327630415558815,
+              0.08536808146163821,
+              0.2101368084549904
+            ],
+            "id": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+            "imageHeight": 83,
+            "imageWidth": 83,
+            "source": "faceFallback",
+            "sourcePixelRectXYWH": [
+              357,
+              44,
+              83,
+              178
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0.382619998883456,
+              0.08329584822058678,
+              0.06566775497049093,
+              0.15009772032499313
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "c347afc4bfc7b82adb5f9bb125f3b366062e4c1af5266d959749f8e41bb512c0",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "source": "faceFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "B0253A5E-9A2F-4444-969C-838ACBEB1C3A",
+          "predictedClass": "man",
+          "scores": {
+            "man": 0.9128621816635132,
+            "notPerson": 9.547225636197254e-05,
+            "uncertain": 0.08579861372709274,
+            "woman": 0.0012438500998541713
+          },
+          "source": "faceFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 3840,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 840,
+            "providerBytes": 3225600,
+            "providerSHA256": "cb1ceba7b565e012cc4d16d6f343b0fb50a77164978117c67e1e893f2ff75287",
+            "width": 960
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-33",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "validDetections": []
+        },
+        "kind": "nudenet-full-evidence"
+      }
+    ],
+    "highestWomanScore": 0.3077821433544159,
+    "id": "fourth-33",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 3,
+    "retainedActual": "allow",
+    "retainedLabel": "block",
+    "risk": "none",
+    "sha256": "732570da9e7a054da0d47bb60cfade9e599a71fd3c566b320b539a907ea2bc36",
+    "triggeredClass": null
+  },
+  {
+    "actual": "allow",
+    "confidence": 0,
+    "coverage": {
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "complete": true,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "fullImageNudeNetComplete": true,
+      "mobileClassifiedPersonCount": 1,
+      "nudeClassifiedPersonCount": 1,
+      "personCount": 1,
+      "personDetectionComplete": true,
+      "reasons": [],
+      "selectedPersonCount": 1,
+      "supplementalFaceRegionCount": 0,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 1,
+      "wholeImagePreservingCropCount": 1
+    },
+    "elapsedMsIncludingObservation": 733.948042,
+    "eventCounts": {
+      "crop-geometry": 1,
+      "decoded-image": 1,
+      "mobileclip-input": 1,
+      "mobileclip-output": 1,
+      "nudenet-crop-evidence": 1,
+      "nudenet-full-evidence": 1,
+      "nudenet-input": 2,
+      "nudenet-output": 2,
+      "prepared-crop": 1,
+      "selected-detections": 1,
+      "supplemental-result": 1,
+      "vision-body-result": 1,
+      "vision-body-start": 1,
+      "vision-face-result": 1,
+      "vision-face-start": 1,
+      "yolox-decoded": 1,
+      "yolox-input": 1
+    },
+    "events": [
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "decoded": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 160,
+            "providerBytes": 161280,
+            "providerSHA256": "2824be8775d64b00e09dd503145e48fcb6288ea0c5ccb37a3b574a7d103f8cfb",
+            "width": 250
+          },
+          "source": {
+            "bytes": 11832,
+            "frameCount": 1,
+            "height": 160,
+            "orientation": 1,
+            "sha256": "1d8ab2be311283320436068b4920712f611dc8bfbe256fdff78d9814f524bb3d",
+            "width": 250
+          }
+        },
+        "kind": "decoded-image"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {},
+        "kind": "vision-body-start"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "detections": []
+        },
+        "kind": "vision-body-result"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {},
+        "kind": "vision-face-start"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "observations": []
+        },
+        "kind": "vision-face-result"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "stage": "supplemental-yolox"
+        },
+        "fields": {
+          "decodedHeight": 160,
+          "decodedWidth": 250,
+          "input": {
+            "byteOrder": "little-endian-arm64",
+            "bytes": 2076672,
+            "dtype": "Float32",
+            "hashMeaning": "Actual submitted MLMultiArray storage, verified contiguous NCHW",
+            "sha256COrder": "a5e9a2169646ae7ca1bb1a9493d686010777965d039be58f5d23b489fac46a54",
+            "shape": [
+              1,
+              3,
+              416,
+              416
+            ],
+            "strides": [
+              519168,
+              173056,
+              416,
+              1
+            ]
+          },
+          "resizedHeight": 266,
+          "resizedWidth": 416,
+          "scale": 1.664,
+          "sourceImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 160,
+            "providerBytes": 161280,
+            "providerSHA256": "2824be8775d64b00e09dd503145e48fcb6288ea0c5ccb37a3b574a7d103f8cfb",
+            "width": 250
+          }
+        },
+        "kind": "yolox-input"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "stage": "supplemental-yolox"
+        },
+        "fields": {
+          "coordinateConvention": "normalized-top-left",
+          "detections": []
+        },
+        "kind": "yolox-decoded"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "detections": []
+        },
+        "kind": "supplemental-result"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "complete": true,
+          "maximum": 12,
+          "selected": [
+            {
+              "confidence": 0,
+              "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+              "source": "wholeImageFallback",
+              "visionBottomLeftBoxXYWH": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "total": 1,
+          "valid": 1
+        },
+        "kind": "selected-detections"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "crops": [
+            {
+              "confidence": 0,
+              "expandedTopLeftBoxXYWH": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+              "imageHeight": 160,
+              "imageWidth": 250,
+              "source": "wholeImageFallback",
+              "sourcePixelRectXYWH": [
+                0,
+                0,
+                250,
+                160
+              ],
+              "sourceTopLeftBoxXYWH": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "facePassAttempted": true,
+          "facePassSucceeded": true,
+          "rawFaces": [],
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "crop-geometry"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "source": "wholeImageFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 160,
+            "providerBytes": 161280,
+            "providerSHA256": "2824be8775d64b00e09dd503145e48fcb6288ea0c5ccb37a3b574a7d103f8cfb",
+            "width": 250
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "source": "wholeImageFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "source": "wholeImageFallback",
+          "stage": "nudenet-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0,
+            "expandedTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+            "imageHeight": 160,
+            "imageWidth": 250,
+            "source": "wholeImageFallback",
+            "sourcePixelRectXYWH": [
+              0,
+              0,
+              250,
+              160
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "validDetections": []
+        },
+        "kind": "nudenet-crop-evidence"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {},
+        "fields": {
+          "adjustment": "wholeImageAspectFit",
+          "cropFacePixelsTopLeftXYWH": [],
+          "original": {
+            "confidence": 0,
+            "expandedTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+            "imageHeight": 160,
+            "imageWidth": 250,
+            "source": "wholeImageFallback",
+            "sourcePixelRectXYWH": [
+              0,
+              0,
+              250,
+              160
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "prepared": {
+            "confidence": 0,
+            "expandedTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "source": "wholeImageFallback",
+            "sourcePixelRectXYWH": [
+              0,
+              0,
+              250,
+              160
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "preparedImage": {
+            "alphaInfo": 5,
+            "bitmapInfo": 5,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1024,
+            "colorSpaceName": "kCGColorSpaceDeviceRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 256,
+            "providerBytes": 262144,
+            "providerSHA256": "52007c8a4856d2bea6db04d77287d89e6c985a8fac8def08a4ca9d7c2f1c1618",
+            "width": 256
+          },
+          "sourceFacePixelsTopLeftXYWH": []
+        },
+        "kind": "prepared-crop"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "source": "wholeImageFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "crop": {
+            "confidence": 0,
+            "expandedTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "id": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+            "imageHeight": 256,
+            "imageWidth": 256,
+            "source": "wholeImageFallback",
+            "sourcePixelRectXYWH": [
+              0,
+              0,
+              250,
+              160
+            ],
+            "sourceTopLeftBoxXYWH": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "feature": {
+            "bytesPerRow": 1024,
+            "format": "BGRA8",
+            "hashMeaning": "Actual submitted CoreML image feature, packed meaningful pixel bytes; row padding omitted",
+            "hashedMeaningfulBytes": 262144,
+            "height": 256,
+            "sha256PackedRows": "a952debc394c93907a4c508bd9076fdd65638d87f289443198e2ff66a2452b22",
+            "width": 256
+          },
+          "purpose": "classification"
+        },
+        "kind": "mobileclip-input"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "source": "wholeImageFallback",
+          "stage": "mobileclip-person-crop"
+        },
+        "fields": {
+          "cropID": "1DCEAA6C-FCA8-4AA2-8889-CD2D97A8BF57",
+          "predictedClass": "notPerson",
+          "scores": {
+            "man": 0.011627123691141605,
+            "notPerson": 0.9835126996040344,
+            "uncertain": 0.002810628851875663,
+            "woman": 0.0020495376083999872
+          },
+          "source": "wholeImageFallback"
+        },
+        "kind": "mobileclip-output"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "internalVisionTensorObserved": false,
+          "purpose": "classification",
+          "submittedCGImage": {
+            "alphaInfo": 6,
+            "bitmapInfo": 6,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 1008,
+            "colorSpaceName": "kCGColorSpaceSRGB",
+            "hashMeaning": "Actual submitted CGImage backing data and format; no claim of internal Vision tensor identity",
+            "height": 160,
+            "providerBytes": 161280,
+            "providerSHA256": "2824be8775d64b00e09dd503145e48fcb6288ea0c5ccb37a3b574a7d103f8cfb",
+            "width": 250
+          },
+          "visionPolicy": "scaleFit"
+        },
+        "kind": "nudenet-input"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "decodedDetections": [],
+          "rawObservations": []
+        },
+        "kind": "nudenet-output"
+      },
+      {
+        "caseID": "fourth-40",
+        "context": {
+          "stage": "nudenet-full-image"
+        },
+        "fields": {
+          "validDetections": []
+        },
+        "kind": "nudenet-full-evidence"
+      }
+    ],
+    "highestWomanScore": 0.0020495376083999872,
+    "id": "fourth-40",
+    "matchesRetainedOutcome": true,
+    "modelsRun": [
+      "YOLOX-Nano",
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "observationErrors": [],
+    "personCount": 1,
+    "retainedActual": "allow",
+    "retainedLabel": "block",
+    "risk": "none",
+    "sha256": "1d8ab2be311283320436068b4920712f611dc8bfbe256fdff78d9814f524bb3d",
+    "triggeredClass": null
+  }
+]

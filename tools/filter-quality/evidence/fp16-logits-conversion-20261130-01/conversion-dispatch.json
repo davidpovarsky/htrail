@@ -1,0 +1,14 @@
+{
+  "phase": "source-only-conversion",
+  "unit": "pureline-fp16-logits-source-20261130-01.service",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fp16-logits-source-20261130-01.service; invocation ID: 14cc7396a1854777997383e7621cf288\n",
+  "launch_unix": 1796038265.4530041,
+  "cpu_quota_percent": 25,
+  "memory_max": 1073741824,
+  "runtime_max_s": 90,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "free_root_bytes": 1207291904
+}

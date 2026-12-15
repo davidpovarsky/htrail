@@ -1,0 +1,15 @@
+{
+  "source_commit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "started_utc": "2026-11-28T23:30:37.612016+00:00",
+  "maximum_forwards": 10,
+  "maximum_model_loads": 1,
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T23:30:44.022037+00:00",
+  "elapsed_seconds": 6.410013723187149,
+  "resources": {
+    "memory.current": "70692864",
+    "memory.peak": "148475904",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 2668045\nuser_usec 2449093\nsystem_usec 218952\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 66\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  }
+}

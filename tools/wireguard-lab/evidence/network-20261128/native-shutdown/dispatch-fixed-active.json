@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T22:15:59.853936+00:00",
+  "test_exit": 0,
+  "test_stdout": "",
+  "test_stderr": "test_done_runs_in_live_loop_and_receipt_never_copies_private_fields (__main__.Controls.test_done_runs_in_live_loop_and_receipt_never_copies_private_fields) ... ok\ntest_hung_native_join_has_bounded_failure_and_is_not_counted_closed (__main__.Controls.test_hung_native_join_has_bounded_failure_and_is_not_counted_closed) ... ok\ntest_idle_shutdown_waits_native_join (__main__.Controls.test_idle_shutdown_waits_native_join) ... ok\ntest_listener_closes_before_owned_handlers_and_all_joins_finish (__main__.Controls.test_listener_closes_before_owned_handlers_and_all_joins_finish) ... ok\ntest_newer_process_receipt_cannot_be_overwritten_by_old_shutdown (__main__.Controls.test_newer_process_receipt_cannot_be_overwritten_by_old_shutdown) ... ok\ntest_reviewed_runtime_sources (__main__.Controls.test_reviewed_runtime_sources) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.101s\n\nOK\n",
+  "build_exit": 0,
+  "build_stderr": "",
+  "binary_sha256": "2cdb45efdee0ea68074a113c0366ea99b7e0f3e7bebea8ac9735c606f158557b",
+  "run_exit": 0,
+  "run_stdout": "{\"summary\": \"/mnt/development/projects/pureline-ip-family-audit-20261128/lifecycle3-active/summary.json\", \"phases\": 8, \"completed\": 6}\n",
+  "run_stderr": "",
+  "finished_utc": "2026-11-28T22:18:24.005134+00:00"
+}

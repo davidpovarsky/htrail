@@ -1,0 +1,48 @@
+[
+  {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c9ad38a5ff404615b0e318b499ea8d15/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c9ad38a5ff404615b0e318b499ea8d15/script.py\", line 6, in <module>\n    matches=re.findall(r\"Test Case '-\\\\[([^]]+)\\\\]' passed\",log)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/re.py\", line 241, in findall\n    return _compile(pattern, flags).findall(string)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/re.py\", line 304, in _compile\n    p = sre_compile.compile(pattern, flags)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/sre_compile.py\", line 764, in compile\n    p = sre_parse.parse(p, flags)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/sre_parse.py\", line 962, in parse\n    raise source.error(\"unbalanced parenthesis\")\nre.error: unbalanced parenthesis at position 21",
+    "duration": 0.09,
+    "returncode": 1,
+    "_notice": "You have 20 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "hub_request_id": "hreq_1efa03a03b334273"
+  },
+  {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1feea26d73c945f39b99c6ffdca8f99c/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1feea26d73c945f39b99c6ffdca8f99c/script.py\", line 20, in <module>\n    assert len(binaries)==2,binaries\nAssertionError: {}",
+    "duration": 0.2,
+    "returncode": 1,
+    "hub_request_id": "hreq_41c21ce2a7c5453b"
+  },
+  {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_50ffe9d8254847c3bc0b18e780566096/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_50ffe9d8254847c3bc0b18e780566096/script.py\", line 21, in <module>\n    summary={'schema_version':1,'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':j['source_commit'],'source_inventory_sha256':hashlib.sha256(inv.read_bytes()).hexdigest(),'passed':True,'tests':matches,'counts':{'policy':12,'loopback':18,'failures':0},'models':0,'public_requests':0,'full_ios_build':False,'receipt_sha256':hashlib.sha256((p/'receipt.json').read_bytes()).hexdigest(),'log_sha256':hashlib.sha256((p/'build-test.log').read_bytes()).hexdigest(),'xml_sha256':hashlib.sha256((p/'tests.xml').read_bytes()).hexdigest(),'compiled_test_binaries':binaries,'active_owned_processes':live,'free_bytes':shutil.disk_usage(b).free,'warnings_preserved':True}\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1249, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/compile-controls-attempt04-misdeclared/tests.xml'",
+    "duration": 0.2,
+    "returncode": 1,
+    "hub_request_id": "hreq_28f55ff963fd4b30"
+  }
+]

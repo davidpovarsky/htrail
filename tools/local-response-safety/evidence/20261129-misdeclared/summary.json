@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-29T03:15:50.520593+00:00",
+  "source_commit": "c7ea21f802ca2294a7a7442f217a4dc2b186462c",
+  "source_inventory_sha256": "86ce79b8723f78389043b2c9e8fb86c95ed4d82fe959a85a0e50aa2cec7d5780",
+  "passed": true,
+  "tests": [
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause",
+    "LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained",
+    "HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing",
+    "HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions",
+    "HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies",
+    "HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff",
+    "HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy",
+    "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix",
+    "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent",
+    "HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes",
+    "HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead",
+    "HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal",
+    "HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody",
+    "HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST",
+    "HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe"
+  ],
+  "counts": {
+    "policy": 12,
+    "loopback": 18,
+    "failures": 0
+  },
+  "models": 0,
+  "public_requests": 0,
+  "full_ios_build": false,
+  "receipt_sha256": "f098ddeceeae77727c95fddafad14f51b1ab0e60426d758dd90fa912cedebfc7",
+  "log_sha256": "b7bcca8489da4a28c31ce9aa80d66bbc9416aa93635c85f8664934d729edfa8e",
+  "xunit_file_created": false,
+  "xml_sha256": null,
+  "compiled_test_binaries": {
+    "build/debug/HTTrailCoreTests.xctest/Contents/MacOS/HTTrailCoreTests": {
+      "bytes": 32025952,
+      "sha256": "ca8baadeec0accc6ed9a584084f07dd9eb4c5704ad3af0752e1c9ed93b60a44f"
+    },
+    "build/debug/LocalPolicyTests.xctest/Contents/MacOS/LocalPolicyTests": {
+      "bytes": 31553264,
+      "sha256": "7d8da959b19dfc39e5fc1099d48f6973e53f267380a2f95e95cae8226d1a7a36"
+    }
+  },
+  "active_owned_processes": [],
+  "free_bytes": 8572166144,
+  "warnings_preserved": true
+}

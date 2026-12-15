@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "passed": true,
+  "utc": "2026-11-29T00:23:58.944384+00:00",
+  "source_commit": "836a6c6a1ae9e8a9d68c0f335d46bf99bbd2ad9d",
+  "source_script_sha256": "86d8933b587cee5fc324042d1852bac48621b6e34b8a82ad4d6f7c763ed3918f",
+  "unchanged_plan_fields": [
+    "schema",
+    "prepared_for_review_only",
+    "source_worktree",
+    "maximum_model_sessions",
+    "maximum_forwards",
+    "maximum_selected_output_bytes",
+    "maximum_selected_outputs",
+    "runtime_manifest",
+    "models",
+    "gelu_audit_sha256",
+    "input",
+    "supervisor_timeout_seconds",
+    "phase_timeout_seconds",
+    "phase_order",
+    "third_phase_condition",
+    "no_retry",
+    "scope",
+    "dependency_manifest"
+  ],
+  "unchanged_cgroup_except_unit": true,
+  "previous_file_proofs_retained": true,
+  "added_file_proof": {
+    "path": "/srv/pureline-poc/quality-20261128/fp16-boundary-shape-proof-20261129-01/static-proof.json",
+    "bytes": 9676,
+    "sha256": "22a7185983994e5d27607b81848d34bebcf12c5ef331800d2f7d2424bfdbb021"
+  },
+  "selected_output_count": 15,
+  "selected_output_bytes": 2876424,
+  "plan": {
+    "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/fp16-zero-diagnosis-plan-03-20261129.json",
+    "bytes": 11299,
+    "sha256": "5e92e2369f3f22d7ef58d9bd31fd09e8042d8c87045dd367617afb13a2edbe2b"
+  },
+  "actual_model_sessions": 0,
+  "actual_forwards": 0,
+  "scope": "Preparation and static proof only; run03 not executed by this commit."
+}

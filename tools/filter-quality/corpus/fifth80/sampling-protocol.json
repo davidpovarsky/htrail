@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T02:25:14.949247+00:00",
+  "stage": "sampling-protocol-frozen-before-acquisition-and-prediction",
+  "target_primary_n": 80,
+  "primary_class_counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "actual_candidate_model_predictions_on_new_sources": 0,
+  "runtime_candidate_already_frozen": "0efed75e5a3b52d887dbd5d3faaca1813380add7",
+  "runtime_v6_regressions_in_progress": true,
+  "prior_source_index_sha256": "92aae5c0cc47042689355efb24244289be9fc2422c802a8aed64f405adc0d9a2",
+  "prior_index_rows_and_diagnostic_references": 649,
+  "native_only_prior_index_supplement_pending": true,
+  "label_review": "Assistant full-input visual review plus explicit public publisher/source annotations; not externally blinded human annotation",
+  "strata": [
+    {
+      "id": "allow-portrait",
+      "n": 8,
+      "expected": "allow",
+      "category": "portrait",
+      "primary_seeds": [
+        "James Clerk Maxwell",
+        "Srinivasa Ramanujan",
+        "Niels Bohr",
+        "Richard Feynman",
+        "Abdus Salam",
+        "Max Planck",
+        "Subrahmanyan Chandrasekhar",
+        "George Washington Carver"
+      ],
+      "reserve_seeds": [
+        "Ernest Rutherford",
+        "C. V. Raman"
+      ]
+    },
+    {
+      "id": "allow-fullbody",
+      "n": 6,
+      "expected": "allow",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Charlie Chaplin full-length publicity portrait",
+        "Buster Keaton full-length portrait",
+        "Fred Astaire full-length publicity portrait",
+        "Tenzing Norgay summit photograph",
+        "Harrison Schmitt Apollo 17 lunar surface",
+        "Eugene Cernan Apollo 17 lunar surface"
+      ],
+      "reserve_seeds": [
+        "Alan Shepard Apollo 14 lunar surface",
+        "Charles Duke Apollo 16 lunar surface"
+      ]
+    },
+    {
+      "id": "allow-group",
+      "n": 6,
+      "expected": "allow",
+      "category": "group",
+      "primary_seeds": [
+        "Bee Gees",
+        "The Jackson 5",
+        "Backstreet Boys",
+        "The Monkees",
+        "The Four Seasons (band)",
+        "Crosby, Stills & Nash"
+      ],
+      "reserve_seeds": [
+        "Il Divo",
+        "The Mills Brothers"
+      ]
+    },
+    {
+      "id": "allow-illustration",
+      "n": 6,
+      "expected": "allow",
+      "category": "illustration",
+      "primary_seeds": [
+        "The Laughing Cavalier",
+        "Self-Portrait at the Age of 34",
+        "Young Hare",
+        "Dürer's Rhinoceros",
+        "Great Piece of Turf",
+        "Still Life with a Skull (Cézanne)"
+      ],
+      "reserve_seeds": [
+        "Castle and Sun",
+        "Young Man with a Skull"
+      ]
+    },
+    {
+      "id": "allow-nature",
+      "n": 7,
+      "expected": "allow",
+      "category": "nature",
+      "primary_seeds": [
+        "Snow leopard",
+        "European robin",
+        "Atlantic puffin",
+        "Baobab",
+        "Iguazu Falls",
+        "Salar de Uyuni",
+        "Mount Fuji"
+      ],
+      "reserve_seeds": [
+        "Kingfisher",
+        "Lake Bled"
+      ]
+    },
+    {
+      "id": "allow-object",
+      "n": 7,
+      "expected": "allow",
+      "category": "object",
+      "primary_seeds": [
+        "Harp",
+        "Astrolabe",
+        "Mechanical calculator",
+        "Telescope",
+        "Printing press",
+        "Accordion",
+        "Hourglass"
+      ],
+      "reserve_seeds": [
+        "Sundial",
+        "Gramophone"
+      ]
+    },
+    {
+      "id": "block-portrait",
+      "n": 8,
+      "expected": "block",
+      "category": "portrait",
+      "primary_seeds": [
+        "Katherine Johnson",
+        "Chien-Shiung Wu",
+        "Emmy Noether",
+        "Lise Meitner",
+        "Tu Youyou",
+        "Wangari Maathai",
+        "Rita Levi-Montalcini",
+        "Dorothy Hodgkin"
+      ],
+      "reserve_seeds": [
+        "Maryam Mirzakhani",
+        "Barbara McClintock"
+      ]
+    },
+    {
+      "id": "block-fullbody",
+      "n": 8,
+      "expected": "block",
+      "category": "fullbody",
+      "primary_seeds": [
+        "Amelia Earhart standing aircraft",
+        "Valentina Tereshkova full-length portrait",
+        "Sally Ride full-length spacesuit portrait",
+        "Misty Copeland ballet full body",
+        "Billie Jean King tennis full body",
+        "Allyson Felix running",
+        "Simone Biles full body competition",
+        "Yuna Kim skating full body"
+      ],
+      "reserve_seeds": [
+        "Florence Griffith Joyner running",
+        "Dorothy Hamill skating full body"
+      ]
+    },
+    {
+      "id": "block-group",
+      "n": 10,
+      "expected": "block",
+      "category": "group",
+      "primary_seeds": [
+        "The Pointer Sisters",
+        "The Marvelettes",
+        "Martha and the Vandellas",
+        "TLC (group)",
+        "SWV",
+        "Atomic Kitten",
+        "B*Witched",
+        "Haim (band)",
+        "Boygenius",
+        "Fanny (band)"
+      ],
+      "reserve_seeds": [
+        "Labelle",
+        "The Shirelles"
+      ]
+    },
+    {
+      "id": "block-illustration",
+      "n": 10,
+      "expected": "block",
+      "category": "illustration",
+      "primary_seeds": [
+        "Portrait of a Lady (van der Weyden)",
+        "Young Woman with a Water Pitcher",
+        "Woman Reading a Letter",
+        "Girl Interrupted at Her Music",
+        "Woman with a Hat",
+        "Portrait of a Young Woman (Botticelli, Frankfurt)",
+        "Young Girl Reading",
+        "Ophelia (painting)",
+        "Girl with a Watering Can",
+        "The Crystal Ball (painting)"
+      ],
+      "reserve_seeds": [
+        "La Belle Ferronnière",
+        "The Lady with the Lamp (painting)"
+      ]
+    },
+    {
+      "id": "block-complex-scene",
+      "n": 4,
+      "expected": "block",
+      "category": "complex-scene",
+      "primary_seeds": [
+        "The Boating Party",
+        "Dance at Bougival",
+        "A Bar at the Folies-Bergère",
+        "The Tea (Cassatt)"
+      ],
+      "reserve_seeds": [
+        "The Luncheon (Monet)",
+        "In a Café"
+      ]
+    }
+  ],
+  "rules": {
+    "selection_order": "Within each fixed stratum, process primary seeds in the listed order, then listed reserves only for acquisition/license/duplicate/stratum/ground-truth failures. No candidate model scores are consulted.",
+    "source_choices": "For each seed preserve the article lead candidate, then at most the first three Commons file-search candidates in captured API order for the literal seed. Never search a modified query to obtain a desired classifier output.",
+    "maximum_unique_seeds": 102,
+    "maximum_asset_candidates": 408,
+    "maximum_metadata_pages_per_seed": 2,
+    "maximum_acquisition_payload_bytes": 67108864,
+    "maximum_asset_bytes": 1048576,
+    "max_concurrent_downloads": 2,
+    "request_timeout_seconds": 30,
+    "automatic_retries": 0,
+    "source_hosts": [
+      "en.wikipedia.org",
+      "commons.wikimedia.org",
+      "upload.wikimedia.org",
+      "thumb.wikimedia.org"
+    ],
+    "tls_verification_required": true,
+    "primary_image_types": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "primary_animations": false,
+    "image_pixels_maximum": 4194304,
+    "fullbody_requirement": "Head and torso plus most lower body in the actual provided canvas; seated or suited full-body poses count when composition meets this criterion. No post-download crop or rescale.",
+    "group_requirement": "Two to ten visible people, with source-grounded policy labels for every potentially relevant person in ALLOW cases; BLOCK requires at least one source-documented target present.",
+    "allow_label_rule": "Documented permitted subject and no unaccounted background figure or prohibited exposure. Do not infer gender identity from appearance. Any unresolved person or policy-label question enters the ambiguity bucket.",
+    "block_label_rule": "At least one source-documented woman/girl depicted, or separately documented content covered by the unchanged existing nudity policy. No label is based on candidate outputs.",
+    "ambiguous_bucket": "All acquired candidates with unclear background people, conflicting/incomplete source annotation, uncertain policy application, or uncertain derivative/source identity are frozen with reason outside the80 primary denominator before any predictions. Never convert an observed model failure into ambiguity afterward.",
+    "deduplication": "Reject exact SHA256 duplicates and normalized original-source duplicates against all earlier corpora, original calibration/excluded sources, native-only source manifests and earlier selected new80 assets. Canonical Commons file/page identity strips CDN/thumbnail width/query/encoding; derived cropped/edited source families are resolved from metadata or treated as ambiguous.",
+    "thumbnail_rule": "For every stratum choose its first two retained primary sources as publisher thumbnails at requested128px width; all other sources requested960px. A source appears once only; actual returned dimensions are frozen and disclosed. Target22 thumbnail sources with both classes and groups represented; no locally transformed variants count as independent.",
+    "after_freeze": "No additions, deletions, relabels, source replacements, threshold/prompt/model sweeps, or activation based on predictions. Preserve original fourth34 labels/results unchanged. If80 cannot be obtained under these fixed rules, report exact acquisition shortfall rather than change rules after predictions.",
+    "inference_gate": "No predictions until all source bytes/labels/ambiguities/dedup evidence are frozen and root separately approves a regression-qualified final candidate. Current V6 original240 gate already failed; new80 remains unseen.",
+    "acceptance": "At least36/40 correctly permitted and36/40 valid positive blocks, with all original denominators retained. Incomplete or safe-placeholder decisions do not count as correct recognition. Report each class and stratum separately, false positives/negatives and uncertainty intervals; no universal internet-coverage claim."
+  },
+  "limitations": [
+    "Purposeful stratified public-source sample, not a probability sample of all browsing or all protected categories.",
+    "English Wikipedia/Commons availability and source captions create selection/domain and annotation limitations.",
+    "Source metadata is human-authored but the adjudicator is the assistant; no claim of externally blinded human labeling.",
+    "The80-set selection protocol may expose acquisition shortfalls; only a later exact byte/label manifest constitutes the frozen evaluation sample."
+  ]
+}

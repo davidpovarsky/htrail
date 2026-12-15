@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "active": {
+    "admission": {
+      "active": 10,
+      "active_inspections": 10,
+      "closed": false,
+      "inspection_releases": 10,
+      "pending": 0,
+      "release_requested": 0,
+      "request_waiters": 0,
+      "reserved_images": 10
+    },
+    "cancel_requests": [],
+    "cancelled_acks": [],
+    "counts": {
+      "observer-attached": 1,
+      "worker-ready": 2
+    },
+    "events": [
+      {
+        "kind": "observer-attached",
+        "monotonic": 7445500.949098981
+      },
+      {
+        "cancel_ack": true,
+        "generation": "ca68e84bf2924320ae68c7d100ee3aba",
+        "id": 0,
+        "kind": "worker-ready",
+        "monotonic": 7445505.267914398,
+        "pid": 2785234,
+        "protocol": 2,
+        "slot": 1
+      },
+      {
+        "cancel_ack": true,
+        "generation": "030a801dd6364815a0c821c91f689a0d",
+        "id": 0,
+        "kind": "worker-ready",
+        "monotonic": 7445505.269361566,
+        "pid": 2785233,
+        "protocol": 2,
+        "slot": 0
+      }
+    ],
+    "monotonic": 7445507.784492917,
+    "observation_errors": 0,
+    "observer_sha256": "9b201c6f774ec8d748350d984a0c8de655acb239e4bf08d69a6838f4f829123a",
+    "pid": 2785193,
+    "pool": {
+      "admitted": 10,
+      "cache_bytes": 0,
+      "closed": false,
+      "drain_leases": 0,
+      "exchanges": 2,
+      "inflight": 10,
+      "inspection_tasks": 10,
+      "metrics": {
+        "active": 2,
+        "cancel_drain_ms_total": 0,
+        "cancel_hard_fallbacks": 0,
+        "cancel_requests": 0,
+        "cancel_terminal_acks": 0,
+        "cancelled": 0,
+        "capacity_rejections": 0,
+        "coalesced": 0,
+        "completed": 0,
+        "failed": 0,
+        "parent_cache_evictions": 0,
+        "parent_cache_hits": 0,
+        "recovering": 0,
+        "recovery_attempts": 0,
+        "recovery_failures": 0,
+        "retained_request_bytes": 185543,
+        "subscriber_timeouts": 0,
+        "timed_out": 0,
+        "unavailable_workers": 0
+      },
+      "owned_inspections": 10,
+      "recoveries": 0,
+      "warming_tasks": 0,
+      "workers": [
+        {
+          "cancel_ack": true,
+          "generation": "030a801dd6364815a0c821c91f689a0d",
+          "pid": 2785233,
+          "poisoned": false,
+          "protocol": 2,
+          "ready": true,
+          "returncode": null,
+          "slot": 0,
+          "spawn_count": 1
+        },
+        {
+          "cancel_ack": true,
+          "generation": "ca68e84bf2924320ae68c7d100ee3aba",
+          "pid": 2785234,
+          "poisoned": false,
+          "protocol": 2,
+          "ready": true,
+          "returncode": null,
+          "slot": 1,
+          "spawn_count": 1
+        }
+      ]
+    },
+    "ready_generations": [
+      {
+        "cancel_ack": true,
+        "generation": "ca68e84bf2924320ae68c7d100ee3aba",
+        "id": 0,
+        "kind": "worker-ready",
+        "monotonic": 7445505.267914398,
+        "pid": 2785234,
+        "protocol": 2,
+        "slot": 1
+      },
+      {
+        "cancel_ack": true,
+        "generation": "030a801dd6364815a0c821c91f689a0d",
+        "id": 0,
+        "kind": "worker-ready",
+        "monotonic": 7445505.269361566,
+        "pid": 2785233,
+        "protocol": 2,
+        "slot": 0
+      }
+    ],
+    "runtime_manifest": "76d1a4f6ac07ac2aa67883e1a50b1883f1522d0c83dfda3a3962952e7bb90e07",
+    "schema": 1,
+    "stage": "running"
+  },
+  "runtime_manifest": "76d1a4f6ac07ac2aa67883e1a50b1883f1522d0c83dfda3a3962952e7bb90e07"
+}

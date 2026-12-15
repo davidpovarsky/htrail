@@ -1,0 +1,18 @@
+{
+  "base_commit": "6d084febad576aadb623b55ae415cac1e83e2dd7",
+  "source_segments": {
+    "common.py:OwnedWorker": "50ed2680bd71623ccbfb5af06a18a5e5300121fa319738059af1a11be7a6fbdd",
+    "common.py:SerialBroker": "64c9a0e054590c5c906a027593db0b72db177cdde2b111d041f942974a678c7b",
+    "common.py:consume_initialization_claim": "d67d454683afa3b0c4784048c638159f7f145c1ea526d21264bf14dc47741875",
+    "worker.py:synthetic": "9f80374182faf9f5ab73174c46ca14a9522fd4364808fcd88dc91fc645e4cce0",
+    "launch.py:Archive": "1eaee7582da0b069360c95612c2ec5ff15465a37a7728e944fb26bc5537a8541",
+    "launch.py:build_app": "d8ba0432e8bd5ba6ca9b0f4b24fb2a8df0dd9e0dd9a68caace118c6abfff57d0",
+    "launch.py:Diagnostic": "e197b66e34b453ab4c615c685a762e8239d06d25bd1eafc08e8dd0afad49dbfd",
+    "launch.py:perform": "86fee5d075270fefbb788041621f581c324e51e043c9b67a50e12f8aa0a75187"
+  },
+  "prior_receipts_unchanged": {
+    "controls-attempt01.json": "c177243b5927560a55fa374d1f533f74e2af656ff3680eaf4ecec43146dfb6fc",
+    "guard-controls-attempt01.json": "2059463079157ba4fc086871fbf2ff9606870b45148ad8f19c3543513d4699ec",
+    "final-static-check-receipt.json": "b98f0574da550d4850d3c7d9e35881b040411a5933ec462a70512a56f66f06d9"
+  }
+}

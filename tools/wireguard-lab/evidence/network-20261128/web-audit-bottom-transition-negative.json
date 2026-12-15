@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "scope": "Negative control before native-discovered bottom-transition fix",
+  "expected_failure": true,
+  "exit": 1,
+  "stderr": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at /workspace/scratch/f2fed73a8679/network-staging/wk-offline/check_web_audit.cjs:65:23\n    at test (/workspace/scratch/f2fed73a8679/network-staging/wk-offline/check_web_audit.cjs:32:27)\n    at Object.<anonymous> (/workspace/scratch/f2fed73a8679/network-staging/wk-offline/check_web_audit.cjs:58:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n",
+  "source_sha256": {
+    "WebAudit.js": "5999a2179a343e1e9b655e4dbfea6fe3a256aea474b6088c71331d70f81b9efd",
+    "check_web_audit.cjs": "d247d1c206379043815d1e3ee15e2cfd77bd2c2790dd68aa51fd13aef479c151"
+  }
+}

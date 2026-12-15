@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-29T00:35:21.457992+00:00",
+  "unit_before_stop": "MainPID=0\nResult=success\nExecMainStatus=0\nMemoryPeak=10838016\nCPUUsageNSec=1876237000\nActiveState=active\nSubState=exited\n",
+  "live_cgroup_peak_bytes": 524668928,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

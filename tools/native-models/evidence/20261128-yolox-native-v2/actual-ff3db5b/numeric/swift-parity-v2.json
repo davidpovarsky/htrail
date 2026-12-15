@@ -1,0 +1,462 @@
+{
+  "archive_sha256" : "160caa4dee4b3772bc3c95e71ee7dfe3159309b3a9896dc59e24f2dfedf182bd",
+  "checkpoint_sha256" : "cd28f55fbbc1829f99d9ac9b38a16d259a22889739c8728ea877610201feff7b",
+  "complete" : true,
+  "compute_units" : "cpuOnly",
+  "manifest_sha256" : "2f470d5898853e47ba7c45b958c05c2e45084368179e542ff64cf2eb23ae94a5",
+  "not_apple_decoded_pixel_parity" : true,
+  "not_quality_acceptance" : true,
+  "passed" : true,
+  "prepared_tensor_results" : [
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+
+      ],
+      "id" : "challenge-02",
+      "inference_ms" : 35.391833342146128,
+      "input_sha256" : "91755706e8bff0b96d88a1dec6dbe335317238c2ca4e221c0a95db78982addff",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+        {
+          "confidence" : 0.88271482790366562,
+          "height" : 0.89160670957645027,
+          "row" : 3465,
+          "width" : 0.5065055627089281,
+          "x" : 0.40256909223703236,
+          "y" : 0.097815053776551392
+        },
+        {
+          "confidence" : 0.89208179700563051,
+          "height" : 0.90133410284171311,
+          "row" : 3447,
+          "width" : 0.41498595017653245,
+          "x" : 0.049035787582397461,
+          "y" : 0.09519459772155392
+        }
+      ],
+      "id" : "challenge-06",
+      "inference_ms" : 21.891916694585234,
+      "input_sha256" : "78ea5ed147e3bfd1df3d08e75e9a2db4c5818421b6c53de439e6bb0b22f37890",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+
+      ],
+      "id" : "challenge-13",
+      "inference_ms" : 22.862291662022471,
+      "input_sha256" : "07cde07d3bdcd0370b5892d17290441cd509eea77a5186cfb043f31e5c960666",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+
+      ],
+      "id" : "challenge-14",
+      "inference_ms" : 19.674166687764227,
+      "input_sha256" : "b872983025a82ea76e1d9b346fe35fdd7a27782d1c8a4aa47b2ec9dac29ba2bf",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+
+      ],
+      "id" : "challenge-15",
+      "inference_ms" : 22.927166719455272,
+      "input_sha256" : "06d2ed37f6574759039bea24b5d7f838c89035c9f103b5a313aea1982c2a1cd2",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+
+      ],
+      "id" : "challenge-16",
+      "inference_ms" : 22.639083326794207,
+      "input_sha256" : "e5da581db86b3a867e63df00d9c823f567917b671390c07dfbad5902a8305aeb",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+        {
+          "confidence" : 0.44354737705637604,
+          "height" : 0.33140380565936745,
+          "row" : 2974,
+          "width" : 0.25707812470656183,
+          "x" : 0.30768702066861664,
+          "y" : 0.17533933199368992
+        }
+      ],
+      "id" : "challenge-30",
+      "inference_ms" : 29.674708319362253,
+      "input_sha256" : "e44e356571bac89a2570da2dd99f5cc1968d29a52068e90935301d451578ca82",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+        {
+          "confidence" : 0.74688703095596765,
+          "height" : 0.22113414211127594,
+          "row" : 2900,
+          "width" : 0.069556392156160746,
+          "x" : 0.51545641513971185,
+          "y" : 0.49154127337130388
+        },
+        {
+          "confidence" : 0.33312599069504678,
+          "height" : 0.12976298945410691,
+          "row" : 2933,
+          "width" : 0.076527402951167056,
+          "x" : 0.79699390209638166,
+          "y" : 0.53227208882867771
+        },
+        {
+          "confidence" : 0.62163554976125823,
+          "height" : 0.13970362461110244,
+          "row" : 2904,
+          "width" : 0.058603314253000131,
+          "x" : 0.66934011991207421,
+          "y" : 0.48529086642172925
+        },
+        {
+          "confidence" : 0.56087344358232372,
+          "height" : 0.14091422539630918,
+          "row" : 2905,
+          "width" : 0.05116652525388285,
+          "x" : 0.72535405250696028,
+          "y" : 0.490828113421509
+        }
+      ],
+      "id" : "challenge-34",
+      "inference_ms" : 18.71120830764994,
+      "input_sha256" : "8dbe3541103818709598a5faafca912a99c41955baa182639dd6220b71d1d546",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+        {
+          "confidence" : 0.37069179685030917,
+          "height" : 0.52003440430974845,
+          "row" : 3080,
+          "width" : 0.252707316325261,
+          "x" : 0.36491002486302304,
+          "y" : 0.47095631448763087
+        },
+        {
+          "confidence" : 0.40896244964628181,
+          "height" : 0.31248499185611045,
+          "row" : 2949,
+          "width" : 0.17894924603975745,
+          "x" : 0.36615843039292556,
+          "y" : 0.34869379056594513
+        },
+        {
+          "confidence" : 0.60880812609270407,
+          "height" : 0.40422780539399833,
+          "row" : 2905,
+          "width" : 0.11887556772965649,
+          "x" : 0.7104354684169476,
+          "y" : 0.2258686461263299
+        },
+        {
+          "confidence" : 0.47392066410172617,
+          "height" : 0.31566785030664735,
+          "row" : 3040,
+          "width" : 0.11386819069202124,
+          "x" : 0.8853813730753386,
+          "y" : 0.41987164588483339
+        },
+        {
+          "confidence" : 0.46992283276896529,
+          "height" : 0.2761108013496999,
+          "row" : 2856,
+          "width" : 0.12910703512338501,
+          "x" : 0.79398562357975888,
+          "y" : 0.18472317529178237
+        },
+        {
+          "confidence" : 0.35100873301546542,
+          "height" : 0.25826993315943614,
+          "row" : 3005,
+          "width" : 0.1376047042699961,
+          "x" : 0.5221062852786138,
+          "y" : 0.4124386533416925
+        },
+        {
+          "confidence" : 0.30124345676178343,
+          "height" : 0.32931773301685424,
+          "row" : 2886,
+          "width" : 0.086445258213923543,
+          "x" : 0.004551616998819199,
+          "y" : 0.23021115755817931
+        },
+        {
+          "confidence" : 0.44202873076201854,
+          "height" : 0.22084097708425215,
+          "row" : 2961,
+          "width" : 0.10271258537585913,
+          "x" : 0.82287783347643351,
+          "y" : 0.39667625679666096
+        },
+        {
+          "confidence" : 0.30660394879057051,
+          "height" : 0.21398148820654633,
+          "row" : 2873,
+          "width" : 0.10084165059603174,
+          "x" : 0.47745925646561854,
+          "y" : 0.23625941440228887
+        },
+        {
+          "confidence" : 0.3421025822128847,
+          "height" : 0.2312021525661446,
+          "row" : 2858,
+          "width" : 0.09266503957601685,
+          "x" : 0.90586594893382155,
+          "y" : 0.20454205245987458
+        }
+      ],
+      "id" : "challenge-35",
+      "inference_ms" : 20.716291677672416,
+      "input_sha256" : "cdb8eee51dc45752446ce84ea7049a082457a4a4cf0004d682d6b9c43ba2bc8f",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    },
+    {
+      "coordinate_passed" : true,
+      "decoder_passed" : true,
+      "detections" : [
+        {
+          "confidence" : 0.65693808648186192,
+          "height" : 0.79075723402161757,
+          "row" : 2933,
+          "width" : 0.2237131045414851,
+          "x" : 0.72205593035771298,
+          "y" : 0.12302366995820072
+        },
+        {
+          "confidence" : 0.36156617003975811,
+          "height" : 0.58298537342847134,
+          "row" : 2905,
+          "width" : 0.13877408321087165,
+          "x" : 0.72007864255171561,
+          "y" : 0.1336006172816647
+        },
+        {
+          "confidence" : 0.44525244064624303,
+          "height" : 0.22213275615985575,
+          "row" : 3049,
+          "width" : 0.13962560433607832,
+          "x" : 0.16951059378110447,
+          "y" : 0.67034359398453014
+        },
+        {
+          "confidence" : 0.51468801766515426,
+          "height" : 0.23784197982617264,
+          "row" : 2955,
+          "width" : 0.12739444695986227,
+          "x" : 0.57429035351826596,
+          "y" : 0.43196091629529776
+        },
+        {
+          "confidence" : 0.38145880470367288,
+          "height" : 0.22306774961857995,
+          "row" : 2969,
+          "width" : 0.1357966294655433,
+          "x" : 0.14744220788662249,
+          "y" : 0.54993771697347793
+        },
+        {
+          "confidence" : 0.58650665172554284,
+          "height" : 0.28362181867748965,
+          "row" : 2972,
+          "width" : 0.085306240962101876,
+          "x" : 0.28843523905827445,
+          "y" : 0.52987845032686098
+        },
+        {
+          "confidence" : 0.32638716996004291,
+          "height" : 0.3024130807795995,
+          "row" : 2847,
+          "width" : 0.069560436102060128,
+          "x" : 0.46723581277407134,
+          "y" : 0.26101534958133715
+        },
+        {
+          "confidence" : 0.58609304363079673,
+          "height" : 0.29514606182391828,
+          "row" : 2862,
+          "width" : 0.053194394478431127,
+          "x" : 0.079196700683006854,
+          "y" : 0.29703796706332242
+        },
+        {
+          "confidence" : 0.37067277426707079,
+          "height" : 0.24272369021067508,
+          "row" : 2891,
+          "width" : 0.061521507226503819,
+          "x" : 0.19713210371824411,
+          "y" : 0.35866439450127241
+        },
+        {
+          "confidence" : 0.33720476687895129,
+          "height" : 0.17483562112672527,
+          "row" : 2894,
+          "width" : 0.082742608510530974,
+          "x" : 0.26919915584417481,
+          "y" : 0.35761116471433518
+        },
+        {
+          "confidence" : 0.50369569905051037,
+          "height" : 0.18250037978900041,
+          "row" : 2890,
+          "width" : 0.048694963638599077,
+          "x" : 0.15472563184224644,
+          "y" : 0.38278913790674229
+        },
+        {
+          "confidence" : 0.5975258039748077,
+          "height" : 0.19421077024295211,
+          "row" : 486,
+          "width" : 0.039961264683650084,
+          "x" : 0.33490259830768293,
+          "y" : 0.21737249890317464
+        },
+        {
+          "confidence" : 0.30187817668362982,
+          "height" : 0.13439611047129629,
+          "row" : 2852,
+          "width" : 0.033342936864265954,
+          "x" : 0.69733935709183037,
+          "y" : 0.27354731892110123
+        },
+        {
+          "confidence" : 0.46515365672082254,
+          "height" : 0.13529405907286166,
+          "row" : 451,
+          "width" : 0.031519390069521334,
+          "x" : 0.65752872366171622,
+          "y" : 0.2107017726491788
+        }
+      ],
+      "id" : "challenge-39",
+      "inference_ms" : 23.182041652034968,
+      "input_sha256" : "01b4cf49c2a64987aa5d63028f48ffea96fa5fb0c6921b22dc33a4aa44da102a",
+      "max_coordinate_difference" : 0,
+      "max_probability_difference" : 0,
+      "passed" : true,
+      "probability_passed" : true
+    }
+  ],
+  "product_activated" : false,
+  "rgb_resize_results" : [
+    {
+      "expected_sha256" : "b83913bca9025fef09ce07ab9c13c963ac27f0a5135c3f7f07a250ca2d55a08c",
+      "id" : "resize-00",
+      "passed" : true,
+      "tensor_sha256" : "b83913bca9025fef09ce07ab9c13c963ac27f0a5135c3f7f07a250ca2d55a08c"
+    },
+    {
+      "expected_sha256" : "f8d4190da66441add551348969481e5d3ce4201f190125f91576370777b315f6",
+      "id" : "resize-01",
+      "passed" : true,
+      "tensor_sha256" : "f8d4190da66441add551348969481e5d3ce4201f190125f91576370777b315f6"
+    },
+    {
+      "expected_sha256" : "83a6f805d2460cf56b898dc6663beb8a8584116ca891d719e72ba64d475ce3d5",
+      "id" : "resize-02",
+      "passed" : true,
+      "tensor_sha256" : "83a6f805d2460cf56b898dc6663beb8a8584116ca891d719e72ba64d475ce3d5"
+    },
+    {
+      "expected_sha256" : "3dd26516c29f2836995cd250d0b2c362bcc05b0ebbe5ba7b3495267e2025472a",
+      "id" : "resize-03",
+      "passed" : true,
+      "tensor_sha256" : "3dd26516c29f2836995cd250d0b2c362bcc05b0ebbe5ba7b3495267e2025472a"
+    },
+    {
+      "expected_sha256" : "4fcc8f95d886717119639bd05ff692728c45554c0e74bcdb6da725222d949626",
+      "id" : "resize-04",
+      "passed" : true,
+      "tensor_sha256" : "4fcc8f95d886717119639bd05ff692728c45554c0e74bcdb6da725222d949626"
+    },
+    {
+      "expected_sha256" : "155a150dde7c3500e62db896dfd05180b2847bcbcb28a96f52bfbd6a5be69522",
+      "id" : "resize-05",
+      "passed" : true,
+      "tensor_sha256" : "155a150dde7c3500e62db896dfd05180b2847bcbcb28a96f52bfbd6a5be69522"
+    },
+    {
+      "expected_sha256" : "327647011769b5a56cc035ce58ba039b7d3c37716ad6cfa932dcda274233b1fb",
+      "id" : "resize-06",
+      "passed" : true,
+      "tensor_sha256" : "327647011769b5a56cc035ce58ba039b7d3c37716ad6cfa932dcda274233b1fb"
+    },
+    {
+      "expected_sha256" : "45c897b8b0e0edb08c363c7542d473733461bbfa054505a247490ee52504328f",
+      "id" : "resize-07",
+      "passed" : true,
+      "tensor_sha256" : "45c897b8b0e0edb08c363c7542d473733461bbfa054505a247490ee52504328f"
+    },
+    {
+      "expected_sha256" : "d59fce9c8ae6374606477e4e29c10bb0ffbe471b5ad8e05e8aa3970361f1c73e",
+      "id" : "resize-08",
+      "passed" : true,
+      "tensor_sha256" : "d59fce9c8ae6374606477e4e29c10bb0ffbe471b5ad8e05e8aa3970361f1c73e"
+    },
+    {
+      "expected_sha256" : "c98005f9de59b32c049fd57f6f54fd20c280bd37f60e8519b166e7bce777ddcf",
+      "id" : "resize-09",
+      "passed" : true,
+      "tensor_sha256" : "c98005f9de59b32c049fd57f6f54fd20c280bd37f60e8519b166e7bce777ddcf"
+    }
+  ],
+  "schema" : 1,
+  "started_utc" : "2026-11-28T23:07:08Z",
+  "test_only" : true,
+  "updated_utc" : "2026-11-28T23:07:09Z"
+}

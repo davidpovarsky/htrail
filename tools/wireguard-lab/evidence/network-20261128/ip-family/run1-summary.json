@@ -1,0 +1,759 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T21:50:06.429317+00:00",
+  "finished_utc": "2026-11-28T21:51:44.538783+00:00",
+  "scope": "Only synthetic fixtures in a fresh network namespace; no Internet, model, global route, production key or trust-store changes",
+  "namespace_initial_interfaces": [
+    "lo"
+  ],
+  "phases": [
+    {
+      "label": "positive_forwarding_control",
+      "strict": false,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {},
+      "started_utc": "2026-11-28T21:50:06.434738+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2505
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2500
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 235,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 140,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 5,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 4,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": true,
+            "duration_ms": 3
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": true,
+            "duration_ms": 87
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 11
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": true,
+            "duration_ms": 16
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:50:18.352939422Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902617",
+          "rx_bytes": "10970",
+          "tx_bytes": "10056"
+        }
+      },
+      "server_exit": -7,
+      "echo_delta": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 1,
+        "tcp6": 1
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 8,
+          "http_ipv6": 2
+        },
+        "policy": {}
+      },
+      "finished_utc": "2026-11-28T21:50:19.618925+00:00"
+    },
+    {
+      "label": "strict_ipv4_profile",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 1,
+        "tcp6": 1
+      },
+      "started_utc": "2026-11-28T21:50:19.623850+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "ipv4",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": false,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2506
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          },
+          {
+            "label": "https_dual_dns",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2510
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": false,
+            "error": "no_dns_answer",
+            "duration_ms": 19
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 93,
+            "ipv4_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": false,
+            "error": "no_dns_answer",
+            "duration_ms": 76
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 14
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:50:31.748205217Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902630",
+          "rx_bytes": "4514",
+          "tx_bytes": "4200"
+        }
+      },
+      "server_exit": -7,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 1,
+        "tcp6": 0
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 4
+        },
+        "policy": {
+          "unsupported_datagram_denied": 1
+        }
+      },
+      "finished_utc": "2026-11-28T21:50:33.121334+00:00"
+    },
+    {
+      "label": "strict_dual_interface_ipv4_route",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 2,
+        "tcp6": 1
+      },
+      "started_utc": "2026-11-28T21:50:33.125881+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": false,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2500
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2507
+          },
+          {
+            "label": "https_dual_dns",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2507
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2501
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 7,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 4,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 901
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 901
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 9
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:50:52.068057798Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902644",
+          "rx_bytes": "1548",
+          "tx_bytes": "2168"
+        }
+      },
+      "server_exit": -11,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 1,
+        "tcp6": 0
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 8
+        },
+        "policy": {
+          "unsupported_datagram_denied": 1
+        }
+      },
+      "finished_utc": "2026-11-28T21:50:52.339677+00:00"
+    },
+    {
+      "label": "strict_dual_inner",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 3,
+        "tcp6": 1
+      },
+      "started_utc": "2026-11-28T21:50:52.343678+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2503
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2506
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 91,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 109,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 3,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 84,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 4
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": true,
+            "duration_ms": 6
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:51:05.341693133Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902663",
+          "rx_bytes": "10370",
+          "tx_bytes": "9688"
+        }
+      },
+      "server_exit": -7,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 1,
+        "tcp6": 1
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 8,
+          "http_ipv6": 2
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2
+        }
+      },
+      "finished_utc": "2026-11-28T21:51:05.560839+00:00"
+    },
+    {
+      "label": "strict_ipv6_inner",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 4,
+        "tcp6": 2
+      },
+      "started_utc": "2026-11-28T21:51:05.561877+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "ipv6",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2507
+          },
+          {
+            "label": "https_dual_dns",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2512
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 176,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 2,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 2,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": false,
+            "error": "family_unavailable",
+            "duration_ms": 0
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": true,
+            "duration_ms": 5
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:51:17.934587346Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902676",
+          "rx_bytes": "9330",
+          "tx_bytes": "8072"
+        }
+      },
+      "server_exit": 0,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 0,
+        "tcp6": 1
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 4,
+          "http_ipv6": 1
+        },
+        "policy": {
+          "unsupported_datagram_denied": 1
+        }
+      },
+      "finished_utc": "2026-11-28T21:51:18.868337+00:00"
+    },
+    {
+      "label": "strict_dual_dns_blocked",
+      "strict": true,
+      "dns_policy": "blocked",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 4,
+        "tcp6": 3
+      },
+      "started_utc": "2026-11-28T21:51:18.870477+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": false,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2502
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2506
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 97,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": false,
+            "error": "no_dns_answer",
+            "duration_ms": 3
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 4,
+            "ipv4_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": false,
+            "error": "no_dns_answer",
+            "duration_ms": 84
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 901
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 9
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": true,
+            "duration_ms": 7
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:51:30.243807149Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902688",
+          "rx_bytes": "5692",
+          "tx_bytes": "5976"
+        }
+      },
+      "server_exit": -7,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 1,
+        "tcp6": 1
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 8,
+          "http_ipv4": 1
+        },
+        "policy": {
+          "ipv6_dns_answer_removed": 4,
+          "unsupported_datagram_denied": 2
+        }
+      },
+      "finished_utc": "2026-11-28T21:51:31.519249+00:00"
+    },
+    {
+      "label": "strict_ipv6_outer_loopback",
+      "strict": true,
+      "dns_policy": "unchanged",
+      "before_echo_counts": {
+        "udp4": 1,
+        "udp6": 1,
+        "tcp4": 5,
+        "tcp6": 4
+      },
+      "started_utc": "2026-11-28T21:51:31.520310+00:00",
+      "client_exit": 0,
+      "client": {
+        "host_fallback_dialer": false,
+        "interface_family": "dual",
+        "outer_ipv6": true,
+        "peer_allows_ipv6": true,
+        "results": [
+          {
+            "label": "http_ipv4_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2506
+          },
+          {
+            "label": "http_ipv6_literal",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 2506
+          },
+          {
+            "label": "https_dual_dns",
+            "success": true,
+            "duration_ms": 103,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "https_ipv6_only_dns",
+            "success": true,
+            "duration_ms": 175,
+            "status": 200,
+            "tls_verified": true,
+            "protocol": "HTTP/2.0"
+          },
+          {
+            "label": "dns_dual",
+            "success": true,
+            "duration_ms": 3,
+            "ipv4_answers": 1,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "dns_v6",
+            "success": true,
+            "duration_ms": 3,
+            "ipv6_answers": 1
+          },
+          {
+            "label": "raw_udp_ipv4",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 903
+          },
+          {
+            "label": "raw_udp_ipv6",
+            "success": false,
+            "error": "timeout",
+            "duration_ms": 900
+          },
+          {
+            "label": "raw_tcp_ipv4",
+            "success": true,
+            "duration_ms": 4
+          },
+          {
+            "label": "raw_tcp_ipv6",
+            "success": true,
+            "duration_ms": 6
+          }
+        ],
+        "schema": 1,
+        "scope": "Synthetic userspace inner-IP audit; not physical iOS containment or NAT64",
+        "time": "2026-11-28T21:51:43.042516767Z",
+        "tls_verification_disabled": false,
+        "wireguard": {
+          "last_handshake_time_sec": "1795902700",
+          "rx_bytes": "10370",
+          "tx_bytes": "9576"
+        }
+      },
+      "server_exit": -7,
+      "echo_delta": {
+        "udp4": 0,
+        "udp6": 0,
+        "tcp4": 1,
+        "tcp6": 1
+      },
+      "server_counters": {
+        "fixture": {
+          "dns_queries": 8,
+          "http_ipv6": 2
+        },
+        "policy": {
+          "unsupported_datagram_denied": 2
+        }
+      },
+      "finished_utc": "2026-11-28T21:51:44.368513+00:00"
+    }
+  ]
+}

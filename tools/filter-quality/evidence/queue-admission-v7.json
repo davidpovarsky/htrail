@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T18:33:46.382979+00:00",
+  "passed": true,
+  "cases": 11,
+  "real_processes": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "rows": [
+    {
+      "id": "200-payload-free-waiters-finish",
+      "completed": 200,
+      "metrics": {
+        "active": 0,
+        "waiting": 0,
+        "peak_active": 2,
+        "peak_waiting": 198,
+        "admitted": 200,
+        "wait_ms_total": 16520,
+        "wait_ms_max": 166,
+        "released": 200
+      }
+    },
+    {
+      "id": "connection-round-robin-no-overtaking",
+      "order": [
+        "a1",
+        "b1",
+        "a2",
+        "b2",
+        "a3"
+      ]
+    },
+    {
+      "id": "waiter-bound-disconnect-and-idempotent-release",
+      "passed": true
+    },
+    {
+      "id": "waiter-timeout-removes-future-and-owner",
+      "passed": true
+    },
+    {
+      "id": "reset-after-grant-never-resurrects-lease",
+      "passed": true
+    },
+    {
+      "id": "100-identical-requests-one-verdict-mime-scoped",
+      "metrics": {
+        "coalesced": 99,
+        "admitted": 2,
+        "peak_admitted": 1,
+        "active": 0,
+        "peak_active": 1,
+        "pool_wait_ms_total": 0.020999999999999998,
+        "worker_ms_total": 86.554,
+        "completed": 2,
+        "last_elapsed_ms": 44,
+        "parent_cache_bytes": 707,
+        "peak_parent_cache_bytes": 707,
+        "parent_cache_hits": 1
+      }
+    },
+    {
+      "id": "disconnected-leader-preserves-live-follower",
+      "passed": true
+    },
+    {
+      "id": "subscriber-deadlines-independent",
+      "passed": true
+    },
+    {
+      "id": "last-subscriber-cancel-reaps-worker",
+      "passed": true
+    },
+    {
+      "id": "cache-byte-entry-bounds-and-failure-not-cached",
+      "passed": true
+    },
+    {
+      "id": "distinct-work-stays-bounded-before-task-creation",
+      "passed": true
+    }
+  ],
+  "sources": {
+    "fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+    "process_pool.py": "2fd272e86bb3025baf91e0619229e4175946b2a4f5f42e19e463cf02c8b91ba2"
+  }
+}

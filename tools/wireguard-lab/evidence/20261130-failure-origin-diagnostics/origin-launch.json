@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T13:04:18.261796+00:00",
+  "production_before": {
+    "MainPID": "229474",
+    "NRestarts": "3",
+    "ActiveState": "active",
+    "SubState": "running",
+    "start_ticks": 757045842
+  },
+  "command": [
+    "systemd-run",
+    "--unit=pureline-network-origin-controls-20261130-01.service",
+    "--wait",
+    "--pipe",
+    "--collect",
+    "--property=CPUQuota=50%",
+    "--property=MemoryMax=512M",
+    "--property=TasksMax=32",
+    "--property=RuntimeMaxSec=60",
+    "--working-directory=/mnt/development/projects/pureline-network-20261130/tools/filter-quality",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-network-20261130/tools/filter-quality/check_failure_origins.py",
+    "--output",
+    "/mnt/development/projects/pureline-failure-origin-controls-20261130-01/origin-controls.json"
+  ],
+  "approved_by": "root fixed no-model synthetic set"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "passed": true,
+  "no_sessions_or_forwards_in_preparation": true,
+  "previous_attempts": {
+    "sessions": 2,
+    "forwards": 2
+  },
+  "remaining_maximum": {
+    "sessions": 1,
+    "forwards": 1
+  },
+  "expected_output_count": 15,
+  "expected_output_bytes": 2876424,
+  "all_previous_receipt_and_graph_hashes_verified": true,
+  "plan_sha256": "945603296276830234ac8eae07cc5600fbbb323fc93dc77e9de6652da272b3f9",
+  "trace_source_sha256": "4028339d758f2f18d1662d9a51e5660fd8c656e81214a109e80ca3fc713514ca",
+  "controls": {
+    "new": 12,
+    "prior": 20,
+    "passed": 32,
+    "local_receipt_sha256": "8fdf7550fbaf023b7e2a22df4e048e7f9ae3545d0b952b880ef7003f76d1e8c3"
+  }
+}

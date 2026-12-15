@@ -1,0 +1,55 @@
+{
+  "at": "2026-11-29T00:20:35.529431+00:00",
+  "items": [
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/Build/Intermediates.noindex",
+      "ownerUID": 501,
+      "symlink": false,
+      "kib": 17628,
+      "protected": [],
+      "openFileExit": 1,
+      "openPIDs": [],
+      "openWarnings": ""
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/ModuleCache.noindex",
+      "ownerUID": 501,
+      "symlink": false,
+      "kib": 18284,
+      "protected": [],
+      "openFileExit": 1,
+      "openPIDs": [],
+      "openWarnings": ""
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SDKExplicitPrecompiledModules",
+      "ownerUID": 501,
+      "symlink": false,
+      "kib": 92044,
+      "protected": [],
+      "openFileExit": 1,
+      "openPIDs": [],
+      "openWarnings": ""
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/CompilationCache.noindex",
+      "ownerUID": 501,
+      "symlink": false,
+      "kib": 28,
+      "protected": [],
+      "openFileExit": 1,
+      "openPIDs": [],
+      "openWarnings": ""
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/PurelineNetworkWebKit20261128/ModuleCache",
+      "ownerUID": 501,
+      "symlink": false,
+      "kib": 68848,
+      "protected": [],
+      "openFileExit": 1,
+      "openPIDs": [],
+      "openWarnings": ""
+    }
+  ]
+}

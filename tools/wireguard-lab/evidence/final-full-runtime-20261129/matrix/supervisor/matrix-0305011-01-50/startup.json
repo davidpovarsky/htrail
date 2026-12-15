@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-29T00:52:56.701085+00:00",
+  "host_before_start": {
+    "monotonic": 7440648.487323265,
+    "mem_available_bytes": 2132172800,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294885376,
+    "memory_psi": {
+      "some": {
+        "avg10": 1.29,
+        "avg60": 1.97,
+        "avg300": 1.34,
+        "total": 4153723065
+      },
+      "full": {
+        "avg10": 0.42,
+        "avg60": 0.76,
+        "avg300": 0.71,
+        "total": 3084889231
+      }
+    }
+  },
+  "passed": true,
+  "exit_code": 0,
+  "stdout_bytes": 989,
+  "stderr_bytes": 0,
+  "finished_utc": "2026-11-29T00:52:57.137072+00:00"
+}

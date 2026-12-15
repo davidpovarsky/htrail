@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "name": "managed-worker-http-no-spin-cancel-and-delivery-20261202",
+  "created_at": "2026-12-02T16:39:13.081195+00:00",
+  "owner": "/root/network",
+  "source_parent": "53a8f003614fdeb8514547b58d08f77856b4118f",
+  "candidate_attempts": 1,
+  "workers": 1,
+  "maximum_sessions": 3,
+  "maximum_forwards": 256,
+  "warmup_forwards": 3,
+  "cpu_quota_percent": 200,
+  "memory_max_bytes": 1073741824,
+  "deadline_seconds": 18,
+  "runtime_max_seconds": 90,
+  "config": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/config.toml",
+  "output": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/result",
+  "origin_port": 18080,
+  "proxy_port": 18081,
+  "mitmdump": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/mitmdump",
+  "addon": "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/managed_http_candidate/managed_probe_addon.py",
+  "parity_manifest": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-inputs.json",
+  "original_embeddings": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-result/embeddings.npz",
+  "expected_blur_sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+  "files": {
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/http_body_bounds.py": "94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/mime_prefix.py": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/ort_cpu_options.py": "8604c36b8e2efa0fec912a609327c54488990c280d270f8c2ef96be2217ad4f7",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/process_pool.py": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_candidate.py": "0f9bab848a51b4737778fa1a4727a35f9c0b2f6ba12ee84a6c57fb0d44020a08",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_v2.py": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/runtime_factory.py": "8d65e310cebb6e7a3828262aebf9464210ebd83839499ad37eb090944652d2b1",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/svg_masks.py": "5a497a889a5e91aa8cffa9882cbab641417eb46e18004edd370f401703e14f07",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/svg_worker.py": "d35976602ac3bd846a553b71946bcf965bfa8adcb3d5c57cdaaeba723eb832d5",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/managed_http_candidate/audited_worker.py": "8a4170d475854fcd7aab6182dc9d031e3322c0ac963fc44d1446b7c10db2b786",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/managed_http_candidate/check_cpu_options.py": "8ead8ca4894065c9d67ef16b8a1753875f0e3f5858f58deedc5493bec593dd1f",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/managed_http_candidate/managed_probe_addon.py": "1e4e3c7a9da151667c0d03184717d8f2a9da6c09618c6e917e34a6449b5b506b",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/managed_http_candidate/probe_managed_http.py": "fa2b8d40b3b27dee7d04bef747fc9cf00de9c4165a4ed5062d2e1876aff2c5cb",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "/mnt/development/projects/agent-workspaces/pureline-network-20261202-convcab85/tools/filter-quality/no_spin_candidate/ort_attempt_audit.py": "d69f7e9949a485528d5ab64f33f5573385b295939b41f63c360eedf280f5174b",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/config.toml": "6552ddefe6ab20f6af5142df08c0f1460bf42e305bc8cda1ad3f27e3f1dffccd",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/option-controls.json": "29844f991d04fdcd2f0c77935eca65d45babbec598b5b9fe062bae25e7ce57e5",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml": "7c9b29b03b4060d2314f0a8b12abc6291e4970dd522a3e5254490a0cdcd05ab8",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-inputs.json": "6f1d4bf39ed0ddf8d7234a51eb67d222ff8f2b538af87bcfb04f3493b3a92540",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/batch4-preparation-01/parity-result/embeddings.npz": "a3b567c79d48cc95e22f5bba63a52dba4e0c233f92f67b66ebc0c9fa27795762",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/result/result.json": "ab5eca6b6505cb2d7985fa5c681b615c0cedc3107a5b9cdb88783e637c10c977",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/runtime-manifest-fully-official.json": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/official-candidate/face_yunet_2026may.onnx": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/bin/mitmdump": "6bdb557505178fe2619c330643faaf74793227a422194084c04c59e1b37b391e",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_image_encoder.onnx": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/nudenet_labels.json": "210c16b0553d0df0164b18e1da8940bdb819fb732dbe9ebae0730b631675cd72",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/person_detector_official_decoded.onnx": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/coco_labels.json": "f08397bddd84220539d4084eeff20b58d1a06260104af6f65aa6d286f00fdd52",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py": "81646088212abab325ec003a2f04b0a6820f4ba0ec936194de69b6b13648627a",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so": "5703f8e7b5f3185b088fcad623b59620f39d79b8b71c84b28d52285fc875ae23",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/wikipedia-01/failed-public-inputs/21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd.bin": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/inputs/late-blocked-frame.gif": "d977849a99b8773aeeb7aeba69711b47badd1559de8d40baf88e3f6d8d86540f"
+  },
+  "inputs": {
+    "pangea": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/wikipedia-01/failed-public-inputs/21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd.bin",
+      "sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+      "bytes": 316480,
+      "frames": 38
+    },
+    "late-blocked": {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/no-spin-01/inputs/late-blocked-frame.gif",
+      "sha256": "d977849a99b8773aeeb7aeba69711b47badd1559de8d40baf88e3f6d8d86540f",
+      "bytes": 16619,
+      "frames": 2
+    }
+  },
+  "source_change": "Only downstream/ort_cpu_options.py plus scoped build_runtime context in runtime_factory.py. New opt-in runtime.cpu_thread_spinning=false; missing/true preserves current constructor. Exact ORT1.27 Python source is qualified, CPU-only construction, spinning disabled, fallback disabled before constructor, options factory restored before requests.",
+  "option_controls": {
+    "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/managed-http-01/option-controls.json",
+    "passed": 8,
+    "real_native_constructors": 0,
+    "real_model_forwards": 0
+  },
+  "session_options": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra_op_num_threads": 2,
+    "inter_op_num_threads": 1,
+    "execution_mode": "ORT_SEQUENTIAL",
+    "graph_optimization_level": "ORT_ENABLE_ALL",
+    "enable_mem_pattern": true,
+    "enable_cpu_mem_arena": true,
+    "session.intra_op.allow_spinning": "0",
+    "session.inter_op.allow_spinning": "0",
+    "enable_fallback_before_construction": false,
+    "read_config_from_model": false,
+    "other_options": "Unchanged defaults of pinned source/native ORT; observed scalar option snapshot retained per session."
+  },
+  "sequence": [
+    {
+      "request": 1,
+      "input": "pangea",
+      "purpose": "Real HTTP reset at first nativeCLIP boundary. Require zero observed application response bytes immediately before abort (not packet capture), actual native call exception with its exact RunOptions.terminate true, InspectionCancelled and terminal ACK, no later request1 forwards, no hard kill/respawn/cache insertion; release all ownership before request2."
+    },
+    {
+      "request": 2,
+      "input": "pangea",
+      "purpose": "Same worker/generation, full38 distinct composited frames and all model decisions; exact frame/tensor association and saved original FP32 output bytes for38/38; complete ALLOW; HTTP200 original316480-byteGIF unchanged under18s."
+    },
+    {
+      "request": 3,
+      "input": "late-blocked",
+      "purpose": "Same worker/generation, ALLOW then actual policyBLUR with model evidence complete; under18s; HTTP200 valid static128x128 PNG with exact retained blur SHA, no-store and origin encoding/range/validator headers removed."
+    }
+  ],
+  "runtime_scope": "One real BoundedProcessPool worker behind the actual PurelineVerifiedFilter and mitmdump HTTP transport. Private loopback origin/client/proxy; one process group/cgroup owned by this test. Instrumented worker delegates exact pipeline_worker.main/serve_worker protocol, real cancel controller and model path. Parent observation adds no policy changes.",
+  "capacity_difference": "The1GiB cap covers driver, loopback origin, proxy and one managed model worker. Production2-worker/2GiB service fit/concurrency is not inferred. Intra2 is explicit lab config; default deployed config untouched.",
+  "deadlines": "Execution bound18s unchanged; each complete HTTP delivery also must finish under18s. Cancel boundary wait5s, terminal ACK observation5s, startup20s, normal shutdown8s; whole owned unit90s. No deadline extension or automatic retry.",
+  "budgets": "At most3 actual native constructor attempts/initializations and256 native forwards including3 warmups and the partial cancelled first request. Exclusive worker-start file rejects any pool recovery process before model imports; successful acceptance requires spawn_count1. No additional fixtures, model export, inference replay, prompt/threshold/input changes.",
+  "retained_evidence": "Pin code/model/bank/input hashes; real native start/terminal events; worker frame/outcome receipts; proxy pool/cancel/ownership snapshots; client status/body hash/headers/timing; normal shutdown and external terminal cgroup/no-survivor receipt. Proxy-generated ephemeral certificate/config directory excluded from archival.",
+  "stop": "Any operational REPLACE, missing/late ACK, native restart/fallback, output mismatch, missing frame, over18s complete delivery or unsafe shutdown fails this one stage. Preserve evidence without silent retry or production change.",
+  "limitations": [
+    "Loopback HTTP only; not public UDP/WireGuard, TLS/WebKit/gallery or physical iPad. User confirmed physical iPad unavailable.",
+    "Previously consumed fixtures only, no independent quality claim.",
+    "One worker on dedicated2CPU; not production two-worker concurrency acceptance."
+  ],
+  "resources_at_freeze": {
+    "disk": {
+      "total": 258906374144,
+      "used": 253867028480,
+      "free": 5022568448
+    },
+    "mem_available": "MemAvailable:   14271588 kB"
+  },
+  "review_revision": {
+    "at": "2026-12-02T16:48:22.710848+00:00",
+    "superseded_plan_sha256": "76d93fba13ab98cf8c682dbfdbba03f771665a57ff0197661894660dde8f3313",
+    "superseded_model_runs": 0,
+    "reason": "Pre-execution root/quality review tightens cancellation and byte-observation assertions, no native/model replay.",
+    "changes": [
+      "Require the request1 nativeCLIP call itself to fail while its exact RunOptions.terminate is true; no later native forwards for request1.",
+      "Measure task-consumed plus StreamReader-buffered application response bytes and abort synchronously without intervening await; explicitly not packet-capture evidence.",
+      "Require content-length equals received bytes and exact three origin requests."
+    ],
+    "unchanged": "Same two fixtures, all code/model/bank/config bindings except the two reviewed harness files; same3 sessions/256 forwards,1worker,2CPU/1GiB,18s and90s unit budgets. The8 constructor-option controls are reused byte-for-byte."
+  }
+}

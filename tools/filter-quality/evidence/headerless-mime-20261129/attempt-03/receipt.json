@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "name": "check_mime_prefix.py",
+      "exit": 0,
+      "seconds": 0.1660677269101143,
+      "summary": "{\"passed\": true, \"methods\": 11, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0}\n"
+    },
+    {
+      "name": "check_mime_prefix_hooks.py",
+      "exit": 0,
+      "seconds": 2.688054697588086,
+      "summary": "{\"passed\": true, \"methods\": 14, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0, \"pinned_eager_task_factory\": true, \"finished_utc\": \"2026-11-29T04:12:51.654386+00:00\"}\n"
+    },
+    {
+      "name": "check_image_destination.py",
+      "exit": 0,
+      "seconds": 0.49020129535347223,
+      "summary": "{\"passed\": true, \"tests\": 13, \"failures\": 0, \"errors\": 0, \"real_model_calls\": 0, \"network_requests\": 0}\n"
+    },
+    {
+      "name": "check_service_budget_hooks.py",
+      "exit": 0,
+      "seconds": 1.3774963039904833,
+      "summary": "inished_utc\": \"2026-11-29T04:12:53.541681+00:00\", \"cases\": 6, \"source_sha256\": {\"check_service_budget_hooks.py\": \"b4683ff2beeaf6241d94d67b73337a444fa2eb7af0828038351d3691d0ab62c8\", \"downstream/service_budget.py\": \"ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f\", \"downstream/pureline_addon_candidate.py\": \"8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0\", \"downstream/http_body_bounds.py\": \"94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253\", \"downstream/process_pool.py\": \"0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905\", \"downstream/fair_admission.py\": \"d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0\", \"downstream/embedded_http.py\": \"6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76\", \"downstream/embedded_images.py\": \"e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5\", \"tests/cancellable_pipeline_worker.py\": \"11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73\"}}\n"
+    }
+  ],
+  "passed": true,
+  "models": 0,
+  "network": 0
+}

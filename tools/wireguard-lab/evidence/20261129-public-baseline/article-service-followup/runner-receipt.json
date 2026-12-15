@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "source_commit": "e0339ff3318e4d4d48925041efcabb54dfe2460e",
+  "started_utc": "2026-11-29T00:25:04.165670+00:00",
+  "model_calls": 0,
+  "phases": [
+    {
+      "phase": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 18.326810744591057,
+      "finished_utc": "2026-11-29T00:25:22.492815+00:00"
+    },
+    {
+      "phase": "controls",
+      "exit_code": 0,
+      "elapsed_seconds": 16.42437663860619,
+      "finished_utc": "2026-11-29T00:25:38.919549+00:00"
+    },
+    {
+      "phase": "wikipedia",
+      "exit_code": 0,
+      "elapsed_seconds": 53.908971964381635,
+      "finished_utc": "2026-11-29T00:26:32.829692+00:00"
+    },
+    {
+      "phase": "google_images_query",
+      "exit_code": 1,
+      "elapsed_seconds": 4.543378810398281,
+      "finished_utc": "2026-11-29T00:26:37.373833+00:00"
+    }
+  ],
+  "complete": true,
+  "finished_utc": "2026-11-29T00:26:37.374203+00:00"
+}

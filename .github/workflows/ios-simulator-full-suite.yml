@@ -32,6 +32,9 @@ on:
       - 'Package.swift'
       - 'Package.resolved'
       - 'scripts/prepare_image_filter_models.sh'
+      - 'scripts/prepare_pureline_native_assets.py'
+      - 'scripts/pureline_native_assets.py'
+      - 'scripts/verify_image_filter_conversion.py'
       - 'scripts/run_ios_simulator_full_suite.sh'
       - 'scripts/generate_ios_simulator_report.py'
       - '.github/workflows/ios-simulator-full-suite.yml'
@@ -147,6 +150,8 @@ jobs:
           github_token: ${{ github.token }}
       - name: Prepare image-filter models
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           chmod +x scripts/prepare_image_filter_models.sh scripts/run_ios_simulator_full_suite.sh scripts/generate_ios_simulator_report.py
           scripts/prepare_image_filter_models.sh

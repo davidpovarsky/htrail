@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T17:26:11.156628+00:00",
+  "reviewed_source_commit": "cec9a7f99f1c57fd6e01b65e7e3e7807b3170367",
+  "review": "Source-only lifecycle review; root accepted the implementation after this callsite assessment.",
+  "sources": [
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-bank-runtime-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_candidate.py",
+      "relative_path": "downstream/pureline_addon_candidate.py",
+      "sha256": "ad67a65657aedb5b84d29a1e4677e747a97ef540e0e64ecc4eaba8d0b836e155",
+      "bytes": 20162
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-bank-runtime-20261202-convcab85/tools/filter-quality/downstream/pureline_addon_v2.py",
+      "relative_path": "downstream/pureline_addon_v2.py",
+      "sha256": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+      "bytes": 11428
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-bank-runtime-20261202-convcab85/tools/filter-quality/downstream/pureline_http_addon.py",
+      "relative_path": "downstream/pureline_http_addon.py",
+      "sha256": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "bytes": 7813
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/mitmproxy/master.py",
+      "relative_path": "master.py",
+      "sha256": "fe872b7d4484ccbeecb532672859bddb560e62f327c1fc3e1eeee5685f44d30d",
+      "bytes": 5418
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/mitmproxy/addonmanager.py",
+      "relative_path": "addonmanager.py",
+      "sha256": "1dc72e4f560c8873a587a750ca6253b32bdff5a07cc1bb4aa574eabede923a78",
+      "bytes": 10102
+    },
+    {
+      "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/.venv/lib/python3.12/site-packages/mitmproxy/addons/script.py",
+      "relative_path": "addons/script.py",
+      "sha256": "d210e99b2b2ad07db3518ae16a76274fa9f53bcb305b8890412e57b18364c5a2",
+      "bytes": 7672
+    }
+  ],
+  "hierarchy": [
+    {
+      "class": "PurelineVerifiedFilter",
+      "bases": [
+        "PurelineRemoteFilter"
+      ],
+      "has_configure": false,
+      "methods": [
+        "__init__",
+        "load",
+        "create_runtime",
+        "running",
+        "worker_command",
+        "_ready",
+        "effective_service_limits",
+        "_budget",
+        "_reserve",
+        "_release",
+        "_track_inspection_release",
+        "_inspection_released",
+        "_replace",
+        "requestheaders",
+        "responseheaders",
+        "_inspection_timing",
+        "inspect",
+        "response",
+        "_cancel_flow",
+        "error",
+        "client_disconnected",
+        "done"
+      ]
+    },
+    {
+      "class": "PurelineRemoteFilter",
+      "bases": [
+        "LocalImageFilterAddon"
+      ],
+      "has_configure": false,
+      "methods": [
+        "__init__",
+        "running",
+        "_count",
+        "_count_image_pipeline_failure",
+        "_mime_type",
+        "requestheaders",
+        "request",
+        "responseheaders",
+        "response",
+        "done",
+        "error"
+      ]
+    },
+    {
+      "class": "LocalImageFilterAddon",
+      "bases": [],
+      "has_configure": false,
+      "methods": [
+        "__init__",
+        "load",
+        "create_runtime",
+        "running",
+        "inspect",
+        "response"
+      ]
+    }
+  ],
+  "create_runtime_invocations": [
+    {
+      "path": "downstream/pureline_http_addon.py",
+      "line": 68,
+      "call": "self.create_runtime(settings)"
+    }
+  ],
+  "findings": [
+    "Only owned LocalImageFilterAddon.running invokes self.create_runtime(settings). The candidate and intermediate parent each call super().running once.",
+    "No configure method exists on any class in the active three-class inheritance chain; unrelated option changes cannot call create_runtime through ConfigureHook.",
+    "Pinned mitmproxy Master.run awaits self.running once before waiting for shutdown. AddonManager._configure_all emits ConfigureHook only.",
+    "ScriptLoader.configure preserves current Script objects, including reorder-only changes; its RunningHook loop targets newscripts only.",
+    "Script.loadscript removes the prior namespace and loads a new module; its new addons list constructs a fresh parent instance before the new RunningHook.",
+    "Deliberate repeated create_runtime/running on the same parent instance is rejected even for the same selector. Supported startup and unrelated option updates do not require that lifecycle; changing selection requires a fresh parent/pool."
+  ],
+  "model_calls": 0,
+  "worker_processes_spawned": 0,
+  "runtime_tests_repeated": false,
+  "limitations": "Static callsite/source review, not a live mitmproxy reload or deployment experiment."
+}

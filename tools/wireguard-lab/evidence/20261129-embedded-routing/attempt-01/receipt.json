@@ -1,0 +1,152 @@
+{
+  "cache_rows_after_inline": 0,
+  "cache_rows_before": 0,
+  "checks": [
+    {
+      "bytes": 8614,
+      "curl_exit": 0,
+      "document_routed_and_contained": false,
+      "elapsed_seconds": 0.16489241699999999,
+      "embedded_original_hashes": [
+        "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+      ],
+      "error_bytes_discarded": 0,
+      "headers": {
+        "content-security-policy": "img-src http: https:",
+        "content-type": "text/html; charset=utf-8",
+        "x-pureline-embedded-images": "routed-and-contained",
+        "x-pureline-inline-fixture-sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+      },
+      "http_status": "200",
+      "mode": "inline",
+      "routed_image_count": 0,
+      "sha256": "5ddae2a4c709259d98139096b2925d881205c484fef57f5bcc213f271933296e",
+      "unmodified_original_delivered": true
+    }
+  ],
+  "finished_utc": "2026-11-29T02:44:24.879776+00:00",
+  "health": {
+    "bytes": 229,
+    "curl_exit": 0,
+    "elapsed_seconds": 2.610799208,
+    "error_bytes_discarded": 0,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "health": {
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "ready": true,
+      "runtime_manifest": "a0d6690473ae2036da9ceec044bf544e40df0cc90c457ba89f8c4ca5955b76be",
+      "schema": 1,
+      "timestamp": 1795920262
+    },
+    "http_status": "200",
+    "mode": "health",
+    "sha256": "e261e8194c8cd822340d32a067415faa1160adbde1371c95eb6e77a936a5072b",
+    "verified": true
+  },
+  "host_guard_failure": null,
+  "native_shutdown": {
+    "close_errors": 0,
+    "close_exception_count": 0,
+    "connections_end": 0,
+    "connections_start": 1,
+    "diagnostic_events": [],
+    "diagnostic_events_dropped": 0,
+    "elapsed_ms": 3,
+    "epoch_id": "64ea1f30e911452487bfa292a051ccea",
+    "handler_tasks_cancelled": 1,
+    "known_server_closed_streams": 0,
+    "listeners_closed": 2,
+    "loop_running": true,
+    "native_server_joins_completed": 1,
+    "native_server_joins_requested": 1,
+    "native_servers": 1,
+    "native_stream_api_wait_is_noop": true,
+    "native_stream_api_waits_completed": 1,
+    "native_stream_api_waits_requested": 1,
+    "native_streams": 1,
+    "native_waits_completed": 2,
+    "native_waits_requested": 2,
+    "pending_tasks": 0,
+    "phase": "stopped",
+    "pid": 2862887,
+    "schema": 1,
+    "started_unix": 1795920257.6869578,
+    "state_observation_errors": 0,
+    "success": true,
+    "utc": "2026-11-29T02:44:24.608086+00:00",
+    "wait_errors": 0
+  },
+  "passed": false,
+  "phase": {
+    "base_port": 18720,
+    "cancellation_observer_sha256": null,
+    "config_sha256": "9f820a1fb2b6502d02f31a67b131b4bd494bae092b6daf52a8fe48df1e60513e",
+    "cpu_quota_percent": 150,
+    "cpu_weight": 1000,
+    "exit_recorder_sha256": null,
+    "generation": "inline-routing-29-01",
+    "http3_mode": "tcp",
+    "kind": "candidate",
+    "memory_high_bytes": 1610612736,
+    "memory_max_bytes": 2147483648,
+    "oom_policy": "stop",
+    "oom_score_adjust": 700,
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-01",
+    "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-01/runtime",
+    "runtime_manifest": "a0d6690473ae2036da9ceec044bf544e40df0cc90c457ba89f8c4ca5955b76be",
+    "schema": 1,
+    "source": "da96432c5cd48649aff5188eed6052fb3da672d4",
+    "started_at": "2026-11-29T02:44:15.874147+00:00",
+    "unit": "pureline-acceptance-inline-routing-29-01.service"
+  },
+  "purpose": "one fixed public blocked image: bounded inline routing, actual filtering, verified reuse and unavailable-capability containment; not independent quality or performance",
+  "runtime": "a0d6690473ae2036da9ceec044bf544e40df0cc90c457ba89f8c4ca5955b76be",
+  "schema": 2,
+  "shutdown": {
+    "after": {
+      "ActiveState": "inactive",
+      "CPUUsageNSec": "[not set]",
+      "ControlGroup": "",
+      "ExecMainStatus": "0",
+      "FragmentPath": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "MemoryCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "MemoryPeak": "[not set]",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "dead",
+      "TasksCurrent": "[not set]"
+    },
+    "before": {
+      "ActiveState": "active",
+      "CPUUsageNSec": "5152549000",
+      "ControlGroup": "/system.slice/pureline-acceptance-inline-routing-29-01.service",
+      "ExecMainStatus": "0",
+      "FragmentPath": "/run/systemd/transient/pureline-acceptance-inline-routing-29-01.service",
+      "LoadState": "loaded",
+      "MainPID": "2862887",
+      "MemoryCurrent": "971350016",
+      "MemoryHigh": "1610612736",
+      "MemoryMax": "2147483648",
+      "MemoryPeak": "971841536",
+      "NRestarts": "0",
+      "Result": "success",
+      "SubState": "running",
+      "TasksCurrent": "10",
+      "cpu.stat": "usage_usec 5152549\nuser_usec 4196756\nsystem_usec 955793\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 75\nnr_throttled 18\nthrottled_usec 466993\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "pids.current": "10"
+    },
+    "stop_requested": true
+  },
+  "source": "da96432c5cd48649aff5188eed6052fb3da672d4",
+  "started_utc": "2026-11-29T02:44:15.771344+00:00"
+}

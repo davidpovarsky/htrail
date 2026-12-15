@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-11-29T03:52:31.515249+00:00",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fifth80-existing-candidate-20261129-04.service\n",
+  "plan_sha256": "d1a392e0cd13ddadfe008739f89c14222cdf1135e3399c66c5c6a2e4f8058f34",
+  "models": 0
+}

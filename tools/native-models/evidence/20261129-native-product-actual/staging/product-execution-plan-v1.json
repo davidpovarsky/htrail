@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "state": "prepared-no-inference",
+  "productSourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "runnerSourceCommit": "7d98b8f2ca68dde69678ed9619084c6c8c403772",
+  "runnerSHA256": "1b9179f803b108449556314beefc71777f75b72f6a851399e63c1895213053ed",
+  "runtimeAttestationSHA256": "dca4ec8233980b15c550c91b862bac51855bec1c66ca32e35202539f30fc3243",
+  "verifiedRuntimeFiles": 149,
+  "verifiedVendorFiles": 180,
+  "vendorGitlink": "5291eedb9b46fa978e36ccec4f5504b017afe809",
+  "marker": {
+    "schema": 1,
+    "enabled": true,
+    "phase": "product-parity-281",
+    "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+    "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+    "compiledManifestSHA256": "1835db77fb41675430b7cf0a4b981fd012982f34dbcac6a21de0285587a6a3b4"
+  },
+  "expectedParity": {
+    "fixtureRows": 281,
+    "mobileInferences": 293,
+    "mobileSmokeTests": 1,
+    "supplementalInferences": 17,
+    "vendorModelLoads": 0
+  },
+  "parityCommand": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product-stage-57bcbb8-20261129/run-native-product-acceptance.py",
+    "--phase",
+    "product-parity-281",
+    "--approved-slot",
+    "root-native-product-20261129-after-wk-002831"
+  ],
+  "formatsCondition": "Separate fresh host only after product281 passed; use exact prior product-results.json; 14 frozen variants; not a fresh independent accuracy set",
+  "fourth34": "HELD until root reviews product281 and formats; never automatic",
+  "cleanup": "Reap owned xcodebuild, terminate only this launched test host if needed, remove only matching marker SHA from source/built/installed own test bundles; preserve receipts and failures"
+}

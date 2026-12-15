@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-29T00:42:57.070015+00:00",
+  "unit_before_stop": "MainPID=0\nResult=success\nExecMainStatus=0\nMemoryPeak=508887040\nCPUUsageNSec=5660393000\nActiveState=active\nSubState=exited\n",
+  "memory_pressure": "some avg10=0.02 avg60=1.25 avg300=1.37 total=4147127084\nfull avg10=0.02 avg60=0.99 avg300=1.05 total=3081062803\n",
+  "cpu_pressure": "some avg10=4.14 avg60=10.01 avg300=10.62 total=88015517649\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "MemAvailable": "MemAvailable:    3676976 kB",
+  "production": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=710946816\nActiveState=active\n",
+  "note": "Post-run host snapshot; do not attribute later pressure to this diagnostic."
+}

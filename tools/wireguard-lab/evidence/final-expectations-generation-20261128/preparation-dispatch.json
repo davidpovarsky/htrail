@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "dd55eecaffb07e062726f73d4bcc5df7ef375e2a",
+  "started_utc": "2026-11-29T00:37:51.520096+00:00",
+  "unit": "pureline-expectations-dd55eec-01",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "purpose": "Read/hash original public fixture bytes and generate dimension-only opaque placeholders; no filtering traffic",
+  "finished_utc": "2026-11-29T00:37:54.622374+00:00",
+  "returncode": 0,
+  "passed": true
+}

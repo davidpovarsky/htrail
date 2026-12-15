@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "at_utc": "2026-11-29T04:13:38.535310+00:00",
+  "source_sha256": "0c6b1d05c099cf8f2120ddeba055b95a7a094cae01b784133accf5574450e94e",
+  "input_manifest_sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "models": 0,
+  "network": 0,
+  "input_mutations": 0,
+  "rendered_pages": 1,
+  "copied_unchanged_pages": 9,
+  "passed": true
+}

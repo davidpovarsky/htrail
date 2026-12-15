@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T23:33:16.916614+00:00",
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-inspection-20261128-01/receipt.json",
+      "path": "receipt.json",
+      "bytes": 6874,
+      "sha256": "eeada435e8d2173c83d90f4e00842bfb0afe9a1e7c20a27e343f3f07ff7479cc"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-inspection-20261128-01/original-gelu-topology.json",
+      "path": "original-gelu-topology.json",
+      "bytes": 284606,
+      "sha256": "8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-inspection-20261128-01/original-graph-snapshot.json",
+      "path": "original-graph-snapshot.json",
+      "bytes": 552414,
+      "sha256": "e46bedc5b1c8fbe9ff00d6a982f5ee0960650c54a8745c95965d7a713f2382a8"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-inspection-20261128-01/installed-float16.py.txt",
+      "path": "installed-float16.py.txt",
+      "bytes": 24681,
+      "sha256": "db615887c7362c866c2ab7f02aa7e4beac0f28052487079dfe0efb7dd053798d"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-tools-20261128-01/inspect_gelu_source.py",
+      "path": "inspection-inspect_gelu_source.py",
+      "bytes": 5678,
+      "sha256": "f86544fff3b1ce9607546956df93a4b57372dae8a5224efb4d20c3890c35c341"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/gelu-source-tools-20261128-01/gelu_fp32_groups.py",
+      "path": "inspection-gelu_fp32_groups.py",
+      "bytes": 15562,
+      "sha256": "8f041c1781af2f517c7b876628e48fe91751ed28190e4bacdb86eefb4d3ce3f0"
+    }
+  ],
+  "model_sessions": 0,
+  "model_calls": 0
+}

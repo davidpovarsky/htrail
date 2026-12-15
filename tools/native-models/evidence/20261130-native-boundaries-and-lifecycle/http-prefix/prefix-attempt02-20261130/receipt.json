@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "source_commit": "5b672216cb3d4cdac6c2f50a4773b62db1cc0774",
+  "started_at": "2026-11-30T11:16:47.149799+00:00",
+  "model_calls": 0,
+  "public_requests": 0,
+  "complete": true,
+  "passed": false,
+  "free_before": 9151279104,
+  "estimated_incremental_bytes": 536870912,
+  "os_margin_bytes": 2147483648,
+  "custom_workflow_reason": "Retained exact-source SwiftPM lab; mac-storage build wraps Xcode project actions",
+  "source_inventory_sha256": "808b9828dc2b39f6916ffb3a15f7669e111dcbe2c28fe2da1c96ae605477a4aa",
+  "build_test": {
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/source",
+      "--scratch-path",
+      "/Users/m1/builds/pureline-local-response-safety-20261129-d2f58ca/build",
+      "--disable-automatic-resolution",
+      "--disable-dependency-cache",
+      "--skip-update",
+      "--jobs",
+      "10",
+      "--filter",
+      "ResponseSafetyTests|PurelineLocalDocumentContainmentTests|RequiredImagePrefixTests"
+    ],
+    "pid": 82723,
+    "started_at": "2026-11-30T11:16:51.556917+00:00",
+    "returncode": 1,
+    "ended_at": "2026-11-30T11:19:10.128757+00:00"
+  },
+  "failure": "unbalanced parenthesis at position 21",
+  "reaped": true,
+  "ended_at": "2026-11-30T11:19:10.129871+00:00",
+  "free_after": 7675289600
+}

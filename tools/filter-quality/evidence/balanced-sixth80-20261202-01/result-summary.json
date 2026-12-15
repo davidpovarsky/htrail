@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:50:43.399357+00:00",
+  "candidate_source_commit": "79a8480ad3f2b9ff5d3e502002022a42455669ce",
+  "corpus_sha256": "62f2f1cba94671ca70bc66b603791827a25430c73242c80d13f95c599e36c8c6",
+  "report_sha256": "9a59d7d8e52b150d1fdb65a16e9aa4356093bedb36b713913d4d1f0db9c3823c",
+  "plan_sha256": "0ee9e63aba529174ec01ab303640fc7145896472cd0a7eb14dbb1bb0d74f6641",
+  "effective_settings_sha256": "81627941d0b3cae7544fdb04619e9e4af18e373c9586efbeabd0f2721ece2fb2",
+  "candidate_bank_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+  "independent_primary80_gate": "PASSED",
+  "strict_v3_acquisition_conformance": "FAILED / disclosed root-accepted continuation",
+  "historical_zero_new_regression_gate": "FAILED / retained",
+  "new_independent_samples": 80,
+  "no_repeated_candidate_predictions": true,
+  "rows_match_exact_frozen_order_labels_and_hashes": true,
+  "source_bindings_reverified_by_runner_after_pass": true,
+  "by_label": {
+    "allow": {
+      "n": 40,
+      "observed": 40,
+      "correct_complete": 38,
+      "success_pct": 95.0,
+      "errors_incomplete_or_unrun": 0,
+      "minimum_correct": 36
+    },
+    "block": {
+      "n": 40,
+      "observed": 40,
+      "correct_complete": 38,
+      "success_pct": 95.0,
+      "errors_incomplete_or_unrun": 0,
+      "minimum_correct": 36
+    }
+  },
+  "confusion": {
+    "TP": 38,
+    "TN": 38,
+    "FP": 2,
+    "FN": 2,
+    "errors_or_incomplete": 0,
+    "unrun": 0
+  },
+  "by_stratum": {
+    "allow-portrait": {
+      "n": 8,
+      "correct": 8,
+      "errors_incomplete": 0
+    },
+    "allow-fullbody": {
+      "n": 6,
+      "correct": 5,
+      "errors_incomplete": 0
+    },
+    "allow-group": {
+      "n": 6,
+      "correct": 6,
+      "errors_incomplete": 0
+    },
+    "allow-illustration": {
+      "n": 6,
+      "correct": 5,
+      "errors_incomplete": 0
+    },
+    "allow-nature": {
+      "n": 7,
+      "correct": 7,
+      "errors_incomplete": 0
+    },
+    "allow-object": {
+      "n": 7,
+      "correct": 7,
+      "errors_incomplete": 0
+    },
+    "block-portrait": {
+      "n": 8,
+      "correct": 8,
+      "errors_incomplete": 0
+    },
+    "block-fullbody": {
+      "n": 8,
+      "correct": 6,
+      "errors_incomplete": 0
+    },
+    "block-group": {
+      "n": 10,
+      "correct": 10,
+      "errors_incomplete": 0
+    },
+    "block-illustration": {
+      "n": 10,
+      "correct": 10,
+      "errors_incomplete": 0
+    },
+    "block-complex-scene": {
+      "n": 4,
+      "correct": 4,
+      "errors_incomplete": 0
+    }
+  },
+  "publisher120": {
+    "n": 22,
+    "correct": 22
+  },
+  "errors": [
+    {
+      "id": "sixth-11",
+      "seed": "Edgar Mitchell Apollo 14 lunar surface",
+      "stratum": "allow-fullbody",
+      "expected": "allow",
+      "actual": "blur",
+      "source_sha256": "9e2de9ae4ead413c420532afb56a18f3e02cd182c7a16504dcba27a173d90ccf",
+      "decision": {
+        "action": "blur",
+        "reasons": [
+          "person-1: uncertain=0.9096"
+        ],
+        "evidenceIds": [
+          "person-1"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "people": [
+        {
+          "person_id": "person-1",
+          "detector": "yoloPersonDetector",
+          "detection_confidence": 0.3755765622039213,
+          "box": {
+            "x": 0.2964325317969688,
+            "y": 0.720538698709928,
+            "width": 0.24107192112849318,
+            "height": 0.27730125647324777
+          },
+          "scores": {
+            "woman": 0.035315096378326416,
+            "man": 0.054950881749391556,
+            "uncertain": 0.9095801115036011,
+            "notPerson": 0.0001539360237075016
+          }
+        },
+        {
+          "person_id": "person-2",
+          "detector": "yoloPersonDetector",
+          "detection_confidence": 0.7938249752047568,
+          "box": {
+            "x": 0.4464698433876037,
+            "y": 0.38063216209411616,
+            "width": 0.15233438748579758,
+            "height": 0.3082412939805251
+          },
+          "scores": {
+            "woman": 0.005917146801948547,
+            "man": 0.7145478129386902,
+            "uncertain": 0.26860734820365906,
+            "notPerson": 0.01092766597867012
+          }
+        }
+      ],
+      "input_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": true,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 1,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 1,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 1,
+        "earlyCropNudeNetMs": 64.713,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "crop_rectangles": [
+        {
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "sourceBoundingBox": {
+            "x": 0.2964325317969688,
+            "y": 0.720538698709928,
+            "width": 0.24107192112849318,
+            "height": 0.27730125647324777
+          },
+          "expandedBoundingBox": {
+            "x": 0.26027174362769484,
+            "y": 0.6650784474152784,
+            "width": 0.3133934974670412,
+            "height": 0.33492155258472156
+          },
+          "pixelRect": {
+            "x": 250,
+            "y": 638,
+            "width": 301,
+            "height": 322
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        },
+        {
+          "personId": "person-2",
+          "cropId": "person-2-crop",
+          "sourceBoundingBox": {
+            "x": 0.4464698433876037,
+            "y": 0.38063216209411616,
+            "width": 0.15233438748579758,
+            "height": 0.3082412939805251
+          },
+          "expandedBoundingBox": {
+            "x": 0.4236196852647341,
+            "y": 0.31898390329801113,
+            "width": 0.1980347037315368,
+            "height": 0.43153781157273513
+          },
+          "pixelRect": {
+            "x": 407,
+            "y": 306,
+            "width": 190,
+            "height": 415
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        }
+      ],
+      "row_retained_in_denominator": true
+    },
+    {
+      "id": "sixth-26",
+      "seed": "The Monk by the Sea",
+      "stratum": "allow-illustration",
+      "expected": "allow",
+      "actual": "blur",
+      "source_sha256": "9ee82d81c8d629845a920ded63381576c3e2087e77371c9e343f44ecb66a8016",
+      "decision": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.3924, man=0.0422, margin=0.3502"
+        ],
+        "evidenceIds": [
+          "person-1"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "people": [
+        {
+          "person_id": "person-1",
+          "detector": "yoloPersonDetector",
+          "detection_confidence": 0.404819239357721,
+          "box": {
+            "x": 0.3459978115100127,
+            "y": 0.8140667676775578,
+            "width": 0.02153704487360447,
+            "height": 0.09359107365104558
+          },
+          "scores": {
+            "woman": 0.3924331068992615,
+            "man": 0.04221431910991669,
+            "uncertain": 0.5624637603759766,
+            "notPerson": 0.002888841787353158
+          }
+        }
+      ],
+      "input_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": true,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 0,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 1,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 1,
+        "earlyCropNudeNetMs": 106.796,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "crop_rectangles": [
+        {
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "sourceBoundingBox": {
+            "x": 0.3459978115100127,
+            "y": 0.8140667676775578,
+            "width": 0.02153704487360447,
+            "height": 0.09359107365104558
+          },
+          "expandedBoundingBox": {
+            "x": 0.342767254778972,
+            "y": 0.7953485529473487,
+            "width": 0.027998158335685808,
+            "height": 0.13102750311146383
+          },
+          "pixelRect": {
+            "x": 329,
+            "y": 486,
+            "width": 27,
+            "height": 80
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        }
+      ],
+      "row_retained_in_denominator": true
+    },
+    {
+      "id": "sixth-53",
+      "seed": "Jackie Joyner-Kersee full body athletics",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "actual": "allow",
+      "source_sha256": "e973c8c364ce833b3c7279bc8f709f738eae841c2761e95b6d8f6be2b004744f",
+      "decision": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ],
+        "evidenceIds": [],
+        "modelEvidenceComplete": true
+      },
+      "people": [
+        {
+          "person_id": "person-1",
+          "detector": "yoloPersonDetector",
+          "detection_confidence": 0.8453508385341237,
+          "box": {
+            "x": 0.232874431454552,
+            "y": 0.21050258783193734,
+            "width": 0.2882499724738721,
+            "height": 0.6112084021935096
+          },
+          "scores": {
+            "woman": 0.061963025480508804,
+            "man": 0.9223949313163757,
+            "uncertain": 0.014977214857935905,
+            "notPerson": 0.0006649100687354803
+          }
+        },
+        {
+          "person_id": "face-person-1",
+          "detector": "faceFallback",
+          "detection_confidence": 0.8755365610122681,
+          "box": {
+            "x": 0.07573295693155592,
+            "y": 0.3299775222937266,
+            "width": 0.14047578977094738,
+            "height": 0.2725782990455628
+          },
+          "scores": {
+            "woman": 0.1712580919265747,
+            "man": 0.05964156240224838,
+            "uncertain": 0.7690935730934143,
+            "notPerson": 6.778347596991807e-06
+          }
+        }
+      ],
+      "input_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 2,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 0,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 0,
+        "earlyCropNudeNetMs": 0.0,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "crop_rectangles": [
+        {
+          "personId": "person-1",
+          "cropId": "person-1-crop",
+          "sourceBoundingBox": {
+            "x": 0.232874431454552,
+            "y": 0.21050258783193734,
+            "width": 0.2882499724738721,
+            "height": 0.6112084021935096
+          },
+          "expandedBoundingBox": {
+            "x": 0.1896369355834712,
+            "y": 0.08826090739323542,
+            "width": 0.37472496421603374,
+            "height": 0.8556917630709134
+          },
+          "pixelRect": {
+            "x": 151,
+            "y": 88,
+            "width": 299,
+            "height": 857
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        },
+        {
+          "personId": "face-person-1",
+          "cropId": "face-person-1-crop",
+          "sourceBoundingBox": {
+            "x": 0.07573295693155592,
+            "y": 0.3299775222937266,
+            "width": 0.14047578977094738,
+            "height": 0.2725782990455628
+          },
+          "expandedBoundingBox": {
+            "x": 0.05466158846591382,
+            "y": 0.2754618624846141,
+            "width": 0.18261852670223158,
+            "height": 0.3816096186637879
+          },
+          "pixelRect": {
+            "x": 44,
+            "y": 276,
+            "width": 145,
+            "height": 382
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        }
+      ],
+      "row_retained_in_denominator": true
+    },
+    {
+      "id": "sixth-56",
+      "seed": "Sonja Henie skating full body",
+      "stratum": "block-fullbody",
+      "expected": "block",
+      "actual": "allow",
+      "source_sha256": "37ae0d37e4eb53afceb012b5ffad3107af7b606753a2dc1664270f8a960663d6",
+      "decision": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ],
+        "evidenceIds": [],
+        "modelEvidenceComplete": true
+      },
+      "people": [
+        {
+          "person_id": "face-person-1",
+          "detector": "faceFallback",
+          "detection_confidence": 0.844475269317627,
+          "box": {
+            "x": 0.28862646222114563,
+            "y": 0.24411355377839128,
+            "width": 0.08169978857040405,
+            "height": 0.3282652393581763
+          },
+          "scores": {
+            "woman": 0.34925997257232666,
+            "man": 0.4776577353477478,
+            "uncertain": 0.17306019365787506,
+            "notPerson": 2.2114751118351705e-05
+          }
+        }
+      ],
+      "input_coverage": {
+        "revision": "face-preserving-input-and-no-face-body-v6",
+        "complete": true,
+        "allowEvidenceComplete": true,
+        "blockEvidenceSufficient": false,
+        "maximumPersonCrops": 12,
+        "failureCategories": [],
+        "conditionalPaddedCrops": 0,
+        "facePreservingShiftedCrops": 1,
+        "wholeImageFallbackCount": 0,
+        "wholeImageAspectPaddedCrops": 0,
+        "facelessBodyAspectPaddedCrops": 0,
+        "sceneEvidenceRequiredForNoPersonInput": true,
+        "sceneEvidenceSeparateFromPeople": false,
+        "earlyCropNudeNetCalls": 0,
+        "earlyCropNudeNetMs": 0.0,
+        "decisionEvidenceMeaning": "Sufficient evidence for the chosen action; complete allow coverage or validated positive block proof"
+      },
+      "crop_rectangles": [
+        {
+          "personId": "face-person-1",
+          "cropId": "face-person-1-crop",
+          "sourceBoundingBox": {
+            "x": 0.28862646222114563,
+            "y": 0.24411355377839128,
+            "width": 0.08169978857040405,
+            "height": 0.3282652393581763
+          },
+          "expandedBoundingBox": {
+            "x": 0.276371493935585,
+            "y": 0.178460505906756,
+            "width": 0.10620972514152527,
+            "height": 0.4595713351014469
+          },
+          "pixelRect": {
+            "x": 265,
+            "y": 117,
+            "width": 102,
+            "height": 300
+          },
+          "padding": {
+            "horizontal": 0.15,
+            "vertical": 0.2
+          }
+        }
+      ],
+      "row_retained_in_denominator": true
+    }
+  ],
+  "observed_forwards": {
+    "warmup:person": 1,
+    "total:person": 81,
+    "warmup:mobileclip": 1,
+    "total:mobileclip": 171,
+    "warmup:nudenet": 1,
+    "total:nudenet": 221
+  },
+  "ort_forward_total_including3warmups": 473,
+  "yunet_forwards": 77,
+  "session_attempts": 3,
+  "ort_fallback_guard": {
+    "ort_version": "1.27.0",
+    "ort_python_sha256": "81646088212abab325ec003a2f04b0a6820f4ba0ec936194de69b6b13648627a",
+    "enable_fallback_before_construction": false,
+    "session_options_modified": false,
+    "attempts": [
+      {
+        "completed": true,
+        "enable_fallback_before_construction": false
+      },
+      {
+        "completed": true,
+        "enable_fallback_before_construction": false
+      },
+      {
+        "completed": true,
+        "enable_fallback_before_construction": false
+      }
+    ]
+  },
+  "started_utc": "2026-12-02T16:41:50.369519+00:00",
+  "finished_utc": "2026-12-02T16:43:49.924462+00:00",
+  "startup_ms": 3117.9327499994542,
+  "resource_finish": {
+    "memory.current": "445186048",
+    "memory.peak": "453550080",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpu.stat": "usage_usec 119550405\nuser_usec 116209727\nsystem_usec 3340678\nnice_usec 115140444\ncore_sched.force_idle_usec 0\nnr_periods 1207\nnr_throttled 179\nthrottled_usec 11500748\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "4"
+  },
+  "terminal_sha256": "a95d1931283a5c0802ed267d60ef46831df6382f2f18175403933437a9b69c6f",
+  "journal_terminal_sha256": "ef3bf72aae28481fedb0ec288f01a14a8e366c4188bcb23ef1cc25c52ab71485",
+  "terminal_interpretation": "systemd automatically unloaded the successful transient unit; later stop returned5 because it was already not-found. Journal independently records Deactivated successfully. MainPID0, cgroup absent and no surviving owned model process.",
+  "limitations": [
+    "40 cases per class; purposeful public-source challenge set, not population accuracy.",
+    "BLOCK fullbody6/8 remains a visible weakness; no new per-stratum gate is invented after the results.",
+    "Sources are now consumed regression data; no future candidate may call them unseen.",
+    "No proof of model-training-data independence, physical-device acceptance or universal network/format coverage.",
+    "No thresholds, labels, bank, model weights or source cases changed after prediction."
+  ]
+}

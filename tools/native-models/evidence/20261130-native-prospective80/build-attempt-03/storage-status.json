@@ -1,0 +1,11 @@
+{
+  "active_managed_jobs": 0,
+  "aspirational_bytes": 214748364800,
+  "at": "2026-11-30T12:05:14.090507+00:00",
+  "available_bytes": 3430039552,
+  "host": "scaleway-mac",
+  "level": "urgent",
+  "schema": 1,
+  "urgent_bytes": 53687091200,
+  "warning_bytes": 107374182400
+}

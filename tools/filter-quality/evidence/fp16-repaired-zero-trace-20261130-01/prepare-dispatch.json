@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-11-30T12:16:31.396699+00:00",
+  "unit": "pureline-fp16-repaired-prepare-20261130-01.service",
+  "script_sha256": "b4cb5a22f732c976a06edad7ee678c2c4d75da1584d82e95bf68b0677297f7f0",
+  "inventory_sha256": "bd586fbc456809962fa2bc3eebab9e049db0620f80d4b35ccaf963195284d3d4",
+  "launch_returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fp16-repaired-prepare-20261130-01.service; invocation ID: bccc81e2d7a04b7a8256fdf05fde5385\n",
+  "host_mem_available_bytes": 3397586944,
+  "free_disk_bytes": 778379264,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "parent_approval": "Source-only preparation approved after public8 cleanup12:13:36; no numerical edits and no forward."
+}

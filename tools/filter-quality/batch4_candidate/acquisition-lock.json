@@ -1,0 +1,2405 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-02T15:43:12.290578+00:00",
+  "preparation_only": true,
+  "model_imports": 0,
+  "model_forwards": 0,
+  "cpu_only": true,
+  "python": "3.12.3",
+  "wheels": [
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "bytes": 127913,
+      "requires_dist": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "url": "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+      "bytes": 257134,
+      "requires_dist": []
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.2",
+      "url": "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl",
+      "filename": "filelock-4.3.2-py3-none-any.whl",
+      "sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "bytes": 244905,
+      "requires_dist": []
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "bytes": 221738,
+      "requires_dist": [
+        "adlfs; extra == \"abfs\"",
+        "adlfs; extra == \"adl\"",
+        "pyarrow>=1; extra == \"arrow\"",
+        "dask; extra == \"dask\"",
+        "distributed; extra == \"dask\"",
+        "pre-commit; extra == \"dev\"",
+        "ruff>=0.5; extra == \"dev\"",
+        "numpydoc; extra == \"doc\"",
+        "sphinx; extra == \"doc\"",
+        "sphinx-design; extra == \"doc\"",
+        "sphinx-rtd-theme; extra == \"doc\"",
+        "yarl; extra == \"doc\"",
+        "dropbox; extra == \"dropbox\"",
+        "dropboxdrivefs; extra == \"dropbox\"",
+        "requests; extra == \"dropbox\"",
+        "adlfs; extra == \"full\"",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == \"full\"",
+        "dask; extra == \"full\"",
+        "distributed; extra == \"full\"",
+        "dropbox; extra == \"full\"",
+        "dropboxdrivefs; extra == \"full\"",
+        "fusepy; extra == \"full\"",
+        "gcsfs>=2026.4.0; extra == \"full\"",
+        "libarchive-c; extra == \"full\"",
+        "ocifs; extra == \"full\"",
+        "panel; extra == \"full\"",
+        "paramiko; extra == \"full\"",
+        "pyarrow>=1; extra == \"full\"",
+        "pygit2; extra == \"full\"",
+        "requests; extra == \"full\"",
+        "s3fs>=2026.6.0; extra == \"full\"",
+        "smbprotocol; extra == \"full\"",
+        "tqdm; extra == \"full\"",
+        "fusepy; extra == \"fuse\"",
+        "gcsfs>=2026.4.0; extra == \"gcs\"",
+        "pygit2; extra == \"git\"",
+        "requests; extra == \"github\"",
+        "gcsfs>=2026.4.0; extra == \"gs\"",
+        "panel; extra == \"gui\"",
+        "pyarrow>=1; extra == \"hdfs\"",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == \"http\"",
+        "libarchive-c; extra == \"libarchive\"",
+        "ocifs; extra == \"oci\"",
+        "s3fs>=2026.6.0; extra == \"s3\"",
+        "paramiko; extra == \"sftp\"",
+        "smbprotocol; extra == \"smb\"",
+        "paramiko; extra == \"ssh\"",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == \"test\"",
+        "numpy; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "pytest-asyncio!=0.22.0; extra == \"test\"",
+        "pytest-benchmark; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-mock; extra == \"test\"",
+        "pytest-recording; extra == \"test\"",
+        "pytest-rerunfailures; extra == \"test\"",
+        "requests; extra == \"test\"",
+        "aiobotocore<3.0.0,>=2.5.4; extra == \"test-downstream\"",
+        "dask[dataframe,test]; extra == \"test-downstream\"",
+        "moto[server]<5,>4; extra == \"test-downstream\"",
+        "pytest-timeout; extra == \"test-downstream\"",
+        "xarray; extra == \"test-downstream\"",
+        "zarr; extra == \"test-downstream\"",
+        "adlfs; extra == \"test-full\"",
+        "aiohttp!=4.0.0a0,!=4.0.0a1; extra == \"test-full\"",
+        "backports-zstd; python_version < \"3.14\" and extra == \"test-full\"",
+        "cloudpickle; extra == \"test-full\"",
+        "dask; extra == \"test-full\"",
+        "distributed; extra == \"test-full\"",
+        "dropbox; extra == \"test-full\"",
+        "dropboxdrivefs; extra == \"test-full\"",
+        "fastparquet; extra == \"test-full\"",
+        "fusepy; extra == \"test-full\"",
+        "gcsfs>=2026.4.0; extra == \"test-full\"",
+        "jinja2; extra == \"test-full\"",
+        "kerchunk; extra == \"test-full\"",
+        "libarchive-c; extra == \"test-full\"",
+        "lz4; extra == \"test-full\"",
+        "notebook; extra == \"test-full\"",
+        "numpy; extra == \"test-full\"",
+        "ocifs; extra == \"test-full\"",
+        "pandas<3.0.0; extra == \"test-full\"",
+        "panel; extra == \"test-full\"",
+        "paramiko; extra == \"test-full\"",
+        "pyarrow>=1; extra == \"test-full\"",
+        "pyftpdlib; extra == \"test-full\"",
+        "pygit2; extra == \"test-full\"",
+        "pytest; extra == \"test-full\"",
+        "pytest-asyncio!=0.22.0; extra == \"test-full\"",
+        "pytest-benchmark; extra == \"test-full\"",
+        "pytest-cov; extra == \"test-full\"",
+        "pytest-mock; extra == \"test-full\"",
+        "pytest-recording; extra == \"test-full\"",
+        "pytest-rerunfailures; extra == \"test-full\"",
+        "python-snappy; extra == \"test-full\"",
+        "requests; extra == \"test-full\"",
+        "s3fs>=2026.6.0; extra == \"test-full\"",
+        "smbprotocol; extra == \"test-full\"",
+        "tqdm; extra == \"test-full\"",
+        "urllib3; extra == \"test-full\"",
+        "zarr<3.2.0; extra == \"test-full\"",
+        "zstandard; python_version < \"3.14\" and extra == \"test-full\"",
+        "tqdm; extra == \"tqdm\""
+      ]
+    },
+    {
+      "name": "ftfy",
+      "version": "6.3.1",
+      "url": "https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl",
+      "filename": "ftfy-6.3.1-py3-none-any.whl",
+      "sha256": "7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083",
+      "bytes": 44821,
+      "requires_dist": [
+        "wcwidth"
+      ]
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "url": "https://files.pythonhosted.org/packages/f8/1e/1e8ecc05ef034e9a95c18ed32d2ec07905a7cd2ca611a9d88e25ee1f4850/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+      "bytes": 4292483,
+      "requires_dist": [
+        "pytest; extra == \"tests\""
+      ]
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.34.4",
+      "url": "https://files.pythonhosted.org/packages/39/7b/bb06b061991107cd8783f300adff3e7b7f284e330fd82f507f2a1417b11d/huggingface_hub-0.34.4-py3-none-any.whl",
+      "filename": "huggingface_hub-0.34.4-py3-none-any.whl",
+      "sha256": "9b365d781739c93ff90c359844221beef048403f1bc1f1c123c191257c3c890a",
+      "bytes": 561452,
+      "requires_dist": [
+        "filelock",
+        "fsspec>=2023.5.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "requests",
+        "tqdm>=4.42.1",
+        "typing-extensions>=3.7.4.3",
+        "hf-xet<2.0.0,>=1.1.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+        "InquirerPy==0.3.4; extra == \"all\"",
+        "aiohttp; extra == \"all\"",
+        "authlib>=1.3.2; extra == \"all\"",
+        "fastapi; extra == \"all\"",
+        "httpx; extra == \"all\"",
+        "itsdangerous; extra == \"all\"",
+        "jedi; extra == \"all\"",
+        "Jinja2; extra == \"all\"",
+        "pytest<8.2.2,>=8.1.1; extra == \"all\"",
+        "pytest-cov; extra == \"all\"",
+        "pytest-env; extra == \"all\"",
+        "pytest-xdist; extra == \"all\"",
+        "pytest-vcr; extra == \"all\"",
+        "pytest-asyncio; extra == \"all\"",
+        "pytest-rerunfailures; extra == \"all\"",
+        "pytest-mock; extra == \"all\"",
+        "urllib3<2.0; extra == \"all\"",
+        "soundfile; extra == \"all\"",
+        "Pillow; extra == \"all\"",
+        "gradio>=4.0.0; extra == \"all\"",
+        "numpy; extra == \"all\"",
+        "ruff>=0.9.0; extra == \"all\"",
+        "libcst>=1.4.0; extra == \"all\"",
+        "typing-extensions>=4.8.0; extra == \"all\"",
+        "types-PyYAML; extra == \"all\"",
+        "types-requests; extra == \"all\"",
+        "types-simplejson; extra == \"all\"",
+        "types-toml; extra == \"all\"",
+        "types-tqdm; extra == \"all\"",
+        "types-urllib3; extra == \"all\"",
+        "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"all\"",
+        "mypy==1.15.0; python_version >= \"3.9\" and extra == \"all\"",
+        "InquirerPy==0.3.4; extra == \"cli\"",
+        "InquirerPy==0.3.4; extra == \"dev\"",
+        "aiohttp; extra == \"dev\"",
+        "authlib>=1.3.2; extra == \"dev\"",
+        "fastapi; extra == \"dev\"",
+        "httpx; extra == \"dev\"",
+        "itsdangerous; extra == \"dev\"",
+        "jedi; extra == \"dev\"",
+        "Jinja2; extra == \"dev\"",
+        "pytest<8.2.2,>=8.1.1; extra == \"dev\"",
+        "pytest-cov; extra == \"dev\"",
+        "pytest-env; extra == \"dev\"",
+        "pytest-xdist; extra == \"dev\"",
+        "pytest-vcr; extra == \"dev\"",
+        "pytest-asyncio; extra == \"dev\"",
+        "pytest-rerunfailures; extra == \"dev\"",
+        "pytest-mock; extra == \"dev\"",
+        "urllib3<2.0; extra == \"dev\"",
+        "soundfile; extra == \"dev\"",
+        "Pillow; extra == \"dev\"",
+        "gradio>=4.0.0; extra == \"dev\"",
+        "numpy; extra == \"dev\"",
+        "ruff>=0.9.0; extra == \"dev\"",
+        "libcst>=1.4.0; extra == \"dev\"",
+        "typing-extensions>=4.8.0; extra == \"dev\"",
+        "types-PyYAML; extra == \"dev\"",
+        "types-requests; extra == \"dev\"",
+        "types-simplejson; extra == \"dev\"",
+        "types-toml; extra == \"dev\"",
+        "types-tqdm; extra == \"dev\"",
+        "types-urllib3; extra == \"dev\"",
+        "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"dev\"",
+        "mypy==1.15.0; python_version >= \"3.9\" and extra == \"dev\"",
+        "toml; extra == \"fastai\"",
+        "fastai>=2.4; extra == \"fastai\"",
+        "fastcore>=1.3.27; extra == \"fastai\"",
+        "hf-transfer>=0.1.4; extra == \"hf-transfer\"",
+        "hf-xet<2.0.0,>=1.1.2; extra == \"hf-xet\"",
+        "aiohttp; extra == \"inference\"",
+        "mcp>=1.8.0; extra == \"mcp\"",
+        "typer; extra == \"mcp\"",
+        "aiohttp; extra == \"mcp\"",
+        "authlib>=1.3.2; extra == \"oauth\"",
+        "fastapi; extra == \"oauth\"",
+        "httpx; extra == \"oauth\"",
+        "itsdangerous; extra == \"oauth\"",
+        "ruff>=0.9.0; extra == \"quality\"",
+        "libcst>=1.4.0; extra == \"quality\"",
+        "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"quality\"",
+        "mypy==1.15.0; python_version >= \"3.9\" and extra == \"quality\"",
+        "tensorflow; extra == \"tensorflow\"",
+        "pydot; extra == \"tensorflow\"",
+        "graphviz; extra == \"tensorflow\"",
+        "tensorflow; extra == \"tensorflow-testing\"",
+        "keras<3.0; extra == \"tensorflow-testing\"",
+        "InquirerPy==0.3.4; extra == \"testing\"",
+        "aiohttp; extra == \"testing\"",
+        "authlib>=1.3.2; extra == \"testing\"",
+        "fastapi; extra == \"testing\"",
+        "httpx; extra == \"testing\"",
+        "itsdangerous; extra == \"testing\"",
+        "jedi; extra == \"testing\"",
+        "Jinja2; extra == \"testing\"",
+        "pytest<8.2.2,>=8.1.1; extra == \"testing\"",
+        "pytest-cov; extra == \"testing\"",
+        "pytest-env; extra == \"testing\"",
+        "pytest-xdist; extra == \"testing\"",
+        "pytest-vcr; extra == \"testing\"",
+        "pytest-asyncio; extra == \"testing\"",
+        "pytest-rerunfailures; extra == \"testing\"",
+        "pytest-mock; extra == \"testing\"",
+        "urllib3<2.0; extra == \"testing\"",
+        "soundfile; extra == \"testing\"",
+        "Pillow; extra == \"testing\"",
+        "gradio>=4.0.0; extra == \"testing\"",
+        "numpy; extra == \"testing\"",
+        "torch; extra == \"torch\"",
+        "safetensors[torch]; extra == \"torch\"",
+        "typing-extensions>=4.8.0; extra == \"typing\"",
+        "types-PyYAML; extra == \"typing\"",
+        "types-requests; extra == \"typing\"",
+        "types-simplejson; extra == \"typing\"",
+        "types-toml; extra == \"typing\"",
+        "types-tqdm; extra == \"typing\"",
+        "types-urllib3; extra == \"typing\""
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "bytes": 69583,
+      "requires_dist": [
+        "ruff>=0.16.0; extra == \"all\"",
+        "mypy>=1.11.2; extra == \"all\"",
+        "ty>=0.0.37; extra == \"all\"",
+        "pytest>=8.3.2; extra == \"all\"",
+        "hypothesis>=6.141.1; extra == \"all\"",
+        "coverage>=7.10.0; extra == \"all\""
+      ]
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "bytes": 134899,
+      "requires_dist": [
+        "MarkupSafe>=2.0",
+        "Babel>=2.7; extra == \"i18n\""
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+      "bytes": 22985,
+      "requires_dist": []
+    },
+    {
+      "name": "ml-dtypes",
+      "version": "0.7.0",
+      "url": "https://files.pythonhosted.org/packages/98/cc/d6949ae90ff708e8b9f1889f4e6bdb74c31b2603fa29936a97b52dd784fa/ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "3c4e47f553a04d33886160a9600e2313e5bee8c1c3da997baa23c8fecbfab189",
+      "bytes": 463670,
+      "requires_dist": [
+        "numpy>=2.0.0",
+        "numpy>=2.1.0; python_version >= \"3.13\"",
+        "numpy>=2.3.0; python_version >= \"3.14\"",
+        "absl-py; extra == \"dev\"",
+        "pytest; extra == \"dev\"",
+        "pytest-xdist; extra == \"dev\"",
+        "pylint>=2.6.0; extra == \"dev\"",
+        "pyink; extra == \"dev\""
+      ]
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "bytes": 536198,
+      "requires_dist": [
+        "pytest (>=4.6) ; extra == 'develop'",
+        "pycodestyle ; extra == 'develop'",
+        "pytest-cov ; extra == 'develop'",
+        "codecov ; extra == 'develop'",
+        "wheel ; extra == 'develop'",
+        "sphinx ; extra == 'docs'",
+        "gmpy2 (>=2.1.0a4) ; (platform_python_implementation != \"PyPy\") and extra == 'gmpy'",
+        "pytest (>=4.6) ; extra == 'tests'"
+      ]
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "filename": "networkx-3.7-py3-none-any.whl",
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "bytes": 2142205,
+      "requires_dist": [
+        "asv>=0.6.5; extra == \"benchmarking\"",
+        "py-rattler<0.22,>=0.21; extra == \"benchmarking\"",
+        "virtualenv; extra == \"benchmarking\"",
+        "numpy>=2.2; extra == \"default\"",
+        "scipy>=1.15; extra == \"default\"",
+        "matplotlib>=3.10; extra == \"default\"",
+        "pandas>=2.3; extra == \"default\"",
+        "pre-commit>=4.1; extra == \"developer\"",
+        "mypy>=1.15; extra == \"developer\"",
+        "sphinx>=8.0; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.16; extra == \"doc\"",
+        "sphinx-gallery>=0.18; extra == \"doc\"",
+        "numpydoc>=1.8.0; extra == \"doc\"",
+        "pillow>=10; extra == \"doc\"",
+        "texext>=0.6.7; extra == \"doc\"",
+        "myst-nb>=1.1; extra == \"doc\"",
+        "intersphinx-registry; extra == \"doc\"",
+        "osmnx>=2.0.0; extra == \"example\"",
+        "momepy>=0.7.2; extra == \"example\"",
+        "contextily>=1.6; extra == \"example\"",
+        "seaborn>=0.13; extra == \"example\"",
+        "cairocffi>=1.7; extra == \"example\"",
+        "igraph>=0.11; extra == \"example\"",
+        "scikit-learn>=1.6; extra == \"example\"",
+        "iplotx>=0.9.0; extra == \"example\"",
+        "hiveplotlib>=0.28; extra == \"example\"",
+        "lxml>=4.6; extra == \"extra\"",
+        "pygraphviz>=2.0; extra == \"extra\"",
+        "pydot>=3.0.1; extra == \"extra\"",
+        "sympy>=1.10; extra == \"extra\"",
+        "build>=0.10; extra == \"release\"",
+        "twine>=4.0; extra == \"release\"",
+        "wheel>=0.40; extra == \"release\"",
+        "changelist==0.5; extra == \"release\"",
+        "pytest>=7.2; extra == \"test\"",
+        "pytest-cov>=4.0; extra == \"test\"",
+        "pytest-xdist>=3.0; extra == \"test\"",
+        "pytest-mpl; extra == \"test-extras\"",
+        "pytest-randomly; extra == \"test-extras\""
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "bytes": 16606086,
+      "requires_dist": []
+    },
+    {
+      "name": "onnx",
+      "version": "1.19.0",
+      "url": "https://files.pythonhosted.org/packages/61/90/17c4d2566fd0117a5e412688c9525f8950d467f477fbd574e6b32bc9cb8d/onnx-1.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "filename": "onnx-1.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "1ae475c85c89bc4d1f16571006fd21a3e7c0e258dd2c091f6e8aafb083d1ed9b",
+      "bytes": 18202278,
+      "requires_dist": [
+        "numpy>=1.22",
+        "protobuf>=4.25.1",
+        "typing_extensions>=4.7.1",
+        "ml_dtypes",
+        "Pillow; extra == \"reference\""
+      ]
+    },
+    {
+      "name": "onnx-ir",
+      "version": "1.1.0",
+      "url": "https://files.pythonhosted.org/packages/eb/80/1a63440081d94e25b96be6b29119f41119fe5c9521063edbdb7baeeb9589/onnx_ir-1.1.0-py3-none-any.whl",
+      "filename": "onnx_ir-1.1.0-py3-none-any.whl",
+      "sha256": "76cc313a788c073b75271c1b6abb172aaf90fcc6335ed40f9f3238b2064a2fa3",
+      "bytes": 192241,
+      "requires_dist": [
+        "numpy",
+        "onnx>=1.16",
+        "typing_extensions>=4.10",
+        "ml_dtypes>=0.5.0",
+        "sympy>=1.13",
+        "packaging"
+      ]
+    },
+    {
+      "name": "onnxscript",
+      "version": "0.5.6",
+      "url": "https://files.pythonhosted.org/packages/fd/1e/a5462bfe28a2add00dc0abec7dd9b742ac3207b73e5c97bde9747b503971/onnxscript-0.5.6-py3-none-any.whl",
+      "filename": "onnxscript-0.5.6-py3-none-any.whl",
+      "sha256": "b0c3355fea3eecab8ca291da8b77afddcaacd3ada5ee59294390a049ea123938",
+      "bytes": 683045,
+      "requires_dist": [
+        "ml_dtypes",
+        "numpy",
+        "onnx_ir<2,>=0.1.12",
+        "onnx>=1.16",
+        "packaging",
+        "typing_extensions>=4.10"
+      ]
+    },
+    {
+      "name": "open-clip-torch",
+      "version": "3.2.0",
+      "url": "https://files.pythonhosted.org/packages/94/91/397327cc1597fa317942cc15bef414175eee4b3c2263b34407c57f3521f9/open_clip_torch-3.2.0-py3-none-any.whl",
+      "filename": "open_clip_torch-3.2.0-py3-none-any.whl",
+      "sha256": "e1f5b3ecbadb6d8ea64b1f887db23efee9739e7c0d0075a8a2a3cabae8fed8d1",
+      "bytes": 1546677,
+      "requires_dist": [
+        "torch>=2.0",
+        "torchvision",
+        "regex",
+        "ftfy",
+        "tqdm",
+        "huggingface-hub",
+        "safetensors",
+        "timm>=1.0.17",
+        "torch>=2.0; extra == \"training\"",
+        "webdataset<=0.2.86,>=0.2.5; extra == \"training\"",
+        "pandas; extra == \"training\"",
+        "transformers[sentencepiece]; extra == \"training\"",
+        "timm>=1.0.17; extra == \"training\"",
+        "fsspec; extra == \"training\"",
+        "pytest-split; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "open_clip_torch[training]; extra == \"test\""
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "bytes": 140049,
+      "requires_dist": []
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "url": "https://files.pythonhosted.org/packages/84/21/a35af28dcc61f37ed850a2d64c65c701321dfbf25085e469d5559360cbbf/pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91",
+      "bytes": 6940830,
+      "requires_dist": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ]
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "url": "https://files.pythonhosted.org/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+      "filename": "protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl",
+      "sha256": "89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2",
+      "bytes": 343223,
+      "requires_dist": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "url": "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "bytes": 849249,
+      "requires_dist": []
+    },
+    {
+      "name": "regex",
+      "version": "2026.11.30",
+      "url": "https://files.pythonhosted.org/packages/3e/59/71b075e5f066c6acf63b154174657e5d42070776b412f4086b8d1e8ffa29/regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "cb443e16e74e00bd1700e2460a7224a25cbfb4b22a6f9119d6f4e257c3942ca9",
+      "bytes": 821020,
+      "requires_dist": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "bytes": 73075,
+      "requires_dist": [
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26",
+        "certifi>=2023.5.7",
+        "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+        "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+      ]
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "url": "https://files.pythonhosted.org/packages/28/50/f203ff3a3ddfe19308efc83c5a3a29ed02bf786732ec35e68bf9162f3365/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774",
+      "bytes": 516040,
+      "requires_dist": [
+        "safetensors[torch]; extra == \"all\"",
+        "safetensors[numpy]; extra == \"all\"",
+        "safetensors[jax]; extra == \"all\"",
+        "safetensors[paddlepaddle]; extra == \"all\"",
+        "safetensors[convert]; extra == \"all\"",
+        "safetensors[quality]; extra == \"all\"",
+        "safetensors[testing]; extra == \"all\"",
+        "safetensors[torch]; extra == \"convert\"",
+        "huggingface-hub>=1.4; extra == \"convert\"",
+        "safetensors[all]; extra == \"dev\"",
+        "safetensors[pinned-tf]; extra == \"dev\"",
+        "safetensors[numpy]; extra == \"jax\"",
+        "flax>=0.6.3; extra == \"jax\"",
+        "jax>=0.3.25; extra == \"jax\"",
+        "jaxlib>=0.3.25; extra == \"jax\"",
+        "mlx>=0.0.9; extra == \"mlx\"",
+        "numpy>=1.24.6; extra == \"numpy\"",
+        "safetensors[numpy]; extra == \"paddlepaddle\"",
+        "paddlepaddle>=2.4.1; extra == \"paddlepaddle\"",
+        "safetensors[numpy]; extra == \"pinned-tf\"",
+        "tensorflow==2.18.0; extra == \"pinned-tf\"",
+        "ruff; extra == \"quality\"",
+        "safetensors[numpy]; extra == \"tensorflow\"",
+        "tensorflow>=2.11.0; extra == \"tensorflow\"",
+        "safetensors[numpy]; extra == \"testing\"",
+        "h5py>=3.7.0; extra == \"testing\"",
+        "setuptools-rust>=1.12.0; extra == \"testing\"",
+        "pytest>=9.0; extra == \"testing\"",
+        "pytest-benchmark>=5.2; extra == \"testing\"",
+        "hypothesis>=6.70.2; extra == \"testing\"",
+        "fsspec>=2024.6.0; extra == \"testing\"",
+        "s3fs>=2024.6.0; extra == \"testing\"",
+        "safetensors[numpy]; extra == \"tf-nightly\"",
+        "tf-nightly; extra == \"tf-nightly\"",
+        "safetensors[numpy]; extra == \"torch\"",
+        "torch>=2.4; extra == \"torch\""
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "bytes": 876263,
+      "requires_dist": [
+        "pytest!=8.1.*,>=6; extra == \"test\"",
+        "virtualenv>=13.0.0; extra == \"test\"",
+        "wheel>=0.44.0; extra == \"test\"",
+        "pip>=19.1; extra == \"test\"",
+        "packaging>=26.3; extra == \"test\"",
+        "jaraco.envs>=2.2; extra == \"test\"",
+        "pytest-xdist>=3; extra == \"test\"",
+        "jaraco.path>=3.7.2; extra == \"test\"",
+        "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "filelock>=3.4.0; extra == \"test\"",
+        "ini2toml[lite]>=0.14; extra == \"test\"",
+        "tomli-w>=1.0.0; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "pytest-home>=0.5; extra == \"test\"",
+        "pytest-subprocess; extra == \"test\"",
+        "pyproject-hooks!=1.1; extra == \"test\"",
+        "jaraco.test>=5.5; extra == \"test\"",
+        "sphinx>=3.5; extra == \"doc\"",
+        "jaraco.packaging>=9.3; extra == \"doc\"",
+        "rst.linker>=1.9; extra == \"doc\"",
+        "furo; extra == \"doc\"",
+        "sphinx-lint; extra == \"doc\"",
+        "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "sphinx-favicon; extra == \"doc\"",
+        "sphinx-inline-tabs; extra == \"doc\"",
+        "sphinx-reredirects; extra == \"doc\"",
+        "sphinxcontrib-towncrier; extra == \"doc\"",
+        "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "pyproject-hooks!=1.1; extra == \"doc\"",
+        "towncrier<24.7; extra == \"doc\"",
+        "packaging>=26.3; extra == \"core\"",
+        "more_itertools>=8.8; extra == \"core\"",
+        "jaraco.text>=3.7; extra == \"core\"",
+        "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "wheel>=0.43.0; extra == \"core\"",
+        "jaraco.functools>=4; extra == \"core\"",
+        "more_itertools; extra == \"core\"",
+        "pytest-checkdocs>=2.14; extra == \"check\"",
+        "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "ruff>=0.13.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "pytest-cov; extra == \"cover\"",
+        "pytest-enabler>=3.4; extra == \"enabler\"",
+        "pytest-mypy>=1.0.1; platform_python_implementation != \"PyPy\" and extra == \"type\"",
+        "mypy==1.18.*; extra == \"type\"",
+        "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+      ]
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "bytes": 6299353,
+      "requires_dist": [
+        "mpmath<1.4,>=1.1.0",
+        "pytest>=7.1.0; extra == \"dev\"",
+        "hypothesis>=6.70.0; extra == \"dev\""
+      ]
+    },
+    {
+      "name": "timm",
+      "version": "1.0.19",
+      "url": "https://files.pythonhosted.org/packages/dc/74/661c63260cccf19ed5932e8b3f22f95ecd8bb34b9d9e6af9e1e7b961f254/timm-1.0.19-py3-none-any.whl",
+      "filename": "timm-1.0.19-py3-none-any.whl",
+      "sha256": "c07b56c32f3d3226c656f75c1b5479c08eb34eefed927c82fd8751a852f47931",
+      "bytes": 2497950,
+      "requires_dist": [
+        "torch",
+        "torchvision",
+        "pyyaml",
+        "huggingface_hub",
+        "safetensors"
+      ]
+    },
+    {
+      "name": "torch",
+      "version": "2.8.0+cpu",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "sha256": "cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e",
+      "bytes": 183914597,
+      "filename": "torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "requires_dist": [
+        "filelock",
+        "typing-extensions>=4.10.0",
+        "setuptools; python_version >= \"3.12\"",
+        "sympy>=1.13.3",
+        "networkx",
+        "jinja2",
+        "fsspec",
+        "optree>=0.13.0; extra == \"optree\"",
+        "opt-einsum>=3.3; extra == \"opt-einsum\"",
+        "pyyaml; extra == \"pyyaml\""
+      ]
+    },
+    {
+      "name": "torchvision",
+      "version": "0.23.0+cpu",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "sha256": "ae459d4509d3b837b978dc6c66106601f916b6d2cda75c137e3f5f48324ce1da",
+      "bytes": 1911535,
+      "filename": "torchvision-0.23.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "requires_dist": [
+        "numpy",
+        "torch (==2.8.0)",
+        "pillow (!=8.3.*,>=5.3.0)",
+        "gdown (>=4.7.3) ; extra == 'gdown'",
+        "scipy ; extra == 'scipy'"
+      ]
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "bytes": 80199,
+      "requires_dist": [
+        "colorama; platform_system == \"Windows\"",
+        "requests; extra == \"discord\"",
+        "envwrap; extra == \"discord\"",
+        "slack-sdk; extra == \"slack\"",
+        "envwrap; extra == \"slack\"",
+        "requests; extra == \"telegram\"",
+        "envwrap; extra == \"telegram\"",
+        "ipywidgets>=6; extra == \"notebook\""
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "bytes": 45571,
+      "requires_dist": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "bytes": 135717,
+      "requires_dist": [
+        "brotli>=1.2.0; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+        "brotlicffi>=1.2.0.0; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+        "h2<5,>=4; extra == \"h2\"",
+        "pysocks!=1.5.7,<2.0,>=1.5.6; extra == \"socks\"",
+        "backports-zstd>=1.0.0; python_version < \"3.14\" and extra == \"zstd\""
+      ]
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.9.5",
+      "url": "https://files.pythonhosted.org/packages/5a/cb/55c50713af3697d7dc88b99763826e77ac1e5cec515670c9400a6dee980e/wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "filename": "wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "61ffb194ccf2224ff552b46912aa44f1bc841f8ef751b193335b317a286b7c03",
+      "bytes": 822732,
+      "requires_dist": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "apple-mobileclip",
+      "git_commit": "48faa0fea4b08d74188b3841771aca6ff2c92852",
+      "tree_sha1": "48faa0fea4b08d74188b3841771aca6ff2c92852",
+      "files": [
+        {
+          "path": "ACKNOWLEDGEMENTS",
+          "bytes": 22903,
+          "git_blob_sha1": "1654661357807f16f2d84500df3f16250cc3b4f2",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/ACKNOWLEDGEMENTS"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1540,
+          "git_blob_sha1": "78e29ac9b9c62f8745223df09c46aa982f706f35",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/LICENSE"
+        },
+        {
+          "path": "LICENSE_MODELS",
+          "bytes": 5816,
+          "git_blob_sha1": "2b55aced2f91ede627cd778600eb1ac4d8ce0bb9",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/LICENSE_MODELS"
+        },
+        {
+          "path": "mobileclip/__init__.py",
+          "bytes": 2839,
+          "git_blob_sha1": "41ddb0b9ae67ab2e55e6922682c3938d93287c2e",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/__init__.py"
+        },
+        {
+          "path": "mobileclip/clip.py",
+          "bytes": 2631,
+          "git_blob_sha1": "ac986b1ca8398499f47bba51179519077cab9e38",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/clip.py"
+        },
+        {
+          "path": "mobileclip/configs/mobileclip_b.json",
+          "bytes": 425,
+          "git_blob_sha1": "a51248311c49cf6e1712e8a32c1adf5bb730abd2",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/configs/mobileclip_b.json"
+        },
+        {
+          "path": "mobileclip/configs/mobileclip_s0.json",
+          "bytes": 421,
+          "git_blob_sha1": "ad60d1dd65fb153d0a43509bd19594a33ebc8a4c",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/configs/mobileclip_s0.json"
+        },
+        {
+          "path": "mobileclip/configs/mobileclip_s1.json",
+          "bytes": 423,
+          "git_blob_sha1": "229ac4316548515ddf66fe329b74188e47b90a04",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/configs/mobileclip_s1.json"
+        },
+        {
+          "path": "mobileclip/configs/mobileclip_s2.json",
+          "bytes": 423,
+          "git_blob_sha1": "d33c0782a0fa47dc34c9fd5a38c588b0d310ddfc",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/configs/mobileclip_s2.json"
+        },
+        {
+          "path": "mobileclip/image_encoder.py",
+          "bytes": 2458,
+          "git_blob_sha1": "b215cdb88f7b904b44f8dd8abef6831d646b2e27",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/image_encoder.py"
+        },
+        {
+          "path": "mobileclip/logger.py",
+          "bytes": 4549,
+          "git_blob_sha1": "2a9e6ec4eee53384fa3ba5b4d0740439d6b518e6",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/logger.py"
+        },
+        {
+          "path": "mobileclip/models/__init__.py",
+          "bytes": 180,
+          "git_blob_sha1": "9d0c9939d8f8c8f2d3ac823ed41388b0cdc59764",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/models/__init__.py"
+        },
+        {
+          "path": "mobileclip/models/mci.py",
+          "bytes": 30262,
+          "git_blob_sha1": "74d49ffdacaea8ef714b0914faaaba248cdcb94d",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/models/mci.py"
+        },
+        {
+          "path": "mobileclip/models/vit.py",
+          "bytes": 16670,
+          "git_blob_sha1": "3ea7c27916a6fdac20d5bb5c9cd43563d329305a",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/models/vit.py"
+        },
+        {
+          "path": "mobileclip/modules/__init__.py",
+          "bytes": 104,
+          "git_blob_sha1": "fafe12d97307044660c8fbbebe5d926cb93f9875",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/__init__.py"
+        },
+        {
+          "path": "mobileclip/modules/common/__init__.py",
+          "bytes": 104,
+          "git_blob_sha1": "fafe12d97307044660c8fbbebe5d926cb93f9875",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/common/__init__.py"
+        },
+        {
+          "path": "mobileclip/modules/common/mobileone.py",
+          "bytes": 11659,
+          "git_blob_sha1": "ecbe3bdd23616012ce6438da1a254ed6ba142739",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/common/mobileone.py"
+        },
+        {
+          "path": "mobileclip/modules/common/transformer.py",
+          "bytes": 15292,
+          "git_blob_sha1": "4eed72cdb36afb4c1099128f7f9563e5664c48ed",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/common/transformer.py"
+        },
+        {
+          "path": "mobileclip/modules/image/__init__.py",
+          "bytes": 104,
+          "git_blob_sha1": "fafe12d97307044660c8fbbebe5d926cb93f9875",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/image/__init__.py"
+        },
+        {
+          "path": "mobileclip/modules/image/image_projection.py",
+          "bytes": 3654,
+          "git_blob_sha1": "87c09205b35ce2d113666f8feca252d18582db88",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/image/image_projection.py"
+        },
+        {
+          "path": "mobileclip/modules/image/replknet.py",
+          "bytes": 6264,
+          "git_blob_sha1": "fbad4a935b413cefbb31823e210082b784b6c796",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/image/replknet.py"
+        },
+        {
+          "path": "mobileclip/modules/text/__init__.py",
+          "bytes": 104,
+          "git_blob_sha1": "fafe12d97307044660c8fbbebe5d926cb93f9875",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/text/__init__.py"
+        },
+        {
+          "path": "mobileclip/modules/text/repmixer.py",
+          "bytes": 9418,
+          "git_blob_sha1": "450f08ce5cd51235cd241d5ba4502f5e718ff0e5",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/text/repmixer.py"
+        },
+        {
+          "path": "mobileclip/modules/text/tokenizer.py",
+          "bytes": 1328,
+          "git_blob_sha1": "fa1fd9ff00fed33163930fdbce7e57f9858c896f",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/modules/text/tokenizer.py"
+        },
+        {
+          "path": "mobileclip/text_encoder.py",
+          "bytes": 9085,
+          "git_blob_sha1": "42a8fdbef0031e5085004a989c6e636660fee703",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/text_encoder.py"
+        },
+        {
+          "path": "mobileclip2/mobileclip2.py",
+          "bytes": 4983,
+          "git_blob_sha1": "ae7ee68e14297d02b7d0da931fa959f97fb7cc54",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/mobileclip2.py"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP-L-14.json",
+          "bytes": 494,
+          "git_blob_sha1": "b5e2fe4a88ab617e2f87183dddaf84b15914e53c",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP-L-14.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP-S3.json",
+          "bytes": 479,
+          "git_blob_sha1": "0e08c71c84486950a1ab244c5c12781f8e1c9887",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP-S3.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP-S4.json",
+          "bytes": 479,
+          "git_blob_sha1": "e35fb409345d437d0483274a958b930ccff2282a",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP-S4.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-B.json",
+          "bytes": 483,
+          "git_blob_sha1": "9907d86b37a60918405e5e3f2cf237bad889a0ce",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-B.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-L-14.json",
+          "bytes": 494,
+          "git_blob_sha1": "b5e2fe4a88ab617e2f87183dddaf84b15914e53c",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-L-14.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-S0.json",
+          "bytes": 477,
+          "git_blob_sha1": "614bf199cff69d4c460470536254ad863e0b0d5c",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-S0.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-S2.json",
+          "bytes": 476,
+          "git_blob_sha1": "66ebc16aaab350091f29c8330c15ead59c228609",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-S2.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-S3.json",
+          "bytes": 478,
+          "git_blob_sha1": "7f7901532e1bf670b21eeba17da9f8af4ead7b27",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-S3.json"
+        },
+        {
+          "path": "mobileclip2/model_configs/MobileCLIP2-S4.json",
+          "bytes": 478,
+          "git_blob_sha1": "606cc203c70f7030fd6f1762cefc171cefe45066",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs/MobileCLIP2-S4.json"
+        },
+        {
+          "path": "mobileclip2/open_clip_inference_only.patch",
+          "bytes": 550,
+          "git_blob_sha1": "1397bbc66bee6c37465738decbd750ea2b77ffc5",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/open_clip_inference_only.patch"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 108,
+          "git_blob_sha1": "2d6c3a16fed00a834ac1ef4598cd4f2003fa6ead",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/requirements.txt"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 2113,
+          "git_blob_sha1": "dde8695c4121b2a0c46bc7a503fb534103045be3",
+          "url": "https://raw.githubusercontent.com/apple-aiml-research/ml-mobileclip/48faa0fea4b08d74188b3841771aca6ff2c92852/setup.py"
+        }
+      ]
+    },
+    {
+      "name": "open-clip",
+      "git_commit": "6f939057c792a2f3d4d58df748de60ca47c4aed4",
+      "tree_sha1": "6f939057c792a2f3d4d58df748de60ca47c4aed4",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1229,
+          "git_blob_sha1": "5bfbf6c09daad743dbf9a98d303c0402e4099a27",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 2210,
+          "git_blob_sha1": "ee958d9139376a8fc3c2befd58cbfa271d7de0f2",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/pyproject.toml"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 72,
+          "git_blob_sha1": "33562d9216080d453b2053db3370bbbf2e20c20f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/requirements.txt"
+        },
+        {
+          "path": "src/open_clip/__init__.py",
+          "bytes": 1298,
+          "git_blob_sha1": "d0419b4d7887b5af810f6251c9e4b3c18971b59a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/__init__.py"
+        },
+        {
+          "path": "src/open_clip/bpe_simple_vocab_16e6.txt.gz",
+          "bytes": 1356917,
+          "git_blob_sha1": "7b5088a527f720063f044eb928eee315f63b2fc0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/bpe_simple_vocab_16e6.txt.gz"
+        },
+        {
+          "path": "src/open_clip/coca_model.py",
+          "bytes": 22979,
+          "git_blob_sha1": "ebf65563043237dfccf85e23b41d6da9ad113397",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/coca_model.py"
+        },
+        {
+          "path": "src/open_clip/constants.py",
+          "bytes": 510,
+          "git_blob_sha1": "5bdfc2451286e448b98c45392de6b2cc03292ca0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/constants.py"
+        },
+        {
+          "path": "src/open_clip/convert.py",
+          "bytes": 11091,
+          "git_blob_sha1": "6a9aeafdb75df7e67429feed2c73f0ef02bce480",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/convert.py"
+        },
+        {
+          "path": "src/open_clip/factory.py",
+          "bytes": 51736,
+          "git_blob_sha1": "971354b3964fc77ceefbdda445c2141096fe94e7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/factory.py"
+        },
+        {
+          "path": "src/open_clip/hf_configs.py",
+          "bytes": 2422,
+          "git_blob_sha1": "3d2067476500a7c16511af18696fc5e23b066aff",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/hf_configs.py"
+        },
+        {
+          "path": "src/open_clip/hf_model.py",
+          "bytes": 6960,
+          "git_blob_sha1": "281a06cc5f16f41e17ba0e6ea9b5b29fab5bc076",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/hf_model.py"
+        },
+        {
+          "path": "src/open_clip/loss.py",
+          "bytes": 17272,
+          "git_blob_sha1": "722e77a7c2e34a9342f110455a73171b4e8bcbb7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/loss.py"
+        },
+        {
+          "path": "src/open_clip/model.py",
+          "bytes": 37482,
+          "git_blob_sha1": "ef99e8b390f3d96be25c89fa153b1169e7cf8f22",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model.py"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA01-g-14-plus.json",
+          "bytes": 401,
+          "git_blob_sha1": "73f46a71e664fce987218b8eb48903e7bd895f41",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA01-g-14-plus.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA01-g-14.json",
+          "bytes": 400,
+          "git_blob_sha1": "9d0e80f290d9491b7c46fafd576201b1258165aa",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA01-g-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA02-B-16.json",
+          "bytes": 404,
+          "git_blob_sha1": "3f92357287e1f6600da1e7f391cb6370d7f66de4",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA02-B-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA02-E-14-plus.json",
+          "bytes": 411,
+          "git_blob_sha1": "e250c2a404c86ff168c54cfcf71bc2492be1b74c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA02-E-14-plus.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA02-E-14.json",
+          "bytes": 411,
+          "git_blob_sha1": "4b6648e25092b151a9095e0a66956c7ebf835b16",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA02-E-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA02-L-14-336.json",
+          "bytes": 406,
+          "git_blob_sha1": "2bb07f3c082fd88c4e86131b272163aaacfaef9e",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA02-L-14-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/EVA02-L-14.json",
+          "bytes": 406,
+          "git_blob_sha1": "b4c7f377bc543aa92a145358f2630a58ae9be989",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/EVA02-L-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP-B.json",
+          "bytes": 483,
+          "git_blob_sha1": "9907d86b37a60918405e5e3f2cf237bad889a0ce",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP-B.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP-S1.json",
+          "bytes": 476,
+          "git_blob_sha1": "80780c5eac6f3f9e7b09bc891abb63599e4464f3",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP-S1.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP-S2.json",
+          "bytes": 476,
+          "git_blob_sha1": "66ebc16aaab350091f29c8330c15ead59c228609",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP-S2.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-B.json",
+          "bytes": 483,
+          "git_blob_sha1": "9907d86b37a60918405e5e3f2cf237bad889a0ce",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-B.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-L-14.json",
+          "bytes": 493,
+          "git_blob_sha1": "82d0013c49318d0a9871510d37c264d9f625291f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-L-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-S0.json",
+          "bytes": 476,
+          "git_blob_sha1": "dd6c11eb9d4d5720966bebfcd90144bbe55a03bb",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-S0.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-S2.json",
+          "bytes": 476,
+          "git_blob_sha1": "66ebc16aaab350091f29c8330c15ead59c228609",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-S2.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-S3.json",
+          "bytes": 477,
+          "git_blob_sha1": "b04ef311e1b901a80d2d0073773c6c1873365014",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-S3.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/MobileCLIP2-S4.json",
+          "bytes": 477,
+          "git_blob_sha1": "7b80ab1db63a4a635d7d34a7e684158a91c2b462",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/MobileCLIP2-S4.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/PE-Core-B-16.json",
+          "bytes": 406,
+          "git_blob_sha1": "b9641d5e826c58779c3cba3af9aca4afb4940829",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/PE-Core-B-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/PE-Core-L-14-336.json",
+          "bytes": 407,
+          "git_blob_sha1": "b3e02187f31b17397a7c9938e6c4952e435ed8a4",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/PE-Core-L-14-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/PE-Core-S-16-384.json",
+          "bytes": 404,
+          "git_blob_sha1": "672fea6e2f253665ed6b2548cc2cef792409360f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/PE-Core-S-16-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/PE-Core-T-16-384.json",
+          "bytes": 403,
+          "git_blob_sha1": "ecd1ae13f2ba7f935033b41e63ec3c2251795335",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/PE-Core-T-16-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/PE-Core-bigG-14-448.json",
+          "bytes": 410,
+          "git_blob_sha1": "5204dab4212e57e4b33076b9225c87466581ed44",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/PE-Core-bigG-14-448.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN101-quickgelu.json",
+          "bytes": 388,
+          "git_blob_sha1": "d0db2c161d13138788c4609d373b023b8454d624",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN101-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN101.json",
+          "bytes": 364,
+          "git_blob_sha1": "b88b4d3acbaa701c614ab0ea65fc88fcfe289c32",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN101.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50-quickgelu.json",
+          "bytes": 389,
+          "git_blob_sha1": "8c2f91260cdeb043434dc1e893cce81d4ce7f0d1",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50.json",
+          "bytes": 364,
+          "git_blob_sha1": "33aa884d54fee0076c33676831e49d5e1ffcb8f2",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x16-quickgelu.json",
+          "bytes": 389,
+          "git_blob_sha1": "989bb87c669a31e2b82e9902f9d6f24d825c6b03",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x16-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x16.json",
+          "bytes": 365,
+          "git_blob_sha1": "3161e1a2c9a839161e652a4d729c2cdc971161db",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x4-quickgelu.json",
+          "bytes": 389,
+          "git_blob_sha1": "9bf11fc3afabf0072df3e1e6b9d1677852c9b262",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x4-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x4.json",
+          "bytes": 365,
+          "git_blob_sha1": "e155237f8ce1026aaaeecc80751eabe6f329f0bb",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x4.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x64-quickgelu.json",
+          "bytes": 394,
+          "git_blob_sha1": "6da9d7e219b8e3ed233909055308f994187ebae7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x64-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/RN50x64.json",
+          "bytes": 370,
+          "git_blob_sha1": "f5aaa2ee3de21ddb03cbd12766a3419bf34898c7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/RN50x64.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP-256.json",
+          "bytes": 710,
+          "git_blob_sha1": "d7ad3acba6bd37701ff8f19ca5f791c6342b73d6",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP-384.json",
+          "bytes": 710,
+          "git_blob_sha1": "df9a25cdca5207a8954801c0f2cf28514c15a1cd",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP-512.json",
+          "bytes": 710,
+          "git_blob_sha1": "88b018528b2e7806cd11b95d5808136786ea0f97",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP-512.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP-i18n-256.json",
+          "bytes": 720,
+          "git_blob_sha1": "7a28797a7e1487af986540872447a68da0dd69b2",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP-i18n-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP.json",
+          "bytes": 710,
+          "git_blob_sha1": "a9f2b654a671c9bd235f351b2a253ca889758549",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP2-256.json",
+          "bytes": 785,
+          "git_blob_sha1": "adc3e62a04ec6f6913bc0dbf5030b84952ed602a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP2-384.json",
+          "bytes": 785,
+          "git_blob_sha1": "5a1c445b71d25084eb8b76d82d7ec2c87769f128",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP2-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP2-512.json",
+          "bytes": 785,
+          "git_blob_sha1": "913ff0ccd88bbfac0b5e3d4195334ed35c44ccf3",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP2-512.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-SigLIP2.json",
+          "bytes": 781,
+          "git_blob_sha1": "ae5ff69d5a1ae39785c601f36b37625696a19511",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-SigLIP2.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-plus-240.json",
+          "bytes": 295,
+          "git_blob_sha1": "5bbd12bcd01f64d6d0a0aa8316b129327a0d169a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-plus-240.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-plus.json",
+          "bytes": 295,
+          "git_blob_sha1": "5dc1e09baccef2b15055c1bffeb9903e760101c6",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-plus.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16-quickgelu.json",
+          "bytes": 318,
+          "git_blob_sha1": "ff5431ea3065d18094de94d3c87d8814d3f651fe",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-16.json",
+          "bytes": 294,
+          "git_blob_sha1": "395eea77ec3907c0611531aba63459b193e67b9c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-32-256.json",
+          "bytes": 295,
+          "git_blob_sha1": "80a2597d8f7d5d500df2aacbded9507196dad6da",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-32-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-32-SigLIP2-256.json",
+          "bytes": 786,
+          "git_blob_sha1": "a88d6bd621ff146d1969bc2c0affd246d8a4b8bd",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-32-SigLIP2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-32-plus-256.json",
+          "bytes": 295,
+          "git_blob_sha1": "2f09c857de9a4c01ae51297a7e2451984879f9de",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-32-plus-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-32-quickgelu.json",
+          "bytes": 318,
+          "git_blob_sha1": "ce6bd923593293ed50dfcfb28b73ca7403bcf3c5",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-32-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-B-32.json",
+          "bytes": 294,
+          "git_blob_sha1": "07c8e28eb06fa1813ba932fe4eec668262d1c47f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-378-quickgelu.json",
+          "bytes": 348,
+          "git_blob_sha1": "e2b2ecf9ae278eeb4f6b20d16e17a6523f961580",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-378-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-378.json",
+          "bytes": 324,
+          "git_blob_sha1": "04b2e62d60d031b1a5762e365e070e52b6fea7b1",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-378.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-CLIPA-336.json",
+          "bytes": 604,
+          "git_blob_sha1": "01fabb29db2bcbd9513e903064d61e3e1974d580",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-CLIPA-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-CLIPA.json",
+          "bytes": 604,
+          "git_blob_sha1": "7df0338844bfff4d30f3ca08711311f645dda866",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-CLIPA.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-quickgelu.json",
+          "bytes": 348,
+          "git_blob_sha1": "41f22f65bb002c320111790e0cd0f2425a575df7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-worldwide-378.json",
+          "bytes": 426,
+          "git_blob_sha1": "a22c2833acc8803c4f4df883fc049a5e27a05dcb",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-worldwide-378.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-worldwide-quickgelu.json",
+          "bytes": 450,
+          "git_blob_sha1": "b1c96a16e1a31ee4b42b550d6936d38f43ff1c40",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-worldwide-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14-worldwide.json",
+          "bytes": 426,
+          "git_blob_sha1": "3ba669f1e6ac113fb7d31d16f1fc5245fec2f10b",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14-worldwide.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-14.json",
+          "bytes": 324,
+          "git_blob_sha1": "3e3a7e934e7f02e41f4829996c4950e05f015a74",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-H-16.json",
+          "bytes": 324,
+          "git_blob_sha1": "588485455fdf8193ec16474450b94e31c91ea93c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-H-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-280.json",
+          "bytes": 296,
+          "git_blob_sha1": "2262deaefa82792d35d73c0d7c8e620525092581",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-280.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-336-quickgelu.json",
+          "bytes": 320,
+          "git_blob_sha1": "d928c0284c692dfe738be8cbf4a0e2eb939bcf41",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-336-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-336.json",
+          "bytes": 296,
+          "git_blob_sha1": "8d1f74c2639c3a3705df9865b9c08215675ddc97",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-CLIPA-336.json",
+          "bytes": 576,
+          "git_blob_sha1": "60a4df589b9e9ed269807204ec9788e613026382",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-CLIPA-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-CLIPA.json",
+          "bytes": 576,
+          "git_blob_sha1": "b4dde7b546b6c53d5c55f2abe50b599ff2519964",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-CLIPA.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-quickgelu.json",
+          "bytes": 320,
+          "git_blob_sha1": "d5a3fd36aa9cd9cc4a3dc29e362945cec13a02f3",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-worldwide-quickgelu.json",
+          "bytes": 495,
+          "git_blob_sha1": "726d609dcaf5a3ac4be68cae84f0d88a63a43cb0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-worldwide-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14-worldwide.json",
+          "bytes": 471,
+          "git_blob_sha1": "e5b0b4147b13ba091790b28062ee80a7f6436b89",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14-worldwide.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-14.json",
+          "bytes": 296,
+          "git_blob_sha1": "d4a4bbb1dd4ed4edb317d3ace4f3ad13b211c241",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-320.json",
+          "bytes": 296,
+          "git_blob_sha1": "fc2d13ca9ec7f0b56a886ddaf66c4a7ba7a442ba",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-320.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-SigLIP-256.json",
+          "bytes": 713,
+          "git_blob_sha1": "5ba8f7abb68e5a798d38f976a828c63f74b94ae8",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-SigLIP-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-SigLIP-384.json",
+          "bytes": 713,
+          "git_blob_sha1": "fd2cc2e346f7110a5de01cfaf7eae8c94360de3a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-SigLIP-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-SigLIP2-256.json",
+          "bytes": 788,
+          "git_blob_sha1": "32f248ba7370117fb06107229b72e819a7302c24",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-SigLIP2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-SigLIP2-384.json",
+          "bytes": 788,
+          "git_blob_sha1": "888dfcc57b1762bec9a779de00887d1dd7c23c8d",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-SigLIP2-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16-SigLIP2-512.json",
+          "bytes": 788,
+          "git_blob_sha1": "f3ba25fe770321c683aae1314e48ef67f62f8134",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16-SigLIP2-512.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-L-16.json",
+          "bytes": 296,
+          "git_blob_sha1": "82a1cedfa290adacbbdc02bc5d589734c22d41d3",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-L-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-M-16-alt.json",
+          "bytes": 325,
+          "git_blob_sha1": "1a317aad8e02d9c26d2decc7cc49a18dfdf9e0d8",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-M-16-alt.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-M-16.json",
+          "bytes": 294,
+          "git_blob_sha1": "f2f3225a46e09237730a151d161f70c86b985172",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-M-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-M-32-alt.json",
+          "bytes": 294,
+          "git_blob_sha1": "fd222aeac0f582ef6a1a33f1b3fec70a5b386ac0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-M-32-alt.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-M-32.json",
+          "bytes": 294,
+          "git_blob_sha1": "4f718642821035d9776d1e006817d65ede074366",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-M-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-S-16-alt.json",
+          "bytes": 294,
+          "git_blob_sha1": "a8c056555e4da3ba0d1475a61fc316362ecce76f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-S-16-alt.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-S-16.json",
+          "bytes": 294,
+          "git_blob_sha1": "1d8504e59658803f3093e5b05de45f30a09b8185",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-S-16.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-S-32-alt.json",
+          "bytes": 294,
+          "git_blob_sha1": "e1dfdec9824df09a2010e991ccfa1d9ee2f45807",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-S-32-alt.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-S-32.json",
+          "bytes": 294,
+          "git_blob_sha1": "9b8b4191b268de267268cfcb90fc01c6b9df07d8",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-S-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-14-SigLIP-378.json",
+          "bytes": 743,
+          "git_blob_sha1": "6bc14fabc30a9e11cbc9ca53d353f2d1216f9d2c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-14-SigLIP-378.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-14-SigLIP-384.json",
+          "bytes": 743,
+          "git_blob_sha1": "4c527f581230938d7b39baf36b6bd749b0e7f169",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-14-SigLIP-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-14-SigLIP.json",
+          "bytes": 743,
+          "git_blob_sha1": "564eb78a49c8ff31cac047277b9344bbe85fef40",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-14-SigLIP.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-14-SigLIP2-378.json",
+          "bytes": 823,
+          "git_blob_sha1": "2497712413300dc269247ef100e321a5b63f5de6",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-14-SigLIP2-378.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-14-SigLIP2.json",
+          "bytes": 819,
+          "git_blob_sha1": "b77eb316a632180ff1ca0077e8a6192286beeb17",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-14-SigLIP2.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-16-SigLIP-i18n-256.json",
+          "bytes": 755,
+          "git_blob_sha1": "4e39b1b46fa2d2b8616c013bf8f972e2047a31c7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-16-SigLIP-i18n-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-256.json",
+          "bytes": 823,
+          "git_blob_sha1": "c8b70931f8f804847270deb2ffbd4eb447e08e2d",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-384.json",
+          "bytes": 823,
+          "git_blob_sha1": "628e8af01057a320b567a83418532afa7a5f366f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-512.json",
+          "bytes": 823,
+          "git_blob_sha1": "f5d2c191d3877b7130a10980ce3f79d6cc3c32d1",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-SO400M-16-SigLIP2-512.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14-CLIPA-336.json",
+          "bytes": 634,
+          "git_blob_sha1": "75ba7675c643cd482f06886e58ded6fb934233fc",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14-CLIPA-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14-CLIPA.json",
+          "bytes": 634,
+          "git_blob_sha1": "83ec709f8b8362d892067adafde9a0d78ce4db14",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14-CLIPA.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14-quickgelu.json",
+          "bytes": 378,
+          "git_blob_sha1": "fed567cc670274e50e7ecd69954097cca1d5b081",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14-quickgelu.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14-worldwide-378.json",
+          "bytes": 456,
+          "git_blob_sha1": "0e76ffb93eea182e3df4cdc22ef032c1f3ba06f0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14-worldwide-378.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14-worldwide.json",
+          "bytes": 456,
+          "git_blob_sha1": "6bc8caa39b01dea7ee2f9e771ef893e4523d5bb5",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14-worldwide.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-bigG-14.json",
+          "bytes": 354,
+          "git_blob_sha1": "2cfba479a2e8f3737e71ce240732bf3bc743d8b7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-bigG-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-e-14.json",
+          "bytes": 354,
+          "git_blob_sha1": "91a0fe14d25a107fb8ec48dd7faae313fd26ed7b",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-e-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-g-14.json",
+          "bytes": 353,
+          "git_blob_sha1": "8c4b7325cc75b6112be7107d36ae2cb5762d9091",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-g-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-gopt-16-SigLIP2-256.json",
+          "bytes": 823,
+          "git_blob_sha1": "df1ec2db3b3d33012c28826848dc081a0915eb7f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-gopt-16-SigLIP2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViT-gopt-16-SigLIP2-384.json",
+          "bytes": 823,
+          "git_blob_sha1": "d31ab5b2d47dc46e832e062b05e2098674c7f870",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViT-gopt-16-SigLIP2-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-B-LTT.json",
+          "bytes": 426,
+          "git_blob_sha1": "775621409becce43a1b1aa5bd61cdaf93c578733",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-B-LTT.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-B.json",
+          "bytes": 425,
+          "git_blob_sha1": "bf09a8e698b2f133f531d1567755e9f9d3510047",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-B.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L-256.json",
+          "bytes": 427,
+          "git_blob_sha1": "66990842e98241bcc269f06e21ed78c9f94c235d",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L-336.json",
+          "bytes": 427,
+          "git_blob_sha1": "63aa8cebef0f19d5276e99b104380b01f0a8c58e",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L-384.json",
+          "bytes": 428,
+          "git_blob_sha1": "1278d8393686b9818c7635c2ec3e97a4ae5e57e9",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L.json",
+          "bytes": 427,
+          "git_blob_sha1": "c74e56e9df1b5548863ef42a3a08f12fb28f09bd",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L2-256.json",
+          "bytes": 430,
+          "git_blob_sha1": "68465befbe72ab02dd31248fd322fd8d1950d2d0",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L2-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L2-336.json",
+          "bytes": 430,
+          "git_blob_sha1": "4b48a526322de8c23912e258019c1737fb9336c8",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L2-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L2-384.json",
+          "bytes": 431,
+          "git_blob_sha1": "cc0faaae7b3a17f571b91fa98b0748261ad16fcd",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L2-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-L2.json",
+          "bytes": 430,
+          "git_blob_sha1": "3d14b710906775c89143b9f227bc38414ee9ad11",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-L2.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-S-LTT.json",
+          "bytes": 427,
+          "git_blob_sha1": "b01c95b4132620e3908716f3a549e398b7d5089e",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-S-LTT.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-S.json",
+          "bytes": 426,
+          "git_blob_sha1": "1fb6cd24a681500d94284b29f645595ca2727e2a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-S.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-XL-256.json",
+          "bytes": 430,
+          "git_blob_sha1": "68f672f0cc3c3564f4c7ec6e25255034e5af45cb",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-XL-256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-XL-336.json",
+          "bytes": 430,
+          "git_blob_sha1": "116c30e7301a5b7c3869c7adf3ecf6fc82436c17",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-XL-336.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/ViTamin-XL-384.json",
+          "bytes": 430,
+          "git_blob_sha1": "3070f70e7ec62308fc1aa373f123bc57c2c21451",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/ViTamin-XL-384.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/coca_ViT-B-32.json",
+          "bytes": 659,
+          "git_blob_sha1": "7e7eb520a6a0096e5602d509ecd6186e278f4725",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/coca_ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/coca_ViT-L-14.json",
+          "bytes": 664,
+          "git_blob_sha1": "3d5ca4ca2338540f06852df5ff35ea6277e64555",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/coca_ViT-L-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/coca_base.json",
+          "bytes": 669,
+          "git_blob_sha1": "cf8c6cecb78a49d7e7140145a0307cbd561077c2",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/coca_base.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/coca_roberta-ViT-B-32.json",
+          "bytes": 525,
+          "git_blob_sha1": "aa9d3f562057f849e6ced8b495de2dd73387fe61",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/coca_roberta-ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_base.json",
+          "bytes": 421,
+          "git_blob_sha1": "bb6dba181d950ea5081155c90d47e72c94816b80",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_base.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_base_w.json",
+          "bytes": 422,
+          "git_blob_sha1": "82ea7ae3659e5514f37ff982f0ab1141dff4bd18",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_base_w.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_base_w_320.json",
+          "bytes": 422,
+          "git_blob_sha1": "0a07c4e16abaa4015ecc5f82ec845de16e1f9d88",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_base_w_320.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_large.json",
+          "bytes": 423,
+          "git_blob_sha1": "c4a1fea73dbead71c218a0e74b9b15f9b252e3ef",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_large.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_large_d.json",
+          "bytes": 420,
+          "git_blob_sha1": "ae8fed21b58e1a6a411daf8b792ee50f0ab42346",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_large_d.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_large_d_320.json",
+          "bytes": 420,
+          "git_blob_sha1": "54c3df36a6f56ace0b12ada24c13058de96feed8",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_large_d_320.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_small.json",
+          "bytes": 422,
+          "git_blob_sha1": "3592c2a5cd21aae8d2544931773cf7603f67ea28",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_small.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_tiny.json",
+          "bytes": 422,
+          "git_blob_sha1": "ad11470f5ec40ffec771096971ce58d3d5b9249b",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_tiny.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_xlarge.json",
+          "bytes": 426,
+          "git_blob_sha1": "2a909965932eef994177c829fefc2bdc1c219b3f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_xlarge.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_xxlarge.json",
+          "bytes": 427,
+          "git_blob_sha1": "23a55a681c346d1a315d8a163c1cb6ad495e6a91",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_xxlarge.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/convnext_xxlarge_320.json",
+          "bytes": 427,
+          "git_blob_sha1": "ac5134ca12cbaa97772cde059270d345386a74c7",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/convnext_xxlarge_320.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/mt5-base-ViT-B-32.json",
+          "bytes": 305,
+          "git_blob_sha1": "e22366897aa0a6719a09ff4dc168ef9724a3486c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/mt5-base-ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/mt5-xl-ViT-H-14.json",
+          "bytes": 329,
+          "git_blob_sha1": "f58717cdd5d4980ca2e099d15d5ee1ab7623c230",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/mt5-xl-ViT-H-14.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/nllb-clip-base-siglip.json",
+          "bytes": 509,
+          "git_blob_sha1": "f7152d0bb6b9fd3333b46cb75934e500f1aab348",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/nllb-clip-base-siglip.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/nllb-clip-base.json",
+          "bytes": 371,
+          "git_blob_sha1": "57265b33f7cfd21b07741744d50cbf30208017d1",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/nllb-clip-base.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/nllb-clip-large-siglip.json",
+          "bytes": 512,
+          "git_blob_sha1": "0ac3485762b5117597839b3274ed85340a2c76c2",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/nllb-clip-large-siglip.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/nllb-clip-large.json",
+          "bytes": 399,
+          "git_blob_sha1": "72d04a73316e513135581f563c74f8cb69dac1c9",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/nllb-clip-large.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/roberta-ViT-B-32.json",
+          "bytes": 323,
+          "git_blob_sha1": "c0c7a55995d50230c6b0f0af5fbd81d5889a3d59",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/roberta-ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/swin_base_patch4_window7_224.json",
+          "bytes": 380,
+          "git_blob_sha1": "bd6820f0cf2aa655e0a2723287f4b78895a58e6a",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/swin_base_patch4_window7_224.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/vit_medium_patch16_gap_256.json",
+          "bytes": 377,
+          "git_blob_sha1": "8843eaf08cad16c3e7b5f496fd650715c9573f65",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/vit_medium_patch16_gap_256.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/vit_relpos_medium_patch16_cls_224.json",
+          "bytes": 384,
+          "git_blob_sha1": "ed217b202d5e6071c5307f4547c97ff4cfe2abd1",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/vit_relpos_medium_patch16_cls_224.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/xlm-roberta-base-ViT-B-32.json",
+          "bytes": 307,
+          "git_blob_sha1": "375fa9e12f1629ef049a715d43ba2a8b1822ff1c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/xlm-roberta-base-ViT-B-32.json"
+        },
+        {
+          "path": "src/open_clip/model_configs/xlm-roberta-large-ViT-H-14.json",
+          "bytes": 337,
+          "git_blob_sha1": "c56b4e89883506ce41d0295d9a700b4a3dd2775f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/model_configs/xlm-roberta-large-ViT-H-14.json"
+        },
+        {
+          "path": "src/open_clip/modified_resnet.py",
+          "bytes": 9047,
+          "git_blob_sha1": "1f0ad78f5746bdf1463423b68d94f74c04229d7c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/modified_resnet.py"
+        },
+        {
+          "path": "src/open_clip/openai.py",
+          "bytes": 3302,
+          "git_blob_sha1": "6c2c0235245c2e4f1217b3b2bfaf2acf78e74981",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/openai.py"
+        },
+        {
+          "path": "src/open_clip/pos_embed.py",
+          "bytes": 4044,
+          "git_blob_sha1": "5c8082b34df2318dd25a4ec8346b3f9a888f38de",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/pos_embed.py"
+        },
+        {
+          "path": "src/open_clip/pretrained.py",
+          "bytes": 33395,
+          "git_blob_sha1": "06bf728fa4043a6ebc47d4c00ae635307158dfe3",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/pretrained.py"
+        },
+        {
+          "path": "src/open_clip/push_to_hf_hub.py",
+          "bytes": 10698,
+          "git_blob_sha1": "1ef2886ffbe3d11e0b1c8599dde5561a9ee87b20",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/push_to_hf_hub.py"
+        },
+        {
+          "path": "src/open_clip/timm_model.py",
+          "bytes": 8895,
+          "git_blob_sha1": "0a22476423f885df0c98da05d466f8d23db6bb9f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/timm_model.py"
+        },
+        {
+          "path": "src/open_clip/tokenizer.py",
+          "bytes": 22716,
+          "git_blob_sha1": "a910e53fce90fe8c4901176314b597eb96e9d21c",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/tokenizer.py"
+        },
+        {
+          "path": "src/open_clip/transform.py",
+          "bytes": 14339,
+          "git_blob_sha1": "521a203e3136587f7601325e09c244fc69238cfd",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/transform.py"
+        },
+        {
+          "path": "src/open_clip/transformer.py",
+          "bytes": 55064,
+          "git_blob_sha1": "df778f7f5101a9ea81190de9e2da915bc9fb5121",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/transformer.py"
+        },
+        {
+          "path": "src/open_clip/utils.py",
+          "bytes": 5274,
+          "git_blob_sha1": "dea3baca1cedb3c73b4af5aff058e2153ff34176",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/utils.py"
+        },
+        {
+          "path": "src/open_clip/version.py",
+          "bytes": 22,
+          "git_blob_sha1": "573cf70bb937e4f6a1d7d78ab44f2ed38f19a9a6",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/version.py"
+        },
+        {
+          "path": "src/open_clip/zero_shot_classifier.py",
+          "bytes": 4340,
+          "git_blob_sha1": "535ec9696d27a1dcbe2c43da18f5fd20b599cb9b",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/zero_shot_classifier.py"
+        },
+        {
+          "path": "src/open_clip/zero_shot_metadata.py",
+          "bytes": 19245,
+          "git_blob_sha1": "ccb452bbb6e27b71cff1dd27e2bb263259b9363f",
+          "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/6f939057c792a2f3d4d58df748de60ca47c4aed4/src/open_clip/zero_shot_metadata.py"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "filename": "mobileclip2_s2.pt",
+    "bytes": 398071149,
+    "sha256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f",
+    "url": "https://huggingface.co/apple/MobileCLIP2-S2/resolve/72424e7025436db18f15c3eff6ee8c7c15ad4481/mobileclip2_s2.pt"
+  },
+  "metadata_requests": [
+    {
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "bytes": 29178,
+      "sha256": "ac59d7d8f73f4f515c949c9583ead0cce1f230a649f6c63fea0e949f93f02ae6"
+    },
+    {
+      "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "bytes": 6138,
+      "sha256": "332956e01409a893601020ab4455bdd56165513eac5e8e8d580f86993a2e154d"
+    },
+    {
+      "url": "https://pypi.org/pypi/numpy/2.3.5/json",
+      "bytes": 126948,
+      "sha256": "59fab9c1d32b5e9c7bfc48fe8ed49eef8ca586a252924b6ceb5f2111e500ab1a"
+    },
+    {
+      "url": "https://pypi.org/pypi/pillow/12.3.0/json",
+      "bytes": 563760,
+      "sha256": "d942c4a8fe8a1ca772e6afa4a55c178b64a1ede32ddcccae6ed8c828a1fe1b09"
+    },
+    {
+      "url": "https://pypi.org/pypi/onnx/1.19.0/json",
+      "bytes": 91769,
+      "sha256": "ce44f3ea59afdf42fdd3c2606a12557fe26301f2554f2eb56a57861772fc6116"
+    },
+    {
+      "url": "https://pypi.org/pypi/onnxscript/0.5.6/json",
+      "bytes": 16079,
+      "sha256": "58cdb2ed4c286da50f7d95cb8eaaf06da77f4fa1d2f9bc9aa6921cecfbfad101"
+    },
+    {
+      "url": "https://pypi.org/pypi/open-clip-torch/3.2.0/json",
+      "bytes": 35147,
+      "sha256": "be72bb3b39bbe5fa61c431d7fd884890b3bd831f10485f2da1988954898b1888"
+    },
+    {
+      "url": "https://pypi.org/pypi/timm/1.0.19/json",
+      "bytes": 63521,
+      "sha256": "529f81e70628460eed34046a297dc2b02c87434ebeaa3a3f2129628cca67251b"
+    },
+    {
+      "url": "https://pypi.org/pypi/huggingface-hub/0.34.4/json",
+      "bytes": 15643,
+      "sha256": "b00621a2735fdc7b03741a858de7a3c56d9f25fa53baa65f61f359432b10839e"
+    },
+    {
+      "url": "https://pypi.org/pypi/filelock/json",
+      "bytes": 215504,
+      "sha256": "a1a120b70821afc0204ca189da5e8552167acc3e53196195ab0856e6ec682efa"
+    },
+    {
+      "url": "https://pypi.org/pypi/filelock/4.3.2/json",
+      "bytes": 4331,
+      "sha256": "2b4416009b83ffebf1be2784b7b938965b3bf88b3ba52a8c34b387cb7f49a43e"
+    },
+    {
+      "url": "https://pypi.org/pypi/typing-extensions/json",
+      "bytes": 97612,
+      "sha256": "2e567d7ca1b1c70a8e8f23b7204a8bd51b0bacd39e2fe53b33b153cff255ac68"
+    },
+    {
+      "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "bytes": 5631,
+      "sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a"
+    },
+    {
+      "url": "https://pypi.org/pypi/setuptools/json",
+      "bytes": 1184297,
+      "sha256": "1b84d1a1e6d5469d9ac64f06e612b57d2d049b73df26f46e29771eaf34ed7006"
+    },
+    {
+      "url": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "bytes": 8162,
+      "sha256": "d75de8ba0d3304a3d74484fb9f340edb87ef02712da4fa02a2ed92e71b0572dd"
+    },
+    {
+      "url": "https://pypi.org/pypi/sympy/json",
+      "bytes": 111321,
+      "sha256": "b47dac456ac338c82df91d4e65909dc37c02e31ae940e542fef3bdf9c37a811d"
+    },
+    {
+      "url": "https://pypi.org/pypi/sympy/1.14.0/json",
+      "bytes": 15089,
+      "sha256": "be92fe0c65756a269abf1633405957d5339d2e7f1a397d6188354e363f65287d"
+    },
+    {
+      "url": "https://pypi.org/pypi/networkx/json",
+      "bytes": 197683,
+      "sha256": "b6eb07ed01755ff0d3a3f983a9fef01bfb7a137bc78d1d4f65aa4ab9111aeb9c"
+    },
+    {
+      "url": "https://pypi.org/pypi/networkx/3.7/json",
+      "bytes": 8358,
+      "sha256": "7f1ed131b5a2e9e53bd980cfce44f80960241c76ea494935c3ec798bed686442"
+    },
+    {
+      "url": "https://pypi.org/pypi/jinja2/json",
+      "bytes": 78076,
+      "sha256": "f944a0ab4808f42bd0523158b2a78d2638eee650f664ccd9a9a3d6630a298bd4"
+    },
+    {
+      "url": "https://pypi.org/pypi/jinja2/3.1.6/json",
+      "bytes": 4925,
+      "sha256": "1bc757d7065f3e67d3a49e72ebc731d0774055575732592eede9820c136329cc"
+    },
+    {
+      "url": "https://pypi.org/pypi/fsspec/json",
+      "bytes": 149919,
+      "sha256": "248a373709712c1dd645772cfa5c74b1d26b7e5f6678e0132c8c856109c6cf4d"
+    },
+    {
+      "url": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+      "bytes": 11349,
+      "sha256": "4a93a853911936a59262f3ccc1a36a42cfbff106beec53d6e247d00f7a3aa1e9"
+    },
+    {
+      "url": "https://pypi.org/pypi/protobuf/json",
+      "bytes": 2478243,
+      "sha256": "3ffd94d25dc0138d161c1aa4d9293ff2157c8772689aa6b2413b76854d14b873"
+    },
+    {
+      "url": "https://pypi.org/pypi/protobuf/7.36.2/json",
+      "bytes": 7940,
+      "sha256": "38d5c8ef9f0bc79403979baa746281979abdebeeb72fc180194731d71e3d87a4"
+    },
+    {
+      "url": "https://pypi.org/pypi/ml-dtypes/json",
+      "bytes": 397663,
+      "sha256": "8764da6ca81a104422a5fa9e6439627b72c41bcb3f1eeb6d18f24e9cb957e6d7"
+    },
+    {
+      "url": "https://pypi.org/pypi/ml-dtypes/0.7.0/json",
+      "bytes": 46741,
+      "sha256": "563c71ba3c1105a78e1dd1b97c042b7b09f9f00fbb59bcf9ee6f9d74aa0c8ec3"
+    },
+    {
+      "url": "https://pypi.org/pypi/onnx-ir/json",
+      "bytes": 39396,
+      "sha256": "b56a65a5542e028cac0e0a2253349a5ba9a010a5999facee0e4706449500400a"
+    },
+    {
+      "url": "https://pypi.org/pypi/onnx-ir/1.1.0/json",
+      "bytes": 5445,
+      "sha256": "c4a1fe394fee3067c580d27f3a3913f50aaf2317d618857313b42bc996eee05b"
+    },
+    {
+      "url": "https://pypi.org/pypi/packaging/json",
+      "bytes": 91749,
+      "sha256": "d7fdd48d52e059be8ccdfba3e0a0cb4809809e2a27fd7c84ea1f9a5ccce33c69"
+    },
+    {
+      "url": "https://pypi.org/pypi/packaging/26.4/json",
+      "bytes": 5714,
+      "sha256": "43555127cd40135ada16366b068cce77e01f3837e4c26113ca553b3847fad4a1"
+    },
+    {
+      "url": "https://pypi.org/pypi/regex/json",
+      "bytes": 8349358,
+      "sha256": "4a4e8f518ecf3e60720ac2660c4aae39cff0b2457d48c6fc1c9da2f55667e0c4"
+    },
+    {
+      "url": "https://pypi.org/pypi/regex/2026.11.30/json",
+      "bytes": 143147,
+      "sha256": "a1cb7b28fd830d6330482d292dd4baff77d051009b402f25437fabd6e0b9b12d"
+    },
+    {
+      "url": "https://pypi.org/pypi/ftfy/json",
+      "bytes": 57759,
+      "sha256": "49f7dae5b3712a254cd574f08d2aa5f21d6203b52ba19025b886c227ff6f3eaf"
+    },
+    {
+      "url": "https://pypi.org/pypi/ftfy/6.3.1/json",
+      "bytes": 9577,
+      "sha256": "b163b2afcec30367f8cf3ddcf0f3f13f2aefceae75424a75d5ddcfcfe4fb34bc"
+    },
+    {
+      "url": "https://pypi.org/pypi/tqdm/json",
+      "bytes": 323984,
+      "sha256": "6f17111ebec23f69c0768870ac3132637486e48d1a70ef406ac5376d5c98a563"
+    },
+    {
+      "url": "https://pypi.org/pypi/tqdm/4.70.1/json",
+      "bytes": 60697,
+      "sha256": "0589819a1bc3437c8f215d95f3f64ff24d602dc6a62598eb8d2e420c8e6a0b25"
+    },
+    {
+      "url": "https://pypi.org/pypi/safetensors/json",
+      "bytes": 2021773,
+      "sha256": "0b048ecf815d2e61aae7ed6a9a3f545931b4ffd2a633525706b621ef93d089d3"
+    },
+    {
+      "url": "https://pypi.org/pypi/safetensors/0.8.0/json",
+      "bytes": 18780,
+      "sha256": "b8d395b433d0319498c9192ed323b86a84d82b5f40b4adf1b97b3bf8963fafad"
+    },
+    {
+      "url": "https://pypi.org/pypi/pyyaml/json",
+      "bytes": 625915,
+      "sha256": "f5bce2e76717d2d7220960ac0e9455c69ae97df369205854352df4ce4693dd58"
+    },
+    {
+      "url": "https://pypi.org/pypi/pyyaml/6.0.4/json",
+      "bytes": 68251,
+      "sha256": "45e5d23e958fbc6502a0e96777921072545f2f2fb9978d27ef1a1ce9c180f765"
+    },
+    {
+      "url": "https://pypi.org/pypi/requests/json",
+      "bytes": 192973,
+      "sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111"
+    },
+    {
+      "url": "https://pypi.org/pypi/requests/2.34.2/json",
+      "bytes": 6811,
+      "sha256": "8622e50ffd295ed759ec793f2a009172a4ed0204bbc5e948de23111bc3d2aeae"
+    },
+    {
+      "url": "https://pypi.org/pypi/hf-xet/json",
+      "bytes": 668860,
+      "sha256": "55027aeb9cdd2992a44ab9161126ec863b80fc165cec1248f819ad718716aece"
+    },
+    {
+      "url": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+      "bytes": 19855,
+      "sha256": "80b2cd269ee7e7907b0565cb2c89733eab049f5263dfaffca608bf6965f0d075"
+    },
+    {
+      "url": "https://pypi.org/pypi/mpmath/json",
+      "bytes": 75754,
+      "sha256": "835fb02a118d47e4c3398d6c074c904225dca4de2a01ac28ba496f2cab8e5ec2"
+    },
+    {
+      "url": "https://pypi.org/pypi/mpmath/1.3.0/json",
+      "bytes": 10700,
+      "sha256": "cc8d63714e311b9a2f9419d8dcb63d52190b5f69a63bc85e570987a434dc7a57"
+    },
+    {
+      "url": "https://pypi.org/pypi/markupsafe/json",
+      "bytes": 1019822,
+      "sha256": "b3050a5783f4d6141ad0815e5316a21a14c9906afdec919cc0623b2e2f02ca77"
+    },
+    {
+      "url": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+      "bytes": 135847,
+      "sha256": "85cd5bce3f85e67ab0b921be9c9ba144a7cc01a2d02b85ad65b1f8dabeac4c57"
+    },
+    {
+      "url": "https://pypi.org/pypi/wcwidth/json",
+      "bytes": 251343,
+      "sha256": "47fb95e2c9e69255bfedf4d3966beabadc5014e8377471a8984276ab00fd0fa1"
+    },
+    {
+      "url": "https://pypi.org/pypi/wcwidth/0.9.5/json",
+      "bytes": 52221,
+      "sha256": "80ec9520daa807207de40814725e9da43c24d46eef178e416bee63db7b90facd"
+    },
+    {
+      "url": "https://pypi.org/pypi/charset-normalizer/json",
+      "bytes": 2541542,
+      "sha256": "a107e848bd3849960d016fd8ee10a8e69a1e31c8bedc4352df471fe61f35d7a9"
+    },
+    {
+      "url": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+      "bytes": 199173,
+      "sha256": "d21167f429cd9fe4d65ee4cec6da2c12c46d827d6856d57e55957be0ee1a9fa8"
+    },
+    {
+      "url": "https://pypi.org/pypi/idna/json",
+      "bytes": 65706,
+      "sha256": "724599748057193c3fa6f98e11c76d7acc14a7b0d005bc2a506fc8e2ec41c117"
+    },
+    {
+      "url": "https://pypi.org/pypi/idna/3.20/json",
+      "bytes": 9180,
+      "sha256": "e7cbd26e23ce60f6cb3a151d2adf3b1b087bb8f10ac2d9d6db70fdccbf3bb041"
+    },
+    {
+      "url": "https://pypi.org/pypi/urllib3/json",
+      "bytes": 160832,
+      "sha256": "fe033abdf4e116777f2062304b5442660092498d27f55f0ff6968f86d064bb5c"
+    },
+    {
+      "url": "https://pypi.org/pypi/urllib3/2.8.0/json",
+      "bytes": 9510,
+      "sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f"
+    },
+    {
+      "url": "https://pypi.org/pypi/certifi/json",
+      "bytes": 119404,
+      "sha256": "67cc2b2e2f4b91a4d324f1d0bc842dc36e0184d7939649b02f07c89884713359"
+    },
+    {
+      "url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "bytes": 4631,
+      "sha256": "6959a4fa5a31855d093cdd90f5724ea5403dbdcec1402b4b4f00a6825dfdd5f7"
+    },
+    {
+      "url": "https://api.github.com/repos/apple-aiml-research/ml-mobileclip/git/trees/48faa0fea4b08d74188b3841771aca6ff2c92852?recursive=1",
+      "bytes": 41219,
+      "sha256": "d96c245e255b7e90af79dbb90090d3bc228f76993166f3826cce67e93cfa694c"
+    },
+    {
+      "url": "https://api.github.com/repos/mlfoundations/open_clip/git/trees/6f939057c792a2f3d4d58df748de60ca47c4aed4?recursive=1",
+      "bytes": 66715,
+      "sha256": "e0ea5d53b9759167f3d2eee87fa9e1193c1654342a855ffa34cf36f45c4da183"
+    }
+  ],
+  "resources": {
+    "measured_free_bytes": 3456843776,
+    "expected_wheel_bytes": 252617716,
+    "expected_source_bytes": 1931231,
+    "estimated_peak_disk_bytes": 2456355379,
+    "mem_available": "MemAvailable:   13916876 kB"
+  },
+  "policy": "Install only hash-verified locked wheels into a private environment; no index or dependency resolution during install. No GPU artifacts. No model import/export/inference before separate frozen candidate plan."
+}

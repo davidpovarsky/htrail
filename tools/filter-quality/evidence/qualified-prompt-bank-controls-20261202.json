@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T17:20:19.607116+00:00",
+  "passed": true,
+  "groups": [
+    "exact-qualified-npz-specification-normalization-identity",
+    "real-classifier-constructor-exact-matrix-immutable-single-binding",
+    "persistent-cache-separation-reuse-and-provenance",
+    "classifier-contract-original-matrix-and-used-runtime-rejected",
+    "npz-class-shape-dtype-finite-unit-and-schema-rejections",
+    "absent-and-explicit-original-defaults-do-not-load-new-assets",
+    "unknown-malformed-and-mock-selections-fail-closed",
+    "npz-specification-original-file-and-effective-matrix-corruption-rejected",
+    "actual-factory-hook-preconstruction-validation-cpu-scope-and-unchanged-default",
+    "parent-selection-frozen-new-pool-empty-no-workers-spawned",
+    "actual-worker-startup-and-recovery-selector-drift-rejected-before-builder"
+  ],
+  "group_count": 11,
+  "real_model_constructor_entries": 0,
+  "image_model_forwards": 0,
+  "worker_processes_spawned": 0,
+  "network_calls": 0,
+  "numpy_version": "2.3.5",
+  "onnxruntime_version": "1.27.0",
+  "bank_npz_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+  "specification_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+  "effective_matrix_sha256": "35581a825258e2ccb9b479d9cc62d3cc2a7ca69b24ed657bd9cf1e9a14c67a5e",
+  "shape": [
+    4,
+    512
+  ],
+  "class_order": [
+    "woman",
+    "man",
+    "uncertain",
+    "notPerson"
+  ],
+  "temperature": 100.0,
+  "retained80_embedding_replay": false,
+  "scope": "Offline loader/startup/cache binding only; no accuracy run or production activation.",
+  "source_sha256": {
+    "check_qualified_prompt_bank.py": "2d8a5ac595056b7940f7823f5253057ca2a5fcb6b3851cdb8359eca9b431dcec",
+    "downstream/qualified_prompt_bank.py": "8fdab4cb9f2f38790a27c30db4d71c9b291f52fe75a5d2b329990f3392e79999",
+    "downstream/runtime_factory.py": "c9552c80c81e972b7ea5c4db4f461730b88509bc24cba161144747eb8d0aa24d",
+    "downstream/pipeline_worker.py": "d351b6bda6066a92ed90dcbd80fe3e84a0bcfcc69ff73a9891a5d6a379d6b638",
+    "downstream/pureline_addon_candidate.py": "ad67a65657aedb5b84d29a1e4677e747a97ef540e0e64ecc4eaba8d0b836e155",
+    "downstream/ort_cpu_options.py": "8604c36b8e2efa0fec912a609327c54488990c280d270f8c2ef96be2217ad4f7",
+    "candidate.toml": "b53f002e883414ccba6011e07bde9297481f75538c85c5cefab0c6a16c4ad617",
+    "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+  }
+}

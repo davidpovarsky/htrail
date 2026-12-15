@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T23:33:17.323279+00:00",
+  "checks": [
+    {
+      "argv": [
+        "/srv/pureline-poc/.venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_gelu_fp32_groups.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_any_missing_or_half_arithmetic_type_fails (test_gelu_fp32_groups.CompleteFP32RegionTests.test_any_missing_or_half_arithmetic_type_fails) ... ok\ntest_arithmetic_or_constant_attributes_cannot_change (test_gelu_fp32_groups.CompleteFP32RegionTests.test_arithmetic_or_constant_attributes_cannot_change) ... ok\ntest_boundary_half_to_float_is_allowed_for_both_uses (test_gelu_fp32_groups.CompleteFP32RegionTests.test_boundary_half_to_float_is_allowed_for_both_uses) ... ok\ntest_boundary_paths_with_different_rounding_fail (test_gelu_fp32_groups.CompleteFP32RegionTests.test_boundary_paths_with_different_rounding_fail) ... ok\ntest_complete_original_float32_group_passes (test_gelu_fp32_groups.CompleteFP32RegionTests.test_complete_original_float32_group_passes) ... ok\ntest_constant_half_round_trip_cannot_hide_behind_float32_operand (test_gelu_fp32_groups.CompleteFP32RegionTests.test_constant_half_round_trip_cannot_hide_behind_float32_operand) ... ok\ntest_internal_half_round_trip_is_rejected_even_when_each_operator_is_float32 (test_gelu_fp32_groups.CompleteFP32RegionTests.test_internal_half_round_trip_is_rejected_even_when_each_operator_is_float32) ... ok\ntest_all_exact_layouts_and_operand_orders_are_complete (test_gelu_fp32_groups.GeluTopologyTests.test_all_exact_layouts_and_operand_orders_are_complete) ... ok\ntest_const_initializers_are_pinned_without_inventing_node_names (test_gelu_fp32_groups.GeluTopologyTests.test_const_initializers_are_pinned_without_inventing_node_names) ... ok\ntest_division_operand_order_is_not_commutative (test_gelu_fp32_groups.GeluTopologyTests.test_division_operand_order_is_not_commutative) ... ok\ntest_domain_or_arity_changes_fail (test_gelu_fp32_groups.GeluTopologyTests.test_domain_or_arity_changes_fail) ... ok\ntest_duplicate_writers_names_and_subgraphs_fail (test_gelu_fp32_groups.GeluTopologyTests.test_duplicate_writers_names_and_subgraphs_fail) ... ok\ntest_every_erf_count_must_match_and_bool_is_not_a_count (test_gelu_fp32_groups.GeluTopologyTests.test_every_erf_count_must_match_and_bool_is_not_a_count) ... ok\ntest_exact_float32_scalars_are_required (test_gelu_fp32_groups.GeluTopologyTests.test_exact_float32_scalars_are_required) ... ok\ntest_exporting_an_internal_value_fails (test_gelu_fp32_groups.GeluTopologyTests.test_exporting_an_internal_value_fails) ... ok\ntest_multiply_must_reuse_exact_original_input (test_gelu_fp32_groups.GeluTopologyTests.test_multiply_must_reuse_exact_original_input) ... ok\ntest_node_names_do_not_define_pattern (test_gelu_fp32_groups.GeluTopologyTests.test_node_names_do_not_define_pattern) ... ok\ntest_proof_changes_when_original_attribute_identity_changes (test_gelu_fp32_groups.GeluTopologyTests.test_proof_changes_when_original_attribute_identity_changes) ... ok\ntest_shared_constant_is_visible_but_internal_arithmetic_cannot_be_shared (test_gelu_fp32_groups.GeluTopologyTests.test_shared_constant_is_visible_but_internal_arithmetic_cannot_be_shared) ... ok\ntest_no_cast_repair_is_needed_for_an_already_complete_region (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_no_cast_repair_is_needed_for_an_already_complete_region) ... ok\ntest_original_cast_cannot_be_removed_as_a_generated_cast (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_original_cast_cannot_be_removed_as_a_generated_cast) ... ok\ntest_repairs_all_seven_internal_edges_and_keeps_both_boundaries (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_repairs_all_seven_internal_edges_and_keeps_both_boundaries) ... ok\ntest_shared_external_half_consumer_keeps_its_required_downcast (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_shared_external_half_consumer_keeps_its_required_downcast) ... ok\ntest_unrelated_dead_cast_is_not_removed (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_unrelated_dead_cast_is_not_removed) ... ok\ntest_wrong_cast_target_attributes_and_domain_are_not_removed (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_wrong_cast_target_attributes_and_domain_are_not_removed) ... ok\ntest_wrong_parent_tensor_cannot_be_rewired_to_the_expected_one (test_gelu_fp32_groups.TargetedRoundTripRepairTests.test_wrong_parent_tensor_cannot_be_rewired_to_the_expected_one) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 0.032s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/srv/pureline-poc/.venv/bin/python",
+        "-c",
+        "from pathlib import Path; import json,hashlib; from gelu_fp32_groups import discover_gelu_groups; p=Path('evidence/cpu-gelu-source-inspection-20261128'); proof=discover_gelu_groups(json.loads((p/'original-graph-snapshot.json').read_text()),54); data=(json.dumps(proof,indent=2)+'\\n').encode(); digest=hashlib.sha256(data).hexdigest(); assert digest=='8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab'; print(json.dumps({'groups':proof['group_count'],'topology_sha256':proof['topology_sha256'],'manifest_sha256':digest,'model_sessions':0,'model_calls':0}))"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"groups\": 54, \"topology_sha256\": \"ae71fab73dd5aa5053c1dc69c8d7c7fbf36066cfa7ee3a27c5fbe7e59108d14e\", \"manifest_sha256\": \"8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab\", \"model_sessions\": 0, \"model_calls\": 0}\n",
+      "stderr": ""
+    }
+  ],
+  "model_sessions": 0,
+  "model_calls": 0,
+  "candidate_conversion_run": false
+}

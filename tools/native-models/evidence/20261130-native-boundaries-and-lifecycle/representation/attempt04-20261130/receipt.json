@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "source_commit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+  "started_at": "2026-11-30T11:32:16.530999+00:00",
+  "model_calls": 0,
+  "public_requests": 0,
+  "complete": true,
+  "passed": false,
+  "free_before": 4826402816,
+  "estimated_incremental_bytes": 536870912,
+  "os_margin_bytes": 2147483648,
+  "custom_workflow_reason": "Retained SwiftPM no-model executable requires its existing keyed scratch; mac-storage build wraps Xcode project actions",
+  "source_plan_sha256": "0df7ab71a116d4fd24b43c5369941c6c391f120182842bf98c03d3b9e925d121",
+  "build": {
+    "command": [
+      "xcrun",
+      "swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/source",
+      "--scratch-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/build",
+      "--jobs",
+      "10",
+      "-c",
+      "release",
+      "--disable-automatic-resolution",
+      "--disable-dependency-cache",
+      "--skip-update"
+    ],
+    "pid": 95326,
+    "started_at": "2026-11-30T11:32:16.662419+00:00",
+    "returncode": 0,
+    "ended_at": "2026-11-30T11:32:25.497865+00:00"
+  },
+  "binary_sha256": "0c2a26cc10b4b79edc0d237ec7a04584f9d22be54e089440b3167c5cb7b80dfe",
+  "controls": {
+    "command": [
+      "/Users/m1/builds/pureline-native-representation-support-20261129/build/out/Products/Release/PurelineRepresentationControls",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/fixtures",
+      "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/attempt04-20261130/controls.json"
+    ],
+    "pid": 95416,
+    "started_at": "2026-11-30T11:32:25.502154+00:00",
+    "returncode": 0,
+    "ended_at": "2026-11-30T11:32:27.280083+00:00"
+  },
+  "control_count": 64,
+  "control_failures": [
+    {
+      "error": "assertion(\"independent render disagreement: mean=18.785603841145832 over32=0.2237548828125\")",
+      "name": "svg-independent-reference-nested-clips",
+      "passed": false
+    },
+    {
+      "error": "assertion(\"independent render disagreement: mean=12.227376302083334 over32=0.2080078125\")",
+      "name": "svg-independent-reference-embedded-png",
+      "passed": false
+    }
+  ],
+  "controls_sha256": "89f27af0c485d27bd1191e4111c0bde4322158abf23d3129f2ff2277e1c0e8ea",
+  "known_svg_rasterized": 30,
+  "reaped": true,
+  "ended_at": "2026-11-30T11:32:27.280612+00:00",
+  "free_after": 4752793600
+}

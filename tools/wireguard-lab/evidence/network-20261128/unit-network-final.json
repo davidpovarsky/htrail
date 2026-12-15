@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T19:03:36.996847+00:00",
+  "results": [
+    {
+      "command": [
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-network-20261128/deploy/pureline-wireguard-20261128/check_network_controls.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_missing_closed_dead_poisoned_or_unwarmed_pool_not_ready (__main__.HealthTests.test_missing_closed_dead_poisoned_or_unwarmed_pool_not_ready) ... ok\ntest_missing_manifest_runtime_not_ready (__main__.HealthTests.test_missing_manifest_runtime_not_ready) ... ok\ntest_only_wireguard_or_loopback_regular_mode (__main__.HealthTests.test_only_wireguard_or_loopback_regular_mode) ... ok\ntest_ready_requires_live_warmed_workers_and_manifest (__main__.HealthTests.test_ready_requires_live_warmed_workers_and_manifest) ... ok\ntest_reject_invalid_nonce_method_path_port_and_query (__main__.HealthTests.test_reject_invalid_nonce_method_path_port_and_query) ... ok\ntest_unrelated_request_unchanged_and_body_request_rejected (__main__.HealthTests.test_unrelated_request_unchanged_and_body_request_rejected) ... ok\ntest_dns_h3_only_no_default_or_missing_mandatory_removed (__main__.ProtocolPolicyTests.test_dns_h3_only_no_default_or_missing_mandatory_removed) ... ok\ntest_dns_h3_removed_h2_kept_and_ad_cleared (__main__.ProtocolPolicyTests.test_dns_h3_removed_h2_kept_and_ad_cleared) ... ok\ntest_fast_refusal_only_for_selected_quic_in_tcp_mode (__main__.ProtocolPolicyTests.test_fast_refusal_only_for_selected_quic_in_tcp_mode) ... ERROR\ntest_http_and_dns_layers_preserved (__main__.ProtocolPolicyTests.test_http_and_dns_layers_preserved) ... ok\ntest_installed_transport_sources_match_reviewed_seam (__main__.ProtocolPolicyTests.test_installed_transport_sources_match_reviewed_seam) ... ok\ntest_native_selector_precedes_policy_with_scriptloader_order (__main__.ProtocolPolicyTests.test_native_selector_precedes_policy_with_scriptloader_order) ... ok\ntest_protocol_mode_cannot_silently_disagree_with_native_http3 (__main__.ProtocolPolicyTests.test_protocol_mode_cannot_silently_disagree_with_native_http3) ... ok\ntest_raw_udp_and_non_http_quic_denied_before_forwarding (__main__.ProtocolPolicyTests.test_raw_udp_and_non_http_quic_denied_before_forwarding) ... ok\ntest_startup_refuses_certificate_or_datagram_bypass (__main__.ProtocolPolicyTests.test_startup_refuses_certificate_or_datagram_bypass) ... ok\ntest_tcp_mode_clears_cached_alternatives_auto_preserves (__main__.ProtocolPolicyTests.test_tcp_mode_clears_cached_alternatives_auto_preserves) ... ok\ntest_epoch_prevents_stale_writer_overwrite (__main__.TelemetryTests.test_epoch_prevents_stale_writer_overwrite) ... ok\ntest_explicit_browser_quic_root_policy_is_not_generic_ca_failure (__main__.TelemetryTests.test_explicit_browser_quic_root_policy_is_not_generic_ca_failure) ... ok\ntest_failed_handshake_has_connection_duration_bucket (__main__.TelemetryTests.test_failed_handshake_has_connection_duration_bucket) ... ok\ntest_local_failures_separate_from_tls (__main__.TelemetryTests.test_local_failures_separate_from_tls) ... ok\ntest_no_private_error_network_or_identity_fields_persist (__main__.TelemetryTests.test_no_private_error_network_or_identity_fields_persist) ... ok\ntest_numeric_quic_tls_alerts_are_not_other (__main__.TelemetryTests.test_numeric_quic_tls_alerts_are_not_other) ... ok\ntest_rolling_window_and_recent_errors_bounded (__main__.TelemetryTests.test_rolling_window_and_recent_errors_bounded) ... ok\n\n======================================================================\nERROR: test_fast_refusal_only_for_selected_quic_in_tcp_mode (__main__.ProtocolPolicyTests.test_fast_refusal_only_for_selected_quic_in_tcp_mode)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/pureline-network-20261128/deploy/pureline-wireguard-20261128/check_network_controls.py\", line 234, in test_fast_refusal_only_for_selected_quic_in_tcp_mode\n    selected=kind(context)\n             ^^^^^^^^^^^^^\n  File \"/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/quic/_stream_layers.py\", line 428, in __init__\n    super().__init__(context, context.client, time)\n  File \"/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/proxy/layers/quic/_stream_layers.py\", line 73, in __init__\n    self._time = time or ctx.master.event_loop.time\n                         ^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'types.SimpleNamespace' object has no attribute 'event_loop'\n\n----------------------------------------------------------------------\nRan 23 tests in 0.025s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "command": [
+        "/srv/pureline-poc/.venv/bin/python",
+        "/mnt/development/projects/pureline-network-20261128/deploy/pureline-wireguard-20261128/check_quic_fallback.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_client_accepts_immediate_transport_refused_with_no_handshake (__main__.RefusalTests.test_client_accepts_immediate_transport_refused_with_no_handshake) ... ok\ntest_invalid_or_truncated_initial_gets_no_reflection (__main__.RefusalTests.test_invalid_or_truncated_initial_gets_no_reflection) ... ok\ntest_layer_replies_once_and_never_opens_an_origin (__main__.RefusalTests.test_layer_replies_once_and_never_opens_an_origin) ... ok\ntest_reviewed_crypto_and_packet_source_pin (__main__.RefusalTests.test_reviewed_crypto_and_packet_source_pin) ... ok\ntest_unsupported_version_or_short_header_gets_no_response (__main__.RefusalTests.test_unsupported_version_or_short_header_gets_no_response) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nOK\n"
+    }
+  ],
+  "source_sha256": {
+    "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+    "pureline_quic_fallback.py": "ba19fbcdfd73fe0c3c5e9ea6016478c3da26c0907e6c08332a5418a8ed3a9f47",
+    "check_quic_fallback.py": "a85748d0e2746b0009a13c6a0ff4e9ceedd00f79a31945c3742cc4b4ef42cb51",
+    "check_network_controls.py": "dbd4eb6ce453f0135558e09cd40f97e60aacfd914e840a89fd280922b5a6f52d",
+    "network_policy.py": "6cfce6e6ea73898bd1f89c96d78c11d5ab84d191a41d34329d729b5eeb86615b",
+    "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463"
+  }
+}

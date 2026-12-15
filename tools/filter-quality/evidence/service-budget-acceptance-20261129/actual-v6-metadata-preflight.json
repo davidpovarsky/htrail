@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T03:12:43.069647+00:00",
+  "delivery_evidence_preflight_passed": true,
+  "quality_acceptance_passed": false,
+  "quality_new_regressions": [
+    "randomuser-men-03"
+  ],
+  "receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+  "rows": 240,
+  "changed_outputs": [
+    {
+      "index": 72,
+      "id": "randomuser-men-03",
+      "old_action": "allow",
+      "new_action": "blur",
+      "replacement_hash_changed": true
+    }
+  ],
+  "source_files_verified": 28,
+  "source_differences": {
+    "downstream/pureline_addon_candidate.py": {
+      "qualified_sha256": "22af39b59c4b18dff3749c766cd4f6333b50f5ca823253163028ab27aa048d05",
+      "current_sha256": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+      "matches_qualified": false,
+      "scope": "ea21fb7 immutable service clocks, inspected-output delivery and charge ownership"
+    },
+    "downstream/pureline_addon_v2.py": {
+      "qualified_sha256": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+      "current_sha256": "7d0aa3992def6e6fbe1554c8171b4da9ad3272958f01f29528f7c2f26cbbe5b0",
+      "matches_qualified": false,
+      "scope": "root embedded-image routing/lifetime; ordinary image inference and rewrites retained"
+    },
+    "downstream/embedded_http.py": {
+      "qualified_sha256": null,
+      "current_sha256": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+      "matches_qualified": false,
+      "scope": "root reviewed native/synthetic embedded-response routing"
+    },
+    "downstream/process_pool.py": {
+      "qualified_sha256": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+      "current_sha256": "26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123",
+      "matches_qualified": false,
+      "scope": "ea21fb7 separate queue/execution clocks and reviewed owned cancellation release"
+    },
+    "downstream/http_body_bounds.py": {
+      "qualified_sha256": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+      "current_sha256": "44489ecfc84e0317a462e9d31e64af6479909c6bc240057df92a793cc58eaf4d",
+      "matches_qualified": false,
+      "scope": "actual HTTP body deadline/completion boundary; no classifier or rewrite changes"
+    },
+    "downstream/service_budget.py": {
+      "qualified_sha256": null,
+      "current_sha256": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+      "matches_qualified": false,
+      "scope": "immutable scalar image-service envelope"
+    },
+    "downstream/fair_admission.py": {
+      "qualified_sha256": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+      "current_sha256": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+      "matches_qualified": false,
+      "scope": "absolute bounded header-admission deadline checks"
+    },
+    "downstream/embedded_images.py": {
+      "qualified_sha256": null,
+      "current_sha256": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+      "matches_qualified": false,
+      "scope": "root bounded transient embedded-image store and document rewriting"
+    }
+  },
+  "model_sessions": 0,
+  "model_calls": 0,
+  "image_bytes_read": 0,
+  "active_manifests_modified": false
+}

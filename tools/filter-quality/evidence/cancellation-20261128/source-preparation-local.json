@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "preparation_only": true,
+  "actual_model_calls": 0,
+  "source_files": {
+    "tools/filter-quality/downstream/process_pool.py": {
+      "sha256": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+      "bytes": 28495
+    },
+    "tools/filter-quality/check_cancellation.py": {
+      "sha256": "faaa5b192829470ca1e617cc341ed45dbff802898001144b0082555daa21d6ab",
+      "bytes": 11485
+    },
+    "tools/filter-quality/diagnose_recovery_deadline.py": {
+      "sha256": "ef97058cdbeea9bf31ff4a2006ef540c0f237a284df0b935ffa63b8e79f577f9",
+      "bytes": 6268
+    },
+    "tools/filter-quality/qualify_real_ort_cancellation.py": {
+      "sha256": "1e7c4f335498b2f4d8af5fa1c070b1006f8749c0d083544cb909dc386433c868",
+      "bytes": 8607
+    },
+    "tools/filter-quality/tests/real_ort_cancellation_worker.py": {
+      "sha256": "9263af27f15e13b4b3ee7f9d6f4f474cd6987a5748967321a38e819ea13a6c01",
+      "bytes": 7558
+    },
+    "docs/validation/CANCELLATION_ACK_IMPLEMENTATION_2026-11-28.md": {
+      "sha256": "a32723ad60bc890343621251eda93bb98f98ee9eee7cc75c4f0edc62e0f891d3",
+      "bytes": 7793
+    },
+    "docs/validation/REAL_ORT_CANCELLATION_PROTOCOL_2026-11-28.md": {
+      "sha256": "794e20876defa7dbbe7b11dcab437cea6569a8977c874e93f1c29132070ffd6a",
+      "bytes": 5898
+    },
+    "tools/filter-quality/check_real_cancellation_receipt.py": {
+      "sha256": "2947b234781e67b44c60c7287c529069c465cf4cc8c36dc87827867d3714c006",
+      "bytes": 2707
+    }
+  },
+  "tested_pool_before_comment_sha256": "ce0d538be00e1270b9da5dbd6d8af5f1aa409b197f9f6851b7d0527621ebc7f7",
+  "pool_change_after_37_controls": "Comment-only correction of async mitmproxy shutdown description; executable statements unchanged.",
+  "probe_validation": {
+    "syntax": "passed",
+    "missing_opt_in_stops_before_model_access": "passed",
+    "shutdown_receipt_negative_controls": 5,
+    "actual_model_calls": 0
+  },
+  "restored_oracle": {
+    "head": "93d2d157bf3ebdf76ced3772c404795ddada4ae4",
+    "tested_pool_sha256": "ce0d538be00e1270b9da5dbd6d8af5f1aa409b197f9f6851b7d0527621ebc7f7",
+    "original_negative_preserved": true,
+    "actual_model_grant": false
+  }
+}

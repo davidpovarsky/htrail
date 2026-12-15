@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T00:18:09.690485+00:00",
+  "base_commit": "9da82e1b5f7931c933ceeefe87b4b6d14d211c87",
+  "critical_functions_ast_identical": [
+    "verify",
+    "output_summary",
+    "floating_descriptor",
+    "bounded_outputs",
+    "architecture_scope",
+    "choose_boundaries",
+    "graph_core_sha",
+    "load_session",
+    "instrument_graph",
+    "run_phase",
+    "main",
+    "bootstrap_graph_tooling"
+  ],
+  "new_functions": [
+    "computation_sha_without_intermediate_info",
+    "exact_broadcast_shape",
+    "prove_expand_boundary_shapes"
+  ],
+  "existing_function_changed": "static_graph_audit adds only read-only metadata proof and descriptor overlay",
+  "model_sessions": 0,
+  "model_calls": 0
+}

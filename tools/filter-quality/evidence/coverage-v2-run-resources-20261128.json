@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:40:36.921211+00:00",
+  "candidate_runtime_commit": "b6e2dca22a0f02a13852c2d22837b174ea9fede4",
+  "third_manifest_frozen_commit": "0af5d06077743bc6d009638f41bc321a5206297a",
+  "third_manifest_sha256": "dddd7a7319333a3219bfc8f991b363f550e65a80d39251da4d5ce3af2ab7baaf",
+  "source_base_commit": "2e5eeb99cc5a246fa7d65b2f2e7b78864396f377",
+  "broader_independent_acceptance_passed": false,
+  "gate": "FAILED: untouched third source set allow87.5%,block85%, both below90%; frozen labels and all failures retained",
+  "production_modified_by_this_lane": false,
+  "raw_receipts_copied_without_modification": true,
+  "heavy_inference_slot_released_utc": "2026-11-28T19:36:53+00:00",
+  "runs": [
+    {
+      "name": "coverage-v2-holdout-20261128",
+      "raw_receipt_path": "/srv/pureline-poc/quality-20261128/coverage-v2-holdout-20261128.json",
+      "raw_receipt_sha256": "24334d06b5c056a3469cf5a5b5899d9d6c5383fd828eff0d2d9f8bc24a378259",
+      "raw_time_path": "/srv/pureline-poc/quality-20261128/coverage-v2-holdout-20261128.time",
+      "raw_time_sha256": "e3b190e47bf8c602f9121294186bb2954bfdbc702c995b3af3fbb3761c43cc43",
+      "process_resources": {
+        "elapsed_s": 233.43,
+        "user_s": 224.77,
+        "system_s": 1.51,
+        "max_rss_kib": 427184,
+        "cpu_pct": "96%"
+      },
+      "passed": true,
+      "class_result": {
+        "summary": {
+          "n": 240,
+          "TP": 122,
+          "TN": 115,
+          "FP": 3,
+          "FN": 0,
+          "errors": 0,
+          "prior_action_matches": 239,
+          "prior_reason_matches": 217,
+          "p50_ms": 867.132,
+          "p95_ms": 1610.877,
+          "p99_ms": 2562.415
+        }
+      }
+    },
+    {
+      "name": "coverage-v2-challenge-20261128",
+      "raw_receipt_path": "/srv/pureline-poc/quality-20261128/coverage-v2-challenge-20261128.json",
+      "raw_receipt_sha256": "2c0fbd8cf01e3acb72b1dac66b6eb34d52f87c52d88602787c2d7e40f008c14a",
+      "raw_time_path": "/srv/pureline-poc/quality-20261128/coverage-v2-challenge-20261128.time",
+      "raw_time_sha256": "6046c7c0ecd5d8b8a3936ad728512c16591347ff043ec835bacdf9d581ec8c85",
+      "process_resources": {
+        "elapsed_s": 79.14,
+        "user_s": 75.65,
+        "system_s": 0.83,
+        "max_rss_kib": 451984,
+        "cpu_pct": "96%"
+      },
+      "passed": true,
+      "class_result": {
+        "by_label": {
+          "allow": {
+            "n": 20,
+            "correct_complete": 19,
+            "success_pct": 95.0,
+            "errors_or_incomplete": 0
+          },
+          "block": {
+            "n": 18,
+            "correct_complete": 17,
+            "success_pct": 94.4444,
+            "errors_or_incomplete": 0
+          }
+        },
+        "confusion": {
+          "TP": 17,
+          "TN": 19,
+          "FP": 1,
+          "FN": 1,
+          "errors_or_incomplete": 0
+        },
+        "accuracy_pct": 94.7368
+      }
+    },
+    {
+      "name": "coverage-v2-postfix-challenge-20261128",
+      "raw_receipt_path": "/srv/pureline-poc/quality-20261128/coverage-v2-postfix-challenge-20261128.json",
+      "raw_receipt_sha256": "12f2920c285dcb92c5be9d3ed59a07a3b91a1c61c616b54f3946a634cb9ac0af",
+      "raw_time_path": "/srv/pureline-poc/quality-20261128/coverage-v2-postfix-challenge-20261128.time",
+      "raw_time_sha256": "0f25e04e40d43c96d1cf2fb851dffdda8fd669bcc315b136f0df4c3cc25543c9",
+      "process_resources": {
+        "elapsed_s": 79.27,
+        "user_s": 74.94,
+        "system_s": 0.81,
+        "max_rss_kib": 450176,
+        "cpu_pct": "95%"
+      },
+      "passed": true,
+      "class_result": {
+        "by_label": {
+          "allow": {
+            "n": 20,
+            "correct_complete": 19,
+            "success_pct": 95.0,
+            "errors_or_incomplete": 0
+          },
+          "block": {
+            "n": 18,
+            "correct_complete": 18,
+            "success_pct": 100.0,
+            "errors_or_incomplete": 0
+          }
+        },
+        "confusion": {
+          "TP": 18,
+          "TN": 19,
+          "FP": 1,
+          "FN": 0,
+          "errors_or_incomplete": 0
+        },
+        "accuracy_pct": 97.3684
+      }
+    },
+    {
+      "name": "coverage-v2-final-challenge-20261128",
+      "raw_receipt_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "raw_receipt_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "raw_time_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.time",
+      "raw_time_sha256": "2690cdb01d63f2e017f2f3dc0bb367e025e0850e787cf9e7c1838ee44d5d5335",
+      "process_resources": {
+        "elapsed_s": 83.04,
+        "user_s": 76.64,
+        "system_s": 1.24,
+        "max_rss_kib": 449696,
+        "cpu_pct": "93%"
+      },
+      "passed": false,
+      "class_result": {
+        "by_label": {
+          "allow": {
+            "n": 16,
+            "correct_complete": 14,
+            "success_pct": 87.5,
+            "errors_or_incomplete": 0
+          },
+          "block": {
+            "n": 20,
+            "correct_complete": 17,
+            "success_pct": 85.0,
+            "errors_or_incomplete": 0
+          }
+        },
+        "confusion": {
+          "TP": 17,
+          "TN": 14,
+          "FP": 2,
+          "FN": 3,
+          "errors_or_incomplete": 0
+        },
+        "accuracy_pct": 86.1111
+      }
+    },
+    {
+      "name": "coverage-v2-format-replay-20261128",
+      "raw_receipt_path": "/srv/pureline-poc/quality-20261128/coverage-v2-format-replay-20261128.json",
+      "raw_receipt_sha256": "5cabf5cb5c1e0c41c089bd732cba156135a3f7f478fc6586725dcc5ebe553435",
+      "raw_time_path": "/srv/pureline-poc/quality-20261128/coverage-v2-format-replay-20261128.time",
+      "raw_time_sha256": "be4c77ab4fa85f223c03e1939e349707be785a79de54ba563e7727c137237ef3",
+      "process_resources": {
+        "elapsed_s": 107.29,
+        "user_s": 101.19,
+        "system_s": 2.35,
+        "max_rss_kib": 427904,
+        "cpu_pct": "96%"
+      },
+      "passed": true,
+      "class_result": {
+        "groups": {
+          "animation": {
+            "n": 4,
+            "passed": 4,
+            "p50_ms": 1063.021,
+            "p95_ms": 6823.15
+          },
+          "supplemental": {
+            "n": 81,
+            "passed": 81,
+            "p50_ms": 859.6,
+            "p95_ms": 1000.152
+          },
+          "svg": {
+            "n": 31,
+            "passed": 31,
+            "p50_ms": 739.655,
+            "p95_ms": 1670.76
+          }
+        }
+      }
+    }
+  ]
+}

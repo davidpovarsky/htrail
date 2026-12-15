@@ -1,0 +1,72 @@
+{
+  "started_utc": "2026-12-01T00:26:54.273918+00:00",
+  "finished_utc": "2026-12-01T00:28:47.906811+00:00",
+  "passed": true,
+  "by_label": {
+    "allow": {
+      "n": 40,
+      "observed": 40,
+      "correct_complete": 37,
+      "success_pct": 92.5,
+      "errors_incomplete_or_unrun": 0,
+      "minimum_correct": 36
+    },
+    "block": {
+      "n": 40,
+      "observed": 40,
+      "correct_complete": 36,
+      "success_pct": 90.0,
+      "errors_incomplete_or_unrun": 0,
+      "minimum_correct": 36
+    }
+  },
+  "confusion": {
+    "TP": 36,
+    "TN": 37,
+    "FP": 3,
+    "FN": 4,
+    "errors_or_incomplete": 0,
+    "unrun": 0
+  },
+  "fatal": null,
+  "actual_ort_forward_attempts": {
+    "warmup:person": 1,
+    "total:person": 81,
+    "warmup:mobileclip": 1,
+    "total:mobileclip": 160,
+    "warmup:nudenet": 1,
+    "total:nudenet": 217
+  },
+  "actual_yunet_forwards": 79,
+  "resource_finish": {
+    "memory.current": "620171264",
+    "memory.peak": "620171264",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpu.stat": "usage_usec 112875092\nuser_usec 109431317\nsystem_usec 3443775\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1142\nnr_throttled 194\nthrottled_usec 11572457\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "10"
+  },
+  "changed_decisions_vs_retained_arm64_baseline": [
+    {
+      "id": "fifth-13",
+      "expected": "allow",
+      "before_action": "blur",
+      "after_action": "allow",
+      "before_correct": false,
+      "after_correct": true,
+      "after_reasons": [
+        "No configured blocking rule matched"
+      ]
+    },
+    {
+      "id": "fifth-78",
+      "expected": "block",
+      "before_action": "allow",
+      "after_action": "blur",
+      "before_correct": false,
+      "after_correct": true,
+      "after_reasons": [
+        "face-person-1: woman=0.3999, man=0.2543, margin=0.1456"
+      ]
+    }
+  ]
+}

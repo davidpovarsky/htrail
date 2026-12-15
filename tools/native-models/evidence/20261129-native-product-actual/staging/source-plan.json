@@ -1,0 +1,1295 @@
+{
+  "schema": 1,
+  "baseCommit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "targetCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "baselineIOS": [
+    {
+      "path": "iosapp/CLAUDE.md",
+      "mode": "100644",
+      "gitBlob": "3f18ecd602da52cf049c0a0f36733746810cd2a9",
+      "sha256": "03353427159a7e47633d55a42f67547c337148d4f8d55494730182f3e5d8c10a",
+      "bytes": 6605
+    },
+    {
+      "path": "iosapp/HTTrailiOS.entitlements",
+      "mode": "100644",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "mode": "100644",
+      "gitBlob": "a34bc4fa15c6b51109a7d0fbd39664104edc644b",
+      "sha256": "7f71367ab2ae3cb2ca6f848e94af815872d3b0307ab9247814e26e10d3a49f53",
+      "bytes": 23003
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift",
+      "mode": "100644",
+      "gitBlob": "c9f61d5569ba16d596504f0eb3bf709f3d8187e5",
+      "sha256": "f9028ca26628236aed65d48fb638e1485d1d5c3e665fb448a36d615e12770d49",
+      "bytes": 3412
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "mode": "100644",
+      "gitBlob": "23712b845ab474c0709c6feba2ff6649c7796953",
+      "sha256": "9ecf839fa57484ce8c435bcfe91189b62321da53639abe6c27c647e3a7a97120",
+      "bytes": 10902
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift",
+      "mode": "100644",
+      "gitBlob": "6974e3d36415a9c048be900c82fb9585773b1b86",
+      "sha256": "af445c9342b55025a52ae8e10ce6201132808954ab8d122668732366a4137c72",
+      "bytes": 3646
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "mode": "100644",
+      "gitBlob": "8a9c0ede9721323b2e590b3bafb002bf00df018e",
+      "sha256": "6dcda5724e4f408602512ec6c22e33c385248b64079ce51fbc53993fa1719fe4",
+      "bytes": 13075
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "mode": "100644",
+      "gitBlob": "25ae6d1c926c7cf79d8135fabe495bc02b7ca560",
+      "sha256": "0c5147bc2519ec088d728b96cb2d149efc46126b7e7131ee0c0b04124bbe59e2",
+      "bytes": 2425
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "mode": "100644",
+      "gitBlob": "203c2efa1443c756de61bf2bdbd57859a72f3869",
+      "sha256": "d2be2195e67e91087a1b81a8fa888922e25e768ca797f5eddcef33d5ef8e091a",
+      "bytes": 5170
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "mode": "100644",
+      "gitBlob": "f00c604c05ae2e9dd73cd9e4a1461b043f0635b1",
+      "sha256": "32475ec2f7b3f25bb51718b71f2c1c1697bdc9c14c37dbd423805b5c8c89d74e",
+      "bytes": 6556
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift",
+      "mode": "100644",
+      "gitBlob": "9ad8e186384672dc40adabde6f7bdbf00d310c5e",
+      "sha256": "5fcc563e94cdcf25a769328aac89d0c10b25d3643320d80cac6de7c4970999c5",
+      "bytes": 1924
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "mode": "100644",
+      "gitBlob": "f02ded189464ec925a464fd25249d68f08840ace",
+      "sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+      "bytes": 2288
+    },
+    {
+      "path": "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+      "mode": "100644",
+      "gitBlob": "55beb1eb97ab81dcc4b4ced53bd971d2066847be",
+      "sha256": "39d103147f13fe20d0231bb00046db66eb7f7f8356264cabf133aee1a1ace569",
+      "bytes": 13852
+    },
+    {
+      "path": "iosapp/PacketTunnel/Info.plist",
+      "mode": "100644",
+      "gitBlob": "dff72c99a31b11ed3119cd388c63305a73e9bda2",
+      "sha256": "b626785f9f4686770f21815f7890b5d9801ea260662dfcf7f805242e2a61f8f3",
+      "bytes": 1035
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnel.entitlements",
+      "mode": "100644",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnelProvider.swift",
+      "mode": "100644",
+      "gitBlob": "5521ee162257e0b8b4e0d79214bd11c652c02cad",
+      "sha256": "2ddc7017a7c55669efa58b77584d334cfd8496255b3021a34050f268c8eb308f",
+      "bytes": 15161
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "mode": "100644",
+      "gitBlob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+      "sha256": "12476ba5a4543d346d8d23e34389cfc1c32becafa094d102955527deb1a30c31",
+      "bytes": 6947
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift",
+      "mode": "100644",
+      "gitBlob": "ea26c19f955ca0f2c6ab6308d3d15e0cfa50fdb7",
+      "sha256": "530790373a0029c11a1e2f00e84363f69b35cd13b730524347f0509686141166",
+      "bytes": 2334
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift",
+      "mode": "100644",
+      "gitBlob": "9a9b2a8eeda5297577d8a001170f03485664e811",
+      "sha256": "d20282143e2205e1b5bbc78674ad3ca73054b4e4f036f5b0104c19d63706d8a0",
+      "bytes": 456
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json",
+      "mode": "100644",
+      "gitBlob": "8157cb7e7fcda64616def52b3e12a5ea73552edd",
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8",
+      "bytes": 1796
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift",
+      "mode": "100644",
+      "gitBlob": "049faa5b8e86c73b1c63ef87deb8105d76120db6",
+      "sha256": "942f987d7799b3f155d12d1d0a06206df52bcb1be2d7228ce694642495213cf9",
+      "bytes": 6582
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift",
+      "mode": "100644",
+      "gitBlob": "8761a750a507647f6b05da7e94c8eaf34522b0e0",
+      "sha256": "b49a877c30e5879fa6e20650400b033ac65fde4952963ed63a6ed8d0dd929479",
+      "bytes": 1846
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift",
+      "mode": "100644",
+      "gitBlob": "4dd2e46cc4b8278587605a0cbff26e3741395dea",
+      "sha256": "a50ffb6ca76b5b3e4db7a8658dea471e420c38230f40318362d897f69c30c81d",
+      "bytes": 4128
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift",
+      "mode": "100644",
+      "gitBlob": "d461c70727b41861066d12a9e82a13eb5a8a4523",
+      "sha256": "fc228e290246c371d4d473c682b222b7b66e9c9fbfef757cacbf6ddb85fe8d1b",
+      "bytes": 6743
+    },
+    {
+      "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "mode": "100644",
+      "gitBlob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "bytes": 1432
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "mode": "100644",
+      "gitBlob": "02295207fbd4ecbc8cbbb5da7881c07c4fb4c514",
+      "sha256": "2aa47f76985f9a7825db837db5082653d22fef478d44a1812dfe2ee4c00b43e4",
+      "bytes": 6533
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "mode": "100644",
+      "gitBlob": "243865897f1911659ea51b9fc3f7066dd3d2e66f",
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242",
+      "bytes": 4955
+    },
+    {
+      "path": "iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift",
+      "mode": "100644",
+      "gitBlob": "226817e59fc4aa302d4969ab618ae95ab1bde5bf",
+      "sha256": "872056e437fa4223409e25094de722b8635f3504cf44bb4f80b70d31f27604f3",
+      "bytes": 1774
+    },
+    {
+      "path": "iosapp/RemoteIntegration/App/ImageFilterTabHostView.swift",
+      "mode": "100644",
+      "gitBlob": "4e23323519bb3fc8e3d22a7b0a00bbe973ea12b2",
+      "sha256": "c1d5252abe18ee63fb11d634499ff8cba2753574dcdab870e03114efed1ae8c5",
+      "bytes": 1091
+    },
+    {
+      "path": "iosapp/RemoteIntegration/Extension/PacketTunnelProvider.swift",
+      "mode": "100644",
+      "gitBlob": "f7d8f6025a6844f7a7b6d08a7fcfb5b99f0cb563",
+      "sha256": "4724c49e317f9b6bfcb44826d857ebf2ac68872a1ce8f5fd1af40b7be02e480e",
+      "bytes": 1604
+    },
+    {
+      "path": "iosapp/RuntimeHost/RuntimeHostApp.swift",
+      "mode": "100644",
+      "gitBlob": "bb0e01110fd20d571f4caa5077fdd848dd06105c",
+      "sha256": "e9f626537ffc16f6c7f3197766606891c41cbc68a936ae369b5346f68d429927",
+      "bytes": 527
+    },
+    {
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "mode": "100644",
+      "gitBlob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "bytes": 31299
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeCorpusReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "50a1aa51df5131a401937fbfb237d4071ce50643",
+      "sha256": "763d46aee27f3083b72c3d7a4974db739c38b9dfa08ca38e567fdee0ce94cabb",
+      "bytes": 9618
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeFailureProvenanceTests.swift",
+      "mode": "100644",
+      "gitBlob": "adb04f551fc1e7326645596c11092564a3940e19",
+      "sha256": "6cc607b68b5915231131e8dd062df4109de2ce2656fa3f20597efe6601e8ade0",
+      "bytes": 18684
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeOriginal240ReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "38e5778dc5fcad521637644f8bb0dc287e4d040f",
+      "sha256": "fd84b8ceb2460973dfce20d3a3af97efa7ad77a640ab251f135feb2f10ae4dc0",
+      "bytes": 11656
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "dd4d06ec7a5b46ac4e7b170b73780868fec74e2c",
+      "sha256": "d1c98df8f6f7e3008f7efffadef10c035ab4240c94a71ba5ba9ba335367ff45b",
+      "bytes": 14750
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "mode": "100644",
+      "gitBlob": "ca257fcacae167ee8a77b845aedf344e2356d111",
+      "sha256": "e8a38aed76a6cdde71fc7408dbbb9dcbcb537a0c5858a1deb8ac436822237434",
+      "bytes": 11116
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptExperimentSupport.swift",
+      "mode": "100644",
+      "gitBlob": "f977e2c7c9fb8955a2424b882e5fe0a3b1d5609b",
+      "sha256": "c31a5381d1b9cd5f19b71f7a0f49c70df664aa7a5196d7c4347b9f1a55ae6aad",
+      "bytes": 18725
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+      "mode": "100644",
+      "gitBlob": "1c2aafa081377b3557baec2ef2c636b9078cc61a",
+      "sha256": "1a58f6d6853269c9b794ab977ed0c4e67a7e0d7f75ef9e863411c1046c6bf841",
+      "bytes": 19927
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "cbb2fc3f4ebece55bb0bfc2dfa649d4977feaa2a",
+      "sha256": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+      "bytes": 21802
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "mode": "100644",
+      "gitBlob": "67f1405234f99086a94231851d47556e54847a7a",
+      "sha256": "0830edc82b6b3b96a98d3280209e2321ee035f9da8da2b11d4c7ef4ac3faad54",
+      "bytes": 8596
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCore.swift",
+      "mode": "100644",
+      "gitBlob": "433a0dca5f59f69e4d3ab2425f6c4dcd64fb5a23",
+      "sha256": "a59de80b1eb82f8a8dd89cd2ceeddeccf4992f844edd75fadd65667b43cedcea",
+      "bytes": 14110
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "mode": "100644",
+      "gitBlob": "a5fde7f70d16c3ef4074a5079773fbe56b6fc479",
+      "sha256": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+      "bytes": 6228
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXReferenceParity.swift",
+      "mode": "100644",
+      "gitBlob": "0ff037da8876afce7ac1e55d5d8a143826806c11",
+      "sha256": "762f3a4b4d841c04e0d6d449351ec72451ff25f82b754a19b691f5ea041f918a",
+      "bytes": 8190
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "mode": "100644",
+      "gitBlob": "c7939605fcea423f424343522f4c8bd76595d277",
+      "sha256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "bytes": 36716
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNudeNetDecoderTests.swift",
+      "mode": "100644",
+      "gitBlob": "7b3790e174f92587034fe72e528513ef011ac258",
+      "sha256": "c966c987d2ea74eed03c64465fecd195f2a9e2ad70717aadfe1c7c96fd9d7fd2",
+      "bytes": 4453
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "mode": "100644",
+      "gitBlob": "843e432602a643a214e6a5e05a86424791faca1c",
+      "sha256": "d75d1c0a5f3d7c0160438c666a33039c84102c66dd2000b267e26cef5406ae17",
+      "bytes": 14249
+    },
+    {
+      "path": "iosapp/Sources/App.swift",
+      "mode": "100644",
+      "gitBlob": "07154ee41b0fce6b2b1113278798b8dd7eebdc6e",
+      "sha256": "a1e8dae8a9df72356dcefc2701e4338a4af5cb033dd21a0ae809129bb33d073b",
+      "bytes": 13203
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "mode": "100644",
+      "gitBlob": "df8b22adf57978d55591d18b9e01e0026e4fa1ae",
+      "sha256": "27aecacf98f513a962dd8d24512d61baf3c36b21f893680714880576e412fc94",
+      "bytes": 175
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "mode": "100644",
+      "gitBlob": "9221102b4862d5175f926a526b38b620f986d018",
+      "sha256": "83c44bcb5c1aa590ea75fba30affe66af9d9dacd870b4eff026309b4c15739b5",
+      "bytes": 140570
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/Contents.json",
+      "mode": "100644",
+      "gitBlob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+      "sha256": "80b0b2e5ce5f42d06c9cea0234147e7f2bea58ef205c47ce3a82f0abe4b64465",
+      "bytes": 51
+    },
+    {
+      "path": "iosapp/Sources/CaptureSetupGateView.swift",
+      "mode": "100644",
+      "gitBlob": "abd703bba46a209bac4a5e13cbdcc9d55751e2fa",
+      "sha256": "249a8a49fe59debb8548beeaaeda9bb61efe19050a04c736c2042d1fbf33f2ae",
+      "bytes": 7197
+    },
+    {
+      "path": "iosapp/Sources/CaptureView.swift",
+      "mode": "100644",
+      "gitBlob": "3a9a6d9457c210b6b9e590e509f7566440fa3a2c",
+      "sha256": "7fbceee97fec14ceab3186fdfa4aacb25f65fc162e812c587dacd2633a9349c6",
+      "bytes": 31876
+    },
+    {
+      "path": "iosapp/Sources/ComposeView.swift",
+      "mode": "100644",
+      "gitBlob": "f8e3b761c5289eeeb139e79cca932c02b050cc7e",
+      "sha256": "f31c8c2c70707067b82f547e90406c73b0c910331ce48692ba7296f283105da1",
+      "bytes": 32141
+    },
+    {
+      "path": "iosapp/Sources/ImageFilterTabHostView.swift",
+      "mode": "100644",
+      "gitBlob": "08f6ab55e5183d75c7119b4eba643fda080421ff",
+      "sha256": "11cf99d844e76ce778518e00b400d0016d30e7ab321fba17f54f2faeb93f7d83",
+      "bytes": 4862
+    },
+    {
+      "path": "iosapp/Sources/PurelineRootConnectionView.swift",
+      "mode": "100644",
+      "gitBlob": "156474a2c300ddf8574822f9fe2890febb7efc66",
+      "sha256": "e3bcc6dd3507e0373c764ec4cc04098fa05b3b3047d9e62a16166f8c12df0fbc",
+      "bytes": 7146
+    },
+    {
+      "path": "iosapp/Sources/RealtimeView.swift",
+      "mode": "100644",
+      "gitBlob": "a43db3dc6912972b4ea9bc89df352fb5bf97c7d9",
+      "sha256": "c23863dd805d6e481fb5d5e919f6b90895efcef8ec8c22fb1f150ce45bc88264",
+      "bytes": 9119
+    },
+    {
+      "path": "iosapp/Sources/RulesView.swift",
+      "mode": "100644",
+      "gitBlob": "37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6",
+      "sha256": "8676d8b95c6bc753aa4234ac26759ae6153a67109d32d182b048d8dfcb4d1700",
+      "bytes": 16767
+    },
+    {
+      "path": "iosapp/Sources/SetupView.swift",
+      "mode": "100644",
+      "gitBlob": "05e390906fca195070781c58d51a116bb4493538",
+      "sha256": "e688b236fd93fe8f42e6959d0aa3f01dd491f62dd26f89571f4cc3730ef8800d",
+      "bytes": 21520
+    },
+    {
+      "path": "iosapp/Sources/VPNController.swift",
+      "mode": "100644",
+      "gitBlob": "cbb5566f99619ab3cad5d91ae2a7b59719826448",
+      "sha256": "85fd952f8fc4b6cd75249f8947ae50edd1c3cc25ceddbd193ac20b9f271cc4f7",
+      "bytes": 2116
+    },
+    {
+      "path": "iosapp/Sources/WebPreview.swift",
+      "mode": "100644",
+      "gitBlob": "2946ca532c3fa42b8802d4ae04ab06a94b75a96b",
+      "sha256": "f2e705d4340dff8c76c0873fc6acccfa890465904b6c561dbc1690c4f50314fe",
+      "bytes": 1550
+    },
+    {
+      "path": "iosapp/UITests/HTTrailFullStackUITests.swift",
+      "mode": "100644",
+      "gitBlob": "91671fde524fc9cc038cfd9cca87952dab00cf76",
+      "sha256": "6214fd856ca7dcddafe8943f5c525dbe85d4ba3f86a0330197aa98e1c6f01a01",
+      "bytes": 16051
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "mode": "100644",
+      "gitBlob": "3c64dd1a98a3972428cbb3bdb74a0fbb502a4a16",
+      "sha256": "04f5d450874437e37338ac2aa671d75167b0a5908eb2509b2681e4f767e3b4b8",
+      "bytes": 18096
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "mode": "100644",
+      "gitBlob": "df8c5ce917c6dc5f371ee83e6a822c23e86be083",
+      "sha256": "2a4935723302a3f960aa0c2aa48119f3a7f072f53d6eaa9e70957e7529e533c3",
+      "bytes": 4415
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "mode": "100644",
+      "gitBlob": "fdf1a56c059c0c1a9a2748d842744993d1bc870b",
+      "sha256": "4a55de3c387d1bfbd3171a5e44dd7a22877998f488ed724b2a134746d20d5c77",
+      "bytes": 6953
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "mode": "100644",
+      "gitBlob": "be5ecd24d3bee92b1cd52b24f40342f71f8170e6",
+      "sha256": "c1c964e6861e1b0c67a1f84b9a59f3ef793bca3a865326ca8709cb7aec207b2e",
+      "bytes": 25071
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "mode": "100644",
+      "gitBlob": "472ec739bf56f7d2ed917c3f9ea97568d0ca9df0",
+      "sha256": "878b63bc0bdfbfae914f92247d32e21c63e5edaa1cde7fbdbeeab0273926ce63",
+      "bytes": 11839
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "mode": "100644",
+      "gitBlob": "d5da56f37b07dfe84d0bbc4331c513d031e5fd57",
+      "sha256": "5724270386d80175b2a23644f0c01a0f562521aaffdc05e60e68254f52db1d4d",
+      "bytes": 1630
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "mode": "100644",
+      "gitBlob": "1415441a34f6a0b0295a4fe3733e1961aa2966eb",
+      "sha256": "6e25967944846e88293d7e1d0e767ea609827a26fb065a4c698750bafa191643",
+      "bytes": 255
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "mode": "100644",
+      "gitBlob": "964e6c1c91571773bc36fd3db55d3e377494a2ab",
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2",
+      "bytes": 3847
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "mode": "100644",
+      "gitBlob": "db7f04b2d9806fb4e855407e977ec8cded0b5d8f",
+      "sha256": "ec22fe60629dba15ea552b049606bea291e79db52d9e42ca3e12b1fbd2a33779",
+      "bytes": 2205
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "mode": "100644",
+      "gitBlob": "b554ad7c3b3e307297f9e80aff15f2127d430d75",
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38",
+      "bytes": 10394
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "mode": "100644",
+      "gitBlob": "c98e106489490a8888edab39abe26060ab970082",
+      "sha256": "4701efe0e18b2e3467ad4ec4da30bfdd63b0d3dcff1b7a3c45444271fab82521",
+      "bytes": 17223
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "mode": "100644",
+      "gitBlob": "f615dc2726b832aa7bc338210e810f3a939840c8",
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d",
+      "bytes": 8958
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "mode": "100644",
+      "gitBlob": "96985a0efc72215887ace110c832c4f57b937b76",
+      "sha256": "18a0d08aba041868c2d43a115cf57410c2984e67e00e94695ef61462e95d5dc7",
+      "bytes": 6513
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "mode": "100644",
+      "gitBlob": "f23e4bf0c875263ace50b172413a5fe92fb3ba42",
+      "sha256": "4bc3dad9f1fe3449d9436dd8240b7665272d36ed6291de69c5ec0b93cb20f7c2",
+      "bytes": 3629
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "mode": "100644",
+      "gitBlob": "ceb2b898802827d7f87246f99e97772ee3672e61",
+      "sha256": "7d9f48789aa62d5201792805c6eb940ead59ff36dd946314d7d7c5ba9e5409cd",
+      "bytes": 494
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "mode": "100644",
+      "gitBlob": "645554d05030564eaa5f1c7dbdf076d6bab510cf",
+      "sha256": "5fce5201c1a02c429bfb063ecf07e5d3d47bf168124c8e1651a3237f6a59535a",
+      "bytes": 1053
+    },
+    {
+      "path": "iosapp/project.remote.yml",
+      "mode": "100644",
+      "gitBlob": "a0802e1e53b52ec9137524a082a41e8d67502afc",
+      "sha256": "d85f0c4d60f10f1749c4c34251ac92d2b4cc47fd18c8afd22d70eccb2ef79ed1",
+      "bytes": 10628
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "mode": "100644",
+      "gitBlob": "044dbd71a4e1b38d78c4e04f50797d52ed36f5ed",
+      "sha256": "0f9f2d63086a59565977fdd3a633e529d498ab527770d217f84fecdf0ec6f15d",
+      "bytes": 4793
+    },
+    {
+      "path": "iosapp/project.yml",
+      "mode": "100644",
+      "gitBlob": "062f87ce27d057524577d82b7f2de16b5bde68ed",
+      "sha256": "0dbb9bd4157b65ab6090f92dedf603d2bd9b999c0426a72999ee8855519c0924",
+      "bytes": 16084
+    }
+  ],
+  "targetIOS": [
+    {
+      "path": "iosapp/CLAUDE.md",
+      "mode": "100644",
+      "gitBlob": "3f18ecd602da52cf049c0a0f36733746810cd2a9",
+      "sha256": "03353427159a7e47633d55a42f67547c337148d4f8d55494730182f3e5d8c10a",
+      "bytes": 6605
+    },
+    {
+      "path": "iosapp/HTTrailiOS.entitlements",
+      "mode": "100644",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "mode": "100644",
+      "gitBlob": "fb79c4ad163600207bf886c47c8858736ca14d4d",
+      "sha256": "f4f55540b90b1c868983b88e15ed5f9ce71a51638682d43a0f61ea2cbae80110",
+      "bytes": 23382
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift",
+      "mode": "100644",
+      "gitBlob": "c9f61d5569ba16d596504f0eb3bf709f3d8187e5",
+      "sha256": "f9028ca26628236aed65d48fb638e1485d1d5c3e665fb448a36d615e12770d49",
+      "bytes": 3412
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "mode": "100644",
+      "gitBlob": "23712b845ab474c0709c6feba2ff6649c7796953",
+      "sha256": "9ecf839fa57484ce8c435bcfe91189b62321da53639abe6c27c647e3a7a97120",
+      "bytes": 10902
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineHumanDetectionService.swift",
+      "mode": "100644",
+      "gitBlob": "6974e3d36415a9c048be900c82fb9585773b1b86",
+      "sha256": "af445c9342b55025a52ae8e10ce6201132808954ab8d122668732366a4137c72",
+      "bytes": 3646
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineInspectionEvidence.swift",
+      "mode": "100644",
+      "gitBlob": "8a9c0ede9721323b2e590b3bafb002bf00df018e",
+      "sha256": "6dcda5724e4f408602512ec6c22e33c385248b64079ce51fbc53993fa1719fe4",
+      "bytes": 13075
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "mode": "100644",
+      "gitBlob": "45d53e730b87b805c415362180f3abc921836a20",
+      "sha256": "07d84bb237e3eee6d941f5d1020acf7f12948d361494d06435f80adc367bea9d",
+      "bytes": 7372
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeAssets.swift",
+      "mode": "100644",
+      "gitBlob": "c634d06c3d197872a05b75c2ca312e6ca31c9f7e",
+      "sha256": "46b97ea0c6bce60373e5afb63ee184ee23eaef6da2bca702e069038ffe0ced8a",
+      "bytes": 7477
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "mode": "100644",
+      "gitBlob": "6da8440e759cd1d6d8740a6d6571a7fa37a47abb",
+      "sha256": "e701c10cb22d952dc5045458ed21b7cc2bf46d703480eb8c8e34d49039a5b6fc",
+      "bytes": 2678
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "mode": "100644",
+      "gitBlob": "203c2efa1443c756de61bf2bdbd57859a72f3869",
+      "sha256": "d2be2195e67e91087a1b81a8fa888922e25e768ca797f5eddcef33d5ef8e091a",
+      "bytes": 5170
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelinePersonCropPreprocessor.swift",
+      "mode": "100644",
+      "gitBlob": "f00c604c05ae2e9dd73cd9e4a1461b043f0635b1",
+      "sha256": "32475ec2f7b3f25bb51718b71f2c1c1697bdc9c14c37dbd423805b5c8c89d74e",
+      "bytes": 6556
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "mode": "100644",
+      "gitBlob": "d2d24cce1dca0d577a335d7abaa9acc7e1617c36",
+      "sha256": "53965c1ef86e2ad8ac53c6399015673564e7c6eafaa3ddc5259e34e7b406217c",
+      "bytes": 3199
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineYOLOXCore.swift",
+      "mode": "100644",
+      "gitBlob": "85c0c577172bf8eb64669a6302aed5e80457634a",
+      "sha256": "e666b423646484d5fbead37e50cbf093c8c6ab903a5cc8741e257c052fc39546",
+      "bytes": 10025
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift",
+      "mode": "100644",
+      "gitBlob": "9ad8e186384672dc40adabde6f7bdbf00d310c5e",
+      "sha256": "5fcc563e94cdcf25a769328aac89d0c10b25d3643320d80cac6de7c4970999c5",
+      "bytes": 1924
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json",
+      "mode": "100644",
+      "gitBlob": "269960e6f0d071d9cf4d05a03a593398beb918de",
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38",
+      "bytes": 59448
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json",
+      "mode": "100644",
+      "gitBlob": "89836424f6cbebd27f7afe990c3a7873fcd432be",
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+      "bytes": 4249
+    },
+    {
+      "path": "iosapp/Info.plist",
+      "mode": "100644",
+      "gitBlob": "f02ded189464ec925a464fd25249d68f08840ace",
+      "sha256": "4d65222c03df4c5e7dc1cde7bfd8eafdc6614b64397b73675844289e9a7d48b0",
+      "bytes": 2288
+    },
+    {
+      "path": "iosapp/PacketTunnel/ImageFilterProxyBridge.swift",
+      "mode": "100644",
+      "gitBlob": "55beb1eb97ab81dcc4b4ced53bd971d2066847be",
+      "sha256": "39d103147f13fe20d0231bb00046db66eb7f7f8356264cabf133aee1a1ace569",
+      "bytes": 13852
+    },
+    {
+      "path": "iosapp/PacketTunnel/Info.plist",
+      "mode": "100644",
+      "gitBlob": "dff72c99a31b11ed3119cd388c63305a73e9bda2",
+      "sha256": "b626785f9f4686770f21815f7890b5d9801ea260662dfcf7f805242e2a61f8f3",
+      "bytes": 1035
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnel.entitlements",
+      "mode": "100644",
+      "gitBlob": "90b55129b1665b705b0e0c0ac425109dd26dd467",
+      "sha256": "67b543aa138cf381ffb14fc9dc6004f72a98bf14c68119e7490136a4594a63a4",
+      "bytes": 430
+    },
+    {
+      "path": "iosapp/PacketTunnel/PacketTunnelProvider.swift",
+      "mode": "100644",
+      "gitBlob": "5521ee162257e0b8b4e0d79214bd11c652c02cad",
+      "sha256": "2ddc7017a7c55669efa58b77584d334cfd8496255b3021a34050f268c8eb308f",
+      "bytes": 15161
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "mode": "100644",
+      "gitBlob": "2e0749be09ec82fcbdf86203396b7c44b2a11ae2",
+      "sha256": "12476ba5a4543d346d8d23e34389cfc1c32becafa094d102955527deb1a30c31",
+      "bytes": 6947
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift",
+      "mode": "100644",
+      "gitBlob": "ea26c19f955ca0f2c6ab6308d3d15e0cfa50fdb7",
+      "sha256": "530790373a0029c11a1e2f00e84363f69b35cd13b730524347f0509686141166",
+      "bytes": 2334
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift",
+      "mode": "100644",
+      "gitBlob": "9a9b2a8eeda5297577d8a001170f03485664e811",
+      "sha256": "d20282143e2205e1b5bbc78674ad3ca73054b4e4f036f5b0104c19d63706d8a0",
+      "bytes": 456
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json",
+      "mode": "100644",
+      "gitBlob": "8157cb7e7fcda64616def52b3e12a5ea73552edd",
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8",
+      "bytes": 1796
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift",
+      "mode": "100644",
+      "gitBlob": "049faa5b8e86c73b1c63ef87deb8105d76120db6",
+      "sha256": "942f987d7799b3f155d12d1d0a06206df52bcb1be2d7228ce694642495213cf9",
+      "bytes": 6582
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift",
+      "mode": "100644",
+      "gitBlob": "8761a750a507647f6b05da7e94c8eaf34522b0e0",
+      "sha256": "b49a877c30e5879fa6e20650400b033ac65fde4952963ed63a6ed8d0dd929479",
+      "bytes": 1846
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift",
+      "mode": "100644",
+      "gitBlob": "4dd2e46cc4b8278587605a0cbff26e3741395dea",
+      "sha256": "a50ffb6ca76b5b3e4db7a8658dea471e420c38230f40318362d897f69c30c81d",
+      "bytes": 4128
+    },
+    {
+      "path": "iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift",
+      "mode": "100644",
+      "gitBlob": "d461c70727b41861066d12a9e82a13eb5a8a4523",
+      "sha256": "fc228e290246c371d4d473c682b222b7b66e9c9fbfef757cacbf6ddb85fe8d1b",
+      "bytes": 6743
+    },
+    {
+      "path": "iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "mode": "100644",
+      "gitBlob": "e1722d4d8f306a8b71b5163eac6268983c93c127",
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "bytes": 1432
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "mode": "100644",
+      "gitBlob": "02295207fbd4ecbc8cbbb5da7881c07c4fb4c514",
+      "sha256": "2aa47f76985f9a7825db837db5082653d22fef478d44a1812dfe2ee4c00b43e4",
+      "bytes": 6533
+    },
+    {
+      "path": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "mode": "100644",
+      "gitBlob": "243865897f1911659ea51b9fc3f7066dd3d2e66f",
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242",
+      "bytes": 4955
+    },
+    {
+      "path": "iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift",
+      "mode": "100644",
+      "gitBlob": "226817e59fc4aa302d4969ab618ae95ab1bde5bf",
+      "sha256": "872056e437fa4223409e25094de722b8635f3504cf44bb4f80b70d31f27604f3",
+      "bytes": 1774
+    },
+    {
+      "path": "iosapp/RemoteIntegration/App/ImageFilterTabHostView.swift",
+      "mode": "100644",
+      "gitBlob": "4e23323519bb3fc8e3d22a7b0a00bbe973ea12b2",
+      "sha256": "c1d5252abe18ee63fb11d634499ff8cba2753574dcdab870e03114efed1ae8c5",
+      "bytes": 1091
+    },
+    {
+      "path": "iosapp/RemoteIntegration/Extension/PacketTunnelProvider.swift",
+      "mode": "100644",
+      "gitBlob": "f7d8f6025a6844f7a7b6d08a7fcfb5b99f0cb563",
+      "sha256": "4724c49e317f9b6bfcb44826d857ebf2ac68872a1ce8f5fd1af40b7be02e480e",
+      "bytes": 1604
+    },
+    {
+      "path": "iosapp/RuntimeHost/RuntimeHostApp.swift",
+      "mode": "100644",
+      "gitBlob": "bb0e01110fd20d571f4caa5077fdd848dd06105c",
+      "sha256": "e9f626537ffc16f6c7f3197766606891c41cbc68a936ae369b5346f68d429927",
+      "bytes": 527
+    },
+    {
+      "path": "iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "mode": "100644",
+      "gitBlob": "526f9816b61374acfb4d49b38e5cdf68a1ea27ce",
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "bytes": 31299
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeCorpusReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "50a1aa51df5131a401937fbfb237d4071ce50643",
+      "sha256": "763d46aee27f3083b72c3d7a4974db739c38b9dfa08ca38e567fdee0ce94cabb",
+      "bytes": 9618
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeFailureProvenanceTests.swift",
+      "mode": "100644",
+      "gitBlob": "adb04f551fc1e7326645596c11092564a3940e19",
+      "sha256": "6cc607b68b5915231131e8dd062df4109de2ce2656fa3f20597efe6601e8ade0",
+      "bytes": 18684
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeOriginal240ReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "38e5778dc5fcad521637644f8bb0dc287e4d040f",
+      "sha256": "fd84b8ceb2460973dfce20d3a3af97efa7ad77a640ab251f135feb2f10ae4dc0",
+      "bytes": 11656
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "89a306f5e744a6af6ef58edd77e4ae4c437796c5",
+      "sha256": "1efde403e48cb0fe68a43947215747607ec5305ed975cc2a0b57776be382fec8",
+      "bytes": 14918
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "mode": "100644",
+      "gitBlob": "493f153299e7d842fd32fa746b01bee29c7deabf",
+      "sha256": "0cb3a096bc7e9ff6508ef59fcfbf40d63502c1b25ef3dd3812021eac184dddc9",
+      "bytes": 11284
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptExperimentSupport.swift",
+      "mode": "100644",
+      "gitBlob": "f977e2c7c9fb8955a2424b882e5fe0a3b1d5609b",
+      "sha256": "c31a5381d1b9cd5f19b71f7a0f49c70df664aa7a5196d7c4347b9f1a55ae6aad",
+      "bytes": 18725
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+      "mode": "100644",
+      "gitBlob": "0fac2f770701a1359a1ecf7eb9fc56d94af5ae8e",
+      "sha256": "7660fd8c42161ef14d6d7f8e2ff7d6c208f6d89bc27cd9d36e631140cbe71754",
+      "bytes": 20357
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "cbb2fc3f4ebece55bb0bfc2dfa649d4977feaa2a",
+      "sha256": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+      "bytes": 21802
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "mode": "100644",
+      "gitBlob": "e92ae7695a8f4ac9a1d49ce2de7d08357f47af65",
+      "sha256": "a5cb4fbc923a31f89dd58eb9c54f7cf809a90cef48b95146c4f8a443c2013f54",
+      "bytes": 8663
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCore.swift",
+      "mode": "100644",
+      "gitBlob": "433a0dca5f59f69e4d3ab2425f6c4dcd64fb5a23",
+      "sha256": "a59de80b1eb82f8a8dd89cd2ceeddeccf4992f844edd75fadd65667b43cedcea",
+      "bytes": 14110
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "mode": "100644",
+      "gitBlob": "a5fde7f70d16c3ef4074a5079773fbe56b6fc479",
+      "sha256": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+      "bytes": 6228
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXReferenceParity.swift",
+      "mode": "100644",
+      "gitBlob": "0ff037da8876afce7ac1e55d5d8a143826806c11",
+      "sha256": "762f3a4b4d841c04e0d6d449351ec72451ff25f82b754a19b691f5ea041f918a",
+      "bytes": 8190
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeAssetContractTests.swift",
+      "mode": "100644",
+      "gitBlob": "ce4eceb399ab75a80814b64f8e5437936c68a60c",
+      "sha256": "f7ca8e7e288f0c6711527adaf1c17ad982c6d26641827b8a69f447c37789c4bb",
+      "bytes": 5739
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "mode": "100644",
+      "gitBlob": "c7939605fcea423f424343522f4c8bd76595d277",
+      "sha256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "bytes": 36716
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeProductReplayTests.swift",
+      "mode": "100644",
+      "gitBlob": "e2b6e2681717e76bb304d15da1801bbecb75d936",
+      "sha256": "d68b66b6c959859e711ad98fd1067931ee3d55cc9a8260ed06375614e0c64561",
+      "bytes": 22723
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNudeNetDecoderTests.swift",
+      "mode": "100644",
+      "gitBlob": "7b3790e174f92587034fe72e528513ef011ac258",
+      "sha256": "c966c987d2ea74eed03c64465fecd195f2a9e2ad70717aadfe1c7c96fd9d7fd2",
+      "bytes": 4453
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelinePersonCropPreprocessorTests.swift",
+      "mode": "100644",
+      "gitBlob": "843e432602a643a214e6a5e05a86424791faca1c",
+      "sha256": "d75d1c0a5f3d7c0160438c666a33039c84102c66dd2000b267e26cef5406ae17",
+      "bytes": 14249
+    },
+    {
+      "path": "iosapp/Sources/App.swift",
+      "mode": "100644",
+      "gitBlob": "07154ee41b0fce6b2b1113278798b8dd7eebdc6e",
+      "sha256": "a1e8dae8a9df72356dcefc2701e4338a4af5cb033dd21a0ae809129bb33d073b",
+      "bytes": 13203
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "mode": "100644",
+      "gitBlob": "df8b22adf57978d55591d18b9e01e0026e4fa1ae",
+      "sha256": "27aecacf98f513a962dd8d24512d61baf3c36b21f893680714880576e412fc94",
+      "bytes": 175
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "mode": "100644",
+      "gitBlob": "9221102b4862d5175f926a526b38b620f986d018",
+      "sha256": "83c44bcb5c1aa590ea75fba30affe66af9d9dacd870b4eff026309b4c15739b5",
+      "bytes": 140570
+    },
+    {
+      "path": "iosapp/Sources/Assets.xcassets/Contents.json",
+      "mode": "100644",
+      "gitBlob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+      "sha256": "80b0b2e5ce5f42d06c9cea0234147e7f2bea58ef205c47ce3a82f0abe4b64465",
+      "bytes": 51
+    },
+    {
+      "path": "iosapp/Sources/CaptureSetupGateView.swift",
+      "mode": "100644",
+      "gitBlob": "abd703bba46a209bac4a5e13cbdcc9d55751e2fa",
+      "sha256": "249a8a49fe59debb8548beeaaeda9bb61efe19050a04c736c2042d1fbf33f2ae",
+      "bytes": 7197
+    },
+    {
+      "path": "iosapp/Sources/CaptureView.swift",
+      "mode": "100644",
+      "gitBlob": "3a9a6d9457c210b6b9e590e509f7566440fa3a2c",
+      "sha256": "7fbceee97fec14ceab3186fdfa4aacb25f65fc162e812c587dacd2633a9349c6",
+      "bytes": 31876
+    },
+    {
+      "path": "iosapp/Sources/ComposeView.swift",
+      "mode": "100644",
+      "gitBlob": "f8e3b761c5289eeeb139e79cca932c02b050cc7e",
+      "sha256": "f31c8c2c70707067b82f547e90406c73b0c910331ce48692ba7296f283105da1",
+      "bytes": 32141
+    },
+    {
+      "path": "iosapp/Sources/ImageFilterTabHostView.swift",
+      "mode": "100644",
+      "gitBlob": "08f6ab55e5183d75c7119b4eba643fda080421ff",
+      "sha256": "11cf99d844e76ce778518e00b400d0016d30e7ab321fba17f54f2faeb93f7d83",
+      "bytes": 4862
+    },
+    {
+      "path": "iosapp/Sources/PurelineRootConnectionView.swift",
+      "mode": "100644",
+      "gitBlob": "156474a2c300ddf8574822f9fe2890febb7efc66",
+      "sha256": "e3bcc6dd3507e0373c764ec4cc04098fa05b3b3047d9e62a16166f8c12df0fbc",
+      "bytes": 7146
+    },
+    {
+      "path": "iosapp/Sources/RealtimeView.swift",
+      "mode": "100644",
+      "gitBlob": "a43db3dc6912972b4ea9bc89df352fb5bf97c7d9",
+      "sha256": "c23863dd805d6e481fb5d5e919f6b90895efcef8ec8c22fb1f150ce45bc88264",
+      "bytes": 9119
+    },
+    {
+      "path": "iosapp/Sources/RulesView.swift",
+      "mode": "100644",
+      "gitBlob": "37cd9da6cef43ca1f35cd18ecc8a6a3b14121fd6",
+      "sha256": "8676d8b95c6bc753aa4234ac26759ae6153a67109d32d182b048d8dfcb4d1700",
+      "bytes": 16767
+    },
+    {
+      "path": "iosapp/Sources/SetupView.swift",
+      "mode": "100644",
+      "gitBlob": "05e390906fca195070781c58d51a116bb4493538",
+      "sha256": "e688b236fd93fe8f42e6959d0aa3f01dd491f62dd26f89571f4cc3730ef8800d",
+      "bytes": 21520
+    },
+    {
+      "path": "iosapp/Sources/VPNController.swift",
+      "mode": "100644",
+      "gitBlob": "cbb5566f99619ab3cad5d91ae2a7b59719826448",
+      "sha256": "85fd952f8fc4b6cd75249f8947ae50edd1c3cc25ceddbd193ac20b9f271cc4f7",
+      "bytes": 2116
+    },
+    {
+      "path": "iosapp/Sources/WebPreview.swift",
+      "mode": "100644",
+      "gitBlob": "2946ca532c3fa42b8802d4ae04ab06a94b75a96b",
+      "sha256": "f2e705d4340dff8c76c0873fc6acccfa890465904b6c561dbc1690c4f50314fe",
+      "bytes": 1550
+    },
+    {
+      "path": "iosapp/UITests/HTTrailFullStackUITests.swift",
+      "mode": "100644",
+      "gitBlob": "91671fde524fc9cc038cfd9cca87952dab00cf76",
+      "sha256": "6214fd856ca7dcddafe8943f5c525dbe85d4ba3f86a0330197aa98e1c6f01a01",
+      "bytes": 16051
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "mode": "100644",
+      "gitBlob": "3c64dd1a98a3972428cbb3bdb74a0fbb502a4a16",
+      "sha256": "04f5d450874437e37338ac2aa671d75167b0a5908eb2509b2681e4f767e3b4b8",
+      "bytes": 18096
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "mode": "100644",
+      "gitBlob": "df8c5ce917c6dc5f371ee83e6a822c23e86be083",
+      "sha256": "2a4935723302a3f960aa0c2aa48119f3a7f072f53d6eaa9e70957e7529e533c3",
+      "bytes": 4415
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "mode": "100644",
+      "gitBlob": "fdf1a56c059c0c1a9a2748d842744993d1bc870b",
+      "sha256": "4a55de3c387d1bfbd3171a5e44dd7a22877998f488ed724b2a134746d20d5c77",
+      "bytes": 6953
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "mode": "100644",
+      "gitBlob": "be5ecd24d3bee92b1cd52b24f40342f71f8170e6",
+      "sha256": "c1c964e6861e1b0c67a1f84b9a59f3ef793bca3a865326ca8709cb7aec207b2e",
+      "bytes": 25071
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "mode": "100644",
+      "gitBlob": "472ec739bf56f7d2ed917c3f9ea97568d0ca9df0",
+      "sha256": "878b63bc0bdfbfae914f92247d32e21c63e5edaa1cde7fbdbeeab0273926ce63",
+      "bytes": 11839
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "mode": "100644",
+      "gitBlob": "d5da56f37b07dfe84d0bbc4331c513d031e5fd57",
+      "sha256": "5724270386d80175b2a23644f0c01a0f562521aaffdc05e60e68254f52db1d4d",
+      "bytes": 1630
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "mode": "100644",
+      "gitBlob": "1415441a34f6a0b0295a4fe3733e1961aa2966eb",
+      "sha256": "6e25967944846e88293d7e1d0e767ea609827a26fb065a4c698750bafa191643",
+      "bytes": 255
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "mode": "100644",
+      "gitBlob": "964e6c1c91571773bc36fd3db55d3e377494a2ab",
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2",
+      "bytes": 3847
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "mode": "100644",
+      "gitBlob": "db7f04b2d9806fb4e855407e977ec8cded0b5d8f",
+      "sha256": "ec22fe60629dba15ea552b049606bea291e79db52d9e42ca3e12b1fbd2a33779",
+      "bytes": 2205
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "mode": "100644",
+      "gitBlob": "b554ad7c3b3e307297f9e80aff15f2127d430d75",
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38",
+      "bytes": 10394
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "mode": "100644",
+      "gitBlob": "c98e106489490a8888edab39abe26060ab970082",
+      "sha256": "4701efe0e18b2e3467ad4ec4da30bfdd63b0d3dcff1b7a3c45444271fab82521",
+      "bytes": 17223
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "mode": "100644",
+      "gitBlob": "f615dc2726b832aa7bc338210e810f3a939840c8",
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d",
+      "bytes": 8958
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "mode": "100644",
+      "gitBlob": "96985a0efc72215887ace110c832c4f57b937b76",
+      "sha256": "18a0d08aba041868c2d43a115cf57410c2984e67e00e94695ef61462e95d5dc7",
+      "bytes": 6513
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "mode": "100644",
+      "gitBlob": "f23e4bf0c875263ace50b172413a5fe92fb3ba42",
+      "sha256": "4bc3dad9f1fe3449d9436dd8240b7665272d36ed6291de69c5ec0b93cb20f7c2",
+      "bytes": 3629
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "mode": "100644",
+      "gitBlob": "ceb2b898802827d7f87246f99e97772ee3672e61",
+      "sha256": "7d9f48789aa62d5201792805c6eb940ead59ff36dd946314d7d7c5ba9e5409cd",
+      "bytes": 494
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "mode": "100644",
+      "gitBlob": "645554d05030564eaa5f1c7dbdf076d6bab510cf",
+      "sha256": "5fce5201c1a02c429bfb063ecf07e5d3d47bf168124c8e1651a3237f6a59535a",
+      "bytes": 1053
+    },
+    {
+      "path": "iosapp/project.remote.yml",
+      "mode": "100644",
+      "gitBlob": "a0802e1e53b52ec9137524a082a41e8d67502afc",
+      "sha256": "d85f0c4d60f10f1749c4c34251ac92d2b4cc47fd18c8afd22d70eccb2ef79ed1",
+      "bytes": 10628
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "mode": "100644",
+      "gitBlob": "044dbd71a4e1b38d78c4e04f50797d52ed36f5ed",
+      "sha256": "0f9f2d63086a59565977fdd3a633e529d498ab527770d217f84fecdf0ec6f15d",
+      "bytes": 4793
+    },
+    {
+      "path": "iosapp/project.yml",
+      "mode": "100644",
+      "gitBlob": "caa8ca0479a75394ccad7998933e405a1fd1960c",
+      "sha256": "072e087f2d3e928ec63457e555c400f7d44f55098edfecd71cb983b476f1c87a",
+      "bytes": 18990
+    }
+  ],
+  "payload": [
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "bytes": 23382,
+      "sha256": "f4f55540b90b1c868983b88e15ed5f9ce71a51638682d43a0f61ea2cbae80110"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "bytes": 7372,
+      "sha256": "07d84bb237e3eee6d941f5d1020acf7f12948d361494d06435f80adc367bea9d"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeAssets.swift",
+      "bytes": 7477,
+      "sha256": "46b97ea0c6bce60373e5afb63ee184ee23eaef6da2bca702e069038ffe0ced8a"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "bytes": 2678,
+      "sha256": "e701c10cb22d952dc5045458ed21b7cc2bf46d703480eb8c8e34d49039a5b6fc"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "bytes": 3199,
+      "sha256": "53965c1ef86e2ad8ac53c6399015673564e7c6eafaa3ddc5259e34e7b406217c"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineYOLOXCore.swift",
+      "bytes": 10025,
+      "sha256": "e666b423646484d5fbead37e50cbf093c8c6ab903a5cc8741e257c052fc39546"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineBalancedDomainPromptEmbeddings.json",
+      "bytes": 59448,
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Resources/PurelineNativeSourceManifest.json",
+      "bytes": 4249,
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankCandidateReplayTests.swift",
+      "bytes": 14918,
+      "sha256": "1efde403e48cb0fe68a43947215747607ec5305ed975cc2a0b57776be382fec8"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativePromptBankParityTests.swift",
+      "bytes": 11284,
+      "sha256": "0cb3a096bc7e9ff6508ef59fcfbf40d63502c1b25ef3dd3812021eac184dddc9"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeSceneResolutionDiagnosticTests.swift",
+      "bytes": 20357,
+      "sha256": "7660fd8c42161ef14d6d7f8e2ff7d6c208f6d89bc27cd9d36e631140cbe71754"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "bytes": 8663,
+      "sha256": "a5cb4fbc923a31f89dd58eb9c54f7cf809a90cef48b95146c4f8a443c2013f54"
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeAssetContractTests.swift",
+      "bytes": 5739,
+      "sha256": "f7ca8e7e288f0c6711527adaf1c17ad982c6d26641827b8a69f447c37789c4bb"
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeProductReplayTests.swift",
+      "bytes": 22723,
+      "sha256": "d68b66b6c959859e711ad98fd1067931ee3d55cc9a8260ed06375614e0c64561"
+    },
+    {
+      "path": "iosapp/project.yml",
+      "bytes": 18990,
+      "sha256": "072e087f2d3e928ec63457e555c400f7d44f55098edfecd71cb983b476f1c87a"
+    },
+    {
+      "path": "scripts/pureline_native_assets.py",
+      "bytes": 10056,
+      "sha256": "fe5cfb98e128cc6b8e0926e45f86e35ee1527fedef33a19b702f63ef3742441f"
+    },
+    {
+      "path": "scripts/test_pureline_native_assets.py",
+      "bytes": 4218,
+      "sha256": "29db26e20cfb6f90b3144980e51b557bcf95eb63e9bc37cc5db8e8ec33a98218"
+    },
+    {
+      "path": "tools/native-models/stage_native_product_formats.py",
+      "bytes": 5503,
+      "sha256": "55f3640ce5dab2784a7def9ad17f80c9196e2c1d9488483438736df4bf656a2e"
+    }
+  ],
+  "sourceArchiveSHA256": "737add8b7b53c5b99c3b1e58dcd32b6d967aa5bbf6bcf79a84ec7545cab723f0",
+  "sourceArchiveBytes": 65652,
+  "generatedInfoExceptionGitBlob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "noModelInference": true
+}

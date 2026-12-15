@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "check_type": true,
+  "strict_mode": true,
+  "data_prop": true,
+  "unchanged_computation_sha256_excluding_only_intermediate_value_info": "0813e7e512d80f3a37340ecd62ccb346fb311e14d19d1e99704174abd8f85e73",
+  "source_model_unchanged": true,
+  "shape_proofs": [
+    {
+      "expand_node": "/Expand",
+      "expand_output": "/Expand_output_0",
+      "shape_node": "/Shape",
+      "shape_source_tensor": "/visual/trunk/head/fc/Gemm_output_0",
+      "shape_source_descriptor": {
+        "name": "/visual/trunk/head/fc/Gemm_output_0",
+        "dtype": 10,
+        "shape": [
+          1,
+          512
+        ],
+        "bytes": 1024
+      },
+      "expand_data_descriptor": {
+        "name": "/Clip_output_0",
+        "dtype": 10,
+        "shape": [
+          1,
+          1
+        ],
+        "bytes": 2
+      },
+      "raw_output_descriptor": null,
+      "onnx_inferred_descriptor": {
+        "name": "/Expand_output_0",
+        "dtype": 10,
+        "shape": [
+          1,
+          512
+        ],
+        "bytes": 1024
+      },
+      "proved_descriptor": {
+        "name": "/Expand_output_0",
+        "dtype": 10,
+        "shape": [
+          1,
+          512
+        ],
+        "bytes": 1024
+      },
+      "expand_schema_since_version": 13,
+      "type_proof": "Expand preserves its input type parameter T",
+      "dimension_proof": "Exact multidirectional broadcast with full Shape of statically known input",
+      "metadata_only": true
+    }
+  ],
+  "descriptor_additions_only": [
+    "/Expand_output_0"
+  ],
+  "model_sessions": 0,
+  "model_calls": 0
+}

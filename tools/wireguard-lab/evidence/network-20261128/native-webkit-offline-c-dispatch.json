@@ -1,0 +1,18 @@
+[
+  {
+    "action": "build",
+    "started_utc": "2026-11-28T23:47:15.395829+00:00",
+    "finished_utc": "2026-11-28T23:47:32.511889+00:00",
+    "exit": 0,
+    "stdout": "{\"action\": \"build\", \"passed\": true, \"receipt\": \"/mnt/development/projects/pureline-network-20261128/tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-build-c.json\"}\n",
+    "stderr": ""
+  },
+  {
+    "action": "controls",
+    "started_utc": "2026-11-28T23:47:32.512752+00:00",
+    "finished_utc": "2026-11-28T23:47:57.358049+00:00",
+    "exit": 1,
+    "stdout": "{\"action\": \"controls\", \"passed\": false, \"receipt\": \"/mnt/development/projects/pureline-network-20261128/tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-controls-c.json\"}\n",
+    "stderr": ""
+  }
+]

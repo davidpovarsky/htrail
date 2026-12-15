@@ -1,0 +1,196 @@
+{
+  "browser_passed": false,
+  "causal_fix_claim": false,
+  "cleanup_passed": true,
+  "collection_complete": true,
+  "collection_failure": null,
+  "finished_utc": "2026-11-30T12:32:51.315081+00:00",
+  "host_guard_failure": null,
+  "max_sampled_memory_current": 957308928,
+  "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+  "min_host_available": 2423050240,
+  "model_stage_executions": {
+    "mobileCLIP2": 82,
+    "nudeNetFullImage": 82,
+    "nudeNetPersonCrops": 82,
+    "personDetection": 82
+  },
+  "native_shutdown": {
+    "close_errors": 0,
+    "close_exception_count": 0,
+    "connections_end": 0,
+    "connections_start": 1,
+    "diagnostic_events": [],
+    "diagnostic_events_dropped": 0,
+    "elapsed_ms": 2,
+    "epoch_id": "c4767c2e96834273a92bf2b15778b6a6",
+    "handler_tasks_cancelled": 1,
+    "known_server_closed_streams": 0,
+    "listeners_closed": 2,
+    "loop_running": true,
+    "native_server_joins_completed": 1,
+    "native_server_joins_requested": 1,
+    "native_servers": 1,
+    "native_stream_api_wait_is_noop": true,
+    "native_stream_api_waits_completed": 1,
+    "native_stream_api_waits_requested": 1,
+    "native_streams": 1,
+    "native_waits_completed": 2,
+    "native_waits_requested": 2,
+    "pending_tasks": 0,
+    "phase": "stopped",
+    "pid": 159333,
+    "schema": 1,
+    "started_unix": 1796041837.999799,
+    "state_observation_errors": 0,
+    "success": true,
+    "utc": "2026-11-30T12:32:51.101020+00:00",
+    "wait_errors": 0
+  },
+  "navigations": [
+    {
+      "audit": {
+        "activeImages": 62,
+        "activeImagesLoaded": 62,
+        "displayedActiveImages": 61,
+        "displayedActiveImagesLoaded": 61,
+        "firstContentfulPaintMs": 1072,
+        "firstVisibleImageObservedMs": 3346
+      },
+      "classification": "content_checks_passed",
+      "collection_failure": null,
+      "elapsed_ms": 70933.78496170044,
+      "finished_utc": "2026-11-30T12:31:59Z",
+      "navigation_status": 200,
+      "passed": true,
+      "repeat": 1,
+      "started_utc": "2026-11-30T12:30:48Z",
+      "timed_out": false
+    },
+    {
+      "audit": {
+        "activeImages": null,
+        "activeImagesLoaded": null,
+        "displayedActiveImages": null,
+        "displayedActiveImagesLoaded": null,
+        "firstContentfulPaintMs": null,
+        "firstVisibleImageObservedMs": null
+      },
+      "classification": "navigation_not_committed",
+      "collection_failure": "navigation_not_committed",
+      "elapsed_ms": 50009.71698760986,
+      "finished_utc": "2026-11-30T12:32:49Z",
+      "navigation_status": null,
+      "passed": false,
+      "repeat": 2,
+      "started_utc": "2026-11-30T12:31:59Z",
+      "timed_out": true
+    }
+  ],
+  "pipeline_totals": {
+    "cacheHits": 0,
+    "totalAllowed": 80,
+    "totalBlurred": 2,
+    "totalInspected": 82,
+    "totalReplaced": 0
+  },
+  "previous_public8_outcomes_modified": false,
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "schema": 1,
+  "source": "58f11f3551b9acc1ba46d89d0819316832084d7f",
+  "started_utc": "2026-11-30T12:30:36.485428+00:00",
+  "terminal": {
+    "cgroup_absent": true,
+    "mac": {
+      "all_owned_absent": true,
+      "browser": {
+        "owned_pid_absent": true,
+        "pid": 22387,
+        "start_receipt_sha256": "290b6e026046a4c8bb80c5a0a66aa0a63554a29a6941fdb6910d98db9d24fa04"
+      },
+      "phase": "wkfull29-05-wikipedia",
+      "preexisting_oracle_carrier_modified": false,
+      "rows": [
+        {
+          "already_absent": false,
+          "identity_sha256": "45aae13a41d35b0eaddbddb64e4ecd4e727065bd6f4d8675b2dbfd0990fa0261",
+          "label": "relay",
+          "owned_pid_absent": true,
+          "phase": "wkfull29-05-wikipedia",
+          "pid": 22289,
+          "signal_sent": true
+        },
+        {
+          "already_absent": false,
+          "identity_sha256": "b2d92de6b284ae5021669fd842f7868f5347ed93699266dadd6e9f425dfbc836",
+          "label": "proxy",
+          "owned_pid_absent": true,
+          "phase": "wkfull29-05-wikipedia",
+          "pid": 22290,
+          "signal_sent": true
+        }
+      ],
+      "schema": 1,
+      "utc": "2026-11-30T12:35:11.934449+00:00"
+    },
+    "oracle_owned_pid": 159333,
+    "oracle_pid_absent": true,
+    "production_after": {
+      "ActiveState": "active",
+      "MainPID": "2286638",
+      "MemoryCurrent": "691081216",
+      "NRestarts": "2",
+      "SubState": "running",
+      "start_ticks": 743462794
+    },
+    "production_identity_unchanged": true,
+    "state": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "unit": "pureline-acceptance-wkfull29-05-wikipedia.service",
+    "utc": "2026-11-30T12:35:11.934449+00:00"
+  },
+  "transport": {
+    "image_allow": 65,
+    "image_blur": 1,
+    "image_mime_corrected": 53,
+    "image_pipeline_failure": 2,
+    "image_pipeline_failure_reason_inspection_timeout": 1,
+    "image_pipeline_failure_reason_worker_failure": 1,
+    "image_replace": 2,
+    "streamed_nonimage": 10,
+    "transport_errors": 1
+  },
+  "transport_recent_errors": [
+    {
+      "category": "connection_closed",
+      "event": "http_error",
+      "protocol": "h2",
+      "side": "none",
+      "stage": "request",
+      "transport": "tcp",
+      "utc": "2026-11-30T12:32:49+00:00"
+    },
+    {
+      "category": "other",
+      "event": "connect_error",
+      "protocol": "unknown",
+      "side": "upstream",
+      "stage": "connect",
+      "transport": "tcp",
+      "utc": "2026-11-30T12:32:49+00:00"
+    },
+    {
+      "category": "other",
+      "event": "http_error",
+      "protocol": "h2",
+      "side": "none",
+      "stage": "request",
+      "transport": "tcp",
+      "utc": "2026-11-30T12:32:49+00:00"
+    }
+  ],
+  "unit_memory_peak": 960802816,
+  "worker_module_failures": {
+    "worker-0/image-filter-summary.json": {},
+    "worker-1/image-filter-summary.json": {}
+  }
+}

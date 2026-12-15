@@ -1,0 +1,61 @@
+{
+  "source_state": "committed",
+  "source_commit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "scope": "Fullnative41+240, supplementalYOLOX onlyafterbothemptynativepasses; existingthresholds/fixedbank;test-only",
+  "started_utc": "2026-11-28T23:33:30.608998+00:00",
+  "phases": [
+    {
+      "name": "generate",
+      "exit_code": 0,
+      "elapsed_seconds": 0.138,
+      "command": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate"
+      ]
+    },
+    {
+      "name": "runtime",
+      "exit_code": 0,
+      "elapsed_seconds": 166.057,
+      "command": [
+        "xcodebuild",
+        "-project",
+        "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/HTTrailiOS.xcodeproj",
+        "-scheme",
+        "HTTrailRuntimeTests",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Full/SourcePackages",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-skipPackageUpdates",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+        "-jobs",
+        "4",
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "-collect-test-diagnostics",
+        "never",
+        "-resultBundlePath",
+        "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-yolox-candidate-v2-ff3db5b/Runtime.xcresult",
+        "-only-testing:HTTrailRuntimeTests/NativeYOLOXContractTests",
+        "-only-testing:HTTrailRuntimeTests/PurelineNativeCoverageTests",
+        "-only-testing:HTTrailRuntimeTests/NativeYOLOXCandidateReplayTests/testSupplementalYOLOXAfterNativeFacesOnAllFrozen41AndOriginal240",
+        "test"
+      ]
+    }
+  ],
+  "generated_info_git_blob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "rows_observed": 281,
+  "candidate_sha256": "4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11",
+  "quality_passed": true,
+  "outcome": "PASS",
+  "finished_utc": "2026-11-28T23:36:22.004237+00:00",
+  "disk_after": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 414312072  21454704    96% 6360058 214547040    3%   /System/Volumes/Data\n"
+}

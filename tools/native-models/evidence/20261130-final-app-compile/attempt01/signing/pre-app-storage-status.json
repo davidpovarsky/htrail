@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "host": "scaleway-mac",
+  "at": "2026-11-30T12:45:58.632668+00:00",
+  "available_bytes": 2814025728,
+  "level": "urgent",
+  "warning_bytes": 107374182400,
+  "urgent_bytes": 53687091200,
+  "aspirational_bytes": 214748364800,
+  "active_managed_jobs": 0,
+  "last_maintenance": {
+    "state": "completed",
+    "at": "2026-11-30T12:35:44.731599+00:00",
+    "dry_run": false,
+    "before_bytes": 4082753536,
+    "after_bytes": 3520925696,
+    "net_bytes": -561827840,
+    "actions": 0,
+    "dedup": {
+      "category": "products",
+      "files": 0,
+      "logical_bytes": 0,
+      "skipped_errors": 0,
+      "inventory": {
+        "directories_scanned": 40177,
+        "directories_pending": 42520,
+        "indexed_files": 1162,
+        "generation": 3,
+        "complete": false
+      }
+    },
+    "errors": [],
+    "seconds": 119.62,
+    "details": []
+  }
+}

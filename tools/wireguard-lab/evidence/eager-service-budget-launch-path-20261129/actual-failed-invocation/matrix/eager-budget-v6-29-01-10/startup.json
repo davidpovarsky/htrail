@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-11-29T03:56:12.786385+00:00",
+  "host_before_start": {
+    "monotonic": 7451644.595574906,
+    "mem_available_bytes": 3752972288,
+    "mem_total_bytes": 12506689536,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294889472,
+    "memory_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.03,
+        "avg300": 0.21,
+        "total": 4184148853
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.01,
+        "avg300": 0.16,
+        "total": 3107364209
+      }
+    }
+  },
+  "passed": false,
+  "exit_code": 1,
+  "stdout_bytes": 0,
+  "stderr_bytes": 506,
+  "error_class": "RuntimeError",
+  "owned_unit_cleanup": {
+    "already_stopped": true,
+    "after": {
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryCurrent": "[not set]",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "TasksCurrent": "[not set]",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": ""
+    }
+  },
+  "finished_utc": "2026-11-29T03:56:12.947318+00:00"
+}

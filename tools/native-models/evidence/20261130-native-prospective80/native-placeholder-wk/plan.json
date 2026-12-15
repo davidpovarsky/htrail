@@ -1,0 +1,15 @@
+{
+  "fixtures": [
+    {
+      "label": "native-placeholder",
+      "path": "/Users/m1/builds/pureline-placeholder-calibration-20261130/native-placeholder.svg",
+      "sha256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9",
+      "mime": "image/svg+xml",
+      "width": 640,
+      "height": 400,
+      "background": "white",
+      "repeats": 2,
+      "retainPixels": true
+    }
+  ]
+}

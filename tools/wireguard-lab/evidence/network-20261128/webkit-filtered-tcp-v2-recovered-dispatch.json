@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "started_at": "2026-11-28T20:56:02.554025+00:00",
+  "phase": {
+    "schema": 1,
+    "kind": "candidate",
+    "generation": "tcp-v2-recovery-browser",
+    "unit": "pureline-acceptance-tcp-v2-recovery-browser.service",
+    "phase": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/tcp-v2-recovery-browser",
+    "runtime": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/tcp-v2-recovery-browser/runtime",
+    "runtime_manifest": "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120",
+    "base_port": 18720,
+    "http3_mode": "tcp",
+    "config_sha256": "5cb553a4c5844cf0f33026c65a66b4bd7cabb41947abc0a93004fa7a9cf4e22d",
+    "source": "54070a8b68aae0ff709d0cc74414c9f93d55cafb",
+    "cpu_quota_percent": 150,
+    "memory_max_bytes": 2147483648,
+    "started_at": "2026-11-28T20:45:43.635969+00:00"
+  },
+  "cache_state": "server cache warmed by completed Chromium acceptance and the two recovery controls; fresh nonpersistent WebKit store for repeat 1",
+  "route": "actual encrypted WireGuard, interhost frames over pinned SSH/TCP carrier; scoped native WebKit HTTP CONNECT proxy, TCP only",
+  "exit": 124,
+  "finished_at": "2026-11-28T21:14:36.194704+00:00",
+  "failure": "TimeoutExpired"
+}

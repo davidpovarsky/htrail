@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-11-30T11:25:41.167517+00:00",
+  "input_manifest_sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "plan_sha256": "0051c3a99e96b8f468506eb1159f3b4c3d70adbf8e8a4e14048ecc5e24edf865",
+  "public_inputs_verified": 80,
+  "plan_valid": true,
+  "preflight_valid": true,
+  "actual_sessions": 0,
+  "actual_forwards": 0,
+  "independent_source_reviewer": "/root/remote_performance",
+  "review_result": "No blocking defect: ordered80/40+40 projection,29runtime hashes, byte-identical observer, unchanged valid-positive/placeholder rules and bounded3043 ORT/80YuNet maxima verified.",
+  "prior_strict_regression_gate": "FAILED retained; no reinterpretation",
+  "candidate_predictions_so_far": 0
+}

@@ -1,0 +1,18 @@
+{
+  "source-plan.json": {
+    "bytes": 50559,
+    "sha256": "63982882bc07cc90b309b30222703db7dfb716c3665ea01b570cddd76b5d832f"
+  },
+  "source-57bcbb8.tar.gz": {
+    "bytes": 65652,
+    "sha256": "737add8b7b53c5b99c3b1e58dcd32b6d967aa5bbf6bcf79a84ec7545cab723f0"
+  },
+  "fourth34.tar.gz": {
+    "bytes": 7605924,
+    "sha256": "e7f3e8b1d2355c34a4b8d494346a04498aef294cccddeaf6b3477e7d605e97ca"
+  },
+  "qualified-v2-reference.json": {
+    "bytes": 806053,
+    "sha256": "4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11"
+  }
+}

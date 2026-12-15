@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "selected_physical_device_availability_inventory",
+  "observed_at_utc": "2026-11-30T15:02:43.8718791Z",
+  "source": "Retained read-only SentinelX result from an already authorized, connected Windows workstation",
+  "prior_mac_inventory": {
+    "scope": "Scaleway Mac only; existing retained native evidence",
+    "available_physical_device_found": false,
+    "windows_included_in_that_prior_inventory": false,
+    "new_mac_query_for_this_receipt": false
+  },
+  "windows_inventory": {
+    "platform": "Windows 11",
+    "ipad_related_present_bluetooth_audio_component_records": 7,
+    "all_returned_component_statuses": "OK",
+    "all_returned_configuration_error_codes": 0,
+    "distinct_physical_device_count_determined": false,
+    "hardware_model_determined": false,
+    "apple_usb_endpoint_enumerated": false,
+    "existing_application_names_checked_on_path": [
+      "idevice_id.exe",
+      "ideviceinfo.exe",
+      "pymobiledevice3.exe",
+      "tidevice.exe",
+      "ios.exe"
+    ],
+    "matching_application_names_found_on_path": [],
+    "apple_ipod_service_name_matches": ["iPod Service"],
+    "trusted_development_pairing_observed": false,
+    "developer_mode_observed": false,
+    "usable_development_route_verified": false
+  },
+  "interpretation": [
+    "Seven Bluetooth/audio component records do not mean seven physical devices.",
+    "PnP presence and display-name matches do not establish a live usable Apple development connection or identify the hardware generation.",
+    "No Apple USB endpoint was enumerated in this observation. The PATH lookup does not inventory every installed application.",
+    "Trusted development pairing and Developer Mode remain unverified, not proven absent.",
+    "The observations do not establish that the user lacks an iPad."
+  ],
+  "qualification": {
+    "actual_physical_device_acceptance_performed": false,
+    "build_602_physically_qualified_by_this_inventory": false,
+    "latest_source_physically_qualified_by_this_inventory": false,
+    "physical_acceptance_gate": "open"
+  },
+  "actions": {
+    "inventory_was_read_only": true,
+    "new_remote_queries_to_prepare_this_receipt": 0,
+    "pairing_unlock_installation_permission_changes": 0,
+    "app_launches_builds_device_tests": 0,
+    "tester_messages": 0
+  },
+  "privacy": {
+    "workstation_display_name_omitted": true,
+    "host_id_omitted": true,
+    "serial_udid_usb_identifiers_omitted": true
+  }
+}

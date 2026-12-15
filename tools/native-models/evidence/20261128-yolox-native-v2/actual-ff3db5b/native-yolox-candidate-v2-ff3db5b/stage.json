@@ -1,0 +1,45 @@
+{
+  "source_commit": "ff3db5b7eba834561c8d8fda633e21d957701ce8",
+  "previous_source_commit": "97e8f20e0c2a08c1286af355e1f790fbb72dc10f",
+  "staged_utc": "2026-11-28T23:32:12.667037+00:00",
+  "verified_ios_files": 81,
+  "files": [
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "sha256": "7f71367ab2ae3cb2ca6f848e94af815872d3b0307ab9247814e26e10d3a49f53",
+      "old_blob": "cf976ed3b65eaeb9a4b6a1664bda01026fedea69",
+      "new_blob": "a34bc4fa15c6b51109a7d0fbd39664104edc644b"
+    },
+    {
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeInferenceDriver.swift",
+      "sha256": "0c5147bc2519ec088d728b96cb2d149efc46126b7e7131ee0c0b04124bbe59e2",
+      "old_blob": "b1e16e86cca9f942caa4323a3642f9720e50f46e",
+      "new_blob": "25ae6d1c926c7cf79d8135fabe495bc02b7ca560"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "sha256": "239e1b8c3fb18b65ade19115b11ba08005162214910b428f65564facd8f84803",
+      "old_blob": "be29199636638dbad7087a79e8815ed7bc988a35",
+      "new_blob": "cbb2fc3f4ebece55bb0bfc2dfa649d4977feaa2a"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "sha256": "0830edc82b6b3b96a98d3280209e2321ee035f9da8da2b11d4c7ef4ac3faad54",
+      "old_blob": "9987b8b8a54cef1b42fa33901458f63a28d503cc",
+      "new_blob": "67f1405234f99086a94231851d47556e54847a7a"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "sha256": "79c0e0db68f5782a8f2b03c2fd84b91db8a9cccb0b15c4bcff38a7a6fd470c81",
+      "old_blob": "cd3fa8d033eb2404472ad579c664dfd87ee008bc",
+      "new_blob": "a5fde7f70d16c3ef4074a5079773fbe56b6fc479"
+    },
+    {
+      "path": "iosapp/RuntimeTests/PurelineNativeCoverageTests.swift",
+      "sha256": "495912dc3d4a6b4d45d399750c217d3800b8cae034ded3a0e9e52e34b1e11f56",
+      "old_blob": "deea2a17ccc4116858a7c4b50dc91176b0f61481",
+      "new_blob": "c7939605fcea423f424343522f4c8bd76595d277"
+    }
+  ],
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 416662596  19104180    96% 6411696 191041800    3%   /System/Volumes/Data\n"
+}

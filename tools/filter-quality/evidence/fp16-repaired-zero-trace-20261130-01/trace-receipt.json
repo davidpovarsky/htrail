@@ -1,0 +1,2543 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-30T12:21:03.435041+00:00",
+  "plan_sha256": "4b8fd6a33eeec9c4b6031959d0b520a6afffb4b23aa6383dad1b4988eddcc5c0",
+  "source_graph_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "instrumented_graph_sha256": "b3c70ffcf6d1ec37328aa4c9950277348e27940421adb7dceaa68932c0a5abdb",
+  "model_session_attempts": 1,
+  "model_sessions": 1,
+  "forward_attempts": 1,
+  "forward_returns": 1,
+  "warmups": 0,
+  "image_calls": 0,
+  "fifth80_access": false,
+  "prompt_or_policy_calls": 0,
+  "numerical_candidate_edits": false,
+  "diagnostic_complete": false,
+  "product_qualification": false,
+  "resources_before": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp16-repaired-zero-20261130-01.service",
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu.max": "100000 100000",
+    "memory.high": "805306368",
+    "memory.max": "1073741824",
+    "pids.max": "64",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "11657216",
+    "memory.current": "9773056",
+    "cpu.stat": "usage_usec 180104\nuser_usec 136415\nsystem_usec 43688\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "systemd_bounds": "RuntimeMaxUSec=1min 30s\nOOMPolicy=stop\n",
+    "host_mem_available_bytes": 3395837952
+  },
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "checkpoints": [
+    {
+      "name": "/visual/trunk/stages.2/blocks/blocks.23/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        320,
+        16,
+        16
+      ],
+      "producer": "/visual/trunk/stages.2/blocks/blocks.23/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.2/blocks/blocks.23/token_mixer/reparam_conv/Conv_output_0",
+        "/visual/trunk/stages.2/blocks/blocks.23/layer_scale/Mul_output_0"
+      ],
+      "node_sha256": "ddec0f6d4ceaf743d9173e009838b144ef93a4e7f92a25fa7991378828a5ae8d",
+      "initializer_inputs": {},
+      "bytes": 163840,
+      "dtype_name": "float16",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -44.0625,
+      "maximum_finite": 57.625,
+      "raw_sha256": "a6f683c29d177eb6cf49299c940fc8eb84214fc940edd2a91b1ce3c5dbdb2fc3",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/000.npy",
+      "npy_sha256": "c487a0c6c5935837b0cb19c552371c34951a30424c90dabcbe421bb847dae2ea"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.0.norm.weight",
+        "model.visual.trunk.stages.3.blocks.0.norm.bias",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.0.norm.running_var"
+      ],
+      "node_sha256": "7c845071d6b45159be8c78ca232c5272e3a316f8e589e52e55f0f19316794efc",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.0.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.0.norm.running_var"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -927.47119140625,
+      "maximum_finite": 6567.271484375,
+      "raw_sha256": "61221db6dc49afd1485585d54f99bc683408d089b2994b360c93caa8133b015f",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/001.npy",
+      "npy_sha256": "f5eac179ca030fc525bb40827abe2f1dd4797351799dd800067e4adc7c173dd0"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "a87ef7368d97543cca8293be4b724a37bef9f70b634ee0f068db0ca03d33eccf",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -927.5,
+      "maximum_finite": 6568.0,
+      "raw_sha256": "6d43c8ba31810eb26c1cb2df50fe6fd5e28826272d5770224fcd229479615470",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/002.npy",
+      "npy_sha256": "e265f0a60bf9814051b64b8bc18da953ca7159f396d139bcfaf2a2b0b699d8f6"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2030"
+      ],
+      "node_sha256": "6b8225de4b3d5bcb1ae7a81e6e314222d5b119f0d92d9ad15eaf346f26b2dffb",
+      "initializer_inputs": {
+        "onnx::MatMul_2030": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2030"
+        }
+      },
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1550.878173828125,
+      "maximum_finite": 1425.3851318359375,
+      "raw_sha256": "e682747f0720ff0f252e83af9703a0a3c5f39d3e3267bf0c628b78aa2ff1b6d9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/003.npy",
+      "npy_sha256": "9a7a2cb927178326b61d4ed05eb05dc9a00d6024047ac12c08c2146e0d1ef3a7"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9908f2a9cd137a46e633406b480aef6bbfaef400d3456d571723ec9d98eacabf",
+      "initializer_inputs": {},
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1551.0,
+      "maximum_finite": 1425.0,
+      "raw_sha256": "5b4a59d706a702af88804fa607daca93017ac617f84725974bdb8e7d76bc08b2",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/004.npy",
+      "npy_sha256": "f870056fb1d51fb41533241f8d510c66eaa8f7567c1bb3914566d0409818f596"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "79933549e516ff49e321067e570776dffb2f2e59cfd28f73830652dc66ec86e7",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -498508.5625,
+      "maximum_finite": 132507.25,
+      "raw_sha256": "6e34e7f4a5166edd482ac58bd7bafcf9d462aa7fcbb8baed1297d9db73077e2d",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/005.npy",
+      "npy_sha256": "1e4b2432abd5d0dcf693f80220d2a4b132fa2e430a69fbc6fb27b99f57fb95ec"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "d2397e84e94178a86413d15f9930a4a2493048d36e918a3003aa991ce2aaa7e0",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 0.0,
+      "maximum_finite": 1.0,
+      "raw_sha256": "0ab15878e26a3a3b7bbc60d4c07d91a7fafcdbfe1e32124b64e848ca122453cf",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/006.npy",
+      "npy_sha256": "15c40f72165be3a1cc38434e9979fb9081473b5f14dc481680b88aec50738276"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2041"
+      ],
+      "node_sha256": "b5918eb3a5d7b0dc54e223b1a2aad6f3bf9722655efa2ffd5fbfe4818de304c5",
+      "initializer_inputs": {
+        "onnx::MatMul_2041": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2041"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -215.35086059570312,
+      "maximum_finite": 216.73057556152344,
+      "raw_sha256": "7042c31caefd4c5d4bbb141cb7d9513209c62dc887cceb16208067bf0a44e62d",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/007.npy",
+      "npy_sha256": "3b66a792d110cfa36d0f383a081e7356cf8a82c18fa56c3ec743ccd05dc89cad"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/pos_emb/reparam_conv/Conv_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "e924ad3866ad90f8f6f61f38471d4858585fb146d4aab8964b046b338ac9214a",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -26.21875,
+      "maximum_finite": 75.875,
+      "raw_sha256": "8a50ab67deb4d69b7c6599693a2a5ca11ca35a037f1ef3c499b82058663be501",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/008.npy",
+      "npy_sha256": "ac80c8b61e17d2e2a63c8f044aad04fb65a6ed6436111315980f90f28860fb87"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "onnx::Conv_2019",
+        "onnx::Conv_2020"
+      ],
+      "node_sha256": "cfc2ff1db188c5e688c8360f094d8bb1c388d48fe0ed4922a72087e1eea0ff07",
+      "initializer_inputs": {
+        "onnx::Conv_2019": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2019"
+        },
+        "onnx::Conv_2020": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2020"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -3668.0,
+      "maximum_finite": 3920.0,
+      "raw_sha256": "e79f26df2b5b9c64442f34ee1877621d02921da49600e648790c5054455a3528",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/009.npy",
+      "npy_sha256": "95679a678485ea2f6d0700fb20b5145fd3c73826117348db262255c2d034e46e"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias"
+      ],
+      "node_sha256": "927bfdbde3a58de1cc33e0f0e05842158ff245af68215be5b3c5bfa5e63c7b80",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1240.0,
+      "maximum_finite": 1096.0,
+      "raw_sha256": "7f7db1be1a8bfc7303b6acc4417cc71f75f2aab2939bb2b1e55a932b23a0cb60",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/010.npy",
+      "npy_sha256": "b118d113c3b41db328b177232f1dc745b14b247faf3876aa7d0565ede0101067"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9b7bb4309d079bd177dbf5cb43d55eecadc66d37044d9f2fccb16743cdd8aa75",
+      "initializer_inputs": {},
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.16997107863426208,
+      "maximum_finite": 1096.0,
+      "raw_sha256": "a61f3b22e2903c38ae19430fea0ff489c0fb444037806bbc1cf1ef77ce3ba413",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/011.npy",
+      "npy_sha256": "bcb9730aacdb0732fa994493fa3bef4cd08b2221a83bbcc627c02a565c8ad694"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias"
+      ],
+      "node_sha256": "aca5f15941ef93b71bfe79d866afa2d1dc65350d06976b19cfa3236ee5e00e0b",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.0.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -254.125,
+      "maximum_finite": 237.75,
+      "raw_sha256": "bdfad4972a5076e55b6bef7340ef8226558d5684e53886fdf995509f0f17ea72",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/012.npy",
+      "npy_sha256": "3de2fcdd1738eeb59088e686ef547ec5a0c608acfdb33a7f833a4f114a2e717c"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.0/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.0/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "b57de890e93d85646c2b404e938c3d66f64f203cce9a83b187bda6b40aae578d",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -41.875,
+      "maximum_finite": 84.8125,
+      "raw_sha256": "e5543f6c869f66bb68e43bedb81b54ad53a687d30cfc60ac28a7ea2207f507df",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/013.npy",
+      "npy_sha256": "24166273e2721993b887ce283e20c284db6e8389c716fbaa6df4b13fa9c64993"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.1.norm.weight",
+        "model.visual.trunk.stages.3.blocks.1.norm.bias",
+        "model.visual.trunk.stages.3.blocks.1.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.1.norm.running_var"
+      ],
+      "node_sha256": "5f632daa596e5816e1ab42d2cfd32cb2a0f3a1d527173ed5ea21a77f313f880d",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.1.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.1.norm.running_var"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -3628.273193359375,
+      "maximum_finite": 4719.35595703125,
+      "raw_sha256": "27e0b72aba35d22c9596b5ac582d1aefb9ff6f49f65baaca83401d95062a6db9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/014.npy",
+      "npy_sha256": "2256513adda8c65f40933cfb1d5128c3667620c31f0554223663c497f1dcad8a"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "91f473a011838bc2f22789abe0cc6b1c3f9820e0bf00debac5468f697f8b6ca0",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -3628.0,
+      "maximum_finite": 4720.0,
+      "raw_sha256": "f3e9655832a4bd1f687365a635f60147e81553d4e182fe2cf35c0b43dda980aa",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/015.npy",
+      "npy_sha256": "a9a21b374dd6ff4b117536da7660541e0cab94bf70be1070e350aaf9a0802041"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2047"
+      ],
+      "node_sha256": "c13ee4af607cfce75c2e4dc87fe15ee9480e351596159e01a7f42547d6586fa0",
+      "initializer_inputs": {
+        "onnx::MatMul_2047": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2047"
+        }
+      },
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2249.06787109375,
+      "maximum_finite": 2599.796875,
+      "raw_sha256": "f1ae8ae06284fb8e3c0e6d6ee3cea56bdd11864864b2b5ead5bc280c64d67fdf",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/016.npy",
+      "npy_sha256": "343d8d6d11c5e584988d365d4e91b0ba6dc1135bb3cca61e23ad0d99672b29d6"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "f30c268e61168c2e2ca03e907f52907ab871574274eb37cf125bb27c7a6c03a6",
+      "initializer_inputs": {},
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2250.0,
+      "maximum_finite": 2600.0,
+      "raw_sha256": "e3397b84c52fc594faa0f7d1a308e03af85eff2e131d4b58c82f03db4e3bc3fa",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/017.npy",
+      "npy_sha256": "7af33844c404c2c6d57fadc6a710f45dd00b88966a5e6e548b20c59a64eb508a"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "e1b311b1de243027ef9b23fbc47883c5f92b9707bf3d3c72f6fd637e542363b3",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1022245.0,
+      "maximum_finite": 313137.4375,
+      "raw_sha256": "8ae85768361c557ec38fccfa0aa5d42acc59939a8eaa71d9d1de23ea979021c6",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/018.npy",
+      "npy_sha256": "d7e9a69333199530b8306475b852ed3f86df9cf89e7c68f5dccaec5cbb79c0b0"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "11e3c1ace1e6f5fef3fbe351349fdaf6af26c7f1ad7449a90aa03012177e61fe",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 0.0,
+      "maximum_finite": 1.0,
+      "raw_sha256": "1b8f1ab79acaa55a13360d808272643bafadb869ba736a75b3eaeb42c069d0e9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/019.npy",
+      "npy_sha256": "6ae95a1fc6e0a879f2b10e208cafccec5d81ae34b5dfcc6cf36e37d303722428"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2058"
+      ],
+      "node_sha256": "93043ebf47d45305825643b6978d66a611f6e1d05b0ba7704f58fb3872142694",
+      "initializer_inputs": {
+        "onnx::MatMul_2058": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2058"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -359.1600646972656,
+      "maximum_finite": 368.9667663574219,
+      "raw_sha256": "0106527985c905ef1a4a8f063addde65050c2549f74889394b2be6628ec60b38",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/020.npy",
+      "npy_sha256": "adb616496c279505917157c41026177e0a60790e9e840999ae3d202bca1b74d7"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.0/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.1/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "d18524d73f1a9f2d6c6e9d829dbcd7225ef9511286da667135ff5c5fa14167d9",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -46.125,
+      "maximum_finite": 89.25,
+      "raw_sha256": "53ab4e17e333e16e7b28f3f154b4b0dae1a51bba7f7612cc4f2b3d3dfda6adde",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/021.npy",
+      "npy_sha256": "2eb197c206eeccc91aeb561b65ee81a9116e00f5b047746dd14a5d87c8c4475a"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+        "onnx::Conv_2022",
+        "onnx::Conv_2023"
+      ],
+      "node_sha256": "ad03da2ffa75c7df583a7ea0226b99636dab5d81afbdfa1d2f8a5f5c2af6e40e",
+      "initializer_inputs": {
+        "onnx::Conv_2022": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2022"
+        },
+        "onnx::Conv_2023": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2023"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -3660.0,
+      "maximum_finite": 5428.0,
+      "raw_sha256": "8df7eccb3475bb34830965c9dc5ecd41397d5789502103c8e04c27f17fedd93a",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/022.npy",
+      "npy_sha256": "cd7c700ae96deb69444d3e8a0159b783851d36b803a57629b65566403c784fd6"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias"
+      ],
+      "node_sha256": "1747ebad5687fa745b5be09eeaf51e849dff95c42c58bea48210b8430ffd318d",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2908.0,
+      "maximum_finite": 2150.0,
+      "raw_sha256": "9a2f098f0b776084699a74a172a986de87b22e6660f2dfcc4bd16f1bcf7865c1",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/023.npy",
+      "npy_sha256": "802bec1856c13b7d3142a692661a452ddae7108302cb84580f4832790a8359d6"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "0bbb3dc67fd276bcd8a5292cada5ff0b8cfcc3d4b3e8ebd07f51ffa7a32f7115",
+      "initializer_inputs": {},
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.1699446141719818,
+      "maximum_finite": 2150.0,
+      "raw_sha256": "99f01091be108be2f6b7f1e9d0f5bdf6cfa561d2cf7129635d31f14972e967fb",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/024.npy",
+      "npy_sha256": "ac7537f5b667538d882ef3a972f015e4200956014479e4de730da54300f13c08"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias"
+      ],
+      "node_sha256": "6d0fc771319876beef45b5e8d8003b152bd53bdf6f5e62bc077985654e92058b",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.1.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -241.875,
+      "maximum_finite": 263.25,
+      "raw_sha256": "145b5262e1c26ac501aefb327b4b8f860831b296a0ecd244453a32ddbf48d5e1",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/025.npy",
+      "npy_sha256": "beaeaf4a26342b25d496866ef6d3a564c0c8c01ac1310c630bce2a04dfc8e37f"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.1/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.1/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "277008427614016d9b097abf90182e07364b72873393262c12ee98762b2572b1",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -73.0,
+      "maximum_finite": 110.0,
+      "raw_sha256": "019797042a89c850b03d61c7fca8cef305d7372d138ff50bb2b29f951713c5b4",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/026.npy",
+      "npy_sha256": "149dc30ec7c55b945b15e48a509baca6c7e4549207dd170f594b7f559dcf1a94"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.2.norm.weight",
+        "model.visual.trunk.stages.3.blocks.2.norm.bias",
+        "model.visual.trunk.stages.3.blocks.2.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.2.norm.running_var"
+      ],
+      "node_sha256": "006957cecc31eccdac963381ef3386de8cb72c1d7363854e8d44f0a5930a3305",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.2.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.2.norm.running_var"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -8191.826171875,
+      "maximum_finite": 4948.9462890625,
+      "raw_sha256": "94e8b1b5309c13fe11136740f215ae9512a8bffa5114e3f0d7397ed04f7f9f64",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/027.npy",
+      "npy_sha256": "c69a0f10e208e0bc2144b83a2f254099006d56dddb5f7135a175a119bbd54417"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "0ee34e10ade21f092c6f48a2f689886388147c54fbf9e4187ca87dbd37a5ac33",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -8192.0,
+      "maximum_finite": 4948.0,
+      "raw_sha256": "5c041e469442d89059f0a5ee7f9f99bed8ff34c29da5e059ac521840b14ea048",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/028.npy",
+      "npy_sha256": "91d803ec208c47f5d3453e1e9cfd3f9d375cd120a7a1e4d74f514b55efddba93"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2064"
+      ],
+      "node_sha256": "ad4ffd98dbee92ae4cadd8af40ff54af8cebf50a9af361bcbbb75bc4d82b62ac",
+      "initializer_inputs": {
+        "onnx::MatMul_2064": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2064"
+        }
+      },
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2610.96875,
+      "maximum_finite": 3797.462646484375,
+      "raw_sha256": "13c44c99e3a89e5db1a80d9f0a7012b46580eca333a434ea9cf2d8c7e744ba26",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/029.npy",
+      "npy_sha256": "8b870076d523430f6fb252bbfce354dd817e6f5bd4e8764f9aff5e076ad90d1f"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "ca814b25dcc3182923c722d72753a2286a938c76788f9d626ab886cb70f57243",
+      "initializer_inputs": {},
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2610.0,
+      "maximum_finite": 3798.0,
+      "raw_sha256": "3a47a8eb517bb6bba2f2cad7ccee200b302fe6c202a6de0638b8c7105e7c571e",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/030.npy",
+      "npy_sha256": "03559da922c15d88465be93d0c6479290d32270892d478648ca64974abb6fb8d"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "7c5144b5e118eb0937e3ef452c305d0ca92a4f55f10637e141859ffbc76992a4",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -2863759.5,
+      "maximum_finite": 964620.125,
+      "raw_sha256": "302f9c8db5186e08ef59fe20b083b6c0b005fd220665d8b0a3b854f0987b917a",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/031.npy",
+      "npy_sha256": "06d53b1d99d735e35b7a5fa6df07eb9432462ce4836df101250d02644809f666"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "e851c1785080c0e723540aec89e770416e447687c2c26caec34e7594cbb0ad7b",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 0.0,
+      "maximum_finite": 1.0,
+      "raw_sha256": "e355283f6ce1bfa2a021285ea6506c6e0d5304b0d5d4ca993bda9d29b8e2bca8",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/032.npy",
+      "npy_sha256": "2a78cd13ab9238e9482a5cba24e4837b5f7a02747c4b0429220747c7cfc0da85"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2075"
+      ],
+      "node_sha256": "3ee7225250f38fa0fd3a0f1ae65af537a9f919a9b2ec4b7899e30404b706a5c3",
+      "initializer_inputs": {
+        "onnx::MatMul_2075": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2075"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -560.1815185546875,
+      "maximum_finite": 669.0134887695312,
+      "raw_sha256": "7e31fe26632151d6a0f3e7824c4a7c5f601f6db85e9b048259aacf4eb5c80925",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/033.npy",
+      "npy_sha256": "f477ffd95d6ed5a18c3e11d4aef04c5bf4aa5d732cc4a73165d273d845da68ef"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.1/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.2/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "c5ac1e9f0b4d619e533c5cd0b98b96e136332b7f429108a7043d21711671d21b",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -89.1875,
+      "maximum_finite": 129.125,
+      "raw_sha256": "477a0f65877e12fd9c41ac33b78dd4ea5b64be7a8042b145a8af6031326d2f6f",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/034.npy",
+      "npy_sha256": "532558067cc724445b464b63e4c4f05fc8f4f7db9fac65d3674741f9a8a1258d"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+        "onnx::Conv_2025",
+        "onnx::Conv_2026"
+      ],
+      "node_sha256": "95447312539410a787066c60b62e1245234487d5a6261be22ba2612c089d3cb2",
+      "initializer_inputs": {
+        "onnx::Conv_2025": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2025"
+        },
+        "onnx::Conv_2026": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2026"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -17008.0,
+      "maximum_finite": 8028.0,
+      "raw_sha256": "1a5ecb22ee63cf749f2a4994b30aaf7502849aa7a5876911160388594439ff4c",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/035.npy",
+      "npy_sha256": "a38505cf44f2e09f326dc4896b40448bbd6c2ec0b6eae9cd376fd69040133d11"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias"
+      ],
+      "node_sha256": "9035b19ce23489cb6fa86e2a75092b13fc905aba06d32fb2939eca3d0baf0ed0",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -5724.0,
+      "maximum_finite": 4008.0,
+      "raw_sha256": "9af1451613967557ed737e4fcf21cdefe361b3f54aa6390a31ed8bf1295a9245",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/036.npy",
+      "npy_sha256": "a5a36db8d86d09031389643713c062a4ed0951dd905e2ab27dc7857ca7dd48cd"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9ee9eb391d47361bd5eb5d5fbb04177a553f9a414e16d6b560f5c3bcd259f1cd",
+      "initializer_inputs": {},
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.16997112333774567,
+      "maximum_finite": 4008.0,
+      "raw_sha256": "88ff2e7336aba5b81cd527cb5d23c2b0095c7a9e439e39ba41afbcf81cdd889c",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/037.npy",
+      "npy_sha256": "b87a544264f13d2ae978dcc136ee5a65f9dd69735062868f1e08e0397515a776"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias"
+      ],
+      "node_sha256": "fea0efabfe340c8bbbd623e20a69c50871778f22d596e8264b14f0207e7e1501",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.2.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1407.0,
+      "maximum_finite": 978.0,
+      "raw_sha256": "2ab64f32aecc3fb6ccb98f82bb53c20d4dd8e9b95078bca27e7374d6855dc524",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/038.npy",
+      "npy_sha256": "f035050b846715d8abf4c84cc378fa8787eb6cb26725ce77e8d252ecd59f6016"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.2/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.2/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "5ac68e7e1eb6250960f92751a167ea4712e4808a0eefdcd5beaacbfd32bb65c6",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -247.75,
+      "maximum_finite": 383.5,
+      "raw_sha256": "1195c98982e0ae72243d19f4e1c047aa9611d8135a22c8465585b01c9813824b",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/039.npy",
+      "npy_sha256": "496ea4fd0965387ce4cb653393874a77512fda20168b164a7fb7a8a397e048f2"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization",
+      "op": "BatchNormalization",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0_cast_to_fp32",
+        "model.visual.trunk.stages.3.blocks.3.norm.weight",
+        "model.visual.trunk.stages.3.blocks.3.norm.bias",
+        "model.visual.trunk.stages.3.blocks.3.norm.running_mean",
+        "model.visual.trunk.stages.3.blocks.3.norm.running_var"
+      ],
+      "node_sha256": "bd145dafb28d036d3fbdbcb8c65497994e61aeb4057b73d9a484ea9a0b38ab07",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.norm.weight": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.bias"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.running_mean": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.running_mean"
+        },
+        "model.visual.trunk.stages.3.blocks.3.norm.running_var": {
+          "dims": [
+            640
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.stages.3.blocks.3.norm.running_var"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -38003.953125,
+      "maximum_finite": 31085.77734375,
+      "raw_sha256": "cbb1396182f28a0b05530f677b6cd8dbb275d65def19605c2625a1b31a90d29f",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/040.npy",
+      "npy_sha256": "dd27956f3fea21e8267a16b0200661e6f8b333a8e4b399b1aac4501920610f46"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/norm/BatchNormalization_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "891d87fce949b96f8f508f6d78c44340da7950af080192df54975b346a890858",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -38016.0,
+      "maximum_finite": 31088.0,
+      "raw_sha256": "02fb2b50c82475d6435eaa63a7647de25e3f6092d287c24da46e6a49aaf89898",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/041.npy",
+      "npy_sha256": "f039f1d31b29a3eb2cae8fa83376610c4568d353294fa03b5eb3800afe92a885"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Transpose_output_0_cast_to_fp32",
+        "onnx::MatMul_2081"
+      ],
+      "node_sha256": "44ee0168aa8a534f95fcf65d47347b5bd6145b46bc8fd844b777e8d5f34771fc",
+      "initializer_inputs": {
+        "onnx::MatMul_2081": {
+          "dims": [
+            640,
+            1920
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2081"
+        }
+      },
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -14397.1591796875,
+      "maximum_finite": 11987.3349609375,
+      "raw_sha256": "a0dd5a19542f59a600a5c23c812f5927c8c1cb7d1fb2687c5d81b39710d26f65",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/042.npy",
+      "npy_sha256": "23dd90f82d621e0f0497fac950cd60ffcb0ee1c59376d0c7d35abfd02c0e9c7f"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        64,
+        1920
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/qkv/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "9ca7d459e6a83caf15edcd97349b308c8bbd6f5521bdc24e7fe1225d60158852",
+      "initializer_inputs": {},
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -14400.0,
+      "maximum_finite": 11984.0,
+      "raw_sha256": "dcaf1dd410638fccc4599af489adf5694530509f2c8f1639f8e4beb26558f4a2",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/043.npy",
+      "npy_sha256": "e7739ae0b61c685beed855ac56ab2ca53151b7f52b1a0ee6af78738e71bbe683"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_output_0_cast_to_fp32",
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Mul_1_output_0_cast_to_fp32"
+      ],
+      "node_sha256": "fbb1e917f24d2cc44d603ebb114cc250c115791ac0543f530855df4e7f8a67cd",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -40056508.0,
+      "maximum_finite": 10231277.0,
+      "raw_sha256": "a1b6a92921e0649a087d4d333fb1a86f77f20c876cb00989d17c24f4b3378d91",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/044.npy",
+      "npy_sha256": "af69cdd0f2f11276d4e1b9b0daa423255cb744145014c74b92b1673684f5eeae"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        20,
+        64,
+        64
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Softmax",
+      "op": "Softmax",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/MatMul_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "e0a5f9164488b7c0ac1c232725bccd6d840024457720465849794ebaa526279b",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 0.0,
+      "maximum_finite": 1.0,
+      "raw_sha256": "b29183327fa76e88296a043c5af07db5f4bbabc9773e5ea5773078903e954afd",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/045.npy",
+      "npy_sha256": "4110938ea73ae7de8c7e55e498f299edef0f4b40abac7e5f721e97ec2a63e653"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/proj/MatMul_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        64,
+        640
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/proj/MatMul",
+      "op": "MatMul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/token_mixer/Reshape_2_output_0_cast_to_fp32",
+        "onnx::MatMul_2092"
+      ],
+      "node_sha256": "b03c1aaa60047a20816eca660c35fb0420a812880fcf924ddda5611c0f93f80d",
+      "initializer_inputs": {
+        "onnx::MatMul_2092": {
+          "dims": [
+            640,
+            640
+          ],
+          "dtype": 1,
+          "name": "onnx::MatMul_2092"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float32",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -1664.662353515625,
+      "maximum_finite": 2086.0166015625,
+      "raw_sha256": "77f026c55a37d4dc2b6aa73c13304030e6dd1383ee66b39e0769a035e964d4ba",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/046.npy",
+      "npy_sha256": "151ac129917122d210cce1074d7dec57e6844a2fa5a22a5c1a3a47875b8bf47e"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.2/Add_1_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.3/layer_scale_1/Mul_output_0"
+      ],
+      "node_sha256": "0bd7233307dddb5a455dad38953ef28554a9c98a508caf2e6e0447d7f12574a1",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -353.5,
+      "maximum_finite": 328.5,
+      "raw_sha256": "f5771918ba60dafc37b18097635e926acbc1f9ecb2c382bd60526601020cfdc3",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/047.npy",
+      "npy_sha256": "799b5e082578bbed8bdbd4620106b25e6ee9463fb2024e483410921b7485849a"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+        "onnx::Conv_2028",
+        "onnx::Conv_2029"
+      ],
+      "node_sha256": "aa4d5400fc40c17bea86f0bef408cc31919796d44b93ee0defe2939c867c1a6b",
+      "initializer_inputs": {
+        "onnx::Conv_2028": {
+          "dims": [
+            640,
+            1,
+            7,
+            7
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2028"
+        },
+        "onnx::Conv_2029": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "onnx::Conv_2029"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -51904.0,
+      "maximum_finite": 26064.0,
+      "raw_sha256": "a3ad23b72416fd02a82d78c8062cd03de8206ab5604e9b37c9e233bfca9073a7",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/048.npy",
+      "npy_sha256": "2b41aecacbe6228baf2487b08952615d47b05dfaa821577615621ab79b1d044c"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc1/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc1/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/conv/conv/Conv_output_0",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias"
+      ],
+      "node_sha256": "d6ad1406b7f49125246619c5f27e1e2f957d0793449d54facb5f8785f83d5ecc",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight": {
+          "dims": [
+            1920,
+            640,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc1.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias": {
+          "dims": [
+            1920
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc1.bias"
+        }
+      },
+      "bytes": 245760,
+      "dtype_name": "float16",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -21984.0,
+      "maximum_finite": 11096.0,
+      "raw_sha256": "6d306ad6e180ffe00cd9cd4ea80b39bfabf6d9d66a5845df992f3b938d783d50",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/049.npy",
+      "npy_sha256": "1a731225fa93c3f827e56e655142b883480e41dacda974540a49fecf221fac09"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1920,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "a0975e7ff31269b7d73f3d428a0a60b92d083a3e232d9f851e9a1f7293588d96",
+      "initializer_inputs": {},
+      "bytes": 491520,
+      "dtype_name": "float32",
+      "elements": 122880,
+      "finite_elements": 122880,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.16992856562137604,
+      "maximum_finite": 11096.0,
+      "raw_sha256": "c49464b690591c6cd02f0d6d674657b060fed494a0e277fa0e8eb254b70e6e4b",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/050.npy",
+      "npy_sha256": "1846f7dfccacb107640e0672fb981a0fc5efe8b786a5c1c408a6eeba23dfbcc5"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc2/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc2/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Mul_1_output_0",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight",
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias"
+      ],
+      "node_sha256": "3711f2c9b194d2991265cbc4a3d0adf945816a69262120af59f4567246ed6455",
+      "initializer_inputs": {
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight": {
+          "dims": [
+            640,
+            1920,
+            1,
+            1
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc2.weight"
+        },
+        "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias": {
+          "dims": [
+            640
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.stages.3.blocks.3.mlp.fc2.bias"
+        }
+      },
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -5176.0,
+      "maximum_finite": 3142.0,
+      "raw_sha256": "9f7203cdada2a6197cb8d8752e856412b8a77ca152653458d97b57956bf739ee",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/051.npy",
+      "npy_sha256": "0a3643bacc282d04921c1ad0391dcb13675a4583464128271cc09f4d18865850"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add_1",
+      "op": "Add",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_output_0",
+        "/visual/trunk/stages.3/blocks/blocks.3/layer_scale_2/Mul_output_0"
+      ],
+      "node_sha256": "8a132a4edf00d0ae07361a748d5efed1caf232ce6712747afb85311a6bd09101",
+      "initializer_inputs": {},
+      "bytes": 81920,
+      "dtype_name": "float16",
+      "elements": 40960,
+      "finite_elements": 40960,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -820.5,
+      "maximum_finite": 590.0,
+      "raw_sha256": "347e1a0a2eb1b9a10e37e3caa5838224ce4cff0b420d03bc3f665cd80d1b7703",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/052.npy",
+      "npy_sha256": "c261feeeea9cc588b4d7caafdbdd34ea3b288d551e1d381ee0a9a99069070f8b"
+    },
+    {
+      "name": "/visual/trunk/final_conv/reparam_conv/Conv_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/reparam_conv/Conv",
+      "op": "Conv",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+        "model.visual.trunk.final_conv.reparam_conv.weight",
+        "model.visual.trunk.final_conv.reparam_conv.bias"
+      ],
+      "node_sha256": "ea43755a3ac39b7266fb69a1cc587b52846735b0beb826f3a2de580b674296f6",
+      "initializer_inputs": {
+        "model.visual.trunk.final_conv.reparam_conv.weight": {
+          "dims": [
+            1280,
+            1,
+            3,
+            3
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.reparam_conv.weight"
+        },
+        "model.visual.trunk.final_conv.reparam_conv.bias": {
+          "dims": [
+            1280
+          ],
+          "dtype": 10,
+          "name": "model.visual.trunk.final_conv.reparam_conv.bias"
+        }
+      },
+      "bytes": 163840,
+      "dtype_name": "float16",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -28560.0,
+      "maximum_finite": 25568.0,
+      "raw_sha256": "a04d8b4dc115100f00ac1f6811bb3461d64bcd60c56a19f81020889fba7bd645",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/053.npy",
+      "npy_sha256": "f69fedf3f2c5f1ea4e6c26e75c31580121ff522b6739de4f762f467ccf00b875"
+    },
+    {
+      "name": "/visual/trunk/final_conv/se/Mul_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/se/Mul",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/reparam_conv/Conv_output_0",
+        "/visual/trunk/final_conv/se/gate/Sigmoid_output_0"
+      ],
+      "node_sha256": "f583b10733c6dbe628b48b4ec3756651a28ea53bdfaa2491811cd57134d26e56",
+      "initializer_inputs": {},
+      "bytes": 163840,
+      "dtype_name": "float16",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -25152.0,
+      "maximum_finite": 5736.0,
+      "raw_sha256": "2392864df1de69706a1990caabb9391369c061dc6dc3e1ebc2be131bc2266d8b",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/054.npy",
+      "npy_sha256": "d665f040012e3fa3f1db81217d5798e3878924cc48d2c7e3c3ef59c05271bdf4"
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Mul_1",
+      "op": "Mul",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Mul_output_0_cast_to_fp16",
+        "/visual/trunk/final_conv/act/Constant_2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "f7ec4b96b4ce4f9f9f094bc80586d951b4a84ef95f9d644bc754071ec3aa06de",
+      "initializer_inputs": {},
+      "bytes": 327680,
+      "dtype_name": "float32",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.16935448348522186,
+      "maximum_finite": 5736.0,
+      "raw_sha256": "87ae61166c71c80ee668bf3ba89e50741a3b63686ce52c5e377865424fc9cce6",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/055.npy",
+      "npy_sha256": "9bf010967c58a364d9ab7ea0a01f1fbba852d07e06fa9d2039ea7e9fe345ab31"
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "producer": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "d5418d556075abaab7ba5b37042ecff6a8f2263b6be2f4d66ad7197e16c6d785",
+      "initializer_inputs": {},
+      "bytes": 163840,
+      "dtype_name": "float16",
+      "elements": 81920,
+      "finite_elements": 81920,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.1693115234375,
+      "maximum_finite": 5736.0,
+      "raw_sha256": "21211520cb169e92d318c08360fe75b0faac47616183676290a6354c9694bb4d",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/056.npy",
+      "npy_sha256": "e7bbd80e68632832785c61602323daa517d111026c1f9eaaa2e290ac61cb58ce"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/visual/trunk/head/fc/Gemm",
+      "op": "Gemm",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/global_pool/flatten/Flatten_output_0_cast_to_fp32",
+        "model.visual.trunk.head.fc.weight",
+        "model.visual.trunk.head.fc.bias"
+      ],
+      "node_sha256": "90b4f71d89f2d06874669d2effb0e6e6e1a8f0f1f3fdc678f78a4d26caa2b317",
+      "initializer_inputs": {
+        "model.visual.trunk.head.fc.weight": {
+          "dims": [
+            512,
+            1280
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.head.fc.weight"
+        },
+        "model.visual.trunk.head.fc.bias": {
+          "dims": [
+            512
+          ],
+          "dtype": 1,
+          "name": "model.visual.trunk.head.fc.bias"
+        }
+      },
+      "bytes": 2048,
+      "dtype_name": "float32",
+      "elements": 512,
+      "finite_elements": 512,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -155.2565155029297,
+      "maximum_finite": 198.24583435058594,
+      "raw_sha256": "b5f3354c820f8ea609cc3dd7d9cacf5ee1384bedbd63ef64363937c81bde7d37",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/057.npy",
+      "npy_sha256": "9fbba3c1856e0ef7dba7bbb2f8a96915ae14a6ca679d800421267daf5643f85d"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "97d7c51702be1f53b2f040a310ccca0130774158c1f93b2cac99f20ff38e92d6",
+      "initializer_inputs": {},
+      "bytes": 1024,
+      "dtype_name": "float16",
+      "elements": 512,
+      "finite_elements": 512,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -155.25,
+      "maximum_finite": 198.25,
+      "raw_sha256": "e3b577b5dfab2e0d5e48f457601d6e85d29eee91779732773317d2800d7737fa",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/058.npy",
+      "npy_sha256": "0e3073116c3ee392aed08ca6838fb0c835332decb77ff08613d894e2ef1bf850"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0"
+      ],
+      "node_sha256": "71caff38d4a2a890a4642a8d6947c3a31e209b5266f26d52610d5dfa22a3bfeb",
+      "initializer_inputs": {},
+      "bytes": 2048,
+      "dtype_name": "float32",
+      "elements": 512,
+      "finite_elements": 512,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -155.25,
+      "maximum_finite": 198.25,
+      "raw_sha256": "ebb4ab6fc7e7e7647d22e645c90c04e77c9597e29c396411507a5dcab9147638",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/059.npy",
+      "npy_sha256": "3cebcfb241b030c662184c5413e583056ef514a3799e8c54f2b96763db7f9db7"
+    },
+    {
+      "name": "/ReduceL2_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "producer": "/ReduceL2",
+      "op": "ReduceL2",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32",
+        "/Constant_output_0"
+      ],
+      "node_sha256": "fe5402cd005a5ed19004da8bfb84aadd90cf5ea9182fdcab69fb7a4d3f5bece0",
+      "initializer_inputs": {},
+      "bytes": 4,
+      "dtype_name": "float32",
+      "elements": 1,
+      "finite_elements": 1,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 1009.2841186523438,
+      "maximum_finite": 1009.2841186523438,
+      "raw_sha256": "25652e85fba0461770211ae7485eeba7eebbc7f9cb9ae4d7f6237445fca6f063",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/060.npy",
+      "npy_sha256": "7ba1ab953a2212de1fe7698136ab1c381ef5fbe58db3d7133e32fe5df92209c9"
+    },
+    {
+      "name": "/ReduceL2_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "producer": "/ReduceL2_output_0_cast_to_fp16_node",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "/ReduceL2_output_0_cast_to_fp16"
+      ],
+      "node_sha256": "fc2a2f4f582be674afad599996ed86d1430c16b8f60b8d2d1fe9a84acd15fc50",
+      "initializer_inputs": {},
+      "bytes": 2,
+      "dtype_name": "float16",
+      "elements": 1,
+      "finite_elements": 1,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 1009.5,
+      "maximum_finite": 1009.5,
+      "raw_sha256": "9befb1fb83ba3c44afc84a51701198778cec4ca11c200ffbb17ec3139faa67b9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/061.npy",
+      "npy_sha256": "487895e9e936710d3f38f7dcdd073a6c9467798d459c8b1a0eec084c92170a64"
+    },
+    {
+      "name": "/Clip_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "producer": "/Clip",
+      "op": "Clip",
+      "domain": "",
+      "inputs": [
+        "/ReduceL2_output_0",
+        "/Constant_1_output_0",
+        ""
+      ],
+      "node_sha256": "8e7a06f9b49568868c27a8f8f7d6f9a14b8367d60c624cada3a79d8123ff1885",
+      "initializer_inputs": {},
+      "bytes": 2,
+      "dtype_name": "float16",
+      "elements": 1,
+      "finite_elements": 1,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": 1009.5,
+      "maximum_finite": 1009.5,
+      "raw_sha256": "9befb1fb83ba3c44afc84a51701198778cec4ca11c200ffbb17ec3139faa67b9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/062.npy",
+      "npy_sha256": "487895e9e936710d3f38f7dcdd073a6c9467798d459c8b1a0eec084c92170a64"
+    },
+    {
+      "name": "graph_output_cast_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "/Div",
+      "op": "Div",
+      "domain": "",
+      "inputs": [
+        "/visual/trunk/head/fc/Gemm_output_0",
+        "/Expand_output_0"
+      ],
+      "node_sha256": "05d73ec2cb4c9635282d4d75730574d7e0b31b73b3c4a77953835265a9ddbaff",
+      "initializer_inputs": {},
+      "bytes": 1024,
+      "dtype_name": "float16",
+      "elements": 512,
+      "finite_elements": 512,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.15380859375,
+      "maximum_finite": 0.1964111328125,
+      "raw_sha256": "b09de3092c1eb95f355ba129c78e0c81c46f42cab23fd01a974ed5994ef4e866",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/063.npy",
+      "npy_sha256": "e49415442e835431afdaddf5176139d5f75f1e8d1a436d5f9431e5edc7175650"
+    },
+    {
+      "name": "embedding",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "producer": "graph_output_cast0",
+      "op": "Cast",
+      "domain": "",
+      "inputs": [
+        "graph_output_cast_0"
+      ],
+      "node_sha256": "e1580a8858fad76bf46cd6ed8958b7a43f5276f8b8dbd56b568ab4dbb13f3faf",
+      "initializer_inputs": {},
+      "bytes": 2048,
+      "dtype_name": "float32",
+      "elements": 512,
+      "finite_elements": 512,
+      "nan_elements": 0,
+      "positive_infinity_elements": 0,
+      "negative_infinity_elements": 0,
+      "minimum_finite": -0.15380859375,
+      "maximum_finite": 0.1964111328125,
+      "raw_sha256": "0568d7b7167fd778174698c44d333150d192169a9e309dea280d546f17195ea9",
+      "npy_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/outputs/064.npy",
+      "npy_sha256": "d272282c75884c5f3dde677cfdbc9a50b4d32ace3bb3b25c0099e60a92d9cff0"
+    }
+  ],
+  "session_load_wall_ms": 471.6378739103675,
+  "session_options": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra": 1,
+    "inter": 1,
+    "execution": "ExecutionMode.ORT_SEQUENTIAL",
+    "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "arena": true,
+    "pattern": true,
+    "optimized_model_filepath": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/effective-optimized.onnx"
+  },
+  "effective_graph": {
+    "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/effective-optimized.onnx",
+    "sha256": "0646675b238d161fa2badaf29a7e6116c6f691a9684c4ffcd5ac18ecbb3be84a",
+    "bytes": 86167794,
+    "from_this_same_session": true
+  },
+  "forward_wall_ms": 524.6436279267073,
+  "forward_cpu_ms": 514.6882800000001,
+  "required_identity_checks": {
+    "retained_repaired_embedding_matches": false,
+    "unchanged_prefix_stage2_matches_separate_v2_control": true
+  },
+  "stage3_endpoint": {
+    "previously_observed_on_repair": false,
+    "imposed_v2_reference_hash": false,
+    "observed_raw_sha256": "347e1a0a2eb1b9a10e37e3caa5838224ce4cff0b420d03bc3f665cd80d1b7703",
+    "finite_elements": 40960,
+    "nan_elements": 0
+  },
+  "first_observed_nonfinite_checkpoint": null,
+  "first_nonfinite_inputs": null,
+  "scope": "Only selected checkpoints in this instrumented repaired-graph execution. Gaps between checkpoints remain; no first-operator claim for unobserved inputs. Effective optimized graph retained from this session. Matching final NaN bytes do not prove identical internal behavior to the prior uninstrumented execution.",
+  "retained_tensor_bytes": 12460040,
+  "retained_npy_file_bytes": 12468360,
+  "effective_graph_unchanged_after_forward": true,
+  "finished_utc": "2026-11-30T12:21:05.006163+00:00",
+  "resources_after": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp16-repaired-zero-20261130-01.service",
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu.max": "100000 100000",
+    "memory.high": "805306368",
+    "memory.max": "1073741824",
+    "pids.max": "64",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "416788480",
+    "memory.current": "398098432",
+    "cpu.stat": "usage_usec 1678771\nuser_usec 1367078\nsystem_usec 311692\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 18\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "systemd_bounds": "RuntimeMaxUSec=1min 30s\nOOMPolicy=stop\n",
+    "host_mem_available_bytes": 3210735616
+  },
+  "production_after": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "production_identity_unchanged": true,
+  "ru_maxrss_kib": 332524,
+  "pinned_files_unchanged": true
+}

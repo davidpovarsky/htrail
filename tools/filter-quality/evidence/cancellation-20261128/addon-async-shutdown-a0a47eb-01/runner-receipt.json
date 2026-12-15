@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source_commit": "a0a47eb8a5532819ddfb75f568e937a543149018",
+  "actual_models": false,
+  "started_utc": "2026-11-28T23:50:39.676455+00:00",
+  "limits": {
+    "CPUQuota": "50%",
+    "MemoryMax": 402653184,
+    "MemorySwapMax": 0,
+    "RuntimeMaxSec": 30,
+    "KillMode": "control-group",
+    "OOMScoreAdjust": 700
+  },
+  "before": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.current": "6373376",
+    "memory.peak": "6373376",
+    "cpu.stat": "usage_usec 41497\nuser_usec 31196\nsystem_usec 10301\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-11-28T23:50:41.362422+00:00",
+  "after": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.current": "81281024",
+    "memory.peak": "120053760",
+    "cpu.stat": "usage_usec 828612\nuser_usec 612831\nsystem_usec 215781\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 17\nnr_throttled 12\nthrottled_usec 426016\nnr_bursts 0\nburst_usec 0"
+  },
+  "runner_sha256": "a5128524d90da3686ef92123551c59c02b751f19da93737a975656ba9a7257b0"
+}

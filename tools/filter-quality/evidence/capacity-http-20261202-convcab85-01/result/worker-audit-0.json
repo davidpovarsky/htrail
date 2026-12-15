@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "pid": 2492270,
+  "slot": 0,
+  "role": "pangea",
+  "generation": "ead892c352a34133b9ba134faa211340",
+  "qualified_prompt_bank": "original",
+  "vendor_constructors": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true,
+      "fallback_disabled": true,
+      "options": {
+        "intra_op_num_threads": 2,
+        "inter_op_num_threads": 1,
+        "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+        "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+        "enable_mem_pattern": true,
+        "enable_cpu_mem_arena": true,
+        "enable_profiling": false,
+        "enable_mem_reuse": true,
+        "log_severity_level": -1,
+        "log_verbosity_level": 0,
+        "optimized_model_filepath": "",
+        "use_deterministic_compute": false,
+        "session.intra_op.allow_spinning": "0",
+        "session.inter_op.allow_spinning": "0"
+      }
+    }
+  ],
+  "native_constructors": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true
+    }
+  ],
+  "native_initializations": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true
+    }
+  ],
+  "native_forwards": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 121.58347899094224,
+      "cpu_ms": 86.08276500000045
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 1412.2067040007096,
+      "cpu_ms": 1048.4376530000006
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "request_id": null,
+      "frame": null,
+      "completed": true,
+      "wall_ms": 137.9166959959548,
+      "cpu_ms": 131.29898800000106
+    }
+  ],
+  "forward_counts": {
+    "person_detector_official_decoded.onnx": 1,
+    "official_mobileclip2_s2_image_encoder.onnx": 1,
+    "nudenet320n.onnx": 1
+  },
+  "yunet_constructors": [
+    {
+      "model": "face_yunet_2026may.onnx",
+      "completed": true
+    }
+  ],
+  "yunet_detects": [],
+  "frames": [],
+  "requests": [],
+  "pangea_parity": [],
+  "at": 1796233905.9969583
+}

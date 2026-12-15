@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-11-28T23:38:42.454383+00:00",
+  "finished_utc": "2026-11-28T23:40:28.159853+00:00",
+  "exit": 1,
+  "stdout": "{\"action\": \"controls\", \"passed\": false, \"receipt\": \"/mnt/development/projects/pureline-network-20261128/tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-controls-a.json\"}\n",
+  "stderr": ""
+}

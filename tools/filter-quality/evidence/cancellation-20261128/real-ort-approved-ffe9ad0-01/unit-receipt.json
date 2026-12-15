@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T23:25:38.094288+00:00",
+  "source_commit": "ffe9ad0b2629151b2b48d862447d122599f6f036",
+  "approved_plan_sha256": "b45be2667aa037ea82ca293c05bf066cc63d5fc3a9059f301fe8fa4b156ca027",
+  "uid": 1002,
+  "actual_models": true,
+  "maximum_real_forwards_including_warmup": 4,
+  "maximum_model_loads": 1,
+  "runner_sha256": "227d58d076f4f2716b00c671bd8f43fdf5e53c15b2460d0ce0818e4bbe072408",
+  "resources_before": {
+    "memory.current": "6684672",
+    "memory.peak": "6684672",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 46385\nuser_usec 30923\nsystem_usec 15461\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "1"
+  },
+  "exit_code": 0,
+  "resources_after": {
+    "memory.current": "131063808",
+    "memory.peak": "423559168",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 3287095\nuser_usec 2753888\nsystem_usec 533207\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 91\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "4"
+  },
+  "finished_utc": "2026-11-28T23:25:47.149035+00:00",
+  "runtime_log_sha256": "b33653e5ff0ceb86d918bc3b64c86f3f5bddbfee8c62a84c0734ecb3fb445011",
+  "qualification_receipt_sha256": "6288c8b69129df4e68869b87e93375835fead883b5b0affd7f9561d170bc89f7",
+  "qualification_passed": true,
+  "other_unit_pids_before_exit": [],
+  "passed": true
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:51:37.910996+00:00",
+  "passed": false,
+  "actual_addon_hooks": true,
+  "actual_pinned_http_events": true,
+  "actual_child_processes": true,
+  "actual_models": false,
+  "actual_sockets": false,
+  "rows": [],
+  "transport_sources": {
+    "proxy/layers/http/__init__.py": "0e7b3474f7febddcf81cb69685f3cd9a3b7af9c849ae47925add565e9ed67d4c",
+    "proxy/layer.py": "c45454046edfdf03a62642405857fbf48d309c9cd1112e5d0f605cf6ccc79a13",
+    "proxy/events.py": "fda47e3a66245adb1ce5b9bff7f6c50bb57ecdc9280047b09246b9d5daee9933",
+    "proxy/commands.py": "aa32ee34a747871dca9c22ae3b2f36e40023e78a9d82c0855573a863d03c039e"
+  },
+  "failure_class": "AssertionError",
+  "finished_utc": "2026-11-29T02:51:38.023161+00:00",
+  "cases": 0,
+  "source_sha256": {
+    "check_service_budget_hooks.py": "bd7a02278ea1620d5354670c23b64d71039c8adf7f7bff13215e707e4f3da9cd",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "downstream/pureline_addon_candidate.py": "9df2b29e004263a6924993d694858bbe48d325aa8c64ae970db0ab9ce521d47d",
+    "downstream/http_body_bounds.py": "44489ecfc84e0317a462e9d31e64af6479909c6bc240057df92a793cc58eaf4d",
+    "downstream/process_pool.py": "26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123",
+    "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "downstream/embedded_http.py": "5a4d4bc245fc21a500c102ea47e10c7e488c23724e70ad04341e5d93c07e8400",
+    "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

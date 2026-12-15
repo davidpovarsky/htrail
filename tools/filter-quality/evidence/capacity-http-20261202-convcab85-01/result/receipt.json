@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "passed": false,
+  "started_at": 1796233885.6844976,
+  "plan_sha256": "a6b5a01ff52ca2385028ec3c5ac2cc144789a421a8ca63426a9c6a49fc18246f",
+  "resources_before": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 2059895\nuser_usec 1769647\nsystem_usec 290248\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 21\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "19927040",
+    "memory.current": "19927040",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "1",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "1",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "cases": [],
+  "production_activation": false,
+  "scope": "Google x86_64 lab, 1.5 CPU / 2 workers / 2 GiB; no ARM/public-WG/physical-device claim",
+  "proxy_pid": 2492269,
+  "error_type": "TimeoutError",
+  "error_message": "bounded-observation-timeout",
+  "proxy_exit_code": 0,
+  "pool_after_close": {
+    "stage": "closed",
+    "at": 1796233906.274049,
+    "monotonic": 173393.036827396,
+    "proxy_pid": 2492269,
+    "active_inspections": 0,
+    "reserved_images": 0,
+    "closed": true,
+    "admitted": 0,
+    "metrics": {
+      "recovering": 0,
+      "unavailable_workers": 0,
+      "parent_cache_bytes": 0
+    },
+    "cache_entries": 0,
+    "available": 2,
+    "service_limits": {
+      "schema": 1,
+      "dispatch_seconds": 100.0,
+      "finish_seconds": 120.0,
+      "acquisition_seconds": 18.0,
+      "execution_seconds": 18.0,
+      "aggregate_queue_seconds": 72.0
+    },
+    "qualified_prompt_bank": "original",
+    "workers": [
+      {
+        "slot": 0,
+        "pid": null,
+        "returncode": null,
+        "generation": "ead892c352a34133b9ba134faa211340",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      },
+      {
+        "slot": 1,
+        "pid": null,
+        "returncode": null,
+        "generation": "dbe5a54aaf46436299f9773aa23b205f",
+        "spawn_count": 1,
+        "supports_cancel": true,
+        "active_identity": null
+      }
+    ]
+  },
+  "worker_pids_still_present": [],
+  "origin_requests": [],
+  "resources_after": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 27872848\nuser_usec 20284993\nsystem_usec 7587855\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 236\nnr_throttled 92\nthrottled_usec 986873\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "864018432",
+    "memory.current": "77090816",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "2",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "16",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "memory_events_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "finished_at": 1796233907.2607
+}

@@ -1,0 +1,58 @@
+{
+  "source_directory": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85/wikipedia-01",
+  "browser_exit": 0,
+  "owned_process_reaped": true,
+  "passed_display": true,
+  "scope": "macOS WKWebView over loopback SSH carrier to Google real WireGuard client and full filter; no physical iPad or public UDP/HTTP3 acceptance",
+  "results": [
+    {
+      "label": "wikipedia",
+      "repeat": 1,
+      "elapsed_ms": 76162.21797466278,
+      "passed": true,
+      "transport_passed": true,
+      "classification": "content_checks_passed",
+      "content_checks": {
+        "critical_resource_errors": 0,
+        "displayed_image_failure": false,
+        "displayed_image_pending": false,
+        "gallery_complete": true,
+        "gallery_required": true,
+        "image_page": true,
+        "scroll_moved": true,
+        "scroll_needed": true,
+        "scroll_steps": 57,
+        "search_control_visible": false,
+        "some_active_image_loaded": true,
+        "stylesheet_present": true
+      },
+      "navigation_committed": true,
+      "timed_out": false
+    },
+    {
+      "label": "wikipedia",
+      "repeat": 2,
+      "elapsed_ms": 54103.58500480652,
+      "passed": true,
+      "transport_passed": true,
+      "classification": "content_checks_passed",
+      "content_checks": {
+        "critical_resource_errors": 0,
+        "displayed_image_failure": false,
+        "displayed_image_pending": false,
+        "gallery_complete": true,
+        "gallery_required": true,
+        "image_page": true,
+        "scroll_moved": true,
+        "scroll_needed": true,
+        "scroll_steps": 57,
+        "search_control_visible": false,
+        "some_active_image_loaded": true,
+        "stylesheet_present": true
+      },
+      "navigation_committed": true,
+      "timed_out": false
+    }
+  ],
+  "raw_browser_receipt_sha256": "d9c885f4651f74247d9cb34bd561e1b90f9891d649b3903e13fb377744169088"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-11-28T19:48:31Z",
+  "scope": "Independent read-only attempt to inspect the existing authorized Modal console session",
+  "skill": "browser:control-browser",
+  "tool": "mcp__codex_apps__browser_js",
+  "action": "Documented connected-extension bootstrap only",
+  "status": "blocked_before_browser_context",
+  "exact_response": "Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.",
+  "tabs_observed": false,
+  "modal_session_observed": false,
+  "remaining_credits_verified": false,
+  "saved_usage_cap_verified": false,
+  "saved_spend_cap_verified": false,
+  "mutations": {
+    "browser_navigation": false,
+    "login_attempt": false,
+    "alternate_browser_used": false,
+    "credentials_accessed": false,
+    "budget_changes": false,
+    "gpu_started": false
+  },
+  "conclusion": "The authorized connected browser context is unavailable in this turn. No current budget or credit state was obtained; the existing budget gate remains open."
+}

@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"label\": \"identity-script\", \"passed\": true, \"positive_image\": false, \"curl_exit\": 0, \"http_status\": \"200\", \"first_response_byte_seconds\": 0.185843, \"elapsed_seconds\": 0.20361437500000001, \"bytes\": 42, \"sha256\": \"3953104e3fbd63d3c0caa7a31789a809467eb40f95de42db76660a27340a75b2\", \"expected_sha256\": \"3953104e3fbd63d3c0caa7a31789a809467eb40f95de42db76660a27340a75b2\", \"headers\": {\"content-type\": \"application/javascript\"}, \"error_bytes_discarded\": 0, \"curl_pid\": 7160, \"owned_process_reaped\": true}\n"
+}

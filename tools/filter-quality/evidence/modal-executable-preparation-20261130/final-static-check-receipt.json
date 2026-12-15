@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": {
+    "all_python_sources_compile": true,
+    "default_permit_fails_before_modal_import": true,
+    "model_and_modal_imports_absent": true,
+    "original_14_control_code_paths_unchanged": {
+      "common.OwnedWorker": "50ed2680bd71623ccbfb5af06a18a5e5300121fa319738059af1a11be7a6fbdd",
+      "common.SerialBroker": "64c9a0e054590c5c906a027593db0b72db177cdde2b111d041f942974a678c7b",
+      "launch.py:Archive": "1eaee7582da0b069360c95612c2ec5ff15465a37a7728e944fb26bc5537a8541",
+      "worker.py:synthetic": "9f80374182faf9f5ab73174c46ca14a9522fd4364808fcd88dc91fc645e4cce0"
+    },
+    "guard_7_control_implementation_unchanged": true,
+    "provider_priority_only_configuration_change": true,
+    "three_session_attempt_hard_guard_before_constructor": true,
+    "all_16_wheel_urls_and_hashes_pinned_no_download": true,
+    "fixed_resource_workload_and_failure_gates_preserved": true
+  },
+  "plan_sha256": "8c8e105027e3661bbaa36ad3fd40531f805ee1074fbe729ee30ab5efcc4ecf8e",
+  "source_lock_sha256": "51532e1c2ef9466ab9c128571a23cb33de9a0a44cd6ab3dcf3d76076abebcc07",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "modal_account_calls": 0,
+  "model_or_image_assets_read": 0,
+  "binary_downloads": 0,
+  "scope": "Compilation, exact tested-code-path comparison, manifest/configuration/source gates only",
+  "execution": {
+    "unit": "pureline-modal-final-static-20261130-01",
+    "started": "2026-11-30T13:41:09.236720+00:00",
+    "ended": "2026-11-30T13:41:09.705488+00:00",
+    "returncode": 0,
+    "post_state": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 134217728,
+    "runtime_max_seconds": 20
+  }
+}

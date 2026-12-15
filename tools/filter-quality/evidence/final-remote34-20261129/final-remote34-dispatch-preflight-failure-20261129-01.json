@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-11-29T01:16:48.418294+00:00",
+  "phase": "read-only Git dispatch preflight",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "approved_plan_output_unit_absent_after_failure": true,
+  "resolution": "Read Git as existing ubuntu owner; no safe.directory or ACL changes",
+  "tool_result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f2e51653ae4a4095bd3e3282e80e459a/script.py"
+    ],
+    "output": "fatal: detected dubious ownership in repository at '/mnt/development/projects/pureline-performance-v5-20261128'\nTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory /mnt/development/projects/pureline-performance-v5-20261128\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f2e51653ae4a4095bd3e3282e80e459a/script.py\", line 15, in <module>\n    head=subprocess.check_output(['git','-C',str(w),'rev-parse','HEAD'],text=True).strip()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/mnt/development/projects/pureline-performance-v5-20261128', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+    "duration": 0.14,
+    "returncode": 1,
+    "hub_request_id": "hreq_cc1586102ab44c6b"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "run": "paired-protocol-01-auto-a",
+  "mode": "auto",
+  "inference": false,
+  "scope": "Actual Chromium QUIC carried over private TCP/SSH to Oracle, then actual WireGuard direct-loopback UDP; not public WAN UDP or iOS NE",
+  "seeded_alternative_fixture": false,
+  "synthetic_html_js_fixture": true,
+  "started_utc": "2026-11-28T19:09:04.067071+00:00",
+  "browser_exit": 0,
+  "browser": {
+    "schema": 1,
+    "run": "paired-protocol-01-auto-a",
+    "force_h3": false,
+    "certificate_validation": "lab CA SPKI scoped to this isolated process",
+    "ignore_https_errors": false,
+    "resumed_isolated_test_profile": false,
+    "origin": "https://example.com/",
+    "synthetic_html_js": true,
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:09:11.616Z",
+        "cdp": {
+          "status": 404,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 404,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": false,
+        "h3_advertised": true,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": false,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 296,
+          "duration_ms": 476.69999998807907,
+          "dom_content_loaded_ms": 476.69999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 344
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true,
+          "fixture_js_executed": false,
+          "fixture_expected_text": false
+        },
+        "example_content_present": false,
+        "elapsed_ms": 525.82
+      },
+      {
+        "iteration": 1,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:09:12.142Z",
+        "cdp": {
+          "status": 404,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 404,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": false,
+        "h3_advertised": true,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": false,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84,
+          "duration_ms": 185.30000001192093,
+          "dom_content_loaded_ms": 185.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true,
+          "fixture_js_executed": false,
+          "fixture_expected_text": false
+        },
+        "example_content_present": false,
+        "elapsed_ms": 221.98
+      },
+      {
+        "iteration": 2,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:09:12.364Z",
+        "cdp": {
+          "status": 404,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 404,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": false,
+        "h3_advertised": true,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": false,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84.80000001192093,
+          "duration_ms": 179.89999997615814,
+          "dom_content_loaded_ms": 179.89999997615814,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 96
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true,
+          "fixture_js_executed": false,
+          "fixture_expected_text": false
+        },
+        "example_content_present": false,
+        "elapsed_ms": 216.72
+      },
+      {
+        "iteration": 3,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:09:12.581Z",
+        "cdp": {
+          "status": 404,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 404,
+        "content_type": "text/html; charset=utf-8",
+        "content_encoding": "br",
+        "alt_svc_cleared": false,
+        "h3_advertised": true,
+        "response_bytes": 577,
+        "response_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "response_has_expected_text": false,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 86.80000001192093,
+          "duration_ms": 201.5,
+          "dom_content_loaded_ms": 201.4000000357628,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Example Domain",
+          "text_length": 917,
+          "expected_text": true,
+          "fixture_js_executed": false,
+          "fixture_expected_text": false
+        },
+        "example_content_present": false,
+        "elapsed_ms": 237.26
+      }
+    ],
+    "started_utc": "2026-11-28T19:09:11.178Z",
+    "cached_h3_entries_before": 0,
+    "browser_version": "159.0.8154.6",
+    "observed_h3": false,
+    "passed": false,
+    "cached_h3_entries_after": 0,
+    "finished_utc": "2026-11-28T19:09:12.844Z"
+  },
+  "wireguard_health": {
+    "bytes_down": 11104,
+    "bytes_up": 3380,
+    "errors": 0,
+    "requests": 2,
+    "transport": "wireguard-go-netstack-direct-udp",
+    "udp_datagrams_down": 2,
+    "udp_datagrams_up": 3,
+    "wireguard": {
+      "last_handshake_time_sec": "1795892944",
+      "rx_bytes": "16881",
+      "tx_bytes": "11140"
+    }
+  },
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 3,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+      "http_request|none|tcp|request|none|h2|unknown|none": 8,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 4,
+      "http_response|none|tcp|response_body|4xx|h2|unknown|none": 4,
+      "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+      "tls_failed|client|quic|handshake|certificate_verification|unknown|ipv4|le_1000ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 7
+    },
+    "epoch_id": "995b64f57e134b73869880df6461c974",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 3,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+          "http_request|none|tcp|request|none|h2|unknown|none": 8,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 4,
+          "http_response|none|tcp|response_body|4xx|h2|unknown|none": 4,
+          "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+          "tls_failed|client|quic|handshake|certificate_verification|unknown|ipv4|le_1000ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|reused|h2|unknown|none": 7
+        },
+        "start_unix": 1795892940
+      }
+    ],
+    "pid": 1667131,
+    "recent_errors": [
+      {
+        "category": "certificate_verification",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "client",
+        "stage": "handshake",
+        "transport": "quic",
+        "utc": "2026-11-28T19:09:12+00:00"
+      }
+    ],
+    "schema": 3,
+    "started_unix": 1795892944.8198867,
+    "started_utc": "2026-11-28T19:09:04+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T19:09:13+00:00"
+  },
+  "quic_failures_with_http2_continuity": false,
+  "seeded_quic_refusal_with_http2_continuity": false,
+  "acceptance_passed": false,
+  "isolated_processes_stopped": true,
+  "finished_utc": "2026-11-28T19:09:14.042671+00:00"
+}
