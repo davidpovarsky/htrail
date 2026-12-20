@@ -66,6 +66,23 @@ struct RootTabView: View {
                 do { try await Task.sleep(nanoseconds: 1_500_000_000) } catch { return }
             }
         }
+        #if !PURELINE_REMOTE_BUILD && canImport(FeedbackUI)
+        .onChange(of: coordinator.supportStatus) { old, new in
+            guard coordinator.previewName == nil, coordinator.refreshedAt != nil else { return }
+            if new == .failed || (new == .unavailable && old == .checking) {
+                PurelineHostKits.shared.report(.network, as: .failure)
+            }
+        }
+        .task(id: coordinator.supportStatus) {
+            guard coordinator.supportStatus == .checking,
+                  PurelineHostKits.shared.privacy.isEnabled else { return }
+            let disclosure = PurelineHostKits.shared.privacy.disclosure
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            guard !Task.isCancelled, coordinator.supportStatus == .checking,
+                  disclosure === PurelineHostKits.shared.privacy.disclosure else { return }
+            PurelineHostKits.shared.report(.network, as: .timeout)
+        }
+        #endif
         .onChange(of: coordinator.system.status(.local)) { _, status in
             if status == .disconnected || status == .invalid { stopCapturePresentation() }
         }
@@ -121,6 +138,9 @@ struct RootTabView: View {
             vpnConfigurationInstalled: vpn.hasConfiguration,
             certificateTrusted: model.caTrusted)
         guard readiness.canStart else {
+            #if !PURELINE_REMOTE_BUILD && canImport(FeedbackUI)
+            PurelineHostKits.shared.report(.actions, as: .failure)
+            #endif
             presented = .localSetup(readiness)
             return
         }
@@ -172,11 +192,20 @@ struct RootTabView: View {
 
 private struct PurelineAdvancedToolsSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var support = false
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 Label(PurelineL10n.text("Advanced tools"), systemImage: "wrench.and.screwdriver").font(.headline)
                 Spacer()
+                #if !PURELINE_REMOTE_BUILD && canImport(FeedbackUI)
+                Button { support = true } label: {
+                    Image(systemName: "stethoscope")
+                }
+                .accessibilityLabel(PurelineL10n.text("Diagnostics"))
+                .accessibilityIdentifier("pureline.advanced.diagnostics")
+                .sheet(isPresented: $support) { PurelineSupportSheet() }
+                #endif
                 Button(PurelineL10n.text("Done")) { dismiss() }
                     .accessibilityIdentifier("pureline.advanced.done")
             }

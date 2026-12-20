@@ -5,6 +5,12 @@ options:
     iOS: "26.5"
   createIntermediateGroups: true
 packages:
+  iTorahDiagnosticsKit:
+    url: ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git
+    revision: 29335fb9fc8cb86fb0b56ba21c62a9b1415963a5
+  iTorahShortcutsKit:
+    url: https://github.com/davidpovarsky/iTorahShortcutsKit.git
+    revision: 80ea2494e79c202648e91e1ca5c805057bde2ee0
   HTTrail:
     path: ".."
   WireGuardKit:
@@ -133,6 +139,7 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+      - path: PurelineHost
       - path: WireGuardIntegration/App
       - path: WireGuardIntegration/Shared
       - path: PurelineIntegration
@@ -169,6 +176,12 @@ targets:
           set -eu
           /usr/bin/python3 "$SRCROOT/../scripts/pureline_native_assets.py" attest-build --repo-root "$SRCROOT/.." --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --platform "$PLATFORM_NAME" --sdk "$SDK_VERSION_ACTUAL"
     dependencies:
+      - package: iTorahDiagnosticsKit
+        product: iTorahDiagnosticsKit
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsKit
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
       - package: WireGuardKit
         product: WireGuardKit
       - target: WireGuardGoBridge

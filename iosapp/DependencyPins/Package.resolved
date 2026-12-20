@@ -10,6 +10,22 @@
       }
     },
     {
+      "identity": "itorahdiagnosticskit",
+      "kind": "remoteSourceControl",
+      "location": "ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git",
+      "state": {
+        "revision": "29335fb9fc8cb86fb0b56ba21c62a9b1415963a5"
+      }
+    },
+    {
+      "identity": "itorahshortcutskit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/iTorahShortcutsKit.git",
+      "state": {
+        "revision": "80ea2494e79c202648e91e1ca5c805057bde2ee0"
+      }
+    },
+    {
       "identity": "swift-asn1",
       "kind": "remoteSourceControl",
       "location": "https://github.com/apple/swift-asn1.git",
