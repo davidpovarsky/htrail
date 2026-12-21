@@ -1,5 +1,55 @@
 # HTTrail · יישום וכלי ליבה
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/htrail` · **ענף:** `main` · **בסיס מסונכרן:** `de86d489ad2d` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `182` · **תיקיות קוד:** `16`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .github/  (6)
+  .gitignore
+  .serena/  (2)
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  EVIDENCE_ARCHIVE.md
+  HTTrail-redesign-brief.md
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  Package.resolved
+  Package.swift
+  README.md
+  Resources/  (38)
+  Sources/  (55)
+  Tests/  (25)
+  branding/  (3)
+  docs/  (2)
+  ios/  (1)
+  iosapp/  (19)
+  logo.svg
+  scripts/  (6)
+  site/  (13)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| משאבים ונכסים | 56 | `.gitignore` · `.serena/.gitignore` |
+| מימוש | 30 | `Sources/HTTrail/HTTrailApp.swift` · `Sources/HTTrailCore/AppGroup.swift` |
+| בדיקות | 25 | `Tests/HTTrailCoreTests/AppModelPairingTests.swift` · `Tests/HTTrailCoreTests/BodyEncodingTests.swift` |
+| מסכים וממשק | 20 | `Sources/HTTrail/Views/CaptureView.swift` · `Sources/HTTrail/Views/ComposeView.swift` |
+| שירותים וליבה | 17 | `Sources/HTTrailCore/APIClient/BodyEncoding.swift` · `Sources/HTTrailCore/APIClient/CodeGenerator.swift` |
+| בנייה וכלים | 16 | `.github/workflows/build-ios-testflight.yml` · `.github/workflows/build-ios-unsigned.yml` |
+| תיעוד | 13 | `AGENTS.md` · `CLAUDE.md` |
+| מודלים וחוזים | 5 | `Sources/HTTrailCore/Model/CaptureSession.swift` · `Sources/HTTrailCore/Model/Flow.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.

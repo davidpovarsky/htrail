@@ -1,0 +1,57 @@
+# htrail · main · de86d489ad · 182 tracked paths (synced 2026-12-21)
+
+.github/  (6)
+  .github/workflows/  (6)
+.gitignore
+.serena/  (2)
+AGENTS.md
+CLAUDE.md
+CODE_ATLAS.md
+EVIDENCE_ARCHIVE.md
+HTTrail-redesign-brief.md
+PROJECT_AGENT_GUIDANCE.md
+PROJECT_BOARD.md
+Package.resolved
+Package.swift
+README.md
+Resources/  (38)
+  Resources/Assets.xcassets/  (11)
+    Resources/Assets.xcassets/AppIcon.appiconset/  (11)
+  Resources/Fonts/  (1)
+  Resources/Localizations/  (22)
+    Resources/Localizations/ar.lproj/  (2)
+    Resources/Localizations/bn.lproj/  (2)
+    Resources/Localizations/en.lproj/  (2)
+    Resources/Localizations/es.lproj/  (2)
+    Resources/Localizations/fr.lproj/  (2)
+    Resources/Localizations/hi.lproj/  (2)
+    Resources/Localizations/pt-BR.lproj/  (2)
+    Resources/Localizations/ru.lproj/  (2)
+    Resources/Localizations/th.lproj/  (2)
+    Resources/Localizations/ur.lproj/  (2)
+    Resources/Localizations/zh-Hans.lproj/  (2)
+Sources/  (55)
+  Sources/HTTrail/  (7)
+    Sources/HTTrail/Views/  (6)
+  Sources/HTTrailCore/  (48)
+    Sources/HTTrailCore/APIClient/  (6)
+    Sources/HTTrailCore/Discovery/  (5)
+    Sources/HTTrailCore/Export/  (1)
+    Sources/HTTrailCore/Model/  (5)
+    Sources/HTTrailCore/Persistence/  (2)
+    Sources/HTTrailCore/Proxy/  (7)
+    Sources/HTTrailCore/Realtime/  (6)
+    Sources/HTTrailCore/UI/  (6)
+Tests/  (25)
+  Tests/HTTrailCoreTests/  (25)
+branding/  (3)
+docs/  (2)
+ios/  (1)
+iosapp/  (19)
+  iosapp/PacketTunnel/  (3)
+  iosapp/Sources/  (12)
+    iosapp/Sources/Assets.xcassets/  (3)
+logo.svg
+scripts/  (6)
+site/  (13)
+  site/assets/  (3)
