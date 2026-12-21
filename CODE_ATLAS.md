@@ -1,5 +1,59 @@
 # HTTrail · יישום וכלי ליבה
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`codex/pureline-wireguard-integrated-20261127`)
+
+- **מאגר:** `davidpovarsky/htrail` · **ענף:** `codex/pureline-wireguard-integrated-20261127` · **בסיס מסונכרן:** `d3fd9043c482` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `3,258` · **תיקיות קוד:** `138`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (codex/pureline-wireguard-integrated-20261127)
+
+```text
+  .github/  (7)
+  .gitignore
+  .gitmodules
+  .serena/  (2)
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  EVIDENCE_ARCHIVE.md
+  HTTrail-redesign-brief.md
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  Package.resolved
+  Package.swift
+  Packages/  (10)
+  README.md
+  Resources/  (38)
+  Sources/  (61)
+  Tests/  (29)
+  branding/  (3)
+  deploy/  (25)
+  docs/  (45)
+  ios/  (1)
+  iosapp/  (107)
+  logo.svg
+  scripts/  (29)
+  site/  (13)
+  tools/  (2875)
+```
+
+### התפלגות נתיבים (codex/pureline-wireguard-integrated-20261127)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| משאבים ונכסים | 1770 | `.gitignore` · `.gitmodules` |
+| מודלים וחוזים | 467 | `Sources/HTTrailCore/Model/CaptureSession.swift` · `Sources/HTTrailCore/Model/Flow.swift` |
+| מימוש | 422 | `Packages/PurelineWireGuard/Sources/WireGuardKitC/WireGuardKitC.h` · `Packages/PurelineWireGuard/Sources/WireGuardKitC/key.c` |
+| שירותים וליבה | 242 | `Sources/HTTrailCore/APIClient/BodyEncoding.swift` · `Sources/HTTrailCore/APIClient/CodeGenerator.swift` |
+| מסכים וממשק | 142 | `Sources/HTTrail/Views/CaptureView.swift` · `Sources/HTTrail/Views/ComposeView.swift` |
+| תיעוד | 107 | `AGENTS.md` · `CLAUDE.md` |
+| בדיקות | 68 | `Tests/HTTrailCoreTests/AppModelPairingTests.swift` · `Tests/HTTrailCoreTests/BodyEncodingTests.swift` |
+| בנייה וכלים | 40 | `.github/workflows/build-ios-testflight.yml` · `.github/workflows/build-ios-unsigned.yml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
