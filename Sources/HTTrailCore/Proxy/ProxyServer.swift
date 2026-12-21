@@ -104,6 +104,9 @@ public final class ProxyServer: @unchecked Sendable {
     /// pinned-bypassed endpoints — the Charles default for a debugging proxy).
     public var verifyUpstreamCertificates: Bool = false
 
+    /// Scoped to this server. Verified connections use platform roots unless explicitly configured.
+    var upstreamTrustRoots: NIOSSLTrustRoots = .default
+
     /// Interface to bind. `0.0.0.0` lets other devices on the LAN (e.g. an
     /// iPhone pointed at this Mac) reach the proxy; `127.0.0.1` is Mac-only.
     public var bindHost: String = "0.0.0.0"
@@ -173,7 +176,7 @@ public final class ProxyServer: @unchecked Sendable {
         let ca = self.ca
         let sink = self.sink
         let group = self.group
-        let verify = self.verifyUpstreamCertificates
+        let verify: ProxyTLS.Verification = verifyUpstreamCertificates ? .full(upstreamTrustRoots) : .disabled
         let engine = self.engine
         let captureBodyCap = self.captureBodyCap
         let streamRequestBodies = self.streamRequestBodies

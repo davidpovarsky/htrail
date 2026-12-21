@@ -25,9 +25,20 @@ enum ProxyTLS {
         return NIOSSLServerHandler(context: context)
     }
 
-    static func clientHandler(host: String, verify: Bool) throws -> NIOSSLClientHandler {
+    enum Verification: Sendable {
+        case disabled
+        case full(NIOSSLTrustRoots)
+    }
+
+    static func clientHandler(host: String, verify: Verification) throws -> NIOSSLClientHandler {
         var config = TLSConfiguration.makeClientConfiguration()
-        config.certificateVerification = verify ? .fullVerification : .none
+        switch verify {
+        case .full(let roots):
+            config.certificateVerification = .fullVerification
+            config.trustRoots = roots
+        case .disabled:
+            config.certificateVerification = .none
+        }
         let context = try NIOSSLContext(configuration: config)
         // SNI / hostname verification only makes sense for DNS names.
         let serverHostname = isIPAddress(host) ? nil : host
@@ -102,7 +113,7 @@ final class ProxyConnectHandler: ChannelInboundHandler, RemovableChannelHandler 
     private let ca: CertificateAuthority
     private let sink: FlowSink
     private let group: EventLoopGroup
-    private let verifyUpstream: Bool
+    private let verifyUpstream: ProxyTLS.Verification
     private let engine: InterceptEngine
     private let captureBodyCap: Int
     private let streamRequestBodies: Bool
@@ -121,7 +132,7 @@ final class ProxyConnectHandler: ChannelInboundHandler, RemovableChannelHandler 
     private var handled = false
 
     init(ca: CertificateAuthority, sink: FlowSink, group: EventLoopGroup,
-         verifyUpstream: Bool, engine: InterceptEngine,
+         verifyUpstream: ProxyTLS.Verification, engine: InterceptEngine,
          captureBodyCap: Int = ProxyTuning.defaultCaptureBodyCap,
          streamRequestBodies: Bool = false,
          requestInspectionBodyCap: Int = ProxyTuning.defaultCaptureBodyCap,

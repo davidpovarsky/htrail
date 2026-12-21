@@ -49,7 +49,7 @@ enum WebSocketTunnel {
                       secure: Bool,
                       sink: FlowSink,
                       group: EventLoopGroup,
-                      verifyUpstream: Bool,
+                      verifyUpstream: ProxyTLS.Verification,
                       connectTimeout: TimeAmount,
                       perMessageCap: Int) {
         let eventLoop = clientChannel.eventLoop

@@ -16,7 +16,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private let fixedTarget: UpstreamTarget?
     private let sink: FlowSink
     private let group: EventLoopGroup
-    private let verifyUpstream: Bool
+    private let verifyUpstream: ProxyTLS.Verification
     private let engine: InterceptEngine
     private let captureBodyCap: Int
     private let idleTimeout: TimeAmount
@@ -43,7 +43,7 @@ final class DecryptedProxyHandler: ChannelInboundHandler, RemovableChannelHandle
     private var streamingEndPending = false
 
     init(fixedTarget: UpstreamTarget?, sink: FlowSink, group: EventLoopGroup,
-         verifyUpstream: Bool, engine: InterceptEngine,
+         verifyUpstream: ProxyTLS.Verification, engine: InterceptEngine,
          captureBodyCap: Int = ProxyTuning.defaultCaptureBodyCap,
          idleTimeout: TimeAmount = ProxyTuning.defaultIdleTimeout,
          connectTimeout: TimeAmount = ProxyTuning.defaultConnectTimeout,

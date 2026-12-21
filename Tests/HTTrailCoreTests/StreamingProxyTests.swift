@@ -375,6 +375,14 @@ final class StreamingProxyTests: XCTestCase {
     }
 
     func testStreamingRequestModeReusesTLSOriginAndPreservesHEADFraming() async throws {
+        try await exerciseTLSOrigin(trustOrigin: true)
+    }
+
+    func testStreamingRequestRejectsUntrustedTLSOrigin() async throws {
+        try await exerciseTLSOrigin(trustOrigin: false)
+    }
+
+    private func exerciseTLSOrigin(trustOrigin: Bool) async throws {
         let originCA = try CertificateAuthority.create()
         let origin = TestOrigin()
         let port = try origin.start(bodyString: "TLS-BODY", tlsLeaf: originCA.leaf(for: "127.0.0.1"))
@@ -388,7 +396,11 @@ final class StreamingProxyTests: XCTestCase {
         let proxy = ProxyServer(port: 0, certificateAuthority: proxyCA, sink: sink)
         proxy.bindHost = "127.0.0.1"
         proxy.streamRequestBodies = true
-        proxy.verifyUpstreamCertificates = false // Only this ephemeral, self-signed local origin.
+        proxy.verifyUpstreamCertificates = true
+        let trustedCA = trustOrigin ? originCA : proxyCA
+        proxy.upstreamTrustRoots = .certificates(
+            try NIOSSLCertificate.fromPEMBytes(Array(trustedCA.caCertificatePEM.utf8))
+        )
         proxy.upstreamConnectionPoolConfiguration = .init(
             maximumConnectionsPerOrigin: 1, maximumConnectionsTotal: 2, idleTimeout: 5
         )
@@ -397,6 +409,14 @@ final class StreamingProxyTests: XCTestCase {
         defer { Task { try? await proxy.stop() } }
 
         let url = "https://127.0.0.1:\(port)/"
+        if !trustOrigin {
+            let response = try XCTUnwrap(curlThroughProxy(
+                proxyPort: proxy.boundPort, url: url, arguments: ["--cacert", caFile.path]
+            ))
+            XCTAssertEqual(response.code, "502")
+            XCTAssertFalse(response.body.contains("TLS-BODY"))
+            return
+        }
         for methodArguments in [[], ["--head"], []] {
             let arguments = ["--cacert", caFile.path] + methodArguments
             guard let response = curlThroughProxy(proxyPort: proxy.boundPort, url: url, arguments: arguments)
