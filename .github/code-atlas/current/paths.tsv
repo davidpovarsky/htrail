@@ -1,0 +1,236 @@
+path	size	category
+.github/workflows/build-ios-testflight.yml	25897	בנייה וכלים
+.github/workflows/build-ios-unsigned.yml	10023	בנייה וכלים
+.github/workflows/deploy.yml	6703	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/ios-simulator-full-suite.yml	9718	בנייה וכלים
+.github/workflows/pages.yml	2295	בנייה וכלים
+.gitignore	1338	משאבים ונכסים
+.gitmodules	140	משאבים ונכסים
+.serena/.gitignore	26	משאבים ונכסים
+.serena/project.yml	7516	בנייה וכלים
+AGENTS.md	9702	תיעוד
+CLAUDE.md	11749	תיעוד
+EVIDENCE_ARCHIVE.md	1269	תיעוד
+HTTrail-redesign-brief.md	11284	תיעוד
+PROJECT_AGENT_GUIDANCE.md	8548	תיעוד
+PROJECT_BOARD.md	1330	תיעוד
+Package.resolved	2295	משאבים ונכסים
+Package.swift	1927	בנייה וכלים
+README.md	5340	תיעוד
+Resources/AppIcon.icns	515035	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/Contents.json	874	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128.png	13520	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png	37176	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16.png	613	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png	1612	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png	37176	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png	95241	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32.png	1612	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png	4711	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png	95241	משאבים ונכסים
+Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png	140570	משאבים ונכסים
+Resources/Fonts/JetBrainsMono.ttf	187208	משאבים ונכסים
+Resources/HTTrail.mas.appstore.entitlements	1006	בנייה וכלים
+Resources/HTTrail.mas.entitlements	1152	בנייה וכלים
+Resources/Info.plist	1903	בנייה וכלים
+Resources/Localizations/ar.lproj/InfoPlist.strings	500	משאבים ונכסים
+Resources/Localizations/ar.lproj/Localizable.strings	21533	משאבים ונכסים
+Resources/Localizations/bn.lproj/InfoPlist.strings	697	משאבים ונכסים
+Resources/Localizations/bn.lproj/Localizable.strings	29055	משאבים ונכסים
+Resources/Localizations/en.lproj/InfoPlist.strings	385	משאבים ונכסים
+Resources/Localizations/en.lproj/Localizable.strings	16118	משאבים ונכסים
+Resources/Localizations/es.lproj/InfoPlist.strings	423	משאבים ונכסים
+Resources/Localizations/es.lproj/Localizable.strings	17751	משאבים ונכסים
+Resources/Localizations/fr.lproj/InfoPlist.strings	415	משאבים ונכסים
+Resources/Localizations/fr.lproj/Localizable.strings	18331	משאבים ונכסים
+Resources/Localizations/hi.lproj/InfoPlist.strings	754	משאבים ונכסים
+Resources/Localizations/hi.lproj/Localizable.strings	28953	משאבים ונכסים
+Resources/Localizations/pt-BR.lproj/InfoPlist.strings	415	משאבים ונכסים
+Resources/Localizations/pt-BR.lproj/Localizable.strings	17703	משאבים ונכסים
+Resources/Localizations/ru.lproj/InfoPlist.strings	585	משאבים ונכסים
+Resources/Localizations/ru.lproj/Localizable.strings	24531	משאבים ונכסים
+Resources/Localizations/th.lproj/InfoPlist.strings	675	משאבים ונכסים
+Resources/Localizations/th.lproj/Localizable.strings	27653	משאבים ונכסים
+Resources/Localizations/ur.lproj/InfoPlist.strings	545	משאבים ונכסים
+Resources/Localizations/ur.lproj/Localizable.strings	22785	משאבים ונכסים
+Resources/Localizations/zh-Hans.lproj/InfoPlist.strings	375	משאבים ונכסים
+Resources/Localizations/zh-Hans.lproj/Localizable.strings	16159	משאבים ונכסים
+Sources/HTTrail/HTTrailApp.swift	1885	מימוש
+Sources/HTTrail/Views/CaptureView.swift	23178	מסכים וממשק
+Sources/HTTrail/Views/ComposeView.swift	33486	מסכים וממשק
+Sources/HTTrail/Views/HTMLPreview.swift	1736	מסכים וממשק
+Sources/HTTrail/Views/RealtimeView.swift	14698	מסכים וממשק
+Sources/HTTrail/Views/RootView.swift	49187	מסכים וממשק
+Sources/HTTrail/Views/RulesView.swift	27371	מסכים וממשק
+Sources/HTTrailCore/APIClient/BodyEncoding.swift	5090	שירותים וליבה
+Sources/HTTrailCore/APIClient/CodeGenerator.swift	4043	שירותים וליבה
+Sources/HTTrailCore/APIClient/CurlConverter.swift	22907	שירותים וליבה
+Sources/HTTrailCore/APIClient/Importers.swift	30459	שירותים וליבה
+Sources/HTTrailCore/APIClient/RequestRunner.swift	15412	שירותים וליבה
+Sources/HTTrailCore/APIClient/ScriptRunner.swift	6812	שירותים וליבה
+Sources/HTTrailCore/AppGroup.swift	1241	מימוש
+Sources/HTTrailCore/AppPaths.swift	1500	מימוש
+Sources/HTTrailCore/CATrustProbe.swift	4445	מימוש
+Sources/HTTrailCore/CertificateAuthority.swift	8796	מימוש
+Sources/HTTrailCore/Discovery/BonjourService.swift	6442	שירותים וליבה
+Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift	5713	מימוש
+Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift	1311	מימוש
+Sources/HTTrailCore/Discovery/CaptureTarget.swift	758	מימוש
+Sources/HTTrailCore/Discovery/PairingServer.swift	5885	מימוש
+Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift	704	מימוש
+Sources/HTTrailCore/Export/HARExporter.swift	2778	מימוש
+Sources/HTTrailCore/LocalNetwork.swift	1470	מימוש
+Sources/HTTrailCore/Model/CaptureSession.swift	1271	מודלים וחוזים
+Sources/HTTrailCore/Model/Flow.swift	6380	מודלים וחוזים
+Sources/HTTrailCore/Model/ImageSniffer.swift	4176	מודלים וחוזים
+Sources/HTTrailCore/Model/ResourceType.swift	2539	מודלים וחוזים
+Sources/HTTrailCore/Model/Workspace.swift	3953	מודלים וחוזים
+Sources/HTTrailCore/Persistence/CaptureSessionStore.swift	5893	שירותים וליבה
+Sources/HTTrailCore/Persistence/JSONStore.swift	1003	שירותים וליבה
+Sources/HTTrailCore/ProfileGenerator.swift	7040	מימוש
+Sources/HTTrailCore/ProfileHTTPServer.swift	3012	מימוש
+Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift	34994	מימוש
+Sources/HTTrailCore/Proxy/GlueHandler.swift	2571	מימוש
+Sources/HTTrailCore/Proxy/InterceptEngine.swift	22767	שירותים וליבה
+Sources/HTTrailCore/Proxy/ProxyHandlers.swift	15656	מימוש
+Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift	2120	שירותים וליבה
+Sources/HTTrailCore/Proxy/ProxyServer.swift	9916	מימוש
+Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift	23406	מימוש
+Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift	4428	מימוש
+Sources/HTTrailCore/Proxy/WebSocketProxy.swift	18983	מימוש
+Sources/HTTrailCore/Realtime/MQTTClient.swift	8561	שירותים וליבה
+Sources/HTTrailCore/Realtime/RealtimeTestServer.swift	20006	מימוש
+Sources/HTTrailCore/Realtime/RealtimeURLSession.swift	847	מימוש
+Sources/HTTrailCore/Realtime/SSEClient.swift	3495	שירותים וליבה
+Sources/HTTrailCore/Realtime/SocketIOClient.swift	8007	שירותים וליבה
+Sources/HTTrailCore/Realtime/WebSocketClient.swift	3357	שירותים וליבה
+Sources/HTTrailCore/SharedConfigStore.swift	5024	שירותים וליבה
+Sources/HTTrailCore/SharedFlowStore.swift	3176	שירותים וליבה
+Sources/HTTrailCore/SystemProxyController.swift	7431	מימוש
+Sources/HTTrailCore/UI/AppModel.swift	85312	מסכים וממשק
+Sources/HTTrailCore/UI/ExportSupport.swift	3078	מסכים וממשק
+Sources/HTTrailCore/UI/HexViewer.swift	5382	מסכים וממשק
+Sources/HTTrailCore/UI/SessionComponents.swift	3042	מסכים וממשק
+Sources/HTTrailCore/UI/SharedComponents.swift	37771	מסכים וממשק
+Sources/HTTrailCore/UI/Theme.swift	14578	מסכים וממשק
+Tests/HTTrailCoreTests/AppModelPairingTests.swift	3432	בדיקות
+Tests/HTTrailCoreTests/BodyEncodingTests.swift	4146	בדיקות
+Tests/HTTrailCoreTests/BonjourPairPortTests.swift	1480	בדיקות
+Tests/HTTrailCoreTests/BonjourPublishStateTests.swift	808	בדיקות
+Tests/HTTrailCoreTests/BonjourServiceTests.swift	1574	בדיקות
+Tests/HTTrailCoreTests/CaptureHealthCheckTests.swift	1485	בדיקות
+Tests/HTTrailCoreTests/CaptureLiveStatusTests.swift	2671	בדיקות
+Tests/HTTrailCoreTests/CaptureSessionModelTests.swift	5531	בדיקות
+Tests/HTTrailCoreTests/CaptureSessionStoreTests.swift	4407	בדיקות
+Tests/HTTrailCoreTests/CertificateAuthorityReconstructTests.swift	962	בדיקות
+Tests/HTTrailCoreTests/CertificateAuthorityTests.swift	905	בדיקות
+Tests/HTTrailCoreTests/ComposeHistoryTests.swift	6474	בדיקות
+Tests/HTTrailCoreTests/ExportSupportTests.swift	2739	בדיקות
+Tests/HTTrailCoreTests/FeatureTests.swift	9894	בדיקות
+Tests/HTTrailCoreTests/ImageSnifferQATests.swift	594	בדיקות
+Tests/HTTrailCoreTests/ImageSnifferTests.swift	2924	בדיקות
+Tests/HTTrailCoreTests/PairingServerTests.swift	1627	בדיקות
+Tests/HTTrailCoreTests/ProfileServerAndConfigTests.swift	2720	בדיקות
+Tests/HTTrailCoreTests/ProxyIntegrationTests.swift	7517	בדיקות
+Tests/HTTrailCoreTests/ProxyServerBoundPortTests.swift	512	בדיקות
+Tests/HTTrailCoreTests/RealtimeTestServerTests.swift	13779	בדיקות
+Tests/HTTrailCoreTests/ResourceTypeTests.swift	2342	בדיקות
+Tests/HTTrailCoreTests/RulesAndConvertersTests.swift	17820	בדיקות
+Tests/HTTrailCoreTests/ScriptingAndImportTests.swift	8215	בדיקות
+Tests/HTTrailCoreTests/StreamingProxyTests.swift	24705	בדיקות
+Tests/HTTrailCoreTests/WebSocketCaptureTests.swift	11315	בדיקות
+branding/icon-1024.png	140570	משאבים ונכסים
+branding/logo-preview.png	52860	מסכים וממשק
+branding/logo.svg	3585	משאבים ונכסים
+docs/DEPLOY.md	6721	תיעוד
+docs/PURELINE_DOWNSTREAM_INTEGRATION.md	15453	תיעוד
+docs/superpowers/plans/2026-06-20-bonjour-capture-to-mac.md	57352	תיעוד
+docs/superpowers/plans/2026-06-20-capture-sessions.md	64064	תיעוד
+docs/superpowers/plans/2026-06-21-byo-ca-bonjour-capture.md	43617	תיעוד
+docs/superpowers/plans/2026-06-22-localization-appstore-release.md	6950	תיעוד
+docs/superpowers/specs/2026-06-20-bonjour-capture-to-mac-design.md	10700	תיעוד
+docs/superpowers/specs/2026-06-20-capture-sessions-design.md	13658	תיעוד
+docs/superpowers/specs/2026-06-21-byo-ca-bonjour-capture-design.md	11273	תיעוד
+docs/ui-prompt.md	19565	תיעוד
+experiments/pureline-remote-wireguard/.gitignore	125	משאבים ונכסים
+experiments/pureline-remote-wireguard/QA_2026-11-11_image-grids.md	3929	תיעוד
+experiments/pureline-remote-wireguard/QA_OFFICIAL_V3_2026-11-11.md	6567	תיעוד
+experiments/pureline-remote-wireguard/QA_V3_ROLLBACK_AND_PERFORMANCE_2026-11-11.md	5204	תיעוד
+experiments/pureline-remote-wireguard/README.md	3925	תיעוד
+experiments/pureline-remote-wireguard/config/pureline-v3-official-trial.toml.example	1587	משאבים ונכסים
+experiments/pureline-remote-wireguard/official-candidate/face_fallback.py	3216	מימוש
+experiments/pureline-remote-wireguard/official-candidate/yolox_decode_diagnostic.py	2055	מימוש
+experiments/pureline-remote-wireguard/pureline-v2.toml.example	1338	משאבים ונכסים
+experiments/pureline-remote-wireguard/pureline.toml.example	1338	משאבים ונכסים
+experiments/pureline-remote-wireguard/pureline_addon.py	2290	מימוש
+experiments/pureline-remote-wireguard/pureline_addon_v2.py	4689	מימוש
+experiments/pureline-remote-wireguard/pureline_addon_v3.py	1670	מימוש
+experiments/pureline-remote-wireguard/systemd/pureline-firewall.service	456	שירותים וליבה
+experiments/pureline-remote-wireguard/systemd/pureline-poc-v3.service	1113	שירותים וליבה
+experiments/pureline-remote-wireguard/systemd/pureline-poc.service	1078	שירותים וליבה
+experiments/pureline-remote-wireguard/test_transport_v2.py	3061	מימוש
+experiments/pureline-remote-wireguard/test_wireguard_e2e.sh	2907	מימוש
+ios/README.md	2556	תיעוד
+iosapp/CLAUDE.md	6605	תיעוד
+iosapp/HTTrailiOS.entitlements	430	בנייה וכלים
+iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift	13712	מימוש
+iosapp/ImageFilterIntegration/Core/ExtensionSafeDiagnosticLogService.swift	3412	שירותים וליבה
+iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift	10913	מימוש
+iosapp/ImageFilterIntegration/EmbeddedImageFilterRootView.swift	1924	מסכים וממשק
+iosapp/Info.plist	2288	בנייה וכלים
+iosapp/PacketTunnel/ImageFilterProxyBridge.swift	14677	שירותים וליבה
+iosapp/PacketTunnel/Info.plist	1035	בנייה וכלים
+iosapp/PacketTunnel/PacketTunnel.entitlements	430	בנייה וכלים
+iosapp/PacketTunnel/PacketTunnelProvider.swift	14393	שירותים וליבה
+iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift	6290	מימוש
+iosapp/PurelineIntegration/Compatibility/PurelineAntiBotCompatibilityStore.swift	2334	שירותים וליבה
+iosapp/PurelineIntegration/Configuration/PurelineConfigurationDocument.swift	456	מימוש
+iosapp/PurelineIntegration/Configuration/PurelineDefaultFilterConfiguration.json	1814	משאבים ונכסים
+iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationStore.swift	6582	שירותים וליבה
+iosapp/PurelineIntegration/Configuration/PurelineFilterConfigurationViewModel.swift	1846	מסכים וממשק
+iosapp/PurelineIntegration/Diagnostics/PurelineDiagnosticArchive.swift	4128	מימוש
+iosapp/PurelineIntegration/Diagnostics/PurelinePacketTunnelDiagnostics.swift	6743	מימוש
+iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift	1432	שירותים וליבה
+iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift	4568	מימוש
+iosapp/PurelineIntegration/TLS/PurelineCompatibilityBypassStore.swift	1774	שירותים וליבה
+iosapp/RuntimeHost/RuntimeHostApp.swift	527	שירותים וליבה
+iosapp/RuntimeTests/IntegratedRuntimeTests.swift	18166	בדיקות
+iosapp/Sources/App.swift	12870	מימוש
+iosapp/Sources/Assets.xcassets/AppIcon.appiconset/Contents.json	175	משאבים ונכסים
+iosapp/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png	140570	משאבים ונכסים
+iosapp/Sources/Assets.xcassets/Contents.json	51	משאבים ונכסים
+iosapp/Sources/CaptureSetupGateView.swift	7197	מסכים וממשק
+iosapp/Sources/CaptureView.swift	30089	מסכים וממשק
+iosapp/Sources/ComposeView.swift	32141	מסכים וממשק
+iosapp/Sources/ImageFilterTabHostView.swift	4862	מסכים וממשק
+iosapp/Sources/RealtimeView.swift	9119	מסכים וממשק
+iosapp/Sources/RulesView.swift	16767	מסכים וממשק
+iosapp/Sources/SetupView.swift	20353	מסכים וממשק
+iosapp/Sources/VPNController.swift	7399	מימוש
+iosapp/Sources/WebPreview.swift	1550	מסכים וממשק
+iosapp/UITests/HTTrailFullStackUITests.swift	16051	בדיקות
+iosapp/project.yml	13479	בנייה וכלים
+logo.svg	3585	משאבים ונכסים
+scripts/build_unsigned_ios.sh	3333	מימוש
+scripts/collect_ios_build_diagnostics.sh	1839	מימוש
+scripts/generate_ios_simulator_report.py	14524	מימוש
+scripts/make_app.sh	1529	מימוש
+scripts/make_icons.sh	2034	מימוש
+scripts/make_mas.sh	7777	מימוש
+scripts/prepare_image_filter_models.sh	3934	מודלים וחוזים
+scripts/run_ios_simulator_full_suite.sh	8375	מימוש
+scripts/validate-project-board.sh	500	מימוש
+site/.nojekyll	0	משאבים ונכסים
+site/404.html	1631	משאבים ונכסים
+site/assets/icon-1024.png	140570	משאבים ונכסים
+site/assets/logo.svg	3585	משאבים ונכסים
+site/assets/og-image.png	52860	משאבים ונכסים
+site/index.html	21096	משאבים ונכסים
+site/index.th.html	28237	משאבים ונכסים
+site/privacy.html	11953	משאבים ונכסים
+site/privacy.th.html	24624	משאבים ונכסים
+site/robots.txt	23	תיעוד
+site/styles.css	17476	משאבים ונכסים
+site/terms.html	11342	משאבים ונכסים
+site/terms.th.html	24178	משאבים ונכסים
