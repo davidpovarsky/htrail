@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "started_at": "2026-11-28T20:02:46.487769+00:00",
+  "runtime_manifest": "b8a401a164b528462f242ddacf86c678884217a99c15feebad197c7748e2f609",
+  "source": "b3c03d56f5c502346022d9ab130d9ba0b298a035",
+  "carrier": "Encrypted inter-host WireGuard frames over existing pinned SSH/TCP carrier; not native UDP WAN",
+  "server_cache_at_start": "fresh parent-prepared phase; Chromium cold/warm first before WebKit",
+  "script_sha256": "8d20676b2fd81d11ba0100c750d4de8446c3c7d821d08cac48d0b33d5073cc6f",
+  "exit": 0,
+  "finished_at": "2026-11-28T20:05:37.487427+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "phase": "mixed_fp16",
+  "exit_code": 1,
+  "wall_seconds": 1.7708978466689587,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

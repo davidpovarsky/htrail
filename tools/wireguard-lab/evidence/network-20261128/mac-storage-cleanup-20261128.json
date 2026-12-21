@@ -1,0 +1,140 @@
+{
+  "receipt": "/Users/m1/builds/pureline-network-protocols-20261128/mac-storage-cleanup-20261128.json",
+  "schema": 1,
+  "started_utc": "2026-11-28T21:29:28.879179+00:00",
+  "scope": "Only inactive Pureline compiler intermediates; no source/products/evidence/Full/SourcePackages/toolchains/browser/simulator/signing data removed",
+  "before_df": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 431351924   4414852    99% 6627353 44148520   13%   /System/Volumes/Data",
+  "items": [
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/Build/Intermediates.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 440,
+      "newest_mtime": "2026-11-28T19:18:58.092983+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 17940480,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/ModuleCache.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 237,
+      "newest_mtime": "2026-11-28T19:18:56.849800+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 18722816,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SDKExplicitPrecompiledModules",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 141,
+      "newest_mtime": "2026-11-28T19:18:58.093085+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 94253056,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SDKStatCaches.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 2,
+      "newest_mtime": "2026-11-28T19:18:49.203526+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 3235840,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/CompilationCache.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 9,
+      "newest_mtime": "2026-11-28T19:19:20.290674+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 28672,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/CoreNative/out/CompilationCache.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 9,
+      "newest_mtime": "2026-11-27T15:26:14.832223+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 28672,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/CoreNative/out/PCH",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 0,
+      "newest_mtime": null,
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 0,
+      "verified_absent": true
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/CoreNative/out/SDKStatCaches.noindex",
+      "action": "removed",
+      "recovery": "Recompile unchanged Pureline source with the existing Xcode SDK; dependency sources and build products retained",
+      "uids": [
+        501
+      ],
+      "protected_count": 0,
+      "symlink_count": 0,
+      "entry_count": 1,
+      "newest_mtime": "2026-11-27T15:26:10.537395+00:00",
+      "live_reference": false,
+      "open_file_reference": false,
+      "removed_allocated_bytes": 15294464,
+      "verified_absent": true
+    }
+  ],
+  "after_df": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 431203448   4563328    99% 6626507 45633280   13%   /System/Volumes/Data",
+  "removed_allocated_bytes": 149504000,
+  "finished_utc": "2026-11-28T21:29:30.177642+00:00"
+}

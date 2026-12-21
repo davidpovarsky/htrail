@@ -1,0 +1,410 @@
+[
+  {
+    "source": "/mnt/development/projects/pureline-network-acceptance-20261130-01/routing.log",
+    "path": "supervisor/routing.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-network-acceptance-20261130-01/cleanup-verification.json",
+    "path": "supervisor/cleanup-verification.json",
+    "bytes": 323,
+    "sha256": "14e11b9a191d3d36cd2d3f3932b8ea272c74d6554d70603d590bd2c79e2f5d1e"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-network-acceptance-20261130-01/receipt.json",
+    "path": "supervisor/receipt.json",
+    "bytes": 4469,
+    "sha256": "530a962a68b9090cf6c8cf3ab0317632e34d2819f05055c0fd47096497224c16"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-network-acceptance-20261130-01/webkit.log",
+    "path": "supervisor/webkit.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-7.json",
+    "path": "routing05/command-7.json",
+    "bytes": 530,
+    "sha256": "c50b4014f34c47dbec16a5c17828120634b0e0812959fea4abb630dd9b329f76"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-6.json",
+    "path": "routing05/command-6.json",
+    "bytes": 485,
+    "sha256": "91f9a7b06581288e6a9e1921f10d95943237dabb665ae87c1e4eed8f77aefbb7"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-5.json",
+    "path": "routing05/command-5.json",
+    "bytes": 706,
+    "sha256": "7296ae07172b2fd834326fbe197361654c55b4b76e4bb5f76c306f5ef540eff9"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-1.json",
+    "path": "routing05/command-1.json",
+    "bytes": 277,
+    "sha256": "2cf78cf1244ac678ea2282e91351e18923c2e59dc271076511ab68b493da0d3d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-8.json",
+    "path": "routing05/command-8.json",
+    "bytes": 521,
+    "sha256": "12761f3275e5acf9370ee3a8cc01bc4d8b116ace823dcf6468787587c1af3631"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-9.json",
+    "path": "routing05/command-9.json",
+    "bytes": 760,
+    "sha256": "a303e49b26d395c57c00e9d8b83b928f79f95d26f1f9c20ecbeed3aa5a9f69a4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/resources.jsonl",
+    "path": "routing05/resources.jsonl",
+    "bytes": 41811,
+    "sha256": "853f83b599931f1d29b0c44398987d323cb9d5ed3c6fb11c40bf2c9ce76d3083"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-2.json",
+    "path": "routing05/command-2.json",
+    "bytes": 48,
+    "sha256": "b77ae44f8082a157e2bca7eca134f5ec32b191cc495d0541e710a9e01965864a"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-4.json",
+    "path": "routing05/command-4.json",
+    "bytes": 593,
+    "sha256": "c59152e8da00b7390d88cf0de406bc36ceca9692c2f7a4844ba20745699ef321"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-0.json",
+    "path": "routing05/command-0.json",
+    "bytes": 996,
+    "sha256": "6b657de4fd776420092c325f34946c15bd03ec9dac3916ac343623572af90621"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/receipt.json",
+    "path": "routing05/receipt.json",
+    "bytes": 8420,
+    "sha256": "84cb46e257f8385dc20a21fa548f34d6423294a575c692ddb8282637356a7ca9"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-3.json",
+    "path": "routing05/command-3.json",
+    "bytes": 587,
+    "sha256": "d2ca2f2072816e085511da2749775e6e64444da7132fd4aa927ff1e7a8e06459"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/command-10.json",
+    "path": "routing05/command-10.json",
+    "bytes": 487,
+    "sha256": "479a1a00ec8361bc6ef59d5f6b12506349d704d89c3aef1723d52abd1c18c1f6"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-inline-routing-20261129-05/source-runtime/runtime-manifest.json",
+    "path": "routing05/source-runtime/runtime-manifest.json",
+    "bytes": 3611,
+    "sha256": "154300c4b21903500978b5bf3a5131abca091bdaa6334db80099d63a4f7dd9e5"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/resources.jsonl",
+    "path": "webkit03/resources.jsonl",
+    "bytes": 101597,
+    "sha256": "bb4cded452d336cb1127ceb820e207d3897b79bf51aecaa73ad2136fe3ae46ed"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/receipt.json",
+    "path": "webkit03/receipt.json",
+    "bytes": 55361,
+    "sha256": "d18767576edb015e6f8abfb04bdd357e1275765689a4869918a94dea528de053"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/browser-preflight.json",
+    "path": "webkit03/misdeclared_blocked/browser-preflight.json",
+    "bytes": 506,
+    "sha256": "7e2491568ba290f442c45103d300eb4e85707c49c686415d3fd7af0c6eb4d4f7"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/cache-before.json",
+    "path": "webkit03/misdeclared_blocked/cache-before.json",
+    "bytes": 356,
+    "sha256": "261b33d7d5465cf3097572b25846b9fc0bdaf07c5d615bd1d1f48bee6170d971"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/startup.log",
+    "path": "webkit03/misdeclared_blocked/startup.log",
+    "bytes": 929,
+    "sha256": "b1d84736886e3dadba2189844e4bba5e6ac54e4ffa0fe3a6f92c3329fdab7c44"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/public-ca-transfer.json",
+    "path": "webkit03/misdeclared_blocked/public-ca-transfer.json",
+    "bytes": 28,
+    "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/browser-cleanup.json",
+    "path": "webkit03/misdeclared_blocked/browser-cleanup.json",
+    "bytes": 77,
+    "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/health-00.json",
+    "path": "webkit03/misdeclared_blocked/health-00.json",
+    "bytes": 493,
+    "sha256": "7b7a528d7df0fd07f70ad83289f2d68b9963b8ef845bcc7f33c4eb314dafe8f5"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/transport-restart.json",
+    "path": "webkit03/misdeclared_blocked/transport-restart.json",
+    "bytes": 221,
+    "sha256": "ee6683604f115a73d09e25e3fb881c91ddc2e7717420eb18aef631fa3df7678b"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/browser.log",
+    "path": "webkit03/misdeclared_blocked/browser.log",
+    "bytes": 147,
+    "sha256": "2bfdd0dd1e9c9859b715cc4db12676fd97daae156fded3ca78cb3bcb7cc263ce"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/browser.json",
+    "path": "webkit03/misdeclared_blocked/browser.json",
+    "bytes": 18576,
+    "sha256": "ce4c6212a8b7475d576c3fd9161c7331981f17231d641548feca8c24a77a23d8"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/browser-preflight.json",
+    "path": "webkit03/inline_blocked/browser-preflight.json",
+    "bytes": 506,
+    "sha256": "59bf2616d10d65b17c3f1f7384adc70287c5079edaa9310016acb75e3dcad215"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/cache-before.json",
+    "path": "webkit03/inline_blocked/cache-before.json",
+    "bytes": 346,
+    "sha256": "ac6a0ce87623706ea56045807d9f57f319a6e8a84900e7e23581517731bb48ed"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/startup.log",
+    "path": "webkit03/inline_blocked/startup.log",
+    "bytes": 909,
+    "sha256": "ea50634bfb9a2320a1e5b72ebd5dfbf6563344a41f1cb281a92cd4dc89088d81"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/public-ca-transfer.json",
+    "path": "webkit03/inline_blocked/public-ca-transfer.json",
+    "bytes": 28,
+    "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/browser-cleanup.json",
+    "path": "webkit03/inline_blocked/browser-cleanup.json",
+    "bytes": 77,
+    "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/health-00.json",
+    "path": "webkit03/inline_blocked/health-00.json",
+    "bytes": 486,
+    "sha256": "67ff164033fef3ad1ba4586f61c51539007cd0866954b18b29a652639f6aa9dc"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/transport-restart.json",
+    "path": "webkit03/inline_blocked/transport-restart.json",
+    "bytes": 216,
+    "sha256": "ae4cb8329640c60751361d07524bc70bb8247231fca6a9cafc18d90f7054ad4d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/browser.log",
+    "path": "webkit03/inline_blocked/browser.log",
+    "bytes": 142,
+    "sha256": "303afe9a818cabfae8307e5585177c98b3e6aae97208e08108eea7f70c1bd2a0"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/browser.json",
+    "path": "webkit03/inline_blocked/browser.json",
+    "bytes": 18560,
+    "sha256": "30eb60050873eb32c2775eb1610db0ddadcefbd1e5d1880e5bf15e7b46c6a9e7"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/source-runtime/runtime-manifest.json",
+    "path": "webkit03/source-runtime/runtime-manifest.json",
+    "bytes": 3611,
+    "sha256": "154300c4b21903500978b5bf3a5131abca091bdaa6334db80099d63a4f7dd9e5"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/diagnostics/transport-lifecycle.json",
+    "path": "webkit03/misdeclared_blocked/diagnostics/transport-lifecycle.json",
+    "bytes": 831,
+    "sha256": "e50f4c5ca48a826736b3dd8160b321f43f726010ada03a9c2e914f567d93c91d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/diagnostics/transport-summary.json",
+    "path": "webkit03/misdeclared_blocked/diagnostics/transport-summary.json",
+    "bytes": 29,
+    "sha256": "79194010a3da6a8ce5afad3f8c36d6cab8a18daa0fc438a298cbd67b3ae573d2"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/diagnostics/transport.json",
+    "path": "webkit03/misdeclared_blocked/diagnostics/transport.json",
+    "bytes": 1082,
+    "sha256": "504adcfbae886b4c384a3b988f09e306e8646db5faffdad36dec11465f0ee67e"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "path": "webkit03/misdeclared_blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "bytes": 1905,
+    "sha256": "4fe643342c6c067875f1fd50aa2c34ef87219cb7f3b7f77e3f0e6911a5843bd3"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/misdeclared_blocked/diagnostics/worker-0/image-filter-summary.json",
+    "path": "webkit03/misdeclared_blocked/diagnostics/worker-0/image-filter-summary.json",
+    "bytes": 1385,
+    "sha256": "f74872c76b9eba258763c7e07953d55061a02d8b04136308ba3495f153231edb"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/diagnostics/transport-lifecycle.json",
+    "path": "webkit03/inline_blocked/diagnostics/transport-lifecycle.json",
+    "bytes": 830,
+    "sha256": "52ae35cfdbee29c397a325998cdd790dbc0908b2d09803c23cccbaafc96b1be4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/diagnostics/transport-summary.json",
+    "path": "webkit03/inline_blocked/diagnostics/transport-summary.json",
+    "bytes": 29,
+    "sha256": "79194010a3da6a8ce5afad3f8c36d6cab8a18daa0fc438a298cbd67b3ae573d2"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/diagnostics/transport.json",
+    "path": "webkit03/inline_blocked/diagnostics/transport.json",
+    "bytes": 1081,
+    "sha256": "8730428e9a1cccce13899de21e5962b0101034b4867008281c2d36a4122cd242"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "path": "webkit03/inline_blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "bytes": 1905,
+    "sha256": "8c7e450c0d71aad4fea773094a03062727d07736943055e7f03cfaf6a8d6e978"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-03/inline_blocked/diagnostics/worker-0/image-filter-summary.json",
+    "path": "webkit03/inline_blocked/diagnostics/worker-0/image-filter-summary.json",
+    "bytes": 1385,
+    "sha256": "07257fcc67b7873af7a4876c7455b044f929eb396c6fb62ab5672a1ca3ec1d8d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/start.json",
+    "path": "phases/inline-routing-29-05/start.json",
+    "bytes": 927,
+    "sha256": "e1a42321bc750263ce0293221570703815152f5bd89093f45fad4a6fbb7eba79"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/diagnostics/transport-lifecycle.json",
+    "path": "phases/inline-routing-29-05/diagnostics/transport-lifecycle.json",
+    "bytes": 831,
+    "sha256": "998e9c0d41e28feb6f13de5b13119f935bc199f0a59e2dc8bcce1eaeadaa8759"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/diagnostics/transport-summary.json",
+    "path": "phases/inline-routing-29-05/diagnostics/transport-summary.json",
+    "bytes": 80,
+    "sha256": "856ad74dfb44bf81ea5bb72a085c2150568240da0b20b705d09c3deff62ae8e5"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/diagnostics/transport.json",
+    "path": "phases/inline-routing-29-05/diagnostics/transport.json",
+    "bytes": 1214,
+    "sha256": "39b6b3ce721fafe7ee06fc7e8f8e09add3886b902da0d931e07866189846dfc7"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/diagnostics/worker-0/image-filter-events.jsonl",
+    "path": "phases/inline-routing-29-05/diagnostics/worker-0/image-filter-events.jsonl",
+    "bytes": 1905,
+    "sha256": "c6d4a175e4ce393606ebd098c58cec3ff1c265489f801c3d2c30cbec100da65d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-05/diagnostics/worker-0/image-filter-summary.json",
+    "path": "phases/inline-routing-29-05/diagnostics/worker-0/image-filter-summary.json",
+    "bytes": 1385,
+    "sha256": "bf77e3a5e3acf818affd4a38e5fed87802ca0fcb7c3a8599a90e5637e326cd1c"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/start.json",
+    "path": "phases/wkfull29-03-inline-blocked/start.json",
+    "bytes": 951,
+    "sha256": "721f63ef4b048ccc593c999f1226c34cbba3beb37b017f24226ff050260499b3"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/diagnostics/transport-lifecycle.json",
+    "path": "phases/wkfull29-03-inline-blocked/diagnostics/transport-lifecycle.json",
+    "bytes": 830,
+    "sha256": "52ae35cfdbee29c397a325998cdd790dbc0908b2d09803c23cccbaafc96b1be4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/diagnostics/transport-summary.json",
+    "path": "phases/wkfull29-03-inline-blocked/diagnostics/transport-summary.json",
+    "bytes": 29,
+    "sha256": "79194010a3da6a8ce5afad3f8c36d6cab8a18daa0fc438a298cbd67b3ae573d2"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/diagnostics/transport.json",
+    "path": "phases/wkfull29-03-inline-blocked/diagnostics/transport.json",
+    "bytes": 1081,
+    "sha256": "8730428e9a1cccce13899de21e5962b0101034b4867008281c2d36a4122cd242"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "path": "phases/wkfull29-03-inline-blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "bytes": 1905,
+    "sha256": "8c7e450c0d71aad4fea773094a03062727d07736943055e7f03cfaf6a8d6e978"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-inline-blocked/diagnostics/worker-0/image-filter-summary.json",
+    "path": "phases/wkfull29-03-inline-blocked/diagnostics/worker-0/image-filter-summary.json",
+    "bytes": 1385,
+    "sha256": "07257fcc67b7873af7a4876c7455b044f929eb396c6fb62ab5672a1ca3ec1d8d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/start.json",
+    "path": "phases/wkfull29-03-misdeclared-blocked/start.json",
+    "bytes": 971,
+    "sha256": "642093d2372c5241a616a933a368b22e868db268ab8bbda05d75c42a04afdad4"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/diagnostics/transport-lifecycle.json",
+    "path": "phases/wkfull29-03-misdeclared-blocked/diagnostics/transport-lifecycle.json",
+    "bytes": 831,
+    "sha256": "e50f4c5ca48a826736b3dd8160b321f43f726010ada03a9c2e914f567d93c91d"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/diagnostics/transport-summary.json",
+    "path": "phases/wkfull29-03-misdeclared-blocked/diagnostics/transport-summary.json",
+    "bytes": 29,
+    "sha256": "79194010a3da6a8ce5afad3f8c36d6cab8a18daa0fc438a298cbd67b3ae573d2"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/diagnostics/transport.json",
+    "path": "phases/wkfull29-03-misdeclared-blocked/diagnostics/transport.json",
+    "bytes": 1082,
+    "sha256": "504adcfbae886b4c384a3b988f09e306e8646db5faffdad36dec11465f0ee67e"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "path": "phases/wkfull29-03-misdeclared-blocked/diagnostics/worker-0/image-filter-events.jsonl",
+    "bytes": 1905,
+    "sha256": "4fe643342c6c067875f1fd50aa2c34ef87219cb7f3b7f77e3f0e6911a5843bd3"
+  },
+  {
+    "source": "/mnt/development/projects/pureline-acceptance-lab-20261128/phases/wkfull29-03-misdeclared-blocked/diagnostics/worker-0/image-filter-summary.json",
+    "path": "phases/wkfull29-03-misdeclared-blocked/diagnostics/worker-0/image-filter-summary.json",
+    "bytes": 1385,
+    "sha256": "f74872c76b9eba258763c7e07953d55061a02d8b04136308ba3495f153231edb"
+  },
+  {
+    "source": "derived from archived worker and phase receipts",
+    "path": "derived-summary.json",
+    "bytes": 1447,
+    "sha256": "ab0cf0b7043e38d20be2b500bbe27b35860ad1148ced674180ddb9a03107ce2a"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "archived_utc": "2026-11-28T23:00:39.418716+00:00",
+  "outcome": "REJECTED_PROVIDER_KERNEL_INCOMPATIBILITY",
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/fp32_before.calls.jsonl",
+      "path": "attempt01/fp32_before.calls.jsonl",
+      "bytes": 14975,
+      "sha256": "18b00c458d85b0952bc7f889a073cce68938f057ff2cfa6ff325d16aec1fc8ac"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/fp32_before.embeddings.npz",
+      "path": "attempt01/fp32_before.embeddings.npz",
+      "bytes": 42836,
+      "sha256": "a5fab51b60842b85aa481ee25278fa047937d54b516fb2ac3dd3b8a90e68afe9"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/fp32_before.json",
+      "path": "attempt01/fp32_before.json",
+      "bytes": 32883,
+      "sha256": "7ad32556de1b9d6113d8aa6251c7c7fed2b627b69ec419b202c920141cd233a0"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/fp32_before.log",
+      "path": "attempt01/fp32_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/fp32_before.supervisor.json",
+      "path": "attempt01/fp32_before.supervisor.json",
+      "bytes": 210,
+      "sha256": "c2b1f9fe94442015ecbfedf19d304d65f8f20bbd850697775a721e7530d58119"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/mixed_fp16.embeddings.npz",
+      "path": "attempt01/mixed_fp16.embeddings.npz",
+      "bytes": 756,
+      "sha256": "55c113ee7cd3ef709fb94d362702f60c70ccdb27eab0b9faf83aa56afb9f1714"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/mixed_fp16.json",
+      "path": "attempt01/mixed_fp16.json",
+      "bytes": 11493,
+      "sha256": "fe46def116b65d0a9ec7cbf994d445a71d3337d8a7cda7200124c23724e90241"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/mixed_fp16.log",
+      "path": "attempt01/mixed_fp16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/mixed_fp16.supervisor.json",
+      "path": "attempt01/mixed_fp16.supervisor.json",
+      "bytes": 209,
+      "sha256": "50e07e1db43fe324a4d91d9693a596942b06e1ebc594dd3fb52a7e9f567a9005"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-aba-20261128-01/runner-receipt.json",
+      "path": "attempt01/runner-receipt.json",
+      "bytes": 1537,
+      "sha256": "904ba092b7628c4525b4a452fcb21eec2506c44ca8a01b01910c4c6003157250"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/preparation-receipt.json",
+      "path": "preparation/preparation-receipt.json",
+      "bytes": 1763,
+      "sha256": "973f7f346e83aa0f41381929166468b872c7ea0168518e559befba490f9697ed"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/conversion-receipt.json",
+      "path": "preparation/conversion-receipt.json",
+      "bytes": 2040,
+      "sha256": "ed0582ee033659eb24d75848863c42810f642e2276671f80fa31362a5dac5523"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/conversion-receipt-02.json",
+      "path": "preparation/conversion-receipt-02.json",
+      "bytes": 2793,
+      "sha256": "6fe7783a2cf8442ee0389244224a04cae96400bc5005682766f85de5191cbc9d"
+    },
+    {
+      "source": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/mixed-fp16-qualification-plan-20261128.json",
+      "path": "frozen-plan.json",
+      "bytes": 10376,
+      "sha256": "c9fe427d124cd8b70b1dfee66ec66cbc61309cc37ddbfccb0c7579c37feb5ade"
+    }
+  ],
+  "total_real_forward_calls": 21,
+  "candidate_forward_calls": 0,
+  "fresh34_run": false,
+  "production_activation": false
+}

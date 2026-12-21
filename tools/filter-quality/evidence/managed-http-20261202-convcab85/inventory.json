@@ -1,0 +1,54 @@
+{
+  "run.log": {
+    "bytes": 1625,
+    "sha256": "9e121abaae40a5bf06a59862c03141d6a7c68b8735093dca1426b9fd72681313"
+  },
+  "launch.json": {
+    "bytes": 2145,
+    "sha256": "68333bf724ab736636f74ddef5d37814536ef7711d7dc95af7ce683ed0895051"
+  },
+  "terminal.json": {
+    "bytes": 1029,
+    "sha256": "c56588c6a0b3c1f42a214a06493692a333fb6fb077aaf5db5865e049ddf41150"
+  },
+  "README.md": {
+    "bytes": 1516,
+    "sha256": "f259aced311483e0090bbcbe959e3d1e84cb1aaee5f9175c444ea1120be28968"
+  },
+  "option-controls.json": {
+    "bytes": 451,
+    "sha256": "29844f991d04fdcd2f0c77935eca65d45babbec598b5b9fe062bae25e7ce57e5"
+  },
+  "result/proxy-state.json": {
+    "bytes": 1197,
+    "sha256": "0f72a9c56bc32582694ce302a68b011f9beec190efebf6cdee46cf1e2263615d"
+  },
+  "result/receipt.json": {
+    "bytes": 8303,
+    "sha256": "b2fb6796d472cfaa9bd961b2c90fc3b5e18e5ab6599529c0f800e069c4ccb0dd"
+  },
+  "result/worker-audit.json": {
+    "bytes": 44987,
+    "sha256": "e8a4d2975669e81602121ce0d90aa72c34432fb84bb666bc4e121dd4bef23b01"
+  },
+  "result/cancel-boundary.json": {
+    "bytes": 120,
+    "sha256": "d54aa1461c46d7e9571105edd4d358a8cd82394d1fcbce2437fcf327c1ddca54"
+  },
+  "result/worker-start.json": {
+    "bytes": 125,
+    "sha256": "084a5ff63a8fa1a0c90b810ed1035a7ef6f359c0d3ebca8e01c95141c05a1a91"
+  },
+  "result/proxy.log": {
+    "bytes": 285,
+    "sha256": "af14626274c82b3bab52344002edb25eb04107d28ecaa31f2e63ed49e0973d70"
+  },
+  "result/proxy-events.jsonl": {
+    "bytes": 7586,
+    "sha256": "bc5a86c770ab5c62f1b6abe53b094eb2e9825902244428ea4215f31217e0094a"
+  },
+  "result/native-events.jsonl": {
+    "bytes": 43987,
+    "sha256": "8b9cde5f127ff6f4995fca3615732e280e1cf9857ae2365d011634c3275085a2"
+  }
+}

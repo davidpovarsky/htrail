@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "archived_utc": "2026-11-28T23:43:03.101665+00:00",
+  "source_commit": "c50ced4e9a4111bf51e91746d471aa17819a86be",
+  "files": [
+    {
+      "file": "archive-copy-attempt-01.json",
+      "bytes": 247,
+      "sha256": "d0bc0c14a3fcf41f6b8dc0f039dde25f912b3d9ec24c39033ffa3d8783c7fe3d",
+      "source_path": "archive-operation-receipt"
+    },
+    {
+      "file": "candidate-gelu-fp32-audit.json",
+      "bytes": 29296,
+      "sha256": "1dfbae01cb5ef8587de794e3eda5d8055223dda74ca9fed6ef14acd45e0c1cfd",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/candidate-gelu-fp32-audit.json"
+    },
+    {
+      "file": "conversion-receipt.json",
+      "bytes": 30838,
+      "sha256": "81c9a10ed38611523778818fce86e6f86e2530e6e129fcf4b6339cf1bbe846c0",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/conversion-receipt.json"
+    },
+    {
+      "file": "conversion-resource.json",
+      "bytes": 1640,
+      "sha256": "1bfe9d1dc7ccb3981eb636429175114b2d764b083209156bfd98af658fb5dc47",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/conversion-resource.json"
+    },
+    {
+      "file": "conversion.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/conversion.log"
+    },
+    {
+      "file": "gelu-internal-roundtrip-repair.json",
+      "bytes": 738979,
+      "sha256": "b26d88b7421bb57347d9d114d905b45f5d73f3061d31d86d9d516d0bcdea9932",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/gelu-internal-roundtrip-repair.json"
+    },
+    {
+      "file": "launch_once.py",
+      "bytes": 1743,
+      "sha256": "3f967a83eb5cf02f37d11d2f3e98ba6d62c186e885a0528d108c928a7924de0e",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/launch_once.py"
+    },
+    {
+      "file": "original-gelu-topology.json",
+      "bytes": 284606,
+      "sha256": "8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/original-gelu-topology.json"
+    }
+  ],
+  "candidate_graph": {
+    "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/official-image-mixed-fp16-gelu-fp32-v2.onnx",
+    "sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69",
+    "bytes": 86272413,
+    "ops": {
+      "Constant": 223,
+      "Cast": 210,
+      "Conv": 189,
+      "Div": 59,
+      "Erf": 54,
+      "Add": 106,
+      "Mul": 167,
+      "ReduceMean": 3,
+      "Relu": 3,
+      "Sigmoid": 3,
+      "BatchNormalization": 4,
+      "Shape": 9,
+      "Slice": 8,
+      "Concat": 4,
+      "Reshape": 16,
+      "Transpose": 20,
+      "MatMul": 16,
+      "Split": 4,
+      "Squeeze": 12,
+      "Sqrt": 12,
+      "Softmax": 4,
+      "GlobalAveragePool": 1,
+      "Flatten": 1,
+      "Gemm": 1,
+      "ReduceL2": 1,
+      "Clip": 1,
+      "Expand": 1
+    },
+    "initializer_types": {
+      "FLOAT16": 430,
+      "FLOAT": 26
+    },
+    "structural_checker_passed": true
+  },
+  "model_sessions": 0,
+  "image_calls": 0,
+  "graph_bytes_committed": false,
+  "memory_high_events": 416,
+  "memory_max_events": 0,
+  "oom_events": 0,
+  "oom_kill_events": 0,
+  "scope": "Structural preparation only, no numerical, speed or quality acceptance"
+}

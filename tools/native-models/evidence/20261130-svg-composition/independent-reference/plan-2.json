@@ -1,0 +1,81 @@
+{
+  "fixtures": [
+    {
+      "background": "white",
+      "height": 128,
+      "label": "multiply-opaque",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/multiply-opaque.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "0abfe76185eaa332b210d397c3730a7cade25e96210db782673ef424b675d514",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "nested-isolation",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/nested-isolation.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "735b0a2d2c729e5cfec197f234f4c0d4b5b7653e9d25db72440fb157dceb4202",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "normal-only-isolation",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/normal-only-isolation.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "49b6393c2edef512c1fa3f8a0ea81fa3768cf588eafa87dacc66da7e1b8bdbf2",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "ordinary-clip-transform",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/ordinary-clip-transform.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "ade952b5b93ea8adb251c49808e7a60d4ce5f54b676d521a8836b35bb2600f88",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "paint-order",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/paint-order.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "21d7ee411f02a930957512e84fe97b8aea3321e131cf58b8cf71626a8a7b0cf2",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 128,
+      "label": "root-viewbox-opacity",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/root-viewbox-opacity.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "e91545aed08fc6b1830574f4ef178f6e16a4ad1e4ceab9f2cb1ad233fa63dbe3",
+      "width": 128
+    },
+    {
+      "background": "white",
+      "height": 100,
+      "label": "known-svg-00",
+      "mime": "image/svg+xml",
+      "path": "/Users/m1/builds/pureline-svg-reference-20261130/inputs/known-svg-00.svg",
+      "repeats": 2,
+      "retainPixels": true,
+      "sha256": "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+      "width": 100
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_commit": "f1d3405f365efde3e3a08e1798e80b88847e6086",
+  "files": [
+    {
+      "path": "Configuration/PurelineFilterConfiguration.swift",
+      "sha256": "e3a39aba91a9fd343bc06c279ad56918af624c82119fce75e808104a69a406d4",
+      "prior_sha256": "9ecf839fa57484ce8c435bcfe91189b62321da53639abe6c27c647e3a7a97120"
+    },
+    {
+      "path": "PolicyTests/PurelineImageResponsePolicy.swift",
+      "sha256": "55f5176f2a3939bd779bd1dc7f780164be20e2971ef75f0a1cb243c50c1eaace",
+      "prior_sha256": "4397b7cc060ece34f98aa2d3ed68307ed02bccc81d95091466eae58d9f6fd3e9"
+    },
+    {
+      "path": "Tests/HTTrailCoreTests/ProductPolicy/PurelineImageResponsePolicy.swift",
+      "sha256": "55f5176f2a3939bd779bd1dc7f780164be20e2971ef75f0a1cb243c50c1eaace",
+      "prior_sha256": "4397b7cc060ece34f98aa2d3ed68307ed02bccc81d95091466eae58d9f6fd3e9"
+    },
+    {
+      "path": "PolicyTests/PurelineLocalDocumentContainmentTests.swift",
+      "sha256": "a8879093bbd3b9ca785ce5858f25ab786153cacae3e35d2e717ddfd553c5fe7f",
+      "prior_sha256": "625ce449435efa8be5573d8abef2c32fc694b3be745ae341036cac3f3f6bc950"
+    }
+  ],
+  "dependency_resolution_disabled": true,
+  "classifier_unchanged": true
+}

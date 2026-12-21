@@ -1,0 +1,54 @@
+{
+  "actual_swift_compilation_and_recorder_tests": "pending Mac slot",
+  "files": [
+    {
+      "base_sha256": "f4f55540b90b1c868983b88e15ed5f9ce71a51638682d43a0f61ea2cbae80110",
+      "normalized_release_sha256": "e525698dc2f712c85ae91300c00e2d312c72eeb82dfaffc2c1807e8d86738bac",
+      "observed_sha256": "9a22170fd20f5bc6cbe2dd9852e0a5e720ae43cc9fd920058f422aef3ef319f8",
+      "path": "iosapp/ImageFilterIntegration/Core/DirectImageSafetyAnalyzer.swift",
+      "release_operations_match_base": true
+    },
+    {
+      "base_sha256": "07d84bb237e3eee6d941f5d1020acf7f12948d361494d06435f80adc367bea9d",
+      "normalized_release_sha256": "851134ea6d404c14c65078b8c3ee476945db6895276eb9ccc3cdfffd92c118a4",
+      "observed_sha256": "09c7dcf499694ae03efa5f9c4c7ad194090081a7228919c64764902f3ddb1fa6",
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineMobileCLIPService.swift",
+      "release_operations_match_base": true
+    },
+    {
+      "base_sha256": "53965c1ef86e2ad8ac53c6399015673564e7c6eafaa3ddc5259e34e7b406217c",
+      "normalized_release_sha256": "13fa6ab7a41f69a7cde3ae3589b4419e1d1262ad7cf2e6ef756291248ea06802",
+      "observed_sha256": "9940e45ff20a0a2db23c113e152424b96564c4edd56d7cb8cfd1d81bb3d2dafe",
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineSupplementalPersonService.swift",
+      "release_operations_match_base": true
+    },
+    {
+      "base_sha256": "d2be2195e67e91087a1b81a8fa888922e25e768ca797f5eddcef33d5ef8e091a",
+      "normalized_release_sha256": "514f7db7e36808850c76831e1e180e07920a9438950fd0d15dbb47540f5647e4",
+      "observed_sha256": "8d6c1f644634755cace261a592d2372c258a53747c3e3b495ce662629b408a73",
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNudeNetService.swift",
+      "release_operations_match_base": true
+    },
+    {
+      "observed_sha256": "c1efe8b3293e874208fdc3a4b410be8ce7e900445914c8eb3f613984c2541d77",
+      "path": "iosapp/ImageFilterIntegration/Core/PurelineNativeDiagnosticRecorder.swift",
+      "release_body_empty": true
+    },
+    {
+      "observed_sha256": "435fab7885a6ca56ebe9bf66ad1826a25e9693306d2afe9b86dc4fcfe3c2c5bd",
+      "path": "iosapp/RuntimeTests/PurelineNativeDiagnosticRecorderTests.swift",
+      "release_body_empty": true
+    },
+    {
+      "observed_sha256": "ae94c4ddb1d687aef2b202f5b2eae2cc96df3e0a6cf9de3db0eb2bd69c3013b8",
+      "path": "iosapp/RuntimeTests/PurelineNativeSixDiagnosticTests.swift",
+      "release_body_empty": true
+    }
+  ],
+  "model_forwards": 0,
+  "parser_controls": 5,
+  "passed": true,
+  "product_behavior_base": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "project_only_added_scoped_debug_source_flags_and_test_resource": true,
+  "schema": 1
+}

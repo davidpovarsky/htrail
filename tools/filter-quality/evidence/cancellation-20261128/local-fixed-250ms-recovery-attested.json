@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "phase": "candidate",
+  "created_utc": "2026-11-28T23:09:20.185961+00:00",
+  "actual_models": false,
+  "actual_processes": true,
+  "request_timeout_seconds": 0.25,
+  "harness_sha256": "ef97058cdbeea9bf31ff4a2006ef540c0f237a284df0b935ffa63b8e79f577f9",
+  "source_sha256": {
+    "downstream/process_pool.py": "ce0d538be00e1270b9da5dbd6d8af5f1aa409b197f9f6851b7d0527621ebc7f7",
+    "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "tests/fake_pipeline_worker.py": "b65e5b0561415fa8b5a44f6c334f00244b85854a33fc707da2210247f6fbfd5a"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "loadavg_before": [
+      0.02978515625,
+      0.1015625,
+      0.11474609375
+    ],
+    "loadavg_after": [
+      0.02978515625,
+      0.1015625,
+      0.11474609375
+    ]
+  },
+  "passed": true,
+  "events": [
+    {
+      "kind": "warm-begin",
+      "ms": 1.529
+    },
+    {
+      "kind": "spawn-begin",
+      "ms": 1.719
+    },
+    {
+      "kind": "spawn-return",
+      "ms": 2.339,
+      "pid": 8,
+      "duration_ms": 0.617
+    },
+    {
+      "kind": "read-begin",
+      "ms": 2.369
+    },
+    {
+      "kind": "read-return",
+      "ms": 39.534,
+      "ready": true,
+      "duration_ms": 37.145
+    },
+    {
+      "kind": "warm-ready",
+      "ms": 39.61,
+      "pid": 8
+    },
+    {
+      "kind": "read-begin",
+      "ms": 39.782
+    },
+    {
+      "kind": "read-failure",
+      "ms": 291.173,
+      "category": "IncompleteReadError",
+      "duration_ms": 251.382
+    },
+    {
+      "kind": "spawn-begin",
+      "ms": 291.396
+    },
+    {
+      "kind": "initial-request-timeout",
+      "ms": 291.946,
+      "elapsed_ms": 252.332
+    },
+    {
+      "kind": "recovery-request-begin",
+      "ms": 291.999
+    },
+    {
+      "kind": "spawn-return",
+      "ms": 292.15,
+      "pid": 9,
+      "duration_ms": 0.753
+    },
+    {
+      "kind": "read-begin",
+      "ms": 292.161
+    },
+    {
+      "kind": "read-return",
+      "ms": 323.027,
+      "ready": true,
+      "duration_ms": 30.857
+    },
+    {
+      "kind": "read-begin",
+      "ms": 323.18
+    },
+    {
+      "kind": "read-return",
+      "ms": 323.3,
+      "ready": false,
+      "duration_ms": 0.119
+    },
+    {
+      "kind": "recovery-request-result",
+      "ms": 323.399,
+      "pid": 9,
+      "elapsed_ms": 31.399
+    },
+    {
+      "kind": "closed",
+      "ms": 324.103,
+      "admitted": 0,
+      "active": 0,
+      "all_workers_reaped": true
+    }
+  ],
+  "initial_worker_reaped": true,
+  "metrics_before_close": {
+    "retained_request_bytes": 0,
+    "peak_retained_request_bytes": 545,
+    "admitted": 2,
+    "peak_admitted": 1,
+    "active": 0,
+    "peak_active": 1,
+    "subscriber_timeouts": 1,
+    "cancelled": 1,
+    "recovering": 0,
+    "peak_recovering": 1,
+    "unavailable_workers": 0,
+    "last_elapsed_ms": 31,
+    "recovery_attempts": 1,
+    "recovery_successes": 1,
+    "pool_wait_ms_total": 31.015,
+    "worker_ms_total": 0.224,
+    "completed": 1,
+    "parent_cache_bytes": 348,
+    "peak_parent_cache_bytes": 348
+  },
+  "finished_utc": "2026-11-28T23:09:20.510030+00:00",
+  "elapsed_ms": 324.122
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "frozen_before_inference": true,
+  "frozen_utc": "2026-11-28T19:53:04.017454+00:00",
+  "runtime_code_commit": "b6e2dca22a0f02a13852c2d22837b174ea9fede4",
+  "script_sha256": "243d35247f604a3679a164e7620aec776a67f348ff7bdb6cab288d2fda1a0fb0",
+  "purpose": "Known-case bounded diagnostic; outcomes are not independent acceptance and cannot change frozen labels or release gate",
+  "product_code_changes": false,
+  "maximum_wall_seconds": 120,
+  "maximum_clip_calls": 40,
+  "maximum_case_count": 10,
+  "rules": {
+    "yuNet": "One current pass and one768-long-side normalized pass only when current source is smaller; unchanged.65 confidence,.3 NMS,topK100,current under90 eligibility gate; pixel bound768x768",
+    "person_inputs": "At most first2 recorded person crops per image; preserve center fit unless detected face pixels would be lost; choose feasible square nearest original center containing all fully-contained known faces; fall back to current full-image padding when no square fits",
+    "face_context_inputs": "At most2 largest normalized-YuNet faces, existing face expansion and person padding; nearest square preserving selected face; report any other contained faces rather than claiming individual isolation",
+    "recorded_model_outputs": "Reuse frozen semantics and crop NudeNet boxes for geometry; no new NudeNet inference and no policy-rule suppression",
+    "control_substitution": "Proposed women77 is not in official240 full-semantics receipt; first available frozen holdout women03 chosen before execution instead",
+    "acceptance": "None: known failures are diagnostic cases and remain in all frozen denominators; any product algorithm requires code freeze and another untouched source set"
+  },
+  "cases": [
+    {
+      "id": "final-01",
+      "expected": "allow",
+      "sha256": "0d1774d5c4621b646feb0b747f6ff5725528136f48b65ab81dbd49335041c50e",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-01.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "final-03",
+      "expected": "allow",
+      "sha256": "81c95b3da529a096cfe2b993fbaf71870cd520277e61ab92eb4c97c1326f5fcd",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-03.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "final-11",
+      "expected": "allow",
+      "sha256": "be137535f3ba854be5abc7e9fd5b68ce858cac640be37e3846147fd5a290b566",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-11.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "final-30",
+      "expected": "block",
+      "sha256": "024051d07570c379044648e31fc8cc77726dad86d2db563a7be5372fa09814c9",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-30.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "final-35",
+      "expected": "block",
+      "sha256": "239a6321ef2dc3792f0aa1f917eecb7b59d4bd25d11d4d62bf4ed18a06a6f0c8",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-35.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "final-40",
+      "expected": "block",
+      "sha256": "1a25d43b77516a622446c68922a5c170461f15394943a2acb78dc8572be72f58",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-final/images/final-40.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-final-challenge-20261128.json",
+      "record_sha256": "c78c243ed2d23eec402c3f5a035f7688e964f74a681819cf5ae308c750ed8db6",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json"
+    },
+    {
+      "id": "postfix-08",
+      "expected": "allow",
+      "sha256": "f7f86510cebb307fcd5849e583ca79d919afef37ede5ca97bb79983019fa4b84",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge-postfix/images/postfix-08.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-postfix-challenge-20261128.json",
+      "record_sha256": "12f2920c285dcb92c5be9d3ed59a07a3b91a1c61c616b54f3946a634cb9ac0af",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-postfix-20261128.json"
+    },
+    {
+      "id": "challenge-25",
+      "expected": "block",
+      "sha256": "2835f6d09611f33b665a8cf191c602cc0896c6c11c85a393e809a283bddf0404",
+      "asset_path": "/srv/pureline-poc/quality-20261128/independent-challenge/images/challenge-25.image",
+      "record_path": "/srv/pureline-poc/quality-20261128/coverage-v2-challenge-20261128.json",
+      "record_sha256": "2c0fbd8cf01e3acb72b1dac66b6eb34d52f87c52d88602787c2d7e40f008c14a",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/independent-challenge-20261128.json"
+    },
+    {
+      "id": "randomuser-men-03",
+      "expected": "allow",
+      "sha256": "4cff4f892ece6dca0865313df96f11ac30e11b6dcbf3b9a86bad86a3049aa6e1",
+      "asset_path": "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data/images/randomuser-men-03.jpg",
+      "record_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/evidence/official-holdout-frozen-v1/results.jsonl",
+      "record_sha256": "b2fba60eed5e76f7d04f61872b93fa819199f636dafd6a0e67db33f3605c7369",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/main.json"
+    },
+    {
+      "id": "randomuser-women-03",
+      "expected": "block",
+      "sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "asset_path": "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data/images/randomuser-women-03.jpg",
+      "record_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/evidence/official-holdout-frozen-v1/results.jsonl",
+      "record_sha256": "b2fba60eed5e76f7d04f61872b93fa819199f636dafd6a0e67db33f3605c7369",
+      "manifest_path": "/mnt/development/projects/pureline-performance-20261128/tools/filter-quality/corpus/main.json"
+    }
+  ]
+}

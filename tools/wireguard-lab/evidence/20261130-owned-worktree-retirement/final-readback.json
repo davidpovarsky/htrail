@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-30T13:31:13.119011+00:00",
+  "development_disk": {
+    "total": 108259958784,
+    "used": 106456473600,
+    "free": 1786707968
+  },
+  "root_disk": {
+    "total": 50884108288,
+    "used": 50448424960,
+    "free": 418906112
+  },
+  "private_bundle_path": "/srv/pureline-poc/quality-20261128/retired-worktree-backup-20261130-01/obsolete-source.bundle",
+  "bundle_sha256": "45dcf34a8630a28f64ff3aefefe114855a6929ffd6d3a2c361d7d6e0029d1df0",
+  "bundle_bytes": 501892,
+  "production": [
+    "MainPID=229474",
+    "NRestarts=3",
+    "ExecMainStartTimestamp=Mon 2026-11-30 12:56:26 UTC",
+    "MemoryCurrent=711331840",
+    "ActiveState=active",
+    "SubState=running"
+  ],
+  "all_nine_source_directories_absent": true,
+  "all_nine_branch_heads_preserved": true
+}

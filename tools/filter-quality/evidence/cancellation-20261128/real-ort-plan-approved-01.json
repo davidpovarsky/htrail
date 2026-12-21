@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": true,
+  "actual_model_opt_in": true,
+  "source_preparation_parent": "93d2d157bf3ebdf76ced3772c404795ddada4ae4",
+  "config": {
+    "path": "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/candidate.toml",
+    "sha256": "b53f002e883414ccba6011e07bde9297481f75538c85c5cefab0c6a16c4ad617"
+  },
+  "fixture": {
+    "id": "randomuser-women-03",
+    "path": "/mnt/development/projects/pureline-quality-20261127/experiments/pureline-quality-20261127/.data/images/randomuser-women-03.jpg",
+    "sha256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+    "bytes": 6322,
+    "width": 128,
+    "height": 128,
+    "purpose": "Fixed public model-input identity only; no quality or label evaluation"
+  },
+  "model_assets": [
+    {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_image_encoder.onnx",
+      "sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f"
+    },
+    {
+      "path": "/srv/pureline-poc/models/runtime-manifest-fully-official.json",
+      "sha256": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b"
+    },
+    {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+      "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+    }
+  ],
+  "source_sha256": {
+    "downstream/process_pool.py": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+    "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "tests/real_ort_cancellation_worker.py": "9263af27f15e13b4b3ee7f9d6f4f474cd6987a5748967321a38e819ea13a6c01",
+    "qualify_real_ort_cancellation.py": "1e7c4f335498b2f4d8af5fa1c070b1006f8749c0d083544cb909dc386433c868"
+  },
+  "maximum_real_forwards_including_warmup": 4,
+  "maximum_model_loads": 1,
+  "request_timeout_seconds": 18,
+  "cancel_ack_timeout_seconds": 2,
+  "numerical_gate": "exact finite before/after 512-dimensional raw embedding, maximum absolute difference 0",
+  "cgroup": {
+    "CPUQuota": "100%",
+    "MemoryMax": "1G",
+    "TasksMax": 32,
+    "RuntimeMaxSec": 90,
+    "KillMode": "control-group"
+  },
+  "execution_gate": "Root source review and explicit exclusive CPU grant required; no actual model invocation during preparation."
+}

@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "prefix": "paired-protocol-01",
+  "inference": false,
+  "scope": "Ordinary Chromium, fresh isolated profiles, no force-QUIC flag, no HTTP cache; fixed HTTPS HTML/JS behind actual WG with a private SSH carrier",
+  "started_utc": "2026-11-28T19:09:04.019108+00:00",
+  "runs": [
+    {
+      "run": "paired-protocol-01-auto-a",
+      "mode": "auto",
+      "seeded_alternative": false,
+      "runner_exit": 1,
+      "passed": false,
+      "stopped": true,
+      "quic_started": 1,
+      "quic_refused": 0,
+      "quic_tls_failures": {
+        "tls_failed|client|quic|handshake|certificate_verification|unknown|ipv4|le_1000ms": 1
+      },
+      "http2_responses": 8,
+      "attempts": [
+        {
+          "iteration": 0,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 296,
+          "duration_ms": 476.69999998807907,
+          "dom_content_loaded_ms": 476.69999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 344
+        },
+        {
+          "iteration": 1,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84,
+          "duration_ms": 185.30000001192093,
+          "dom_content_loaded_ms": 185.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        {
+          "iteration": 2,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84.80000001192093,
+          "duration_ms": 179.89999997615814,
+          "dom_content_loaded_ms": 179.89999997615814,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 96
+        },
+        {
+          "iteration": 3,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 86.80000001192093,
+          "duration_ms": 201.5,
+          "dom_content_loaded_ms": 201.4000000357628,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        }
+      ]
+    },
+    {
+      "run": "paired-protocol-01-tcp-a",
+      "mode": "tcp",
+      "seeded_alternative": false,
+      "runner_exit": 1,
+      "passed": false,
+      "stopped": true,
+      "quic_started": 0,
+      "quic_refused": 0,
+      "quic_tls_failures": {},
+      "http2_responses": 8,
+      "attempts": [
+        {
+          "iteration": 0,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 265.5999999642372,
+          "duration_ms": 388.7999999523163,
+          "dom_content_loaded_ms": 388.69999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 288
+        },
+        {
+          "iteration": 1,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84,
+          "duration_ms": 182.10000002384186,
+          "dom_content_loaded_ms": 182.10000002384186,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        {
+          "iteration": 2,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 83.79999995231628,
+          "duration_ms": 177.5999999642372,
+          "dom_content_loaded_ms": 177.5,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 96
+        },
+        {
+          "iteration": 3,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 84.59999996423721,
+          "duration_ms": 180.19999998807907,
+          "dom_content_loaded_ms": 180.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 96
+        }
+      ]
+    },
+    {
+      "run": "paired-protocol-01-tcp-seeded",
+      "mode": "tcp",
+      "seeded_alternative": true,
+      "runner_exit": 1,
+      "passed": false,
+      "stopped": true,
+      "quic_started": 0,
+      "quic_refused": 0,
+      "quic_tls_failures": {},
+      "http2_responses": 8,
+      "attempts": [
+        {
+          "iteration": 0,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 261.39999997615814,
+          "duration_ms": 372.30000001192093,
+          "dom_content_loaded_ms": 372.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 280
+        },
+        {
+          "iteration": 1,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 85.79999995231628,
+          "duration_ms": 187.19999998807907,
+          "dom_content_loaded_ms": 187.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 104
+        },
+        {
+          "iteration": 2,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 87.19999998807907,
+          "duration_ms": 186.30000001192093,
+          "dom_content_loaded_ms": 186.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        {
+          "iteration": 3,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 89.40000003576279,
+          "duration_ms": 187,
+          "dom_content_loaded_ms": 187,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 104
+        }
+      ]
+    },
+    {
+      "run": "paired-protocol-01-tcp-b",
+      "mode": "tcp",
+      "seeded_alternative": false,
+      "runner_exit": 1,
+      "passed": false,
+      "stopped": true,
+      "quic_started": 0,
+      "quic_refused": 0,
+      "quic_tls_failures": {},
+      "http2_responses": 8,
+      "attempts": [
+        {
+          "iteration": 0,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 276.19999998807907,
+          "duration_ms": 387.80000001192093,
+          "dom_content_loaded_ms": 387.80000001192093,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 296
+        },
+        {
+          "iteration": 1,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 88.69999998807907,
+          "duration_ms": 189.0999999642372,
+          "dom_content_loaded_ms": 189,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 104
+        },
+        {
+          "iteration": 2,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 90,
+          "duration_ms": 185.60000002384186,
+          "dom_content_loaded_ms": 185.5,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 104
+        },
+        {
+          "iteration": 3,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": true,
+          "h3_advertised": false,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 85.30000001192093,
+          "duration_ms": 183.30000001192093,
+          "dom_content_loaded_ms": 183.20000004768372,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        }
+      ]
+    },
+    {
+      "run": "paired-protocol-01-auto-b",
+      "mode": "auto",
+      "seeded_alternative": false,
+      "runner_exit": 1,
+      "passed": false,
+      "stopped": true,
+      "quic_started": 1,
+      "quic_refused": 0,
+      "quic_tls_failures": {
+        "tls_failed|client|quic|handshake|certificate_verification|unknown|ipv4|le_1000ms": 1
+      },
+      "http2_responses": 8,
+      "attempts": [
+        {
+          "iteration": 0,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 264,
+          "duration_ms": 385.5,
+          "dom_content_loaded_ms": 385.39999997615814,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 284
+        },
+        {
+          "iteration": 1,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 85.69999998807907,
+          "duration_ms": 183.19999998807907,
+          "dom_content_loaded_ms": 183.10000002384186,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 100
+        },
+        {
+          "iteration": 2,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 88.40000003576279,
+          "duration_ms": 190.4000000357628,
+          "dom_content_loaded_ms": 190.4000000357628,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 104
+        },
+        {
+          "iteration": 3,
+          "protocol": "h2",
+          "from_disk_cache": false,
+          "status": 404,
+          "script_success": true,
+          "alt_svc_cleared": false,
+          "h3_advertised": true,
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 97.19999998807907,
+          "duration_ms": 210.19999998807907,
+          "dom_content_loaded_ms": 210.19999998807907,
+          "transfer_size": 634,
+          "first_contentful_paint_ms": 108
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "auto": {
+      "profiles": 2,
+      "navigations": 8,
+      "metrics": {
+        "first_byte_ms": {
+          "count": 8,
+          "median": 87.60000002384186,
+          "min": 84,
+          "max": 296
+        },
+        "first_contentful_paint_ms": {
+          "count": 8,
+          "median": 102.0,
+          "min": 96,
+          "max": 344
+        },
+        "duration_ms": {
+          "count": 8,
+          "median": 195.9500000178814,
+          "min": 179.89999997615814,
+          "max": 476.69999998807907
+        }
+      },
+      "quic_started": 2,
+      "quic_refused": 0,
+      "quic_tls_failures": 2
+    },
+    "tcp": {
+      "profiles": 2,
+      "navigations": 8,
+      "metrics": {
+        "first_byte_ms": {
+          "count": 8,
+          "median": 87.0,
+          "min": 83.79999995231628,
+          "max": 276.19999998807907
+        },
+        "first_contentful_paint_ms": {
+          "count": 8,
+          "median": 102.0,
+          "min": 96,
+          "max": 296
+        },
+        "duration_ms": {
+          "count": 8,
+          "median": 184.4500000178814,
+          "min": 177.5999999642372,
+          "max": 388.7999999523163
+        }
+      },
+      "quic_started": 0,
+      "quic_refused": 0,
+      "quic_tls_failures": 0
+    }
+  },
+  "passed": false,
+  "finished_utc": "2026-11-28T19:09:52.086453+00:00"
+}

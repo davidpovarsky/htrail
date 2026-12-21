@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "runtime_manifest": "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120",
+  "passed": true,
+  "cycles": [
+    {
+      "mode": "idle-no-images",
+      "recovery_ms": 9452.0,
+      "canceled_streams": 12,
+      "canceled_image_bytes": 0,
+      "first_health_status": 503,
+      "ready_status": 200,
+      "cache_only_exact_match": null,
+      "cache_only_state": null,
+      "health_immediately_after_cached_response": null
+    },
+    {
+      "mode": "cache-only",
+      "recovery_ms": 4327.0,
+      "canceled_streams": 12,
+      "canceled_image_bytes": 0,
+      "first_health_status": 503,
+      "ready_status": 200,
+      "cache_only_exact_match": true,
+      "cache_only_state": "parent-hit",
+      "health_immediately_after_cached_response": false
+    }
+  ],
+  "max_worker_children_observed": 2,
+  "process_transitions": [
+    {
+      "at": "2026-11-28T20:48:21.570128+00:00",
+      "elapsed_ms": 8.5,
+      "worker_children": [
+        1943519,
+        1943520
+      ]
+    },
+    {
+      "at": "2026-11-28T20:48:25.325213+00:00",
+      "elapsed_ms": 3763.5,
+      "worker_children": [
+        1951098,
+        1951099
+      ]
+    },
+    {
+      "at": "2026-11-28T20:48:35.133791+00:00",
+      "elapsed_ms": 13572.1,
+      "worker_children": [
+        1951099,
+        1951519
+      ]
+    },
+    {
+      "at": "2026-11-28T20:48:35.384661+00:00",
+      "elapsed_ms": 13823.0,
+      "worker_children": [
+        1951519,
+        1951520
+      ]
+    }
+  ],
+  "sampling_interval_ms": 250,
+  "sampling_limit": "Process-count sampling supports this real-model run; deterministic OS flock/reap controls separately enforce per-slot process exclusion.",
+  "cache_seed_exact_match": true,
+  "post_recovery_blur_exact_match": true,
+  "health_after": {
+    "at": "2026-11-28T20:48:40.427Z",
+    "status": 200,
+    "ready": true,
+    "schema_match": true,
+    "nonce_match": true,
+    "manifest_match": true,
+    "fresh": true,
+    "elapsed_ms": 144.95
+  },
+  "transport_before": {},
+  "transport_after": {
+    "http_error|none|tcp|response_body|reset|h2|unknown|none": 4,
+    "http_request|none|tcp|request|none|h2|unknown|none": 22,
+    "http_request|none|tcp|request|none|http1|unknown|none": 36,
+    "http_response|none|tcp|response_body|2xx|h2|unknown|none": 22,
+    "http_response|none|tcp|response_body|2xx|http1|unknown|none": 2,
+    "http_response|none|tcp|response_body|5xx|http1|unknown|none": 34,
+    "tls_established|client|tcp|handshake|none|h2|ipv4|le_500ms": 1,
+    "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 2,
+    "upstream_reuse|upstream|tcp|none|reused|unknown|unknown|none": 56
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-29T00:27:21.151279+00:00",
+  "unit": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nMemoryCurrent=[not set]\nMemoryPeak=765349888\nCPUUsageNSec=11501502000\nActiveState=failed\nSubState=failed\n",
+  "memory_pressure": "some avg10=0.53 avg60=0.90 avg300=0.55 total=4136844558\nfull avg10=0.28 avg60=0.51 avg300=0.30 total=3073402369\n",
+  "cpu_pressure": "some avg10=16.18 avg60=19.63 avg300=14.46 total=87901285101\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "MemAvailable": "MemAvailable:    2909196 kB",
+  "production": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=710967296\nActiveState=active\n",
+  "note": "Post-run snapshot is timestamped; do not attribute later host pressure to this run."
+}

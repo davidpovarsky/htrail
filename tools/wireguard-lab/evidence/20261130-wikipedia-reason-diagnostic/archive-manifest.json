@@ -1,0 +1,237 @@
+{
+  "archived_utc": "2026-11-30T12:48:09.837551+00:00",
+  "files": [
+    {
+      "bytes": 123876,
+      "encoding": "identity",
+      "path": "collection/receipt.json",
+      "sha256": "cb1ce467c52ba7b25e95d021f6ea25ca9b3f1bbbe7622e67b2a302715e2b608e",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/receipt.json"
+    },
+    {
+      "bytes": 15581,
+      "encoding": "gzip",
+      "path": "collection/resources.jsonl.gz",
+      "sha256": "4750de18c8462141823c3d0c2b11265429586e9f4ba88c983c5df00361216fa5",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/resources.jsonl",
+      "uncompressed_bytes": 309187,
+      "uncompressed_sha256": "5f4268a8d6f9a818f173235d2183bfdc8df9e7fb02543d559bca305930a264a1"
+    },
+    {
+      "bytes": 3611,
+      "encoding": "identity",
+      "path": "collection/runtime-manifest.json",
+      "sha256": "ab7a5dc6dc909321fe913859abc74100010e874dd3c04a9d5e3f9904c2c559b4",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/source-runtime/runtime-manifest.json"
+    },
+    {
+      "bytes": 77,
+      "encoding": "identity",
+      "path": "collection/wikipedia/browser-cleanup.json",
+      "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/browser-cleanup.json"
+    },
+    {
+      "bytes": 506,
+      "encoding": "identity",
+      "path": "collection/wikipedia/browser-preflight.json",
+      "sha256": "97223829336cf5876750c18d461c52d735b0324609aaabbfa191ef923c8bc6ae",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/browser-preflight.json"
+    },
+    {
+      "bytes": 99223,
+      "encoding": "identity",
+      "path": "collection/wikipedia/browser.json",
+      "sha256": "cfa914a87ac187b3e1ef983be2b40470237c24cdceaff4d5797c85b5725837a6",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/browser.json"
+    },
+    {
+      "bytes": 138,
+      "encoding": "identity",
+      "path": "collection/wikipedia/browser.log",
+      "sha256": "6f4dee1b6678ec2f600a9d67b21be3f552fe89a9557446124a324747c3b124e9",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/browser.log"
+    },
+    {
+      "bytes": 335,
+      "encoding": "identity",
+      "path": "collection/wikipedia/cache-before.json",
+      "sha256": "965dc8af7ea26637d3221de83dff0713130d7d9e42ad3b18572578441f89002e",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/cache-before.json"
+    },
+    {
+      "bytes": 829,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/transport-lifecycle.json",
+      "sha256": "c354483bfa978f69bf1f7356bae9874e1167bfe8d936322e6c9751a9f38582fd",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/transport-lifecycle.json"
+    },
+    {
+      "bytes": 288,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/transport-summary.json",
+      "sha256": "5907a73299e1f794a7c5680c8b6c820287b37910694118dd22539be352ddb0bc",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/transport-summary.json"
+    },
+    {
+      "bytes": 3421,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/transport.json",
+      "sha256": "c213a7c38777b311c02aeb930ee73ece63484e11c2e7eb1571547ab7cd7230fd",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/transport.json"
+    },
+    {
+      "bytes": 82681,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/worker-0/image-filter-events.jsonl",
+      "sha256": "e59bbef15251bc0314713892c8a56d547132c113a71a658eb27d54136e798ee9",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/worker-0/image-filter-events.jsonl"
+    },
+    {
+      "bytes": 1412,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/worker-0/image-filter-summary.json",
+      "sha256": "12ec328b4d8c7b14ce17477afa802a6c8f89d4b98621121e9d62bc6e5fa11f10",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/worker-0/image-filter-summary.json"
+    },
+    {
+      "bytes": 78779,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/worker-1/image-filter-events.jsonl",
+      "sha256": "e5aeb6b26da646404a9bd4d29d8875e08d33c0201cde9d28f839bf5e6e1ee776",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/worker-1/image-filter-events.jsonl"
+    },
+    {
+      "bytes": 1409,
+      "encoding": "identity",
+      "path": "collection/wikipedia/diagnostics/worker-1/image-filter-summary.json",
+      "sha256": "bc650b26ff306c712ef7f0f2422695a9c61bbeeb227eab6d5ab1f2b2723de592",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/diagnostics/worker-1/image-filter-summary.json"
+    },
+    {
+      "bytes": 486,
+      "encoding": "identity",
+      "path": "collection/wikipedia/health-00.json",
+      "sha256": "03155bcd9ae1b6db62712ebc8694544e79ef1025362fd10141f54fb8bc5161f7",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/health-00.json"
+    },
+    {
+      "bytes": 28,
+      "encoding": "identity",
+      "path": "collection/wikipedia/public-ca-transfer.json",
+      "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/public-ca-transfer.json"
+    },
+    {
+      "bytes": 919,
+      "encoding": "identity",
+      "path": "collection/wikipedia/startup.log",
+      "sha256": "533ad61b30c63d997b7e8aa2d63a1f4a2a7561d77d8359d91526ed70c3bda9df",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/startup.log"
+    },
+    {
+      "bytes": 211,
+      "encoding": "identity",
+      "path": "collection/wikipedia/transport-restart.json",
+      "sha256": "42a3c899f850e455153aebafa6fc3f0dfd9061e03e11fd7a177d890b1d32d0dc",
+      "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-05/wikipedia/transport-restart.json"
+    },
+    {
+      "bytes": 2074,
+      "encoding": "identity",
+      "path": "source-cause-analysis.json",
+      "sha256": "1235a4f7024d004eec5fefa7adec7da4ffa47618b7646df17da94a8ea05be8f9",
+      "source": "new source review of the frozen runtime and retained receipts"
+    },
+    {
+      "bytes": 1196,
+      "encoding": "identity",
+      "path": "supervisor/launch.json",
+      "sha256": "bf641bf9eaa4ff08a7b2abe858afe37b4d64ce25d61cff22df8118ef8f4233d0",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/launch.json"
+    },
+    {
+      "bytes": 3611,
+      "encoding": "identity",
+      "path": "supervisor/preflight-runtime-manifest.json",
+      "sha256": "ab7a5dc6dc909321fe913859abc74100010e874dd3c04a9d5e3f9904c2c559b4",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/preflight-runtime/runtime-manifest.json"
+    },
+    {
+      "bytes": 2465,
+      "encoding": "identity",
+      "path": "supervisor/preflight.json",
+      "sha256": "7b32b2eb2a895f565727129fac1227854bad308fd42389bafbc64aa7887f5f93",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/preflight.json"
+    },
+    {
+      "bytes": 1187,
+      "encoding": "identity",
+      "path": "supervisor/reviewed-plan.json",
+      "sha256": "99d581dca92c3f8b43c16255834fe131bac7251275e5d1aa79461d3976caef51",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/reviewed-plan.json"
+    },
+    {
+      "bytes": 0,
+      "encoding": "identity",
+      "path": "supervisor/run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/run.log"
+    },
+    {
+      "bytes": 1993,
+      "encoding": "identity",
+      "path": "supervisor/status.json",
+      "sha256": "b6d27e999d0cfe85a8e090c7dc943dd0174f82dd6baee66ffe4edfdf3b071c7e",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/status.json"
+    },
+    {
+      "bytes": 5336,
+      "encoding": "identity",
+      "path": "supervisor/supervisor.py",
+      "sha256": "5e2501f462487cdf1bd33251993387c022fd129cfb10ea86bb2eb2d63a4c1857",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/supervisor.py"
+    },
+    {
+      "bytes": 893,
+      "encoding": "identity",
+      "path": "supervisor/terminal-mac-bridge.json",
+      "sha256": "9fda76bc6b3ff67d1f4475a33c65d5754d44c54db7104e7ac0b1c02077699246",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/terminal-mac-bridge.json"
+    },
+    {
+      "bytes": 2645,
+      "encoding": "identity",
+      "path": "supervisor/terminal-mac-helper.py",
+      "sha256": "e7e6a16151439bf69ebf5b73b059ff75b45a376779d1ee62b7b962fde6932c55",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/terminal-mac-helper.py"
+    },
+    {
+      "bytes": 912,
+      "encoding": "identity",
+      "path": "supervisor/terminal-mac.json",
+      "sha256": "02388630843b0a2d7f687034fdf46c07a4a724cf0972b734b880d8a9d5e7c3c1",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/terminal-mac.json"
+    },
+    {
+      "bytes": 1500,
+      "encoding": "identity",
+      "path": "supervisor/terminal.json",
+      "sha256": "d221d81ee228a806db8c1534c6ffdb352b39656ff92264e8b71eecc926ddbc5f",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/terminal.json"
+    },
+    {
+      "bytes": 5905,
+      "encoding": "identity",
+      "path": "supervisor/verified-summary.json",
+      "sha256": "a1f72ddac35f6655bf87011de15a11e61f30e56aeca0baa7b8d8fb874761eed2",
+      "source": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01/verified-summary.json"
+    }
+  ],
+  "original_receipts_modified": false,
+  "payload_bytes": 443527,
+  "payload_files": 32,
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "schema": 1,
+  "source": "58f11f3551b9acc1ba46d89d0819316832084d7f"
+}

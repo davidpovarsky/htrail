@@ -1,0 +1,13 @@
+{
+  "completeOriginalFileHashesVerified": true,
+  "copiedUsingAPFSClone": true,
+  "fileCount": 483,
+  "inferenceMarkersAbsent": true,
+  "modelCalls": 0,
+  "originalBuildInventorySHA256": "df95a3ad3c6f5f8920b5dd7723cf277355f40cc4120b5e91df91d5939ff9d162",
+  "passed": true,
+  "resultSHA256": "edcbecb04f68e064bca05bbdde0eccd3c00b5c5e48dc72664599924ad3b7f8f0",
+  "retainedBinaryPath": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-prospective80-stage-7405261-20261130/qualified-binary-46efe772/ImageFilterRuntimeHost.app",
+  "schema": 1,
+  "sourceCommit": "46efe772828dd88719905989214d8ad4876e7637"
+}

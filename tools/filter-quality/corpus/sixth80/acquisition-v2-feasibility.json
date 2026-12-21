@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "created_utc": "2026-12-02T15:13:11.563190+00:00",
+  "status": "pre-acquisition-feasibility-failed; not executed",
+  "candidate_model_predictions": 0,
+  "new_network_calls": 0,
+  "root_authorized_design": "Same102 seeds; canonical same-person/work article mapping; fixed first10 Commons expansion; bounded serial retry honoring Retry-After.",
+  "reason_for_not_executing": "Even ignoring unresolved license/search/stratum issues, consumed artwork families cap allow-illustration at5/6 and block-complex-scene at2/4. Executing cannot produce exact80.",
+  "consumed_seed_families": {
+    "allow-illustration-p05": "Goldfinch/Fabritius-vink family, retained fourth18",
+    "allow-illustration-r01": "Fighting Temeraire family, retained final16",
+    "allow-illustration-r02": "Great Wave family, retained challenge07",
+    "block-illustration-p01": "Madame X family, retained postfix34",
+    "block-illustration-p02": "Elizabeth Siddal Lady of Shalott family, retained postfix35; other artists are different works outside this seed",
+    "block-illustration-p03": "Gleaners family, retained postfix38",
+    "block-illustration-p04": "Lacemaker family, retained final31",
+    "block-illustration-p10": "Swing family, retained challenge37",
+    "block-illustration-r02": "Birth of Venus family, retained challenge36",
+    "block-complex-scene-p01": "Grande Jatte family, retained challenge39",
+    "block-complex-scene-p02": "Umbrellas family, retained final34",
+    "block-complex-scene-p04": "Cradle/Berthe Morisot 008 family, retained final33",
+    "block-complex-scene-r01": "Child's Bath family, retained challenge38"
+  },
+  "v1_audit_sha256": "359b8e50d0f4114719d20f01b861ce9488bb3e66933b9b61013eaa8c8c5483f9",
+  "superseded_prospectively_by": "v3 with screened additional seeds, before first new prediction"
+}

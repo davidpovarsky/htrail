@@ -1,0 +1,880 @@
+{
+  "schema": 1,
+  "kind": "single-worker-two-thread-full-pangea",
+  "passed": false,
+  "plan_sha256": "fc3ceb2c80fda4f622bc5e0c1d9c83fbf90889504d04e9fd732c3b1a7bffbed4",
+  "source_parent": "04afb853ee98e8a4349389c3afc1acd92556c2a5",
+  "started_at": 1796224330.84913,
+  "input_sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+  "original_deadline_seconds": 18,
+  "config_sha256": "7c9b29b03b4060d2314f0a8b12abc6291e4970dd522a3e5254490a0cdcd05ab8",
+  "runtime_contract_sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+  "only_config_change": {
+    "runtime.intra_op_threads": [
+      1,
+      2
+    ]
+  },
+  "architecture": "x86_64",
+  "resources_before": {
+    "cgroup": "/sys/fs/cgroup/system.slice/pureline-pangea-intra2-20261202-convcab85-02.service",
+    "values": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 104661\nuser_usec 83497\nsystem_usec 21164\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "cpuset.cpus.effective": null,
+      "memory.max": "1073741824",
+      "memory.peak": "8065024",
+      "memory.current": "8056832",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_count": 4,
+    "mem_available": "MemAvailable:   13098864 kB"
+  },
+  "new_independent_samples": 0,
+  "deployment": false,
+  "comparison_scope": "One candidate; retained historical failures are not paired or same-capacity timing baselines.",
+  "opencv_threads_unchanged": 4,
+  "count_scope": "Three ORT model sessions and their calls; OpenCV YuNet calls are not counted.",
+  "startup_seconds": 5.898872916994151,
+  "warmups": 3,
+  "error_type": "AnimationInspectionError",
+  "elapsed_seconds": 18.444678618980106,
+  "process_cpu_seconds": 34.031844285999995,
+  "sessions": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "completed": true,
+      "intra": 2,
+      "inter": 1,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+      "fallback_disabled": true
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "completed": true,
+      "intra": 2,
+      "inter": 1,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+      "fallback_disabled": true
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "completed": true,
+      "intra": 2,
+      "inter": 1,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+      "fallback_disabled": true
+    }
+  ],
+  "forwards": [
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "startup",
+      "completed": true,
+      "wall_ms": 63.34837799658999,
+      "cpu_ms": 88.85087999999985
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "startup",
+      "completed": true,
+      "wall_ms": 628.0100350268185,
+      "cpu_ms": 870.9020569999994
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "startup",
+      "completed": true,
+      "wall_ms": 154.68709499691613,
+      "cpu_ms": 235.43798000000038
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 85.44615199207328,
+      "cpu_ms": 112.89065600000026
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 102.95984000549652,
+      "cpu_ms": 174.5379429999998
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 818.8679490122013,
+      "cpu_ms": 1118.777112
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 131.87736002146266,
+      "cpu_ms": 203.1931949999999
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 91.20503801386803,
+      "cpu_ms": 143.51485599999947
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 659.922353021102,
+      "cpu_ms": 1047.223850999999
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 106.32210999028757,
+      "cpu_ms": 188.7814919999986
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 117.27790502482094,
+      "cpu_ms": 190.10963000000027
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 360.1830730040092,
+      "cpu_ms": 717.7155030000008
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 78.87202300480567,
+      "cpu_ms": 154.65941000000072
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 100.16366999479942,
+      "cpu_ms": 166.75096999999894
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 443.2991349895019,
+      "cpu_ms": 835.7861310000008
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 68.00020101945847,
+      "cpu_ms": 163.57702400000028
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 35.46519798692316,
+      "cpu_ms": 96.57682799999989
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 399.02996699674986,
+      "cpu_ms": 770.4026409999987
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 72.86080901394598,
+      "cpu_ms": 160.62418299999948
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 74.52660700073466,
+      "cpu_ms": 144.9651480000007
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 420.33708401140757,
+      "cpu_ms": 783.3891120000001
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 115.9318000136409,
+      "cpu_ms": 233.5928420000002
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 91.31618501851335,
+      "cpu_ms": 200.55169900000004
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 426.8960289773531,
+      "cpu_ms": 799.0168409999985
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 59.79354100418277,
+      "cpu_ms": 137.5795660000012
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 79.42243700381368,
+      "cpu_ms": 147.0223639999997
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 384.89354800549336,
+      "cpu_ms": 749.6941059999997
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 72.62295897817239,
+      "cpu_ms": 148.94502399999965
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 73.4861500095576,
+      "cpu_ms": 147.44879499999897
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 458.3368929743301,
+      "cpu_ms": 844.797333999999
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 85.4400230164174,
+      "cpu_ms": 177.25543600000293
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 75.78377099707723,
+      "cpu_ms": 161.54558100000216
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 397.42580300662667,
+      "cpu_ms": 737.8878220000012
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 81.86091901734471,
+      "cpu_ms": 174.9541590000021
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 90.6095860118512,
+      "cpu_ms": 173.65414200000018
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 378.3832649933174,
+      "cpu_ms": 745.6215099999995
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 79.09253900288604,
+      "cpu_ms": 170.90813499999769
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 73.96996999159455,
+      "cpu_ms": 148.977158000001
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 468.5582130041439,
+      "cpu_ms": 816.5170400000009
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 82.34756501042284,
+      "cpu_ms": 163.110875000001
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 104.20327301835641,
+      "cpu_ms": 199.17546299999955
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 391.00818798760884,
+      "cpu_ms": 742.6544960000001
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 91.63384299608879,
+      "cpu_ms": 180.4148930000018
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 71.15720602450892,
+      "cpu_ms": 133.10046499999828
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 475.5552330170758,
+      "cpu_ms": 837.1031850000002
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 44.56127301091328,
+      "cpu_ms": 114.46738500000109
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 79.67904099496081,
+      "cpu_ms": 158.53586599999758
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 447.2582779999357,
+      "cpu_ms": 787.959636
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 77.27764401352033,
+      "cpu_ms": 172.6550020000026
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 55.48172499402426,
+      "cpu_ms": 113.45210600000044
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 414.282474986976,
+      "cpu_ms": 777.2926240000011
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 74.76559502538294,
+      "cpu_ms": 153.35011699999868
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 72.53005300299264,
+      "cpu_ms": 152.6341870000003
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 350.70466902107,
+      "cpu_ms": 697.0012289999978
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 75.78198800911196,
+      "cpu_ms": 133.38394899999884
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 106.8793999729678,
+      "cpu_ms": 206.19068200000257
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 443.32399099948816,
+      "cpu_ms": 798.6402069999983
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 88.84183401823975,
+      "cpu_ms": 173.50154800000084
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 68.60836999840103,
+      "cpu_ms": 133.34997299999785
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 566.8445359915495,
+      "cpu_ms": 903.174877999998
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 94.29816697956994,
+      "cpu_ms": 164.12223200000042
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 81.38078197953291,
+      "cpu_ms": 164.99287699999954
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 384.7006470023189,
+      "cpu_ms": 752.7678820000006
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 55.10042700916529,
+      "cpu_ms": 131.5689839999976
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 94.04807002283633,
+      "cpu_ms": 168.4182629999995
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 415.9286069916561,
+      "cpu_ms": 746.6815880000013
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 86.54954997473396,
+      "cpu_ms": 147.758857999996
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 55.727685015881434,
+      "cpu_ms": 115.65379199999626
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 450.6361069798004,
+      "cpu_ms": 824.4034740000004
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 70.28155398438685,
+      "cpu_ms": 154.62426100000215
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 109.663481998723,
+      "cpu_ms": 207.85173299999826
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 461.2636349920649,
+      "cpu_ms": 815.3928009999945
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 69.74008699762635,
+      "cpu_ms": 156.48344799999592
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 85.23404301377013,
+      "cpu_ms": 187.67973500000323
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 369.33655399479903,
+      "cpu_ms": 708.3488640000013
+    },
+    {
+      "model": "nudenet320n.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 72.96580099500716,
+      "cpu_ms": 165.946476000002
+    },
+    {
+      "model": "person_detector_official_decoded.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 66.10976700903848,
+      "cpu_ms": 140.0192770000004
+    },
+    {
+      "model": "official_mobileclip2_s2_image_encoder.onnx",
+      "phase": "inspection",
+      "completed": true,
+      "wall_ms": 419.6820960205514,
+      "cpu_ms": 807.0545610000011
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "frame_sha256": "52de9311e0d23535d6264e1bcfb200c437093c5520d9c7dc52ce0e40b14e8806",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 1148.5379950026982,
+      "cpu_ms": 1618.3027159999997
+    },
+    {
+      "index": 1,
+      "frame_sha256": "a7edc0f7c61414e8f47522ca78662d4d5175d5ef588ffd2bd9226bc44d92cd07",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 982.1206790220458,
+      "cpu_ms": 1555.4952959999991
+    },
+    {
+      "index": 2,
+      "frame_sha256": "ff6d0968392e1f08ef4e8d33de3b471e05ed097dfa5bb2a7f6685c2ad529c709",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 700.4330930067226,
+      "cpu_ms": 1296.5247919999997
+    },
+    {
+      "index": 3,
+      "frame_sha256": "b871dffde9610baee84adb39dee5fa39163c28f9d2f37df5a89cb3c8e5e25486",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 730.0231020199135,
+      "cpu_ms": 1361.1272690000008
+    },
+    {
+      "index": 4,
+      "frame_sha256": "4e4f2248760aeec2d10dccb2ba374855b539924a36223e2f34a6c8173e8f1847",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 626.2606320087798,
+      "cpu_ms": 1244.5717830000015
+    },
+    {
+      "index": 5,
+      "frame_sha256": "4ddc0da93fa6626499697122be2fc690b75503dd781afa641d8545ebcfd58347",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 656.5252489817794,
+      "cpu_ms": 1290.8666019999994
+    },
+    {
+      "index": 6,
+      "frame_sha256": "792aaca17bd31c35d6d0bba3a9e1837488c8a59ad8edded53511ad90ea802f9e",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 749.7454870026559,
+      "cpu_ms": 1444.7705529999996
+    },
+    {
+      "index": 7,
+      "frame_sha256": "caafcd77c504a1583411e8dc15c18f7bd0720b9ca40b261b07a05aada4498f19",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 640.3132150007877,
+      "cpu_ms": 1255.2300470000014
+    },
+    {
+      "index": 8,
+      "frame_sha256": "144f275d6da3d430d927dcef73e500c0ffc00f9b8234aa81bcccb99652d8c75c",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 692.2707000048831,
+      "cpu_ms": 1315.9969159999996
+    },
+    {
+      "index": 9,
+      "frame_sha256": "db62eaf684e7e64f2ea4466336e3e4cbbc667ba221eafee5511db9ae551f1e3a",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 652.5636400037911,
+      "cpu_ms": 1276.8757410000014
+    },
+    {
+      "index": 10,
+      "frame_sha256": "a92da5b315f17e33c2f52ccf69530e880658721447031dcc677c380893042289",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 628.8989100139588,
+      "cpu_ms": 1254.8757819999992
+    },
+    {
+      "index": 11,
+      "frame_sha256": "a5cf760e77bf62db9c12462c0f3064d19e9abdc2490678535b045997dce3f5e3",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 753.7134480080567,
+      "cpu_ms": 1389.562068
+    },
+    {
+      "index": 12,
+      "frame_sha256": "ad6671df5432ca83f2daade75230feabddd2b3d47930260ff8b9869b7c3f2d3e",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 672.3522509855684,
+      "cpu_ms": 1289.367863999999
+    },
+    {
+      "index": 13,
+      "frame_sha256": "f2827999f667bbe6ddaeba2fcc2077ccfc4ff860783494a6910c22673b790ba6",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 760.8016520098317,
+      "cpu_ms": 1394.8128279999992
+    },
+    {
+      "index": 14,
+      "frame_sha256": "9bf8b75175ef321ba9ef05691bfcf3894accd50418ae037b1e9835fbf1358161",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 703.8475010194816,
+      "cpu_ms": 1315.4548990000023
+    },
+    {
+      "index": 15,
+      "frame_sha256": "6d9964ea257ca09d7a1868a455a3e210ae5068f4bd3bd594b91dd2dcb611db8a",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 652.3033740231767,
+      "cpu_ms": 1270.944323000002
+    },
+    {
+      "index": 16,
+      "frame_sha256": "2bf11b6118079825ce1a5d161b60e5c559318f7259cac2efcd88bec99cc8db72",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 623.1028350011911,
+      "cpu_ms": 1241.1971709999996
+    },
+    {
+      "index": 17,
+      "frame_sha256": "b82dbe87271441e7f96bae2f387800584f345ec0f47105aad53cab65a32549ea",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 732.4137499963399,
+      "cpu_ms": 1344.9981340000008
+    },
+    {
+      "index": 18,
+      "frame_sha256": "1a0cdff4df0d958b2f2c93d9b896cc33c9732c20f1d941eb676bd5d381267a3b",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 841.9435340038035,
+      "cpu_ms": 1413.1721189999987
+    },
+    {
+      "index": 19,
+      "frame_sha256": "b86292e9ed24c54e625ac8fa31cedd304683b209e08659b9d965b38030d680f4",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 647.2786150116008,
+      "cpu_ms": 1263.999220999999
+    },
+    {
+      "index": 20,
+      "frame_sha256": "b9dcba0357c4a5d0c82b8ed928b4c3578f3fbffd405de5a128f65904f3218b06",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 678.8438100193162,
+      "cpu_ms": 1279.2525569999996
+    },
+    {
+      "index": 21,
+      "frame_sha256": "13b0400df2f203910e098419f164aa015c67bc3225dc5db5321bfc33ad4f9c92",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 713.4357769973576,
+      "cpu_ms": 1308.621292000005
+    },
+    {
+      "index": 22,
+      "frame_sha256": "7048b7864cdf7bb1d7c528ab6c64bdf578b8ee45dfaf98b8642e24b95bba0735",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 743.8292549923062,
+      "cpu_ms": 1372.7008460000006
+    },
+    {
+      "index": 23,
+      "frame_sha256": "892b842ac74795952e86e639b7d1efabfdb6cdf4cf1f4abfdbfce43092b5faf8",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 637.3578429920599,
+      "cpu_ms": 1262.581001000001
+    },
+    {
+      "index": 24,
+      "frame_sha256": "28007d3748c583d49757466a8576de80e94ecb560d1f9d539747a63b0e430b97",
+      "mime": "image/png",
+      "complete": true,
+      "action": "allow",
+      "wall_ms": 661.5345109894406,
+      "cpu_ms": 1306.8138519999977
+    }
+  ],
+  "completed_frames": 25,
+  "forward_counts": {
+    "person_detector_official_decoded.onnx": 26,
+    "official_mobileclip2_s2_image_encoder.onnx": 26,
+    "nudenet320n.onnx": 26
+  },
+  "resources_after": {
+    "cgroup": "/sys/fs/cgroup/system.slice/pureline-pangea-intra2-20261202-convcab85-02.service",
+    "values": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 39692209\nuser_usec 38059274\nsystem_usec 1632935\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 256\nnr_throttled 59\nthrottled_usec 1391049\nnr_bursts 0\nburst_usec 0",
+      "cpuset.cpus.effective": null,
+      "memory.max": "1073741824",
+      "memory.peak": "524468224",
+      "memory.current": "471715840",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_count": 4,
+    "mem_available": "MemAvailable:   12773576 kB"
+  },
+  "finished_at": 1796224355.5214543
+}

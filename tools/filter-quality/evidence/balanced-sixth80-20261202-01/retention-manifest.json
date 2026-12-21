@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:50:43.420970+00:00",
+  "scope": "Exact raw result/input-proof/progress/terminal/journal bytes, gzip losslessly read back; local retention only, root owns external archive.",
+  "records": [
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01/input-proofs.json",
+      "source_bytes": 25502,
+      "source_sha256": "a367f125c1fc1b224546071f3db8f56c191a9e0665bb28183cc14cc7bee083e3",
+      "retained": "input-proofs.json.gz",
+      "retained_bytes": 5078,
+      "retained_sha256": "ea73096a0780749f3959a96a93abd63f82534fc75622e56e0ccd404702e05975",
+      "readback_verified": true
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01/journal-terminal.json",
+      "source_bytes": 2418,
+      "source_sha256": "ef3bf72aae28481fedb0ec288f01a14a8e366c4188bcb23ef1cc25c52ab71485",
+      "retained": "journal-terminal.json.gz",
+      "retained_bytes": 587,
+      "retained_sha256": "f51ff740dc7ee9edb25d7c4c41eef60dd0ee296afe4d6d4e93e96ca516d6c738",
+      "readback_verified": true
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01/progress.jsonl",
+      "source_bytes": 2636594,
+      "source_sha256": "ab73662c5a733d1509ec412bf63514176211c164f01482d7bd1ee5f633149b38",
+      "retained": "progress.jsonl.gz",
+      "retained_bytes": 276536,
+      "retained_sha256": "6c172ae55b43479a07b0155dbafd90b4a1632b9dfe8e6f1a99586163261aeb14",
+      "readback_verified": true
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01/report.json",
+      "source_bytes": 4693353,
+      "source_sha256": "9a59d7d8e52b150d1fdb65a16e9aa4356093bedb36b713913d4d1f0db9c3823c",
+      "retained": "report.json.gz",
+      "retained_bytes": 419422,
+      "retained_sha256": "e055467179c2e18ba2bd393e5f4b8b897da38100e7a990639dde3798d424756b",
+      "readback_verified": true
+    },
+    {
+      "source": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-sixth80-20261202-01/terminal.json",
+      "source_bytes": 952,
+      "source_sha256": "a95d1931283a5c0802ed267d60ef46831df6382f2f18175403933437a9b69c6f",
+      "retained": "terminal.json.gz",
+      "retained_bytes": 431,
+      "retained_sha256": "9545b1651c24918b0253e6126c7668053b33d33bca338c3687df37ced6e545e8",
+      "readback_verified": true
+    }
+  ],
+  "result_summary_sha256": "45a2eced0e5ca349991fcaa9da6e32f78675d0721faa931e3b4d3cffedbbb1f2"
+}

@@ -1,0 +1,23 @@
+{
+  "root_launch_authorized": false,
+  "saved_caps_verified": false,
+  "remaining_credits_verified": false,
+  "physical_browsing_verified": false,
+  "plan_sha256": "8214ff91ee0a097a1bcf57fd19440e37e4640e8d4afd8dc48cd02f8229098533",
+  "file_lock_sha256": "ff48b251258aec1f87d7a7742966ab5878384f20f524277049a07103a9de94eb",
+  "budget_evidence": {
+    "path": "ROOT_MUST_SUPPLY_EXISTING_VERIFIED_RECEIPT",
+    "sha256": "ROOT_MUST_SUPPLY"
+  },
+  "physical_browsing_evidence": {
+    "path": "ROOT_MUST_SUPPLY_EXISTING_PHYSICAL_RECEIPT",
+    "sha256": "ROOT_MUST_SUPPLY"
+  },
+  "production_unit": "ROOT_MUST_SUPPLY.service",
+  "production_identity": {
+    "pid": 0,
+    "start_ticks": 0,
+    "nrestarts": 0
+  },
+  "note": "Overall work is user-authorized. This example is not an execution admission receipt: existing saved-cap/credit and physical prerequisites still need verified evidence and root review."
+}

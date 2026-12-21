@@ -1,0 +1,16 @@
+{
+  "checked_unix": 1796037442.8436954,
+  "unit_state": "MainPID=0\nResult=success\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "cgroup_exists": false,
+  "known_child_pids": [
+    4139987,
+    4140138
+  ],
+  "known_child_pid_paths_exist": {
+    "4139987": false,
+    "4140138": false
+  },
+  "matching_owned_script_processes": [],
+  "production_after": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=690909184\nActiveState=active\nSubState=running\n",
+  "receipt_sha256": "3b8de47c13c7ef411708b3cc5ab2edf17654de57ce71d17b65ff784d5a5d8e4c"
+}

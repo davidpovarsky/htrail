@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "stage": "source-only-plan-preflight",
+  "source_commit": "116c0f23368308987ee3b7cc714236265a065136",
+  "requested_runtime": "4323901a0aa489b704d49112a6b150293b5ba0cc8f978c24e1a8dc5d6c55f5fa",
+  "plan_created": false,
+  "service_started": false,
+  "model_calls": 0,
+  "preflight_error": "unreviewed-decision-or-runtime-source-change",
+  "binding_differences": [
+    {
+      "name": "downstream/process_pool.py",
+      "qualified": "adda3f8212d45962a0e3ab504651b1c3dcde1e22bc80b8d8436991bdad63c952",
+      "current": "8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58",
+      "prior_allowlist": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+      "approved_matches": false
+    },
+    {
+      "name": "downstream/pureline_addon_candidate.py",
+      "qualified": "84c258349b8808c4340f29a899c4f1807411426405d3607d94b56d988628dd23",
+      "current": "1aab69b066037d4b13bc41d0c480ecc9cf8d9b9f76a7de2b47a3c58aa844251c",
+      "prior_allowlist": "22af39b59c4b18dff3749c766cd4f6333b50f5ca823253163028ab27aa048d05",
+      "approved_matches": false
+    }
+  ],
+  "already_matching_approved_deltas": 5,
+  "scope": "The old immutable oracle proof binds pre-09ae ownership source. The root reviewed 09ae implementation before this explicit two-hash allowlist update. A fresh immutable preparation proof is required; old manifests and outcome rows are preserved."
+}

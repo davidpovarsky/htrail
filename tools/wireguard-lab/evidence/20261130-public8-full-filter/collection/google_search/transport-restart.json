@@ -1,0 +1,1 @@
+{"phase": "wkfull29-04-google-search", "processes": {"relay": 11849, "proxy": 11850}, "started_at": "2026-11-30T12:05:52.550418+00:00", "route": "real encrypted WireGuard, framed datagrams over pinned SSH carrier"}

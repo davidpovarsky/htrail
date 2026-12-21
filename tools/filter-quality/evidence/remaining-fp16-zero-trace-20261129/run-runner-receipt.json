@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T00:40:44.282873+00:00",
+  "plan_sha256": "9b10967f9f49caa85dbd3a21ed42ddb25165845b4de4b89d4cc5c41f30d4484a",
+  "cpu_slot": "root-conditional-one-remaining-trace-queue-yielded-2026-11-29T00:40:41.441986+00:00",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-remaining-trace-20261129-01.service"
+  },
+  "stages": [
+    {
+      "stage": "prepare",
+      "exit_code": 0,
+      "complete": true,
+      "receipt_sha256": "7ba1656bd8598bd2cf07e200d017b02b1032fa3c52aac13339beee90000954ac"
+    },
+    {
+      "stage": "trace",
+      "exit_code": 0,
+      "complete": true,
+      "receipt_sha256": "52b29222d5f818478001f8b8bd7be242fd1418556479f528d7e99925a4c5a229"
+    }
+  ],
+  "model_session_attempts": 1,
+  "forward_attempts": 1,
+  "previous_zero_forwards": 2,
+  "image_calls": 0,
+  "precision_change": false,
+  "production_activation": false,
+  "complete": true,
+  "finished_utc": "2026-11-29T00:41:15.695718+00:00",
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

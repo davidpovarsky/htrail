@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T18:19:28.104816+00:00",
+  "passed": true,
+  "cases": 13,
+  "actual_model_inference": false,
+  "independent_accuracy_samples": 0,
+  "rows": [
+    {
+      "id": "exact-input-reuse-and-output-mutation-isolation",
+      "passed": true
+    },
+    {
+      "id": "shape-dtype-feed-output-name-model-and-pixel-identity",
+      "passed": true
+    },
+    {
+      "id": "strided-and-contiguous-equal-tensors",
+      "passed": true
+    },
+    {
+      "id": "new-request-and-unscoped-calls-never-reuse",
+      "passed": true
+    },
+    {
+      "id": "nested-inspections-restore-isolated-outer-scope",
+      "passed": true
+    },
+    {
+      "id": "failure-is-not-cached",
+      "passed": true
+    },
+    {
+      "id": "exception-clears-owned-output-arrays-and-context",
+      "passed": true
+    },
+    {
+      "id": "byte-and-entry-bounds-with-repeated-eviction",
+      "passed": true
+    },
+    {
+      "id": "oversized-output-never-retained",
+      "passed": true
+    },
+    {
+      "id": "lru-keeps-recent-entry-and-recomputes-evicted-entry",
+      "passed": true
+    },
+    {
+      "id": "concurrent-threads-isolate-request-stores",
+      "passed": true
+    },
+    {
+      "id": "telemetry-is-aggregate-and-scope-cleans-after-success",
+      "passed": true
+    },
+    {
+      "id": "unsupported-input-types-bypass-reuse",
+      "passed": true
+    }
+  ]
+}

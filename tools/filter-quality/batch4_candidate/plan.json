@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "candidate": "source-exported-FP32-fixed-batch4",
+  "frozen_at": "2026-12-02T15:51:44.622459+00:00",
+  "owner": "/root/network",
+  "source_parent": "d3a18663ea82db1525490348f35eeae487f5c47d",
+  "status": "Acquisition/preparation authorized. Export and parity harness hashes must be appended before model execution.",
+  "candidate_count": 1,
+  "batch_size": 4,
+  "input_shape": [
+    4,
+    3,
+    256,
+    256
+  ],
+  "output_shape": [
+    4,
+    512
+  ],
+  "original_onnx": {
+    "path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_image_encoder.onnx",
+    "sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+    "bytes": 143048878
+  },
+  "checkpoint": {
+    "filename": "mobileclip2_s2.pt",
+    "bytes": 398071149,
+    "sha256": "37c2d839a856491f2fcc82c40dc28672dbd0907235b4cd4c38dfff6457f0c09f",
+    "url": "https://huggingface.co/apple/MobileCLIP2-S2/resolve/72424e7025436db18f15c3eff6ee8c7c15ad4481/mobileclip2_s2.pt"
+  },
+  "weight_repository_revision": "72424e7025436db18f15c3eff6ee8c7c15ad4481",
+  "implementation_git_commit": "48faa0fea4b08d74188b3841771aca6ff2c92852",
+  "openclip_git_commit": "6f939057c792a2f3d4d58df748de60ca47c4aed4",
+  "provenance_limit": "The original weight revision/checkpoint, original ONNX bytes and Vendor exporter were recovered. The original ml-mobileclip implementation checkout and export environment were not recovered. This newly pinned source export must independently match the retained original FP32 graph.",
+  "acquisition_lock_sha256": "032a6500414f84da9889108c933c47826a50c665c851391cc9f3221ce77168d4",
+  "input_manifest_sha256": "6f1d4bf39ed0ddf8d7234a51eb67d222ff8f2b538af87bcfb04f3493b3a92540",
+  "tensor_file_sha256": "0e53319ec8c4d276d48a9ad5fa17cfcc28ff1ed07ccedd573fac86b2506cd7b7",
+  "parity_rows": 46,
+  "pangea_frames": 38,
+  "historical_pangea_tensor_matches": 38,
+  "consumed_image_ids": [
+    "fourth-01",
+    "fourth-40",
+    "final-03",
+    "final-30",
+    "final-40",
+    "postfix-08",
+    "postfix-29",
+    "challenge-14"
+  ],
+  "new_independent_samples": 0,
+  "accuracy_claim": false,
+  "preprocessing": "Exact retained whole-scene pad + pinned MobileCLIP tensor function; all38 Pangea tensor hashes must match historical evidence. Eight known images are numerical whole-scene probes with original labels preserved.",
+  "export": {
+    "attempts": 1,
+    "torch_image_forward_maximum": 4,
+    "implicit_onnx_forward_maximum": 0,
+    "opset": 18,
+    "dynamo": false,
+    "constant_folding": true,
+    "precision": "float32",
+    "model_name": "MobileCLIP2-S2",
+    "encode_image_normalize": true,
+    "reparameterize_eval": true,
+    "network_during_export": false,
+    "cpu_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "runtime_max_seconds": 180,
+    "maximum_artifact_bytes": 200000000,
+    "manual_graph_edits": false,
+    "prompt_embeddings_recomputed": false
+  },
+  "parity": {
+    "sessions": 2,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "fallback_disabled": true,
+    "warmups": 0,
+    "original_single_forwards": 46,
+    "candidate_batch_forwards": 12,
+    "maximum_total_forwards": 58,
+    "intra_op_threads": 2,
+    "inter_op_threads": 1,
+    "cpu_percent": 200,
+    "memory_max_bytes": 1610612736,
+    "runtime_max_seconds": 180,
+    "embedding_max_abs_delta": 1e-05,
+    "cosine_minimum": 0.999999,
+    "norm_abs_error_maximum": 0.0001,
+    "probability_max_abs_delta": 0.0001,
+    "finite_all": true,
+    "output_dtype": "float32",
+    "shape_required": true,
+    "class_order": [
+      "woman",
+      "man",
+      "uncertain",
+      "notPerson"
+    ],
+    "exact_winner_and_ranking": true,
+    "exact_woman_threshold_membership": 0.2,
+    "banks": [
+      {
+        "name": "original",
+        "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+      },
+      {
+        "name": "balanced-domain-v1",
+        "sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567"
+      }
+    ],
+    "padding": "Repeat final real row into unused batch slots; never classify or count padded slots. Frozen mixed inputs test row association."
+  },
+  "full_pipeline_gate": {
+    "after_numerical_parity_only": true,
+    "source_controls_required_before_execution": true,
+    "owned_workers": 1,
+    "ort_sessions": 3,
+    "warmups": 3,
+    "maximum_total_forwards": 256,
+    "cpu_percent": 200,
+    "memory_max_bytes": 1610612736,
+    "per_input_deadline_seconds": 18,
+    "all_distinct_composited_frames": 38,
+    "each_decision_complete": true,
+    "action": "allow",
+    "original_gif_bytes_preserved": true,
+    "gif_sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+    "no_duplicate_detector_forwards": true,
+    "no_cross_request_reuse": true,
+    "maximum_frame_group": 4,
+    "replay_memo_maximum_bytes": 25165824,
+    "serial_ort_boundary": "Existing CancellationToken.running accepts one in-flight model call. No per-frame thread pool. Any staged replay must check exact input identity, preserve YuNet/geometry, and clear state on failure/cancel."
+  },
+  "delivery_gate": "Only a fresh actual-worker response returning unchanged GIF bytes/hash/mime after complete38-frame inspection in less than18s can close the Pangea delivery condition. No partial or cached result qualifies.",
+  "stop": "Preserve first export/parity/runtime failure; no automatic model retry, source/threshold tuning, deadline increase, skipped frame or graph surgery. Preparation-only failures remain separately retained.",
+  "promotion": "No production or general gallery acceptance from this probe. Root owns later full integration and quality/performance gates.",
+  "resource_at_plan": {
+    "free_bytes": 3123580928,
+    "expected_peak_acquisition_bytes": 2456355379,
+    "mem_available": "MemAvailable:   14305288 kB"
+  }
+}

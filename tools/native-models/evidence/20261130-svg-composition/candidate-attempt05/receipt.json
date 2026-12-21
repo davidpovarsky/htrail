@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "source_commit": "06d8c5da3a892e803312c0a3d045d3111d51a3c0",
+  "started_at": "2026-11-30T12:35:20.243487+00:00",
+  "model_calls": 0,
+  "public_requests": 0,
+  "phase": "compile only, no candidate pixels before independent reference freeze",
+  "complete": true,
+  "passed": true,
+  "free_before": 3631095808,
+  "estimated_incremental_bytes": 268435456,
+  "os_margin_bytes": 2147483648,
+  "custom_workflow_reason": "Retained standalone SwiftPM cache; mac-storage build wraps Xcode actions; live managed plan retained",
+  "source_plan_sha256": "8d6936b3e03c3070721c128d93fdaf6c35160f5a6adfd75b5a9d619c39ee2ca5",
+  "build": {
+    "command": [
+      "xcrun",
+      "swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/source",
+      "--scratch-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/build",
+      "--jobs",
+      "4",
+      "-c",
+      "release",
+      "--disable-automatic-resolution",
+      "--disable-dependency-cache",
+      "--skip-update"
+    ],
+    "pid": 24946,
+    "started_at": "2026-11-30T12:35:20.526579+00:00",
+    "returncode": 0,
+    "ended_at": "2026-11-30T12:35:32.160310+00:00"
+  },
+  "binary_sha256": "eb710388b465c1643c26b9aa81afa44f0eaedac26ae661982846d0f52766a96a",
+  "reaped": true,
+  "ended_at": "2026-11-30T12:35:32.162586+00:00",
+  "free_after": 3582218240
+}

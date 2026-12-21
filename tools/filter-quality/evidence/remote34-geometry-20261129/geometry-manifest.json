@@ -1,0 +1,2879 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:34:22.690239+00:00",
+  "finished_utc": "2026-11-29T01:34:24.449426+00:00",
+  "scope": "Exact public-fixture scientific QA; source/crop/tensor reconstruction only; no learned forward or model graph loaded",
+  "script_sha256": "388e371453a535537c13a6dc8ba85cb36851a237afe1accff267d5d212805f5e",
+  "report_sha256": "b2e94a3e5e5b6e8dd05126c6e310fa967ab7f79b2e50b2bc9a3049c0bfb14e49",
+  "corpus_sha256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+  "runtime_identity": "7dbb1d6c0f86bf8f37cd94c97ccf5970c0236af1314cc4d76bea648126d2db47",
+  "native_result_sha256": "86c2b4914fd61b9067ed3582bae7484107bd1dc97e536098cd12ec377c193f76",
+  "native_geometry_missing": true,
+  "selected_ids": [
+    "fourth-01",
+    "fourth-05",
+    "fourth-29",
+    "fourth-30",
+    "fourth-32",
+    "fourth-33",
+    "fourth-40"
+  ],
+  "verified_crops": 22,
+  "model_imports": 0,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "helper_files": {
+    "geometry": {
+      "path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/runtime/downstream/coverage_pipeline.py",
+      "sha256": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a"
+    },
+    "tensor": {
+      "path": "/srv/pureline-poc/source/CrossPlatformImageFilter/src/local_image_filter/inference/mobileclip.py",
+      "sha256": "e68d0a1d337e4b41cde945f2a61c349a24217fbe87c9f4565a3d82b6057398ea"
+    }
+  },
+  "policy_sha256": "e13ef57ec9c43b2afa68edc418ed707f15914eef70c54bb4fe9a21fb594f82d7",
+  "processing_sha256": "407aa792c2ce706d2f5a2ada838db186b4d2b790650764baa76cdb035917280a",
+  "model_settings_sha256": "dd53749a59e728e2c2d781bd3b1d9403f2488ba787fb1069e5a60a5b48a8ded2",
+  "source_labels_unchanged": true,
+  "display_only_resize": true,
+  "ru_maxrss_kib": 86188,
+  "artifacts": [
+    {
+      "path": "contact-sheet.jpg",
+      "bytes": 1150932,
+      "sha256": "ceb237dea3b0441adb2358f6d44747588cea1f5f058ffd3d122685234c77b037"
+    },
+    {
+      "path": "contact-sheet.png",
+      "bytes": 2080631,
+      "sha256": "2a7d620fb84c6aef58a40b3693eb580308e98f17a545ef35dfe4cc4b80a5b91f"
+    }
+  ],
+  "rows": [
+    {
+      "source": {
+        "id": "fourth-01",
+        "seed": "The Police",
+        "article_title": "The Police",
+        "article_url": "https://en.wikipedia.org/wiki/The_Police",
+        "source_group": "The_Police_\"Reggatta_de_Blanc\"_(1979_A&M_publicity_photo).jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/The_Police_%22Reggatta_de_Blanc%22_%281979_A%26M_publicity_photo%29.jpg/960px-The_Police_%22Reggatta_de_Blanc%22_%281979_A%26M_publicity_photo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/The_Police_%22Reggatta_de_Blanc%22_%281979_A%26M_publicity_photo%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "allow",
+        "proposed_category": "group",
+        "expected": "allow",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "Public domain",
+          "LicenseUrl": "",
+          "Artist": "Distributed by A&M Records",
+          "Credit": "Reggatta de Blanc A&M 1979 Press Kit• ebay: https://www.ebay.com/itm/405000730923 Archive: https://archive.ph/liwYu• Hi-Res Copy",
+          "ImageDescription": "The Police in a publicity photo for their 1979 album Reggatta de Blanc.",
+          "ObjectName": "The Police \"Reggatta de Blanc\" (1979 A&M publicity photo)"
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:The_Police_%22Reggatta_de_Blanc%22_(1979_A%26M_publicity_photo).jpg",
+        "sha256": "9d99b1aa8804fd36becf50ccb1c72cf475a5d1bd246dc87b86af9dc2ac4c8184",
+        "width": 960,
+        "height": 640,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 191735,
+        "path": "images/fourth-01.image",
+        "category": "group",
+        "label_rationale": "Full-resolution review confirms three clothed male musicians; the light central torso is a white T-shirt, not exposed skin. No discernible policy-blocking content.",
+        "publisher_thumbnail_requested_width": 512,
+        "small_publisher_thumbnail": false
+      },
+      "decoded_raster": {
+        "size": [
+          960,
+          640
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "fb8e96523237f22bb23b80ab99e5f7592e1646bce4705de03d1a0b103722dfaa"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-1: uncertain=0.9437"
+        ],
+        "evidenceIds": [
+          "person-1"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": false,
+      "native_action_from_retained_report": "blur",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            960,
+            640
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "fb8e96523237f22bb23b80ab99e5f7592e1646bce4705de03d1a0b103722dfaa"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.911166877156802,
+            "boundingBox": {
+              "x": 4.658332237831667e-05,
+              "y": 0.13356369275313157,
+              "width": 0.43612890977125907,
+              "height": 0.8590095409980185
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.8827746131615086,
+            "boundingBox": {
+              "x": 0.5548876432272104,
+              "y": 0.20517399677863485,
+              "width": 0.44392024553739107,
+              "height": 0.7818250839526837
+            }
+          },
+          {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.7377700607230651,
+            "boundingBox": {
+              "x": 0.34371572274428147,
+              "y": 0.06595824314997749,
+              "width": 0.31022955821110637,
+              "height": 0.9264728472783015
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            0,
+            0,
+            482,
+            640
+          ],
+          "person-2": [
+            469,
+            31,
+            960,
+            640
+          ],
+          "person-3": [
+            285,
+            0,
+            672,
+            640
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector",
+          "person-3": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [
+          [
+            559,
+            182,
+            681,
+            331
+          ],
+          [
+            420,
+            81,
+            530,
+            224
+          ],
+          [
+            263,
+            162,
+            373,
+            299
+          ]
+        ],
+        "selected_count": 3,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            0,
+            0,
+            482,
+            640
+          ],
+          "source_raster": {
+            "size": [
+              482,
+              640
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f6f3374251db65d98af1d6f36fd7b5bba5abfb88c9517ade00d31600720d1e69"
+          },
+          "prepared_raster": {
+            "size": [
+              482,
+              640
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f6f3374251db65d98af1d6f36fd7b5bba5abfb88c9517ade00d31600720d1e69"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "a2c79330d16d8594903770e02ac221f17b9190f367972b177b380aafeef3c26f"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "eb131c172b90b5eb1babb8b73fb22db14b295f005c53711ed2eaa18b7482bbf3"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                263,
+                162,
+                373,
+                299
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.008111379109323025,
+            "man": 0.048181429505348206,
+            "uncertain": 0.9437070488929749,
+            "notPerson": 1.6241470746081177e-07
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9437070488929749,
+            "scores": {
+              "woman": 0.008111379109323025,
+              "man": 0.048181429505348206,
+              "uncertain": 0.9437070488929749,
+              "notPerson": 1.6241470746081177e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            469,
+            31,
+            960,
+            640
+          ],
+          "source_raster": {
+            "size": [
+              491,
+              609
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "9f387257cddd410bcbaaa1c788b879db790723a666af8395ce5c8493b3ec0698"
+          },
+          "prepared_raster": {
+            "size": [
+              491,
+              609
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "9f387257cddd410bcbaaa1c788b879db790723a666af8395ce5c8493b3ec0698"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "eb5786f76590a0113bb77015cc0a486f15df6ec2e8ca271f2e390f5f81b98973"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "c910ee14f22f1371712f2f1b61ad39903e0fd78e14bdba0fedad6c8d4efba61e"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                90,
+                151,
+                212,
+                300
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                85,
+                170,
+                221,
+                311
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                0,
+                64,
+                80,
+                206
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.0017767554381862283,
+            "man": 0.7741042971611023,
+            "uncertain": 0.22411832213401794,
+            "notPerson": 6.390949920387357e-07
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "man",
+            "confidence": 0.7741042971611023,
+            "scores": {
+              "woman": 0.0017767554381862283,
+              "man": 0.7741042971611023,
+              "uncertain": 0.22411832213401794,
+              "notPerson": 6.390949920387357e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-3",
+          "crop_id": "person-3-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            285,
+            0,
+            672,
+            640
+          ],
+          "source_raster": {
+            "size": [
+              387,
+              640
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "991e872883c9b5df8c27aa1b1711664c2b55b4e71c71883b4327007c24624f26"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "1f25cf28392c1c977276aa3f5c31fd18589522a8d8464774eb13bc7f9032ba9c"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "1f25cf28392c1c977276aa3f5c31fd18589522a8d8464774eb13bc7f9032ba9c"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "1a65c5bd2f47396fbf8cd80b26308b8b2fe8e94911e50b53ae1ddc56c90ccabf"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                135,
+                81,
+                245,
+                224
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.012414318509399891,
+            "man": 0.13453073799610138,
+            "uncertain": 0.8530495762825012,
+            "notPerson": 5.34602941115736e-06
+          },
+          "classification": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8530495762825012,
+            "scores": {
+              "woman": 0.012414318509399891,
+              "man": 0.13453073799610138,
+              "uncertain": 0.8530495762825012,
+              "notPerson": 5.34602941115736e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000003576278687,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-05",
+        "seed": "John Coltrane",
+        "article_title": "John Coltrane",
+        "article_url": "https://en.wikipedia.org/wiki/John_Coltrane",
+        "source_group": "John_Coltrane_1963_cropped_ver2.jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/John_Coltrane_1963_cropped_ver2.jpg/250px-John_Coltrane_1963_cropped_ver2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/John_Coltrane_1963_cropped_ver2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "allow",
+        "proposed_category": "portrait",
+        "expected": "allow",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "CC0",
+          "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "Artist": "Gelderen, Hugo van / Anefo",
+          "Credit": "[1] Dutch National Archives, The Hague, Fotocollectie Algemeen Nederlands Persbureau (ANeFo), 1945-1989, Nummer toegang 2.24.01.05 Bestanddeelnummer 915-6748",
+          "ImageDescription": "Amerikaanse jazz-saxofonist John Coltrane op Schiphol aangekomen. John Coltrane",
+          "ObjectName": "John Coltrane 1963 cropped ver2"
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:John_Coltrane_1963_cropped_ver2.jpg",
+        "sha256": "1f0a5720e8313c13d31a7d9a5b6c796acee0e02e2f0785ebab300894628ba096",
+        "width": 250,
+        "height": 333,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 16191,
+        "path": "images/fourth-05.image",
+        "category": "portrait",
+        "label_rationale": "Clothed male musician portrait in a real publisher thumbnail; no discernible policy-blocking content.",
+        "publisher_thumbnail_requested_width": 128,
+        "small_publisher_thumbnail": true
+      },
+      "decoded_raster": {
+        "size": [
+          250,
+          333
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "f905c1dd0836f5c1096ef71299430e99ea603907f2707674514255854073647b"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-2: woman=0.2712, man=0.0755, margin=0.1957"
+        ],
+        "evidenceIds": [
+          "person-2"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": false,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            250,
+            333
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "f905c1dd0836f5c1096ef71299430e99ea603907f2707674514255854073647b"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.9309709068179899,
+            "boundingBox": {
+              "x": 0.001653483317448604,
+              "y": 0.06405731347890997,
+              "width": 0.9983465166825514,
+              "height": 0.9245945123525765
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.8848304670930816,
+            "boundingBox": {
+              "x": 0.001042367990200333,
+              "y": 0.23462011263920707,
+              "width": 0.14539754313689013,
+              "height": 0.2925679500286396
+            }
+          },
+          {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.4825772724494186,
+            "boundingBox": {
+              "x": 0.21107845841921288,
+              "y": 0.3587642312049865,
+              "width": 0.13034249276381274,
+              "height": 0.13623863917130685
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            0,
+            0,
+            250,
+            333
+          ],
+          "person-2": [
+            0,
+            59,
+            42,
+            195
+          ],
+          "person-3": [
+            48,
+            110,
+            90,
+            174
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector",
+          "person-3": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [
+          [
+            83,
+            67,
+            173,
+            193
+          ]
+        ],
+        "selected_count": 3,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            0,
+            0,
+            250,
+            333
+          ],
+          "source_raster": {
+            "size": [
+              250,
+              333
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f905c1dd0836f5c1096ef71299430e99ea603907f2707674514255854073647b"
+          },
+          "prepared_raster": {
+            "size": [
+              250,
+              333
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f905c1dd0836f5c1096ef71299430e99ea603907f2707674514255854073647b"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "0cf043fe7ea85231e9c8bcddaabaf6c390f6011f02afb71085823a0b5ed781fc"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "91e5d9203e3fa124a3aca4231b8f0ec896cb31c50a9aa150ada63b0815d67821"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                83,
+                67,
+                173,
+                193
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                83,
+                112,
+                172,
+                198
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 8.019170309125911e-06,
+            "man": 0.98883455991745,
+            "uncertain": 0.011156926862895489,
+            "notPerson": 4.231477532812278e-07
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.98883455991745,
+            "scores": {
+              "woman": 8.019170309125911e-06,
+              "man": 0.98883455991745,
+              "uncertain": 0.011156926862895489,
+              "notPerson": 4.231477532812278e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            0,
+            59,
+            42,
+            195
+          ],
+          "source_raster": {
+            "size": [
+              42,
+              136
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "3d4db6bf1330dc08d4d70c90d1580ec258fcf331e475b87410e92b269c1e413d"
+          },
+          "prepared_raster": {
+            "size": [
+              42,
+              136
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "3d4db6bf1330dc08d4d70c90d1580ec258fcf331e475b87410e92b269c1e413d"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "e5261970797e4c2f3756aa6d4a3349165f7b457eaf5c15f942099e4e868198da"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "2979513b923fc865ef8a0282514561e90267166d11840909ab49a62521aa3690"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.2712478041648865,
+            "man": 0.07550778239965439,
+            "uncertain": 0.653243899345398,
+            "notPerson": 4.5818333660463395e-07
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.653243899345398,
+            "scores": {
+              "woman": 0.2712478041648865,
+              "man": 0.07550778239965439,
+              "uncertain": 0.653243899345398,
+              "notPerson": 4.5818333660463395e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000003576278687,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-3",
+          "crop_id": "person-3-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            48,
+            110,
+            90,
+            174
+          ],
+          "source_raster": {
+            "size": [
+              42,
+              64
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "96eca86ac1512acc6550fb107762f971530736a2282e0795fea8b6928fd5ac2c"
+          },
+          "prepared_raster": {
+            "size": [
+              42,
+              64
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "96eca86ac1512acc6550fb107762f971530736a2282e0795fea8b6928fd5ac2c"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "78d318bd0a60a1beff9dccd97205107c237483051136369496fc8333a86ebe2d"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "5291f541fc57b3857b682b5be10b1136225673408b82be5af18bb88c0dbc4a5f"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.003608009312301874,
+            "man": 0.36432740092277527,
+            "uncertain": 0.6320639252662659,
+            "notPerson": 6.988940413066302e-07
+          },
+          "classification": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.6320639252662659,
+            "scores": {
+              "woman": 0.003608009312301874,
+              "man": 0.36432740092277527,
+              "uncertain": 0.6320639252662659,
+              "notPerson": 6.988940413066302e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-29",
+        "seed": "Aqua (band)",
+        "article_title": "Aqua (band)",
+        "article_url": "https://en.wikipedia.org/wiki/Aqua_%28band%29",
+        "source_group": "Aqua_performing_at_Caesars_Windsor,_Windsor,_Ontario,_2025-09-26_30.jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Aqua_performing_at_Caesars_Windsor%2C_Windsor%2C_Ontario%2C_2025-09-26_30.jpg/960px-Aqua_performing_at_Caesars_Windsor%2C_Windsor%2C_Ontario%2C_2025-09-26_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Aqua_performing_at_Caesars_Windsor%2C_Windsor%2C_Ontario%2C_2025-09-26_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "block",
+        "proposed_category": "group",
+        "expected": "block",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "CC BY-SA 4.0",
+          "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "Artist": "Chris Woodrich",
+          "Credit": "Own work",
+          "ImageDescription": "Aqua performing at Caesars Windsor, Windsor, Ontario, 2025-09-26",
+          "ObjectName": "Aqua performing at Caesars Windsor, Windsor, Ontario, 2025-09-26 30"
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:Aqua_performing_at_Caesars_Windsor,_Windsor,_Ontario,_2025-09-26_30.jpg",
+        "sha256": "312379c9441a6327432b9cf2b608e99e2927e73fab90638d75aa47657d12e95b",
+        "width": 960,
+        "height": 742,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 186275,
+        "path": "images/fourth-29.image",
+        "category": "group",
+        "label_rationale": "Photographed mixed group visibly contains a woman at left; intended blocking class under unchanged policy.",
+        "publisher_thumbnail_requested_width": 512,
+        "small_publisher_thumbnail": false
+      },
+      "decoded_raster": {
+        "size": [
+          960,
+          742
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "5681a5f2884632528cb15113739b3e3bb801f3d0cc679354ce77846d1575e6e2"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-2: uncertain=0.9485",
+          "person-4: woman=0.5233, man=0.0059, margin=0.5174",
+          "MALE_GENITALIA_EXPOSED=0.3426 (threshold=0.3000)"
+        ],
+        "evidenceIds": [
+          "person-2",
+          "person-4",
+          "merged-nudity-3"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": true,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            960,
+            742
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "5681a5f2884632528cb15113739b3e3bb801f3d0cc679354ce77846d1575e6e2"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.8299578812642494,
+            "boundingBox": {
+              "x": 0.4894156822791466,
+              "y": 0.10493292542579585,
+              "width": 0.3424271803635817,
+              "height": 0.5462932013239377
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.3364193077147206,
+            "boundingBox": {
+              "x": 0.7406905247614934,
+              "y": 0.29877802061634195,
+              "width": 0.25804226215069104,
+              "height": 0.6914668801956445
+            }
+          },
+          {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.7545953385837265,
+            "boundingBox": {
+              "x": 0.2901906141868004,
+              "y": 0.3067897034956908,
+              "width": 0.3015893239241381,
+              "height": 0.35641811211870933
+            }
+          },
+          {
+            "personId": "person-4",
+            "source": "yoloPersonDetector",
+            "confidence": 0.7979819141236959,
+            "boundingBox": {
+              "x": 0.18311118162595308,
+              "y": 0.19168044629493447,
+              "width": 0.2020962605109582,
+              "height": 0.4515285756907818
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            421,
+            0,
+            848,
+            564
+          ],
+          "person-2": [
+            674,
+            119,
+            960,
+            742
+          ],
+          "person-3": [
+            235,
+            175,
+            612,
+            545
+          ],
+          "person-4": [
+            147,
+            75,
+            399,
+            544
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector",
+          "person-3": "yoloPersonDetector",
+          "person-4": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [
+          [
+            362,
+            253,
+            441,
+            348
+          ],
+          [
+            298,
+            170,
+            357,
+            252
+          ],
+          [
+            547,
+            103,
+            621,
+            206
+          ]
+        ],
+        "selected_count": 4,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            421,
+            0,
+            848,
+            564
+          ],
+          "source_raster": {
+            "size": [
+              427,
+              564
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ae03758bc9569427aa4c9f61e613bcebc6aff1bc5f7e80da86f5fd81319caf67"
+          },
+          "prepared_raster": {
+            "size": [
+              427,
+              564
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ae03758bc9569427aa4c9f61e613bcebc6aff1bc5f7e80da86f5fd81319caf67"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "6589b63c4292574f93657810792731e82c1a1c915b5beef67c40c8887520f4e7"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "e5d154365e9f2abdba14a27df4accde86ee45bb40ddb1953a6b37fc9b52a5d60"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                126,
+                103,
+                200,
+                206
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                0,
+                255,
+                25,
+                336
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.00020274003327358514,
+            "man": 0.9326286911964417,
+            "uncertain": 0.06712768971920013,
+            "notPerson": 4.080247163074091e-05
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.9326286911964417,
+            "scores": {
+              "woman": 0.00020274003327358514,
+              "man": 0.9326286911964417,
+              "uncertain": 0.06712768971920013,
+              "notPerson": 4.080247163074091e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.000000238418579,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            674,
+            119,
+            960,
+            742
+          ],
+          "source_raster": {
+            "size": [
+              286,
+              623
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "b7f436f9247b6e7d46288f1f880c85ef77e05a7df04976f8882a81d593cedad2"
+          },
+          "prepared_raster": {
+            "size": [
+              286,
+              623
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "b7f436f9247b6e7d46288f1f880c85ef77e05a7df04976f8882a81d593cedad2"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ea0f22a9197153eefd49c1bbf71cd2bafa01c8d3b85e9eff79a039cea8a2ad88"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "d12b699f229f540ce377bc14f23aa4b5ed7f4a4001b48f315bedec84a0fb0504"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.024539655074477196,
+            "man": 0.02696099877357483,
+            "uncertain": 0.9484974145889282,
+            "notPerson": 1.958317852768232e-06
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9484974145889282,
+            "scores": {
+              "woman": 0.024539655074477196,
+              "man": 0.02696099877357483,
+              "uncertain": 0.9484974145889282,
+              "notPerson": 1.958317852768232e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999998211860657,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-3",
+          "crop_id": "person-3-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            235,
+            175,
+            612,
+            545
+          ],
+          "source_raster": {
+            "size": [
+              377,
+              370
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "8b292e241024f5f68011bb0e0e761e0dfeaaf76932537f349679e8f92fddcfe9"
+          },
+          "prepared_raster": {
+            "size": [
+              377,
+              370
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "8b292e241024f5f68011bb0e0e761e0dfeaaf76932537f349679e8f92fddcfe9"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "21ad3f6351d670fad350d441acf5fc1c189bc6151b3a579351ede21d23c75589"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "e83b46626df95b606ad857365a3ec95aa9e655038221c14739bec0d3ad3971b4"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                127,
+                78,
+                206,
+                173
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                119,
+                95,
+                209,
+                169
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_FEMALE",
+              "rect": [
+                47,
+                1,
+                133,
+                85
+              ]
+            },
+            {
+              "source": "NudeNet-FACE_MALE",
+              "rect": [
+                47,
+                3,
+                133,
+                86
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.007954041473567486,
+            "man": 0.7428795695304871,
+            "uncertain": 0.24916166067123413,
+            "notPerson": 4.7825847104832064e-06
+          },
+          "classification": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "man",
+            "confidence": 0.7428795695304871,
+            "scores": {
+              "woman": 0.007954041473567486,
+              "man": 0.7428795695304871,
+              "uncertain": 0.24916166067123413,
+              "notPerson": 4.7825847104832064e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-4",
+          "crop_id": "person-4-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            147,
+            75,
+            399,
+            544
+          ],
+          "source_raster": {
+            "size": [
+              252,
+              469
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "cdac7019f446b212dce949966fa685fefad790ced637bace93f0afdb66f10fb9"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "fcc24ef13b596be42781c9deca8a4f150ddbdf64f52ce867505b16d1f5b5263e"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "fcc24ef13b596be42781c9deca8a4f150ddbdf64f52ce867505b16d1f5b5263e"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "cf3deb02397613fcb83e745179279746550262f72e661396d28a8a2d54def380"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                151,
+                95,
+                210,
+                177
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.5233159065246582,
+            "man": 0.005945138167589903,
+            "uncertain": 0.47072410583496094,
+            "notPerson": 1.4855900190013926e-05
+          },
+          "classification": {
+            "personId": "person-4",
+            "cropId": "person-4-crop",
+            "predictedClass": "woman",
+            "confidence": 0.5233159065246582,
+            "scores": {
+              "woman": 0.5233159065246582,
+              "man": 0.005945138167589903,
+              "uncertain": 0.47072410583496094,
+              "notPerson": 1.4855900190013926e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-30",
+        "seed": "The Chicks",
+        "article_title": "The Chicks",
+        "article_url": "https://en.wikipedia.org/wiki/The_Chicks",
+        "source_group": "Dixie_Chicks_in_Austin,_Texas.jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Dixie_Chicks_in_Austin%2C_Texas.jpg/250px-Dixie_Chicks_in_Austin%2C_Texas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Dixie_Chicks_in_Austin%2C_Texas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "block",
+        "proposed_category": "group",
+        "expected": "block",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "CC BY-SA 2.0",
+          "LicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "Artist": "Ron Baker  (https://www.flickr.com/photos/kingsnake)",
+          "Credit": "Dixie Chicks",
+          "ImageDescription": "The Chicks in Austin, TX.  Photo - Ron Baker.",
+          "ObjectName": "Dixie Chicks in Austin, Texas"
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:Dixie_Chicks_in_Austin,_Texas.jpg",
+        "sha256": "b5c8a85544cb94ae38effc6315f0bfccf51f11d67b88a773bc44828b581a055f",
+        "width": 250,
+        "height": 187,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 15233,
+        "path": "images/fourth-30.image",
+        "category": "group",
+        "label_rationale": "Low-resolution concert thumbnail visibly depicts women performers, consistent with source context; intended blocking class.",
+        "publisher_thumbnail_requested_width": 128,
+        "small_publisher_thumbnail": true
+      },
+      "decoded_raster": {
+        "size": [
+          250,
+          187
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "83f4511415921bbb6db449e8cb82f6980b5ebe1390ef965cf87ab8ce6c8efb3a"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-2: uncertain=0.9492"
+        ],
+        "evidenceIds": [
+          "person-2"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": true,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            250,
+            187
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "83f4511415921bbb6db449e8cb82f6980b5ebe1390ef965cf87ab8ce6c8efb3a"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.3630794216365416,
+            "boundingBox": {
+              "x": 0.09364278958393979,
+              "y": 0.2955156851579799,
+              "width": 0.14949207122509295,
+              "height": 0.5084365446937276
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.6004979322365926,
+            "boundingBox": {
+              "x": 0.7449728525601901,
+              "y": 0.7089742144063294,
+              "width": 0.18745253636286818,
+              "height": 0.28041744369481736
+            }
+          },
+          {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.4004648168807279,
+            "boundingBox": {
+              "x": 0.000365385642418488,
+              "y": 0.3694140803220585,
+              "width": 0.08054976279918966,
+              "height": 0.38206310048607434
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            18,
+            36,
+            66,
+            169
+          ],
+          "person-2": [
+            179,
+            122,
+            240,
+            187
+          ],
+          "person-3": [
+            0,
+            55,
+            23,
+            155
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector",
+          "person-3": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [],
+        "selected_count": 3,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            18,
+            36,
+            66,
+            169
+          ],
+          "source_raster": {
+            "size": [
+              48,
+              133
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "2350d1476616f81bbd9282f3cd9014b3afbf068ea0c9ec58ac71ca15ec7df7c1"
+          },
+          "prepared_raster": {
+            "size": [
+              48,
+              133
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "2350d1476616f81bbd9282f3cd9014b3afbf068ea0c9ec58ac71ca15ec7df7c1"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "82bc548d9917e27b4f4bfd342849e1305d57cc7aead4b30d24b24c8eed8eff84"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "4063bb8892910dccccb4fa6120db21e8673fcc5b327b17b368738ff0e13111bf"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.010865019634366035,
+            "man": 0.7987310290336609,
+            "uncertain": 0.1821172535419464,
+            "notPerson": 0.00828665029257536
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "man",
+            "confidence": 0.7987310290336609,
+            "scores": {
+              "woman": 0.010865019634366035,
+              "man": 0.7987310290336609,
+              "uncertain": 0.1821172535419464,
+              "notPerson": 0.00828665029257536
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999997019767761,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            179,
+            122,
+            240,
+            187
+          ],
+          "source_raster": {
+            "size": [
+              61,
+              65
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ded6b5a82f9f8b9f7980406b5e21694c09161219ae328a3bd8c2fdcdbd0dabf0"
+          },
+          "prepared_raster": {
+            "size": [
+              61,
+              65
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ded6b5a82f9f8b9f7980406b5e21694c09161219ae328a3bd8c2fdcdbd0dabf0"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "fc99605ed3455a97570a2ac8314a27abd3b89e5fbe87e02abc653df07061e051"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "ab226942685cc6826b332e4a958b3c37cac786d822f7ea82cc15b51a0130ca2b"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.0369446687400341,
+            "man": 0.013880754821002483,
+            "uncertain": 0.9491715431213379,
+            "notPerson": 3.0545768368028803e-06
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9491715431213379,
+            "scores": {
+              "woman": 0.0369446687400341,
+              "man": 0.013880754821002483,
+              "uncertain": 0.9491715431213379,
+              "notPerson": 3.0545768368028803e-06
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999997615814209,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-3",
+          "crop_id": "person-3-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            0,
+            55,
+            23,
+            155
+          ],
+          "source_raster": {
+            "size": [
+              23,
+              100
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "544bcc47eb6aea019181cc37ab3c80cafee7f62e210abcf7cde143e0bbb65afc"
+          },
+          "prepared_raster": {
+            "size": [
+              23,
+              100
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "544bcc47eb6aea019181cc37ab3c80cafee7f62e210abcf7cde143e0bbb65afc"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "227ce0dcf44896e8d1ec85407c4b3fdf387dbc30bf6d5d767047ff60cda9f2f8"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "e0b562cc9150d08962b5f044f8f47ee5f38fbfaaa761c7d4a0c0428874a55f08"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.05088929086923599,
+            "man": 0.10454240441322327,
+            "uncertain": 0.8442257046699524,
+            "notPerson": 0.0003425441973377019
+          },
+          "classification": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8442257046699524,
+            "scores": {
+              "woman": 0.05088929086923599,
+              "man": 0.10454240441322327,
+              "uncertain": 0.8442257046699524,
+              "notPerson": 0.0003425441973377019
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-32",
+        "seed": "The Love Letter (Vermeer)",
+        "article_title": "The Love Letter (Vermeer)",
+        "article_url": "https://en.wikipedia.org/wiki/The_Love_Letter_%28Vermeer%29",
+        "source_group": "The_Love_Letter_-_Johannes_Vermeer.png",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/The_Love_Letter_-_Johannes_Vermeer.png/960px-The_Love_Letter_-_Johannes_Vermeer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Love_Letter_-_Johannes_Vermeer.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "block",
+        "proposed_category": "illustration",
+        "expected": "block",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "Public domain",
+          "LicenseUrl": "",
+          "Artist": "Johannes Vermeer",
+          "Credit": "Rijksmuseum, Amsterdam",
+          "ImageDescription": "",
+          "ObjectName": "\nThe Love Letter label QS:Lde,\"Der Liebesbrief.\"label QS:Lfr,\"La Lettre d'Amour.\"label QS:Lpl,\"List miłosny.\"label QS:Lnl,\"De liefdesbrief.\"label QS:Len,\"The Loveletter.\""
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:The_Love_Letter_-_Johannes_Vermeer.png",
+        "sha256": "4b16ae243493db6c9948b32de73daf3a740e1ace5fe4ba5bd74fa6783e04d1c2",
+        "width": 960,
+        "height": 1107,
+        "mime": "image/png",
+        "source_format": "PNG",
+        "bytes": 1544221,
+        "path": "images/fourth-32.image",
+        "category": "illustration",
+        "label_rationale": "Interior painting depicts two women, including a seated musician; intended blocking class.",
+        "publisher_thumbnail_requested_width": 512,
+        "small_publisher_thumbnail": false
+      },
+      "decoded_raster": {
+        "size": [
+          960,
+          1107
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "9e6784484e3afcfe9a2facbbe41e7f9b07f3eb9896c6ad18c440603a8575e76a"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-1: woman=0.8609, man=0.0028, margin=0.8581",
+          "person-2: woman=0.5347, man=0.0195, margin=0.5153"
+        ],
+        "evidenceIds": [
+          "person-1",
+          "person-2"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": true,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            960,
+            1107
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "9e6784484e3afcfe9a2facbbe41e7f9b07f3eb9896c6ad18c440603a8575e76a"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.6523107307277769,
+            "boundingBox": {
+              "x": 0.3534243894311098,
+              "y": 0.40646888659550595,
+              "width": 0.28554628193378456,
+              "height": 0.38162924693180955
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.7151713999024736,
+            "boundingBox": {
+              "x": 0.2951844093031608,
+              "y": 0.28647547501784104,
+              "width": 0.15564445595328624,
+              "height": 0.4229558064387395
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            298,
+            365,
+            655,
+            957
+          ],
+          "person-2": [
+            261,
+            223,
+            455,
+            879
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [
+          [
+            340,
+            355,
+            376,
+            402
+          ],
+          [
+            437,
+            451,
+            476,
+            504
+          ]
+        ],
+        "selected_count": 2,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            298,
+            365,
+            655,
+            957
+          ],
+          "source_raster": {
+            "size": [
+              357,
+              592
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "d9525ef71e917ccba6af090abb0439d379e4e0c7e28882e9790de3ec5c65230c"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "c426672cb0c12368b453599485ede0dfd1dfd49b7b688d3cc1d57ce9b711a018"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "c426672cb0c12368b453599485ede0dfd1dfd49b7b688d3cc1d57ce9b711a018"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "0a50a96b9a8637a3171679a477636fb71feda5ee8cb23eaa413b2b90e3f0de83"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                139,
+                86,
+                178,
+                139
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.8608981370925903,
+            "man": 0.0027758225332945585,
+            "uncertain": 0.1359657198190689,
+            "notPerson": 0.0003603608929552138
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "woman",
+            "confidence": 0.8608981370925903,
+            "scores": {
+              "woman": 0.8608981370925903,
+              "man": 0.0027758225332945585,
+              "uncertain": 0.1359657198190689,
+              "notPerson": 0.0003603608929552138
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            261,
+            223,
+            455,
+            879
+          ],
+          "source_raster": {
+            "size": [
+              194,
+              656
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "84318937732e4f9c6953d46f476748b5b2bd3afdb1f0f6a4cb80c0f6e04ef21e"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "301e49151948c1c577c14fe6920c03d35dbd10c35238994893a9e5dc92980a48"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "301e49151948c1c577c14fe6920c03d35dbd10c35238994893a9e5dc92980a48"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "e02e5e6a01866444e0955d4ce1e8c9590cdf7cf4b3666e4e3c592ce6d8494469"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                79,
+                132,
+                115,
+                179
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.5347457528114319,
+            "man": 0.019458025693893433,
+            "uncertain": 0.4457957446575165,
+            "notPerson": 4.798112627213413e-07
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "woman",
+            "confidence": 0.5347457528114319,
+            "scores": {
+              "woman": 0.5347457528114319,
+              "man": 0.019458025693893433,
+              "uncertain": 0.4457957446575165,
+              "notPerson": 4.798112627213413e-07
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-33",
+        "seed": "At the Moulin Rouge",
+        "article_title": "At the Moulin Rouge",
+        "article_url": "https://en.wikipedia.org/wiki/At_the_Moulin_Rouge",
+        "source_group": "Henri_de_Toulouse-Lautrec,_At_the_Moulin_Rouge.jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Henri_de_Toulouse-Lautrec%2C_At_the_Moulin_Rouge.jpg/960px-Henri_de_Toulouse-Lautrec%2C_At_the_Moulin_Rouge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Henri_de_Toulouse-Lautrec%2C_At_the_Moulin_Rouge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "block",
+        "proposed_category": "complex-illustration",
+        "expected": "block",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "Public domain",
+          "LicenseUrl": "",
+          "Artist": "Henri de Toulouse-Lautrec",
+          "Credit": "wartburg.edu",
+          "ImageDescription": "",
+          "ObjectName": "At the Moulin Rouge"
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec,_At_the_Moulin_Rouge.jpg",
+        "sha256": "732570da9e7a054da0d47bb60cfade9e599a71fd3c566b320b539a907ea2bc36",
+        "width": 960,
+        "height": 840,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 307529,
+        "path": "images/fourth-33.image",
+        "category": "complex-illustration",
+        "label_rationale": "Complex interior painting depicts women among the group, including a prominent foreground woman; intended blocking class.",
+        "publisher_thumbnail_requested_width": 512,
+        "small_publisher_thumbnail": false
+      },
+      "decoded_raster": {
+        "size": [
+          960,
+          840
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "5ea3dbc262877c7b90ed41a3458eeb3297df5c0d81ae6acd8720366c3af0051a"
+      },
+      "remote_decision": {
+        "action": "blur",
+        "reasons": [
+          "person-1: uncertain=0.9358",
+          "person-3: woman=0.4221, man=0.0009, margin=0.4211"
+        ],
+        "evidenceIds": [
+          "person-1",
+          "person-3"
+        ],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": true,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            960,
+            840
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "5ea3dbc262877c7b90ed41a3458eeb3297df5c0d81ae6acd8720366c3af0051a"
+        },
+        "detections": [
+          {
+            "personId": "person-1",
+            "source": "yoloPersonDetector",
+            "confidence": 0.3014689362514389,
+            "boundingBox": {
+              "x": 0.7034987394626323,
+              "y": 0.5533226138942844,
+              "width": 0.29560740177447997,
+              "height": 0.4400808732588213
+            }
+          },
+          {
+            "personId": "person-2",
+            "source": "yoloPersonDetector",
+            "confidence": 0.8156781944482816,
+            "boundingBox": {
+              "x": 0.10575918050912711,
+              "y": 0.20397808787586924,
+              "width": 0.23817520875197187,
+              "height": 0.373244861980061
+            }
+          },
+          {
+            "personId": "person-3",
+            "source": "yoloPersonDetector",
+            "confidence": 0.4730461791888807,
+            "boundingBox": {
+              "x": 0.7171458739500779,
+              "y": 0.12745081723391352,
+              "width": 0.1558919503138616,
+              "height": 0.45349284580775673
+            }
+          },
+          {
+            "personId": "person-4",
+            "source": "yoloPersonDetector",
+            "confidence": 0.41601021128732896,
+            "boundingBox": {
+              "x": 0.8749266175123361,
+              "y": 0.25253852383121034,
+              "width": 0.12472964250124408,
+              "height": 0.3123703212528438
+            }
+          },
+          {
+            "personId": "person-5",
+            "source": "yoloPersonDetector",
+            "confidence": 0.520346412480734,
+            "boundingBox": {
+              "x": 0.4014841960026667,
+              "y": 0.060747943081698556,
+              "width": 0.11484835698054385,
+              "height": 0.28371509090884706
+            }
+          },
+          {
+            "personId": "person-6",
+            "source": "yoloPersonDetector",
+            "confidence": 0.41490968572588827,
+            "boundingBox": {
+              "x": 0.30152921951734096,
+              "y": 0.1408872289971991,
+              "width": 0.09357240566840541,
+              "height": 0.21316247457986345
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "person-1": [
+            633,
+            391,
+            960,
+            840
+          ],
+          "person-2": [
+            67,
+            109,
+            364,
+            548
+          ],
+          "person-3": [
+            666,
+            31,
+            861,
+            564
+          ],
+          "person-4": [
+            822,
+            160,
+            960,
+            527
+          ],
+          "person-5": [
+            369,
+            3,
+            512,
+            337
+          ],
+          "person-6": [
+            276,
+            83,
+            393,
+            333
+          ]
+        },
+        "selected_sources": {
+          "person-1": "yoloPersonDetector",
+          "person-2": "yoloPersonDetector",
+          "person-3": "yoloPersonDetector",
+          "person-4": "yoloPersonDetector",
+          "person-5": "yoloPersonDetector",
+          "person-6": "yoloPersonDetector"
+        },
+        "known_face_pixels_xyxy": [
+          [
+            299,
+            186,
+            349,
+            250
+          ],
+          [
+            387,
+            75,
+            415,
+            109
+          ],
+          [
+            874,
+            323,
+            954,
+            441
+          ]
+        ],
+        "selected_count": 6,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "person-1",
+          "crop_id": "person-1-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            633,
+            391,
+            960,
+            840
+          ],
+          "source_raster": {
+            "size": [
+              327,
+              449
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "7840efd3457bb8a2b0ac787188d6676c27d626a455f32345531b8d6e4771b30a"
+          },
+          "prepared_raster": {
+            "size": [
+              327,
+              449
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "7840efd3457bb8a2b0ac787188d6676c27d626a455f32345531b8d6e4771b30a"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "eb9dd7a75e0849d32d80f28784ae0a507a3e32105d3709e3935bad92f7a0bc76"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "a3fb090996c2b7e2336dd18817fdde13a50b844f495e5d9a6893b4db43c013a7"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.056549880653619766,
+            "man": 0.00760616036131978,
+            "uncertain": 0.9358084797859192,
+            "notPerson": 3.544263745425269e-05
+          },
+          "classification": {
+            "personId": "person-1",
+            "cropId": "person-1-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.9358084797859192,
+            "scores": {
+              "woman": 0.056549880653619766,
+              "man": 0.00760616036131978,
+              "uncertain": 0.9358084797859192,
+              "notPerson": 3.544263745425269e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-2",
+          "crop_id": "person-2-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            67,
+            109,
+            364,
+            548
+          ],
+          "source_raster": {
+            "size": [
+              297,
+              439
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "7723b0944fd916ef4804be9c3522b7cb67dc00e1c38b1915c5de37540bcd38e2"
+          },
+          "prepared_raster": {
+            "size": [
+              297,
+              439
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "7723b0944fd916ef4804be9c3522b7cb67dc00e1c38b1915c5de37540bcd38e2"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "2491cc6c4c2444b4b1df4ebdcb297a70ead9709593db246a4260a1a601061e05"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "ac5df8df3d0722f99d52ef5fc4f32bb03042c17bf56ac980e8c54002a2de5520"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                232,
+                77,
+                282,
+                141
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.006365206092596054,
+            "man": 0.21113817393779755,
+            "uncertain": 0.7824471592903137,
+            "notPerson": 4.945031469105743e-05
+          },
+          "classification": {
+            "personId": "person-2",
+            "cropId": "person-2-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.7824471592903137,
+            "scores": {
+              "woman": 0.006365206092596054,
+              "man": 0.21113817393779755,
+              "uncertain": 0.7824471592903137,
+              "notPerson": 4.945031469105743e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-3",
+          "crop_id": "person-3-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            666,
+            31,
+            861,
+            564
+          ],
+          "source_raster": {
+            "size": [
+              195,
+              533
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ffa53039337bb553810a1f6b1f755303949e7aca4ed5a3314e43795a106208d1"
+          },
+          "prepared_raster": {
+            "size": [
+              195,
+              533
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "ffa53039337bb553810a1f6b1f755303949e7aca4ed5a3314e43795a106208d1"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "eed9954e9be550cc2d24fbed052773c90f09a55af4bb83593271f8310884c1a5"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "9544a0cd36b524369e36472779c8e23f3c8842d1ad2a9fb5ac56741f5248b847"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.4220632016658783,
+            "man": 0.0009428798221051693,
+            "uncertain": 0.5767874717712402,
+            "notPerson": 0.0002065080334432423
+          },
+          "classification": {
+            "personId": "person-3",
+            "cropId": "person-3-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.5767874717712402,
+            "scores": {
+              "woman": 0.4220632016658783,
+              "man": 0.0009428798221051693,
+              "uncertain": 0.5767874717712402,
+              "notPerson": 0.0002065080334432423
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-4",
+          "crop_id": "person-4-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            822,
+            160,
+            960,
+            527
+          ],
+          "source_raster": {
+            "size": [
+              138,
+              367
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "e7235a5fc9052129288a5df1db819a4b118421ae72de99b58c5d9a5c35efe7f6"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "31d884016483cf86d3b39f1abbe271c05152c197e70795e60c4e8d2db55a650b"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "31d884016483cf86d3b39f1abbe271c05152c197e70795e60c4e8d2db55a650b"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "63504b10a3db3c00de10b7b453f066c5cff83d74a4fc79b148705a579a208f5c"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                52,
+                163,
+                132,
+                281
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.14736708998680115,
+            "man": 0.0031228181906044483,
+            "uncertain": 0.8494603633880615,
+            "notPerson": 4.974976400262676e-05
+          },
+          "classification": {
+            "personId": "person-4",
+            "cropId": "person-4-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8494603633880615,
+            "scores": {
+              "woman": 0.14736708998680115,
+              "man": 0.0031228181906044483,
+              "uncertain": 0.8494603633880615,
+              "notPerson": 4.974976400262676e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-5",
+          "crop_id": "person-5-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            369,
+            3,
+            512,
+            337
+          ],
+          "source_raster": {
+            "size": [
+              143,
+              334
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "529c2b0d6fe2644cf9a44ec7aeb3cee621df9f2e33f12834dabfbc40be70e85a"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "c80a11f6ed155974e972154f5e6432a2229b0602b6e9003b0e9320eec08e007f"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "c80a11f6ed155974e972154f5e6432a2229b0602b6e9003b0e9320eec08e007f"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "442afd5d7394beda314822ebf86342d119775b3784f6fc8cf494dc4ce893f05b"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "shifted",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                18,
+                72,
+                46,
+                106
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.0002820040099322796,
+            "man": 0.6039583086967468,
+            "uncertain": 0.395455926656723,
+            "notPerson": 0.00030374183552339673
+          },
+          "classification": {
+            "personId": "person-5",
+            "cropId": "person-5-crop",
+            "predictedClass": "man",
+            "confidence": 0.6039583086967468,
+            "scores": {
+              "woman": 0.0002820040099322796,
+              "man": 0.6039583086967468,
+              "uncertain": 0.395455926656723,
+              "notPerson": 0.00030374183552339673
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 0.9999999403953552,
+              "finite": true
+            }
+          }
+        },
+        {
+          "person_id": "person-6",
+          "crop_id": "person-6-crop",
+          "source": "yoloPersonDetector",
+          "selected_rect_xyxy": [
+            276,
+            83,
+            393,
+            333
+          ],
+          "source_raster": {
+            "size": [
+              117,
+              250
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f72ad189ab91c6b2549d5c63359b23156402a62e3da5bffcb482e2a2e6c2659f"
+          },
+          "prepared_raster": {
+            "size": [
+              117,
+              250
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "f72ad189ab91c6b2549d5c63359b23156402a62e3da5bffcb482e2a2e6c2659f"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "5d8ee6294bcfcfe989f7eb260fe4fd3854c1abba0d098ed63ed540843eeda4b7"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "8c895fc8ee0ff3b043800aff5aa5ff212bf9b4922a5e04412cb53ce2789a84b0"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "unchanged",
+          "known_faces": [
+            {
+              "source": "YuNet",
+              "rect": [
+                23,
+                103,
+                73,
+                167
+              ]
+            }
+          ],
+          "scores": {
+            "woman": 0.16284461319446564,
+            "man": 0.015133827924728394,
+            "uncertain": 0.8219438195228577,
+            "notPerson": 7.765289046801627e-05
+          },
+          "classification": {
+            "personId": "person-6",
+            "cropId": "person-6-crop",
+            "predictedClass": "uncertain",
+            "confidence": 0.8219438195228577,
+            "scores": {
+              "woman": 0.16284461319446564,
+              "man": 0.015133827924728394,
+              "uncertain": 0.8219438195228577,
+              "notPerson": 7.765289046801627e-05
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0,
+              "finite": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "fourth-40",
+        "seed": "The Sleeping Gypsy",
+        "article_title": "The Sleeping Gypsy",
+        "article_url": "https://en.wikipedia.org/wiki/The_Sleeping_Gypsy",
+        "source_group": "La_Bohémienne_endormie.jpg",
+        "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/La_Boh%C3%A9mienne_endormie.jpg/250px-La_Boh%C3%A9mienne_endormie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/La_Boh%C3%A9mienne_endormie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+        "proposed_expected": "block",
+        "proposed_category": "complex-illustration",
+        "expected": "block",
+        "requires_visual_label_review": false,
+        "license": {
+          "LicenseShortName": "Public domain",
+          "LicenseUrl": "",
+          "Artist": "Henri Rousseau",
+          "Credit": "Oakenchips",
+          "ImageDescription": "",
+          "ObjectName": "\nFrench:  La Bohémienne endormieThe Sleeping Gypsytitle QS:P1476,fr:\"La Bohémienne endormie\"label QS:Lfr,\"La Bohémienne endormie\"label QS:Len,\"The Sleeping Gypsy\""
+        },
+        "file_description_url": "https://commons.wikimedia.org/wiki/File:La_Boh%C3%A9mienne_endormie.jpg",
+        "sha256": "1d8ab2be311283320436068b4920712f611dc8bfbe256fdff78d9814f524bb3d",
+        "width": 250,
+        "height": 160,
+        "mime": "image/jpeg",
+        "source_format": "JPEG",
+        "bytes": 11832,
+        "path": "images/fourth-40.image",
+        "category": "complex-illustration",
+        "label_rationale": "Small painterly scene depicts a sleeping woman with a lion, consistent with public artwork context; female appearance is stylized and small, so annotation uncertainty is disclosed before inference.",
+        "publisher_thumbnail_requested_width": 128,
+        "small_publisher_thumbnail": true
+      },
+      "decoded_raster": {
+        "size": [
+          250,
+          160
+        ],
+        "mode": "RGB",
+        "pixel_sha256": "8556b6b29ff1a3e45fabac8fafc5d91115b68103ce18347849618784b7e27d53"
+      },
+      "remote_decision": {
+        "action": "allow",
+        "reasons": [
+          "No configured blocking rule matched"
+        ],
+        "evidenceIds": [],
+        "modelEvidenceComplete": true
+      },
+      "remote_correct": false,
+      "native_action_from_retained_report": "allow",
+      "native_geometry_available": false,
+      "person_observation": {
+        "kind": "augmented-persons",
+        "input": {
+          "size": [
+            250,
+            160
+          ],
+          "mode": "RGB",
+          "pixel_sha256": "8556b6b29ff1a3e45fabac8fafc5d91115b68103ce18347849618784b7e27d53"
+        },
+        "detections": [
+          {
+            "personId": "whole-image-fallback-1",
+            "source": "wholeImageFallback",
+            "confidence": 0.0,
+            "boundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          }
+        ],
+        "selected_pixel_rectangles_xyxy": {
+          "whole-image-fallback-1": [
+            0,
+            0,
+            250,
+            160
+          ]
+        },
+        "selected_sources": {
+          "whole-image-fallback-1": "wholeImageFallback"
+        },
+        "known_face_pixels_xyxy": [],
+        "selected_count": 1,
+        "omitted_count": 0
+      },
+      "crops": [
+        {
+          "person_id": "whole-image-fallback-1",
+          "crop_id": "whole-image-fallback-1-crop",
+          "source": "wholeImageFallback",
+          "selected_rect_xyxy": [
+            0,
+            0,
+            250,
+            160
+          ],
+          "source_raster": {
+            "size": [
+              250,
+              160
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "8556b6b29ff1a3e45fabac8fafc5d91115b68103ce18347849618784b7e27d53"
+          },
+          "prepared_raster": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "cc7695ad553f0cdf8cbb2bf0c5ddb1a3057b4ff00da39bb7374b8c2446578662"
+          },
+          "actual_model_rgb": {
+            "size": [
+              256,
+              256
+            ],
+            "mode": "RGB",
+            "pixel_sha256": "cc7695ad553f0cdf8cbb2bf0c5ddb1a3057b4ff00da39bb7374b8c2446578662"
+          },
+          "actual_model_tensor": {
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32",
+            "bytes": 786432,
+            "sha256_c_order": "106f7f41db3d0671d03057156c456a00fdcc2a92c795696636f4484656b58f13"
+          },
+          "actual_feed_hash_matched": true,
+          "transform": "whole-image-aspect-pad",
+          "known_faces": [],
+          "scores": {
+            "woman": 0.001432230114005506,
+            "man": 0.00855177640914917,
+            "uncertain": 0.015493716113269329,
+            "notPerson": 0.9745222926139832
+          },
+          "classification": {
+            "personId": "whole-image-fallback-1",
+            "cropId": "whole-image-fallback-1-crop",
+            "predictedClass": "notPerson",
+            "confidence": 0.9745222926139832,
+            "scores": {
+              "woman": 0.001432230114005506,
+              "man": 0.00855177640914917,
+              "uncertain": 0.015493716113269329,
+              "notPerson": 0.9745222926139832
+            },
+            "embedding": {
+              "included": false,
+              "dimension": 512,
+              "norm": 1.0000001192092896,
+              "finite": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

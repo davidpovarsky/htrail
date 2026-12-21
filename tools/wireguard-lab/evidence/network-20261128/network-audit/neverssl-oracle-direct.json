@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T21:42:05.703428+00:00",
+  "target_label": "neverssl_public_origin",
+  "scope": "Direct public origin only; no proxy or filtering/inference",
+  "dns": {
+    "exit": 0,
+    "elapsed_ms": 161,
+    "ipv4_count": 1,
+    "ipv6_count": 1,
+    "address_set_sha256": "cb6d7f304026f8810fe478839e51393588cd293580a3a9cb8b04c644a676315c"
+  },
+  "requests": [
+    {
+      "label": "automatic",
+      "curl_exit": 28,
+      "http_status": 0,
+      "timing_seconds": {
+        "time_namelookup": 0.000829,
+        "time_connect": 0,
+        "time_starttransfer": 0,
+        "time_total": 3.002754
+      },
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_has_neverssl": false,
+      "html_empty": true,
+      "javascript_location_redirect": false,
+      "meta_refresh": false,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": "timeout"
+    },
+    {
+      "label": "explicit_ipv4",
+      "curl_exit": 28,
+      "http_status": 0,
+      "timing_seconds": {
+        "time_namelookup": 1.5e-05,
+        "time_connect": 0,
+        "time_starttransfer": 0,
+        "time_total": 3.002881
+      },
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_has_neverssl": false,
+      "html_empty": true,
+      "javascript_location_redirect": false,
+      "meta_refresh": false,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": "timeout"
+    },
+    {
+      "label": "explicit_ipv6",
+      "curl_exit": 7,
+      "http_status": 0,
+      "timing_seconds": {
+        "time_namelookup": 1.3e-05,
+        "time_connect": 0,
+        "time_starttransfer": 0,
+        "time_total": 0.0001
+      },
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_has_neverssl": false,
+      "html_empty": true,
+      "javascript_location_redirect": false,
+      "meta_refresh": false,
+      "http_redirect": false,
+      "redirect_same_host": false,
+      "failure_category": "connect_failed"
+    }
+  ],
+  "finished_utc": "2026-11-28T21:42:11.938034+00:00"
+}

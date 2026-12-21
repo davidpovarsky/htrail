@@ -1,0 +1,136 @@
+{
+  "preflight": {
+    "text.onnx": {
+      "bytes": 1517435,
+      "sha256": "c7046e2a3c4078fd0b10865f3063bfa8e89c0808de3bd2fcaf89ba0d0a2fe90f"
+    },
+    "text.onnx.data": {
+      "bytes": 253755392,
+      "sha256": "b0e6225b1a9e8b15b1abedcc430ebb369c9695831c9b0922acf9e83906e03e47"
+    },
+    "tokenizer.json": {
+      "bytes": 3642035,
+      "sha256": "43d4281659ce30b6aca2c7485944b3d73925bb7f87c7234daf3b6b094a6d618c"
+    },
+    "tokenizer_contract": {
+      "version": "1.0",
+      "truncation": null,
+      "padding": null,
+      "added_tokens": [
+        {
+          "id": 49406,
+          "content": "<|startoftext|>",
+          "single_word": false,
+          "lstrip": false,
+          "rstrip": false,
+          "normalized": true,
+          "special": true
+        },
+        {
+          "id": 49407,
+          "content": "<|endoftext|>",
+          "single_word": false,
+          "lstrip": false,
+          "rstrip": false,
+          "normalized": false,
+          "special": true
+        }
+      ],
+      "normalizer": {
+        "type": "Sequence",
+        "normalizers": [
+          {
+            "type": "NFC"
+          },
+          {
+            "type": "Replace",
+            "pattern": {
+              "Regex": "\\s+"
+            },
+            "content": " "
+          },
+          {
+            "type": "Lowercase"
+          }
+        ]
+      },
+      "pre_tokenizer": {
+        "type": "Sequence",
+        "pretokenizers": [
+          {
+            "type": "Split",
+            "pattern": {
+              "Regex": "'s|'t|'re|'ve|'m|'ll|'d|[\\p{L}]+|[\\p{N}]|[^\\s\\p{L}\\p{N}]+"
+            },
+            "behavior": "Removed",
+            "invert": true
+          },
+          {
+            "type": "ByteLevel",
+            "add_prefix_space": false,
+            "trim_offsets": true,
+            "use_regex": true
+          }
+        ]
+      },
+      "post_processor": {
+        "type": "RobertaProcessing",
+        "sep": [
+          "<|endoftext|>",
+          49407
+        ],
+        "cls": [
+          "<|startoftext|>",
+          49406
+        ],
+        "trim_offsets": false,
+        "add_prefix_space": false
+      },
+      "decoder": {
+        "type": "ByteLevel",
+        "add_prefix_space": true,
+        "trim_offsets": true,
+        "use_regex": true
+      }
+    },
+    "vocab_special": {
+      "<|startoftext|>": 49406,
+      "<|endoftext|>": 49407,
+      "!": 0
+    },
+    "static_graph_contract": {
+      "inputs": [
+        {
+          "name": "input_ids",
+          "onnx_element_type": 7,
+          "shape": [
+            "batch_size",
+            77
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text_embeddings",
+          "onnx_element_type": 1,
+          "shape": [
+            "batch_size",
+            512
+          ]
+        }
+      ],
+      "note": "Read-only protobuf metadata extraction; ORT will validate actual contract before any forward call."
+    },
+    "root_runtime_directories": [
+      ".admin-venv",
+      ".venv"
+    ]
+  },
+  "dependency_check": {
+    "rc": 0,
+    "output": "{\"dependencies\": {\"onnx\": false, \"onnxruntime\": true, \"tokenizers\": true, \"transformers\": false, \"torch\": false, \"open_clip\": false, \"numpy\": true}, \"files\": [{\"name\": \"text.onnx\", \"bytes\": 1517435}, {\"name\": \"text.onnx.data\", \"bytes\": 253755392}, {\"name\": \"tokenizer.json\", \"bytes\": 3642035}]}\n",
+    "stderr": ""
+  },
+  "no_model_calls_in_preflight": true,
+  "protocol_frozen_commit": "9a40b1578f2746db795695c6fc189ba5477a4a5e"
+}

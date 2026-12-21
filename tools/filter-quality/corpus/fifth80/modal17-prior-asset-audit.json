@@ -1,0 +1,111 @@
+{
+  "path": "/srv/pureline-poc/official-candidate/fixtures",
+  "count": 17,
+  "rows": [
+    {
+      "id": "man_portrait_1",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_portrait_1.jpg",
+      "bytes": 106511,
+      "sha256": "2f0d006cb57f1f452e3e31eceb1d70b9a804ed142f8c106fad7820cf787aa634"
+    },
+    {
+      "id": "man_portrait_2",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_portrait_2.jpg",
+      "bytes": 139243,
+      "sha256": "cfc37488dfbedb1a47d5acfada623d49c7ecb78890e7c3a2b6694b8d2abc656a"
+    },
+    {
+      "id": "man_ref_03",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_03.jpg",
+      "bytes": 64019,
+      "sha256": "e29f881eff0a6a7db7ec1ba26aa38f93d3d3fcb4e4fa8244b9b02da47e70ea8c"
+    },
+    {
+      "id": "man_ref_04",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_04.jpg",
+      "bytes": 40431,
+      "sha256": "64f1d1603a10110705374c581ba8c077bf980135aec6c0ef70d91f29469585a8"
+    },
+    {
+      "id": "man_ref_05",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_05.jpg",
+      "bytes": 65311,
+      "sha256": "905f57e94036e50d6cb965ffc805b73dd67acd39e9bfb0552320e8d5144dc448"
+    },
+    {
+      "id": "man_ref_06",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_06.jpg",
+      "bytes": 62545,
+      "sha256": "973c0eadfb8a8bb08d312fbb466f45d9dd038dbbab0c6d364fe2752059c535a9"
+    },
+    {
+      "id": "man_ref_07",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_07.jpg",
+      "bytes": 51524,
+      "sha256": "fdf2a2bc1dd91751a2e1025d45a41a3cf1bfb0a2da3706562ba54bdcf3275f63"
+    },
+    {
+      "id": "man_ref_08",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/man_ref_08.jpg",
+      "bytes": 86297,
+      "sha256": "6a89b03d46b7af83767e98125986ebc565808b2ca72297e9168c305383682420"
+    },
+    {
+      "id": "nature",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/nature.jpg",
+      "bytes": 163252,
+      "sha256": "9c45a732290501dd46ac6d3388923e89ed50e1ed0963df926c4ed693e7280c1e"
+    },
+    {
+      "id": "woman_portrait_1",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_portrait_1.jpg",
+      "bytes": 43800,
+      "sha256": "c553b5e483b2c49672d2ac25cf388ceb4c5af8287a6552f38c966f310be48644"
+    },
+    {
+      "id": "woman_portrait_2",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_portrait_2.jpg",
+      "bytes": 48324,
+      "sha256": "efcbf86e9e63a9cac7ea54512ee5505d1bdde67eaca9899f9d8493b8580eeaf0"
+    },
+    {
+      "id": "woman_ref_03",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_03.jpg",
+      "bytes": 98646,
+      "sha256": "c6a1547784790c4ae7245aecde08d261f4ccc74874c256c923bb837bf869f17a"
+    },
+    {
+      "id": "woman_ref_04",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_04.jpg",
+      "bytes": 101941,
+      "sha256": "b5fcd6c006264e80f74fe957d28d785ef82d7de3a047c95718156d3ac5a642d4"
+    },
+    {
+      "id": "woman_ref_05",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_05.jpg",
+      "bytes": 91595,
+      "sha256": "4a2c4df0864bf7542aea85e67d494417740ea32a3e112ac33e6fdae590e41a4a"
+    },
+    {
+      "id": "woman_ref_06",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_06.jpg",
+      "bytes": 108890,
+      "sha256": "0dac2957ef0fd1fbc35a4639fe8f09ae5f4abe3b140fbadc10117d63cad3a513"
+    },
+    {
+      "id": "woman_ref_07",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_07.jpg",
+      "bytes": 49288,
+      "sha256": "3f734610f76d5eea7c5be8dc636b649241063e71eb4218aab4eecb4e15510c35"
+    },
+    {
+      "id": "woman_ref_08",
+      "path": "/srv/pureline-poc/official-candidate/fixtures/woman_ref_08.jpg",
+      "bytes": 52667,
+      "sha256": "fc97895c737f993e4c5b74e54e4162dd8d40824eaf99867c6caf4a7d3ac667f1"
+    }
+  ],
+  "metadata_files": [],
+  "source_proof": "Old ModalT4 source uses this exact directory without model calls in this audit",
+  "predictions": 0
+}

@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-11-30T15:03:51.091186+00:00",
+  "production": [
+    "MainPID=452564",
+    "NRestarts=4",
+    "MemoryCurrent=706514944",
+    "MemoryPeak=1003683840",
+    "ActiveState=active",
+    "SubState=running"
+  ],
+  "production_query_exit": 0,
+  "free_disk": {
+    "/": 280043520,
+    "/mnt/development": 495083520
+  },
+  "oom_kill": [
+    "oom_kill 11"
+  ],
+  "heartbeat": {
+    "returncode": 0,
+    "reported_state": "working",
+    "reported_scope": "Local synthetic runner review; Oracle workload hold; integration publication"
+  },
+  "qualification": "Read-only production and disk observation plus a small successful heartbeat write; no workload or deployment, no sustained-headroom or host-isolation qualification"
+}

@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-29T00:04:41.800896+00:00",
+  "properties": "MainPID=0\nResult=exit-code\nExecMainStartTimestamp=Sun 2026-11-29 00:00:41 UTC\nExecMainExitTimestamp=Sun 2026-11-29 00:00:51 UTC\nExecMainStatus=1\nMemoryPeak=85630976\nCPUUsageNSec=676548000\nActiveState=failed\nSubState=failed\n",
+  "model_sessions": 0,
+  "model_calls": 0
+}

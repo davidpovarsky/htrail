@@ -1,0 +1,63 @@
+{
+  "stage": "closed",
+  "at": 1796234638.2525508,
+  "monotonic": 174125.015329062,
+  "proxy_pid": 2499916,
+  "active_inspections": 0,
+  "reserved_images": 0,
+  "closed": true,
+  "admitted": 0,
+  "metrics": {
+    "retained_request_bytes": 0,
+    "peak_retained_request_bytes": 1222395,
+    "admitted": 2,
+    "peak_admitted": 2,
+    "active": 0,
+    "peak_active": 2,
+    "completed": 1,
+    "pool_wait_ms_total": 0.134,
+    "worker_ms_total": 20524.453999999998,
+    "last_elapsed_ms": 17913.464,
+    "parent_cache_bytes": 0,
+    "peak_parent_cache_bytes": 21186,
+    "cancelled": 1,
+    "cancel_requests": 1,
+    "draining": 0,
+    "peak_draining": 1,
+    "cancel_terminal_acks": 1,
+    "cancel_drain_ms_total": 43.803,
+    "recovering": 0,
+    "unavailable_workers": 0
+  },
+  "cache_entries": 0,
+  "available": 2,
+  "service_limits": {
+    "schema": 1,
+    "dispatch_seconds": 100.0,
+    "finish_seconds": 120.0,
+    "acquisition_seconds": 18.0,
+    "execution_seconds": 18.0,
+    "aggregate_queue_seconds": 72.0
+  },
+  "qualified_prompt_bank": "original",
+  "workers": [
+    {
+      "slot": 0,
+      "pid": null,
+      "returncode": null,
+      "generation": "2560c660cbba4b24bdcf2f0b94a03aba",
+      "spawn_count": 1,
+      "supports_cancel": true,
+      "active_identity": null
+    },
+    {
+      "slot": 1,
+      "pid": null,
+      "returncode": null,
+      "generation": "14200814bf8447b4888f9e9b0d1e89ea",
+      "spawn_count": 1,
+      "supports_cancel": true,
+      "active_identity": null
+    }
+  ]
+}

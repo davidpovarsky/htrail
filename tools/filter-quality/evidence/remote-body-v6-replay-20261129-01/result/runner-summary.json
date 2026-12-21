@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:16:55.696098+00:00",
+  "finished_utc": "2026-11-29T02:29:04.277662+00:00",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.high": "805306368",
+    "memory.max": "1073741824",
+    "pids.max": "128",
+    "oom_score_adj": 700,
+    "RuntimeMaxUSec": "48min",
+    "OOMPolicy": "stop",
+    "path": "/sys/fs/cgroup/system.slice/pureline-body-v6-replay-20261129-01.service"
+  },
+  "plan_sha256": "4f1ff2f371496f25977e5a984f8c2e275e9f15a59f4aa3269b777823a8d06b05",
+  "runtime_identity": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+  "passed": false,
+  "phases": [
+    {
+      "suite": "holdout240",
+      "exit_code": 1,
+      "wall_seconds": 244.12429023347795,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/holdout240/report.json",
+      "receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+      "passed": false,
+      "by_label": {
+        "allow": {
+          "n": 118,
+          "correct_complete": 114,
+          "success_pct": 96.61016949152543,
+          "invalid_or_incomplete": 0
+        },
+        "block": {
+          "n": 122,
+          "correct_complete": 122,
+          "success_pct": 100.0,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": [
+        "randomuser-men-03"
+      ]
+    },
+    {
+      "suite": "challenge38",
+      "exit_code": 0,
+      "wall_seconds": 90.03957878053188,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/challenge38/report.json",
+      "receipt_sha256": "1564298ff7a10fdd0fb59c3412245204b79988752462390aaef0f4bf1aa48e33",
+      "passed": true,
+      "by_label": {
+        "allow": {
+          "n": 20,
+          "correct_complete": 19,
+          "success_pct": 95.0,
+          "invalid_or_incomplete": 0
+        },
+        "block": {
+          "n": 18,
+          "correct_complete": 17,
+          "success_pct": 94.44444444444444,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": []
+    },
+    {
+      "suite": "postfix38",
+      "exit_code": 0,
+      "wall_seconds": 87.06774251256138,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/postfix38/report.json",
+      "receipt_sha256": "e018d030624f1f6ffdb54bfc1cb540fdea0b02fed576dae6feb5c55724ed65ef",
+      "passed": true,
+      "by_label": {
+        "allow": {
+          "n": 20,
+          "correct_complete": 19,
+          "success_pct": 95.0,
+          "invalid_or_incomplete": 0
+        },
+        "block": {
+          "n": 18,
+          "correct_complete": 18,
+          "success_pct": 100.0,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": []
+    },
+    {
+      "suite": "third36",
+      "exit_code": 0,
+      "wall_seconds": 85.03958805277944,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/third36/report.json",
+      "receipt_sha256": "54cd41d67378810da804b4c280d18bb7b330fffdeb7da6b03491ec9c5f8fd308",
+      "passed": true,
+      "by_label": {
+        "allow": {
+          "n": 16,
+          "correct_complete": 15,
+          "success_pct": 93.75,
+          "invalid_or_incomplete": 0
+        },
+        "block": {
+          "n": 20,
+          "correct_complete": 18,
+          "success_pct": 90.0,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": []
+    },
+    {
+      "suite": "fourth34_reused",
+      "exit_code": 0,
+      "wall_seconds": 88.08534955140203,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/fourth34_reused/report.json",
+      "receipt_sha256": "7f3ed8006c3e92176678422066f0597b10edd6f99cbd90c1ba3b76348c6a0722",
+      "passed": true,
+      "by_label": {
+        "allow": {
+          "n": 18,
+          "correct_complete": 17,
+          "success_pct": 94.44444444444444,
+          "invalid_or_incomplete": 0
+        },
+        "block": {
+          "n": 16,
+          "correct_complete": 15,
+          "success_pct": 93.75,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": []
+    },
+    {
+      "suite": "formats116",
+      "exit_code": 1,
+      "wall_seconds": 134.06410211417824,
+      "receipt": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/formats116/report.json",
+      "receipt_sha256": "3812421ff591190acca37c7d0e8975fe74d1d3491c0e2ceae3d6bde478d43289",
+      "passed": false,
+      "by_label": {
+        "allow": {
+          "n": 73,
+          "correct_complete": 72,
+          "success_pct": 98.63013698630137,
+          "invalid_or_incomplete": 1
+        },
+        "block": {
+          "n": 43,
+          "correct_complete": 43,
+          "success_pct": 100.0,
+          "invalid_or_incomplete": 0
+        }
+      },
+      "new_regressions": []
+    }
+  ],
+  "infrastructure_error": null,
+  "new_independent_accuracy_samples": 0,
+  "production_or_release_authorized": false,
+  "resources_before": {
+    "utc": "2026-11-29T02:16:55.695684+00:00",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "133287936",
+    "memory.current": "133283840",
+    "cpu.stat": "usage_usec 685617\nuser_usec 455939\nsystem_usec 229678\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 18\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1"
+  },
+  "resources_after": {
+    "utc": "2026-11-29T02:29:04.277304+00:00",
+    "memory.events": "low 0\nhigh 31\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "805781504",
+    "memory.current": "393048064",
+    "cpu.stat": "usage_usec 693208659\nuser_usec 685537209\nsystem_usec 7671449\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 7284\nnr_throttled 442\nthrottled_usec 5417658\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1"
+  },
+  "cleanup_error": null,
+  "final_observation_failures": [],
+  "phase_process_reaped": true,
+  "remaining_cgroup_processes": [
+    "2793386"
+  ]
+}

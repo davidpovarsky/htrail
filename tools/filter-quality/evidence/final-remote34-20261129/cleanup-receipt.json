@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T01:19:31.348640+00:00",
+  "report_sha256": "b2e94a3e5e5b6e8dd05126c6e310fa967ab7f79b2e50b2bc9a3049c0bfb14e49",
+  "quality_passed": false,
+  "verdict_preserved_before_failed_unit_reset": true,
+  "before": "MainPID=0\nResult=exit-code\nExecMainStartTimestamp=Sun 2026-11-29 01:16:48 UTC\nExecMainExitTimestamp=Sun 2026-11-29 01:18:18 UTC\nExecMainCode=1\nExecMainStatus=1\nControlGroup=\nMemoryPeak=541900800\nCPUUsageNSec=80056040000\nLoadState=loaded\nActiveState=failed\nSubState=failed\n",
+  "owned_pids_before": [],
+  "stop": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reset_failed_unit_metadata_only": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "after": "MainPID=0\nResult=success\nControlGroup=\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "owned_pids_after": [],
+  "production_after": "MainPID=2286638\nNRestarts=2\nActiveState=active\nSubState=running\n",
+  "explicit_model_cpu_slot_released": true
+}

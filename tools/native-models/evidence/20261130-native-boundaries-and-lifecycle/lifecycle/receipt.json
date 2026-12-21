@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source_commit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+  "started_at": "2026-11-30T11:32:13.905265+00:00",
+  "passed": true,
+  "complete": true,
+  "free_before": 4840710144,
+  "estimated_incremental_bytes": 805306368,
+  "os_margin_bytes": 2147483648,
+  "model_calls": 0,
+  "public_requests": 0,
+  "scope": "Focused app lifecycle simulation using real iOS compiler; no physical Network Extension claim",
+  "custom_build_reason": "Reuse compatible owned Validation DerivedData and existing Go bridge; mac-storage managed wrapper chooses a fresh cache and would duplicate retained compiled dependencies",
+  "changed_files": [
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "old_sha256": "c1c964e6861e1b0c67a1f84b9a59f3ef793bca3a865326ca8709cb7aec207b2e",
+      "new_sha256": "df62eab5f1dd58417e75a4152a6532ecfec50885283a549cbfb8d897bc23db02"
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "old_sha256": "4701efe0e18b2e3467ad4ec4da30bfdd63b0d3dcff1b7a3c45444271fab82521",
+      "new_sha256": "f770c1cdd5ec36313a02638b048d3b3dcf1540fdfdac6b904ece1fd269bcfdac"
+    }
+  ],
+  "source_manifest_sha256": "c07bfa493ab5be7a4c48934bafeaf15c7659effce6a0212f8881ceb5d787b4c2",
+  "generate": {
+    "command": [
+      "/opt/homebrew/bin/xcodegen",
+      "generate",
+      "--spec",
+      "project.wireguard-validation.yml"
+    ],
+    "pid": 95306,
+    "started_at": "2026-11-30T11:32:14.307731+00:00",
+    "returncode": 0,
+    "ended_at": "2026-11-30T11:32:14.485566+00:00"
+  },
+  "lifecycle": {
+    "command": [
+      "xcodebuild",
+      "-project",
+      "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/PurelineWireGuardValidation.xcodeproj",
+      "-scheme",
+      "PurelineWireGuardValidation",
+      "-derivedDataPath",
+      "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/Validation/SourcePackages",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-skipPackageUpdates",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "platform=iOS Simulator,id=6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+      "-jobs",
+      "10",
+      "ARCHS=arm64",
+      "ONLY_ACTIVE_ARCH=YES",
+      "CODE_SIGNING_ALLOWED=NO",
+      "COMPILER_INDEX_STORE_ENABLE=NO",
+      "-collect-test-diagnostics",
+      "never",
+      "-resultBundlePath",
+      "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-lifecycle-20261130-5b9fd56/Lifecycle.xcresult",
+      "-only-testing:PurelineWireGuardTests/PurelineVPNLifecycleTests",
+      "test"
+    ],
+    "pid": 95307,
+    "started_at": "2026-11-30T11:32:14.487743+00:00",
+    "returncode": 0,
+    "ended_at": "2026-11-30T11:33:02.728845+00:00"
+  },
+  "summary_exit": 0,
+  "test_summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "6A58D1EB-9CA4-4714-9151-2FE8B54214D7",
+          "deviceName": "Pureline-WireGuard-QA-20261127",
+          "modelName": "iPad Pro 13-inch (M5)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 20,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "PurelineWireGuardValidation \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796038382.508,
+    "passedTests": 20,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796038335.779,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - PurelineWireGuardValidation",
+    "topInsights": [
+      {
+        "category": "Longest Test Runs",
+        "impact": "90% of duration",
+        "text": "1 longest test run with outlier durations exceeding 2.25s (three standard deviations)"
+      }
+    ],
+    "totalTestCount": 20
+  },
+  "reaped": true,
+  "ended_at": "2026-11-30T11:33:02.854341+00:00",
+  "free_after": 4463931392
+}

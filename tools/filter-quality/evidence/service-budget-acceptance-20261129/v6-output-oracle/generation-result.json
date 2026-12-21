@@ -1,0 +1,36 @@
+{
+  "source_commit": "a641354731c1e890619d3424f9871787da19bc78",
+  "generator_commit": "17a50c1ea391ebee24f210c17e3141688c205019",
+  "returncode": 0,
+  "contract": {
+    "directory": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-service-budget-a641354-01",
+    "public_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-service-budget-a641354-01/fixtures-public.json",
+    "placeholder_path": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v6-service-budget-a641354-01/failure-placeholders.json",
+    "public_sha256": "3d8d3389ab19828f3484ce14e0ca447775f90b78d3dc56852b30f9cecb57d874",
+    "placeholder_sha256": "37ee11e65662af9ce6698fb65c6c487c960981d5810b10b991be56b232ce7d15",
+    "preparation_receipt_sha256": "a303d02c3bfceb985ee89eb3e08e370f9a1b325a56e7dec31dfde3f2318653c3",
+    "private_manifest_sha256": "eed58ca45cf605ef123811a3d8211995a424a08eded7ad703e37134f5ed4cf80",
+    "qualified_receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+    "qualified_source": "dc873aa111712a32984b74e23879ce0c0184389be2934d0d94262f732836e981",
+    "qualified_runtime": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+    "quality_acceptance_passed": false,
+    "quality_new_regressions": [
+      "randomuser-men-03"
+    ],
+    "scope": "Complete recorded delivery bytes only; this does not pass quality, latency, format or browser gates."
+  },
+  "files": {
+    "failure-placeholders.json": {
+      "bytes": 28778,
+      "sha256": "37ee11e65662af9ce6698fb65c6c487c960981d5810b10b991be56b232ce7d15"
+    },
+    "fixtures-public.json": {
+      "bytes": 71577,
+      "sha256": "3d8d3389ab19828f3484ce14e0ca447775f90b78d3dc56852b30f9cecb57d874"
+    },
+    "preparation-receipt.json": {
+      "bytes": 11152,
+      "sha256": "a303d02c3bfceb985ee89eb3e08e370f9a1b325a56e7dec31dfde3f2318653c3"
+    }
+  }
+}

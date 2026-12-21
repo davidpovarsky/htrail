@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:58:24.078645+00:00",
+  "protocol_commit": "b90ce02057cbc0cece0415a3a04d57c8e892a5c7",
+  "raw_receipt_path": "/srv/pureline-poc/quality-20261128/crop-resolution-diagnostic-20261128.json",
+  "raw_receipt_sha256": "30a3d79f32eff88fa858075bbfe4a811395e295a41a6f7d0b9200cbf2ded8381",
+  "raw_receipt_copied_unchanged": true,
+  "process_resources": {
+    "elapsed_s": 22.55,
+    "user_s": 18.89,
+    "system_s": 0.84,
+    "max_rss_kib": 434000,
+    "cpu_pct": "87%"
+  },
+  "maximum_clip_calls": 40,
+  "actual_clip_calls": 22,
+  "cpu_slot_released_utc": "2026-11-28T19:53:42+00:00",
+  "new_independent_samples": 0,
+  "release_gate_changed": false,
+  "production_modified": false
+}

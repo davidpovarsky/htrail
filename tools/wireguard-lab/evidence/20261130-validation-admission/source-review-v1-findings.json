@@ -1,0 +1,40 @@
+{
+  "findings": [
+    {
+      "finding": "Compare fixed lease directory pathname to held FD on every operation.",
+      "owner": "native_release"
+    },
+    {
+      "finding": "Bound plan read before allocating/parsing arbitrary bytes.",
+      "owner": "native_release"
+    },
+    {
+      "finding": "Enumerate exact slice children and direct tasks before crediting aggregate memory.",
+      "owner": "native_release"
+    },
+    {
+      "finding": "Continuously verify owned service incarnation with distinct running and stopped states.",
+      "owner": "native_release"
+    },
+    {
+      "finding": "Quiesce exact remote launchers before reading/cleaning stable children; durable stop prevents later child creation.",
+      "owner": "remote_performance"
+    },
+    {
+      "finding": "Bind exact browser PID/start/full command/group and recheck before each signal.",
+      "owner": "remote_performance"
+    },
+    {
+      "finding": "Distinguish ps failure from confirmed absence; zombies are terminal but not absent.",
+      "owner": "remote_performance"
+    },
+    {
+      "finding": "Cleanup exceptions must not skip other owned layers.",
+      "owner": "remote_performance"
+    }
+  ],
+  "resolution": "Additive v2 sources and same36groups extended with named subcases. Review and execution still pending; no original control run or failed runtime receipt was rewritten.",
+  "reviewed_commit": "02d0454f054cffe1a4243f69589207a89e1ac747",
+  "schema": 1,
+  "v1_controls_executed": false
+}

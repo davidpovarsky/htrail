@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "source_commit": "19ce07ac576da1ab514c3709e15108c644aec16b",
+  "new_independent_samples": 0,
+  "product_acceptance_claim": false,
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/dispatch.json",
+      "file": "dispatch.json",
+      "bytes": 1995,
+      "sha256": "d52119bad77045d189f0f23b69005e965b6cf7dd15adae8f987ba396521f57ec"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/cleanup.json",
+      "file": "cleanup.json",
+      "bytes": 575,
+      "sha256": "6589fc961c5513d66f414da142400d0a0fb0bb5de124af55df28d48afea575f8"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/stdout.log",
+      "file": "stdout.log",
+      "bytes": 650,
+      "sha256": "99ac10b7c272e31144a60e0a3bb6ec480758f605466f28d65e0573372eda5216"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/stderr.log",
+      "file": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/result/receipt.json",
+      "file": "receipt.json",
+      "bytes": 10206,
+      "sha256": "3b8de47c13c7ef411708b3cc5ab2edf17654de57ce71d17b65ff784d5a5d8e4c"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp32-thread-feasibility-20261130-01/result/events.jsonl",
+      "file": "events.jsonl",
+      "bytes": 21113,
+      "sha256": "ae0692f3363115f1c6fe5716479fd542017692f4f2baf24b2b50adcbef896f37"
+    }
+  ]
+}

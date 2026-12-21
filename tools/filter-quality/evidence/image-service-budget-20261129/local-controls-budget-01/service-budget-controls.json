@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T02:42:42.780644+00:00",
+  "passed": true,
+  "actual_processes": true,
+  "actual_models": false,
+  "actual_network": false,
+  "scaled_durations": true,
+  "rows": [
+    {
+      "id": "immutable-finite-reviewed-policy-and-acquisition-clamp",
+      "rejected_invalid_inputs": 10,
+      "passed": true
+    },
+    {
+      "id": "absolute-admission-boundary-survives-delayed-timeout-and-grant-resume",
+      "late_body_permits": 0,
+      "passed": true
+    },
+    {
+      "id": "retained-queue-residence-longer-than-active-limit-still-completes",
+      "scaled_execution_limit_ms": 300,
+      "timings": [
+        {
+          "pool_wait_ms": 0.241,
+          "worker_ms": 121.697,
+          "cache_state": "miss",
+          "phase": "completed",
+          "inspection_ms": 121.948
+        },
+        {
+          "pool_wait_ms": 121.54,
+          "worker_ms": 122.366,
+          "cache_state": "miss",
+          "phase": "completed",
+          "inspection_ms": 243.916
+        },
+        {
+          "pool_wait_ms": 243.698,
+          "worker_ms": 123.62,
+          "cache_state": "miss",
+          "phase": "completed",
+          "inspection_ms": 367.325
+        },
+        {
+          "pool_wait_ms": 367.145,
+          "worker_ms": 123.999,
+          "cache_state": "miss",
+          "phase": "completed",
+          "inspection_ms": 491.152
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "expired-subscribers-cannot-dispatch-after-event-loop-delay",
+      "worker_forwards": 0,
+      "worker_restarts": 0,
+      "passed": true
+    },
+    {
+      "id": "queued-subscriber-dispatch-expiry-preserves-valid-shared-subscriber",
+      "worker_forwards": 1,
+      "passed": true
+    },
+    {
+      "id": "later-subscriber-cannot-renew-immutable-aggregate-queue-bound",
+      "scaled_queue_limit_ms": 150,
+      "observed_ms": 148.895,
+      "passed": true
+    },
+    {
+      "id": "long-service-envelope-keeps-active-limit-and-charge-through-ack",
+      "timing": {
+        "pool_wait_ms": 0.076,
+        "worker_ms": 60.481,
+        "cache_state": "miss",
+        "phase": "execution",
+        "timeout_phase": "execution",
+        "inspection_ms": 60.565
+      },
+      "passed": true
+    },
+    {
+      "id": "overall-expiry-does-not-cancel-later-active-subscriber",
+      "worker_forwards": 1,
+      "passed": true
+    },
+    {
+      "id": "overall-finish-cancels-last-subscriber-and-cache-never-renews-it",
+      "passed": true
+    },
+    {
+      "id": "owned-stop-settles-active-and-queued-dispatch-and-charge",
+      "passed": true
+    }
+  ],
+  "finished_utc": "2026-11-29T02:42:44.498009+00:00",
+  "cases": 10,
+  "source_sha256": {
+    "check_service_budget.py": "409869da52e86fdb19980f605176d16237299841dd3dd138002b9459ea8abcfa",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "downstream/process_pool.py": "26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123",
+    "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

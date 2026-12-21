@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-29T01:55:56.428241+00:00",
+  "runtime_source": "dfaef1be6b0f693fff83cd5a5bcd869c60574d01",
+  "files": {
+    "raw/run/approved-plan.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/approved-plan.json",
+      "bytes": 8184,
+      "sha256": "03bded8eafc6ba481671c0e6ed6ca4944ad3792d5aca8bdcf0d87b42e6925b83"
+    },
+    "raw/run/ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership-cancel.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership-cancel.log",
+      "bytes": 75,
+      "sha256": "3d9a8a313a91f06aab29fcdda92778d611fbe9c9c2354975584340efc1e1e54e"
+    },
+    "raw/run/ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership-stop.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership-stop.log",
+      "bytes": 76,
+      "sha256": "9ac168dde1b5fbb6ab15a9890246df244517c3cff486276f466fa3ee06bfa28a"
+    },
+    "raw/run/ownership-dfaef1b-01-ownership/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership/resources.jsonl",
+      "bytes": 22855,
+      "sha256": "df1022f88a8f5b92141e8bd706658a86683ba3b604fb5df28b0b105d96e0a165"
+    },
+    "raw/run/ownership-dfaef1b-01-ownership/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/ownership-dfaef1b-01-ownership/startup.json",
+      "bytes": 674,
+      "sha256": "8c5a273251d06885f3e959f8c90a348ce7d45b72935873d35ec73303f83d91f2"
+    },
+    "raw/run/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-ownership/summary.json",
+      "bytes": 128389,
+      "sha256": "47e2780069bd129ee4733a26239e0d135ffa1937c3d8903e874b26f44cc749e6"
+    },
+    "raw/phase/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 5066,
+      "sha256": "6f4ec359bcb55b00535fac59e7cc56e3c5189fe5ee6519246b0cd158cf85c995"
+    },
+    "raw/phase/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/transport-lifecycle.json",
+      "bytes": 497,
+      "sha256": "afdb621f637bb59806f557b3dd89416d3a490da1c3de6462db33d09b3cd183d8"
+    },
+    "raw/phase/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/transport-summary.json",
+      "bytes": 48,
+      "sha256": "98d9ea728063397b5bd11a2b0500675c3332320ec9066d2ca751063e0c3bae08"
+    },
+    "raw/phase/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/transport.json",
+      "bytes": 1586,
+      "sha256": "0e3a98f022cc74df7592a15faffe7c851f036c43a2b9e7a2cc5f28e5264d7974"
+    },
+    "raw/phase/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/unit-exit.json",
+      "bytes": 435,
+      "sha256": "0ab06a83c915b0f13348f62ed41639e670f54513452387017b1bbca4e48babf7"
+    },
+    "raw/phase/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 11421,
+      "sha256": "fb934a3b5702b7b350c2a723b3a77ad8c276a79b2570b6c7af13fdf79cd937c4"
+    },
+    "raw/phase/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1391,
+      "sha256": "909645a53d4c04b264d86fa6aa03e6e01e7b2b772a3d2f06e59b46119c85a946"
+    },
+    "raw/phase/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 9536,
+      "sha256": "00eb868c82e55e1d05caa2c3cffff3162e77060d01239c612a941706abaaa434"
+    },
+    "raw/phase/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1390,
+      "sha256": "8f3ebdff8ca98148788b1c84080e871ce6ae6534d0bba1c47036be970f0165b6"
+    },
+    "raw/race/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ownership-dfaef1b-01-ownership-cancel/summary.json",
+      "bytes": 53560,
+      "sha256": "1a3214dee62f1d0c358f5b089e87a0e155dd836fcb4678a9e1300d7437493616"
+    },
+    "raw/active-stop/active-ready.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ownership-dfaef1b-01-ownership-stop/active-ready.json",
+      "bytes": 7300,
+      "sha256": "e5ce29ed91cbd28fe2f9e75f39732382b573680e8db988f370d395edf61ade58"
+    },
+    "raw/active-stop/shutdown-issued.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ownership-dfaef1b-01-ownership-stop/shutdown-issued.json",
+      "bytes": 142,
+      "sha256": "7eae6e7f7b686e205a71f8ffb9af5838b3d4e893bb5c4905fed980d86bc68639"
+    },
+    "raw/active-stop/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ownership-dfaef1b-01-ownership-stop/summary.json",
+      "bytes": 19312,
+      "sha256": "245c1a55099310b43cadf7cd41f9b15f982070f86175f1eda067ae2a0af23e9e"
+    },
+    "raw/oracle/failure-placeholders.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/failure-placeholders.json",
+      "bytes": 28674,
+      "sha256": "d8c4a52894cc28173feeaf386c35179bbb31770d4b6638453437d505f12cde7e"
+    },
+    "raw/oracle/fixtures-public.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/fixtures-public.json",
+      "bytes": 71260,
+      "sha256": "5b5c8d828db43eda0e256e06a5d314044d0e5e6269211c715de71d5d7b6406ce"
+    },
+    "raw/oracle/preparation-receipt.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/expected-manifests/qualified-v5-ownership-dfaef1b-01/preparation-receipt.json",
+      "bytes": 6823,
+      "sha256": "4ca99d3b092855012e0906802d19df8d41a8b2e465f21b54d20771622033e792"
+    },
+    "raw/review-plan.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-plan-dfaef1b-ownership-review-01.json",
+      "bytes": 8183,
+      "sha256": "6ea111165a88b5a8a223f993125acf8603e42c854856d0d7652f88ac83192406"
+    },
+    "raw/dispatch.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ownership-dfaef1b-01-dispatch.json",
+      "bytes": 1806,
+      "sha256": "6add460d979f81f3009bf57966c2418ae0e319db015578c7d1cddddc64a7ec80"
+    },
+    "raw/supervisor.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/ownership-dfaef1b-01-supervisor.log",
+      "bytes": 162,
+      "sha256": "6df195ac70823b4f3559ddc9c43e8d1d9bca342554b495d66d85efaa165113d8"
+    },
+    "raw/phase/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/start.json",
+      "bytes": 1091,
+      "sha256": "57d971118937ab3adb8277333d526f433f478873a655ecdac1cf3cf900085d2f"
+    },
+    "raw/phase/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ownership-dfaef1b-01-ownership/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "dfa398edd372d1c78c10cc6e2b527896bbc68aeea000b94af48ebd7021979298"
+    },
+    "raw/native-api-probe/receipt.json": {
+      "source": "/tmp/pureline-native-close-probe-20261129-01/receipt.json",
+      "bytes": 1411,
+      "sha256": "c66871a329994f85ea3cac9c33597a26f454702ae6cafe59885a6ebc0a3e64f5"
+    },
+    "raw/native-api-probe/dispatch.json": {
+      "source": "/tmp/pureline-native-close-probe-20261129-01/dispatch.json",
+      "bytes": 1172,
+      "sha256": "f3d54c6c5313ba72938d300e4656e36988c39460875c3e932ea5fdc575991f14"
+    },
+    "raw/native-api-probe/probe.log": {
+      "source": "/tmp/pureline-native-close-probe-20261129-01/probe.log",
+      "bytes": 1321,
+      "sha256": "9b0a3d1cbad85bfea9442e187467be45f8b45a8c10f15577719c6a870dd7a6ef"
+    },
+    "raw/pinned-native-source/stream.rs": {
+      "source": "/tmp/pureline-native-close-source-20261129-01/stream.rs",
+      "bytes": 7989,
+      "sha256": "b68696682de1fa925fc0ad1e17c1af8bce7786dcbdaf84419a2ca9b5ca1ad13a"
+    },
+    "raw/pinned-native-source/util.rs": {
+      "source": "/tmp/pureline-native-close-source-20261129-01/util.rs",
+      "bytes": 4564,
+      "sha256": "a6d09f172a29ea49a807e513bc2084dd331dcaaa4eb9fe5fd6d5e3f566685f8b"
+    },
+    "raw/pinned-native-source/server-base.rs": {
+      "source": "/tmp/pureline-native-close-source-20261129-01/server-base.rs",
+      "bytes": 2886,
+      "sha256": "e74ad030b559859f956f9c517c33038b3f040195fc31fb1119160c003539343a"
+    },
+    "raw/pinned-native-source/server-wireguard.rs": {
+      "source": "/tmp/pureline-native-close-source-20261129-01/server-wireguard.rs",
+      "bytes": 3200,
+      "sha256": "fc5d07b46018da7e9dec7540df1defed2256d0e8b8ecf3f0487ee1d3b180194b"
+    },
+    "raw/pinned-native-source/task.rs": {
+      "source": "/tmp/pureline-native-close-source-20261129-01/task.rs",
+      "bytes": 7162,
+      "sha256": "93c9613408a5c7a6bcf32aa6c58985758efaff70e2c03800282b3b6c3ccc3e1a"
+    },
+    "raw/pinned-native-source/LICENSE": {
+      "source": "official0.12.15sdist/LICENSE",
+      "bytes": 1080,
+      "sha256": "fb21d4527ce8b8bb01ece568a4b446cb3b547ae61e24764adb2be9a3d18bb5c7"
+    }
+  },
+  "scope": "Exact ownership FAIL plus separately approved native-only API ordering proof; no private logs, profile keys or original image bytes."
+}

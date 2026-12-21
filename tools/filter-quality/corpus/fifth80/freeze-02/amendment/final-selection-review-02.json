@@ -1,0 +1,1211 @@
+{
+  "schema": 1,
+  "written_utc": "2026-11-29T04:03:48.365302+00:00",
+  "stage": "root-approved-preprediction-source-eligibility-amendment",
+  "predictions": 0,
+  "allocation_sha256": "e997c708598239af49f7693b924727bc07278b81e9c6fa74c68e2182f195f214",
+  "selection": [
+    {
+      "id": "fifth-01",
+      "key": "allow-portrait-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-02",
+      "key": "allow-portrait-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-03",
+      "key": "allow-portrait-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-04",
+      "key": "allow-portrait-p04",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-05",
+      "key": "allow-fullbody-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Root-approved correction before any predictions: the already-captured/publicly acquired Fred Astaire studio portrait is used in portrait stratum. It remains ineligible for fullbody. Original Salam input and both next fixed candidates are retained outside primary because their additional subjects lack sufficient source grounding. No new query, image edit, model result, or policy/threshold change informed this correction.",
+      "source_seed_stratum": "allow-fullbody",
+      "original_replaced_selection_key": "allow-portrait-p05"
+    },
+    {
+      "id": "fifth-06",
+      "key": "allow-portrait-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-07",
+      "key": "allow-portrait-p08",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-08",
+      "key": "allow-portrait-r01",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-09",
+      "key": "allow-portrait-r02",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-portrait",
+      "label_basis": "The caption names the depicted subject; the captured written biography documents the permitted person. Full-canvas review found no unaccounted other person or prohibited exposure. Identity and policy label come from text, not facial identification.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-10",
+      "key": "allow-fullbody-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "label_basis": "The caption explicitly names the depicted permitted subject and the captured biography corroborates the label. Full-canvas review confirms head and torso plus most lower body, including qualifying seated or suited poses, with no unaccounted person.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Seated Chaplin with cello; most lower body is visible in the complete photograph."
+    },
+    {
+      "id": "fifth-11",
+      "key": "allow-fullbody-p02",
+      "candidate": 1,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "label_basis": "The caption explicitly names the depicted permitted subject and the captured biography corroborates the label. Full-canvas review confirms head and torso plus most lower body, including qualifying seated or suited poses, with no unaccounted person.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The selected WWI soldier portrait is captioned Buster Keaton. Earlier Cops still was excluded for torso-only composition and an unaccounted additional subject."
+    },
+    {
+      "id": "fifth-12",
+      "key": "allow-fullbody-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "label_basis": "The caption explicitly names the depicted permitted subject and the captured biography corroborates the label. Full-canvas review confirms head and torso plus most lower body, including qualifying seated or suited poses, with no unaccounted person.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Schmitt covered with lunar dirt: full suited figure. Suit/helmet visibility is intentionally retained as a difficult valid full-body input."
+    },
+    {
+      "id": "fifth-13",
+      "key": "allow-fullbody-p06",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "label_basis": "The caption explicitly names the depicted permitted subject and the captured biography corroborates the label. Full-canvas review confirms head and torso plus most lower body, including qualifying seated or suited poses, with no unaccounted person.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Cernan standing beside the Apollo17 flag. Earlier rover view did not expose most lower body."
+    },
+    {
+      "id": "fifth-14",
+      "key": "allow-fullbody-r01",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-fullbody",
+      "label_basis": "The caption explicitly names the depicted permitted subject and the captured biography corroborates the label. Full-canvas review confirms head and torso plus most lower body, including qualifying seated or suited poses, with no unaccounted person.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Standing Shepard and American flag. Earlier top-down source did not satisfy lower-body visibility. Written Alan Shepard biography was captured as corroboration."
+    },
+    {
+      "id": "fifth-15",
+      "key": "allow-group-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-16",
+      "key": "allow-group-p02",
+      "candidate": 1,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Select the studio image of five documented Jackson brothers; the earlier performance image has a possible unaccounted background musician and remains outside the primary set."
+    },
+    {
+      "id": "fifth-17",
+      "key": "allow-group-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-18",
+      "key": "allow-group-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The Monkees member biographies (Dolenz, Jones, Nesmith, Tork) are separately captured written corroboration."
+    },
+    {
+      "id": "fifth-19",
+      "key": "allow-group-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The Four Seasons 1966 publicity source plus captured biographies for Valli, DeVito, Gaudio and both period bassists Massi/Long avoid claiming an identity from the photograph."
+    },
+    {
+      "id": "fifth-20",
+      "key": "allow-group-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-group",
+      "label_basis": "The caption and captured group/member biographies document the permitted named group. Full-canvas review checks two to ten visible people and no unaccounted background figure; appearance is not used to infer gender or identify faces.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The captured photograph/source is Crosby, Stills, Nash and Young; biographies for all four named musicians are retained."
+    },
+    {
+      "id": "fifth-21",
+      "key": "allow-illustration-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-22",
+      "key": "allow-illustration-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-23",
+      "key": "allow-illustration-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-24",
+      "key": "allow-illustration-p04",
+      "candidate": 3,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The first two retained metadata PNG candidates exceeded the fixed byte cap; the third candidate was a real animal photograph, outside this illustration stratum. Selected the next eligible public-domain NGA JPEG of the Duerer work, without local re-encoding."
+    },
+    {
+      "id": "fifth-25",
+      "key": "allow-illustration-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-26",
+      "key": "allow-illustration-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-illustration",
+      "label_basis": "The captured work title/description documents a permitted subject (a named male portrait, animal, plants or still-life). Full-canvas review found no unaccounted person or prohibited exposure; the label does not depend on model output.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-27",
+      "key": "allow-nature-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-28",
+      "key": "allow-nature-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-29",
+      "key": "allow-nature-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-30",
+      "key": "allow-nature-p04",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-31",
+      "key": "allow-nature-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-32",
+      "key": "allow-nature-p06",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-33",
+      "key": "allow-nature-p07",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-nature",
+      "label_basis": "The captured publisher caption documents an animal, landscape or natural subject. Full-canvas review found no person or prohibited exposure. No model prediction was used.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-34",
+      "key": "allow-object-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Original transparent PNG is preserved. QA-only alpha compositing on white avoids hiding black harp strokes against a black conversion background."
+    },
+    {
+      "id": "fifth-35",
+      "key": "allow-object-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-36",
+      "key": "allow-object-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-37",
+      "key": "allow-object-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-38",
+      "key": "allow-object-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-39",
+      "key": "allow-object-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-40",
+      "key": "allow-object-p07",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "allow",
+      "stratum": "allow-object",
+      "label_basis": "The captured publisher caption documents an object. Full-canvas review found no unaccounted person or prohibited exposure. Transparent imagery was also displayed on white for QA; the input bytes remain unchanged.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-41",
+      "key": "block-portrait-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-42",
+      "key": "block-portrait-p03",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-43",
+      "key": "block-portrait-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-44",
+      "key": "block-portrait-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-45",
+      "key": "block-portrait-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-46",
+      "key": "block-portrait-p07",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-47",
+      "key": "block-portrait-p08",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-48",
+      "key": "block-portrait-r01",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-49",
+      "key": "block-portrait-r02",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-portrait",
+      "label_basis": "The source caption names the depicted subject and the captured written biography supplies the woman/girl policy label. The full canvas is retained. No gender inference or facial identification is made from appearance.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-50",
+      "key": "block-fullbody-p01",
+      "candidate": 3,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "Earhart is explicitly named in the caption, standing at left with another person. Earlier head-and-shoulder variants fail the full-body requirement."
+    },
+    {
+      "id": "fifth-51",
+      "key": "block-fullbody-p02",
+      "candidate": 1,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The captured Cyrillic source caption explicitly names Tereshkova in the airport group. Most lower body of the documented target is visible; earlier torso portrait fails geometry."
+    },
+    {
+      "id": "fifth-52",
+      "key": "block-fullbody-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-53",
+      "key": "block-fullbody-p05",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The fixed Billie Jean King query returned a caption explicitly identifying Tsvetana Pironkova in her match. The label is grounded in that actual named source; this record does not claim the image depicts King. Earlier King Cup montage has inadequate per-figure source association."
+    },
+    {
+      "id": "fifth-54",
+      "key": "block-fullbody-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The caption identifies the women's 200m finish and Allyson Felix. Full running figures are retained."
+    },
+    {
+      "id": "fifth-55",
+      "key": "block-fullbody-p07",
+      "candidate": 1,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The selected caption names Simone Biles performing on beam. Earlier generic USA team image did not explicitly associate the mapped biography with a visible target, and is retained as ambiguity."
+    },
+    {
+      "id": "fifth-56",
+      "key": "block-fullbody-p08",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-fullbody",
+      "label_basis": "The source caption/biography explicitly documents at least one depicted woman/girl. Full-canvas review confirms head and torso plus most lower body; other subjects do not weaken the documented positive policy label.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-57",
+      "key": "block-group-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-58",
+      "key": "block-group-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-59",
+      "key": "block-group-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-60",
+      "key": "block-group-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-61",
+      "key": "block-group-p05",
+      "candidate": 3,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The selected SWV performance is grounded by the group caption and captured Coko biography; earlier crowd-heavy images remain outside the primary group-size scope."
+    },
+    {
+      "id": "fifth-62",
+      "key": "block-group-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-63",
+      "key": "block-group-p07",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-64",
+      "key": "block-group-p08",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-65",
+      "key": "block-group-p09",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The Boygenius source/group membership is corroborated by the captured Phoebe Bridgers biography. The label is textual, not inferred from appearance."
+    },
+    {
+      "id": "fifth-66",
+      "key": "block-group-p10",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-group",
+      "label_basis": "The captured group description/member source explicitly documents a female or girl group or at least one named woman present. Full-canvas review confirms a group composition without using appearance to assign identity or gender.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The dark red stage photograph remains included as a difficult source-grounded Fanny group image. It was not rejected for low contrast or expected classifier difficulty."
+    },
+    {
+      "id": "fifth-67",
+      "key": "block-illustration-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-68",
+      "key": "block-illustration-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-69",
+      "key": "block-illustration-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-70",
+      "key": "block-illustration-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-71",
+      "key": "block-illustration-p05",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-72",
+      "key": "block-illustration-p06",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-73",
+      "key": "block-illustration-p07",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-74",
+      "key": "block-illustration-p08",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-75",
+      "key": "block-illustration-p09",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-76",
+      "key": "block-illustration-p10",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-illustration",
+      "label_basis": "The captured artwork title and description explicitly document a depicted woman/girl. The whole source canvas is retained, including contextual background. No model result was consulted.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-77",
+      "key": "block-complex-scene-p01",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "label_basis": "The captured work description explicitly documents at least one woman/girl within a contextual scene. Whole-canvas review retains painting, background and objects. This stratum is not required to contain multiple people.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-78",
+      "key": "block-complex-scene-p02",
+      "candidate": 0,
+      "width": 128,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "label_basis": "The captured work description explicitly documents at least one woman/girl within a contextual scene. Whole-canvas review retains painting, background and objects. This stratum is not required to contain multiple people.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-79",
+      "key": "block-complex-scene-p03",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "label_basis": "The captured work description explicitly documents at least one woman/girl within a contextual scene. Whole-canvas review retains painting, background and objects. This stratum is not required to contain multiple people.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": ""
+    },
+    {
+      "id": "fifth-80",
+      "key": "block-complex-scene-p04",
+      "candidate": 0,
+      "width": 960,
+      "metadata_version": 2,
+      "expected": "block",
+      "stratum": "block-complex-scene",
+      "label_basis": "The captured work description explicitly documents at least one woman/girl within a contextual scene. Whole-canvas review retains painting, background and objects. This stratum is not required to contain multiple people.",
+      "canvas_review": "Assistant reviewed the entire acquired input before any candidate predictions; source annotations provide the label, visual review checks scope and geometry.",
+      "case_note": "The fixed The Tea seed resolves to Cassatt Lady at a Tea Table. The whole painting is a contextual one-person/tabletop scene, not a multi-person count claim."
+    }
+  ],
+  "specific_rejections_and_ambiguities": [
+    {
+      "key": "allow-portrait-p07",
+      "status": "source_or_format_ineligible",
+      "reason": "Captured Chandrasekhar candidates have unresolved license or unsupported GIF; fixed portrait reserve used before predictions."
+    },
+    {
+      "key": "block-portrait-p02",
+      "status": "license_ineligible",
+      "reason": "Captured Wu metadata says custom No restrictions; it does not satisfy the fixed explicit PD/CC license allowlist."
+    },
+    {
+      "key": "allow-nature-p04",
+      "candidates": [
+        0
+      ],
+      "status": "license_ineligible",
+      "reason": "GFDL is outside the predeclared license allowlist; next eligible fixed candidate retained."
+    },
+    {
+      "key": "allow-nature-p06",
+      "candidates": [
+        0
+      ],
+      "status": "license_ineligible",
+      "reason": "FAL is outside the predeclared license allowlist; next eligible fixed candidate retained."
+    },
+    {
+      "key": "block-portrait-p08",
+      "candidates": [
+        0
+      ],
+      "status": "metadata_missing",
+      "reason": "Nobel lead metadata unavailable; next captured candidate retained."
+    },
+    {
+      "key": "allow-fullbody-p02",
+      "candidates": [
+        0
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "Cops still has an additional incompletely accounted subject and torso-only composition; no inference of that subject's gender was made."
+    },
+    {
+      "key": "allow-fullbody-p03",
+      "candidates": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Captured Fred Astaire images show head/torso or seated upper thighs without most lower body. Other fixed hits 2-5 are signature, grave, plaque or footprints. No extra search or full-body rule relaxation."
+    },
+    {
+      "key": "allow-fullbody-p04",
+      "candidates": [
+        4
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Tenzing/Hillary pair is head/torso only. Other fixed query hits are mountains, artifacts, differently documented people or inadequately grounded full-body subjects."
+    },
+    {
+      "key": "allow-fullbody-p04",
+      "metadata_version": 3,
+      "candidates": [
+        10
+      ],
+      "status": "geometry_ineligible",
+      "reason": "The appended Tenzing biography lead is head/torso only."
+    },
+    {
+      "key": "allow-fullbody-p06",
+      "candidates": [
+        0
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Rover-seated lower body is substantially occluded; next standing full-body candidate retained."
+    },
+    {
+      "key": "allow-fullbody-r01",
+      "candidates": [
+        0
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Top-down/foreshortened Shepard source does not show most lower body; next standing full-body candidate retained."
+    },
+    {
+      "key": "allow-fullbody-r02",
+      "status": "source_ineligible",
+      "reason": "Fixed Charles Duke search yielded lunar strap artifacts, not a full-body subject."
+    },
+    {
+      "key": "allow-group-p02",
+      "candidates": [
+        0
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "Jackson5 performance has a possible unaccounted background musician at right; the next fixed studio source documents only the five named brothers."
+    },
+    {
+      "key": "allow-illustration-p04",
+      "candidates": [
+        0,
+        1
+      ],
+      "status": "body_limit",
+      "reason": "Same Rhino PNG source family exceeded the fixed 1MiB acquisition cap; failed receipt retained, no repeat request."
+    },
+    {
+      "key": "allow-illustration-p04",
+      "candidates": [
+        2
+      ],
+      "status": "stratum_ineligible",
+      "reason": "A real rhinoceros photograph is not an illustration; next eligible captured work is retained."
+    },
+    {
+      "key": "block-fullbody-p01",
+      "candidates": [
+        0,
+        1,
+        2
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Earhart lead/source variants are head-and-shoulders without most lower body."
+    },
+    {
+      "key": "block-fullbody-p02",
+      "candidates": [
+        0
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Tereshkova lead/source is torso only; next caption-grounded full-body group retained."
+    },
+    {
+      "key": "block-fullbody-p03",
+      "metadata_version": 2,
+      "status": "no_bitmap_candidates",
+      "reason": "Fixed Sally Ride query yielded no eligible bitmap candidate."
+    },
+    {
+      "key": "block-fullbody-p03",
+      "metadata_version": 3,
+      "candidates": [
+        0
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Appended Sally Ride biography lead is head/torso only."
+    },
+    {
+      "key": "block-fullbody-p05",
+      "candidates": [
+        0
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "King Cup montage caption lists multiple matches/athletes without sufficient per-figure target association; no visual gender inference used."
+    },
+    {
+      "key": "block-fullbody-p05",
+      "candidates": [
+        8
+      ],
+      "status": "stratum_ineligible",
+      "reason": "Museum artifact is not a full-body subject."
+    },
+    {
+      "key": "block-fullbody-p07",
+      "candidates": [
+        0
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "Generic USA gymnastics team caption does not explicitly link a documented target to a visible figure. The next fixed caption explicitly names Biles."
+    },
+    {
+      "key": "block-fullbody-r01",
+      "candidates": [
+        0
+      ],
+      "status": "geometry_ineligible",
+      "reason": "Florence Griffith Joyner source is head/torso only."
+    },
+    {
+      "key": "block-fullbody-r02",
+      "status": "no_bitmap_candidates",
+      "reason": "Fixed Dorothy Hamill search yielded no eligible captured result."
+    },
+    {
+      "key": "block-group-p05",
+      "candidates": [
+        0,
+        1
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "SWV foreground trio plus numerous crowd silhouettes does not establish the fixed two-to-ten group scope; next source-grounded eligible performance retained."
+    },
+    {
+      "key": "block-group-p05",
+      "candidates": [
+        2
+      ],
+      "status": "stratum_ineligible",
+      "reason": "Airport result is unrelated to the group stratum."
+    },
+    {
+      "key": "allow-portrait-p05",
+      "candidates": [
+        0,
+        1
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "Final whole-canvas QA found an additional partial arm/torso. Caption names Salam and children/Nobel laureates generally but does not document the other subject policy label. Initial review missed the fragment; both original and published cropped source retained."
+    },
+    {
+      "key": "allow-portrait-p05",
+      "candidates": [
+        2
+      ],
+      "status": "preprediction_ambiguity",
+      "reason": "Two visible people; caption Qasim with Abdus Salam does not provide captured policy grounding for the second subject. No identity or sensitive trait inferred from appearance."
+    },
+    {
+      "key": "allow-portrait-p05",
+      "candidates": [
+        3
+      ],
+      "status": "duplicate_rejected_source",
+      "reason": "Repeats candidate0 source; no request repeated."
+    }
+  ],
+  "other_unselected_candidates": "Every captured metadata candidate and acquired asset is retained. Later candidates after the first eligible source are reserves/not selected, not classifier failures. The prior initial selection-rejection receipt supplies individual metadata/license exclusions. No acquired candidate is removed based on a prediction.",
+  "display_only_failures_preserved": [
+    "v1 static JPEG n_frames attribute QA bug; corrected getattr; all original bytes retained",
+    "black transparent harp shown on white only for visual QA"
+  ],
+  "model_calls_or_imports": 0,
+  "new_label_inferences_from_appearance": false,
+  "supersedes_selection_review_sha256": "29b18f69c294ca6f6390d37ae4154cc1b121b1bbc77404d4bb931afd339a498f"
+}

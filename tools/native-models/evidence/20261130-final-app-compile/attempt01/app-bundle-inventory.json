@@ -1,0 +1,610 @@
+{
+  "bundle": "/Users/m1/caches/managed/derived/dba988bf1f980ff6fe2eb301/Build/Products/Debug-iphonesimulator/HTTrailiOS.app",
+  "files": [
+    {
+      "bytes": 14742,
+      "path": "AppIcon60x60@2x.png",
+      "sha256": "707e6e644e95f6c7e0fcd48411159f3e2b1c69cf33d67987d9fc776d90bca3eb"
+    },
+    {
+      "bytes": 20695,
+      "path": "AppIcon76x76@2x~ipad.png",
+      "sha256": "d1a6ffacf02f719dec0bdc60eff948294d9c2184f5e33b7ea09580ba7bf5c739"
+    },
+    {
+      "bytes": 445688,
+      "path": "Assets.car",
+      "sha256": "3a409aa171c52e85d4222a44e67172677ff26185292310f605062273ef956540"
+    },
+    {
+      "bytes": 6090496,
+      "path": "Frameworks/EmbeddedImageFilter.framework/EmbeddedImageFilter",
+      "sha256": "dda04da386f5ccf9c90b8d9dfaa50e703ab652566a0128a5a529d59ce6a5c360"
+    },
+    {
+      "bytes": 772,
+      "path": "Frameworks/EmbeddedImageFilter.framework/Info.plist",
+      "sha256": "e114c099c48d0c87aeb09ec6427bcd96c72ddfc805c3e76f3eb93e2552d96eb0"
+    },
+    {
+      "bytes": 9637504,
+      "path": "Frameworks/ImageFilterCore.framework/ImageFilterCore",
+      "sha256": "80e3c781bd8b1bacfcb6a198c54b92aa92fc9d240ebb97398032fc828ea29dd0"
+    },
+    {
+      "bytes": 764,
+      "path": "Frameworks/ImageFilterCore.framework/Info.plist",
+      "sha256": "a545938ab337dcd14db1a02dc6cae6e31049424f75e3a48757be4ccdeded7286"
+    },
+    {
+      "bytes": 40216,
+      "path": "HTTrailiOS",
+      "sha256": "5035df89390d20a38ccb70a915c01dbcc0ed6ceccbfad1441c915fe8a95bee5a"
+    },
+    {
+      "bytes": 42302760,
+      "path": "HTTrailiOS.debug.dylib",
+      "sha256": "14f104cc189b988c602e328c87ef6c52c97c8aacbbed930e80ead6cfe2218adf"
+    },
+    {
+      "bytes": 2378,
+      "path": "Info.plist",
+      "sha256": "46c616969d820a451468f196326b9bfa62d31854e6f4a2d5b8924ccbdc44e9df"
+    },
+    {
+      "bytes": 187208,
+      "path": "JetBrainsMono.ttf",
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    },
+    {
+      "bytes": 6141,
+      "path": "MobileCLIP2S2-MODEL-LICENSE.md",
+      "sha256": "b939e6c51a3e6c4fd7ceb2d74e8a6e7dc4cb0a9cd995c08493031251914b0bef"
+    },
+    {
+      "bytes": 277,
+      "path": "MobileCLIP2S2ConversionReport.json",
+      "sha256": "38db92db33e34a50b688e5b41369baf12e18e11ee9ab2f2edbae3ce55a0f90ce"
+    },
+    {
+      "bytes": 243,
+      "path": "MobileCLIP2S2ImageEncoder.mlmodelc/analytics/coremldata.bin",
+      "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+    },
+    {
+      "bytes": 1315,
+      "path": "MobileCLIP2S2ImageEncoder.mlmodelc/coremldata.bin",
+      "sha256": "fbf8af6e5fa24bf7668d3d6e337d665e8ebd768215a71d4af854a6040af9f954"
+    },
+    {
+      "bytes": 3222,
+      "path": "MobileCLIP2S2ImageEncoder.mlmodelc/metadata.json",
+      "sha256": "d2fab1abebb45f8d52a861c61bde5a03992670267feff11e31f6ea8f6f8ee81d"
+    },
+    {
+      "bytes": 399727,
+      "path": "MobileCLIP2S2ImageEncoder.mlmodelc/model.mil",
+      "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+    },
+    {
+      "bytes": 71397632,
+      "path": "MobileCLIP2S2ImageEncoder.mlmodelc/weights/weight.bin",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 943,
+      "path": "MobileCLIP2S2ModelManifest.json",
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "bytes": 59054,
+      "path": "MobileCLIP2S2PromptEmbeddings.json",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    },
+    {
+      "bytes": 498,
+      "path": "NudeNet320n.labels.json",
+      "sha256": "8e9e4fc4e701901f3ba1e5a7275699eca68e87dc1d63b0f85732fe983bddf888"
+    },
+    {
+      "bytes": 202,
+      "path": "NudeNet320n.mlmodelc/analytics/coremldata.bin",
+      "sha256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce"
+    },
+    {
+      "bytes": 593,
+      "path": "NudeNet320n.mlmodelc/coremldata.bin",
+      "sha256": "ef0ecb3c4670c300fc0f057b888006d6e8be1f1d142cb217f54a62791cf9b876"
+    },
+    {
+      "bytes": 4208,
+      "path": "NudeNet320n.mlmodelc/metadata.json",
+      "sha256": "c9fc7f6643ac3ac83b76c92150f7bd6b9d4616a74b84b1fd67995ff1faf73afb"
+    },
+    {
+      "bytes": 108,
+      "path": "NudeNet320n.mlmodelc/model0/analytics/coremldata.bin",
+      "sha256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a"
+    },
+    {
+      "bytes": 1212,
+      "path": "NudeNet320n.mlmodelc/model0/coremldata.bin",
+      "sha256": "5d67ebda930ec41d9dd5ab672e0a5bcf90948d9f21a79b56c8e970a65b5a1e30"
+    },
+    {
+      "bytes": 141264,
+      "path": "NudeNet320n.mlmodelc/model0/model.mil",
+      "sha256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c"
+    },
+    {
+      "bytes": 6039528,
+      "path": "NudeNet320n.mlmodelc/model0/weights/weight.bin",
+      "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+    },
+    {
+      "bytes": 901,
+      "path": "NudeNet320n.mlmodelc/model1/coremldata.bin",
+      "sha256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35"
+    },
+    {
+      "bytes": 8,
+      "path": "PkgInfo",
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "bytes": 1009,
+      "path": "PlugIns/PacketTunnel.appex/Info.plist",
+      "sha256": "869b4c17430c8b13fe70bc9b5b5c4b1989f73ddfb0a14d026750aae2cd22e1c0"
+    },
+    {
+      "bytes": 243,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ImageEncoder.mlmodelc/analytics/coremldata.bin",
+      "sha256": "8a0332876bde2e38fa44a5e52d7cda97228b5333451b405d12d40a0c581ee741"
+    },
+    {
+      "bytes": 1315,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ImageEncoder.mlmodelc/coremldata.bin",
+      "sha256": "93b29de9219db236c2ef49f49ce6a057a702befe64bffb63574ebed956da7f43"
+    },
+    {
+      "bytes": 3222,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ImageEncoder.mlmodelc/metadata.json",
+      "sha256": "697f889363bb05e02556657dc7c227e48b67d9b938a94b6dd4437c6d4f30d74b"
+    },
+    {
+      "bytes": 399727,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ImageEncoder.mlmodelc/model.mil",
+      "sha256": "430c25f2b1030d8f201672e5bd4e5693b713e07b0d20c290d3b72ca1cd7decdc"
+    },
+    {
+      "bytes": 71397632,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ImageEncoder.mlmodelc/weights/weight.bin",
+      "sha256": "aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9"
+    },
+    {
+      "bytes": 943,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2ModelManifest.json",
+      "sha256": "ccdfeb440160c94a7c9e694011f1e4b3a4dd6d42f7141a1cb6b4ad6359c2a8ac"
+    },
+    {
+      "bytes": 59054,
+      "path": "PlugIns/PacketTunnel.appex/MobileCLIP2S2PromptEmbeddings.json",
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    },
+    {
+      "bytes": 498,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.labels.json",
+      "sha256": "8e9e4fc4e701901f3ba1e5a7275699eca68e87dc1d63b0f85732fe983bddf888"
+    },
+    {
+      "bytes": 202,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/analytics/coremldata.bin",
+      "sha256": "e8e8ef56b46b5bd5335b2b5a817a1abc23235e315df84815fe56245af91895ce"
+    },
+    {
+      "bytes": 593,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/coremldata.bin",
+      "sha256": "f76821cb65851bf946cd0505abf46ec94450d1f09fc7cac4b9ba3ee53aee0c4f"
+    },
+    {
+      "bytes": 4208,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/metadata.json",
+      "sha256": "c9fc7f6643ac3ac83b76c92150f7bd6b9d4616a74b84b1fd67995ff1faf73afb"
+    },
+    {
+      "bytes": 108,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/model0/analytics/coremldata.bin",
+      "sha256": "5a8281049b2a65a3be541cfd9f949e84b8fe1c5251ce90e46da1626fed54e58a"
+    },
+    {
+      "bytes": 1212,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/model0/coremldata.bin",
+      "sha256": "24401ca18baf259a1ec438329138e09a030f16abf28874dab200eaa8248fc01b"
+    },
+    {
+      "bytes": 141264,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/model0/model.mil",
+      "sha256": "d99d3420b667d6e020ab91da8d79f788d85f1c9a813f90501b2df398813f582c"
+    },
+    {
+      "bytes": 6039528,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/model0/weights/weight.bin",
+      "sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b"
+    },
+    {
+      "bytes": 901,
+      "path": "PlugIns/PacketTunnel.appex/NudeNet320n.mlmodelc/model1/coremldata.bin",
+      "sha256": "2af2f1ba052bf6d6e41b356f075d3dbde2598e735cf66de130d78660d532eb35"
+    },
+    {
+      "bytes": 37584,
+      "path": "PlugIns/PacketTunnel.appex/PacketTunnel",
+      "sha256": "77972bfa19b7fc200e188ff6ad67f02087ba143df9487fdcfcc67321d23a8ed7"
+    },
+    {
+      "bytes": 35371368,
+      "path": "PlugIns/PacketTunnel.appex/PacketTunnel.debug.dylib",
+      "sha256": "a0ac9f09024ab07e33da776aaf731f85512e9798df5efc64c4950e31cd56d953"
+    },
+    {
+      "bytes": 59448,
+      "path": "PlugIns/PacketTunnel.appex/PurelineBalancedDomainPromptEmbeddings.json",
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+    },
+    {
+      "bytes": 1796,
+      "path": "PlugIns/PacketTunnel.appex/PurelineDefaultFilterConfiguration.json",
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8"
+    },
+    {
+      "bytes": 3623,
+      "path": "PlugIns/PacketTunnel.appex/PurelineNativeCompiledAssets.json",
+      "sha256": "1a5728a6adabb8a549a2cd7cd3df780e0421036aa3a8631dccf01c547ff554d3"
+    },
+    {
+      "bytes": 4249,
+      "path": "PlugIns/PacketTunnel.appex/PurelineNativeSourceManifest.json",
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+    },
+    {
+      "bytes": 243,
+      "path": "PlugIns/PacketTunnel.appex/PurelineYOLOXNanoDecoded416.mlmodelc/analytics/coremldata.bin",
+      "sha256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f"
+    },
+    {
+      "bytes": 536,
+      "path": "PlugIns/PacketTunnel.appex/PurelineYOLOXNanoDecoded416.mlmodelc/coremldata.bin",
+      "sha256": "71937e08be21fc410754a9ac811520517b29b525a0c08b64d5400d811223c95a"
+    },
+    {
+      "bytes": 2129,
+      "path": "PlugIns/PacketTunnel.appex/PurelineYOLOXNanoDecoded416.mlmodelc/metadata.json",
+      "sha256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600"
+    },
+    {
+      "bytes": 203400,
+      "path": "PlugIns/PacketTunnel.appex/PurelineYOLOXNanoDecoded416.mlmodelc/model.mil",
+      "sha256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233"
+    },
+    {
+      "bytes": 3674688,
+      "path": "PlugIns/PacketTunnel.appex/PurelineYOLOXNanoDecoded416.mlmodelc/weights/weight.bin",
+      "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+    },
+    {
+      "bytes": 853,
+      "path": "PlugIns/PacketTunnel.appex/SwiftDraw-LICENSE.txt",
+      "sha256": "8116191df13648dd8e0d38a39e15e19e117a3d9c793b05a6a61b414c1e6d8847"
+    },
+    {
+      "bytes": 16760,
+      "path": "PlugIns/PacketTunnel.appex/__preview.dylib",
+      "sha256": "b684ed6da79cc0a8bb5c93754fa9994eb5cb27642a56e5cad9cb9aeca9102ec7"
+    },
+    {
+      "bytes": 685,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CCryptoBoringSSL.bundle/Info.plist",
+      "sha256": "a18d310a78653b435199534a31b1fd43262be54fff10bd05e89212520baba91c"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CCryptoBoringSSL.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 695,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CCryptoBoringSSLShims.bundle/Info.plist",
+      "sha256": "a2ab038b130dc221349cab69cd922143d3d0b91e5790ca1888256221ffa20eb2"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CCryptoBoringSSLShims.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 665,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_Crypto.bundle/Info.plist",
+      "sha256": "65a435071c87c2628d5d453d0fb91ac5dd8fd8613b8b1961b098a931c7168d03"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 691,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CryptoBoringWrapper.bundle/Info.plist",
+      "sha256": "fb27e9d05a7e6f941fa81130cab1865f2acf1f96d5b4224950019f776eb1f6cf"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto_CryptoBoringWrapper.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 679,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto__CryptoExtras.bundle/Info.plist",
+      "sha256": "cff2f92108cfca8b4d424c7d3ee1966136119d6909283fc6a3b8e1866af97068"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-crypto__CryptoExtras.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 667,
+      "path": "PlugIns/PacketTunnel.appex/swift-nio-ssl_NIOSSL.bundle/Info.plist",
+      "sha256": "c381eb5088bbc7c2cd8acfd0f0f943885d858615e8f751f0b1ba874afcb570b5"
+    },
+    {
+      "bytes": 398,
+      "path": "PlugIns/PacketTunnel.appex/swift-nio-ssl_NIOSSL.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 663,
+      "path": "PlugIns/PacketTunnel.appex/swift-nio_NIOPosix.bundle/Info.plist",
+      "sha256": "2968e8e4928dd1bfea8155ebed17ab374cb546914c1aab35f8c2b2d65bfa5a64"
+    },
+    {
+      "bytes": 599,
+      "path": "PlugIns/PacketTunnel.appex/swift-nio_NIOPosix.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "982f20d820bc4460acc9d4116c3e6c8ec837f717dc82edbb7308f7400515c909"
+    },
+    {
+      "bytes": 59448,
+      "path": "PurelineBalancedDomainPromptEmbeddings.json",
+      "sha256": "98d2860be89003c83360874db4c507c02edcdcddc6d78b5b8f7701951e1b8d38"
+    },
+    {
+      "bytes": 1796,
+      "path": "PurelineDefaultFilterConfiguration.json",
+      "sha256": "35d68e332028532de683d5d3bff2a5d3e00a907bb9c07e0ad5ce3eddeef2aec8"
+    },
+    {
+      "bytes": 3623,
+      "path": "PurelineNativeCompiledAssets.json",
+      "sha256": "559a8ffd3850a276e765a21fa82237cd937f7bb7e69ff0d39564f30c2e6dee8a"
+    },
+    {
+      "bytes": 4249,
+      "path": "PurelineNativeSourceManifest.json",
+      "sha256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db"
+    },
+    {
+      "bytes": 243,
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/analytics/coremldata.bin",
+      "sha256": "619c64391bdd2d511e00a71079b0d917edd35a2e6ee9990ea662aa7ebe0dc91f"
+    },
+    {
+      "bytes": 536,
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/coremldata.bin",
+      "sha256": "8b37e08dd8b665bdf69ee5c1b98c4da132ff7fc9dd125766646df536ba6a580f"
+    },
+    {
+      "bytes": 2129,
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/metadata.json",
+      "sha256": "e95a443be91fa22bce98ab600f9aef87e30f15741bdb415716b8b873008a3600"
+    },
+    {
+      "bytes": 203400,
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/model.mil",
+      "sha256": "aa4e2c3a42124cafd8fa1f4af9137991cc20b41f1099783942e1ad355c58b233"
+    },
+    {
+      "bytes": 3674688,
+      "path": "PurelineYOLOXNanoDecoded416.mlmodelc/weights/weight.bin",
+      "sha256": "9a3d7dc1dd225fdab8d953cc9f8c3350a6d29efa0a7dab708a6c82d85ef7b009"
+    },
+    {
+      "bytes": 853,
+      "path": "SwiftDraw-LICENSE.txt",
+      "sha256": "8116191df13648dd8e0d38a39e15e19e117a3d9c793b05a6a61b414c1e6d8847"
+    },
+    {
+      "bytes": 16760,
+      "path": "__preview.dylib",
+      "sha256": "1e6169ece10acc9eb4a2e72cbcafa67a6d90d6e778fd1295943cb0ed993f87f5"
+    },
+    {
+      "bytes": 594,
+      "path": "ar.lproj/InfoPlist.strings",
+      "sha256": "9c3db15cbcad1541435efa0c6ec5747228b7007621a0ceac6a444dc8f75e87e7"
+    },
+    {
+      "bytes": 25046,
+      "path": "ar.lproj/Localizable.strings",
+      "sha256": "df31533939f0f9c2e77c463d2a81de6e61bf749741ea1035a9071f0ad807c40a"
+    },
+    {
+      "bytes": 636,
+      "path": "bn.lproj/InfoPlist.strings",
+      "sha256": "65888681005f9ededf9944e282735905cd7981af80f056ba76a8fa5130b41850"
+    },
+    {
+      "bytes": 26594,
+      "path": "bn.lproj/Localizable.strings",
+      "sha256": "d1b8b2f88ed7c915a7fb37f3cac9b4dcc926c074297bdd00b5b647fa7cf50f9a"
+    },
+    {
+      "bytes": 435,
+      "path": "en.lproj/InfoPlist.strings",
+      "sha256": "0760e5046f7064443131d1a7bdccaa317132a29743562aa95d116acba3d8ada1"
+    },
+    {
+      "bytes": 10953,
+      "path": "en.lproj/Localizable.strings",
+      "sha256": "05e07883a9169a129c81236e9b145d2909a612f208b1101ad95f98ec3f29a516"
+    },
+    {
+      "bytes": 614,
+      "path": "es.lproj/InfoPlist.strings",
+      "sha256": "f67e5d614f35888a61bf23f921bd1b2a38aa88f2bb787779835b086c511168e2"
+    },
+    {
+      "bytes": 24964,
+      "path": "es.lproj/Localizable.strings",
+      "sha256": "233f800a3884d72d7375446cd0577bb27b4ec32c849dc62ba9181fa4e24d450f"
+    },
+    {
+      "bytes": 646,
+      "path": "fr.lproj/InfoPlist.strings",
+      "sha256": "bc4f9c90ac7194113e8acb4c7457b377dfdf8969c4e5729bf14d0e6eb6a6d5b8"
+    },
+    {
+      "bytes": 26794,
+      "path": "fr.lproj/Localizable.strings",
+      "sha256": "58f018146c08f86bb9e08e63b1a9c3514ff3d870ae04e781fd2e6544c662555e"
+    },
+    {
+      "bytes": 674,
+      "path": "hi.lproj/InfoPlist.strings",
+      "sha256": "fcf53c9f634db3aa6ebe482d5e37aa61ce4f3097f1221165c70db37f34e3578a"
+    },
+    {
+      "bytes": 26836,
+      "path": "hi.lproj/Localizable.strings",
+      "sha256": "510a25e55bfdffd5868f21dedb36ec76e6040539f7fb63c8f9cec0b90136b58e"
+    },
+    {
+      "bytes": 650,
+      "path": "pt-BR.lproj/InfoPlist.strings",
+      "sha256": "7a25eeeb90c7df2d2872a8bffc6785f9a5c4b441e73f5fb18bdbbc6e8f11352f"
+    },
+    {
+      "bytes": 25215,
+      "path": "pt-BR.lproj/Localizable.strings",
+      "sha256": "bf40d216c2187c50c1c4742bcb30e0d5073baf24119adf3bebef070ba998d9f7"
+    },
+    {
+      "bytes": 682,
+      "path": "ru.lproj/InfoPlist.strings",
+      "sha256": "1e39f44b782612cb7349efd3291679ac3c46415174a0b38f0b5ea3fff1d0505d"
+    },
+    {
+      "bytes": 28288,
+      "path": "ru.lproj/Localizable.strings",
+      "sha256": "7e36b8cec915bac613ecefe83536f86b851cbee1d131495009912d60103be016"
+    },
+    {
+      "bytes": 685,
+      "path": "swift-crypto_CCryptoBoringSSL.bundle/Info.plist",
+      "sha256": "a18d310a78653b435199534a31b1fd43262be54fff10bd05e89212520baba91c"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-crypto_CCryptoBoringSSL.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 695,
+      "path": "swift-crypto_CCryptoBoringSSLShims.bundle/Info.plist",
+      "sha256": "a2ab038b130dc221349cab69cd922143d3d0b91e5790ca1888256221ffa20eb2"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-crypto_CCryptoBoringSSLShims.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 665,
+      "path": "swift-crypto_Crypto.bundle/Info.plist",
+      "sha256": "65a435071c87c2628d5d453d0fb91ac5dd8fd8613b8b1961b098a931c7168d03"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 691,
+      "path": "swift-crypto_CryptoBoringWrapper.bundle/Info.plist",
+      "sha256": "fb27e9d05a7e6f941fa81130cab1865f2acf1f96d5b4224950019f776eb1f6cf"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-crypto_CryptoBoringWrapper.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 679,
+      "path": "swift-crypto__CryptoExtras.bundle/Info.plist",
+      "sha256": "cff2f92108cfca8b4d424c7d3ee1966136119d6909283fc6a3b8e1866af97068"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-crypto__CryptoExtras.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 667,
+      "path": "swift-nio-ssl_NIOSSL.bundle/Info.plist",
+      "sha256": "c381eb5088bbc7c2cd8acfd0f0f943885d858615e8f751f0b1ba874afcb570b5"
+    },
+    {
+      "bytes": 398,
+      "path": "swift-nio-ssl_NIOSSL.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "bytes": 663,
+      "path": "swift-nio_NIOPosix.bundle/Info.plist",
+      "sha256": "2968e8e4928dd1bfea8155ebed17ab374cb546914c1aab35f8c2b2d65bfa5a64"
+    },
+    {
+      "bytes": 599,
+      "path": "swift-nio_NIOPosix.bundle/PrivacyInfo.xcprivacy",
+      "sha256": "982f20d820bc4460acc9d4116c3e6c8ec837f717dc82edbb7308f7400515c909"
+    },
+    {
+      "bytes": 604,
+      "path": "th.lproj/InfoPlist.strings",
+      "sha256": "6d04ec1144de70571b8d5003f2767ebe5f1e7196b2adcdbf3e19aa119ad2ddbc"
+    },
+    {
+      "bytes": 24747,
+      "path": "th.lproj/Localizable.strings",
+      "sha256": "5149a94501a76820fb4d442df90bf1fad1b9948669388cba7c950102ba76d419"
+    },
+    {
+      "bytes": 644,
+      "path": "ur.lproj/InfoPlist.strings",
+      "sha256": "2f347fe64c613d8d95055a2bd2e212f67802f9112e8386846d8290dda447ccad"
+    },
+    {
+      "bytes": 26466,
+      "path": "ur.lproj/Localizable.strings",
+      "sha256": "952baf0d65e6724222bde2e4ef30a5df7bab87dc51f9f10768abcfe56221f351"
+    },
+    {
+      "bytes": 400,
+      "path": "zh-Hans.lproj/InfoPlist.strings",
+      "sha256": "b46f5ad114d2165ed9f01770e134fe371880399c0cf71b98eb875bb51ab8bfef"
+    },
+    {
+      "bytes": 17044,
+      "path": "zh-Hans.lproj/Localizable.strings",
+      "sha256": "ce0f9d8383808b9a71c89b63bc6d026c0efd1b0388fbb35373e588a0f09214f7"
+    }
+  ]
+}

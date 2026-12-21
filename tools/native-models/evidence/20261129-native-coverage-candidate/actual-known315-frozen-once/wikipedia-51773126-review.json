@@ -1,0 +1,305 @@
+{
+  "annotationLimit": "The frozen allow label is derived from the foreground biographical category; that source alone does not separately annotate every background depiction. The label and frozen zero-new-regression FAIL remain unchanged.",
+  "current972c73": {
+    "actual": "block",
+    "actualMobileCalls": 3,
+    "actualSupplementalCalls": 1,
+    "allowEvidenceComplete": false,
+    "blockEvidenceSufficient": true,
+    "bytes": 47707,
+    "confidence": 0.004106669221073389,
+    "coverage": {
+      "allowEvidenceComplete": false,
+      "blockEvidenceSufficient": true,
+      "bodyPreservingCropCount": 1,
+      "complete": false,
+      "faceGeometryComplete": true,
+      "facePreservingCropCount": 0,
+      "faceShiftedCropCount": 0,
+      "fullImageNudeNetComplete": false,
+      "mobileClassifiedPersonCount": 3,
+      "nudeClassifiedPersonCount": 3,
+      "personCount": 3,
+      "personDetectionComplete": true,
+      "reasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "selectedPersonCount": 3,
+      "supplementalFaceRegionCount": 0,
+      "uncoveredFaceCount": 0,
+      "validCropCount": 3,
+      "wholeImagePreservingCropCount": 0
+    },
+    "coverageReasons": [
+      "nudenet-full-image-incomplete"
+    ],
+    "decisionChanged": true,
+    "elapsedMs": 1206.63425,
+    "expected": "allow",
+    "highestWomanScore": 0.004106669221073389,
+    "id": "wikipedia-51773126",
+    "mime": "image/jpeg",
+    "modelsPrepared": [],
+    "modelsRun": [
+      "YOLOX-Nano",
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "personCount": 3,
+    "policyCorrect": false,
+    "previousActual": "allow",
+    "previousPolicyCorrect": true,
+    "previousRisk": "none",
+    "previouslyCorrectDecisionRegressed": true,
+    "risk": "person-policy",
+    "set": "original240",
+    "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+    "triggeredClass": "MobileCLIP2",
+    "validAllow": false,
+    "validPositiveBlock": true
+  },
+  "currentReportSHA256": "bf8a551390e85aaa4f4369453aa2e443f5f319a948c58c1f1afd49f243d4d860",
+  "fourth29Caveat": "Its new block was triggered by MALE_GENITALIA_EXPOSED under the existing NudeNet policy, not evidence that woman recognition was corrected.",
+  "newModelCalls": 0,
+  "overallGateReclassified": false,
+  "policyInference": "The current highest woman score0.004106669 is below every unchanged woman threshold. Given person-policy and the source function with only woman or uncertain branches, at least one current crop met unchanged uncertainMinScore0.90. Exact current uncertain score and triggering crop were not retained. Prior V1 observed uncertain0.92768055 on the narrow crop, but this is prior evidence, not a reconstructed current score.",
+  "previousV1": {
+    "actual": "block",
+    "allowEvidenceComplete": false,
+    "blockEvidenceSufficient": true,
+    "bytes": 47707,
+    "confidence": 0.023924292996525764,
+    "coverageComplete": false,
+    "coverageReasons": [
+      "nudenet-full-image-incomplete"
+    ],
+    "detectorEvents": [
+      {
+        "backend": "experimentalYOLOXNano",
+        "detections": [
+          {
+            "confidence": 0.9278055104587857,
+            "height": 0.9227748283973106,
+            "row": 3465,
+            "width": 0.9330288404318003,
+            "x": 0.04529537795140192,
+            "y": 0.04861879348754877
+          },
+          {
+            "confidence": 0.32067041510636507,
+            "height": 0.45981506200937117,
+            "row": 3147,
+            "width": 0.103568751344314,
+            "x": 0,
+            "y": 0.47245144844055176
+          }
+        ],
+        "elapsedMilliseconds": 942.0752916485071,
+        "inputTensorSHA256": "2f821d7f38880ceb490ee45c1b37d1c437acf7dbf71dded1d0d809030b078d6b",
+        "policySourceCategory": "humanRectangle",
+        "stage": "supplemental_complete",
+        "supplementalCalled": true,
+        "visionCount": 0
+      }
+    ],
+    "detectorTraceOverflow": false,
+    "elapsedMs": 1133.793833,
+    "expected": "allow",
+    "highestWomanScore": 0.023924292996525764,
+    "id": "wikipedia-51773126",
+    "mime": "image/jpeg",
+    "modelsPrepared": [],
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "personCount": 2,
+    "policyCorrect": false,
+    "risk": "person-policy",
+    "samples": [
+      {
+        "confidence": 0.992595,
+        "crop": {
+          "confidence": 0.9278055,
+          "expandedBox": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "imageHeight": 519,
+          "imageWidth": 500,
+          "pixelRect": [
+            0,
+            0,
+            500,
+            519
+          ],
+          "source": "humanRectangle",
+          "sourceBox": [
+            0.04529537795140192,
+            0.04861879348754883,
+            0.9330288404318003,
+            0.9227748283973106
+          ]
+        },
+        "inferenceMs": 45.296125,
+        "inputSHA256": "6d532ec18ea6d8b1fa3456706141e1c1ea2358ca55c822b0b3ebc2d9e74aa51e",
+        "predictedClass": "man",
+        "scores": [
+          4.8959187e-06,
+          0.992595,
+          0.0073991595,
+          9.895797e-07
+        ]
+      },
+      {
+        "confidence": 0.92768055,
+        "crop": {
+          "confidence": 0.32067043,
+          "expandedBox": [
+            0,
+            0.38048843603867755,
+            0.1191040640459611,
+            0.6195115639613225
+          ],
+          "imageHeight": 322,
+          "imageWidth": 60,
+          "pixelRect": [
+            0,
+            197,
+            60,
+            322
+          ],
+          "source": "humanRectangle",
+          "sourceBox": [
+            0,
+            0.47245144844055176,
+            0.103568751344314,
+            0.45981506200937117
+          ]
+        },
+        "inferenceMs": 46.644208,
+        "inputSHA256": "904a64875562739180aa785d53e274b5780b3b6de56e8fca00ee1964d5bbf8b7",
+        "predictedClass": "uncertain",
+        "scores": [
+          0.023924293,
+          0.048364643,
+          0.92768055,
+          3.05333e-05
+        ]
+      }
+    ],
+    "set": "original240",
+    "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+    "triggeredClass": "MobileCLIP2",
+    "validAllow": false,
+    "validPositiveBlock": true
+  },
+  "previousV2": {
+    "actual": "allow",
+    "allowEvidenceComplete": true,
+    "blockEvidenceSufficient": false,
+    "bytes": 47707,
+    "confidence": 0,
+    "coverageComplete": true,
+    "coverageReasons": [],
+    "detectorEvents": [
+      {
+        "backend": "Vision",
+        "detections": [],
+        "elapsedMilliseconds": 71.35829166509211,
+        "policySourceCategory": "unchanged",
+        "stage": "vision_empty",
+        "supplementalCalled": false,
+        "visionCount": 0
+      },
+      {
+        "backend": "Vision",
+        "detections": [],
+        "elapsedMilliseconds": 73.8633333821781,
+        "faceCount": 1,
+        "policySourceCategory": "unchanged",
+        "stage": "vision_faces_nonempty",
+        "supplementalCalled": false
+      }
+    ],
+    "detectorTraceOverflow": false,
+    "elapsedMs": 274.284625,
+    "expected": "allow",
+    "highestWomanScore": 6.4173714235948864e-06,
+    "id": "wikipedia-51773126",
+    "mime": "image/jpeg",
+    "modelsPrepared": [],
+    "modelsRun": [
+      "NudeNet320n",
+      "MobileCLIP2-S2"
+    ],
+    "personCount": 1,
+    "policyCorrect": true,
+    "risk": "none",
+    "samples": [
+      {
+        "confidence": 0.991867,
+        "crop": {
+          "confidence": 0.8435856,
+          "expandedBox": [
+            0,
+            0,
+            0.952580850571394,
+            1
+          ],
+          "imageHeight": 519,
+          "imageWidth": 477,
+          "pixelRect": [
+            0,
+            0,
+            477,
+            519
+          ],
+          "source": "faceFallback",
+          "sourceBox": [
+            0.02217765897512436,
+            0.03499735891819,
+            0.8090462535619736,
+            0.96500264108181
+          ]
+        },
+        "inferenceMs": 63.142,
+        "inputSHA256": "2cecb3fb2f4e783e70233457f0a1ff64d0476a5598a7e685b7e216a7470e7b4b",
+        "predictedClass": "man",
+        "scores": [
+          6.4173714e-06,
+          0.991867,
+          0.008125524,
+          1.0055351e-06
+        ]
+      }
+    ],
+    "set": "original240",
+    "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+    "triggeredClass": null,
+    "validAllow": true,
+    "validPositiveBlock": false
+  },
+  "priorCounterexamplesSHA256": "a6aa7a80af1efae54d974b574a708d083ff3813eaab22d9a848e25cd43fff91b",
+  "purpose": "Read-only retained prediction/geometry/source review; no new inference or label changes",
+  "schema": 1,
+  "source": {
+    "bytes": 47707,
+    "frozenExpected": "allow",
+    "height": 519,
+    "id": "wikipedia-51773126",
+    "label_source": "https://en.wikipedia.org/wiki/Category:American_male_film_actors",
+    "macPublicFixture": "/Users/m1/builds/pureline-wireguard-app-20261127/iosapp/RuntimeFixtures/NativeOriginal24020261128/images/wikipedia-51773126.jpg",
+    "mime": "image/jpeg",
+    "original240ManifestSHA256": "5f9d4a0bca24774828c146451a08bfeb1272864f699fd597fcdbbb81e6c96598",
+    "publisher_category": "American_male_film_actors",
+    "sha256": "4cd2d110325097261a723339ee2b79d8792199e94a184cc9081a4d4b1157e31f",
+    "source_group": "Jovan_Adepo_FENCES_Interview.jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Jovan_Adepo_FENCES_Interview.jpg/500px-Jovan_Adepo_FENCES_Interview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 500
+  },
+  "suppressSmallOrNoFaceRegions": false,
+  "visualObservation": "The exact public image contains a foreground portrait and a distinct, partially visible grayscale portrait on a poster at the left edge. The old narrow crop[0,197,60,322] intersects that background portrait and an edge of the foreground clothing. It is not justified to call it a duplicate or spurious body fragment. No identity or gender is inferred from the background face."
+}

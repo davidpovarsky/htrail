@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:22:24.411311+00:00",
+  "archive_or_rclone_processes": [],
+  "archive_regular_file": true,
+  "archive_bytes": 752979738,
+  "disk_free_bytes": 39283691520,
+  "helper_ownership_released": true,
+  "archive_writes_stopped": true,
+  "local_deleted": false
+}

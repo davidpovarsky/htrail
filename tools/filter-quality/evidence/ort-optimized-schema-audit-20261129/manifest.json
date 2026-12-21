@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_commit": "0fecd4d101f6cb7413467b675ffa4678667ed7ad",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/ort-optimized-schema-audit-20261129-01/registry-audit.json",
+      "archive_path": "tools/filter-quality/evidence/ort-optimized-schema-audit-20261129/registry-audit.json",
+      "bytes": 17671,
+      "sha256": "536f347659339641737a490552b1dd86bc1ea96aa9c29ea39fdb6c9ba9333a5a"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/ort-optimized-schema-audit-20261129-01/resource-after.json",
+      "archive_path": "tools/filter-quality/evidence/ort-optimized-schema-audit-20261129/resource-after.json",
+      "bytes": 329,
+      "sha256": "ee35dcd6fa8a5949b9decc625b920f9db5c2d6c7a58470fb33b8011caaf96994"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/ort-optimized-schema-audit-launch-20261129-01.json",
+      "archive_path": "tools/filter-quality/evidence/ort-optimized-schema-audit-20261129/ort-optimized-schema-audit-launch-20261129-01.json",
+      "bytes": 1418,
+      "sha256": "8366057f1218d58b57f8139fce69bdb1d0c62301f03a2357135b9f2f20cf98ee"
+    }
+  ]
+}

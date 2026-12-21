@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T03:58:23.571848+00:00",
+  "returncode": 1,
+  "source_sha256": "26c361d23ded0e21b520bb8e66bbc558bc55c7861b41cab3fb4d20469eabe445",
+  "test_sha256": "0a4eca8d0178d82f60ea3bd9b95028abcc6ef3cbe65e663cf709f3c087411861",
+  "model_calls": 0,
+  "service_starts": 0,
+  "interpretation": "Retained actual CLI boundary failure before correction."
+}

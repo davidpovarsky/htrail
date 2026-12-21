@@ -1,0 +1,376 @@
+{
+  "disk": {
+    "/": {
+      "available_bytes": 3532140544,
+      "total_bytes": 50884108288
+    },
+    "/mnt/development": {
+      "available_bytes": 5576781824,
+      "total_bytes": 108259958784
+    }
+  },
+  "kernel_events": {
+    "items": [
+      {
+        "cgroup": "/system.slice/pureline-poc.service",
+        "constraint": "CONSTRAINT_NONE",
+        "global_oom": true,
+        "kind": "oom_selection",
+        "pid": 1405776,
+        "task": "python",
+        "timestamp_us": "1795900507322872",
+        "uid": 1002
+      },
+      {
+        "anon-rss_kb": 376648,
+        "file-rss_kb": 2464,
+        "kind": "killed",
+        "name": "python",
+        "pgtables_kb": 1112,
+        "pid": 1405776,
+        "shmem-rss_kb": 0,
+        "timestamp_us": "1795900507322882",
+        "total-vm_kb": 729844
+      },
+      {
+        "kind": "invoked_oom",
+        "task_name": "esbuild",
+        "timestamp_us": "1795900507322911"
+      },
+      {
+        "cgroup": "/system.slice/pureline-poc.service",
+        "constraint": "CONSTRAINT_NONE",
+        "global_oom": true,
+        "kind": "oom_selection",
+        "pid": 1433045,
+        "task": "python",
+        "timestamp_us": "1795900507326163",
+        "uid": 1002
+      },
+      {
+        "anon-rss_kb": 363696,
+        "file-rss_kb": 2592,
+        "kind": "killed",
+        "name": "python",
+        "pgtables_kb": 1080,
+        "pid": 1433045,
+        "shmem-rss_kb": 0,
+        "timestamp_us": "1795900507326173",
+        "total-vm_kb": 711704
+      },
+      {
+        "kind": "invoked_oom",
+        "task_name": "pocketbase",
+        "timestamp_us": "1795900507326184"
+      },
+      {
+        "cgroup": "/system.slice/pureline-poc.service",
+        "constraint": "CONSTRAINT_NONE",
+        "global_oom": true,
+        "kind": "oom_selection",
+        "pid": 1405719,
+        "task": "mitmdump",
+        "timestamp_us": "1795900507329385",
+        "uid": 1002
+      },
+      {
+        "anon-rss_kb": 82656,
+        "file-rss_kb": 2516,
+        "kind": "killed",
+        "name": "mitmdump",
+        "pgtables_kb": 484,
+        "pid": 1405719,
+        "shmem-rss_kb": 0,
+        "timestamp_us": "1795900507329396",
+        "total-vm_kb": 1043264
+      },
+      {
+        "kind": "invoked_oom",
+        "task_name": "esbuild",
+        "timestamp_us": "1795900507329417"
+      },
+      {
+        "cgroup": "other:7182091a90ce6eb7",
+        "constraint": "CONSTRAINT_NONE",
+        "global_oom": true,
+        "kind": "oom_selection",
+        "pid": 1978256,
+        "task": "WPEWebProcess",
+        "timestamp_us": "1795900507333049",
+        "uid": 1001
+      },
+      {
+        "anon-rss_kb": 3306976,
+        "file-rss_kb": 2868,
+        "kind": "killed",
+        "name": "WPEWebProcess",
+        "pgtables_kb": 7652,
+        "pid": 1978256,
+        "shmem-rss_kb": 6144,
+        "timestamp_us": "1795900507333063",
+        "total-vm_kb": 77040256
+      }
+    ],
+    "read_exit": 0
+  },
+  "loadavg": [
+    "8.40",
+    "170.48",
+    "198.98"
+  ],
+  "memory_pressure": [
+    "some avg10=0.00 avg60=1.71 avg300=40.08 total=3574347119",
+    "full avg10=0.00 avg60=1.59 avg300=37.88 total=2568062928"
+  ],
+  "operation": "bounded-readonly-outage-attribution",
+  "pureline_process_metadata": [
+    {
+      "name": "python3",
+      "pid": 1538431,
+      "ppid": 1,
+      "rss_kb": 15692,
+      "script_tags": [
+        "datagram_relay.py"
+      ],
+      "state": "S",
+      "threads": 1
+    },
+    {
+      "name": "ssh",
+      "pid": 1538488,
+      "ppid": 1,
+      "rss_kb": 3512,
+      "script_tags": [],
+      "state": "S",
+      "threads": 1
+    },
+    {
+      "name": "runuser",
+      "pid": 1800498,
+      "ppid": 1,
+      "rss_kb": 1956,
+      "script_tags": [],
+      "state": "S",
+      "threads": 1
+    },
+    {
+      "name": "protocol-client",
+      "pid": 1800499,
+      "ppid": 1800498,
+      "rss_kb": 10380,
+      "script_tags": [],
+      "state": "S",
+      "threads": 9
+    },
+    {
+      "name": "mitmdump",
+      "pid": 1943416,
+      "ppid": 1,
+      "rss_kb": 87184,
+      "script_tags": [
+        "mitmdump",
+        "pureline_addon_candidate.py",
+        "acceptance_fixtures.py",
+        "network_policy.py",
+        "transport_diagnostics_v3.py",
+        "pureline_health.py"
+      ],
+      "state": "S",
+      "threads": 3
+    },
+    {
+      "name": "python",
+      "pid": 1970268,
+      "ppid": 1943416,
+      "rss_kb": 321644,
+      "script_tags": [
+        "pipeline_worker.py"
+      ],
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python",
+      "pid": 1970355,
+      "ppid": 1943416,
+      "rss_kb": 328332,
+      "script_tags": [
+        "pipeline_worker.py"
+      ],
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "mitmdump",
+      "pid": 1979963,
+      "ppid": 1,
+      "rss_kb": 93004,
+      "script_tags": [
+        "mitmdump",
+        "pureline_addon_candidate.py",
+        "transport_diagnostics_v2.py"
+      ],
+      "state": "S",
+      "threads": 3
+    },
+    {
+      "name": "python",
+      "pid": 1980426,
+      "ppid": 1979963,
+      "rss_kb": 367724,
+      "script_tags": [
+        "pipeline_worker.py"
+      ],
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python",
+      "pid": 1980427,
+      "ppid": 1979963,
+      "rss_kb": 367752,
+      "script_tags": [
+        "pipeline_worker.py"
+      ],
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python3",
+      "pid": 2518211,
+      "ppid": 1,
+      "rss_kb": 15044,
+      "script_tags": [
+        "datagram_relay.py"
+      ],
+      "state": "S",
+      "threads": 1
+    },
+    {
+      "name": "python",
+      "pid": 3045897,
+      "ppid": 1,
+      "rss_kb": 372852,
+      "script_tags": [
+        "mitmdump",
+        "pureline_addon_candidate.py",
+        "fixture_origin.py"
+      ],
+      "state": "S",
+      "threads": 7
+    }
+  ],
+  "services": {
+    "pureline-acceptance-tcp-v2-recovery-browser.service": {
+      "cgroup": {
+        "cgroup.procs": [
+          "1943416",
+          "1970268",
+          "1970355"
+        ],
+        "cpu.stat": [
+          "usage_usec 91992727",
+          "user_usec 67305194",
+          "system_usec 24687533",
+          "nice_usec 0",
+          "core_sched.force_idle_usec 0",
+          "nr_periods 6470",
+          "nr_throttled 237",
+          "throttled_usec 7551090",
+          "nr_bursts 0",
+          "burst_usec 0"
+        ],
+        "memory.events": [
+          "low 0",
+          "high 0",
+          "max 0",
+          "oom 0",
+          "oom_kill 0",
+          "oom_group_kill 0"
+        ],
+        "memory.events.local": [
+          "low 0",
+          "high 0",
+          "max 0",
+          "oom 0",
+          "oom_kill 0",
+          "oom_group_kill 0"
+        ],
+        "memory.pressure": [
+          "some avg10=0.00 avg60=0.22 avg300=12.50 total=433496108",
+          "full avg10=0.00 avg60=0.22 avg300=11.67 total=399564924"
+        ]
+      },
+      "properties": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "91992727000",
+        "ControlGroup": "/system.slice/pureline-acceptance-tcp-v2-recovery-browser.service",
+        "ExecMainStatus": "0",
+        "MainPID": "1943416",
+        "MemoryCurrent": "749838336",
+        "MemoryMax": "2147483648",
+        "MemoryPeak": "1105784832",
+        "MemorySwapCurrent": "0",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "running"
+      }
+    },
+    "pureline-poc.service": {
+      "cgroup": {
+        "cgroup.procs": [
+          "1979963",
+          "1980426",
+          "1980427"
+        ],
+        "cpu.stat": [
+          "usage_usec 5302584",
+          "user_usec 4156462",
+          "system_usec 1146121",
+          "nice_usec 0",
+          "core_sched.force_idle_usec 0",
+          "nr_periods 217",
+          "nr_throttled 12",
+          "throttled_usec 369403",
+          "nr_bursts 0",
+          "burst_usec 0"
+        ],
+        "memory.events": [
+          "low 0",
+          "high 0",
+          "max 0",
+          "oom 0",
+          "oom_kill 0",
+          "oom_group_kill 0"
+        ],
+        "memory.events.local": [
+          "low 0",
+          "high 0",
+          "max 0",
+          "oom 0",
+          "oom_kill 0",
+          "oom_group_kill 0"
+        ],
+        "memory.pressure": [
+          "some avg10=0.00 avg60=0.00 avg300=0.00 total=28512",
+          "full avg10=0.00 avg60=0.00 avg300=0.00 total=24298"
+        ]
+      },
+      "properties": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "5302584000",
+        "ControlGroup": "/system.slice/pureline-poc.service",
+        "ExecMainStatus": "0",
+        "MainPID": "1979963",
+        "MemoryCurrent": "1020317696",
+        "MemoryMax": "2147483648",
+        "MemoryPeak": "1036767232",
+        "MemorySwapCurrent": "0",
+        "NRestarts": "1",
+        "Result": "success",
+        "SubState": "running"
+      }
+    }
+  },
+  "utc": "2026-11-28T21:18:36.153303+00:00"
+}

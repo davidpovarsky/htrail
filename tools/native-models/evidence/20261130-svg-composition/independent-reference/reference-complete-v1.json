@@ -1,0 +1,296 @@
+{
+  "candidate_outputs_inspected": 0,
+  "cases": 15,
+  "first14_finished_utc": "2026-11-30T12:33:50.089566+00:00",
+  "first14_started_utc": "2026-11-30T12:33:47.192035+00:00",
+  "frozen_utc": "2026-11-30T12:41:18.587641+00:00",
+  "independent_original_inputs": true,
+  "known_finished_utc": "2026-11-30T12:39:35.515865+00:00",
+  "known_started_utc": "2026-11-30T12:39:34.280994+00:00",
+  "maximumFractionPixelsOver32": 0.02,
+  "maximumMeanAbsoluteRGBError": 3.0,
+  "model_calls": 0,
+  "preserved_failures": [
+    "precreated-output rejected before rendering at12:31:19UTC",
+    "known SVG strict-natural-size guard rejected after28 successful renders at12:33:50UTC"
+  ],
+  "public_requests": 0,
+  "reference_complete": true,
+  "rows": [
+    {
+      "height": 128,
+      "id": "auto-group-backdrop",
+      "input_sha256": "fd40db92c0d73c1b0adbfa517b66390831ca31ccd1aae9dfed60c2830153e2b4",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "451904cf8ff5e00fcb604e5d70a3b3a5fbce884966a3c2105b9497f4b9bcaedb",
+      "png_files": [
+        "auto-group-backdrop-1.png",
+        "auto-group-backdrop-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "auto-group-backdrop-1.rgba",
+        "auto-group-backdrop-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "display-and-inherited-opacity",
+      "input_sha256": "7a398ac1f8098491024d977ecdfcee6730365aeb5122ccf2b44c99eb73e21f66",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "6a5271f3df20e8129d1f05ab98b3465cb4ae67b3ea8721cd8dacecb76f2067f2",
+      "png_files": [
+        "display-and-inherited-opacity-1.png",
+        "display-and-inherited-opacity-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "display-and-inherited-opacity-1.rgba",
+        "display-and-inherited-opacity-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "group-multiply",
+      "input_sha256": "521362f0f3b4dfedbac8b148c45e3a11e699c0a3eb94bb6afeb2c724f9ca9011",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "5b12835035acb67a6c22c5957c686503557f384ec1ab7693c6afcfdfe4d9d9d2",
+      "png_files": [
+        "group-multiply-1.png",
+        "group-multiply-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "group-multiply-1.rgba",
+        "group-multiply-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "group-opacity-once",
+      "input_sha256": "bee041ff8292117e24e3c605e72e5bfdb7192647a3fee028e13d07e2cabddfa2",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "91e5b63efec12784c345d51de9167f8427c729abe25ba0fbe614bfa1f7867785",
+      "png_files": [
+        "group-opacity-once-1.png",
+        "group-opacity-once-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "group-opacity-once-1.rgba",
+        "group-opacity-once-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "inherited-gradient",
+      "input_sha256": "55786f39b18a254fc45689efbb0e5c99e8ed1079068087f4293019f7f0e9b34a",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "2b04e9c0f7c7cceae47dbc49c106780f1910e8348285462020fa668cebae11ba",
+      "png_files": [
+        "inherited-gradient-1.png",
+        "inherited-gradient-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "inherited-gradient-1.rgba",
+        "inherited-gradient-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "isolated-group-backdrop",
+      "input_sha256": "b59ae33f88b314870869321f2b1e5637a26538c7bcc87a996e40b3046269d03b",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "b2efc086b20f2a2bde39411b4e54cece4fc61142465e6b8664fa356638347e02",
+      "png_files": [
+        "isolated-group-backdrop-1.png",
+        "isolated-group-backdrop-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "isolated-group-backdrop-1.rgba",
+        "isolated-group-backdrop-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "leaf-clip-transform-opacity",
+      "input_sha256": "f6d5794d24bc5b71429ed0ede6c725ad90cc2106717a922da130a72e6d7e0280",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "e4cd87568e1941431b49fc9ddeefe291d360d9478856d385ba2a738216623515",
+      "png_files": [
+        "leaf-clip-transform-opacity-1.png",
+        "leaf-clip-transform-opacity-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "leaf-clip-transform-opacity-1.rgba",
+        "leaf-clip-transform-opacity-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "multiply-alpha",
+      "input_sha256": "c2bf035a330fcfef68d2d4c7bbab229cb2082cb1358a5708092d750e735f2444",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-1",
+      "pixel_sha256": "2d5c9a19039a1bd9de117183ed23f331b941f090e372bc4a4b70736ed1fa8082",
+      "png_files": [
+        "multiply-alpha-1.png",
+        "multiply-alpha-2.png"
+      ],
+      "process_receipt_sha256": "79f78fd6022842dd5880c8441b4e807085f5afd4b855777887951ed49751e6bd",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "multiply-alpha-1.rgba",
+        "multiply-alpha-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "multiply-opaque",
+      "input_sha256": "0abfe76185eaa332b210d397c3730a7cade25e96210db782673ef424b675d514",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "2109c5233d8c9c66189efb2549bd195b343f3c7f1f4c1618929f84911f16c86a",
+      "png_files": [
+        "multiply-opaque-1.png",
+        "multiply-opaque-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "multiply-opaque-1.rgba",
+        "multiply-opaque-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "nested-isolation",
+      "input_sha256": "735b0a2d2c729e5cfec197f234f4c0d4b5b7653e9d25db72440fb157dceb4202",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "d867fdce0af186aecd7f01825088879beae4b4574a38e34ccfa8bc0326838481",
+      "png_files": [
+        "nested-isolation-1.png",
+        "nested-isolation-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "nested-isolation-1.rgba",
+        "nested-isolation-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "normal-only-isolation",
+      "input_sha256": "49b6393c2edef512c1fa3f8a0ea81fa3768cf588eafa87dacc66da7e1b8bdbf2",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "72ff79d6b2b37f9a3bf181cc4f9ed3a00d0b1591a953f9220d4410d8f9d7f990",
+      "png_files": [
+        "normal-only-isolation-1.png",
+        "normal-only-isolation-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "normal-only-isolation-1.rgba",
+        "normal-only-isolation-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "ordinary-clip-transform",
+      "input_sha256": "ade952b5b93ea8adb251c49808e7a60d4ce5f54b676d521a8836b35bb2600f88",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "e5bb31a94b0958dd55f62abb7b183144991d353008bc1be6532637eb1f156b4b",
+      "png_files": [
+        "ordinary-clip-transform-1.png",
+        "ordinary-clip-transform-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "ordinary-clip-transform-1.rgba",
+        "ordinary-clip-transform-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "paint-order",
+      "input_sha256": "21d7ee411f02a930957512e84fe97b8aea3321e131cf58b8cf71626a8a7b0cf2",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "178caaa26fe8c6aae9cd64dc43a40a07fd868ec855728b6b127cb7b956a0d87e",
+      "png_files": [
+        "paint-order-1.png",
+        "paint-order-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "paint-order-1.rgba",
+        "paint-order-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 128,
+      "id": "root-viewbox-opacity",
+      "input_sha256": "e91545aed08fc6b1830574f4ef178f6e16a4ad1e4ceab9f2cb1ad233fa63dbe3",
+      "output_directory": "/Users/m1/builds/pureline-svg-reference-20261130/fresh-render-2",
+      "pixel_sha256": "2d5a1c5223d5d1ae0892dd226b1824d27fa5a30d031c500367bfa629bae27023",
+      "png_files": [
+        "root-viewbox-opacity-1.png",
+        "root-viewbox-opacity-2.png"
+      ],
+      "process_receipt_sha256": "f609ece3f3c66c8af5a108d82d45ef55390a17cff2d95d2fd16b5d411bc9a0f1",
+      "renderer_source_sha256": "c29d45900e423a00027b05513a250247630d3edc5123c82874a57185d9b22566",
+      "rgba_files": [
+        "root-viewbox-opacity-1.rgba",
+        "root-viewbox-opacity-2.rgba"
+      ],
+      "width": 128
+    },
+    {
+      "height": 100,
+      "id": "known-svg-00",
+      "input_sha256": "095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315",
+      "intrinsic_height": 150,
+      "intrinsic_width": 150,
+      "output_directory": "/Users/m1/builds/pureline-svg-viewport-calibration-20261130/render-attempt-01",
+      "pixel_sha256": "1c916e539d7e4c02e039cb6f7c9e16a46f95a269ce200e27e86e400b29e64dab",
+      "png_files": [
+        "known-svg-00-1.png",
+        "known-svg-00-2.png"
+      ],
+      "process_receipt_sha256": "db887969f2f4f50f8ad53d97f95989542124f72e51401f307a62fd4b9552edab",
+      "renderer_source_sha256": "10ca7d45388f2e26c849cf953a9115fd2d6708e94acd04b505d03eb470fe1f99",
+      "rgba_files": [
+        "known-svg-00-1.rgba",
+        "known-svg-00-2.rgba"
+      ],
+      "width": 100
+    }
+  ],
+  "schema": 1,
+  "source_manifest_sha256": "b4367af9022b44598bc64291e998bbb2742f6af64e0c843f888195038974e003",
+  "successful_renders": 30
+}

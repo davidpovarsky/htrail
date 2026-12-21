@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "status": "prepared_not_executed",
+  "scope": "Same native macOS WKWebView engine and fixed public targets in four comparisons; no physical iPad claim",
+  "target_set": "public-mountain-lake-v1",
+  "targets": [
+    {
+      "label": "example",
+      "url": "https://example.com/",
+      "gallery_completion_required": false
+    },
+    {
+      "label": "neverssl",
+      "url": "http://neverssl.com/",
+      "gallery_completion_required": false
+    },
+    {
+      "label": "google_search",
+      "url": "https://www.google.com/search?q=mountain+lake+nature",
+      "gallery_completion_required": false
+    },
+    {
+      "label": "google_images",
+      "url": "https://images.google.com/",
+      "gallery_completion_required": false
+    },
+    {
+      "label": "google_images_query",
+      "url": "https://www.google.com/search?tbm=isch&q=mountain+lake+nature",
+      "gallery_completion_required": false
+    },
+    {
+      "label": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nature",
+      "gallery_completion_required": true,
+      "image_scope": "all rendered article image source versions, including lazy images reached by overlapping scroll"
+    },
+    {
+      "label": "commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:Mountain_lakes",
+      "gallery_completion_required": true
+    },
+    {
+      "label": "nature",
+      "url": "https://unsplash.com/s/photos/nature",
+      "gallery_completion_required": false
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "direct",
+      "routing": "Mac normal direct route",
+      "trust": "WebKit normal system certificate verification",
+      "browser_cache": "fresh nonpersistent store",
+      "server_cache": "not_applicable",
+      "filtering": "none; direct baseline only",
+      "required_health": false
+    },
+    {
+      "id": "wireguard_no_inference",
+      "routing": "Fresh isolated WireGuard test peer; encrypted frames over the pinned SSH/TCP carrier",
+      "trust": "Scoped lab CA with normal SecTrust hostname/time/chain/server-auth validation",
+      "browser_cache": "fresh nonpersistent store",
+      "server_cache": "record baseline state",
+      "filtering": "Explicit isolated no-inference configuration, never a production bypass",
+      "required_health": true
+    },
+    {
+      "id": "wireguard_full_cold",
+      "routing": "Same test peer and carrier",
+      "trust": "Same scoped normal validation",
+      "browser_cache": "fresh nonpersistent store",
+      "server_cache": "root-verified empty candidate filter cache before each fixed target",
+      "filtering": "Frozen qualified full candidate",
+      "required_health": true
+    },
+    {
+      "id": "wireguard_full_warm",
+      "routing": "Same test peer and carrier",
+      "trust": "Same scoped normal validation",
+      "browser_cache": "same-store second navigation paired immediately with cold case",
+      "server_cache": "same candidate, retained first-navigation cache; verify telemetry deltas",
+      "filtering": "Same frozen qualified full candidate",
+      "required_health": true
+    }
+  ],
+  "runtime_binding_required": [
+    "root inference slot grant",
+    "exact source commit",
+    "runtime manifest SHA256",
+    "configuration SHA256",
+    "public CA SHA256",
+    "test peer configuration path only; no key material",
+    "no-inference fixture/policy SHA256",
+    "phase and diagnostic epoch",
+    "server cache reset/warm receipt for each target",
+    "CPU/RSS baseline and competing-work exclusion"
+  ],
+  "metrics": {
+    "page": [
+      "navigation responseStartMs (TTFB observation)",
+      "navigation responseEndMs",
+      "domInteractiveMs",
+      "domContentLoadedMs",
+      "loadEventMs",
+      "firstContentfulPaintMs only if exposed; otherwise null",
+      "firstDOMContentObservedMs separately named",
+      "firstActiveImageObservedMs",
+      "firstVisibleImageObservedMs",
+      "current-navigation-only JS/content outcome"
+    ],
+    "critical_assets": [
+      "resourceTypes script/css/link/img counts, durationSumMs, maxDurationMs and transferBytes",
+      "script and stylesheet error counts",
+      "active/request-observed/displayed/visible images separately from source-free DOM decorations",
+      "native errors and status when exposed; unknown stays unknown"
+    ],
+    "gallery": [
+      "overlapping0.8 viewport scroll",
+      "at most200 observed source versions",
+      "all relevant source versions visited and decoded",
+      "zero failed/pending/retired-unresolved versions",
+      "current document bottom stable2seconds",
+      "120second collection deadline",
+      "image_limit/time_budget retained as incomplete"
+    ],
+    "server": [
+      "queue wait",
+      "download duration",
+      "inference duration",
+      "processing duration",
+      "cache hit/coalescing deltas",
+      "admission/cancellation/placeholder deltas",
+      "CPU and RSS peaks",
+      "connection/protocol/TLS category deltas"
+    ],
+    "timing_limits": "Carrier results are not native UDP WAN performance. Historical Chromium SPKI exception timings remain separate functional evidence."
+  },
+  "failure_rules": [
+    "No CAPTCHA solving, consent clicking or authentication",
+    "Google query challenges remain blocked acceptance, without bypass",
+    "No stale DOM or page status attributed to failed/new navigation",
+    "NeverSSL origin and JavaScript redirect failures remain explicit; do not label a filtering cause without working direct control",
+    "No all-site/universal filtering claim from these pages",
+    "No clean timing claim if another scheduled workload overlaps",
+    "Bounded Google service document replacements get a new navigation/document identity; only fixed Google HTTPS origins/paths, at most4, original deadline retained. Unknown navigation still fails."
+  ],
+  "acceptance_preconditions": [
+    "Native offline control suite complete",
+    "Four comparison modes compiled into the isolated runner",
+    "No inference baseline identity and synthetic readiness producer explicitly reviewed",
+    "Final candidate quality and format gates accepted",
+    "Exact public-slot handoff"
+  ],
+  "commands": null,
+  "execution_results": null,
+  "runner_preparation_remaining": [
+    "Compile affected article/service-navigation controls, preserve direct baseline v1 failures",
+    "Bind actual final runtime/configuration/cache identities and execute the four comparisons"
+  ],
+  "offline_controls_receipt": "tools/wireguard-lab/evidence/network-20261128/native-webkit-offline-acceptance.json",
+  "implementation": {
+    "explicit_comparison_argument": true,
+    "direct_trust": "WebKit performDefaultHandling for server trust; no scoped CA or configured proxy",
+    "no_inference_producer": "tools/wireguard-lab/lab_transport_health.py",
+    "no_inference_purpose": "transport-only-control",
+    "no_inference_ipv4": "unfiltered-control",
+    "full_filter_purpose": "filter-workers",
+    "full_filter_ipv4": "filtered",
+    "timestamp_tolerance_seconds": 15,
+    "cold_cache_receipt_required": true,
+    "warm_second_navigation_includes_browser_cache_effects": true
+  }
+}

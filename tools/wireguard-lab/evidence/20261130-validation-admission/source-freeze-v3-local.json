@@ -1,0 +1,58 @@
+{
+  "controls_executed": false,
+  "kind": "local-source-freeze-for-peer-review",
+  "oracle_base_commit": "02d0454f054cffe1a4243f69589207a89e1ac747",
+  "oracle_mac_model_public_actions": 0,
+  "plan_sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765",
+  "prior_local_manifest_sha256": "c9e45a434302f2b06432c07b0e29621acfdc3b919cf2d75b723e641a34e75613",
+  "schema": 1,
+  "source_bytes": 152063,
+  "source_files": [
+    {
+      "bytes": 30410,
+      "path": "tools/wireguard-lab/validation_admission.py",
+      "sha256": "1e0e3ffdc6cff7d2ce341ef6b7e5f6ca2320f12b14bb58dba0407346beb3ffc9"
+    },
+    {
+      "bytes": 17119,
+      "path": "tools/wireguard-lab/mac_transport_control.py",
+      "sha256": "5a7fd0c292f8fcd4322b460b1f4b14a2c836179677fb94801c66d1e499c5734f"
+    },
+    {
+      "bytes": 10640,
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "9baeb06807cf158121509b2efdb71921d5e1d122460e2ad0e18d1c8651b667af"
+    },
+    {
+      "bytes": 16365,
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "c79a3d758d710ba69563e5b6c2501e7d7df9f1af7e29fd182879ff68fdca7da0"
+    },
+    {
+      "bytes": 20620,
+      "path": "tools/wireguard-lab/run_filtered_webkit.py",
+      "sha256": "e3e5cf709925ce1a5ff958d44b7d1ef72cadbf4339f61a06a083b093a8432e38"
+    },
+    {
+      "bytes": 35798,
+      "path": "tools/wireguard-lab/check_validation_admission.py",
+      "sha256": "1d03f436d0be3d48e3170829f4783357d1a0f3700aef6daaf41f9d435aff3bd3"
+    },
+    {
+      "bytes": 197,
+      "path": "tools/wireguard-lab/units/pureline.slice",
+      "sha256": "b00d50d292141df5e10876cfb36802c9e7305c34100b2c01b3ef54abe852e467"
+    },
+    {
+      "bytes": 199,
+      "path": "tools/wireguard-lab/units/pureline-validation.slice",
+      "sha256": "e6f6174d247b626f7b253c399c3600fbad73154aa186140ce5915014f0c82621"
+    },
+    {
+      "bytes": 20715,
+      "path": "tools/wireguard-lab/webkit-lab/run_webkit_lab.py",
+      "sha256": "5e7976fbd531b0a012daa0ccf9e5b3cb64ba4d2b5966147769e85c0b0b1fef49"
+    }
+  ],
+  "version": 3
+}

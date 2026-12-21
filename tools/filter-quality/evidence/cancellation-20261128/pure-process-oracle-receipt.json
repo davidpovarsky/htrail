@@ -1,0 +1,24 @@
+{
+  "source_commit": "8392a295e6d34c34af71fab0979ad43c06650b21",
+  "actual_models": false,
+  "scope": "Pure-process/token controls on Oracle; no model imports or inference",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-1020-oracle-aarch64-with-glibc2.39",
+  "started_utc": "2026-11-28T22:54:03.667226+00:00",
+  "phases": [
+    {
+      "script": "check_cancellation.py",
+      "exit_code": 0,
+      "elapsed_seconds": 4.821,
+      "log_sha256": "ddb2dc2d4c81555e4d3a333a48ca63717683f1db44db782e6dc82d5c78d2aa51"
+    },
+    {
+      "script": "check_process_bounds.py",
+      "exit_code": 1,
+      "elapsed_seconds": 3.352,
+      "log_sha256": "8f7c1bee66635507758ecd81cab72056034ad640786860e68a0f0a7c810a7cc9"
+    }
+  ],
+  "finished_utc": "2026-11-28T22:54:11.841302+00:00",
+  "passed": false
+}

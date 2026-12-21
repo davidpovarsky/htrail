@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-28T21:20:32.158853+00:00",
+  "scope": "Preserve owned frozen lab and stop only that idle service after parent authorization",
+  "before": {
+    "production": {
+      "MainPID": "1979963",
+      "Result": "success",
+      "NRestarts": "1",
+      "ControlGroup": "/system.slice/pureline-poc.service",
+      "MemoryCurrent": "1002209280",
+      "CPUUsageNSec": "5321928000",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "lab": {
+      "MainPID": "1943416",
+      "Result": "success",
+      "NRestarts": "0",
+      "ControlGroup": "/system.slice/pureline-acceptance-tcp-v2-recovery-browser.service",
+      "MemoryCurrent": "749838336",
+      "CPUUsageNSec": "92098684000",
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "lab_health": {
+    "status": 200,
+    "body": {
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "ready": true,
+      "runtime_manifest": "9168f129e951fba2c6068478b347b3f089f61f574e8eb962bff2f40d90dc7120",
+      "schema": 1,
+      "timestamp": 1795900832,
+      "nonce_matched": true
+    }
+  },
+  "phase_sha256": {
+    "start.json": "58a22f544fa6ddd8841eae19db8000bd6cecc2603f634669389d6d1422a02ac1",
+    "runtime/runtime-manifest.json": "d7c7392b1fef8109d71a8fc0de7ba443abb2fe37193b4417d83a1d0419cab0d1",
+    "diagnostics/transport-summary.json": "df18a432454ff2f9f0327e593f149095042af3499c3c012a2e628b621cd42893",
+    "diagnostics/transport.json": "a5fe65fc1f09dc21b030c50a83cdc3c308dced4cc177a6a7024a53eda086d77e",
+    "diagnostics/worker-0/image-filter-summary.json": "b70313f20b2e93ee1e27051597f89d25083cf27bc6766d7e3f6b1befe4576904",
+    "diagnostics/worker-1/image-filter-summary.json": "6f0c9b00057b55de80f5cff4f9904a4fdaf1ae9528d93a92367fe4286c98f302"
+  },
+  "config_sha256": "5cb553a4c5844cf0f33026c65a66b4bd7cabb41947abc0a93004fa7a9cf4e22d",
+  "private_stderr_bytes": 0,
+  "stop_exit": 0,
+  "after": {
+    "production": {
+      "MainPID": "1979963",
+      "Result": "success",
+      "NRestarts": "1",
+      "ControlGroup": "/system.slice/pureline-poc.service",
+      "MemoryCurrent": "1002209280",
+      "CPUUsageNSec": "5321928000",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "lab": {
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0",
+      "ControlGroup": "",
+      "MemoryCurrent": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "completed_utc": "2026-11-28T21:20:32.473275+00:00"
+}

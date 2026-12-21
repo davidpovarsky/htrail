@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T12:54:31.603656+00:00",
+  "certificateCount": 1,
+  "certificates": [
+    {
+      "exit": 0,
+      "publicCertificateMetadata": "subject=UID=NA6HPWARQ2, CN=Apple Distribution: David Povarsky (NA6HPWARQ2), OU=NA6HPWARQ2, O=David Povarsky, C=IL\nissuer=CN=Apple Worldwide Developer Relations Certification Authority, OU=G3, O=Apple Inc., C=US\nnotBefore=Sep  7 07:25:01 2026 GMT\nnotAfter=Sep  7 07:25:00 2027 GMT\nsha256 Fingerprint=5A:EF:AF:80:B3:44:41:0A:F7:DA:85:67:8F:CB:19:DE:9A:4B:E6:88:5A:84:66:44:DF:97:4B:1E:E3:8E:BA:4B"
+    }
+  ],
+  "credentialContentsReadOrPrinted": false,
+  "currentUID": 501,
+  "existingProtectedArtifactMetadata": [],
+  "keychainBytes": 36324,
+  "keychainExists": true,
+  "keychainUID": 501,
+  "publicCertificateQueryExit": 0,
+  "schema": 1
+}

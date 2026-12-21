@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "run": "forced-h3-01",
+  "mode": "auto",
+  "inference": false,
+  "scope": "Actual Chromium QUIC carried over private TCP/SSH to Oracle, then actual WireGuard direct-loopback UDP; not public WAN UDP or iOS NE",
+  "started_utc": "2026-11-28T18:40:46.226379+00:00",
+  "browser_exit": 0,
+  "browser": {
+    "schema": 1,
+    "run": "forced-h3-01",
+    "force_h3": true,
+    "certificate_validation": "lab CA SPKI scoped to this isolated process",
+    "ignore_https_errors": false,
+    "origin": "https://example.com/",
+    "attempts": [
+      {
+        "iteration": 0,
+        "started_utc": "2026-11-28T18:40:54.024Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h3",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "performance": {
+          "next_hop_protocol": "h3",
+          "first_byte_ms": 2678.600000023842,
+          "duration_ms": 2859.2000000476837,
+          "dom_content_loaded_ms": 2859.100000023842,
+          "transfer_size": 634
+        },
+        "error": "TimeoutError",
+        "elapsed_ms": 32871.98
+      },
+      {
+        "iteration": 1,
+        "started_utc": "2026-11-28T18:41:26.896Z",
+        "error": "net::ERR_QUIC_PROTOCOL_ERROR",
+        "elapsed_ms": 4020.85
+      }
+    ],
+    "started_utc": "2026-11-28T18:40:53.432Z",
+    "browser_version": "159.0.8154.6",
+    "observed_h3": true,
+    "passed": false,
+    "finished_utc": "2026-11-28T18:41:30.950Z"
+  },
+  "wireguard_health": {
+    "bytes_down": 0,
+    "bytes_up": 0,
+    "errors": 0,
+    "requests": 1,
+    "transport": "wireguard-go-netstack-direct-udp",
+    "udp_datagrams_down": 12,
+    "udp_datagrams_up": 10,
+    "wireguard": {
+      "last_handshake_time_sec": "1795891272",
+      "rx_bytes": "6145",
+      "tx_bytes": "5272"
+    }
+  },
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 2,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 2,
+      "http_request|none|quic|request|none|h3|unknown|none": 2,
+      "http_response|none|quic|response_body|2xx|h3|unknown|none": 2,
+      "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+      "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 1,
+      "tls_established|client|quic|handshake|none|h3|ipv4|le_100ms": 1,
+      "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 1,
+      "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 1,
+      "upstream_reuse|upstream|quic|none|reused|h3|unknown|none": 1
+    },
+    "epoch_id": "77ba702ffe37429d9e64ccedbcc22f68",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 2,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 2,
+          "http_request|none|quic|request|none|h3|unknown|none": 2,
+          "http_response|none|quic|response_body|2xx|h3|unknown|none": 2,
+          "quic_started|client|quic|handshake|none|unknown|unknown|none": 1,
+          "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 1,
+          "tls_established|client|quic|handshake|none|h3|ipv4|le_100ms": 1,
+          "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 1,
+          "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 1,
+          "upstream_reuse|upstream|quic|none|reused|h3|unknown|none": 1
+        },
+        "start_unix": 1795891200
+      }
+    ],
+    "pid": 1586479,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1795891247.0033875,
+    "started_utc": "2026-11-28T18:40:47+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T18:41:31+00:00"
+  },
+  "isolated_processes_stopped": true,
+  "finished_utc": "2026-11-28T18:41:32.149013+00:00"
+}

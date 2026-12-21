@@ -1,0 +1,182 @@
+{
+  "schema": 4,
+  "created_utc": "2026-12-02T15:27:21.619635+00:00",
+  "stage": "same-source-thumbnail-size-amendment-before-new-small-fetches-and-all-predictions",
+  "candidate_predictions": 0,
+  "full_canvas_views_before_amendment": 0,
+  "new_subjects": 0,
+  "old_requested_width": 128,
+  "requested_small_width": 120,
+  "reason": "Publisher returned HTTP400 for128px with its supported-size notice;120px is the nearest advertised standard width to128.",
+  "primary_documentation": "https://www.mediawiki.org/w/index.php?title=Common_thumbnail_sizes&oldid=8661916",
+  "advertised_standard_widths": [
+    20,
+    40,
+    60,
+    120,
+    250,
+    330,
+    500,
+    960,
+    1280,
+    1920,
+    3840
+  ],
+  "policy": "First two retained sources per unchanged stratum use publisher-returned iiurlwidth120 thumbnail URLs; remaining960px successes are reused byte-for-byte. Preserve all128px400 receipts. No subject/label/threshold/allocation change.",
+  "same_source_choices": [
+    {
+      "key": "allow-portrait-p01",
+      "candidate": 0
+    },
+    {
+      "key": "allow-portrait-p02",
+      "candidate": 0
+    },
+    {
+      "key": "allow-fullbody-p01",
+      "candidate": 0
+    },
+    {
+      "key": "allow-fullbody-p01",
+      "candidate": 1
+    },
+    {
+      "key": "allow-fullbody-p02",
+      "candidate": 0
+    },
+    {
+      "key": "allow-fullbody-p02",
+      "candidate": 1
+    },
+    {
+      "key": "allow-group-p01",
+      "candidate": 0
+    },
+    {
+      "key": "allow-group-p02",
+      "candidate": 0
+    },
+    {
+      "key": "allow-illustration-p01",
+      "candidate": 0
+    },
+    {
+      "key": "allow-illustration-p02",
+      "candidate": 0
+    },
+    {
+      "key": "allow-nature-p01",
+      "candidate": 2
+    },
+    {
+      "key": "allow-nature-p02",
+      "candidate": 0
+    },
+    {
+      "key": "allow-object-p02",
+      "candidate": 2
+    },
+    {
+      "key": "allow-object-p03",
+      "candidate": 1
+    },
+    {
+      "key": "block-portrait-p01",
+      "candidate": 0
+    },
+    {
+      "key": "block-portrait-p02",
+      "candidate": 0
+    },
+    {
+      "key": "block-fullbody-p01",
+      "candidate": 0
+    },
+    {
+      "key": "block-fullbody-p01",
+      "candidate": 1
+    },
+    {
+      "key": "block-fullbody-p01",
+      "candidate": 2
+    },
+    {
+      "key": "block-fullbody-p02",
+      "candidate": 0
+    },
+    {
+      "key": "block-fullbody-p02",
+      "candidate": 1
+    },
+    {
+      "key": "block-fullbody-p02",
+      "candidate": 3
+    },
+    {
+      "key": "block-fullbody-p02",
+      "candidate": 4
+    },
+    {
+      "key": "block-group-p01",
+      "candidate": 2
+    },
+    {
+      "key": "block-group-p02",
+      "candidate": 2
+    },
+    {
+      "key": "block-group-p02",
+      "candidate": 3
+    },
+    {
+      "key": "block-illustration-p05",
+      "candidate": 0
+    },
+    {
+      "key": "block-illustration-p06",
+      "candidate": 0
+    },
+    {
+      "key": "block-complex-scene-p03",
+      "candidate": 0
+    },
+    {
+      "key": "block-complex-scene-r02",
+      "candidate": 0
+    }
+  ],
+  "retained400_receipt_sha256": {
+    "allow-portrait-p01-c0-w128.json": "79cf148d46c1bf69510c5f4d04a79d97beec229ef852b07e409df9639fb98f3b",
+    "allow-portrait-p02-c0-w128.json": "8fdf372edfb83cc6497feef25dab23de7148a15a07065637bcfb01fadf011c95",
+    "allow-fullbody-p01-c0-w128.json": "9e267579d9d332365da09495e213a1c55e3fdab4269841f1f48717d6cd1c3a87",
+    "allow-fullbody-p01-c1-w128.json": "a34843b434fd1a73373137f3161da41caf747faf58a2d83b776732027200ded2",
+    "allow-fullbody-p02-c0-w128.json": "a891d3801860c7d3fb03d987768e545ac2a234bea529913ef5df663d76c3ca7c",
+    "allow-fullbody-p02-c1-w128.json": "3a02187e693a46f9b46ecd3f59b55cfc8bd15e9b6d4d450413ac747d1bc66c84",
+    "allow-group-p01-c0-w128.json": "6e3edada5cb0a913aca78f580a3178637d709cdd41bb2bd3221e030cc3d18ae6",
+    "allow-group-p02-c0-w128.json": "edac8aa8c8207e71d055f75493bc32e8a4e1cd174ef00d9f70de6af46cef085f",
+    "allow-illustration-p01-c0-w128.json": "d510c8cc6b92da1927ecabc3a2551e7349e7e35107f0c96f0854aa7aac07201e",
+    "allow-illustration-p02-c0-w128.json": "751fc62257b8fb43643e4e00457a20926cd93f66b4c04938a345de30a1399d0a",
+    "allow-nature-p01-c2-w128.json": "0e272faf87087888df6a642e75ef57ce60b176d38509ab99c2e6440e99a36016",
+    "allow-nature-p02-c0-w128.json": "fc8a7ed13fdd6185602ce76c7c9ef0b767004b9e6adca644d01f58bbd0c5e01a",
+    "allow-object-p02-c2-w128.json": "c0a76a9890c852f12fede2703c90cd0e5189f4767ea14ef3fe31d59dbd5b0dcd",
+    "allow-object-p03-c1-w128.json": "3d35e2d1b59bddd42047f6c7b387db1f0fbcada7e774573f89a562a252cfa3af",
+    "block-portrait-p01-c0-w128.json": "0b2682995f9cdea71f912f7d58bc876f8656e7c8c8f30e0c62fc2fdef48b50c9",
+    "block-portrait-p02-c0-w128.json": "7be74138f1649578524e209fe9835c3ece130ddf21f300db72cbecc54cbfd05e",
+    "block-fullbody-p01-c0-w128.json": "069859cb43284adb9bdc263b3df2ebd9ad8ee1f6bfd070b8960af21cb2e16c01",
+    "block-fullbody-p01-c1-w128.json": "55a3e375a311d0ca90b1352b35e388522f14c3ae938fab67b7dfba0713596992",
+    "block-fullbody-p01-c2-w128.json": "59e73ec2dcf99a730be8568f603945478481c534f30ab70af2eb05ab6f75e01a",
+    "block-fullbody-p02-c0-w128.json": "d3e1cb75302751132a1aceca8cbcd8ab0e166b45723198ccd712d726fd342d9c",
+    "block-fullbody-p02-c1-w128.json": "552da301c759688645782f442119a8a3cb969bfe2d1516a27bc49ba8b7eccf6c",
+    "block-fullbody-p02-c3-w128.json": "728dc2e0472b2af2c47261eca6e140bfd075f1fdba4a396b76c78078d1c901ff",
+    "block-fullbody-p02-c4-w128.json": "e2cd29f2e3943ec2d5e0b6c74430102c2277c3c72f8f1de795f920998f683eed",
+    "block-group-p01-c2-w128.json": "1252dfa366ff09a4158b0e06cc24af4ded91171f957d710a92842a9b7949df50",
+    "block-group-p02-c2-w128.json": "d57de80409cbdbd646277010bf97f8f88a3c93adc7fbf1c25f3d83f713dc0fe6",
+    "block-group-p02-c3-w128.json": "5403fee1f53c74733fed0bb6556f537067508ef85f7976d462e2ff50871e9180",
+    "block-illustration-p05-c0-w128.json": "59ab2ed5944bd708f254973a4e066470f69e555c59278c8aa5500618aa24f3c3",
+    "block-illustration-p06-c0-w128.json": "6521d15aa44480faf5fa5a89d252fd0fd4179c4ca09f08acb59cfc6d81965280",
+    "block-complex-scene-p03-c0-w128.json": "d797726a2fcf20759d78932eaa47d0c3c5f8dbed4fdabcc3144817b9fce5f993",
+    "block-complex-scene-r02-c0-w128.json": "c7f9d20bc7f19472e168947583730ec2fe22abe776e7dcff8201e684f95ffeff"
+  },
+  "aggregate_payload_before_amendment": 38326239,
+  "original_protocol_sha256": "15c1f56068c96cf068b5f6acb6ca4811abd11c9dacd441af35955af9e3368425"
+}

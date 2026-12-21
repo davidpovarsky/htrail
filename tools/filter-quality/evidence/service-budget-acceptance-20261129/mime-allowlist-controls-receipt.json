@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T03:15:14.132096+00:00",
+  "finished_utc": "2026-11-29T03:15:14.418676+00:00",
+  "methods": 8,
+  "returncode": 0,
+  "generator_sha256": "74f68d66c1757fdb88da5c4e3ee1455479d3625fe34ea3171c346dbd20fc1d75",
+  "log_sha256": "edb3227ee4a9203d836f7303a942639a9f4b3a48b319fd17dd0998652e928d01",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "source_only": true
+}

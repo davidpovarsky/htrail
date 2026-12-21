@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T00:00:38.734817+00:00",
+  "MemAvailable_kib": 3243500,
+  "memory_pressure": "some avg10=0.01 avg60=0.49 avg300=0.47 total=4127145672\nfull avg10=0.01 avg60=0.29 avg300=0.27 total=3066843119\n",
+  "cpu_pressure": "some avg10=22.88 avg60=15.88 avg300=12.66 total=87651389721\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "production": "MainPID=2286638\nNRestarts=2\nMemoryCurrent=711020544\nActiveState=active\n",
+  "source_head": "1881ba1823ff5a8e5e5d1e58f5472365cbfcbb8f",
+  "reviewed_plan_sha256": "6259152e55130b949b5d758046e01975bb23ec2f7565f341ef54cc9580453453",
+  "qualification_unit_before": "MainPID=0\nLoadState=not-found\nActiveState=inactive\n",
+  "approved_plan_sha256": "31aa3c24ddd2ca88ccf1d0dc21faa2b8f840558a86b1c88ef7ae7fdd62c74c7a",
+  "only_plan_difference": "prepared_for_review_only:true to false",
+  "cpu_slot": "root-explicit-zero-diagnostic-grant-after-1881-review-2026-11-29T00:00:38.734817+00:00"
+}

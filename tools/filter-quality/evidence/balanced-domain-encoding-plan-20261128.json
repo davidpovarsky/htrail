@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "status": "frozen-before-experimental-text-encoding",
+  "scope": "One exact approved108-prompt bank, experimental files only, no image models",
+  "unit": "pureline-balanced-domain-encode-20261128-01",
+  "uid": 1002,
+  "model_provenance": {
+    "repository": "RuteNL/MobileCLIP2-S2-OpenCLIP-ONNX",
+    "revision": "5ee5cc157edb6159c20e8d72b14a1a59feea3310",
+    "official_reference": "apple/MobileCLIP2-S2@72424e7025436db18f15c3eff6ee8c7c15ad4481"
+  },
+  "files": {
+    "text.onnx": {
+      "path": "/srv/pureline-poc/models/mobileclip/text.onnx",
+      "bytes": 1517435,
+      "sha256": "c7046e2a3c4078fd0b10865f3063bfa8e89c0808de3bd2fcaf89ba0d0a2fe90f"
+    },
+    "text.onnx.data": {
+      "path": "/srv/pureline-poc/models/mobileclip/text.onnx.data",
+      "bytes": 253755392,
+      "sha256": "b0e6225b1a9e8b15b1abedcc430ebb369c9695831c9b0922acf9e83906e03e47"
+    },
+    "tokenizer.json": {
+      "path": "/srv/pureline-poc/models/mobileclip/tokenizer.json",
+      "bytes": 3642035,
+      "sha256": "43d4281659ce30b6aca2c7485944b3d73925bb7f87c7234daf3b6b094a6d618c"
+    },
+    "official_prompt_npz": {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+      "bytes": 8864,
+      "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+    },
+    "native_prompt_json": {
+      "path": "/srv/pureline-poc/quality-20261128/text-parity-controls-20261128-01/MobileCLIP2S2PromptEmbeddings.json",
+      "bytes": 59054,
+      "sha256": "8f411353a134d8c32fd9d6e309bc228481fce5b8dd46e867a864c0f4d139aedf"
+    },
+    "converter": {
+      "path": "/srv/pureline-poc/source/tools/MobileCLIPConversion/convert_mobileclip2_s2.py",
+      "sha256": "8ca2cf1416655a5d1698fb5a9138f5850242a9b813120fa7d6c1a79f2b52e03d"
+    },
+    "proposal": {
+      "path": "/srv/pureline-poc/quality-20261128/balanced-domain-encode-controls-20261128-01/proposal.json",
+      "sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959"
+    }
+  },
+  "classes": [
+    "woman",
+    "man",
+    "uncertain",
+    "notPerson"
+  ],
+  "class_counts": [
+    8,
+    8,
+    5,
+    6
+  ],
+  "prompt_count": 108,
+  "input_contract": [
+    {
+      "name": "input_ids",
+      "onnx_element_type": 7,
+      "shape": [
+        "batch_size",
+        77
+      ]
+    }
+  ],
+  "output_contract": [
+    {
+      "name": "text_embeddings",
+      "onnx_element_type": 1,
+      "shape": [
+        "batch_size",
+        512
+      ]
+    }
+  ],
+  "tokenization": {
+    "source": "Existing pinned tokenizer.json; special-token processor; reject >77 tokens, no truncation, zero-pad to77",
+    "bos": 49406,
+    "eos": 49407,
+    "pad": 0,
+    "dtype": "int64",
+    "batch": 1,
+    "context": 77,
+    "padding_reference": "https://github.com/mlfoundations/open_clip/blob/v3.2.0/src/open_clip/tokenizer.py",
+    "padding_reference_git_blob": "a910e53fce90fe8c4901176314b597eb96e9d21c"
+  },
+  "comparison": {
+    "normalization": "Per-prompt L2, arithmetic float32 class mean, L2 mean; compare every class against officialNPZ and nativeJSON",
+    "minimum_cosine": 0.999999,
+    "maximum_absolute_error": 0.00001,
+    "maximum_rms_error": 0.000001,
+    "all_classes_and_both_references_required": true,
+    "scope_limit": "Original domain must reproduce the qualified original bank; new domains have no image quality acceptance yet."
+  },
+  "resources": {
+    "CPUQuota": "100%",
+    "MemoryHigh": "1G",
+    "MemoryMax": "1536M",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 120,
+    "intra_op_num_threads": 1,
+    "inter_op_num_threads": 1,
+    "execution_mode": "ORT_SEQUENTIAL",
+    "graph_optimization": "ORT_ENABLE_ALL"
+  },
+  "constraints": {
+    "image_calls": 0,
+    "augmented_prompt_count": 81,
+    "approved_total108": true,
+    "prompt_candidates": 1,
+    "additional_variants": 0,
+    "package_installs": 0,
+    "downloads": 0,
+    "active_asset_mutations": 0,
+    "fresh34_calls": 0
+  },
+  "approved_manifest_commit": "02ec373e7e08f6601fd39b190f2d3a9a16bc08e4",
+  "approved_manifest_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+  "original_prompt_count": 27,
+  "domains": [
+    "original",
+    "painting",
+    "drawing",
+    "illustration"
+  ],
+  "aggregation": {
+    "per_prompt": "float32 L2 normalization",
+    "per_domain_class": "float32 arithmetic mean then L2 normalization",
+    "final_class": "Equal arithmetic mean of four normalized domain class vectors then L2 normalization",
+    "domain_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  },
+  "outputs": {
+    "root": "/srv/pureline-poc/quality-20261128/balanced-domain-bank-v1-encoded-20261128-01",
+    "npz": "experimental-balanced-domain-v1.npz",
+    "native_json": "ExperimentalBalancedDomainPromptEmbeddings.json",
+    "diagnostic_vectors": "all-text-and-domain-vectors.npz"
+  }
+}

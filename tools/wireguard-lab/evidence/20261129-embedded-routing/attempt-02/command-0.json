@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"schema\": 1, \"kind\": \"candidate\", \"generation\": \"inline-routing-29-02\", \"unit\": \"pureline-acceptance-inline-routing-29-02.service\", \"phase\": \"/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-02\", \"runtime\": \"/mnt/development/projects/pureline-acceptance-lab-20261128/phases/inline-routing-29-02/runtime\", \"runtime_manifest\": \"a8f19565e6e69cabbcf4e52b5dc56f733b05808ae97ded895b26f31d0fc914d7\", \"base_port\": 18720, \"http3_mode\": \"tcp\", \"config_sha256\": \"f7643334d562b7668f2118ee826ac7abdd73d55f0f6195fede6092c53905d98f\", \"source\": \"b1d17183f626f9647410ed548a4aa278b132a255\", \"cancellation_observer_sha256\": null, \"exit_recorder_sha256\": null, \"cpu_quota_percent\": 150, \"cpu_weight\": 1000, \"memory_max_bytes\": 2147483648, \"memory_high_bytes\": 1610612736, \"oom_score_adjust\": 700, \"oom_policy\": \"stop\", \"started_at\": \"2026-11-29T02:48:40.955062+00:00\"}\n"
+}

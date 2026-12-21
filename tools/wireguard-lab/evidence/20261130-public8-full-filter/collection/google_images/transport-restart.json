@@ -1,0 +1,1 @@
+{"phase": "wkfull29-04-google-images", "processes": {"relay": 12028, "proxy": 12029}, "started_at": "2026-11-30T12:06:13.548763+00:00", "route": "real encrypted WireGuard, framed datagrams over pinned SSH carrier"}

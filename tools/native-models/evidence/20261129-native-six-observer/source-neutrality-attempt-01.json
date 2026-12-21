@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/pureline-native-product-20261128/tools/native-models/check_native_observer_sources.py\", line 118, in <module>\n    with args.output.open(\"x\") as output:\n         ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/mnt/development/projects/pureline-native-product-20261128/tools/native-models/evidence/20261129-native-six-observer/source-neutrality.json'\n",
+  "modelCalls": 0
+}

@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "id": "atomic-fake-store-single-winner",
+      "passed": true,
+      "details": {
+        "fake_contenders": 16,
+        "winners": 1,
+        "keys": 1,
+        "value_bytes": 64,
+        "actual_platform_calls": 0
+      },
+      "elapsed_ms": 3.6102617159485817
+    },
+    {
+      "id": "lost-acknowledgement-and-replay-fail-closed",
+      "passed": true,
+      "details": {
+        "initial_lost_ack_worker_starts": 0,
+        "replay_worker_starts": 0,
+        "claim_resets": 0,
+        "put_calls_per_attempt": 1
+      },
+      "elapsed_ms": 0.10448042303323746
+    },
+    {
+      "id": "explicit-true-acknowledgement-only",
+      "passed": true,
+      "details": {
+        "non_true_acknowledgements_rejected": [
+          "bool",
+          "NoneType",
+          "int",
+          "str",
+          "dict"
+        ]
+      },
+      "elapsed_ms": 0.20448118448257446
+    },
+    {
+      "id": "run-source-model-binding",
+      "passed": true,
+      "details": {
+        "bound_components": [
+          "run",
+          "plan",
+          "source_lock",
+          "model_upload_manifest"
+        ],
+        "invalid_identity_store_calls": 0
+      },
+      "elapsed_ms": 0.12220069766044617
+    },
+    {
+      "id": "claim-before-model-construction-source",
+      "passed": true,
+      "details": {
+        "claim_before_worker": true,
+        "source_identity_before_claim": true,
+        "ready_call_sites": 1,
+        "ephemeral_store_creation_sites": 1,
+        "retry_reset_delete_paths": 0,
+        "enter_model_calls": 0
+      },
+      "elapsed_ms": 87.7586780115962
+    },
+    {
+      "id": "explicit-serialization-no-auto-source",
+      "passed": true,
+      "details": {
+        "serialized": true,
+        "automatic_source_inclusion": false,
+        "configured_retries": 0
+      },
+      "elapsed_ms": 9.783297777175903
+    },
+    {
+      "id": "current-source-gates-imports-policy",
+      "passed": true,
+      "details": {
+        "imports": {
+          "forbidden_imports": [],
+          "sessions": 0,
+          "forwards": 0
+        },
+        "unapproved": {
+          "rejected_before_modal_import": true
+        },
+        "contract": {
+          "only_provider_config_changed": true,
+          "static_unique": 100,
+          "image_requests": 101,
+          "forward_ceiling": 5247
+        }
+      },
+      "elapsed_ms": 217.94088557362556
+    }
+  ],
+  "elapsed_ms": 319.54240519553423,
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "assets_read": 0,
+  "modal_imported": false,
+  "modal_account_calls": 0,
+  "real_preemption_qualification": false,
+  "scope": "Source and fake atomic-store semantics only; no real distributed store or Modal container",
+  "execution": {
+    "unit": "pureline-modal-guard-controls-20261130-01",
+    "started": "2026-11-30T13:37:19.716104+00:00",
+    "ended": "2026-11-30T13:37:20.315489+00:00",
+    "returncode": 0,
+    "post_state": {
+      "MainPID": "0",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "plan_sha256": "18579005928de939b1814386eca3cf0d87189dee99bb4899ec3189c00c641032",
+    "source_lock_sha256": "4d0f658adbb4102fa775544cfc4a60fdc4d8e06bd524e3df270d3f3ac366b87e",
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 134217728,
+    "runtime_max_seconds": 20
+  }
+}

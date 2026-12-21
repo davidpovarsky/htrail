@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "at_utc": "2026-11-28T21:51:06.442313+00:00",
+  "scope": "read-only existing NSG and Internet Gateway metadata",
+  "rows": [
+    {
+      "vnic_sha256": "9edc4c8fbe4a816d8de9833d8ab95819591dcdacf9f02c53c04e9d1c09efd142",
+      "nsgs": [
+        {
+          "id_sha256": "b8ef5f0fa4e73e65a64507e40dd9b6601762bd87faa2941546117fe33b1ecfc0",
+          "rules": [
+            {
+              "direction": "INGRESS",
+              "family": 4,
+              "all_addresses": false,
+              "protocol": "17",
+              "stateless": false,
+              "tcp_destination_ports": null,
+              "udp_destination_ports": {
+                "max": 51820,
+                "min": 51820
+              },
+              "icmp": null
+            }
+          ]
+        }
+      ],
+      "internet_gateways": [
+        {
+          "id_sha256": "00b553af5542b38c1119fc6122936e22757ffebbab8dc60d99924d80320ff3a0",
+          "error": null,
+          "state": "AVAILABLE",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "service": "iaas",
+      "operation": "instances",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "vnicAttachments",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    },
+    {
+      "service": "iaas",
+      "operation": "get_single_resource",
+      "status": 200
+    }
+  ]
+}

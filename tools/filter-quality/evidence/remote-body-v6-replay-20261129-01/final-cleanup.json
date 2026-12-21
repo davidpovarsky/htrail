@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-11-29T02:32:31.378687+00:00",
+  "unit": "pureline-body-v6-replay-20261129-01.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "1",
+    "MemoryPeak": "805498880",
+    "CPUUsageNSec": "693232704000",
+    "ActiveState": "failed",
+    "SubState": "failed"
+  },
+  "cgroup_exists": false,
+  "cgroup_processes": [],
+  "owned_runtime_pids": [],
+  "passed_cleanup": true,
+  "production_after": "MainPID=2286638\nNRestarts=2\nActiveState=active\n"
+}

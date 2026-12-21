@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:15:47.001007+00:00",
+  "passed": true,
+  "actual_addon_hooks": true,
+  "actual_child_processes": true,
+  "actual_models": false,
+  "actual_network": false,
+  "rows": [
+    {
+      "id": "stream-reset-keeps-header-until-terminal-before-immediate-arrival",
+      "capacity": 1,
+      "peak_pool_admitted": 1,
+      "capacity_placeholders": 0,
+      "critical_resource_unblocked": true,
+      "passed": true
+    },
+    {
+      "id": "caller-cancel-keeps-header-until-terminal-before-immediate-arrival",
+      "capacity": 1,
+      "peak_pool_admitted": 1,
+      "capacity_placeholders": 0,
+      "critical_resource_unblocked": true,
+      "passed": true
+    },
+    {
+      "id": "timeout-response-does-not-release-header-before-drain",
+      "passed": true
+    },
+    {
+      "id": "departing-duplicate-permit-is-independent-of-surviving-job",
+      "passed": true
+    },
+    {
+      "id": "disconnect-removes-payload-free-waiters-but-keeps-active-charge",
+      "passed": true
+    },
+    {
+      "id": "close-before-drain-body-settles-deferred-header-and-waiter",
+      "passed": true
+    },
+    {
+      "id": "hard-fallback-frees-header-only-after-old-worker-reaped",
+      "passed": true
+    }
+  ],
+  "finished_utc": "2026-11-29T01:15:47.527639+00:00",
+  "cases": 7,
+  "source_sha256": {
+    "check_header_pool_ownership.py": "4b4f0519c719aee6bf6fa92c05b68e7eeda2d1a9082950fc167aaf0ecae0ff36",
+    "downstream/pureline_addon_candidate.py": "1aab69b066037d4b13bc41d0c480ecc9cf8d9b9f76a7de2b47a3c58aa844251c",
+    "downstream/process_pool.py": "8aa8aa3705b2d89d61fa38ddbfb5bee136557b27d54f01f36d7a1d4537525c58",
+    "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

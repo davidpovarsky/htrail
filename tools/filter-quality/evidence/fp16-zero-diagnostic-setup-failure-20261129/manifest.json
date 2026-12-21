@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "source_commit": "1881ba1823ff5a8e5e5d1e58f5472365cbfcbb8f",
+  "result": "SETUP_FAILURE_MISSING_ISOLATED_ONNX_PATH",
+  "model_sessions": 0,
+  "model_forwards": 0,
+  "files": [
+    {
+      "path": "completion-resource.json",
+      "bytes": 343,
+      "sha256": "4d0f6aff0b926645e5504d1c68dba0102a226b6aff7474750eb0b709c896e320",
+      "source_path": "observed-systemd-unit"
+    },
+    {
+      "path": "inputs/approved-plan.json",
+      "bytes": 3769,
+      "sha256": "31aa3c24ddd2ca88ccf1d0dc21faa2b8f840558a86b1c88ef7ae7fdd62c74c7a",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261128-01/approved-plan.json"
+    },
+    {
+      "path": "inputs/launch-preflight.json",
+      "bytes": 954,
+      "sha256": "83fb150edb6cda306b1dc11a33772848a78cbed3e058c4f784fd17a2c9a537d7",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261128-01/launch-preflight.json"
+    },
+    {
+      "path": "inputs/launch-receipt.json",
+      "bytes": 2347,
+      "sha256": "953b678f055182edcbb22fffaba07f5a06123c6c38afb456f6acce8808745d1d",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261128-01/launch-receipt.json"
+    },
+    {
+      "path": "inputs/source-preflight.json",
+      "bytes": 245,
+      "sha256": "4d85f02a286a94aa043a160c00fdbbc0544516c9f262fd97d83e22e29884b0b9",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-inputs-20261128-01/source-preflight.json"
+    },
+    {
+      "path": "run/runner-receipt.json",
+      "bytes": 1133,
+      "sha256": "e22c29bcce27897399c74dcd231fb19e208d859a4a80e550e6a89e1bed7df2e0",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261128-01/runner-receipt.json"
+    },
+    {
+      "path": "run/static.json",
+      "bytes": 1083,
+      "sha256": "94716f03ace6c29eed3ecca748de295fdb187bb5ef0a0feacba2b431a395f352",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261128-01/static.json"
+    },
+    {
+      "path": "run/static.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261128-01/static.log"
+    }
+  ]
+}

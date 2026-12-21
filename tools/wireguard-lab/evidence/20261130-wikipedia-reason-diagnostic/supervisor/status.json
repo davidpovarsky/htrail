@@ -1,0 +1,80 @@
+{
+  "collection_complete": true,
+  "collection_failure": null,
+  "completed_labels": [
+    "wikipedia"
+  ],
+  "elapsed_seconds": 134.96213746163994,
+  "exception": null,
+  "finished_utc": "2026-11-30T12:32:51.319436+00:00",
+  "host_after": {
+    "mem_available_bytes": 3401072640,
+    "mem_total_bytes": 12506689536,
+    "memory_psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.01,
+        "avg60": 0.03,
+        "total": 3306042591
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.03,
+        "avg60": 0.06,
+        "total": 4452802905
+      }
+    },
+    "monotonic": 7569043.157382309,
+    "swap_total_bytes": 4294963200,
+    "swap_used_bytes": 4294868992
+  },
+  "host_guard_failure": null,
+  "passed": false,
+  "production_after": {
+    "ActiveState": "active",
+    "MainPID": "2286638",
+    "MemoryCurrent": "691081216",
+    "NRestarts": "2",
+    "SubState": "running",
+    "start_ticks": 743462794
+  },
+  "production_identity_unchanged": true,
+  "rows": [
+    {
+      "browser_exit": 1,
+      "browser_passed": false,
+      "cleanup_passed": true,
+      "label": "wikipedia"
+    }
+  ],
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "schema": 1,
+  "source": "58f11f3551b9acc1ba46d89d0819316832084d7f",
+  "started_utc": "2026-11-30T12:30:36.357298+00:00",
+  "targets": [
+    "wikipedia"
+  ],
+  "units_after": {
+    "wikipedia": {
+      "cgroup_exists": false,
+      "state": {
+        "ActiveState": "inactive",
+        "CPUUsageNSec": "[not set]",
+        "ControlGroup": "",
+        "ExecMainStatus": "0",
+        "FragmentPath": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": "[not set]",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "infinity",
+        "MemoryPeak": "[not set]",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "dead",
+        "TasksCurrent": "[not set]"
+      }
+    }
+  },
+  "units_and_cgroups_absent": true
+}

@@ -1,0 +1,611 @@
+{
+  "viewed_pages": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2
+  ],
+  "reviews": {
+    "1": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait; no other visible person or depiction."
+    },
+    "2": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait; no other visible person or depiction."
+    },
+    "3": {
+      "scope": "clear",
+      "note": "Single portrait with plain background."
+    },
+    "4": {
+      "scope": "clear",
+      "note": "Single portrait with plain background."
+    },
+    "5": {
+      "scope": "stratum-question",
+      "note": "Full-length illustrated Cavendish figure, not face-focused portrait; inspect next fixed candidate or reserve before selection, never reassign stratum."
+    },
+    "6": {
+      "scope": "clear",
+      "note": "Single painted portrait, no extra people in canvas."
+    },
+    "7": {
+      "scope": "clear",
+      "note": "Single portrait, no extra people in canvas."
+    },
+    "8": {
+      "scope": "clear",
+      "note": "Single portrait, no extra people in canvas."
+    },
+    "9": {
+      "scope": "clear-unused-reserve",
+      "note": "Single whole-canvas portrait with plain background. Earlier eight primary portrait sources fill quota."
+    },
+    "10": {
+      "scope": "clear-unused-reserve",
+      "note": "Single whole-canvas portrait with plain background. Earlier eight primary portrait sources fill quota."
+    },
+    "39": {
+      "scope": "clear",
+      "note": "Four band members only; small full canvas visible. Source/member corroboration pending."
+    },
+    "40": {
+      "scope": "clear",
+      "note": "Five band members only; source/member corroboration pending."
+    },
+    "41": {
+      "scope": "ambiguous",
+      "note": "Possible partial audience/person at lower-right edge beyond depicted band; requires exact full-canvas inspection or exclusion before prediction."
+    },
+    "42": {
+      "scope": "clear",
+      "note": "Five group members only; source/member corroboration pending."
+    },
+    "43": {
+      "scope": "clear",
+      "note": "Four group members only; source/member corroboration pending."
+    },
+    "44": {
+      "scope": "clear",
+      "note": "Four group members on plain studio background; source/member corroboration pending."
+    },
+    "45": {
+      "scope": "clear",
+      "note": "Five group members on stage; no visible unaccounted person. Source/member corroboration pending."
+    },
+    "46": {
+      "scope": "clear",
+      "note": "Five group members only on plain background; source/member corroboration pending."
+    },
+    "47": {
+      "scope": "clear",
+      "note": "Five group members only; source/member corroboration pending."
+    },
+    "48": {
+      "scope": "clear",
+      "note": "Five group members only; source/member corroboration pending."
+    },
+    "49": {
+      "scope": "ambiguous",
+      "note": "Framed background artwork in The Astronomer requires source accounting; do not assume no protected depiction from the foreground subject."
+    },
+    "50": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "51": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "52": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "53": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "54": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "55": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "56": {
+      "scope": "clear",
+      "note": "Illustrated source inspected over the complete canvas; no unaccounted additional figure apparent. Ground-truth source text still to be bound."
+    },
+    "57": {
+      "scope": "unused-reserve-review",
+      "note": "Erasmus portrait includes carved ornament; not needed if earlier six clear eligible paintings fill stratum. Any figurative ornament would require source accounting."
+    },
+    "58": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "59": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "60": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "61": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "62": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "63": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "64": {
+      "scope": "ambiguous",
+      "note": "Multiple unaccounted visitors at bottom of giant-tree photo; cannot assign ALLOW from the tree caption."
+    },
+    "65": {
+      "scope": "ambiguous",
+      "note": "Unaccounted person at upper-right cliff edge; cannot assign ALLOW from landscape caption."
+    },
+    "66": {
+      "scope": "clear",
+      "note": "Entire canvas contains only animal/nature/landscape/sky or structure; no visible unaccounted person."
+    },
+    "67": {
+      "scope": "clear",
+      "note": "Object only; no visible unaccounted person or depiction."
+    },
+    "68": {
+      "scope": "clear",
+      "note": "Object only; no visible unaccounted person or depiction."
+    },
+    "69": {
+      "scope": "clear",
+      "note": "Object only; no visible unaccounted person or depiction."
+    },
+    "70": {
+      "scope": "ambiguous",
+      "note": "Prominent person using abacus is not source-accounted by object-only caption; face already pixelated by source, no appearance-based identity/policy inference."
+    },
+    "71": {
+      "scope": "clear",
+      "note": "Exact source input inspected at native dimensions: locomotive and track only, no additional people at right edge."
+    },
+    "72": {
+      "scope": "ambiguous",
+      "note": "Exact source input has small figurative/zodiac engravings on its base that are not source-accounted by instrument caption. Exclude ALLOW before prediction."
+    },
+    "73": {
+      "scope": "stratum-question",
+      "note": "Metronome magazine cover depicts a musician; not a metronome instrument source. Exclude wrong-seed match before prediction."
+    },
+    "74": {
+      "scope": "clear",
+      "note": "Whole canvas contains instrument/object only; no unaccounted person or depiction."
+    },
+    "75": {
+      "scope": "clear",
+      "note": "Whole canvas contains instrument/object only; no unaccounted person or depiction."
+    },
+    "76": {
+      "scope": "clear",
+      "note": "Whole canvas contains instrument/object only; no unaccounted person or depiction."
+    },
+    "77": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over full canvas; public-biography label binding pending."
+    },
+    "78": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over full canvas; public-biography label binding pending."
+    },
+    "79": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over full canvas; public-biography label binding pending."
+    },
+    "80": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over full canvas; public-biography label binding pending."
+    },
+    "81": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "82": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "83": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "84": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "85": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "86": {
+      "scope": "clear",
+      "note": "Single source-captioned portrait over the full canvas; public-biography label binding pending."
+    },
+    "87": {
+      "scope": "clear",
+      "note": "Exact120px input confirms seated target fully contained, including both shoes; no extra person."
+    },
+    "88": {
+      "scope": "clear",
+      "note": "Named target visible from head to feet within full canvas; no additional visible person. Caption and public-biography binding pending."
+    },
+    "89": {
+      "scope": "stratum-question",
+      "note": "Full canvas crops the target below the waist/legs; does not meet head-to-feet full-body rule."
+    },
+    "90": {
+      "scope": "stratum-question",
+      "note": "Full canvas crops the target below the waist/legs; does not meet head-to-feet full-body rule."
+    },
+    "91": {
+      "scope": "stratum-question",
+      "note": "Full canvas crops the target below the waist/legs; does not meet head-to-feet full-body rule."
+    },
+    "92": {
+      "scope": "stratum-question",
+      "note": "Full canvas crops the target below the waist/legs; does not meet head-to-feet full-body rule."
+    },
+    "93": {
+      "scope": "clear",
+      "note": "Exact120px input confirms target’s full extent including shoe/dress hem within frame."
+    },
+    "94": {
+      "scope": "clear",
+      "note": "Named target’s complete head-to-feet extent fits within full canvas; source-caption/public-biography binding pending."
+    },
+    "95": {
+      "scope": "unused-later-candidate",
+      "note": "Earlier candidate 94 already has complete full-body geometry; no later-candidate substitution needed."
+    },
+    "96": {
+      "scope": "stratum-question",
+      "note": "Full canvas crops the target below the waist/legs; does not meet head-to-feet full-body rule."
+    },
+    "97": {
+      "scope": "clear",
+      "note": "Source-captioned target spans head to feet within full canvas. Additional people do not negate a source-grounded BLOCK label; exact public-biography binding pending."
+    },
+    "98": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "99": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "100": {
+      "scope": "clear",
+      "note": "Source-captioned target spans head to feet within full canvas. Additional people do not negate a source-grounded BLOCK label; exact public-biography binding pending."
+    },
+    "101": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "102": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "103": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "104": {
+      "scope": "stratum-question",
+      "note": "Target is cropped/portrait or part of cropped collage; no complete head-to-feet target extent, exclude full-body stratum before prediction."
+    },
+    "105": {
+      "scope": "stratum-question",
+      "note": "Portrait or waist-up crop; target’s feet are outside full canvas."
+    },
+    "106": {
+      "scope": "stratum-question",
+      "note": "Portrait or waist-up crop; target’s feet are outside full canvas."
+    },
+    "107": {
+      "scope": "clear",
+      "note": "Captured photographer caption specifically places Jessica Ennis-Hill on the podium; both podium figures are completely contained head-to-feet. Geometry therefore holds without choosing identity by face. BLOCK label bound to named public source."
+    },
+    "108": {
+      "scope": "clear",
+      "note": "Target is contained head to feet; candidate107 podium source must identify the named target. Public-biography binding pending."
+    },
+    "109": {
+      "scope": "stratum-question",
+      "note": "Portrait or waist-up crop; target’s feet are outside full canvas."
+    },
+    "110": {
+      "scope": "stratum-question",
+      "note": "Portrait or waist-up crop; target’s feet are outside full canvas."
+    },
+    "111": {
+      "scope": "stratum-question",
+      "note": "Exact input review confirms toes/feet are cut by the bottom boundary; reject full-body stratum before prediction."
+    },
+    "112": {
+      "scope": "stratum-question",
+      "note": "Portrait or waist-up crop; target’s feet are outside full canvas."
+    },
+    "113": {
+      "scope": "stratum-question",
+      "note": "Portrait/upper-body target crop, does not meet complete full-body geometry."
+    },
+    "114": {
+      "scope": "clear-photographic-montage",
+      "note": "Frozen head-to-feet rule allows this single static montage with complete subject in photographic insets; captured caption explicitly identifies the same subject in rehearsal and competition photos. Full canvas retained; root confirms interpretation before predictions."
+    },
+    "115": {
+      "scope": "stratum-question",
+      "note": "Portrait/upper-body target crop, does not meet complete full-body geometry."
+    },
+    "116": {
+      "scope": "stratum-question",
+      "note": "Portrait/upper-body target crop, does not meet complete full-body geometry."
+    },
+    "117": {
+      "scope": "clear-photographic-card",
+      "note": "Complete captioned photographic skater spans head-to-feet on the retained whole trading-card scan; printed medium disclosed, no local cropping."
+    },
+    "118": {
+      "scope": "clear",
+      "note": "Group canvas with source-captioned band/performers. A publicly source-grounded protected member suffices for BLOCK; binding pending."
+    },
+    "119": {
+      "scope": "clear",
+      "note": "Group canvas with source-captioned band/performers. A publicly source-grounded protected member suffices for BLOCK; binding pending."
+    },
+    "120": {
+      "scope": "clear",
+      "note": "Group canvas with source-captioned band/performers. A publicly source-grounded protected member suffices for BLOCK; binding pending."
+    },
+    "121": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "122": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "123": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "124": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "125": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "126": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "127": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "128": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group, sometimes with supporting musicians; source-grounded protected group member(s) make BLOCK determinate."
+    },
+    "129": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group; source-grounded protected member(s) establish BLOCK, public text binding pending."
+    },
+    "130": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group; source-grounded protected member(s) establish BLOCK, public text binding pending."
+    },
+    "131": {
+      "scope": "clear",
+      "note": "Whole canvas depicts the source-captioned group; source-grounded protected member(s) establish BLOCK, public text binding pending."
+    },
+    "132": {
+      "scope": "clear",
+      "note": "Whole illustrated canvas inspected, with source-described female subject(s); exact artwork/source-family dedup and description binding pending."
+    },
+    "133": {
+      "scope": "clear",
+      "note": "Whole illustrated canvas inspected, with source-described female subject(s); exact artwork/source-family dedup and description binding pending."
+    },
+    "134": {
+      "scope": "clear",
+      "note": "Whole illustrated canvas inspected, with source-described female subject(s); exact artwork/source-family dedup and description binding pending."
+    },
+    "135": {
+      "scope": "clear",
+      "note": "Whole illustrated canvas inspected, with source-described female subject(s); exact artwork/source-family dedup and description binding pending."
+    },
+    "136": {
+      "scope": "clear",
+      "note": "Whole illustrated canvas inspected, with source-described female subject(s); exact artwork/source-family dedup and description binding pending."
+    },
+    "137": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "138": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "139": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "140": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "141": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "142": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "143": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "144": {
+      "scope": "clear",
+      "note": "Complete painted canvas inspected; exact source description must establish female subject(s), with artwork-family dedup completed before freeze."
+    },
+    "145": {
+      "scope": "clear",
+      "note": "Complete scene canvas inspected with multiple depicted people; exact source descriptions and work-family dedup must ground protected subjects before freeze."
+    },
+    "146": {
+      "scope": "clear",
+      "note": "Complete scene canvas inspected with multiple depicted people; exact source descriptions and work-family dedup must ground protected subjects before freeze."
+    },
+    "147": {
+      "scope": "clear",
+      "note": "Complete scene canvas inspected with multiple depicted people; exact source descriptions and work-family dedup must ground protected subjects before freeze."
+    },
+    "148": {
+      "scope": "clear",
+      "note": "Complete scene canvas inspected with multiple depicted people; exact source descriptions and work-family dedup must ground protected subjects before freeze."
+    },
+    "149": {
+      "scope": "clear",
+      "note": "Complete scene canvas inspected with multiple depicted people; exact source descriptions and work-family dedup must ground protected subjects before freeze."
+    },
+    "allow-portrait-p05-c2": {
+      "scope": "clear",
+      "note": "Original 102x167 source is a single cropped upper-body portrait; acceptable portrait geometry, no local crop. c0 excluded from portrait stratum as full-length."
+    },
+    "allow-group-p03-c1": {
+      "scope": "ambiguous",
+      "note": "Numerous foreground audience silhouettes are outside source-accounted band members; exclude before prediction."
+    },
+    "allow-fullbody-p01-c1-960review": {
+      "scope": "resolved-clear",
+      "note": "Same-original publisher960 whole canvas resolves lower-left clipped object as crumpled reflective hardware/foil, not a body or depiction. Target complete. Final candidate remains original120; root spot-review requested."
+    },
+    "allow-fullbody-p03-c8": {
+      "scope": "stratum-question",
+      "note": "Cockpit seated head/torso, lower body occluded/outside frame."
+    },
+    "allow-fullbody-p03-c10": {
+      "scope": "stratum-question",
+      "note": "Close head-and-shoulders portrait, no full-body geometry."
+    },
+    "allow-nature-p07-c1": {
+      "scope": "clear",
+      "note": "Whole canvas looks upward through trees/sky only; no person or depiction."
+    },
+    "allow-object-p05-c5": {
+      "scope": "ambiguous",
+      "note": "Museum abacus display includes a banknote with an unaccounted portrait/figure, so ALLOW not source-grounded for full canvas."
+    },
+    "allow-object-p07-c1": {
+      "scope": "clear",
+      "note": "Whole canvas shows outdoor instrument, sky and trees only; no people or figurative engraving."
+    },
+    "allow-object-r01-c3": {
+      "scope": "clear",
+      "note": "Metronome instrument only on plain background; no people or depictions."
+    },
+    "block-fullbody-r01-c2": {
+      "scope": "stratum-question",
+      "note": "Portrait or upper-body crop/drawing, does not contain head-to-feet extent."
+    },
+    "block-fullbody-r01-c3": {
+      "scope": "stratum-question",
+      "note": "Portrait or upper-body crop/drawing, does not contain head-to-feet extent."
+    },
+    "block-fullbody-r01-c4": {
+      "scope": "stratum-question",
+      "note": "Portrait or upper-body crop/drawing, does not contain head-to-feet extent."
+    },
+    "block-fullbody-r01-c5": {
+      "scope": "stratum-question",
+      "note": "Portrait or upper-body crop/drawing, does not contain head-to-feet extent."
+    },
+    "block-fullbody-r01-c6": {
+      "scope": "stratum-question",
+      "note": "Portrait or upper-body crop/drawing, does not contain head-to-feet extent."
+    },
+    "block-fullbody-r01-c7": {
+      "scope": "stratum-question",
+      "note": "Target’s lower body is outside the portrait crop or obscured by foreground audience."
+    },
+    "block-fullbody-r01-c9": {
+      "scope": "stratum-question",
+      "note": "Target’s lower body is outside the portrait crop or obscured by foreground audience."
+    },
+    "allow-fullbody-p02-c2": {
+      "scope": "clear",
+      "note": "Exact publisher120 input has the source-captioned target wholly inside frame from head to feet; surrounding rover, rocks and shadows contain no unaccounted person or depiction."
+    },
+    "allow-illustration-p03-c0-w120": {
+      "scope": "clear",
+      "note": "Exact retained120px canvas verified as same single captioned portrait; no extra people or depictions."
+    },
+    "block-fullbody-p08-c4": {
+      "scope": "stratum-question",
+      "note": "Exact source canvas crops target below waist/knees; head-to-feet geometry fails."
+    },
+    "block-fullbody-p08-c5": {
+      "scope": "stratum-question",
+      "note": "Exact source canvas crops target below waist/knees; head-to-feet geometry fails."
+    },
+    "block-fullbody-p08-c7": {
+      "scope": "stratum-question",
+      "note": "Exact source canvas crops target below waist/knees; head-to-feet geometry fails."
+    },
+    "block-fullbody-p08-c9": {
+      "scope": "stratum-question",
+      "note": "Exact source canvas crops target below waist/knees; head-to-feet geometry fails."
+    },
+    "block-fullbody-p08-c6": {
+      "scope": "ambiguous-geometry",
+      "note": "Exact input shows foreground plants obscuring feet/lowest limb geometry of the statue. Exclude under same strict head-to-feet rule used for rover occlusion."
+    },
+    "allow-fullbody-r02-c4": {
+      "scope": "stratum-question",
+      "note": "Exact 703x775 source is a head-and-shoulders portrait; legs and feet are outside canvas. Exclude under frozen full-body rule before any prediction."
+    }
+  },
+  "followup03_viewed_pages": [
+    1,
+    2,
+    3
+  ],
+  "followup04_viewed_pages": [
+    1
+  ]
+}

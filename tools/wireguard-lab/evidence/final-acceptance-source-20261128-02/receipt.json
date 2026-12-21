@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scope": "Pure synthetic source controls only; no model sessions, image forwards, network requests or service starts",
+  "started_utc": "2026-11-29T00:24:47.283372+00:00",
+  "source_base": "133fc026438286a0e981b0dee1c22fcb10a23c48",
+  "source_files": [
+    {
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "7632f74d5372105b24cd3b55129026bf64733967ccb28016be0438d245d5c530"
+    },
+    {
+      "path": "tools/wireguard-lab/check_lab_host_guard.py",
+      "sha256": "4d3ae969f56a44f23c02afda2c718372d41430d319ce561de5b2508c78723944"
+    },
+    {
+      "path": "tools/wireguard-lab/final_acceptance_contract.py",
+      "sha256": "2747b1dfff240fd90b5fb17e4e53b0d22ffee073f6b2f4bd43474bcdd71f3f6d"
+    },
+    {
+      "path": "tools/wireguard-lab/check_final_acceptance_contract.py",
+      "sha256": "4ea5449f2349e616a4fdd2cd26252898b7ce508e42c26ce0f2090ac7a43113e4"
+    },
+    {
+      "path": "tools/wireguard-lab/check_final_acceptance_runner.py",
+      "sha256": "7dd292016755feda7551a5bacfed44f917e65083e6f1182186694569ae072d12"
+    },
+    {
+      "path": "tools/wireguard-lab/lab_cancellation_observer.py",
+      "sha256": "4ffe65342b25a9b1de789bf69565177530162aa18065022bbb800eddf571d2ae"
+    },
+    {
+      "path": "tools/wireguard-lab/lab_unit_exit.py",
+      "sha256": "b7b866b87bf4ff0151b4c40cd0b43a49bb2335fd9ff4a0d767d0a76c4d5e8946"
+    },
+    {
+      "path": "tools/wireguard-lab/final_cancellation_control.cjs",
+      "sha256": "35cf095cd72f8c1e38432c5bf23fbae711cfff1afbe3ba44685bac7b81bef457"
+    },
+    {
+      "path": "tools/wireguard-lab/run_final_acceptance.py",
+      "sha256": "5c0969177a47e823ab7d59798cc401084721db8870d93b692e747bb5cd9bf071"
+    },
+    {
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "26c361d23ded0e21b520bb8e66bbc558bc55c7861b41cab3fb4d20469eabe445"
+    },
+    {
+      "path": "tools/wireguard-lab/h2_load_acceptance.cjs",
+      "sha256": "182449415bd456b9d18054f1e4ad065ea83b64f89889e8c21d1c71aa5991d067"
+    },
+    {
+      "path": "tools/wireguard-lab/native_stability_soak.cjs",
+      "sha256": "7575143ea1be804262bae1f986619ccefc3c2ebd30caf43d1b21c05c831affda"
+    },
+    {
+      "path": "docs/validation/FINAL_ISOLATED_ACCEPTANCE_PROTOCOL_2026-11-28.md",
+      "sha256": "f0a54166e95547efe424ae495da9883e2e81ce269f11d9374fccfffaf99ccce8"
+    }
+  ],
+  "configuration_contract": {
+    "path": "/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml",
+    "sha256": "8198c25521d3064a636215cf399a000dd4dd6030b91f463221d8ba609bc6d4eb",
+    "inspection_seconds": 18,
+    "queue_wait_seconds": 54,
+    "workers": 2,
+    "body_bytes": 4194304,
+    "header_capacity": 10
+  },
+  "tests_expected": 37,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "check_lab_host_guard",
+        "check_final_acceptance_contract",
+        "check_final_acceptance_runner"
+      ],
+      "returncode": 1,
+      "log": "tools/wireguard-lab/evidence/final-acceptance-source-20261128-02/control-0.log",
+      "log_sha256": "0729650d084aab8800ef6b16a740e22821245f4ef0a1d718a762252d8e747f5e"
+    }
+  ],
+  "passed": false,
+  "finished_utc": "2026-11-29T00:24:47.582613+00:00",
+  "python_syntax_passed": true
+}

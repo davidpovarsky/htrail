@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "erf_node": "/visual/trunk/stem/stem.0/act/Erf",
+      "original_group_sha256": "8cf195bdcd295d86a8164d58879351c0788c0ab7febd45aa83d5700a33ef7c05",
+      "source_boundary": {
+        "origin": "/visual/trunk/stem/stem.0/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stem/stem.1/act/Erf",
+      "original_group_sha256": "b9516410aa6cbbedcf54d74fc3e8dcf57ffb3d1fb337d9512e3660c595222453",
+      "source_boundary": {
+        "origin": "/visual/trunk/stem/stem.1/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stem/stem.2/act/Erf",
+      "original_group_sha256": "b64b8288d77ea6082405e6ee1cea18929b3724afb3d2b8d6a3b769b948c313df",
+      "source_boundary": {
+        "origin": "/visual/trunk/stem/stem.2/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.0/blocks/blocks.0/mlp/act/Erf",
+      "original_group_sha256": "1af323a8f042350401505adad98ed6f1447bec05d6c4b0b2277f356381d62aa2",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.0/blocks/blocks.0/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.0/blocks/blocks.1/mlp/act/Erf",
+      "original_group_sha256": "ac05c9ca4cb7e694e3612cbf394d158c0cfa6bf57c1dc62c3e3c45acaa41b9bd",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.0/blocks/blocks.1/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.0/blocks/blocks.2/mlp/act/Erf",
+      "original_group_sha256": "995175872777900c8255a596d03bdc25cf3bde1c64743edebbe0114de36e80af",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.0/blocks/blocks.2/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.0/blocks/blocks.3/mlp/act/Erf",
+      "original_group_sha256": "79659bf07210387862d30132c4b863c37f64ce0ea1ce34cdfe44c3af425478b8",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.0/blocks/blocks.3/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/downsample/proj/proj.0/act/Erf",
+      "original_group_sha256": "31e36afb4d4b7b8fcb716b6918384cdf483c34f2438d4f5d3705e46c0d8de64f",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/downsample/proj/proj.0/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/downsample/proj/proj.1/act/Erf",
+      "original_group_sha256": "4180686164fdab4377f7b50aa6930d9f657caf37da191f22c9892573b2500dd7",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/downsample/proj/proj.1/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.0/mlp/act/Erf",
+      "original_group_sha256": "8f67e2ff5334ec84d83bdc7ddbf3bd44d47c2aa51ce4224c379bbbf19366da29",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.0/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.1/mlp/act/Erf",
+      "original_group_sha256": "9ef41e79ec82baf34b5e7a33a50a264b504cd10a44570816efa4323ad3621e69",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.1/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.2/mlp/act/Erf",
+      "original_group_sha256": "f02534eb027c7d35c4f46631d72def1fa9a8c09c774f2a4ccdc951e81c65091a",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.2/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.3/mlp/act/Erf",
+      "original_group_sha256": "df225c516b9c6623ba30ef9964d1081acd71d731d6146c578d4ae8526c7b5256",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.3/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.4/mlp/act/Erf",
+      "original_group_sha256": "34b76435903e6a779ea014638323502e7ae853d0e713560a7f612a4c40252ff4",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.4/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.5/mlp/act/Erf",
+      "original_group_sha256": "ca60e7c2146f51598e7925c97f567773a22f4b65bd204f9123c6fb1299444cd0",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.5/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.6/mlp/act/Erf",
+      "original_group_sha256": "31f46bb68cc68a04bac575442b8e73973064c01d54cf33677549216ca490c3ec",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.6/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.7/mlp/act/Erf",
+      "original_group_sha256": "7cc2e909832f058009fb17a4f1c5854af4581d63e891ce700fb6e47cfd42db85",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.7/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.8/mlp/act/Erf",
+      "original_group_sha256": "b31754cfda548465f31313693d2d7797f3d3bdee5b1783460b86f18aee02a96a",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.8/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.9/mlp/act/Erf",
+      "original_group_sha256": "fad0d7453e0cc22636a31c05f0c57e3103f5dc9e9dc96690f3130c6833960303",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.9/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.10/mlp/act/Erf",
+      "original_group_sha256": "1302b2a3f81458cff1cf10a6dc408af8ed4a27a49c92b705ca03c85f33c139a2",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.10/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.1/blocks/blocks.11/mlp/act/Erf",
+      "original_group_sha256": "2a9efeff999d1d90a58d32cf23f28873d6f1728c5f5f61ff3ee545151c0c4ee5",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.1/blocks/blocks.11/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/downsample/proj/proj.0/act/Erf",
+      "original_group_sha256": "dcb6d32a03908d868c63ecbcdbe6ea3e9655da22f72b82baa34f465bb5ae4b0c",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/downsample/proj/proj.0/se/Mul_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/downsample/proj/proj.1/act/Erf",
+      "original_group_sha256": "4bfe822cd3b134983c67a9a109705700220b0ba2e0e8b5c5d7216f0aaf7970e9",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/downsample/proj/proj.1/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.0/mlp/act/Erf",
+      "original_group_sha256": "33be61506ff8ceaa628284c66996aa975b3193497d717676359e7b2812e250f5",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.0/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.1/mlp/act/Erf",
+      "original_group_sha256": "2891bb65c7510fc8a83f918c8fc2a2d97779b99700d08c9e896aef640c3af71a",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.1/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.2/mlp/act/Erf",
+      "original_group_sha256": "89fcae066cac108666512ae3fef5a79997102dd9cf8081c564931cea75e43268",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.2/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.3/mlp/act/Erf",
+      "original_group_sha256": "12efdce8e5ef543f663bee3eb7a702ce9fb2993588a22448faedb643cc7a79ed",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.3/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.4/mlp/act/Erf",
+      "original_group_sha256": "5f406f8274f27c769734978dfd2985b55e11f6ac0825ae6e422324d5bea328a3",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.4/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.5/mlp/act/Erf",
+      "original_group_sha256": "6146fa8456b9c54d5acb09517977d5b9da40610d2d61f0c33e21160102d55616",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.5/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.6/mlp/act/Erf",
+      "original_group_sha256": "001aca095625c32cc1e9c979fe2358f1724782b80e1ea5af30f0c89e84801ca9",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.6/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.7/mlp/act/Erf",
+      "original_group_sha256": "28f71b8d349aa108e6b83418af5889d413e29c29936cd33bc483f9ec97c0f847",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.7/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.8/mlp/act/Erf",
+      "original_group_sha256": "3ca5b4e3ecf728addcea2541f2a51cc443ceec473bc1a41ce3bfcdb138ffb911",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.8/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.9/mlp/act/Erf",
+      "original_group_sha256": "ad1563d89ac74fcbfaa3cbd5f45bb60d5283ec8b86255a7e52949d8b13564313",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.9/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.10/mlp/act/Erf",
+      "original_group_sha256": "9784686265f0409c185a6337673bbeeaf2c315f284994d6dde774088e787b76e",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.10/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.11/mlp/act/Erf",
+      "original_group_sha256": "2ef86c8fbaa22a861bcdbb5190957519922002f40729d5e26755b50d4c187222",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.11/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.12/mlp/act/Erf",
+      "original_group_sha256": "8faac5ef85c6ab144f23754ebf49676182abb1dcc9b77a0074d067394a4be105",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.12/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.13/mlp/act/Erf",
+      "original_group_sha256": "b447d7b3fa65b6e80f7837b0a221b3db29f2dda362c90255bc2275e8b6793107",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.13/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.14/mlp/act/Erf",
+      "original_group_sha256": "56bcb756a6e4b328472e0588a2225d89028d42a35e917e9ed43028a58d1d0233",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.14/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.15/mlp/act/Erf",
+      "original_group_sha256": "f14c15f03b5bc8cede630216afb6151163db9a61a381f6ab7a0e1f4b4c4747b5",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.15/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.16/mlp/act/Erf",
+      "original_group_sha256": "f1078647559eb4879da5dd33edfb91fd474b5644a4fb3ba6ae1513c417e9fc5e",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.16/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.17/mlp/act/Erf",
+      "original_group_sha256": "917fe9296e47fde899e4da7b9211b65cd1bc8ce33cd5225f1e21b31266946809",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.17/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.18/mlp/act/Erf",
+      "original_group_sha256": "a009725937612c7636bde03603eb73f3404f8b987e288696f79052ea0e4aefbe",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.18/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.19/mlp/act/Erf",
+      "original_group_sha256": "13bb88ff8dd2d2df38c9843df1ee31c738e46ba6ac35349aa73afe4036bfe567",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.19/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.20/mlp/act/Erf",
+      "original_group_sha256": "d255a76c17da1a41e165420c29b65e25f7756066d00cc6b1fb6804034107a418",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.20/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.21/mlp/act/Erf",
+      "original_group_sha256": "96ddf7a78f2452aad7712b123ca81c0fac54255035fc8764e89b35a39b98ae69",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.21/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.22/mlp/act/Erf",
+      "original_group_sha256": "0ee52365bca1134eaf58e91983c1a7486145ad99bc5728688917d34ef75e33fe",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.22/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.2/blocks/blocks.23/mlp/act/Erf",
+      "original_group_sha256": "a0b3118457e5b711083c64f5035f80b2f713b93b2e9099d9b84e55c197203b27",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.2/blocks/blocks.23/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/downsample/proj/proj.0/act/Erf",
+      "original_group_sha256": "e71276af65b4c4ad99194a9ff66d66d5ef23ba3fd61745906ad58d0966795c57",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/downsample/proj/proj.0/se/Mul_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/downsample/proj/proj.1/act/Erf",
+      "original_group_sha256": "25074407b380b5acabccb7207bf1f914118b2b21db543210a8867102023c18a9",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/downsample/proj/proj.1/reparam_conv/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/blocks/blocks.0/mlp/act/Erf",
+      "original_group_sha256": "40c29210a6af87aaf823a63c720d15db6e67f5db6a4d431e41aa38f175f5cfc9",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/blocks/blocks.0/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/blocks/blocks.1/mlp/act/Erf",
+      "original_group_sha256": "aca79eb55f62f611731c27a25e58fc6fc0f4d37c90d3e0bc5dc22cd4ef2a4612",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/blocks/blocks.1/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/blocks/blocks.2/mlp/act/Erf",
+      "original_group_sha256": "d3f14852dd8775c75a3267d8bab56e7649f661bca5dc1d38b09e52a5e9bce35e",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/blocks/blocks.2/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/stages.3/blocks/blocks.3/mlp/act/Erf",
+      "original_group_sha256": "861be7056ebbbb5acfc1cd21c238d7fe6dec78242ae25b1322817ebb15a094e2",
+      "source_boundary": {
+        "origin": "/visual/trunk/stages.3/blocks/blocks.3/mlp/fc1/Conv_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    },
+    {
+      "erf_node": "/visual/trunk/final_conv/act/Erf",
+      "original_group_sha256": "d6946dbb5acded44da8f3729299c3a7a352233593bec27cf4dc9ed6a33315419",
+      "source_boundary": {
+        "origin": "/visual/trunk/final_conv/se/Mul_output_0",
+        "casts": [
+          {
+            "from": 10,
+            "to": 1
+          }
+        ]
+      },
+      "all_arithmetic_inputs_outputs_float32": true,
+      "original_scalar_constants_preserved": true,
+      "internal_half_round_trips": 0
+    }
+  ],
+  "group_count": 54,
+  "all_original_gelu_activations_float32": true,
+  "model_sessions": 0,
+  "model_calls": 0
+}

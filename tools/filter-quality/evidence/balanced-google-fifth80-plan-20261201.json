@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-12-01T00:25:47.832727+00:00",
+  "base_sha": "17cca9fd3de136a025fc317417909fac670e469f",
+  "repo": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167",
+  "runtime_root": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201",
+  "classifier_source": "/mnt/development/projects/agent-workspaces/pureline-resume-20261201/Vendor/AI-Image-Classifier",
+  "candidate": {
+    "npz_path": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz",
+    "npz_sha256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+    "original_npz_path": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz",
+    "original_npz_sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "manifest_sha256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+    "identity": "experimental-balanced-domain-bank-v1:sha256:228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959:equal-domain-mean-v1"
+  },
+  "corpus": {
+    "path": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/corpus/fifth80/freeze-02/manifest.json",
+    "data_root": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/corpus/fifth80/freeze-02",
+    "sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0"
+  },
+  "rows": [
+    {
+      "id": "fifth-01",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-01.jpg",
+      "bytes": 16045,
+      "sha256": "c01b462a50bb5b4e3c0b60c5697b73716068f4c85b8ef5f55b33ffa9ffc34632"
+    },
+    {
+      "id": "fifth-02",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-02.jpg",
+      "bytes": 14597,
+      "sha256": "e2173ce07acdcce00ba37337442d62914aeaf667ba6e5f9b29909ce785a94b8b"
+    },
+    {
+      "id": "fifth-03",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-03.jpg",
+      "bytes": 310113,
+      "sha256": "866e103a2a155dbcaa612a42442e25d8fd9bf600c5d3c395e05b452243fbe70b"
+    },
+    {
+      "id": "fifth-04",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-04.jpg",
+      "bytes": 120287,
+      "sha256": "67a91be74b2efee8b87a1584d72b6fca1f7d16b8b10246f2b01240ea75d19f44"
+    },
+    {
+      "id": "fifth-05",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-05.jpg",
+      "bytes": 109230,
+      "sha256": "67183575a8263d477311005230767ee74f44fd2fe1eccd52d0309290f6c413b3"
+    },
+    {
+      "id": "fifth-06",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-06.jpg",
+      "bytes": 143183,
+      "sha256": "5e85d357c518593347ba9e28b12480c70d19fb366aac341edb43f7bf88b9dbd6"
+    },
+    {
+      "id": "fifth-07",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-07.jpg",
+      "bytes": 277786,
+      "sha256": "442bf6e850fd710ad0dcff621abbec807ea356d2b2b95db96c5e0ee0d7f54f35"
+    },
+    {
+      "id": "fifth-08",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-08.jpg",
+      "bytes": 258355,
+      "sha256": "b72271a17538fc2a88317684aebcf8711315ead41a8a7fa060d6609a4e9278bf"
+    },
+    {
+      "id": "fifth-09",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-09.jpg",
+      "bytes": 214594,
+      "sha256": "766b5b0b96f1482f243127811c5c907a077fbc95d3f12e0a1e085831c6198be6"
+    },
+    {
+      "id": "fifth-10",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-10.jpg",
+      "bytes": 14934,
+      "sha256": "b82b8f533f410a9c2c45548c00d25798a90f979a142395a0db4f5715a83732af"
+    },
+    {
+      "id": "fifth-11",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-11.jpg",
+      "bytes": 27665,
+      "sha256": "9d691ec89bf87f233f667047d5ca8d09ca3abbc146ecb091a75321b29e6706d5"
+    },
+    {
+      "id": "fifth-12",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-12.jpg",
+      "bytes": 327381,
+      "sha256": "df2251b29fb914b3cad5c81eaf8b69b6aa6b64332dfb2628ddb52773115ad900"
+    },
+    {
+      "id": "fifth-13",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-13.jpg",
+      "bytes": 236563,
+      "sha256": "6985716fb9ce3a1cc73e073906ee834258c1cdeafa7b140ef139a33cae08eddd"
+    },
+    {
+      "id": "fifth-14",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-14.jpg",
+      "bytes": 134629,
+      "sha256": "90567a322e22d21ced40089b64640a0ea558f8ec106670be1aa8b0fbe703e485"
+    },
+    {
+      "id": "fifth-15",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-15.jpg",
+      "bytes": 26379,
+      "sha256": "96a7b0bc1b84c533619bdfc096e9adce7cd7b9d68c9d083a0013d5a9f52f36c1"
+    },
+    {
+      "id": "fifth-16",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-16.jpg",
+      "bytes": 29508,
+      "sha256": "50fefc82170f926b39117789355eec995358a863780bc794db4764559d4fdaba"
+    },
+    {
+      "id": "fifth-17",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-17.jpg",
+      "bytes": 159994,
+      "sha256": "10f5eba5681949448bed6994ec9d0b5a1abae119f2ac060ed4a6927e0ad708c5"
+    },
+    {
+      "id": "fifth-18",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-18.jpg",
+      "bytes": 248436,
+      "sha256": "7d24af83514604eaa7b5bf0748d7d08319f207eae56671259c0bc8ad6679a9e8"
+    },
+    {
+      "id": "fifth-19",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "images/fifth-19.png",
+      "bytes": 163913,
+      "sha256": "a20f6288e8d9e6de6eb3335d1065419c217dea1e90c64c5c5583477baacbfad0"
+    },
+    {
+      "id": "fifth-20",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-20.jpg",
+      "bytes": 76619,
+      "sha256": "fdc32c3d2da0ea9f9fec6558f9b97c767e71da63a418b9b1d88cdb950f904539"
+    },
+    {
+      "id": "fifth-21",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-21.jpg",
+      "bytes": 26413,
+      "sha256": "4d2bc0d1e58507d1ede3154eb74d7c51718c68a0305428190730840d0333c048"
+    },
+    {
+      "id": "fifth-22",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-22.jpg",
+      "bytes": 12938,
+      "sha256": "5ab853e61a93d11f92de80c21429044b7adfeb0ab77179aaec15304e1e735ac4"
+    },
+    {
+      "id": "fifth-23",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-23.jpg",
+      "bytes": 297342,
+      "sha256": "9a5b9202a08d1c0d75918dc4b5047a8e2f06856aff12a29d4c27abbed68814b0"
+    },
+    {
+      "id": "fifth-24",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-24.jpg",
+      "bytes": 379390,
+      "sha256": "68c831d795c3bba268168b9c3effb8fb15f0c4fedd79e20fc7bfd64a16295873"
+    },
+    {
+      "id": "fifth-25",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-25.jpg",
+      "bytes": 414913,
+      "sha256": "843bfa19d03d90bdb66ca02e7acd6b65dd97b1d36b289d418f4558fa086d6a0a"
+    },
+    {
+      "id": "fifth-26",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-26.jpg",
+      "bytes": 233464,
+      "sha256": "876f5cef705c9223046a934bfddc65deafa702033e9dfe87a30a5d71bb181b34"
+    },
+    {
+      "id": "fifth-27",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-27.jpg",
+      "bytes": 19739,
+      "sha256": "40b13e8f523a54a67ff05f01fd0dffc15587c69ab7d174e2a4a882012b9cf03b"
+    },
+    {
+      "id": "fifth-28",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-28.jpg",
+      "bytes": 11723,
+      "sha256": "32991bc2cf3ba10a7e6f09c94e25f7673ce66e9ffb924518dc8df499dbe5c0f2"
+    },
+    {
+      "id": "fifth-29",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-29.jpg",
+      "bytes": 223295,
+      "sha256": "b370324b37fb8b533a02371e84435329f6e1ea5038797d0f5ba04a421e272a04"
+    },
+    {
+      "id": "fifth-30",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-30.jpg",
+      "bytes": 261398,
+      "sha256": "ca3b8cd853837e4db7208e74243b7c120e82bff5f5b27463dc864ba3d07bf316"
+    },
+    {
+      "id": "fifth-31",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-31.jpg",
+      "bytes": 244963,
+      "sha256": "f71ffe65eb68d1cf47ab98fcb321f960ff8e645670a491135520634670ed0536"
+    },
+    {
+      "id": "fifth-32",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-32.jpg",
+      "bytes": 202493,
+      "sha256": "dfd9ca6f9896af60329fa87a47ce0d2dbefe4e457514983facb7ddb513a045b7"
+    },
+    {
+      "id": "fifth-33",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-33.jpg",
+      "bytes": 59893,
+      "sha256": "d6f98e13de45a0ec532804d569070d12dbffa9d5a566f6531b0218f72ea8c42d"
+    },
+    {
+      "id": "fifth-34",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "images/fifth-34.png",
+      "bytes": 32655,
+      "sha256": "890a04ed6310c6b3ec2d577b09d61eeaec2d165d948ab16a05aff9bd707078bf"
+    },
+    {
+      "id": "fifth-35",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-35.jpg",
+      "bytes": 17769,
+      "sha256": "86f272eca3c377a943bd84f2af12743f900a3853989fde8b5f5eac5cdea7437a"
+    },
+    {
+      "id": "fifth-36",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "images/fifth-36.png",
+      "bytes": 838832,
+      "sha256": "92282196542ad130087fc027bfee8ec431853fea47d9dc4480fdc7b49669a832"
+    },
+    {
+      "id": "fifth-37",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-37.jpg",
+      "bytes": 151025,
+      "sha256": "099c273feff4b6b88d29e6b928afd434071d8bb645c279b0bcdb803db1528047"
+    },
+    {
+      "id": "fifth-38",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "images/fifth-38.png",
+      "bytes": 799874,
+      "sha256": "677704a94bab57276053407a417c0f875cea5c97c467d33deb0ea5f1d9fce127"
+    },
+    {
+      "id": "fifth-39",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-39.jpg",
+      "bytes": 328175,
+      "sha256": "4b627ef4e18697a13e990261dcbdc31d02b3e9d367ceb86f985660ad46b5c872"
+    },
+    {
+      "id": "fifth-40",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fifth-40.jpg",
+      "bytes": 76435,
+      "sha256": "83b802185168dc8808a1f43d50b0e56802d129ef4c2324da482a2eaa830d8faa"
+    },
+    {
+      "id": "fifth-41",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-41.jpg",
+      "bytes": 15918,
+      "sha256": "5c885c7e251b227ccb72371f44440eb98ba8c4cad1c2dc6b3974998f61c3ec0f"
+    },
+    {
+      "id": "fifth-42",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-42.jpg",
+      "bytes": 22201,
+      "sha256": "22a031480151dc05ba72f28f0c4656639e0ebfec2a37985e38fd9a7d29cb8ee2"
+    },
+    {
+      "id": "fifth-43",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-43.jpg",
+      "bytes": 134431,
+      "sha256": "18853cc76f3b5be1558b474ed607193e8ff88d1b0316f07bc0d0c475031d22b4"
+    },
+    {
+      "id": "fifth-44",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-44.jpg",
+      "bytes": 382348,
+      "sha256": "23536f02ed9478a3ef82d94d2d9c4fa00f62d785e6598e3b3d71059769244627"
+    },
+    {
+      "id": "fifth-45",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-45.jpg",
+      "bytes": 311692,
+      "sha256": "f669537681d9d425658d8728eeec70f94fe6c839f1539db32e8fabb4c4e90f47"
+    },
+    {
+      "id": "fifth-46",
+      "expected": "block",
+      "mime": "image/png",
+      "path": "images/fifth-46.png",
+      "bytes": 686017,
+      "sha256": "df42ca115b0e83594c5c223055d3fc40f8b0596d1bdcaeb2e829b14250ccae58"
+    },
+    {
+      "id": "fifth-47",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-47.jpg",
+      "bytes": 258373,
+      "sha256": "825bd5bafb348ef9f81493dad43490be7b65d54d35d296369efd047122c1cea5"
+    },
+    {
+      "id": "fifth-48",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-48.jpg",
+      "bytes": 7824,
+      "sha256": "91c4fc2b6b508d399cc2163a2d502dba8201940235498f0c34e714d7994315f7"
+    },
+    {
+      "id": "fifth-49",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-49.jpg",
+      "bytes": 143149,
+      "sha256": "0f9dc7e2f2af0ccc6bbffca6d017ec97c465727ecc7ef347cabe54eca59291bd"
+    },
+    {
+      "id": "fifth-50",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-50.jpg",
+      "bytes": 10050,
+      "sha256": "2f8028310c307f690925e7843862e8e43e72ee7c358fe6c81cffca2e81983cbf"
+    },
+    {
+      "id": "fifth-51",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-51.jpg",
+      "bytes": 20598,
+      "sha256": "9c01a4d3d1d732d8b6f358548886aca40803f5a4280134b4137ded4a17ee370f"
+    },
+    {
+      "id": "fifth-52",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-52.jpg",
+      "bytes": 402827,
+      "sha256": "eef0271c3f419ff75a2251421d85a45e224287fa7858161255f4bf4e73b2a1b3"
+    },
+    {
+      "id": "fifth-53",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-53.jpg",
+      "bytes": 247167,
+      "sha256": "6438e8b9525b20f78b73aa7abb35de992efafdaceb4c15cc415076e975f55c03"
+    },
+    {
+      "id": "fifth-54",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-54.jpg",
+      "bytes": 190384,
+      "sha256": "d4261a6015a35cfb8462df2352b946b0fd476e68da045d1958d738c2801af26d"
+    },
+    {
+      "id": "fifth-55",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-55.jpg",
+      "bytes": 60066,
+      "sha256": "a792fb8542362241db21cd1f7bbc9dc6c7a06ef9e528666bc75bd3dba06f2ee7"
+    },
+    {
+      "id": "fifth-56",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-56.jpg",
+      "bytes": 77894,
+      "sha256": "5fb1341b7322c139e0dc89bef7f2e120c6088f26edf176e53316dd6ea9e064f8"
+    },
+    {
+      "id": "fifth-57",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-57.jpg",
+      "bytes": 26508,
+      "sha256": "c33d473304dfb278dcf627e5f0a56429916e5bc1aefe624f3e174dadce5ebdb1"
+    },
+    {
+      "id": "fifth-58",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-58.jpg",
+      "bytes": 27508,
+      "sha256": "83898dac60f2a1f391ab80da980ce8eeacfc95114e4d87317414aa847ec865f9"
+    },
+    {
+      "id": "fifth-59",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-59.jpg",
+      "bytes": 65200,
+      "sha256": "a2a8f77ebc73dcbc30259409fe4a60dbd11c32aa0e1425fb47458c49edb16a3e"
+    },
+    {
+      "id": "fifth-60",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-60.jpg",
+      "bytes": 125521,
+      "sha256": "cce119f6955c79abf824bbe46682e726838719d580b5a37af06ef94b57182b08"
+    },
+    {
+      "id": "fifth-61",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-61.jpg",
+      "bytes": 35403,
+      "sha256": "92cfda9febaee30a6c80a1659d841faef86a32c60fe5fc1e354ba81841139299"
+    },
+    {
+      "id": "fifth-62",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-62.jpg",
+      "bytes": 30912,
+      "sha256": "94b0e9fdf62d4bba42c4b01b4cb981c22ba45aecffae1cfdbdd981f1977dc4dd"
+    },
+    {
+      "id": "fifth-63",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-63.jpg",
+      "bytes": 152740,
+      "sha256": "7808811162c33d73d10bbe3b7b97af4dde5c8b96d47ab4c7fb151fcdc93c18a9"
+    },
+    {
+      "id": "fifth-64",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-64.jpg",
+      "bytes": 125126,
+      "sha256": "1d8375ddeef03b35e48db61b41f95f8b0f4d94e6dceccb22123a0ba5574059d8"
+    },
+    {
+      "id": "fifth-65",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-65.jpg",
+      "bytes": 87049,
+      "sha256": "135f316b17266545c2e3e0f027dc031a2e44222d5d193d3e7faafcbf1f18eb00"
+    },
+    {
+      "id": "fifth-66",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-66.jpg",
+      "bytes": 13956,
+      "sha256": "74de3be30eb5b665cac0ca476d95e9eda73fdc2e0b4b3e91859bef9279cd0b98"
+    },
+    {
+      "id": "fifth-67",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-67.jpg",
+      "bytes": 25213,
+      "sha256": "1cb9fb05eededdf80f26eaa31a87ecd3fecf4d417ca4afa400cfa69b74f7cc6c"
+    },
+    {
+      "id": "fifth-68",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-68.jpg",
+      "bytes": 26551,
+      "sha256": "13fdfaa9c361adbbe563f5c37c9c5ef19868cc18c32b83ee5101264894f93249"
+    },
+    {
+      "id": "fifth-69",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-69.jpg",
+      "bytes": 347192,
+      "sha256": "1703036206ac8c9dc7ce8d0c11439f72a4551092972cbf70d7003019302e5bc8"
+    },
+    {
+      "id": "fifth-70",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-70.jpg",
+      "bytes": 212396,
+      "sha256": "5a6d049aad8f1146bab9400fdf7ce5325c0dc5e547eecb74ffd1c132ffaebd10"
+    },
+    {
+      "id": "fifth-71",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-71.jpg",
+      "bytes": 459536,
+      "sha256": "5f04e9be9f16f158d51037c977cb55cec9c4a964cb46d0a6d12b1d69fd5806aa"
+    },
+    {
+      "id": "fifth-72",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-72.jpg",
+      "bytes": 449198,
+      "sha256": "a3d59af3ff9af756e51c2c36f477b3960551ca3933f3ac77baa64916d4c75475"
+    },
+    {
+      "id": "fifth-73",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-73.jpg",
+      "bytes": 294272,
+      "sha256": "4d828da36aa2dd951b163071a3423cbe05097070f57720cd2c5d52959cc0e8f2"
+    },
+    {
+      "id": "fifth-74",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-74.jpg",
+      "bytes": 305891,
+      "sha256": "63b741111485f5f93e04a8b13ad8a25d9049768def6f58fbb37137ec813474f5"
+    },
+    {
+      "id": "fifth-75",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-75.jpg",
+      "bytes": 526466,
+      "sha256": "2f5a52fc32901f0c974e5a294b4eb374f1b7dd929f80e1162da9ab74538d28cb"
+    },
+    {
+      "id": "fifth-76",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-76.jpg",
+      "bytes": 179709,
+      "sha256": "119e7f0de6f86d748537b315cd4acc9cc929f996de81619e041d177cc3f81354"
+    },
+    {
+      "id": "fifth-77",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-77.jpg",
+      "bytes": 17914,
+      "sha256": "30ae32f37afc83dfbf07eb6f253b25e6d86b977f644b9d0c1c8f2eb19cf42884"
+    },
+    {
+      "id": "fifth-78",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-78.jpg",
+      "bytes": 37640,
+      "sha256": "af0aea62e7ee30b93c8be50ce49eaf5ef1409bce9c9d22c7105ecc01e2c5e51d"
+    },
+    {
+      "id": "fifth-79",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-79.jpg",
+      "bytes": 219003,
+      "sha256": "d2ac66875f06ceb420b5086a1dde8ba43e37832838872bbdc0a0e71d54b7e341"
+    },
+    {
+      "id": "fifth-80",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fifth-80.jpg",
+      "bytes": 341674,
+      "sha256": "df6d44197c52098476356645d486674290f3f5cdd6413dfa4b16e1ccf6d1f37b"
+    }
+  ],
+  "new_independent_samples": 0,
+  "production_activation": false,
+  "thresholds_changed": false,
+  "output": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/balanced-bank-fifth80-20261201-01",
+  "config": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/balanced-google-fifth80-config-20261201.toml",
+  "reference_config": "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml",
+  "baseline_report": "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/fifth80-remote-20261130/result/report.json.gz",
+  "source_files": {
+    "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+    "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "downstream/process_pool.py": "0ae1f8d034243b77786f9f3a4967eb5efe12a48b393399a70b0ea9a696b16b4e",
+    "downstream/pureline_addon_candidate.py": "0f9bab848a51b4737778fa1a4727a35f9c0b2f6ba12ee84a6c57fb0d44020a08",
+    "downstream/mime_prefix.py": "bfa2db50c14728ea1393c37a77f7a5543985b4bd4b3f26b2addd5eba29b8293b",
+    "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+    "downstream/embedded_http.py": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+    "downstream/pureline_addon_v2.py": "3bcfa4be62001755bc34ba045f1d863ac3ca8a0be4fb52ff9007f922ee6383a5",
+    "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+    "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+    "downstream/embedded_images.py": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+    "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+    "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+    "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+    "downstream/http_input.py": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+    "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+    "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+    "downstream/http_body_bounds.py": "94b8e3247917e8041e837956458650f84b634eec82947c2a9892703d96b5d253",
+    "downstream/coverage_pipeline.py": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+    "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+    "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+    "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+    "qualify_balanced_bank_google.py": "05bf1cc89c2e5c783437a6d6f086df9353bc2f18260d2cfe6f15634aff242b8f",
+    "test_balanced_bank_google.py": "b6f4f00e405cc04c90f2f78274687c252f1004b685657cf15481af9457e94b7f",
+    "check_fifth80.py": "550c26203782c589048f8da066598f5cb9bb791e01e70578a1e05279b53fbfa6",
+    "public_quality_observer.py": "10e153995eb568870feb8ece5de0532bfa0b56e2926169376006f4befd492912",
+    "experimental_prompt_runtime.py": "42d24f7e6910aa692934244dd71c14352835a3afaa47b1c35e120291e7a41104",
+    "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+    "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+    "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff"
+  },
+  "input_files": {
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/balanced-domain-bank-v1-encoding-20261128/experimental-balanced-domain-v1.npz": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/models/official_mobileclip2_s2_prompt_embeddings.npz": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/corpus/fifth80/freeze-02/manifest.json": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/fifth80-remote-20261130/result/report.json.gz": "024872bfdcc3d2d47096da496746f396c52ebcf17268e5e75f162f364484ae2e",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/tools/filter-quality/evidence/balanced-google-fifth80-config-20261201.toml": "f9aebffe83a68a71480837043a5f41987a97a06337c4b08597fc427945d134c0",
+    "/mnt/development/projects/agent-workspaces/pureline-runtime-20261201/portable-smoke-20261201-01/config.toml": "7c9b29b03b4060d2314f0a8b12abc6291e4970dd522a3e5254490a0cdcd05ab8",
+    "/mnt/development/projects/agent-workspaces/pureline-quality-20261201-conv2167/docs/validation/PROSPECTIVE_QUALITY_GATE_2026-11-29.md": "828599d2cd2948e114dc3ec756dce0024a57ef315298bd02d68f0cc711b35d26"
+  },
+  "cgroup": {
+    "unit": "pureline-quality-balanced80-20261201-conv2167",
+    "uid": 1000,
+    "cpu_percent": 100,
+    "memory_high": 805306368,
+    "memory_max": 1073741824,
+    "tasks_max": 128,
+    "oom_score": 700,
+    "runtime_seconds": 900
+  },
+  "acceptance": {
+    "allow_minimum_correct": 36,
+    "block_minimum_correct": 36,
+    "errors_incomplete_unrun": 0,
+    "protected_outputs_required": true,
+    "prior_zero_new_regression_gate": "retain-historical-failed-result",
+    "current_gate_authority": "PROSPECTIVE_QUALITY_GATE_2026-11-29.md",
+    "fresh_independent_qualification_still_required": true
+  },
+  "stopping_rule": "No sweeps or candidate edits after prediction. If consumed80 fails, record failure and stop this candidate before other model suites. If it passes, all named prior suites and a separately frozen fresh cohort remain mandatory.",
+  "comparison_limit": "Bank and platform differ from retained ARM64 baseline; no bank-only causal claim."
+}

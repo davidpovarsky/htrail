@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "archived_utc": "2026-11-29T01:00:48.448984+00:00",
+  "measured_source": "03050115a4730e51eed20892411cc8b66b26ea6e",
+  "files": {
+    "controls/supervisor/ack-0305011-01-controls/ack-0305011-01-controls-cancel.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/ack-0305011-01-controls/ack-0305011-01-controls-cancel.log",
+      "bytes": 70,
+      "sha256": "c7c12cfbc888055eaa1a9d766cbec67378621909198b67132d5ec55c0ce6211f"
+    },
+    "controls/supervisor/ack-0305011-01-controls/ack-0305011-01-controls-stop.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/ack-0305011-01-controls/ack-0305011-01-controls-stop.log",
+      "bytes": 76,
+      "sha256": "9ac168dde1b5fbb6ab15a9890246df244517c3cff486276f466fa3ee06bfa28a"
+    },
+    "controls/supervisor/ack-0305011-01-controls/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/ack-0305011-01-controls/resources.jsonl",
+      "bytes": 18558,
+      "sha256": "1c32e5bd033560253255f4ac407c320c87d056f63818fdb91089652ab054e594"
+    },
+    "controls/supervisor/ack-0305011-01-controls/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/ack-0305011-01-controls/startup.json",
+      "bytes": 673,
+      "sha256": "1d1322170d397d78b814c2ff55c88ad9b06d7a982076842fbb5e620f9e0576fa"
+    },
+    "controls/supervisor/approved-plan.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/approved-plan.json",
+      "bytes": 7453,
+      "sha256": "27efa00a2b91edff75fa0f0a327369fd1fabf22e5c04661f083b7787cdfcb565"
+    },
+    "controls/supervisor/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-ack-0305011-01-controls/summary.json",
+      "bytes": 89653,
+      "sha256": "3c4eef5f455cee20fbe8b3ba61a6e930b7e632680da9f67870579d0ced13b0be"
+    },
+    "controls/phases/ack-0305011-01-controls/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/start.json",
+      "bytes": 1041,
+      "sha256": "64d6a1ed31baad7bf3f52124dff3d3fe6349d3398f7572971ba4d479663233a2"
+    },
+    "controls/phases/ack-0305011-01-controls/runtime/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a"
+    },
+    "controls/phases/ack-0305011-01-controls/runtime/runtime-contract.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/runtime/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 3543,
+      "sha256": "9d15cbfa19caa61fa870b2f6bfe472e7473d8269cb9a85b691bd4975e124d2ef"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/transport-lifecycle.json",
+      "bytes": 489,
+      "sha256": "8c616a43d42b07ef45316a10c6651354815a0e42368333af5f515b4891136e27"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/transport-summary.json",
+      "bytes": 29,
+      "sha256": "79194010a3da6a8ce5afad3f8c36d6cab8a18daa0fc438a298cbd67b3ae573d2"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/transport.json",
+      "bytes": 1456,
+      "sha256": "869ec08a733fd5c1971357e3cb302085e7410459e7dfd391c91a9789a9d8c2fc"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/unit-exit.json",
+      "bytes": 428,
+      "sha256": "3331bc39d1f3e4c944c0e0bfed8ebc42dbe159b903fea54f04eead881a081a16"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 1904,
+      "sha256": "b7eb817172af92bd76ba68e0ec043155e6d2b61729fca7d5a7ac8b31bbba9fce"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1383,
+      "sha256": "44c0f63edd5d0299257b8eb3464b2da2e16121e1ad7ec74987bb84720d6e76eb"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 1904,
+      "sha256": "06bfa7ecd2fb91918df23aefe568eaf18265270729b6396aa033f46ec017e41e"
+    },
+    "controls/phases/ack-0305011-01-controls/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1383,
+      "sha256": "0f7579a6847856ffddc6eb157fb808ba7c0e07c3efe61a9de1d700f47de24977"
+    },
+    "controls/clients/ack-0305011-01-controls-cancel/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ack-0305011-01-controls-cancel/summary.json",
+      "bytes": 34297,
+      "sha256": "300dec964efe32440f9b2e1405f932a401a7be22123f4430ab8ad2209256f3dc"
+    },
+    "controls/clients/ack-0305011-01-controls-stop/active-ready.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ack-0305011-01-controls-stop/active-ready.json",
+      "bytes": 5036,
+      "sha256": "dcffc2e9a5dfdf16c1a442e5c214725527e5c40403be355fc8b98d5e17b751b1"
+    },
+    "controls/clients/ack-0305011-01-controls-stop/shutdown-issued.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ack-0305011-01-controls-stop/shutdown-issued.json",
+      "bytes": 135,
+      "sha256": "f895d058028d60755415ac5432f4eaf3a670a8da69962c99fe02e3043353b971"
+    },
+    "controls/clients/ack-0305011-01-controls-stop/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/ack-0305011-01-controls-stop/summary.json",
+      "bytes": 14787,
+      "sha256": "89c2561bb364cb1a38d2e1ac4ee8556d5cef0b49790e7c52a1b0f90e4e349160"
+    },
+    "matrix/supervisor/approved-plan.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/approved-plan.json",
+      "bytes": 7453,
+      "sha256": "27efa00a2b91edff75fa0f0a327369fd1fabf22e5c04661f083b7787cdfcb565"
+    },
+    "matrix/supervisor/matrix-0305011-01-10/matrix-0305011-01-10.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-10/matrix-0305011-01-10.log",
+      "bytes": 465,
+      "sha256": "b809d042189becd51140597f39dfc0718d5b31c8e1d5f7ece124b155402bb427"
+    },
+    "matrix/supervisor/matrix-0305011-01-10/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-10/resources.jsonl",
+      "bytes": 30748,
+      "sha256": "2fd81cc14ef8144681d7c8ba28fd89d6f3175d4c6ebcce3a337b5b066eb25a0f"
+    },
+    "matrix/supervisor/matrix-0305011-01-10/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-10/startup.json",
+      "bytes": 672,
+      "sha256": "618cb962172b113812fe2939fde831612037f896b37022bf7483bead3979ae90"
+    },
+    "matrix/supervisor/matrix-0305011-01-100/matrix-0305011-01-100.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-100/matrix-0305011-01-100.log",
+      "bytes": 120,
+      "sha256": "2422c5e4442dee77dc7009c5c002cc0df6b0df1d16f06eb6622d6340177086ee"
+    },
+    "matrix/supervisor/matrix-0305011-01-100/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-100/resources.jsonl",
+      "bytes": 126078,
+      "sha256": "b19947aee87cb75971caf9ce3ea064c2b43e7880345e14229554722d587cd35d"
+    },
+    "matrix/supervisor/matrix-0305011-01-100/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-100/startup.json",
+      "bytes": 671,
+      "sha256": "4e1d232337680867ad4ffb1bf3f8cc43c2499f03ad16e5117c730956534a46b4"
+    },
+    "matrix/supervisor/matrix-0305011-01-25/matrix-0305011-01-25.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-25/matrix-0305011-01-25.log",
+      "bytes": 474,
+      "sha256": "09f12db87aed54e893d4b20e63567aa523b26a76bed6f29cca21bca894c5d61f"
+    },
+    "matrix/supervisor/matrix-0305011-01-25/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-25/resources.jsonl",
+      "bytes": 72047,
+      "sha256": "3fcafb8359824452ab1a8076bb4e4b3b5e0baf6311021facf9e0eaa806f8ff4f"
+    },
+    "matrix/supervisor/matrix-0305011-01-25/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-25/startup.json",
+      "bytes": 672,
+      "sha256": "22e97df8f4902ab49dece9dad431b9d2169bb6f1a1be914b89f60c871f918540"
+    },
+    "matrix/supervisor/matrix-0305011-01-50/matrix-0305011-01-50.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-50/matrix-0305011-01-50.log",
+      "bytes": 476,
+      "sha256": "ffd57e69c3b646ccb95b017f65c82b4a44922a70b5bcb2059065e6e41aeac644"
+    },
+    "matrix/supervisor/matrix-0305011-01-50/resources.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-50/resources.jsonl",
+      "bytes": 112326,
+      "sha256": "cf85875e57308777ccb576da9535e601d6ebd926a6a763d21b7ae8ec14cc33cc"
+    },
+    "matrix/supervisor/matrix-0305011-01-50/startup.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/matrix-0305011-01-50/startup.json",
+      "bytes": 673,
+      "sha256": "e719dbb13396281d9100a2b39e96073624093f846ee07a1d43c6d1edd97e7118"
+    },
+    "matrix/supervisor/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/final-matrix-0305011-01-matrix/summary.json",
+      "bytes": 462035,
+      "sha256": "efb470f400b5417afcc423d530e7963e532f635e463c142ce8de2bf5bc473726"
+    },
+    "matrix/phases/matrix-0305011-01-10/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/start.json",
+      "bytes": 1029,
+      "sha256": "e2ceaa882be53bf6dd1face6a06d47d06d6a9ed967829e18d8f91b9e2f0632ca"
+    },
+    "matrix/phases/matrix-0305011-01-10/runtime/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a"
+    },
+    "matrix/phases/matrix-0305011-01-10/runtime/runtime-contract.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/runtime/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 2338,
+      "sha256": "7af7e552ead4fc7608e8aa0d2c8eb46fef02dc71308de7d94cd0bacb09716077"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/transport-lifecycle.json",
+      "bytes": 489,
+      "sha256": "00d9d3d28fd0e651d8ae0f5df69d237081fe76750521fb50deaa0a9a34b5af69"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/transport-summary.json",
+      "bytes": 70,
+      "sha256": "aa77053dc3145700183885b63ecaa8ec9bcb099afcd56c8c73a124073ad3b774"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/transport.json",
+      "bytes": 1203,
+      "sha256": "a6b302ef8051f7d8818dd0bac2abded9b7e685203930c62edafd371e0cee33cc"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/unit-exit.json",
+      "bytes": 425,
+      "sha256": "74e9714737a5a0bf80fc5219001c750ae36777fb686f08b9bca415396bf12457"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 11429,
+      "sha256": "a23b4b8d08a38a1cb31d202ff4b0b4d8cc0090b6f002c263f76a9de6fb71d51a"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1394,
+      "sha256": "654b6c2ccd7db8287c80d2f4a4acd76fc68e7d1590a9f30e05ae6465f4fe2ca0"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 9541,
+      "sha256": "24f1809f4301c7dc62c9788695165571ae4d6b2ce2caca56ea78f24b0d1a0bcc"
+    },
+    "matrix/phases/matrix-0305011-01-10/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-10/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1393,
+      "sha256": "ee62b3d15141c96b9ce3d8e20029f9b77be2c975b66b952983dfeb27e05fe150"
+    },
+    "matrix/clients/matrix-0305011-01-10/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/matrix-0305011-01-10/summary.json",
+      "bytes": 54376,
+      "sha256": "e57cf5e0431a361e9b5904f2a968078b577d92b5183758a5578da9a7a72f3e58"
+    },
+    "matrix/phases/matrix-0305011-01-25/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/start.json",
+      "bytes": 1029,
+      "sha256": "2735aec0afceeb40887ee2305e6f83d08359f7e5f8f7ba297670079044b3ce64"
+    },
+    "matrix/phases/matrix-0305011-01-25/runtime/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a"
+    },
+    "matrix/phases/matrix-0305011-01-25/runtime/runtime-contract.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/runtime/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 4144,
+      "sha256": "746ca26ad6fa586c43c087365567e71bbde8961f4ff15984fde3bdf1a2c37fc0"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/transport-lifecycle.json",
+      "bytes": 489,
+      "sha256": "264291b620551b7097b5e9498b0eb734850dac102ab8e44e21522b1ccd60ceb0"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/transport-summary.json",
+      "bytes": 124,
+      "sha256": "57c4f46595d8dad2b9fcccd00a739590771ff2b3ff767fde08c23d7a8caff7e6"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/transport.json",
+      "bytes": 1470,
+      "sha256": "9788958e996a0902de9771bd6effe369a8a37dbb25d09c180d0e4078d7f8ae57"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/unit-exit.json",
+      "bytes": 425,
+      "sha256": "03ad2fdd2f22f67d29482658684b3121c7108f72ff20a4820c5fb77fffb46807"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 23099,
+      "sha256": "c6077c75be5fe2f56331fe2a3ccb5f43cb5914206d868c602eeee4cbbf3738b1"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1414,
+      "sha256": "565dd2a4951472920c1b63dcbb0bf2e3a0f573b842b8b9cfd16729a46a5e9e5f"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 27078,
+      "sha256": "8d417d505c3c155bb4a42484137e23b9e67111597741948b3f14626b77514f27"
+    },
+    "matrix/phases/matrix-0305011-01-25/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-25/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1416,
+      "sha256": "9fa88986f08e837a87566c8560f726999987a6b1e46ca95b955c6bb6bc221cff"
+    },
+    "matrix/clients/matrix-0305011-01-25/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/matrix-0305011-01-25/summary.json",
+      "bytes": 96920,
+      "sha256": "0ab85a2c63cfb1660adbea0a1b4f9aa55b5a3912fe0f10977e6ba64feafd83a8"
+    },
+    "matrix/phases/matrix-0305011-01-50/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/start.json",
+      "bytes": 1029,
+      "sha256": "dc5a64ae296e89697831c96443e73c2f54f5b5d039ff7727384cbae7536df9e1"
+    },
+    "matrix/phases/matrix-0305011-01-50/runtime/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a"
+    },
+    "matrix/phases/matrix-0305011-01-50/runtime/runtime-contract.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/runtime/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 3561,
+      "sha256": "3c3c9399443f98703f387f0ffbe290625d8430d9ba55a1a6443c7a5338c8d6d6"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/transport-lifecycle.json",
+      "bytes": 489,
+      "sha256": "ec644a03c343653c3b434c8a7f9aec155869bb0260ea766aae9a232cd8455560"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/transport-summary.json",
+      "bytes": 157,
+      "sha256": "ac2d22b22f883719b119d89b9d44b69916e3609109cf1d44b3d7b76409108502"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/transport.json",
+      "bytes": 1709,
+      "sha256": "c47c9623cca7dbfad58b75b0dfb9e7e8c767b157fca9a162dc6f5fd0ebeaf6e5"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/unit-exit.json",
+      "bytes": 425,
+      "sha256": "d02c0fc508630ec3654a377fdc6876c326a9e389db4b20547f2b8b12ea021071"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 47694,
+      "sha256": "8dec2c2027a7180a631fa09316635a4c8d826a0aca6d4c8d3c7cc95d86587eff"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1413,
+      "sha256": "1d6c32999cd030d300988e8b42e2d6f31d0cf1f73d4d876c938fb1b20055daf1"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 49938,
+      "sha256": "535b1f8a2180c26f5e22b50ad5cc09a9555ca198de570f61ec71c023a33f17fb"
+    },
+    "matrix/phases/matrix-0305011-01-50/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-50/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1416,
+      "sha256": "75d272650d35cebc8c148fab49ab52e45101ecfb8073cb2cb88042bc1524e239"
+    },
+    "matrix/clients/matrix-0305011-01-50/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/matrix-0305011-01-50/summary.json",
+      "bytes": 167482,
+      "sha256": "4b7a360747694b534a6b9d8d2775df3a06668eda77e6c1d2a62114ef389e5be9"
+    },
+    "matrix/phases/matrix-0305011-01-100/start.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/start.json",
+      "bytes": 1033,
+      "sha256": "a1b37794069dc4ceffce8d2f27c47d597c2a84858ca28bea86e342b8d4f82ba9"
+    },
+    "matrix/phases/matrix-0305011-01-100/runtime/runtime-manifest.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/runtime/runtime-manifest.json",
+      "bytes": 3198,
+      "sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a"
+    },
+    "matrix/phases/matrix-0305011-01-100/runtime/runtime-contract.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/runtime/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/cancellation/cancellation-observer.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/cancellation/cancellation-observer.json",
+      "bytes": 2950,
+      "sha256": "0a2e93b9ad9ce63af07746fc8acf5c879d05e4a58e2b22213998579d73a72121"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/transport-lifecycle.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/transport-lifecycle.json",
+      "bytes": 487,
+      "sha256": "a7fd7b62806452941da5d3de56cf53fe45838215df627d8a3311c8d60665843a"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/transport-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/transport-summary.json",
+      "bytes": 163,
+      "sha256": "3ac12eb76c08aff6d25dffff02db330289838bdcd4c2d98bd1c0eecd6968d1e2"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/transport.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/transport.json",
+      "bytes": 4237,
+      "sha256": "f96c9af8f84f4bdaedc00bc16bdeac8fbc15b89a67bf254ceb09ad268d394626"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/unit-exit.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/unit-exit.json",
+      "bytes": 426,
+      "sha256": "1599da67bba3ed9a6d821692ce0a84d317fb23f08b3f007b22bbd43c761624d6"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/worker-0/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/worker-0/image-filter-events.jsonl",
+      "bytes": 80073,
+      "sha256": "58cfbdfa946da40638b556d7451debe861be72afc9ddfc326ccdf5b6529b2af8"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/worker-0/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/worker-0/image-filter-summary.json",
+      "bytes": 1415,
+      "sha256": "f396c0fe5f95c30a18771014af30929f9693fb5d9a03397893be8e3010e8700f"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/worker-1/image-filter-events.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/worker-1/image-filter-events.jsonl",
+      "bytes": 68925,
+      "sha256": "fb922b0241c7603bc7fc59c850a1b27ae7e8ad610faffaa0082d390279c3fcb8"
+    },
+    "matrix/phases/matrix-0305011-01-100/diagnostics/worker-1/image-filter-summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/matrix-0305011-01-100/diagnostics/worker-1/image-filter-summary.json",
+      "bytes": 1416,
+      "sha256": "968c62cb7a8642a4781750c458856b77128f34bc16686b1ac3389031306c20e7"
+    },
+    "matrix/clients/matrix-0305011-01-100/summary.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/evidence/matrix-0305011-01-100/summary.json",
+      "bytes": 78510,
+      "sha256": "fb2fb4386fb2582aef9ab653f52615519a7115cb9147db9cd51670dc82917ce3"
+    },
+    "dispatch-final-controls-0305011-01/dispatch.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/dispatch-final-controls-0305011-01/dispatch.json",
+      "bytes": 393,
+      "sha256": "7cf04cdd489c078320666a7eedec6c44d113576eb3a1884433cf5517a999b726"
+    },
+    "dispatch-final-controls-0305011-01/supervisor.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/dispatch-final-controls-0305011-01/supervisor.log",
+      "bytes": 153,
+      "sha256": "b2c41604fa126f23d078cdb74c132e2c71b748a5f48526c10fcadbe74d47fbb9"
+    },
+    "dispatch-final-matrix-0305011-01/dispatch.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/dispatch-final-matrix-0305011-01/dispatch.json",
+      "bytes": 1021,
+      "sha256": "6729c34b6038c22d48878a4fe542720f5b484baccac2783a6b39babcbddc2370"
+    },
+    "dispatch-final-matrix-0305011-01/supervisor.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/dispatch-final-matrix-0305011-01/supervisor.log",
+      "bytes": 153,
+      "sha256": "74a723b1a9327f089ed02f6c384f2ea8358b0a12fd155a8949914aa4d5e4e9bd"
+    },
+    "matrix-host-cpu-0305011-01/dispatch.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01/dispatch.json",
+      "bytes": 468,
+      "sha256": "0d958ee239a3ec0076eacc51e5ea696577062905ef11257f8fd5e8024fed6240"
+    },
+    "matrix-host-cpu-0305011-01/monitor.log": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01/monitor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "matrix-host-cpu-0305011-01/receipt.json": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01/receipt.json",
+      "bytes": 338,
+      "sha256": "f83fe48c10ccf1efc5d71e63758706fcdaa73c50667f3e4855f9384bf0e5e6be"
+    },
+    "matrix-host-cpu-0305011-01/samples.jsonl": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01/samples.jsonl",
+      "bytes": 27846,
+      "sha256": "a81a68e23ed52e7e780c5487cb13e6c70a528427e71faf2f30689f0737116d0f"
+    },
+    "matrix-host-cpu-0305011-01/read_host_cpu.py": {
+      "source": "/mnt/development/projects/pureline-throughput-lab-20261128/matrix-host-cpu-0305011-01/read_host_cpu.py",
+      "bytes": 1107,
+      "sha256": "4e674c3aa3f016f285e7fa03eb4a6c47591c52a819626a52154e16984aefa31f"
+    }
+  }
+}

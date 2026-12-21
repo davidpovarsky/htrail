@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:55:26.116895+00:00",
+  "passed": true,
+  "cases": 28,
+  "actual_model_inference": false,
+  "new_independent_accuracy_samples": 0,
+  "coverage_revision": "face-preserving-input-and-scoped-scene-v5",
+  "policy_and_model_settings_unchanged": true,
+  "rows": [
+    {
+      "id": "actual-person-uncertainty-rule-is-unchanged",
+      "passed": true
+    },
+    {
+      "id": "actual-face-fallback-uncertainty-rule-is-unchanged",
+      "passed": true
+    },
+    {
+      "id": "complete-uncertain-scene-is-not-published-as-a-detected-person",
+      "passed": true
+    },
+    {
+      "id": "existing-positive-whole-scene-woman-threshold-proves-block",
+      "passed": true
+    },
+    {
+      "id": "whole-scene-keeps-existing-higher-threshold-than-real-person",
+      "passed": true
+    },
+    {
+      "id": "scene-uncertainty-scope-never-removes-nudenet-positive",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-missing-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-nan-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-identity-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-crop-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-embedding-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-source-confidence-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-source-box-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-source-crop-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "invalid-scene-source-duplicate-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "repeated-policy-and-cache-proof-checks-are-idempotent",
+      "passed": true
+    },
+    {
+      "id": "missing-required-scene-probe-invalidates-cached-allow",
+      "passed": true
+    },
+    {
+      "id": "failed-configured-scene-crop-model-cannot-allow",
+      "passed": true
+    },
+    {
+      "id": "valid-positive-scene-proof-can-protect-with-explicit-partial-coverage",
+      "passed": true
+    },
+    {
+      "id": "positive-scene-needs-protected-output-before-cache-proof",
+      "passed": true
+    },
+    {
+      "id": "unexpected-scene-plus-real-person-retains-real-uncertainty-block",
+      "passed": true
+    },
+    {
+      "id": "scene-migration-cannot-hide-original-person-count-mismatch",
+      "passed": true
+    },
+    {
+      "id": "scene-migration-cannot-hide-original-class-count-mismatch",
+      "passed": true
+    },
+    {
+      "id": "scene-migration-cannot-hide-original-presence-mismatch",
+      "passed": true
+    },
+    {
+      "id": "scene-migration-cannot-hide-original-boolean-count-mismatch",
+      "passed": true
+    },
+    {
+      "id": "actual-pipeline-mock-scene-keeps-full-aspect-and-truthful-person-ledger",
+      "passed": true
+    },
+    {
+      "id": "actual-pipeline-mock-scene-model-failure-is-fail-closed",
+      "passed": true
+    },
+    {
+      "id": "boolean-schema-cannot-impersonate-integer-scene-schema",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+    "coverage_pipeline.py": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a",
+    "runtime_factory.py": "d585d5e01598c69728c4fbf1de81f423301d6c7c48c7b77f6236a31b9d4c485d"
+  }
+}

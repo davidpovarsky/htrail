@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "inference": false,
+  "scope": "isolated real WireGuard direct loopback UDP negative controls",
+  "started_utc": "2026-11-28T18:27:34.871013+00:00",
+  "controls": {
+    "raw_udp_baseline": {
+      "origin_datagrams": 1,
+      "uninspected_echo_returned": false,
+      "diagnostics": {
+        "counter_scope": "process_lifetime",
+        "counts": {},
+        "epoch_id": "27f6bce2645d45e3b130a043628b6b9c",
+        "key_fields": [
+          "event",
+          "side",
+          "transport",
+          "stage",
+          "category",
+          "protocol",
+          "family",
+          "duration"
+        ],
+        "lifecycle": "stopped",
+        "minute_buckets": [],
+        "pid": 1551025,
+        "recent_errors": [],
+        "schema": 3,
+        "started_unix": 1795890455.8885372,
+        "started_utc": "2026-11-28T18:27:35+00:00",
+        "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+        "updated_utc": "2026-11-28T18:27:37+00:00"
+      }
+    },
+    "raw_udp_policy": {
+      "origin_datagrams": 0,
+      "uninspected_echo_returned": false,
+      "diagnostics": {
+        "counter_scope": "process_lifetime",
+        "counts": {
+          "policy_decision|none|udp|connect|unsupported_datagram_denied|unknown|unknown|none": 1
+        },
+        "epoch_id": "19cf4b16173b441e90b72838eb679637",
+        "key_fields": [
+          "event",
+          "side",
+          "transport",
+          "stage",
+          "category",
+          "protocol",
+          "family",
+          "duration"
+        ],
+        "lifecycle": "stopped",
+        "minute_buckets": [
+          {
+            "counts": {
+              "policy_decision|none|udp|connect|unsupported_datagram_denied|unknown|unknown|none": 1
+            },
+            "start_unix": 1795890420
+          }
+        ],
+        "pid": 1551197,
+        "recent_errors": [],
+        "schema": 3,
+        "started_unix": 1795890458.2214365,
+        "started_utc": "2026-11-28T18:27:38+00:00",
+        "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+        "updated_utc": "2026-11-28T18:27:39+00:00"
+      }
+    },
+    "trusted_tcp": {
+      "curl_exit": 0,
+      "requests": [
+        {
+          "status": 200,
+          "version": "2",
+          "total_s": 0.07635,
+          "first_byte_s": 0.075121,
+          "connect_s": 0.000146,
+          "tls_s": 0.023741,
+          "new_connections": 1,
+          "ssl_verify_result": 0,
+          "bytes": 577
+        }
+      ],
+      "certificate_verification": "required"
+    },
+    "untrusted_client_ca": {
+      "curl_exit": 60,
+      "requests": [],
+      "certificate_verification": "required"
+    },
+    "deliberate_pin_mismatch": {
+      "curl_exit": 90,
+      "expected_exit": 90
+    },
+    "upstream_self_signed": {
+      "curl_exit": 0,
+      "requests": [
+        {
+          "status": 502,
+          "version": "1.1",
+          "total_s": 0.360366,
+          "first_byte_s": 0.360313,
+          "connect_s": 0.000173,
+          "tls_s": 0.026634,
+          "new_connections": 1,
+          "ssl_verify_result": 0,
+          "bytes": 170
+        }
+      ],
+      "certificate_verification": "required"
+    },
+    "upstream_expired": {
+      "curl_exit": 0,
+      "requests": [
+        {
+          "status": 502,
+          "version": "1.1",
+          "total_s": 0.363397,
+          "first_byte_s": 0.36334,
+          "connect_s": 0.000181,
+          "tls_s": 0.021226,
+          "new_connections": 1,
+          "ssl_verify_result": 0,
+          "bytes": 170
+        }
+      ],
+      "certificate_verification": "required"
+    },
+    "upstream_hostname_mismatch": {
+      "curl_exit": 0,
+      "requests": [
+        {
+          "status": 502,
+          "version": "1.1",
+          "total_s": 0.37151,
+          "first_byte_s": 0.371446,
+          "connect_s": 0.000368,
+          "tls_s": 0.021957,
+          "new_connections": 1,
+          "ssl_verify_result": 0,
+          "bytes": 164
+        }
+      ],
+      "certificate_verification": "required"
+    },
+    "untrusted_client_ca_quic": {
+      "certificate_verification": "required",
+      "error_class": "ConnectionError",
+      "ok": false,
+      "total_ms": 244.74
+    },
+    "trusted_client_quic": {
+      "bytes": 577,
+      "certificate_verification": "required",
+      "close_code": null,
+      "first_byte_ms": 72.36,
+      "handshake_ms": 19.81,
+      "negotiated_alpn": "h3",
+      "ok": true,
+      "quic_version": 1,
+      "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "status": 200,
+      "total_ms": 214.57
+    },
+    "health_without_filter": {
+      "schema": 1,
+      "ready": false,
+      "nonce_matched": true,
+      "runtime_manifest_absent": true,
+      "coverage": {
+        "ipv4": "filtered",
+        "ipv6": "unsupported"
+      },
+      "bytes": 168
+    },
+    "health_invalid_nonce": {
+      "status": 400
+    }
+  },
+  "tls_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 8,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 8,
+      "http_error|none|tcp|request|certificate_expired|http1|unknown|none": 1,
+      "http_error|none|tcp|request|hostname_mismatch|http1|unknown|none": 1,
+      "http_error|none|tcp|request|self_signed|http1|unknown|none": 1,
+      "http_request|none|quic|request|none|h3|unknown|none": 1,
+      "http_request|none|tcp|request|none|h2|unknown|none": 1,
+      "http_request|none|tcp|request|none|http1|unknown|none": 5,
+      "http_response|none|quic|response_body|2xx|h3|unknown|none": 1,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 1,
+      "http_response|none|tcp|response_body|4xx|http1|unknown|none": 1,
+      "http_response|none|tcp|response_body|5xx|http1|unknown|none": 1,
+      "quic_started|client|quic|handshake|none|unknown|unknown|none": 2,
+      "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 1,
+      "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 1,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+      "tls_established|client|tcp|handshake|none|http1|ipv4|le_50ms": 3,
+      "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 1,
+      "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+      "tls_failed|client|quic|handshake|self_signed|unknown|ipv4|unknown": 1,
+      "tls_failed|client|tcp|handshake|unknown_ca|unknown|ipv4|unknown": 1,
+      "tls_failed|upstream|tcp|handshake|certificate_expired|unknown|ipv4|unknown": 1,
+      "tls_failed|upstream|tcp|handshake|hostname_mismatch|unknown|ipv4|unknown": 1,
+      "tls_failed|upstream|tcp|handshake|self_signed|unknown|ipv4|unknown": 1,
+      "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|reused|unknown|unknown|none": 1
+    },
+    "epoch_id": "2ad0fb9ecb13418f9d264ac5f47308d9",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 8,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 8,
+          "http_error|none|tcp|request|certificate_expired|http1|unknown|none": 1,
+          "http_error|none|tcp|request|hostname_mismatch|http1|unknown|none": 1,
+          "http_error|none|tcp|request|self_signed|http1|unknown|none": 1,
+          "http_request|none|quic|request|none|h3|unknown|none": 1,
+          "http_request|none|tcp|request|none|h2|unknown|none": 1,
+          "http_request|none|tcp|request|none|http1|unknown|none": 5,
+          "http_response|none|quic|response_body|2xx|h3|unknown|none": 1,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 1,
+          "http_response|none|tcp|response_body|4xx|http1|unknown|none": 1,
+          "http_response|none|tcp|response_body|5xx|http1|unknown|none": 1,
+          "quic_started|client|quic|handshake|none|unknown|unknown|none": 2,
+          "quic_started|upstream|quic|handshake|none|unknown|unknown|none": 1,
+          "tls_established|client|quic|handshake|none|h3|ipv4|le_50ms": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_50ms": 2,
+          "tls_established|client|tcp|handshake|none|http1|ipv4|le_50ms": 3,
+          "tls_established|upstream|quic|handshake|none|h3|ipv4|le_50ms": 1,
+          "tls_established|upstream|tcp|handshake|none|h2|ipv4|le_50ms": 1,
+          "tls_failed|client|quic|handshake|self_signed|unknown|ipv4|unknown": 1,
+          "tls_failed|client|tcp|handshake|unknown_ca|unknown|ipv4|unknown": 1,
+          "tls_failed|upstream|tcp|handshake|certificate_expired|unknown|ipv4|unknown": 1,
+          "tls_failed|upstream|tcp|handshake|hostname_mismatch|unknown|ipv4|unknown": 1,
+          "tls_failed|upstream|tcp|handshake|self_signed|unknown|ipv4|unknown": 1,
+          "upstream_reuse|upstream|quic|none|first_response|h3|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|h2|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|reused|unknown|unknown|none": 1
+        },
+        "start_unix": 1795890420
+      }
+    ],
+    "pid": 1551253,
+    "recent_errors": [
+      {
+        "category": "unknown_ca",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "client",
+        "stage": "handshake",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:41+00:00"
+      },
+      {
+        "category": "self_signed",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "upstream",
+        "stage": "handshake",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:41+00:00"
+      },
+      {
+        "category": "self_signed",
+        "event": "http_error",
+        "protocol": "http1",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:41+00:00"
+      },
+      {
+        "category": "certificate_expired",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "upstream",
+        "stage": "handshake",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:42+00:00"
+      },
+      {
+        "category": "certificate_expired",
+        "event": "http_error",
+        "protocol": "http1",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:42+00:00"
+      },
+      {
+        "category": "hostname_mismatch",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "upstream",
+        "stage": "handshake",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:42+00:00"
+      },
+      {
+        "category": "hostname_mismatch",
+        "event": "http_error",
+        "protocol": "http1",
+        "side": "none",
+        "stage": "request",
+        "transport": "tcp",
+        "utc": "2026-11-28T18:27:42+00:00"
+      },
+      {
+        "category": "self_signed",
+        "event": "tls_failed",
+        "protocol": "unknown",
+        "side": "client",
+        "stage": "handshake",
+        "transport": "quic",
+        "utc": "2026-11-28T18:27:42+00:00"
+      }
+    ],
+    "schema": 3,
+    "started_unix": 1795890460.7226126,
+    "started_utc": "2026-11-28T18:27:40+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T18:27:43+00:00"
+  },
+  "passed": true,
+  "finished_utc": "2026-11-28T18:27:43.924494+00:00",
+  "isolated_processes_stopped": true
+}

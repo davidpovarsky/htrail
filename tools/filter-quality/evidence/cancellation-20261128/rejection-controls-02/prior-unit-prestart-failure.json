@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "source_commit": "be048ee3e8e329de35fab7f80b84c826e9c62f5c",
+  "actual_model_calls": 0,
+  "test_cases_executed": 0,
+  "phase": "pre-execution",
+  "unit_state": "RuntimeMaxUSec=30s\nResult=exit-code\nExecMainStatus=203\nCPUQuotaPerSecUSec=1s\nMemoryMax=134217728\nActiveState=failed\nSubState=failed\n",
+  "owned_unit_journal": "2026-11-28T23:34:28+00:00 torah-social systemd[1]: Started pureline-cancel-rejection-20261128-01.service - /srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/check_cancellation_rejections.py.\n2026-11-28T23:34:28+00:00 torah-social (python)[2349027]: pureline-cancel-rejection-20261128-01.service: Failed to execute /srv/pureline-poc/.venv/bin/python: Permission denied\n2026-11-28T23:34:28+00:00 torah-social systemd[1]: pureline-cancel-rejection-20261128-01.service: Main process exited, code=exited, status=203/EXEC\n2026-11-28T23:34:28+00:00 torah-social systemd[1]: pureline-cancel-rejection-20261128-01.service: Failed with result 'exit-code'.\n"
+}

@@ -1,0 +1,11 @@
+{
+  "workspace": "/Users/m1/builds/pureline-native-representation-support-20261129",
+  "workspace_lock_key": "557946c1d47b3d185375b2c9.workspace.lock",
+  "project": "pureline",
+  "profile": "macOS-Release-representation",
+  "job_key": "2966b11b66899f9005edeba5",
+  "package_key": "de9d1125c11af8d01abfbe7c",
+  "derived": "/Users/m1/caches/managed/derived/2966b11b66899f9005edeba5",
+  "sources": "/Users/m1/caches/managed/sources/2966b11b66899f9005edeba5",
+  "packages": "/Users/m1/caches/managed/packages/de9d1125c11af8d01abfbe7c"
+}

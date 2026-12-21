@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-29T02:56:36.995661+00:00",
+  "scope": "acquisition clarification frozen before any candidate asset acquisition or model prediction",
+  "original_sampling_protocol_sha256": "3c74330a106f74abed60e47f1d1e34f7b39e12072779874501940b8526f539f1",
+  "prior_source_index_sha256": "92aae5c0cc47042689355efb24244289be9fc2422c802a8aed64f405adc0d9a2",
+  "acquirer_source_sha256": "32ec07c138d177b65aac24c312f107068d465d7113bebac50c396a3f0eb76022",
+  "candidate_order_and_102_seeds_unchanged": true,
+  "maximum_discovery_pages_per_seed": 2,
+  "maximum_file_metadata_batch_requests_per_seed": 1,
+  "maximum_API_requests_per_seed": 3,
+  "file_metadata_batch_limit": 4,
+  "clarification": "The two discovery pages are the fixed Wikipedia lead and literal Commons first-three search. One extra batch of license/provenance metadata for those already chosen up-to-four filenames is not another search or candidate. The original protocol remains byte-identical.",
+  "maximum_payload_bytes_including_failures": 67108864,
+  "accepted_asset_maximum_bytes": 1048576,
+  "maximum_concurrent_requests": 2,
+  "automatic_retries": 0,
+  "source_acquisition_progress": "not started",
+  "new80_model_predictions": 0,
+  "poster_screen_art_rule": "Unaccounted depicted people in background posters, screens, artworks or partially visible portraits enter the pre-inference ambiguity bucket. This clarifies the existing no-unaccounted-background-figure rule; older labels and outcomes do not change.",
+  "legacy_native10_provenance": "Exact pinned verifier e5560006 generates ten synthetic RGB noise inputs with seed20260715; no external images. See legacy-native-fixture-provenance.json.",
+  "earlier_discovery_only_searches": [
+    "site:commons.wikimedia.org Amelia Earhart standing",
+    "site:commons.wikimedia.org Charlie Chaplin full portrait"
+  ],
+  "earlier_searches_did_not_select_assets": true,
+  "label_review": "Assistant full-canvas visual review plus explicit public source descriptions, not an externally blinded human annotation study. No demographic identity inferred solely from pixels.",
+  "quality_decision": "PROSPECTIVE_QUALITY_GATE_2026-11-29.md; old strict V6 failure retained, no new80 predictions authorized by acquisition."
+}

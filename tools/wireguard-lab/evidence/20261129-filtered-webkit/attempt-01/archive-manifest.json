@@ -1,0 +1,195 @@
+{
+  "source": "/mnt/development/projects/pureline-webkit-filtered-20261129-01",
+  "files": [
+    {
+      "relative": "example/browser-cleanup.json",
+      "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219",
+      "bytes": 77
+    },
+    {
+      "relative": "example/browser-preflight.json",
+      "sha256": "8792be0f565df4ab9511c85eeaafa44df8446cc64b4b36a663ca3a15d078a5af",
+      "bytes": 506
+    },
+    {
+      "relative": "example/browser.json",
+      "sha256": "2e24b14cb860eb77b80d4b3f1826cd5bd3be9708801244c51d11ce10a0015822",
+      "bytes": 13897
+    },
+    {
+      "relative": "example/browser.log",
+      "sha256": "9ccad332bf97f8beb5f5527b2ac1d4987a1992fa76e0eb085e64f62fea0f6743",
+      "bytes": 135
+    },
+    {
+      "relative": "example/cache-before.json",
+      "sha256": "b0b30e5e20c357e4472cfea25bd8425b7994246f5b893f4ba35e75fd3894ae18",
+      "bytes": 332
+    },
+    {
+      "relative": "example/diagnostics/transport-lifecycle.json",
+      "sha256": "a2e8a83fe3323dff362d2fef786cd2474cfb9abebc8dc7fa66da6d0f178dcda9",
+      "bytes": 831
+    },
+    {
+      "relative": "example/diagnostics/transport.json",
+      "sha256": "4dd02f70d158a876dd8be498b558e1820b2f4092741922859420c42df703aa0c",
+      "bytes": 2165
+    },
+    {
+      "relative": "example/health-00.json",
+      "sha256": "6509fa1c836a5f1fad26e835513c274cbfe7b69ac16cbc0567aa95c529ed3b4e",
+      "bytes": 486
+    },
+    {
+      "relative": "example/public-ca-transfer.json",
+      "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4",
+      "bytes": 28
+    },
+    {
+      "relative": "example/startup.log",
+      "sha256": "70ef41b877522f9f044ee6b494800c68771dc2c8ead63a7d9628e47e51b36325",
+      "bytes": 881
+    },
+    {
+      "relative": "example/transport-restart.json",
+      "sha256": "384a2bb033db019617264d68e58a136b45d4b2c91b9ef09539cad55d50d81bd1",
+      "bytes": 209
+    },
+    {
+      "relative": "inline_blocked/browser-cleanup.json",
+      "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219",
+      "bytes": 77
+    },
+    {
+      "relative": "inline_blocked/browser-preflight.json",
+      "sha256": "bfe52d838ba55597621eea52a7f1c5b036de01808cc41857436b3854a7c3e43b",
+      "bytes": 506
+    },
+    {
+      "relative": "inline_blocked/browser.json",
+      "sha256": "5940e63f7015be4df53a78e7c7483dfd424b1c049aed792c599d0b60b7dbb9e7",
+      "bytes": 16788
+    },
+    {
+      "relative": "inline_blocked/browser.log",
+      "sha256": "13b22a339afeb555918fdd6f2c387c38475b3913bbe6a75622cd62501d8844b0",
+      "bytes": 142
+    },
+    {
+      "relative": "inline_blocked/cache-before.json",
+      "sha256": "81457468efacdd40f9323050f3bc5b4bf67c62066d5efda387b02808a4f591d0",
+      "bytes": 346
+    },
+    {
+      "relative": "inline_blocked/diagnostics/transport-lifecycle.json",
+      "sha256": "fb05a8eab8403587cbe38a16dc35debc22e09e116fd806f0ed59ff91731cd54e",
+      "bytes": 831
+    },
+    {
+      "relative": "inline_blocked/diagnostics/transport-summary.json",
+      "sha256": "e828b72d189c4fabe84f8b021cb3c949b1e6931df646328e2808f8b78b35e086",
+      "bytes": 61
+    },
+    {
+      "relative": "inline_blocked/diagnostics/transport.json",
+      "sha256": "b4568ae03e1b006144df5242ddb58ae3854baf681f4bf5bcc86810cacbe02fa1",
+      "bytes": 1214
+    },
+    {
+      "relative": "inline_blocked/health-00.json",
+      "sha256": "acccd87cac579c807c82b859d3cb72b29b1fc97545a808107954aa31b92a84f7",
+      "bytes": 495
+    },
+    {
+      "relative": "inline_blocked/health-01.json",
+      "sha256": "c8a46b7611770056b2cb3139aed57723726bf9abc609eb408d346fa40cb83944",
+      "bytes": 494
+    },
+    {
+      "relative": "inline_blocked/public-ca-transfer.json",
+      "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4",
+      "bytes": 28
+    },
+    {
+      "relative": "inline_blocked/startup.log",
+      "sha256": "582e8dfe519bb29881fc0e61be2015f5729112c95dceb756196210b1cca97128",
+      "bytes": 909
+    },
+    {
+      "relative": "inline_blocked/transport-restart.json",
+      "sha256": "0a00d4f316e6e14975bbf9c5984a6c07008fb17c787a29528f334940eecda916",
+      "bytes": 216
+    },
+    {
+      "relative": "neverssl/browser-cleanup.json",
+      "sha256": "be0673a0acd230d8d5b24974faa0afb14db6ba465a5ff990e2499541d8d99219",
+      "bytes": 77
+    },
+    {
+      "relative": "neverssl/browser-preflight.json",
+      "sha256": "bf5b9d1f70a70c23533442b8cd7f98d1f4f84ad8a66f87ed5f95b2a44ef83430",
+      "bytes": 506
+    },
+    {
+      "relative": "neverssl/browser.json",
+      "sha256": "e68efb2db3e4e3b8fe133a9ebbb159b2a3721c2151efdbb8d863ba068723bda1",
+      "bytes": 5402
+    },
+    {
+      "relative": "neverssl/browser.log",
+      "sha256": "d6d6f87033b292235bf03b1162f44faf0481b21c76f45e3e7022eb811ee425eb",
+      "bytes": 137
+    },
+    {
+      "relative": "neverssl/cache-before.json",
+      "sha256": "31d3564d34cd6d9a9a718978431562779201b19d552c0ee3e46a4c675a367967",
+      "bytes": 334
+    },
+    {
+      "relative": "neverssl/diagnostics/transport-lifecycle.json",
+      "sha256": "7e5b704b2a6eb296e393c2553775179ec29662375c8c74d59b86d5bb24596d95",
+      "bytes": 831
+    },
+    {
+      "relative": "neverssl/diagnostics/transport-summary.json",
+      "sha256": "00656c6746a9d99d76f2724eb2f0bc0b8b8fcb691d2ea30524f3813949211441",
+      "bytes": 54
+    },
+    {
+      "relative": "neverssl/diagnostics/transport.json",
+      "sha256": "19e8016c690ec74f9441455fcc057b41df8a8c428a4e70a8ec8140484ed74343",
+      "bytes": 2558
+    },
+    {
+      "relative": "neverssl/health-00.json",
+      "sha256": "53ce2b540d3b2ae96a2858aa32bf6638b3eb2df62a9dfed41266292a00923d23",
+      "bytes": 486
+    },
+    {
+      "relative": "neverssl/public-ca-transfer.json",
+      "sha256": "8b824d05cf5e5f1c29d5e09877838244e9738ae0a22d0e4fb794540be2d802c4",
+      "bytes": 28
+    },
+    {
+      "relative": "neverssl/startup.log",
+      "sha256": "43e345822a4791f3d5bc06386efbddfe1f9d1cbf2bd016dfbdb951576c2b63b9",
+      "bytes": 885
+    },
+    {
+      "relative": "neverssl/transport-restart.json",
+      "sha256": "15baf53bd9627aed0615ce1ea8d88de6452465d13704483d01920070aa0e54b1",
+      "bytes": 210
+    },
+    {
+      "relative": "receipt.json",
+      "sha256": "9c3a6fe41ce28cea76eca5766c053fb5c7998288c96e7392a9fd78dc62384960",
+      "bytes": 59629
+    },
+    {
+      "relative": "resources.jsonl",
+      "sha256": "6b18a3be7656ad75826151e31021d971f5d6d39ae983733aba31597b5ff573d2",
+      "bytes": 355624
+    }
+  ]
+}

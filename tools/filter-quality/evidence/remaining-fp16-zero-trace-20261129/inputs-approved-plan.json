@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": false,
+  "source_preparation_head": "ffea614a0cd2a0a3f5fdb4d6775c284452ae42cb",
+  "source_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "trace_script_sha256": "4028339d758f2f18d1662d9a51e5660fd8c656e81214a109e80ca3fc713514ca",
+  "maximum_model_sessions": 1,
+  "maximum_forwards": 1,
+  "maximum_selected_outputs": 15,
+  "maximum_selected_output_bytes": 2876424,
+  "previous_zero_forwards": 2,
+  "cumulative_session_and_forward_budget": 3,
+  "file_proofs": [
+    {
+      "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/fp16-zero-diagnosis-plan-03-20261129.json",
+      "bytes": 11299,
+      "sha256": "5e92e2369f3f22d7ef58d9bd31fd09e8042d8c87045dd367617afb13a2edbe2b"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/runner-receipt.json",
+      "bytes": 1679,
+      "sha256": "60a71b7141ce64592ce0909bf43b0da6731626a69cc02f7f0b5f8949462b7670"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/instrumented.json",
+      "bytes": 3004,
+      "sha256": "4093b6e12e97aeb5eb0e1cabe18141d60d3426952e25caafc90cea7178a27fe7"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.json",
+      "bytes": 4655,
+      "sha256": "e2a062d8531d5260397c3e20c7dd8e78516a7965c835200de150a6183045470f"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.json",
+      "bytes": 4498,
+      "sha256": "ebb0cac6b8a2cc2461e2b0556a0fefad192a650741ea8e71b24c9e019e1211e7"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.embedding.npy",
+      "bytes": 2176,
+      "sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.optimized.onnx",
+      "bytes": 86158722,
+      "sha256": "0a7cd7171c14db979268db2875dce41d63b45278275898e6c26b2385c02f0791"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/frozen-boundaries.json",
+      "bytes": 5132,
+      "sha256": "d2b6738b5facdf5f89ef08e6170ef9fbd80a3030876f17f67e4f5e611778e340"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/ort-optimized-schema-audit-20261129-01/registry-audit.json",
+      "bytes": 17671,
+      "sha256": "536f347659339641737a490552b1dd86bc1ea96aa9c29ea39fdb6c9ba9333a5a"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/audit_ort_optimized_metadata.py",
+      "bytes": 9395,
+      "sha256": "de56f298cba19d91490799219e9b90789a1339e4864e98a316b1ac33ea09e958"
+    },
+    {
+      "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-aarch64-linux-gnu.so",
+      "bytes": 20985712,
+      "sha256": "4ec12754e38ce571d5d0f14d6658e9646ae7f36a9eab3abe63c1bae06886ba5c"
+    }
+  ],
+  "reference_plan_path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/fp16-zero-diagnosis-plan-03-20261129.json",
+  "previous_runner_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/runner-receipt.json",
+  "previous_instrumented_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/instrumented.json",
+  "previous_candidate_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.json",
+  "previous_fp32_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/fp32.json",
+  "saved_candidate_embedding_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.embedding.npy",
+  "saved_candidate_raw_tensor_sha256": "34f4b3efd43fd77d16449c5a4fbf63efdf2ed14022e3f5619f8f3ced7a50e104",
+  "optimized_graph_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/candidate.optimized.onnx",
+  "frozen_boundaries_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261129-03/frozen-boundaries.json",
+  "ort_native_sha256": "4ec12754e38ce571d5d0f14d6658e9646ae7f36a9eab3abe63c1bae06886ba5c",
+  "output_dir": "/srv/pureline-poc/quality-20261128/cpu-fp16-remaining-trace-20261129-01",
+  "cgroup": {
+    "unit": "pureline-fp16-remaining-trace-20261129-01",
+    "uid": 1002,
+    "gid": 1002,
+    "user": "chatgpt-agent",
+    "CPUQuota": "100%",
+    "MemoryHigh": "768M",
+    "MemoryMax": "1G",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 60
+  },
+  "phase_order": [
+    "prepare",
+    "trace"
+  ],
+  "supervisor_timeout_seconds": 55,
+  "phase_timeout_seconds": 25,
+  "compatible_import": {
+    "domain": "com.ms.internal.nhwc",
+    "version": 1,
+    "meaning": "Unique relevant registered compatible schema; omitted original version not claimed."
+  },
+  "scope": {
+    "image_calls": 0,
+    "original_or_candidate_replay": false,
+    "precision_variant_change": false,
+    "policy_or_prompt_change": false,
+    "fresh34": false,
+    "production_activation": false,
+    "new_output_boundaries": false,
+    "exact_final_raw_byte_identity_required_for_causal_claim": true,
+    "retry": false
+  },
+  "required_handoff": "Root conditional approval plus queue yielded CPU after source and plan freeze."
+}

@@ -1,0 +1,290 @@
+{
+  "kernel_event_summary": {
+    "bounded": true,
+    "line_count": 1368,
+    "matched": [
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507322872"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": "1405776",
+        "timestamp_us": "1795900507322882"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507322911"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507326163"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": "1433045",
+        "timestamp_us": "1795900507326173"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507326184"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507329385"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": "1405719",
+        "timestamp_us": "1795900507329396"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507329406"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507329417"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507333049"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": "1978256",
+        "timestamp_us": "1795900507333063"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507333073"
+      },
+      {
+        "categories": [
+          "oom"
+        ],
+        "killed_pid": null,
+        "timestamp_us": "1795900507333108"
+      }
+    ],
+    "read_exit": 0
+  },
+  "loadavg": [
+    "15.36",
+    "194.75",
+    "207.69"
+  ],
+  "memory_kb": {
+    "AnonPages": 5766856,
+    "Cached": 3799876,
+    "MemAvailable": 3512068,
+    "MemTotal": 12213564,
+    "PageTables": 90744,
+    "SReclaimable": 544452,
+    "SwapFree": 52,
+    "SwapTotal": 4194300
+  },
+  "operation": "post-outage-guest-readonly-snapshot",
+  "pressure": {
+    "cpu": [
+      "some avg10=3.50 avg60=8.87 avg300=48.97 total=85596639502",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+    ],
+    "io": [
+      "some avg10=0.00 avg60=6.80 avg300=55.48 total=51685332235",
+      "full avg10=0.00 avg60=2.07 avg300=5.49 total=37642451663"
+    ],
+    "memory": [
+      "some avg10=0.00 avg60=3.33 avg300=45.97 total=3574346004",
+      "full avg10=0.00 avg60=3.10 avg300=43.45 total=2568062925"
+    ]
+  },
+  "process_count": 382,
+  "services": {
+    "pureline-acceptance-tcp-v2-recovery-browser.service": {
+      "exit": 0,
+      "properties": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "91957068000",
+        "ExecMainStatus": "0",
+        "MainPID": "1943416",
+        "MemoryCurrent": "749838336",
+        "MemoryMax": "2147483648",
+        "NRestarts": "0",
+        "Result": "success",
+        "SubState": "running"
+      }
+    },
+    "pureline-poc.service": {
+      "exit": 0,
+      "properties": {
+        "ActiveState": "active",
+        "CPUUsageNSec": "5295684000",
+        "ExecMainStatus": "0",
+        "MainPID": "1979963",
+        "MemoryCurrent": "1020317696",
+        "MemoryMax": "2147483648",
+        "NRestarts": "1",
+        "Result": "success",
+        "SubState": "running"
+      }
+    }
+  },
+  "top_rss_processes": [
+    {
+      "name": "openclaw-gatewa",
+      "pid": 91461,
+      "rss_kb": 1308464,
+      "state": "S",
+      "threads": 23
+    },
+    {
+      "name": "python",
+      "pid": 3045897,
+      "rss_kb": 372852,
+      "state": "S",
+      "threads": 7
+    },
+    {
+      "name": "python",
+      "pid": 1980427,
+      "rss_kb": 367752,
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python",
+      "pid": 1980426,
+      "rss_kb": 367724,
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python",
+      "pid": 1970355,
+      "rss_kb": 328332,
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "python",
+      "pid": 1970268,
+      "rss_kb": 321644,
+      "state": "S",
+      "threads": 2
+    },
+    {
+      "name": "anytype",
+      "pid": 71986,
+      "rss_kb": 257828,
+      "state": "S",
+      "threads": 18
+    },
+    {
+      "name": "dockerd",
+      "pid": 4231,
+      "rss_kb": 235632,
+      "state": "S",
+      "threads": 97
+    },
+    {
+      "name": "MainThread",
+      "pid": 2849359,
+      "rss_kb": 137644,
+      "state": "S",
+      "threads": 11
+    },
+    {
+      "name": "MainThread",
+      "pid": 1663874,
+      "rss_kb": 137144,
+      "state": "S",
+      "threads": 11
+    },
+    {
+      "name": "mongod",
+      "pid": 3636989,
+      "rss_kb": 135240,
+      "state": "S",
+      "threads": 79
+    },
+    {
+      "name": "MainThread",
+      "pid": 3657310,
+      "rss_kb": 128012,
+      "state": "S",
+      "threads": 16
+    },
+    {
+      "name": "MainThread",
+      "pid": 2826121,
+      "rss_kb": 125968,
+      "state": "S",
+      "threads": 16
+    },
+    {
+      "name": "MainThread",
+      "pid": 1972610,
+      "rss_kb": 112944,
+      "state": "S",
+      "threads": 12
+    },
+    {
+      "name": "MainThread",
+      "pid": 1759246,
+      "rss_kb": 108264,
+      "state": "S",
+      "threads": 23
+    },
+    {
+      "name": "MainThread",
+      "pid": 1972611,
+      "rss_kb": 103700,
+      "state": "S",
+      "threads": 16
+    }
+  ],
+  "uptime_seconds": 7427747.09,
+  "utc": "2026-11-28T21:17:55.263937+00:00",
+  "vmstat_cumulative": {
+    "oom_kill": 4,
+    "pgmajfault": 4650048,
+    "pswpin": 2595073,
+    "pswpout": 4689752
+  }
+}

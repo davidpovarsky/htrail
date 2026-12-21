@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source_commit": "a1b26b2a013a9fc8530b1600fe34405b08b7839b",
+  "started_at": "2026-11-29T04:02:26.236620+00:00",
+  "model_calls": 0,
+  "public_requests": 0,
+  "passed": false,
+  "complete": true,
+  "reaped": true,
+  "free_before": 8707653632,
+  "source_unpacked_bytes": 76027,
+  "fixture_unpacked_bytes": 561847,
+  "dependency_unpacked_bytes": 11041614,
+  "plan_sha256": "8a06e91a0fecde02abd320d1f48d4059f9c512564d712fc568e8412d387419d7",
+  "fixture_manifest_sha256": "69ab8c49816d664ee4d44982a3e6403f2d0cbeffbe36a4bbd1206e4865cf3494",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "build": {
+    "pid": 55507,
+    "started_at": "2026-11-29T04:02:28.057315+00:00",
+    "command": [
+      "xcrun",
+      "swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/source",
+      "--scratch-path",
+      "/Users/m1/builds/pureline-native-representation-support-20261129/build",
+      "--jobs",
+      "2",
+      "-c",
+      "release",
+      "--disable-automatic-resolution",
+      "--disable-dependency-cache",
+      "--skip-update"
+    ],
+    "returncode": 1,
+    "ended_at": "2026-11-29T04:05:26.068112+00:00"
+  },
+  "ended_at": "2026-11-29T04:05:26.068318+00:00",
+  "free_after": 6160400384,
+  "owned_sizes_kiB": {
+    "source": 88,
+    "fixtures": 736,
+    "SwiftDraw": 11888,
+    "build": 217968,
+    "attempt01": 16
+  }
+}

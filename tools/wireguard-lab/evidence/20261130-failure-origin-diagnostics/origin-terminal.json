@@ -1,0 +1,36 @@
+{
+  "cgroups_absent": true,
+  "elapsed_seconds": 2.537573181092739,
+  "finished_utc": "2026-11-30T13:04:20.799346+00:00",
+  "owned_main_pids": [
+    251696
+  ],
+  "owned_main_pids_absent": true,
+  "production_after": {
+    "ActiveState": "active",
+    "MainPID": "229474",
+    "NRestarts": "3",
+    "SubState": "running",
+    "start_ticks": 757045842
+  },
+  "production_before": {
+    "ActiveState": "active",
+    "MainPID": "229474",
+    "NRestarts": "3",
+    "SubState": "running",
+    "start_ticks": 757045842
+  },
+  "production_identity_unchanged": true,
+  "returncode": 0,
+  "sampled_memory_peak": 103239680,
+  "schema": 1,
+  "started_utc": "2026-11-30T13:04:18.261796+00:00",
+  "unit": "pureline-network-origin-controls-20261130-01.service",
+  "unit_state": {
+    "ActiveState": "inactive",
+    "ControlGroup": "",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "SubState": "dead"
+  }
+}

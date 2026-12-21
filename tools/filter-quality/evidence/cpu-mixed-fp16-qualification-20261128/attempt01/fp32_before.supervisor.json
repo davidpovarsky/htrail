@@ -1,0 +1,13 @@
+{
+  "phase": "fp32_before",
+  "exit_code": 0,
+  "wall_seconds": 27.53550943545997,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

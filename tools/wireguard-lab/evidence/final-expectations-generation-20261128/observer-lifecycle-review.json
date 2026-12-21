@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "pinned_script_path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/mitmproxy/addons/script.py",
+  "pinned_script_sha256": "d210e99b2b2ad07db3518ae16a76274fa9f53bcb305b8890412e57b18364c5a2",
+  "assessment": "Script.loadscript configures each prior addon immediately, but the filter publishes its pool only after async running warmup. A first-start failure was not proved. The lab-only observer now supports either nil or a quiescent configured pool and rejects active/closed/foreign ownership.",
+  "actual_model_or_service_run": false
+}

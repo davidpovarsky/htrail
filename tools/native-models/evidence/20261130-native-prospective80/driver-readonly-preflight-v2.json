@@ -1,0 +1,10 @@
+{
+  "executionManifestSHA256": "32f49cc9a51e4896fe4a05f0418c9c879ecd71ed233d2490d72f8dc2b0ab0bf0",
+  "freeBytes": 5153943552,
+  "inferenceMarkerPresent": false,
+  "modelCalls": 0,
+  "ownedHostCount": 0,
+  "passed": true,
+  "rows": 80,
+  "schema": 1
+}

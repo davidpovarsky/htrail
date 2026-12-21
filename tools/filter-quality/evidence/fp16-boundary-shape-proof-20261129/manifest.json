@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "source_commit": "836a6c6a1ae9e8a9d68c0f335d46bf99bbd2ad9d",
+  "files": [
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp16-boundary-shape-proof-20261129-01/static-proof.json",
+      "archive_path": "tools/filter-quality/evidence/fp16-boundary-shape-proof-20261129/static-proof.json",
+      "bytes": 9676,
+      "sha256": "22a7185983994e5d27607b81848d34bebcf12c5ef331800d2f7d2424bfdbb021"
+    },
+    {
+      "source_path": "/srv/pureline-poc/quality-20261128/fp16-boundary-shape-proof-20261129-01/resource-after.json",
+      "archive_path": "tools/filter-quality/evidence/fp16-boundary-shape-proof-20261129/resource-after.json",
+      "bytes": 362,
+      "sha256": "d35df552ac1101c4bf2683d7beb959a0b04e388821c34c3f40b8b06cb0c25a9a"
+    }
+  ]
+}

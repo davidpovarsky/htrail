@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/native_release",
+  "review_date_utc": "2026-11-30",
+  "outcome": "accepted_for_fixed_source_ownership_simulation_only",
+  "plan_sha256": {
+    "local_execution_v1": "75f6d2429645d115fc122d8585cb763bcb175196ff51782ed32ea75c64e9e5b2",
+    "local_execution_v2": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa"
+  },
+  "subject_v3_manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+  "review_reuse": {
+    "basis": "V1 source review reused after direct local byte-hash comparison of both versions",
+    "fixed_control_count": 36,
+    "files_identical_in_v1_and_v2": [
+      {
+        "path": "fixture_adapter.py",
+        "bytes": 2891,
+        "sha256": "db012a401e94cca88f382eeef93b19403b3b0e611cdad477a6eac385e9c0ce74"
+      },
+      {
+        "path": "bootstrap.py",
+        "bytes": 6789,
+        "sha256": "da2fd0ba68ac425a8baffc95847bab2a59774a603adb9a00488a0734915e8e1c"
+      }
+    ]
+  },
+  "source_findings": [
+    "Bootstrap checks real UID/EUID/GID 1000 before installing the simulation. The adapter invokes no real chown and changes no kernel identity or capabilities.",
+    "Only returned UID/GID metadata and Python os.geteuid are simulated. Device, inode, mode, type, link count, flock, descriptors and process identity remain real.",
+    "Virtual chown updates an in-memory device/inode ownership map. Controls 07 and 30 inject ownership mismatches into the subject's real rejection predicates and restore their virtual ownership afterward.",
+    "Controls 05, 06, 08 and 09 retain real filesystem symlink, type, link and inode behavior. Corrected control 09 establishes a successful original-inode baseline before replacing the directory.",
+    "Dummy bootstrap installs the same mapping before pinned program dispatch, preserves the direct parent and inherited descriptor number, and reconstructs arguments correctly for the exact inheritance, flock and hold programs."
+  ],
+  "fixture_scope": {
+    "freshness_provenance": "The frozen controls create each fixture using TemporaryDirectory with the declared prefix under /run.",
+    "adapter_matching": "Declared fixture path prefix plus real-owner checks, with fixed ancestor metadata mapping",
+    "limitation": "Prefix recognition is not a general filesystem sandbox or an independently registered fresh-root capability. Clearance applies only to the exact frozen control source.",
+    "actual_root_ownership_or_privilege_qualification": false,
+    "oracle_topology_or_installed_slice_qualification": false
+  },
+  "review_limits": {
+    "v2_watchdog_change": "Outside this ownership-review reuse; resource, external-call and terminal cleanup review are separate.",
+    "runtime_pass_claimed": false,
+    "controls_or_tests_executed_by_reviewer": 0,
+    "oracle_or_mac_accesses": 0,
+    "source_or_plan_modifications": 0,
+    "artifact_written": "This peer-review JSON only"
+  }
+}

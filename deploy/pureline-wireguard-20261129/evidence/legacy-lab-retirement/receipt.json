@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T01:04:06.463182+00:00",
+  "pid": 3045897,
+  "start_lstart": "Fri Nov 27 03:29:19 2026",
+  "start_ticks": "727723196",
+  "ownership_receipt_sha256": "d2a623aafef0c0b79411deeb49e75c7afef1ffb58c5e622430dd6b365019fb60",
+  "argv_sha256": "431c50b2b5bfc968de4aaaabad88b37cddfb99ee1719821c47dfd70b9a61c4ee",
+  "established_sockets": 0,
+  "production_before": "MainPID=2286638\nNRestarts=2\nActiveState=active\n",
+  "preserved_files_keys_and_certificates": true,
+  "previous_core_limit": [
+    0,
+    -1
+  ],
+  "signal": "SIGINT",
+  "still_running": false,
+  "production_after": "MainPID=2286638\nNRestarts=2\nActiveState=active\n",
+  "production_unchanged": true,
+  "host_memory_after": [
+    "MemTotal:       12213564 kB",
+    "MemFree:          996428 kB",
+    "MemAvailable:    2937544 kB",
+    "Buffers:           72576 kB",
+    "Cached:          3617080 kB"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "native-placeholder-1.png": {
+    "bytes": 16772,
+    "sha256": "c2ecc2e8ed5e804176392f41ecefb8b8f9f5c3aca361ed1487d03f684447cfe2"
+  },
+  "native-placeholder-1.rgba": {
+    "bytes": 1024000,
+    "sha256": "89e57df91bbf5e29c9e2a746e9b03ef489c909ade9e118cb6745a062f2f392b2"
+  },
+  "native-placeholder-2.png": {
+    "bytes": 16772,
+    "sha256": "c2ecc2e8ed5e804176392f41ecefb8b8f9f5c3aca361ed1487d03f684447cfe2"
+  },
+  "native-placeholder-2.rgba": {
+    "bytes": 1024000,
+    "sha256": "89e57df91bbf5e29c9e2a746e9b03ef489c909ade9e118cb6745a062f2f392b2"
+  }
+}

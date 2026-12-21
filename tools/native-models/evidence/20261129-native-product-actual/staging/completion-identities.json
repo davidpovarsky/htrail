@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "at": "2026-11-29T00:25:09.426409+00:00",
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "testSummaryExit": 0,
+  "compiledManifestSHA256": "1835db77fb41675430b7cf0a4b981fd012982f34dbcac6a21de0285587a6a3b4",
+  "formatManifestSHA256": "1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768",
+  "generatedInfoGitBlob": "99c00a0d6185fcb47b85fc8a90b4e839e46e0908",
+  "remainingOwnedCommands": [],
+  "modelInferenceCalls": 0,
+  "scope": "Only Simulator runtime-host bundle compiled/verified; app and PacketTunnel signed archive remain future gates"
+}

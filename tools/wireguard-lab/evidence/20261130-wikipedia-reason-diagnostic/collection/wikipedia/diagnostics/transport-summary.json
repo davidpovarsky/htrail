@@ -1,0 +1,11 @@
+{
+  "image_allow": 65,
+  "image_blur": 1,
+  "image_mime_corrected": 53,
+  "image_pipeline_failure": 2,
+  "image_pipeline_failure_reason_inspection_timeout": 1,
+  "image_pipeline_failure_reason_worker_failure": 1,
+  "image_replace": 2,
+  "streamed_nonimage": 10,
+  "transport_errors": 1
+}

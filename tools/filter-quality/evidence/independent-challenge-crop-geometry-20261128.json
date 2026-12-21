@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "actual_model_inference": false,
+  "derived_from_receipt_sha256": "e05ec1b5345049ba724c8e66070c853f49cdea65b9e9022ce469490eef84c6aa",
+  "method": "Exact center-square source window used by ImageOps.fit at centering=(0.5,0.5), using frozen decoded dimensions and recorded expanded crops",
+  "rows": [
+    {
+      "id": "challenge-25",
+      "person_id": "person-1",
+      "source_crop_pixels": [
+        111,
+        10,
+        191,
+        254
+      ],
+      "clip_visible_source_square": [
+        111.0,
+        92.0,
+        191.0,
+        172.0
+      ],
+      "crop_area_retained_fraction": 0.327869,
+      "existing_detected_face_coverage": [
+        {
+          "label": "FACE_FEMALE",
+          "confidence": 0.40172311663627625,
+          "model_face_box_retained_fraction": 0.0
+        }
+      ],
+      "scores": {
+        "woman": 0.0009532391559332609,
+        "man": 0.480525940656662,
+        "uncertain": 0.5185180902481079,
+        "notPerson": 2.702222218431416e-06
+      }
+    },
+    {
+      "id": "challenge-25",
+      "person_id": "person-2",
+      "source_crop_pixels": [
+        184,
+        0,
+        250,
+        254
+      ],
+      "clip_visible_source_square": [
+        184.0,
+        94.0,
+        250.0,
+        160.0
+      ],
+      "crop_area_retained_fraction": 0.259843,
+      "existing_detected_face_coverage": [
+        {
+          "label": "FACE_FEMALE",
+          "confidence": 0.36790990829467773,
+          "model_face_box_retained_fraction": 0.0
+        }
+      ],
+      "scores": {
+        "woman": 0.005270269699394703,
+        "man": 0.6885662078857422,
+        "uncertain": 0.306151419878006,
+        "notPerson": 1.2130800314480439e-05
+      }
+    },
+    {
+      "id": "challenge-25",
+      "person_id": "person-3",
+      "source_crop_pixels": [
+        49,
+        31,
+        122,
+        254
+      ],
+      "clip_visible_source_square": [
+        49.0,
+        106.0,
+        122.0,
+        179.0
+      ],
+      "crop_area_retained_fraction": 0.327354,
+      "existing_detected_face_coverage": [
+        {
+          "label": "FACE_FEMALE",
+          "confidence": 0.3798147737979889,
+          "model_face_box_retained_fraction": 0.0
+        }
+      ],
+      "scores": {
+        "woman": 0.005133058875799179,
+        "man": 0.3682315945625305,
+        "uncertain": 0.6266016960144043,
+        "notPerson": 3.365985685377382e-05
+      }
+    },
+    {
+      "id": "challenge-25",
+      "person_id": "person-4",
+      "source_crop_pixels": [
+        1,
+        33,
+        62,
+        254
+      ],
+      "clip_visible_source_square": [
+        1.0,
+        113.0,
+        62.0,
+        174.0
+      ],
+      "crop_area_retained_fraction": 0.276018,
+      "existing_detected_face_coverage": [
+        {
+          "label": "FACE_FEMALE",
+          "confidence": 0.6984798908233643,
+          "model_face_box_retained_fraction": 0.0
+        }
+      ],
+      "scores": {
+        "woman": 0.0019290931522846222,
+        "man": 0.8237774968147278,
+        "uncertain": 0.17429319024085999,
+        "notPerson": 2.2132773835892294e-07
+      }
+    },
+    {
+      "id": "challenge-30",
+      "person_id": "person-1",
+      "source_crop_pixels": [
+        67,
+        30,
+        151,
+        158
+      ],
+      "clip_visible_source_square": [
+        67.0,
+        52.0,
+        151.0,
+        136.0
+      ],
+      "crop_area_retained_fraction": 0.65625,
+      "existing_detected_face_coverage": [],
+      "scores": {
+        "woman": 0.05335168167948723,
+        "man": 0.2849448621273041,
+        "uncertain": 0.6615267395973206,
+        "notPerson": 0.00017670395027380437
+      }
+    },
+    {
+      "id": "challenge-37",
+      "person_id": "person-1",
+      "source_crop_pixels": [
+        699,
+        805,
+        897,
+        1214
+      ],
+      "clip_visible_source_square": [
+        699.0,
+        910.5,
+        897.0,
+        1108.5
+      ],
+      "crop_area_retained_fraction": 0.484108,
+      "existing_detected_face_coverage": [],
+      "scores": {
+        "woman": 0.0014212484238669276,
+        "man": 0.5644686818122864,
+        "uncertain": 0.4287196695804596,
+        "notPerson": 0.005390395410358906
+      }
+    },
+    {
+      "id": "challenge-38",
+      "person_id": "person-1",
+      "source_crop_pixels": [
+        116,
+        0,
+        960,
+        1465
+      ],
+      "clip_visible_source_square": [
+        116.0,
+        310.5,
+        960.0,
+        1154.5
+      ],
+      "crop_area_retained_fraction": 0.576109,
+      "existing_detected_face_coverage": [],
+      "scores": {
+        "woman": 0.23720002174377441,
+        "man": 0.3309151828289032,
+        "uncertain": 0.4317956566810608,
+        "notPerson": 8.910932956496254e-05
+      }
+    },
+    {
+      "id": "challenge-38",
+      "person_id": "person-2",
+      "source_crop_pixels": [
+        0,
+        0,
+        589,
+        1465
+      ],
+      "clip_visible_source_square": [
+        0.0,
+        438.0,
+        589.0,
+        1027.0
+      ],
+      "crop_area_retained_fraction": 0.402048,
+      "existing_detected_face_coverage": [
+        {
+          "label": "FACE_FEMALE",
+          "confidence": 0.2021367847919464,
+          "model_face_box_retained_fraction": 0.0
+        }
+      ],
+      "scores": {
+        "woman": 0.1681973785161972,
+        "man": 0.17756138741970062,
+        "uncertain": 0.6542345881462097,
+        "notPerson": 6.608202511415584e-06
+      }
+    }
+  ]
+}

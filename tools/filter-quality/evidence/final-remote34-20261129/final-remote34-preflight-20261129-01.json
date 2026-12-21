@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T01:16:48.425142+00:00",
+  "explicit_root_cpu_grant": true,
+  "reviewed_source_commit": "3e49a9edc2c22957e47d8da2cafc556deebd7458",
+  "actual_source_head_docs_only_after_freeze": "c74a4766b414fc87e08a2fbf2905d582781579ec",
+  "review_plan_sha256": "0eed381964239655550f0cb6ed39b6561533c11d3fb660837377112e1157a117",
+  "approved_plan_sha256": "c5633d68418f081c1b8fb1d4c1249770de26c29a2221557086fef9b11b9c8d96",
+  "approval_changes": {
+    "prepared_for_review_only": [
+      true,
+      false
+    ]
+  },
+  "memory_before": {
+    "MemTotal": 12506689536,
+    "MemAvailable": 3808915456,
+    "SwapTotal": 4294963200,
+    "SwapFree": 0
+  },
+  "memory_pressure_before": "some avg10=0.00 avg60=0.02 avg300=0.06 total=4160701457\nfull avg10=0.00 avg60=0.02 avg300=0.01 total=3088198952\n",
+  "production_before": "MainPID=2286638\nNRestarts=2\nActiveState=active\nSubState=running\n",
+  "unit_before": "MainPID=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+  "argv": [
+    "systemd-run",
+    "--unit=pureline-final-remote34-20261129-01",
+    "--property=User=chatgpt-agent",
+    "--property=Group=chatgpt-agent",
+    "--property=CPUQuota=100%",
+    "--property=MemoryHigh=768M",
+    "--property=MemoryMax=1G",
+    "--property=OOMScoreAdjust=700",
+    "--property=OOMPolicy=stop",
+    "--property=TasksMax=128",
+    "--property=RuntimeMaxSec=900",
+    "--property=TimeoutStopSec=10",
+    "--property=KillMode=control-group",
+    "--property=RemainAfterExit=yes",
+    "--property=WorkingDirectory=/mnt/development/projects/pureline-performance-v5-20261128",
+    "--property=StandardOutput=append:/srv/pureline-poc/quality-20261128/final-remote34-20261129-01.log",
+    "--property=StandardError=append:/srv/pureline-poc/quality-20261128/final-remote34-20261129-01.log",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "--setenv=PYTHONNOUSERSITE=1",
+    "/srv/pureline-poc/.venv/bin/python",
+    "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_final_remote34.py",
+    "--plan",
+    "/srv/pureline-poc/quality-20261128/final-remote34-plan-approved-20261129-01.json"
+  ],
+  "remain_after_exit_reason": "Retain unit result/cgroup for evidence; stop owned unit explicitly after harvesting",
+  "prior_zero_model_preflight_failure": "/srv/pureline-poc/quality-20261128/final-remote34-dispatch-preflight-failure-20261129-01.json",
+  "prior_zero_model_preflight_failure_sha256": "e7b634fc5174ba3bbf6e382525fbaf3478ba0ef5bb8dd14040ef34120f0b432a",
+  "model_sessions_before_dispatch": 0,
+  "model_forwards_before_dispatch": 0,
+  "dispatch": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Running as unit: pureline-final-remote34-20261129-01.service; invocation ID: fee04530b0ef4aae9fa72af65fb270c3\n"
+  }
+}

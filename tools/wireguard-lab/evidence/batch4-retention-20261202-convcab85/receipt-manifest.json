@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T17:23:45.505353+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 2814,
+      "sha256": "9ec88339b429c8bc0fd74d73d73053b63e7e6af305d96a940c5029d42487b54e"
+    },
+    "RESTORE.md": {
+      "bytes": 2023,
+      "sha256": "41d45c932c34abd559da025a0dbb4145c2f5a637b6888aa873752148a88af9c4"
+    },
+    "catalog.json": {
+      "bytes": 2840,
+      "sha256": "b9cd0df5e42e7e3aff5dd58bc7dba83ee0c2be7ad0cf7ca0a20c0f0f103ed407"
+    },
+    "inventory.json.gz": {
+      "bytes": 28461,
+      "sha256": "1beaa707f6b38a3a718a81c662cfeec478d314742a2d282dd08725e70d227ef0"
+    },
+    "mac-local-container-validation.json": {
+      "bytes": 439,
+      "sha256": "6b4a42ec4be1b81b8b0029d101858dc68e67403956ccb2d4d2d85169f3bf8135"
+    },
+    "mac-offload-command-attempt01.json": {
+      "bytes": 6146,
+      "sha256": "d9c18ff59fc17dcb6fd5eb9b6c5c1c3321d7a0800254774d329df9b6305cb3f6"
+    },
+    "mac-offload-command.json": {
+      "bytes": 2297,
+      "sha256": "07c1b39156c757f1b169a91ebc0f80a882154215804ef13691587d690c7a08cf"
+    },
+    "mac-recovery-attempt-start.json": {
+      "bytes": 148,
+      "sha256": "8e59d1bc60083c4b20571007ab058fd7226560b234aaa6fdcb07e565c24caacd"
+    },
+    "mac-recovery-preflight.json": {
+      "bytes": 1162,
+      "sha256": "fade3d38acf8c85bb0b0b527b18e079294673e64a681286cf297ded9708e5a7d"
+    },
+    "mac-retention-receipt-attempt01.json": {
+      "bytes": 632,
+      "sha256": "7cfa818a576d33e00f6bd1ba02c82b9ce6dc876aeec8f508c2e449a0b1c82df3"
+    },
+    "mac-retention-receipt.json": {
+      "bytes": 711,
+      "sha256": "29f897fbd05695f86ac269d3c1aaa00fb99a698cd9d8cd84081511b74233429c"
+    },
+    "mac-terminal-processes-final.json": {
+      "bytes": 292,
+      "sha256": "38ee4c6a583e9c53c2808bb4df9bed535a862736e03c86de055e28b784c2585a"
+    },
+    "mac-terminal-processes.json": {
+      "bytes": 40,
+      "sha256": "3fec1aca2c931b1d6182d289d8e835f3926cad4b20ee35ffaac7ca6692ee7f80"
+    },
+    "pack-receipt.json": {
+      "bytes": 806,
+      "sha256": "72376b32f36e237c6ad60a47cb22b2f257690b2eb97e9bb457b016780a994b19"
+    },
+    "transfer-verified.json": {
+      "bytes": 1188,
+      "sha256": "8a1bed606b9af3b58e28cbb9a6431dcc54dd64e52ed4505da769b459833bfc5c"
+    }
+  }
+}

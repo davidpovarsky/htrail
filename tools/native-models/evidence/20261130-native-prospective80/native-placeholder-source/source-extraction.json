@@ -1,0 +1,9 @@
+{
+  "actualProductOutputSHA256MustMatchDuringNative80": true,
+  "bodyBytes": 527,
+  "bodySHA256": "ef0817e2b50b8fef86b79c6617543c1ba92d8b4e5ac4d4c579bc53aa9ae2f1f9",
+  "method": "Exact Swift multiline UTF8 constant: remove opening/closing newline and four-space common indentation; no escapes/interpolation present",
+  "responsePolicySourceSHA256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca",
+  "schema": 1,
+  "sourceCommit": "e8bf8f33e47f8eb3964c4a3477a33923da8814cd"
+}

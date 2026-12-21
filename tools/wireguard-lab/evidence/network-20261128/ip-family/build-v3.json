@@ -1,0 +1,12 @@
+{
+  "compile_exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "binary_exists": true,
+  "bounds": {
+    "cpu_quota": "20%",
+    "memory_max": "512M",
+    "oom_score_adjust": 700
+  },
+  "binary_sha256": "89cc17bea295b7551fa79243e3d2d9eb972f300594c4b008b2a1cb6be20197aa"
+}

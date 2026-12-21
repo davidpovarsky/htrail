@@ -1,0 +1,107 @@
+{
+  "base_commit": "57e71dd5fd41231b76829f55d2c456224de549e7",
+  "cases": [
+    "test_01_lease_exclusive_live_owner",
+    "test_02_concurrent_second_holder_refused",
+    "test_03_shared_fd_lifetime_retained_until_child_close",
+    "test_04_fixed_inode_survives_releases",
+    "test_05_symlink_directory_refused",
+    "test_06_symlink_lock_refused",
+    "test_07_unexpected_owner_or_mode_refused",
+    "test_08_hardlinked_or_nonregular_lock_refused",
+    "test_09_replaced_lock_inode_refused",
+    "test_10_lease_record_tamper_or_unrecognized_fields_refused",
+    "test_11_inherited_lease_source_manifest_mismatch_refused",
+    "test_12_inherited_lease_parent_pid_start_boot_mismatch_refused",
+    "test_13_missing_or_unlocked_inherited_fd_refused",
+    "test_14_launch_intent_saved_before_spawn",
+    "test_15_stale_unclean_intent_blocks_even_if_owner_dead",
+    "test_16_surviving_unit_or_cgroup_blocks_reacquire",
+    "test_17_unknown_start_outcome_requires_manual_reconciliation",
+    "test_18_clean_release_requires_unit_cgroup_pid_absence",
+    "test_19_guard_failure_retained_after_successful_cleanup",
+    "test_20_repeated_cleanup_idempotent_and_no_second_release_fault",
+    "test_21_host_budget_exact_boundary_accepted",
+    "test_22_host_budget_shortfall_or_nonfinite_limit_refused",
+    "test_23_disk_floor_and_output_budget_refused",
+    "test_24_preflight_duration_and_sampling_gap_enforced",
+    "test_25_production_pid_change_sticky",
+    "test_26_production_start_or_restart_change_sticky",
+    "test_27_boot_change_or_host_oom_increment_sticky",
+    "test_28_malformed_or_decreasing_counter_refused",
+    "test_29_exact_validation_slice_and_source_caps_accepted",
+    "test_30_missing_misconfigured_or_wrong_owner_installed_slice_refused",
+    "test_31_wrong_slice_parent_cgroup_refused",
+    "test_32_production_or_other_unit_cleanup_refused",
+    "test_33_owned_unit_pid_reuse_or_fragment_change_refused",
+    "test_34_historical_topology_separate_from_admitted_path",
+    "test_35_admitted_startup_argv_bound_and_no_stop_owned",
+    "test_36_protocol_requires_lease_and_unadapted_launcher_fails_before_spawn"
+  ],
+  "execution": {
+    "actual_slice_installation": false,
+    "actual_systemd_management_calls_from_controls": 0,
+    "cpu_quota_percent": 50,
+    "development_free_floor_bytes": 268435456,
+    "entrypoint": "tools/wireguard-lab/check_validation_admission.py",
+    "interpreter": "/usr/bin/python3",
+    "maximum_added_bytes": 1048576,
+    "memory_max_bytes": 536870912,
+    "model_calls": 0,
+    "public_requests": 0,
+    "runtime_max_seconds": 60,
+    "tasks_max": 32
+  },
+  "failure_policy": "Preserve this attempt, traceback and terminal ownership evidence; any correction requires a new frozen source/plan attempt.",
+  "kind": "source-only-validation-admission-synthetic-controls",
+  "production_prepost_required": {
+    "pid": 229474,
+    "restarts": 3,
+    "start_ticks": 757045842
+  },
+  "schema": 1,
+  "scope": "36 named controls; real temporary flock and tiny owned dummy children; fake systemd and slice files only",
+  "source_files": [
+    {
+      "bytes": 28788,
+      "path": "tools/wireguard-lab/validation_admission.py",
+      "sha256": "62ce1fb7cdaa2c8cea7b2413b17d1ca9a8b313e73aaafdec4672063cfdd61705"
+    },
+    {
+      "bytes": 6629,
+      "path": "tools/wireguard-lab/mac_transport_control.py",
+      "sha256": "53a7832e6d28c7b41976ea765ed673395aefd56e78afc06682450124da7ec2f6"
+    },
+    {
+      "bytes": 9802,
+      "path": "tools/wireguard-lab/lab_host_guard.py",
+      "sha256": "d4a0dfc573fc6bfe50be277d06670a9557344adbaa0d82b6452964a1d6238593"
+    },
+    {
+      "bytes": 16365,
+      "path": "tools/wireguard-lab/lab_phase.py",
+      "sha256": "c79a3d758d710ba69563e5b6c2501e7d7df9f1af7e29fd182879ff68fdca7da0"
+    },
+    {
+      "bytes": 19032,
+      "path": "tools/wireguard-lab/run_filtered_webkit.py",
+      "sha256": "f7c8c80e8f46163bb81d05f60901fb2335ee2f4b7158a3745b33f411c3574b06"
+    },
+    {
+      "bytes": 26339,
+      "path": "tools/wireguard-lab/check_validation_admission.py",
+      "sha256": "39a99e45b904395ff581f6332bf6d5c5cc8bb39217bd5a7c18229c826590ec82"
+    },
+    {
+      "bytes": 197,
+      "path": "tools/wireguard-lab/units/pureline.slice",
+      "sha256": "b00d50d292141df5e10876cfb36802c9e7305c34100b2c01b3ef54abe852e467"
+    },
+    {
+      "bytes": 199,
+      "path": "tools/wireguard-lab/units/pureline-validation.slice",
+      "sha256": "e6f6174d247b626f7b253c399c3600fbad73154aa186140ce5915014f0c82621"
+    }
+  ],
+  "status": "frozen-not-executed"
+}

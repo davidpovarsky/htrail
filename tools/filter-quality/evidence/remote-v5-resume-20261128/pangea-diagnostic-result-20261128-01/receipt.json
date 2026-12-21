@@ -1,0 +1,1723 @@
+{
+  "schema_version": 1,
+  "finished_utc": "2026-11-28T21:45:56.144688+00:00",
+  "frozen_commit": "7d24f151e2080dd9a3d1fa70b7a3c56aac9399f2",
+  "script_sha256": "ba02980c8591266f52cc0645d2cd21ef10a12ae7fadf96275196c951273f4428",
+  "source_sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-v5-pangea-diagnostic-20261128-01.service"
+  },
+  "resource_counters": {
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "596918272",
+    "cpu.stat": "usage_usec 19993318\nuser_usec 19064813\nsystem_usec 928504\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 255\nnr_throttled 15\nthrottled_usec 59260\nnr_bursts 0\nburst_usec 0"
+  },
+  "wrappers": [
+    "RequestMemoPipeline",
+    "SVGInspectingPipeline",
+    "AnimationInspectingPipeline",
+    "StrongBlurPipeline",
+    "CoverageCheckedPipeline"
+  ],
+  "actual_models": true,
+  "single_unchanged_replay": true,
+  "fourth34_run": false,
+  "product_deadline_seconds": 18,
+  "startup_ms": 5664.782,
+  "static_preprocessing_ms": 466.765,
+  "static_preprocessing_note": "All 38 hypothetical whole-scene tensors, computed without forwarding models; observed model calls are reported separately.",
+  "static_frames": [
+    {
+      "frame": 0,
+      "composited_png_sha256": "52de9311e0d23535d6264e1bcfb200c437093c5520d9c7dc52ce0e40b14e8806",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "3c52e5b08fbaab8ac1f2fd7d2dd644105dd6d59309ad6b651b67b7fcea5b211e"
+      }
+    },
+    {
+      "frame": 1,
+      "composited_png_sha256": "a7edc0f7c61414e8f47522ca78662d4d5175d5ef588ffd2bd9226bc44d92cd07",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "bb2e4d58b491edaabe636d2aa5ac6e96bb99582b1a73924d4e2522d9a7f96845"
+      }
+    },
+    {
+      "frame": 2,
+      "composited_png_sha256": "ff6d0968392e1f08ef4e8d33de3b471e05ed097dfa5bb2a7f6685c2ad529c709",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "124bcd82a75b76b7fc23502085fac7f5d8e1626c95343a6b07ac6ccaff301b68"
+      }
+    },
+    {
+      "frame": 3,
+      "composited_png_sha256": "b871dffde9610baee84adb39dee5fa39163c28f9d2f37df5a89cb3c8e5e25486",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "67063b21e29c643ebf3f0e8c0fe2bacf06986f46127d33033e77b10e4596879e"
+      }
+    },
+    {
+      "frame": 4,
+      "composited_png_sha256": "4e4f2248760aeec2d10dccb2ba374855b539924a36223e2f34a6c8173e8f1847",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "3c08405bc3697c168e438e4e3a0d876485d5cc4d4c001a770b30234977289358"
+      }
+    },
+    {
+      "frame": 5,
+      "composited_png_sha256": "4ddc0da93fa6626499697122be2fc690b75503dd781afa641d8545ebcfd58347",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "cc613557601b7c3c4a738dc4804b653dfed879128f06bebd0595af5ca0f1fcf3"
+      }
+    },
+    {
+      "frame": 6,
+      "composited_png_sha256": "792aaca17bd31c35d6d0bba3a9e1837488c8a59ad8edded53511ad90ea802f9e",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "7ce592d2aad4f68b032743ef4ed9821a9736bfdcc7b5eef4ef8fd0a9789903de"
+      }
+    },
+    {
+      "frame": 7,
+      "composited_png_sha256": "caafcd77c504a1583411e8dc15c18f7bd0720b9ca40b261b07a05aada4498f19",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "1b66f8da126bd03035063a75aaa51b02099e57303de50a97197b8fdc1859da1b"
+      }
+    },
+    {
+      "frame": 8,
+      "composited_png_sha256": "144f275d6da3d430d927dcef73e500c0ffc00f9b8234aa81bcccb99652d8c75c",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "8c87adadec45fc23210345a5bdef40094d330b4931fc199f2600c7876a3b9658"
+      }
+    },
+    {
+      "frame": 9,
+      "composited_png_sha256": "db62eaf684e7e64f2ea4466336e3e4cbbc667ba221eafee5511db9ae551f1e3a",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "6d09ea17a6434451ed3ba2dad5c0f38c7cc9a77e7fb1c39e2844dbe90f9c4b01"
+      }
+    },
+    {
+      "frame": 10,
+      "composited_png_sha256": "a92da5b315f17e33c2f52ccf69530e880658721447031dcc677c380893042289",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "7fb7e5ae69c90074b19111c0025c7ab7b0f60898ad12511b58ab533e7d3073ff"
+      }
+    },
+    {
+      "frame": 11,
+      "composited_png_sha256": "a5cf760e77bf62db9c12462c0f3064d19e9abdc2490678535b045997dce3f5e3",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "8dd1826829f7a60dcafe5d5e79b1beb51393cef41b4ca841bce8fd27e26d7687"
+      }
+    },
+    {
+      "frame": 12,
+      "composited_png_sha256": "ad6671df5432ca83f2daade75230feabddd2b3d47930260ff8b9869b7c3f2d3e",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "c0069ba973262c00a95eaa565e93530dbfb1b01305dc930fe763cac54e96644e"
+      }
+    },
+    {
+      "frame": 13,
+      "composited_png_sha256": "f2827999f667bbe6ddaeba2fcc2077ccfc4ff860783494a6910c22673b790ba6",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "2f91078a3eb62f8698b2dfe1986448f15751e26b3596fcd7d20622d23c31dc2f"
+      }
+    },
+    {
+      "frame": 14,
+      "composited_png_sha256": "9bf8b75175ef321ba9ef05691bfcf3894accd50418ae037b1e9835fbf1358161",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "44e6281623fb62713016d9f1681742f37f810c45cb65fea64f5237203d3570fc"
+      }
+    },
+    {
+      "frame": 15,
+      "composited_png_sha256": "6d9964ea257ca09d7a1868a455a3e210ae5068f4bd3bd594b91dd2dcb611db8a",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "8cbced5a77d56a86ff15f55a4ba881aa6834507c4f3ffa5010375ba8b4796ae1"
+      }
+    },
+    {
+      "frame": 16,
+      "composited_png_sha256": "2bf11b6118079825ce1a5d161b60e5c559318f7259cac2efcd88bec99cc8db72",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "bd35498dc01d8d9e3824ef3ae1f6e14d5e5442be5b6586502225a0d4690e2e29"
+      }
+    },
+    {
+      "frame": 17,
+      "composited_png_sha256": "b82dbe87271441e7f96bae2f387800584f345ec0f47105aad53cab65a32549ea",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "0c8bf2bf7f2d14c2b9fb3a66505ccb581fea0f27e11bedbef88b514848749db2"
+      }
+    },
+    {
+      "frame": 18,
+      "composited_png_sha256": "1a0cdff4df0d958b2f2c93d9b896cc33c9732c20f1d941eb676bd5d381267a3b",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "0efba9f1525ab1e0718665e45b9a33d5052692e3fcfc33bdd0870bd7d2a23ec9"
+      }
+    },
+    {
+      "frame": 19,
+      "composited_png_sha256": "b86292e9ed24c54e625ac8fa31cedd304683b209e08659b9d965b38030d680f4",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "d6a2bce99a39e2129fdf52824e19cb481687711826afd643f3c8c91ddaee3007"
+      }
+    },
+    {
+      "frame": 20,
+      "composited_png_sha256": "b9dcba0357c4a5d0c82b8ed928b4c3578f3fbffd405de5a128f65904f3218b06",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "5db1c8fa664e9d9294dff4aac83424e848027167107762ac50b74b067b0ef636"
+      }
+    },
+    {
+      "frame": 21,
+      "composited_png_sha256": "13b0400df2f203910e098419f164aa015c67bc3225dc5db5321bfc33ad4f9c92",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "c66761f984e430e2fd36c0cf2f895034b2fd4b6ca17376b064176dfbccf9d250"
+      }
+    },
+    {
+      "frame": 22,
+      "composited_png_sha256": "7048b7864cdf7bb1d7c528ab6c64bdf578b8ee45dfaf98b8642e24b95bba0735",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "31dd0bb3cd334d225e056d9b6d1dd6e8cdaa3d30e48500bcaf8e93b3df89e33e"
+      }
+    },
+    {
+      "frame": 23,
+      "composited_png_sha256": "892b842ac74795952e86e639b7d1efabfdb6cdf4cf1f4abfdbfce43092b5faf8",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "2d51fdbff233c785ccab1a90b008142e127631012e0863098766ad3e5c022f8c"
+      }
+    },
+    {
+      "frame": 24,
+      "composited_png_sha256": "28007d3748c583d49757466a8576de80e94ecb560d1f9d539747a63b0e430b97",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "7bd20c650619589409e91e5f5e61b5d4e06394061aaa341d12230314706612c4"
+      }
+    },
+    {
+      "frame": 25,
+      "composited_png_sha256": "72954e6c6e21a8852370fc1f56f73ba9b45f03ee095ee913e28f8834d37ad0d6",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "ca0e507f92c5851a6201ed28838b0db134714690882a2e08bbbd00a4b403f105"
+      }
+    },
+    {
+      "frame": 26,
+      "composited_png_sha256": "d02b9d8b1de5a790389884e0ca1b1622445da61aa2cf9b7f4dd36a2e1206e375",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "88d7db049615287ccb9704de99ce10ec254695ffad18ce746e69b9cd9bcbcaed"
+      }
+    },
+    {
+      "frame": 27,
+      "composited_png_sha256": "755e6755af9f55c9de22b7b6778e0a2174f82e79532c8c9e5c14ad4a70b09912",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "b36c450f5de3b881af8d1f23e7219c3686bfac2b61946c7152f8fff6c27cf403"
+      }
+    },
+    {
+      "frame": 28,
+      "composited_png_sha256": "bd7be00ab293c0b5e43e8ec902be3d7240089d0321c966c261f0a7062b2ed9d5",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "ea0f0d40f31bd21da6c92b8628d7369a867776d16eeccbb0e805a917f9c352c8"
+      }
+    },
+    {
+      "frame": 29,
+      "composited_png_sha256": "c798846e7b73294f626e897226d977fcd06f8e8895cd8dec361b0f26d9993ec9",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "08c2a7ef400f2a071a4877d8925791c1bf34993f1357e80fa21e602530ce4dd1"
+      }
+    },
+    {
+      "frame": 30,
+      "composited_png_sha256": "e3a7b0b3b54634d625eac0f16e7f2c821efd0f5ad466359bc9392bc451225de4",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "ddbe5df041cdde8f12f3a34d15f20e89da36c66c514879ef1c7e42f3d0748be9"
+      }
+    },
+    {
+      "frame": 31,
+      "composited_png_sha256": "97108f56a67f91e21c3d79414266336bfd5204f1fa024282ba3866ad47499a08",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "c970c18d393719eedd4a871613b13164c79e196b469daf4b6127aa45c5b53c3c"
+      }
+    },
+    {
+      "frame": 32,
+      "composited_png_sha256": "c978b5359ac315455710912d2086d63f508010923f9a5258bbf58a537a754c9a",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "f22f04ff9c04f747e3062ade9cde4756898ba1418567d646e0c257862881f8ba"
+      }
+    },
+    {
+      "frame": 33,
+      "composited_png_sha256": "b6b9812eef5b78a93be9be7c1bc291fc18422910b994508a652d7f017f7c2f22",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "8ba380285972a27badc712ec93998b2604963c2d3a11a3e9c463ec5571679574"
+      }
+    },
+    {
+      "frame": 34,
+      "composited_png_sha256": "4aeba43824208723c8c8422706580b3c1c71e65cf0d3fd99d9b1cbd8d969679d",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "dcc27a970cf02c9d44e669e17d2dac5ee861b7f9dd78d44607d1631e25fc24dc"
+      }
+    },
+    {
+      "frame": 35,
+      "composited_png_sha256": "aa0267c8f5d78f3d14052b96fbe044dedb425609dade3208945cd3b0438461f3",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "4b544bd7cd0d45bbd2fed2c4f4c8052aaf43273e7f8d79cfef3639b5e9baa76d"
+      }
+    },
+    {
+      "frame": 36,
+      "composited_png_sha256": "e3765a9471f4d39bd8224fdf6170efdbb900a5acff381cd1e5c097cc31c21955",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "8a4362ace1e7e3c264462d51fb1f908e158bfa744ec4968b2fbeec0de0b305e4"
+      }
+    },
+    {
+      "frame": 37,
+      "composited_png_sha256": "39c818b4467e573baa325a7489ee4225352ecb1519ac2a873272d4bd572f2bc9",
+      "hypothetical_whole_scene_tensor": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "<f4",
+        "sha256": "116df413f1e8d2f3eff0d257809c054a7fd90e69229624f66a783e60f9d9e23b"
+      }
+    }
+  ],
+  "outcome": {
+    "completed": false,
+    "error": "AnimationInspectionError",
+    "reason": "animation-deadline",
+    "ms": 18671.634
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "composited_png_sha256": "52de9311e0d23535d6264e1bcfb200c437093c5520d9c7dc52ce0e40b14e8806",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 88,
+        "personDetection": 92,
+        "personCrops": 0,
+        "mobileCLIP2": 789,
+        "nudeNetPersonCrops": 9,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 978.724
+    },
+    {
+      "frame": 1,
+      "composited_png_sha256": "a7edc0f7c61414e8f47522ca78662d4d5175d5ef588ffd2bd9226bc44d92cd07",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 89,
+        "personDetection": 94,
+        "personCrops": 0,
+        "mobileCLIP2": 1125,
+        "nudeNetPersonCrops": 15,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1325.304
+    },
+    {
+      "frame": 2,
+      "composited_png_sha256": "ff6d0968392e1f08ef4e8d33de3b471e05ed097dfa5bb2a7f6685c2ad529c709",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 2,
+        "nudeNetFullImage": 151,
+        "personDetection": 149,
+        "personCrops": 0,
+        "mobileCLIP2": 1150,
+        "nudeNetPersonCrops": 14,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1466.953
+    },
+    {
+      "frame": 3,
+      "composited_png_sha256": "b871dffde9610baee84adb39dee5fa39163c28f9d2f37df5a89cb3c8e5e25486",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 158,
+        "personDetection": 152,
+        "personCrops": 0,
+        "mobileCLIP2": 1122,
+        "nudeNetPersonCrops": 14,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1448.228
+    },
+    {
+      "frame": 4,
+      "composited_png_sha256": "4e4f2248760aeec2d10dccb2ba374855b539924a36223e2f34a6c8173e8f1847",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 148,
+        "personDetection": 135,
+        "personCrops": 0,
+        "mobileCLIP2": 1490,
+        "nudeNetPersonCrops": 13,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1787.648
+    },
+    {
+      "frame": 5,
+      "composited_png_sha256": "4ddc0da93fa6626499697122be2fc690b75503dd781afa641d8545ebcfd58347",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 182,
+        "personDetection": 162,
+        "personCrops": 0,
+        "mobileCLIP2": 1097,
+        "nudeNetPersonCrops": 14,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1456.372
+    },
+    {
+      "frame": 6,
+      "composited_png_sha256": "792aaca17bd31c35d6d0bba3a9e1837488c8a59ad8edded53511ad90ea802f9e",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 139,
+        "personDetection": 146,
+        "personCrops": 0,
+        "mobileCLIP2": 1056,
+        "nudeNetPersonCrops": 15,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1358.066
+    },
+    {
+      "frame": 7,
+      "composited_png_sha256": "caafcd77c504a1583411e8dc15c18f7bd0720b9ca40b261b07a05aada4498f19",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 153,
+        "personDetection": 149,
+        "personCrops": 0,
+        "mobileCLIP2": 1186,
+        "nudeNetPersonCrops": 13,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1503.283
+    },
+    {
+      "frame": 8,
+      "composited_png_sha256": "144f275d6da3d430d927dcef73e500c0ffc00f9b8234aa81bcccb99652d8c75c",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 157,
+        "personDetection": 143,
+        "personCrops": 0,
+        "mobileCLIP2": 1024,
+        "nudeNetPersonCrops": 14,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1340.989
+    },
+    {
+      "frame": 9,
+      "composited_png_sha256": "db62eaf684e7e64f2ea4466336e3e4cbbc667ba221eafee5511db9ae551f1e3a",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 156,
+        "personDetection": 152,
+        "personCrops": 0,
+        "mobileCLIP2": 1105,
+        "nudeNetPersonCrops": 13,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1432.076
+    },
+    {
+      "frame": 10,
+      "composited_png_sha256": "a92da5b315f17e33c2f52ccf69530e880658721447031dcc677c380893042289",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 154,
+        "personDetection": 151,
+        "personCrops": 0,
+        "mobileCLIP2": 1090,
+        "nudeNetPersonCrops": 15,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1412.539
+    },
+    {
+      "frame": 11,
+      "composited_png_sha256": "a5cf760e77bf62db9c12462c0f3064d19e9abdc2490678535b045997dce3f5e3",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 119,
+        "personDetection": 94,
+        "personCrops": 0,
+        "mobileCLIP2": 873,
+        "nudeNetPersonCrops": 13,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 1101.237
+    },
+    {
+      "frame": 12,
+      "composited_png_sha256": "ad6671df5432ca83f2daade75230feabddd2b3d47930260ff8b9869b7c3f2d3e",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 186,
+        "personDetection": 89,
+        "personCrops": 0,
+        "mobileCLIP2": 655,
+        "nudeNetPersonCrops": 8,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 939.159
+    },
+    {
+      "frame": 13,
+      "composited_png_sha256": "f2827999f667bbe6ddaeba2fcc2077ccfc4ff860783494a6910c22673b790ba6",
+      "completed": true,
+      "action": "allow",
+      "model_evidence_complete": true,
+      "scene_probe_count": 1,
+      "stages_ms": {
+        "imageDecode": 1,
+        "nudeNetFullImage": 87,
+        "personDetection": 88,
+        "personCrops": 0,
+        "mobileCLIP2": 764,
+        "nudeNetPersonCrops": 10,
+        "coordinateMapping": 0,
+        "detectionMerge": 0,
+        "policy": 0,
+        "imageRewrite": 0
+      },
+      "ms": 950.324
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "nudenet",
+      "frame": 0,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "9c590e799606cba612e697f445060247e1f0abaf780f33a176c4e1f1e55fdad6"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 78.271
+    },
+    {
+      "role": "person",
+      "frame": 0,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "96c7e4138dc87b91e2399c80e2b7a3e4537287effc10c76b9e4d61a9144a5f95"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 64.547
+    },
+    {
+      "role": "mobileclip",
+      "frame": 0,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "3c52e5b08fbaab8ac1f2fd7d2dd644105dd6d59309ad6b651b67b7fcea5b211e"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 785.765
+    },
+    {
+      "role": "nudenet",
+      "frame": 1,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "de7e854aac601a5f800c754e2cb44111e9493f0fc41960bffead3dd81484d5de"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 79.462
+    },
+    {
+      "role": "person",
+      "frame": 1,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "40445eccb0fdb3c4a627183e59f91c2de63c3740380fdfcd3746a41c9d21d5a3"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 64.565
+    },
+    {
+      "role": "mobileclip",
+      "frame": 1,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "bb2e4d58b491edaabe636d2aa5ac6e96bb99582b1a73924d4e2522d9a7f96845"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1116.575
+    },
+    {
+      "role": "nudenet",
+      "frame": 2,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "30f80f02f67219e8b06e76023a6360e42688068e399e0bd43b968f54ffc366fc"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 135.228
+    },
+    {
+      "role": "person",
+      "frame": 2,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "527a3d8e9010250bc45f508dff656ae31bd2bb7844b221f564e9931bf1dc36ea"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 120.311
+    },
+    {
+      "role": "mobileclip",
+      "frame": 2,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "124bcd82a75b76b7fc23502085fac7f5d8e1626c95343a6b07ac6ccaff301b68"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1144.738
+    },
+    {
+      "role": "nudenet",
+      "frame": 3,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "e57e089ffa11660a6a1de925c4d58b85a42035382f63230e52b001c0440aabe8"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 139.6
+    },
+    {
+      "role": "person",
+      "frame": 3,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "31e2671a078b3fb1ac82646320720d5f23e42b055c5336a04ab9d93e3339c0ca"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 123.759
+    },
+    {
+      "role": "mobileclip",
+      "frame": 3,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "67063b21e29c643ebf3f0e8c0fe2bacf06986f46127d33033e77b10e4596879e"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1116.323
+    },
+    {
+      "role": "nudenet",
+      "frame": 4,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "3a711460a77b601be24b1d54dbf03b459d134617179090709af246e83c29ddab"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 134.305
+    },
+    {
+      "role": "person",
+      "frame": 4,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "39015672dfa0fd7cdde8068d39be3e6f0bec48a116e049097317f59ff61e58c1"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 108.681
+    },
+    {
+      "role": "mobileclip",
+      "frame": 4,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "3c08405bc3697c168e438e4e3a0d876485d5cc4d4c001a770b30234977289358"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1484.192
+    },
+    {
+      "role": "nudenet",
+      "frame": 5,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "cd067140a32a4fb63dc3319937585a546fb18c8f50e85d7b451c4bed1cdae379"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 161.835
+    },
+    {
+      "role": "person",
+      "frame": 5,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "e1688355a0a76feeabdceb5f7a3afb9758d100cbddb7cb4a8d829b384f6f28a6"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 133.9
+    },
+    {
+      "role": "mobileclip",
+      "frame": 5,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "cc613557601b7c3c4a738dc4804b653dfed879128f06bebd0595af5ca0f1fcf3"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1091.867
+    },
+    {
+      "role": "nudenet",
+      "frame": 6,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "da872aaa29d1a3e695d5b6cdae678b8d666445d90b432bbe97c78c94416d6fab"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 124.052
+    },
+    {
+      "role": "person",
+      "frame": 6,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "e797cf21de2d46d1d9301ada3047e94a7b318719de3a6ea541bbc90540ecdd95"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 119.313
+    },
+    {
+      "role": "mobileclip",
+      "frame": 6,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "7ce592d2aad4f68b032743ef4ed9821a9736bfdcc7b5eef4ef8fd0a9789903de"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1050.909
+    },
+    {
+      "role": "nudenet",
+      "frame": 7,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "ce746005c3822bae3b7e8d1a4fccc7db86e4db8790e9847ab72f4919c18380fd"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 136.645
+    },
+    {
+      "role": "person",
+      "frame": 7,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "b6c3d099e3f6f5a4addf505072237a15916485990c48dab311b5c974ed75c4d9"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 121.343
+    },
+    {
+      "role": "mobileclip",
+      "frame": 7,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "1b66f8da126bd03035063a75aaa51b02099e57303de50a97197b8fdc1859da1b"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1180.684
+    },
+    {
+      "role": "nudenet",
+      "frame": 8,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "05feb56e57cc6040505c95a6fffe103a213711c6a023eea1f3dd69e4de511248"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 142.291
+    },
+    {
+      "role": "person",
+      "frame": 8,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "10e99891e8f7d63a943c173387210f1c6aa1711aa1b4bcc38ad72319f5dab8dd"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 114.778
+    },
+    {
+      "role": "mobileclip",
+      "frame": 8,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "8c87adadec45fc23210345a5bdef40094d330b4931fc199f2600c7876a3b9658"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1018.258
+    },
+    {
+      "role": "nudenet",
+      "frame": 9,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "c8597191358553a2859c3acd5c7b04a613b18d498b31c8d599e07eab61890e4f"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 141.191
+    },
+    {
+      "role": "person",
+      "frame": 9,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "c9cec9f55fb37be0f7239bbe013a682c10ce6bfbed6850c87d4abf429b04bdd1"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 122.623
+    },
+    {
+      "role": "mobileclip",
+      "frame": 9,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "6d09ea17a6434451ed3ba2dad5c0f38c7cc9a77e7fb1c39e2844dbe90f9c4b01"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1096.58
+    },
+    {
+      "role": "nudenet",
+      "frame": 10,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "d0442a81606458482527e69916f81f6cb0aaea8d3b8e0ba85a598cb614405ee7"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 140.325
+    },
+    {
+      "role": "person",
+      "frame": 10,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "159d4fa05acc9522ca74903e23df05a159eb99e7d1664d552bd9833b007bd094"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 123.691
+    },
+    {
+      "role": "mobileclip",
+      "frame": 10,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "7fb7e5ae69c90074b19111c0025c7ab7b0f60898ad12511b58ab533e7d3073ff"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 1084.466
+    },
+    {
+      "role": "nudenet",
+      "frame": 11,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "5a1f603b00d569f7ed8617df3e019c96a40a05b0ee43073fca3f9eef7b95b07b"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 107.737
+    },
+    {
+      "role": "person",
+      "frame": 11,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "c1db3d51753f54fc98e3cadb806a50c5beff84c067b4b420e8dbcbaf130bc711"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 74.416
+    },
+    {
+      "role": "mobileclip",
+      "frame": 11,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "8dd1826829f7a60dcafe5d5e79b1beb51393cef41b4ca841bce8fd27e26d7687"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 870.26
+    },
+    {
+      "role": "nudenet",
+      "frame": 12,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "2051379a6b8c0bc91b710cc2363c8c016a36d81c71715f5b6d16103ec1eedf4b"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 158.894
+    },
+    {
+      "role": "person",
+      "frame": 12,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "a9b5bb5704c2d0c6fb682299ffc410e6ec8df4702846f29301f9e3a535ea9448"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 64.317
+    },
+    {
+      "role": "mobileclip",
+      "frame": 12,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "c0069ba973262c00a95eaa565e93530dbfb1b01305dc930fe763cac54e96644e"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 652.093
+    },
+    {
+      "role": "nudenet",
+      "frame": 13,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ],
+          "dtype": "<f4",
+          "sha256": "d24fd97b6653e6a9a1308d17817dd8696f9590ab94a4a60258b660a5895dcebe"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 77.888
+    },
+    {
+      "role": "person",
+      "frame": 13,
+      "inputs": {
+        "images": {
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ],
+          "dtype": "<f4",
+          "sha256": "30bfe941fc5f0499dd3711d404ad84420cb2a8a4cd427a143a8b2feb6f1600cd"
+        }
+      },
+      "output_names": null,
+      "completed": true,
+      "ms": 67.609
+    },
+    {
+      "role": "mobileclip",
+      "frame": 13,
+      "inputs": {
+        "image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "<f4",
+          "sha256": "2f91078a3eb62f8698b2dfe1986448f15751e26b3596fcd7d20622d23c31dc2f"
+        }
+      },
+      "output_names": [
+        "embedding"
+      ],
+      "completed": true,
+      "ms": 761.126
+    }
+  ],
+  "model_totals": {
+    "mobileclip": {
+      "calls": 14,
+      "completed_calls": 14,
+      "ms": 14453.836,
+      "unique_input_keys": 14
+    },
+    "person": {
+      "calls": 14,
+      "completed_calls": 14,
+      "ms": 1423.853,
+      "unique_input_keys": 14
+    },
+    "nudenet": {
+      "calls": 14,
+      "completed_calls": 14,
+      "ms": 1757.724,
+      "unique_input_keys": 14
+    }
+  },
+  "normalized_input_hash_overhead_ms": 51.039,
+  "actual_clip_inputs_match_hypothetical_scene_frames": true,
+  "output_pixels_or_model_vectors_logged": false,
+  "new_independent_samples": 0
+}

@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-02T15:19:15.287468+00:00",
+  "unit": "pureline-pangea-intra2-20261202-convcab85-02",
+  "status": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStatus": "1",
+    "ControlGroup": "",
+    "CPUUsageNSec": "39928307000",
+    "ActiveState": "failed",
+    "SubState": "failed"
+  },
+  "zero_owned_survivors": true,
+  "cpu_topology": {
+    "cpu0": {
+      "physical_package_id": "0",
+      "core_id": "0",
+      "thread_siblings_list": "0,2"
+    },
+    "cpu1": {
+      "physical_package_id": "0",
+      "core_id": "1",
+      "thread_siblings_list": "1,3"
+    },
+    "cpu2": {
+      "physical_package_id": "0",
+      "core_id": "0",
+      "thread_siblings_list": "0,2"
+    },
+    "cpu3": {
+      "physical_package_id": "0",
+      "core_id": "1",
+      "thread_siblings_list": "1,3"
+    }
+  },
+  "forward_aggregate": {
+    "startup/person_detector_official_decoded.onnx": {
+      "calls": 1,
+      "wall_ms": 63.34837799658999,
+      "cpu_ms": 88.85087999999985
+    },
+    "startup/official_mobileclip2_s2_image_encoder.onnx": {
+      "calls": 1,
+      "wall_ms": 628.0100350268185,
+      "cpu_ms": 870.9020569999994
+    },
+    "startup/nudenet320n.onnx": {
+      "calls": 1,
+      "wall_ms": 154.68709499691613,
+      "cpu_ms": 235.43798000000038
+    },
+    "inspection/nudenet320n.onnx": {
+      "calls": 25,
+      "wall_ms": 2022.2657640988473,
+      "cpu_ms": 4038.349150000002
+    },
+    "inspection/person_detector_official_decoded.onnx": {
+      "calls": 25,
+      "wall_ms": 2056.8892541050445,
+      "cpu_ms": 3976.7095329999947
+    },
+    "inspection/official_mobileclip2_s2_image_encoder.onnx": {
+      "calls": 25,
+      "wall_ms": 11206.658327981131,
+      "cpu_ms": 20165.30442799999
+    }
+  },
+  "model_manifest_sha256": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b",
+  "pinned_shapes": [
+    {
+      "role": "mobileCLIP2",
+      "runtimeSHA256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+      "inputs": [
+        {
+          "name": "image",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "embedding",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "role": "nudeNet",
+      "runtimeSHA256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "tensor(float)",
+          "shape": [
+            "batch",
+            3,
+            "height",
+            "width"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "tensor(float)",
+          "shape": [
+            "batch",
+            22,
+            "(floor(floor(floor(height/2 - 1/2)/2)/2) + 1)*(floor(floor(floor(width/2 - 1/2)/2)/2) + 1) + (floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2) + 1) + (floor(floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2)/2) + 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "personDetector",
+      "runtimeSHA256": "72d105dbb8e6b4b2e8f8b37127c4fa330ada5b40c08e7270de96a3eb96ed290d",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            3,
+            416,
+            416
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            3549,
+            85
+          ]
+        }
+      ]
+    }
+  ],
+  "decision": "Reject this candidate as an18s solution. No runtime setting promotion. Investigate only source-backed batch export feasibility next.",
+  "limitations": "Direct synchronous pipeline detects deadline cooperatively, hence18.445s terminal. Actual pooled proxy already hard-stopped this input at18s. No paired speedup claim; no new quality samples."
+}

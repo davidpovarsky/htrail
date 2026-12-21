@@ -1,0 +1,7 @@
+{
+  "checks": 2,
+  "passed": true,
+  "scope": "Strict launch contract only; no browser TLS acceptance was run",
+  "default_bypass_flags": false,
+  "filtered_run_without_private_profile": "rejected before launch"
+}

@@ -1,0 +1,23 @@
+	Command being timed: "/srv/pureline-poc/.venv/bin/python /mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/check_independent_challenge.py --manifest /mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-final-20261128.json --data /srv/pureline-poc/quality-20261128/independent-challenge-final --output /srv/pureline-poc/quality-20261128/v5-resume-02-20261128/third36.json"
+	User time (seconds): 88.37
+	System time (seconds): 1.69
+	Percent of CPU this job got: 71%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:05.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 451116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 46
+	Minor (reclaiming a frame) page faults: 132233
+	Voluntary context switches: 464
+	Involuntary context switches: 103358
+	Swaps: 0
+	File system inputs: 229160
+	File system outputs: 2440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

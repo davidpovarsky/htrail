@@ -1,0 +1,37 @@
+{
+  "status": "PASS_EXACT_TRACKED_TREE_RESTORE",
+  "at": "2026-12-02T16:49:59.821004+00:00",
+  "commit": "60521c1ed99c6d2314ba475d8c5a5fe6757f8f47",
+  "tree": "857830920a4229ad3d7ad174af883167d460a613",
+  "archive": {
+    "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/baseline-60521c1.tar.gz",
+    "bytes": 92026669,
+    "sha256": "58f35095a5e8585e8b1bf5aef5479856fd5f43813d27fad19b0f8a1d4000b5fa"
+  },
+  "manifest": {
+    "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/baseline-manifest.json",
+    "sha256": "ec5b43b302b7a24f221e59754da3cc490f63f4f100cae6a0820d08c3ce8c3b38"
+  },
+  "restored": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/preservation/restored",
+  "restored_blobs": 3557,
+  "restored_symlinks": 6,
+  "preserved_gitlink_references": [
+    {
+      "path": "Vendor/AI-Image-Classifier",
+      "mode": "160000",
+      "type": "commit",
+      "git_blob": "5291eedb9b46fa978e36ccec4f5504b017afe809"
+    },
+    {
+      "path": "Vendor/WireGuard",
+      "mode": "160000",
+      "type": "commit",
+      "git_blob": "2fec12a6e1f6e3460b6ee483aa00ad29cddadab1"
+    }
+  ],
+  "validation": "Source and independently extracted restore each matched every Git blob ID and tracked mode",
+  "scope": "Complete tracked root tree at exact GitHub commit; excludes historical Git objects, submodule content, dirty active workspaces, ACL/xattrs and secrets outside tracked source",
+  "source_unchanged": true,
+  "retirement_authorized": false,
+  "free_bytes_after": 59881787392
+}

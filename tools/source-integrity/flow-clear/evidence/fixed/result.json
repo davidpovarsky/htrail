@@ -1,0 +1,178 @@
+{
+  "phase": "fixed",
+  "product_source": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source",
+  "inputs": [
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/Model/Flow.swift",
+      "sha256": "fbda15c830d710e6437d77ca60995a7b2710e037a0e1b6cd201908c1ebd8f5de",
+      "bytes": 6380,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/AppGroup.swift",
+      "sha256": "7820e27c14bfd29bb970aba7338a86573aa0042b40bf57a44922624105614b9c",
+      "bytes": 1241,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/SharedFlowStore.swift",
+      "sha256": "a84fcaeba5e027a1d350516c7d0afa60cb299670e01a8e8035cfdad8e40db8cb",
+      "bytes": 5511,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+      "sha256": "85fc341f89ccfe7615cedf3509d6f33e87b03a291d3e839c81a4dbf6cebb3fff",
+      "bytes": 7677,
+      "kind": "actual-product"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift",
+      "sha256": "14aeaa1c281c59f5f2e70193cd7acd29d3de3b877ec52342f89ab01f81e71294",
+      "kind": "unchanged-capture-constants-only-on-macOS",
+      "adapter_sha256": "ddc24fe487d75de1a4def1831890f75cf9bc32a2ed05456ba714096ac333bf0b",
+      "excluded": "Unused os_proc_available_memory query is unavailable in macOS; full original policy typechecked on iOS"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/FlowClearProbe.swift",
+      "sha256": "e9dccf18652e2839b98da79f38b756e87e020224b4789c44b3d1bbdaed8d29a9",
+      "bytes": 2713,
+      "kind": "synthetic-process-probe"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Tests/HTTrailCoreTests/SharedFlowClearRegressionTests.swift",
+      "sha256": "d3956042c3ae4555e02cda3bec7ee20eb2b09359665a4787fe4b30bc87406868",
+      "bytes": 6417,
+      "kind": "new-core-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/BoundedFlowClearRegressionTests.swift",
+      "sha256": "7f3c0a02d6e24579c56f0ad4e5ffcbcc4416776613aede4e8591db64340f4b0a",
+      "bytes": 4326,
+      "kind": "new-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/tools/source-integrity/flow-clear/FlowClearProcessTests.swift",
+      "sha256": "08f01653b5db3f4c572c739c550d8ac0ceb277582cccb274860685a582aadbe3",
+      "bytes": 4233,
+      "kind": "new-regression"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Tests/HTTrailCoreTests/FeatureTests.swift",
+      "sha256": "d3db323837af2d9c8e7ad95d9591ab7ead62150c5c89b18b8e9a589e31d0164b",
+      "kind": "existing-test-source",
+      "selected_declaration_sha256": "dfd173b4f06160942e3bf65d80a9f9c765d8de6567ba9eef1313b67c0eecee41"
+    },
+    {
+      "path": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/RuntimeTests/IntegratedRuntimeTests.swift",
+      "sha256": "25b3ce8437ec2522435d5ee3b296c69fca140ac5d4d9a22fd60bb21ca60fb346",
+      "kind": "existing-test-source",
+      "selected_declaration_sha256": "61f1487aa2e9db6c3d145b32073fc08b1f48d3f4254426c23fa03bc70f7b344e"
+    }
+  ],
+  "scope": "Four exact product files and four unchanged policy constants in a focused macOS fixture; full five files iOS typechecked; not a full HTTrailCore or app build",
+  "network": "No application network operations; no package dependencies",
+  "swift_language_mode": 5,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "build",
+        "--build-tests",
+        "--package-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/fixture",
+        "--scratch-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/swift-build"
+      ],
+      "cwd": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/fixture",
+      "exit_code": 0,
+      "seconds": 10.474,
+      "log": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence/fixed/build.log",
+      "log_sha256": "1fed1fbff1dd07612693948022e3018983091abad12a8d026ec7ae0f3f6128fe"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--skip-build",
+        "--package-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/fixture",
+        "--scratch-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/swift-build"
+      ],
+      "cwd": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/fixture",
+      "exit_code": 0,
+      "seconds": 1.874,
+      "log": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence/fixed/tests.log",
+      "log_sha256": "fc9f1a569c882ca1f548c9120ace9343f514eb94bd681a750d124c1d287de9f6"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+        "-target",
+        "arm64-apple-ios17.0",
+        "-application-extension",
+        "-module-cache-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/module-cache",
+        "-parse-as-library",
+        "-emit-module",
+        "-module-name",
+        "HTTrailCore",
+        "-emit-module-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/HTTrailCore.swiftmodule",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/Model/Flow.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/AppGroup.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/Sources/HTTrailCore/SharedFlowStore.swift"
+      ],
+      "cwd": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck",
+      "exit_code": 0,
+      "seconds": 1.677,
+      "log": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence/fixed/ios-core.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+        "-target",
+        "arm64-apple-ios17.0",
+        "-application-extension",
+        "-module-cache-path",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck/module-cache",
+        "-typecheck",
+        "-I",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/Capture/PurelineBoundedFlowSink.swift",
+        "/Users/m1/builds/pureline-60521c1-source05-f798ad97/source/iosapp/PurelineIntegration/FailOpen/PurelineRuntimePolicy.swift"
+      ],
+      "cwd": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/build-cache/fixed/ios-typecheck",
+      "exit_code": 0,
+      "seconds": 0.385,
+      "log": "/Users/m1/builds/pureline-60521c1-source05-f798ad97/evidence/fixed/ios-capture.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS_FOCUSED_NATIVE_AND_IOS_TYPECHECK",
+  "tests": {
+    "executed": 20,
+    "failures": 0,
+    "exit_code": 0,
+    "process_proofs": [
+      "PROCESS_CONCURRENT_PROOF first=67586 second=67587 count=80",
+      "PROCESS_CLEAR_PROOF kind=bounded writer=67588 clearer=67589 hosts=[\"after-clear.invalid\"]",
+      "PROCESS_CLEAR_PROOF kind=shared writer=67590 clearer=67591 hosts=[\"after-clear.invalid\"]"
+    ]
+  },
+  "harness_sha256": "ab3780697038059cd21361a9c38e9e266b9149dca996a49f56bfe412ff9f64d0"
+}

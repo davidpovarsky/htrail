@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:50:52.656916+00:00",
+  "passed": true,
+  "cases": 39,
+  "actual_model_inference": false,
+  "independent_accuracy_samples": 0,
+  "coverage_revision": "face-preserving-input-and-scoped-scene-v5",
+  "rows": [
+    {
+      "id": "distant-tall-crop-faces-require-padding-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "distant-wide-crop-faces-require-padding-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "square-input-original-preprocessing-preserved",
+      "passed": true
+    },
+    {
+      "id": "uncovered-face-recovered-when-another-person-exists",
+      "passed": true
+    },
+    {
+      "id": "fully-covered-face-does-not-add-duplicate-inference",
+      "passed": true
+    },
+    {
+      "id": "face-center-or-partial-overlap-is-not-complete-coverage",
+      "passed": true
+    },
+    {
+      "id": "primary-person-overflow-preserved-for-bounded-positive-or-failclosed-allow",
+      "passed": true
+    },
+    {
+      "id": "known-uncovered-face-overflow-never-silently-truncates",
+      "passed": true
+    },
+    {
+      "id": "legacy-detector-callers-retain-explicit-default-behavior",
+      "passed": true
+    },
+    {
+      "id": "empty-face-pass-retains-primary-detections",
+      "passed": true
+    },
+    {
+      "id": "complete-people-and-zero-person-evidence-accepted",
+      "passed": true
+    },
+    {
+      "id": "unclassified-thirteenth-person-invalidates-completion",
+      "passed": true
+    },
+    {
+      "id": "failed-crop-nudenet-is-required-evidence",
+      "passed": true
+    },
+    {
+      "id": "identity-and-crop-correspondence-required",
+      "passed": true
+    },
+    {
+      "id": "nonfinite-or-invalid-model-scores-never-complete",
+      "passed": true
+    },
+    {
+      "id": "cached-unsafe-allow-becomes-valid-fail-closed-placeholder",
+      "passed": true
+    },
+    {
+      "id": "malformed-evidence-also-gets-valid-replacement",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-cap-complete-bit-bug-and-guard",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-stage-complete-bit-bug-and-guard",
+      "passed": true
+    },
+    {
+      "id": "faceless-edge-crop-retains-exact-original-center-preprocessing",
+      "passed": true
+    },
+    {
+      "id": "face-already-visible-in-center-square-retains-original-preprocessing",
+      "passed": true
+    },
+    {
+      "id": "clipped-yunet-face-preserved-without-extra-nudenet-and-scope-cleared",
+      "passed": true
+    },
+    {
+      "id": "frame-geometry-cleared-on-exception",
+      "passed": true
+    },
+    {
+      "id": "bounded-positive-block-retained-with-honest-partial-coverage",
+      "passed": true
+    },
+    {
+      "id": "uninspected-thirteenth-only-positive-cannot-produce-allow",
+      "passed": true
+    },
+    {
+      "id": "valid-positive-person-proof-survives-unrelated-crop-model-failure",
+      "passed": true
+    },
+    {
+      "id": "actual-recorded-public-model-proofs-validate-without-new-inference",
+      "passed": true
+    },
+    {
+      "id": "single-clipped-face-retained-at-square-scale-one-clip-call",
+      "passed": true
+    },
+    {
+      "id": "minimum-shift-retains-every-contained-face-not-only-first",
+      "passed": true
+    },
+    {
+      "id": "geometry-overflow-fails-instead-of-dropping-known-face",
+      "passed": true
+    },
+    {
+      "id": "empty-detectors-create-one-bounded-whole-image-unit-including-small-image",
+      "passed": true
+    },
+    {
+      "id": "whole-fallback-only-when-both-detectors-empty-and-legacy-default-preserved",
+      "passed": true
+    },
+    {
+      "id": "whole-source-keeps-existing-woman-margin-uncertainty-and-nudity-rules",
+      "passed": true
+    },
+    {
+      "id": "whole-image-model-failure-cannot-produce-allow",
+      "passed": true
+    },
+    {
+      "id": "whole-fallback-wide-raster-retains-all-four-corners-one-call",
+      "passed": true
+    },
+    {
+      "id": "whole-fallback-tall-raster-retains-all-four-corners-one-call",
+      "passed": true
+    },
+    {
+      "id": "square-whole-fallback-retains-original-preprocessing",
+      "passed": true
+    },
+    {
+      "id": "actual-faceless-person-not-padded-by-fallback-like-identifier",
+      "passed": true
+    },
+    {
+      "id": "whole-source-padding-counter-propagates-through-complete-proof",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "coverage_pipeline.py": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a",
+    "face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+    "runtime_factory.py": "d585d5e01598c69728c4fbf1de81f423301d6c7c48c7b77f6236a31b9d4c485d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "cases": [
+    {
+      "script": "check_embedded_images.py",
+      "exit": 0
+    },
+    {
+      "script": "check_embedded_http.py",
+      "exit": 1
+    }
+  ],
+  "counts": {
+    "model_create_attempts": 0
+  },
+  "elapsed_seconds": 1.1754347244277596
+}

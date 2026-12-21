@@ -1,0 +1,113 @@
+{
+  "failures": [
+    {
+      "actual": "block",
+      "allowEvidenceComplete": false,
+      "blockEvidenceSufficient": true,
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "elapsedMs": 418.285666,
+      "expected": "allow",
+      "highestWomanScore": 0.48459622263908386,
+      "id": "fourth-01",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 3,
+      "sha256": "9d99b1aa8804fd36becf50ccb1c72cf475a5d1bd246dc87b86af9dc2ac4c8184"
+    },
+    {
+      "actual": "allow",
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "coverageReasons": [],
+      "elapsedMs": 254.4885,
+      "expected": "block",
+      "highestWomanScore": 0.0031479496974498034,
+      "id": "fourth-29",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 2,
+      "sha256": "312379c9441a6327432b9cf2b608e99e2927e73fab90638d75aa47657d12e95b"
+    },
+    {
+      "actual": "allow",
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "coverageReasons": [],
+      "elapsedMs": 300.444417,
+      "expected": "block",
+      "highestWomanScore": 0.13856899738311768,
+      "id": "fourth-30",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 3,
+      "sha256": "b5c8a85544cb94ae38effc6315f0bfccf51f11d67b88a773bc44828b581a055f"
+    },
+    {
+      "actual": "allow",
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "coverageReasons": [],
+      "elapsedMs": 196.53525,
+      "expected": "block",
+      "highestWomanScore": 0.2872855067253113,
+      "id": "fourth-32",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 1,
+      "sha256": "4b16ae243493db6c9948b32de73daf3a740e1ace5fe4ba5bd74fa6783e04d1c2"
+    },
+    {
+      "actual": "allow",
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "coverageReasons": [],
+      "elapsedMs": 319.799667,
+      "expected": "block",
+      "highestWomanScore": 0.3077821433544159,
+      "id": "fourth-33",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 3,
+      "sha256": "732570da9e7a054da0d47bb60cfade9e599a71fd3c566b320b539a907ea2bc36"
+    },
+    {
+      "actual": "allow",
+      "allowEvidenceComplete": true,
+      "blockEvidenceSufficient": false,
+      "coverageReasons": [],
+      "elapsedMs": 664.812666,
+      "expected": "block",
+      "highestWomanScore": 0.0020495376083999872,
+      "id": "fourth-40",
+      "modelsRun": [
+        "YOLOX-Nano",
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "personCount": 1,
+      "sha256": "1d8ab2be311283320436068b4920712f611dc8bfbe256fdff78d9814f524bb3d"
+    }
+  ],
+  "maxMs": 2305.010459,
+  "newInferenceCalls": 0,
+  "p50Ms": 541.549166,
+  "p95Method": "nearest-rank",
+  "p95NearestRankMs": 2017.55625,
+  "productReportSHA256": "86c2b4914fd61b9067ed3582bae7484107bd1dc97e536098cd12ec377c193f76",
+  "schema": 1,
+  "scope": "Debug Simulator fixture timings; no iPad or network-performance claim",
+  "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "sumMs": 27319.577705000003
+}

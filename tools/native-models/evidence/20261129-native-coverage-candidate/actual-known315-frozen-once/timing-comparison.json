@@ -1,0 +1,91 @@
+{
+  "newInferenceCalls": 0,
+  "rows": [
+    {
+      "finishedUTC": "2026-11-29T00:44:58.569344+00:00",
+      "mobile": {
+        "failures": 0,
+        "inferenceCalls": 293,
+        "modelLoads": 1,
+        "ready": true,
+        "smokeTests": 1
+      },
+      "name": "previous281",
+      "path": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product-stage-57bcbb8-20261129/product-parity-281-frozen-binary-v2/product-results.json",
+      "phase": "product-parity-281",
+      "phaseWallSeconds": 81.710017,
+      "preparationMs": 853.52275,
+      "resultSHA256": "53f78e2f9bab28a5c0aff63ef24c28b8f79c482a4c3f6b41618291f69aca9e90",
+      "rowMedianMs": 177.436291,
+      "rowP95Ms": 1353.810042,
+      "rows": 281,
+      "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+      "startedUTC": "2026-11-29T00:43:36.859327+00:00",
+      "sumRowElapsedMs": 73438.20749399999,
+      "supplemental": {
+        "failures": 0,
+        "inferenceCalls": 17,
+        "loaded": true,
+        "modelLoads": 1
+      }
+    },
+    {
+      "finishedUTC": "2026-11-29T00:50:43.958430+00:00",
+      "mobile": {
+        "failures": 0,
+        "inferenceCalls": 46,
+        "modelLoads": 1,
+        "ready": true,
+        "smokeTests": 1
+      },
+      "name": "previous34",
+      "path": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-product-stage-57bcbb8-20261129/product-fresh-fourth34-frozen-binary-v2/product-results.json",
+      "phase": "product-fresh-fourth34",
+      "phaseWallSeconds": 34.486573,
+      "preparationMs": 388.86025,
+      "resultSHA256": "86c2b4914fd61b9067ed3582bae7484107bd1dc97e536098cd12ec377c193f76",
+      "rowMedianMs": 541.549166,
+      "rowP95Ms": 2017.55625,
+      "rows": 34,
+      "sourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+      "startedUTC": "2026-11-29T00:50:09.471857+00:00",
+      "sumRowElapsedMs": 27319.577705000007,
+      "supplemental": {
+        "failures": 0,
+        "inferenceCalls": 16,
+        "loaded": true,
+        "modelLoads": 1
+      }
+    },
+    {
+      "finishedUTC": "2026-11-29T02:22:15.867868+00:00",
+      "mobile": {
+        "failures": 0,
+        "inferenceCalls": 435,
+        "modelLoads": 1,
+        "ready": true,
+        "smokeTests": 1
+      },
+      "name": "coverage315",
+      "path": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/coverage-known-315-frozen-once/candidate-results.json",
+      "phase": "coverage-known-315",
+      "phaseWallSeconds": 414.86143,
+      "preparationMs": 841.4775,
+      "resultSHA256": "bf8a551390e85aaa4f4369453aa2e443f5f319a948c58c1f1afd49f243d4d860",
+      "rowMedianMs": 1032.959917,
+      "rowP95Ms": 2531.683083,
+      "rows": 315,
+      "sourceCommit": "972c73b3b4013394a46e474b702c4959d863ca78",
+      "startedUTC": "2026-11-29T02:15:21.006438+00:00",
+      "sumRowElapsedMs": 368384.17921500007,
+      "supplemental": {
+        "failures": 0,
+        "inferenceCalls": 315,
+        "loaded": true,
+        "modelLoads": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Debug simulator quality replay only; previous281 and previous34 used separate fresh hosts and warmups, current315 one host with different set order; not isolated iPad or browser performance"
+}

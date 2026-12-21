@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-11-28T21:50:05.876008+00:00",
+  "finished_utc": "2026-11-28T21:51:44.566658+00:00",
+  "exit": 0,
+  "stdout": "{\"summary\": \"/mnt/development/projects/pureline-ip-family-audit-20261128/run1/summary.json\", \"phases\": 7, \"completed\": 7}\n",
+  "stderr": "",
+  "bounds": {
+    "cpu_quota": "20%",
+    "memory_max": "384M",
+    "oom_score_adjust": 700
+  }
+}

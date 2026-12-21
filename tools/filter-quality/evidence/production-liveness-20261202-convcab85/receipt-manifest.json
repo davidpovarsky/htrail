@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "read-only observation; no model qualification",
+  "files": {
+    "receipt.json": {
+      "bytes": 5005,
+      "sha256": "8e96d6c131589cccc9bc2f2f0df038a67b246a1dc9ffbed512fa2e1cae712ccc"
+    },
+    "README.md": {
+      "bytes": 1343,
+      "sha256": "58c1f382d17c6934d19872c9fd9c6a9680139e9aa389e270e0e13a297f311a28"
+    }
+  }
+}

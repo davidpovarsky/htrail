@@ -1,0 +1,11 @@
+{
+  "kind": "empty-filter-cache",
+  "phase": "wkfull29-01-inline-blocked",
+  "runtime_manifest": "d8888cd1b3ad339f5a1a37ece850bebc6f3d826bead152804be1c9264a7a93f3",
+  "schema": 1,
+  "sqlite_rows": 0,
+  "target": "inline_blocked",
+  "unit_main_pid": 2904891,
+  "verified_utc": "2026-11-29T03:00:38.304332+00:00",
+  "workers_started_fresh": true
+}

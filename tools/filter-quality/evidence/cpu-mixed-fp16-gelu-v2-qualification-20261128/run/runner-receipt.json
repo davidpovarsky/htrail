@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T23:46:17.847546+00:00",
+  "plan_sha256": "99875b4e92635a478b7735851909b38c3159706b1942ba898fcf96c0276830d8",
+  "cpu_slot": "root-explicit-v2-qualification-grant-after-e048ce5-review-20261128T2347Z",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-cpu-fp16-gelu-v2-aba-20261128-01.service"
+  },
+  "memory_events_before": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "phases": [
+    {
+      "phase": "fp32_before",
+      "exit_code": 0,
+      "wall_seconds": 19.608610012568533,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "phase": "mixed_fp16",
+      "exit_code": 1,
+      "wall_seconds": 1.7708978466689587,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "completed": false,
+  "production_activation": false,
+  "fresh34_run": false,
+  "error_type": "RuntimeError",
+  "error": "incomplete-phase:mixed_fp16",
+  "finished_utc": "2026-11-28T23:46:39.409798+00:00",
+  "memory_events_after": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

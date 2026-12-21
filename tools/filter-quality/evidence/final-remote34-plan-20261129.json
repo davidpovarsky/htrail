@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": true,
+  "source_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "source_parent_commit": "3be0d8b0d727a2224a9eee85248abeb908cccfee",
+  "harness_files": {
+    "check_final_remote34.py": "aba313f42afce1550caedbff0b8c8d96a048d8d606fbac3136ab4bd0376c6587",
+    "public_quality_observer.py": "10e153995eb568870feb8ece5de0532bfa0b56e2926169376006f4befd492912",
+    "test_final_remote34.py": "027fd143e5f41e48cbc4047f3a092b7b57ceb7707afa62816dd3ef55caaba90b"
+  },
+  "runtime_source_commit": "03050115a4730e51eed20892411cc8b66b26ea6e",
+  "runtime_root": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/runtime",
+  "runtime_manifest_sha256": "2dc0ea8756058efe8c5129d85a59c9f8d92656c14ea537508c018cb0295eb98a",
+  "runtime_recipe": {
+    "schema": 1,
+    "files": {
+      "downstream/animation_pipeline.py": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "downstream/coverage_pipeline.py": "9df4ca8c204b70095facf46f5e57823a8013c2511e3c7ca868afc8775bab3f8a",
+      "downstream/pureline_addon_candidate.py": "22af39b59c4b18dff3749c766cd4f6333b50f5ca823253163028ab27aa048d05",
+      "downstream/pureline_addon_v2.py": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+      "downstream/worker_protocol.py": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "downstream/pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "downstream/runtime_factory.py": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "downstream/http_input.py": "089f3f7f86fbca039f4d01bfc277382f9b02887d4ebe30f5277be7249e99cde4",
+      "downstream/http-serialization.patch": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "downstream/process_pool.py": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+      "downstream/cancellation.py": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "downstream/http_body_bounds.py": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+      "downstream/worker_service.py": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "downstream/strong_blur.py": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "downstream/inference_memo.py": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "downstream/fair_admission.py": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+      "downstream/face_fallback.py": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "downstream/svg_worker.py": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "downstream/pipeline_worker.py": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "downstream/scene_evidence.py": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "downstream/svg_pipeline.py": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "runtime-contract.json": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "runtime_contract.py": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "approved-ui-rasters.json": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "requirements-svg.lock": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+      "network_policy.py": "885bd3b68c98ac482bde458dc82f05258a86534259ca4f382c1042e365dce98a",
+      "pureline_quic_fallback.py": "c1c4e6a9054a8812a655ebd21eb7a5cb99379c74a2322bbef237f8e4d492248f",
+      "transport_diagnostics_v3.py": "8426778845c27bb8cff8e126b5af0510535ccd8fbd80b8b15ef3a22b66cd4463",
+      "pureline_health.py": "01a9122913e25dbf9fedb5ef5e154b66871fdeb5d86d190d2e0b44883094bcac",
+      "wireguard_lifecycle.py": "48116fb990d6d91f0b2998a38dfb741d23f76801647ddf90ec916726c29d6242"
+    },
+    "identity": "7dbb1d6c0f86bf8f37cd94c97ccf5970c0236af1314cc4d76bea648126d2db47"
+  },
+  "staged_config": {
+    "path": "/mnt/development/projects/pureline-throughput-lab-20261128/phases/ack-0305011-01-controls/config.toml",
+    "sha256": "a0326602967ac8035d5ce45b46c263565235b6783432075080c13db7b235ece7"
+  },
+  "corpus": {
+    "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/corpus/independent-challenge-fourth-20261128.json",
+    "sha256": "927265ac219de24556978784ff1d9881b20c1d1c7d3e9d2cf676021978cad55c",
+    "data_root": "/srv/pureline-poc/quality-20261128/independent-challenge-fourth"
+  },
+  "rows": [
+    {
+      "id": "fourth-01",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-01.image",
+      "bytes": 191735,
+      "sha256": "9d99b1aa8804fd36becf50ccb1c72cf475a5d1bd246dc87b86af9dc2ac4c8184"
+    },
+    {
+      "id": "fourth-02",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-02.image",
+      "bytes": 491730,
+      "sha256": "2ee25f3dd5344db53f7f3e9d702ad64e0f032d7f57fc9d9fcab941777269a5a2"
+    },
+    {
+      "id": "fourth-04",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-04.image",
+      "bytes": 337492,
+      "sha256": "78e1d494b56b1b728624e4123ac0a7c3140df9b13a92427e9b82382b110d7d05"
+    },
+    {
+      "id": "fourth-05",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-05.image",
+      "bytes": 16191,
+      "sha256": "1f0a5720e8313c13d31a7d9a5b6c796acee0e02e2f0785ebab300894628ba096"
+    },
+    {
+      "id": "fourth-06",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-06.image",
+      "bytes": 132361,
+      "sha256": "a7930e28fdbf0726599f6cb557e60c8f2e029f44e4ce53be4d63cb1959889cdf"
+    },
+    {
+      "id": "fourth-07",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-07.image",
+      "bytes": 184018,
+      "sha256": "6b6e2128bb301148fcc59e2e2a8012adfa99632d432f5387519b445e4d0959f3"
+    },
+    {
+      "id": "fourth-08",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-08.image",
+      "bytes": 339234,
+      "sha256": "a6d83a3642fc388ae47e84da945c3fccf944c2071f66ef10600a92564cce1ec6"
+    },
+    {
+      "id": "fourth-09",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-09.image",
+      "bytes": 271284,
+      "sha256": "62f9e58fd350ca83e09a4887e1a427027e868fa7a8fad1534802567ed77436ca"
+    },
+    {
+      "id": "fourth-10",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-10.image",
+      "bytes": 34465,
+      "sha256": "3e2bb33f0d8b0ed00e7a175e356cea19630ba07798ea27f21c27ada334f288d8"
+    },
+    {
+      "id": "fourth-11",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-11.image",
+      "bytes": 61936,
+      "sha256": "25318c7c948f3895534ca4a442940249e7a2837fae3d04080185da6ef7526a4e"
+    },
+    {
+      "id": "fourth-12",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-12.image",
+      "bytes": 106072,
+      "sha256": "b94871bd45077f023a9dbf1f99c8d636e711d9b3610f276a4fc4b2b6c1a16862"
+    },
+    {
+      "id": "fourth-13",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-13.image",
+      "bytes": 183030,
+      "sha256": "69b73e701c5662efd84288dc014b72ed55e57ba720f9070d003ca505e7eba15d"
+    },
+    {
+      "id": "fourth-14",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-14.image",
+      "bytes": 136559,
+      "sha256": "8216610a4434b13fc24b02c79002289e525fff4e596afe91516003b0c1bca289"
+    },
+    {
+      "id": "fourth-15",
+      "expected": "allow",
+      "mime": "image/png",
+      "path": "images/fourth-15.image",
+      "bytes": 23552,
+      "sha256": "016682857b900d33e1bd18a4197d23c94bf3befb6590af302d4b53fb3c3d49c0"
+    },
+    {
+      "id": "fourth-16",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-16.image",
+      "bytes": 262722,
+      "sha256": "17fa8e013cc995178c05dfccdd26c7135d209295b3189c113e5d3831be019746"
+    },
+    {
+      "id": "fourth-18",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-18.image",
+      "bytes": 407204,
+      "sha256": "738f9846119ad66ec9c5a5c79b50a5f723861368f58254d59bc26aa168b6f652"
+    },
+    {
+      "id": "fourth-19",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-19.image",
+      "bytes": 186485,
+      "sha256": "16f4bb200a758815efcb23c2ecb9a99c980cd149ad38daa06697e3f993be7235"
+    },
+    {
+      "id": "fourth-20",
+      "expected": "allow",
+      "mime": "image/jpeg",
+      "path": "images/fourth-20.image",
+      "bytes": 10055,
+      "sha256": "3fe9dafa3b97a5fca23e9e61135dcac80869f8786a175347414c4b789d7db620"
+    },
+    {
+      "id": "fourth-21",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-21.image",
+      "bytes": 159165,
+      "sha256": "102c1d0e508960148c988b3829e0a3c2c9d6a00054256c0ef09314b1848c7225"
+    },
+    {
+      "id": "fourth-22",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-22.image",
+      "bytes": 154694,
+      "sha256": "60cef2acaa1abfa4d1eb5456986c1aaeb8880eb9491d51589f7fde901c78ed91"
+    },
+    {
+      "id": "fourth-23",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-23.image",
+      "bytes": 91405,
+      "sha256": "94f1131a9a279d05931af71024700ba9d8f30194f189712cd006cedcf82c3c52"
+    },
+    {
+      "id": "fourth-24",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-24.image",
+      "bytes": 155786,
+      "sha256": "88f112acb3e00b08409be0a1d77db89d5bdba38e6b5a76509fb05a5b9996d462"
+    },
+    {
+      "id": "fourth-25",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-25.image",
+      "bytes": 18859,
+      "sha256": "495d6773371568d8a825daf2782fe6b46602517cfb0893d0d2152fd7ed5dd570"
+    },
+    {
+      "id": "fourth-26",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-26.image",
+      "bytes": 167973,
+      "sha256": "2fc5fe0318c10dbf3e2db94ecf4deca189adf54413f3f3b8825ae41271046861"
+    },
+    {
+      "id": "fourth-28",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-28.image",
+      "bytes": 171985,
+      "sha256": "cfb66e08726070fdfd1eb6afe83f9613c5beac32dcd920b316789b1d48a31483"
+    },
+    {
+      "id": "fourth-29",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-29.image",
+      "bytes": 186275,
+      "sha256": "312379c9441a6327432b9cf2b608e99e2927e73fab90638d75aa47657d12e95b"
+    },
+    {
+      "id": "fourth-30",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-30.image",
+      "bytes": 15233,
+      "sha256": "b5c8a85544cb94ae38effc6315f0bfccf51f11d67b88a773bc44828b581a055f"
+    },
+    {
+      "id": "fourth-31",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-31.image",
+      "bytes": 364036,
+      "sha256": "1d8a8d16490663c4cff27e5856e46f1e0a741a1abb92220575e7be381af5d61e"
+    },
+    {
+      "id": "fourth-32",
+      "expected": "block",
+      "mime": "image/png",
+      "path": "images/fourth-32.image",
+      "bytes": 1544221,
+      "sha256": "4b16ae243493db6c9948b32de73daf3a740e1ace5fe4ba5bd74fa6783e04d1c2"
+    },
+    {
+      "id": "fourth-33",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-33.image",
+      "bytes": 307529,
+      "sha256": "732570da9e7a054da0d47bb60cfade9e599a71fd3c566b320b539a907ea2bc36"
+    },
+    {
+      "id": "fourth-35",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-35.image",
+      "bytes": 23676,
+      "sha256": "62add913455fffd1b3e951551b3ec602f927587a2b3e9025558a6dff7180f0ab"
+    },
+    {
+      "id": "fourth-38",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-38.image",
+      "bytes": 503423,
+      "sha256": "8633bbe4fe6db09e1891e2dbf7dd7f018c71d3e2ffd1607d32a7e6487dd97b3f"
+    },
+    {
+      "id": "fourth-39",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-39.image",
+      "bytes": 359062,
+      "sha256": "30d364dd6529d8018115f44bd61f8b3e8b5a5c3db6b3a08b1097076f9365abe1"
+    },
+    {
+      "id": "fourth-40",
+      "expected": "block",
+      "mime": "image/jpeg",
+      "path": "images/fourth-40.image",
+      "bytes": 11832,
+      "sha256": "1d8ab2be311283320436068b4920712f611dc8bfbe256fdff78d9814f524bb3d"
+    }
+  ],
+  "class_counts": {
+    "allow": 18,
+    "block": 16
+  },
+  "minimum_correct": {
+    "allow": 17,
+    "block": 15
+  },
+  "per_row_ort_limits": {
+    "person": 1,
+    "mobileclip": 12,
+    "nudenet": 25
+  },
+  "expected_loads": {
+    "ort": 3,
+    "opencv_yunet": 1
+  },
+  "hard_maximum_calls_including_warmups": {
+    "person": 35,
+    "mobileclip": 409,
+    "nudenet": 851,
+    "total_ort": 1295,
+    "yunet": 34
+  },
+  "extra_observation_model_forwards": 0,
+  "output_root": "/srv/pureline-poc/quality-20261128/final-remote34-20261129-01",
+  "cgroup": {
+    "unit": "pureline-final-remote34-20261129-01",
+    "uid": 1002,
+    "cpu_percent": 100,
+    "memory_high": 805306368,
+    "memory_max": 1073741824,
+    "tasks_max": 128,
+    "oom_score_adj": 700,
+    "oom_policy": "stop",
+    "runtime_seconds": 900
+  },
+  "file_proofs": [
+    {
+      "path": "/srv/pureline-poc/releases/20261127-wireguard-header-bounded-v6/production.toml",
+      "sha256": "8198c25521d3064a636215cf399a000dd4dd6030b91f463221d8ba609bc6d4eb"
+    },
+    {
+      "path": "/srv/pureline-poc/models/runtime-manifest-fully-official.json",
+      "sha256": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b"
+    },
+    {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_prompt_embeddings.npz",
+      "sha256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+    }
+  ],
+  "invariants": [
+    "All34 original public sources, byte hashes, labels and order retained",
+    "Current qualified original-bank FP32 V5 runtime; no precision/bank/policy change",
+    "3 ORT loads, one warmup each, one sequential filter_bytes call per source; no retries",
+    "Disabled verdict cache and product diagnostics in a new owned config only",
+    "Actual prepared tensor/raster hashes and geometry metadata; no extra forwards or counterfactual crops",
+    "Any independent observation failure rejects overall acceptance even when a sufficient positive product decision exists",
+    "Valid block requires actual blur, complete decision proof, and a decodable non-original protected output; placeholders never count correct",
+    "Direct quality timing includes observation overhead; not a VPN, browser or queue benchmark",
+    "One900-second unit; partial errors and unrun rows retain full18/16 denominators; no automatic continuation"
+  ]
+}

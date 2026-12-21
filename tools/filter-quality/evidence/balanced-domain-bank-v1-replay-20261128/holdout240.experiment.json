@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-28T22:16:08.942149+00:00",
+  "wrapper_sha256": "3be9a15595f57875dd22b1e0c886142e2a51bca8221d0c78ef7075c3f265cdfe",
+  "adapter_sha256": "42d24f7e6910aa692934244dd71c14352835a3afaa47b1c35e120291e7a41104",
+  "plan_sha256": "a8c79beefd0ddebb883939a0bec3ac1ec85adb36f6d2710374772f3200481b16",
+  "suite": "holdout240",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-balanced-domain-replay-20261128-01.service"
+  },
+  "source_harness_unchanged": true,
+  "baseline_receipt_sha256": "04b7fed24c6409da7cb4e4675b4f904fb1c2e6b9e4be34923b8f1a1ec5712646",
+  "new_independent_accuracy_samples": 0,
+  "fresh34_run": false,
+  "production_activation": false,
+  "harness_receipt_sha256": "d2d17ba6b9ba92c6c18ef378b352e442a050b6b16194909644607ba9a93c8249",
+  "harness_passed": true,
+  "baseline_harness_passed": true,
+  "changed_decisions": [
+    {
+      "id": "randomuser-men-68",
+      "expected": "allow",
+      "before_action": "blur",
+      "after_action": "allow",
+      "before_error": null,
+      "after_error": null,
+      "before_complete": true,
+      "after_complete": true,
+      "before_reasons": [
+        "person-2: uncertain=0.9725",
+        "person-4: uncertain=0.9624",
+        "person-5: uncertain=0.9260"
+      ],
+      "after_reasons": [
+        "No configured blocking rule matched"
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-28T22:20:38.965807+00:00",
+  "exit_code": 0,
+  "injection": [
+    {
+      "mode": "explicit-test-only-experimental-prompt-bank",
+      "bankIdentity": "experimental-balanced-domain-bank-v1:sha256:228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959:equal-domain-mean-v1",
+      "bankFileSHA256": "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567",
+      "bankManifestSHA256": "228145ebd18dd243c245ff7a0d21634b99fc988baf34849480314e71b473f959",
+      "activeOriginalBankSHA256": "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b",
+      "effectiveClassVectorsSHA256": "35581a825258e2ccb9b479d9cc62d3cc2a7ca69b24ed657bd9cf1e9a14c67a5e",
+      "originalCacheNamespace": "a73d21719e158de4c72eb2f7",
+      "bankQualifiedCacheNamespace": "52c5685902fd7a32babb5d71",
+      "cacheEnabled": false,
+      "freshCacheMemoryEntries": 0,
+      "settingsSHA256Before": "15d4a7751134f58454bcbc8800ec3aed8c130e46e7c096efb82287954cbfdd17",
+      "settingsSHA256After": "15d4a7751134f58454bcbc8800ec3aed8c130e46e7c096efb82287954cbfdd17",
+      "policyProcessingImageModelWeightsAndTemperatureChanged": false,
+      "classPrototypesChanged": true,
+      "extraPerImageModelCalls": 0,
+      "classOrder": [
+        "woman",
+        "man",
+        "uncertain",
+        "notPerson"
+      ],
+      "temperature": 100.0
+    }
+  ]
+}

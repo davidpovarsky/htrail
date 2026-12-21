@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Offline native macOS WebKit controls only; no public-page or model inference result",
+  "created_utc": "2026-11-28T23:52:17.781491+00:00",
+  "selected_native_invocations": 24,
+  "source_controls": 20,
+  "selected": [
+    {
+      "name": "trust",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 13325,
+      "started_utc": "2026-11-28T23:38:52.185662+00:00",
+      "finished_utc": "2026-11-28T23:38:52.272132+00:00"
+    },
+    {
+      "name": "offline",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 13340,
+      "started_utc": "2026-11-28T23:38:53.217866+00:00",
+      "finished_utc": "2026-11-28T23:38:57.504657+00:00"
+    },
+    {
+      "name": "image-audit-control",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 13416,
+      "started_utc": "2026-11-28T23:38:58.439971+00:00",
+      "finished_utc": "2026-11-28T23:39:02.013260+00:00"
+    },
+    {
+      "name": "gallery-limit-control",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 13776,
+      "started_utc": "2026-11-28T23:40:05.050925+00:00",
+      "finished_utc": "2026-11-28T23:40:07.678315+00:00"
+    },
+    {
+      "name": "health-control-boolean_schema",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14556,
+      "started_utc": "2026-11-28T23:41:41.152454+00:00",
+      "finished_utc": "2026-11-28T23:41:41.529949+00:00"
+    },
+    {
+      "name": "health-control-boolean_timestamp",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14599,
+      "started_utc": "2026-11-28T23:41:43.828160+00:00",
+      "finished_utc": "2026-11-28T23:41:44.225911+00:00"
+    },
+    {
+      "name": "health-control-future",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14516,
+      "started_utc": "2026-11-28T23:41:38.393800+00:00",
+      "finished_utc": "2026-11-28T23:41:38.768951+00:00"
+    },
+    {
+      "name": "health-control-http_error",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14638,
+      "started_utc": "2026-11-28T23:41:46.632643+00:00",
+      "finished_utc": "2026-11-28T23:41:47.011979+00:00"
+    },
+    {
+      "name": "health-control-not_ready",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14471,
+      "started_utc": "2026-11-28T23:41:35.573359+00:00",
+      "finished_utc": "2026-11-28T23:41:35.956106+00:00"
+    },
+    {
+      "name": "health-control-number_ready",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14579,
+      "started_utc": "2026-11-28T23:41:42.483770+00:00",
+      "finished_utc": "2026-11-28T23:41:42.857728+00:00"
+    },
+    {
+      "name": "health-control-oversized",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14620,
+      "started_utc": "2026-11-28T23:41:45.201513+00:00",
+      "finished_utc": "2026-11-28T23:41:45.587495+00:00"
+    },
+    {
+      "name": "health-control-stale",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14490,
+      "started_utc": "2026-11-28T23:41:37.039511+00:00",
+      "finished_utc": "2026-11-28T23:41:37.447019+00:00"
+    },
+    {
+      "name": "health-control-valid",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14411,
+      "started_utc": "2026-11-28T23:41:30.985738+00:00",
+      "finished_utc": "2026-11-28T23:41:31.921188+00:00"
+    },
+    {
+      "name": "health-control-wrong_manifest",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14454,
+      "started_utc": "2026-11-28T23:41:34.245258+00:00",
+      "finished_utc": "2026-11-28T23:41:34.632518+00:00"
+    },
+    {
+      "name": "health-control-wrong_nonce",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14434,
+      "started_utc": "2026-11-28T23:41:32.895527+00:00",
+      "finished_utc": "2026-11-28T23:41:33.284624+00:00"
+    },
+    {
+      "name": "health-control-wrong_schema",
+      "source_attempt": "a",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 14538,
+      "started_utc": "2026-11-28T23:41:39.719288+00:00",
+      "finished_utc": "2026-11-28T23:41:40.187574+00:00"
+    },
+    {
+      "name": "document-token-control",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 18431,
+      "started_utc": "2026-11-28T23:49:46.686281+00:00",
+      "finished_utc": "2026-11-28T23:49:47.128973+00:00"
+    },
+    {
+      "name": "gallery-control",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 18069,
+      "started_utc": "2026-11-28T23:49:25.272248+00:00",
+      "finished_utc": "2026-11-28T23:49:33.291705+00:00"
+    },
+    {
+      "name": "gallery-version-control",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 18261,
+      "started_utc": "2026-11-28T23:49:34.669566+00:00",
+      "finished_utc": "2026-11-28T23:49:35.452815+00:00"
+    },
+    {
+      "name": "navigation-replacement-control",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 18454,
+      "started_utc": "2026-11-28T23:49:48.202025+00:00",
+      "finished_utc": "2026-11-28T23:49:48.759946+00:00"
+    },
+    {
+      "name": "origin-negative",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 18376,
+      "started_utc": "2026-11-28T23:49:42.682236+00:00",
+      "finished_utc": "2026-11-28T23:49:43.132531+00:00"
+    },
+    {
+      "name": "proxy-health-control",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": true,
+      "pid": 18303,
+      "started_utc": "2026-11-28T23:49:36.614285+00:00",
+      "finished_utc": "2026-11-28T23:49:37.371562+00:00"
+    },
+    {
+      "name": "proxy-negative",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 18343,
+      "started_utc": "2026-11-28T23:49:39.904552+00:00",
+      "finished_utc": "2026-11-28T23:49:40.524657+00:00"
+    },
+    {
+      "name": "stale-navigation",
+      "source_attempt": "d",
+      "passed": true,
+      "process_reaped": true,
+      "fixture_closed": null,
+      "pid": 18410,
+      "started_utc": "2026-11-28T23:49:45.179373+00:00",
+      "finished_utc": "2026-11-28T23:49:45.652153+00:00"
+    }
+  ],
+  "gallery180": {
+    "elapsed_ms": 7568.138003349304,
+    "gallery": {
+      "bottomReached": true,
+      "complete": true,
+      "countingUnit": "observed_image_version",
+      "currentCandidates": 180,
+      "detachedUnresolved": 0,
+      "discovered": 180,
+      "exceededLimit": false,
+      "failed": 0,
+      "limit": 200,
+      "loaded": 180,
+      "pending": 0,
+      "scope": "Observed source versions of current-document gallery images; no next-page navigation",
+      "stableBottomMs": 2450,
+      "stopReason": "complete",
+      "unvisited": 0
+    }
+  },
+  "proxy_positive": {
+    "counts": {
+      "health": 1,
+      "other": 0,
+      "proxy_connect": 1,
+      "proxy_get": 1,
+      "responses": 1,
+      "slow_image": 0
+    },
+    "proved": true
+  },
+  "earlier_failures_preserved": [
+    "a:180 gallery outer watchdog",
+    "b,c:180 gallery quiet timer never initialized on bottom-only transition",
+    "a,b:loopback origin bypassed proxy; separate observed boundary"
+  ],
+  "source_reuse": "A trust, nonce and non-gallery DOM controls retain unchanged implementation; all changed gallery/proxy/navigation controls rerun on D. Source snapshots A\u2013D retained.",
+  "artifact_sha256": {
+    "native-webkit-offline-build-a.json": "08690a499b50d3d4a75cbd355d3669178df8f8621570a506da992b09cea5161a",
+    "native-webkit-offline-controls-a.json": "55d65d530cc565597bf94f58f128a311686b75f1b68e0021fdba3afacd856a9b",
+    "native-webkit-health-controls-a.json": "e2ed27968d51c9add46f013ef31912c76e9887b2e037ab3fdc7594732a3a7677",
+    "native-webkit-offline-build-b.json": "716c1eb11900aee42f140010093d522e95f7a9ea7ec2c3a0da24529d0ea4f941",
+    "native-webkit-offline-controls-b.json": "bb6bddcfd8956f90034bf53c82f1d5043af84618bb23d1f1f57998e2cfe85653",
+    "native-webkit-offline-build-c.json": "30c9ff2c4da96424b08c27b9897ee7d5bd0c629667634ed0577f8b1938ef5b7c",
+    "native-webkit-offline-controls-c.json": "480f60ef96a03a21df5150b689bd1664a0058a1913b2d53aa445b073c707f052",
+    "native-webkit-offline-build-d.json": "e98facadc53183eab717c5c4bfe735259fc5a7f9db345aa0f36b5c4c7ddd0e99",
+    "native-webkit-offline-controls-d.json": "346ef2e5c7077b8948476d51a4e2bd6afba32661cfe1e6421f6522dc8e1ced6c",
+    "web-audit-bottom-transition-negative.json": "6232637cf6bfc5fc4f1f12533d4b0b6a4d7be8e7e5d00c11301bbd03b350a5c9",
+    "web-audit-bottom-transition-controls.json": "0e3d8cc0c9e0950a8624a052d2f496f7a4515edc4c5667d72277210d1e4d19fd"
+  },
+  "pending": [
+    "Final public four-comparison slot",
+    "Actual final candidate server-counter correlation",
+    "Physical iPad networking and filtering acceptance"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "state": "completed",
+  "at": "2026-11-30T12:47:57.238213+00:00",
+  "dry_run": false,
+  "before_bytes": 2808881152,
+  "after_bytes": 2808430592,
+  "net_bytes": -450560,
+  "actions": 0,
+  "dedup": {},
+  "errors": [],
+  "seconds": 2.15,
+  "details": []
+}

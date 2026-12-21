@@ -1,0 +1,21 @@
+{
+  "root_verified_receipts_and_hashes": true,
+  "plan_sha256": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa",
+  "tests_run": 36,
+  "passed": true,
+  "dummy_children": 11,
+  "dummy_limits_verified": true,
+  "group_quiet_before_leader_reap": true,
+  "leader_reaped": true,
+  "in_execution_context_all_owned_absent": true,
+  "cross_context_independent_pid_absence_claimed": false,
+  "retained_bytes": 18049,
+  "elapsed_seconds": 0.9194890380022116,
+  "started_utc": "2026-11-30T15:08:10.760150+00:00",
+  "finished_utc": "2026-11-30T15:08:11.679634+00:00",
+  "subject_files_unchanged": 9,
+  "runner_files_unchanged": 3,
+  "watchdog_receipt_sha256": "4f1d01508d88095971e2808b1888b62d8545a1116be7c6ce92d838c68fdeb68c",
+  "stdout_sha256": "be7e154ec2eb4ea6778c571d571e27287869f2b26c373e2d76fd5a4be1fac97b",
+  "qualification": "Nonroot synthetic controls; UID/GID metadata and systemd mocked, real flock/FD/dummy processes; no genuine root installation or Oracle/Mac topology"
+}

@@ -1,0 +1,11 @@
+{
+  "pid": 9691,
+  "command": [
+    "/Users/m1/builds/pureline-placeholder-calibration-20261130/CalibrateOfflinePixels.app/Contents/MacOS/CalibrateOfflinePixels",
+    "--plan",
+    "/Users/m1/builds/pureline-placeholder-calibration-20261130/plan.json",
+    "--output",
+    "/Users/m1/builds/pureline-placeholder-calibration-20261130/render-attempt-01"
+  ],
+  "binary_sha256": "199d360e2eca36529f6c569c1bdd703c01a36752eb1bfc30ba4e633339501d57"
+}

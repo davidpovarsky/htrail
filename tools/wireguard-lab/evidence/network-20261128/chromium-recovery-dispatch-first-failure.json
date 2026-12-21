@@ -1,0 +1,1 @@
+{"schema": 1, "job": "job_4b26fa084480", "started_at": "2026-11-28T20:49:27.612818Z", "finished_at": "2026-11-28T20:49:28.633659Z", "ssh_exit": 1, "cause": "wrapper Python SyntaxError from placeholder replacement in environment variable name; before browser start", "product_changes": false}

@@ -1,0 +1,9 @@
+{
+  "source_commit": "133fc026438286a0e981b0dee1c22fcb10a23c48",
+  "recorded_utc": "2026-11-29T00:04:51.034130+00:00",
+  "failure": "Oracle build-wrapper source unreadable to ubuntu through restricted parent directory",
+  "observed_error": "python3: can't open file '/srv/pureline-poc/quality-20261128/webkit-public-modes-20261129-01/run.py': [Errno 13] Permission denied",
+  "build_started": false,
+  "model_calls": 0,
+  "public_requests": 0
+}

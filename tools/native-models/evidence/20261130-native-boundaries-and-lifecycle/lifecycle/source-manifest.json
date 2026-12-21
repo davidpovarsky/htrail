@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "source_commit": "5b9fd56f5d7ff2e558a10bf4774b8d5b873a461b",
+  "scope": "Native lifecycle app+extension validation; no image models or release",
+  "files": [
+    {
+      "path": "Packages/PurelineWireGuard/Package.swift",
+      "bytes": 1203,
+      "sha256": "51beb04218c6fb9abd55aee42c6de360dec8a5a9d55a1f13a4ada0845856e291"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/README.md",
+      "bytes": 656,
+      "sha256": "9ed25531bb1d999ddd6e48a57e26c8c03ca74a62cf74d9a3400a34fd9cfb745b"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/WireGuardKitC.h",
+      "bytes": 174,
+      "sha256": "744e3c9cfef8bbfffdae4c7a7013987fa3d23764b09500ae7d0c29b01811fa53"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/module.modulemap",
+      "bytes": 76,
+      "sha256": "f551334673e0e5b81d50bf2d4c9f056bd595a7badfef30045324a35a29bf86bd"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineConnectionView.swift",
+      "bytes": 18096,
+      "sha256": "04f5d450874437e37338ac2aa671d75167b0a5908eb2509b2681e4f767e3b4b8"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift",
+      "bytes": 4415,
+      "sha256": "2a4935723302a3f960aa0c2aa48119f3a7f072f53d6eaa9e70957e7529e533c3"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineFilteringLabView.swift",
+      "bytes": 6953,
+      "sha256": "4a55de3c387d1bfbd3171a5e44dd7a22877998f488ed724b2a134746d20d5c77"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift",
+      "bytes": 25755,
+      "sha256": "df62eab5f1dd58417e75a4152a6532ecfec50885283a549cbfb8d897bc23db02"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift",
+      "bytes": 11839,
+      "sha256": "878b63bc0bdfbfae914f92247d32e21c63e5edaa1cde7fbdbeeab0273926ce63"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWGController.swift",
+      "bytes": 1630,
+      "sha256": "5724270386d80175b2a23644f0c01a0f562521aaffdc05e60e68254f52db1d4d"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/App/PurelineWireGuardView.swift",
+      "bytes": 255,
+      "sha256": "6e25967944846e88293d7e1d0e767ea609827a26fb065a4c698750bafa191643"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift",
+      "bytes": 3847,
+      "sha256": "7bc6552c366caad153f805f7d0ae565d34499c95714649cac064014899863be2"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGKeychain.swift",
+      "bytes": 2205,
+      "sha256": "ec22fe60629dba15ea552b049606bea291e79db52d9e42ca3e12b1fbd2a33779"
+    },
+    {
+      "path": "iosapp/WireGuardIntegration/Shared/PurelineWGProfile.swift",
+      "bytes": 10394,
+      "sha256": "2b29c87924025292600096718e3f51eb068cd63b1ca2842c7db7951846111b38"
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift",
+      "bytes": 19144,
+      "sha256": "f770c1cdd5ec36313a02638b048d3b3dcf1540fdfdac6b904ece1fd269bcfdac"
+    },
+    {
+      "path": "iosapp/WireGuardTests/PurelineWireGuardTests.swift",
+      "bytes": 8958,
+      "sha256": "3dab5152a3e94f992570dea3116f4f2cddc67c7bcc3fb8f9ce24db93e800f39d"
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineConnectionUITests.swift",
+      "bytes": 6513,
+      "sha256": "18a0d08aba041868c2d43a115cf57410c2984e67e00e94695ef61462e95d5dc7"
+    },
+    {
+      "path": "iosapp/WireGuardUITests/PurelineWireGuardUITests.swift",
+      "bytes": 3629,
+      "sha256": "4bc3dad9f1fe3449d9436dd8240b7665272d36ed6291de69c5ec0b93cb20f7c2"
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationApp.swift",
+      "bytes": 494,
+      "sha256": "7d9f48789aa62d5201792805c6eb940ead59ff36dd946314d7d7c5ba9e5409cd"
+    },
+    {
+      "path": "iosapp/WireGuardValidation/ValidationProvider.swift",
+      "bytes": 1053,
+      "sha256": "5fce5201c1a02c429bfb063ecf07e5d3d47bf168124c8e1651a3237f6a59535a"
+    },
+    {
+      "path": "iosapp/project.wireguard-validation.yml",
+      "bytes": 4793,
+      "sha256": "0f9f2d63086a59565977fdd3a633e529d498ab527770d217f84fecdf0ec6f15d"
+    },
+    {
+      "path": "scripts/build_wireguard_bridge.py",
+      "bytes": 12045,
+      "sha256": "a9d99ed7945ef9e6b82ca0346c2814756fafe945b246f75e90a2f855ebdd9d99"
+    }
+  ],
+  "existing_links": [
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKit",
+      "target": "../../../Vendor/WireGuard/Sources/WireGuardKit"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/key.c",
+      "target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/key.c"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/key.h",
+      "target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/key.h"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/x25519.c",
+      "target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/x25519.c"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitC/x25519.h",
+      "target": "../../../../Vendor/WireGuard/Sources/WireGuardKitC/x25519.h"
+    },
+    {
+      "path": "Packages/PurelineWireGuard/Sources/WireGuardKitGo",
+      "target": "../../../Vendor/WireGuard/Sources/WireGuardKitGo"
+    }
+  ]
+}

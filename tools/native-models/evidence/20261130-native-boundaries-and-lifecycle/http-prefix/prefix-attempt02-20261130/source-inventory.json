@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "source_commit": "5b672216cb3d4cdac6c2f50a4773b62db1cc0774",
+  "model_calls": 0,
+  "full_ios_build": false,
+  "production_source_files": [
+    {
+      "source": "Sources/CZlib/module.modulemap",
+      "staged": "Sources/CZlib/module.modulemap",
+      "bytes": 72,
+      "sha256": "6428e9a18fd7035ba979644d6cb4b1e3460d8f6658dc1043436335bed4537ec0"
+    },
+    {
+      "source": "Sources/CZlib/shim.h",
+      "staged": "Sources/CZlib/shim.h",
+      "bytes": 18,
+      "sha256": "80324eed37fb3c06611102a5ed598bb3d60aa818eeb6f848068e359677a07ea7"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/BodyEncoding.swift",
+      "staged": "Sources/HTTrailCore/APIClient/BodyEncoding.swift",
+      "bytes": 5090,
+      "sha256": "bbefdb29707c3bb91a478b1d23b44e4845e6ef7f2b6471fbfb40ca05f0923911"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/CodeGenerator.swift",
+      "staged": "Sources/HTTrailCore/APIClient/CodeGenerator.swift",
+      "bytes": 4043,
+      "sha256": "ae7bca2f7d112b68318dc0982188d57d8b5736348a31d045984af9afe994b945"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/CurlConverter.swift",
+      "staged": "Sources/HTTrailCore/APIClient/CurlConverter.swift",
+      "bytes": 22907,
+      "sha256": "7d17858c5b7118ab33a7bc2a0bb5c3f40e94b434effc291e2ad9df815945e90c"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/Importers.swift",
+      "staged": "Sources/HTTrailCore/APIClient/Importers.swift",
+      "bytes": 30459,
+      "sha256": "a472fb06e00deba2cd41b988315ce597ca0b83a6ac01ae842dae49a12256542f"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/RequestRunner.swift",
+      "staged": "Sources/HTTrailCore/APIClient/RequestRunner.swift",
+      "bytes": 15412,
+      "sha256": "a0e4593bb85c52945274e44e8e1674bde07d75568563f647c99697f687ca2521"
+    },
+    {
+      "source": "Sources/HTTrailCore/APIClient/ScriptRunner.swift",
+      "staged": "Sources/HTTrailCore/APIClient/ScriptRunner.swift",
+      "bytes": 6812,
+      "sha256": "5942e36d8a9a17676c70c58de6ea3469e6f28c7e04ed9fc98820ccc4369bd7f2"
+    },
+    {
+      "source": "Sources/HTTrailCore/AppGroup.swift",
+      "staged": "Sources/HTTrailCore/AppGroup.swift",
+      "bytes": 1241,
+      "sha256": "7820e27c14bfd29bb970aba7338a86573aa0042b40bf57a44922624105614b9c"
+    },
+    {
+      "source": "Sources/HTTrailCore/AppPaths.swift",
+      "staged": "Sources/HTTrailCore/AppPaths.swift",
+      "bytes": 1500,
+      "sha256": "2fd54d96c80bbebd3c3672cc2ece929812723a53a52c88d5b7c8b9d1aebe9ab0"
+    },
+    {
+      "source": "Sources/HTTrailCore/CATrustProbe.swift",
+      "staged": "Sources/HTTrailCore/CATrustProbe.swift",
+      "bytes": 4445,
+      "sha256": "a4715c8e1e6ffe6141f9acb4f29afbb205a5564eaf9d46ac75ad68d1d7b39349"
+    },
+    {
+      "source": "Sources/HTTrailCore/CertificateAuthority.swift",
+      "staged": "Sources/HTTrailCore/CertificateAuthority.swift",
+      "bytes": 8796,
+      "sha256": "1756d6a0ea0c6b0e26c8948eaafee2777eb2e4e66aeb8f87966445af44f6cf02"
+    },
+    {
+      "source": "Sources/HTTrailCore/Discovery/BonjourService.swift",
+      "staged": "Sources/HTTrailCore/Discovery/BonjourService.swift",
+      "bytes": 6442,
+      "sha256": "d1a9df5039c028750ef3237d7dcc6a8647c9c62bd34c67f46b4e2811a3e5875d"
+    },
+    {
+      "source": "Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift",
+      "staged": "Sources/HTTrailCore/Discovery/CaptureHealthCheck.swift",
+      "bytes": 5713,
+      "sha256": "2caec049ff46132a319d14bbafe346279b9efae69887e63f6fb2b55092cd8016"
+    },
+    {
+      "source": "Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift",
+      "staged": "Sources/HTTrailCore/Discovery/CaptureStartReadiness.swift",
+      "bytes": 1311,
+      "sha256": "15e1101dd71da5eadc89cd2cab25b796a96e1cb57fc2f42b9a5259d502506027"
+    },
+    {
+      "source": "Sources/HTTrailCore/Discovery/CaptureTarget.swift",
+      "staged": "Sources/HTTrailCore/Discovery/CaptureTarget.swift",
+      "bytes": 758,
+      "sha256": "dffa6ac152773c96e5dddc1827645e7e0937e1fb9221b7b95983bc851b03e93f"
+    },
+    {
+      "source": "Sources/HTTrailCore/Discovery/PairingServer.swift",
+      "staged": "Sources/HTTrailCore/Discovery/PairingServer.swift",
+      "bytes": 5885,
+      "sha256": "17d6fa19b43988308afa7f3b0340ca3e0ebdb0be1f33eeec5aedfdce492f1236"
+    },
+    {
+      "source": "Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift",
+      "staged": "Sources/HTTrailCore/Downstream/DirectImageFilterSettings.swift",
+      "bytes": 704,
+      "sha256": "20fb662bc7f10bdbdd4e12510159a1dbb1eb4910e940ed6a36be1747dabb307b"
+    },
+    {
+      "source": "Sources/HTTrailCore/Export/HARExporter.swift",
+      "staged": "Sources/HTTrailCore/Export/HARExporter.swift",
+      "bytes": 2778,
+      "sha256": "efe45c40fa13295379e16a345f4bdf31cc523723358691c479dd7bc45fea7262"
+    },
+    {
+      "source": "Sources/HTTrailCore/LocalNetwork.swift",
+      "staged": "Sources/HTTrailCore/LocalNetwork.swift",
+      "bytes": 1470,
+      "sha256": "ef2eabf32a55ababae32235924ea08319530edb0e47697b316fbb0b9880de711"
+    },
+    {
+      "source": "Sources/HTTrailCore/Model/CaptureSession.swift",
+      "staged": "Sources/HTTrailCore/Model/CaptureSession.swift",
+      "bytes": 1271,
+      "sha256": "f2ca4c04f599967542a10f4f91c79d22edfb68d55ec317cc64b441435caa7c6d"
+    },
+    {
+      "source": "Sources/HTTrailCore/Model/Flow.swift",
+      "staged": "Sources/HTTrailCore/Model/Flow.swift",
+      "bytes": 6380,
+      "sha256": "fbda15c830d710e6437d77ca60995a7b2710e037a0e1b6cd201908c1ebd8f5de"
+    },
+    {
+      "source": "Sources/HTTrailCore/Model/ImageSniffer.swift",
+      "staged": "Sources/HTTrailCore/Model/ImageSniffer.swift",
+      "bytes": 4176,
+      "sha256": "178ac275112954d653ec14e3221877e7e0f39f40b574259df373a62dce8f4660"
+    },
+    {
+      "source": "Sources/HTTrailCore/Model/ResourceType.swift",
+      "staged": "Sources/HTTrailCore/Model/ResourceType.swift",
+      "bytes": 2539,
+      "sha256": "77aad0a2aecb4cd3c14089bdd4d8aef0980b4d1be5c95e4d28c74ff3bbed40fe"
+    },
+    {
+      "source": "Sources/HTTrailCore/Model/Workspace.swift",
+      "staged": "Sources/HTTrailCore/Model/Workspace.swift",
+      "bytes": 3953,
+      "sha256": "111fb9073e2cebc54f885d3e1e6cd02a2f526d1873605e1728729d2890199034"
+    },
+    {
+      "source": "Sources/HTTrailCore/Persistence/CaptureSessionStore.swift",
+      "staged": "Sources/HTTrailCore/Persistence/CaptureSessionStore.swift",
+      "bytes": 5893,
+      "sha256": "acc1666f93baddcb28d0d3efaee8124d61b7c50bdb69a7b4fa4f1b98fa0bcaee"
+    },
+    {
+      "source": "Sources/HTTrailCore/Persistence/JSONStore.swift",
+      "staged": "Sources/HTTrailCore/Persistence/JSONStore.swift",
+      "bytes": 1003,
+      "sha256": "ba261c42876462917b36c5974e32a3453024b7975559aae03e4b8e0f5c3cab21"
+    },
+    {
+      "source": "Sources/HTTrailCore/ProfileGenerator.swift",
+      "staged": "Sources/HTTrailCore/ProfileGenerator.swift",
+      "bytes": 7040,
+      "sha256": "0bbe25d8afbce25b31a0de6bf6fc41cd9915a9302255688dde35f1b1eda7ee03"
+    },
+    {
+      "source": "Sources/HTTrailCore/ProfileHTTPServer.swift",
+      "staged": "Sources/HTTrailCore/ProfileHTTPServer.swift",
+      "bytes": 3012,
+      "sha256": "099146903f104a11644d10986e051484f419f0787eeb4721ddcf50385db9b7f5"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift",
+      "staged": "Sources/HTTrailCore/Proxy/DecryptedProxyHandler.swift",
+      "bytes": 46891,
+      "sha256": "9916b62407741375bae9e211fdb066fb30170afb50ae5d7b6806cd553af9d54b"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/GlueHandler.swift",
+      "staged": "Sources/HTTrailCore/Proxy/GlueHandler.swift",
+      "bytes": 2571,
+      "sha256": "cfd6500c3c2af07777d6001652c0eca9fa23ca29914ae4b7577e64740091fc41"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/InterceptEngine.swift",
+      "staged": "Sources/HTTrailCore/Proxy/InterceptEngine.swift",
+      "bytes": 23139,
+      "sha256": "5afd7a4f9151f0ae9aea9c14e1c26fefa88f9987d6f200b51e0a303484d89f22"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/ProxyHandlers.swift",
+      "staged": "Sources/HTTrailCore/Proxy/ProxyHandlers.swift",
+      "bytes": 16434,
+      "sha256": "f6d39a878e740164f9169ad9c187d83594e7fb395240674bf9656d27ffd35ce6"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift",
+      "staged": "Sources/HTTrailCore/Proxy/ProxyRuntimeEvents.swift",
+      "bytes": 2120,
+      "sha256": "a6c0727e6a5ca98f9dded6ed6b4cd7e908587605a087cb78c6624f6edd2afe3f"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/ProxyServer.swift",
+      "staged": "Sources/HTTrailCore/Proxy/ProxyServer.swift",
+      "bytes": 12669,
+      "sha256": "4d30aee3b33acacabc33fb066045f110174bb20f6968d8ccd9df024ea3b8c10e"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/RequiredImagePrefix.swift",
+      "staged": "Sources/HTTrailCore/Proxy/RequiredImagePrefix.swift",
+      "bytes": 19050,
+      "sha256": "41b1d9081753ea89bdf775aa5f1b50baea528fc3a7c29728b2fa3f103178622f"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift",
+      "staged": "Sources/HTTrailCore/Proxy/StreamingProxyHandler.swift",
+      "bytes": 36805,
+      "sha256": "457e8e1a05aa09b59198eb7eddcf4853a80bc7e836a37422c3e992088360d666"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift",
+      "staged": "Sources/HTTrailCore/Proxy/UpstreamConnectionPool.swift",
+      "bytes": 4428,
+      "sha256": "84efc220ee9f0d8a239208a1fb6c822eec0c0dec76260488d7f75c2c0af9e86d"
+    },
+    {
+      "source": "Sources/HTTrailCore/Proxy/WebSocketProxy.swift",
+      "staged": "Sources/HTTrailCore/Proxy/WebSocketProxy.swift",
+      "bytes": 18983,
+      "sha256": "4f96f680453fb7522fa4efda0100e72971a18653f94d8f34632e3f13e2a2380b"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/MQTTClient.swift",
+      "staged": "Sources/HTTrailCore/Realtime/MQTTClient.swift",
+      "bytes": 8561,
+      "sha256": "c9224820e7f95badb7e5f1a27f49a5c7ea1b6cf0798e59707a6fc259ac668961"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/RealtimeTestServer.swift",
+      "staged": "Sources/HTTrailCore/Realtime/RealtimeTestServer.swift",
+      "bytes": 20006,
+      "sha256": "18270cbac7d793da145560d2a8f27b7af20e16f4dd438c6082f511283e508a5c"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/RealtimeURLSession.swift",
+      "staged": "Sources/HTTrailCore/Realtime/RealtimeURLSession.swift",
+      "bytes": 847,
+      "sha256": "ee643176f86c80ca809a30c836fe4d9b8fba174ca9d5051da7e98515c0c9c993"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/SSEClient.swift",
+      "staged": "Sources/HTTrailCore/Realtime/SSEClient.swift",
+      "bytes": 3495,
+      "sha256": "0fcc65e849e9e5b0548ef4c1d7a75c589d7e3627a1e16439fe0139737b20883b"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/SocketIOClient.swift",
+      "staged": "Sources/HTTrailCore/Realtime/SocketIOClient.swift",
+      "bytes": 8007,
+      "sha256": "4fea8b561e116db0cd0c47128b21ca86da8228705a60e8f2f841d9b71d5ac47e"
+    },
+    {
+      "source": "Sources/HTTrailCore/Realtime/WebSocketClient.swift",
+      "staged": "Sources/HTTrailCore/Realtime/WebSocketClient.swift",
+      "bytes": 3357,
+      "sha256": "d4e96175c0a4a5b3f622acbd1411c0c370081bcd1ad9f24f8b5b5f5cca4430de"
+    },
+    {
+      "source": "Sources/HTTrailCore/SharedConfigStore.swift",
+      "staged": "Sources/HTTrailCore/SharedConfigStore.swift",
+      "bytes": 5024,
+      "sha256": "714e13d4946221d3e74e5fb66b0b5fb1adb06d8381262141c42e784df978fad3"
+    },
+    {
+      "source": "Sources/HTTrailCore/SharedFlowStore.swift",
+      "staged": "Sources/HTTrailCore/SharedFlowStore.swift",
+      "bytes": 3176,
+      "sha256": "0b262db81536e4645dece4effc0da982ffcfae210bca3d82fca17d1bdab8385c"
+    },
+    {
+      "source": "Sources/HTTrailCore/SystemProxyController.swift",
+      "staged": "Sources/HTTrailCore/SystemProxyController.swift",
+      "bytes": 7431,
+      "sha256": "238bb506ed18d4c0bf30d736014bf836b08173b13e0a81fa53370950dc12dde6"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/AppModel.swift",
+      "staged": "Sources/HTTrailCore/UI/AppModel.swift",
+      "bytes": 85312,
+      "sha256": "454c923e36c0a2d67d1587e37ead23aeda11e8ba3e104b54de54ef08b235c092"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/ExportSupport.swift",
+      "staged": "Sources/HTTrailCore/UI/ExportSupport.swift",
+      "bytes": 3078,
+      "sha256": "8a531425e8e287e8ce3ab4e97d1ea96aeb3b03280a90fc58e0a1cb71021ce1ba"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/HexViewer.swift",
+      "staged": "Sources/HTTrailCore/UI/HexViewer.swift",
+      "bytes": 5382,
+      "sha256": "0d63555fa931896aa40a170b4339d6976852eda4d49990b2cc97d75e8c00ed7c"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/SessionComponents.swift",
+      "staged": "Sources/HTTrailCore/UI/SessionComponents.swift",
+      "bytes": 3042,
+      "sha256": "5b46de325ba3a331203723161cb22a63e808cfce3c2f77ab47ddc865ea810ca1"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/SharedComponents.swift",
+      "staged": "Sources/HTTrailCore/UI/SharedComponents.swift",
+      "bytes": 37771,
+      "sha256": "f59c336c8288cc5fb8269ca9c471a068738aae9272a42c7c73a8295d80ed8411"
+    },
+    {
+      "source": "Sources/HTTrailCore/UI/Theme.swift",
+      "staged": "Sources/HTTrailCore/UI/Theme.swift",
+      "bytes": 14578,
+      "sha256": "94e81c9741871cf877a2d7ca95a2cd362c54075c9e7bb9b9210a402ef068021b"
+    },
+    {
+      "source": "Tests/HTTrailCoreTests/ResponseSafetyTests.swift",
+      "staged": "Tests/HTTrailCoreTests/ResponseSafetyTests.swift",
+      "bytes": 57928,
+      "sha256": "43e52b7888deee31a0ceb2b79e40ca0bd1daa42ececddc35860ed2a5be8abc13"
+    },
+    {
+      "source": "Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift",
+      "staged": "Tests/HTTrailCoreTests/RequiredImagePrefixTests.swift",
+      "bytes": 14928,
+      "sha256": "e858b7f084ca605774551f333b23f8e2d2686db3016330ec609b6dece4f13e99"
+    },
+    {
+      "source": "iosapp/ImageFilterIntegration/Core/PurelineFilterConfiguration.swift",
+      "staged": "Configuration/PurelineFilterConfiguration.swift",
+      "bytes": 12101,
+      "sha256": "e3a39aba91a9fd343bc06c279ad56918af624c82119fce75e808104a69a406d4"
+    },
+    {
+      "source": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "staged": "PolicyTests/PurelineInspectionAdmissionController.swift",
+      "bytes": 4955,
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242"
+    },
+    {
+      "source": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "staged": "PolicyTests/PurelineImageResponsePolicy.swift",
+      "bytes": 15339,
+      "sha256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca"
+    },
+    {
+      "source": "iosapp/RuntimeTests/PurelineLocalDocumentContainmentTests.swift",
+      "staged": "PolicyTests/PurelineLocalDocumentContainmentTests.swift",
+      "bytes": 22441,
+      "sha256": "88e4fe9547a2325b2cf9a27d1797bebeb2680feb4f6a36c2ad600f24ac0fcba6"
+    },
+    {
+      "source": "Package.resolved",
+      "staged": "Package.resolved",
+      "bytes": 2295,
+      "sha256": "fa869fcaf1ce81c2850bb0b303ca12ab9ea409b8304f32b153623f411ec2195c"
+    },
+    {
+      "source": "iosapp/PurelineIntegration/ImageFiltering/PurelineInspectionAdmissionController.swift",
+      "staged": "Tests/HTTrailCoreTests/ProductPolicy/PurelineInspectionAdmissionController.swift",
+      "bytes": 4955,
+      "sha256": "a49578ecab87bedc1057d9f106a4ee4431bbaca7c413adbc42274efba0007242"
+    },
+    {
+      "source": "iosapp/PurelineIntegration/ImageFiltering/PurelineImageResponsePolicy.swift",
+      "staged": "Tests/HTTrailCoreTests/ProductPolicy/PurelineImageResponsePolicy.swift",
+      "bytes": 15339,
+      "sha256": "77a1e5ded8a032d2d99f4f28787bc25cff387fc19532d31319db5fe376666cca"
+    }
+  ],
+  "generated_lab_manifest_sha256": "64fa6aadceb577769ada5fb41d248cf8f86e650cae1a77cc8e573c864ff0a774",
+  "product_manifest_sha256": "68da262cf49f64effbc46e51b0b9c8feee502f3f6d39cdcbdba23ca6bc59d0f4"
+}

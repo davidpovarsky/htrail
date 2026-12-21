@@ -1,0 +1,139 @@
+{
+  "files": [
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/launch-receipt-resume02.json",
+      "bytes": 1947,
+      "sha256": "9d5f916c802103d6f1c0603e1e7553736862da99fc707b4da5676b61885907f5"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/pangea-diagnostic-result-20261128-01/events.jsonl",
+      "bytes": 8551,
+      "sha256": "0b27fcdf8d63a64cab0184a5f084424bbef536381a646c0a6ff1d31dcb7bcdc5"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/pangea-diagnostic-result-20261128-01/receipt.json",
+      "bytes": 41769,
+      "sha256": "e4bc55075087971b8652e73ae9946ee68e195fec0d9c07145d6fe2d9fb8f7a36"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-final-unit-observations-20261128.json",
+      "bytes": 879,
+      "sha256": "c8b9ced7df68c00689124c03d88bb4b7a734dd6df2b3bc11c50fe3d59b61c8a8"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-01-20261128/preflight.json",
+      "bytes": 222102,
+      "sha256": "1b557e1edad87170b295dd200bc12814bb7dd1551709fdf90b83f043c38abaad"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-01-20261128/preflight.log",
+      "bytes": 66,
+      "sha256": "12ee6873d736b6577173c1f02ce7949317564ed46a75f0034f2fc02bb57b8d2b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-01-20261128/runner-journal.jsonl",
+      "bytes": 1505,
+      "sha256": "8dbbcc898c9e24d4d1289edf129231dbaa5c29a878d701e6a7931a751436a842"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-01-20261128/runner-summary.json",
+      "bytes": 1253,
+      "sha256": "d5f975992815236c37afdc225d71cd48631c7a731f056c86f85b8fca0dd14714"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/challenge38.json",
+      "bytes": 1234840,
+      "sha256": "48e63d53dda88c7be361ce7d27e55fc98c77abf584140e93b92ef662ebae019b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/challenge38.log",
+      "bytes": 676,
+      "sha256": "4077b88cc39912178937e1e926dc6d4b5512924f4a3c59cc56a41da961431891"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/challenge38.time.txt",
+      "bytes": 1160,
+      "sha256": "45cca5dad7eab43edb19d79900eb5b9f10dd31be28b1b859b886c4b9573d16be"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/formats116.json",
+      "bytes": 254055,
+      "sha256": "e2705e66229f27cce8bd54d74e3df1d7ba85b055a3c9a532549f79130a5e5b49"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/formats116.log",
+      "bytes": 706,
+      "sha256": "41e72af8b9588c5d465b4e86ea4fc4a8f66fc7df747047cf74ba535a1fd1551c"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/formats116.time.txt",
+      "bytes": 994,
+      "sha256": "05cfb884beeacacbfe0aba1b61b5c4f4c49ee0d4fc96019281b719c3de838f0d"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/holdout240.json",
+      "bytes": 483463,
+      "sha256": "04b7fed24c6409da7cb4e4675b4f904fb1c2e6b9e4be34923b8f1a1ec5712646"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/holdout240.log",
+      "bytes": 1357,
+      "sha256": "5a813c68e17b127d0905581302ddfe66f0ee04516eb7745d9e4e2ca5ed504f41"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/holdout240.time.txt",
+      "bytes": 1083,
+      "sha256": "4977223f8132504c0d0d99c4137e2307572e390b81acc400ee0c8e7812434ead"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/postfix38.json",
+      "bytes": 1012441,
+      "sha256": "a5fcc560745068f37095c1d85c2238a36ca27dfb165a5bd54b31b5f0ac9df353"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/postfix38.log",
+      "bytes": 674,
+      "sha256": "4750719aeca3bd7672617514a19fd293d46fe1205581f1ec6c405813d990909b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/postfix38.time.txt",
+      "bytes": 1173,
+      "sha256": "3003ec2815e71b4bfd201f47b8769aabd36bf1fc92da2aff66eda1686e26cec9"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/preflight.json",
+      "bytes": 222015,
+      "sha256": "9393e882af8a4ba90c8f2eb3ef2713cffc2c76d8cbe73f3fe446233e521166d4"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/preflight.log",
+      "bytes": 65,
+      "sha256": "667d4e2bbf7cf221141c9a4512418cb491ae59ed71eb56df0d4cfbe977b5f3ba"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/runner-journal.jsonl",
+      "bytes": 6399,
+      "sha256": "c1c80007615762c804f177b91fce8bebfe0a342769ab8a4611a686ba3ab22748"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/runner-summary.json",
+      "bytes": 3323,
+      "sha256": "da6cf199a244b8acfff9bdf8925a191ca73cc2f4e7fb48baba797925da1e8701"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/third36.json",
+      "bytes": 1231636,
+      "sha256": "2f3e7f900a41866756a68ad220f20ed8714cc16d2fab9d8c43fc59b07b62a0d3"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/third36.log",
+      "bytes": 675,
+      "sha256": "dfc8810252b60adfa90848d89a1d17d2c7c7928484bbf04e7b9f3f3fe09d9fcc"
+    },
+    {
+      "path": "tools/filter-quality/evidence/remote-v5-resume-20261128/v5-resume-02-20261128/third36.time.txt",
+      "bytes": 1169,
+      "sha256": "c5ccd3e48d6c9966676049bd1634c8ad19210632e7a01814e4ce80af1b00446e"
+    }
+  ]
+}

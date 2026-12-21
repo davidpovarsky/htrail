@@ -1,0 +1,20 @@
+{
+  "audit": {
+    "activeImagesLoaded": 0,
+    "bodyCharacters": 44,
+    "externalScriptElements": 0,
+    "inlineScriptCount": 3,
+    "javascriptEvaluated": true,
+    "linkCount": 0,
+    "resourceCount": 0,
+    "searchControlVisible": false,
+    "stylesheetCount": 1
+  },
+  "expected_search_predicate_acceptance": false,
+  "original_raw_passed": true,
+  "prospective_predicate_version": 1,
+  "schema": 1,
+  "source_browser_receipt": "../20261130-public8-full-filter/collection/google_search/browser.json",
+  "source_browser_receipt_sha256": "b898f4172327202eee14266ae4294721e586d595b7894f3130c8425e15d080e0",
+  "source_repeat": 1
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "source_commit": "f1d3405f365efde3e3a08e1798e80b88847e6086",
+  "raw_receipt_preserved": true,
+  "raw_receipt_complete": false,
+  "raw_receipt_passed": false,
+  "postprocessing_error": "unbalanced parenthesis at position 23",
+  "test_process_returncode": 0,
+  "individual_tests": [
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAcceptFallbackRequiresImageSpecificRangesAndAbsentDestination",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testAllowedRasterCorrectionPreservesBytesAndAllOtherHeaders",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testBothFilterFlagsMustBeEnabled",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testCSSJavaScriptJSONAndUndeclaredDocumentsAreUnchanged",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledConfigurationRejectsEveryFailOpenActionWithoutChangingEncodedDefaults",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testEnabledHTMLAppendsIndependentPolicyWithoutAdmissionOrOriginMutation",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageDestinationOverridesMisdeclaredTextAndDocumentTypes",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageIntentKeepsDisabledCaptureTransparentAndSafetyLimitsBounded",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testImageRedirectAndErrorBodiesCannotUseNonSuccessBypass",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterImageStillUsesBoundedInspectionAndSVGStillUsesSafePlaceholder",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRasterSignatureHintsAreBoundedAndDoNotTreatGenericVideoAsImage",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testRequiredPolicyDefendsAgainstUnvalidatedFailOpenConfiguration",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testSafetyFallbackIsBoundedExplicitNoStoreAndUsesOnlyFixedCause",
+      "status": "passed"
+    },
+    {
+      "name": "LocalPolicyTests.PurelineLocalDocumentContainmentTests testXHTMLCaseWhitespaceParametersAndNonSuccessDocumentsAreContained",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testBufferedRuleOutputIsInspectedAfterEditing",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testDefaultCaptureStreamsUnchangedWithoutHeaderAdditions",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testHeaderAdditionStreamsBeforeOriginCompletionAndPreservesDuplicatePolicies",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testMapLocalRejectionPrecedesReadAndSavedRuleStillWorksWhenOff",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testMaterializedDocumentsReceiveTheSameHeaderOnlyPolicy",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringBufferedBodyRejectsWithoutReleasingPrefix",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testOFFToONDuringResponseEditorRejectsEditedOutput",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyCorrectsRasterMIMEOnlyAfterFakeAllowInspection",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyDoesNotBufferStylesScriptsOrNavigationAcceptAsImages",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageDestinationRemainsTransparentWithEitherFilterFlagOff",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyImageErrorAndRedirectBodiesAreWithheldWithoutInference",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyOrdinaryAPIErrorsAndDisabledImageErrorsRemainTransparent",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testProductPolicyWithholdsMisdeclaredImageUntilFakeInspectorCompletes",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testRequiredFilteringRejectsLegacyResponseRuleBeforeOriginRead",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testRequiredMissingInspectorNeverReleasesStreamingOrSyntheticOriginal",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testSyntheticHEADDoesNotTransmitUninspectedBody",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testSyntheticImageUsesFinalInspectorForGETAndStreamingPOST",
+      "status": "passed"
+    },
+    {
+      "name": "HTTrailCoreTests.ResponseSafetyTests testSyntheticInspectionSizeAndThrowFailuresRemainSafe",
+      "status": "passed"
+    }
+  ],
+  "xctest_summaries": [
+    "Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds",
+    "Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds",
+    "Executed 14 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds",
+    "Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.125) seconds",
+    "Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.125) seconds",
+    "Executed 18 tests, with 0 failures (0 unexpected) in 0.123 (0.126) seconds"
+  ],
+  "actual_tests_passed": true,
+  "no_test_rerun": true,
+  "models": 0,
+  "reaped": true,
+  "source_inventory_sha256": "9ac064768c205020480e74e3849c717e0f26840268d9e7e3bd8b4a24ddab5a8f",
+  "raw_receipt_sha256": "e21f1a8995b4d45390d0cbac6afa14e233a1953afd15fc5677cb529eb28699a0",
+  "build_log_sha256": "5fe7576c1d34444bea7aa0d848d05fccc4e408afa607b3281a7397047203c3f8"
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "SOURCE_FROZEN_FOR_REVIEW_NO_V2_CONVERSION_OR_MODEL_SESSION",
+  "source_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "source_files": [
+    {
+      "path": "tools/filter-quality/prepare_mixed_fp16_candidate.py",
+      "sha256": "989ef4c14dc37c04d3cca2902ba168b8423a9414969365365c0404c5e5d894f0",
+      "bytes": 12202
+    },
+    {
+      "path": "tools/filter-quality/gelu_fp32_groups.py",
+      "sha256": "89ff5c9f0a408d82f1d9f24a2154acde717dee0edb710f515b6ae6ebbe7f08a4",
+      "bytes": 23041
+    },
+    {
+      "path": "tools/filter-quality/test_gelu_fp32_groups.py",
+      "sha256": "04cfba7d40b003ee06786db4790893e8281775c7c56713492bdf2f0c225dead1",
+      "bytes": 15547
+    },
+    {
+      "path": "tools/filter-quality/inspect_gelu_source.py",
+      "sha256": "f86544fff3b1ce9607546956df93a4b57372dae8a5224efb4d20c3890c35c341",
+      "bytes": 5678
+    },
+    {
+      "path": "docs/validation/CPU_MIXED_FP16_GELU_REPAIR_PLAN_2026-11-28.md",
+      "sha256": "370aa4e305fb0b4258bbdc9f42b79fef2d9b17a493b5af2524846ad57c3272b7",
+      "bytes": 8478
+    }
+  ],
+  "base_converter_commit": "0dcbec805321a77d2faf19423be9555837fea9aa",
+  "base_converter_sha256": "95b38524209b5df01ced853430174dcdc5fe959ba900f554f7eaf6fa67f5ea3c",
+  "original_model_sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+  "installed_converter_sha256": "db615887c7362c866c2ab7f02aa7e4beac0f28052487079dfe0efb7dd053798d",
+  "original_gelu_topology_sha256": "ae71fab73dd5aa5053c1dc69c8d7c7fbf36066cfa7ee3a27c5fbe7e59108d14e",
+  "original_gelu_manifest_sha256": "8180a7a2525f2d0d7dbd47958cb53a9f04de5ec802673fc0453ebba380e1dfab",
+  "original_groups": 54,
+  "original_arithmetic_nodes": 270,
+  "original_scalar_constant_nodes": 162,
+  "pure_controls_passed": 26,
+  "candidate_graph_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/official-image-mixed-fp16-gelu-fp32-v2.onnx",
+  "candidate_graph_sha256": null,
+  "conversion_proposal": {
+    "uid": 1002,
+    "gid": 1002,
+    "CPUQuota": "100%",
+    "MemoryHigh": "768M",
+    "MemoryMax": "1G",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 120,
+    "image_calls": 0,
+    "model_sessions": 0,
+    "new_installations": 0,
+    "active_environment_mutation": false
+  },
+  "conversion_repair": "Pin all complete original GELU nodes; block them as FP32; bypass only exact generated internal FP32-to-FP16-to-FP32 cast pairs; remove only now-dead converter casts; preserve boundary/shared/unrelated uses; re-infer and audit all54groups",
+  "qualification_proposal": {
+    "harness_sha256": "784d2a341fee0670a13dfc6ef516cbf0b7f47841863135bbf6e95e8dab030ac2",
+    "same_fixed_ten_ids": true,
+    "same_original_and_experimental_numeric_projection_banks": true,
+    "phases": [
+      "fp32_before",
+      "mixed_fp16",
+      "fp32_after"
+    ],
+    "fresh_process_per_phase": true,
+    "sessions": 3,
+    "warmups_per_phase": 1,
+    "measured_forwards_per_phase": 20,
+    "total_backend_forwards": 63,
+    "candidate_cosine_min": 0.9999,
+    "candidate_probability_abs_max": 0.01,
+    "same_winners_required": true,
+    "baseline_cosine_min": 0.999999,
+    "baseline_probability_abs_max": 1e-06,
+    "baseline_median_ratio_max": 1.15,
+    "minimum_conservative_speedup": 1.5,
+    "CPUQuota": "100%",
+    "MemoryHigh": "768M",
+    "MemoryMax": "1G",
+    "RuntimeMaxSec": 300,
+    "new_plan_and_output_required": true,
+    "prior_incomplete_fp32_phase_reused": false,
+    "requires_root_review_of_graph_hash_and_audit": true,
+    "execution_authorized_by_this_file": false
+  },
+  "ORT_ENABLE_ALL_unchanged": true,
+  "thresholds_prompts_labels_unchanged": true,
+  "original_v1_failure_retained": true,
+  "fresh34_run": false,
+  "production_activation": false
+}

@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "launch_preflight": {
+    "utc": "2026-11-28T22:56:40.910153+00:00",
+    "MemAvailable_kib": 3949896,
+    "MemFree_kib": 1711356,
+    "qualification_unit": "MainPID=0\nLoadState=not-found\nActiveState=inactive\n",
+    "production": "MainPID=1979963\nNRestarts=1\nMemoryCurrent=711622656\nActiveState=active\n",
+    "output_parent_writable_uid1002": true,
+    "frozen_plan_sha256": "c9fe427d124cd8b70b1dfee66ec66cbc61309cc37ddbfccb0c7579c37feb5ade",
+    "model_calls": 0
+  },
+  "launch": {
+    "utc": "2026-11-28T22:56:58.773918+00:00",
+    "command": [
+      "systemd-run",
+      "--unit=pureline-cpu-fp16-aba-20261128-01",
+      "--property=User=chatgpt-agent",
+      "--property=Group=chatgpt-agent",
+      "--property=CPUQuota=100%",
+      "--property=MemoryHigh=768M",
+      "--property=MemoryMax=1G",
+      "--property=OOMScoreAdjust=700",
+      "--property=OOMPolicy=stop",
+      "--property=TasksMax=128",
+      "--property=RuntimeMaxSec=300",
+      "--property=TimeoutStopSec=5",
+      "--property=KillMode=control-group",
+      "--property=WorkingDirectory=/mnt/development/projects/pureline-performance-v5-20261128",
+      "/srv/pureline-poc/.venv/bin/python",
+      "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/qualify_mixed_fp16.py",
+      "--plan",
+      "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/evidence/mixed-fp16-qualification-plan-20261128.json",
+      "--approved-cpu-slot",
+      "root-explicit-grant-after-17a1d821-review-20261128T2256Z"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Running as unit: pureline-cpu-fp16-aba-20261128-01.service; invocation ID: f9155b8d8ee9402f883f21bd331bf962\n"
+  },
+  "final_observation": {
+    "utc": "2026-11-28T22:58:15.548421+00:00",
+    "state": "MainPID=0\nResult=exit-code\nExecMainStatus=1\nControlGroup=\nMemoryCurrent=[not set]\nMemoryPeak=506241024\nCPUUsageNSec=16745953000\nLoadState=loaded\nActiveState=failed\nSubState=failed\n",
+    "state_exit": 0,
+    "progress": [
+      {
+        "phase": "fp32_before",
+        "completed_rows": 20,
+        "complete": true,
+        "error_type": null,
+        "error": null,
+        "phase_wall_seconds": 21.57488206680864,
+        "phase_cpu_seconds": 14.49195972,
+        "measured_completed": 20,
+        "warmup_completed": 1,
+        "peak_rss_kib": 357832,
+        "memory_events_after": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "phase": "mixed_fp16",
+        "completed_rows": 0,
+        "complete": false,
+        "error_type": "InferenceError",
+        "error": "Unable to load ONNX model official-image-mixed-fp16-v1.onnx: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Failed to find kernel for com.microsoft.Gelu(1) (node:'Gelu' ep:'CPUExecutionProvider'). Op with name (Gelu) domain (com.microsoft) and type (Gelu) kernel is not supported in CPUExecutionProvider. Encountered following errors: (Kernel found kernel in the supported version range (node_version: 1). However the types are incompatible. This op has been implemented only for the following types (tensor(float),), but the node in the model has the following type (tensor(float16))\n)",
+        "phase_wall_seconds": 1.3002379797399044,
+        "phase_cpu_seconds": 0.43021392,
+        "measured_completed": 0,
+        "warmup_completed": 0,
+        "peak_rss_kib": 227664,
+        "memory_events_after": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      {
+        "phase": "fp32_after",
+        "completed_rows": 0
+      }
+    ],
+    "memory_events": null,
+    "results": {
+      "runner": {
+        "schema": 1,
+        "started_utc": "2026-11-28T22:56:58.849445+00:00",
+        "plan_sha256": "c9fe427d124cd8b70b1dfee66ec66cbc61309cc37ddbfccb0c7579c37feb5ade",
+        "cpu_slot": "root-explicit-grant-after-17a1d821-review-20261128T2256Z",
+        "observed_cgroup": {
+          "cpu.max": "100000 100000",
+          "memory.max": "1073741824",
+          "memory.high": "805306368",
+          "pids.max": "128",
+          "oom_score_adj": "700",
+          "OOMPolicy": "stop",
+          "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-cpu-fp16-aba-20261128-01.service"
+        },
+        "memory_events_before": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "phases": [
+          {
+            "phase": "fp32_before",
+            "exit_code": 0,
+            "wall_seconds": 27.53550943545997,
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            }
+          },
+          {
+            "phase": "mixed_fp16",
+            "exit_code": 1,
+            "wall_seconds": 6.183286306448281,
+            "memory_events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            }
+          }
+        ],
+        "completed": false,
+        "production_activation": false,
+        "fresh34_run": false,
+        "error_type": "RuntimeError",
+        "error": "incomplete-phase:mixed_fp16",
+        "finished_utc": "2026-11-28T22:57:35.420806+00:00",
+        "memory_events_after": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  },
+  "harvest_summary": {
+    "utc": "2026-11-28T22:59:11.132765+00:00",
+    "runner": {
+      "schema": 1,
+      "started_utc": "2026-11-28T22:56:58.849445+00:00",
+      "plan_sha256": "c9fe427d124cd8b70b1dfee66ec66cbc61309cc37ddbfccb0c7579c37feb5ade",
+      "cpu_slot": "root-explicit-grant-after-17a1d821-review-20261128T2256Z",
+      "observed_cgroup": {
+        "cpu.max": "100000 100000",
+        "memory.max": "1073741824",
+        "memory.high": "805306368",
+        "pids.max": "128",
+        "oom_score_adj": "700",
+        "OOMPolicy": "stop",
+        "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-cpu-fp16-aba-20261128-01.service"
+      },
+      "memory_events_before": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "phases": [
+        {
+          "phase": "fp32_before",
+          "exit_code": 0,
+          "wall_seconds": 27.53550943545997,
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        {
+          "phase": "mixed_fp16",
+          "exit_code": 1,
+          "wall_seconds": 6.183286306448281,
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        }
+      ],
+      "completed": false,
+      "production_activation": false,
+      "fresh34_run": false,
+      "error_type": "RuntimeError",
+      "error": "incomplete-phase:mixed_fp16",
+      "finished_utc": "2026-11-28T22:57:35.420806+00:00",
+      "memory_events_after": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "fp32_before": {
+      "started_utc": "2026-11-28T22:57:07.564744+00:00",
+      "finished_utc": "2026-11-28T22:57:29.139769+00:00",
+      "model_sessions": 1,
+      "model_session_attempted": 1,
+      "measured_attempted": 20,
+      "measured_completed": 20,
+      "warmup_completed": 1,
+      "scoring_replay_calls": 40,
+      "session_initialization_wall_ms": 2956.6634884104133,
+      "session_initialization_cpu_ms": 353.40060000000005,
+      "warmup": {
+        "wall_ms": 706.924836,
+        "cpu_ms": 678.12576,
+        "output_sha256": "b42fb38cd21305b8ff016d9b29aef9732a89968035220c1ed247235209dfb3d9"
+      },
+      "phase_wall_seconds": 21.57488206680864,
+      "phase_cpu_seconds": 14.49195972,
+      "peak_rss_kib": 357832,
+      "memory_events_before": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "memory_events_after": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "fp32_forward_wall_ms": {
+      "median": 658.7506795,
+      "min": 628.955228,
+      "max": 1143.224753
+    },
+    "fp32_forward_cpu_ms_median": 636.39392,
+    "candidate": {
+      "started_utc": "2026-11-28T22:57:34.032949+00:00",
+      "finished_utc": "2026-11-28T22:57:35.333320+00:00",
+      "model_sessions": 0,
+      "model_session_attempted": 1,
+      "measured_attempted": 0,
+      "measured_completed": 0,
+      "warmup_completed": 0,
+      "scoring_replay_calls": 0,
+      "error_type": "InferenceError",
+      "error": "Unable to load ONNX model official-image-mixed-fp16-v1.onnx: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Failed to find kernel for com.microsoft.Gelu(1) (node:'Gelu' ep:'CPUExecutionProvider'). Op with name (Gelu) domain (com.microsoft) and type (Gelu) kernel is not supported in CPUExecutionProvider. Encountered following errors: (Kernel found kernel in the supported version range (node_version: 1). However the types are incompatible. This op has been implemented only for the following types (tensor(float),), but the node in the model has the following type (tensor(float16))\n)",
+      "phase_wall_seconds": 1.3002379797399044,
+      "phase_cpu_seconds": 0.43021392,
+      "peak_rss_kib": 227664
+    },
+    "files": [
+      {
+        "name": "fp32_before.calls.jsonl",
+        "bytes": 14975,
+        "sha256": "18b00c458d85b0952bc7f889a073cce68938f057ff2cfa6ff325d16aec1fc8ac"
+      },
+      {
+        "name": "fp32_before.embeddings.npz",
+        "bytes": 42836,
+        "sha256": "a5fab51b60842b85aa481ee25278fa047937d54b516fb2ac3dd3b8a90e68afe9"
+      },
+      {
+        "name": "fp32_before.json",
+        "bytes": 32883,
+        "sha256": "7ad32556de1b9d6113d8aa6251c7c7fed2b627b69ec419b202c920141cd233a0"
+      },
+      {
+        "name": "fp32_before.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "fp32_before.supervisor.json",
+        "bytes": 210,
+        "sha256": "c2b1f9fe94442015ecbfedf19d304d65f8f20bbd850697775a721e7530d58119"
+      },
+      {
+        "name": "mixed_fp16.embeddings.npz",
+        "bytes": 756,
+        "sha256": "55c113ee7cd3ef709fb94d362702f60c70ccdb27eab0b9faf83aa56afb9f1714"
+      },
+      {
+        "name": "mixed_fp16.json",
+        "bytes": 11493,
+        "sha256": "fe46def116b65d0a9ec7cbf994d445a71d3337d8a7cda7200124c23724e90241"
+      },
+      {
+        "name": "mixed_fp16.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "mixed_fp16.supervisor.json",
+        "bytes": 209,
+        "sha256": "50e07e1db43fe324a4d91d9693a596942b06e1ebc594dd3fb52a7e9f567a9005"
+      },
+      {
+        "name": "runner-receipt.json",
+        "bytes": 1537,
+        "sha256": "904ba092b7628c4525b4a452fcb21eec2506c44ca8a01b01910c4c6003157250"
+      }
+    ],
+    "production": "MainPID=1979963\nNRestarts=1\nMemoryCurrent=711573504\nActiveState=active\n"
+  },
+  "root_review_source_commit": "17a1d8219cef2c1790f58d74e47b22ba4148db9c",
+  "outcome": "REJECTED_PROVIDER_KERNEL_INCOMPATIBILITY",
+  "candidate_forwards": 0,
+  "total_actual_forwards": 21,
+  "after_phase_run": false,
+  "cpu_released": true,
+  "precision_variants_attempted": 0,
+  "production_activation": false,
+  "fresh34_run": false
+}

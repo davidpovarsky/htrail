@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-29T02:29:58.906066+00:00",
+  "finished_utc": "2026-11-29T02:29:59.120675+00:00",
+  "phases": [
+    {
+      "phase": "build",
+      "exit": 2
+    }
+  ],
+  "passed": false,
+  "model_calls": 0,
+  "public_browser_requests": 0
+}

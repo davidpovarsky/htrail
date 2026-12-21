@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T22:57:58.358212+00:00",
+  "passed": true,
+  "cases": 8,
+  "actual_processes": true,
+  "actual_models": false,
+  "source_sha256": "ce0d538be00e1270b9da5dbd6d8af5f1aa409b197f9f6851b7d0527621ebc7f7",
+  "rows": [
+    {
+      "id": "cancel-all-recovers-without-new-images",
+      "old_pids_reaped": 2,
+      "ready_only_after_ack": true,
+      "peak_recovering": 2,
+      "worker_processes": 2,
+      "inspections_after_cancellation": 0
+    },
+    {
+      "id": "cache-only-traffic-does-not-hide-unready-workers",
+      "cache_hits": 20,
+      "false_readiness_before_ack": false,
+      "extra_recovery_attempts": 0
+    },
+    {
+      "id": "deadline-recovers-without-new-images",
+      "recovered": true,
+      "admitted_after": 0
+    },
+    {
+      "id": "failed-recovery-bounded-and-request-retry-after-cooldown",
+      "failed_attempts": 2,
+      "attempts_during_cooldown": 0,
+      "idle_automatic_attempts_after_exhaustion": 0,
+      "expired_request_starts": 0,
+      "cache_hit_triggered_controlled_retry": true
+    },
+    {
+      "id": "startup-ack-deadline-reaps-each-failed-child",
+      "attempts": 2,
+      "elapsed_ms": 142,
+      "ready": false
+    },
+    {
+      "id": "shutdown-during-recovery-spawn-retains-and-reaps-child",
+      "spawned_during_race": 1,
+      "all_reaped": true
+    },
+    {
+      "id": "close-now-during-backoff-prevents-respawn",
+      "new_attempts": 0
+    },
+    {
+      "id": "shutdown-owns-noncoalesced-startup-inspection",
+      "reaped": true
+    }
+  ]
+}

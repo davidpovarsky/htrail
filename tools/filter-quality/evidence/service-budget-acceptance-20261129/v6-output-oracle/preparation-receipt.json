@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "delivery_oracle_complete": true,
+  "label": "qualified-v6-service-budget-a641354-01",
+  "quality_acceptance_passed": false,
+  "quality_new_regressions": [
+    "randomuser-men-03"
+  ],
+  "scope": "Complete recorded delivery bytes only; this does not pass quality, latency, format or browser gates.",
+  "prepared_utc": "2026-11-29T03:22:58.851526+00:00",
+  "receipt_path": "/srv/pureline-poc/quality-20261128/body-v6-replay-20261129-01/result/holdout240/report.json",
+  "receipt_sha256": "2702ad9f46dc936ae680c5e971d14ff74bf00474cba507a00f8164881fb18762",
+  "qualified_runtime": "a2d0d16f9a82eff72371ee1b21b54423951b72c1dde2d9f86eddd0f1a51a57d8",
+  "qualified_source": "dc873aa111712a32984b74e23879ce0c0184389be2934d0d94262f732836e981",
+  "qualified_runtime_file_sha256": "92e48b98923ee711a73625f25f8ac218d5f2ef00545fdc90e2e498425cf86af4",
+  "qualified_plan_sha256": "4f1ff2f371496f25977e5a984f8c2e275e9f15a59f4aa3269b777823a8d06b05",
+  "source_commit": "a641354731c1e890619d3424f9871787da19bc78",
+  "fixture_manifest_sha256": "3d8d3389ab19828f3484ce14e0ca447775f90b78d3dc56852b30f9cecb57d874",
+  "placeholder_manifest_sha256": "37ee11e65662af9ce6698fb65c6c487c960981d5810b10b991be56b232ce7d15",
+  "private_manifest_sha256": "eed58ca45cf605ef123811a3d8211995a424a08eded7ad703e37134f5ed4cf80",
+  "predecessor_hashes": {
+    "fixtures-public.json": "5b5c8d828db43eda0e256e06a5d314044d0e5e6269211c715de71d5d7b6406ce",
+    "failure-placeholders.json": "d8c4a52894cc28173feeaf386c35179bbb31770d4b6638453437d505f12cde7e",
+    "preparation-receipt.json": "4ca99d3b092855012e0906802d19df8d41a8b2e465f21b54d20771622033e792"
+  },
+  "decision_sources": {
+    "downstream/animation_pipeline.py": {
+      "qualified_sha256": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "current_sha256": "7d0b15d47a1a41bd090d8e2fea69904c0ee30ec8511dc3b30cbf16a0f5114d22",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/coverage_pipeline.py": {
+      "qualified_sha256": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+      "current_sha256": "9c68e887c50cb5585e2ff23d250d50c7c75c052cb086cc8170c816abb0b34fe1",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/pureline_addon_candidate.py": {
+      "qualified_sha256": "22af39b59c4b18dff3749c766cd4f6333b50f5ca823253163028ab27aa048d05",
+      "current_sha256": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+      "matches_qualified": false,
+      "scope": "ea21fb7 immutable service clocks, inspected-output delivery and charge ownership"
+    },
+    "downstream/pureline_addon_v2.py": {
+      "qualified_sha256": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+      "current_sha256": "5256594f679c1baa9cd8e4e3aebf53c539bec59f20e92fa4371d219ee6b81163",
+      "matches_qualified": false,
+      "scope": "root embedded lifetime and explicit image-destination/MIME/error-body gate; ordinary 2xx raster inference and rewriting retained"
+    },
+    "downstream/embedded_http.py": {
+      "qualified_sha256": null,
+      "current_sha256": "6d8060fd21d25180ef0faf8b63c03caf4b9efa8b7453a286199a57f25341db76",
+      "matches_qualified": false,
+      "scope": "root reviewed native/synthetic embedded-response routing"
+    },
+    "downstream/worker_protocol.py": {
+      "qualified_sha256": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "current_sha256": "8ce70ff2a0904ca7328b0dba9701419d3aa649ea2b9ad1dbe3e5bb98b354d07c",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/pureline_http_addon.py": {
+      "qualified_sha256": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "current_sha256": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/runtime_factory.py": {
+      "qualified_sha256": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "current_sha256": "52cabb29403ece9a693d6111677b3722862f7112cf2bdbb283ce2f0070602038",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/http_input.py": {
+      "qualified_sha256": "089f3f7f86fbca039f4d01bfc277382f9b02887d4ebe30f5277be7249e99cde4",
+      "current_sha256": "c69e602a997093756b1b31b108e0802ea601d62322e84d1db0faf88a730b65f5",
+      "matches_qualified": false,
+      "scope": "root bounded request destination/Accept hints add required inspection for misleading origin MIME; no decoder/model/policy changes"
+    },
+    "downstream/http-serialization.patch": {
+      "qualified_sha256": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "current_sha256": "eff77223048b1c90236ee51ba70c6869bf84c8427407eb18561499f6503c4fc4",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/process_pool.py": {
+      "qualified_sha256": "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+      "current_sha256": "26ad7f191de48372cce3f393a85b584d1b3c03849777cdddfa580c3f20ca5123",
+      "matches_qualified": false,
+      "scope": "ea21fb7 separate queue/execution clocks and reviewed owned cancellation release"
+    },
+    "downstream/cancellation.py": {
+      "qualified_sha256": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "current_sha256": "209275d84310ce5740c4db04b9a4a54a82de985bf579f455e882d24849958d78",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/http_body_bounds.py": {
+      "qualified_sha256": "a24257e8c9b1bcf28383c7bb290560de7bf066cded49ad669dca07883eb945b1",
+      "current_sha256": "44489ecfc84e0317a462e9d31e64af6479909c6bc240057df92a793cc58eaf4d",
+      "matches_qualified": false,
+      "scope": "actual HTTP body deadline/completion boundary; no classifier or rewrite changes"
+    },
+    "downstream/worker_service.py": {
+      "qualified_sha256": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "current_sha256": "b52efcd4c79560f4725fa76893b12c961be45a0a7c2acd6849c980c46f2d3fae",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/strong_blur.py": {
+      "qualified_sha256": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "current_sha256": "51a34aec315cc3035dcc7d00312d229e5ea02725f43e8eb921b098eef94ccf42",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/service_budget.py": {
+      "qualified_sha256": null,
+      "current_sha256": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+      "matches_qualified": false,
+      "scope": "immutable scalar image-service envelope"
+    },
+    "downstream/inference_memo.py": {
+      "qualified_sha256": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "current_sha256": "345499a6d0b2af5f826116906b9751810524bf855e71e32887506a91e7bc4a4a",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/fair_admission.py": {
+      "qualified_sha256": "6d5f3c2879d04bbecac201ac3577583c6edbc212cecbca283cc364e465aa00da",
+      "current_sha256": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+      "matches_qualified": false,
+      "scope": "absolute bounded header-admission deadline checks"
+    },
+    "downstream/embedded_images.py": {
+      "qualified_sha256": null,
+      "current_sha256": "e4caf2ea6125eb307f70557ca00165615a2ecf0596dbcff339890f81476372e5",
+      "matches_qualified": false,
+      "scope": "root bounded transient embedded-image store and document rewriting"
+    },
+    "downstream/face_fallback.py": {
+      "qualified_sha256": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "current_sha256": "92e2030a9e9d1cbb95c2ce2d4ca37d4abe39ef6844e015d92749d0b882fbe0f1",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/svg_worker.py": {
+      "qualified_sha256": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "current_sha256": "6c7e4fc2c6ff1d109710f090b3e4eccf4b622566ed928c20019a00b41603b393",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/pipeline_worker.py": {
+      "qualified_sha256": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "current_sha256": "72ad53c24dc6505086339051de67363e5f47e76e09a9de64c43307e7e6261421",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/scene_evidence.py": {
+      "qualified_sha256": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "current_sha256": "7aed19a4c2f131ed37262422e006157aa93af14405ca8bf84598d99fd77ceb0f",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "downstream/svg_pipeline.py": {
+      "qualified_sha256": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "current_sha256": "fc8c4247e44e0468331d21a6cdba9ff90b7e013e3081353bbf59f9037eda8f97",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "runtime-contract.json": {
+      "qualified_sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "current_sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "runtime_contract.py": {
+      "qualified_sha256": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "current_sha256": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "approved-ui-rasters.json": {
+      "qualified_sha256": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "current_sha256": "ade4980fb508c632fff654f81fe2f5a7c10c34d35ceb70ab5d022d04730c2cff",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    },
+    "requirements-svg.lock": {
+      "qualified_sha256": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+      "current_sha256": "929c0511abb64b41765ba78a46ddabc2d89b362e5df18e5c2bdd3aaf6036cf03",
+      "matches_qualified": true,
+      "scope": "byte-identical actual V6 runtime"
+    }
+  },
+  "changed_outputs": [
+    {
+      "index": 72,
+      "id": "randomuser-men-03",
+      "old_action": "allow",
+      "new_action": "blur",
+      "replacement_hash_changed": true
+    }
+  ],
+  "labels_changed": 0,
+  "model_sessions": 0,
+  "model_calls": 0,
+  "original_bytes_read": 0,
+  "predecessor_verified_placeholders_reused": 240,
+  "active_manifests_modified": false,
+  "generator_sha256": "74f68d66c1757fdb88da5c4e3ee1455479d3625fe34ea3171c346dbd20fc1d75"
+}

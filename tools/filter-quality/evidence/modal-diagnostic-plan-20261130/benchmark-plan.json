@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-30T12:47:28.302183+00:00",
+  "status": "source-only proposal; unexecuted; not launch-ready",
+  "execution_authorized": false,
+  "diagnostic_only": true,
+  "release_gate": {
+    "remote80": {
+      "allow_correct": 36,
+      "allow_total": 40,
+      "block_correct": 35,
+      "block_total": 40,
+      "required_per_class": 36,
+      "passed": false
+    },
+    "native80_does_not_qualify_remote": true,
+    "no_quality_or_performance_gate_changed": true
+  },
+  "source_audit_sha256": "f3a0c0d575bffc43e0d14087f8efbac3a279e64dd00aa312846935a0778d830a",
+  "corpus_manifest_sha256": "576c59854ff7f7ccf092ad072822358375d2391dedb3982c012a781ccdd32f9e",
+  "runtime_identity": "cd25adbdaf5aa5ddee35429332fafb611183d1a0ed75e404dbfd88fca1487131",
+  "runtime_source_commit": "0c906fd843d6b858abfa4bcf712c54211164633a",
+  "config_sha256": "974267c490838d934a24628e2dcad802103b8e5d30f7b62307dede3bfafba92c",
+  "allowed_future_port_changes": [
+    "runtime.provider_priority only: CUDAExecutionProvider then CPUExecutionProvider",
+    "remap paths only when needed; every content digest and effective non-provider setting preserved",
+    "external benchmark instrumentation/timers/counters around existing outputs; no graph-output edits"
+  ],
+  "forbidden_changes": [
+    "FP16 or TensorRT or alternate graph",
+    "weights/prompts/thresholds/labels",
+    "frame skipping or product deadline increase",
+    "legacy factory substitution",
+    "CPU reference rerun or fifth80 inference",
+    "permanent service or production/WireGuard change"
+  ],
+  "launch_gates": [
+    {
+      "id": "saved-budget-and-credits",
+      "status": "open",
+      "owner": "root",
+      "requirement": "Authenticated current saved workspace usage cap, net spend limit and applicable remaining credits verified; historical billing is insufficient."
+    },
+    {
+      "id": "physical-browsing",
+      "status": "open-unverified-in-this-lane",
+      "owner": "root",
+      "requirement": "Existing physical iPad/working-browsing prerequisite satisfied and evidenced before new GPU benchmark."
+    },
+    {
+      "id": "dependency-image-lock",
+      "status": "open",
+      "owner": "benchmark-owner",
+      "requirement": "Pin actual 1.27.0 GPU wheel with compatible CUDA/cuDNN image digest and truthful x86_64 OpenCV/SVG package identities; no metadata spoof or old ORT substitution."
+    },
+    {
+      "id": "reviewed-executable-harness",
+      "status": "open",
+      "owner": "benchmark-owner",
+      "requirement": "Source-only implementation and no-model cancellation/admission/cleanup controls pass; hash final client/worker/image/config before root launch grant."
+    },
+    {
+      "id": "root-runtime-grant",
+      "status": "not-requested",
+      "owner": "root",
+      "requirement": "Root freezes complete executable plan and existing verified financial envelope; no launch follows merely from this document."
+    }
+  ],
+  "resource_proposal": {
+    "gpu": "T4",
+    "maximum_containers": 1,
+    "minimum_containers": 0,
+    "buffer_containers": 0,
+    "scaledown_window_seconds": 2,
+    "cpu_request": 2,
+    "memory_request_mib": 4096,
+    "one_class_instance": true,
+    "one_serial_pipeline": true,
+    "maximum_inflight_rpc_inputs": 6,
+    "maximum_active_pipeline_jobs": 1,
+    "maximum_queued_server_inputs": 5,
+    "client_inflight_limit": 6,
+    "input_retries": 0,
+    "container_identity_changes_abort": true,
+    "startup_timeout_seconds": 90,
+    "function_timeout_seconds": 20,
+    "product_request_deadline_seconds": 18,
+    "workload_wall_deadline_seconds": 180,
+    "outer_owned_app_watchdog_seconds": 300,
+    "output_archive_max_bytes": 33554432,
+    "oracle_client_memory_max_bytes": 536870912,
+    "oracle_client_cpu_quota_percent": 25,
+    "oracle_free_disk_floor_bytes": 268435456,
+    "oracle_mem_available_floor_bytes": 2147483648,
+    "cost_limit_claim": false,
+    "cpu_limit": 2,
+    "memory_limit_mib": 4096,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "workload": {
+    "session_loads": {
+      "onnx": 3,
+      "opencv_yunet": 1
+    },
+    "zero_warmups": {
+      "person": 1,
+      "mobileclip": 1,
+      "nudenet": 1
+    },
+    "warmup_observer": "Capture existing original MobileCLIP warmup output without adding a forward or graph output; compare saved original FP32 zero output.",
+    "zero_reference_file": "tools/filter-quality/evidence/fp16-zero-diagnostic-run03-20261129/run-fp32.embedding.npy",
+    "zero_reference_file_sha256": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd",
+    "zero_cosine_min": 0.9999,
+    "zero_required": [
+      "all finite",
+      "nonzero norm",
+      "cosine >=0.9999",
+      "record maxAbs and RMS"
+    ],
+    "static_requests": 100,
+    "animation_requests": 1,
+    "repeats": 0,
+    "maximum_rpc_image_requests": 101,
+    "per_static_ort_max": {
+      "person": 1,
+      "mobileclip": 12,
+      "nudenet": 25
+    },
+    "pangea_frame_max": 38,
+    "hard_total_ort_max_including_3_warmups": {
+      "person": 139,
+      "mobileclip": 1657,
+      "nudenet": 3451,
+      "total": 5247
+    },
+    "maximum_yunet_calls": 138,
+    "execution_order": [
+      "Create one ephemeral app/container only after all gates",
+      "Load exactly three original FP32 sessions and one YuNet; observe three existing zero warmups",
+      "Run fixed 100 unique static entries with up to six client inputs and one serial pipeline; no additional images",
+      "Run exact Pangea once after static phase, all38 displayed frames and original18s deadline",
+      "Archive all completed/failed/not-started rows and cleanup receipts; stop owned app"
+    ],
+    "cache": "Existing pipeline decision cache disabled; 100 unique miss inputs. Request-local exact-input NudeNet memo retained. No warm-cache simulation or second pass in this diagnostic.",
+    "no_warm_image_pass": true
+  },
+  "measurements": {
+    "per_request": [
+      "input SHA256 and byte count",
+      "client admission wait from workload start",
+      "client RPC elapsed time",
+      "server admission/queue wait",
+      "server pipeline elapsed time",
+      "existing decode/model/policy/rewrite timings and actual call counters",
+      "effective providers including per-node placement when observable",
+      "finite outputs and complete coverage / sufficient positive block evidence",
+      "action/reasons and protected output byte/pixel validity",
+      "CPU baseline action comparison and frozen-label correctness reported separately",
+      "response bytes and unavailable/late/error/cancellation outcome"
+    ],
+    "aggregate": [
+      "p50 p95 p99 nearest-rank, retaining n",
+      "phase wall and completed unique images per second",
+      "all101 ledger rows including not-started on abort",
+      "100 miss / request-local memo counts separately",
+      "host/GPU resource samples under same workload without extra inference",
+      "app-scoped actual billed usage if account exposes attribution; otherwise explicitly unassigned"
+    ],
+    "rpc_residual_label": "client RPC elapsed minus observed server total; includes delivery/scheduling/serialization overhead and is not pure network latency",
+    "no_new_browser_or_page_claim": true
+  },
+  "failure_rules": [
+    "Any source/input/dependency mismatch aborts before sessions",
+    "Missing CUDA or CPU-only main inference aborts; get_providers alone cannot prove full GPU placement",
+    "Nonfinite/warmup cosine failure aborts before images",
+    "First timeout/incomplete coverage/invalid protected output/observed CPU-action difference stops new submission; retain all in-flight outcomes and every unsent row",
+    "No retry, alternate region/hardware/model or source edit in same experiment",
+    "No unrecorded dropping of slow failures or warm-up images from denominators",
+    "At18s cancel exact owned request; if not acknowledged in1s kill and reap owned worker and abort",
+    "At180s workload budget stop submissions/cancel; outer300s controller stops only owned app",
+    "At32MiB output archive budget stop and retain reason; do not discard evidence to fit"
+  ],
+  "cleanup": [
+    "Drain/cancel exact owned inputs",
+    "Reap owned worker; preserve last resource counters and ledger",
+    "Stop only recorded ephemeral app ID",
+    "Verify owned app/container termination, no replacement session or container",
+    "Record production PID/start/NRestarts unchanged",
+    "Root checks existing authorized billing/account scope without changing caps"
+  ],
+  "scope_limits": [
+    "Performance diagnostic only: current remote80 quality failed",
+    "Original CPU 240 evidence is reused, not a new independent baseline",
+    "This100 set covers public portraits/biographical photos, not all web imagery",
+    "No first-run container latency SLA, physical iPad/browser/HTTPS/WG claim, warm-cache qualification or permanent route activation",
+    "Pangea projection is replaced only by an actual future full-frame result; today no GPU result exists"
+  ],
+  "official_docs_retrieved_utc": "2026-11-30T12:47:28.302183+00:00",
+  "official_sources": [
+    "https://modal.com/docs/guide/budgets",
+    "https://modal.com/docs/guide/timeouts",
+    "https://modal.com/docs/guide/scale",
+    "https://modal.com/docs/sdk/py/latest/App",
+    "https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html",
+    "https://modal.com/docs/guide/resources"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "all_checks_passed": true,
+  "causal_fix_claim": false,
+  "network_requests": 0,
+  "new_runtime_files": [],
+  "origin_privacy_controls": 85,
+  "pre_change_source": "7e285128e8ef895e1a4cdbf5114d0093ae7cbd24",
+  "preserved_preparation_failure": "baseline-attempt01-failure.json: standalone test logger fixture missing before any runtime edit; corrected test-only fixture passed21cases before runtime mutation.",
+  "previous_fixed_reason_controls": 37,
+  "production_observation_scope": "Only the bounded synthetic control pre/post interval; the earlier Wikipedia run has its own older production identity.",
+  "public_acceptance_claim": false,
+  "real_model_calls": 0,
+  "runtime_identity": "670fb88422b83a94edf97f3b84232291946f6fef8f53d0400f84880bdb963fff",
+  "same_response_bytes_headers_cases": 21,
+  "schema": 1,
+  "source_changes": [
+    "downstream/process_pool.py",
+    "downstream/pureline_addon_candidate.py",
+    "downstream/pureline_addon_v2.py"
+  ],
+  "terminal": {
+    "cgroups_absent": true,
+    "elapsed_seconds": 2.537573181092739,
+    "finished_utc": "2026-11-30T13:04:20.799346+00:00",
+    "owned_main_pids": [
+      251696
+    ],
+    "owned_main_pids_absent": true,
+    "production_after": {
+      "ActiveState": "active",
+      "MainPID": "229474",
+      "NRestarts": "3",
+      "SubState": "running",
+      "start_ticks": 757045842
+    },
+    "production_before": {
+      "ActiveState": "active",
+      "MainPID": "229474",
+      "NRestarts": "3",
+      "SubState": "running",
+      "start_ticks": 757045842
+    },
+    "production_identity_unchanged": true,
+    "returncode": 0,
+    "sampled_memory_peak": 103239680,
+    "schema": 1,
+    "started_utc": "2026-11-30T13:04:18.261796+00:00",
+    "unit": "pureline-network-origin-controls-20261130-01.service",
+    "unit_state": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "SubState": "dead"
+    }
+  },
+  "unchanged_worker_service_and_protocol": true
+}

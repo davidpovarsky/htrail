@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T20:11:35.036568+00:00",
+  "actual_model_inference": false,
+  "scope": "Static extraction of unchanged first CoreML pipeline submodel for diagnostic raw outputs; no production/Vendor writes",
+  "proto_library_wheel": "coremltools-9.0-cp311-none-macosx_11_0_arm64.whl",
+  "proto_library_wheel_sha256": "0e079fea3f13f96a30587c9f7375796ff61cad53f703bde53c56fbf1374813ed",
+  "source_model_sha256": "6ffcc58d4e30264e027725ce22fbabefe5176be145d938e6e71832fd580ee27f",
+  "source_weight_sha256": "9510fcd05e33bf1b1cf6623fcbde9e66325eb7eea3719f36b249c04cd27a890b",
+  "raw_model_sha256": "b55b7b736967a3f69adb73443c7dbeacf7feeea14d9972380e0d2dbcb7ca56c1",
+  "raw_submodel_semantically_identical_to_source": true,
+  "weight_bytes_identical": true,
+  "source_description": {
+    "input": [
+      {
+        "name": "image",
+        "shortDescription": "Input image",
+        "type": {
+          "imageType": {
+            "width": "320",
+            "height": "320",
+            "colorSpace": "RGB"
+          }
+        }
+      },
+      {
+        "name": "iouThreshold",
+        "shortDescription": "(optional) IoU threshold override (default: 0.7)",
+        "type": {
+          "doubleType": {}
+        }
+      },
+      {
+        "name": "confidenceThreshold",
+        "shortDescription": "(optional) Confidence threshold override (default: 0.25)",
+        "type": {
+          "doubleType": {}
+        }
+      }
+    ],
+    "output": [
+      {
+        "name": "confidence",
+        "shortDescription": "Boxes \u00d7 Class confidence (see user-defined metadata \"classes\")",
+        "type": {
+          "multiArrayType": {
+            "dataType": "FLOAT32",
+            "shapeRange": {
+              "sizeRanges": [
+                {
+                  "upperBound": "-1"
+                },
+                {
+                  "lowerBound": "80",
+                  "upperBound": "80"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "coordinates",
+        "shortDescription": "Boxes \u00d7 [x, y, width, height] (relative to image size)",
+        "type": {
+          "multiArrayType": {
+            "dataType": "FLOAT32",
+            "shapeRange": {
+              "sizeRanges": [
+                {
+                  "upperBound": "-1"
+                },
+                {
+                  "lowerBound": "4",
+                  "upperBound": "4"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "userDefined": {
+        "IoU threshold": "0.7",
+        "Confidence threshold": "0.25"
+      }
+    }
+  },
+  "raw_description": {
+    "input": [
+      {
+        "name": "image",
+        "type": {
+          "imageType": {
+            "width": "320",
+            "height": "320",
+            "colorSpace": "RGB"
+          }
+        }
+      }
+    ],
+    "output": [
+      {
+        "name": "var_848",
+        "type": {
+          "multiArrayType": {
+            "shape": [
+              "2100",
+              "80"
+            ],
+            "dataType": "FLOAT32"
+          }
+        }
+      },
+      {
+        "name": "var_850",
+        "type": {
+          "multiArrayType": {
+            "shape": [
+              "2100",
+              "4"
+            ],
+            "dataType": "FLOAT32"
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "shortDescription": "Ultralytics 320n model trained on data.yml",
+      "versionString": "8.4.95",
+      "author": "Ultralytics",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "userDefined": {
+        "com.github.apple.coremltools.version": "9.0",
+        "names": "{0: 'FEMALE_GENITALIA_COVERED', 1: 'FACE_FEMALE', 2: 'BUTTOCKS_EXPOSED', 3: 'FEMALE_BREAST_EXPOSED', 4: 'FEMALE_GENITALIA_EXPOSED', 5: 'MALE_BREAST_EXPOSED', 6: 'ANUS_EXPOSED', 7: 'FEET_EXPOSED', 8: 'BELLY_COVERED', 9: 'FEET_COVERED', 10: 'ARMPITS_COVERED', 11: 'ARMPITS_EXPOSED', 12: 'FACE_MALE', 13: 'BELLY_EXPOSED', 14: 'MALE_GENITALIA_EXPOSED', 15: 'ANUS_COVERED', 16: 'FEMALE_BREAST_COVERED', 17: 'BUTTOCKS_COVERED'}",
+        "com.github.apple.coremltools.source": "torch==2.13.0",
+        "channels": "3",
+        "docs": "https://docs.ultralytics.com",
+        "args": "{'batch': 1, 'quantize': 16, 'dynamic': False, 'nms': True}",
+        "date": "2026-07-13T22:44:25.441654",
+        "head": "Detect",
+        "batch": "1",
+        "task": "detect",
+        "imgsz": "[320, 320]",
+        "stride": "32",
+        "com.github.apple.coremltools.source_dialect": "TorchScript",
+        "end2end": "False",
+        "com.github.apple.coremltools.conversion_date": "2026-07-13"
+      }
+    }
+  },
+  "nms": {
+    "pickTop": {
+      "perClass": true
+    },
+    "stringClassLabels": {
+      "vector": [
+        "FEMALE_GENITALIA_COVERED",
+        "FACE_FEMALE",
+        "BUTTOCKS_EXPOSED",
+        "FEMALE_BREAST_EXPOSED",
+        "FEMALE_GENITALIA_EXPOSED",
+        "MALE_BREAST_EXPOSED",
+        "ANUS_EXPOSED",
+        "FEET_EXPOSED",
+        "BELLY_COVERED",
+        "FEET_COVERED",
+        "ARMPITS_COVERED",
+        "ARMPITS_EXPOSED",
+        "FACE_MALE",
+        "BELLY_EXPOSED",
+        "MALE_GENITALIA_EXPOSED",
+        "ANUS_COVERED",
+        "FEMALE_BREAST_COVERED",
+        "BUTTOCKS_COVERED",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79"
+      ]
+    },
+    "iouThreshold": 0.7,
+    "confidenceThreshold": 0.25,
+    "confidenceInputFeatureName": "var_848",
+    "coordinatesInputFeatureName": "var_850",
+    "iouThresholdInputFeatureName": "iouThreshold",
+    "confidenceThresholdInputFeatureName": "confidenceThreshold",
+    "confidenceOutputFeatureName": "confidence",
+    "coordinatesOutputFeatureName": "coordinates"
+  },
+  "first_program_operations": [
+    {
+      "function": "main",
+      "block": "CoreML5",
+      "type": "const",
+      "outputs": [
+        {
+          "name": "image__scaled___y_0",
+          "type": {
+            "tensorType": {
+              "dataType": "FLOAT32"
+            }
+          }
+        }
+      ],
+      "attributes": {
+        "name": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "image__scaled___y_0"
+                ]
+              }
+            }
+          }
+        },
+        "val": {
+          "type": {
+            "tensorType": {
+              "dataType": "FLOAT32"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "floats": {
+                "values": [
+                  0.003921569
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "function": "main",
+      "block": "CoreML5",
+      "type": "mul",
+      "inputs": {
+        "x": {
+          "arguments": [
+            {
+              "name": "image"
+            }
+          ]
+        },
+        "y": {
+          "arguments": [
+            {
+              "name": "image__scaled___y_0"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "name": "image__scaled__",
+          "type": {
+            "tensorType": {
+              "dataType": "FLOAT32",
+              "rank": "4",
+              "dimensions": [
+                {
+                  "constant": {
+                    "size": "1"
+                  }
+                },
+                {
+                  "constant": {
+                    "size": "3"
+                  }
+                },
+                {
+                  "constant": {
+                    "size": "320"
+                  }
+                },
+                {
+                  "constant": {
+                    "size": "320"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "attributes": {
+        "name": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "image__scaled__"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "function": "main",
+      "block": "CoreML5",
+      "type": "const",
+      "outputs": [
+        {
+          "name": "var_3",
+          "type": {
+            "tensorType": {
+              "dataType": "INT32"
+            }
+          }
+        }
+      ],
+      "attributes": {
+        "name": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "op_3"
+                ]
+              }
+            }
+          }
+        },
+        "val": {
+          "type": {
+            "tensorType": {
+              "dataType": "INT32"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "ints": {
+                "values": [
+                  -1
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "function": "main",
+      "block": "CoreML5",
+      "type": "const",
+      "outputs": [
+        {
+          "name": "var_18",
+          "type": {
+            "tensorType": {
+              "dataType": "INT32"
+            }
+          }
+        }
+      ],
+      "attributes": {
+        "name": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "op_18"
+                ]
+              }
+            }
+          }
+        },
+        "val": {
+          "type": {
+            "tensorType": {
+              "dataType": "INT32"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "ints": {
+                "values": [
+                  1
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "function": "main",
+      "block": "CoreML5",
+      "type": "const",
+      "outputs": [
+        {
+          "name": "input_1_pad_type_0",
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          }
+        }
+      ],
+      "attributes": {
+        "name": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "input_1_pad_type_0"
+                ]
+              }
+            }
+          }
+        },
+        "val": {
+          "type": {
+            "tensorType": {
+              "dataType": "STRING"
+            }
+          },
+          "immediateValue": {
+            "tensor": {
+              "strings": {
+                "values": [
+                  "custom"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "archive_path": "/srv/pureline-poc/quality-20261128/coreml-spec-tools/NudeNetRawDiagnostic-20261128.tar.gz",
+  "archive_bytes": 5618486,
+  "archive_sha256": "8b3ed2529178abf1649c70f67fc8591b4e720df22a2cdf320c5e6c4f576d624c"
+}

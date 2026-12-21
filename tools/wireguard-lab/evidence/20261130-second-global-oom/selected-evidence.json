@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "incident": "oracle_second_global_oom_2026-11-30",
+  "service": "pureline-poc.service",
+  "source": {
+    "kind": "selected_transcription",
+    "origin": "Coordinating root agent's retained read-only kernel journal, systemd and host readback observations",
+    "independent_host_query_by_report_author": false,
+    "root_comparison_before_publication": "completed against the selected SentinelX output retrieved in the coordinating conversation; kernel text, systemd times/messages and readback quantities match",
+    "journal_timestamp_unit": "Unix microseconds",
+    "memory_kB_unit_label": "kB as supplied in kernel or host observations"
+  },
+  "prior_incident": {
+    "reported_time_utc": "2026-11-30 12:56 UTC",
+    "published_commit": "edad3adf",
+    "overwritten_by_this_package": false
+  },
+  "kernel_records": [
+    {
+      "__REALTIME_TIMESTAMP": "1796048154049464",
+      "utc": "2026-11-30T14:15:54.049464Z",
+      "MESSAGE": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-ae0db6f4a93b755da53848f238307cd58d52955af674e4a226217cf88d38c74e.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/pureline-poc.service,task=python,pid=229803,uid=1002"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796048154049480",
+      "utc": "2026-11-30T14:15:54.049480Z",
+      "MESSAGE": "Out of memory: Killed process 229803 (python) total-vm:657760kB, anon-rss:315792kB, file-rss:2528kB, shmem-rss:0kB, UID:1002 pgtables:972kB oom_score_adj:500"
+    }
+  ],
+  "systemd_event_summaries": [
+    {
+      "__REALTIME_TIMESTAMP": "1796048154133830",
+      "utc": "2026-11-30T14:15:54.133830Z",
+      "event": "unit_oom",
+      "verbatim_message_supplied": true,
+      "MESSAGE": "pureline-poc.service: A process of this unit has been killed by the OOM killer."
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796048167611642",
+      "utc": "2026-11-30T14:16:07.611642Z",
+      "event": "restart_counter",
+      "counter": 4,
+      "verbatim_message_supplied": true,
+      "MESSAGE": "pureline-poc.service: Scheduled restart job, restart counter is at 4."
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796048167611961",
+      "utc": "2026-11-30T14:16:07.611961Z",
+      "event": "unit_stopped",
+      "verbatim_message_supplied": true,
+      "MESSAGE": "Stopped pureline-poc.service - Pureline research WireGuard MITM image filter (single tester)."
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1796048167782864",
+      "utc": "2026-11-30T14:16:07.782864Z",
+      "event": "unit_started",
+      "verbatim_message_supplied": true,
+      "MESSAGE": "Started pureline-poc.service - Pureline research WireGuard MITM image filter (single tester)."
+    }
+  ],
+  "readback": {
+    "observed_at_utc": "2026-11-30T14:28:09.116662+00:00",
+    "service": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": 452564,
+      "start_ticks": 757523960,
+      "NRestarts": 4,
+      "MemoryCurrent_bytes": 705597440,
+      "MemoryPeak_bytes": 1003683840,
+      "MemoryMax_bytes": 2147483648,
+      "memory_observation_scope": "Later active service incarnation; not incident-time victim memory",
+      "start_ticks_observation_scope": "Separate coordinator incarnation readback associated with PID452564; exact observation timestamp not retained in this selected package",
+      "OOMScoreAdjust": 500
+    },
+    "host": {
+      "oom_kill": 11,
+      "MemAvailable_kB": 2452960,
+      "SwapTotal_kB": 4194300,
+      "SwapFree_kB": 12
+    },
+    "filesystems": {
+      "development_free_bytes": 181284864,
+      "root_free_bytes": 279097344
+    }
+  },
+  "later_readback": {
+    "observed_at_utc": null,
+    "reported_time_description": "Subsequent readback on 2026-11-30; exact timestamp not recorded",
+    "ordering": "After the 14:28:09 UTC readback",
+    "MainPID": 452564,
+    "NRestarts": 4,
+    "development_free_bytes": 360206336,
+    "root_free_bytes": 271917056,
+    "durable_disk_headroom_established": false,
+    "execution_hold_lifted": false
+  },
+  "coordinator_observed_actions": {
+    "activity_observation_timestamp_supplied": false,
+    "pureline_model_controls": "inactive",
+    "pureline_public_request_controls": "inactive",
+    "pureline_mac_controls": "inactive",
+    "pr_checkpoint": {
+      "result": "Stopped by exact production-identity assertion",
+      "writes_performed": false
+    },
+    "manual_production_restart_performed": false,
+    "production_deployment_performed": false,
+    "production_release_path_changed": false,
+    "oracle_writes_controls_models_public_work": "held"
+  },
+  "interpretation_limits": [
+    "The Docker cpuset scope is allocation context, not sole-cause or workload-owner attribution.",
+    "The victim task_memcg identifies the production service cgroup; the kernel explicitly reports global_oom and CONSTRAINT_NONE.",
+    "Later active cgroup memory measurements do not describe the killed process or reconstruct incident-time pressure.",
+    "No exact timestamp has been invented for the intermediate readback; production release path was unchanged. Selected systemd messages were subsequently compared by root to the retrieved output.",
+    "No infrastructure-recovery, runtime-acceptance or release-qualification claim is made."
+  ],
+  "report_preparation": {
+    "local_files_only": true,
+    "tests_executed": 0,
+    "builds_executed": 0,
+    "model_calls": 0,
+    "oracle_accesses": 0,
+    "mac_accesses": 0
+  },
+  "heartbeat_admission_readback": {
+    "observed_at_utc": "2026-11-30T14:39:59.847183+00:00",
+    "root_free_bytes": 266412032,
+    "development_free_bytes": 745598976,
+    "required_floor_bytes": 268435456,
+    "heartbeat_update": "held-below-disk-reserve",
+    "heartbeat_write_performed": false
+  }
+}

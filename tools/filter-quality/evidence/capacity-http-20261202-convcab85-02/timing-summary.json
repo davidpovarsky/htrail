@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T18:11:04.940089+00:00",
+  "status": "FAIL_COMPLETE_HTTP_DELIVERY_UNDER_1_5_CPU",
+  "source": "29237e2b2e16783f57f8575b100cf28acb071776",
+  "runtime_source_base": "e9d5cf55d26b743a44a2da9edfffd9900beade6d",
+  "plan_sha256": "3800ba296cc13c1c2bcbfa60ecc290c04905ca0e1aa70fe98b065b87669a99c4",
+  "startup_ready_seconds_after_driver_setup": 11.790935754776001,
+  "pangea": {
+    "required_frames": 38,
+    "complete_frames": 28,
+    "prefix_original_embedding_bytes_equal": 28,
+    "client_total_deadline_seconds": 18,
+    "observed_timeout_seconds": 18.017368745000567,
+    "original_gif_delivered": false,
+    "pipeline_error": "InspectionCancelled after client deadline",
+    "complete_http_headers_received": false,
+    "body_bytes_at_abort_measured": false
+  },
+  "positive": {
+    "valid_policy_blur": true,
+    "frames": [
+      "allow",
+      "blur"
+    ],
+    "http_status": 200,
+    "delivery_seconds": 2.6466660279838834,
+    "png_bytes": 7591,
+    "png_sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+    "no_store": true
+  },
+  "actual_ort_native_constructors": 6,
+  "actual_ort_native_initializations": 6,
+  "actual_ort_native_forwards": 96,
+  "ort_warmups": 6,
+  "ort_image_forwards": 90,
+  "actual_yunet_constructor_api_attempts": 2,
+  "actual_yunet_detect_api_attempts": 30,
+  "capacity_series_cumulative": {
+    "scope": "Failed startup01 plus actual delivery02",
+    "ort_native_constructors": 12,
+    "ort_native_initializations": 12,
+    "ort_native_forwards": 102,
+    "ort_warmups": 12,
+    "ort_image_forwards": 90,
+    "yunet_constructor_api_attempts": 4,
+    "yunet_detect_api_attempts": 30
+  },
+  "overlap_seconds": 2.606338899000548,
+  "parent_observed_two_active_slots": true,
+  "metrics": {
+    "retained_request_bytes": 0,
+    "peak_retained_request_bytes": 1222395,
+    "admitted": 2,
+    "peak_admitted": 2,
+    "active": 0,
+    "peak_active": 2,
+    "completed": 1,
+    "pool_wait_ms_total": 0.134,
+    "worker_ms_total": 20524.453999999998,
+    "last_elapsed_ms": 17913.464,
+    "parent_cache_bytes": 0,
+    "peak_parent_cache_bytes": 21186,
+    "cancelled": 1,
+    "cancel_requests": 1,
+    "draining": 0,
+    "peak_draining": 1,
+    "cancel_terminal_acks": 1,
+    "cancel_drain_ms_total": 43.803,
+    "recovering": 0,
+    "unavailable_workers": 0
+  },
+  "timing": {
+    "0": {
+      "role": "pangea",
+      "ort": {
+        "warmup:person_detector_official_decoded.onnx": {
+          "calls": 1,
+          "wall_ms": 86.34455400169827,
+          "process_cpu_ms": 66.49099199999941
+        },
+        "warmup:official_mobileclip2_s2_image_encoder.onnx": {
+          "calls": 1,
+          "wall_ms": 847.3114110238384,
+          "process_cpu_ms": 674.4301969999995
+        },
+        "warmup:nudenet320n.onnx": {
+          "calls": 1,
+          "wall_ms": 49.48045499622822,
+          "process_cpu_ms": 82.29770900000055
+        },
+        "input:nudenet320n.onnx": {
+          "calls": 28,
+          "wall_ms": 1430.001215019729,
+          "process_cpu_ms": 2101.7887920000035
+        },
+        "input:person_detector_official_decoded.onnx": {
+          "calls": 28,
+          "wall_ms": 1276.836367964279,
+          "process_cpu_ms": 1825.6631959999982
+        },
+        "input:official_mobileclip2_s2_image_encoder.onnx": {
+          "calls": 28,
+          "wall_ms": 12172.58588995901,
+          "process_cpu_ms": 16832.824273000006
+        }
+      },
+      "yunet_detect_calls": 28,
+      "yunet_detect_wall_ms": 143.9329840359278,
+      "inspection_wall_ms": 17909.975783986738,
+      "residual_wall_ms": 2886.619327007793
+    },
+    "1": {
+      "role": "late-blocked",
+      "ort": {
+        "warmup:person_detector_official_decoded.onnx": {
+          "calls": 1,
+          "wall_ms": 93.99182497872971,
+          "process_cpu_ms": 67.30024899999964
+        },
+        "warmup:official_mobileclip2_s2_image_encoder.onnx": {
+          "calls": 1,
+          "wall_ms": 808.7583739834372,
+          "process_cpu_ms": 599.6607220000003
+        },
+        "warmup:nudenet320n.onnx": {
+          "calls": 1,
+          "wall_ms": 85.9734270197805,
+          "process_cpu_ms": 58.61963599999953
+        },
+        "input:nudenet320n.onnx": {
+          "calls": 2,
+          "wall_ms": 230.3849149902817,
+          "process_cpu_ms": 158.99164200000104
+        },
+        "input:person_detector_official_decoded.onnx": {
+          "calls": 2,
+          "wall_ms": 178.09854599181563,
+          "process_cpu_ms": 132.620062
+        },
+        "input:official_mobileclip2_s2_image_encoder.onnx": {
+          "calls": 2,
+          "wall_ms": 1700.9311970032286,
+          "process_cpu_ms": 1347.2248659999996
+        }
+      },
+      "yunet_detect_calls": 2,
+      "yunet_detect_wall_ms": 9.494667989201844,
+      "inspection_wall_ms": 2606.3330920005683,
+      "residual_wall_ms": 487.42376602604054
+    }
+  },
+  "timing_limit": "Per-call wall includes scheduling/throttling. Residual combines decoding, preprocessing, policy, hashing, observation/snapshot work and any waits outside timed native calls; it is not attributed to one cause and is not projected to unprocessed frames.",
+  "resources_before": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 1437403\nuser_usec 1268322\nsystem_usec 169080\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "21225472",
+    "memory.current": "21217280",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "1",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "1",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "resources_after": {
+    "cpu.max": "150000 100000",
+    "cpu.stat": "usage_usec 43008067\nuser_usec 38168428\nsystem_usec 4839638\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 320\nnr_throttled 203\nthrottled_usec 7121560\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "2147483648",
+    "memory.peak": "904830976",
+    "memory.current": "79699968",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0",
+    "pids.max": "128",
+    "pids.current": "2",
+    "memory.swap.peak": "0",
+    "memory.swap.events": "high 0\nmax 0\nfail 0",
+    "pids.peak": "16",
+    "affinity": [
+      0,
+      1
+    ],
+    "physical_cores": {
+      "0": [
+        "0",
+        "0"
+      ],
+      "1": [
+        "1",
+        "0"
+      ]
+    }
+  },
+  "terminal": {
+    "schema": 1,
+    "at": "2026-12-02T18:03:59.081947+00:00",
+    "unit": "pureline-capacity-http-20261202-convcab85-02",
+    "show_returncode": 0,
+    "show_stderr": "",
+    "properties": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryPeak": "[not set]",
+      "CPUUsageNSec": "[not set]",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-capacity-http-20261202-convcab85-02.service",
+    "cgroup_exists": false,
+    "cgroup_processes": [],
+    "matching_processes": [],
+    "terminal": true
+  },
+  "previous_single_worker_2cpu": {
+    "evidence_commit": "0e6e92263c75a19fb4919036a34d1e14b2e8be5d",
+    "receipt_sha256": "b2fb6796d472cfaa9bd961b2c90fc3b5e18e5ab6599529c0f800e069c4ccb0dd",
+    "passed": true,
+    "cases": [
+      {
+        "id": "pangea",
+        "passed": true,
+        "http_status": 200,
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.12.3",
+          "date": "Wed, 02 Dec 2026 16:50:51 GMT",
+          "content-type": "image/gif",
+          "content-length": "316480",
+          "etag": "frozen-fixture",
+          "last-modified": "Tue, 01 Dec 2026 00:00:00 GMT",
+          "accept-ranges": "bytes",
+          "content-md5": "frozen-test-marker",
+          "connection": "close",
+          "x-local-image-filter": "allow",
+          "x-local-image-filter-cache": "miss",
+          "x-local-image-filter-reason": "policy",
+          "x-pureline-queue-ms": "1.361",
+          "x-pureline-inspection-ms": "16854.981",
+          "x-pureline-body-ms": "1.422",
+          "x-pureline-origin-headers-ms": "5.085",
+          "x-pureline-worker-ms": "16853.51",
+          "x-pureline-cache": "miss"
+        },
+        "bytes": 316480,
+        "sha256": "21de2a3e19a60fd4d933919f6aa491a775fa1a42d0709aa3e677fac51d712bdd",
+        "delivery_seconds": 16.8680314719968
+      },
+      {
+        "id": "late-blocked",
+        "passed": true,
+        "http_status": 200,
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.12.3",
+          "date": "Wed, 02 Dec 2026 16:51:08 GMT",
+          "content-type": "image/png",
+          "content-length": "7591",
+          "connection": "close",
+          "x-local-image-filter": "blur",
+          "x-local-image-filter-cache": "miss",
+          "x-local-image-filter-reason": "policy",
+          "cache-control": "no-store",
+          "x-pureline-queue-ms": "0.218",
+          "x-pureline-inspection-ms": "890.795",
+          "x-pureline-body-ms": "0.482",
+          "x-pureline-origin-headers-ms": "3.608",
+          "x-pureline-worker-ms": "890.414",
+          "x-pureline-cache": "miss"
+        },
+        "bytes": 7591,
+        "sha256": "39e1705511f678467e7def1446b0ce163d000c39e7956f4f4dd1a5fa9ead7ecf",
+        "delivery_seconds": 0.9016184029751457
+      }
+    ],
+    "scope": "1worker/2CPU/1GiB loopback managed HTTP; different capacity/concurrency from this02, not a controlled timing A/B or ARM production result."
+  },
+  "stage3_started": false,
+  "automatic_retry": false,
+  "production_changed": false,
+  "archive_write": false,
+  "local_retirement": false,
+  "host_preflight_note": "Host memory PSI before02 was nonzero and is retained in preflight.json; MemAvailable was14,245,892kB and no owned Pureline model jobs were found. This receipt does not attribute the observed latency to a sole host or code cause.",
+  "log_scope": "The proxy log includes an operational placeholder after the Pangea client deadline. It is not a positive policy block or successful GIF delivery. No complete Pangea response reached the measured client; bytes buffered at abort were not separately measured."
+}

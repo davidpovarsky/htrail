@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "stdout": "{\"verified\": true, \"plan_sha256\": \"a82dc50bb0a623e36e25f4342ded1108b8794698689a8ea7615af7ed7a269a2a\", \"model_sessions\": 0, \"forwards\": 0, \"image_calls\": 0}\n",
+  "stderr": "",
+  "model_sessions": 0,
+  "model_forwards": 0
+}

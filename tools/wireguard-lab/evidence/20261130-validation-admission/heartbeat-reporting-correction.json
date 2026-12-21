@@ -1,0 +1,12 @@
+{
+  "canonical_project": "Pureline",
+  "canonical_project_id": "41b090d3dd5adfc4595c4568777d7874",
+  "canonical_working_ack_at": 1796046053,
+  "mechanism": "Supported heartbeat.py report only; erroneous report marked stopped; no database/config editing, deletion, project merge or audit erasure.",
+  "mistaken_project_id": "5ebae28273126e7cc3828f96444e28c2",
+  "mistaken_project_name": "41b090d3dd5adfc4595c4568777d7874",
+  "mistaken_working_ack_at": 1796046009,
+  "run": "chat-cfbe56eda6f047f3a4c19f73d7cbb1eb",
+  "schema": 1,
+  "stopped_correction_ack_at": 1796046049
+}

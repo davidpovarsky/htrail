@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "source_commit": "819300fd0b6a77d3970e96bbde372ba6f8d38dbb",
+  "baseline_commit": "168dfed8b72bce5a0d9b969759a9ea035a7f8627",
+  "runner_sha256": "f3c526026e12f0751e33944d5bc1f7f1e42389b2db86253c36e0c65f69df9ae8",
+  "started_utc": "2026-11-28T23:20:46.381659+00:00",
+  "actual_models": false,
+  "actual_processes": true,
+  "request_timeout_changed": false,
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1020-oracle-aarch64-with-glibc2.39",
+  "phases": [
+    {
+      "name": "check_cancellation.py",
+      "started_utc": "2026-11-28T23:20:46.383221+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/check_cancellation.py"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 2081.093,
+      "log_sha256": "bcd9bb5cfba4c635fca31774f6e276d5ebe09b1869735d92039053bf50d48865",
+      "resources": {
+        "memory.current": "7970816",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 1386252\nuser_usec 1138801\nsystem_usec 247450\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22\nnr_throttled 1\nthrottled_usec 33325\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    },
+    {
+      "name": "check_process_bounds.py",
+      "started_utc": "2026-11-28T23:20:48.465748+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/check_process_bounds.py"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 2119.565,
+      "log_sha256": "91f8ee5359b3a99cbb340d83df5d167e3c0c78322db76f16aeaa5b9162f1bd42",
+      "resources": {
+        "memory.current": "8077312",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 2183690\nuser_usec 1762670\nsystem_usec 421020\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 43\nnr_throttled 3\nthrottled_usec 45475\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    },
+    {
+      "name": "check_process_recovery.py",
+      "started_utc": "2026-11-28T23:20:50.587092+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/check_process_recovery.py"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 1328.501,
+      "log_sha256": "05902ec579b08db6e204436ef70614caa2609f18d7bf41ca37dbf8a0ef30c709",
+      "resources": {
+        "memory.current": "8060928",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 2939425\nuser_usec 2365868\nsystem_usec 573557\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 56\nnr_throttled 5\nthrottled_usec 91282\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    },
+    {
+      "name": "baseline-before",
+      "started_utc": "2026-11-28T23:20:51.925529+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/diagnose_recovery_deadline.py",
+        "--package",
+        "/tmp/pureline-frozen-recovery-baseline-x5192ygm",
+        "--phase",
+        "baseline-before",
+        "--pool-sha256",
+        "56adab819c7f506797d774e1d6b8946358d589b1ae26a08c1132e312ca846141",
+        "--fixture-sha256",
+        "b65e5b0561415fa8b5a44f6c334f00244b85854a33fc707da2210247f6fbfd5a",
+        "--output",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/evidence/cancellation-20261128/oracle-fixed-819300f-01/baseline-before.json"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 464.845,
+      "log_sha256": "0c53373e27aa2ba5c78325ecead3c5d07ca0ca2f11a12e28003273f811555e03",
+      "resources": {
+        "memory.current": "8282112",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 3137652\nuser_usec 2512755\nsystem_usec 624896\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 60\nnr_throttled 5\nthrottled_usec 91282\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    },
+    {
+      "name": "candidate",
+      "started_utc": "2026-11-28T23:20:52.392105+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/diagnose_recovery_deadline.py",
+        "--package",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality",
+        "--phase",
+        "candidate",
+        "--pool-sha256",
+        "03902b5c762b99c1daca6b58d48267f1332eb8b685b34cf2af9cc405b8e143a9",
+        "--fixture-sha256",
+        "b65e5b0561415fa8b5a44f6c334f00244b85854a33fc707da2210247f6fbfd5a",
+        "--output",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/evidence/cancellation-20261128/oracle-fixed-819300f-01/candidate.json"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 466.776,
+      "log_sha256": "296b87c266414b27320444cb4fd7729ee4bbc97934e7ef4a4410161b933cdb6f",
+      "resources": {
+        "memory.current": "8462336",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 3332241\nuser_usec 2675239\nsystem_usec 657002\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 63\nnr_throttled 5\nthrottled_usec 91282\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    },
+    {
+      "name": "baseline-after",
+      "started_utc": "2026-11-28T23:20:52.861234+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/diagnose_recovery_deadline.py",
+        "--package",
+        "/tmp/pureline-frozen-recovery-baseline-x5192ygm",
+        "--phase",
+        "baseline-after",
+        "--pool-sha256",
+        "56adab819c7f506797d774e1d6b8946358d589b1ae26a08c1132e312ca846141",
+        "--fixture-sha256",
+        "b65e5b0561415fa8b5a44f6c334f00244b85854a33fc707da2210247f6fbfd5a",
+        "--output",
+        "/mnt/development/projects/pureline-cancellation-20261128/tools/filter-quality/evidence/cancellation-20261128/oracle-fixed-819300f-01/baseline-after.json"
+      ],
+      "exit_code": 0,
+      "elapsed_ms": 465.322,
+      "log_sha256": "fa9bda0d0783ecdc18c06b3749b85dc86b60935f371ccb314d2b826cb3885f94",
+      "resources": {
+        "memory.current": "8417280",
+        "memory.peak": "37969920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 3516724\nuser_usec 2819004\nsystem_usec 697719\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 68\nnr_throttled 5\nthrottled_usec 91282\nnr_bursts 0\nburst_usec 0",
+        "pids.current": "1",
+        "pids.peak": "6"
+      },
+      "retained_unit_pids_after_phase": []
+    }
+  ],
+  "cgroup": "/sys/fs/cgroup/system.slice/pureline-cancel-controls-20261128-01.service",
+  "bounds": {
+    "CPUQuota": "100%",
+    "MemoryMax": "512M",
+    "RuntimeMaxSec": 90,
+    "OOMScoreAdjust": 700
+  },
+  "resources_before": {
+    "memory.current": "7925760",
+    "memory.peak": "8171520",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 51030\nuser_usec 40294\nsystem_usec 10735\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "2"
+  },
+  "passed": true,
+  "finished_utc": "2026-11-28T23:20:53.328728+00:00",
+  "resources_after": {
+    "memory.current": "8376320",
+    "memory.peak": "37969920",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 3517729\nuser_usec 2819009\nsystem_usec 698719\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 68\nnr_throttled 5\nthrottled_usec 91282\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "6"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "source_commit": "ad2fdf1a7587f01e1ab559804758f86bd9196b66",
+  "files": [
+    {
+      "path": "docs/validation/EAGER_TASK_PUBLICATION_FIX_2026-11-29.md",
+      "bytes": 7732,
+      "sha256": "8084ad50b2a10a2d7fa9251464c43fbf923a5dcb20a854d981185adf7219b070"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/after/default-vs-eager-reproduction.json",
+      "bytes": 2294,
+      "sha256": "acb777566cd2bb417bd5081920938eab0311c3dba9c4cf587ef2ae03d65b182f"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/default-vs-eager-reproduction.json",
+      "bytes": 2289,
+      "sha256": "5b45b223166be7b06a22ac452bc92b6932ec5e91d6d999586edcc6ddffe9ac32"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/drain-after/eager-terminal-cancel-controls.json",
+      "bytes": 1263,
+      "sha256": "db0b3c08f1f0db039856fd1a98aa8f90f3a633fbecec9003c434b136658f7098"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/drain-before/eager-terminal-cancel-controls.json",
+      "bytes": 1268,
+      "sha256": "76b6c5c93937131e55e34c6cb14495bee4b5a7f559ecce39e3528339d79a97da"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-comparison-summary.json",
+      "bytes": 550,
+      "sha256": "8a1cc0209f6ab07081610609c3da73d8e6f6eef661a04bc07f095bbbc2f507aa"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-budget/factory-regression-receipt.json",
+      "bytes": 3515,
+      "sha256": "38093816d9ba9e614bdeea35b31df293f45a3fea4d0e268bcb0b3e4893d9c803"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-budget/service-budget-controls.json",
+      "bytes": 3218,
+      "sha256": "ff8755da46b1641a29a33bed6fe340b4336a707534df8544bfaa5a7f818a8588"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-budget/stdout-stderr.log",
+      "bytes": 5373,
+      "sha256": "66fce6a8b59f3b0e4c7951e5bd6733903241a1a0a017a0a11160a082a2e906a9"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-cancellation/cancellation-ack-v1.json",
+      "bytes": 2581,
+      "sha256": "5bbbedc4bff092e0bfff41943d2c9dabeaf9190a560572158d2171e0b3750347"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-cancellation/factory-regression-receipt.json",
+      "bytes": 3143,
+      "sha256": "8d8cada3232842e3957cbe3f418af9d2a1fd3b7b878ea610f1e33639418ff967"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-default-cancellation/stdout-stderr.log",
+      "bytes": 4762,
+      "sha256": "9b50d67d0b1241d2d8a7af7bfd8c1418bc90b01feb540b98cbd21fc1ee55219c"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-eager-budget/factory-regression-receipt.json",
+      "bytes": 3512,
+      "sha256": "9fb833ecf6ea777ccf83e4c4c5a1baa3df17808c3adfc88cc06c3c9583f86f07"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-eager-budget/service-budget-controls.json",
+      "bytes": 3217,
+      "sha256": "fce1b464444453e6ed783aa1cf1a33cfcc857f72d00bb90da62af0b7a270fb02"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-eager-cancellation/cancellation-ack-v1.json",
+      "bytes": 2582,
+      "sha256": "f9388240b6a98acd89fee7fd30da6e32842fe44f77c8ff617b31d0ebbe39a14e"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-eager-cancellation/factory-regression-receipt.json",
+      "bytes": 3142,
+      "sha256": "4b12d80fd2d7df604e4d52cd86b7b1907c82ef47219c0f87b2abe33cfbbcb402"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/local-eager-cancellation/stdout-stderr.log",
+      "bytes": 4762,
+      "sha256": "cee7b636c4af569911b12d6bedeebd5742fef97ec5c136d22987548a6a824360"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/cleanup-observation.json",
+      "bytes": 286,
+      "sha256": "daa146fd2c1703bcb1b8413febbfa2e591565c9b46880231a5302feb7c6ba5fe"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-budget/factory-regression-receipt.json",
+      "bytes": 3513,
+      "sha256": "8abe206bcbb3c78d791a1dd1a779e65b9be61d70545bf5be08c49240c141fa39"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-budget/service-budget-controls.json",
+      "bytes": 3220,
+      "sha256": "e6a7eee2ca9dc53762ed85e6b33a466109c27457034e777c107f1a3e1e9a5502"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-budget/stdout-stderr.log",
+      "bytes": 5373,
+      "sha256": "340fbd1c8eb81238b7811d9b5321059bfc60e2eeca0166b9bb716a4f5b4a592c"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-cancellation/cancellation-ack-v1.json",
+      "bytes": 2582,
+      "sha256": "0df8b01b1f2502e6ec80742392f85f274706afc76a3dcfe10d3698a33c40e65f"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-cancellation/factory-regression-receipt.json",
+      "bytes": 3140,
+      "sha256": "09c6aae0f8dbca986533cd9ff701d4d2669ebf12eb5a040a2220f2b98d8d6d4b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-cancellation/stdout-stderr.log",
+      "bytes": 4760,
+      "sha256": "6abb1e90f7904f03d1159664a742a16239b357e5680f868af10f38b81ce3c02c"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-ownership/factory-regression-receipt.json",
+      "bytes": 2157,
+      "sha256": "899067588c183fab36189c58958cb345d79f3f874d6fd42c0df8cc4aef0db3da"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-ownership/header-pool-ownership.json",
+      "bytes": 1879,
+      "sha256": "864f9de8baf2b20e6fd27347c2584c4d3bb530ab776a08fa7266d156883070ff"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/default-ownership/stdout-stderr.log",
+      "bytes": 3516,
+      "sha256": "4d30a50494d3b892484028b20e99c1558b70a889512975802d47a47963fbf1f5"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-budget/factory-regression-receipt.json",
+      "bytes": 3504,
+      "sha256": "58b4a144e2c68216046b78acf185a94929277588bda5754fb74b37579a154f81"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-budget/service-budget-controls.json",
+      "bytes": 3213,
+      "sha256": "18cf429f143adde28711c8df2c763a3b4a269caa193777151b2f0180bcdc7f6f"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-budget/stdout-stderr.log",
+      "bytes": 5357,
+      "sha256": "8f92a594d883db9c5dd0aa59bc27ee126bb2923e00ecda48af8d9f26a722e195"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-cancellation/cancellation-ack-v1.json",
+      "bytes": 2582,
+      "sha256": "9577dd846530c361eaa1d30552c023776ae929c12ef2915f39a2587e5f42c286"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-cancellation/factory-regression-receipt.json",
+      "bytes": 3138,
+      "sha256": "71a47d7b21eb59b5c8bf4806a101699fc9f9580efbc12da64b8bc474ed85d594"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-cancellation/stdout-stderr.log",
+      "bytes": 4758,
+      "sha256": "34a581416540beea7a0283dd86dc1b447aff111897185f33800f8db52538aa7b"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-ownership/factory-regression-receipt.json",
+      "bytes": 2155,
+      "sha256": "16e5810c62e1e1fd2cec7f8133461e35dffd8fee9e7fcce6e11f785261a0fac5"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-ownership/header-pool-ownership.json",
+      "bytes": 1879,
+      "sha256": "52b6cfb9b2f72c218b16992b83477ea662427a021562b67f240f955b4ea76a66"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/eager-ownership/stdout-stderr.log",
+      "bytes": 3514,
+      "sha256": "c6a9c6d14635e8606b3c0c43006a1cabbf791f03cf76247695f97b0bdaec4ae4"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/pinned-hooks/service-budget-hook-controls.json",
+      "bytes": 2834,
+      "sha256": "0e0cc9e33d693b6b2240dd502f9598d2e30da5bf6909472685f579d71cb080ae"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/pinned-hooks/stdout-stderr.log",
+      "bytes": 2542,
+      "sha256": "f77bceada87cf8f9e336ded3ec5432cba30d7ef1d640510bda2b8e52e3ea547e"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/runner.py",
+      "bytes": 2582,
+      "sha256": "2ccbd3ac1e7f808430b1084da40e1d3de75fed66bf04a217e3d7390c95d24b7f"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/summary.json",
+      "bytes": 2328,
+      "sha256": "974b0260024b2979cb30bc4c4ed9cf6f0e0424e456d3bbf58e695a62ab552f78"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/terminal-race/eager-terminal-cancel-controls.json",
+      "bytes": 1263,
+      "sha256": "d3fbd9a0cc73f83c21988639f50c905c6d8dc6e4d31fde74b6eefcd302ddf948"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/terminal-race/stdout-stderr.log",
+      "bytes": 1067,
+      "sha256": "9e2f99056312c814e8631de4d838748adea27f98f2b76eb1821f19136d046b4a"
+    },
+    {
+      "path": "tools/filter-quality/evidence/eager-task-registration-20261129/oracle/unit.log",
+      "bytes": 1416,
+      "sha256": "96a23548d4790d755785266210be4b163ca5302b60c54e822e2ef28afb034abc"
+    }
+  ]
+}

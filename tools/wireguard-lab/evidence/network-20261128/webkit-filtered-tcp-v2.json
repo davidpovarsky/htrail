@@ -1,0 +1,29 @@
+{
+  "exit": 1,
+  "receipt": {
+    "engine": "Native macOS WKWebView",
+    "failure": "health_validation_failed",
+    "global_trust_modified": false,
+    "health": {},
+    "http3_browser_coverage": false,
+    "lab_ca_sha256": "2741003628b170f6f44723078914efb226b570d8f48e1e731023ed973906b596",
+    "mode": "browse",
+    "not_physical_ipad_or_safari": true,
+    "os": "Version 27.0 (Build 26A428)",
+    "passed": false,
+    "persistent_store": false,
+    "privacy": "Only fixed public test labels and aggregate timings/counts; no URLs, DOM text, cookies, or raw errors recorded",
+    "proxy_failover": false,
+    "results": [],
+    "schema": 1,
+    "timestamp": "2026-11-28T20:09:50Z",
+    "transport_scope": "Per-data-store HTTP CONNECT proxy into isolated real WireGuard; TCP compatibility only",
+    "trust_challenges": {
+      "accepted": 0,
+      "other_challenge_rejected": 0,
+      "rejected": 0
+    },
+    "trust_error_codes": {}
+  },
+  "stdout_summary": "webkit_lab_complete passed=false cases=0\n"
+}

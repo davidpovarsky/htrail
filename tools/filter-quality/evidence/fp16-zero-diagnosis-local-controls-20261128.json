@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "utc": "2026-11-28T23:59:04.911309+00:00",
+  "scope": "Local pure numeric/metadata tests; no ONNX Runtime session or graph parse",
+  "test_count": 14,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_duplicate_wrong_size_and_bool_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_duplicate_wrong_size_and_bool_rejected) ... ok\ntest_entire_normalization_chain_includes_downcasts (test_fp16_zero_diagnosis.BoundaryTests.test_entire_normalization_chain_includes_downcasts) ... ok\ntest_missing_norm_type_rejected_before_any_session (test_fp16_zero_diagnosis.BoundaryTests.test_missing_norm_type_rejected_before_any_session) ... ok\ntest_over_budget_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_over_budget_rejected) ... ok\ntest_scalar_and_exact_byte_limit (test_fp16_zero_diagnosis.BoundaryTests.test_scalar_and_exact_byte_limit) ... ok\ntest_shared_gemm_is_selected_once (test_fp16_zero_diagnosis.BoundaryTests.test_shared_gemm_is_selected_once) ... ok\ntest_terminal_chain_wins_over_large_stage (test_fp16_zero_diagnosis.BoundaryTests.test_terminal_chain_wins_over_large_stage) ... ok\ntest_unexpected_terminal_architecture_rejected (test_fp16_zero_diagnosis.BoundaryTests.test_unexpected_terminal_architecture_rejected) ... ok\ntest_only_output_declarations_are_ignored_and_restored (test_fp16_zero_diagnosis.CoreIdentityTests.test_only_output_declarations_are_ignored_and_restored) ... ok\ntest_restore_on_serialization_exception (test_fp16_zero_diagnosis.CoreIdentityTests.test_restore_on_serialization_exception) ... ok\ntest_finite_nonzero (test_fp16_zero_diagnosis.SummaryTests.test_finite_nonzero) ... ok\ntest_finite_zero_is_distinct (test_fp16_zero_diagnosis.SummaryTests.test_finite_zero_is_distinct) ... ok\ntest_integer_observation_rejected (test_fp16_zero_diagnosis.SummaryTests.test_integer_observation_rejected) ... ok\ntest_nonfinite_categories_are_separate_and_json_finite (test_fp16_zero_diagnosis.SummaryTests.test_nonfinite_categories_are_separate_and_json_finite) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.002s\n\nOK\n",
+  "script_sha256": "fb00af525e4699e46f7f92d916e3e2e72959475668cf5de755abaf53d04023e8",
+  "test_sha256": "0285976ad15c262b53cc883cff96abd399f687c58164abccdaa7b3126c0f4422",
+  "model_sessions": 0,
+  "model_calls": 0
+}

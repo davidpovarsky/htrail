@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "run": "paired-protocol-02-tcp-seeded",
+  "mode": "tcp",
+  "inference": false,
+  "scope": "Actual Chromium QUIC carried over private TCP/SSH to Oracle, then actual WireGuard direct-loopback UDP; not public WAN UDP or iOS NE",
+  "seeded_alternative_fixture": true,
+  "synthetic_html_js_fixture": true,
+  "started_utc": "2026-11-28T19:17:41.331787+00:00",
+  "browser_exit": 0,
+  "browser": {
+    "schema": 1,
+    "run": "paired-protocol-02-tcp-seeded",
+    "force_h3": false,
+    "certificate_validation": "lab CA SPKI scoped to this isolated process",
+    "ignore_https_errors": false,
+    "resumed_isolated_test_profile": false,
+    "origin": "https://example.com/",
+    "synthetic_html_js": true,
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:17:48.347Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "alt_svc_cleared": false,
+        "h3_advertised": true,
+        "response_bytes": 268,
+        "response_sha256": "3ff3d61a5f98eb2ad0fa7afa5fedbd0a434ee2a63700edc4391afaf732a996ad",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 227.89999997615814,
+          "duration_ms": 315.39999997615814,
+          "dom_content_loaded_ms": 315.30000001192093,
+          "transfer_size": 568,
+          "first_contentful_paint_ms": 244
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Pureline protocol fixture",
+          "text_length": 31,
+          "expected_text": false,
+          "fixture_js_executed": true,
+          "fixture_expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 350.3
+      },
+      {
+        "iteration": 1,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:17:48.697Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 268,
+        "response_sha256": "3ff3d61a5f98eb2ad0fa7afa5fedbd0a434ee2a63700edc4391afaf732a996ad",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 77.39999997615814,
+          "duration_ms": 159.5,
+          "dom_content_loaded_ms": 159.5,
+          "transfer_size": 568,
+          "first_contentful_paint_ms": 92
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Pureline protocol fixture",
+          "text_length": 31,
+          "expected_text": false,
+          "fixture_js_executed": true,
+          "fixture_expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 195.72
+      },
+      {
+        "iteration": 2,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:17:48.893Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 268,
+        "response_sha256": "3ff3d61a5f98eb2ad0fa7afa5fedbd0a434ee2a63700edc4391afaf732a996ad",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 72.5,
+          "duration_ms": 151.69999998807907,
+          "dom_content_loaded_ms": 151.5999999642372,
+          "transfer_size": 568,
+          "first_contentful_paint_ms": 84
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Pureline protocol fixture",
+          "text_length": 31,
+          "expected_text": false,
+          "fixture_js_executed": true,
+          "fixture_expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 189.22
+      },
+      {
+        "iteration": 3,
+        "phase": "initial",
+        "script_responses": [
+          {
+            "status": 200,
+            "protocol": "h2",
+            "from_disk_cache": false
+          }
+        ],
+        "script_errors": 0,
+        "started_utc": "2026-11-28T19:17:49.082Z",
+        "cdp": {
+          "status": 200,
+          "protocol": "h2",
+          "remote_port": 18643,
+          "from_disk_cache": false
+        },
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "alt_svc_cleared": true,
+        "h3_advertised": false,
+        "response_bytes": 268,
+        "response_sha256": "3ff3d61a5f98eb2ad0fa7afa5fedbd0a434ee2a63700edc4391afaf732a996ad",
+        "response_has_expected_text": true,
+        "performance": {
+          "next_hop_protocol": "h2",
+          "first_byte_ms": 72.19999998807907,
+          "duration_ms": 151.30000001192093,
+          "dom_content_loaded_ms": 151.19999998807907,
+          "transfer_size": 568,
+          "first_contentful_paint_ms": 84
+        },
+        "dom": {
+          "content_type": "text/html",
+          "title": "Pureline protocol fixture",
+          "text_length": 31,
+          "expected_text": false,
+          "fixture_js_executed": true,
+          "fixture_expected_text": true
+        },
+        "example_content_present": true,
+        "elapsed_ms": 188.61
+      }
+    ],
+    "started_utc": "2026-11-28T19:17:48.211Z",
+    "cached_h3_entries_before": 0,
+    "browser_version": "159.0.8154.6",
+    "observed_h3": false,
+    "passed": true,
+    "cached_h3_entries_after": 0,
+    "finished_utc": "2026-11-28T19:17:49.290Z"
+  },
+  "wireguard_health": {
+    "bytes_down": 5538,
+    "bytes_up": 3448,
+    "errors": 0,
+    "requests": 2,
+    "transport": "wireguard-go-netstack-direct-udp",
+    "udp_datagrams_down": 1,
+    "udp_datagrams_up": 2,
+    "wireguard": {
+      "last_handshake_time_sec": "1795893462",
+      "rx_bytes": "8271",
+      "tx_bytes": "9828"
+    }
+  },
+  "transport_diagnostics": {
+    "counter_scope": "process_lifetime",
+    "counts": {
+      "dns_query|none|udp|none|none|dns|unknown|none": 3,
+      "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+      "http_request|none|tcp|request|none|h2|unknown|none": 8,
+      "http_response|none|tcp|response_body|2xx|h2|unknown|none": 8,
+      "lab_control|none|tcp|none|seeded_h3_alternative|unknown|unknown|none": 2,
+      "lab_control|none|unknown|none|fixture_enabled|unknown|unknown|none": 1,
+      "lab_control|none|unknown|none|fixture_host_via_header|unknown|unknown|none": 8,
+      "lab_control|none|unknown|none|fixture_html_served|unknown|unknown|none": 4,
+      "lab_control|none|unknown|none|fixture_js_served|unknown|unknown|none": 4,
+      "lab_control|none|unknown|none|fixture_port_443|unknown|unknown|none": 8,
+      "policy_decision|none|quic|handshake|quic_connection_refused|unknown|unknown|none": 1,
+      "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+      "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1,
+      "upstream_reuse|upstream|tcp|none|reused|unknown|unknown|none": 7
+    },
+    "epoch_id": "3f1513a162114178835e8c852e7e54a1",
+    "key_fields": [
+      "event",
+      "side",
+      "transport",
+      "stage",
+      "category",
+      "protocol",
+      "family",
+      "duration"
+    ],
+    "lifecycle": "stopped",
+    "minute_buckets": [
+      {
+        "counts": {
+          "dns_query|none|udp|none|none|dns|unknown|none": 3,
+          "dns_response|none|udp|none|ok|dns|unknown|none": 3,
+          "http_request|none|tcp|request|none|h2|unknown|none": 8,
+          "http_response|none|tcp|response_body|2xx|h2|unknown|none": 8,
+          "lab_control|none|tcp|none|seeded_h3_alternative|unknown|unknown|none": 2,
+          "lab_control|none|unknown|none|fixture_enabled|unknown|unknown|none": 1,
+          "lab_control|none|unknown|none|fixture_host_via_header|unknown|unknown|none": 8,
+          "lab_control|none|unknown|none|fixture_html_served|unknown|unknown|none": 4,
+          "lab_control|none|unknown|none|fixture_js_served|unknown|unknown|none": 4,
+          "lab_control|none|unknown|none|fixture_port_443|unknown|unknown|none": 8,
+          "policy_decision|none|quic|handshake|quic_connection_refused|unknown|unknown|none": 1,
+          "tls_established|client|tcp|handshake|none|h2|ipv4|le_250ms": 1,
+          "upstream_reuse|upstream|tcp|none|first_response|unknown|unknown|none": 1,
+          "upstream_reuse|upstream|tcp|none|reused|unknown|unknown|none": 7
+        },
+        "start_unix": 1795893420
+      }
+    ],
+    "pid": 1694536,
+    "recent_errors": [],
+    "schema": 3,
+    "started_unix": 1795893462.1300805,
+    "started_utc": "2026-11-28T19:17:42+00:00",
+    "trust_note": "client certificate rejection alone does not prove missing CA or pinning",
+    "updated_utc": "2026-11-28T19:17:50+00:00"
+  },
+  "quic_failures_with_http2_continuity": false,
+  "seeded_quic_refusal_with_http2_continuity": true,
+  "acceptance_passed": true,
+  "isolated_processes_stopped": true,
+  "finished_utc": "2026-11-28T19:17:50.472644+00:00"
+}

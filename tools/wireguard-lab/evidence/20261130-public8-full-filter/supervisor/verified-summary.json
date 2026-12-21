@@ -1,0 +1,926 @@
+{
+  "collection_complete": true,
+  "collection_failure": null,
+  "finished_utc": "2026-11-30T12:11:53.466477+00:00",
+  "host_guard_failure": null,
+  "labels_passed": 5,
+  "labels_total": 8,
+  "max_psi_full_avg10": 2.27,
+  "max_sampled_memory_current": 936878080,
+  "maximum_unit_memory_peak": 936878080,
+  "min_host_available": 2360078336,
+  "native80_overlap": "Native owner announced its one-pass native80 during later Commons/nature period; no isolated timing claim.",
+  "page_collection_passed": false,
+  "physical_ipad": false,
+  "pipeline_totals": {
+    "cacheHits": 0,
+    "totalAllowed": 274,
+    "totalBlurred": 6,
+    "totalInspected": 280,
+    "totalReplaced": 0
+  },
+  "quality_claim": false,
+  "resource_samples": 951,
+  "rows": [
+    {
+      "browser_exit": 0,
+      "browser_passed": true,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 0,
+      "label": "example",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 510,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3917.253017425537,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 159,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3370.0979948043823,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 936878080,
+      "pipeline_summary_count": 0,
+      "pipeline_totals": {},
+      "stage_executions": {},
+      "transport": {
+        "streamed_nonimage": 3
+      }
+    },
+    {
+      "browser_exit": 1,
+      "browser_passed": false,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 0,
+      "label": "neverssl",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": null,
+            "activeImagesFailed": null,
+            "activeImagesLoaded": null,
+            "activeImagesPending": null,
+            "displayedActiveImages": null,
+            "displayedActiveImagesFailed": null,
+            "displayedActiveImagesLoaded": null,
+            "displayedActiveImagesPending": null,
+            "firstContentfulPaintMs": null,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": null
+          },
+          "captcha": false,
+          "classification": "navigation_not_committed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 0,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": false
+          },
+          "elapsed_ms": 50012.32600212097,
+          "navigation_status": null,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": true
+        },
+        {
+          "audit": {
+            "activeImages": null,
+            "activeImagesFailed": null,
+            "activeImagesLoaded": null,
+            "activeImagesPending": null,
+            "displayedActiveImages": null,
+            "displayedActiveImagesFailed": null,
+            "displayedActiveImagesLoaded": null,
+            "displayedActiveImagesPending": null,
+            "firstContentfulPaintMs": null,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": null
+          },
+          "captcha": false,
+          "classification": "navigation_not_committed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 0,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": false
+          },
+          "elapsed_ms": 50008.055090904236,
+          "navigation_status": null,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": true
+        }
+      ],
+      "peak_memory_bytes": 737087488,
+      "pipeline_summary_count": 0,
+      "pipeline_totals": {},
+      "stage_executions": {},
+      "transport": {
+        "streamed_nonimage": 2,
+        "transport_errors": 2
+      }
+    },
+    {
+      "browser_exit": 0,
+      "browser_passed": true,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 0,
+      "label": "google_search",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 734,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 4137.304067611694,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 547,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3760.0759267807007,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 928952320,
+      "pipeline_summary_count": 0,
+      "pipeline_totals": {},
+      "stage_executions": {},
+      "transport": {}
+    },
+    {
+      "browser_exit": 0,
+      "browser_passed": true,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 2,
+      "label": "google_images",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [
+        {},
+        {}
+      ],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 733,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": true,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 5524.976968765259,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 351,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": false,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": true,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3645.830988883972,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 798281728,
+      "pipeline_summary_count": 2,
+      "pipeline_totals": {
+        "cacheHits": 0,
+        "totalAllowed": 2,
+        "totalBlurred": 0,
+        "totalInspected": 2,
+        "totalReplaced": 0
+      },
+      "stage_executions": {
+        "mobileCLIP2": 2,
+        "nudeNetFullImage": 2,
+        "nudeNetPersonCrops": 2,
+        "personDetection": 2
+      },
+      "transport": {
+        "image_mime_corrected": 1,
+        "streamed_nonimage": 2
+      }
+    },
+    {
+      "browser_exit": 1,
+      "browser_passed": false,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 0,
+      "label": "google_images_query",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 541,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_failed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": true,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3941.4100646972656,
+          "navigation_status": 200,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 0,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 0,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 0,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 0,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 325,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_failed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": true,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 1,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 3538.040041923523,
+          "navigation_status": 200,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 712196096,
+      "pipeline_summary_count": 0,
+      "pipeline_totals": {},
+      "stage_executions": {},
+      "transport": {
+        "streamed_nonimage": 2
+      }
+    },
+    {
+      "browser_exit": 0,
+      "browser_passed": true,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 102,
+      "label": "wikipedia",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [
+        {},
+        {}
+      ],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 62,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 62,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 61,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 61,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 1276,
+            "firstVisibleImageObservedMs": 3415,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": true,
+            "gallery_required": true,
+            "image_page": true,
+            "scroll_moved": true,
+            "scroll_needed": true,
+            "scroll_steps": 57,
+            "search_control_visible": false,
+            "some_active_image_loaded": true,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 70451.29597187042,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 62,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 62,
+            "activeImagesPending": 0,
+            "displayedActiveImages": 61,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 61,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 205,
+            "firstVisibleImageObservedMs": 242,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": true,
+            "gallery_required": true,
+            "image_page": true,
+            "scroll_moved": true,
+            "scroll_needed": true,
+            "scroll_steps": 57,
+            "search_control_visible": false,
+            "some_active_image_loaded": true,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 51994.62699890137,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 890662912,
+      "pipeline_summary_count": 2,
+      "pipeline_totals": {
+        "cacheHits": 0,
+        "totalAllowed": 100,
+        "totalBlurred": 2,
+        "totalInspected": 102,
+        "totalReplaced": 0
+      },
+      "stage_executions": {
+        "mobileCLIP2": 102,
+        "nudeNetFullImage": 102,
+        "nudeNetPersonCrops": 102,
+        "personDetection": 102
+      },
+      "transport": {
+        "image_allow": 105,
+        "image_blur": 2,
+        "image_mime_corrected": 95,
+        "image_pipeline_failure": 3,
+        "image_replace": 3,
+        "streamed_nonimage": 15
+      }
+    },
+    {
+      "browser_exit": 0,
+      "browser_passed": true,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 176,
+      "label": "commons",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [
+        {},
+        {}
+      ],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": 175,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 173,
+            "activeImagesPending": 2,
+            "displayedActiveImages": 173,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 173,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 1180,
+            "firstVisibleImageObservedMs": 1951,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": true,
+            "gallery_required": true,
+            "image_page": true,
+            "scroll_moved": true,
+            "scroll_needed": true,
+            "scroll_steps": 16,
+            "search_control_visible": false,
+            "some_active_image_loaded": true,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 113087.327003479,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": 175,
+            "activeImagesFailed": 0,
+            "activeImagesLoaded": 173,
+            "activeImagesPending": 2,
+            "displayedActiveImages": 173,
+            "displayedActiveImagesFailed": 0,
+            "displayedActiveImagesLoaded": 173,
+            "displayedActiveImagesPending": 0,
+            "firstContentfulPaintMs": 435,
+            "firstVisibleImageObservedMs": 289,
+            "imageAuditTruncated": false
+          },
+          "captcha": false,
+          "classification": "content_checks_passed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": true,
+            "gallery_required": true,
+            "image_page": true,
+            "scroll_moved": true,
+            "scroll_needed": true,
+            "scroll_steps": 16,
+            "search_control_visible": false,
+            "some_active_image_loaded": true,
+            "stylesheet_present": true
+          },
+          "elapsed_ms": 19506.88898563385,
+          "navigation_status": 200,
+          "passed": true,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 836976640,
+      "pipeline_summary_count": 2,
+      "pipeline_totals": {
+        "cacheHits": 0,
+        "totalAllowed": 172,
+        "totalBlurred": 4,
+        "totalInspected": 176,
+        "totalReplaced": 0
+      },
+      "stage_executions": {
+        "mobileCLIP2": 176,
+        "nudeNetFullImage": 176,
+        "nudeNetPersonCrops": 176,
+        "personDetection": 176
+      },
+      "transport": {
+        "image_allow": 322,
+        "image_blur": 8,
+        "image_mime_corrected": 325,
+        "image_pipeline_failure": 3,
+        "image_replace": 3,
+        "streamed_nonimage": 39
+      }
+    },
+    {
+      "browser_exit": 1,
+      "browser_passed": false,
+      "cache_rows_after": 0,
+      "cleanup_passed": true,
+      "completed_image_event_count": 0,
+      "label": "nature",
+      "memory_events_at_stop": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "module_failure_counts": [],
+      "native_shutdown": {
+        "close_errors": 0,
+        "connections_end": 0,
+        "native_server_joins_completed": 1,
+        "native_server_joins_requested": 1,
+        "pending_tasks": 0,
+        "success": true
+      },
+      "navigations": [
+        {
+          "audit": {
+            "activeImages": null,
+            "activeImagesFailed": null,
+            "activeImagesLoaded": null,
+            "activeImagesPending": null,
+            "displayedActiveImages": null,
+            "displayedActiveImagesFailed": null,
+            "displayedActiveImagesLoaded": null,
+            "displayedActiveImagesPending": null,
+            "firstContentfulPaintMs": null,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": null
+          },
+          "captcha": false,
+          "classification": "navigation_identity_changed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": true,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 0,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": false
+          },
+          "elapsed_ms": 1809.9690675735474,
+          "navigation_status": null,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 1,
+          "timed_out": false
+        },
+        {
+          "audit": {
+            "activeImages": null,
+            "activeImagesFailed": null,
+            "activeImagesLoaded": null,
+            "activeImagesPending": null,
+            "displayedActiveImages": null,
+            "displayedActiveImagesFailed": null,
+            "displayedActiveImagesLoaded": null,
+            "displayedActiveImagesPending": null,
+            "firstContentfulPaintMs": null,
+            "firstVisibleImageObservedMs": null,
+            "imageAuditTruncated": null
+          },
+          "captcha": false,
+          "classification": "navigation_identity_changed",
+          "consent_interstitial": false,
+          "content_checks": {
+            "critical_resource_errors": 0,
+            "displayed_image_failure": false,
+            "displayed_image_pending": false,
+            "gallery_complete": false,
+            "gallery_required": false,
+            "image_page": true,
+            "scroll_moved": false,
+            "scroll_needed": false,
+            "scroll_steps": 0,
+            "search_control_visible": false,
+            "some_active_image_loaded": false,
+            "stylesheet_present": false
+          },
+          "elapsed_ms": 2544.1930294036865,
+          "navigation_status": null,
+          "passed": false,
+          "permitted_service_navigations": [],
+          "repeat": 2,
+          "timed_out": false
+        }
+      ],
+      "peak_memory_bytes": 731258880,
+      "pipeline_summary_count": 0,
+      "pipeline_totals": {},
+      "stage_executions": {},
+      "transport": {
+        "streamed_nonimage": 3
+      }
+    }
+  ],
+  "runtime_manifest": "4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4",
+  "schema": 1,
+  "source": "98789325f43c29077590efbced452db4d014c281",
+  "stage_count_caveat": "Stage executions are not instrumented low-level model forward counts; frame-level inspections can exceed browser image counts.",
+  "stage_executions": {
+    "mobileCLIP2": 280,
+    "nudeNetFullImage": 280,
+    "nudeNetPersonCrops": 280,
+    "personDetection": 280
+  },
+  "started_utc": "2026-11-30T12:03:37.733837+00:00",
+  "terminal_mac_file": "terminal-mac.json",
+  "terminal_oracle_file": "terminal-oracle.json",
+  "transport_totals": {
+    "image_allow": 427,
+    "image_blur": 10,
+    "image_mime_corrected": 421,
+    "image_pipeline_failure": 6,
+    "image_replace": 6,
+    "streamed_nonimage": 66,
+    "transport_errors": 2
+  },
+  "visits_passed": 10,
+  "visits_total": 16
+}

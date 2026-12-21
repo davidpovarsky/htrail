@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "passed": true,
+  "count": 37,
+  "model_calls": 0,
+  "network_requests": 0,
+  "plan_sha256": "07db1321043fab88baaaf98cb70d70fa5c5a6ae4c9560354374d90d3818380f3",
+  "worker_sha256": "d35976602ac3bd846a553b71946bcf965bfa8adcb3d5c57cdaaeba723eb832d5",
+  "helper_sha256": "5a497a889a5e91aa8cffa9882cbab641417eb46e18004edd370f401703e14f07",
+  "reference_receipt_sha256": "380954690419b47be05df23bed3299f0137c9ae37a0876ccffb06f0efa75e16e",
+  "rows": [
+    {
+      "label": "clipped-region",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "96db55f527ed4f3f3795e6875d9652c1e30db082ae6d24e6ed53b906a1f56485",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.0,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "8fd3c49b2dfdb340d596635fecc1e98c2ffd1b187bc662d4790863b8014f97f6"
+    },
+    {
+      "label": "evenodd-path",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "1482b5dbbabc43c5a9cc4b7b06f54de0bc7919e6388559e12b48822479ac2446",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.0,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "4d14a1ddcf2f29d7d1406c43af487e5b5d901b0b968a44b01c51dcc6c7437cb7"
+    },
+    {
+      "label": "inherited-fill",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "563f1fdf9f34137bd031e94f22b8dd3d4e3c3562737125344f198bafa5e28df8",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.0,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "2d42bba3cd1cf19e89dff9902b157ac35506eeb52bab7393fc29f3db8f26d486"
+    },
+    {
+      "label": "multiple-shapes",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "efa778e5dcff16767ad27d3e1f659d788ee29adbb3c831017c91c0a1c5ac12c9",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.10850694444444445,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "1dfa3481c54405b6504acfbb6a0a32deb83e0ca34542606afd22350621178b8d"
+    },
+    {
+      "label": "shared-mask",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "2f7003992f65ce199ed61c021f20accbfc9b39f2e829c2f9f35c7dcabb08220a",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.034722222222222224,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "3f0b48a5bca5bd2904470e746f59d009a6a0d1b91fbdec3d64c978889709116e"
+    },
+    {
+      "label": "translated-shape",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "1408ab8bc2c3a0671fbd0ed9cf9f58f72cca28056e17ba87f795a3cbcd7baf16",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.0,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "df6f957342c8b7d49b4d7c6d81e0774b6b761b92f2b89e29c7673c9bb9e3e2d8"
+    },
+    {
+      "label": "white-rectangle",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "1f1805a912ac0dd3677c0dc7cdc1ee030bf74071a4d1006055cc07c97258a4f8",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.0,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "2d42bba3cd1cf19e89dff9902b157ac35506eeb52bab7393fc29f3db8f26d486"
+    },
+    {
+      "label": "wikimedia-white-mask",
+      "kind": "independent-pixels",
+      "exit": 0,
+      "input_sha256": "0c2aa872dd39b943efde8b4e444bd7c627e5ab740684356046bbb8a2248b57cd",
+      "passed": true,
+      "mean_absolute_rgb_error": 0.4173354735152488,
+      "fraction_pixels_channel_error_over32": 0.0,
+      "rasterized_marker": true,
+      "output_sha256": "7924f974bfc8f98ccd941f1a60e36e1ff59f6c2ef7e6d16192c7b357e7911257"
+    },
+    {
+      "label": "black-luminance",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "gray-luminance",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "gradient-paint",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "inherited-stroke",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "inherited-opacity",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "inherited-css",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "child-opacity",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "child-css",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "child-stroke",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "mask-style-override",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "global-css",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "object-bounding-units",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "object-content-units",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "percentage-region",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "missing-region",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "unsupported-type",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "unknown-reference",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "external-reference",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "foreign-mask-namespace",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "foreign-child-namespace",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "foreign-mask-attribute",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "duplicate-id",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "nested-mask",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "mask-image",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "mask-use",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "script",
+      "kind": "rejection",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "allowed-mask-delivers-exact-inspected-png",
+      "kind": "delivery-contract",
+      "passed": true
+    },
+    {
+      "label": "mask-does-not-override-classifier-block",
+      "kind": "delivery-contract",
+      "passed": true
+    },
+    {
+      "label": "ordinary-svg-preserves-existing-presentation",
+      "kind": "delivery-contract",
+      "passed": true
+    }
+  ]
+}

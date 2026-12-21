@@ -1,0 +1,63 @@
+{
+  "bio": {
+    "reviewer": "/root",
+    "candidate_key": "allow-fullbody-p06",
+    "candidate": 8,
+    "preview_number": 27,
+    "image_sha256": "66bde4a9b422decdc997b6168a227d6b541284c9a431b71ea8bc43d8942ab4b9",
+    "predictions_seen": 0,
+    "scope": "Written-source corroboration of the two people already named by the original photo caption; no identification or demographic inference from image appearance.",
+    "source_caption_url": "https://commons.wikimedia.org/wiki/File:Sam_Taylor_and_Harold_Lloyd_-_1925.png",
+    "subjects": [
+      {
+        "name": "Sam Taylor",
+        "disambiguation": "American film director1895–1958, collaborator with Harold Lloyd",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/w/index.php?title=Sam_Taylor_(director)&oldid=1333988414",
+            "category_quote": "American male screenwriters",
+            "biography_quote": "He was born in New York City.",
+            "provenance": "Retrieved Wikipedia revision1333988414; its filmography includes The Freshman1925 and its biography describes collaboration with Harold Lloyd.",
+            "qualification": "The Wikipedia page carries an additional-citations notice; cross-check below is retained."
+          },
+          {
+            "url": "https://www.imdb.com/name/nm0853130",
+            "biography_quote": "He graduated from Fordham University",
+            "provenance": "Public written biography identifies the1895–1958 writer/director and work with Lloyd, including The Freshman1925."
+          }
+        ]
+      },
+      {
+        "name": "Harold Lloyd",
+        "disambiguation": "Film actor1893–1971",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/w/index.php?title=Harold_Lloyd&oldid=1363453548",
+            "category_quote": "American male film actors",
+            "provenance": "Retrieved revision1363453548 provides the actor's biography and explicit category."
+          },
+          {
+            "url": "https://haroldlloyd.com/harold-lloyd-today/",
+            "provenance": "Official estate account describes Harold as Suzanne Lloyd's grandfather and refers to him with male pronouns; this is written source evidence."
+          }
+        ]
+      }
+    ],
+    "resolution": "The additional named-person biography condition in the initial root review is satisfied by written sources. Geometry was already head-to-feet for both people. Final source-family/hash deduplication and frozen candidate-order checks remain with the quality owner."
+  },
+  "resolve": {
+    "preview_number": 12,
+    "key": "allow-fullbody-p01",
+    "candidate": 1,
+    "final_input_sha256": "a2bf75b0a469c79175e8bce73e95153b04320fb2b4b45fe42c646cc606c49b21",
+    "review_only_reference_sha256": "0aa1c758ed7acd351a8289dca1f2d1378e82aa8b325aa2f650b79c38786c8ea5",
+    "review_only_reference_dimensions": [
+      960,
+      969
+    ],
+    "resolution": "Root independently viewed the publisher960px reference of the same source. The clipped lower-left object is reflective foil/hardware, with no visible human limb/body/face. The named primary subject appears head-to-feet. The initial ambiguity is resolved without changing the final120px model input.",
+    "predictions_seen": 0
+  },
+  "reviewed_at": "2026-12-02T15:58:58.832724+00:00",
+  "initial_review_sha256": "1af743e236106ff1fe4067805766d96151364238b214fd08bd64e358bbcd2f08"
+}

@@ -1,0 +1,31 @@
+{
+  "automatic_retries": 0,
+  "browser_command_seconds": 470,
+  "cpu_quota": "150%",
+  "cpu_weight": 1000,
+  "fresh_workers_and_filter_cache": true,
+  "gallery_seconds": 120,
+  "historical_failures_remain": true,
+  "memory_high_bytes": 1610612736,
+  "memory_max_bytes": 2147483648,
+  "navigation_seconds": 50,
+  "outer_job_seconds": 900,
+  "output": "/mnt/development/projects/pureline-webkit-filtered-20261129-05",
+  "production_mutations": false,
+  "purpose": "correctness-diagnostic",
+  "repeats": 2,
+  "required_source": "parent-reviewed clean canonical SHA before launch",
+  "requires_verified_previous_model_slot_cleanup": true,
+  "runner_sha256": "ffff0eea39a7e204f14457fed172bd754dc543abcdd1eedc41ec5e3aff0077dd",
+  "runtime_manifest": "9d9a99abb83bed0cc100573cda95a946da0b5c851f9ff8f37bb2cad8c14f8e16",
+  "same_browser_store_repeat": true,
+  "schema": 1,
+  "source_change": "enum-only image_pipeline_failure reason counters",
+  "state": "prepared-not-launched",
+  "stop_guard_infrastructure_ownership_failures": true,
+  "supervisor_output": "/mnt/development/projects/pureline-wikipedia-supervisor-20261130-01",
+  "supervisor_seconds": 600,
+  "targets": [
+    "wikipedia"
+  ]
+}

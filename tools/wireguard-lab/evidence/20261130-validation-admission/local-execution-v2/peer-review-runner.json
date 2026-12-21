@@ -1,0 +1,64 @@
+{
+  "execution_performed_by_reviewer": false,
+  "files_sha256": {
+    "bootstrap.py": "da2fd0ba68ac425a8baffc95847bab2a59774a603adb9a00488a0734915e8e1c",
+    "fixture_adapter.py": "db012a401e94cca88f382eeef93b19403b3b0e611cdad477a6eac385e9c0ce74",
+    "local-plan.json": "ae9c8d338756bd74e71fd6fa806d470626cef4609eed77ada1f3e7920417e8fa",
+    "watchdog.py": "f0436867da16920017b3bcfb3ab8d8844b71ed9ad10484f097fc61162493437a"
+  },
+  "kind": "independent-source-review-local-runner",
+  "oracle_mac_model_public_calls_by_reviewer": 0,
+  "prior_findings": [
+    {
+      "finding": "A malformed or truncated dummy journal could raise during group cleanup and again during final evidence construction, skipping signals or the terminal receipt.",
+      "id": "v1-malformed-journal-cleanup",
+      "v2_correction": "Bounded parsing records sticky errors while validated identities remain cached; independent group census and signals continue without requiring a valid journal."
+    },
+    {
+      "finding": "A dummy could be created before its journal record; early leader reaping plus journal-only membership could miss that child and falsely report terminal absence.",
+      "id": "v1-unjournaled-child",
+      "v2_correction": "WNOWAIT retains the leader identity. A bounded independent /proc census checks the exact reserved PGID/session; verified subreaper ownership permits exact adopted-child reaping, with the leader reaped last."
+    }
+  ],
+  "prior_unexecuted_v1_plan_sha256": "75f6d2429645d115fc122d8585cb763bcb175196ff51782ed32ea75c64e9e5b2",
+  "qualifications": [
+    "Source review only; no measured execution or successful control result is claimed.",
+    "AS limits are per-process virtual address-space ceilings, not aggregate cgroup or RSS enforcement. Kernel memory, page cache and unrelated processes are excluded.",
+    "Process and network allowlists are application guards for the frozen source, not a general operating-system sandbox.",
+    "Fixture ownership adapter has a separate native reviewer; this review confirms its unchanged hash without claiming live root ownership.",
+    "No Oracle or Mac topology, production workload, model, GPU or genuine platform-preemption qualification.",
+    "Root owns execution admission and terminal-result acceptance; this evidence neither edits the frozen plan nor authorizes a retry."
+  ],
+  "recorded_utc": "2026-11-30T15:08:34.774053+00:00",
+  "review_scope": [
+    "watchdog.py lifecycle and terminal acceptance",
+    "bootstrap.py fixed process dispatch, limits and external-call guard"
+  ],
+  "reviewer": "/root/remote_performance",
+  "schema": 1,
+  "source_and_plan_modified": false,
+  "status": "source-cleared-for-root-admitted-single-local-synthetic-attempt",
+  "subject_v3_manifest_sha256": "153ed08f17e81d4e949a04397fe4f3765ffa0ff9ccd71f05b39052a952119bd5",
+  "subject_v3_plan_sha256": "f9aaa10f9057c782d00f42367a5961cb8710b8203b1fd04ac08b675db6af6765",
+  "tests_or_controls_run_by_reviewer": 0,
+  "v2_clearance": {
+    "bounded_evidence": "Fixed failure codes, bounded traceback and measured retained-byte gate are present.",
+    "remaining_concrete_unsafe_or_false_pass_path_found_in_frozen_scope": false,
+    "source_only_bounds": {
+      "frozen_dummy_programs": 3,
+      "kill_grace_seconds": 3,
+      "leader_reap_seconds": 0.2,
+      "max_concurrent_dummy_children": 1,
+      "max_dummy_spawns": 11,
+      "max_named_concurrent_processes": 3,
+      "max_proc_census_entries": 512,
+      "max_retained_bytes": 786432,
+      "startup_known_as_ceiling_mib": 448,
+      "steady_known_as_ceiling_mib": 384,
+      "term_grace_seconds": 2,
+      "work_deadline_seconds": 50
+    },
+    "startup_identity_failure": "Before G admission no dummy can be dispatched; stdin closes and the receipt remains failed/unproved.",
+    "sticky_failure_acceptance": "Observation, journal, cleanup, terminal evidence and retained-budget errors prevent a pass even when later cleanup succeeds."
+  }
+}

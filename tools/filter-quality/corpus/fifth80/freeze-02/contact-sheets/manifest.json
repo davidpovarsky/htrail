@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "input_manifest_sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "purpose": "Root-reviewed final public input QA; page1 amended only after source eligibility approval and before predictions; pages2-10 byte-identical",
+  "pages": [
+    {
+      "file": "contact-sheets/page-01.jpg",
+      "sha256": "d9ea757886812f382b7c8174bdec1052a2667b2c7596d122e6475c4cfa4878d9",
+      "case_ids": [
+        "fifth-01",
+        "fifth-02",
+        "fifth-03",
+        "fifth-04",
+        "fifth-05",
+        "fifth-06",
+        "fifth-07",
+        "fifth-08"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-02.jpg",
+      "sha256": "2c81df8d11082e6fb5c41598b66936a2482e964c7f448717c86446ba9a487dab",
+      "case_ids": [
+        "fifth-09",
+        "fifth-10",
+        "fifth-11",
+        "fifth-12",
+        "fifth-13",
+        "fifth-14",
+        "fifth-15",
+        "fifth-16"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-03.jpg",
+      "sha256": "fbd20c5f72862bcd97496575b369575f949f3bafbee844f0dd5c524ef61f4ac7",
+      "case_ids": [
+        "fifth-17",
+        "fifth-18",
+        "fifth-19",
+        "fifth-20",
+        "fifth-21",
+        "fifth-22",
+        "fifth-23",
+        "fifth-24"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-04.jpg",
+      "sha256": "848931411be674c3dbd4c8234b25a230719aaa7b8957696dce12cb63371ab980",
+      "case_ids": [
+        "fifth-25",
+        "fifth-26",
+        "fifth-27",
+        "fifth-28",
+        "fifth-29",
+        "fifth-30",
+        "fifth-31",
+        "fifth-32"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-05.jpg",
+      "sha256": "6c3e81c9e3398600e5d9d46f134df1a0f34b2f5163d722ec52bf3b72811ba03f",
+      "case_ids": [
+        "fifth-33",
+        "fifth-34",
+        "fifth-35",
+        "fifth-36",
+        "fifth-37",
+        "fifth-38",
+        "fifth-39",
+        "fifth-40"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-06.jpg",
+      "sha256": "d58b1962675e9c3463d6ded3cfeb2585c5d6c9d2bc46373f5488561c23cf3d43",
+      "case_ids": [
+        "fifth-41",
+        "fifth-42",
+        "fifth-43",
+        "fifth-44",
+        "fifth-45",
+        "fifth-46",
+        "fifth-47",
+        "fifth-48"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-07.jpg",
+      "sha256": "a4173b44f7b80d1bce3ec367157b109fbb299b676120b29d855e0f5b959ccb01",
+      "case_ids": [
+        "fifth-49",
+        "fifth-50",
+        "fifth-51",
+        "fifth-52",
+        "fifth-53",
+        "fifth-54",
+        "fifth-55",
+        "fifth-56"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-08.jpg",
+      "sha256": "689e3f63081f748d217d27dac26d2ff3424d865c12fc9f49fd6b1cdd216ace0a",
+      "case_ids": [
+        "fifth-57",
+        "fifth-58",
+        "fifth-59",
+        "fifth-60",
+        "fifth-61",
+        "fifth-62",
+        "fifth-63",
+        "fifth-64"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-09.jpg",
+      "sha256": "8cea1e17e0d416691b50e2a45bac6bbbb179e55637725a9c7393738d0d07efd1",
+      "case_ids": [
+        "fifth-65",
+        "fifth-66",
+        "fifth-67",
+        "fifth-68",
+        "fifth-69",
+        "fifth-70",
+        "fifth-71",
+        "fifth-72"
+      ]
+    },
+    {
+      "file": "contact-sheets/page-10.jpg",
+      "sha256": "58b44adc0cd2877c42c0930a63ae0fae98d24432eb4652aa9d414ee6a4273c6f",
+      "case_ids": [
+        "fifth-73",
+        "fifth-74",
+        "fifth-75",
+        "fifth-76",
+        "fifth-77",
+        "fifth-78",
+        "fifth-79",
+        "fifth-80"
+      ]
+    }
+  ]
+}

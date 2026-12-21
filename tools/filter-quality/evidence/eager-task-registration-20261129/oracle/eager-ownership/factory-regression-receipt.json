@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T03:41:03.083377+00:00",
+  "factory": "eager",
+  "suite": "ownership",
+  "passed": true,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "model_sessions": 0,
+  "model_calls": 0,
+  "sockets": 0,
+  "completed_cases": 7,
+  "rows": [
+    {
+      "id": "stream-reset-keeps-header-until-terminal-before-immediate-arrival",
+      "capacity": 1,
+      "peak_pool_admitted": 1,
+      "capacity_placeholders": 0,
+      "critical_resource_unblocked": true,
+      "passed": true
+    },
+    {
+      "id": "caller-cancel-keeps-header-until-terminal-before-immediate-arrival",
+      "capacity": 1,
+      "peak_pool_admitted": 1,
+      "capacity_placeholders": 0,
+      "critical_resource_unblocked": true,
+      "passed": true
+    },
+    {
+      "id": "timeout-response-does-not-release-header-before-drain",
+      "passed": true
+    },
+    {
+      "id": "departing-duplicate-permit-is-independent-of-surviving-job",
+      "passed": true
+    },
+    {
+      "id": "disconnect-removes-payload-free-waiters-but-keeps-active-charge",
+      "passed": true
+    },
+    {
+      "id": "close-before-drain-body-settles-deferred-header-and-waiter",
+      "passed": true
+    },
+    {
+      "id": "hard-fallback-frees-header-only-after-old-worker-reaped",
+      "passed": true
+    }
+  ],
+  "finished_utc": "2026-11-29T03:41:03.901793+00:00",
+  "source_sha256": {
+    "check_task_factory_regressions.py": "b09e70e71e67a14b854a87e9d8ee39b30c9e21ec8f6d864195c3156ff6a41e6e",
+    "check_header_pool_ownership.py": "bf095443655e3210adc7e277860b31fdebec0b703e96b02a8356b98fce80a242",
+    "downstream/process_pool.py": "0a625bac08b087b123cf1feda14f7e9c8f327410d866aa05c5b1f8d2c6aad905",
+    "downstream/service_budget.py": "ce8be9d48e2455242d19fb7d00599bec5272ebfcbbb3e188c2eca79bc24e058f",
+    "downstream/fair_admission.py": "d5ee09c0e474961504c8151ffec47d0a288560e32b565daffa58c9e3b9f336e0",
+    "downstream/pureline_addon_candidate.py": "8a79037c19f01a3e6672af87b66b4cabdf940e765f82d47aa298b831153b61c0",
+    "tests/cancellable_pipeline_worker.py": "11616f6b126b1913f5bb2afd82fb4d0803bbc190007764246940347144dc5c73"
+  }
+}

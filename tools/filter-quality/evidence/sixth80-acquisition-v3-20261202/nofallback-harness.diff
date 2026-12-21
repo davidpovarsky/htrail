@@ -1,0 +1,20 @@
+--- qualify_sixth80_google.py.before
++++ qualify_sixth80_google.py.after
+@@ -19,6 +19,7 @@
+ from check_fifth80 import acceptance_gates, MODEL_LIMITS
+ from public_quality_observer import PublicObserver, install_pipeline_observers
+ from experimental_prompt_runtime import read_verified_bank, build_with_experimental_bank
++from ort_no_fallback import without_ort_fallback
+ 
+ BANK_SHA = "43e76a0b8f5010af37020b1bfb8a07e9feefa72f6ff9f660682a67bd42335567"
+ ORIGINAL_BANK_SHA = "26307bbcd9b677b8f0a184882a9c9a7215a72d4f0274cc7ec9ed95faa008bf0b"
+@@ -198,7 +199,8 @@
+         bank = read_verified_bank(plan["candidate"], allowed_root=plan["repo"])
+         model_paths = {role: str(settings.path("models."+role+".path")) for role in MODEL_LIMITS}
+         observer = PublicObserver(model_paths, MODEL_LIMITS)
+-        with observer.observe_sessions(OnnxSession):
++        with without_ort_fallback() as fallback_audit, observer.observe_sessions(OnnxSession):
++            report["ort_fallback_guard"] = fallback_audit
+             before = time.perf_counter()
+             runtime, provenance = build_with_experimental_bank(build_verified_runtime, settings, bank)
+             report.update(startup_ms=(time.perf_counter()-before)*1000, candidate_provenance=provenance,

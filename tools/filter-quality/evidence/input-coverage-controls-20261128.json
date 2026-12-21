@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:00:18.263239+00:00",
+  "passed": true,
+  "cases": 19,
+  "actual_model_inference": false,
+  "independent_accuracy_samples": 0,
+  "coverage_revision": "complete-person-and-uncovered-faces-v1",
+  "rows": [
+    {
+      "id": "tall-person-head-and-feet-retained-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "wide-crop-side-figures-retained-one-classifier-call",
+      "passed": true
+    },
+    {
+      "id": "square-input-original-preprocessing-preserved",
+      "passed": true
+    },
+    {
+      "id": "uncovered-face-recovered-when-another-person-exists",
+      "passed": true
+    },
+    {
+      "id": "fully-covered-face-does-not-add-duplicate-inference",
+      "passed": true
+    },
+    {
+      "id": "face-center-or-partial-overlap-is-not-complete-coverage",
+      "passed": true
+    },
+    {
+      "id": "primary-person-overflow-fails-before-extra-face-inference",
+      "passed": true
+    },
+    {
+      "id": "known-uncovered-face-overflow-never-silently-truncates",
+      "passed": true
+    },
+    {
+      "id": "legacy-detector-callers-retain-explicit-default-behavior",
+      "passed": true
+    },
+    {
+      "id": "empty-face-pass-retains-primary-detections",
+      "passed": true
+    },
+    {
+      "id": "complete-people-and-zero-person-evidence-accepted",
+      "passed": true
+    },
+    {
+      "id": "unclassified-thirteenth-person-invalidates-completion",
+      "passed": true
+    },
+    {
+      "id": "failed-crop-nudenet-is-required-evidence",
+      "passed": true
+    },
+    {
+      "id": "identity-and-crop-correspondence-required",
+      "passed": true
+    },
+    {
+      "id": "nonfinite-or-invalid-model-scores-never-complete",
+      "passed": true
+    },
+    {
+      "id": "cached-unsafe-allow-becomes-valid-fail-closed-placeholder",
+      "passed": true
+    },
+    {
+      "id": "malformed-evidence-also-gets-valid-replacement",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-cap-complete-bit-bug-and-guard",
+      "passed": true
+    },
+    {
+      "id": "reproduce-upstream-crop-stage-complete-bit-bug-and-guard",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "coverage_pipeline.py": "c7741653c2aabd0e9fefe765581b1dde2393cf1ba91be51ec83d3f44273a9980",
+    "face_fallback.py": "7232aa1b48da376c7bf8a23b203698d77ec96e8e3d25226e691acb60d3a27c51",
+    "runtime_factory.py": "829b7496ebfc4d2344983438a7a51d313df3c4eb9b8d0ef13d1cb61a066b31e5"
+  }
+}

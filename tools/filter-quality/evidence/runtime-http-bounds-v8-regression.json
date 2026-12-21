@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-28T19:17:07.939427+00:00",
+  "passed": true,
+  "cases": 11,
+  "actual_mitmproxy_serialization": true,
+  "actual_models": false,
+  "accuracy_samples_added": 0,
+  "rows": [
+    {
+      "id": "startup-unready-fails-closed",
+      "passed": true
+    },
+    {
+      "id": "unready-ambiguous-image-fails-closed",
+      "passed": true
+    },
+    {
+      "id": "allow-preserves-compressed-representation",
+      "passed": true
+    },
+    {
+      "id": "stream-text/html",
+      "passed": true
+    },
+    {
+      "id": "stream-text/css",
+      "passed": true
+    },
+    {
+      "id": "stream-application/javascript",
+      "passed": true
+    },
+    {
+      "id": "stream-text/event-stream",
+      "passed": true
+    },
+    {
+      "id": "timeout-serves-valid-placeholder",
+      "elapsed_ms": 212,
+      "passed": true
+    },
+    {
+      "id": "capacity-serves-valid-placeholder",
+      "passed": true
+    },
+    {
+      "id": "disconnect-cancels-and-reaps",
+      "passed": true
+    },
+    {
+      "id": "flow-error-cancels-and-reaps",
+      "passed": true
+    }
+  ],
+  "sources": {
+    "pureline_http_addon.py": "358be1d5af3ab2561d01f2e4af25b17ecfef4e46d0709140061698842d10dead",
+    "pureline_addon_v2.py": "ffcf4f64a7c1501b9cb30411c3125e885ded367f24a7ef83748cd87f87291aec",
+    "pureline_addon_candidate.py": "a2ed900bb90163cd50f981782b99e4b6bbcb8e363bbbf0d678b5845973dc51ae",
+    "process_pool.py": "55d30578ba865199b172643b2d5fdaf586c26281857f04fb4aafcd198144ab69"
+  }
+}

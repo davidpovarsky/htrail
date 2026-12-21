@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "phase": "static",
+  "started_utc": "2026-11-29T00:08:22.089832+00:00",
+  "complete": false,
+  "model_session_attempts": 0,
+  "model_sessions": 0,
+  "forward_attempts": 0,
+  "forward_returns": 0,
+  "image_calls": 0,
+  "source_script_sha256": "66050b8a692f64fbc48658cad1ba96b1e4871ca490c8aa9f37b1050c922278d6",
+  "plan_sha256": "1f07297d038ad2529f42c23ce01c3219fbe8236a8e0d809eedccf67e1e9b3279",
+  "observed_cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "1073741824",
+    "memory.high": "805306368",
+    "pids.max": "128",
+    "oom_score_adj": "700",
+    "OOMPolicy": "stop",
+    "cgroup_path": "/sys/fs/cgroup/system.slice/pureline-fp16-zero-diagnostic-20261129-02.service"
+  },
+  "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "tooling": {
+    "dependency_manifest_sha256": "18869d2e92c7c6e905ce9e1f25445f63b0c4d8d2928c00a5a3938bc2f0d301ca",
+    "importable_files_verified": 1061,
+    "onnx_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx/__init__.py",
+    "onnx_source_sha256": "d2a331a929d3697ab293c03c6e12a5483703965cff6dcfb435fb89981b3e9850",
+    "onnx_version": "1.17.0",
+    "distribution_metadata_path": "/srv/pureline-poc/quality-20261128/cpu-fp16-qualification-20261128/deps/onnx-1.17.0.dist-info/METADATA",
+    "distribution_metadata_sha256": "b1a48597a3dad5c3e62a70a914a9ceb10020366af0e54ccc4c1c3a282b615f57",
+    "runtime_modules_before": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_after": {
+      "numpy": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+        "version": "2.3.5"
+      },
+      "onnxruntime": {
+        "path": "/srv/pureline-poc/.venv/lib/python3.12/site-packages/onnxruntime/__init__.py",
+        "sha256": "de6adfd9864ecb210dd535fc1d3655b768463f10950fd18e0c8ce827ce64c086",
+        "version": "1.27.0"
+      }
+    },
+    "runtime_modules_unchanged": true,
+    "package_install_or_active_environment_mutation": false
+  },
+  "error_type": "RuntimeError",
+  "error": "unknown-terminal-shape-or-type:/Expand_output_0",
+  "finished_utc": "2026-11-29T00:08:30.571134+00:00",
+  "wall_seconds": 8.48110749013722,
+  "peak_rss_kib": 369208,
+  "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

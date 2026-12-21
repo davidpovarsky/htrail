@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "timestamp": "2026-11-28T23:52:37.090283+00:00",
+  "owned_harness_main_processes_remaining": 0,
+  "owned_fixture_and_negative_ports_closed": {
+    "18696": true,
+    "18697": true,
+    "18698": true,
+    "18699": true
+  },
+  "all_owned_test_processes_already_reaped_in_per_run_receipts": true,
+  "source_snapshots_files": 24,
+  "archive_bytes": 82234,
+  "archive_sha256": "155d171647c5c58fc71a0b368afd190db57dfc6654ab7d4c19123f0dc3dbde96",
+  "scope": "Only named Pureline Mac harness/fixtures; no inventory or action against other WebKit processes or projects",
+  "no_global_trust_routes_or_proxy_settings_modified": true
+}

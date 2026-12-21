@@ -1,0 +1,22 @@
+{
+  "kind": "root-post-execution-verification-correction",
+  "observed_utc": "2026-11-30T15:10:58.306909+00:00",
+  "initial_check": "Extra post-exec assertion required every recorded numeric PID to be absent in a later exec context, without a recorded PID-namespace binding",
+  "initial_result": "AssertionError at the additional PID-only absence check; original source/hash and watchdog/control acceptance checks had already passed",
+  "numeric_pid_seen_in_later_context": 5,
+  "current_verifier": {
+    "pid": 5,
+    "start_ticks": 10418663,
+    "pid_namespace": "pid:[4026532536]"
+  },
+  "recorded_test_leader": {
+    "pid": 5,
+    "start_ticks": 10401912
+  },
+  "current_pid_is_verifier": true,
+  "same_numeric_pid_has_different_start": true,
+  "correct_scope": "Terminal absence was verified by the original watchdog in its own execution context using a reserved leader, independent group census, adopted-child reaping and leader-last reap. This later reader verifies exact receipts/source; it does not claim a namespace-bound independent live process probe.",
+  "controls_reexecuted": false,
+  "subject_or_runner_changed": false,
+  "original_watchdog_receipt_preserved": true
+}

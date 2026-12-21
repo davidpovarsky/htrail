@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-02T16:27:31.432886+00:00",
+  "stage": "root-accepted-continuation-before-first-prediction",
+  "strict_v3_acquisition_conformance": "FAILED / disclosed deviation",
+  "original_v3_protocol_sha256": "15c1f56068c96cf068b5f6acb6ca4811abd11c9dacd441af35955af9e3368425",
+  "original_protocol_preserved": true,
+  "conflict": {
+    "inherited_aggregate_max_candidates": 408,
+    "original_design": "102seeds x4 metadata candidates",
+    "v3_explicit_seed_bound": 140,
+    "v3_explicit_per_seed_bound": 14,
+    "actual_metadata_entries": 1048,
+    "actual_maximum_per_seed": 14,
+    "aggregate_bound_enforced_by_acquisition_helper": false
+  },
+  "actual": {
+    "seed_count": 140,
+    "distinct_downloaded_key_candidate_choices": 172,
+    "downloaded_asset_files": 174,
+    "asset_file_bytes": 38643804,
+    "successful_asset_http_requests": 174,
+    "retained_failed_asset_http400_requests": 30,
+    "successful_metadata_http200_requests": 233,
+    "aggregate_payload_bytes_including_v1": 44165379,
+    "aggregate_payload_limit": 67108864,
+    "candidate_predictions": 0,
+    "model_imports_or_calls": 0
+  },
+  "root_review": {
+    "reviewer": "/root",
+    "conversation_id": "conv-cab85dc4595447eb8efc17881a36b56b",
+    "source": "Direct collaboration review after reading original and v3 protocol bytes",
+    "decision": "Accepted preparation of a prospective explicitly disclosed-deviation evaluation of the unchanged final80; strict acquisition conformity remains failed. Final manifest/source/dedup approval is still required before inference.",
+    "conditions": [
+      "No new acquisition or replacements",
+      "Same frozen140-seed and up-to14-per-seed order",
+      "Unchanged64MiB cap and separate36-of40 class gates",
+      "All sources and labels fixed before predictions",
+      "Original v3 protocol remains byte-for-byte unchanged",
+      "Future acquisition helper must enforce explicit aggregate bounds"
+    ]
+  },
+  "final_inference_authorized": false
+}

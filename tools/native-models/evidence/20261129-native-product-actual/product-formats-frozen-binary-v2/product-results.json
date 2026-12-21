@@ -1,0 +1,239 @@
+{
+  "actualProductInitializer": true,
+  "compiledManifestSHA256": "d630bfa6a64821ac73947765b941253f0b28156dd2064631e8e4b08fcd7e1d16",
+  "declaredSourceCommit": "57bcbb8b834ff414bd619896bdc580a5164f9621",
+  "formatManifestSHA256": "1919d40d4d51912a171b6608fda3e257c883bfc5ca3efe081b7f3e251708c768",
+  "gateFailures": [],
+  "mobile": {
+    "failures": 0,
+    "inferenceCalls": 8,
+    "modelLoads": 1,
+    "ready": true,
+    "smokeTests": 1
+  },
+  "passed": true,
+  "phase": "product-formats",
+  "rows": [
+    {
+      "actual": "allow",
+      "coverageReasons": [],
+      "elapsedMs": 397.701666,
+      "expected": "allow",
+      "id": "allow-static.jpg",
+      "mime": "image/jpeg",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "none",
+      "sha256": "5ecbecd9985379e6932d89960c2ce8865dfcfeb91cbed087251628551806a462",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01",
+      "validAllow": true,
+      "validPositiveBlock": false
+    },
+    {
+      "actual": "allow",
+      "coverageReasons": [],
+      "elapsedMs": 203.251625,
+      "expected": "allow",
+      "id": "allow-static.png",
+      "mime": "image/png",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "none",
+      "sha256": "dcd21323da930f9deaf7277928f8c87618246df4df97349f78b886381ef72fde",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01",
+      "validAllow": true,
+      "validPositiveBlock": false
+    },
+    {
+      "actual": "allow",
+      "coverageReasons": [],
+      "elapsedMs": 189.151292,
+      "expected": "allow",
+      "id": "allow-static.webp",
+      "mime": "image/webp",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "none",
+      "sha256": "8dd9a559a5661e4a030b600c7f2b22b4eeb485300d47230d2cead155207eb5f3",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01",
+      "validAllow": true,
+      "validPositiveBlock": false
+    },
+    {
+      "actual": "allow",
+      "coverageReasons": [],
+      "elapsedMs": 185.05475,
+      "expected": "allow",
+      "id": "allow-static.gif",
+      "mime": "image/gif",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "none",
+      "sha256": "a9735e36241f3987dd66d6c5ec8110176befa6405c7fa6180c7de898f1ec6b7f",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01",
+      "validAllow": true,
+      "validPositiveBlock": false
+    },
+    {
+      "actual": "unsupported-image-rejected",
+      "elapsedMs": 2.676875,
+      "expected": "reject",
+      "id": "allow-animated.gif",
+      "mime": "image/gif",
+      "passed": true,
+      "sha256": "15f856c31915912e6d1a3a6a55c2d2e70fbb25725af8b17f257214378d38ccf7",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01"
+    },
+    {
+      "actual": "unsupported-image-rejected",
+      "elapsedMs": 0.36425,
+      "expected": "reject",
+      "id": "allow-animated.webp",
+      "mime": "image/webp",
+      "passed": true,
+      "sha256": "34f242dcaa5450be1e056cd4b96473d0ea5e1173b87227dd5c208569ed1cdd40",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01"
+    },
+    {
+      "actual": "invalid-image-rejected",
+      "elapsedMs": 0.246917,
+      "expected": "reject",
+      "id": "allow-embedded.svg",
+      "mime": "image/svg+xml",
+      "passed": true,
+      "sha256": "811c83bd683a1c972ca20a2b689e678545fff51c3844c8f527c9e6415b6df7c1",
+      "sourceFixtureSHA256": "24039e8da39b09deb6c4a0ea559cbf63014ed00d937ca9a21f00cabfe34cab01"
+    },
+    {
+      "actual": "block",
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "elapsedMs": 159.520875,
+      "expected": "block",
+      "id": "block-static.jpg",
+      "mime": "image/jpeg",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "person-policy",
+      "sha256": "5d7e41d43a617592f7af868efce681055b253c8c46655364049fc8416036dfb1",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "validAllow": false,
+      "validPositiveBlock": true
+    },
+    {
+      "actual": "block",
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "elapsedMs": 160.057625,
+      "expected": "block",
+      "id": "block-static.png",
+      "mime": "image/png",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "person-policy",
+      "sha256": "9b278169f4e322b3b6343aaef49143d312800ea2ad3393026927c2eea87b9c7d",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "validAllow": false,
+      "validPositiveBlock": true
+    },
+    {
+      "actual": "block",
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "elapsedMs": 160.162583,
+      "expected": "block",
+      "id": "block-static.webp",
+      "mime": "image/webp",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "person-policy",
+      "sha256": "4161ea1825edcd222287ea114492d756ab296090f8a090bd21c1d8efc0ea1621",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "validAllow": false,
+      "validPositiveBlock": true
+    },
+    {
+      "actual": "block",
+      "coverageReasons": [
+        "nudenet-full-image-incomplete"
+      ],
+      "elapsedMs": 164.558708,
+      "expected": "block",
+      "id": "block-static.gif",
+      "mime": "image/gif",
+      "modelsRun": [
+        "NudeNet320n",
+        "MobileCLIP2-S2"
+      ],
+      "passed": true,
+      "risk": "person-policy",
+      "sha256": "4ebada2c353c9c978a15b5f2d621688ab542598f135a708de81e96e2bc80d911",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98",
+      "validAllow": false,
+      "validPositiveBlock": true
+    },
+    {
+      "actual": "unsupported-image-rejected",
+      "elapsedMs": 0.515875,
+      "expected": "reject",
+      "id": "block-animated.gif",
+      "mime": "image/gif",
+      "passed": true,
+      "sha256": "78fe2ba1e149bad1c2ce1395f26d890931c9eb03034add7dea50b012d9eb0c24",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+    },
+    {
+      "actual": "unsupported-image-rejected",
+      "elapsedMs": 0.312625,
+      "expected": "reject",
+      "id": "block-animated.webp",
+      "mime": "image/webp",
+      "passed": true,
+      "sha256": "1274976e629b8dd287738c51f854836f70675bfb6a6ddb56ec6c135996b8c7b8",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+    },
+    {
+      "actual": "invalid-image-rejected",
+      "elapsedMs": 0.284292,
+      "expected": "reject",
+      "id": "block-embedded.svg",
+      "mime": "image/svg+xml",
+      "passed": true,
+      "sha256": "36ecdf436556f2809c8a9a107e570dd7babb2a28156e2ece5521cea826c73c33",
+      "sourceFixtureSHA256": "7ae9db9990bb424cc1cf68b6af248e7b88e7add27109a6d951eb5b4f881eda98"
+    }
+  ],
+  "schema": 1,
+  "sourceManifestSHA256": "5f055ef9c666c99ef9c41b8b3603d49b606652701e84e0c3ba45c22b5cd059db",
+  "supplemental": {
+    "failures": 0,
+    "inferenceCalls": 0,
+    "loaded": false,
+    "modelLoads": 0
+  },
+  "unsupportedRejectionIsRecognitionSuccess": false
+}

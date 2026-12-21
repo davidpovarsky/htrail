@@ -1,0 +1,715 @@
+{
+  "complete": true,
+  "controls": {
+    "health-control-boolean_schema": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:41.529949+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14556,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "boolean_schema",
+          "diagnostics": {
+            "body_bytes": 238,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": false,
+            "timestamp_age_seconds": 0.0067958831787109375
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:41Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:41.152454+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-boolean_timestamp": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:44.225911+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14599,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "boolean_timestamp",
+          "diagnostics": {
+            "body_bytes": 222,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": null
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:44Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:43.828160+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-future": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:38.768951+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14516,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "future",
+          "diagnostics": {
+            "body_bytes": 236,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": -179.99269771575928
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:38Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:38.393800+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-http_error": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:47.011979+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14638,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "http_error",
+          "diagnostics": {
+            "body_bytes": 235,
+            "http_status": 503,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.0065059661865234375
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:46Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:46.632643+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-not_ready": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:35.956106+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14471,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "not_ready",
+          "diagnostics": {
+            "body_bytes": 237,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": false,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.008599281311035156
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:35Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:35.573359+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-number_ready": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:42.857728+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14579,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "number_ready",
+          "diagnostics": {
+            "body_bytes": 233,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": false,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.0065457820892333984
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:42Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:42.483770+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-oversized": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:45.587495+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14620,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "oversized",
+          "diagnostics": {
+            "body_bytes": 849,
+            "http_status": 200,
+            "json_object": false,
+            "manifest_matches": false,
+            "nonce_matches": false,
+            "ready": false,
+            "schema_matches": false,
+            "timestamp_age_seconds": null
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:45Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:45.201513+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-stale": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:37.447019+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14490,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "stale",
+          "diagnostics": {
+            "body_bytes": 236,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": 180.0072329044342
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:37Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:37.039511+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-valid": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:31.921188+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14411,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": true,
+          "case": "valid",
+          "diagnostics": {
+            "body_bytes": 235,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.05574989318847656
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:31Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:30.985738+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-wrong_manifest": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:34.632518+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14454,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "wrong_manifest",
+          "diagnostics": {
+            "body_bytes": 235,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": false,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.0069849491119384766
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:34Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:34.245258+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-wrong_nonce": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:33.284624+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14434,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "wrong_nonce",
+          "diagnostics": {
+            "body_bytes": 236,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": false,
+            "ready": true,
+            "schema_matches": true,
+            "timestamp_age_seconds": 0.007620811462402344
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:33Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:32.895527+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    },
+    "health-control-wrong_schema": {
+      "discarded_framework_stderr_bytes": 0,
+      "exit": 0,
+      "finished_utc": "2026-11-28T23:41:40.187574+00:00",
+      "fixture_counts": {
+        "health": 1,
+        "other": 0,
+        "responses": 1,
+        "slow_image": 0
+      },
+      "owned_fixture_port_closed": true,
+      "owned_process_reaped": true,
+      "pid": 14538,
+      "receipt": {
+        "complete": true,
+        "engine": "Native macOS WKWebView",
+        "gallery_budget_seconds": 120,
+        "gallery_limit": 200,
+        "global_trust_modified": false,
+        "health": {
+          "accepted": false,
+          "case": "wrong_schema",
+          "diagnostics": {
+            "body_bytes": 235,
+            "http_status": 200,
+            "json_object": true,
+            "manifest_matches": true,
+            "nonce_matches": true,
+            "ready": true,
+            "schema_matches": false,
+            "timestamp_age_seconds": 0.008826017379760742
+          },
+          "javascript_error": false,
+          "synthetic_loopback_fixture": true
+        },
+        "http3_browser_coverage": false,
+        "lab_ca_sha256": null,
+        "mode": "health-control",
+        "not_physical_ipad_or_safari": true,
+        "os": "Version 27.0 (Build 26A428)",
+        "passed": true,
+        "persistent_store": false,
+        "privacy": "Fixed public labels, counts, timings and bounded per-image booleans/statuses; no URLs, DOM text, document tokens, cookies or raw errors",
+        "proxy_failover": false,
+        "results": [],
+        "schema": 2,
+        "timestamp": "2026-11-28T23:41:40Z",
+        "timing_scope": "Observed timings and native FCP only when WebKit exposes Paint Timing; no FCP substitution",
+        "transport_scope": "Local harness control",
+        "trust_challenges": {
+          "accepted": 0,
+          "other_challenge_rejected": 0,
+          "rejected": 0
+        },
+        "trust_error_codes": {}
+      },
+      "started_utc": "2026-11-28T23:41:39.719288+00:00",
+      "stdout_summary": "webkit_lab_complete passed=true cases=0"
+    }
+  },
+  "passed": true,
+  "schema": 2
+}

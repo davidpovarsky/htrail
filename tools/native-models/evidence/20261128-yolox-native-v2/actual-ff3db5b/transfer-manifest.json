@@ -1,0 +1,62 @@
+{
+  "native-yolox-candidate-v2-ff3db5b/candidate-results.json": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-yolox-candidate-v2-ff3db5b/candidate-results.json",
+    "sha256": "4591b120f63bfd3e102f4c551d424f607381de379d24f3ae6fe7a1aaae17ae11",
+    "bytes": 806053
+  },
+  "native-yolox-candidate-v2-ff3db5b/receipt.json": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-yolox-candidate-v2-ff3db5b/receipt.json",
+    "sha256": "f9ce89188aafe1589977e57542b13e95b35df6b76e2fa63ab4137192f21298a3",
+    "bytes": 2422
+  },
+  "native-yolox-candidate-v2-ff3db5b/stage.json": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-yolox-candidate-v2-ff3db5b/stage.json",
+    "sha256": "d74b2f4a564c61334f02b8ea33a07260f0285f7f97302c7825efc94efe39a5d4",
+    "bytes": 2217
+  },
+  "native-yolox-candidate-v2-ff3db5b/run.py": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-yolox-candidate-v2-ff3db5b/run.py",
+    "sha256": "183a8987361d3f7dee086b4c8e787212a6dbd29ed34874494ef5b6acdf93a778",
+    "bytes": 3603
+  },
+  "ipv6-containment-97e8f20/receipt.json": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/ipv6-containment-97e8f20/receipt.json",
+    "sha256": "69e651d07cdf77c05997fb21a25bb7b776e6ef23745e5fe5ccf7e299ebe4e6b9",
+    "bytes": 2038
+  },
+  "ipv6-containment-97e8f20/stage.json": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/ipv6-containment-97e8f20/stage.json",
+    "sha256": "5292adc51ed9c16056a2f6890ef4f973495874e6e93148d2f38b39bef6f1e32f",
+    "bytes": 1549
+  },
+  "ipv6-containment-97e8f20/run.py": {
+    "source": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/ipv6-containment-97e8f20/run.py",
+    "sha256": "61180bb83868a96aa97b257df1523cfd61d706c68b96febc02d0110c7ed902d0",
+    "bytes": 2150
+  },
+  "numeric/conversion-v2/receipt.json": {
+    "source": "/Users/m1/builds/pureline-yolox-coreml-20261128/conversion-v2/receipt.json",
+    "sha256": "5e97e51ee7123c8520c80b2d5623f50f59159d8334a5a982980356b4ac3f9f57",
+    "bytes": 26110
+  },
+  "numeric/compile-v2-receipt.json": {
+    "source": "/Users/m1/builds/pureline-yolox-coreml-20261128/compile-v2-receipt.json",
+    "sha256": "faaf720a43c23281cb48b6ac9aa27eda65dd1bd79b20ae5f099abc9f20074719",
+    "bytes": 1352
+  },
+  "numeric/swift-parity-v2.json": {
+    "source": "/Users/m1/builds/pureline-yolox-coreml-20261128/swift-parity-v2.json",
+    "sha256": "ceb7bc099a3cda7a5f63940582d7747c7018068db206f855cff56fee02871671",
+    "bytes": 14853
+  },
+  "numeric/server-onnx-parity-v1/receipt.json": {
+    "source": "/srv/pureline-poc/quality-20261128/native-yolox-coreml-20261128/server-onnx-parity-v1/receipt.json",
+    "sha256": "94d47cfd4698dfc362895675847ed7281176866c15234dfa0b94672e6fcc585c",
+    "bytes": 17024
+  },
+  "numeric/server-onnx-parity-v1-runner-receipt.json": {
+    "source": "/srv/pureline-poc/quality-20261128/native-yolox-coreml-20261128/server-onnx-parity-v1-runner-receipt.json",
+    "sha256": "29a5826154a1ee06ac6c84619a23a69c89b64ca075ee6924ad473657336894be",
+    "bytes": 650
+  }
+}

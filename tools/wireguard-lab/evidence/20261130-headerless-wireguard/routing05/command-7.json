@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"mode\": \"embedded-repeat\", \"curl_exit\": 0, \"http_status\": \"200\", \"bytes\": 1009, \"sha256\": \"c3780d9a4324d90a15f89d20ac76a75ea16790044e60ece184d585668190f2cd\", \"headers\": {\"content-type\": \"image/jpeg\", \"x-local-image-filter\": \"blur\", \"x-local-image-filter-cache\": \"hit\", \"x-local-image-filter-reason\": \"policy\"}, \"elapsed_seconds\": 0.162493666, \"error_bytes_discarded\": 0, \"known_qualified_blur\": true, \"verified_embedded_cache_hit\": true}\n"
+}

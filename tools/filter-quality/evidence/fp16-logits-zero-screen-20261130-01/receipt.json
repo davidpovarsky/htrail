@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-30T11:34:42.912086+00:00",
+  "plan_sha256": "ad8026e7baa44f97bb49155e0465bdb8fa67f6e9f55aa99215c88f3886c4777a",
+  "candidate_sha256": "51511518ea12ae94edc589d42b9ffad23478b3f79655939858ac46c193a76ab5",
+  "reference_file_sha256": "028e9b40cbcb69fbed6c24ee5568c6f325b1d03501cc0c86b1f800efcf4241bd",
+  "model_session_attempts": 1,
+  "model_sessions": 1,
+  "forward_attempts": 1,
+  "forward_returns": 1,
+  "warmups": 0,
+  "image_calls": 0,
+  "fifth80_access": false,
+  "prompt_or_policy_calls": 0,
+  "numerical_screen_passed": false,
+  "product_qualification": false,
+  "resources_before": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp16-logits-zero-20261130-01.service",
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu.max": "100000 100000",
+    "memory.high": "805306368",
+    "memory.max": "1073741824",
+    "pids.max": "64",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "10084352",
+    "memory.current": "8118272",
+    "cpu.stat": "usage_usec 206202\nuser_usec 147536\nsystem_usec 58665\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 3\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "systemd_bounds": "RuntimeMaxUSec=1min 30s\nOOMPolicy=stop\n",
+    "host_mem_available_bytes": 3529424896
+  },
+  "production_before": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "session_load_wall_ms": 398.8250335678458,
+  "session_options": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra": 1,
+    "inter": 1,
+    "execution": "ExecutionMode.ORT_SEQUENTIAL",
+    "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+    "arena": true,
+    "pattern": true
+  },
+  "forward_wall_ms": 555.4619831964374,
+  "forward_cpu_ms": 521.20636,
+  "output": {
+    "shape": [
+      1,
+      512
+    ],
+    "dtype": "float32",
+    "finite_elements": 0,
+    "nan_elements": 512,
+    "positive_infinity_elements": 0,
+    "negative_infinity_elements": 0,
+    "raw_sha256": "34f4b3efd43fd77d16449c5a4fbf63efdf2ed14022e3f5619f8f3ced7a50e104",
+    "npy_sha256": "af6fd5e279f0f4cf8e970b80945c35282beb2189237745e4ed7dacfef844ff49"
+  },
+  "comparison": {
+    "all_finite": false,
+    "positive_norm": false,
+    "cosine": null,
+    "maximum_absolute_delta": null,
+    "rms_delta": null
+  },
+  "finished_utc": "2026-11-30T11:34:44.259843+00:00",
+  "resources_after": {
+    "path": "/sys/fs/cgroup/system.slice/pureline-fp16-logits-zero-20261130-01.service",
+    "affinity": [
+      0,
+      1
+    ],
+    "cpu.max": "100000 100000",
+    "memory.high": "805306368",
+    "memory.max": "1073741824",
+    "pids.max": "64",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.peak": "312672256",
+    "memory.current": "312672256",
+    "cpu.stat": "usage_usec 1310478\nuser_usec 1044151\nsystem_usec 266327\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 16\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "systemd_bounds": "RuntimeMaxUSec=1min 30s\nOOMPolicy=stop\n",
+    "host_mem_available_bytes": 3314483200
+  },
+  "production_after": {
+    "MainPID": "2286638",
+    "NRestarts": "2",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "production_identity_unchanged": true,
+  "ru_maxrss_kib": 295700,
+  "pinned_files_unchanged": true
+}

@@ -1,0 +1,8 @@
+{
+  "image_admission_timeout": 1,
+  "image_allow": 34,
+  "image_blur": 145,
+  "image_pipeline_failure": 4,
+  "image_replace": 4,
+  "streamed_nonimage": 12
+}

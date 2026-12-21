@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Local asyncio deadline evidence retention; no sockets or inference",
+  "requested": 2,
+  "completed": 1,
+  "incomplete_non_cancelled": 1,
+  "partial_bytes_retained": 7,
+  "future_state": "shutdown_cancelled",
+  "unnegotiated_quic_version_safe": true
+}

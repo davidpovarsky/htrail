@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source_commit": "133fc026438286a0e981b0dee1c22fcb10a23c48",
+  "started_utc": "2026-11-29T00:12:36.491384+00:00",
+  "comparison": "direct",
+  "scope": "Mac WKWebView system-trust direct baseline, not iPad or network extension",
+  "tests": [
+    {
+      "label": "example",
+      "started_utc": "2026-11-29T00:12:36.491733+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 5.883335585705936,
+      "finished_utc": "2026-11-29T00:12:42.375072+00:00"
+    },
+    {
+      "label": "neverssl",
+      "started_utc": "2026-11-29T00:12:42.375475+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 51.39702303521335,
+      "finished_utc": "2026-11-29T00:13:33.772502+00:00"
+    },
+    {
+      "label": "google_search",
+      "started_utc": "2026-11-29T00:13:33.772961+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 3.734099321998656,
+      "finished_utc": "2026-11-29T00:13:37.507063+00:00"
+    },
+    {
+      "label": "google_images",
+      "started_utc": "2026-11-29T00:13:37.507868+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 4.734458478167653,
+      "finished_utc": "2026-11-29T00:13:42.242328+00:00"
+    },
+    {
+      "label": "google_images_query",
+      "started_utc": "2026-11-29T00:13:42.242916+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 1.572322966530919,
+      "finished_utc": "2026-11-29T00:13:43.815240+00:00"
+    },
+    {
+      "label": "wikipedia",
+      "started_utc": "2026-11-29T00:13:43.815740+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 14.810067775659263,
+      "finished_utc": "2026-11-29T00:13:58.625811+00:00"
+    },
+    {
+      "label": "commons",
+      "started_utc": "2026-11-29T00:13:58.626252+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 21.13706768397242,
+      "finished_utc": "2026-11-29T00:14:19.763323+00:00"
+    },
+    {
+      "label": "nature",
+      "started_utc": "2026-11-29T00:14:19.763828+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 5.597091736271977,
+      "finished_utc": "2026-11-29T00:14:25.360922+00:00"
+    }
+  ],
+  "complete": true,
+  "passed": false,
+  "finished_utc": "2026-11-29T00:14:25.361656+00:00"
+}

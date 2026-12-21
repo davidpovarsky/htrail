@@ -1,0 +1,40 @@
+{
+  "source": "/tmp/pureline-wk-mime-20261129-01",
+  "files": [
+    {
+      "relative": "build.json",
+      "sha256": "3e7c05a61c57bde0526c48e1b9bd4285f2928063e910d2d56c202a11334040e4",
+      "bytes": 1563
+    },
+    {
+      "relative": "build.log",
+      "sha256": "b09ebf81644178c690cd9830d7bdd80a6a8e0d3b5f663349061af88f954f07c2",
+      "bytes": 95
+    },
+    {
+      "relative": "controls.json",
+      "sha256": "ff1f8e928832b67d1cbe53b97a4046d969db4447f2734768165d93d6ff0d9976",
+      "bytes": 6246
+    },
+    {
+      "relative": "controls.log",
+      "sha256": "4a4521e46bddc1b9677649d47a18edf7dcd60f746ad6b6de09488cba9ad74928",
+      "bytes": 101
+    },
+    {
+      "relative": "receipt.json",
+      "sha256": "1e59c3caecaa20ad2f06e120601862218dd2428d0560cfb79ce5b95f1f18e50f",
+      "bytes": 307
+    },
+    {
+      "relative": "run.py",
+      "sha256": "d17aae932a442d0bd0900752831e7b528e432695342d5427bcd368f21072bc0e",
+      "bytes": 1018
+    },
+    {
+      "relative": "supervisor.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

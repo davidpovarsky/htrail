@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T02:10:09.543047+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "id": "exact-opt-in-copy-and-strict-schema",
+      "passed": true
+    },
+    {
+      "id": "positive-partial-proof-versus-incomplete-allow-and-placeholder",
+      "passed": true
+    },
+    {
+      "id": "literal-historical-decode-proof-and-regression-denominator",
+      "passed": true
+    },
+    {
+      "id": "call-cap-denies-extra-delegate-and-stays-failed",
+      "passed": true
+    },
+    {
+      "id": "one-out-of-case-warmup-per-model",
+      "passed": true
+    },
+    {
+      "id": "once-only-delegates-and-restore-identity",
+      "passed": true
+    },
+    {
+      "id": "once-only-delegates-and-restore-wrong-body",
+      "passed": true
+    },
+    {
+      "id": "once-only-delegates-and-restore-extra-load",
+      "passed": true
+    }
+  ],
+  "real_model_imports": 0,
+  "real_model_sessions": 0,
+  "real_model_forwards": 0,
+  "source_sha256": {
+    "run_body_geometry_replay.py": "eb39ce935074063513fc7bc02aa12aec2a0859a38f464ade3f59516e0dff2e6e",
+    "prepare_body_geometry_replay.py": "ca40e1310fdb923366a438593459cc18235fb20fb63af8e035c7bd4785b2b8d3",
+    "check_body_geometry_replay.py": "c35e9d757fa4c3a40272d13d99874466675b34372ba98a0d98c0b752a5a731e2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T01:05:56.799005+00:00",
+  "finished_utc": "2026-11-29T01:05:56.902796+00:00",
+  "scope": "Local synthetic/no-model controls only",
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "actual_product_modules_imported": [],
+  "real_model_sessions": 0,
+  "real_model_forwards": 0,
+  "wall_seconds": 0.1037928469995677,
+  "source_sha256": {
+    "check_final_remote34.py": "aba313f42afce1550caedbff0b8c8d96a048d8d606fbac3136ab4bd0376c6587",
+    "public_quality_observer.py": "10e153995eb568870feb8ece5de0532bfa0b56e2926169376006f4befd492912",
+    "test_final_remote34.py": "027fd143e5f41e48cbc4047f3a092b7b57ceb7707afa62816dd3ef55caaba90b"
+  },
+  "output": "test_allow_floor_not_hidden_by_block_accuracy (test_final_remote34.AssessmentControls.test_allow_floor_not_hidden_by_block_accuracy) ... ok\ntest_block_floor_not_hidden_by_allow_accuracy (test_final_remote34.AssessmentControls.test_block_floor_not_hidden_by_allow_accuracy) ... ok\ntest_config_missing_expected_key_rejected (test_final_remote34.AssessmentControls.test_config_missing_expected_key_rejected) ... ok\ntest_config_only_changes_four_isolation_values (test_final_remote34.AssessmentControls.test_config_only_changes_four_isolation_values) ... ok\ntest_exact_two_class_floors (test_final_remote34.AssessmentControls.test_exact_two_class_floors) ... ok\ntest_incomplete_placeholder_is_not_true_positive (test_final_remote34.AssessmentControls.test_incomplete_placeholder_is_not_true_positive) ... ok\ntest_no_observer_or_fatal_never_passes (test_final_remote34.AssessmentControls.test_no_observer_or_fatal_never_passes) ... ok\ntest_positive_quality_does_not_hide_observation_failure (test_final_remote34.AssessmentControls.test_positive_quality_does_not_hide_observation_failure) ... ok\ntest_unrun_keeps_original_denominator (test_final_remote34.AssessmentControls.test_unrun_keeps_original_denominator) ... ok\ntest_crop_classifier_preserves_arguments_result_and_geometry (test_final_remote34.ObserverControls.test_crop_classifier_preserves_arguments_result_and_geometry) ... ok\ntest_delegate_exception_preserved_without_retry (test_final_remote34.ObserverControls.test_delegate_exception_preserved_without_retry) ... ok\ntest_detector_returns_exact_objects_once (test_final_remote34.ObserverControls.test_detector_returns_exact_objects_once) ... ok\ntest_exact_single_delegate_call_and_object_identity (test_final_remote34.ObserverControls.test_exact_single_delegate_call_and_object_identity) ... ok\ntest_forward_budget_stops_before_extra_delegate (test_final_remote34.ObserverControls.test_forward_budget_stops_before_extra_delegate) ... ok\ntest_noncontiguous_hash_is_c_order_without_mutation (test_final_remote34.ObserverControls.test_noncontiguous_hash_is_c_order_without_mutation) ... ok\ntest_nudenet_scope_preserves_call_arguments_and_identity (test_final_remote34.ObserverControls.test_nudenet_scope_preserves_call_arguments_and_identity) ... ok\ntest_object_tensor_rejected_before_model (test_final_remote34.ObserverControls.test_object_tensor_rejected_before_model) ... ok\ntest_observer_serialization_failure_survives_product_catch (test_final_remote34.ObserverControls.test_observer_serialization_failure_survives_product_catch) ... ok\ntest_scope_restore_and_case_buffers_are_separate (test_final_remote34.ObserverControls.test_scope_restore_and_case_buffers_are_separate) ... ok\ntest_session_patch_restores_on_failure_without_extra_load (test_final_remote34.ObserverControls.test_session_patch_restores_on_failure_without_extra_load) ... ok\ntest_unknown_model_path_is_rejected_before_load (test_final_remote34.ObserverControls.test_unknown_model_path_is_rejected_before_load) ... ok\ntest_yunet_returns_original_tuple_and_records_actual_bgr (test_final_remote34.ObserverControls.test_yunet_returns_original_tuple_and_records_actual_bgr) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.021s\n\nOK\n"
+}

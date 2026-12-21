@@ -1,0 +1,57 @@
+{
+  "actualRealModelCalls": 0,
+  "files": [
+    {
+      "bytes": 3371,
+      "path": "source-plan.json",
+      "sha256": "95487f3ebefd091d39d3c8af326b2fa2f9728c6a29b7d5e249e2ecce9504afcf"
+    },
+    {
+      "bytes": 1004,
+      "path": "safe-cache-cleanup.json",
+      "sha256": "34ad1b921ce1df9070f63ee0c20fa768723d5a1333007b2c3c8b3527a1a4a494"
+    },
+    {
+      "bytes": 87703,
+      "path": "retained-prior-binary-inventory.json",
+      "sha256": "77ff5c235443af4d85eb9371c244bf17a156fa7a8b225d9354ffd1cb2565047a"
+    },
+    {
+      "bytes": 87909,
+      "path": "full-runtime-source-attestation.json",
+      "sha256": "8b597bb21bfbe04fdc1c8b3891cc70328c148d2e3c1ef5fb78e3d026310a94fa"
+    },
+    {
+      "bytes": 3623,
+      "path": "built-host-native-manifest.json",
+      "sha256": "86bed08f301030f3b0a6973c7e9ea2273d774fa7641576c64ef8c496bd17273b"
+    },
+    {
+      "bytes": 5415,
+      "path": "build-coverage-controls-receipt.json",
+      "sha256": "0a23d6d93efc57b221f3d98479d0a41738796a5e14963421405557d7b84da48f"
+    },
+    {
+      "bytes": 1003,
+      "path": "coverage-controls-summary.json",
+      "sha256": "370a5b5fe6248b383a5caba7ddcf118f330edabc9ecbfcfb9cc91745e0a1dad6"
+    },
+    {
+      "bytes": 23636,
+      "path": "zero-model-coverage-controls.log",
+      "sha256": "268fd595a90d7e7a22a45872adf53fa457da51cd9aa59855dfb1956477649da4"
+    },
+    {
+      "bytes": 357,
+      "path": "verify-built-host.log",
+      "sha256": "3f9ac113d79fc60e465e398341a0032c7965956d95f207f2790df7dbcaa2d6d3"
+    }
+  ],
+  "macRoot": "/Users/m1/builds/_artifacts/pureline-fixes-20261128/native-coverage-stage-972c73b-20261129/",
+  "runtimeSourceCommit": "972c73b3b4013394a46e474b702c4959d863ca78",
+  "schema": 1,
+  "xcresultsRetainedOnMac": [
+    "Build.xcresult",
+    "CoverageControls.xcresult"
+  ]
+}

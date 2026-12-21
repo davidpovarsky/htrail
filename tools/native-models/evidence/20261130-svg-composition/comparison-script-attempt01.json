@@ -1,0 +1,9 @@
+{
+  "candidateRuntimeUnchanged": true,
+  "exitCode": 1,
+  "expectedReferencesUnchanged": true,
+  "kind": "comparison-script metadata lookup failure, no candidate rerun",
+  "observedError": "KeyError: 'passed' at prior oracle assertion; correct retained schema key is synthetic64PassedUnderVersionedBrowserOracle",
+  "schema": 1,
+  "scriptSHA256": "a6a6b876065297256658e5c43a581262587e990fc12b608f4eb8eed63e301107"
+}

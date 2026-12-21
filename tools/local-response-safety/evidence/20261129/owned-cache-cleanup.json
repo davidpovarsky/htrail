@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "at": "2026-11-29T02:55:20.413406+00:00",
+  "before_free_bytes": 3362557952,
+  "planned": [
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/Build/Intermediates.noindex",
+      "allocated_bytes": 339996672,
+      "uid": 501,
+      "open_files": 0,
+      "reason": "owned inactive reproducible intermediate/cache; frozen Products and evidence preserved"
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeCoverage972c73b/ModuleCache.noindex",
+      "allocated_bytes": 84467712,
+      "uid": 501,
+      "open_files": 0,
+      "reason": "owned inactive reproducible intermediate/cache; frozen Products and evidence preserved"
+    }
+  ],
+  "product_files_before": 557,
+  "complete": true,
+  "after_free_bytes": 3791237120,
+  "product_files_unchanged": true,
+  "allocated_bytes_removed": 424464384
+}

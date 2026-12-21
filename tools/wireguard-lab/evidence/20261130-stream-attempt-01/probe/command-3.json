@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "{\"mode\": \"health\", \"curl_exit\": 0, \"http_status\": \"503\", \"bytes\": 230, \"sha256\": \"eec588bfd98d6554b87014a23356326450afa10fa1dd075c22fa980f369c5c8b\", \"headers\": {\"content-type\": \"application/json\"}, \"elapsed_seconds\": 3.1864255, \"error_bytes_discarded\": 0, \"verified\": false, \"health\": {\"coverage\": {\"ipv4\": \"filtered\", \"ipv6\": \"unsupported\"}, \"ready\": false, \"runtime_manifest\": \"4383324bf27a3827af3f07cb95ccd7ecf40a082d2c0ef3bc30c5662cb81078e4\", \"schema\": 1, \"timestamp\": 1796038654}}\n"
+}

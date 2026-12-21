@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "identity": "swiftdraw",
+  "repository": "https://github.com/swhitty/SwiftDraw.git",
+  "tag": "0.30.0",
+  "revision": "184372f0b9ca3f2b416e51e869ca93cfaed5c8a9",
+  "packageSHA256": "3305cba215aaedc531a1714530492fab28af9a4c27797109fd9a164a071072f1",
+  "reviewedSourceArchiveSHA256": "4670fc4193ff938e423d9307ae988ec77865707312b74bec6818121ba6c753aa",
+  "license": "Zlib",
+  "sourceModified": false,
+  "linkOwner": "ImageFilterCore",
+  "consumers": ["HTTrailiOS", "PacketTunnel", "ImageFilterRuntimeHost"]
+}

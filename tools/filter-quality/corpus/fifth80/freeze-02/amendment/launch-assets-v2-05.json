@@ -1,0 +1,9 @@
+{
+  "at_utc": "2026-11-29T03:56:43.570100+00:00",
+  "exit": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pureline-fifth80-existing-candidate-20261129-05.service; invocation ID: 95059feaaa6d4603a555a17edd1826e7\n",
+  "plan_sha256": "55e3da27f3e68de6c7d7368a1f55dc48a1c30c45b4fccf85242f197d11554ae5",
+  "models": 0,
+  "parent_grant": "Only already-captured same-seed ordered candidate2; no new query/subject/local crop"
+}

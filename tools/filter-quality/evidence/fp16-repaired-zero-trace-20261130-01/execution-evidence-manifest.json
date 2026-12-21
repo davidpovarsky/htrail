@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/execution-plan.json",
+      "destination": "execution-plan.json",
+      "bytes": 5520,
+      "sha256": "4b8fd6a33eeec9c4b6031959d0b520a6afffb4b23aa6383dad1b4988eddcc5c0"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/trace-dispatch.json",
+      "destination": "trace-dispatch.json",
+      "bytes": 2498,
+      "sha256": "b106f854af4e56b96642c629ce2659d16b0d70a7799f2008ee1afc58fcb60934"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/trace.stdout.log",
+      "destination": "trace.stdout.log",
+      "bytes": 338,
+      "sha256": "ad1f40e8c0bea06657074e59046dfbe24fdc918305cfad5f8ca4250b3ea4cacf"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/trace.stderr.log",
+      "destination": "trace.stderr.log",
+      "bytes": 361,
+      "sha256": "b1f4c20ded607f858aed5b69ca820dad8e93340fb38368529102e3a07cbf56c8"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/cleanup-receipt.json",
+      "destination": "cleanup-receipt.json",
+      "bytes": 1228,
+      "sha256": "0101b576cae4113d12bae555cc33b03c566a0c4d91dacfd6cf34c5aca3060fa3"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/receipt.json",
+      "destination": "trace-receipt.json",
+      "bytes": 91144,
+      "sha256": "01f3fad7523cd17ffc9379c61ab7d76d9f9739cf7f49074cdcbe28c3b50d5607"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/events.jsonl",
+      "destination": "trace-events.jsonl",
+      "bytes": 1264,
+      "sha256": "d2a0cc366e6d3b20993a5d9f073752391d5b9b1eda15d1c4407d9eb5a497eb8f"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/analysis-archive/analysis.json",
+      "destination": "retained-tensor-analysis.json",
+      "bytes": 30734,
+      "sha256": "1a0959f05c9ac3e2bd23e4fb531634678362a0d208d0c618f63b309afe5636c4"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/analysis-archive/raw-outputs.tar.gz",
+      "destination": "raw-outputs.tar.gz",
+      "bytes": 8268359,
+      "sha256": "ae7e2966973d78ae23df8f86e11e1990edb107cdfcba4f9cf21aefc0ca554cd8"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/archive-dispatch.json",
+      "destination": "archive-dispatch.json",
+      "bytes": 443,
+      "sha256": "2179ad3499103f8904bcae8829b34c525d176993c18f6443324515a043033a3e"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/archive.stdout.log",
+      "destination": "archive.stdout.log",
+      "bytes": 2059,
+      "sha256": "715a4a507039e083b046e01c14bb6ed2f80189e12314ee69be09551e4c4dc497"
+    },
+    {
+      "source": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/archive.stderr.log",
+      "destination": "archive.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "effective_graph_retained_in_place": {
+    "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-repaired-trace-20261130-01/zero-trace/effective-optimized.onnx",
+    "sha256": "0646675b238d161fa2badaf29a7e6116c6f691a9684c4ffcd5ac18ecbb3be84a",
+    "bytes": 86167794,
+    "from_this_same_session": true
+  }
+}

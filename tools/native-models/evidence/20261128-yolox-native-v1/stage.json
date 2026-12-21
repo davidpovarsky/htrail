@@ -1,0 +1,36 @@
+{
+  "source_state": "verified-local-experiment",
+  "base_source_commit": "168dfed8b72bce5a0d9b969759a9ea035a7f8627",
+  "verified_base_ios_files": 76,
+  "files": [
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCandidateReplayTests.swift",
+      "sha256": "31ea7866b2f08f80992cdc7a8a49c75e72066551b9dcba23662910fe301de7ab"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXContractTests.swift",
+      "sha256": "4e0693d9827b8baf81756d331b81b7a0f9085320725ec71dd39f4e4b76c708a5"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXCore.swift",
+      "sha256": "a59de80b1eb82f8a8dd89cd2ceeddeccf4992f844edd75fadd65667b43cedcea"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXExperimentSupport.swift",
+      "sha256": "5d48e23fe5f72152aee4b55e04e385ab99e3d718c010b60006933a585f8419c8"
+    },
+    {
+      "path": "iosapp/RuntimeTests/NativeYOLOXReferenceParity.swift",
+      "sha256": "762f3a4b4d841c04e0d6d449351ec72451ff25f82b754a19b691f5ea041f918a"
+    },
+    {
+      "path": "iosapp/project.yml",
+      "sha256": "0dbb9bd4157b65ab6090f92dedf603d2bd9b999c0426a72999ee8855519c0924"
+    }
+  ],
+  "source_attestation_sha256": "f510ab8c2e8330e8f5fc968c281e448f479b711c7c7868b84450822a4c255b97",
+  "free_before": 16523038720,
+  "staged_utc": "2026-11-28T23:12:10.023519+00:00",
+  "inference_calls": 0,
+  "product_activated": false
+}

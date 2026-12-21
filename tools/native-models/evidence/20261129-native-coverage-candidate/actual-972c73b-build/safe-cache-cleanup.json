@@ -1,0 +1,33 @@
+{
+  "allocatedBytesRemoved": 422854656,
+  "completed": true,
+  "freeAfter": 2170769408,
+  "freeBefore": 1742868480,
+  "paths": [
+    {
+      "allocatedBytes": 338386944,
+      "openFiles": 0,
+      "owner": 501,
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeObserver58c97e/Build/Intermediates.noindex",
+      "reason": "inactive Pureline-owned reproducible compiler intermediates/cache; compiled products retained"
+    },
+    {
+      "allocatedBytes": 84467712,
+      "openFiles": 0,
+      "owner": 501,
+      "path": "/Users/m1/caches/DerivedData/pureline-wireguard-20261127/NativeObserver58c97e/ModuleCache.noindex",
+      "reason": "inactive Pureline-owned reproducible compiler intermediates/cache; compiled products retained"
+    }
+  ],
+  "retained": [
+    "NativeObserver Build/Products",
+    "all xcresults/evidence",
+    "all SourcePackages",
+    "Full",
+    "sources",
+    "models",
+    "signing"
+  ],
+  "schema": 1,
+  "utc": "2026-11-29T02:04:06.687007+00:00"
+}

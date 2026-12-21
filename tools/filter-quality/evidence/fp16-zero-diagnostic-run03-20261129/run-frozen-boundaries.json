@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "selected": [
+    {
+      "name": "/visual/trunk/stem/stem.2/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        80,
+        64,
+        64
+      ],
+      "bytes": 1310720,
+      "producer": "/visual/trunk/stem/stem.2/act/Mul_1",
+      "op_type": "Mul",
+      "topological_index": 246,
+      "selection_reason": "stem"
+    },
+    {
+      "name": "/visual/trunk/stages.0/blocks/blocks.3/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        80,
+        64,
+        64
+      ],
+      "bytes": 655360,
+      "producer": "/visual/trunk/stages.0/blocks/blocks.3/Add",
+      "op_type": "Add",
+      "topological_index": 299,
+      "selection_reason": "stage-0"
+    },
+    {
+      "name": "/visual/trunk/stages.1/blocks/blocks.11/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        160,
+        32,
+        32
+      ],
+      "bytes": 327680,
+      "producer": "/visual/trunk/stages.1/blocks/blocks.11/Add",
+      "op_type": "Add",
+      "topological_index": 471,
+      "selection_reason": "stage-1"
+    },
+    {
+      "name": "/visual/trunk/stages.2/blocks/blocks.23/Add_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        320,
+        16,
+        16
+      ],
+      "bytes": 163840,
+      "producer": "/visual/trunk/stages.2/blocks/blocks.23/Add",
+      "op_type": "Add",
+      "topological_index": 809,
+      "selection_reason": "stage-2"
+    },
+    {
+      "name": "/visual/trunk/stages.3/blocks/blocks.3/Add_1_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        640,
+        8,
+        8
+      ],
+      "bytes": 81920,
+      "producer": "/visual/trunk/stages.3/blocks/blocks.3/Add_1",
+      "op_type": "Add",
+      "topological_index": 1100,
+      "selection_reason": "stage-3"
+    },
+    {
+      "name": "/visual/trunk/final_conv/act/Mul_1_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1280,
+        8,
+        8
+      ],
+      "bytes": 327680,
+      "producer": "/visual/trunk/final_conv/act/Mul_1",
+      "op_type": "Mul",
+      "topological_index": 1117,
+      "selection_reason": "final-convolution"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "/visual/trunk/head/fc/Gemm",
+      "op_type": "Gemm",
+      "topological_index": 1122,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp16_node",
+      "op_type": "Cast",
+      "topological_index": 1123,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "/visual/trunk/head/fc/Gemm_output_0_cast_to_fp32_node",
+      "op_type": "Cast",
+      "topological_index": 1125,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/ReduceL2_output_0_cast_to_fp16",
+      "dtype": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 4,
+      "producer": "/ReduceL2",
+      "op_type": "ReduceL2",
+      "topological_index": 1126,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/ReduceL2_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 2,
+      "producer": "/ReduceL2_output_0_cast_to_fp16_node",
+      "op_type": "Cast",
+      "topological_index": 1127,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/Clip_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        1
+      ],
+      "bytes": 2,
+      "producer": "/Clip",
+      "op_type": "Clip",
+      "topological_index": 1128,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "/Expand_output_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/Expand",
+      "op_type": "Expand",
+      "topological_index": 1129,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "graph_output_cast_0",
+      "dtype": 10,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 1024,
+      "producer": "/Div",
+      "op_type": "Div",
+      "topological_index": 1130,
+      "selection_reason": "final-normalization-dependency"
+    },
+    {
+      "name": "embedding",
+      "dtype": 1,
+      "shape": [
+        1,
+        512
+      ],
+      "bytes": 2048,
+      "producer": "graph_output_cast0",
+      "op_type": "Cast",
+      "topological_index": 1131,
+      "selection_reason": "final-normalization-dependency"
+    }
+  ],
+  "total_bytes": 2876424,
+  "selection_before_any_forward": true,
+  "omitted_architecture_scopes": [],
+  "scope": "Architecture endpoints and terminal normalization, not exhaustive earliest-node proof."
+}

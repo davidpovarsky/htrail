@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "utc": "2026-11-29T00:07:29.176726+00:00",
+  "base_commit": "1881ba1823ff5a8e5e5d1e58f5472365cbfcbb8f",
+  "source_sha256": "66050b8a692f64fbc48658cad1ba96b1e4871ca490c8aa9f37b1050c922278d6",
+  "functions_ast_identical": [
+    "require",
+    "utc",
+    "sha",
+    "write_json",
+    "verify",
+    "output_summary",
+    "floating_descriptor",
+    "bounded_outputs",
+    "architecture_scope",
+    "choose_boundaries",
+    "graph_core_sha",
+    "static_graph_audit",
+    "load_session",
+    "instrument_graph",
+    "run_phase",
+    "main"
+  ],
+  "run_phase_only_added_statement": "record[tooling] = bootstrap_graph_tooling(plan)",
+  "new_functions": [
+    "dependency_inventory",
+    "bootstrap_graph_tooling"
+  ],
+  "model_sessions": 0,
+  "model_calls": 0
+}

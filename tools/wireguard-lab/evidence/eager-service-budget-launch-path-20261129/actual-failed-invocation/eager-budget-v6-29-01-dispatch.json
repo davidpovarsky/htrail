@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "launched_utc": "2026-11-29T03:56:12.627231+00:00",
+  "wrapper": "/mnt/development/projects/pureline-throughput-lab-20261128/launch_eager_matrix_20261129.py",
+  "wrapper_sha256": "1d8612fa2620b3cf74a934c88c05a9f54a4cbd85ec45de5da3644318e27bb0c0",
+  "wrapper_pid": 3053690,
+  "returncode_at_observation": null,
+  "log": "/mnt/development/projects/pureline-throughput-lab-20261128/launch-eager-budget-v6-29-01-wrapper.log",
+  "source_commit": "079f3adf277f123d00b2cdf5c18ffc3ef3cd7134",
+  "runtime_identity": "acb08ea98d8d8406ed6f27ee25f16e4e7d37b8a2cd19cf90a409c2d87e8c8867",
+  "approved_plan_sha256": "922e963bf1a6d4b5f5143846c2a6df529b7c22b616fa538bbb01f9e21cb7edb2",
+  "approved_cpu_slot": "root-oracle-eager-matrix-20261129-01"
+}

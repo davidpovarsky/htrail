@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "source_context": "Published project source a56c74b68bc00aba72cad2eefd03e63391ca3609; production unchanged",
+  "observations": {
+    "oracle": {
+      "schema": 1,
+      "at": "2026-12-02T18:32:31.553373+00:00",
+      "kind": "read-only production service and cgroup liveness observation",
+      "unit": "pureline-poc.service",
+      "uid": 1002,
+      "architecture": "aarch64",
+      "systemd": {
+        "MainPID": "2463669",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainStartTimestamp": "Wed 2026-12-02 07:00:01 UTC",
+        "ExecMainStartTimestampMonotonic": "7721873181112",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/system.slice/pureline-poc.service",
+        "MemoryCurrent": "706064384",
+        "MemoryPeak": "905146368",
+        "MemorySwapCurrent": "65536",
+        "EffectiveCPUs": "0-1",
+        "TasksCurrent": "7",
+        "CPUQuotaPerSecUSec": "1.500000s",
+        "CPUQuotaPeriodUSec": "infinity",
+        "AllowedCPUs": "",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "2147483648",
+        "MemorySwapMax": "infinity",
+        "TasksMax": "128",
+        "Id": "pureline-poc.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "ActiveEnterTimestamp": "Wed 2026-12-02 07:00:01 UTC"
+      },
+      "process": {
+        "pid": 2463669,
+        "cgroup": "0::/system.slice/pureline-poc.service",
+        "comm": "mitmdump"
+      },
+      "cgroup": {
+        "cpu.max": "150000 100000",
+        "cpu.stat": "usage_usec 12803908\nuser_usec 9889379\nsystem_usec 2914528\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 13424\nnr_throttled 6\nthrottled_usec 35242\nnr_bursts 0\nburst_usec 0",
+        "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=3218983\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2833248",
+        "cpuset.cpus.effective": "0-1",
+        "memory.max": "2147483648",
+        "memory.high": "max",
+        "memory.current": "706064384",
+        "memory.peak": "905146368",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.events.local": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=138374\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=91032",
+        "memory.swap.max": "max",
+        "memory.swap.current": "65536",
+        "memory.swap.peak": "65536",
+        "memory.swap.events": "high 0\nmax 0\nfail 0",
+        "pids.max": "128",
+        "pids.current": "7",
+        "pids.events": "max 0",
+        "io.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=45708868\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=45546486"
+      },
+      "host_pressure": {
+        "cpu": "some avg10=3.01 avg60=4.05 avg300=5.11 total=110871733907\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=7692779054\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6177527237",
+        "io": "some avg10=0.00 avg60=0.01 avg300=0.06 total=68739868954\nfull avg10=0.00 avg60=0.00 avg300=0.05 total=48633190589"
+      },
+      "host_memory": {
+        "MemTotal": "12213564 kB",
+        "MemAvailable": "2233860 kB",
+        "SwapTotal": "4194300 kB",
+        "SwapFree": "520 kB"
+      },
+      "scope": {
+        "service_changed": false,
+        "model_calls": 0,
+        "network_qualification_requests": 0,
+        "elevation": false,
+        "sentinel_enabled_on_oracle": false,
+        "performance_acceptance_claim": false
+      }
+    },
+    "google": {
+      "at": "2026-12-02T18:32:30.444405+00:00",
+      "uid": 999,
+      "path": "/mnt/development/projects/agent-workspaces/pureline-network-lab-20261202-convcab85",
+      "filesystem_size_bytes": 258906374144,
+      "free_bytes": 2456002560,
+      "available_bytes": 2439225344,
+      "memory": {
+        "MemAvailable": "14045720 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "read_only": true
+    }
+  },
+  "route": {
+    "oracle": "Remote Desktop Commander, existing authorized device 90c59e84-e301-46bd-b02f-bcd886ea1699, unprivileged UID 1002",
+    "google": "Existing SentinelX Google route, sudo false, UID 999"
+  },
+  "interpretation": {
+    "oracle_liveness": "Active/running, retained PID/start, no restarts. This is service/cgroup liveness only.",
+    "pressure": "Service cgroup CPU/memory/IO PSI averages are zero. Host CPU some PSI is nonzero; host memory PSI averages are zero. Host swap is nearly full, while this service holds only 65536 bytes in swap.",
+    "envelope_difference": "Production memory.swap.max is max; the prior capacity lab enforced memory.swap.max=0. Preserve this distinction.",
+    "limits": "No model calls, request-based browsing qualification, service mutation, elevation on Oracle, large-object hashing, archive operations or cleanup. No new incident inferred solely from one host-swap snapshot."
+  }
+}

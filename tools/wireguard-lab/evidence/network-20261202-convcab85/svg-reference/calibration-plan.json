@@ -1,0 +1,100 @@
+{
+  "fixtures": [
+    {
+      "label": "clipped-region",
+      "sha256": "96db55f527ed4f3f3795e6875d9652c1e30db082ae6d24e6ed53b906a1f56485",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/clipped-region.svg"
+    },
+    {
+      "label": "evenodd-path",
+      "sha256": "1482b5dbbabc43c5a9cc4b7b06f54de0bc7919e6388559e12b48822479ac2446",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/evenodd-path.svg"
+    },
+    {
+      "label": "inherited-fill",
+      "sha256": "563f1fdf9f34137bd031e94f22b8dd3d4e3c3562737125344f198bafa5e28df8",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/inherited-fill.svg"
+    },
+    {
+      "label": "multiple-shapes",
+      "sha256": "efa778e5dcff16767ad27d3e1f659d788ee29adbb3c831017c91c0a1c5ac12c9",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/multiple-shapes.svg"
+    },
+    {
+      "label": "shared-mask",
+      "sha256": "2f7003992f65ce199ed61c021f20accbfc9b39f2e829c2f9f35c7dcabb08220a",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/shared-mask.svg"
+    },
+    {
+      "label": "translated-shape",
+      "sha256": "1408ab8bc2c3a0671fbd0ed9cf9f58f72cca28056e17ba87f795a3cbcd7baf16",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/translated-shape.svg"
+    },
+    {
+      "label": "white-rectangle",
+      "sha256": "1f1805a912ac0dd3677c0dc7cdc1ee030bf74071a4d1006055cc07c97258a4f8",
+      "width": 96,
+      "height": 64,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/white-rectangle.svg"
+    },
+    {
+      "label": "wikimedia-white-mask",
+      "sha256": "0c2aa872dd39b943efde8b4e444bd7c627e5ab740684356046bbb8a2248b57cd",
+      "width": 89,
+      "height": 28,
+      "mime": "image/svg+xml",
+      "background": "white",
+      "repeats": 2,
+      "sizing": "svg-viewport",
+      "retainPixels": true,
+      "path": "/Users/m1/builds/pureline-network-google-20261201-conv2167/svg-mask-reference-20261202-convcab85/wikimedia-white-mask.svg"
+    }
+  ]
+}

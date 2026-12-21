@@ -1,0 +1,12 @@
+{
+  "controls_executed": false,
+  "findings": [
+    "Child journal parse error could skip known PID cleanup and terminal receipt.",
+    "Child publication gap could leave unjournaled dummy after leader reaped.",
+    "Failure diagnosis needed fixed code/bounded traceback.",
+    "Retention bound needed measured aggregate bytes."
+  ],
+  "prior_unexecuted_plan_sha256": "75f6d2429645d115fc122d8585cb763bcb175196ff51782ed32ea75c64e9e5b2",
+  "resolution": "Version2 watchdog retains trusted identities, bounded independent reserved-group census and exact subreaper cleanup, leader-last reap, sticky errors, measured retention; source/controls remain unchanged.",
+  "schema": 1
+}

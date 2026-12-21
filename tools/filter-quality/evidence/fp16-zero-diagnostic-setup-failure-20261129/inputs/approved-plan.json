@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "prepared_for_review_only": false,
+  "source_preparation_head": "a3091733b3caaf2b0646e907571093d3e74e1482",
+  "source_worktree": "/mnt/development/projects/pureline-performance-v5-20261128",
+  "script_sha256": "fb00af525e4699e46f7f92d916e3e2e72959475668cf5de755abaf53d04023e8",
+  "maximum_model_sessions": 3,
+  "maximum_forwards": 3,
+  "maximum_selected_output_bytes": 16777216,
+  "maximum_selected_outputs": 16,
+  "runtime_manifest": "/srv/pureline-poc/models/runtime-manifest-fully-official.json",
+  "file_proofs": [
+    {
+      "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/runtime_contract.py",
+      "bytes": 1166,
+      "sha256": "11d20dfda902910d0db24ae35b2e08a0b483919259d6c622b908779054498a2e"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/runtime-contract.json",
+      "bytes": 6037,
+      "sha256": "78d496d76a65a2a4c582e9fa0bf61b500e37da413bbb6e1fcdc3d8ad15fb041a"
+    },
+    {
+      "path": "/mnt/development/projects/pureline-performance-v5-20261128/tools/filter-quality/run_v5_continuation.py",
+      "bytes": 8053,
+      "sha256": "a8ef999a2f1fe2cc415bcc8fade434656dd07aece6d2f336c63b84a08ec68040"
+    },
+    {
+      "path": "/srv/pureline-poc/source/CrossPlatformImageFilter/src/local_image_filter/inference/onnx_session.py",
+      "bytes": 5978,
+      "sha256": "a31512b78666ab7ce6cd3cc5dd5417e6be539edd5e2e131fd682f24726c8467c"
+    },
+    {
+      "path": "/srv/pureline-poc/models/runtime-manifest-fully-official.json",
+      "bytes": 5750,
+      "sha256": "afd305910f8952169e515cb18e25d9b550636eff1c8b222a2d6ed9aec355fd3b"
+    },
+    {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/candidate-gelu-fp32-audit.json",
+      "bytes": 29296,
+      "sha256": "1dfbae01cb5ef8587de794e3eda5d8055223dda74ca9fed6ef14acd45e0c1cfd"
+    }
+  ],
+  "models": {
+    "fp32": {
+      "path": "/srv/pureline-poc/models/official_mobileclip2_s2_image_encoder.onnx",
+      "sha256": "f1502d3980e31bbb99fdf1f81e23598a6f4267ca4fc451f1a889eb709444996f",
+      "bytes": 143048878
+    },
+    "candidate": {
+      "path": "/srv/pureline-poc/quality-20261128/cpu-fp16-gelu-v2-qualification-20261128/official-image-mixed-fp16-gelu-fp32-v2.onnx",
+      "bytes": 86272413,
+      "sha256": "5ed93c72b5ea5a5dfb5dac52de68bb8a680b047a5223ad0ea4eefbde2b777a69"
+    }
+  },
+  "gelu_audit_sha256": "1dfbae01cb5ef8587de794e3eda5d8055223dda74ca9fed6ef14acd45e0c1cfd",
+  "input": {
+    "kind": "all-zero",
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "dtype": "float32",
+    "bytes": 786432,
+    "sha256": "599c1bb5ffd4b87229a81958f33f1060821cd01cd7aa7ccafa0d862f4522f3f6"
+  },
+  "output_dir": "/srv/pureline-poc/quality-20261128/cpu-fp16-zero-diagnostic-20261128-01",
+  "cgroup": {
+    "unit": "pureline-fp16-zero-diagnostic-20261128-01",
+    "uid": 1002,
+    "gid": 1002,
+    "user": "chatgpt-agent",
+    "CPUQuota": "100%",
+    "MemoryHigh": "768M",
+    "MemoryMax": "1G",
+    "OOMScoreAdjust": 700,
+    "OOMPolicy": "stop",
+    "TasksMax": 128,
+    "RuntimeMaxSec": 120
+  },
+  "supervisor_timeout_seconds": 115,
+  "phase_timeout_seconds": 35,
+  "phase_order": [
+    "static",
+    "fp32",
+    "candidate",
+    "instrumented"
+  ],
+  "third_phase_condition": "Candidate zero output is nonfinite or has zero norm; original zero output is valid.",
+  "no_retry": true,
+  "scope": {
+    "image_calls": 0,
+    "fresh34_run": false,
+    "prompt_or_policy_evaluation": false,
+    "precision_variant_change": false,
+    "active_environment_mutation": false,
+    "production_activation": false,
+    "output_declarations_only_instrumentation": true,
+    "final_byte_identity_required_for_causal_trace": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-29T04:05:59.087068+00:00",
+  "finished_utc": "2026-11-29T04:06:02.586235+00:00",
+  "source_sha256": "2c99de4b33b123b8a09604d50591b61b8d2331ec17b9c7bfd039be17526232c0",
+  "manifest_sha256": "925bf84dd809897981d0b6836f3cbdb993f9dd10886ba64c37f07622245103f0",
+  "first_manifest_sha256": "ebc282b7ebddf8acd6d75e77d8549bad6e9bbf5e8096b4bcbe13835feafeab51",
+  "amendment_sha256": "6efd5524fb19a0278d55dc959d7e3e4078eda3d084880ad4eb79f61d890f80d2",
+  "counts": {
+    "allow": 40,
+    "block": 40
+  },
+  "strata": {
+    "allow-portrait": 9,
+    "allow-fullbody": 5,
+    "allow-group": 6,
+    "allow-illustration": 6,
+    "allow-nature": 7,
+    "allow-object": 7,
+    "block-portrait": 9,
+    "block-fullbody": 7,
+    "block-group": 10,
+    "block-illustration": 10,
+    "block-complex-scene": 4
+  },
+  "input_bytes": 14646457,
+  "other79_case_records_identical": true,
+  "all80_input_hashes_reverified": true,
+  "known_Fred_decode_reused_from_QA_sha256": "ab915388ce87621cb704c2bbe11a4263dcb3acb7227c1034794ec036dc8791f9",
+  "model_imports_or_calls": 0,
+  "image_decode_or_render_calls": 0,
+  "network_calls": 0,
+  "new_source_searches": 0,
+  "inference_authorized": false,
+  "passed": true
+}

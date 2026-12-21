@@ -1,0 +1,182 @@
+"""Explicit transport coverage policy for Pureline's image-filtering tunnel.
+
+Unknown TCP/UDP/QUIC protocols are denied before forwarding; they cannot silently
+bypass image inspection. HTTP/3 remains an explicit deployment choice. TCP mode
+uses mitmproxy's native QUIC suppression and removes future H3 advertisements.
+It does not disable TLS validation, forward pinned connections, or alter images.
+"""
+from collections import Counter
+import hashlib
+import importlib.metadata
+import os
+from pathlib import Path
+import struct
+from mitmproxy import ctx, exceptions
+from mitmproxy.proxy import commands, events, layer
+from mitmproxy.proxy.layers import TCPLayer, UDPLayer, RawQuicLayer
+from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
+from mitmproxy.net.dns import https_records, types
+from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
+
+EXPECTED_SOURCES = {
+    "addons/next_layer.py": "b1d73d92b4c43c93956131bbf0ef0c05a36b668809dbe5035d76a9421394530d",
+    "addons/strip_dns_https_records.py": "a9fdf7989ae579b2c8d114afb3e7f0386c3833eeeccbdd9763c830322d8a2e01",
+    "proxy/layers/quic/_stream_layers.py": "98fb9b4efd457413c2d52704a3d94ed8e371a6acc4bc79fe285670f474c0a37c",
+    "proxy/layer.py": "c45454046edfdf03a62642405857fbf48d309c9cd1112e5d0f605cf6ccc79a13",
+}
+
+
+def verify_transport_source():
+    import mitmproxy
+    root = Path(mitmproxy.__file__).resolve().parent
+    return importlib.metadata.version("mitmproxy") == "12.2.3" and all(
+        hashlib.sha256((root / path).read_bytes()).hexdigest() == expected
+        for path, expected in EXPECTED_SOURCES.items())
+
+
+class DeniedDatagramLayer(layer.Layer):
+    def _handle_event(self, event):
+        if isinstance(event, (events.Start, events.DataReceived)):
+            yield commands.CloseConnection(self.context.client)
+            if self.context.server.connected:
+                yield commands.CloseConnection(self.context.server)
+
+
+class DeniedStreamLayer(DeniedDatagramLayer):
+    """Reject raw TCP before its selected forwarding layer consumes any bytes."""
+
+
+class PurelineNetworkPolicy:
+    def __init__(self):
+        self.counts = Counter()
+
+    def load(self, loader):
+        if not verify_transport_source() or not verify_fallback_source():
+            raise SystemExit(78)
+        loader.add_option("pureline_http3_mode", str, os.environ.get("PURELINE_HTTP3_MODE", "auto"),
+                          "auto inspects supported HTTP/3; tcp suppresses QUIC and clears H3 advertisements.",
+                          choices=["auto", "tcp"])
+        loader.add_option("pureline_ipv6_dns", str, "unchanged",
+                          "blocked removes IPv6 DNS answers only when client containment is separately enforced.",
+                          choices=["unchanged", "blocked"])
+        loader.add_option("pureline_quic_fast_reject", bool, True,
+                          "In TCP mode, reject valid QUIC-v1 Initial packets immediately with CONNECTION_REFUSED.")
+
+    def configure(self, updated):
+        if "pureline_http3_mode" in updated:
+            ctx.options.update(http3=ctx.options.pureline_http3_mode == "auto")
+        if updated & {"ssl_insecure", "ignore_hosts", "allow_hosts", "udp_hosts", "tcp_hosts", "http3", "pureline_http3_mode"}:
+            self._validate()
+
+    def running(self):
+        try:
+            self._validate()
+        except exceptions.OptionsError:
+            ctx.master.shutdown()
+            raise
+
+    @staticmethod
+    def _validate():
+        if ctx.options.ssl_insecure:
+            raise exceptions.OptionsError("Pureline requires upstream certificate verification")
+        if ctx.options.ignore_hosts or ctx.options.allow_hosts or ctx.options.udp_hosts or ctx.options.tcp_hosts:
+            raise exceptions.OptionsError("Pureline filtering must not allow transport bypass options")
+        if ctx.options.pureline_http3_mode == "tcp" and ctx.options.http3:
+            raise exceptions.OptionsError("Pureline TCP mode requires http3=false")
+        if ctx.options.pureline_http3_mode == "auto" and not ctx.options.http3:
+            raise exceptions.OptionsError("Pureline automatic mode requires http3=true")
+
+    def next_layer(self, nextlayer):
+        # ScriptLoader precedes the built-in NextLayer in 12.2.3. Invoke that
+        # reviewed selector first; its ordinary later hook sees layer != None
+        # and returns. Merely checking .layer here silently missed raw traffic.
+        if nextlayer.layer is None:
+            selector = ctx.master.addons.get("nextlayer")
+            if selector is None:
+                nextlayer.layer = DeniedDatagramLayer(nextlayer.context)
+                self.counts["selector_unavailable_denied"] += 1
+                return
+            selector.next_layer(nextlayer)
+        if (ctx.options.pureline_http3_mode == "tcp" and ctx.options.pureline_quic_fast_reject
+                and isinstance(nextlayer.layer, (ClientQuicLayer, ServerQuicLayer))):
+            nextlayer.layer = RefuseQuicLayer(nextlayer.context)
+            self.counts["quic_tcp_fallback_selected"] += 1
+            return
+        # A selected layer has not consumed any bytes until all hooks return.
+        if isinstance(nextlayer.layer, TCPLayer):
+            nextlayer.layer = DeniedStreamLayer(nextlayer.context)
+            self.counts["unsupported_stream_denied"] += 1
+            telemetry = ctx.master.addons.get("transportdiagnostics")
+            if telemetry is not None:
+                telemetry.mark("policy_decision", transport="tcp", stage="connect", category="unsupported_stream_denied")
+            return
+        if isinstance(nextlayer.layer, (UDPLayer, RawQuicLayer)):
+            nextlayer.layer = DeniedDatagramLayer(nextlayer.context)
+            self.counts["unsupported_datagram_denied"] += 1
+            telemetry = ctx.master.addons.get("transportdiagnostics")
+            if telemetry is not None:
+                telemetry.mark("policy_decision", transport="udp", stage="connect", category="unsupported_datagram_denied")
+
+    def responseheaders(self, flow):
+        if ctx.options.pureline_http3_mode == "tcp" and flow.response is not None:
+            if "alt-svc" in flow.response.headers:
+                self.counts["alt_svc_cleared"] += 1
+            # 'clear' invalidates previously cached alternatives as defined by
+            # RFC7838. Omitting the header alone does not clear old cache state.
+            flow.response.headers["Alt-Svc"] = "clear"
+
+    def dns_response(self, flow):
+        response = flow.response
+        if response is None:
+            return
+        changed = False
+        https_seen = False
+        for field in ("answers", "additionals"):
+            records = getattr(response, field, [])
+            kept = []
+            for record in records:
+                if record.type == types.AAAA and ctx.options.pureline_ipv6_dns == "blocked":
+                    self.counts["ipv6_dns_answer_removed"] += 1
+                    changed = True
+                    continue
+                if record.type == types.HTTPS and ctx.options.pureline_http3_mode == "tcp":
+                    https_seen = True
+                    # Native mitmproxy strips h3 ALPN when http3=false. Check
+                    # the remaining SVCB parameters as well: an H3-only record
+                    # with no-default-alpn is unusable, so remove that record.
+                    try:
+                        svc = https_records.unpack(record.data)
+                        alpns = record.https_alpn
+                        remaining = tuple(a for a in (alpns or ()) if a != b"h3" and not a.startswith(b"h3-"))
+                        mandatory = svc.params.get(0, b"")
+                        if len(mandatory) % 2:
+                            raise ValueError("invalid mandatory list")
+                        missing_required = any(int.from_bytes(mandatory[i:i+2], "big") not in svc.params
+                                               for i in range(0, len(mandatory), 2))
+                        if missing_required or (b"\x00\x01" in [mandatory[i:i+2] for i in range(0, len(mandatory), 2)] and not remaining):
+                            self.counts["unusable_https_record_removed"] += 1
+                            changed = True
+                            continue
+                        if 2 in svc.params and not remaining:  # no-default-alpn
+                            self.counts["unusable_https_record_removed"] += 1
+                            changed = True
+                            continue
+                        if alpns is not None and remaining != alpns:
+                            record.https_alpn = remaining or None
+                            self.counts["h3_dns_advertisement_removed"] += 1
+                            changed = True
+                    except (ValueError, IndexError, KeyError, struct.error):
+                        # A malformed HTTPS record is not a valid advertisement.
+                        self.counts["invalid_https_record_removed"] += 1
+                        changed = True
+                        continue
+                kept.append(record)
+            setattr(response, field, kept)
+        if changed or https_seen:
+            # mitmproxy 12.2.3 stores the three DNS Z/AD/CD bits in `reserved`.
+            # Native ECH/H3 processing can have changed an HTTPS record before
+            # this hook. Never assert DNSSEC authentication on modified data.
+            response.reserved &= ~0b010
+
+
+addons = [PurelineNetworkPolicy()]

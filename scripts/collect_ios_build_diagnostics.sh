@@ -10,6 +10,11 @@ SCHEME="${SCHEME:-HTTrailiOS}"
 
 mkdir -p "$DIAG_DIR"
 
+# Preserve exact source identities even when preparation fails before Xcode runs.
+# The diagnostic command reports failure but does not weaken any build gate.
+python3 "$ROOT_DIR/scripts/pureline_native_assets.py" inspect-raw --repo-root "$ROOT_DIR" \
+  > "$DIAG_DIR/native-source-identity.json" 2> "$DIAG_DIR/native-source-identity.stderr.txt" || true
+
 {
   echo "Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "Commit: ${GITHUB_SHA:-unknown}"
@@ -19,6 +24,16 @@ mkdir -p "$DIAG_DIR"
   swift --version || true
   xcodegen --version || true
 } > "$DIAG_DIR/toolchain.txt" 2>&1
+
+
+# The composition receipt retains the fresh conversion inventory and weight guard
+# even if the immutable source check fails before Vendor models can be staged.
+MODEL_CACHE="${IMAGE_FILTER_MODEL_CACHE:-$ROOT_DIR/.model-cache}"
+for receipt in "$MODEL_CACHE"/native-source-composition.*; do
+  if [ -f "$receipt" ] && [ ! -L "$receipt" ]; then
+    cp "$receipt" "$DIAG_DIR/"
+  fi
+done
 
 xcodebuild -list -project "$PROJECT" > "$DIAG_DIR/xcodebuild-list.txt" 2>&1 || true
 xcodebuild -showdestinations -project "$PROJECT" -scheme "$SCHEME" > "$DIAG_DIR/show-destinations.txt" 2>&1 || true

@@ -1,0 +1,234 @@
+htrail @ 3080871a39489ce7f2c0ca4d6356991640788a90
+.github/
+  workflows/
+    build-ios-testflight.yml
+    build-ios-unsigned.yml
+    deploy.yml
+    live-activity-bridge.yml
+    pages.yml
+.serena/
+  .gitignore
+  project.yml
+branding/
+  icon-1024.png
+  logo-preview.png
+  logo.svg
+docs/
+  superpowers/
+    plans/
+      2026-06-20-bonjour-capture-to-mac.md
+      2026-06-20-capture-sessions.md
+      2026-06-21-byo-ca-bonjour-capture.md
+      2026-06-22-localization-appstore-release.md
+    specs/
+      2026-06-20-bonjour-capture-to-mac-design.md
+      2026-06-20-capture-sessions-design.md
+      2026-06-21-byo-ca-bonjour-capture-design.md
+  DEPLOY.md
+  ui-prompt.md
+ios/
+  README.md
+iosapp/
+  PacketTunnel/
+    Info.plist
+    PacketTunnel.entitlements
+    PacketTunnelProvider.swift
+  Sources/
+    Assets.xcassets/
+      AppIcon.appiconset/
+        Contents.json
+        icon-1024.png
+      Contents.json
+    App.swift
+    CaptureSetupGateView.swift
+    CaptureView.swift
+    ComposeView.swift
+    RealtimeView.swift
+    RulesView.swift
+    SetupView.swift
+    VPNController.swift
+    WebPreview.swift
+  CLAUDE.md
+  HTTrailiOS.entitlements
+  Info.plist
+  project.yml
+Resources/
+  Assets.xcassets/
+    AppIcon.appiconset/
+      Contents.json
+      icon_128x128.png
+      icon_128x128@2x.png
+      icon_16x16.png
+      icon_16x16@2x.png
+      icon_256x256.png
+      icon_256x256@2x.png
+      icon_32x32.png
+      icon_32x32@2x.png
+      icon_512x512.png
+      icon_512x512@2x.png
+  Fonts/
+    JetBrainsMono.ttf
+  Localizations/
+    ar.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    bn.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    en.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    es.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    fr.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    hi.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    pt-BR.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    ru.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    th.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    ur.lproj/
+      InfoPlist.strings
+      Localizable.strings
+    zh-Hans.lproj/
+      InfoPlist.strings
+      Localizable.strings
+  AppIcon.icns
+  HTTrail.mas.appstore.entitlements
+  HTTrail.mas.entitlements
+  Info.plist
+scripts/
+  build_unsigned_ios.sh
+  collect_ios_build_diagnostics.sh
+  make_app.sh
+  make_icons.sh
+  make_mas.sh
+  validate-project-board.sh
+site/
+  assets/
+    icon-1024.png
+    logo.svg
+    og-image.png
+  .nojekyll
+  404.html
+  index.html
+  index.th.html
+  privacy.html
+  privacy.th.html
+  robots.txt
+  styles.css
+  terms.html
+  terms.th.html
+Sources/
+  HTTrail/
+    Views/
+      CaptureView.swift
+      ComposeView.swift
+      HTMLPreview.swift
+      RealtimeView.swift
+      RootView.swift
+      RulesView.swift
+    HTTrailApp.swift
+  HTTrailCore/
+    APIClient/
+      BodyEncoding.swift
+      CodeGenerator.swift
+      CurlConverter.swift
+      Importers.swift
+      RequestRunner.swift
+      ScriptRunner.swift
+    Discovery/
+      BonjourService.swift
+      CaptureHealthCheck.swift
+      CaptureStartReadiness.swift
+      CaptureTarget.swift
+      PairingServer.swift
+    Export/
+      HARExporter.swift
+    Model/
+      CaptureSession.swift
+      Flow.swift
+      ImageSniffer.swift
+      ResourceType.swift
+      Workspace.swift
+    Persistence/
+      CaptureSessionStore.swift
+      JSONStore.swift
+    Proxy/
+      DecryptedProxyHandler.swift
+      GlueHandler.swift
+      InterceptEngine.swift
+      ProxyHandlers.swift
+      ProxyServer.swift
+      StreamingProxyHandler.swift
+      WebSocketProxy.swift
+    Realtime/
+      MQTTClient.swift
+      RealtimeTestServer.swift
+      RealtimeURLSession.swift
+      SocketIOClient.swift
+      SSEClient.swift
+      WebSocketClient.swift
+    UI/
+      AppModel.swift
+      ExportSupport.swift
+      HexViewer.swift
+      SessionComponents.swift
+      SharedComponents.swift
+      Theme.swift
+    AppGroup.swift
+    AppPaths.swift
+    CATrustProbe.swift
+    CertificateAuthority.swift
+    LocalNetwork.swift
+    ProfileGenerator.swift
+    ProfileHTTPServer.swift
+    SharedConfigStore.swift
+    SharedFlowStore.swift
+    SystemProxyController.swift
+Tests/
+  HTTrailCoreTests/
+    AppModelPairingTests.swift
+    BodyEncodingTests.swift
+    BonjourPairPortTests.swift
+    BonjourPublishStateTests.swift
+    BonjourServiceTests.swift
+    CaptureHealthCheckTests.swift
+    CaptureLiveStatusTests.swift
+    CaptureSessionModelTests.swift
+    CaptureSessionStoreTests.swift
+    CertificateAuthorityReconstructTests.swift
+    CertificateAuthorityTests.swift
+    ComposeHistoryTests.swift
+    ExportSupportTests.swift
+    FeatureTests.swift
+    ImageSnifferTests.swift
+    PairingServerTests.swift
+    ProfileServerAndConfigTests.swift
+    ProxyIntegrationTests.swift
+    ProxyServerBoundPortTests.swift
+    RealtimeTestServerTests.swift
+    ResourceTypeTests.swift
+    RulesAndConvertersTests.swift
+    ScriptingAndImportTests.swift
+    StreamingProxyTests.swift
+    WebSocketCaptureTests.swift
+.gitignore
+AGENTS.md
+CLAUDE.md
+HTTrail-redesign-brief.md
+logo.svg
+Package.resolved
+Package.swift
+PROJECT_AGENT_GUIDANCE.md
+PROJECT_BOARD.md
+README.md
