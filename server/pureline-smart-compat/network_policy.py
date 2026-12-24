@@ -14,6 +14,9 @@ TLS compatibility routing is separated cleanly from content inspection:
   reviewed "Do Not Inspect" applications; that catalog alone exempts nothing.
 - `deny` hosts are explicitly blocked before forwarding.
 - Unknown destinations are never authorized by failures.
+- `streams` (WhatsApp, Telegram, mail) are forwarded unread, by the owner's
+  decision, only to those services' own addresses and ports. Web pages and other
+  TLS or HTTP on the same addresses are still inspected.
 """
 from collections import Counter
 import hashlib
@@ -27,6 +30,7 @@ from mitmproxy.addons.next_layer import NeedsMoreData
 from mitmproxy.net.tls import starts_like_tls_record
 from mitmproxy.proxy import commands, events, layer
 from mitmproxy.proxy.layers import TCPLayer, UDPLayer, RawQuicLayer
+from mitmproxy.proxy.layers.modes import TransparentProxy
 from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
@@ -116,6 +120,17 @@ class PurelineNetworkPolicy:
         if telemetry is not None:
             telemetry.mark("policy_decision", side=side, transport=transport, stage=stage, category=category)
 
+    def client_connected(self, client):
+        # Mail servers speak first, but transparent mode waits for client data, so
+        # both sides would hang. The layer must be chosen before the first byte.
+        server = ctx.master.addons.get("proxyserver")
+        handler = server.connections.get(client.id) if server is not None else None
+        top = getattr(handler, "layer", None)
+        if isinstance(top, TransparentProxy) and self.tls_compat.stream_allowed(top.context, "mail"):
+            top.context.layers.clear()
+            handler.layer = TCPLayer(top.context, ignore=True)
+            self._mark_policy("approved_mail_passthrough")
+
     def next_layer(self, nextlayer):
         # ScriptLoader precedes the built-in NextLayer in 12.2.3. Evaluate the
         # reviewed TLS compatibility policy for initial TCP/443 TLS ClientHello
@@ -160,6 +175,10 @@ class PurelineNetworkPolicy:
             return
         # A selected layer has not consumed any bytes until all hooks return.
         if isinstance(nextlayer.layer, TCPLayer):
+            if self.tls_compat.stream_allowed(nextlayer.context, "raw"):
+                nextlayer.layer = TCPLayer(nextlayer.context, ignore=True)
+                self._mark_policy("approved_stream_passthrough")
+                return
             nextlayer.layer = DeniedStreamLayer(nextlayer.context)
             self._mark_policy("unsupported_stream_denied")
             return

@@ -1,7 +1,7 @@
 {
-  "schema": 4,
-  "revision": 2026122402,
-  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24",
+  "schema": 5,
+  "revision": 2026122404,
+  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24; messaging and mail opened by the owner 2026-12-24, Telegram ranges from core.telegram.org/resources/cidr.txt",
   "services": [
     {
       "id": "chatgpt-core",
@@ -88,14 +88,6 @@
           "mode": "adaptive"
         },
         {
-          "host": "register.appattest.apple.com",
-          "mode": "adaptive"
-        },
-        {
-          "host": "humb.apple.com",
-          "mode": "adaptive"
-        },
-        {
           "host": "challenges.cloudflare.com",
           "mode": "adaptive"
         },
@@ -165,15 +157,7 @@
           "mode": "adaptive"
         },
         {
-          "host": "gs.apple.com",
-          "mode": "adaptive"
-        },
-        {
           "host": "mesu.apple.com",
-          "mode": "adaptive"
-        },
-        {
-          "host": "gdmf.apple.com",
           "mode": "adaptive"
         },
         {
@@ -231,6 +215,624 @@
           "host": "oauthaccountmanager.googleapis.com",
           "mode": "adaptive"
         }
+      ]
+    },
+    {
+      "id": "apple-private-root",
+      "rules": [
+        {
+          "host": "gsa.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "gsas.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "ppq.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "gdmf.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "gs.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "humb.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "register.appattest.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "suffix": "ess.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "suffix": "push.apple.com",
+          "mode": "opaque"
+        }
+      ]
+    },
+    {
+      "id": "apple-private-relay",
+      "rules": [
+        {
+          "host": "mask.icloud.com",
+          "mode": "deny"
+        },
+        {
+          "host": "mask-h2.icloud.com",
+          "mode": "deny"
+        },
+        {
+          "host": "apple-relay.apple.com",
+          "mode": "deny"
+        }
+      ]
+    },
+    {
+      "id": "ai-assistants",
+      "rules": [
+        {
+          "host": "claude.ai",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.anthropic.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "a-api.anthropic.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "copilot.microsoft.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "www.perplexity.ai",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.perplexity.ai",
+          "mode": "adaptive"
+        },
+        {
+          "host": "grok.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.x.ai",
+          "mode": "adaptive"
+        },
+        {
+          "host": "chat.deepseek.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "chat.mistral.ai",
+          "mode": "adaptive"
+        },
+        {
+          "host": "poe.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "www.meta.ai",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "google-app-backends",
+      "rules": [
+        {
+          "host": "youtubei.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "firestore.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "firebaseinstallations.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "translate.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "mobilemaps.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "meetings.googleapis.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "social-api",
+      "rules": [
+        {
+          "host": "graph.facebook.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "b-graph.facebook.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.facebook.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "i.instagram.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "graph.instagram.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.x.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.twitter.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "oauth.reddit.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "gql.reddit.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "gql-fed.reddit.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.pinterest.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "spotify-api",
+      "rules": [
+        {
+          "host": "api.spotify.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "apresolve.spotify.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "spclient.wg.spotify.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "login5.spotify.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "accounts.spotify.com",
+          "mode": "adaptive"
+        },
+        {
+          "label_ending": "-spclient",
+          "parent": "spotify.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-sign-in",
+      "rules": [
+        {
+          "host": "login.microsoftonline.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "login.live.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "login.windows.net",
+          "mode": "adaptive"
+        },
+        {
+          "host": "roaming.officeapps.live.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "officeclient.microsoft.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "mobile.events.data.microsoft.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "work-tools-api",
+      "rules": [
+        {
+          "host": "api.dropboxapi.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "client.dropbox.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.trello.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "app.asana.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.github.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.todoist.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "my.1password.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.bitwarden.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "identity.bitwarden.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "vault.bitwarden.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "ims-na1.adobelogin.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "login.tailscale.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "controlplane.tailscale.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "shopping-travel-api",
+      "rules": [
+        {
+          "host": "api.amazon.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.ebay.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "restaurant-api.wolt.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "consumer-api.wolt.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.airbnb.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "iphone-xml.booking.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "rt.waze.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "rtproxy-row.waze.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "app4.moovitapp.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "api.stripe.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "israel-banks-cards",
+      "rules": [
+        {
+          "suffix": "bankhapoalim.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "leumi.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "bankleumi.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "discountbank.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "telebank.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "mizrahi-tefahot.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "fibi.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "bankyahav.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "pepper.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "onezerobank.com",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "bankjerusalem.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "isracard.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "americanexpress.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "cal-online.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "max.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "bitpay.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "payboxapp.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "israel-health-gov",
+      "rules": [
+        {
+          "suffix": "clalit.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "maccabi4u.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "meuhedet.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "leumit.co.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "btl.gov.il",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "login.gov.il",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "rules": [
+        {
+          "suffix": "whatsapp.net",
+          "mode": "adaptive"
+        },
+        {
+          "host": "graph.whatsapp.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "v.whatsapp.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "rules": [
+        {
+          "host": "chat.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "grpc.chat.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "storage.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn3.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdsi.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "svr2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "svrb.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "updates2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "updates.signal.org",
+          "mode": "adaptive"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "whatsapp-chat",
+      "kind": "raw",
+      "ports": [
+        80,
+        443,
+        5222
+      ],
+      "hosts": [
+        "g.whatsapp.net",
+        "g-fallback.whatsapp.net",
+        "e1.whatsapp.net",
+        "e2.whatsapp.net",
+        "e3.whatsapp.net",
+        "e4.whatsapp.net",
+        "e5.whatsapp.net",
+        "e6.whatsapp.net",
+        "e7.whatsapp.net",
+        "e8.whatsapp.net",
+        "e9.whatsapp.net",
+        "e10.whatsapp.net",
+        "e11.whatsapp.net",
+        "e12.whatsapp.net",
+        "e13.whatsapp.net",
+        "e14.whatsapp.net",
+        "e15.whatsapp.net",
+        "e16.whatsapp.net"
+      ]
+    },
+    {
+      "id": "telegram-chat",
+      "kind": "raw",
+      "ports": [
+        80,
+        443,
+        5222
+      ],
+      "networks": [
+        "91.105.192.0/23",
+        "91.108.4.0/22",
+        "91.108.8.0/22",
+        "91.108.12.0/22",
+        "91.108.16.0/22",
+        "91.108.20.0/22",
+        "91.108.56.0/22",
+        "149.154.160.0/20",
+        "185.76.151.0/24",
+        "2001:67c:4e8::/48",
+        "2001:b28:f23c::/48",
+        "2001:b28:f23d::/48",
+        "2001:b28:f23f::/48",
+        "2a0a:f280::/32"
+      ]
+    },
+    {
+      "id": "mail",
+      "kind": "mail",
+      "ports": [
+        143,
+        465,
+        587,
+        993,
+        995
+      ],
+      "hosts": [
+        "imap.gmail.com",
+        "smtp.gmail.com",
+        "pop.gmail.com",
+        "imap.googlemail.com",
+        "smtp.googlemail.com",
+        "outlook.office365.com",
+        "smtp.office365.com",
+        "smtp-mail.outlook.com",
+        "imap-mail.outlook.com",
+        "imap.mail.me.com",
+        "smtp.mail.me.com",
+        "imap.mail.yahoo.com",
+        "smtp.mail.yahoo.com",
+        "pop.mail.yahoo.com",
+        "imap.aol.com",
+        "smtp.aol.com",
+        "imap.gmx.com",
+        "mail.gmx.com",
+        "smtp.gmx.com",
+        "imap.zoho.com",
+        "smtp.zoho.com",
+        "imap.fastmail.com",
+        "smtp.fastmail.com",
+        "smtp.walla.co.il",
+        "imap.012.net.il",
+        "smtp.012.net.il",
+        "mail.netvision.net.il",
+        "mail.bezeqint.net",
+        "smtp.bezeqint.net",
+        "mail.barak.net.il",
+        "mail.013.net"
       ]
     }
   ]

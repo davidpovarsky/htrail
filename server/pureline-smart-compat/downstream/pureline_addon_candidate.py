@@ -88,14 +88,9 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             "image_inspection_timeout_seconds", self.header_timeout))
         self.queue_timeout = min(60.0, max(0.1, float(proxy.get(
             "image_queue_wait_seconds", self.header_timeout * 3))))
-        self.admission = FairAdmission(self.header_capacity, maximum_waiters=int(proxy.get(
+        self.admission = self.create_admission(int(proxy.get(
             "max_waiting_image_requests", 256)))
-        candidate_pool = BoundedProcessPool(
-            self.worker_command(), workers=workers, queued=queued,
-            timeout=self.inspection_timeout,
-            result_cache_bytes=32 * 1024 * 1024,
-            result_cache_entries=512, result_cache_seconds=600.0,
-        )
+        candidate_pool = self.create_pool(workers, queued)
         try:
             await candidate_pool.warm_up()
         except BaseException:
@@ -103,6 +98,17 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             raise
         # Do not publish workers that are still loading models.
         self.pool = candidate_pool
+
+    def create_admission(self, maximum_waiters):
+        return FairAdmission(self.header_capacity, maximum_waiters=maximum_waiters)
+
+    def create_pool(self, workers, queued):
+        return BoundedProcessPool(
+            self.worker_command(), workers=workers, queued=queued,
+            timeout=self.inspection_timeout,
+            result_cache_bytes=32 * 1024 * 1024,
+            result_cache_entries=512, result_cache_seconds=600.0,
+        )
 
     def worker_command(self):
         return [sys.executable, str(PACKAGE / "downstream/pipeline_worker.py"),

@@ -1,0 +1,124 @@
+"""Talk to the local Modal relay from the proxy's event loop, without helper processes.
+
+The helper processes only copied bytes, limited the page to four images at a time,
+and had to be restarted (about half a second) for every image the browser cancelled.
+Closing a socket cancels the same work at once.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import os
+from contextvars import ContextVar
+from pathlib import Path
+from types import SimpleNamespace
+
+from downstream.process_pool import BoundedProcessPool, InspectionRejected
+
+BACKEND = "modal-t4-v6-opt"
+MAX_RESPONSE = 32 * 1024 * 1024
+WAVE = ContextVar("pureline_wave", default=0)
+
+
+async def relay_request(path, token, body=b"", mime=None, wave=0, method="POST"):
+    port = int(os.environ.get("PURELINE_RELAY_PORT", "18220"))
+    reader, writer = await asyncio.open_connection("127.0.0.1", port, limit=1024 * 1024)
+    try:
+        head = [f"{method} {path} HTTP/1.1", "Host: 127.0.0.1", f"X-Pureline-Token: {token}",
+                f"Content-Length: {len(body)}", f"X-Pureline-Wave: {int(wave)}", "Connection: close"]
+        if mime is not None:
+            # The origin controls this value; a line break would forge relay headers.
+            if not mime.isascii() or not mime.isprintable():
+                raise ValueError("invalid image type")
+            head.append(f"X-Image-Mime: {mime}")
+        writer.write("\r\n".join(head).encode("ascii") + b"\r\n\r\n")
+        writer.write(body)
+        await writer.drain()
+        raw = await reader.readuntil(b"\r\n\r\n")
+        lines = raw.decode("latin1").split("\r\n")
+        headers = {k.lower(): v.strip() for k, _, v in (line.partition(":") for line in lines[1:])}
+        length = int(headers.get("content-length", "-1"))
+        if lines[0].split(" ")[1] != "200" or not 0 < length <= MAX_RESPONSE:
+            raise ValueError("relay response invalid")
+        return json.loads(await reader.readexactly(length))
+    finally:
+        # abort, not close: the relay must see at once that nobody is waiting.
+        writer.transport.abort()
+
+
+class RelaySlot:
+    """The worker interface of BoundedProcessPool, with a connection per image."""
+
+    def __init__(self, token):
+        self.token = token
+        self.poisoned = False
+        self.ready_info = None
+        self.process = None
+
+    async def start(self):
+        if self.ready_info is not None:
+            return
+        health = await relay_request("/health", self.token, method="GET")
+        if health.get("ready") is not True or health.get("backend") != BACKEND:
+            raise RuntimeError("backend not ready")
+        self.ready_info = {"ready": True, "providers": {"execution": ["CUDAExecutionProvider"]}}
+        self.process = SimpleNamespace(pid=os.getpid(), returncode=None)
+
+    async def exchange(self, content, mime, wave):
+        try:
+            value = await relay_request("/filter", self.token, content, mime, wave)
+            out = value["outcome"]
+            if (value.get("ok") is not True or value.get("backend") != BACKEND
+                    or out["content_hash"] != hashlib.sha256(content).hexdigest()):
+                raise ValueError("unverified result")
+        except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError,
+                asyncio.LimitOverrunError) as error:
+            raise InspectionRejected("worker-pipeline-failure") from error
+        out["remote_timings"] = {k: value[k] for k in ("model_ms", "rpc_ms", "relay_queue_ms", "batch_size")
+                                 if k in value}
+        return out
+
+    async def stop(self):
+        pass
+
+    def kill_now(self):
+        self.process = None
+
+
+class RelayPool(BoundedProcessPool):
+    def __init__(self, token_path, *, slots, timeout, **cache):
+        super().__init__(("relay",), workers=1, queued=0, timeout=timeout, **cache)
+        token = Path(token_path).read_text().strip()
+        self.workers = [RelaySlot(token) for _ in range(slots)]
+        self.available = asyncio.Queue(maxsize=slots)
+        for worker in self.workers:
+            self.available.put_nowait(worker)
+        self.capacity = slots
+
+    async def warm_up(self, timeout=60.0):
+        async with asyncio.timeout(timeout):
+            for worker in self.workers:
+                await worker.start()
+
+    async def _inspect_once(self, content, mime_type, *, timeout=None):
+        # A slot per admitted image, so ordering happens only in the relay queue.
+        # A slot has no state to repair after a failure or a cancellation.
+        worker = await self.available.get()
+        self.metrics["active"] += 1
+        started = asyncio.get_running_loop().time()
+        try:
+            async with asyncio.timeout(self.timeout):
+                result = await worker.exchange(content, mime_type, WAVE.get())
+            result["pureline_timings"] = {
+                "pool_wait_ms": 0,
+                "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}
+            self.metrics["completed"] += 1
+            return result
+        except asyncio.CancelledError:
+            self.metrics["cancelled"] += 1
+            raise
+        finally:
+            self.metrics["active"] -= 1
+            if not self.closed:
+                self.available.put_nowait(worker)

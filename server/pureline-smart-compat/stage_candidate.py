@@ -10,14 +10,15 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261224-v6-gemini"
-PREV = B / "releases/20261206-v6-smart-compat"
+NAME = "20261224-v7-image-speed"
+PREV = B / "releases/20261224-v6-cold-start-catalog"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v6-gemini-20261224"
+WORK = B / "modal-client/v7-image-speed-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
+SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
 
 assert os.geteuid() == 0
 src = Path(sys.argv[1]).resolve()
@@ -26,7 +27,7 @@ assert NAME not in live, "refusing to modify the live release"
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
 shutil.copytree(PREV, REL, ignore=shutil.ignore_patterns("__pycache__", "runtime-manifest.json"))
-for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY)):
+for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED)):
     for name in names:
         shutil.copyfile(src / folder / name, REL / name)
 for p in [REL, *REL.rglob("*")]:
@@ -52,7 +53,8 @@ identity = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":"
 prev = json.loads((PREV / "runtime-manifest.json").read_text())
 policy = json.loads((REL / "tls-compatibility.json").read_text())
 manifest = {"schema": 1, "identity": identity, "files": files,
-            **{k: prev[k] for k in ("backend", "filter_base", "gpu_app", "gpu_compute_region", "routing_region")},
+            **{k: prev[k] for k in ("backend", "filter_base", "gpu_compute_region", "routing_region")},
+            "gpu_app": "pureline-v6-private-t4-fast-20261224",
             "tls_compatibility": {k: policy[k] for k in ("schema", "revision", "source")}}
 (REL / "runtime-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 os.chmod(REL / "runtime-manifest.json", 0o644)
