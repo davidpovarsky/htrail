@@ -268,10 +268,13 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError,ValueError):return True
     def authorized(self):return hmac.compare_digest(self.headers.get("X-Pureline-Token",""),TOKEN)
     def do_GET(self):
-        if self.path!="/health" or not self.authorized():
+        if self.path not in ("/health","/engine") or not self.authorized():
             self.send_obj(403,{"ready":False});return
+        # Not part of /health: other releases and tools accept only its exact answer.
+        if self.path=="/engine":
+            self.send_obj(200,{"engine":ENGINE});return
         ready=BATCHER.healthy()
-        self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND,"engine":ENGINE})
+        self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND})
     def do_POST(self):
         if self.path=="/warm" and self.authorized():
             self.send_obj(202,{"ok":True,"started":BATCHER.prewarm()});return

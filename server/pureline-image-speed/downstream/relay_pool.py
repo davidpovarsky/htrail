@@ -73,7 +73,6 @@ class RelaySlot:
         health = await relay_request("/health", self.token, method="GET")
         if health.get("ready") is not True or health.get("backend") != BACKEND:
             raise RuntimeError("backend not ready")
-        self.engine = health.get("engine")
         self.ready_info = {"ready": True, "providers": {"execution": ["CUDAExecutionProvider"]}}
         self.process = SimpleNamespace(pid=os.getpid(), returncode=None)
 
@@ -153,7 +152,10 @@ class RelayPool(BoundedProcessPool):
         async with asyncio.timeout(timeout):
             for worker in self.workers:
                 await worker.start()
-        self.engine = self.workers[0].engine
+            try:
+                self.engine = (await relay_request("/engine", self.workers[0].token, method="GET")).get("engine")
+            except (OSError, ValueError, EOFError, AttributeError):
+                self.engine = None  # Learned from the first answer instead.
 
     async def _exchange_after_restart(self, worker, content, mime_type):
         """Wait for a restarting relay, with the image still withheld.
