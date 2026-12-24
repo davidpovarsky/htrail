@@ -114,7 +114,9 @@ struct PurelineConnectionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await coordinator.refresh(); coordinator.refreshTelemetry() } }
-            else { coordinator.pauseMonitoring() }
+            // iPad windows are often inactive but fully visible (another window
+            // or Control Center has focus). Only leaving the screen stops checks.
+            else if phase == .background { coordinator.pauseMonitoring() }
         }
         .onChange(of: coordinator.phase) { _, phase in if phase == .connected { importError = nil } }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data, .plainText], allowsMultipleSelection: false) { result in

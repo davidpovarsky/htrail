@@ -36,7 +36,7 @@ struct PurelineVPNProfileState: Equatable {
     static func representsSameConnection(_ previous: Self?, _ current: Self?) -> Bool {
         guard let previous, let current else { return previous == nil && current == nil }
         let sameIdentity: Bool
-        if previous.configurationReference != nil || current.configurationReference != nil {
+        if previous.configurationReference != nil, current.configurationReference != nil {
             // Manager array order can change on a preference reload. The same
             // opaque reference is stronger evidence than the ordinal-based id.
             sameIdentity = previous.configurationReference == current.configurationReference
@@ -46,7 +46,26 @@ struct PurelineVPNProfileState: Equatable {
         return sameIdentity && previous.mode == current.mode
             && previous.status == current.status && previous.selected == current.selected
             && previous.endpoint == current.endpoint && previous.routesIPv6 == current.routesIPv6
-            && previous.connectedAt == current.connectedAt
+            && sameSession(previous.connectedAt, current.connectedAt)
+    }
+
+    /// Right after a preference load iOS can report no connection date yet, or
+    /// the same date with a slightly different fraction. Only two known, clearly
+    /// different dates prove a new session; reading a missing date as a reconnect
+    /// kept erasing valid status although the VPN was working.
+    private static func sameSession(_ previous: Date?, _ current: Date?) -> Bool {
+        guard let previous, let current else { return true }
+        return abs(previous.timeIntervalSince(current)) < 1
+    }
+
+    /// Keep known identity across a read that lacks it, so a real reconnect
+    /// (old date, missing date, new date) is still detected afterwards.
+    func retainingIdentity(from previous: Self?) -> Self {
+        guard let previous, Self.representsSameConnection(previous, self) else { return self }
+        var value = self
+        if value.configurationReference == nil { value.configurationReference = previous.configurationReference }
+        if value.connectedAt == nil { value.connectedAt = previous.connectedAt }
+        return value
     }
 }
 
@@ -86,17 +105,40 @@ final class PurelineVPNSystem: PurelineVPNManaging {
     private var selected: [PurelineVPNMode: NETunnelProviderManager] = [:]
     private let preferenceLoader: @MainActor () async throws -> [NETunnelProviderManager]
     private var observer: NSObjectProtocol?
+    private var loadedStatuses: [ObjectIdentifier: NEVPNStatus] = [:]
+    private var unknownConnectionCheck: Task<Void, Never>?
 
     init(preferenceLoader: @escaping @MainActor () async throws -> [NETunnelProviderManager] = {
         try await NETunnelProviderManager.loadAllFromPreferences()
     }) {
         self.preferenceLoader = preferenceLoader
         observer = NotificationCenter.default.addObserver(forName: .NEVPNStatusDidChange,
-                                                          object: nil, queue: .main) { [weak self] _ in
+                                                          object: nil, queue: .main) { [weak self] notification in
             // Preferences reloads can replace NEVPNConnection objects. Observe
             // the event, then reconcile saved managers, rather than matching a
             // stale connection identity from before a save/relaunch.
-            Task { @MainActor in self?.onChange?() }
+            let connection = notification.object as? NEVPNConnection
+            Task { @MainActor in self?.statusChanged(connection) }
+        }
+    }
+
+    /// Loading preferences creates connection objects that announce their own
+    /// initial status. Reloading for each announcement repeats forever and never
+    /// leaves time for a status or traffic reply, so only news is forwarded.
+    private func statusChanged(_ connection: NEVPNConnection?) {
+        guard let connection else { onChange?(); return }
+        if let known = loadedStatuses[ObjectIdentifier(connection)] {
+            if known != connection.status { onChange?() }
+            return
+        }
+        // The object may belong to a load that is still finishing, or to an
+        // older one that is the only object reporting a real change.
+        guard unknownConnectionCheck == nil else { return }
+        unknownConnectionCheck = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            guard let self else { return }
+            self.unknownConnectionCheck = nil
+            if self.loadedStatuses[ObjectIdentifier(connection)] != connection.status { self.onChange?() }
         }
     }
 
@@ -128,10 +170,12 @@ final class PurelineVPNSystem: PurelineVPNManaging {
                     configurationReference: mode == .remote ? proto?.passwordReference : nil,
                     connectedAt: manager.connection.connectedDate)
             }
+            loadedStatuses = Dictionary(zip(managers, profiles).map { (ObjectIdentifier($0.connection), $1.status) },
+                                        uniquingKeysWith: { _, last in last })
             return PurelineVPNSystemState(profiles: profiles)
         } catch {
             // Never let a failed preference read fall through to stale managers.
-            managers = []; indexed = [:]; selected = [:]
+            managers = []; indexed = [:]; selected = [:]; loadedStatuses = [:]
             throw error
         }
     }
@@ -266,6 +310,10 @@ final class PurelineVPNSystem: PurelineVPNManaging {
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws {
         guard let session = selected[.remote]?.connection as? NETunnelProviderSession,
               session.status == .connected else { reply(nil); return }
-        try session.sendProviderMessage(PurelineWGContract.statisticsMessage, responseHandler: reply)
+        // A preference reload replaces the manager; keep this session alive until
+        // it answers, otherwise the reply is lost and traffic stays at zero.
+        try session.sendProviderMessage(PurelineWGContract.statisticsMessage) { data in
+            withExtendedLifetime(session) { reply(data) }
+        }
     }
 }

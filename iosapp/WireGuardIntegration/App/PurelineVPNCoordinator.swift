@@ -323,12 +323,22 @@ final class PurelineVPNCoordinator: ObservableObject {
         let oldRemote = system.selected(.remote)
         let oldLocal = system.selected(.local)
         let observedAt = Date()
+        var fresh = fresh
+        fresh.profiles = fresh.profiles.map { profile in
+            guard profile.selected else { return profile }
+            return profile.retainingIdentity(from: profile.mode == .remote ? oldRemote : oldLocal)
+        }
         system = fresh
         refreshedAt = observedAt
         // Settings can select another profile or change its server while both
         // snapshots remain connected. Evidence and in-flight replies belong to
         // the observed profile, not merely to its NEVPNStatus.
-        if !PurelineVPNProfileState.representsSameConnection(oldRemote, fresh.selected(.remote)) { invalidateTelemetry() }
+        if !PurelineVPNProfileState.representsSameConnection(oldRemote, fresh.selected(.remote)) {
+            invalidateTelemetry()
+            // The tunnel is up and will be checked again; "not connected" next
+            // to "VPN connected" would describe a state that does not exist.
+            if fresh.status(.remote) == .connected, selectedMode == .remote { filtering = .checking }
+        }
         if minimumLocalHeartbeat == nil
             || !PurelineVPNProfileState.representsSameConnection(oldLocal, fresh.selected(.local)) {
             // iOS can stop or reassert the tunnel without an app intent. A

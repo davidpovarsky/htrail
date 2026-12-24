@@ -295,7 +295,7 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         }
         await subject.refresh()
         XCTAssertNil(subject.remoteHealth)
-        XCTAssertEqual(subject.filtering, .off)
+        XCTAssertEqual(subject.filtering, .checking)
         XCTAssertEqual(subject.phase, .connected)
         subject.refreshTelemetry()
         await eventually { subject.remoteHealth == health }
@@ -337,7 +337,7 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         setReference(Data([3, 4]))
         await subject.refresh()
         XCTAssertNil(subject.remoteHealth)
-        XCTAssertEqual(subject.filtering, .off)
+        XCTAssertEqual(subject.filtering, .checking)
         XCTAssertEqual(subject.phase, .connected)
         previousReply(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
         await Task { @MainActor in }.value
@@ -391,7 +391,7 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         XCTAssertEqual(subject.phase, .connected)
         XCTAssertNil(subject.remoteHealth)
         XCTAssertNil(subject.statisticsAt)
-        XCTAssertEqual(subject.filtering, .off)
+        XCTAssertEqual(subject.filtering, .checking)
         previousReply(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 99, sentBytes: 88, latestHandshake: 1)))
         await Task { @MainActor in }.value
         XCTAssertEqual(subject.statistics, PurelineWGStatistics())
@@ -433,10 +433,85 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         await eventually { returned }
         await Task { @MainActor in }.value
         XCTAssertNil(subject.remoteHealth, "A late old-session capability reply must not become current")
-        XCTAssertEqual(subject.filtering, .off)
+        XCTAssertEqual(subject.filtering, .checking)
         XCTAssertEqual(subject.phase, .connected)
         XCTAssertTrue(fixture.starts.isEmpty)
         XCTAssertTrue(fixture.stops.isEmpty)
+    }
+
+    private func setSession(_ fixture: VPNFixture, date: Date?, reference: Data? = Data([1, 2])) {
+        fixture.state.profiles = fixture.state.profiles.map {
+            var profile = $0
+            if profile.mode == .remote { profile.connectedAt = date; profile.configurationReference = reference }
+            return profile
+        }
+    }
+
+    private func healthySubject(_ fixture: VPNFixture) -> PurelineVPNCoordinator {
+        PurelineVPNCoordinator(backend: fixture, supportsTunnel: true, healthLoader: {
+            PurelineRemoteHealth(schema: 1, nonce: String(repeating: "a", count: 32), ready: true,
+                runtime_manifest: String(repeating: "b", count: 64), timestamp: Int(Date().timeIntervalSince1970),
+                coverage: .init(ipv4: "filtered", ipv6: "unsupported"))
+        }, initialMode: .remote, useLaunchPreview: false)
+    }
+
+    func testReloadWithoutConnectionDateKeepsWorkingStatusAndTraffic() async throws {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        let start = Date(timeIntervalSince1970: 1_000)
+        setSession(fixture, date: nil, reference: nil)
+        let subject = healthySubject(fixture)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        fixture.statisticsReply?(try JSONEncoder().encode(PurelineWGStatistics(receivedBytes: 7, sentBytes: 3, latestHandshake: 1)))
+        await eventually { subject.remoteHealth != nil && subject.statistics.receivedBytes == 7 }
+        // What repeated preference reads report during one unbroken tunnel.
+        let reads: [(Date?, Data?)] = [(start, Data([1, 2])), (nil, nil),
+                                       (start.addingTimeInterval(0.4), Data([1, 2])), (nil, Data([1, 2]))]
+        for (date, reference) in reads {
+            setSession(fixture, date: date, reference: reference)
+            await subject.refresh()
+            XCTAssertNotNil(subject.remoteHealth)
+            XCTAssertEqual(subject.statistics.receivedBytes, 7)
+            guard case .remoteReady = subject.filtering else { return XCTFail("Working filter lost its status") }
+        }
+    }
+
+    func testReconnectHiddenByMissingDateIsStillDetected() async {
+        let fixture = VPNFixture(); fixture.emit(.remote, .connected)
+        setSession(fixture, date: Date(timeIntervalSince1970: 1_000))
+        let subject = healthySubject(fixture)
+        await subject.refresh()
+        subject.refreshTelemetry()
+        await eventually { subject.remoteHealth != nil }
+        setSession(fixture, date: nil)
+        await subject.refresh()
+        XCTAssertNotNil(subject.remoteHealth)
+        setSession(fixture, date: Date(timeIntervalSince1970: 2_000))
+        await subject.refresh()
+        XCTAssertNil(subject.remoteHealth)
+        XCTAssertEqual(subject.filtering, .checking)
+    }
+
+    func testReloadedConnectionAnnouncingKnownStatusDoesNotReloadAgain() async throws {
+        let manager = NETunnelProviderManager()
+        let proto = NETunnelProviderProtocol()
+        proto.providerBundleIdentifier = PurelineWGContract.providerID
+        proto.providerConfiguration = [PurelineWGContract.modeKey: PurelineWGContract.remoteMode]
+        manager.protocolConfiguration = proto
+        let system = PurelineVPNSystem(preferenceLoader: { [manager] })
+        var changes = 0
+        system.onChange = { changes += 1 }
+        // Announced before the load finishes, then again afterwards.
+        NotificationCenter.default.post(name: .NEVPNStatusDidChange, object: manager.connection)
+        _ = try await system.load()
+        for _ in 0..<5 { NotificationCenter.default.post(name: .NEVPNStatusDidChange, object: manager.connection) }
+        try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(changes, 0)
+        // A connection from another load may carry the only real news.
+        let other = NETunnelProviderManager()
+        NotificationCenter.default.post(name: .NEVPNStatusDidChange, object: other.connection)
+        try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(changes, 1)
     }
 
     func testConnectedLocalSessionChangeRequiresNewHeartbeat() async {
