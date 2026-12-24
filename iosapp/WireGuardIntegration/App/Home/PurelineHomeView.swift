@@ -10,6 +10,8 @@ struct PurelineHomeView<Settings: View>: View {
     private let onLocalConnect: (() -> Void)?
     private let onDisconnect: (() -> Void)?
     private let localPreflightBusy: Bool
+    private let offersDemo: Bool
+    private let tools: AnyView?
     private let settings: () -> Settings
 
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -20,12 +22,15 @@ struct PurelineHomeView<Settings: View>: View {
 
     init(coordinator: PurelineVPNCoordinator, household: PurelineHousehold?,
          onLocalConnect: (() -> Void)? = nil, onDisconnect: (() -> Void)? = nil,
-         localPreflightBusy: Bool = false, @ViewBuilder settings: @escaping () -> Settings) {
+         localPreflightBusy: Bool = false, offersDemo: Bool = false, tools: AnyView? = nil,
+         @ViewBuilder settings: @escaping () -> Settings) {
         self.coordinator = coordinator
         _household = State(initialValue: household)
         self.onLocalConnect = onLocalConnect
         self.onDisconnect = onDisconnect
         self.localPreflightBusy = localPreflightBusy
+        self.offersDemo = offersDemo
+        self.tools = tools
         self.settings = settings
     }
 
@@ -38,6 +43,7 @@ struct PurelineHomeView<Settings: View>: View {
                         .accessibilityIdentifier("pureline.home.device")
                 }
                 if let household { people(household) }
+                if offersDemo { demo }
             }
             .navigationTitle(household == nil ? "Pureline" : PurelineL10n.text("Our home"))
             .toolbar {
@@ -90,6 +96,22 @@ struct PurelineHomeView<Settings: View>: View {
                 .fill(route == row ? PurelineStyle.accent.opacity(0.16) : .clear)
         } else {
             Color(uiColor: .secondarySystemGroupedBackground)
+        }
+    }
+
+    private var demo: some View {
+        Section {
+            Button(PurelineL10n.text(household == nil ? "Try family management" : "Close the demo")) {
+                // A person's page must not stay open after the demo data is gone.
+                route = sizeClass == .regular ? .thisDevice : nil
+                household = household == nil ? .sample() : nil
+            }
+            .foregroundStyle(PurelineStyle.accent)
+            .accessibilityIdentifier("pureline.home.demo")
+        } footer: {
+            if household == nil {
+                Text(PurelineL10n.text("A demo with sample people, only in this test version. It does not change the filtering."))
+            }
         }
     }
 
@@ -161,7 +183,7 @@ struct PurelineHomeView<Settings: View>: View {
             if let household { PurelineMemberView(household: household, memberID: id) }
         case .thisDevice, nil:
             PurelineDeviceView(coordinator: coordinator, onLocalConnect: onLocalConnect,
-                               onDisconnect: onDisconnect, localPreflightBusy: localPreflightBusy,
+                               onDisconnect: onDisconnect, localPreflightBusy: localPreflightBusy, tools: tools,
                                settings: settings)
         }
     }

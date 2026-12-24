@@ -108,7 +108,7 @@ done
     )
     for key in ["NSCameraUsageDescription", "NSMicrophoneUsageDescription",
                 "NSPhotoLibraryUsageDescription", "NSSpeechRecognitionUsageDescription",
-                "NSBonjourServices"]:
+                "NSBonjourServices", "UIBackgroundModes"]:
         properties.pop(key, None)
     app["entitlements"]["path"] = "RemoteIntegration/App/PurelineRemote.entitlements"
 

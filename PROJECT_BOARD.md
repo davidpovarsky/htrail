@@ -2,6 +2,15 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## Screen check prototype — 24 December 2026
+
+Branch `feature/pureline-screen-check-20261224` checks the screen itself (ScreenCaptureKit, iOS 27) so apps that reject the certificate are also covered. It classifies on the device with the active filter policy and measures decision time and battery use.
+
+- [x] Compile with the iOS 27.2 SDK (24 December 2026). `minimumFrameInterval` and `pixelFormat` are unavailable on iOS, so the app drops extra frames itself and accepts BGRA and 4:2:0 YCbCr frames.
+- [ ] Measure on the physical iPad. Watch "Checks that did not finish": NudeNet loads with `.all` compute units, and iOS may refuse GPU work from a background app. A developer also reported background Neural Engine requests failing in iOS 27 Seed 1 ([Apple forum](https://developer.apple.com/forums/thread/832048)); neither is confirmed here. Check a known test picture, not only that checks finish.
+- [ ] `PurelineFilterConfigurationStore.loadActive()` never recovers when `last-good.json` itself fails today's rules, for example a policy saved by an older build. The screen check now falls back on its own, but on-device VPN filtering still refuses to connect until "Restore Default" is used.
+- [ ] Apple's Family Controls distribution entitlement was requested on 24 December 2026. Once granted, build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
+
 ## Development checkpoint — 14 December 2026
 
 The isolated VPN resume patch on `52275c3` requires local filtering evidence to follow the first preference observation after monitoring resumes. It rejects pre-pause and during-pause heartbeats, while preserving current evidence on ordinary unchanged refreshes and retaining existing profile-change invalidation. Two focused XCTest source scenarios cover those boundaries. `git diff --check` passed; native XCTest remains **NOT_RUN** for Codex, including the four prior profile-change tests. No device, filtering-performance or release acceptance is inferred. See [the source validation note](docs/validation/PURELINE_VPN_RESUME_2026-12-14.md).

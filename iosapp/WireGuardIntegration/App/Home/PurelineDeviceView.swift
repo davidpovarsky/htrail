@@ -5,16 +5,18 @@ struct PurelineDeviceView<Settings: View>: View {
     private let onLocalConnect: (() -> Void)?
     private let onDisconnect: (() -> Void)?
     private let localPreflightBusy: Bool
+    private let tools: AnyView?
     private let settings: () -> Settings
     @State private var confirmingOff = false
 
     init(coordinator: PurelineVPNCoordinator, onLocalConnect: (() -> Void)?,
-         onDisconnect: (() -> Void)?, localPreflightBusy: Bool,
+         onDisconnect: (() -> Void)?, localPreflightBusy: Bool, tools: AnyView? = nil,
          @ViewBuilder settings: @escaping () -> Settings) {
         self.coordinator = coordinator
         self.onLocalConnect = onLocalConnect
         self.onDisconnect = onDisconnect
         self.localPreflightBusy = localPreflightBusy
+        self.tools = tools
         self.settings = settings
     }
 
@@ -63,6 +65,7 @@ struct PurelineDeviceView<Settings: View>: View {
             }
 
             Section {
+                tools
                 NavigationLink(PurelineL10n.text("Something not working?")) {
                     PurelineConnectionDiagnosticsView(coordinator: coordinator)
                 }

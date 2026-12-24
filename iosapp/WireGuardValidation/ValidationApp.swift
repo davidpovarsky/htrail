@@ -6,7 +6,8 @@ struct PurelineWireGuardValidationApp: App {
         WindowGroup {
             #if DEBUG
             if UserDefaults.standard.bool(forKey: "purelineHome") {
-                PurelineHomeView(coordinator: .shared, household: .launchSample()) {
+                PurelineHomeView(coordinator: .shared, household: .launchSample(),
+                                 offersDemo: UserDefaults.standard.bool(forKey: "purelineDemo")) {
                     PurelineConnectionView(title: PurelineL10n.text("Connection settings"))
                 }
             } else {

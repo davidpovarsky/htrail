@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 import HTTrailCore
@@ -12,6 +13,7 @@ struct RootTabView: View {
     @State private var presented: Destination?
     @State private var checkingLocal = false
     @State private var localSetupMessage: String?
+    @State private var isTestFlight = false
 
     private enum Destination: Identifiable {
         case advanced
@@ -31,7 +33,9 @@ struct RootTabView: View {
             household: .launchSample(),
             onLocalConnect: { Task { await connectLocal() } },
             onDisconnect: stopCapturePresentation,
-            localPreflightBusy: checkingLocal
+            localPreflightBusy: checkingLocal,
+            offersDemo: isTestFlight,
+            tools: AnyView(ScreenCheckToolbarLink())
         ) {
             // Profiles, certificates and on-device mode stay reachable, but as
             // settings of this device instead of being the product's first screen.
@@ -73,6 +77,12 @@ struct RootTabView: View {
             while !Task.isCancelled {
                 refreshLocalEvidence()
                 do { try await Task.sleep(nanoseconds: 1_500_000_000) } catch { return }
+            }
+        }
+        .task {
+            // TestFlight runs in the App Store sandbox; customers' copies never do.
+            if case .verified(let app)? = try? await AppTransaction.shared {
+                isTestFlight = app.environment == .sandbox
             }
         }
         .onChange(of: coordinator.system.status(.local)) { _, status in

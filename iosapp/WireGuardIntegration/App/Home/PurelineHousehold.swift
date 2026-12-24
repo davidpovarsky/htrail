@@ -86,7 +86,8 @@ struct PurelineAppRequest: Identifiable, Equatable {
 /// People, levels and app choices. The filtering server has one policy for
 /// everybody today, so a choice made here would change nothing. Until a customer
 /// service exists the household stays nil in shipped builds and the home screen
-/// shows this device only; DEBUG builds can load sample data to review the design.
+/// shows this device only. DEBUG builds and testers on TestFlight can open sample
+/// data, always labelled as such, to try the screens.
 @MainActor @Observable
 final class PurelineHousehold {
     var members: [PurelineHouseholdMember]
@@ -147,7 +148,6 @@ final class PurelineHousehold {
         #endif
     }
 
-    #if DEBUG
     static func sample() -> PurelineHousehold {
         func apps(_ web: PurelineAppAccess, _ whatsApp: PurelineAppAccess) -> [PurelineManagedApp] {
             [.init(name: "Safari", bundleID: "com.apple.mobilesafari", access: web),
@@ -165,5 +165,4 @@ final class PurelineHousehold {
             .init(id: UUID(), name: "שרה", devices: ["PC"], level: .high, apps: apps(.high, .blocked)),
         ], requests: [.init(id: UUID(), memberID: yosef, app: "WhatsApp", bundleID: "net.whatsapp.WhatsApp")])
     }
-    #endif
 }

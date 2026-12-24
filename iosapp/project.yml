@@ -133,6 +133,7 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+      - path: ScreenCheck
       - path: WireGuardIntegration/App
       - path: WireGuardIntegration/Shared
       - path: PurelineIntegration
@@ -224,6 +225,8 @@ targets:
         NSMicrophoneUsageDescription: "The embedded image classifier uses the microphone for its voice features."
         NSPhotoLibraryUsageDescription: "The embedded image classifier needs photo-library access to select images for classification."
         NSSpeechRecognitionUsageDescription: "The embedded image classifier uses speech recognition for voice commands."
+        UIBackgroundModes:
+          - screen-capture
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
     entitlements:

@@ -4,11 +4,12 @@ final class PurelineHomeUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
     @MainActor
-    private func launch(_ state: String, household: Bool = false, largeText: Bool = false) -> XCUIApplication {
+    private func launch(_ state: String, household: Bool = false, demo: Bool = false, largeText: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL", "-purelineHome", "YES",
                                "-purelineConnectionPreview", state, "-purelinePreviewMode", "remote"]
         if household { app.launchArguments += ["-purelineHouseholdSample", "YES"] }
+        if demo { app.launchArguments += ["-purelineDemo", "YES"] }
         if largeText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
         app.launch()
         XCTAssertTrue(app.staticTexts["pureline.home.status"].waitForExistence(timeout: 20))
@@ -96,6 +97,22 @@ final class PurelineHomeUITests: XCTestCase {
         let low = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "נמוכה"), object: whatsApp)
         XCTAssertEqual(XCTWaiter.wait(for: [low], timeout: 5), .completed)
         capture(app, "person-apps")
+    }
+
+    @MainActor
+    func testDemoOpensAndCloses() {
+        let app = launch("connected", demo: true)
+        defer { app.terminate() }
+        let people = app.descendants(matching: .any).matching(identifier: "pureline.home.member")
+        XCTAssertEqual(people.count, 0)
+        let demo = app.buttons["pureline.home.demo"]
+        capture(app, "home-demo-offer")
+        demo.tap()
+        XCTAssertTrue(people.firstMatch.waitForExistence(timeout: 5))
+        capture(app, "home-demo")
+        reach(demo, in: app)
+        demo.tap()
+        XCTAssertTrue(people.firstMatch.waitForNonExistence(timeout: 5))
     }
 
     @MainActor
