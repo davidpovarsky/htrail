@@ -53,7 +53,7 @@ struct MacHomeView: View {
                     title: MacL10n.text("join.title"), detail: MacL10n.text("join.detail"))
             TextField(MacL10n.text("join.code"), text: $code)
                 .textFieldStyle(.roundedBorder)
-                .font(.title3.monospaced())
+                .font(code.isEmpty ? .title3 : .title3.monospaced())
                 .autocorrectionDisabled()
                 // Codes are Latin letters and digits also in a right-to-left window.
                 .environment(\.layoutDirection, .leftToRight)
@@ -68,7 +68,7 @@ struct MacHomeView: View {
                 .disabled(PurelineJoinService.clean(code: code).count != 10)
                 .accessibilityIdentifier("pureline.mac.join")
                 Spacer()
-                Button(MacL10n.text("join.file")) { importing = true }.buttonStyle(.link)
+                Button(MacL10n.text("join.file")) { importing = true }.buttonStyle(.link).foregroundStyle(PurelineStyle.accent)
             }
             .controlSize(.large)
         }
@@ -108,7 +108,7 @@ struct MacHomeView: View {
             Spacer()
             if device.membership != nil {
                 Button(MacL10n.text("leave.action")) { confirmingLeave = true }
-                    .buttonStyle(.link)
+                    .buttonStyle(.link).foregroundStyle(PurelineStyle.accent)
                     .accessibilityIdentifier("pureline.mac.leave")
             }
         }
@@ -121,8 +121,12 @@ struct MacHomeView: View {
     @ViewBuilder
     private func toggle(_ status: MacStatus) -> some View {
         if coordinator.anyActive || coordinator.busy {
-            Button(PurelineL10n.text(coordinator.phase == .connecting ? "Cancel connection" : "Turn filtering off")) {
-                if coordinator.phase == .connecting { coordinator.requestDisconnect() } else { confirmingOff = true }
+            // Without filtering there is nothing to turn off, only a connection to end.
+            let filters = ![.unfiltered, .blocked].contains(device.device?.access)
+            let nothingExposed = coordinator.phase == .connecting || device.device?.access == .unfiltered
+            Button(coordinator.phase == .connecting ? PurelineL10n.text("Cancel connection")
+                   : filters ? PurelineL10n.text("Turn filtering off") : MacL10n.text("disconnect.action")) {
+                if nothingExposed { coordinator.requestDisconnect() } else { confirmingOff = true }
             }
             .disabled(coordinator.phase == .disconnecting)
             .accessibilityIdentifier("pureline.mac.toggle")

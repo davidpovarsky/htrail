@@ -27,3 +27,4 @@
 "leave.message" = "הסינון במק ייפסק. כדי לחבר אותו שוב צריך קוד חדש.";
 "menu.open" = "פתיחת Pureline";
 "menu.quit" = "סגירת האפליקציה";
+"disconnect.action" = "ניתוק";

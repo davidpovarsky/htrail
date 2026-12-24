@@ -27,3 +27,4 @@
 "leave.message" = "Filtering on this Mac will stop. Connecting it again needs a new code.";
 "menu.open" = "Open Pureline";
 "menu.quit" = "Quit";
+"disconnect.action" = "Disconnect";

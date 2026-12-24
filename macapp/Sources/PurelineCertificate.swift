@@ -28,7 +28,8 @@ enum PurelineCertificate {
     }
 
     static func remove(_ certificate: SecCertificate) {
-        SecTrustSettingsRemoveTrustSettings(certificate, .user)
+        // macOS may ask for the password here, so skip it when there is nothing to undo.
+        if isTrusted(certificate) { SecTrustSettingsRemoveTrustSettings(certificate, .user) }
         SecItemDelete([kSecClass: kSecClassCertificate, kSecMatchItemList: [certificate]] as CFDictionary)
     }
 

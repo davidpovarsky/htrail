@@ -152,3 +152,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Devices cannot reach** the server itself, its containers, private networks or each other.
 - **Before a release:** the proxy service hides `/dev/net/tun` (`PrivateDevices=yes`) and must be allowed to use it;
   the join service needs HTTPS and customer login before it is opened; the existing iPad has to join again.
+
+## 2026-12-24: A separate small Mac app (macapp/, not signed or released)
+
+- **Choice:** its own project beside the iPhone app, sharing the connection, status and level files. One small window and a
+  menu bar item. The Mac joins with a code, keeps its token in the keychain, and only sends traffic to the filtering server.
+- **Rejected:** extending the older HTTrail Mac app; it is a developer tool with its own local proxy and another screen design.
+- **"Filtering is on" is stricter than on iPhone:** it also needs a level that filters and an approved certificate.
+- **The certificate is trusted for this user and for websites only**, and macOS itself asks the person for permission.
+- **Joining needs HTTPS;** the address is empty until the owner opens the join service. Until then a connection file works.
+- **Before a release:** a build signed with the Network Extension permission, and a check of the real tunnel. None was run yet.
+- **Tests need a Mac with a signed-in screen** (`scaleway-mac`); over SSH without one, the test runner cannot start the app.

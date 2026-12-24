@@ -1,26 +1,6 @@
 import Foundation
 import Observation
 
-enum PurelineFilterLevel: String, CaseIterable, Identifiable {
-    case low, medium, high
-    var id: Self { self }
-    var access: PurelineAppAccess {
-        switch self {
-        case .low: .low
-        case .medium: .medium
-        case .high: .high
-        }
-    }
-    var title: String { access.title }
-    var detail: String {
-        switch self {
-        case .low: PurelineL10n.text("Hides exposed content")
-        case .medium: PurelineL10n.text("Also hides immodest clothing")
-        case .high: PurelineL10n.text("Hides every picture of a woman")
-        }
-    }
-}
-
 /// What happens to a video that contains forbidden parts. The share or number of
 /// frames behind each choice belongs to the server, not to this screen.
 enum PurelineVideoRule: String, CaseIterable, Identifiable {

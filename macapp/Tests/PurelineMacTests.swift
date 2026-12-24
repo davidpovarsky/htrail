@@ -1,4 +1,6 @@
+import AppKit
 import Foundation
+import SwiftUI
 import Testing
 @testable import Pureline
 
@@ -116,5 +118,40 @@ struct RealServiceTests {
         #expect(device.error != nil && device.membership == nil && memory.value == nil)
         let (data, _) = try await URLSession.shared.data(from: URL(string: setup.url + "/count")!)
         #expect(String(decoding: data, as: UTF8.self) == "0")
+    }
+}
+
+/// Draws the real window content to pictures, for a person to look at. Runs only when
+/// the folder exists, because the result is not checked by the test itself.
+@MainActor
+@Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: "/tmp/pureline-mac-shots")))
+struct Pictures {
+    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true)])
+    func draw(name: String, level: String?, trusted: Bool) async throws {
+        for dark in [false, true] {
+            let vpn = FakeVPN()
+            UserDefaults.standard.set(level == nil ? nil : "connected", forKey: "purelineConnectionPreview")
+            let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: true)
+            let device = MacDevice(coordinator: coordinator, store: Memory())
+            device.preview(level: level, trusted: trusted)
+            let view = NSHostingView(rootView: MacHomeView(coordinator: coordinator, device: device)
+                .frame(width: 420).fixedSize(horizontal: false, vertical: true)
+                .background(Color(nsColor: .windowBackgroundColor))
+                .environment(\.locale, Locale(identifier: "he")).environment(\.layoutDirection, .rightToLeft))
+            let window = NSWindow(contentRect: .init(origin: .zero, size: view.fittingSize), styleMask: [.titled], backing: .buffered, defer: false)
+            window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+            window.contentView = view
+            view.layoutSubtreeIfNeeded()
+            try await Task.sleep(for: .milliseconds(400))
+            let size = view.bounds.size
+            let image = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+                                                     bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                     colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+            image.size = size
+            view.cacheDisplay(in: view.bounds, to: image)
+            try image.representation(using: .png, properties: [:])?
+                .write(to: URL(filePath: "/tmp/pureline-mac-shots/\(name)-\(dark ? "dark" : "light").png"))
+        }
+        UserDefaults.standard.removeObject(forKey: "purelineConnectionPreview")
     }
 }
