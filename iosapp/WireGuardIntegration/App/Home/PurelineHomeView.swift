@@ -35,8 +35,6 @@ struct PurelineHomeView<Settings: View>: View {
                 Section {
                     NavigationLink(value: Route.thisDevice) { deviceRow }
                         .listRowBackground(selection(.thisDevice))
-                        // Focus moves the selection here, so its square ring only doubles the fill.
-                        .focusEffectDisabled()
                         .accessibilityIdentifier("pureline.home.device")
                 }
                 if let household { people(household) }
@@ -126,8 +124,6 @@ struct PurelineHomeView<Settings: View>: View {
                     }
                 }
                 .listRowBackground(selection(.member(member.id)))
-                // Focus moves the selection here, so its square ring only doubles the fill.
-                .focusEffectDisabled()
                 .accessibilityIdentifier("pureline.home.member")
             }
         } header: {
