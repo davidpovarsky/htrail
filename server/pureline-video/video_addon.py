@@ -179,6 +179,15 @@ class Injector:
         return result
 
 
+def without_empty(transform):
+    """An empty piece is how HTTP/1.1 says that the page is over, so never send one.
+
+    Google's page starts with single-byte packets that are held back; the empty answers
+    for them ended the page, and the browser showed it blank.
+    """
+    return lambda data: [out] if (out := transform(data)) else []
+
+
 def wants_document(request):
     destination = request.headers.get("sec-fetch-dest", "").lower()
     if destination:
@@ -320,7 +329,7 @@ class PurelineVideo:
         # HTTP/1.1 needs explicit framing once the length is unknown.
         if response.http_version == "HTTP/1.1":
             response.headers["transfer-encoding"] = "chunked"
-        response.stream = Injector(encoding if encoding == "gzip" else "")
+        response.stream = without_empty(Injector(encoding if encoding == "gzip" else ""))
         self.count("page_guarded")
 
 

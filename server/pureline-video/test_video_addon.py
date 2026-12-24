@@ -55,6 +55,17 @@ def test_empty_packets_inside_a_page_do_not_end_it():
     assert zlib.decompress(out, 31) == b"<head>" + v.INJECTED + b"</head>" + bytes(range(256)) * 400
 
 
+def test_held_back_packets_send_nothing():
+    # On HTTP/1.1 an empty piece ends the page: it came out blank.
+    pack = zlib.compressobj(wbits=31)
+    body = pack.compress(b"<head></head>" + b"a" * 1000) + pack.flush()
+    addon, flow = v.PurelineVideo(), page(response={"content_encoding": "gzip"})
+    addon.responseheaders(flow)
+    pieces = [flow.response.stream(body[i:i + 1]) for i in range(len(body))] + [flow.response.stream(b"")]
+    assert [] in pieces and all(p for piece in pieces for p in piece)
+    assert zlib.decompress(b"".join(sum(pieces, [])), 31) == b"<head>" + v.INJECTED + b"</head>" + b"a" * 1000
+
+
 def test_damaged_page_does_not_raise():
     injector = v.Injector("gzip")
     assert injector(b"\x1f\x8b\x08\0\0\0\0\0\0\x03" + b"\xff" * 50) == b""
@@ -85,7 +96,7 @@ def test_only_documents_are_touched():
         assert flow.response.stream is True
     flow = page(response={"content_length": "5"})
     addon.responseheaders(flow)
-    assert isinstance(flow.response.stream, v.Injector)
+    assert flow.response.stream(b"<head>") == [b"<head>" + v.INJECTED]
     assert "content-length" not in flow.response.headers
 
 
