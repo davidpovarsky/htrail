@@ -184,3 +184,10 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - New devices use UDP 51822. 51820 stays the iPad's; 51821 is used by another service on the Tailscale address.
 - The join address is public over HTTPS, with two paths only. Joining needs a one-time code (50 random bits, 15 minutes); everything else needs the device's own token. Managing people stays on the server (`manage.py`) until there is a customer login.
 - The address is a nip.io name for testing. A name of our own is needed before customers, because an app keeps the address it was built with.
+
+## 2026-12-25: Windows app
+
+- WireGuard's official embeddable service, not our own code around its driver: it also sets routes and name servers and blocks traffic outside the tunnel.
+- A background service holds the membership, so filtering starts with the PC and the window needs no administrator rights. Any person signed in to the PC can turn filtering off, as on the other systems; a lock is a separate feature.
+- WPF with the Windows 11 theme, not WinUI 3: the same look for this small window, one self-contained folder, and no extra runtime to install.
+- The real connection is tested on a throwaway GitHub machine, because a tunnel on a PC in use would take over its browsing.

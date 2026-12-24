@@ -1,4 +1,4 @@
-"""The real join service with a stand-in for the VPN interface, for the Mac tests."""
+"""The real join service with a stand-in for the VPN interface, for the Mac and Windows tests."""
 import json
 import sys
 import tempfile
@@ -29,6 +29,6 @@ class Handler(Base):
 
 
 server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-Path("/tmp/pureline-join-test.json").write_text(json.dumps(
+Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/pureline-join-test.json").write_text(json.dumps(
     {"url": f"http://127.0.0.1:{server.server_port}", "codes": [registry.make_code(person) for _ in range(2)]}))
 server.serve_forever()
