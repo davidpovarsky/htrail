@@ -10,6 +10,7 @@ sys.path.insert(0,str(PACKAGE))
 from downstream.pureline_addon_candidate import PurelineVerifiedFilter
 from downstream.relay_pool import WAVE, RelayPool
 from downstream.scroll_admission import ScrollAdmission
+from downstream.verdict_store import VerdictStore
 
 PREWARM_INTERVAL_SECONDS=15.0
 
@@ -39,8 +40,11 @@ class PurelineModalFilter(PurelineVerifiedFilter):
 
     def create_pool(self,workers,queued):
         # A reader scrolls back within minutes: keep an hour of answers in memory.
+        # Behind it, answers stay on disk for all users and survive restarts and releases.
+        cache=self.runtime.settings.section("cache")
+        path=cache.get("verdict_store") if cache.get("enabled") else None
         return RelayPool("/srv/pureline-poc/modal-client/relay.token",slots=workers+queued,
-            timeout=self.inspection_timeout,result_cache_bytes=64*1024*1024,
+            timeout=self.inspection_timeout,store=VerdictStore(path) if path else None,result_cache_bytes=64*1024*1024,
             result_cache_entries=1024,result_cache_seconds=3600.0)
 
     async def inspect(self,content,mime_type,flow):

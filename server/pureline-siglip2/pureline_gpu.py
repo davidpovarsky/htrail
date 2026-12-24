@@ -57,6 +57,14 @@ for name in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-sigli
 image=image.env({"PURELINE_CLASSIFIER_SOURCE":"/srv/pureline-poc/source","PURELINE_RUNTIME_ROOT":"/srv/pureline-poc","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1","PYTHONPATH":REMOTE})
 for name in ("strong_blur.py","fast_decode.py","gpu_turn.py"):
     image=image.add_local_file(str(FAST/name),REMOTE+"/downstream/"+name,copy=True)
+# Answers are remembered per engine, so everything that can change an answer must be in
+# this fingerprint: models, thresholds, prompts, code and pinned libraries.
+sources={**files,str(SIGLIP/"gpu.toml"):"gpu.toml",str(Path(__file__).resolve()):"pureline_gpu.py"}
+sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in ("siglip2_model.py","runtime_factory.py")})
+sources.update({str(SIGLIP/"build"/n):"build/"+n for n in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json")})
+sources.update({str(FAST/n):"fast/"+n for n in ("strong_blur.py","fast_decode.py","gpu_turn.py")})
+sources.update({str(HERE/n):n for n in ("v6-modal-20261204-requirements.lock","v6-modal-20261204-opencv.lock")})
+ENGINE=hashlib.sha256(json.dumps([BASE,sorted((name,sha(Path(path))) for path,name in sources.items())]).encode()).hexdigest()
 app=modal.App(NAME,include_source=False)
 
 @app.cls(image=image,gpu="T4",cpu=(2,2),memory=(4096,4096),max_containers=1,min_containers=0,buffer_containers=0,scaledown_window=45,retries=0,startup_timeout=120,timeout=18,serialized=True,include_source=False)
@@ -96,7 +104,7 @@ class PurelineGPU:
     # model. Keeping it means a release changes engines by the app name alone.
     @modal.method()
     def ready(self):
-        return {"ready":True,"backend":"modal-t4-v6-opt","providers":self.providers}
+        return {"ready":True,"backend":"modal-t4-v6-opt","engine":ENGINE,"providers":self.providers}
     def _inspect_one(self,body,mime,deadline):
         import base64
         from downstream.worker_protocol import encode_outcome
@@ -127,7 +135,7 @@ class PurelineGPU:
             raise RuntimeError("missing replacement")
         if time.time()>=deadline:
             raise TimeoutError("expired outcome")
-        return {"ok":True,"outcome":encoded,"backend":"modal-t4-v6-opt","model_ms":round((time.monotonic()-start)*1000,2)}
+        return {"ok":True,"outcome":encoded,"backend":"modal-t4-v6-opt","engine":ENGINE,"model_ms":round((time.monotonic()-start)*1000,2)}
 
     @modal.method()
     def inspect_batch(self,items):

@@ -65,6 +65,7 @@ class RelaySlot:
         self.poisoned = False
         self.ready_info = None
         self.process = None
+        self.engine = None
 
     async def start(self):
         if self.ready_info is not None:
@@ -72,6 +73,7 @@ class RelaySlot:
         health = await relay_request("/health", self.token, method="GET")
         if health.get("ready") is not True or health.get("backend") != BACKEND:
             raise RuntimeError("backend not ready")
+        self.engine = health.get("engine")
         self.ready_info = {"ready": True, "providers": {"execution": ["CUDAExecutionProvider"]}}
         self.process = SimpleNamespace(pid=os.getpid(), returncode=None)
 
@@ -82,6 +84,7 @@ class RelaySlot:
             if (value.get("ok") is not True or value.get("backend") != BACKEND
                     or out["content_hash"] != hashlib.sha256(content).hexdigest()):
                 raise ValueError("unverified result")
+            self.engine = value.get("engine")
         except (ConnectionError, EOFError) as error:
             raise RelayAway(not isinstance(error, ConnectionRefusedError)) from error
         except (OSError, ValueError, KeyError, IndexError, TypeError,
@@ -99,7 +102,7 @@ class RelaySlot:
 
 
 class RelayPool(BoundedProcessPool):
-    def __init__(self, token_path, *, slots, timeout, **cache):
+    def __init__(self, token_path, *, slots, timeout, store=None, **cache):
         super().__init__(("relay",), workers=1, queued=0, timeout=timeout, **cache)
         token = Path(token_path).read_text().strip()
         self.workers = [RelaySlot(token) for _ in range(slots)]
@@ -108,6 +111,7 @@ class RelayPool(BoundedProcessPool):
             self.available.put_nowait(worker)
         self.capacity = slots
         self.frames = RelaySlot(token)
+        self.store = store
 
     async def inspect_frame(self, content, mime_type, wave):
         """Judge one video frame outside the image places and the answer cache.
@@ -146,10 +150,26 @@ class RelayPool(BoundedProcessPool):
         # A slot has no state to repair after a failure or a cancellation.
         worker = await self.available.get()
         self.metrics["active"] += 1
+        # The GPU names its own engine with every answer, so answers of another engine
+        # are never reused, whatever the release files say.
+        engine = self.workers[0].engine
         started = asyncio.get_running_loop().time()
         try:
+            if self.store is not None:
+                known = await self.store.get(engine, content, mime_type)
+                if known is not None:
+                    self.metrics["store_hits"] += 1
+                    known["cache_hit"] = True
+                    known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
+                    return known
             async with asyncio.timeout(self.timeout):
                 result = await self._exchange_after_restart(worker, content, mime_type)
+            # Every place follows the newest answer, for the next lookups.
+            if worker.engine != engine:
+                for each in self.workers:
+                    each.engine = worker.engine
+            if self.store is not None:
+                self.store.put(worker.engine, content, mime_type, result)
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}
@@ -162,3 +182,8 @@ class RelayPool(BoundedProcessPool):
             self.metrics["active"] -= 1
             if not self.closed:
                 self.available.put_nowait(worker)
+
+    def close_now(self):
+        super().close_now()
+        if self.store is not None:
+            self.store.close()

@@ -9,6 +9,8 @@ from relay_recovery import direct_with_deadline, HardDeadlineWatchdog, watchdog_
 
 NAME="pureline-siglip2-private-t4-20261224"
 BACKEND="modal-t4-v6-opt"
+# Reported by the GPU itself: a fingerprint of its models, thresholds and code.
+ENGINE=None
 ROOT=Path("/srv/pureline-poc/modal-client")
 TOKEN=(ROOT/"relay.token").read_text().strip()
 if len(TOKEN)<32:raise RuntimeError("invalid relay credential")
@@ -46,6 +48,8 @@ def ready_gpu():
     res=direct_with_deadline(GPU.ready.remote, (), started+STARTUP_SECONDS)
     if res.get("backend")!=BACKEND or res.get("ready") is not True or not res.get("providers") or not all(v and v[0]=="CUDAExecutionProvider" for v in res["providers"].values()):
         raise RuntimeError("remote readiness rejected")
+    global ENGINE
+    ENGINE=res.get("engine")
     emit("gpu_ready",ms=round((time.monotonic()-started)*1000,2))
 
 def verify(row,body,mime):
@@ -218,7 +222,7 @@ class Batcher:
                     out=verify(row,j.body,j.mime)
                     model_ms=float(row["model_ms"])
                     queue_ms=round((started-j.created)*1000,2)
-                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
+                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"engine":row.get("engine"),"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
                     emit("image_result",action=out["decision"]["action"],model_ms=model_ms,rpc_ms=rpc_ms,queue_ms=queue_ms,batch_size=len(eligible))
                 except Exception as e:
                     j.future.set_exception(ValueError("remote image failed"))
@@ -267,7 +271,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path!="/health" or not self.authorized():
             self.send_obj(403,{"ready":False});return
         ready=BATCHER.healthy()
-        self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND})
+        self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND,"engine":ENGINE})
     def do_POST(self):
         if self.path=="/warm" and self.authorized():
             self.send_obj(202,{"ok":True,"started":BATCHER.prewarm()});return

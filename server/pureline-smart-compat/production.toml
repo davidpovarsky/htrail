@@ -41,6 +41,8 @@ enabled = true
 memory_entries = 256
 sqlite_path = "/srv/pureline-poc/cache/20261224-v10-siglip2/decisions.sqlite3"
 ttl_seconds = 86400
+# Shared by all releases on purpose: the engine id inside decides what may be reused.
+verdict_store = "/srv/pureline-poc/cache/verdicts/verdicts.sqlite3"
 
 [diagnostics]
 enabled = true

@@ -2,6 +2,7 @@
 import asyncio
 import io
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -14,13 +15,14 @@ sys.path.insert(0, str(RELEASE))
 from runtime_contract import prepare_runtime
 prepare_runtime()
 import downstream
-downstream.__path__ = [str(HERE / "downstream"), str(RELEASE / "downstream")]
+downstream.__path__ = [str(HERE / "downstream"), str(HERE.parent / "pureline-verdict-cache/downstream"), str(RELEASE / "downstream")]
 
 import numpy as np
 from PIL import Image
 from downstream import fast_decode, gpu_turn, relay_pool, strong_blur
 from downstream.process_pool import InspectionRejected, InspectionTimeout
 from downstream.scroll_admission import ScrollAdmission, Waves
+from downstream.verdict_store import VerdictStore
 from local_image_filter.inference.nudenet_decoder import NudeNetYoloV8Decoder
 from local_image_filter.inference.yolox_decoder import YoloXDecoder
 
@@ -235,6 +237,42 @@ class Pool(unittest.IsolatedAsyncioTestCase):
         for task in images:
             task.cancel()
         await asyncio.gather(*images, return_exceptions=True)
+
+    def answer_with(self, content, engine):
+        digest = relay_pool.hashlib.sha256(content).hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "engine": engine, "outcome": {
+            "content_hash": digest, "cache_hit": False,
+            "decision": {"action": "blur", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+
+    async def test_stored_answers_skip_the_gpu_until_the_engine_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "v.sqlite3"
+            self.pool.store = VerdictStore(path)
+            self.answer_with(b"image", "engine-1")
+            await self.pool.inspect(b"image", "image/png")
+            self.assertEqual({w.engine for w in self.pool.workers}, {"engine-1"})
+            self.pool.cache.clear()  # What a restart does to the memory.
+            out = await self.pool.inspect(b"image", "image/png")
+            self.assertEqual((len(self.seen), out["decision"]["action"], out["cache_hit"]), (1, "blur", True))
+            self.assertEqual((self.pool.available.qsize(), self.pool.metrics["active"]), (3, 0))
+            # Another image shows that the engine was replaced; the first is then judged again.
+            self.answer_with(b"other", "engine-2")
+            await self.pool.inspect(b"other", "image/png")
+            self.pool.cache.clear()
+            self.answer_with(b"image", "engine-2")
+            await self.pool.inspect(b"image", "image/png")
+            self.assertEqual(len(self.seen), 3)
+            self.pool.close_now()
+
+    async def test_broken_store_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "file").write_text("")
+            self.pool.store = VerdictStore(Path(tmp) / "file/v.sqlite3")
+            self.answer_with(b"image", "engine-1")
+            out = await self.pool.inspect(b"image", "image/png")
+            self.assertEqual((out["decision"]["action"], len(self.seen)), ("blur", 1))
+            self.pool.close_now()
 
 
 if __name__ == "__main__":
