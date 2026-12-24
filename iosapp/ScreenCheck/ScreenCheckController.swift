@@ -1,0 +1,263 @@
+#if canImport(ScreenCaptureKit) && !PURELINE_REMOTE_BUILD
+import CoreImage
+import CoreMedia
+import Foundation
+import HTTrailCore
+import ImageFilterCore
+import ImageIO
+import ScreenCaptureKit
+import UIKit
+import UniformTypeIdentifiers
+import UserNotifications
+
+/// Prototype: checks what is on the screen instead of the traffic, so it also
+/// sees apps that reject the filter's certificate. Frames are classified in
+/// memory on this device and dropped; nothing is recorded, saved or sent.
+@available(iOS 27.0, *)
+@MainActor
+final class ScreenCheckController: NSObject, ObservableObject {
+    enum Phase: Equatable { case idle, preparing, choosing, running, failed(String) }
+
+    static let shared = ScreenCheckController()
+
+    @Published private(set) var phase: Phase = .idle
+    @Published private(set) var session: ScreenCheckSession?
+    @Published private(set) var elapsed: TimeInterval = 0
+    @Published private(set) var batteryPerHour: Double?
+    @Published private(set) var lastReasons: [String] = []
+
+    private let cover: any ScreenCheckCover = ScreenCheckCoverFactory.make()
+    // A separate analyzer: the VPN extension has its own process and policy copy.
+    private let analyzer = DirectImageSafetyAnalyzer()
+    private let sampler = ScreenFrameSampler()
+    private var stream: SCStream?
+    private var ticker: Task<Void, Never>?
+    private var batteryStart: Double = -1
+
+    var coversScreen: Bool { cover.coversScreen }
+
+    func start() async {
+        switch phase { case .idle, .failed: break; default: return }
+        phase = .preparing
+        do {
+            let snapshot = try PurelineFilterConfigurationStore.shared.loadActive()
+            await analyzer.apply(configuration: snapshot.configuration, revisionHash: snapshot.revision.hash)
+            guard snapshot.configuration.enabled else {
+                phase = .failed(PurelineL10n.text("The active policy disables local image filtering. Review it in Local filter settings before connecting."))
+                return
+            }
+            try await cover.authorize()
+            // Load the models before asking for the screen, so the first
+            // measured checks are not dominated by model loading.
+            try await analyzer.prepareIfNeeded()
+        } catch {
+            phase = .failed(error.localizedDescription)
+            return
+        }
+        guard phase == .preparing else { return }
+        let picker = SCContentSharingPicker.shared
+        picker.add(self)
+        picker.isActive = true
+        phase = .choosing
+        picker.present(using: .display)
+    }
+
+    func stop() { finish(.idle) }
+
+    private func finish(_ next: Phase) {
+        ticker?.cancel(); ticker = nil
+        let picker = SCContentSharingPicker.shared
+        picker.remove(self)
+        picker.isActive = false
+        sampler.onFrame = nil
+        if let stream { Task { try? await stream.stopCapture() } }
+        stream = nil
+        cover.hide()
+        UIDevice.current.isBatteryMonitoringEnabled = false
+        phase = next
+    }
+
+    private func begin(with filter: SCContentFilter) async {
+        guard phase == .choosing else { return }
+        let configuration = SCStreamConfiguration()
+        let scale = CGFloat(filter.pointPixelScale)
+        let size = CGSize(width: filter.contentRect.width * scale, height: filter.contentRect.height * scale)
+        // The classifier decodes at most 2048 pixels on the long side.
+        let ratio = min(1, 2_048 / max(size.width, size.height, 1))
+        if size.width > 0, size.height > 0 {
+            configuration.width = Int(size.width * ratio)
+            configuration.height = Int(size.height * ratio)
+        }
+        configuration.pixelFormat = kCVPixelFormatType_32BGRA
+        configuration.capturesAudio = false
+
+        let created = SCStream(filter: filter, configuration: configuration, delegate: self)
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        batteryStart = Double(UIDevice.current.batteryLevel)
+        session = ScreenCheckSession(startedAt: Self.now)
+        elapsed = 0; batteryPerHour = nil; lastReasons = []
+        sampler.setReady(true)
+        sampler.onFrame = { [weak self] frame in
+            Task { @MainActor in await self?.handle(frame) }
+        }
+        do {
+            try created.addStreamOutput(sampler, type: .screen, sampleHandlerQueue: sampler.queue)
+            stream = created
+            try await created.startCapture()
+            guard stream === created else { return }
+            phase = .running
+            startTicker()
+        } catch {
+            finish(.failed(error.localizedDescription))
+        }
+    }
+
+    private func handle(_ frame: ScreenFrameSampler.Frame) async {
+        defer { sampler.setReady(true) }
+        // Pureline's own screens are not what this checks.
+        guard phase == .running, UIApplication.shared.applicationState != .active,
+              session?.begin(fingerprint: frame.fingerprint, at: Self.now) == true else { return }
+        let started = session?.startedAt
+        var outcome = ScreenCheckOutcome.incomplete
+        var reasons: [String] = []
+        if let data = await sampler.encode(frame) {
+            do {
+                let decision = try await analyzer.classify(imageData: data, mimeType: "image/jpeg")
+                if decision.risk == "nudity" || decision.risk == "person-policy" { outcome = .blocked }
+                else if decision.allowed { outcome = .clear }
+                else { reasons = decision.coverage.reasons }
+            } catch { reasons = [String(describing: error)] }
+        } else { reasons = ["frame-encoding"] }
+        // The run may have been stopped or restarted while the models worked.
+        guard phase == .running, session?.startedAt == started else { return }
+        lastReasons = reasons
+        if session?.finish(outcome, capturedAt: frame.capturedAt, at: Self.now) == .cover { cover.show() }
+    }
+
+    private func startTicker() {
+        ticker = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled, let self, self.session != nil else { return }
+                if self.session?.tick(at: Self.now) == .uncover { self.cover.hide() }
+                self.elapsed = Self.now - (self.session?.startedAt ?? Self.now)
+                self.batteryPerHour = ScreenCheckSession.batteryPerHour(
+                    start: self.batteryStart, now: Double(UIDevice.current.batteryLevel), elapsed: self.elapsed)
+            }
+        }
+    }
+
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+}
+
+@available(iOS 27.0, *)
+extension ScreenCheckController: SCContentSharingPickerObserver, SCStreamDelegate {
+    nonisolated func contentSharingPicker(_ picker: SCContentSharingPicker, didCancelFor stream: SCStream?) {
+        Task { @MainActor in if self.phase == .choosing { self.finish(.idle) } }
+    }
+
+    nonisolated func contentSharingPicker(_ picker: SCContentSharingPicker, didUpdateWith filter: SCContentFilter, for stream: SCStream?) {
+        Task { @MainActor in await self.begin(with: filter) }
+    }
+
+    nonisolated func contentSharingPickerStartDidFailWithError(_ error: any Error) {
+        let message = error.localizedDescription
+        Task { @MainActor in self.finish(.failed(message)) }
+    }
+
+    /// Also called when the system ends the capture, for example on lock.
+    nonisolated func stream(_ stream: SCStream, didStopWithError error: any Error) {
+        let message = error.localizedDescription
+        let stopped = ObjectIdentifier(stream)
+        Task { @MainActor in
+            guard let current = self.stream, ObjectIdentifier(current) == stopped else { return }
+            self.finish(.failed(message))
+        }
+    }
+}
+
+/// Receives frames on its own queue and hands over one at a time. Every other
+/// frame is dropped at once, so capture buffers are never held during a check.
+@available(iOS 27.0, *)
+final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
+    struct Frame: @unchecked Sendable {
+        let image: CGImage
+        let fingerprint: ScreenFingerprint
+        let capturedAt: TimeInterval
+    }
+
+    let queue = DispatchQueue(label: "com.davidpovarsky.pureline.screen-check", qos: .userInitiated)
+    private let lock = NSLock()
+    private var ready = false
+    private var lastSample: TimeInterval = 0
+    private var handler: (@Sendable (Frame) -> Void)?
+    // Rendering on the CPU: iOS refuses GPU work from a background app.
+    private let context = CIContext(options: [.useSoftwareRenderer: true, .cacheIntermediates: false])
+    private static let minimumSampleInterval: TimeInterval = 0.25
+    private static let gridSide = 24
+
+    var onFrame: (@Sendable (Frame) -> Void)? {
+        get { lock.withLock { handler } }
+        set { lock.withLock { handler = newValue } }
+    }
+
+    func setReady(_ value: Bool) { lock.withLock { ready = value } }
+
+    func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer, of type: SCStreamOutputType) {
+        guard type == .screen, let buffer = sampleBuffer.imageBuffer else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        let deliver: (@Sendable (Frame) -> Void)? = lock.withLock {
+            guard ready, now - lastSample >= Self.minimumSampleInterval, let handler else { return nil }
+            ready = false; lastSample = now
+            return handler
+        }
+        guard let deliver else { return }
+        guard let fingerprint = Self.fingerprint(buffer) else { setReady(true); return }
+        let input = CIImage(cvPixelBuffer: buffer)
+        guard let image = context.createCGImage(input, from: input.extent) else { setReady(true); return }
+        deliver(Frame(image: image, fingerprint: fingerprint, capturedAt: now))
+    }
+
+    func encode(_ frame: Frame) async -> Data? {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                let data = NSMutableData()
+                guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil) else {
+                    continuation.resume(returning: nil); return
+                }
+                CGImageDestinationAddImage(destination, frame.image,
+                    [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary)
+                continuation.resume(returning: CGImageDestinationFinalize(destination) ? data as Data : nil)
+            }
+        }
+    }
+
+    /// Average green value of each grid cell, sampled sparsely.
+    private static func fingerprint(_ buffer: CVPixelBuffer) -> ScreenFingerprint? {
+        guard CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA,
+              CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess else { return nil }
+        defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(buffer) else { return nil }
+        let width = CVPixelBufferGetWidth(buffer), height = CVPixelBufferGetHeight(buffer)
+        let stride = CVPixelBufferGetBytesPerRow(buffer)
+        guard width >= gridSide * 8, height >= gridSide * 8 else { return nil }
+        let bytes = base.assumingMemoryBound(to: UInt8.self)
+        var cells: [UInt8] = []
+        cells.reserveCapacity(gridSide * gridSide)
+        for row in 0..<gridSide {
+            for column in 0..<gridSide {
+                var total = 0
+                for y in 0..<8 {
+                    for x in 0..<8 {
+                        let py = (row * 8 + y) * height / (gridSide * 8)
+                        let px = (column * 8 + x) * width / (gridSide * 8)
+                        total += Int(bytes[py * stride + px * 4 + 1])
+                    }
+                }
+                cells.append(UInt8(total / 64))
+            }
+        }
+        return ScreenFingerprint(cells: cells)
+    }
+}
+#endif

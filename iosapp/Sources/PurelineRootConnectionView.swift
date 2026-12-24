@@ -36,6 +36,7 @@ struct RootTabView: View {
                 onAdvanced: { openAdvanced(tab: 0) },
                 localPreflightBusy: checkingLocal
             )
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { ScreenCheckToolbarLink() } }
         }
         .sheet(item: $presented) { destination in
             switch destination {
