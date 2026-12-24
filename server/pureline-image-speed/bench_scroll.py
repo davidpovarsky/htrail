@@ -4,6 +4,8 @@ Runs a separate relay and proxy on loopback ports with the production CPU and me
 limits. Never touches the live services. Run as root:
   bench_scroll.py <release dir> <label> [images per screen] [seed]
 BENCH_FRAMES=2 adds a playing video: that many video frames are always being judged.
+BENCH_MEMORY=1 then restarts the proxy and loads the same page again, with the answer
+store on: the relay must not see a single image, and every answer must be the same.
 """
 import asyncio
 import io
@@ -27,6 +29,7 @@ COUNT = int(sys.argv[3]) if len(sys.argv) > 3 else 60
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 RELAY_CPU = os.environ.get("BENCH_RELAY_CPU", "50%")
 FRAMES = int(os.environ.get("BENCH_FRAMES", "0"))
+MEMORY = os.environ.get("BENCH_MEMORY") == "1"
 SCROLL_AFTER = 1.5
 
 
@@ -79,6 +82,10 @@ async def main():
     subprocess.check_call(["chown", "chatgpt-agent:chatgpt-agent", str(tmp)])
     conf = tmp / "proxy.toml"
     conf.write_text((R / "production.toml").read_text().replace("enabled = true", "enabled = false"))
+    if MEMORY:  # a store of its own, never the live one
+        text = (R / "production.toml").read_text().replace(str(B / "cache/verdicts"), str(tmp / "verdicts"))
+        assert str(tmp / "verdicts") in text
+        conf.write_text(text)
     os.chmod(conf, 0o644)
     env = {"MODAL_CONFIG_PATH": "/home/chatgpt-agent/.modal.toml", "PURELINE_RELAY_PORT": str(relay),
            "PYTHONDONTWRITEBYTECODE": "1"}
@@ -119,7 +126,7 @@ async def main():
                    (line.partition(":") for line in head.decode("latin1").split("\r\n")[1:])}
         return {"done": done, "action": headers.get("x-local-image-filter"),
                 "reason": headers.get("x-local-image-filter-reason"), "expected": items[name][1],
-                "bytes": len(body), "same": body == items[name][0]}
+                "bytes": len(body), "same": body == items[name][0], "body": hash(body)}
 
     frames = []
 
@@ -147,11 +154,12 @@ async def main():
         start(units[0], RELAY_CPU, "512M",
               [B / "modal-client/.venv/bin/python", "-B", R / "modal_relay.py"])
         await port_open(relay, 125)
-        start(units[1], "150%", "2G",
+        start_proxy = lambda: start(units[1], "150%", "2G",
               [B / ".venv/bin/mitmdump", "--mode", f"regular@127.0.0.1:{proxy}",
                "--set", f"confdir={tmp}/certs", "--set", f"local_image_filter_config={conf}",
                "--set", "flow_detail=0", "--set", "connection_strategy=lazy", "-q",
                "-s", R / "modal_addon.py", *(["-s", R / "video_addon.py"] if FRAMES else [])])
+        start_proxy()
         await port_open(proxy, 40)
         await asyncio.sleep(4)  # the proxy opens its port before the workers are ready
         names = list(items)
@@ -179,6 +187,19 @@ async def main():
                        "median_s": round(statistics.median([t for t, _ in frames] or [0]), 2)},
             "original_leaked": sum(r["action"] != "allow" and r["same"] for r in a + b),
         }))
+        if MEMORY:
+            judged = lambda: subprocess.run(["journalctl", "-u", units[0], "--no-pager", "-o", "cat"],
+                                            capture_output=True, text=True).stdout.count('"image_result"')
+            subprocess.check_call(["systemctl", "stop", units[1]])
+            before = judged()
+            start_proxy()
+            await port_open(proxy, 40)
+            await asyncio.sleep(4)
+            zero = time.monotonic()
+            again = await asyncio.gather(*(fetch(n, zero) for n in names[:COUNT]))
+            print(json.dumps({"after_restart_s": summary(again), "judged_again": judged() - before,
+                              "different": sum((x["action"], x["body"]) != (y["action"], y["body"]) for x, y in zip(a, again)),
+                              "store_kb": sum(f.stat().st_size for f in (tmp / "verdicts").iterdir()) // 1024}))
         print(subprocess.run(["systemctl", "show", *units, "-p", "MemoryPeak", "-p", "CPUUsageNSec"],
                              capture_output=True, text=True).stdout.split())
     finally:

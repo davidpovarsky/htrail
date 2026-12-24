@@ -100,3 +100,19 @@ Append-only.
   pass, and pictures built in the browser (`blob:`) would still not be seen.
 - **Rejected:** a blur as the waiting cover; a test page with 60 thumbnails became very slow in Safari's engine.
 - **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Not checked on a real Google page or iPad.
+
+## 2026-12-24: Judged images are remembered on disk, for all users (release 20261224-v12-image-memory, NOT live)
+
+- **Before:** answers were already shared by all users, but only in memory: 1024 images, one hour, lost at every
+  restart and release. The configured SQLite path was never used.
+- **Choice:** `server/pureline-verdict-cache` keeps the answer and, for a hidden image, its blurred copy. The key is the
+  exact bytes, the declared type and a fingerprint that the GPU computes from its models, thresholds, prompts and code.
+  Another engine never finds old answers; going back to an engine finds its own again. 512 MB, 90 days without use.
+- **Privacy:** no address, site, user or time, only the last day of use. Names are keyed hashes and content is encrypted
+  with a key that needs the original image. Whoever holds the disk, the secret file AND a copy of an image can still
+  learn that someone here received that image. Failures are never stored, and a changed row counts as unknown.
+- NetFree works the same way according to its wiki: by content and not by address, once for everyone, and a resized
+  copy counts as a new image.
+- **Rejected:** remembering by address (the same address can later serve another image); matching similar images
+  (a near match could open a forbidden one); storing blurred copies unencrypted.
+- **When customers get different strictness levels**, the level must become part of the key.
