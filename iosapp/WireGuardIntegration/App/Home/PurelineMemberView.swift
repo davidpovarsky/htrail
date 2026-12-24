@@ -4,6 +4,9 @@ struct PurelineMemberView: View {
     @Bindable var household: PurelineHousehold
     let memberID: UUID
 
+    private enum Adding: String, Identifiable { case app, site; var id: Self { self } }
+    @State private var adding: Adding?
+
     var body: some View {
         // Looked up by id on every pass: an index captured earlier could point
         // at another person after the list changes.
@@ -35,36 +38,43 @@ struct PurelineMemberView: View {
                     Text(PurelineL10n.text("Blocking stops the whole video, including its permitted parts."))
                 }
                 Section {
-                    if household.members[index].apps.isEmpty {
-                        Text(PurelineL10n.text("Apps appear here after a device is connected."))
-                            .foregroundStyle(.secondary)
-                    }
                     ForEach($household.members[index].apps) { $app in
-                        // A menu picker draws its value as plain text only, and a menu inside
-                        // LabeledContent opens only on the tag, so the whole row is the label.
-                        Menu {
-                            Picker(app.name, selection: $app.access) {
-                                ForEach(PurelineAppAccess.allCases) { Text($0.title).tag($0) }
-                            }
-                        } label: {
-                            HStack(spacing: 8) {
-                                Text(app.name).foregroundStyle(Color(uiColor: .label))
-                                Spacer(minLength: 8)
-                                PurelineLevelBadge(app.access)
-                                Image(systemName: "chevron.up.chevron.down")
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
-                            }
-                            .contentShape(.rect)
+                        PurelineAccessRow(name: app.name, icon: app.icon, access: $app.access) {
+                            household.remove(app: app.id, from: memberID)
                         }
-                        .accessibilityLabel(app.name)
-                        .accessibilityValue(app.access.title)
                         .accessibilityIdentifier("pureline.person.app.\(app.name)")
                     }
+                    Button(PurelineL10n.text("Add an app"), systemImage: "plus") { adding = .app }
+                        .accessibilityIdentifier("pureline.person.add-app")
                 } header: {
                     Text(PurelineL10n.text("Apps"))
                 } footer: {
                     Text(PurelineL10n.text("No filtering: the app works, but pictures inside it are not checked."))
+                }
+                Section {
+                    ForEach($household.members[index].sites) { $site in
+                        PurelineAccessRow(name: site.host, icon: site.icon, access: $site.access) {
+                            household.remove(site: site.id, from: memberID)
+                        }
+                        .accessibilityIdentifier("pureline.person.site.\(site.host)")
+                    }
+                    Button(PurelineL10n.text("Add a website"), systemImage: "plus") { adding = .site }
+                        .accessibilityIdentifier("pureline.person.add-site")
+                } header: {
+                    Text(PurelineL10n.text("Websites"))
+                } footer: {
+                    Text(PurelineL10n.text("Websites that are not listed use the filtering level chosen above."))
+                }
+            }
+            .sheet(item: $adding) { kind in
+                if let member = household.member(memberID) {
+                switch kind {
+                case .app:
+                    PurelineAddAppView(existing: Set(member.apps.map(\.id)),
+                                       onAdd: { household.add($0, to: memberID) }, access: member.level.access)
+                case .site:
+                    PurelineAddSiteView(existing: Set(member.sites.map(\.host))) { household.addSite($0, to: memberID) }
+                }
                 }
             }
             .navigationTitle(household.members[index].name)

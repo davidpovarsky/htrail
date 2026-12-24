@@ -52,8 +52,18 @@ enum PurelineAppAccess: String, CaseIterable, Identifiable {
 
 struct PurelineManagedApp: Identifiable, Equatable {
     let name: String
+    /// Missing for apps added by name, which then have no store icon.
+    var bundleID: String?
     var access: PurelineAppAccess
-    var id: String { name }
+    var id: String { bundleID ?? name }
+    var icon: PurelineIconSource? { bundleID.map { .app(bundleID: $0) } }
+}
+
+struct PurelineManagedSite: Identifiable, Equatable {
+    let host: String
+    var access: PurelineAppAccess
+    var id: String { host }
+    var icon: PurelineIconSource { .site(host: host) }
 }
 
 struct PurelineHouseholdMember: Identifiable, Equatable {
@@ -63,12 +73,14 @@ struct PurelineHouseholdMember: Identifiable, Equatable {
     var level: PurelineFilterLevel
     var videoRule = PurelineVideoRule.hideParts
     var apps: [PurelineManagedApp]
+    var sites: [PurelineManagedSite] = []
 }
 
 struct PurelineAppRequest: Identifiable, Equatable {
     let id: UUID
     let memberID: UUID
     let app: String
+    var bundleID: String?
 }
 
 /// People, levels and app choices. The filtering server has one policy for
@@ -90,10 +102,10 @@ final class PurelineHousehold {
     func resolve(_ request: PurelineAppRequest, approved: Bool) {
         requests.removeAll { $0.id == request.id }
         guard approved, let member = members.firstIndex(where: { $0.id == request.memberID }) else { return }
-        if let app = members[member].apps.firstIndex(where: { $0.name == request.app }) {
+        if let app = members[member].apps.firstIndex(where: { $0.id == request.bundleID ?? request.app }) {
             members[member].apps[app].access = .unfiltered
         } else {
-            members[member].apps.append(PurelineManagedApp(name: request.app, access: .unfiltered))
+            members[member].apps.append(PurelineManagedApp(name: request.app, bundleID: request.bundleID, access: .unfiltered))
         }
     }
 
@@ -102,6 +114,29 @@ final class PurelineHousehold {
         guard !name.isEmpty else { return }
         // A new person starts at the strictest level; loosening is a choice.
         members.append(PurelineHouseholdMember(id: UUID(), name: name, devices: [], level: .high, apps: []))
+    }
+
+    func add(_ app: PurelineManagedApp, to id: UUID) {
+        guard let member = members.firstIndex(where: { $0.id == id }),
+              !members[member].apps.contains(where: { $0.id == app.id }) else { return }
+        members[member].apps.append(app)
+    }
+
+    /// A new site starts at the person's own level, so adding it loosens nothing.
+    func addSite(_ host: String, to id: UUID) {
+        guard let member = members.firstIndex(where: { $0.id == id }),
+              !members[member].sites.contains(where: { $0.host == host }) else { return }
+        members[member].sites.append(PurelineManagedSite(host: host, access: members[member].level.access))
+    }
+
+    func remove(app: PurelineManagedApp.ID, from id: UUID) {
+        guard let member = members.firstIndex(where: { $0.id == id }) else { return }
+        members[member].apps.removeAll { $0.id == app }
+    }
+
+    func remove(site: PurelineManagedSite.ID, from id: UUID) {
+        guard let member = members.firstIndex(where: { $0.id == id }) else { return }
+        members[member].sites.removeAll { $0.id == site }
     }
 
     static func launchSample() -> PurelineHousehold? {
@@ -115,16 +150,20 @@ final class PurelineHousehold {
     #if DEBUG
     static func sample() -> PurelineHousehold {
         func apps(_ web: PurelineAppAccess, _ whatsApp: PurelineAppAccess) -> [PurelineManagedApp] {
-            [.init(name: "Safari", access: web), .init(name: "Chrome", access: web),
-             .init(name: "Mail", access: .unfiltered), .init(name: "WhatsApp", access: whatsApp)]
+            [.init(name: "Safari", bundleID: "com.apple.mobilesafari", access: web),
+             .init(name: "Chrome", bundleID: "com.google.chrome.ios", access: web),
+             .init(name: "Mail", bundleID: "com.apple.mobilemail", access: .unfiltered),
+             .init(name: "WhatsApp", bundleID: "net.whatsapp.WhatsApp", access: whatsApp)]
         }
         let yosef = UUID()
         return PurelineHousehold(members: [
             .init(id: UUID(), name: "אבא", devices: ["iPhone", "Mac"], level: .high, apps: apps(.high, .unfiltered)),
             .init(id: UUID(), name: "אמא", devices: ["iPhone"], level: .medium, apps: apps(.medium, .low)),
-            .init(id: yosef, name: "יוסף", devices: ["iPad"], level: .high, apps: apps(.high, .blocked)),
+            .init(id: yosef, name: "יוסף", devices: ["iPad"], level: .high, apps: apps(.high, .blocked),
+                  sites: [.init(host: "he.wikipedia.org", access: .low), .init(host: "sefaria.org.il", access: .unfiltered),
+                          .init(host: "youtube.com", access: .blocked)]),
             .init(id: UUID(), name: "שרה", devices: ["PC"], level: .high, apps: apps(.high, .blocked)),
-        ], requests: [.init(id: UUID(), memberID: yosef, app: "WhatsApp")])
+        ], requests: [.init(id: UUID(), memberID: yosef, app: "WhatsApp", bundleID: "net.whatsapp.WhatsApp")])
     }
     #endif
 }

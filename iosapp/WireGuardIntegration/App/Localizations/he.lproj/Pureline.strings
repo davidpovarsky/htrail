@@ -182,7 +182,6 @@
 "Do not approve" = "לא לאשר";
 "Filtering level" = "רמת הסינון";
 "Apps" = "אפליקציות";
-"Apps appear here after a device is connected." = "האפליקציות יופיעו כאן אחרי חיבור מכשיר.";
 "No filtering: the app works, but pictures inside it are not checked." = "ללא סינון: האפליקציה עובדת, אבל התמונות בתוכה לא נבדקות.";
 "Connection" = "חיבור";
 "Filter" = "סינון";
@@ -204,3 +203,17 @@
 "Block at the first part" = "לחסום את הסרטון כבר בקטע הראשון";
 "When a video has forbidden parts" = "כשיש בסרטון קטעים אסורים";
 "Blocking stops the whole video, including its permitted parts." = "חסימה עוצרת את כל הסרטון, גם את הקטעים המותרים.";
+"Add an app" = "הוספת אפליקציה";
+"Add a website" = "הוספת אתר";
+"Websites" = "אתרים";
+"App name" = "שם האפליקציה";
+"Add “%@” by name" = "להוסיף את ״%@״ לפי השם";
+"An app that is not in the App Store, such as one on a computer, can be added by name." = "אפליקציה שלא נמצאת ב־App Store, למשל במחשב, אפשר להוסיף לפי השם.";
+"The App Store search did not work. Check the internet connection." = "החיפוש ב־App Store לא עבד. כדאי לבדוק את החיבור לאינטרנט.";
+"No such app was found." = "לא מצאנו אפליקציה כזאת.";
+"Website address" = "כתובת האתר";
+"You can also paste a link. The choice applies to the whole website." = "אפשר גם להדביק קישור. הבחירה תחול על כל האתר.";
+"This is not a website address. For example: example.co.il" = "זאת לא כתובת של אתר. למשל: example.co.il";
+"Already on the list" = "כבר ברשימה";
+"Remove from the list" = "הסרה מהרשימה";
+"Websites that are not listed use the filtering level chosen above." = "אתרים שלא ברשימה מסוננים לפי הרמה שבחרתם למעלה.";

@@ -133,12 +133,15 @@ struct PurelineHomeView<Settings: View>: View {
         }
         ForEach(household.requests) { request in
             Section {
-                VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .top, spacing: 12) {
+                    PurelineItemIcon(source: request.bundleID.map { .app(bundleID: $0) }, name: request.app)
+                    VStack(alignment: .leading, spacing: 4) {
                     Text(String(format: PurelineL10n.text("%1$@ asks to open %2$@"),
                                 household.member(request.memberID)?.name ?? "", request.app))
                         .font(.headline)
                     Text(String(format: PurelineL10n.text("Pictures inside %@ are not filtered."), request.app))
                         .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
+                    }
                 }
                 Button(PurelineL10n.text("Approve")) { household.resolve(request, approved: true) }
                     // Sidebar lists draw plain buttons in the label color.

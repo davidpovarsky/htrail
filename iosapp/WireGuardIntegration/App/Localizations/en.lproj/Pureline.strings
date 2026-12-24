@@ -182,7 +182,6 @@
 "Do not approve" = "Do not approve";
 "Filtering level" = "Filtering level";
 "Apps" = "Apps";
-"Apps appear here after a device is connected." = "Apps appear here after a device is connected.";
 "No filtering: the app works, but pictures inside it are not checked." = "No filtering: the app works, but pictures inside it are not checked.";
 "Connection" = "Connection";
 "Filter" = "Filter";
@@ -204,3 +203,17 @@
 "Block at the first part" = "Block at the first part";
 "When a video has forbidden parts" = "When a video has forbidden parts";
 "Blocking stops the whole video, including its permitted parts." = "Blocking stops the whole video, including its permitted parts.";
+"Add an app" = "Add an app";
+"Add a website" = "Add a website";
+"Websites" = "Websites";
+"App name" = "App name";
+"Add “%@” by name" = "Add “%@” by name";
+"An app that is not in the App Store, such as one on a computer, can be added by name." = "An app that is not in the App Store, such as one on a computer, can be added by name.";
+"The App Store search did not work. Check the internet connection." = "The App Store search did not work. Check the internet connection.";
+"No such app was found." = "No such app was found.";
+"Website address" = "Website address";
+"You can also paste a link. The choice applies to the whole website." = "You can also paste a link. The choice applies to the whole website.";
+"This is not a website address. For example: example.co.il" = "This is not a website address. For example: example.co.il";
+"Already on the list" = "Already on the list";
+"Remove from the list" = "Remove from the list";
+"Websites that are not listed use the filtering level chosen above." = "Websites that are not listed use the filtering level chosen above.";

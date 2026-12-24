@@ -99,6 +99,74 @@ final class PurelineHomeUITests: XCTestCase {
     }
 
     @MainActor
+    private func openYosef(_ app: XCUIApplication) {
+        let person = app.staticTexts["יוסף"].firstMatch
+        reach(person, in: app)
+        person.tap()
+        XCTAssertTrue(app.staticTexts["בינונית"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testAddingAWebsiteByHand() {
+        let app = launch("connected", household: true)
+        defer { app.terminate() }
+        openYosef(app)
+        let add = app.buttons["pureline.person.add-site"]
+        reach(add, in: app)
+        add.tap()
+        let field = app.textFields["pureline.add-site.address"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("example")
+        app.buttons["pureline.add-site.add"].tap()
+        XCTAssertTrue(app.staticTexts["pureline.add-site.problem"].waitForExistence(timeout: 5))
+        capture(app, "add-site-problem")
+        field.typeText(".com/page")
+        app.buttons["pureline.add-site.add"].tap()
+        let row = app.buttons["pureline.person.site.example.com"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertEqual(row.value as? String, "גבוהה")
+        reach(row, in: app)
+        capture(app, "person-sites")
+        row.tap()
+        app.buttons["הסרה מהרשימה"].firstMatch.tap()
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5))
+    }
+
+    /// Uses the real App Store search, so it is skipped without internet.
+    @MainActor
+    func testAddingAnAppFromTheStoreAndByName() throws {
+        let app = launch("connected", household: true)
+        defer { app.terminate() }
+        openYosef(app)
+        let add = app.buttons["pureline.person.add-app"]
+        reach(add, in: app)
+        add.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("Spotify")
+        let result = app.buttons["pureline.add-app.com.spotify.client"].firstMatch
+        let found = result.waitForExistence(timeout: 20)
+        if !found, app.staticTexts["החיפוש ב־App Store לא עבד. כדאי לבדוק את החיבור לאינטרנט."].exists {
+            throw XCTSkip("The App Store search is not reachable from this machine.")
+        }
+        XCTAssertTrue(found)
+        capture(app, "add-app")
+        result.tap()
+        let stored = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "pureline.person.app.Spotify")).firstMatch
+        XCTAssertTrue(stored.waitForExistence(timeout: 5))
+        reach(add, in: app)
+        capture(app, "person-app-added")
+        add.tap()
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("Notepad X")
+        app.buttons["pureline.add-app.by-name"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["pureline.person.app.Notepad X"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testLargeTextKeepsSettingsReachable() {
         let app = launch("connected", largeText: true)
         defer { app.terminate() }
