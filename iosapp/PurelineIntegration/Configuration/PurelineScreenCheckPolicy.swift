@@ -36,8 +36,8 @@ nonisolated struct PurelineScreenCheckPolicy: Equatable, Sendable {
     }
 
     /// The whole-image fallback asks "woman or man?" even when no person was
-    /// found. That suits a single photo, but a screen without people is mostly
-    /// text and icons, so any answer there is a guess.
+    /// found. On text and icons the model is rightly unsure, and being unsure
+    /// (`uncertainMinScore`) blocks, so ordinary screens were blocked.
     private static func forScreens(_ configuration: PurelineFilterConfiguration) -> PurelineFilterConfiguration {
         var configuration = configuration
         configuration.personDetection.useWholeImageFallback = false
