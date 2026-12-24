@@ -120,7 +120,7 @@ struct PurelineHomeView<Settings: View>: View {
                                 .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
                         }
                         Spacer(minLength: 8)
-                        Text(member.level.title).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
+                        PurelineLevelBadge(member.level)
                     }
                 }
                 .listRowBackground(selection(.member(member.id)))

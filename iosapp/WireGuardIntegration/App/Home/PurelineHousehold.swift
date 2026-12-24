@@ -2,20 +2,21 @@ import Foundation
 import Observation
 
 enum PurelineFilterLevel: String, CaseIterable, Identifiable {
-    case basic, modest, full
+    case low, medium, high
     var id: Self { self }
-    var title: String {
+    var access: PurelineAppAccess {
         switch self {
-        case .basic: PurelineL10n.text("Basic")
-        case .modest: PurelineL10n.text("Modest")
-        case .full: PurelineL10n.text("Full")
+        case .low: .low
+        case .medium: .medium
+        case .high: .high
         }
     }
+    var title: String { access.title }
     var detail: String {
         switch self {
-        case .basic: PurelineL10n.text("Hides exposed content")
-        case .modest: PurelineL10n.text("Also hides immodest clothing")
-        case .full: PurelineL10n.text("Hides every picture of a woman")
+        case .low: PurelineL10n.text("Hides exposed content")
+        case .medium: PurelineL10n.text("Also hides immodest clothing")
+        case .high: PurelineL10n.text("Hides every picture of a woman")
         }
     }
 }
@@ -34,13 +35,16 @@ enum PurelineVideoRule: String, CaseIterable, Identifiable {
     }
 }
 
+/// What one app may do: a level of its own, no filtering at all, or blocked.
 enum PurelineAppAccess: String, CaseIterable, Identifiable {
-    case filtered, open, blocked
+    case high, medium, low, unfiltered, blocked
     var id: Self { self }
     var title: String {
         switch self {
-        case .filtered: PurelineL10n.text("Filtered")
-        case .open: PurelineL10n.text("Open")
+        case .high: PurelineL10n.text("High")
+        case .medium: PurelineL10n.text("Medium")
+        case .low: PurelineL10n.text("Low")
+        case .unfiltered: PurelineL10n.text("No filtering")
         case .blocked: PurelineL10n.text("Blocked")
         }
     }
@@ -87,9 +91,9 @@ final class PurelineHousehold {
         requests.removeAll { $0.id == request.id }
         guard approved, let member = members.firstIndex(where: { $0.id == request.memberID }) else { return }
         if let app = members[member].apps.firstIndex(where: { $0.name == request.app }) {
-            members[member].apps[app].access = .open
+            members[member].apps[app].access = .unfiltered
         } else {
-            members[member].apps.append(PurelineManagedApp(name: request.app, access: .open))
+            members[member].apps.append(PurelineManagedApp(name: request.app, access: .unfiltered))
         }
     }
 
@@ -97,7 +101,7 @@ final class PurelineHousehold {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
         // A new person starts at the strictest level; loosening is a choice.
-        members.append(PurelineHouseholdMember(id: UUID(), name: name, devices: [], level: .full, apps: []))
+        members.append(PurelineHouseholdMember(id: UUID(), name: name, devices: [], level: .high, apps: []))
     }
 
     static func launchSample() -> PurelineHousehold? {
@@ -110,16 +114,16 @@ final class PurelineHousehold {
 
     #if DEBUG
     static func sample() -> PurelineHousehold {
-        func apps(_ whatsApp: PurelineAppAccess) -> [PurelineManagedApp] {
-            [.init(name: "Safari", access: .filtered), .init(name: "Chrome", access: .filtered),
-             .init(name: "Mail", access: .open), .init(name: "WhatsApp", access: whatsApp)]
+        func apps(_ web: PurelineAppAccess, _ whatsApp: PurelineAppAccess) -> [PurelineManagedApp] {
+            [.init(name: "Safari", access: web), .init(name: "Chrome", access: web),
+             .init(name: "Mail", access: .unfiltered), .init(name: "WhatsApp", access: whatsApp)]
         }
         let yosef = UUID()
         return PurelineHousehold(members: [
-            .init(id: UUID(), name: "אבא", devices: ["iPhone", "Mac"], level: .full, apps: apps(.open)),
-            .init(id: UUID(), name: "אמא", devices: ["iPhone"], level: .modest, apps: apps(.open)),
-            .init(id: yosef, name: "יוסף", devices: ["iPad"], level: .full, apps: apps(.blocked)),
-            .init(id: UUID(), name: "שרה", devices: ["PC"], level: .full, apps: apps(.blocked)),
+            .init(id: UUID(), name: "אבא", devices: ["iPhone", "Mac"], level: .high, apps: apps(.high, .unfiltered)),
+            .init(id: UUID(), name: "אמא", devices: ["iPhone"], level: .medium, apps: apps(.medium, .low)),
+            .init(id: yosef, name: "יוסף", devices: ["iPad"], level: .high, apps: apps(.high, .blocked)),
+            .init(id: UUID(), name: "שרה", devices: ["PC"], level: .high, apps: apps(.high, .blocked)),
         ], requests: [.init(id: UUID(), memberID: yosef, app: "WhatsApp")])
     }
     #endif

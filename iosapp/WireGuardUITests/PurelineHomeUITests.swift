@@ -78,7 +78,7 @@ final class PurelineHomeUITests: XCTestCase {
         let person = app.staticTexts["יוסף"].firstMatch
         XCTAssertTrue(person.isHittable)
         person.tap()
-        XCTAssertTrue(app.staticTexts["צנועה"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["בינונית"].firstMatch.waitForExistence(timeout: 5))
         capture(app, "person")
         // A one-line picker row is exposed as a button, not as static text.
         let block = app.buttons["לחסום את הסרטון אחרי כמה קטעים"].firstMatch
@@ -87,7 +87,15 @@ final class PurelineHomeUITests: XCTestCase {
         block.tap()
         XCTAssertTrue(block.isSelected)
         capture(app, "person-video")
-        reach(app.staticTexts["אפליקציות"].firstMatch, in: app)
+        // The approved request must show as "no filtering", and a new choice must stick.
+        let whatsApp = app.buttons["pureline.person.app.WhatsApp"].firstMatch
+        reach(whatsApp, in: app)
+        XCTAssertEqual(whatsApp.value as? String, "ללא סינון")
+        whatsApp.tap()
+        app.buttons["נמוכה"].firstMatch.tap()
+        let low = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "נמוכה"), object: whatsApp)
+        XCTAssertEqual(XCTWaiter.wait(for: [low], timeout: 5), .completed)
+        capture(app, "person-apps")
     }
 
     @MainActor

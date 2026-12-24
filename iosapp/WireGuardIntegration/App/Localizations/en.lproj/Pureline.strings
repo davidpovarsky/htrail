@@ -160,14 +160,13 @@
 "This usually takes a few seconds." = "This usually takes a few seconds.";
 "Images are not being checked now." = "Images are not being checked now.";
 "Add the connection file you received to start filtering." = "Add the connection file you received to start filtering.";
-"Basic" = "Basic";
-"Modest" = "Modest";
-"Full" = "Full";
+"Low" = "Low";
+"Medium" = "Medium";
+"High" = "High";
 "Hides exposed content" = "Hides exposed content";
 "Also hides immodest clothing" = "Also hides immodest clothing";
 "Hides every picture of a woman" = "Hides every picture of a woman";
-"Filtered" = "Filtered";
-"Open" = "Open";
+"No filtering" = "No filtering";
 "Blocked" = "Blocked";
 "Add a person" = "Add a person";
 "Name" = "Name";
@@ -184,7 +183,7 @@
 "Filtering level" = "Filtering level";
 "Apps" = "Apps";
 "Apps appear here after a device is connected." = "Apps appear here after a device is connected.";
-"Open: the app works, but pictures inside it are not checked." = "Open: the app works, but pictures inside it are not checked.";
+"No filtering: the app works, but pictures inside it are not checked." = "No filtering: the app works, but pictures inside it are not checked.";
 "Connection" = "Connection";
 "Filter" = "Filter";
 "Last checked" = "Last checked";

@@ -34,7 +34,7 @@ final class PurelineHomeTests: XCTestCase {
         let others = home.members.filter { $0.id != request.memberID }
         home.resolve(request, approved: true)
         XCTAssertTrue(home.requests.isEmpty)
-        XCTAssertEqual(home.member(request.memberID)?.apps.first { $0.name == request.app }?.access, .open)
+        XCTAssertEqual(home.member(request.memberID)?.apps.first { $0.name == request.app }?.access, .unfiltered)
         XCTAssertEqual(home.members.filter { $0.id != request.memberID }, others)
     }
 
@@ -51,7 +51,7 @@ final class PurelineHomeTests: XCTestCase {
         XCTAssertTrue(home.members.isEmpty)
         home.addMember(named: " דן ")
         XCTAssertEqual(home.members.first?.name, "דן")
-        XCTAssertEqual(home.members.first?.level, .full)
+        XCTAssertEqual(home.members.first?.level, .high)
     }
 
     /// A household without a service behind it must not appear by default.
