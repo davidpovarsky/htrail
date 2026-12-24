@@ -48,6 +48,30 @@ class Catalog(unittest.TestCase):
             self.assertFalse(any(self.fail(host, "certificate_rejected", str(i)) for i in range(6)), host)
             self.assertEqual(self.tls.decision(context(), host), "inspect", host)
 
+    def test_common_apps_never_exempt_image_video_chat_or_mail_hosts(self):
+        # Exempting any of these would let unfiltered pictures through; that is the owner's decision.
+        for host in ("scontent.cdninstagram.com", "scontent.xx.fbcdn.net", "www.instagram.com", "www.facebook.com",
+                     "pbs.twimg.com", "i.redd.it", "preview.redd.it", "i.pinimg.com", "i.scdn.co", "assets.grok.com",
+                     "m.media-amazon.com", "i.ebayimg.com", "images-na.ssl-images-amazon.com", "i.ytimg.com",
+                     "www.youtube.com", "sc-cdn.net", "app.snapchat.com", "mmg.whatsapp.net", "g.whatsapp.net",
+                     "cdn.signal.org", "web.telegram.org", "edge-mqtt.facebook.com", "gateway.facebook.com",
+                     "mail.google.com", "outlook.office365.com", "photos.google.com", "drive.google.com",
+                     "content.dropboxapi.com", "www.netflix.com", "www.tiktok.com"):
+            self.assertEqual(self.tls.policy.mode(host), "inspect", host)
+
+    def test_common_app_backends_stay_inspected_until_rejected(self):
+        for host in ("i.instagram.com", "gew4-spclient.spotify.com", "login.bankhapoalim.co.il", "claude.ai",
+                     "restaurant-api.wolt.com", "online.maccabi4u.co.il", "login.microsoftonline.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "inspect", host)
+            self.fail(host, "certificate_rejected", "1"); self.fail(host, "certificate_rejected", "2")
+            self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque", host)
+
+    def test_private_relay_cannot_go_around_the_filter(self):
+        for host in ("mask.icloud.com", "mask-h2.icloud.com", "apple-relay.apple.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "deny", host)
+
     def test_label_ending_is_strict(self):
         for row in ({"label_ending": "-pa", "parent": "googleapis.com", "mode": "opaque"},
                     {"label_ending": "", "parent": "googleapis.com", "mode": "adaptive"},
@@ -68,9 +92,11 @@ class Catalog(unittest.TestCase):
 
     def test_catalog_never_exempts_on_its_own(self):
         apps = json.loads((HERE / "cloudflare-do-not-inspect.json").read_text())["apps"]
+        curated = tc.read_policy(HERE / "tls-compatibility.json")
         for app in apps:
             for host in app["domains"]:
-                if app["id"] != 1862:
+                # The curated file may exempt outright: OpenAI, and Apple's private-root services.
+                if app["id"] != 1862 and curated.mode(host) == "inspect":
                     self.assertEqual(self.tls.policy.mode(host), "adaptive", host)
         self.tls.observe("www.chase.com", [IP])
         self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
