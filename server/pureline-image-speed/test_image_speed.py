@@ -19,7 +19,7 @@ downstream.__path__ = [str(HERE / "downstream"), str(RELEASE / "downstream")]
 import numpy as np
 from PIL import Image
 from downstream import fast_decode, gpu_turn, relay_pool, strong_blur
-from downstream.process_pool import InspectionRejected
+from downstream.process_pool import InspectionRejected, InspectionTimeout
 from downstream.scroll_admission import ScrollAdmission, Waves
 from local_image_filter.inference.nudenet_decoder import NudeNetYoloV8Decoder
 from local_image_filter.inference.yolox_decoder import YoloXDecoder
@@ -160,6 +160,7 @@ class Pool(unittest.IsolatedAsyncioTestCase):
                 writer.write(self.reply)
                 await writer.drain()
             writer.close()
+        self.serve = serve
         self.server = await asyncio.start_server(serve, "127.0.0.1", 0)
         relay_pool.os.environ["PURELINE_RELAY_PORT"] = str(self.server.sockets[0].getsockname()[1])
         token = HERE / ".test-token"
@@ -185,6 +186,35 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             self.reply = b"HTTP/1.1 " + status + b"\r\nContent-Length: %d\r\n\r\n" % len(data) + data
             with self.assertRaises(InspectionRejected):
                 await self.pool.inspect(b"image" + data + status, "image/png")
+
+    async def test_images_wait_for_a_restarting_relay(self):
+        port = self.server.sockets[0].getsockname()[1]
+        self.server.close()
+        await self.server.wait_closed()
+        digest = relay_pool.hashlib.sha256(b"image").hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "outcome": {
+            "content_hash": digest, "decision": {"action": "blur", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+        task = asyncio.create_task(self.pool.inspect(b"image", "image/png"))
+        await asyncio.sleep(.8)
+        self.assertFalse(task.done())
+        self.server = await asyncio.start_server(self.serve, "127.0.0.1", port)
+        out = await asyncio.wait_for(task, 3)
+        self.assertEqual(out["decision"]["action"], "blur")
+
+    async def test_relay_that_never_returns_still_fails_closed(self):
+        self.server.close()
+        await self.server.wait_closed()
+        self.pool.timeout = 1
+        with self.assertRaises(InspectionTimeout):
+            await self.pool.inspect(b"image", "image/png")
+        self.assertEqual((self.pool.available.qsize(), self.pool.metrics["active"]), (3, 0))
+
+    async def test_image_that_breaks_the_relay_is_given_up(self):
+        self.reply = b""
+        with self.assertRaises(InspectionRejected):
+            await self.pool.inspect(b"image", "image/png")
+        self.assertEqual(len(self.seen), relay_pool.MAX_DROPPED_CALLS)
 
     async def test_header_injection_is_rejected(self):
         with self.assertRaises(InspectionRejected):

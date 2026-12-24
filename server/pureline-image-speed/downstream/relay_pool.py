@@ -18,6 +18,8 @@ from downstream.process_pool import BoundedProcessPool, InspectionRejected
 
 BACKEND = "modal-t4-v6-opt"
 MAX_RESPONSE = 32 * 1024 * 1024
+RETRY_SECONDS = .5
+MAX_DROPPED_CALLS = 3
 WAVE = ContextVar("pureline_wave", default=0)
 
 
@@ -47,6 +49,14 @@ async def relay_request(path, token, body=b"", mime=None, wave=0, method="POST")
         writer.transport.abort()
 
 
+class RelayAway(InspectionRejected):
+    """The relay is restarting; it has not judged the image."""
+
+    def __init__(self, dropped):
+        super().__init__("worker-pipeline-failure")
+        self.dropped = dropped
+
+
 class RelaySlot:
     """The worker interface of BoundedProcessPool, with a connection per image."""
 
@@ -72,7 +82,9 @@ class RelaySlot:
             if (value.get("ok") is not True or value.get("backend") != BACKEND
                     or out["content_hash"] != hashlib.sha256(content).hexdigest()):
                 raise ValueError("unverified result")
-        except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError,
+        except (ConnectionError, EOFError) as error:
+            raise RelayAway(not isinstance(error, ConnectionRefusedError)) from error
+        except (OSError, ValueError, KeyError, IndexError, TypeError,
                 asyncio.LimitOverrunError) as error:
             raise InspectionRejected("worker-pipeline-failure") from error
         out["remote_timings"] = {k: value[k] for k in ("model_ms", "rpc_ms", "relay_queue_ms", "batch_size")
@@ -111,6 +123,24 @@ class RelayPool(BoundedProcessPool):
             for worker in self.workers:
                 await worker.start()
 
+    async def _exchange_after_restart(self, worker, content, mime_type):
+        """Wait for a restarting relay, with the image still withheld.
+
+        Every restart takes the relay away for several seconds. Failing at once
+        turned all images of an open page black. The caller's timeout ends this.
+        """
+        dropped = 0
+        while True:
+            try:
+                return await worker.exchange(content, mime_type, WAVE.get())
+            except RelayAway as away:
+                # An image that breaks the relay itself must not do so forever.
+                dropped += away.dropped
+                if dropped >= MAX_DROPPED_CALLS:
+                    raise
+                self.metrics["relay_retries"] += 1
+                await asyncio.sleep(RETRY_SECONDS)
+
     async def _inspect_once(self, content, mime_type, *, timeout=None):
         # A slot per admitted image, so ordering happens only in the relay queue.
         # A slot has no state to repair after a failure or a cancellation.
@@ -119,7 +149,7 @@ class RelayPool(BoundedProcessPool):
         started = asyncio.get_running_loop().time()
         try:
             async with asyncio.timeout(self.timeout):
-                result = await worker.exchange(content, mime_type, WAVE.get())
+                result = await self._exchange_after_restart(worker, content, mime_type)
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}
