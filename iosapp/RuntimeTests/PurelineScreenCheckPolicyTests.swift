@@ -64,6 +64,10 @@ final class PurelineScreenCheckPolicyTests: XCTestCase {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "ClassificationImageSelected", withExtension: "png"))
         let decision = try await analyzer.classify(imageData: Data(contentsOf: url), mimeType: "image/png")
         XCTAssertTrue(decision.modelsRun.contains("NudeNet320n"), "\(decision)")
-        XCTAssertTrue(decision.modelsRun.contains("MobileCLIP2-S2"), "\(decision)")
+        // This screenshot shows no person. Asking "woman or man?" about it blocked
+        // ordinary screens on the iPad, so that model must stay out of it.
+        XCTAssertEqual(decision.personCount, 0, "\(decision)")
+        XCTAssertFalse(decision.modelsRun.contains("MobileCLIP2-S2"), "\(decision)")
+        XCTAssertTrue(decision.allowed, "\(decision)")
     }
 }
