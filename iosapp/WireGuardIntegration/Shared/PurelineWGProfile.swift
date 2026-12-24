@@ -209,8 +209,19 @@ enum PurelineWGContainment {
         }
     }
 
+    #if DEBUG && PURELINE_LIMITED_ROUTES
+    /// Mac test build only (`macapp/README.md`): a full tunnel would cut off a shared, remote Mac.
+    static let includesAllNetworks = false
+    #else
+    static let includesAllNetworks = true
+    #endif
+
     static func validate(includeAllNetworks: Bool, excludeLocalNetworks: Bool) throws {
+        #if DEBUG && PURELINE_LIMITED_ROUTES
+        return
+        #else
         guard includeAllNetworks && !excludeLocalNetworks else { throw Failure.migrationRequired }
+        #endif
     }
 }
 

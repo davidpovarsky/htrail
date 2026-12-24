@@ -217,7 +217,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         if let proto = manager.protocolConfiguration as? NETunnelProviderProtocol {
             proto.disconnectOnSleep = false
             if mode == .remote {
-                proto.includeAllNetworks = true
+                proto.includeAllNetworks = PurelineWGContainment.includesAllNetworks
                 proto.excludeLocalNetworks = false
             }
             manager.protocolConfiguration = proto
@@ -252,7 +252,7 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         proto.serverAddress = profile.endpoint
         proto.passwordReference = reference
         proto.disconnectOnSleep = false
-        proto.includeAllNetworks = true
+        proto.includeAllNetworks = PurelineWGContainment.includesAllNetworks
         proto.excludeLocalNetworks = false
         proto.providerConfiguration = [PurelineWGContract.modeKey: PurelineWGContract.remoteMode,
                                        "routesIPv6": profile.routesIPv6]

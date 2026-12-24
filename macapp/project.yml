@@ -15,6 +15,9 @@ settings:
     PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-mac/WireGuard"
     LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
     # The public join address (deploy/pureline-devices-join). Empty makes the app say joining is not open.
+    # Set to PURELINE_LIMITED_ROUTES for a test on a shared Mac; see README.md.
+    PURELINE_TEST_FLAGS: ""
+    CODE_SIGN_STYLE: Manual
     PURELINE_JOIN_URL: "https://pureline-130-110-238-163.nip.io"
 packages:
   WireGuardKit:
@@ -77,7 +80,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PURELINE_REMOTE_BUILD"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PURELINE_REMOTE_BUILD $(PURELINE_TEST_FLAGS)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(PURELINE_APP_PROFILE)"
 
   PacketTunnel:
     type: app-extension
@@ -113,6 +117,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.PacketTunnel
         APPLICATION_EXTENSION_API_ONLY: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(PURELINE_TEST_FLAGS)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(PURELINE_TUNNEL_PROFILE)"
 
   PurelineMacTests:
     type: bundle.unit-test

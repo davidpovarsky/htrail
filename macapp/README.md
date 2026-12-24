@@ -14,3 +14,7 @@ The tunnel needs a build signed with the Network Extension permission; an unsign
 Previews: launch arguments `-purelineConnectionPreview connected -purelinePreviewLevel high`.
 
 Tests against the real join service: start `Tests/join_service.py CERTIFICATE.pem` first, otherwise those are skipped.
+
+Signed test build: pass `CODE_SIGN_IDENTITY="Apple Development"` and the two profile names as `PURELINE_APP_PROFILE` and `PURELINE_TUNNEL_PROFILE`.
+On a shared or remote Mac add `PURELINE_TEST_FLAGS=PURELINE_LIMITED_ROUTES` (Debug only): just Wikipedia goes through the tunnel,
+because a full tunnel would cut off everyone else. That build does not filter the Mac and must never be given to anyone.

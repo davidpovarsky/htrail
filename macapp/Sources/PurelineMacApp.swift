@@ -15,6 +15,9 @@ struct PurelineMacApp: App {
                            trusted: !settings.bool(forKey: "purelinePreviewUntrusted"))
         }
         #endif
+        #if DEBUG && PURELINE_LIMITED_ROUTES
+        LimitedTestRun.start(coordinator, device)
+        #endif
         _coordinator = StateObject(wrappedValue: coordinator)
         _device = State(initialValue: device)
     }
