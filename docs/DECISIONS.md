@@ -116,3 +116,7 @@ Append-only.
 - **Rejected:** remembering by address (the same address can later serve another image); matching similar images
   (a near match could open a forbidden one); storing blurred copies unencrypted.
 - **When customers get different strictness levels**, the level must become part of the key.
+
+- **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Checked on a real Bing page in Safari's engine;
+  Google answered the test browser with its robot check, so its page and the iPad are still open.
+- **Also fixed:** pages on HTTP/1.1 that start with tiny packets came out blank, in every release since v8.

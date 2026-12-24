@@ -150,6 +150,17 @@ async def main():
             writer.close()
             frames.append((time.monotonic() - sent, data.split(b" ", 2)[1].decode()))
 
+    async def picture():
+        """A picture written into a page, as image_guard.js sends it."""
+        body = items["/1.jpg"][0]
+        reader, writer = await asyncio.open_connection("127.0.0.1", proxy)
+        writer.write((f"POST http://127.0.0.1:{oport}/.well-known/pureline/picture HTTP/1.1\r\n"
+                      f"Host: 127.0.0.1:{oport}\r\nContent-Type: image/jpeg\r\n"
+                      f"Content-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode() + body)
+        data = await asyncio.wait_for(reader.read(), 60)
+        writer.close()
+        return json.loads(data.split(b"\r\n\r\n", 1)[1])["action"]
+
     try:
         start(units[0], RELAY_CPU, "512M",
               [B / "modal-client/.venv/bin/python", "-B", R / "modal_relay.py"])
@@ -158,7 +169,7 @@ async def main():
               [B / ".venv/bin/mitmdump", "--mode", f"regular@127.0.0.1:{proxy}",
                "--set", f"confdir={tmp}/certs", "--set", f"local_image_filter_config={conf}",
                "--set", "flow_detail=0", "--set", "connection_strategy=lazy", "-q",
-               "-s", R / "modal_addon.py", *(["-s", R / "video_addon.py"] if FRAMES else [])])
+               "-s", R / "modal_addon.py", *(["-s", R / "video_addon.py"] if FRAMES or MEMORY else [])])
         start_proxy()
         await port_open(proxy, 40)
         await asyncio.sleep(4)  # the proxy opens its port before the workers are ready
@@ -190,6 +201,7 @@ async def main():
         if MEMORY:
             judged = lambda: subprocess.run(["journalctl", "-u", units[0], "--no-pager", "-o", "cat"],
                                             capture_output=True, text=True).stdout.count('"image_result"')
+            embedded = [await picture()]
             subprocess.check_call(["systemctl", "stop", units[1]])
             before = judged()
             start_proxy()
@@ -197,7 +209,8 @@ async def main():
             await asyncio.sleep(4)
             zero = time.monotonic()
             again = await asyncio.gather(*(fetch(n, zero) for n in names[:COUNT]))
-            print(json.dumps({"after_restart_s": summary(again), "judged_again": judged() - before,
+            embedded.append(await picture())
+            print(json.dumps({"after_restart_s": summary(again), "judged_again": judged() - before, "embedded": embedded,
                               "different": sum((x["action"], x["body"]) != (y["action"], y["body"]) for x, y in zip(a, again)),
                               "store_kb": sum(f.stat().st_size for f in (tmp / "verdicts").iterdir()) // 1024}))
         print(subprocess.run(["systemctl", "show", *units, "-p", "MemoryPeak", "-p", "CPUUsageNSec"],

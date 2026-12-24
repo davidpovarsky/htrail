@@ -31,6 +31,8 @@
   const verdicts = new Map();   // address -> promise of { allow, cover }
   const covers = new Set();     // our own blurred stand-ins
   const handled = new WeakMap();
+  const replaced = new WeakMap();   // how often: a page may keep putting its picture back
+  const backgrounds = new WeakMap();   // apart from handled: an <img> can have both
   const waiting = [];
   let running = 0;
 
@@ -116,7 +118,12 @@
     return answer;
   }
 
-  const shown = (image) => image.currentSrc || image.src;
+  const chosen = (image) => image.hasAttribute("srcset") || (image.parentNode && image.parentNode.localName === "picture");
+  // currentSrc still names the old picture right after src was changed. Trusting it set the
+  // same cover again and again without end, and Safari's engine closed the page.
+  const shown = (image) => (chosen(image) && image.currentSrc) || image.src;
+  // Writing an attribute wakes the observer even when nothing changes: an endless loop.
+  const allow = (image) => { if (!image.hasAttribute(CLEAR)) image.setAttribute(CLEAR, ""); };
   function checkImage(image) {
     const url = shown(image);
     if (!embedded(url)) {
@@ -127,8 +134,12 @@
     }
     if (handled.get(image) === url && image.hasAttribute(CLEAR)) return;
     if (covers.has(url) || (/^\s*data:/i.test(url) && url.length < SHORT)) {
+      const first = !handled.has(image) && image.complete;
       handled.set(image, url);
-      image.setAttribute(CLEAR, "");
+      const show = () => { if (shown(image) === url) allow(image); };
+      // Until the new picture is ready the browser keeps painting the old, blocked one.
+      if (first) show();
+      else image.decode().then(show, show);
       return;
     }
     if (image.hasAttribute(CLEAR)) image.removeAttribute(CLEAR);
@@ -136,12 +147,14 @@
     handled.set(image, url);
     judge(url, image, image).then((answer) => {
       if (shown(image) !== url) return;
-      if (answer.allow) image.setAttribute(CLEAR, "");
-      else if (answer.cover) {
+      if (answer.allow) allow(image);
+      else if (answer.cover && !(image.parentNode && image.parentNode.localName === "picture")
+          && (replaced.get(image) || 0) < 3) {
+        replaced.set(image, (replaced.get(image) || 0) + 1);
         // Really replace it: a long press or a saved copy ignores page styles.
         image.removeAttribute("srcset");
         image.src = answer.cover;
-      } else handled.delete(image);
+      } else if (!answer.cover) handled.delete(image);   // no answer: ask again next time
     });
   }
 
@@ -151,11 +164,11 @@
     const urls = value && /url\(\s*["']?(data|blob):/i.test(value)
       ? [...value.matchAll(ADDRESS)].map((m) => m[2]).filter((u) => /^blob:/i.test(u) || u.length >= SHORT) : [];
     if (!urls.length) {
-      if (handled.has(element)) { handled.delete(element); element.removeAttribute(HIDE); }
+      if (backgrounds.has(element)) { backgrounds.delete(element); element.removeAttribute(HIDE); }
       return;
     }
-    if (handled.get(element) === value) return;
-    handled.set(element, value);
+    if (backgrounds.get(element) === value) return;
+    backgrounds.set(element, value);
     element.setAttribute(HIDE, "");
     Promise.all(urls.map((url) => new Promise((resolve) => {
       const image = createElement.call(document, "img");
@@ -163,7 +176,7 @@
       image.onerror = () => resolve(false);
       image.src = url;
     }))).then((allowed) => {
-      if (handled.get(element) === value && allowed.every(Boolean)) element.removeAttribute(HIDE);
+      if (backgrounds.get(element) === value && allowed.every(Boolean)) element.removeAttribute(HIDE);
     });
   }
 
