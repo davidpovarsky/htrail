@@ -80,8 +80,11 @@ final class ScreenTimeCover: ScreenCheckCover {
         let chosen = ScreenCheckCoveredApps.shared.selection
         store.shield.applications = chosen.applicationTokens
         store.shield.webDomains = chosen.webDomainTokens
-        store.shield.applicationCategories = .specific(chosen.categoryTokens)
-        store.shield.webDomainCategories = .specific(chosen.categoryTokens)
+        // Apple does not document what an empty category set covers, so no category
+        // rule is set at all when only single apps were chosen.
+        let categories = chosen.categoryTokens
+        store.shield.applicationCategories = categories.isEmpty ? nil : .specific(categories)
+        store.shield.webDomainCategories = categories.isEmpty ? nil : .specific(categories)
     }
 
     func hide() { store.clearAllSettings() }
