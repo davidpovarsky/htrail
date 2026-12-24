@@ -45,6 +45,9 @@ DNS_TTL = 180
 # iOS may keep using an address well after its DNS answer.
 OBSERVED_TTL = 3600
 # Shared hosting: a suffix rule here would cover unrelated sites and images.
+# Protocols the filter cannot read at all, opened only by the owner's decision.
+# "raw" is chat traffic that is neither TLS nor HTTP; "mail" is IMAP, POP and SMTP.
+STREAM_PORTS = {"raw": frozenset((80, 443, 5222)), "mail": frozenset((143, 465, 587, 993, 995))}
 SHARED_DOMAINS = frozenset((
     "akadns.net", "akamai.net", "akamaiedge.net", "akamaihd.net", "amazonaws.com",
     "appspot.com", "azureedge.net", "azurefd.net", "cloudflare.com", "cloudfront.net",
@@ -80,6 +83,14 @@ def public_ip(value):
 
 
 @dataclass(frozen=True)
+class Stream:
+    kind: str
+    ports: frozenset
+    hosts: frozenset = frozenset()
+    networks: tuple = ()
+
+
+@dataclass(frozen=True)
 class Policy:
     revision: int
     rules: dict
@@ -88,6 +99,7 @@ class Policy:
     suffixes: dict = field(default_factory=dict)
     # Parent domain -> required ending of the one label before it. Adaptive only.
     label_endings: dict = field(default_factory=dict)
+    streams: tuple = ()
 
     def mode(self, host):
         name = host_name(host)
@@ -109,8 +121,15 @@ class Policy:
         return frozenset(h for h, m in self.rules.items() if m in {"opaque", "adaptive", "deny"})
 
     @property
+    def stream_hosts(self):
+        return frozenset(h for s in self.streams for h in s.hosts)
+
+    @property
     def dns_hosts(self):
-        return frozenset(h for h, m in self.rules.items() if m in {"opaque", "adaptive"})
+        return self.stream_hosts | {h for h, m in self.rules.items() if m in {"opaque", "adaptive"}}
+
+    def needs_address(self, host):
+        return self.mode(host) in ("opaque", "adaptive") or host in self.stream_hosts
 
     @property
     def patterns(self):
@@ -131,8 +150,25 @@ def suffix_name(value):
     return value
 
 
+def parse_streams(rows):
+    streams = []
+    for row in rows:
+        kind = row.get("kind") if isinstance(row, dict) else None
+        ports, hosts, nets = (row.get(k, []) for k in ("ports", "hosts", "networks")) if kind in STREAM_PORTS else ((), (), ())
+        if (not ports or not set(ports) <= STREAM_PORTS[kind] or not (hosts or nets)
+                or not SERVICE_ID_RE.fullmatch(str(row.get("id")))
+                or any(not h or host_name(h) != h for h in hosts)):
+            raise ValueError("invalid stream")
+        nets = tuple(ipaddress.ip_network(n) for n in nets)
+        # Only a service's own published ranges, never a large part of the internet.
+        if any(not n.is_global or n.prefixlen < (20 if n.version == 4 else 32) for n in nets):
+            raise ValueError("stream network too wide")
+        streams.append(Stream(kind, frozenset(ports), frozenset(hosts), nets))
+    return tuple(streams)
+
+
 def parse_policy(data):
-    if not isinstance(data, dict) or data.get("schema") not in (2, 3, 4) or type(data.get("revision")) is not int or data["revision"] < 1:
+    if not isinstance(data, dict) or data.get("schema") not in (2, 3, 4, 5) or type(data.get("revision")) is not int or data["revision"] < 1:
         raise ValueError("invalid compatibility policy version")
     source = data.get("source")
     if not isinstance(source, str) or not source.strip() or len(source) > 512:
@@ -177,11 +213,14 @@ def parse_policy(data):
             if not h or host_name(h) != h or h in rules:
                 raise ValueError("exact unique hostname required")
             rules[h] = row["mode"]
-    if len(rules) + len(suffixes) > MAX_HOSTS:
+    if "streams" in data and data["schema"] < 5:
+        raise ValueError("schema 5 streams required")
+    streams = parse_streams(data.get("streams", []))
+    if len(rules) + len(suffixes) + sum(len(s.hosts) for s in streams) > MAX_HOSTS:
         raise ValueError("too many hosts")
     return Policy(data["revision"], rules, source=source.strip(),
                   service_ids=tuple(seen_services), suffixes=suffixes,
-                  label_endings=label_endings)
+                  label_endings=label_endings, streams=streams)
 
 
 def merge_catalog(policy, data):
@@ -262,7 +301,7 @@ class TLSCompatibility:
         host = host_name(host)
         ips = [ip for x in addresses if (ip := public_ip(x)) is not None]
         with self.lock:
-            if not ips or self.policy.mode(host) not in ("opaque", "adaptive"):
+            if not ips or not self.policy.needs_address(host):
                 return False
             now = self.clock()
             expires, known = self.observed.pop(host, (0, ()))
@@ -277,7 +316,7 @@ class TLSCompatibility:
         """Resolve a listed name in the background; never blocks the proxy."""
         host = host_name(host)
         with self.lock:
-            if (self.policy.mode(host) not in ("opaque", "adaptive")
+            if (not self.policy.needs_address(host)
                     or len(self.resolve_queue) >= MAX_RESOLVE_QUEUE):
                 return
             self.resolve_queue[host] = True
@@ -435,6 +474,22 @@ class TLSCompatibility:
             return (host, source)
         except (ValueError, TypeError, AttributeError, IndexError):
             return None
+
+    def stream_allowed(self, context, kind):
+        """True only for a reviewed service's own address and port."""
+        try:
+            address = context.server.address
+            if context.client.transport_protocol != "tcp" or not address:
+                return False
+            ip = public_ip(address[0])
+            with self.lock:
+                return ip is not None and any(
+                    s.kind == kind and address[1] in s.ports
+                    and (any(ip in n for n in s.networks)
+                         or any(ip in self.bound_addresses(h) for h in s.hosts))
+                    for s in self.policy.streams)
+        except (AttributeError, IndexError, TypeError):
+            return False
 
     def decision(self, context, host):
         with self.lock:
