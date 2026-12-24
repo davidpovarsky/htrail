@@ -59,3 +59,8 @@ Append-only.
 - Same file and default (off) as for apps. The server sends the rule with each verdict and the page script counts, since
   only the page knows which video a picture belongs to. The hidden look-ahead copy often reaches the limit before the
   viewer does. The count starts again when the page is reloaded; nothing about videos is stored on the server.
+
+## 2026-12-24: App video release activated
+
+- `20261224-v9-app-video` is live since 17:15 UTC, with the owner's approval, and includes YouTube's format, the relay
+  restart fix and the whole-video rule (off). The production suite passed. Not yet checked on the owner's iPad.
