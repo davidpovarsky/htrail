@@ -177,3 +177,10 @@ Append-only. Major product and architecture choices, with the alternatives that 
   GPU is the same as in the live release, where one slow call was seen too.
 - **Plan for a release:** keep today's WireGuard port and add the new entrance beside it in the same proxy, so the iPad
   does not have to join again. Both entrances in one process were not tested yet.
+
+## 2026-12-25: release v13 opens the entrance for new devices beside today's
+
+- Both entrances run in one proxy process, so they share the engine, the cache and one set of rules. A second proxy was rejected: twice the memory, and two versions of the filter to keep equal.
+- New devices use UDP 51822. 51820 stays the iPad's; 51821 is used by another service on the Tailscale address.
+- The join address is public over HTTPS, with two paths only. Joining needs a one-time code (50 random bits, 15 minutes); everything else needs the device's own token. Managing people stays on the server (`manage.py`) until there is a customer login.
+- The address is a nip.io name for testing. A name of our own is needed before customers, because an app keeps the address it was built with.

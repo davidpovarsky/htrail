@@ -1,0 +1,18 @@
+# BEGIN PURELINE DEVICE JOIN
+# Joining needs a one-time code, reading or leaving needs the device's own token.
+# Only these two paths are public; the service itself listens on loopback.
+pureline-130-110-238-163.nip.io {
+	header X-Robots-Tag "noindex, nofollow"
+	header Strict-Transport-Security "max-age=31536000"
+	@device path /v1/enroll /v1/device
+	handle @device {
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy 127.0.0.1:18260
+	}
+	handle {
+		respond 404
+	}
+}
+# END PURELINE DEVICE JOIN

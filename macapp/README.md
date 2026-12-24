@@ -9,7 +9,7 @@ Pictures are filtered on the server; the Mac only sends its traffic there.
 - `Extension/`: the packet tunnel.
 
 Build: `xcodegen generate`, then the `Pureline` scheme (Apple silicon, macOS 14 and later).
-`PURELINE_JOIN_URL` is empty until the join service is opened; until then only a connection file works.
+`PURELINE_JOIN_URL` is the public join address; when it is empty only a connection file works.
 The tunnel needs a build signed with the Network Extension permission; an unsigned build shows the screens only.
 Previews: launch arguments `-purelineConnectionPreview connected -purelinePreviewLevel high`.
 
