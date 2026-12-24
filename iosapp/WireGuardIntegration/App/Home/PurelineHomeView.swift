@@ -34,6 +34,9 @@ struct PurelineHomeView<Settings: View>: View {
             List(selection: $route) {
                 Section {
                     NavigationLink(value: Route.thisDevice) { deviceRow }
+                        .listRowBackground(selection(.thisDevice))
+                        // Focus moves the selection here, so its square ring only doubles the fill.
+                        .focusEffectDisabled()
                         .accessibilityIdentifier("pureline.home.device")
                 }
                 if let household { people(household) }
@@ -79,14 +82,27 @@ struct PurelineHomeView<Settings: View>: View {
         }
     }
 
+    /// The system fills a selected sidebar row with the accent color and turns
+    /// its text white, which hides the green status mark. A light fill with
+    /// fixed label colors keeps the status readable while selected.
+    @ViewBuilder
+    private func selection(_ row: Route) -> some View {
+        if sizeClass == .regular {
+            RoundedRectangle(cornerRadius: 14)
+                .fill(route == row ? PurelineStyle.accent.opacity(0.16) : .clear)
+        } else {
+            Color(uiColor: .secondarySystemGroupedBackground)
+        }
+    }
+
     private var deviceRow: some View {
         let summary = coordinator.deviceSummary
         return HStack(spacing: 14) {
             PurelineStatusMark(summary: summary, size: 44)
             VStack(alignment: .leading, spacing: 2) {
-                Text(summary.title).font(.headline)
+                Text(summary.title).font(.headline).foregroundStyle(Color(uiColor: .label))
                     .accessibilityIdentifier("pureline.home.status")
-                Text(PurelineL10n.text("This device")).font(.subheadline).foregroundStyle(.secondary)
+                Text(PurelineL10n.text("This device")).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
             }
         }
         .padding(.vertical, 6)
@@ -100,15 +116,18 @@ struct PurelineHomeView<Settings: View>: View {
                     HStack(spacing: 14) {
                         PurelineMemberMark(name: member.name)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(member.name).font(.headline)
+                            Text(member.name).font(.headline).foregroundStyle(Color(uiColor: .label))
                             Text(member.devices.isEmpty ? PurelineL10n.text("No devices yet")
                                  : member.devices.formatted(.list(type: .and)))
-                                .font(.subheadline).foregroundStyle(.secondary)
+                                .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
                         }
                         Spacer(minLength: 8)
-                        Text(member.level.title).font(.subheadline).foregroundStyle(.secondary)
+                        Text(member.level.title).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
                     }
                 }
+                .listRowBackground(selection(.member(member.id)))
+                // Focus moves the selection here, so its square ring only doubles the fill.
+                .focusEffectDisabled()
                 .accessibilityIdentifier("pureline.home.member")
             }
         } header: {
@@ -123,7 +142,7 @@ struct PurelineHomeView<Settings: View>: View {
                                 household.member(request.memberID)?.name ?? "", request.app))
                         .font(.headline)
                     Text(String(format: PurelineL10n.text("Pictures inside %@ are not filtered."), request.app))
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
                 }
                 Button(PurelineL10n.text("Approve")) { household.resolve(request, approved: true) }
                     // Sidebar lists draw plain buttons in the label color.

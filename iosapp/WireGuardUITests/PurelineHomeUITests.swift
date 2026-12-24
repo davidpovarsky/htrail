@@ -80,9 +80,12 @@ final class PurelineHomeUITests: XCTestCase {
         person.tap()
         XCTAssertTrue(app.staticTexts["צנועה"].waitForExistence(timeout: 5))
         capture(app, "person")
-        let block = app.staticTexts["לחסום את הסרטון אחרי כמה קטעים"].firstMatch
+        // A one-line picker row is exposed as a button, not as static text.
+        let block = app.buttons["לחסום את הסרטון אחרי כמה קטעים"].firstMatch
         reach(block, in: app)
+        XCTAssertFalse(block.isSelected)
         block.tap()
+        XCTAssertTrue(block.isSelected)
         capture(app, "person-video")
         reach(app.staticTexts["אפליקציות"].firstMatch, in: app)
     }
