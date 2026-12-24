@@ -102,3 +102,8 @@ Append-only.
 - **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Checked on a real Bing page in Safari's engine;
   Google answered the test browser with its robot check, so its page and the iPad are still open.
 - **Also fixed:** pages on HTTP/1.1 that start with tiny packets came out blank, in every release since v8.
+
+## 2026-12-24: Embedded pictures release activated
+
+- `20261224-v11-embedded-images` is live since 18:57 UTC with the owner's approval; the production checks passed. Undo with that
+  release's `rollback.py` on the server (returns to v10). Not yet checked on the owner's iPad.
