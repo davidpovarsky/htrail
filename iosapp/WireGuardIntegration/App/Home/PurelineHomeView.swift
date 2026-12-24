@@ -126,6 +126,8 @@ struct PurelineHomeView<Settings: View>: View {
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 Button(PurelineL10n.text("Approve")) { household.resolve(request, approved: true) }
+                    // Sidebar lists draw plain buttons in the label color.
+                    .foregroundStyle(PurelineStyle.accent)
                     .accessibilityIdentifier("pureline.home.approve")
                 Button(PurelineL10n.text("Do not approve"), role: .destructive) {
                     household.resolve(request, approved: false)

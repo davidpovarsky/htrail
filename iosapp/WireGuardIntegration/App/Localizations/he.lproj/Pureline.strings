@@ -200,3 +200,8 @@
 "Answering" = "עונה";
 "Checking" = "בבדיקה";
 "Not confirmed" = "לא אומת";
+"Hide only those parts" = "להסתיר רק את הקטעים האלה";
+"Block after several parts" = "לחסום את הסרטון אחרי כמה קטעים";
+"Block at the first part" = "לחסום את הסרטון כבר בקטע הראשון";
+"When a video has forbidden parts" = "כשיש בסרטון קטעים אסורים";
+"Blocking stops the whole video, including its permitted parts." = "חסימה עוצרת את כל הסרטון, גם את הקטעים המותרים.";

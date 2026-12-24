@@ -20,6 +20,20 @@ enum PurelineFilterLevel: String, CaseIterable, Identifiable {
     }
 }
 
+/// What happens to a video that contains forbidden parts. The share or number of
+/// frames behind each choice belongs to the server, not to this screen.
+enum PurelineVideoRule: String, CaseIterable, Identifiable {
+    case hideParts, blockAfterSeveral, blockAtFirst
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .hideParts: PurelineL10n.text("Hide only those parts")
+        case .blockAfterSeveral: PurelineL10n.text("Block after several parts")
+        case .blockAtFirst: PurelineL10n.text("Block at the first part")
+        }
+    }
+}
+
 enum PurelineAppAccess: String, CaseIterable, Identifiable {
     case filtered, open, blocked
     var id: Self { self }
@@ -43,6 +57,7 @@ struct PurelineHouseholdMember: Identifiable, Equatable {
     var name: String
     var devices: [String]
     var level: PurelineFilterLevel
+    var videoRule = PurelineVideoRule.hideParts
     var apps: [PurelineManagedApp]
 }
 

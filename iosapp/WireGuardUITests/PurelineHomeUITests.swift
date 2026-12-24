@@ -79,8 +79,12 @@ final class PurelineHomeUITests: XCTestCase {
         XCTAssertTrue(person.isHittable)
         person.tap()
         XCTAssertTrue(app.staticTexts["צנועה"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["אפליקציות"].exists)
         capture(app, "person")
+        let block = app.staticTexts["לחסום את הסרטון אחרי כמה קטעים"].firstMatch
+        reach(block, in: app)
+        block.tap()
+        capture(app, "person-video")
+        reach(app.staticTexts["אפליקציות"].firstMatch, in: app)
     }
 
     @MainActor

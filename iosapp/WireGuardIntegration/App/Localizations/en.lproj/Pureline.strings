@@ -200,3 +200,8 @@
 "Answering" = "Answering";
 "Checking" = "Checking";
 "Not confirmed" = "Not confirmed";
+"Hide only those parts" = "Hide only those parts";
+"Block after several parts" = "Block after several parts";
+"Block at the first part" = "Block at the first part";
+"When a video has forbidden parts" = "When a video has forbidden parts";
+"Blocking stops the whole video, including its permitted parts." = "Blocking stops the whole video, including its permitted parts.";

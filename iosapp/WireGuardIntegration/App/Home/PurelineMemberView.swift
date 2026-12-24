@@ -23,6 +23,18 @@ struct PurelineMemberView: View {
                     .labelsHidden()
                 }
                 Section {
+                    Picker(PurelineL10n.text("When a video has forbidden parts"),
+                           selection: $household.members[index].videoRule) {
+                        ForEach(PurelineVideoRule.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    Text(PurelineL10n.text("When a video has forbidden parts"))
+                } footer: {
+                    Text(PurelineL10n.text("Blocking stops the whole video, including its permitted parts."))
+                }
+                Section {
                     if household.members[index].apps.isEmpty {
                         Text(PurelineL10n.text("Apps appear here after a device is connected."))
                             .foregroundStyle(.secondary)
