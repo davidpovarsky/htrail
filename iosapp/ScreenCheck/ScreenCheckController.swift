@@ -102,7 +102,10 @@ final class ScreenCheckController: NSObject, ObservableObject {
         let created = SCStream(filter: filter, configuration: configuration, delegate: self)
         UIDevice.current.isBatteryMonitoringEnabled = true
         batteryStart = Double(UIDevice.current.batteryLevel)
-        session = ScreenCheckSession(startedAt: Self.now)
+        // The sampler already keeps the pace. A second limit here could discard
+        // the last frame before the screen goes still, and none would follow.
+        session = ScreenCheckSession(settings: .init(minimumInterval: 0, coversScreen: cover.coversScreen),
+                                     startedAt: Self.now)
         elapsed = 0; batteryPerHour = nil; lastReasons = []
         sampler.setReady(true)
         sampler.onFrame = { [weak self] frame in
@@ -126,20 +129,30 @@ final class ScreenCheckController: NSObject, ObservableObject {
         guard phase == .running, UIApplication.shared.applicationState != .active,
               session?.begin(fingerprint: frame.fingerprint, at: Self.now) == true else { return }
         let started = session?.startedAt
-        var outcome = ScreenCheckOutcome.incomplete
-        var reasons: [String] = []
-        if let data = await sampler.encode(frame) {
-            do {
-                let decision = try await analyzer.classify(imageData: data, mimeType: "image/jpeg")
-                if decision.risk == "nudity" || decision.risk == "person-policy" { outcome = .blocked }
-                else if decision.allowed { outcome = .clear }
-                else { reasons = decision.coverage.reasons }
-            } catch { reasons = [String(describing: error)] }
-        } else { reasons = ["frame-encoding"] }
+        var (outcome, reasons) = await check(frame.image)
+        var inDetail = false
+        // The models shrink a whole screen a lot, so people in small pictures can
+        // disappear. When the screen is still, look at its parts more closely; a
+        // newer frame always goes first.
+        if outcome != .blocked {
+            for part in ScreenFrameSampler.parts(of: frame.image) {
+                guard phase == .running, session?.startedAt == started, !sampler.hasNewerFrame else { break }
+                if await check(part).outcome == .blocked { outcome = .blocked; inDetail = true; reasons = []; break }
+            }
+        }
         // The run may have been stopped or restarted while the models worked.
         guard phase == .running, session?.startedAt == started else { return }
         lastReasons = reasons
-        if session?.finish(outcome, capturedAt: frame.capturedAt, at: Self.now) == .cover { cover.show() }
+        if session?.finish(outcome, inDetail: inDetail, capturedAt: frame.capturedAt, at: Self.now) == .cover { cover.show() }
+    }
+
+    private func check(_ image: CGImage) async -> (outcome: ScreenCheckOutcome, reasons: [String]) {
+        guard let data = await sampler.encode(image) else { return (.incomplete, ["frame-encoding"]) }
+        do {
+            let decision = try await analyzer.classify(imageData: data, mimeType: "image/jpeg")
+            if decision.risk == "nudity" || decision.risk == "person-policy" { return (.blocked, []) }
+            return decision.allowed ? (.clear, []) : (.incomplete, decision.coverage.reasons)
+        } catch { return (.incomplete, [String(describing: error)]) }
     }
 
     private func startTicker() {
@@ -184,8 +197,10 @@ extension ScreenCheckController: SCContentSharingPickerObserver, SCStreamDelegat
     }
 }
 
-/// Receives frames on its own queue and hands over one at a time. Every other
-/// frame is dropped at once, so capture buffers are never held during a check.
+/// Receives frames on its own queue and hands over one at a time. While a check
+/// runs it keeps only the newest frame and checks it next. That frame matters:
+/// a still screen produces no more frames, so dropping it would leave whatever
+/// the person stopped on unchecked.
 @available(iOS 27.0, *)
 final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
     struct Frame: @unchecked Sendable {
@@ -197,43 +212,81 @@ final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
     let queue = DispatchQueue(label: "com.davidpovarsky.pureline.screen-check", qos: .userInitiated)
     private let lock = NSLock()
     private var ready = false
+    private var waiting: Waiting?
+    private var retryScheduled = false
     private var lastSample: TimeInterval = 0
     private var handler: (@Sendable (Frame) -> Void)?
     // Rendering on the CPU: iOS refuses GPU work from a background app.
     private let context = CIContext(options: [.useSoftwareRenderer: true, .cacheIntermediates: false])
-    private static let minimumSampleInterval: TimeInterval = 0.25
-    private static let gridSide = 24
+    private static let minimumSampleInterval: TimeInterval = 0.4
+    // Cells of about 40 pixels, so a changed thumbnail counts as a change.
+    private static let gridSide = 48, samplesPerSide = 4
+
+    private struct Waiting { let buffer: CVPixelBuffer; let capturedAt: TimeInterval }
 
     var onFrame: (@Sendable (Frame) -> Void)? {
         get { lock.withLock { handler } }
-        set { lock.withLock { handler = newValue } }
+        set { lock.withLock { handler = newValue; if newValue == nil { waiting = nil } } }
     }
 
-    func setReady(_ value: Bool) { lock.withLock { ready = value } }
+    var hasNewerFrame: Bool { lock.withLock { waiting != nil } }
+
+    func setReady(_ value: Bool) {
+        lock.withLock { ready = value }
+        if value { queue.async { self.deliverWaiting() } }
+    }
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer, of type: SCStreamOutputType) {
         guard type == .screen, let buffer = sampleBuffer.imageBuffer else { return }
         let now = ProcessInfo.processInfo.systemUptime
-        let deliver: (@Sendable (Frame) -> Void)? = lock.withLock {
-            guard ready, now - lastSample >= Self.minimumSampleInterval, let handler else { return nil }
-            ready = false; lastSample = now
-            return handler
-        }
-        guard let deliver else { return }
-        guard let fingerprint = Self.fingerprint(buffer) else { setReady(true); return }
-        let input = CIImage(cvPixelBuffer: buffer)
-        guard let image = context.createCGImage(input, from: input.extent) else { setReady(true); return }
-        deliver(Frame(image: image, fingerprint: fingerprint, capturedAt: now))
+        lock.withLock { if handler != nil { waiting = Waiting(buffer: buffer, capturedAt: now) } }
+        deliverWaiting()
     }
 
-    func encode(_ frame: Frame) async -> Data? {
+    /// Runs on `queue` only.
+    private func deliverWaiting() {
+        let now = ProcessInfo.processInfo.systemUptime
+        var retryAfter: TimeInterval?
+        let next: (Waiting, @Sendable (Frame) -> Void)? = lock.withLock {
+            guard ready, let handler, let waiting else { return nil }
+            let remaining = Self.minimumSampleInterval - (now - lastSample)
+            if remaining > 0 {
+                if !retryScheduled { retryScheduled = true; retryAfter = remaining }
+                return nil
+            }
+            ready = false; lastSample = now; self.waiting = nil
+            return (waiting, handler)
+        }
+        if let retryAfter {
+            queue.asyncAfter(deadline: .now() + retryAfter) {
+                self.lock.withLock { self.retryScheduled = false }
+                self.deliverWaiting()
+            }
+        }
+        guard let (frame, deliver) = next else { return }
+        guard let fingerprint = Self.fingerprint(frame.buffer) else { setReady(true); return }
+        let input = CIImage(cvPixelBuffer: frame.buffer)
+        guard let image = context.createCGImage(input, from: input.extent) else { setReady(true); return }
+        deliver(Frame(image: image, fingerprint: fingerprint, capturedAt: frame.capturedAt))
+    }
+
+    /// Four overlapping quarters, so a picture on a dividing line is whole in one.
+    static func parts(of image: CGImage) -> [CGImage] {
+        let width = CGFloat(image.width), height = CGFloat(image.height)
+        let size = CGSize(width: (width * 0.6).rounded(), height: (height * 0.6).rounded())
+        return [CGPoint(x: 0, y: 0), CGPoint(x: width - size.width, y: 0),
+                CGPoint(x: 0, y: height - size.height), CGPoint(x: width - size.width, y: height - size.height)]
+            .compactMap { image.cropping(to: CGRect(origin: $0, size: size)) }
+    }
+
+    func encode(_ image: CGImage) async -> Data? {
         await withCheckedContinuation { continuation in
             queue.async {
                 let data = NSMutableData()
                 guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil) else {
                     continuation.resume(returning: nil); return
                 }
-                CGImageDestinationAddImage(destination, frame.image,
+                CGImageDestinationAddImage(destination, image,
                     [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary)
                 continuation.resume(returning: CGImageDestinationFinalize(destination) ? data as Data : nil)
             }
@@ -259,21 +312,21 @@ final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
                                 : CVPixelBufferGetBaseAddress(buffer) else { return nil }
         let width = CVPixelBufferGetWidth(buffer), height = CVPixelBufferGetHeight(buffer)
         let stride = planar ? CVPixelBufferGetBytesPerRowOfPlane(buffer, 0) : CVPixelBufferGetBytesPerRow(buffer)
-        guard width >= gridSide * 8, height >= gridSide * 8 else { return nil }
+        guard width >= gridSide * samplesPerSide, height >= gridSide * samplesPerSide else { return nil }
         let bytes = base.assumingMemoryBound(to: UInt8.self)
         var cells: [UInt8] = []
         cells.reserveCapacity(gridSide * gridSide)
         for row in 0..<gridSide {
             for column in 0..<gridSide {
                 var total = 0
-                for y in 0..<8 {
-                    for x in 0..<8 {
-                        let py = (row * 8 + y) * height / (gridSide * 8)
-                        let px = (column * 8 + x) * width / (gridSide * 8)
+                for y in 0..<samplesPerSide {
+                    for x in 0..<samplesPerSide {
+                        let py = (row * samplesPerSide + y) * height / (gridSide * samplesPerSide)
+                        let px = (column * samplesPerSide + x) * width / (gridSide * samplesPerSide)
                         total += Int(bytes[py * stride + px * pixelBytes + sampleOffset])
                     }
                 }
-                cells.append(UInt8(total / 64))
+                cells.append(UInt8(total / (samplesPerSide * samplesPerSide)))
             }
         }
         return ScreenFingerprint(cells: cells)

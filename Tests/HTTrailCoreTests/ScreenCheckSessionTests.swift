@@ -34,6 +34,18 @@ final class ScreenCheckSessionTests: XCTestCase {
         XCTAssertEqual(session.covers, 1)
     }
 
+    func testReportingWithoutACoverKeepsCheckingWhatComesNext() {
+        var session = ScreenCheckSession(settings: .init(minimumInterval: 0, coversScreen: false, alertInterval: 3), startedAt: 0)
+        XCTAssertTrue(session.begin(fingerprint: print(1), at: 0))
+        XCTAssertEqual(session.finish(.blocked, capturedAt: 0, at: 0.5), .cover)
+        XCTAssertTrue(session.begin(fingerprint: print(90), at: 1), "Nothing hides the next picture")
+        XCTAssertEqual(session.finish(.blocked, inDetail: true, capturedAt: 1, at: 1.5), .none, "Too soon to report again")
+        XCTAssertTrue(session.begin(fingerprint: print(1), at: 4))
+        XCTAssertEqual(session.finish(.blocked, capturedAt: 4, at: 4.5), .cover)
+        XCTAssertEqual(session.blocked, 3)
+        XCTAssertEqual(session.blockedInDetail, 1)
+    }
+
     func testIncompleteCheckNeitherCoversNorCountsAsSeen() {
         var session = ScreenCheckSession(settings: .init(minimumInterval: 1), startedAt: 0)
         XCTAssertTrue(session.begin(fingerprint: print(1), at: 0))

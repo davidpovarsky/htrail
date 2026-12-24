@@ -63,6 +63,7 @@ struct ScreenCheckView: View {
                     row("Running time", Duration.seconds(controller.elapsed).formatted(.time(pattern: .hourMinuteSecond)))
                     row("Screens checked", session.checked.formatted())
                     row("Pictures found", session.blocked.formatted())
+                    row("Found only in a closer look", session.blockedInDetail.formatted())
                     row("Checks that did not finish", session.incomplete.formatted())
                     row("Unchanged screens skipped", session.skippedUnchanged.formatted())
                     row("Typical time to decide", seconds(session.medianDelay))

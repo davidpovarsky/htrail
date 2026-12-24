@@ -24,12 +24,20 @@ public struct ScreenCheckSession: Equatable, Sendable {
         /// Recheck an unchanged screen after this long, in case the change
         /// detector missed a small picture.
         public var unchangedRecheckInterval: TimeInterval
+        /// False when a finding is only reported. Checking must then go on: the
+        /// screen still shows whatever comes next.
+        public var coversScreen: Bool
+        /// Shortest time between two reports when the screen is not covered.
+        public var alertInterval: TimeInterval
 
         public init(minimumInterval: TimeInterval = 0.5, coverDuration: TimeInterval = 15,
-                    unchangedRecheckInterval: TimeInterval = 10) {
+                    unchangedRecheckInterval: TimeInterval = 10, coversScreen: Bool = true,
+                    alertInterval: TimeInterval = 3) {
             self.minimumInterval = minimumInterval
             self.coverDuration = coverDuration
             self.unchangedRecheckInterval = unchangedRecheckInterval
+            self.coversScreen = coversScreen
+            self.alertInterval = alertInterval
         }
     }
 
@@ -37,6 +45,8 @@ public struct ScreenCheckSession: Equatable, Sendable {
     public let startedAt: TimeInterval
     public private(set) var checked = 0
     public private(set) var blocked = 0
+    /// Findings that only the closer look at parts of the screen produced.
+    public private(set) var blockedInDetail = 0
     public private(set) var incomplete = 0
     public private(set) var skippedUnchanged = 0
     public private(set) var covers = 0
@@ -44,6 +54,7 @@ public struct ScreenCheckSession: Equatable, Sendable {
     public private(set) var coveredUntil: TimeInterval?
 
     private var lastStart: TimeInterval?
+    private var lastAlert: TimeInterval?
     private var lastFingerprint: ScreenFingerprint?
     private var delays: [TimeInterval] = []
     private static let maximumDelays = 2_000
@@ -77,8 +88,8 @@ public struct ScreenCheckSession: Equatable, Sendable {
 
     /// `capturedAt` is when the frame reached the app, so the recorded delay is
     /// how long a picture stayed visible before the decision.
-    public mutating func finish(_ outcome: ScreenCheckOutcome, capturedAt: TimeInterval,
-                                at now: TimeInterval) -> ScreenCheckAction {
+    public mutating func finish(_ outcome: ScreenCheckOutcome, inDetail: Bool = false,
+                                capturedAt: TimeInterval, at now: TimeInterval) -> ScreenCheckAction {
         isChecking = false
         checked += 1
         if delays.count == Self.maximumDelays { delays.removeFirst() }
@@ -93,6 +104,12 @@ public struct ScreenCheckSession: Equatable, Sendable {
             return .none
         case .blocked:
             blocked += 1
+            if inDetail { blockedInDetail += 1 }
+            guard settings.coversScreen else {
+                if let lastAlert, now - lastAlert < settings.alertInterval { return .none }
+                lastAlert = now
+                return .cover
+            }
             covers += 1
             coveredUntil = now + settings.coverDuration
             lastFingerprint = nil
