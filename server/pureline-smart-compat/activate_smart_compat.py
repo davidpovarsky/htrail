@@ -1,4 +1,4 @@
-"""Atomic activation for 20261224-v6-common-apps with automatic rollback on failure."""
+"""Atomic activation for 20261224-v6-messaging-mail with automatic rollback on failure."""
 import datetime
 import hashlib
 import json
@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261224-v6-common-apps"
-S = B / "modal-client/v6-common-apps-20261224"
-BACK = B / "rollback/20261224-v6-common-apps"
+REL = B / "releases/20261224-v6-messaging-mail"
+S = B / "modal-client/v6-messaging-mail-20261224"
+BACK = B / "rollback/20261224-v6-messaging-mail"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -21,7 +21,7 @@ staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
-assert "20261224-v6-common-apps" not in M.read_text(), "already active"
+assert "20261224-v6-messaging-mail" not in M.read_text(), "already active"
 BACK.mkdir(parents=True, exist_ok=True)
 os.chmod(BACK, 0o700)
 
@@ -60,16 +60,16 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service
 After=pureline-modal-relay.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v6-common-apps).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v6-messaging-mail).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v6-common-apps/transport.json
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v6-common-apps/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v6-messaging-mail/transport.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v6-messaging-mail/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-common-apps/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-messaging-mail/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v6-common-apps/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v6-common-apps/modal_addon.py -s /srv/pureline-poc/releases/20261224-v6-common-apps/network_policy.py -s /srv/pureline-poc/releases/20261224-v6-common-apps/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v6-common-apps/pureline_health.py -s /srv/pureline-poc/releases/20261224-v6-common-apps/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v6-messaging-mail/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v6-messaging-mail/modal_addon.py -s /srv/pureline-poc/releases/20261224-v6-messaging-mail/network_policy.py -s /srv/pureline-poc/releases/20261224-v6-messaging-mail/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v6-messaging-mail/pureline_health.py -s /srv/pureline-poc/releases/20261224-v6-messaging-mail/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -79,7 +79,7 @@ StartLimitBurst=2
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-common-apps/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-messaging-mail/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -87,7 +87,7 @@ CPUQuota=50%
 TasksMax=80
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-common-apps/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v6-messaging-mail/relay_wait.py
 """.encode("utf-8")
 
 (BACK / "proposed-pureline.conf").write_bytes(proposed_main)
@@ -97,7 +97,7 @@ ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-p
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previously active release systemd drop-ins and restart services.\"\"\"
 import os, pathlib, subprocess, tempfile
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v6-common-apps")
+BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v6-messaging-mail")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 assert os.geteuid() == 0

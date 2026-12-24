@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261224-v6-common-apps"
+NAME = "20261224-v6-messaging-mail"
 PREV = B / "releases/20261206-v6-smart-compat"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v6-common-apps-20261224"
+WORK = B / "modal-client/v6-messaging-mail-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]

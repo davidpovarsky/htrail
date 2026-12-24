@@ -1,7 +1,7 @@
 {
-  "schema": 4,
-  "revision": 2026122403,
-  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24",
+  "schema": 5,
+  "revision": 2026122404,
+  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24; messaging and mail opened by the owner 2026-12-24, Telegram ranges from core.telegram.org/resources/cidr.txt",
   "services": [
     {
       "id": "chatgpt-core",
@@ -667,6 +667,172 @@
           "suffix": "login.gov.il",
           "mode": "adaptive"
         }
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "rules": [
+        {
+          "suffix": "whatsapp.net",
+          "mode": "adaptive"
+        },
+        {
+          "host": "graph.whatsapp.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "v.whatsapp.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "rules": [
+        {
+          "host": "chat.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "grpc.chat.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "storage.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdn3.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "cdsi.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "svr2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "svrb.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "updates2.signal.org",
+          "mode": "opaque"
+        },
+        {
+          "host": "updates.signal.org",
+          "mode": "adaptive"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "whatsapp-chat",
+      "kind": "raw",
+      "ports": [
+        80,
+        443,
+        5222
+      ],
+      "hosts": [
+        "g.whatsapp.net",
+        "g-fallback.whatsapp.net",
+        "e1.whatsapp.net",
+        "e2.whatsapp.net",
+        "e3.whatsapp.net",
+        "e4.whatsapp.net",
+        "e5.whatsapp.net",
+        "e6.whatsapp.net",
+        "e7.whatsapp.net",
+        "e8.whatsapp.net",
+        "e9.whatsapp.net",
+        "e10.whatsapp.net",
+        "e11.whatsapp.net",
+        "e12.whatsapp.net",
+        "e13.whatsapp.net",
+        "e14.whatsapp.net",
+        "e15.whatsapp.net",
+        "e16.whatsapp.net"
+      ]
+    },
+    {
+      "id": "telegram-chat",
+      "kind": "raw",
+      "ports": [
+        80,
+        443,
+        5222
+      ],
+      "networks": [
+        "91.105.192.0/23",
+        "91.108.4.0/22",
+        "91.108.8.0/22",
+        "91.108.12.0/22",
+        "91.108.16.0/22",
+        "91.108.20.0/22",
+        "91.108.56.0/22",
+        "149.154.160.0/20",
+        "185.76.151.0/24",
+        "2001:67c:4e8::/48",
+        "2001:b28:f23c::/48",
+        "2001:b28:f23d::/48",
+        "2001:b28:f23f::/48",
+        "2a0a:f280::/32"
+      ]
+    },
+    {
+      "id": "mail",
+      "kind": "mail",
+      "ports": [
+        143,
+        465,
+        587,
+        993,
+        995
+      ],
+      "hosts": [
+        "imap.gmail.com",
+        "smtp.gmail.com",
+        "pop.gmail.com",
+        "imap.googlemail.com",
+        "smtp.googlemail.com",
+        "outlook.office365.com",
+        "smtp.office365.com",
+        "smtp-mail.outlook.com",
+        "imap-mail.outlook.com",
+        "imap.mail.me.com",
+        "smtp.mail.me.com",
+        "imap.mail.yahoo.com",
+        "smtp.mail.yahoo.com",
+        "pop.mail.yahoo.com",
+        "imap.aol.com",
+        "smtp.aol.com",
+        "imap.gmx.com",
+        "mail.gmx.com",
+        "smtp.gmx.com",
+        "imap.zoho.com",
+        "smtp.zoho.com",
+        "imap.fastmail.com",
+        "smtp.fastmail.com",
+        "smtp.walla.co.il",
+        "imap.012.net.il",
+        "smtp.012.net.il",
+        "mail.netvision.net.il",
+        "mail.bezeqint.net",
+        "smtp.bezeqint.net",
+        "mail.barak.net.il",
+        "mail.013.net"
       ]
     }
   ]
