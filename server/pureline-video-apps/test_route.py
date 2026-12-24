@@ -22,9 +22,20 @@ def flow(path, **headers):
     ("/a.mp4", {"sec_fetch_dest": "empty"}, False), ("/api", {}, False)])
 def test_choice(path, headers, wanted):
     f = flow(path, **headers)
-    media_route.MediaRoute(1, "t").requestheaders(f)
+    route = media_route.MediaRoute(1, "t")
+    route.requestheaders(f)
+    assert bool(f.metadata.get("pureline_media")) is wanted and f.request.host != "127.0.0.1"
+    route.request(f)
     assert (f.request.host == "127.0.0.1") is wanted
     assert ("x-pureline-token" in f.request.headers) is wanted
+
+
+def test_youtube_app_but_not_its_page():
+    for host, headers, wanted in (("r1.googlevideo.com", {}, True), ("r1.googlevideo.com", {"sec_fetch_dest": "empty"}, False),
+                                  ("example.com", {}, False)):
+        f = flow("/videoplayback?sabr=1", host=host, **headers)
+        f.request.method, f.request.host = "POST", host
+        assert media_route.MediaRoute(1, "t").wants(f.request) is wanted
 
 
 def test_outside_headers_are_dropped():

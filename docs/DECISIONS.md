@@ -35,6 +35,36 @@ Append-only.
 - **Rejected:** re-encoding (two ARM cores); blocking video apps (the owner refused it as a solution); decoding inside
   the proxy process (would slow images and share its memory limit).
 
+## 2026-12-24: App video, additions after the first activation attempt (rolled back by itself)
+
+- **Correction:** VP9 and AV1 are now hidden in place too, with small grey pictures (`still_blank.py`), and DASH
+  segments find their header through the manifest. The gap and format notes in the previous entry are outdated.
+- **Why activation failed:** the image filter reserved an image place for every app video request and turned it into a
+  placeholder after 24 s. `media_route.py` now marks such requests before the image filter sees them.
+- **Whole-video rule (owner's request, off by default):** `video-policy.json` closes a video once enough judged moments
+  were blocked. The part shown before the threshold was reached has already been seen. Not yet applied to the web page
+  script, and meant to become a per-customer setting.
+- **Hardware is not a design limit** (owner): the current server is for testing only.
+
+## 2026-12-24: YouTube's private format is filtered in place
+
+- YouTube answers one POST with parts of several files mixed together (UMP). `ump.py` sends every video part through the
+  MP4 or WebM cleaner and returns the same number of bytes in the same order; encrypted or unknown media is refused.
+- Checked on real traffic of the YouTube web player, not yet on the iPad app, whose requests may differ or refuse our
+  certificate. Pages keep using the page guard; only requests without browser headers take this path.
+- WebM inside YouTube's format is covered. Ordinary WebM files in apps are still not filtered.
+
+## 2026-12-24: The whole-video rule also covers web pages
+
+- Same file and default (off) as for apps. The server sends the rule with each verdict and the page script counts, since
+  only the page knows which video a picture belongs to. The hidden look-ahead copy often reaches the limit before the
+  viewer does. The count starts again when the page is reloaded; nothing about videos is stored on the server.
+
+## 2026-12-24: App video release activated
+
+- `20261224-v9-app-video` is live since 17:15 UTC, with the owner's approval, and includes YouTube's format, the relay
+  restart fix and the whole-video rule (off). The production suite passed. Not yet checked on the owner's iPad.
+
 ## 2026-12-24: SigLIP 2 instead of MobileCLIP2 (separate engine, NOT live, activation needs the owner's approval)
 
 - **Choice:** Google SigLIP 2 base patch16-224 (Apache-2.0), 108 prompts averaged over four picture styles. A person is

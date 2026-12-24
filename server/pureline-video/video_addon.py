@@ -20,6 +20,8 @@ from pathlib import Path
 
 from mitmproxy import ctx, http
 
+from policy import WholeVideo  # in server/pureline-video-apps, next to this file in a release
+
 FRAME_PATH = "/.well-known/pureline/frame"
 MAXIMUM_FRAME_BYTES = 400_000
 # Images on the page share the same GPU queue; video must not take all of it.
@@ -169,6 +171,7 @@ class PurelineVideo:
         self.classify = classify
         self.slots = asyncio.Semaphore(PARALLEL_FRAMES)
         self.counts = {}
+        self.limit = WholeVideo()
 
     def count(self, name):
         self.counts[name] = self.counts.get(name, 0) + 1
@@ -212,7 +215,10 @@ class PurelineVideo:
             flow.response = self.reply(503, {"action": "error"})  # stays blurred
             return
         self.count("frame_" + action)
-        flow.response = self.reply(200, {"action": action})
+        answer, rule = {"action": action}, self.limit.current()
+        if rule["enabled"]:  # the page counts, since only it knows which video this is
+            answer["whole_video"] = {"share": rule["share"], "at_least": rule["at_least"]}
+        flow.response = self.reply(200, answer)
 
     async def verdict(self, body):
         if self.classify is not None:

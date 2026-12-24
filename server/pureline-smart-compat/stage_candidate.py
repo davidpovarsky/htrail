@@ -20,7 +20,8 @@ SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compat
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
 VIDEO = ["video_addon.py", "video_guard.js"]
-APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py"]
+APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
+        "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]
 # Video decoding stays out of the proxy's own environment.
 GATE_ENV = B / "video-gate/venv-1"
 GATE_PINS = ["av==19.1.0", "numpy==2.3.5", "aiohttp==3.14.5", "pillow==12.3.0"]

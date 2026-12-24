@@ -37,6 +37,7 @@
   /* ---------- classification ---------- */
   let running = 0;
   const waiting = [];
+  let rule = null;            // the customer's whole-video rule, sent with each verdict; null: off
   function pump() {
     while (running < PARALLEL && waiting.length) {
       // Visible, soonest-needed frames first.
@@ -61,7 +62,8 @@
               headers: { "content-type": "image/jpeg" },
             });
             if (!reply.ok) return 0;
-            const action = (await reply.json()).action;
+            const { action, whole_video } = await reply.json();
+            rule = whole_video || null;
             return action === "allow" ? CLEAR : action === "blur" || action === "replace" ? BLOCK : 0;
           },
         });
@@ -273,7 +275,7 @@
     }
     reset(key) {
       this.key = key; this.cells.clear(); this.marks = []; this.live = null; this.group = null; this.from = 0;
-      this.token = {};
+      this.token = {}; this.closed = false; this.bad = new Set(); this.good = new Set();
       this.dropScout();
       const src = this.video.currentSrc || this.video.src;
       const object = mirrorable(this.video.srcObject) ? this.video.srcObject : sourcesByUrl.get(src);
@@ -296,6 +298,17 @@
       this.run(this.token).catch(() => {});
     }
     cell(t) { return Math.floor(t / STEP + 1e-6); }
+    /* Whole-video rule: count each second once, whatever pictures were judged in it. */
+    count(t, verdict) {
+      if (!verdict || this.closed) return;
+      (verdict === BLOCK ? this.bad : this.good).add(Math.floor(t / MAX_GAP));
+      const bad = this.bad.size;
+      if (!rule || bad < rule.at_least || bad < rule.share * (bad + this.good.size)) return;
+      this.closed = true;
+      this.token = {};          // nothing more to judge
+      this.dropScout();
+      if (this.mirror) this.mirror.kill();
+    }
     /* A cell holds every group of similar pictures seen inside it. */
     known(cell) {
       const groups = this.cells.get(cell);
@@ -384,7 +397,7 @@
       };
       const ask = (left) => classify(frame, rank).then((verdict) => {
         if (this.token !== token) return;
-        if (verdict || !left) group.verdict = verdict;
+        if (verdict || !left) { group.verdict = verdict; this.count(group.start, verdict); }
         else return delay(400).then(() => ask(left - 1));
       });
       ask(3);
@@ -398,15 +411,18 @@
     checkLive(picture) {
       if (this.liveBusy || !this.video.videoWidth) return;
       this.liveBusy = true;
-      const token = this.token;
+      const token = this.token, t = this.video.currentTime;
       let frame;
       try { frame = snapshot(this.video); } catch (_) { this.liveBusy = false; return; }
       classify(frame, () => 0).then((verdict) => {
         this.liveBusy = false;
-        if (this.token === token) this.live = { mark: picture, verdict, at: performance.now() };
+        if (this.token !== token) return;
+        this.live = { mark: picture, verdict, at: performance.now() };
+        this.count(t, verdict);
       });
     }
     verdict() {
+      if (this.closed) return BLOCK;
       const video = this.video;
       if (!video.videoWidth || video.readyState < 2) return 0;
       let picture = null;
@@ -471,7 +487,7 @@
         root.appendChild(this.cover);
         this.cover.getBoundingClientRect();
       }
-      const text = verdict === BLOCK ? "הקטע מוסתר" : "בודק את הסרטון";
+      const text = this.closed ? "הסרטון מוסתר" : verdict === BLOCK ? "הקטע מוסתר" : "בודק את הסרטון";
       if (this.label.textContent !== text) this.label.textContent = text;
       this.cover.className = "c on" + (verdict === BLOCK ? " still" : "") + (box.width < 220 || box.height < 120 ? " small" : "");
       const s = this.cover.style;

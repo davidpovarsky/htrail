@@ -255,7 +255,7 @@ def run_staging_integration(mode="staging"):
                     "--set", "pureline_quic_fast_reject=true",
                     "-q",
                 ]
-                for addon in ["modal_addon.py", "video_addon.py", "media_route.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
+                for addon in ["media_route.py", "modal_addon.py", "video_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
                     args += ["-s", str(R / addon)]
                 # The same video service as in production, on a port of its own.
                 env["PURELINE_VIDEO_PORT"] = str(free_port())

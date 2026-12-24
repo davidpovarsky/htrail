@@ -18,6 +18,7 @@ import numpy as np
 import mp4_index
 from h264_blank import Blanker, Unsupported, hide_sample, split
 from h265_blank import Blanker265
+from still_blank import StillBlanker
 
 av.logging.set_level(None)
 logging.getLogger("libav").setLevel(logging.CRITICAL)
@@ -28,7 +29,9 @@ CUT = 14            # mean brightness change that counts as a new scene
 EDGE = 960          # smaller pictures missed small figures
 PAD = .5            # seconds kept hidden after a blocked picture
 LOOK_AHEAD = 12     # judged pictures in flight for one video
-CODECS = {b"avc1": "h264", b"avc3": "h264", b"hvc1": "hevc", b"hev1": "hevc"}
+CODECS = {b"avc1": "h264", b"avc3": "h264", b"hvc1": "hevc", b"hev1": "hevc",
+          b"vp09": "vp9", b"av01": "av1"}
+DECODERS = {"av1": "libdav1d"}
 BLANKERS = {"h264": Blanker, "hevc": Blanker265}
 WORKERS = ThreadPoolExecutor(2, thread_name_prefix="decode")
 COUNTS = Counter()
@@ -60,11 +63,17 @@ class Decoder:
         self.restart()
 
     def restart(self):
-        self.context = av.CodecContext.create(self.codec, "r")
+        self.context = av.CodecContext.create(DECODERS.get(self.codec, self.codec), "r")
         if self.extra:
             self.context.extradata = self.extra
         self.context.thread_count = 1
+        if self.codec == "h264":
+            # Otherwise files that do not state their reordering lose pictures, and what
+            # was not seen is hidden: a few grey pictures at the end of each group.
+            self.context.options = {"strict": "1"}
         self.last, self.when, self.frame = None, None, None
+
+    shape = None  # of the newest picture
 
     def feed(self, items):
         """items: (data, pts) or None for the end. Returns [(pts, jpeg)] to judge."""
@@ -77,6 +86,7 @@ class Decoder:
             for frame in self.context.decode(packet):
                 if frame.pts is None:
                     raise Unsupported("picture without a time")
+                self.shape = frame.width, frame.height, frame.format.name
                 now, small = frame.pts / 90000, thumb(frame)
                 cut = (self.last is None or small.shape != self.last.shape
                        or np.abs(small - self.last).mean() >= CUT)
@@ -113,8 +123,9 @@ class Gate:
     group can always be judged, whatever happened before it.
     """
 
-    def __init__(self, codec, extra, hide, classify):
-        self.hide, self.classify = hide, classify
+    def __init__(self, codec, extra, hide, classify, show=lambda p: None):
+        # hide(picture) gives its hidden bytes; show(picture) is told what was released.
+        self.hide, self.show, self.classify = hide, show, classify
         self.decoder = Decoder(codec, extra)
         self.waiting = deque()      # pictures without a result, in stream order
         self.verdicts = deque()     # (pts, group, task)
@@ -148,7 +159,7 @@ class Gate:
         batch, self.batch = self.batch, []
         if not batch:
             return
-        if self.group in self.blocked:
+        if self.group in self.blocked and not getattr(self.classify, "thorough", False):
             if batch[-1] is None:
                 self.decoder.restart()
             return
@@ -160,7 +171,8 @@ class Gate:
             self.decoder.restart()
             return
         for pts, body in picked:
-            self.verdicts.append((pts, self.group, asyncio.ensure_future(self.classify(body))))
+            self.verdicts.append((pts, self.group, asyncio.ensure_future(
+                self.classify(body, pts) if hasattr(self.classify, "thorough") else self.classify(body))))
         self.settle()
         while len(self.verdicts) > LOOK_AHEAD:
             await self.wait_one()
@@ -196,12 +208,13 @@ class Gate:
             if self.hiding != p.group:
                 if p.pts <= self.clear.get(p.group, float("-inf")):
                     p.result = p.data
+                    self.show(p)
                 elif p.group in self.blocked or (p.group in self.closed and p.group not in open_groups):
                     self.hiding = p.group
                 else:
                     return
             if self.hiding == p.group:
-                p.result = self.hide(p.data)
+                p.result = self.hide(p)
                 COUNTS["hidden"] += 1
             self.waiting.popleft()
             yield p
@@ -217,21 +230,41 @@ class Gate:
             task.cancel()
 
 
-def hider(track):
-    blanker = BLANKERS[supported(track)]()
+def still(gate):
+    """Hiding for VP9 and AV1, where a small grey picture replaces the sample."""
+    blanker = StillBlanker(gate.decoder.codec)
+
+    def hide(p):
+        blanker.shape = gate.decoder.shape or blanker.shape
+        return blanker.hide(p.data, p.key)
+    gate.hide, gate.show = hide, lambda p: blanker.shown(p.data)
+
+
+def open_gate(track, classify):
+    codec = supported(track)
+    gate = Gate(codec, track.extra, None, classify)
+    if codec not in BLANKERS:
+        gate.decoder = Decoder(codec, b"")  # everything needed is in the key samples
+        still(gate)
+        return gate
+    blanker = BLANKERS[codec]()
     for unit in track.units:
         blanker.learn(unit)
 
-    def learn(data):
+    def learn(p):
         """Tables inside a shown picture may be needed to hide a later one."""
-        for unit in split(data, track.prefix):
-            if unit:
-                blanker.learn(unit)
-    return lambda data: hide_sample(blanker, data, track.prefix), learn if track.codec in (b"avc3", b"hev1") else None
+        if p.key:
+            for unit in split(p.data, track.prefix):
+                if unit:
+                    blanker.learn(unit)
+    gate.hide = lambda p: hide_sample(blanker, p.data, track.prefix)
+    if track.codec in (b"avc3", b"hev1"):
+        gate.show = learn
+    return gate
 
 
 def supported(track):
-    if track.codec not in CODECS or not track.units and track.codec not in (b"avc3", b"hev1"):
+    if track.codec not in CODECS or not track.units and track.codec in (b"avc1", b"hvc1"):
         raise Unsupported(track.codec.decode("latin1"))
     return CODECS[track.codec]
 
@@ -264,8 +297,7 @@ class Mp4Cleaner:
         if len(video) > 1:
             raise Unsupported("several video tracks")
         if self.gate is None:
-            hide, self.learn = hider(video[0])
-            self.gate = Gate(supported(video[0]), video[0].extra, hide, self.classify)
+            self.gate = open_gate(video[0], self.classify)
         last = self.todo[-1].at if self.todo else self.base - 1
         for s in samples:
             if s.at < self.base or not s.size:
@@ -312,8 +344,6 @@ class Mp4Cleaner:
         while self.todo and self.todo[0].at + self.todo[0].size <= end:
             s = self.todo.popleft()
             body = bytes(self.data[s.at - self.base:s.at - self.base + s.size])
-            if self.learn and s.key:
-                self.learn(body)
             await self.gate.push(Picture(body, s.pts, s.key, s.at))
         return self.take()
 

@@ -57,24 +57,63 @@ def find_video(data):
     raise Unsupported("no program")
 
 
-def pictures(data, pid):
-    """[(pts, payload, [(position in file, length)])], one entry per picture packet group."""
-    found = []
+def begins(kind, first, second):
+    """(is a slice, may only stand at the start of a picture, slice starts a picture)"""
+    if kind == "h264":
+        unit = first & 31
+        return 1 <= unit <= 5, unit in (6, 7, 8, 9, 14, 15, 16, 17, 18), bool(second & 128)
+    unit = first >> 1 & 63
+    return unit < 32, unit in (32, 33, 34, 35, 39, 41, 42, 43, 44) or 48 <= unit <= 55, None
+
+
+def pictures(data, pid, kind="h264"):
+    """[(pts, payload, [(position in file, length)])], one entry per picture.
+
+    Muxers may start a packet group in the middle of a picture, so pictures are found in
+    the joined stream. A time belongs to the first picture that starts in its group.
+    """
+    stream, runs, times = bytearray(), [], []
     for key, start, body, end in packets(data):
         if key != pid or body >= end:
             continue
         if start:
             if data[body:body + 3] != b"\0\0\1":
                 raise Unsupported("bad picture packet")
-            if not data[body + 7] & 128:
-                raise Unsupported("picture without a time")
-            pts = stamp(data[body + 9:body + 14])
+            if data[body + 7] & 128:
+                times.append((len(stream), stamp(data[body + 9:body + 14])))
             body += 9 + data[body + 8]
-            found.append((pts, bytearray(), []))
-        elif not found:
-            raise Unsupported("segment starts inside a picture")
-        found[-1][1].extend(data[body:end])
-        found[-1][2].append((body, end - body))
+        if body < end:
+            runs.append((len(stream), body, end - body))
+            stream += data[body:end]
+    if not times:
+        raise Unsupported("picture without a time")
+    cuts, seen = [0], False
+    for m in START.finditer(stream):
+        a = m.start()
+        if a + 5 >= len(stream):
+            break
+        piece, opener, fresh = begins(kind, stream[a + 3], stream[a + 4])
+        if fresh is None:
+            fresh = bool(stream[a + 5] & 128)
+        if seen and (opener or piece and fresh):
+            cuts.append(a)
+            seen = False
+        seen = seen or piece
+    found, t, r, pts = [], 0, 0, times[0][1] - .04
+    for a, b in zip(cuts, [*cuts[1:], len(stream)]):
+        due = None
+        while t < len(times) and times[t][0] <= a + 3:
+            due, t = times[t][1], t + 1
+        pts = pts + .001 if due is None else due
+        places, at = [], a
+        while at < b:
+            while runs[r][0] + runs[r][2] <= at:
+                r += 1
+            offset = at - runs[r][0]
+            size = min(b - at, runs[r][2] - offset)
+            places.append((runs[r][1] + offset, size))
+            at += size
+        found.append((pts, bytes(stream[a:b]), places))
     return found
 
 
@@ -99,45 +138,78 @@ def hide(blanker, payload):
     return bytes(out)
 
 
-async def clean_ts(data, classify):
+def units(payload, kind):
+    shift, mask = (0, 31) if kind == "h264" else (1, 63)
+    return {payload[a] >> shift & mask for a, b in split(payload) if b > a}
+
+
+def fresh(payload, kind):
+    """A picture that can be decoded without earlier ones."""
+    kinds = units(payload, kind)
+    return bool(kinds & TYPES[kind][1] or kind == "h264" and 7 in kinds)
+
+
+def read(data):
+    """(codec, pictures) of the video in a segment, or None."""
     if len(data) % 188:
         raise Unsupported("cut packet")
     video = find_video(data)
     if video is None:
+        return None
+    if video[0] not in KINDS:
+        raise Unsupported(f"stream type {video[0]}")
+    return KINDS[video[0]], pictures(data, video[1], KINDS[video[0]])
+
+
+def tail(data):
+    """The last group of a segment: what the start of the next one may depend on."""
+    codec, items = read(data) or (None, [])
+    for n in range(len(items) - 1, -1, -1):
+        if fresh(items[n][1], codec):
+            return [(pts, payload) for pts, payload, _ in items[n:]]
+    return []
+
+
+async def clean_ts(data, classify, before=None):
+    """before: async function giving the tail of the previous segment, asked only if needed."""
+    found = read(data)
+    if found is None:
         return data
-    kind, pid = video
-    if kind not in KINDS:
-        raise Unsupported(f"stream type {kind}")
-    blanker, out = BLANKERS[KINDS[kind]](), bytearray(data)
-    tables, fresh = TYPES[KINDS[kind]]
-    shift, mask = (0, 31) if kind == 0x1B else (1, 63)
-    gate, items, last = Gate(KINDS[kind], b"", lambda payload: hide(blanker, payload), classify), pictures(data, pid), None
+    codec, items = found
+    blanker, out = BLANKERS[codec](), bytearray(data)
+    gate, last = Gate(codec, b"", lambda p: hide(blanker, p.data), classify), None
+
+    def learn(payload):
+        for a, b in split(payload):
+            blanker.learn(bytes(payload[a:b]).rstrip(b"\0") or b"\0")
 
     def store():
         for p in gate.ready():
             if len(p.result) != len(p.data):
                 raise Unsupported("size changed")
             at = 0
-            for place, size in items[p.at][2]:
+            for place, size in items[p.at][2] if p.at >= 0 else ():
                 out[place:place + size] = p.result[at:at + size]
                 at += size
+    queue = [(pts, payload, n) for n, (pts, payload, _) in enumerate(items)]
+    if items and not fresh(items[0][1], codec):
+        earlier = await before() if before else []
+        queue = [(pts, payload, -1) for pts, payload in earlier] + queue
+        for payload in [x[1] for x in reversed(items)] if not earlier else ():
+            if units(payload, codec) & TYPES[codec][0]:
+                learn(payload)  # without them the first pictures could not even be hidden
     try:
-        for n, (pts, payload, _) in enumerate(items):
+        for pts, payload, n in queue:
             if last is not None and pts < last - 90000:
                 pts += (1 << 33) / 90000  # the clock wraps after 26 hours
             last = pts
-            places = split(payload)
-            kinds = {payload[a] >> shift & mask for a, b in places if b > a}
-            if kinds & tables:
+            if units(payload, codec) & TYPES[codec][0]:
                 # Known even when this picture is shown: a later one may have to be hidden.
-                for a, b in places:
-                    blanker.learn(bytes(payload[a:b]).rstrip(b"\0") or b"\0")
-            await gate.push(Picture(bytes(payload), pts, bool(kinds & fresh or 7 in kinds and kind == 0x1B), n))
+                learn(payload)
+            await gate.push(Picture(payload, pts, fresh(payload, codec), n))
             store()
         await gate.finish()
         store()
     finally:
         gate.cancel()
-    if gate.waiting:
-        raise Unsupported("undecided pictures")
     return bytes(out)

@@ -1,11 +1,16 @@
 """Unit checks for page injection, CSP edits and the frame endpoint."""
 import asyncio
+import json
+import sys
 import zlib
+from pathlib import Path
 
 import pytest
 from mitmproxy.test import tflow, tutils
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "pureline-video-apps"))
 import video_addon as v
+from policy import WholeVideo
 
 
 def page(headers=None, response=None, **request):
@@ -115,3 +120,16 @@ def test_frame_endpoint_fails_closed(action, status):
 def test_frame_endpoint_rejects_other_input(bad):
     asyncio.run(v.PurelineVideo().request(bad))
     assert bad.response.status_code == 400
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_whole_video_rule_is_sent_only_when_on(enabled, tmp_path):
+    async def classify(body):
+        return "blur"
+
+    file = tmp_path / "p.json"
+    file.write_text(json.dumps({"whole_video": {"enabled": enabled, "share": .4, "at_least": 5}}))
+    flow, addon = frame(), v.PurelineVideo(classify)
+    addon.limit = WholeVideo(file)
+    asyncio.run(addon.request(flow))
+    assert flow.response.json() == {"action": "blur", **({"whole_video": {"share": .4, "at_least": 5}} if enabled else {})}
