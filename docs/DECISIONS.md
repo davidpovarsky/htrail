@@ -129,3 +129,25 @@ Append-only.
   that release's `rollback.py` on the server (returns to v11). The next server release must start from this branch.
 - Seen once, in the first second after the start: one GPU call ran into its 18 s limit and that image was replaced.
   Cause not recorded; the next 239 images were fine.
+
+## 2026-12-25: Calibrated SigLIP 2 multi-detector fusion, NudeNet gating, and SVG/zstd/JXL transport fixes (NOT live)
+
+- **Measured on 1,600 blindly labelled real-web images across 63 sites (8 balanced groups):** live `v12` SigLIP 2 had
+  19 misses (`4.44%`), 61 false blocks (`6.21%`), and 37 format/decode replacements (`22` `SVG`, `15` `image/jxl`), plus
+  `unsupported-content-encoding` on `zstd`-compressed responses. `NudeNet` caused `20/61` false blocks while adding `0`
+  unique catches on `428` forbidden images.
+- **Choice:** run `YuNet` head-and-shoulders alongside `YOLOX` (plus upper-body crops on large foreground boxes) so women
+  standing beside or behind foreground men are caught; require stronger `woman` lead on small/low-confidence background
+  fragments inside male crowds; gate `NudeNet` to high-confidence explicit nudity on person-present images (preserving
+  male nudity protection while stopping food/logo/galaxy/shirtless-swimmer false blocks); add `calibration_extras`
+  prompts for text screenshots, book covers, and rear-view male crowds; add bounded `zstd` HTTP decoding, strip
+  `image/jxl` from `Accept` (with magic-byte MIME sniffing), allow `ico`/`bmp`, and expand static `SVG` support
+  (`data-*`/`aria-*`, passive `var()`, `<mask>`/`<filter>`, standalone `<symbol>` sprites, safe W3C `DOCTYPE`).
+  Result on the 1,582 decodable benchmark images (`strict` default): **13 misses (`3.04%`)** and **12 false blocks
+  (`1.22%`)** (`98.23%` unambiguous accuracy; `medium`: `15` misses / `8` false blocks, `98.37%`); static `SVG`
+  rejections dropped from `22` to `3` dynamic/animated files. Five named levels (`ultra_strict`, `strict_plus`,
+  `strict`, `medium`, `light`) are configured in `gpu.toml` (which is hashed into `ENGINE` for `VerdictStore`).
+- **Rejected:** fine-tuning a 768-dim linear probe directly on the 1,600-image benchmark (`5`-fold site-disjoint CV
+  showed `37–41` out-of-fold errors vs `25` with semantic multi-detector calibration); synthetic `2x2` quadrant crops on
+  every image (added false blocks on partial male shoulders/objects); shifting the whole `man` prototype aggressively
+  toward rear-view crowds without relative-area gating (regressed small mixed-group photos).

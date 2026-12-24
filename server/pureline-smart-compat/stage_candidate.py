@@ -16,7 +16,9 @@ REL = B / "releases" / NAME
 WORK = B / "modal-client/v12-image-memory-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
-         "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]
+         "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
+         "downstream/http_input.py", "downstream/modal_pipe_worker.py"]
+SIGLIP_STAGE = ["downstream/svg_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
 MEMORY = ["downstream/verdict_store.py"]
@@ -34,7 +36,7 @@ assert NAME not in live, "refusing to modify the live release"
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
 shutil.copytree(PREV, REL, ignore=shutil.ignore_patterns("__pycache__", "runtime-manifest.json"))
-for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO),
+for folder, names in (("pureline-smart-compat", SMART), ("pureline-siglip2", SIGLIP_STAGE), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO),
                       ("pureline-video-apps", APPS), ("pureline-verdict-cache", MEMORY)):
     for name in names:
         shutil.copyfile(src / folder / name, REL / name)

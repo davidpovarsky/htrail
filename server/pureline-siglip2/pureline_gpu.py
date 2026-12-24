@@ -45,12 +45,12 @@ for model in manifest["models"]:
         path=ROOT/"models"/art["file"]
         if sha(path)!=art["sha256"]: raise RuntimeError("model artifact identity mismatch")
         files[str(path)]=str(path)
-for rel in ["runtime_contract.py","runtime-contract.json","approved-ui-rasters.json","downstream/animation_pipeline.py","downstream/face_fallback.py","downstream/svg_pipeline.py","downstream/svg_worker.py","downstream/worker_protocol.py","downstream/http_input.py"]:
+for rel in ["runtime_contract.py","runtime-contract.json","approved-ui-rasters.json","downstream/animation_pipeline.py","downstream/face_fallback.py","downstream/svg_pipeline.py","downstream/worker_protocol.py","downstream/http_input.py"]:
     files[str(RELEASE/rel)]=REMOTE+"/"+rel
 for local,remote in sorted(files.items()):
     image=image.add_local_file(local,remote,copy=True)
 image=image.add_local_file(str(SIGLIP/"gpu.toml"),REMOTE+"/gpu.toml",copy=True)
-for name in ("siglip2_model.py","runtime_factory.py"):
+for name in ("siglip2_model.py","runtime_factory.py","svg_worker.py"):
     image=image.add_local_file(str(SIGLIP/"downstream"/name),REMOTE+"/downstream/"+name,copy=True)
 for name in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json"):
     image=image.add_local_file(str(SIGLIP/"build"/name),str(ROOT/"models"/name),copy=True)
@@ -60,7 +60,7 @@ for name in ("strong_blur.py","fast_decode.py","gpu_turn.py"):
 # Answers are remembered per engine, so everything that can change an answer must be in
 # this fingerprint: models, thresholds, prompts, code and pinned libraries.
 sources={**files,str(SIGLIP/"gpu.toml"):"gpu.toml",str(Path(__file__).resolve()):"pureline_gpu.py"}
-sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in ("siglip2_model.py","runtime_factory.py")})
+sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in ("siglip2_model.py","runtime_factory.py","svg_worker.py")})
 sources.update({str(SIGLIP/"build"/n):"build/"+n for n in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json")})
 sources.update({str(FAST/n):"fast/"+n for n in ("strong_blur.py","fast_decode.py","gpu_turn.py")})
 sources.update({str(HERE/n):n for n in ("v6-modal-20261204-requirements.lock","v6-modal-20261204-opencv.lock")})

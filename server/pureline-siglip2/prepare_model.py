@@ -30,11 +30,22 @@ def export(prompts):
         return v / v.norm(dim=-1, keepdim=True)
     with torch.inference_mode():
         # SigLIP was trained on lower-case text padded to 64 tokens.
-        text = unit(model.get_text_features(**processor(
-            text=[p[2].lower() for p in prompts["prompts"]], padding="max_length", max_length=64,
+        base_texts = [p[2].lower() for p in prompts["prompts"]]
+        extras = prompts.get("calibration_extras", [])
+        extra_texts = [e[1].lower() for e in extras]
+        all_feats = unit(model.get_text_features(**processor(
+            text=base_texts + extra_texts, padding="max_length", max_length=64,
             truncation=True, return_tensors="pt")))
-        rows = [unit(sum(unit(text[[i for i, p in enumerate(prompts["prompts"]) if p[:2] == [d, c]]].mean(0))
-                         for d in prompts["domains"])) for c in prompts["classes"]]
+        text = all_feats[:len(base_texts)]
+        extra_feats = all_feats[len(base_texts):]
+        rows = []
+        for c in prompts["classes"]:
+            base_c = unit(sum(unit(text[[i for i, p in enumerate(prompts["prompts"]) if p[:2] == [d, c]]].mean(0))
+                              for d in prompts["domains"]))
+            for idx_e, (ec, _, weight) in enumerate(extras):
+                if ec == c:
+                    base_c = base_c + float(weight) * extra_feats[idx_e]
+            rows.append(unit(base_c))
     npz = io.BytesIO()
     np.savez(npz, class_names=np.array(prompts["classes"]), embeddings=torch.stack(rows).numpy().astype("float32"))
 
