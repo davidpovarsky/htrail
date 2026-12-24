@@ -98,8 +98,34 @@ def test_media_cors_never_for_requests_with_cookies():
         assert ("access-control-allow-origin" in flow.response.headers) is expected
 
 
-def frame(body=b"\xff\xd8\xff rest", method=b"POST"):
-    return tflow.tflow(req=tutils.treq(method=method, path=v.FRAME_PATH.encode(), content=body))
+def frame(body=b"\xff\xd8\xff rest", method=b"POST", path=v.FRAME_PATH):
+    return tflow.tflow(req=tutils.treq(method=method, path=path.encode(), content=body))
+
+
+def test_embedded_picture_fails_closed_and_only_answers_are_remembered():
+    answers = [RuntimeError("down"), "blur", "allow"]
+
+    async def classify(body):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    addon = v.PurelineVideo(classify)
+
+    def ask(body):
+        flow = frame(b"\xff\xd8\xff" + body, path=v.PICTURE_PATH)
+        asyncio.run(addon.request(flow))
+        return flow.response.status_code, flow.response.json()["action"]
+
+    assert ask(b"1") == (503, "error")     # a failure must not become an answer
+    assert ask(b"1") == ask(b"1") == (200, "blur")
+    assert ask(b"2") == (200, "allow")
+    assert not answers
+
+
+def test_embedded_pictures_are_hidden_before_any_script_runs():
+    assert v.INJECTED.index(b'img:is([src^="data:"') < v.INJECTED.index(b"<script>")
 
 
 @pytest.mark.parametrize("action,status", [("allow", 200), ("blur", 200), (None, 503)])

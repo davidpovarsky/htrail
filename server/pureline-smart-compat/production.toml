@@ -39,12 +39,12 @@ path = "/srv/pureline-poc/models/runtime-manifest-fully-official.json"
 [cache]
 enabled = true
 memory_entries = 256
-sqlite_path = "/srv/pureline-poc/cache/20261224-v10-siglip2/decisions.sqlite3"
+sqlite_path = "/srv/pureline-poc/cache/20261224-v11-embedded-images/decisions.sqlite3"
 ttl_seconds = 86400
 
 [diagnostics]
 enabled = true
-directory = "/srv/pureline-poc/diagnostics/20261224-v10-siglip2"
+directory = "/srv/pureline-poc/diagnostics/20261224-v11-embedded-images"
 store_urls = false
 store_image_bytes = false
 store_crops = false
