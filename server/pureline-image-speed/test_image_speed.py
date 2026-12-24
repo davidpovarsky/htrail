@@ -1,0 +1,196 @@
+"""Run on the filter server: python -B test_image_speed.py <release dir>"""
+import asyncio
+import io
+import sys
+import threading
+import time
+import types
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RELEASE = Path(sys.argv.pop(1)).resolve()
+sys.path.insert(0, str(RELEASE))
+from runtime_contract import prepare_runtime
+prepare_runtime()
+import downstream
+downstream.__path__ = [str(HERE / "downstream"), str(RELEASE / "downstream")]
+
+import numpy as np
+from PIL import Image
+from downstream import fast_decode, gpu_turn, relay_pool, strong_blur
+from downstream.process_pool import InspectionRejected
+from downstream.scroll_admission import ScrollAdmission, Waves
+from local_image_filter.inference.nudenet_decoder import NudeNetYoloV8Decoder
+from local_image_filter.inference.yolox_decoder import YoloXDecoder
+
+
+class FastDecode(unittest.TestCase):
+    """The faster path must return exactly the detections of the pinned decoder."""
+
+    def pair(self, cls, size, classes, threshold, output, keep):
+        info = [types.SimpleNamespace(name="x", type="tensor(float)")]
+        session = types.SimpleNamespace(inputs=info, outputs=info, run=lambda *a: [output])
+        make = lambda: cls(session, input_size=size, class_count=classes,
+                           confidence_threshold=threshold, iou_threshold=.45)
+        fast = make()
+        fast.session = fast_decode.FilteredSession(fast.session, keep, fast)
+        return make(), fast
+
+    def outputs(self, seed):
+        rnd = np.random.default_rng(seed)
+        nude = np.empty((1, 22, 2100), np.float32)
+        nude[0, :4] = rnd.uniform(-20, 340, (4, 2100))
+        nude[0, 4:] = rnd.beta(.1, 4, (18, 2100))
+        nude[0, 4, :50] = np.nextafter(np.float32(.2), rnd.choice([0, 1], 50).astype(np.float32))
+        person = np.empty((1, 3549, 85), np.float32)
+        person[0, :, :4] = rnd.uniform(-20, 440, (3549, 4))
+        person[0, :, 4:] = rnd.beta(.2, 3, (3549, 81))
+        return ((NudeNetYoloV8Decoder, 320, 18, .2, nude, fast_decode.nudenet_rows),
+                (YoloXDecoder, 416, 80, .3, person, fast_decode.yolox_rows))
+
+    def test_identical_detections(self):
+        image, found = Image.new("RGB", (500, 333)), 0
+        for seed in range(6):
+            for case in self.outputs(seed):
+                slow, fast = self.pair(*case)
+                expected = slow.detect(image)
+                found += len(expected)
+                self.assertEqual(expected, fast.detect(image))
+        self.assertGreater(found, 100)
+
+    def test_bad_model_output_still_fails(self):
+        for value in (np.nan, 1.5):
+            for case in self.outputs(1):
+                case[4][0, 4:, 7:9] = value
+                for decoder in self.pair(*case):
+                    with self.assertRaises(Exception):
+                        decoder.detect(Image.new("RGB", (50, 50)))
+
+
+class GpuTurn(unittest.TestCase):
+    def test_never_two_computations_at_once(self):
+        active, peak = [], []
+        def run():
+            active.append(1)
+            peak.append(len(active))
+            time.sleep(.01)
+            active.pop()
+        sessions = [gpu_turn.TurnSession(types.SimpleNamespace(run=run)) for _ in range(3)]
+        threads = [threading.Thread(target=s.run) for s in sessions * 3]
+        [t.start() for t in threads]
+        [t.join() for t in threads]
+        self.assertEqual((len(peak), max(peak)), (9, 1))
+
+    def test_driver_failure_is_remembered(self):
+        def run():
+            raise RuntimeError("CUDA failure 700")
+        with self.assertRaises(RuntimeError):
+            gpu_turn.TurnSession(types.SimpleNamespace(run=run)).run()
+        self.assertTrue(gpu_turn.broken.is_set())
+        gpu_turn.broken.clear()
+
+
+class Blur(unittest.TestCase):
+    def test_hides_detail_and_keeps_size(self):
+        rnd = np.random.default_rng(3)
+        for size in ((1200, 800), (320, 480), (90, 90)):
+            source = Image.fromarray(rnd.integers(0, 256, (size[1] // 6 + 1, size[0] // 6 + 1, 3), np.uint8))
+            source = source.resize(size, Image.Resampling.NEAREST)
+            out, radius = strong_blur.blur(source, 32.0)
+            self.assertEqual(out.size, size)
+            self.assertEqual(radius, max(32.0, min(size) * .25))
+            steps = np.abs(np.diff(np.asarray(out, np.int16), axis=1))
+            self.assertLessEqual(int(steps.max()), 4)
+
+
+class Order(unittest.IsolatedAsyncioTestCase):
+    async def order(self, arrivals, capacity=1):
+        now = [100.0]
+        admission = ScrollAdmission(capacity, waves=Waves(lambda: now[0]))
+        got = []
+        async def one(name):
+            await admission.acquire(name, "c", timeout=5)
+            got.append(name)
+        await admission.acquire("busy", "c", timeout=5)
+        tasks = []
+        for at, name in arrivals:
+            now[0] = 101 + at
+            tasks.append(asyncio.create_task(one(name)))
+            await asyncio.sleep(0)
+        admission.release("busy")
+        for i in range(len(arrivals)):
+            await asyncio.sleep(0)
+            await asyncio.sleep(0)
+            admission.release(got[i])
+        await asyncio.gather(*tasks)
+        self.assertFalse(admission.pending or admission.owners or admission.wave_of)
+        return got
+
+    async def test_new_screen_first_top_down_and_old_not_starved(self):
+        got = await self.order([(i * .01, f"a{i}") for i in range(6)] + [(3 + i * .01, f"b{i}") for i in range(6)])
+        self.assertEqual([n for n in got if n[0] == "b"], [f"b{i}" for i in range(6)])
+        self.assertEqual([n for n in got if n[0] == "a"], [f"a{i}" for i in range(6)])
+        self.assertGreaterEqual(sum(n[0] == "b" for n in got[:7]), 5)
+        self.assertIn("a0", got[:4])
+
+    async def test_cancelled_waiter_is_forgotten(self):
+        admission = ScrollAdmission(1)
+        await admission.acquire("x", "c", timeout=1)
+        waiting = asyncio.create_task(admission.acquire("y", "c", timeout=5))
+        await asyncio.sleep(0)
+        admission.cancel("y")
+        with self.assertRaises(Exception):
+            await waiting
+        admission.release("x")
+        self.assertFalse(admission.pending or admission.owners or admission.active or admission.wave_of)
+
+
+class Pool(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.seen, self.closed = [], asyncio.Event()
+        self.reply = None
+        async def serve(reader, writer):
+            head = (await reader.readuntil(b"\r\n\r\n")).decode()
+            self.seen.append(head)
+            if self.reply is None:  # never answer; notice the disconnect
+                await reader.read()
+                self.closed.set()
+            else:
+                writer.write(self.reply)
+                await writer.drain()
+            writer.close()
+        self.server = await asyncio.start_server(serve, "127.0.0.1", 0)
+        relay_pool.os.environ["PURELINE_RELAY_PORT"] = str(self.server.sockets[0].getsockname()[1])
+        token = HERE / ".test-token"
+        token.write_text("t" * 40)
+        self.pool = relay_pool.RelayPool(token, slots=3, timeout=5)
+        token.unlink()
+
+    async def asyncTearDown(self):
+        self.server.close()
+
+    async def test_cancelled_image_closes_the_relay_call(self):
+        relay_pool.WAVE.set(77)
+        task = asyncio.create_task(self.pool.inspect(b"image", "image/png"))
+        await asyncio.sleep(.1)
+        task.cancel()
+        await asyncio.wait_for(self.closed.wait(), 1)
+        self.assertIn("X-Pureline-Wave: 77", self.seen[0])
+        self.assertEqual((self.pool.available.qsize(), self.pool.metrics["active"]), (3, 0))
+
+    async def test_wrong_identity_and_errors_are_rejected(self):
+        body = b'{"ok":true,"backend":"modal-t4-v6-opt","outcome":{"content_hash":"0"}}'
+        for status, data in ((b"200 OK", body), (b"503 Busy", body), (b"200 OK", b"[]"), (b"200 OK", b"{")):
+            self.reply = b"HTTP/1.1 " + status + b"\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+            with self.assertRaises(InspectionRejected):
+                await self.pool.inspect(b"image" + data + status, "image/png")
+
+    async def test_header_injection_is_rejected(self):
+        with self.assertRaises(InspectionRejected):
+            await self.pool.inspect(b"image", "image/png\r\nX-Pureline-Wave: 9")
+        self.assertFalse([h for h in self.seen if "Wave: 9" in h])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

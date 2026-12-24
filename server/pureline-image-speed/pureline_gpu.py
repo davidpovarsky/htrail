@@ -46,12 +46,14 @@ for local,remote in sorted(files.items()):
     image=image.add_local_file(local,remote,copy=True)
 image=image.add_local_file(str(HERE/"v6-modal-20261204-config.toml"),REMOTE+"/gpu.toml",copy=True)
 image=image.env({"PURELINE_CLASSIFIER_SOURCE":"/srv/pureline-poc/source","PURELINE_RUNTIME_ROOT":"/srv/pureline-poc","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1","PYTHONPATH":REMOTE})
-image=image.add_local_file(str(Path(__file__).resolve().parent/"downstream/strong_blur.py"),REMOTE+"/downstream/strong_blur.py",copy=True)
+for name in ("strong_blur.py","fast_decode.py","gpu_turn.py"):
+    image=image.add_local_file(str(Path(__file__).resolve().parent/"downstream"/name),REMOTE+"/downstream/"+name,copy=True)
 app=modal.App(NAME,include_source=False)
 
 @app.cls(image=image,gpu="T4",cpu=(2,2),memory=(4096,4096),max_containers=1,min_containers=0,buffer_containers=0,scaledown_window=45,retries=0,startup_timeout=120,timeout=18,serialized=True,include_source=False)
 # Same single container and the same cost per second. Several calls share it, so the
 # GPU works on one image while another is decoded, blurred or still on the network.
+# GPU computations themselves take turns, see downstream/gpu_turn.py.
 @modal.concurrent(max_inputs=4)
 class PurelineGPU:
     @modal.enter()
@@ -75,6 +77,9 @@ class PurelineGPU:
         from local_image_filter.config import load_settings
         from downstream.runtime_factory import build_verified_runtime
         self.runtime=build_verified_runtime(load_settings("/opt/pureline-v6/gpu.toml"))
+        from downstream import fast_decode,gpu_turn
+        gpu_turn.install(self.runtime.pipeline)
+        fast_decode.install(self.runtime.pipeline)
         self.providers=self.runtime.selected_providers
         if not self.providers or not all(v and v[0]=="CUDAExecutionProvider" for v in self.providers.values()):
             raise RuntimeError("provider mismatch")
@@ -125,4 +130,10 @@ class PurelineGPU:
                 rows.append(self._inspect_one(body,mime,deadline))
             except Exception as e:
                 rows.append({"ok":False,"error":type(e).__name__})
+        from downstream.gpu_turn import broken
+        if broken.is_set():
+            # A failed CUDA context never recovers. Exit so the next call gets a new one;
+            # the relay fails these images closed and waits for readiness again.
+            import os
+            os._exit(1)
         return {"backend":"modal-t4-v6-opt","rows":rows}

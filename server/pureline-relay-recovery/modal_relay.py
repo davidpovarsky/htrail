@@ -15,7 +15,8 @@ if len(TOKEN)<32:raise RuntimeError("invalid relay credential")
 MAX_INPUT=4194304
 MAX_BATCH_BYTES=8388608
 TARGET_INLINE_BYTES=1700000
-MAX_BATCH_ITEMS=4
+# Small batches: the next pick can then follow the reader sooner. Same throughput as 4.
+MAX_BATCH_ITEMS=2
 MAX_RESPONSE=32*1024*1024
 DEADLINE_SECONDS=22.0
 HARD_RPC_SECONDS=36.0
@@ -32,7 +33,7 @@ GPU=modal.Cls.from_name(NAME,"PurelineGPU").with_options(region="eu",routing_reg
 # The proxy admits 28 images at once; the spare places are for health and warm calls.
 SLOTS=threading.BoundedSemaphore(32)
 MAX_WAITING=32
-PARALLEL_RPCS=int(os.environ.get("PURELINE_PARALLEL_RPCS","3"))
+PARALLEL_RPCS=int(os.environ.get("PURELINE_PARALLEL_RPCS","4"))
 OLDEST_EVERY=4
 ABANDON_CHECK_SECONDS=.25
 
