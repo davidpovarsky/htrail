@@ -34,3 +34,14 @@ Append-only.
   a page video opened after about 8 s instead of 5 s in one measurement.
 - **Rejected:** re-encoding (two ARM cores); blocking video apps (the owner refused it as a solution); decoding inside
   the proxy process (would slow images and share its memory limit).
+
+## 2026-12-24: App video, additions after the first activation attempt (rolled back by itself)
+
+- **Correction:** VP9 and AV1 are now hidden in place too, with small grey pictures (`still_blank.py`), and DASH
+  segments find their header through the manifest. The gap and format notes in the previous entry are outdated.
+- **Why activation failed:** the image filter reserved an image place for every app video request and turned it into a
+  placeholder after 24 s. `media_route.py` now marks such requests before the image filter sees them.
+- **Whole-video rule (owner's request, off by default):** `video-policy.json` closes a video once enough judged moments
+  were blocked. The part shown before the threshold was reached has already been seen. Not yet applied to the web page
+  script, and meant to become a per-customer setting.
+- **Hardware is not a design limit** (owner): the current server is for testing only.

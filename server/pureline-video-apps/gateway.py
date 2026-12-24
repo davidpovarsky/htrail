@@ -24,9 +24,10 @@ from yarl import URL
 
 import mp4_index
 import dash
-from cleaner import COUNTS, Mp4Cleaner
+from policy import WholeVideo
+from cleaner import COUNTS, GAP, Mp4Cleaner
 from h264_blank import Unsupported
-from ts_cleaner import clean_ts
+from ts_cleaner import clean_ts, tail
 
 HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "te", "trailer", "upgrade", "host",
        "content-length", "proxy-authorization", "proxy-authenticate"}
@@ -99,7 +100,11 @@ class Gateway:
         self.maps = OrderedDict()    # segment address -> address of its header
         self.manifests = OrderedDict()  # DASH address -> [(segment expression, header address)]
         self.starts = OrderedDict()  # folder -> header files that passed by
+        self.earlier = OrderedDict()  # segment address -> address of the one before it
+        self.tails = OrderedDict()  # segment address -> its last pictures, for the next one
         self.verdicts = OrderedDict()
+        self.videos = OrderedDict()  # address of a part -> address of the video it belongs to
+        self.limit = WholeVideo()
         self.counts, self.session = COUNTS, None
 
     async def start(self, app):
@@ -134,6 +139,34 @@ class Gateway:
                     raise
         self.counts["frame_" + action] += 1
         return action
+
+    def video_of(self, address):
+        """One name for all parts and qualities of a video, as far as playlists tell."""
+        for _ in range(4):
+            if address not in self.videos or self.videos[address] == address:
+                break
+            address = self.videos[address]
+        else:
+            return address
+        for manifest, rows in self.manifests.items():
+            if any(expression.fullmatch(address) or header == address for expression, header in rows):
+                address = manifest
+                break
+        return address.split("?", 1)[0]
+
+    def judge_for(self, address):
+        video = self.video_of(address)
+
+        async def classify(body, pts):
+            if self.limit.closed(video):
+                return "blur"
+            action = await self.classify(body)
+            if self.limit.add(video, int(pts / GAP), action != "allow"):
+                self.counts["whole_video_blocked"] += 1
+            return "blur" if self.limit.closed(video) else action
+        # The share is only right if hidden stretches are judged as well.
+        classify.thorough = self.limit.current()["enabled"]
+        return classify
 
     @staticmethod
     def remember(store, key, value, limit):
@@ -233,14 +266,23 @@ class Gateway:
 
     def read_playlist(self, address, text):
         """Which header belongs to which segment, straight from the playlist."""
-        base, current = address, None
+        base, current, before = address, None, None
+        for name in re.findall(r'^#EXT-X-(?:MEDIA|I-FRAME-STREAM-INF|MAP):.*?URI="([^"]+)"', text, re.M):
+            self.remember(self.videos, urljoin(base, name), address, 20000)
         for line in text.splitlines():
             line = line.strip()
             if line.startswith("#EXT-X-MAP"):
                 m = re.search(r'URI="([^"]+)"', line)
                 current = urljoin(base, m[1]) if m else None
-            elif line and not line.startswith("#") and current:
-                self.remember(self.maps, urljoin(base, line), current, 5000)
+            elif line.startswith("#EXT-X-DISCONTINUITY"):
+                before = None
+            elif line and not line.startswith("#"):
+                self.remember(self.videos, urljoin(base, line), address, 20000)
+                if before:
+                    self.remember(self.earlier, urljoin(base, line), before, 20000)
+                before = urljoin(base, line)
+                if current:
+                    self.remember(self.maps, urljoin(base, line), current, 5000)
 
     async def serve(self, request):
         if request.headers.get(TOKEN_HEADER) != self.token:
@@ -297,7 +339,7 @@ class Gateway:
                 self.remember(self.manifests, address, dash.headers(address, data), 50)
                 return web.Response(status=origin.status, body=data, headers=self.reply(origin))
             if kind == "ts":
-                return await self.segment(request, origin, head, wanted)
+                return await self.segment(request, origin, head, address, headers)
             if kind != "mp4":
                 if kind or self.looks_like_video(origin):
                     self.counts["passed_" + (kind or "unknown_video")] += 1
@@ -382,10 +424,25 @@ class Gateway:
         await out.write_eof()
         return out
 
-    async def segment(self, request, origin, head, wanted):
+    async def segment(self, request, origin, head, address, headers):
         data = head + await self.whole(origin, SEGMENT)
+
+        async def before():
+            """A segment may start with pictures that depend on the previous one."""
+            place = self.earlier.get(address)
+            if place is None:
+                return []
+            if place not in self.tails:
+                async with self.ask(place, {k: v for k, v in headers.items() if k.lower() != "range"},
+                                    {"Accept-Encoding": "identity"}.items()) as r:
+                    if r.status != 200:
+                        return []
+                    self.remember(self.tails, place, tail(await self.whole(r, SEGMENT)), 40)
+            return self.tails[place]
         try:
-            data = await clean_ts(data, self.classify)
+            if "Range" not in headers:
+                self.remember(self.tails, address, tail(data), 40)
+            data = await clean_ts(data, self.judge_for(address), before)
             self.counts["ts_segments"] += 1
         except Unsupported as error:
             if "protected" in str(error) or "stream type" in str(error):
@@ -409,15 +466,16 @@ class Gateway:
         elif length:
             size = int(length)
         plain = {k: v for k, v in headers.items() if k.lower() != "range"}
+        classify = self.judge_for(address)
         if tracks is None and (known := self.start_of(address)) and known != address:
             tracks = await self.header(known, plain)
         try:
-            cleaner = Mp4Cleaner(self.classify, start, tracks)
+            cleaner = Mp4Cleaner(classify, start, tracks)
             ready = await cleaner.feed(head)
         except Unsupported as error:
             if str(error) == "pictures before the index":
                 await self.header(address, headers)
-                cleaner = Mp4Cleaner(self.classify, start, self.index[address])
+                cleaner = Mp4Cleaner(classify, start, self.index[address])
                 ready = await cleaner.feed(head)
             elif str(error) == "fragment without a header":
                 # No playlist told which header it needs: the newest from the same place.
@@ -426,7 +484,7 @@ class Gateway:
                 if not near:
                     raise
                 tracks = await self.header(near, plain)
-                cleaner = Mp4Cleaner(self.classify, start, tracks)
+                cleaner = Mp4Cleaner(classify, start, tracks)
                 ready = await cleaner.feed(head)
             elif self.can_pass(error) and start == first:
                 self.counts["passed_" + str(error).replace(" ", "_")] += 1
@@ -500,4 +558,5 @@ if __name__ == "__main__":
     sys.path.insert(0, str(release))
     secret = Path(os.environ.get("PURELINE_TOKEN_FILE", "/srv/pureline-poc/modal-client/relay.token")).read_text().strip()
     web.run_app(application(relay_classifier(secret), secret), host="127.0.0.1",
-                port=int(os.environ.get("PURELINE_VIDEO_PORT", "18240")), access_log=None, print=None)
+                port=int(os.environ.get("PURELINE_VIDEO_PORT", "18240")), access_log=None, print=None,
+                shutdown_timeout=2)  # open videos must not hold up a restart

@@ -27,6 +27,8 @@ def site(tmp_path_factory):
     for n, extra in ("d", ["-use_template", "1"]), ("l", ["-use_template", "0"]):
         subprocess.run([*FFMPEG, "-f", "dash", "-seg_duration", "2", *extra, "-init_seg_name", n + "init$RepresentationID$.m4s",
                         "-media_seg_name", n + "seg$RepresentationID$-$Number%05d$.m4s", d / (n + ".mpd")], check=True)
+    # Segments that start in the middle of a group need the one before them.
+    subprocess.run([*FFMPEG, "-hls_time", "1.3", "-hls_flags", "split_by_time", "-hls_list_size", "0", d / "mid.m3u8"], check=True)
     (d / "x.txt").write_text("hello")
     return d
 
@@ -83,7 +85,7 @@ def test_whole_and_ranges_agree(site, name):
         assert not red and count == 250 and [t for t in green if t < 2] and [t for t in green if t > 8.5]
 
 
-@pytest.mark.parametrize("name", ["ts.m3u8", "f.m3u8", "ts265.m3u8"])
+@pytest.mark.parametrize("name", ["ts.m3u8", "f.m3u8", "ts265.m3u8", "mid.m3u8"])
 def test_playlists(site, name):
     async def work(get):
         text = (await get("/" + name))[2].decode()

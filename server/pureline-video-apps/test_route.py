@@ -22,7 +22,10 @@ def flow(path, **headers):
     ("/a.mp4", {"sec_fetch_dest": "empty"}, False), ("/api", {}, False)])
 def test_choice(path, headers, wanted):
     f = flow(path, **headers)
-    media_route.MediaRoute(1, "t").requestheaders(f)
+    route = media_route.MediaRoute(1, "t")
+    route.requestheaders(f)
+    assert bool(f.metadata.get("pureline_media")) is wanted and f.request.host != "127.0.0.1"
+    route.request(f)
     assert (f.request.host == "127.0.0.1") is wanted
     assert ("x-pureline-token" in f.request.headers) is wanted
 

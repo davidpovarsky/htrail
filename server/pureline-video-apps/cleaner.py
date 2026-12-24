@@ -67,6 +67,10 @@ class Decoder:
         if self.extra:
             self.context.extradata = self.extra
         self.context.thread_count = 1
+        if self.codec == "h264":
+            # Otherwise files that do not state their reordering lose pictures, and what
+            # was not seen is hidden: a few grey pictures at the end of each group.
+            self.context.options = {"strict": "1"}
         self.last, self.when, self.frame = None, None, None
 
     shape = None  # of the newest picture
@@ -155,7 +159,7 @@ class Gate:
         batch, self.batch = self.batch, []
         if not batch:
             return
-        if self.group in self.blocked:
+        if self.group in self.blocked and not getattr(self.classify, "thorough", False):
             if batch[-1] is None:
                 self.decoder.restart()
             return
@@ -167,7 +171,8 @@ class Gate:
             self.decoder.restart()
             return
         for pts, body in picked:
-            self.verdicts.append((pts, self.group, asyncio.ensure_future(self.classify(body))))
+            self.verdicts.append((pts, self.group, asyncio.ensure_future(
+                self.classify(body, pts) if hasattr(self.classify, "thorough") else self.classify(body))))
         self.settle()
         while len(self.verdicts) > LOOK_AHEAD:
             await self.wait_one()

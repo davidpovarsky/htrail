@@ -69,7 +69,7 @@ Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/2026
 ExecStartPre=
 ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v9-app-video/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v9-app-video/modal_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/video_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/media_route.py -s /srv/pureline-poc/releases/20261224-v9-app-video/network_policy.py -s /srv/pureline-poc/releases/20261224-v9-app-video/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v9-app-video/pureline_health.py -s /srv/pureline-poc/releases/20261224-v9-app-video/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v9-app-video/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v9-app-video/media_route.py -s /srv/pureline-poc/releases/20261224-v9-app-video/modal_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/video_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/network_policy.py -s /srv/pureline-poc/releases/20261224-v9-app-video/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v9-app-video/pureline_health.py -s /srv/pureline-poc/releases/20261224-v9-app-video/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -105,6 +105,7 @@ Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/gateway.py
 Restart=always
 RestartSec=2
+TimeoutStopSec=5
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes

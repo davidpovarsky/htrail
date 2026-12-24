@@ -1,4 +1,4 @@
-"""Send media requests through the video service (gateway.py). Load after video_addon.py.
+"""Send media requests through the video service (gateway.py). Load before modal_addon.py.
 
 Native apps never run the page script, so their video is judged in the file itself.
 Requests are recognised by address or player; a video that was not recognised makes its
@@ -52,6 +52,13 @@ class MediaRoute:
             request.headers.pop(name, None)  # never accepted from outside
         if flow.response is not None or self.token is None or not self.wants(request):
             return
+        flow.metadata["pureline_media"] = True  # before the image filter takes a place for it
+
+    def request(self, flow):
+        # The other addons have seen the real address by now.
+        request = flow.request
+        if not flow.metadata.get("pureline_media") or flow.response is not None:
+            return
         host = request.pretty_host
         host = f"[{host}]" if ":" in host else host
         plain = {"http": 80, "https": 443}.get(request.scheme) == request.port
@@ -59,7 +66,6 @@ class MediaRoute:
         request.scheme, request.host, request.port = "http", "127.0.0.1", self.port
         request.headers["x-pureline-origin"] = origin
         request.headers["x-pureline-token"] = self.token
-        flow.metadata["pureline_media"] = True
 
     def responseheaders(self, flow):
         request, response = flow.request, flow.response
@@ -74,7 +80,9 @@ class MediaRoute:
         if len(self.hosts) < KNOWN_HOSTS:
             self.hosts[host] = time.monotonic() + KNOWN_SECONDS
         if self.wants(request):
-            flow.response = http.Response.make(307, b"", {"location": request.pretty_url, "cache-control": "no-store"})
+            flow.response = http.Response.make(307, b"", {"location": request.pretty_url, "cache-control": "no-store",
+                                                                 # Untyped answers are taken for images.
+                                                                 "content-type": "text/plain"})
             # The first answer is still arriving and must not follow the redirect.
             flow.response.stream = lambda data: b""
 
