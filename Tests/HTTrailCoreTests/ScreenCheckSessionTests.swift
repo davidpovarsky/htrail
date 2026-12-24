@@ -46,6 +46,15 @@ final class ScreenCheckSessionTests: XCTestCase {
         XCTAssertEqual(session.blockedInDetail, 1)
     }
 
+    func testAShortenedCloserLookIsRepeatedOnAnUnchangedScreen() {
+        var session = ScreenCheckSession(settings: .init(minimumInterval: 0), startedAt: 0)
+        XCTAssertTrue(session.begin(fingerprint: print(1), at: 0))
+        XCTAssertEqual(session.finish(.clear, complete: false, capturedAt: 0, at: 1), .none)
+        XCTAssertTrue(session.begin(fingerprint: print(1), at: 1), "Parts of this screen were not looked at")
+        XCTAssertEqual(session.finish(.clear, capturedAt: 1, at: 2), .none)
+        XCTAssertFalse(session.begin(fingerprint: print(1), at: 2))
+    }
+
     func testIncompleteCheckNeitherCoversNorCountsAsSeen() {
         var session = ScreenCheckSession(settings: .init(minimumInterval: 1), startedAt: 0)
         XCTAssertTrue(session.begin(fingerprint: print(1), at: 0))

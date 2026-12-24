@@ -86,9 +86,11 @@ public struct ScreenCheckSession: Equatable, Sendable {
         return true
     }
 
+    /// `complete` is false when a newer frame cut the closer look short; the same
+    /// screen must then be checked again even if it looks unchanged.
     /// `capturedAt` is when the frame reached the app, so the recorded delay is
     /// how long a picture stayed visible before the decision.
-    public mutating func finish(_ outcome: ScreenCheckOutcome, inDetail: Bool = false,
+    public mutating func finish(_ outcome: ScreenCheckOutcome, inDetail: Bool = false, complete: Bool = true,
                                 capturedAt: TimeInterval, at now: TimeInterval) -> ScreenCheckAction {
         isChecking = false
         checked += 1
@@ -96,6 +98,7 @@ public struct ScreenCheckSession: Equatable, Sendable {
         delays.append(max(0, now - capturedAt))
         switch outcome {
         case .clear:
+            if !complete { lastFingerprint = nil }
             return .none
         case .incomplete:
             incomplete += 1

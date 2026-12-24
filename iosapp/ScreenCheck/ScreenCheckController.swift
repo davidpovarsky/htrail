@@ -37,6 +37,7 @@ final class ScreenCheckController: NSObject, ObservableObject {
     private var stream: SCStream?
     private var ticker: Task<Void, Never>?
     private var batteryStart: Double = -1
+    private var nextPart = 0
 
     var coversScreen: Bool { cover.coversScreen }
 
@@ -130,20 +131,28 @@ final class ScreenCheckController: NSObject, ObservableObject {
               session?.begin(fingerprint: frame.fingerprint, at: Self.now) == true else { return }
         let started = session?.startedAt
         var (outcome, reasons) = await check(frame.image)
-        var inDetail = false
+        var inDetail = false, complete = true
         // The models shrink a whole screen a lot, so people in small pictures can
-        // disappear. When the screen is still, look at its parts more closely; a
-        // newer frame always goes first.
+        // disappear. Look at its parts more closely too. When a newer frame waits,
+        // look at one part only, a different one each time, so that a moving
+        // screen is neither held up nor left without a closer look.
         if outcome != .blocked {
-            for part in ScreenFrameSampler.parts(of: frame.image) {
-                guard phase == .running, session?.startedAt == started, !sampler.hasNewerFrame else { break }
-                if await check(part).outcome == .blocked { outcome = .blocked; inDetail = true; reasons = []; break }
+            let parts = ScreenFrameSampler.parts(of: frame.image)
+            for index in parts.indices {
+                guard phase == .running, session?.startedAt == started else { return }
+                if index > 0, sampler.hasNewerFrame { complete = false; break }
+                let part = parts[nextPart % parts.count]
+                nextPart += 1
+                let closer = await check(part)
+                if closer.outcome == .blocked { outcome = .blocked; inDetail = true; reasons = []; break }
+                if closer.outcome == .incomplete { outcome = .incomplete; reasons = closer.reasons }
             }
         }
         // The run may have been stopped or restarted while the models worked.
         guard phase == .running, session?.startedAt == started else { return }
         lastReasons = reasons
-        if session?.finish(outcome, inDetail: inDetail, capturedAt: frame.capturedAt, at: Self.now) == .cover { cover.show() }
+        if session?.finish(outcome, inDetail: inDetail, complete: complete,
+                           capturedAt: frame.capturedAt, at: Self.now) == .cover { cover.show() }
     }
 
     private func check(_ image: CGImage) async -> (outcome: ScreenCheckOutcome, reasons: [String]) {
