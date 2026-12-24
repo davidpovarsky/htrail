@@ -129,3 +129,18 @@ Append-only.
   that release's `rollback.py` on the server (returns to v11). The next server release must start from this branch.
 - Seen once, in the first second after the start: one GPU call ran into its 18 s limit and that image was replaced.
   Cause not recorded; the next 239 images were fine.
+
+## 2026-12-24: Many devices, each with its own key and level (NOT live)
+
+- **Before:** the server knows one key for everybody, imported by hand, and one filtering rule.
+- **Choice:** `server/pureline-devices`. All devices join one WireGuard interface in the kernel, and it passes them to the
+  proxy's TUN mode. Customer, then person, then device; the level belongs to the person. A device creates its own key and
+  joins with a one-time code, on every system in the same way.
+- **Rejected:** the proxy's own WireGuard server. It does not check which inner address a device uses, so one device could
+  pose as another and get its level, and a new device needs a restart that disconnects everybody.
+- **Rejected:** a separate port and server for each device inside the proxy; it grows badly and opens a port per customer.
+- **Levels:** only full filtering, no filtering and blocked. Low and medium are refused until the owner decides what they hide.
+  A person without filtering is passed through without opening their encryption.
+- **Devices cannot reach** the server itself, its containers, private networks or each other.
+- **Before a release:** the proxy service hides `/dev/net/tun` (`PrivateDevices=yes`) and must be allowed to use it;
+  the join service needs HTTPS and customer login before it is opened; the existing iPad has to join again.
