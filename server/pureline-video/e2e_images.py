@@ -2,7 +2,7 @@
 
 Red picture = must never be seen, green = must appear in the end. What counts is the pixels
 of screenshots taken while the page loads, not the state of the script. Usage:
-    python e2e_images.py [chrome|webkit] [path of the browser program]
+    python e2e_images.py [chrome|webkit] [path of the browser program] [case=name]
 """
 import asyncio
 import base64
@@ -58,9 +58,20 @@ CASES = {
     "background": (f"<div style='width:200px;height:150px;background-image:url({RED})'></div>"
                    f"<div style='width:200px;height:150px;background-image:url({GREEN})'></div>", {}, True),
     "shadow": (f"<div id=h></div><script>h.attachShadow({{mode:'open'}}).innerHTML=`<img {SIZE} src='{RED}'><img {SIZE} src='{GREEN}'>`</script>", {}, True),
+    "picture": (f"<picture><source srcset='{RED}'><img {SIZE} src='{GREEN}'></picture><picture><source srcset='{GREEN}'><img {SIZE}></picture>", {}, True),
+    "srcset": (f"<img {SIZE} srcset='{RED} 1x'><img {SIZE} srcset='{GREEN} 1x'>", {}, True),
+    # A page that puts its own picture back whenever something changes it.
+    "stubborn": (f"<img id=a {SIZE} src='{RED}'><img {SIZE} src='{GREEN}'><script>new MutationObserver(()=>{{if(a.src!=='{RED}')a.src='{RED}'}}).observe(a,{{attributes:true}})</script>", {}, True),
+    # Styled spacers and pictures, as on Bing: these once sent the script into an endless loop.
+    "styled": (f"<img style='color:red' src='data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='>"
+               f"<img style='color:red' {SIZE} src='{RED}'><img style='color:red' {SIZE} src='{GREEN}'>", {}, True),
     "icon": (f"<img src=\"{ICON}\" width=24 height=24>", {}, True),
     "sixty": ("".join(f"<img width=80 height=60 src='{picture((230, 20, 20) if i % 2 else (20, 190, 20), i)}'>" for i in range(60)), {}, True),
 }
+
+
+ONLY = [a[5:] for a in sys.argv if a.startswith("case=")]
+CASES = {n: c for n, c in CASES.items() if not ONLY or n in ONLY}
 
 
 class Site(BaseHTTPRequestHandler):
@@ -119,7 +130,7 @@ async def main():
     failed = False
     async with async_playwright() as p:
         engine, options = (p.webkit, {}) if CHANNEL == "webkit" else (p.chromium, {"channel": CHANNEL})
-        if PROGRAM and not PROGRAM.startswith("--"):
+        if PROGRAM and not PROGRAM.startswith(("--", "case=")):
             options = {"executable_path": PROGRAM}
         browser = await engine.launch(proxy={"server": f"http://127.0.0.1:{port}", "bypass": "<-loopback>"}, **options)
         for name, (_, _, wanted) in CASES.items():
