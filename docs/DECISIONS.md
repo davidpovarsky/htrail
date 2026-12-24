@@ -89,3 +89,14 @@ Append-only.
 
 - `20261224-v10-siglip2` went live at 17:24 UTC with the owner's approval; the production checks passed. Undo with that
   release's `rollback.py` on the server (returns to v9 with MobileCLIP2).
+
+## 2026-12-24: Pictures written into the page are judged through the page script (NOT live, needs the owner's approval)
+
+- **Problem:** Google Images writes its first thumbnails (59 on one page) into the page as `data:` text. The filter only
+  judged image files, so they were shown until Google swapped them for files, which were then blocked.
+- **Choice:** the script already added for video greys out `data:` and `blob:` pictures from the first paint and shows
+  each one only after the server allowed it. A blocked one is really replaced, so a long press does not reveal it.
+- **Rejected:** rewriting them on the server. The page would have to wait for every verdict before the rest of it could
+  pass, and pictures built in the browser (`blob:`) would still not be seen.
+- **Rejected:** a blur as the waiting cover; a test page with 60 thumbnails became very slow in Safari's engine.
+- **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Not checked on a real Google page or iPad.

@@ -10,16 +10,16 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261224-v10-siglip2"
-PREV = B / "releases/20261224-v9-app-video"
+NAME = "20261224-v11-embedded-images"
+PREV = B / "releases/20261224-v10-siglip2"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v10-siglip2-20261224"
+WORK = B / "modal-client/v11-embedded-images-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
-VIDEO = ["video_addon.py", "video_guard.js"]
+VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]
 # Video decoding stays out of the proxy's own environment.

@@ -1,9 +1,12 @@
-"""Video filtering for web pages: page script injection and frame classification.
+"""Video and embedded image filtering for web pages: page script injection and classification.
 
 The proxy cannot judge most video from its bytes (players use private stream
 formats), but the page sees decoded pictures. So each HTML document gets a small
 script that keeps videos blurred until this server allowed their frames. Frames
 use the same models and policy as images. Nothing about pages or frames is logged.
+
+Pictures written into the page itself (data:, blob:) also never pass as image files.
+image_guard.js keeps them greyed out until PICTURE_PATH allowed them.
 
 Limits, on purpose visible here: native apps never run the script, so their video
 is not filtered by this add-on; copy-protected video cannot be read and stays blurred.
@@ -15,7 +18,9 @@ import base64
 import hashlib
 import json
 import re
+import time
 import zlib
+from collections import OrderedDict
 from pathlib import Path
 
 from mitmproxy import ctx, http
@@ -23,13 +28,25 @@ from mitmproxy import ctx, http
 from policy import WholeVideo  # in server/pureline-video-apps, next to this file in a release
 
 FRAME_PATH = "/.well-known/pureline/frame"
+PICTURE_PATH = "/.well-known/pureline/picture"
+PATHS = {FRAME_PATH, PICTURE_PATH}
 MAXIMUM_FRAME_BYTES = 400_000
 # Images on the page share the same GPU queue; video must not take all of it.
 PARALLEL_FRAMES = 2
 FRAME_SECONDS = 20.0
+# A results page brings dozens at once, and a sleeping GPU may need most of a minute.
+PARALLEL_PICTURES = 6
+PICTURE_SECONDS = 55.0
+# Reloading a page asks about the same pictures again. Only hashes are kept.
+KNOWN_PICTURES = 4096
+KNOWN_SECONDS = 3600.0
 STYLE_TEXT = (
     "video:not([data-pureline-clear]){filter:blur(var(--pureline-blur,64px)) "
     "saturate(.7) brightness(.85)!important;clip-path:inset(0)!important}"
+    'img:is([src^="data:" i],[src^="blob:" i],[srcset*="data:" i],[srcset*="blob:" i])'
+    # A flat light grey, not a blur: sixty blurred thumbnails made a page stutter.
+    ":not([data-pureline-picture]){filter:contrast(0) opacity(.18)!important}"
+    "[data-pureline-background]{background-image:none!important}"
 )
 
 
@@ -38,8 +55,11 @@ def ascii_script(text):
     return "".join(c if ord(c) < 128 else f"\\u{ord(c):04x}" for c in text)
 
 
-SCRIPT_TEXT = ascii_script(
-    (Path(__file__).resolve().parent / "video_guard.js").read_text(encoding="utf-8"))
+# One tag, so sites with a script policy need one hash. The image guard must come second:
+# it relies on the shadow root styles of the video guard.
+SCRIPT_TEXT = ascii_script("\n".join(
+    (Path(__file__).resolve().parent / name).read_text(encoding="utf-8")
+    for name in ("video_guard.js", "image_guard.js")))
 if "</script" in SCRIPT_TEXT.lower():
     raise RuntimeError("guard script would close its own tag")
 INJECTED = (f'<style id="pureline-video-style">{STYLE_TEXT}</style>'
@@ -170,6 +190,8 @@ class PurelineVideo:
     def __init__(self, classify=None):
         self.classify = classify
         self.slots = asyncio.Semaphore(PARALLEL_FRAMES)
+        self.picture_slots = asyncio.Semaphore(PARALLEL_PICTURES)
+        self.known = OrderedDict()
         self.counts = {}
         self.limit = WholeVideo()
 
@@ -178,7 +200,7 @@ class PurelineVideo:
 
     def requestheaders(self, flow):
         request = flow.request
-        if request.path == FRAME_PATH:
+        if request.path in PATHS:
             # The image add-on streams uploads; this one ends here and is read.
             request.stream = False
             try:
@@ -196,7 +218,7 @@ class PurelineVideo:
                 request.headers.pop(name, None)
 
     async def request(self, flow):
-        if flow.request.path != FRAME_PATH or flow.response is not None:
+        if flow.request.path not in PATHS or flow.response is not None:
             return
         if flow.request.method == "OPTIONS":
             flow.response = self.reply(204, None)
@@ -205,6 +227,9 @@ class PurelineVideo:
         if (flow.request.method != "POST" or not 0 < len(body) <= MAXIMUM_FRAME_BYTES
                 or not body.startswith(b"\xff\xd8\xff")):
             flow.response = self.reply(400, {"action": "error"})
+            return
+        if flow.request.path == PICTURE_PATH:
+            await self.picture(flow, body)
             return
         try:
             async with asyncio.timeout(FRAME_SECONDS):
@@ -219,6 +244,24 @@ class PurelineVideo:
         if rule["enabled"]:  # the page counts, since only it knows which video this is
             answer["whole_video"] = {"share": rule["share"], "at_least": rule["at_least"]}
         flow.response = self.reply(200, answer)
+
+    async def picture(self, flow, body):
+        key, now = hashlib.sha256(body).digest(), time.monotonic()
+        action, until = self.known.get(key, (None, 0))
+        if until < now:
+            try:
+                async with asyncio.timeout(PICTURE_SECONDS):
+                    async with self.picture_slots:
+                        action = await self.verdict(body)
+            except Exception:
+                self.count("picture_failure")
+                flow.response = self.reply(503, {"action": "error"})  # stays blurred
+                return
+            self.known[key] = (action, now + KNOWN_SECONDS)
+            if len(self.known) > KNOWN_PICTURES:
+                self.known.popitem(last=False)
+        self.count("picture_" + action)
+        flow.response = self.reply(200, {"action": action})
 
     async def verdict(self, body):
         if self.classify is not None:
@@ -243,7 +286,7 @@ class PurelineVideo:
 
     def responseheaders(self, flow):
         response, request = flow.response, flow.request
-        if response is None or request.path == FRAME_PATH:
+        if response is None or request.path in PATHS:
             return
         mime = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
         if mime.startswith(MEDIA_TYPES):

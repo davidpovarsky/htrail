@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261224-v10-siglip2"
-OUT_DIR = B / "modal-client/v10-siglip2-20261224"
+R = B / "releases/20261224-v11-embedded-images"
+OUT_DIR = B / "modal-client/v11-embedded-images-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -378,21 +378,24 @@ def run_staging_integration(mode="staging"):
                  "-H", "Accept: text/html", "-H", "Sec-Fetch-Dest: document", f"http://127.0.0.1:{origin.server_port}/"])
             assert b"pureline-video-style" in page and b"Pureline Smart Compat" in page
 
-            def check_frame(n):
+            def check_frame(n, kind="frame", edge=960):
                 shot = io.BytesIO()
                 with Image.open(io.BytesIO(items[n][0])) as im:
                     im = im.convert("RGB")
-                    im.thumbnail((960, 960))
+                    im.thumbnail((edge, edge))
                     im.save(shot, "JPEG", quality=80)
                 answer = subprocess.run(
                     ["curl", "-fsS", "--noproxy", "", "--max-time", "25", "-x", f"http://127.0.0.1:{proxy}",
                      "-H", "Content-Type: image/jpeg", "--data-binary", "@-",
-                     f"http://127.0.0.1:{origin.server_port}/.well-known/pureline/frame"],
+                     f"http://127.0.0.1:{origin.server_port}/.well-known/pureline/{kind}"],
                     input=shot.getvalue(), capture_output=True, timeout=30, check=True)
                 return json.loads(answer.stdout)["action"]
 
             report["video_frames"] = {n: check_frame(n) for n in names}
             assert all(a == items[n][2] for n, a in report["video_frames"].items()), report["video_frames"]
+            # Pictures written into a page, at the size Google Images uses for them.
+            report["embedded_pictures"] = {n: check_frame(n, "picture", 260) for n in names}
+            assert all(a == items[n][2] for n, a in report["embedded_pictures"].items()), report["embedded_pictures"]
 
             # G. App video goes through the video service: a public Apple test stream, unchanged in size.
             token = (B / "modal-client/relay.token").read_text().strip()
