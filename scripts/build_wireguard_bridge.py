@@ -115,12 +115,14 @@ def build_one(args, source, destination, goroot, runtime_metadata, platform_name
     sdk_version = output(["xcrun", "--sdk", platform_name, "--show-sdk-version"])
     clang = output(["xcrun", "--sdk", platform_name, "--find", "clang"])
     simulator = platform_name == "iphonesimulator"
-    target = "arm64-apple-ios" + args.minimum_ios + ("-simulator" if simulator else "")
+    mac = platform_name == "macosx"
+    target = ("arm64-apple-macos" + args.minimum_macos if mac
+              else "arm64-apple-ios" + args.minimum_ios + ("-simulator" if simulator else ""))
     flags = ["-target", target, "-isysroot", sdk]
     build_env = os.environ.copy()
     build_env.update({
         "GOROOT": str(goroot), "PATH": str(goroot / "bin") + os.pathsep + build_env.get("PATH", ""),
-        "GOOS": "ios", "GOARCH": "arm64", "CGO_ENABLED": "1", "GOTOOLCHAIN": "local",
+        "GOOS": "darwin" if mac else "ios", "GOARCH": "arm64", "CGO_ENABLED": "1", "GOTOOLCHAIN": "local",
         "CC": clang, "CGO_CFLAGS": " ".join(flags), "CGO_LDFLAGS": " ".join(flags),
         "GOCACHE": str(destination / "_gocache" / platform_name),
         "GOMODCACHE": str(destination / "_gomodcache"),
@@ -171,7 +173,7 @@ def build_one(args, source, destination, goroot, runtime_metadata, platform_name
     linked = run(link_command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     (platform_output / "link.log").write_text(linked.stdout + linked.stderr)
     load_commands = output(["xcrun", "vtool", "-show-build", str(smoke)])
-    required_platform = "IOSSIMULATOR" if simulator else "IOS"
+    required_platform = "MACOS" if mac else "IOSSIMULATOR" if simulator else "IOS"
     if not re.search(r"\bplatform\s+" + required_platform + r"\s", load_commands):
         raise RuntimeError("Linked binary has wrong Mach-O platform: " + load_commands)
     (platform_output / "link-platform.txt").write_text(load_commands + "\n")
@@ -198,14 +200,16 @@ def main():
     parser.add_argument("--output-root", type=Path,
                         default=Path(os.environ.get("WIREGUARD_BRIDGE_OUTPUT_ROOT",
                                                    str(Path.home() / "caches/DerivedData/pureline-wireguard-20261127/WireGuard"))))
-    parser.add_argument("--platform", choices=("iphoneos", "iphonesimulator", "both"), default="both")
+    parser.add_argument("--platform", choices=("iphoneos", "iphonesimulator", "macosx", "both"), default="both")
     parser.add_argument("--go", help="Path to Go executable; Go 1.26.5 is verified.")
     parser.add_argument("--minimum-ios", default=os.environ.get("IPHONEOS_DEPLOYMENT_TARGET", "17.0"))
+    parser.add_argument("--minimum-macos", default=os.environ.get("MACOSX_DEPLOYMENT_TARGET", "14.0"))
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     if host_platform.system() != "Darwin":
         parser.error("Run this Apple SDK bridge build on the configured Mac runner.")
-    if not re.fullmatch(r"\d+(?:\.\d+){0,2}", args.minimum_ios) or args.jobs < 1:
+    if (any(not re.fullmatch(r"\d+(?:\.\d+){0,2}", v) for v in (args.minimum_ios, args.minimum_macos))
+            or args.jobs < 1):
         parser.error("Invalid deployment target or job count.")
     source = args.source_root.resolve() / "Vendor/WireGuard/Sources/WireGuardKitGo"
     for name, expected in PINNED_FILES.items():

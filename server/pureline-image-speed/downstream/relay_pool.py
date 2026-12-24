@@ -18,6 +18,8 @@ from downstream.process_pool import BoundedProcessPool, InspectionRejected
 
 BACKEND = "modal-t4-v6-opt"
 MAX_RESPONSE = 32 * 1024 * 1024
+RETRY_SECONDS = .5
+MAX_DROPPED_CALLS = 3
 WAVE = ContextVar("pureline_wave", default=0)
 
 
@@ -47,6 +49,14 @@ async def relay_request(path, token, body=b"", mime=None, wave=0, method="POST")
         writer.transport.abort()
 
 
+class RelayAway(InspectionRejected):
+    """The relay is restarting; it has not judged the image."""
+
+    def __init__(self, dropped):
+        super().__init__("worker-pipeline-failure")
+        self.dropped = dropped
+
+
 class RelaySlot:
     """The worker interface of BoundedProcessPool, with a connection per image."""
 
@@ -55,6 +65,7 @@ class RelaySlot:
         self.poisoned = False
         self.ready_info = None
         self.process = None
+        self.engine = None
 
     async def start(self):
         if self.ready_info is not None:
@@ -72,7 +83,10 @@ class RelaySlot:
             if (value.get("ok") is not True or value.get("backend") != BACKEND
                     or out["content_hash"] != hashlib.sha256(content).hexdigest()):
                 raise ValueError("unverified result")
-        except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError,
+            self.engine = value.get("engine")
+        except (ConnectionError, EOFError) as error:
+            raise RelayAway(not isinstance(error, ConnectionRefusedError)) from error
+        except (OSError, ValueError, KeyError, IndexError, TypeError,
                 asyncio.LimitOverrunError) as error:
             raise InspectionRejected("worker-pipeline-failure") from error
         out["remote_timings"] = {k: value[k] for k in ("model_ms", "rpc_ms", "relay_queue_ms", "batch_size")
@@ -87,7 +101,7 @@ class RelaySlot:
 
 
 class RelayPool(BoundedProcessPool):
-    def __init__(self, token_path, *, slots, timeout, **cache):
+    def __init__(self, token_path, *, slots, timeout, store=None, **cache):
         super().__init__(("relay",), workers=1, queued=0, timeout=timeout, **cache)
         token = Path(token_path).read_text().strip()
         self.workers = [RelaySlot(token) for _ in range(slots)]
@@ -95,11 +109,71 @@ class RelayPool(BoundedProcessPool):
         for worker in self.workers:
             self.available.put_nowait(worker)
         self.capacity = slots
+        self.frames = RelaySlot(token)
+        self.store = store
+        self.engine = None
+
+    async def stored(self, content, mime_type):
+        """An earlier answer of the current engine, or None."""
+        known = self.store and await self.store.get(self.engine, content, mime_type)
+        if not known:
+            return None
+        self.metrics["store_hits"] += 1
+        known["cache_hit"] = True
+        known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
+        return known
+
+    def learn(self, slot, content, mime_type, result):
+        # The GPU names its own engine with every answer, so answers of another engine
+        # are never reused, whatever the release files say.
+        self.engine = slot.engine
+        if self.store is not None:
+            self.store.put(slot.engine, content, mime_type, result)
+
+    async def inspect_frame(self, content, mime_type, wave, *, remember=False):
+        """Judge one video frame outside the image places and the answer cache.
+
+        Frames never repeat, so caching them would push the page's images out, and
+        taking image places would turn images into placeholders on a full page.
+        The caller limits how many frames run at once. Pictures written into a page
+        do repeat: `remember` uses the store on disk for them.
+        """
+        if not remember:
+            return await self.frames.exchange(content, mime_type, wave)
+        result = await self.stored(content, mime_type)
+        if result is None:
+            # Its own slot: calls overlap, and each must report its own engine.
+            slot = RelaySlot(self.frames.token)
+            result = await slot.exchange(content, mime_type, wave)
+            self.learn(slot, content, mime_type, result)
+        return result
 
     async def warm_up(self, timeout=60.0):
         async with asyncio.timeout(timeout):
             for worker in self.workers:
                 await worker.start()
+            try:
+                self.engine = (await relay_request("/engine", self.workers[0].token, method="GET")).get("engine")
+            except (OSError, ValueError, EOFError, AttributeError):
+                self.engine = None  # Learned from the first answer instead.
+
+    async def _exchange_after_restart(self, worker, content, mime_type):
+        """Wait for a restarting relay, with the image still withheld.
+
+        Every restart takes the relay away for several seconds. Failing at once
+        turned all images of an open page black. The caller's timeout ends this.
+        """
+        dropped = 0
+        while True:
+            try:
+                return await worker.exchange(content, mime_type, WAVE.get())
+            except RelayAway as away:
+                # An image that breaks the relay itself must not do so forever.
+                dropped += away.dropped
+                if dropped >= MAX_DROPPED_CALLS:
+                    raise
+                self.metrics["relay_retries"] += 1
+                await asyncio.sleep(RETRY_SECONDS)
 
     async def _inspect_once(self, content, mime_type, *, timeout=None):
         # A slot per admitted image, so ordering happens only in the relay queue.
@@ -108,8 +182,12 @@ class RelayPool(BoundedProcessPool):
         self.metrics["active"] += 1
         started = asyncio.get_running_loop().time()
         try:
+            known = await self.stored(content, mime_type)
+            if known is not None:
+                return known
             async with asyncio.timeout(self.timeout):
-                result = await worker.exchange(content, mime_type, WAVE.get())
+                result = await self._exchange_after_restart(worker, content, mime_type)
+            self.learn(worker, content, mime_type, result)
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}
@@ -122,3 +200,8 @@ class RelayPool(BoundedProcessPool):
             self.metrics["active"] -= 1
             if not self.closed:
                 self.available.put_nowait(worker)
+
+    def close_now(self):
+        super().close_now()
+        if self.store is not None:
+            self.store.close()

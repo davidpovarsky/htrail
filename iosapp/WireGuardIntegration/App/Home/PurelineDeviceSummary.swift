@@ -11,6 +11,11 @@ struct PurelineDeviceSummary: Equatable {
     let state: State
     let detail: String
 
+    init(state: State, detail: String) {
+        self.state = state
+        self.detail = detail
+    }
+
     init(phase: PurelineConnectionPhase, filtering: PurelineFilteringState,
          mode: PurelineVPNMode, hasProfile: Bool, error: String? = nil) {
         switch phase {

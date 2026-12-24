@@ -1,0 +1,604 @@
+"""Loopback service that fetches media for the filter proxy and returns only allowed pictures.
+
+It runs apart from the proxy, so decoding video can never slow down browsing. The proxy
+sends it whole requests with the original address in X-Pureline-Origin. Nothing about
+addresses or pictures is written to disk or to the log.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import socket
+import sys
+import time
+from collections import Counter, OrderedDict
+from pathlib import Path
+from urllib.parse import urljoin
+
+from aiohttp import ClientSession, ClientTimeout, DummyCookieJar, TCPConnector, abc, web
+from yarl import URL
+
+import mp4_index
+import dash
+from policy import WholeVideo
+from cleaner import COUNTS, GAP, Mp4Cleaner
+from h264_blank import Unsupported
+from ts_cleaner import clean_ts, tail
+from ump import Formats, UmpCleaner
+
+HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "te", "trailer", "upgrade", "host",
+       "content-length", "proxy-authorization", "proxy-authenticate"}
+OWN = {"x-pureline-origin", "x-pureline-token"}
+PIECE = 64 << 10
+UMP = "application/vnd.yt-ump"
+VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet-stream", "application/x-binary")
+SEGMENT = 24 << 20          # largest transport-stream segment judged whole
+INDEX = 32 << 20
+PARALLEL = 3                # pictures being judged at once, all videos together
+FRAME_SECONDS = 50.0
+TOKEN_HEADER = "X-Pureline-Token"
+
+
+class PublicOnly(abc.AbstractResolver):
+    """The service must never become a way into the server's own network."""
+
+    async def resolve(self, host, port=0, family=socket.AF_INET):
+        rows = await asyncio.get_running_loop().getaddrinfo(host, port, family=socket.AF_INET, type=socket.SOCK_STREAM)
+        good = [r[4][0] for r in rows if ALLOW_PRIVATE or ipaddress.ip_address(r[4][0]).is_global]
+        if not good:
+            raise OSError("no public address")
+        return [{"hostname": host, "host": ip, "port": port, "family": socket.AF_INET, "proto": 0,
+                 "flags": socket.AI_NUMERICHOST} for ip in good]
+
+    async def close(self):
+        pass
+
+
+ALLOW_PRIVATE = False       # tests only
+
+
+class Refused(Exception):
+    pass
+
+
+def span(value):
+    """(first byte, last byte or None) of a simple range; None for no range."""
+    if not value:
+        return None
+    m = re.fullmatch(r"\s*bytes\s*=\s*(\d+)\s*-\s*(\d*)\s*", value)
+    if not m:
+        raise Refused("range form")
+    first, last = int(m[1]), int(m[2]) if m[2] else None
+    if last is not None and last < first:
+        raise Refused("range form")
+    return first, last
+
+
+def kind_of(head):
+    if len(head) >= 8 and head[4:8] in (b"ftyp", b"styp", b"moov", b"moof", b"sidx", b"mdat", b"free", b"skip", b"wide",
+                                        b"emsg", b"prft"):
+        return "mp4"
+    if len(head) > 376 and head[0] == head[188] == head[376] == 0x47:
+        return "ts"
+    if head.lstrip(b"\xef\xbb\xbf").startswith(b"#EXTM3U"):
+        return "hls"
+    if re.search(rb"<(?:\w+:)?MPD[\s>]", head[:PIECE]):
+        return "dash"
+    if head[:4] == b"\x1a\x45\xdf\xa3":
+        return "webm"
+    return ""
+
+
+class Gateway:
+    def __init__(self, classify, token):
+        self.judge, self.token = classify, token
+        self.places = asyncio.Semaphore(PARALLEL)
+        self.index = OrderedDict()   # address -> tracks of its movie header
+        self.parts = OrderedDict()   # address -> places of its fragments, when listed
+        self.maps = OrderedDict()    # segment address -> address of its header
+        self.manifests = OrderedDict()  # DASH address -> [(segment expression, header address)]
+        self.starts = OrderedDict()  # folder -> header files that passed by
+        self.earlier = OrderedDict()  # segment address -> address of the one before it
+        self.tails = OrderedDict()  # segment address -> its last pictures, for the next one
+        self.verdicts = OrderedDict()
+        self.videos = OrderedDict()  # address of a part -> address of the video it belongs to
+        self.limit = WholeVideo()
+        self.formats = Formats()
+        self.counts, self.session = COUNTS, None
+
+    async def start(self, app):
+        self.session = ClientSession(
+            connector=TCPConnector(limit=64, resolver=PublicOnly(), ttl_dns_cache=60), cookie_jar=DummyCookieJar(),
+            timeout=ClientTimeout(total=None, sock_connect=10, sock_read=30), auto_decompress=False)
+
+    async def stop(self, app):
+        await self.session.close()
+
+    async def classify(self, body):
+        """Players ask for the same part again and again; each picture is judged once."""
+        key = hashlib.sha256(body).digest()
+        task = self.verdicts.get(key)
+        if task is None or task.done() and (task.cancelled() or task.exception()):
+            task = asyncio.ensure_future(self.look(body))
+            task.add_done_callback(lambda t: t.cancelled() or t.exception())
+            self.remember(self.verdicts, key, task, 4000)
+        return await asyncio.shield(task)
+
+    async def look(self, body):
+        for attempt in (0, 1):
+            try:
+                async with self.places:
+                    async with asyncio.timeout(FRAME_SECONDS):
+                        action = await self.judge(body)
+                break
+            except Exception:
+                # One lost answer would hide everything up to the next key picture.
+                self.counts["verdict_retry"] += 1
+                if attempt:
+                    raise
+        self.counts["frame_" + action] += 1
+        return action
+
+    def video_of(self, address):
+        """One name for all parts and qualities of a video, as far as playlists tell."""
+        for _ in range(4):
+            if address not in self.videos or self.videos[address] == address:
+                break
+            address = self.videos[address]
+        else:
+            return address
+        for manifest, rows in self.manifests.items():
+            if any(expression.fullmatch(address) or header == address for expression, header in rows):
+                address = manifest
+                break
+        return address.split("?", 1)[0]
+
+    def judge_for(self, address):
+        video = self.video_of(address)
+
+        async def classify(body, pts):
+            if self.limit.closed(video):
+                return "blur"
+            action = await self.classify(body)
+            if self.limit.add(video, int(pts / GAP), action != "allow"):
+                self.counts["whole_video_blocked"] += 1
+            return "blur" if self.limit.closed(video) else action
+        # The share is only right if hidden stretches are judged as well.
+        classify.thorough = self.limit.current()["enabled"]
+        return classify
+
+    @staticmethod
+    def remember(store, key, value, limit):
+        store.pop(key, None)
+        store[key] = value
+        while len(store) > limit:
+            store.popitem(last=False)
+
+    def ask(self, address, headers, extra=(), body=None):
+        headers = {**headers, **dict(extra)}
+        url = URL(address, encoded=True)
+        if not ALLOW_PRIVATE and re.fullmatch(r"[\d.]+|\[.*\]", url.raw_host or ""):
+            if not ipaddress.ip_address(url.host).is_global:
+                raise Refused("private address")
+        return self.session.request("GET" if body is None else "POST", url, data=body, headers=headers, allow_redirects=False)
+
+    async def part(self, address, headers, first, last):
+        async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
+            if r.status != 206 or not r.headers.get("Content-Range", "").startswith(f"bytes {first}-"):
+                raise Unsupported("origin without ranges")
+            return await r.content.read(last - first + 1) if last - first < PIECE else await self.whole(r, last - first + 1)
+
+    @staticmethod
+    async def whole(r, limit):
+        out = bytearray()
+        async for piece in r.content.iter_chunked(PIECE):
+            out += piece
+            if len(out) > limit:
+                raise Unsupported("too large")
+        return bytes(out)
+
+    async def header(self, address, headers):
+        """Tracks of a file whose movie header has not passed by, fetched separately."""
+        if self.indexed(address):
+            self.index.move_to_end(address)
+            return self.index[address]
+        at = 0
+        for _ in range(12):
+            head = await self.part(address, headers, at, at + 4095)
+            inner = 0
+            while (found := mp4_index.box(head, inner, len(head))):
+                kind, body, stop = found
+                if kind == b"moov":
+                    if stop is None or stop - inner > INDEX:
+                        raise Unsupported("large index")
+                    data = await self.part(address, headers, at + inner, at + stop - 1)
+                    tracks = mp4_index.read_moov(data, body - inner, stop - inner)
+                    if not any(t.samples for t in tracks.values()):
+                        await self.fragments(address, headers, at + stop)
+                    self.keep(address, tracks)
+                    return tracks
+                if stop is None:
+                    raise Unsupported("no index")
+                inner = stop
+                if inner >= len(head):
+                    break
+            at += inner
+        raise Unsupported("no index")
+
+    def indexed(self, address):
+        """A header seen passing by does not say where the fragments are."""
+        tracks = self.index.get(address)
+        return bool(tracks) and (address in self.parts or any(t.samples for t in tracks.values()))
+
+    async def fragments(self, address, headers, at):
+        """Players may ask for any part of a fragmented file; its own list says where parts start."""
+        self.remember(self.parts, address, (), 200)
+        try:
+            head = await self.part(address, headers, at, at + 65535)
+        except Unsupported:
+            return
+        inner = 0
+        while (found := mp4_index.box(head, inner, len(head))) and found[2] and found[0] != b"moof":
+            if found[0] == b"sidx" and found[2] <= len(head):
+                self.remember(self.parts, address, mp4_index.read_sidx(head, found[1], found[2], at + found[2]), 200)
+                return
+            inner = found[2]
+
+    def start_of(self, address):
+        """The header file of a segment, when a playlist or manifest named it."""
+        if address in self.maps:
+            return self.maps[address]
+        for rows in reversed(self.manifests.values()):
+            for expression, header in rows:
+                if expression.fullmatch(address):
+                    return header
+        return None
+
+    def keep(self, address, tracks):
+        if tracks:
+            if any(t.kind == b"vide" for t in tracks.values()) and not any(t.samples for t in tracks.values()):
+                self.remember(self.starts, urljoin(address, "."), address, 500)
+            self.remember(self.index, address, tracks, 24)
+            # Long films have large tables; the newest always stays.
+            while len(self.index) > 1 and sum(len(t.samples) for x in self.index.values() for t in x.values()) > 400_000:
+                self.index.popitem(last=False)
+
+    def read_playlist(self, address, text):
+        """Which header belongs to which segment, straight from the playlist."""
+        base, current, before = address, None, None
+        for name in re.findall(r'^#EXT-X-(?:MEDIA|I-FRAME-STREAM-INF|MAP):.*?URI="([^"]+)"', text, re.M):
+            self.remember(self.videos, urljoin(base, name), address, 20000)
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith("#EXT-X-MAP"):
+                m = re.search(r'URI="([^"]+)"', line)
+                current = urljoin(base, m[1]) if m else None
+            elif line.startswith("#EXT-X-DISCONTINUITY"):
+                before = None
+            elif line and not line.startswith("#"):
+                self.remember(self.videos, urljoin(base, line), address, 20000)
+                if before:
+                    self.remember(self.earlier, urljoin(base, line), before, 20000)
+                before = urljoin(base, line)
+                if current:
+                    self.remember(self.maps, urljoin(base, line), current, 5000)
+
+    async def serve(self, request):
+        if request.headers.get(TOKEN_HEADER) != self.token:
+            return web.Response(status=403)
+        if request.path == "/health" and "X-Pureline-Origin" not in request.headers:
+            return web.json_response({"ready": True, "counts": dict(self.counts)})
+        address = request.headers.get("X-Pureline-Origin", "") + request.raw_path
+        headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
+        try:
+            if request.method == "POST" and request.content_length is not None and request.content_length <= 4 << 20 \
+                    and (URL(address).host or "").endswith(".googlevideo.com" if not ALLOW_PRIVATE else ""):
+                return await self.youtube(request, address, headers, await request.read())
+            if request.method != "GET":
+                raise Refused("method")
+            return await self.media(request, address, headers)
+        except Refused as error:
+            self.counts["refused_" + str(error).replace(" ", "_")] += 1
+            return web.Response(status=502)
+        except Unsupported as error:
+            self.counts["unsupported_" + str(error).replace(" ", "_")[:40]] += 1
+            return web.Response(status=502)
+        except (OSError, asyncio.TimeoutError, EOFError) as error:
+            self.counts["origin_" + type(error).__name__] += 1
+            return web.Response(status=502)
+
+    async def media(self, request, address, headers):
+        try:
+            wanted = span(headers.get("Range"))
+        except Refused:
+            headers.pop("Range")  # a whole answer is always allowed
+            wanted = None
+        first, last = wanted or (0, None)
+        start, stop, tracks = first, last, None
+        if wanted and (first or last is not None) and self.indexed(address):
+            tracks = self.index[address]
+        if wanted and tracks is not None:
+            start, stop = self.widen(tracks, first, last, self.parts.get(address, ()))
+        extra = {"Accept-Encoding": "identity"}
+        if wanted:
+            extra["Range"] = f"bytes={start}-{'' if stop is None else stop}"
+        async with self.ask(address, headers, extra.items()) as origin:
+            if origin.status not in (200, 206):
+                return await self.plain(request, origin, b"", None)
+            if origin.status == 200:
+                start, wanted = 0, None
+            if origin.headers.get("Content-Type", "").lower().startswith(UMP):
+                return await self.mixed(request, origin)
+            head = await self.peek(origin)
+            total = self.total(origin)
+            kind = kind_of(head)
+            if not kind and wanted and start and self.looks_like_video(origin):
+                kind = "mp4"  # the middle of a file has no signature
+            if kind == "hls":
+                data = head + await self.whole(origin, 8 << 20)
+                self.read_playlist(address, data.decode("utf-8", "replace"))
+                return web.Response(status=origin.status, body=data, headers=self.reply(origin))
+            if kind == "dash":
+                data = head + await self.whole(origin, 8 << 20)
+                self.remember(self.manifests, address, dash.headers(address, data), 50)
+                return web.Response(status=origin.status, body=data, headers=self.reply(origin))
+            if kind == "ts":
+                return await self.segment(request, origin, head, address, headers)
+            if kind != "mp4":
+                if kind or self.looks_like_video(origin):
+                    self.counts["passed_" + (kind or "unknown_video")] += 1
+                return await self.plain(request, origin, head, None)
+            if tracks is None and wanted and (start or last is not None and last > len(head)) \
+                    and self.start_of(address) in (None, address):
+                # A range may end inside a picture, so its end must be known as well.
+                origin.close()
+                await self.header(address, headers)
+                if not self.indexed(address):
+                    raise Unsupported("no tracks")
+                return await self.media(request, address, headers)
+            return await self.movie(request, origin, address, headers, head, wanted, start, first, last, total, tracks)
+
+    async def youtube(self, request, address, headers, body):
+        async with self.ask(address, headers, {"Accept-Encoding": "identity"}.items(), body) as origin:
+            if origin.status == 200 and origin.headers.get("Content-Type", "").lower().startswith(UMP):
+                return await self.mixed(request, origin)
+            if origin.status == 200 and self.looks_like_video(origin):
+                raise Unsupported("unknown youtube answer")
+            return await self.plain(request, origin, b"", None)
+
+    async def mixed(self, request, origin):
+        """YouTube's format: several files in one answer, passed on part by part."""
+        cleaner, out = UmpCleaner(self.judge_for, self.formats), None
+        try:
+            async for piece in origin.content.iter_chunked(PIECE):
+                ready = await cleaner.feed(piece)
+                if ready and out is None:
+                    out = await self.stream(request, origin, origin.status, self.reply(origin), None)
+                if ready:
+                    await out.write(ready)
+            ready = await cleaner.end()
+            if out is None:
+                out = await self.stream(request, origin, origin.status, self.reply(origin), None)
+            await out.write(ready)
+            await out.write_eof()
+            self.counts["youtube_answers"] += 1
+        except Unsupported as error:
+            if out is None:
+                raise
+            self.counts["stopped_" + str(error).replace(" ", "_")[:40]] += 1
+            if request.transport:
+                request.transport.abort()
+        finally:
+            cleaner.cancel()
+        return out
+
+    @staticmethod
+    def widen(tracks, first, last, parts=()):
+        """Start at the key picture before the range and end after its last picture."""
+        samples = [s for t in tracks.values() if t.kind == b"vide" for s in t.samples]
+        start, stop, key = first, last, None
+        for a, b in parts:
+            if a <= first <= b:
+                start = a
+            if last is not None and a <= last <= b:
+                stop = b
+        for s in samples:
+            if s.key:
+                key = s.at
+            if s.at + s.size > first:
+                start = min(first, key if key is not None else s.at)
+                break
+        if last is not None:
+            for s in samples:
+                if s.at <= last < s.at + s.size - 1:
+                    stop = s.at + s.size - 1
+                    break
+        return start, stop
+
+    @staticmethod
+    def looks_like_video(origin):
+        kind = origin.headers.get("Content-Type", "").lower()
+        return kind.startswith(("video/", "application/mp4", "application/octet-stream", "binary/"))
+
+    @staticmethod
+    def total(origin):
+        m = re.fullmatch(r"bytes \d+-\d+/(\d+)", origin.headers.get("Content-Range", ""))
+        return int(m[1]) if m else None
+
+    @staticmethod
+    async def peek(origin):
+        head = b""
+        while len(head) < 400 and not origin.content.at_eof():
+            head += await origin.content.read(PIECE)
+        return head
+
+    @staticmethod
+    def reply(origin, kind=None):
+        gone = HOP | {"content-md5", "digest", "content-digest", "repr-digest", "alt-svc"}
+        rows = [(k, v) for k, v in origin.headers.items() if k.lower() not in gone]
+        given = origin.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if kind and not given.startswith(("video/", "audio/", "application/")) or given.startswith(VAGUE):
+            # The image filter takes unnamed data for pictures and would replace it.
+            rows = [(k, v) for k, v in rows if k.lower() != "content-type"]
+            rows.append(("Content-Type", {"mp4": "video/mp4", "ts": "video/mp2t"}.get(kind, given or VAGUE[0])))
+        return rows
+
+    async def stream(self, request, origin, status, headers, length):
+        out = web.StreamResponse(status=status, headers=None)
+        for k, v in headers:
+            out.headers.add(k, v)
+        if length is not None:
+            out.content_length = length
+        await out.prepare(request)
+        return out
+
+    async def plain(self, request, origin, head, _):
+        length = origin.headers.get("Content-Length")
+        out = await self.stream(request, origin, origin.status, self.reply(origin), int(length) if length else None)
+        if head:
+            await out.write(head)
+        async for piece in origin.content.iter_chunked(PIECE):
+            await out.write(piece)
+        await out.write_eof()
+        return out
+
+    async def segment(self, request, origin, head, address, headers):
+        data = head + await self.whole(origin, SEGMENT)
+
+        async def before():
+            """A segment may start with pictures that depend on the previous one."""
+            place = self.earlier.get(address)
+            if place is None:
+                return []
+            if place not in self.tails:
+                async with self.ask(place, {k: v for k, v in headers.items() if k.lower() != "range"},
+                                    {"Accept-Encoding": "identity"}.items()) as r:
+                    if r.status != 200:
+                        return []
+                    self.remember(self.tails, place, tail(await self.whole(r, SEGMENT)), 40)
+            return self.tails[place]
+        try:
+            if "Range" not in headers:
+                self.remember(self.tails, address, tail(data), 40)
+            data = await clean_ts(data, self.judge_for(address), before)
+            self.counts["ts_segments"] += 1
+        except Unsupported as error:
+            if "protected" in str(error) or "stream type" in str(error):
+                self.counts["passed_ts_" + str(error).replace(" ", "_")] += 1
+            else:
+                raise
+        return web.Response(status=origin.status, body=data, headers=self.reply(origin, "ts"))
+
+    async def movie(self, request, origin, address, headers, head, wanted, start, first, last, total, tracks):
+        length = origin.headers.get("Content-Length")
+        end = start + int(length) - 1 if length else None
+        reply = self.reply(origin, "mp4")
+        size = None
+        if wanted:
+            final = min(x for x in (last, end) if x is not None) if (last is not None or end is not None) else None
+            if final is None:
+                raise Unsupported("unknown length")
+            size = final - first + 1
+            reply = [(k, v) for k, v in reply if k.lower() != "content-range"]
+            reply.append(("Content-Range", f"bytes {first}-{final}/{total if total is not None else '*'}"))
+        elif length:
+            size = int(length)
+        plain = {k: v for k, v in headers.items() if k.lower() != "range"}
+        classify = self.judge_for(address)
+        if tracks is None and (known := self.start_of(address)) and known != address:
+            tracks = await self.header(known, plain)
+        try:
+            cleaner = Mp4Cleaner(classify, start, tracks)
+            ready = await cleaner.feed(head)
+        except Unsupported as error:
+            if str(error) == "pictures before the index":
+                await self.header(address, headers)
+                cleaner = Mp4Cleaner(classify, start, self.index[address])
+                ready = await cleaner.feed(head)
+            elif str(error) == "fragment without a header":
+                # No playlist told which header it needs: the newest from the same place.
+                # A wrong one cannot be decoded, and what is not decoded is hidden.
+                near = self.starts.get(urljoin(address, "."))
+                if not near:
+                    raise
+                tracks = await self.header(near, plain)
+                cleaner = Mp4Cleaner(classify, start, tracks)
+                ready = await cleaner.feed(head)
+            elif self.can_pass(error) and start == first:
+                self.counts["passed_" + str(error).replace(" ", "_")] += 1
+                return await self.plain(request, origin, head, None)
+            else:
+                raise
+        self.counts["mp4_answers"] += 1
+        if address not in self.index and cleaner.tracks and tracks is None:
+            self.keep(address, cleaner.tracks)  # a small file has fully arrived by now
+        out = await self.stream(request, origin, origin.status, reply, size)
+        place, left = start, size
+        try:
+            async def send(data):
+                nonlocal place, left
+                skip = max(0, first - place) if wanted else 0
+                place += len(data)
+                data = data[skip:]
+                if left is not None:
+                    data = data[:left]
+                    left -= len(data)
+                if data:
+                    await out.write(data)
+            await send(ready)
+            async for piece in origin.content.iter_chunked(PIECE):
+                await send(await cleaner.feed(piece))
+                if address not in self.index and cleaner.tracks and tracks is None:
+                    self.keep(address, cleaner.tracks)
+            await send(await cleaner.end())
+            await out.write_eof()
+        except Unsupported as error:
+            # The answer has begun, so it can only be cut short. Nothing unjudged was sent.
+            self.counts["stopped_" + str(error).replace(" ", "_")[:40]] += 1
+            if request.transport:
+                request.transport.abort()
+        finally:
+            cleaner.cancel()
+        return out
+
+    @staticmethod
+    def can_pass(error):
+        """Formats that cannot be filtered yet behave as they did before this service."""
+        return str(error) in {"copy protected", "dvh1", "dvhe", "encv", "mp4v",
+                              "ap4h", "apcn", "vp08", "dvav", "dva1"}
+
+
+def application(classify, token):
+    gate = Gateway(classify, token)
+    app = web.Application(client_max_size=1 << 20)
+    app.router.add_route("*", "/{path:.*}", gate.serve)
+    app.on_startup.append(gate.start)
+    app.on_cleanup.append(gate.stop)
+    return app
+
+
+def relay_classifier(token):
+    from downstream.relay_pool import RelaySlot
+    slot = RelaySlot(token)
+
+    async def classify(body):
+        # Slightly older than the newest screen, so page images go first.
+        value = await slot.exchange(body, "image/jpeg", max(0, int(time.monotonic() * 1000) - 1500))
+        decision = value["decision"]
+        if decision["action"] == "allow" and decision.get("modelEvidenceComplete") is not True:
+            raise RuntimeError("incomplete evidence")
+        return decision["action"]
+    return classify
+
+
+if __name__ == "__main__":
+    release = Path(__file__).resolve().parent
+    sys.path.insert(0, str(release))
+    secret = Path(os.environ.get("PURELINE_TOKEN_FILE", "/srv/pureline-poc/modal-client/relay.token")).read_text().strip()
+    web.run_app(application(relay_classifier(secret), secret), host="127.0.0.1",
+                port=int(os.environ.get("PURELINE_VIDEO_PORT", "18240")), access_log=None, print=None,
+                shutdown_timeout=2)  # open videos must not hold up a restart

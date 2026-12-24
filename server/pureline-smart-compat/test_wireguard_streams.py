@@ -132,7 +132,7 @@ def main(release):
         for o in (f"confdir={work}/c", f"local_image_filter_config={conf}", "flow_detail=0", "connection_strategy=lazy",
                   "ssl_insecure=false", "pureline_http3_mode=tcp", "pureline_quic_fast_reject=true"):
             args += ["--set", o]
-        for name in ("modal_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py", "wireguard_lifecycle.py"):
+        for name in ("media_route.py", "modal_addon.py", "video_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py", "wireguard_lifecycle.py"):
             args += ["-s", str(release / name)]
         proxy = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:

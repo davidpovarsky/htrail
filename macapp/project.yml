@@ -1,0 +1,136 @@
+name: PurelineMac
+options:
+  bundleIdPrefix: com.davidpovarsky
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ARCHS: arm64 # The Go bridge is built for Apple silicon only.
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: NA6HPWARQ2
+    ENABLE_HARDENED_RUNTIME: YES
+    PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-mac/WireGuard"
+    LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
+    # Empty until the owner opens the join service; the app then says so.
+    PURELINE_JOIN_URL: ""
+packages:
+  WireGuardKit:
+    path: ../Packages/PurelineWireGuard
+aggregateTargets:
+  WireGuardGoBridge:
+    targets: []
+    buildScripts:
+      - name: Build official WireGuard Go bridge
+        script: |
+          python3 "$PROJECT_DIR/../scripts/build_wireguard_bridge.py" --source-root "$PROJECT_DIR/.." --platform "$PLATFORM_NAME" --go "$HOME/toolchains/go1.26.5/bin/go" --minimum-macos "$MACOSX_DEPLOYMENT_TARGET" --jobs 2 --output-root "$PURELINE_WIREGUARD_BUILD_ROOT"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        SDKROOT: macosx
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  Pureline:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+      - path: ../iosapp/WireGuardIntegration/Shared
+      - path: ../iosapp/WireGuardIntegration/App/PurelineVPNCoordinator.swift
+      - path: ../iosapp/WireGuardIntegration/App/PurelineVPNSystem.swift
+      - path: ../iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift
+      - path: ../iosapp/WireGuardIntegration/App/PurelineL10n.swift
+      - path: ../iosapp/WireGuardIntegration/App/Localizations
+      - path: ../iosapp/WireGuardIntegration/App/Home/PurelineAppAccess.swift
+      - path: ../iosapp/WireGuardIntegration/App/Home/PurelineDeviceSummary.swift
+      - path: ../iosapp/WireGuardIntegration/App/Home/PurelineLevelBadge.swift
+      - path: ../iosapp/WireGuardIntegration/App/Home/PurelineStyle.swift
+    dependencies:
+      - package: WireGuardKit
+        product: WireGuardKit
+      - target: WireGuardGoBridge
+      - target: PacketTunnel
+        embed: true
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Pureline
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, he]
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        PurelineJoinURL: "$(PURELINE_JOIN_URL)"
+        PurelineKeychainGroup: "$(AppIdentifierPrefix)com.davidpovarsky.pureline"
+        # The readiness page is plain HTTP inside the encrypted tunnel, at a reserved address.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    entitlements:
+      path: Pureline.entitlements
+      properties:
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+        keychain-access-groups: ["$(AppIdentifierPrefix)com.davidpovarsky.pureline"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PURELINE_REMOTE_BUILD"
+
+  PacketTunnel:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Extension
+      - path: ../iosapp/WireGuardIntegration/Extension/PurelineWireGuardTunnel.swift
+      - path: ../iosapp/WireGuardIntegration/Shared
+    dependencies:
+      - package: WireGuardKit
+        product: WireGuardKit
+      - target: WireGuardGoBridge
+      - sdk: NetworkExtension.framework
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Pureline
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        PurelineKeychainGroup: "$(AppIdentifierPrefix)com.davidpovarsky.pureline"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).PacketTunnelProvider"
+    entitlements:
+      path: Extension/PacketTunnel.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+        keychain-access-groups: ["$(AppIdentifierPrefix)com.davidpovarsky.pureline"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.PacketTunnel
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+  PurelineMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: Pureline
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.MacTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Pureline:
+    build:
+      targets:
+        Pureline: all
+        PurelineMacTests: [test]
+    test:
+      config: Debug
+      targets: [PurelineMacTests]

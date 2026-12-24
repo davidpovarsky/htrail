@@ -29,7 +29,7 @@ EXPECTED_SOURCES = {
     "proxy/server.py": "8e7a49721801ffc20acfe9e8dd723a0c65dfb14933832bca70137c17e352bcbe",
     "addons/proxyserver.py": "a49266a3774fbb9eba48b364adf4dd166532eeadef62eaff04a5031aaf52f6cc",
 }
-NATIVE_SERVERS = (mitmproxy_rs.wireguard.WireGuardServer, mitmproxy_rs.udp.UdpServer)
+NATIVE_SERVERS = (mitmproxy_rs.wireguard.WireGuardServer, mitmproxy_rs.udp.UdpServer, mitmproxy_rs.tun.TunInterface)
 NATIVE_EXTENSION_SHA256 = "237c6ebcae03bfbd73650d769d9d468df2981e709ea4e35eb276a0fb0a1aead8"
 # Official 0.12.15 wheels are qualified separately; unknown platforms stay closed.
 NATIVE_EXTENSION_SHA256_BY_PLATFORM = {
@@ -47,6 +47,12 @@ def verify_lifecycle_sources():
                                 "mitmproxy_rs.abi3.so").read_bytes()).hexdigest() == native_sha
             and all(hashlib.sha256((root / name).read_bytes()).hexdigest() == sha
                     for name, sha in EXPECTED_SOURCES.items()))
+
+
+def _listeners(instance):
+    # The TUN mode keeps one server under another name than all other modes.
+    single = getattr(instance, "_server", None)
+    return list(getattr(instance, "_servers", [])) + ([single] if single is not None else [])
 
 
 def _consume(task):
@@ -76,14 +82,14 @@ async def close_proxy_transports(manager, timeout=4.0):
     # Retain these native objects until their asynchronous close has completed.
     instances = list(manager.servers)
     listeners = [listener for instance in instances
-                 for listener in list(getattr(instance, "_servers", []))]
+                 for listener in _listeners(instance)]
     native = [listener for listener in listeners if isinstance(listener, NATIVE_SERVERS)]
     report["native_servers"] = len(native)
     pending, seen_tasks, retained_writers = set(), set(), {}
     server_waits, stream_api_waits, joined_servers, deferred_errors = {}, set(), set(), []
     native_indices = {id(listener): index for index, listener in enumerate(native)}
     owner_modes = [(getattr(instance, "mode", None),
-                    {native_indices[id(listener)] for listener in getattr(instance, "_servers", [])
+                    {native_indices[id(listener)] for listener in _listeners(instance)
                      if id(listener) in native_indices}) for instance in instances]
 
     def exception_type(error):
@@ -128,7 +134,8 @@ async def close_proxy_transports(manager, timeout=4.0):
         # constructor. An upstream UDP writer is not that client and cannot
         # borrow an unrelated listener's join proof.
         client = getattr(handler, "client", None)
-        mode = getattr(client, "proxy_mode", None)
+        # The device add-on presents TUN clients as WireGuard ones and keeps the original here.
+        mode = getattr(client, "pureline_tun_mode", None) or getattr(client, "proxy_mode", None)
         if client is None or connection is not client or mode is None:
             return set()
         return set().union(*(indices for owned_mode, indices in owner_modes if mode is owned_mode))

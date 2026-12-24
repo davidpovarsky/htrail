@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261224-v7-image-speed"
-OUT_DIR = B / "modal-client/v7-image-speed-20261224"
+R = B / "releases/20261224-v12-image-memory"
+OUT_DIR = B / "modal-client/v12-image-memory-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -223,7 +223,7 @@ def run_staging_integration(mode="staging"):
     origin = ThreadingHTTPServer(("127.0.0.1", 0), Origin)
     threading.Thread(target=origin.serve_forever, daemon=True).start()
     proc = None
-    log_f = None
+    log_f = gate = None
     report = {"mode": mode, "manifest": MANIFEST, "passed": False}
 
     try:
@@ -255,8 +255,12 @@ def run_staging_integration(mode="staging"):
                     "--set", "pureline_quic_fast_reject=true",
                     "-q",
                 ]
-                for addon in ["modal_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
+                for addon in ["media_route.py", "modal_addon.py", "video_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
                     args += ["-s", str(R / addon)]
+                # The same video service as in production, on a port of its own.
+                env["PURELINE_VIDEO_PORT"] = str(free_port())
+                gate = subprocess.Popen([str(B / "video-gate/venv-1/bin/python"), "-B", str(R / "gateway.py")],
+                                        env=env, stdout=log_f, stderr=subprocess.STDOUT)
                 proc = subprocess.Popen(args, env=env, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True)
                 ca = d / "certs/mitmproxy-ca-cert.pem"
             else:
@@ -368,12 +372,59 @@ def run_staging_integration(mode="staging"):
             report["modal_cache_repeat"] = rep_rows
             assert all(r["cache"] == "hit" for r in rep_rows)
 
+            # F. Video guard: pages get the script, and frames get the same verdicts as images.
+            page = subprocess.check_output(
+                ["curl", "-fsS", "--noproxy", "", "--max-time", "10", "-x", f"http://127.0.0.1:{proxy}",
+                 "-H", "Accept: text/html", "-H", "Sec-Fetch-Dest: document", f"http://127.0.0.1:{origin.server_port}/"])
+            assert b"pureline-video-style" in page and b"Pureline Smart Compat" in page
+
+            def check_frame(n, kind="frame", edge=960):
+                shot = io.BytesIO()
+                with Image.open(io.BytesIO(items[n][0])) as im:
+                    im = im.convert("RGB")
+                    im.thumbnail((edge, edge))
+                    im.save(shot, "JPEG", quality=80)
+                answer = subprocess.run(
+                    ["curl", "-fsS", "--noproxy", "", "--max-time", "25", "-x", f"http://127.0.0.1:{proxy}",
+                     "-H", "Content-Type: image/jpeg", "--data-binary", "@-",
+                     f"http://127.0.0.1:{origin.server_port}/.well-known/pureline/{kind}"],
+                    input=shot.getvalue(), capture_output=True, timeout=30, check=True)
+                return json.loads(answer.stdout)["action"]
+
+            report["video_frames"] = {n: check_frame(n) for n in names}
+            assert all(a == items[n][2] for n, a in report["video_frames"].items()), report["video_frames"]
+            # Pictures written into a page, at the size Google Images uses for them.
+            report["embedded_pictures"] = {n: check_frame(n, "picture", 260) for n in names}
+            assert all(a == items[n][2] for n, a in report["embedded_pictures"].items()), report["embedded_pictures"]
+
+            # G. App video goes through the video service: a public Apple test stream, unchanged in size.
+            token = (B / "modal-client/relay.token").read_text().strip()
+            video_port = env["PURELINE_VIDEO_PORT"] if mode == "staging" else "18240"
+
+            def video_counts():
+                answer = subprocess.run(["curl", "-fsS", "--max-time", "5", "--retry", "5", "--retry-connrefused", "-H", "@-",
+                                         f"http://127.0.0.1:{video_port}/health"], input=f"X-Pureline-Token: {token}\n",
+                                        capture_output=True, text=True, check=True, timeout=30)
+                return json.loads(answer.stdout)["counts"]
+
+            before = video_counts()
+            base = "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/"
+            _, _, playlist, _ = fetch_full(proxy, base + "prog_index.m3u8", ca=ca)
+            name = next(x for x in playlist.decode().splitlines() if x.endswith(".ts"))
+            status, _, clip, ms = fetch_full(proxy, base + name, ca=ca)
+            after = video_counts()
+            report["app_video"] = {"bytes": len(clip), "ms": ms, "segments": after.get("ts_segments", 0) - before.get("ts_segments", 0)}
+            assert status == 200 and len(clip) % 188 == 0 and report["app_video"]["segments"] >= 1, report["app_video"]
+
             health_final, _ = get_health(proxy)
             report["health_final_ready"] = health_final["ready"]
             report["passed"] = True
     except Exception as e:
         report["error"] = f"{type(e).__name__}: {str(e)[:250]}"
     finally:
+        if gate is not None:
+            gate.kill()
+            gate.wait()
         if proc is not None:
             if proc.poll() is None:
                 os.killpg(proc.pid, signal.SIGTERM)

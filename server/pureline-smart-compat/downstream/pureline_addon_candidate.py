@@ -145,6 +145,9 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         # in mitmproxy's paused-layer queue, outside the image body bound.
         if (flow.request.method.upper() != "GET"
                 or not flow.metadata.get(BODYLESS_KEY)
+                # App video is judged by its own service. Here it would hold an image
+                # place and turn into a placeholder when judging takes long.
+                or flow.metadata.get("pureline_media")
                 or critical_resource(flow.request)):
             return
         if not self._ready():

@@ -26,11 +26,6 @@ struct PurelineLevelBadge: View {
         case .high: (0xBFE6CF, 0x0F5134, 0x174630, 0x93E0B6)
         case .blocked: (0xF9D3CF, 0x8E1F17, 0x54211D, 0xFFB0A8)
         }
-        return Color(uiColor: UIColor { traits in
-            let dark = traits.userInterfaceStyle == .dark
-            let hex = fill ? (dark ? shades.2 : shades.0) : (dark ? shades.3 : shades.1)
-            return UIColor(red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
-                           blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
-        })
+        return fill ? Color(light: shades.0, dark: shades.2) : Color(light: shades.1, dark: shades.3)
     }
 }

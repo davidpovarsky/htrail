@@ -1,0 +1,162 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct MacHomeView: View {
+    @ObservedObject var coordinator: PurelineVPNCoordinator
+    @Bindable var device: MacDevice
+    @State private var code = ""
+    @State private var confirmingOff = false
+    @State private var confirmingLeave = false
+    @State private var importing = false
+
+    private var hasConnection: Bool { coordinator.remoteProfile != nil && (device.membership != nil || coordinator.previewName == nil) }
+
+    var body: some View {
+        let status = MacStatus(coordinator: coordinator, device: device)
+        VStack(alignment: .leading, spacing: 22) {
+            if hasConnection { connection(status) } else { join }
+            if let error = device.error {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("pureline.mac.error")
+            }
+        }
+        .padding(28)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .tint(PurelineStyle.accent)
+        .disabled(device.busy)
+        .task {
+            while !Task.isCancelled {
+                await coordinator.refresh()
+                coordinator.refreshTelemetry()
+                await device.refreshLevel()
+                do { try await Task.sleep(for: .seconds(3)) } catch { return }
+            }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "conf") ?? .data, .plainText]) { result in
+            guard case .success(let url) = result else { return }
+            let open = url.startAccessingSecurityScopedResource()
+            defer { if open { url.stopAccessingSecurityScopedResource() } }
+            guard let text = try? String(contentsOf: url, encoding: .utf8) else {
+                device.error = MacL10n.text("join.badFile"); return
+            }
+            Task { await coordinator.installRemote(text); device.error = coordinator.error }
+        }
+    }
+
+    // MARK: Joining
+
+    private var join: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            heading(mark: PurelineDeviceSummary(state: .needsSetup, detail: ""),
+                    title: MacL10n.text("join.title"), detail: MacL10n.text("join.detail"))
+            TextField(MacL10n.text("join.code"), text: $code)
+                .textFieldStyle(.roundedBorder)
+                .font(.title3.monospaced())
+                .autocorrectionDisabled()
+                // Codes are Latin letters and digits also in a right-to-left window.
+                .environment(\.layoutDirection, .leftToRight)
+                .onSubmit(submit)
+                .accessibilityIdentifier("pureline.mac.code")
+            HStack {
+                Button(action: submit) {
+                    if device.busy { ProgressView().controlSize(.small) } else { Text(MacL10n.text("join.action")) }
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+                .disabled(PurelineJoinService.clean(code: code).count != 10)
+                .accessibilityIdentifier("pureline.mac.join")
+                Spacer()
+                Button(MacL10n.text("join.file")) { importing = true }.buttonStyle(.link)
+            }
+            .controlSize(.large)
+        }
+    }
+
+    private func submit() {
+        guard PurelineJoinService.clean(code: code).count == 10 else { return }
+        Task {
+            await device.join(code: code)
+            if device.membership != nil { code = "" }
+        }
+    }
+
+    // MARK: Connected device
+
+    @ViewBuilder
+    private func connection(_ status: MacStatus) -> some View {
+        heading(mark: status.summary, title: status.title, detail: status.detail)
+        if device.membership != nil, !device.certificateTrusted, !device.removedElsewhere { approval }
+        if let person = device.device {
+            HStack(spacing: 12) {
+                PurelineMemberMark(name: person.person)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(person.person).font(.headline)
+                    Text(MacL10n.text("person.level")).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if let access = person.access { PurelineLevelBadge(access) }
+            }
+            .padding(14)
+            .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 14))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("pureline.mac.person")
+        }
+        HStack {
+            if !device.removedElsewhere { toggle(status) }
+            Spacer()
+            if device.membership != nil {
+                Button(MacL10n.text("leave.action")) { confirmingLeave = true }
+                    .buttonStyle(.link)
+                    .accessibilityIdentifier("pureline.mac.leave")
+            }
+        }
+        .controlSize(.large)
+        .confirmationDialog(MacL10n.text("leave.question"), isPresented: $confirmingLeave) {
+            Button(MacL10n.text("leave.action"), role: .destructive) { Task { await device.leave() } }
+        } message: { Text(MacL10n.text("leave.message")) }
+    }
+
+    @ViewBuilder
+    private func toggle(_ status: MacStatus) -> some View {
+        if coordinator.anyActive || coordinator.busy {
+            Button(PurelineL10n.text(coordinator.phase == .connecting ? "Cancel connection" : "Turn filtering off")) {
+                if coordinator.phase == .connecting { coordinator.requestDisconnect() } else { confirmingOff = true }
+            }
+            .disabled(coordinator.phase == .disconnecting)
+            .accessibilityIdentifier("pureline.mac.toggle")
+            .confirmationDialog(PurelineL10n.text("Turn filtering off?"), isPresented: $confirmingOff) {
+                Button(PurelineL10n.text("Turn filtering off"), role: .destructive) { coordinator.requestDisconnect() }
+            } message: { Text(PurelineL10n.text("Pictures will appear without being checked.")) }
+        } else {
+            Button(PurelineL10n.text(status.summary.state == .failed ? "Try again" : "Turn filtering on")) {
+                coordinator.requestConnection(.remote)
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("pureline.mac.toggle")
+        }
+    }
+
+    private var approval: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(MacL10n.text("approval.title")).font(.headline)
+            Text(MacL10n.text("approval.detail")).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Button(MacL10n.text("approval.action")) { Task { await device.trustCertificate() } }
+                .accessibilityIdentifier("pureline.mac.approve")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.12), in: .rect(cornerRadius: 14))
+    }
+
+    private func heading(mark: PurelineDeviceSummary, title: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            PurelineStatusMark(summary: mark, size: 56)
+            Text(title).font(.title.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("pureline.mac.status")
+            Text(detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}

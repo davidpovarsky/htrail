@@ -2,6 +2,7 @@
 import asyncio
 import io
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -14,13 +15,14 @@ sys.path.insert(0, str(RELEASE))
 from runtime_contract import prepare_runtime
 prepare_runtime()
 import downstream
-downstream.__path__ = [str(HERE / "downstream"), str(RELEASE / "downstream")]
+downstream.__path__ = [str(HERE / "downstream"), str(HERE.parent / "pureline-verdict-cache/downstream"), str(RELEASE / "downstream")]
 
 import numpy as np
 from PIL import Image
 from downstream import fast_decode, gpu_turn, relay_pool, strong_blur
-from downstream.process_pool import InspectionRejected
+from downstream.process_pool import InspectionRejected, InspectionTimeout
 from downstream.scroll_admission import ScrollAdmission, Waves
+from downstream.verdict_store import VerdictStore
 from local_image_filter.inference.nudenet_decoder import NudeNetYoloV8Decoder
 from local_image_filter.inference.yolox_decoder import YoloXDecoder
 
@@ -160,6 +162,7 @@ class Pool(unittest.IsolatedAsyncioTestCase):
                 writer.write(self.reply)
                 await writer.drain()
             writer.close()
+        self.serve = serve
         self.server = await asyncio.start_server(serve, "127.0.0.1", 0)
         relay_pool.os.environ["PURELINE_RELAY_PORT"] = str(self.server.sockets[0].getsockname()[1])
         token = HERE / ".test-token"
@@ -186,10 +189,95 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(InspectionRejected):
                 await self.pool.inspect(b"image" + data + status, "image/png")
 
+    async def test_images_wait_for_a_restarting_relay(self):
+        port = self.server.sockets[0].getsockname()[1]
+        self.server.close()
+        await self.server.wait_closed()
+        digest = relay_pool.hashlib.sha256(b"image").hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "outcome": {
+            "content_hash": digest, "decision": {"action": "blur", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+        task = asyncio.create_task(self.pool.inspect(b"image", "image/png"))
+        await asyncio.sleep(.8)
+        self.assertFalse(task.done())
+        self.server = await asyncio.start_server(self.serve, "127.0.0.1", port)
+        out = await asyncio.wait_for(task, 3)
+        self.assertEqual(out["decision"]["action"], "blur")
+
+    async def test_relay_that_never_returns_still_fails_closed(self):
+        self.server.close()
+        await self.server.wait_closed()
+        self.pool.timeout = 1
+        with self.assertRaises(InspectionTimeout):
+            await self.pool.inspect(b"image", "image/png")
+        self.assertEqual((self.pool.available.qsize(), self.pool.metrics["active"]), (3, 0))
+
+    async def test_image_that_breaks_the_relay_is_given_up(self):
+        self.reply = b""
+        with self.assertRaises(InspectionRejected):
+            await self.pool.inspect(b"image", "image/png")
+        self.assertEqual(len(self.seen), relay_pool.MAX_DROPPED_CALLS)
+
     async def test_header_injection_is_rejected(self):
         with self.assertRaises(InspectionRejected):
             await self.pool.inspect(b"image", "image/png\r\nX-Pureline-Wave: 9")
         self.assertFalse([h for h in self.seen if "Wave: 9" in h])
+
+    async def test_frame_leaves_image_places_and_cache_alone(self):
+        images = [asyncio.create_task(self.pool.inspect(b"%d" % i, "image/png")) for i in range(3)]
+        await asyncio.sleep(.1)
+        digest = relay_pool.hashlib.sha256(b"frame").hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "outcome": {
+            "content_hash": digest, "decision": {"action": "allow", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+        out = await asyncio.wait_for(self.pool.inspect_frame(b"frame", "image/jpeg", 9), 2)
+        self.assertEqual(out["decision"]["action"], "allow")
+        self.assertIn("X-Pureline-Wave: 9", self.seen[-1])
+        self.assertEqual((len(self.pool.inflight), len(self.pool.cache)), (3, 0))
+        for task in images:
+            task.cancel()
+        await asyncio.gather(*images, return_exceptions=True)
+
+    def answer_with(self, content, engine):
+        digest = relay_pool.hashlib.sha256(content).hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "engine": engine, "outcome": {
+            "content_hash": digest, "cache_hit": False,
+            "decision": {"action": "blur", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+
+    async def test_stored_answers_skip_the_gpu_until_the_engine_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "v.sqlite3"
+            self.pool.store = VerdictStore(path)
+            self.answer_with(b"image", "engine-1")
+            await self.pool.inspect(b"image", "image/png")
+            self.assertEqual(self.pool.engine, "engine-1")
+            self.pool.cache.clear()  # What a restart does to the memory.
+            out = await self.pool.inspect(b"image", "image/png")
+            self.assertEqual((len(self.seen), out["decision"]["action"], out["cache_hit"]), (1, "blur", True))
+            self.assertEqual((self.pool.available.qsize(), self.pool.metrics["active"]), (3, 0))
+            # Another image shows that the engine was replaced; the first is then judged again.
+            self.answer_with(b"other", "engine-2")
+            await self.pool.inspect(b"other", "image/png")
+            self.pool.cache.clear()
+            self.answer_with(b"image", "engine-2")
+            await self.pool.inspect(b"image", "image/png")
+            self.assertEqual(len(self.seen), 3)
+            # A picture written into a page uses the store; a video frame never does.
+            for remember, calls in ((True, 4), (True, 4), (False, 5), (False, 6)):
+                self.answer_with(b"embedded", "engine-2")
+                await self.pool.inspect_frame(b"embedded", "image/jpeg", 1, remember=remember)
+                self.assertEqual(len(self.seen), calls)
+            self.pool.close_now()
+
+    async def test_broken_store_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "file").write_text("")
+            self.pool.store = VerdictStore(Path(tmp) / "file/v.sqlite3")
+            self.answer_with(b"image", "engine-1")
+            out = await self.pool.inspect(b"image", "image/png")
+            self.assertEqual((out["decision"]["action"], len(self.seen)), ("blur", 1))
+            self.pool.close_now()
 
 
 if __name__ == "__main__":

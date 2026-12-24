@@ -7,8 +7,10 @@ import base64, hashlib, hmac, json, os, queue, select, socket, threading, time
 import modal
 from relay_recovery import direct_with_deadline, HardDeadlineWatchdog, watchdog_status
 
-NAME="pureline-v6-private-t4-fast-20261224"
+NAME="pureline-siglip2-private-t4-id-20261224"
 BACKEND="modal-t4-v6-opt"
+# Reported by the GPU itself: a fingerprint of its models, thresholds and code.
+ENGINE=None
 ROOT=Path("/srv/pureline-poc/modal-client")
 TOKEN=(ROOT/"relay.token").read_text().strip()
 if len(TOKEN)<32:raise RuntimeError("invalid relay credential")
@@ -30,9 +32,10 @@ WARM_IDLE_SECONDS=35.0
 JOB_SECONDS=52.0
 SLOT_WAIT_SECONDS=5.0
 GPU=modal.Cls.from_name(NAME,"PurelineGPU").with_options(region="eu",routing_region="eu-west",max_containers=1,scaledown_window=45)()
-# The proxy admits 28 images at once; the spare places are for health and warm calls.
-SLOTS=threading.BoundedSemaphore(32)
-MAX_WAITING=32
+# The proxy admits 28 images at once, web pages 2 video frames and app video 3;
+# the spare places are for health and warm calls.
+SLOTS=threading.BoundedSemaphore(38)
+MAX_WAITING=38
 PARALLEL_RPCS=int(os.environ.get("PURELINE_PARALLEL_RPCS","4"))
 OLDEST_EVERY=4
 ABANDON_CHECK_SECONDS=.25
@@ -45,6 +48,8 @@ def ready_gpu():
     res=direct_with_deadline(GPU.ready.remote, (), started+STARTUP_SECONDS)
     if res.get("backend")!=BACKEND or res.get("ready") is not True or not res.get("providers") or not all(v and v[0]=="CUDAExecutionProvider" for v in res["providers"].values()):
         raise RuntimeError("remote readiness rejected")
+    global ENGINE
+    ENGINE=res.get("engine")
     emit("gpu_ready",ms=round((time.monotonic()-started)*1000,2))
 
 def verify(row,body,mime):
@@ -217,7 +222,7 @@ class Batcher:
                     out=verify(row,j.body,j.mime)
                     model_ms=float(row["model_ms"])
                     queue_ms=round((started-j.created)*1000,2)
-                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
+                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"engine":row.get("engine"),"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
                     emit("image_result",action=out["decision"]["action"],model_ms=model_ms,rpc_ms=rpc_ms,queue_ms=queue_ms,batch_size=len(eligible))
                 except Exception as e:
                     j.future.set_exception(ValueError("remote image failed"))
@@ -232,7 +237,7 @@ class Batcher:
 class BoundedHTTP(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=64
-    capacity=threading.BoundedSemaphore(40)
+    capacity=threading.BoundedSemaphore(46)
     def process_request(self,request,address):
         if not self.capacity.acquire(blocking=False):
             self.shutdown_request(request);return
@@ -263,8 +268,11 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError,ValueError):return True
     def authorized(self):return hmac.compare_digest(self.headers.get("X-Pureline-Token",""),TOKEN)
     def do_GET(self):
-        if self.path!="/health" or not self.authorized():
+        if self.path not in ("/health","/engine") or not self.authorized():
             self.send_obj(403,{"ready":False});return
+        # Not part of /health: other releases and tools accept only its exact answer.
+        if self.path=="/engine":
+            self.send_obj(200,{"engine":ENGINE});return
         ready=BATCHER.healthy()
         self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND})
     def do_POST(self):

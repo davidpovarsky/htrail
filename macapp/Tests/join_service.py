@@ -1,0 +1,34 @@
+"""The real join service with a stand-in for the VPN interface, for the Mac tests."""
+import json
+import sys
+import tempfile
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server/pureline-devices"))
+from registry import Registry
+from service import Devices, handler_for
+
+
+class NoTunnel:
+    def public_key(self):
+        return "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
+
+    def sync(self, peers):
+        pass
+
+
+registry = Registry(Path(tempfile.mkdtemp()) / "devices.sqlite3")
+person = registry.add_person(registry.add_customer(), "דנה")
+Base = handler_for(Devices(registry, NoTunnel(), "192.0.2.1:51821", Path(sys.argv[1]).read_text()))
+
+
+class Handler(Base):
+    def do_GET(self):
+        self.answer(200, len(registry.peers())) if self.path == "/count" else super().do_GET()
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+Path("/tmp/pureline-join-test.json").write_text(json.dumps(
+    {"url": f"http://127.0.0.1:{server.server_port}", "codes": [registry.make_code(person) for _ in range(2)]}))
+server.serve_forever()

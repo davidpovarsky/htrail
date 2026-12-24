@@ -13,6 +13,14 @@ enum PurelineWGKeychain {
         }
     }
 
+    #if os(macOS)
+    /// The Mac keychain does not accept App Groups, so the app and its extension
+    /// share a keychain group; its team prefix is filled in when the app is built.
+    static let accessGroup = Bundle.main.object(forInfoDictionaryKey: "PurelineKeychainGroup") as? String ?? ""
+    #else
+    static let accessGroup = PurelineWGContract.appGroup
+    #endif
+
     /// Use the already-entitled App Group, matching the official WireGuard iOS
     /// keychain pattern. Only the persistent reference enters VPN preferences.
     static func save(_ source: String) throws -> Data {
@@ -21,7 +29,8 @@ enum PurelineWGKeychain {
             kSecAttrService: "com.davidpovarsky.pureline.wireguard",
             kSecAttrAccount: UUID().uuidString,
             kSecAttrLabel: "Pureline WireGuard profile",
-            kSecAttrAccessGroup: PurelineWGContract.appGroup,
+            kSecAttrAccessGroup: accessGroup,
+            kSecUseDataProtectionKeychain: true,
             kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
             kSecAttrSynchronizable: false,
             kSecValueData: Data(source.utf8),
