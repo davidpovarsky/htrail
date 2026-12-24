@@ -28,6 +28,8 @@ final class ScreenCheckController: NSObject, ObservableObject {
     @Published private(set) var elapsed: TimeInterval = 0
     @Published private(set) var batteryPerHour: Double?
     @Published private(set) var lastReasons: [String] = []
+    /// What triggered the last finding, so a wrong one can be explained.
+    @Published private(set) var lastFinding: String?
     @Published private(set) var usesBuiltInPolicy = false
 
     private let cover: any ScreenCheckCover = ScreenCheckCoverFactory.make()
@@ -107,7 +109,7 @@ final class ScreenCheckController: NSObject, ObservableObject {
         // the last frame before the screen goes still, and none would follow.
         session = ScreenCheckSession(settings: .init(minimumInterval: 0, coversScreen: cover.coversScreen),
                                      startedAt: Self.now)
-        elapsed = 0; batteryPerHour = nil; lastReasons = []
+        elapsed = 0; batteryPerHour = nil; lastReasons = []; lastFinding = nil
         sampler.setReady(true)
         sampler.onFrame = { [weak self] frame in
             Task { @MainActor in await self?.handle(frame) }
@@ -159,7 +161,10 @@ final class ScreenCheckController: NSObject, ObservableObject {
         guard let data = await sampler.encode(image) else { return (.incomplete, ["frame-encoding"]) }
         do {
             let decision = try await analyzer.classify(imageData: data, mimeType: "image/jpeg")
-            if decision.risk == "nudity" || decision.risk == "person-policy" { return (.blocked, []) }
+            if decision.risk == "nudity" || decision.risk == "person-policy" {
+                lastFinding = "\(decision.triggeredClass ?? decision.risk) \(decision.confidence.formatted(.percent.precision(.fractionLength(0)))), \(decision.personCount)"
+                return (.blocked, [])
+            }
             return decision.allowed ? (.clear, []) : (.incomplete, decision.coverage.reasons)
         } catch { return (.incomplete, [String(describing: error)]) }
     }

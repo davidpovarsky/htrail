@@ -38,6 +38,15 @@ final class PurelineHomeUITests: XCTestCase {
         XCTAssertTrue(element.isHittable, "\(element)")
     }
 
+    /// Scrolls back up. A control under the translucent top bar also counts as
+    /// hittable, but the tap reaches the bar.
+    @MainActor
+    private func reachUp(_ element: XCUIElement, in app: XCUIApplication) {
+        let top = app.navigationBars.firstMatch.frame.maxY
+        for _ in 0..<4 where !element.isHittable || element.frame.minY < top { app.swipeDown() }
+        XCTAssertTrue(element.isHittable, "\(element)")
+    }
+
     @MainActor
     func testTurningOffAsksFirstAndUpdatesHome() {
         let app = launch("connected")
@@ -141,7 +150,7 @@ final class PurelineHomeUITests: XCTestCase {
         XCTAssertLessThan(mail.frame.minY, whatsApp.frame.minY)
         capture(app, "list-sorted")
         let filter = app.buttons["pureline.list.filter"].firstMatch
-        if !filter.isHittable { app.swipeDown() }
+        reachUp(filter, in: app)
         filter.tap()
         capture(app, "list-filter-menu")
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "סוג התוכן")).firstMatch.tap()
@@ -151,7 +160,7 @@ final class PurelineHomeUITests: XCTestCase {
         reach(whatsApp, in: app)
         capture(app, "list-narrowed")
         let clear = app.buttons["pureline.list.clear"].firstMatch
-        if !clear.isHittable { app.swipeDown() }
+        reachUp(clear, in: app)
         clear.tap()
         XCTAssertTrue(mail.waitForExistence(timeout: 5))
     }

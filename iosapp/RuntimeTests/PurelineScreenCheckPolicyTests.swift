@@ -23,7 +23,9 @@ final class PurelineScreenCheckPolicyTests: XCTestCase {
 
         let policy = PurelineScreenCheckPolicy.resolve(from: store)
         XCTAssertTrue(policy.usesBuiltIn)
-        XCTAssertEqual(policy.configuration, .builtIn)
+        var expected = PurelineFilterConfiguration.builtIn
+        expected.personDetection.useWholeImageFallback = false
+        XCTAssertEqual(policy.configuration, expected)
         XCTAssertNotNil(policy.reason)
         XCTAssertEqual(try Data(contentsOf: store.lastGoodURL), data)
     }
@@ -35,6 +37,7 @@ final class PurelineScreenCheckPolicyTests: XCTestCase {
         let policy = PurelineScreenCheckPolicy.resolve(saved: saved)
         XCTAssertFalse(policy.usesBuiltIn)
         XCTAssertTrue(policy.configuration.enabled)
+        XCTAssertFalse(policy.configuration.personDetection.useWholeImageFallback, "A screen without people must not be guessed at")
         XCTAssertEqual(policy.configuration.mobileCLIP2Policy.womanMinScore, 0.6)
     }
 
