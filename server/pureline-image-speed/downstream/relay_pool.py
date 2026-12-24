@@ -95,6 +95,16 @@ class RelayPool(BoundedProcessPool):
         for worker in self.workers:
             self.available.put_nowait(worker)
         self.capacity = slots
+        self.frames = RelaySlot(token)
+
+    async def inspect_frame(self, content, mime_type, wave):
+        """Judge one video frame outside the image places and the answer cache.
+
+        Frames never repeat, so caching them would push the page's images out, and
+        taking image places would turn images into placeholders on a full page.
+        The caller limits how many frames run at once.
+        """
+        return await self.frames.exchange(content, mime_type, wave)
 
     async def warm_up(self, timeout=60.0):
         async with asyncio.timeout(timeout):

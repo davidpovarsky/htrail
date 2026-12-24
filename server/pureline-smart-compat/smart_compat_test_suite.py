@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261224-v7-image-speed"
-OUT_DIR = B / "modal-client/v7-image-speed-20261224"
+R = B / "releases/20261224-v8-video"
+OUT_DIR = B / "modal-client/v8-video-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -255,7 +255,7 @@ def run_staging_integration(mode="staging"):
                     "--set", "pureline_quic_fast_reject=true",
                     "-q",
                 ]
-                for addon in ["modal_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
+                for addon in ["modal_addon.py", "video_addon.py", "network_policy.py", "transport_diagnostics_v3.py", "pureline_health.py"]:
                     args += ["-s", str(R / addon)]
                 proc = subprocess.Popen(args, env=env, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True)
                 ca = d / "certs/mitmproxy-ca-cert.pem"
@@ -367,6 +367,28 @@ def run_staging_integration(mode="staging"):
             report["modal_images"] = img_rows
             report["modal_cache_repeat"] = rep_rows
             assert all(r["cache"] == "hit" for r in rep_rows)
+
+            # F. Video guard: pages get the script, and frames get the same verdicts as images.
+            page = subprocess.check_output(
+                ["curl", "-fsS", "--noproxy", "", "--max-time", "10", "-x", f"http://127.0.0.1:{proxy}",
+                 "-H", "Accept: text/html", "-H", "Sec-Fetch-Dest: document", f"http://127.0.0.1:{origin.server_port}/"])
+            assert b"pureline-video-style" in page and b"Pureline Smart Compat" in page
+
+            def check_frame(n):
+                shot = io.BytesIO()
+                with Image.open(io.BytesIO(items[n][0])) as im:
+                    im = im.convert("RGB")
+                    im.thumbnail((960, 960))
+                    im.save(shot, "JPEG", quality=80)
+                answer = subprocess.run(
+                    ["curl", "-fsS", "--noproxy", "", "--max-time", "25", "-x", f"http://127.0.0.1:{proxy}",
+                     "-H", "Content-Type: image/jpeg", "--data-binary", "@-",
+                     f"http://127.0.0.1:{origin.server_port}/.well-known/pureline/frame"],
+                    input=shot.getvalue(), capture_output=True, timeout=30, check=True)
+                return json.loads(answer.stdout)["action"]
+
+            report["video_frames"] = {n: check_frame(n) for n in names}
+            assert all(a == items[n][2] for n, a in report["video_frames"].items()), report["video_frames"]
 
             health_final, _ = get_health(proxy)
             report["health_final_ready"] = health_final["ready"]

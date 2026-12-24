@@ -220,7 +220,7 @@ class PurelineVideo:
         images = ctx.master.addons.get("purelineverifiedfilter")
         if images is None or not images._ready():
             raise RuntimeError("runtime not ready")
-        value = await images.pool.inspect(body, "image/jpeg", timeout=FRAME_SECONDS)
+        value = await images.pool.inspect_frame(body, "image/jpeg", images.admission.waves.current)
         action = value["decision"]["action"]
         if action == "allow" and value["decision"].get("modelEvidenceComplete") is not True:
             raise RuntimeError("incomplete evidence")

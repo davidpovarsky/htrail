@@ -3,6 +3,7 @@
 Runs a separate relay and proxy on loopback ports with the production CPU and memory
 limits. Never touches the live services. Run as root:
   bench_scroll.py <release dir> <label> [images per screen] [seed]
+BENCH_FRAMES=2 adds a playing video: that many video frames are always being judged.
 """
 import asyncio
 import io
@@ -25,6 +26,7 @@ LABEL = sys.argv[2]
 COUNT = int(sys.argv[3]) if len(sys.argv) > 3 else 60
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 RELAY_CPU = os.environ.get("BENCH_RELAY_CPU", "50%")
+FRAMES = int(os.environ.get("BENCH_FRAMES", "0"))
 SCROLL_AFTER = 1.5
 
 
@@ -119,6 +121,28 @@ async def main():
                 "reason": headers.get("x-local-image-filter-reason"), "expected": items[name][1],
                 "bytes": len(body), "same": body == items[name][0]}
 
+    frames = []
+
+    async def play(slot):
+        """One frame after another, each unique, like the page script sends them."""
+        path = sorted((B / "official-candidate/fixtures").glob("*.jpg"))[slot]
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+        im.thumbnail((960, 960))
+        n = 0
+        while True:
+            n += 1
+            out = io.BytesIO()
+            im.save(out, "JPEG", quality=80, comment=b"%d-%d" % (slot, n))
+            sent = time.monotonic()
+            reader, writer = await asyncio.open_connection("127.0.0.1", proxy)
+            writer.write((f"POST http://127.0.0.1:{oport}/.well-known/pureline/frame HTTP/1.1\r\n"
+                          f"Host: 127.0.0.1:{oport}\r\nContent-Type: image/jpeg\r\n"
+                          f"Content-Length: {out.tell()}\r\nConnection: close\r\n\r\n").encode() + out.getvalue())
+            data = await asyncio.wait_for(reader.read(), 60)
+            writer.close()
+            frames.append((time.monotonic() - sent, data.split(b" ", 2)[1].decode()))
+
     try:
         start(units[0], RELAY_CPU, "512M",
               [B / "modal-client/.venv/bin/python", "-B", R / "modal_relay.py"])
@@ -127,16 +151,19 @@ async def main():
               [B / ".venv/bin/mitmdump", "--mode", f"regular@127.0.0.1:{proxy}",
                "--set", f"confdir={tmp}/certs", "--set", f"local_image_filter_config={conf}",
                "--set", "flow_detail=0", "--set", "connection_strategy=lazy", "-q",
-               "-s", R / "modal_addon.py"])
+               "-s", R / "modal_addon.py", *(["-s", R / "video_addon.py"] if FRAMES else [])])
         await port_open(proxy, 40)
         await asyncio.sleep(4)  # the proxy opens its port before the workers are ready
         names = list(items)
+        playing = [asyncio.create_task(play(n)) for n in range(FRAMES)]
         zero = time.monotonic()
         first = [asyncio.create_task(fetch(n, zero)) for n in names[:COUNT]]
         await asyncio.sleep(SCROLL_AFTER)
         second_zero = time.monotonic()
         second = [asyncio.create_task(fetch(n, second_zero)) for n in names[COUNT:]]
         a, b = await asyncio.gather(*first), await asyncio.gather(*second)
+        for task in playing:
+            task.cancel()
         wall = max(max(r["done"] for r in a), SCROLL_AFTER + max(r["done"] for r in b))
         blurred = [r["bytes"] for r in a + b if r["action"] == "blur"] or [0]
         print(json.dumps({
@@ -148,6 +175,8 @@ async def main():
             "blur_kb_median": round(statistics.median(blurred) / 1024),
             "unexpected": [(i, r["action"], r["reason"]) for i, r in enumerate(a + b)
                            if r["action"] != r["expected"]],
+            "frames": {"count": len(frames), "failed": sum(s != "200" for _, s in frames),
+                       "median_s": round(statistics.median([t for t, _ in frames] or [0]), 2)},
             "original_leaked": sum(r["action"] != "allow" and r["same"] for r in a + b),
         }))
         print(subprocess.run(["systemctl", "show", *units, "-p", "MemoryPeak", "-p", "CPUUsageNSec"],

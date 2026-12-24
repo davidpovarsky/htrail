@@ -10,15 +10,16 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261224-v7-image-speed"
-PREV = B / "releases/20261224-v6-cold-start-catalog"
+NAME = "20261224-v8-video"
+PREV = B / "releases/20261224-v7-image-speed"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v7-image-speed-20261224"
+WORK = B / "modal-client/v8-video-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
+VIDEO = ["video_addon.py", "video_guard.js"]
 
 assert os.geteuid() == 0
 src = Path(sys.argv[1]).resolve()
@@ -27,7 +28,7 @@ assert NAME not in live, "refusing to modify the live release"
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
 shutil.copytree(PREV, REL, ignore=shutil.ignore_patterns("__pycache__", "runtime-manifest.json"))
-for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED)):
+for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO)):
     for name in names:
         shutil.copyfile(src / folder / name, REL / name)
 for p in [REL, *REL.rglob("*")]:

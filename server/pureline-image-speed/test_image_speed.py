@@ -191,6 +191,21 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             await self.pool.inspect(b"image", "image/png\r\nX-Pureline-Wave: 9")
         self.assertFalse([h for h in self.seen if "Wave: 9" in h])
 
+    async def test_frame_leaves_image_places_and_cache_alone(self):
+        images = [asyncio.create_task(self.pool.inspect(b"%d" % i, "image/png")) for i in range(3)]
+        await asyncio.sleep(.1)
+        digest = relay_pool.hashlib.sha256(b"frame").hexdigest()
+        data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "outcome": {
+            "content_hash": digest, "decision": {"action": "allow", "modelEvidenceComplete": True}}}).encode()
+        self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
+        out = await asyncio.wait_for(self.pool.inspect_frame(b"frame", "image/jpeg", 9), 2)
+        self.assertEqual(out["decision"]["action"], "allow")
+        self.assertIn("X-Pureline-Wave: 9", self.seen[-1])
+        self.assertEqual((len(self.pool.inflight), len(self.pool.cache)), (3, 0))
+        for task in images:
+            task.cancel()
+        await asyncio.gather(*images, return_exceptions=True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
