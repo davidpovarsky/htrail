@@ -88,7 +88,8 @@ final class ScreenCheckController: NSObject, ObservableObject {
             configuration.width = Int(size.width * ratio)
             configuration.height = Int(size.height * ratio)
         }
-        configuration.pixelFormat = kCVPixelFormatType_32BGRA
+        // iOS offers neither a frame interval nor a pixel format setting, so the
+        // sampler drops extra frames itself and accepts every format iOS may send.
         configuration.capturesAudio = false
 
         let created = SCStream(filter: filter, configuration: configuration, delegate: self)
@@ -232,14 +233,25 @@ final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
         }
     }
 
-    /// Average green value of each grid cell, sampled sparsely.
+    /// Average brightness of each grid cell, sampled sparsely. Green stands in
+    /// for brightness in BGRA; YCbCr frames carry it in their first plane.
     private static func fingerprint(_ buffer: CVPixelBuffer) -> ScreenFingerprint? {
-        guard CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA,
-              CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess else { return nil }
+        let pixelBytes: Int, sampleOffset: Int
+        switch CVPixelBufferGetPixelFormatType(buffer) {
+        case kCVPixelFormatType_32BGRA: (pixelBytes, sampleOffset) = (4, 1)
+        case kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
+             kCVPixelFormatType_420YpCbCr8BiPlanarFullRange: (pixelBytes, sampleOffset) = (1, 0)
+        // 10 bits in a little-endian 16-bit word: the second byte is the high one.
+        case kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange: (pixelBytes, sampleOffset) = (2, 1)
+        default: return nil
+        }
+        guard CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess else { return nil }
         defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
-        guard let base = CVPixelBufferGetBaseAddress(buffer) else { return nil }
+        let planar = CVPixelBufferIsPlanar(buffer)
+        guard let base = planar ? CVPixelBufferGetBaseAddressOfPlane(buffer, 0)
+                                : CVPixelBufferGetBaseAddress(buffer) else { return nil }
         let width = CVPixelBufferGetWidth(buffer), height = CVPixelBufferGetHeight(buffer)
-        let stride = CVPixelBufferGetBytesPerRow(buffer)
+        let stride = planar ? CVPixelBufferGetBytesPerRowOfPlane(buffer, 0) : CVPixelBufferGetBytesPerRow(buffer)
         guard width >= gridSide * 8, height >= gridSide * 8 else { return nil }
         let bytes = base.assumingMemoryBound(to: UInt8.self)
         var cells: [UInt8] = []
@@ -251,7 +263,7 @@ final class ScreenFrameSampler: NSObject, SCStreamOutput, @unchecked Sendable {
                     for x in 0..<8 {
                         let py = (row * 8 + y) * height / (gridSide * 8)
                         let px = (column * 8 + x) * width / (gridSide * 8)
-                        total += Int(bytes[py * stride + px * 4 + 1])
+                        total += Int(bytes[py * stride + px * pixelBytes + sampleOffset])
                     }
                 }
                 cells.append(UInt8(total / 64))
