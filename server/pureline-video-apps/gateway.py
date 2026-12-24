@@ -7,6 +7,7 @@ addresses or pictures is written to disk or to the log.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import ipaddress
 import json
 import os
@@ -30,9 +31,10 @@ HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "te"
        "content-length", "proxy-authorization", "proxy-authenticate"}
 OWN = {"x-pureline-origin", "x-pureline-token"}
 PIECE = 64 << 10
+VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet-stream", "application/x-binary")
 SEGMENT = 24 << 20          # largest transport-stream segment judged whole
 INDEX = 32 << 20
-PARALLEL = 4                # pictures being judged at once, all videos together
+PARALLEL = 3                # pictures being judged at once, all videos together
 FRAME_SECONDS = 45.0
 TOKEN_HEADER = "X-Pureline-Token"
 
@@ -103,6 +105,16 @@ class Gateway:
         await self.session.close()
 
     async def classify(self, body):
+        """Players ask for the same part again and again; each picture is judged once."""
+        key = hashlib.sha256(body).digest()
+        task = self.verdicts.get(key)
+        if task is None or task.done() and (task.cancelled() or task.exception()):
+            task = asyncio.ensure_future(self.look(body))
+            task.add_done_callback(lambda t: t.cancelled() or t.exception())
+            self.remember(self.verdicts, key, task, 4000)
+        return await asyncio.shield(task)
+
+    async def look(self, body):
         async with self.places:
             async with asyncio.timeout(FRAME_SECONDS):
                 action = await self.judge(body)
@@ -277,9 +289,15 @@ class Gateway:
         return head
 
     @staticmethod
-    def reply(origin, drop=()):
-        gone = HOP | {"content-md5", "digest", "content-digest", "repr-digest", "alt-svc"} | set(drop)
-        return [(k, v) for k, v in origin.headers.items() if k.lower() not in gone]
+    def reply(origin, kind=None):
+        gone = HOP | {"content-md5", "digest", "content-digest", "repr-digest", "alt-svc"}
+        rows = [(k, v) for k, v in origin.headers.items() if k.lower() not in gone]
+        given = origin.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if kind and not given.startswith(("video/", "audio/", "application/")) or given.startswith(VAGUE):
+            # The image filter takes unnamed data for pictures and would replace it.
+            rows = [(k, v) for k, v in rows if k.lower() != "content-type"]
+            rows.append(("Content-Type", {"mp4": "video/mp4", "ts": "video/mp2t"}.get(kind, given or VAGUE[0])))
+        return rows
 
     async def stream(self, request, origin, status, headers, length):
         out = web.StreamResponse(status=status, headers=None)
@@ -310,12 +328,12 @@ class Gateway:
                 self.counts["passed_ts_" + str(error).replace(" ", "_")] += 1
             else:
                 raise
-        return web.Response(status=origin.status, body=data, headers=self.reply(origin))
+        return web.Response(status=origin.status, body=data, headers=self.reply(origin, "ts"))
 
     async def movie(self, request, origin, address, headers, head, wanted, start, first, last, total, tracks):
         length = origin.headers.get("Content-Length")
         end = start + int(length) - 1 if length else None
-        reply = self.reply(origin)
+        reply = self.reply(origin, "mp4")
         size = None
         if wanted:
             final = min(x for x in (last, end) if x is not None) if (last is not None or end is not None) else None
