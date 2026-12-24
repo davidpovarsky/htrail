@@ -25,6 +25,14 @@ enum ScreenCheckCoverFactory {
         return NotificationCover()
         #endif
     }
+
+    /// The shield outlives the app. If the app ended while covering, opening it
+    /// again must free the other apps.
+    static func removeLeftoverCover() {
+        #if PURELINE_SCREEN_TIME
+        ScreenTimeCover().hide()
+        #endif
+    }
 }
 
 /// Reports a finding without hiding it. Used until Apple grants the Family

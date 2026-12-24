@@ -7,6 +7,12 @@ struct HTTrailiOSApp: App {
     @StateObject private var model = AppModel()
     @StateObject private var vpn = VPNController()
 
+    init() {
+        #if canImport(ScreenCaptureKit) && !PURELINE_REMOTE_BUILD
+        ScreenCheckCoverFactory.removeLeftoverCover()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             Group {

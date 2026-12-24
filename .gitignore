@@ -76,3 +76,7 @@ docs/**/Evidence/
 docs/**/validation/
 Documentation/Validation/
 Documentation/QA/
+
+# Written by xcodegen for project.screentime.yml
+iosapp/Generated/
+iosapp/PurelineScreenTimeTest.xcodeproj/

@@ -1,0 +1,31 @@
+# Development-only test app for the Screen Time cover, installed next to the
+# TestFlight app. It has its own identifier, because adding Family Controls to
+# Pureline's identifier would invalidate the profiles that TestFlight builds use.
+# It has no VPN extension and no App Group, so it uses the built-in policy.
+#   xcodegen generate --spec project.screentime.yml
+name: PurelineScreenTimeTest
+include:
+  - project.yml
+targets:
+  HTTrailiOS:
+    dependencies:REPLACE:
+      - package: HTTrail
+        product: HTTrailCore
+      - target: EmbeddedImageFilter
+        embed: true
+      - target: ImageFilterCore
+        link: false
+        embed: true
+    info:
+      path: Generated/ScreenTimeTest-Info.plist
+      properties:
+        CFBundleDisplayName: Pureline Test
+    entitlements:REPLACE:
+      path: Generated/ScreenTimeTest.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline.screentimetest
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -DPURELINE_SCREEN_TIME"
