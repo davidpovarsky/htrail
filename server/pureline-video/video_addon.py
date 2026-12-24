@@ -252,7 +252,7 @@ class PurelineVideo:
             try:
                 async with asyncio.timeout(PICTURE_SECONDS):
                     async with self.picture_slots:
-                        action = await self.verdict(body)
+                        action = await self.verdict(body, remember=True)
             except Exception:
                 self.count("picture_failure")
                 flow.response = self.reply(503, {"action": "error"})  # stays blurred
@@ -263,13 +263,14 @@ class PurelineVideo:
         self.count("picture_" + action)
         flow.response = self.reply(200, {"action": action})
 
-    async def verdict(self, body):
+    async def verdict(self, body, remember=False):
         if self.classify is not None:
             return await self.classify(body)
         images = ctx.master.addons.get("purelineverifiedfilter")
         if images is None or not images._ready():
             raise RuntimeError("runtime not ready")
-        value = await images.pool.inspect_frame(body, "image/jpeg", images.admission.waves.current)
+        value = await images.pool.inspect_frame(body, "image/jpeg", images.admission.waves.current,
+                                                 remember=remember)
         action = value["decision"]["action"]
         if action == "allow" and value["decision"].get("modelEvidenceComplete") is not True:
             raise RuntimeError("incomplete evidence")

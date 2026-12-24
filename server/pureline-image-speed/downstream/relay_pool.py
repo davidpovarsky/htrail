@@ -112,20 +112,48 @@ class RelayPool(BoundedProcessPool):
         self.capacity = slots
         self.frames = RelaySlot(token)
         self.store = store
+        self.engine = None
 
-    async def inspect_frame(self, content, mime_type, wave):
+    async def stored(self, content, mime_type):
+        """An earlier answer of the current engine, or None."""
+        known = self.store and await self.store.get(self.engine, content, mime_type)
+        if not known:
+            return None
+        self.metrics["store_hits"] += 1
+        known["cache_hit"] = True
+        known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
+        return known
+
+    def learn(self, slot, content, mime_type, result):
+        # The GPU names its own engine with every answer, so answers of another engine
+        # are never reused, whatever the release files say.
+        self.engine = slot.engine
+        if self.store is not None:
+            self.store.put(slot.engine, content, mime_type, result)
+
+    async def inspect_frame(self, content, mime_type, wave, *, remember=False):
         """Judge one video frame outside the image places and the answer cache.
 
         Frames never repeat, so caching them would push the page's images out, and
         taking image places would turn images into placeholders on a full page.
-        The caller limits how many frames run at once.
+        The caller limits how many frames run at once. Pictures written into a page
+        do repeat: `remember` uses the store on disk for them.
         """
-        return await self.frames.exchange(content, mime_type, wave)
+        if not remember:
+            return await self.frames.exchange(content, mime_type, wave)
+        result = await self.stored(content, mime_type)
+        if result is None:
+            # Its own slot: calls overlap, and each must report its own engine.
+            slot = RelaySlot(self.frames.token)
+            result = await slot.exchange(content, mime_type, wave)
+            self.learn(slot, content, mime_type, result)
+        return result
 
     async def warm_up(self, timeout=60.0):
         async with asyncio.timeout(timeout):
             for worker in self.workers:
                 await worker.start()
+        self.engine = self.workers[0].engine
 
     async def _exchange_after_restart(self, worker, content, mime_type):
         """Wait for a restarting relay, with the image still withheld.
@@ -150,26 +178,14 @@ class RelayPool(BoundedProcessPool):
         # A slot has no state to repair after a failure or a cancellation.
         worker = await self.available.get()
         self.metrics["active"] += 1
-        # The GPU names its own engine with every answer, so answers of another engine
-        # are never reused, whatever the release files say.
-        engine = self.workers[0].engine
         started = asyncio.get_running_loop().time()
         try:
-            if self.store is not None:
-                known = await self.store.get(engine, content, mime_type)
-                if known is not None:
-                    self.metrics["store_hits"] += 1
-                    known["cache_hit"] = True
-                    known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
-                    return known
+            known = await self.stored(content, mime_type)
+            if known is not None:
+                return known
             async with asyncio.timeout(self.timeout):
                 result = await self._exchange_after_restart(worker, content, mime_type)
-            # Every place follows the newest answer, for the next lookups.
-            if worker.engine != engine:
-                for each in self.workers:
-                    each.engine = worker.engine
-            if self.store is not None:
-                self.store.put(worker.engine, content, mime_type, result)
+            self.learn(worker, content, mime_type, result)
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}

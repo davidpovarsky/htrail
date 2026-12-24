@@ -1,4 +1,4 @@
-"""Atomic activation for 20261224-v11-embedded-images with automatic rollback on failure."""
+"""Atomic activation for 20261224-v12-image-memory with automatic rollback on failure."""
 import datetime
 import hashlib
 import json
@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261224-v11-embedded-images"
-S = B / "modal-client/v11-embedded-images-20261224"
-BACK = B / "rollback/20261224-v11-embedded-images"
+REL = B / "releases/20261224-v12-image-memory"
+S = B / "modal-client/v12-image-memory-20261224"
+BACK = B / "rollback/20261224-v12-image-memory"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -21,7 +21,7 @@ staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
-assert "20261224-v11-embedded-images" not in M.read_text(), "already active"
+assert "20261224-v12-image-memory" not in M.read_text(), "already active"
 BACK.mkdir(parents=True, exist_ok=True)
 os.chmod(BACK, 0o700)
 
@@ -60,16 +60,16 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service
 After=pureline-modal-relay.service pureline-video-gate.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v11-embedded-images).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v12-image-memory).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v11-embedded-images/transport.json
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v11-embedded-images/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v12-image-memory/transport.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v12-image-memory/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v11-embedded-images/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v12-image-memory/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v11-embedded-images/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v11-embedded-images/media_route.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/modal_addon.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/video_addon.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/network_policy.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/pureline_health.py -s /srv/pureline-poc/releases/20261224-v11-embedded-images/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v12-image-memory/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v12-image-memory/media_route.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/modal_addon.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/video_addon.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/network_policy.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/pureline_health.py -s /srv/pureline-poc/releases/20261224-v12-image-memory/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -79,7 +79,7 @@ StartLimitBurst=2
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v11-embedded-images/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v12-image-memory/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -87,7 +87,7 @@ CPUQuota=50%
 TasksMax=120
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v11-embedded-images/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v12-image-memory/relay_wait.py
 """.encode("utf-8")
 
 G = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
@@ -100,9 +100,9 @@ After=network-online.target pureline-modal-relay.service
 Type=simple
 User=chatgpt-agent
 Group=chatgpt-agent
-WorkingDirectory=/srv/pureline-poc/releases/20261224-v11-embedded-images
+WorkingDirectory=/srv/pureline-poc/releases/20261224-v12-image-memory
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261224-v11-embedded-images/gateway.py
+ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261224-v12-image-memory/gateway.py
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
@@ -143,7 +143,7 @@ if previous_gate is not None:
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
 import os, pathlib, subprocess, tempfile
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v11-embedded-images")
+BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v12-image-memory")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 assert os.geteuid() == 0

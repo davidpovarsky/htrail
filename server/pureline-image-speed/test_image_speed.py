@@ -251,7 +251,7 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             self.pool.store = VerdictStore(path)
             self.answer_with(b"image", "engine-1")
             await self.pool.inspect(b"image", "image/png")
-            self.assertEqual({w.engine for w in self.pool.workers}, {"engine-1"})
+            self.assertEqual(self.pool.engine, "engine-1")
             self.pool.cache.clear()  # What a restart does to the memory.
             out = await self.pool.inspect(b"image", "image/png")
             self.assertEqual((len(self.seen), out["decision"]["action"], out["cache_hit"]), (1, "blur", True))
@@ -263,6 +263,11 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             self.answer_with(b"image", "engine-2")
             await self.pool.inspect(b"image", "image/png")
             self.assertEqual(len(self.seen), 3)
+            # A picture written into a page uses the store; a video frame never does.
+            for remember, calls in ((True, 4), (True, 4), (False, 5), (False, 6)):
+                self.answer_with(b"embedded", "engine-2")
+                await self.pool.inspect_frame(b"embedded", "image/jpeg", 1, remember=remember)
+                self.assertEqual(len(self.seen), calls)
             self.pool.close_now()
 
     async def test_broken_store_changes_nothing(self):
