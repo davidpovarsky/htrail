@@ -9,6 +9,9 @@ include:
 targets:
   HTTrailiOS:
     dependencies:REPLACE:
+      - package: WireGuardKit
+        product: WireGuardKit
+      - target: WireGuardGoBridge
       - package: HTTrail
         product: HTTrailCore
       - target: EmbeddedImageFilter
