@@ -38,14 +38,20 @@ struct ScreenCheckView: View {
                     }
                     .accessibilityIdentifier("pureline.screen-check.stop")
                 }
-                if case .failed(let message) = controller.phase {
-                    Text(message).font(.footnote).foregroundStyle(.red).textSelection(.enabled)
+                if case .failed(let failure) = controller.phase {
+                    Label(failure.message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                    DisclosureGroup(PurelineL10n.text("Technical details")) {
+                        Text(failure.detail).font(.footnote).textSelection(.enabled)
+                    }
                 }
             } header: {
                 Text(PurelineL10n.text("Experimental"))
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(PurelineL10n.text("Checks the pictures you see in other apps, on this device only. The screen is not recorded, saved or sent."))
+                    if controller.usesBuiltInPolicy {
+                        Text(PurelineL10n.text("The saved filter settings do not fit this version, so the default settings are used."))
+                    }
                     if !controller.coversScreen {
                         Text(PurelineL10n.text("This version only notifies you and measures. It does not hide the picture yet."))
                     }

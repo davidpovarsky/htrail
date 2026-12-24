@@ -8,7 +8,8 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 
 - [x] Compile with the iOS 27.2 SDK (24 December 2026). `minimumFrameInterval` and `pixelFormat` are unavailable on iOS, so the app drops extra frames itself and accepts BGRA and 4:2:0 YCbCr frames.
 - [ ] Measure on the physical iPad. Watch "Checks that did not finish": NudeNet loads with `.all` compute units, and iOS may refuse GPU work from a background app. A developer also reported background Neural Engine requests failing in iOS 27 Seed 1 ([Apple forum](https://developer.apple.com/forums/thread/832048)); neither is confirmed here. Check a known test picture, not only that checks finish.
-- [ ] Request Apple's Family Controls distribution entitlement, then build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
+- [ ] `PurelineFilterConfigurationStore.loadActive()` never recovers when `last-good.json` itself fails today's rules, for example a policy saved by an older build. The screen check now falls back on its own, but on-device VPN filtering still refuses to connect until "Restore Default" is used.
+- [ ] Apple's Family Controls distribution entitlement was requested on 24 December 2026. Once granted, build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
 
 ## Development checkpoint — 14 December 2026
 

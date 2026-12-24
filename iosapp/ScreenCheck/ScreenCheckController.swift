@@ -16,7 +16,10 @@ import UserNotifications
 @available(iOS 27.0, *)
 @MainActor
 final class ScreenCheckController: NSObject, ObservableObject {
-    enum Phase: Equatable { case idle, preparing, choosing, running, failed(String) }
+    enum Phase: Equatable { case idle, preparing, choosing, running, failed(Failure) }
+
+    /// A plain explanation for the person, and the system's own text for diagnosis.
+    struct Failure: Equatable { let message: String; let detail: String }
 
     static let shared = ScreenCheckController()
 
@@ -25,6 +28,7 @@ final class ScreenCheckController: NSObject, ObservableObject {
     @Published private(set) var elapsed: TimeInterval = 0
     @Published private(set) var batteryPerHour: Double?
     @Published private(set) var lastReasons: [String] = []
+    @Published private(set) var usesBuiltInPolicy = false
 
     private let cover: any ScreenCheckCover = ScreenCheckCoverFactory.make()
     // A separate analyzer: the VPN extension has its own process and policy copy.
@@ -39,19 +43,18 @@ final class ScreenCheckController: NSObject, ObservableObject {
     func start() async {
         switch phase { case .idle, .failed: break; default: return }
         phase = .preparing
-        do {
-            let snapshot = try PurelineFilterConfigurationStore.shared.loadActive()
-            await analyzer.apply(configuration: snapshot.configuration, revisionHash: snapshot.revision.hash)
-            guard snapshot.configuration.enabled else {
-                phase = .failed(PurelineL10n.text("The active policy disables local image filtering. Review it in Local filter settings before connecting."))
-                return
-            }
-            try await cover.authorize()
-            // Load the models before asking for the screen, so the first
-            // measured checks are not dominated by model loading.
-            try await analyzer.prepareIfNeeded()
-        } catch {
-            phase = .failed(error.localizedDescription)
+        let policy = PurelineScreenCheckPolicy.resolve(from: .shared)
+        usesBuiltInPolicy = policy.usesBuiltIn
+        let hash = (try? policy.configuration.contentHash()) ?? "screen-check"
+        await analyzer.apply(configuration: policy.configuration, revisionHash: hash)
+        do { try await cover.authorize() } catch {
+            phase = Self.failure("The permission needed to start the screen check was not given.", error)
+            return
+        }
+        // Load the models before asking for the screen, so the first measured
+        // checks are not dominated by model loading.
+        do { try await analyzer.prepareIfNeeded() } catch {
+            phase = Self.failure("The image detection could not be loaded. Close Pureline, open it and try again.", error)
             return
         }
         guard phase == .preparing else { return }
@@ -63,6 +66,10 @@ final class ScreenCheckController: NSObject, ObservableObject {
     }
 
     func stop() { finish(.idle) }
+
+    private static func failure(_ message: String, _ error: any Error) -> Phase {
+        .failed(Failure(message: PurelineL10n.text(message), detail: String(describing: error)))
+    }
 
     private func finish(_ next: Phase) {
         ticker?.cancel(); ticker = nil
@@ -109,7 +116,7 @@ final class ScreenCheckController: NSObject, ObservableObject {
             phase = .running
             startTicker()
         } catch {
-            finish(.failed(error.localizedDescription))
+            finish(Self.failure("The screen could not be captured. Try again.", error))
         }
     }
 
@@ -162,17 +169,17 @@ extension ScreenCheckController: SCContentSharingPickerObserver, SCStreamDelegat
     }
 
     nonisolated func contentSharingPickerStartDidFailWithError(_ error: any Error) {
-        let message = error.localizedDescription
-        Task { @MainActor in self.finish(.failed(message)) }
+        Task { @MainActor in
+            self.finish(Self.failure("The screen sharing window could not be opened. Try again.", error))
+        }
     }
 
     /// Also called when the system ends the capture, for example on lock.
     nonisolated func stream(_ stream: SCStream, didStopWithError error: any Error) {
-        let message = error.localizedDescription
         let stopped = ObjectIdentifier(stream)
         Task { @MainActor in
             guard let current = self.stream, ObjectIdentifier(current) == stopped else { return }
-            self.finish(.failed(message))
+            self.finish(Self.failure("The screen check stopped, for example because the screen was locked. You can start it again.", error))
         }
     }
 }

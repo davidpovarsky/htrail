@@ -164,3 +164,10 @@
 "Battery use per hour" = "Battery use per hour";
 "After 10 minutes, not charging" = "After 10 minutes, not charging";
 "Last unfinished check" = "Last unfinished check";
+"The permission needed to start the screen check was not given." = "The permission needed to start the screen check was not given.";
+"The image detection could not be loaded. Close Pureline, open it and try again." = "The image detection could not be loaded. Close Pureline, open it and try again.";
+"The screen could not be captured. Try again." = "The screen could not be captured. Try again.";
+"The screen sharing window could not be opened. Try again." = "The screen sharing window could not be opened. Try again.";
+"The screen check stopped, for example because the screen was locked. You can start it again." = "The screen check stopped, for example because the screen was locked. You can start it again.";
+"Technical details" = "Technical details";
+"The saved filter settings do not fit this version, so the default settings are used." = "The saved filter settings do not fit this version, so the default settings are used.";
