@@ -1,4 +1,4 @@
-"""Private Modal inference with SigLIP 2 instead of MobileCLIP2. No public endpoint, not live."""
+"""Private Modal inference with SigLIP 2 instead of MobileCLIP2. No public endpoint."""
 from pathlib import Path
 import hashlib
 import json

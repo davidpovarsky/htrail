@@ -1,7 +1,7 @@
-# Detection engine with SigLIP 2 (not live)
+# Detection engine with SigLIP 2
 
 Replaces the MobileCLIP2 classifier, whose weights may not be used commercially, with Google's SigLIP 2 base
-(Apache-2.0). NudeNet, YOLOX and YuNet stay. Why and what was measured: `docs/DECISIONS.md`.
+(Apache-2.0). NudeNet, YOLOX and YuNet stay. Live in release `20261224-v10-siglip2`. Why and what was measured: `docs/DECISIONS.md`.
 
 On the filter server, next to a copy of `pureline-image-speed/downstream`, with the modal client's Python:
 

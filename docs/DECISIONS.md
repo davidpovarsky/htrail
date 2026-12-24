@@ -84,3 +84,8 @@ Append-only.
   the 152-picture set).
 - **Open:** NudeNet's weights declare AGPL-3.0 and still need a replacement or a licence before selling. Freepik,
   Falconsai and Marqo were tried and caught at most 2 of the 15 pictures NudeNet reacts to.
+
+## 2026-12-24: SigLIP 2 release activated
+
+- `20261224-v10-siglip2` went live at 17:24 UTC with the owner's approval; the production checks passed. Undo with that
+  release's `rollback.py` on the server (returns to v9 with MobileCLIP2).
