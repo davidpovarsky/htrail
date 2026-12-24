@@ -111,7 +111,7 @@ async def clean_ts(data, classify):
     blanker, out = BLANKERS[KINDS[kind]](), bytearray(data)
     tables, fresh = TYPES[KINDS[kind]]
     shift, mask = (0, 31) if kind == 0x1B else (1, 63)
-    gate, items, last = Gate(KINDS[kind], b"", lambda payload: hide(blanker, payload), classify), pictures(data, pid), None
+    gate, items, last = Gate(KINDS[kind], b"", lambda p: hide(blanker, p.data), classify), pictures(data, pid), None
 
     def store():
         for p in gate.ready():

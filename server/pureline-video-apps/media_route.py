@@ -15,10 +15,11 @@ from mitmproxy import http
 
 PORT = int(os.environ.get("PURELINE_VIDEO_PORT", "18240"))
 TOKEN_FILE = os.environ.get("PURELINE_TOKEN_FILE", "/srv/pureline-poc/modal-client/relay.token")
-NAMES = re.compile(r"\.(?:mp4|m4v|mov|m4s|m4f|cmfv|mp4v|ts|m2ts|mts|m3u8)(?:$|[/;?])", re.I)
+NAMES = re.compile(r"\.(?:mp4|m4v|mov|m4s|m4f|cmfv|mp4v|ts|m2ts|mts|m3u8|mpd)(?:$|[/;?])", re.I)
 MARKS = re.compile(r"(?:mime(?:_?type)?=video|video_mp4|video%2Fmp4)", re.I)
 OTHER = re.compile(r"\.(?:jpe?g|png|gif|webp|avif|heic|svg|ico|js|css|json|html?|woff2?|ttf|m4a|mp3|aac|vtt|srt)$", re.I)
-VIDEO = ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl")
+VIDEO = ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl",
+         "application/dash+xml")
 KNOWN_SECONDS = 6 * 3600
 KNOWN_HOSTS = 500
 

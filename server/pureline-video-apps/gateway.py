@@ -23,6 +23,7 @@ from aiohttp import ClientSession, ClientTimeout, DummyCookieJar, TCPConnector, 
 from yarl import URL
 
 import mp4_index
+import dash
 from cleaner import COUNTS, Mp4Cleaner
 from h264_blank import Unsupported
 from ts_cleaner import clean_ts
@@ -82,6 +83,8 @@ def kind_of(head):
         return "ts"
     if head.lstrip(b"\xef\xbb\xbf").startswith(b"#EXTM3U"):
         return "hls"
+    if re.search(rb"<(?:\w+:)?MPD[\s>]", head[:PIECE]):
+        return "dash"
     if head[:4] == b"\x1a\x45\xdf\xa3":
         return "webm"
     return ""
@@ -94,6 +97,8 @@ class Gateway:
         self.index = OrderedDict()   # address -> tracks of its movie header
         self.parts = OrderedDict()   # address -> places of its fragments, when listed
         self.maps = OrderedDict()    # segment address -> address of its header
+        self.manifests = OrderedDict()  # DASH address -> [(segment expression, header address)]
+        self.starts = OrderedDict()  # folder -> header files that passed by
         self.verdicts = OrderedDict()
         self.counts, self.session = COUNTS, None
 
@@ -207,8 +212,20 @@ class Gateway:
                 return
             inner = found[2]
 
+    def start_of(self, address):
+        """The header file of a segment, when a playlist or manifest named it."""
+        if address in self.maps:
+            return self.maps[address]
+        for rows in reversed(self.manifests.values()):
+            for expression, header in rows:
+                if expression.fullmatch(address):
+                    return header
+        return None
+
     def keep(self, address, tracks):
         if tracks:
+            if any(t.kind == b"vide" for t in tracks.values()) and not any(t.samples for t in tracks.values()):
+                self.remember(self.starts, urljoin(address, "."), address, 500)
             self.remember(self.index, address, tracks, 24)
             # Long films have large tables; the newest always stays.
             while len(self.index) > 1 and sum(len(t.samples) for x in self.index.values() for t in x.values()) > 400_000:
@@ -275,6 +292,10 @@ class Gateway:
                 data = head + await self.whole(origin, 8 << 20)
                 self.read_playlist(address, data.decode("utf-8", "replace"))
                 return web.Response(status=origin.status, body=data, headers=self.reply(origin))
+            if kind == "dash":
+                data = head + await self.whole(origin, 8 << 20)
+                self.remember(self.manifests, address, dash.headers(address, data), 50)
+                return web.Response(status=origin.status, body=data, headers=self.reply(origin))
             if kind == "ts":
                 return await self.segment(request, origin, head, wanted)
             if kind != "mp4":
@@ -282,7 +303,7 @@ class Gateway:
                     self.counts["passed_" + (kind or "unknown_video")] += 1
                 return await self.plain(request, origin, head, None)
             if tracks is None and wanted and (start or last is not None and last > len(head)) \
-                    and self.maps.get(address, address) == address:
+                    and self.start_of(address) in (None, address):
                 # A range may end inside a picture, so its end must be known as well.
                 origin.close()
                 await self.header(address, headers)
@@ -387,8 +408,9 @@ class Gateway:
             reply.append(("Content-Range", f"bytes {first}-{final}/{total if total is not None else '*'}"))
         elif length:
             size = int(length)
-        if tracks is None and address in self.maps:
-            tracks = await self.header(self.maps[address], {k: v for k, v in headers.items() if k != "Range"})
+        plain = {k: v for k, v in headers.items() if k.lower() != "range"}
+        if tracks is None and (known := self.start_of(address)) and known != address:
+            tracks = await self.header(known, plain)
         try:
             cleaner = Mp4Cleaner(self.classify, start, tracks)
             ready = await cleaner.feed(head)
@@ -398,13 +420,22 @@ class Gateway:
                 cleaner = Mp4Cleaner(self.classify, start, self.index[address])
                 ready = await cleaner.feed(head)
             elif str(error) == "fragment without a header":
-                raise
+                # No playlist told which header it needs: the newest from the same place.
+                # A wrong one cannot be decoded, and what is not decoded is hidden.
+                near = self.starts.get(urljoin(address, "."))
+                if not near:
+                    raise
+                tracks = await self.header(near, plain)
+                cleaner = Mp4Cleaner(self.classify, start, tracks)
+                ready = await cleaner.feed(head)
             elif self.can_pass(error) and start == first:
                 self.counts["passed_" + str(error).replace(" ", "_")] += 1
                 return await self.plain(request, origin, head, None)
             else:
                 raise
         self.counts["mp4_answers"] += 1
+        if address not in self.index and cleaner.tracks and tracks is None:
+            self.keep(address, cleaner.tracks)  # a small file has fully arrived by now
         out = await self.stream(request, origin, origin.status, reply, size)
         place, left = start, size
         try:
@@ -437,7 +468,7 @@ class Gateway:
     @staticmethod
     def can_pass(error):
         """Formats that cannot be filtered yet behave as they did before this service."""
-        return str(error) in {"copy protected", "vp09", "av01", "hvc1", "hev1", "dvh1", "dvhe", "encv", "mp4v",
+        return str(error) in {"copy protected", "dvh1", "dvhe", "encv", "mp4v",
                               "ap4h", "apcn", "vp08", "dvav", "dva1"}
 
 

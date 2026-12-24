@@ -24,6 +24,9 @@ def site(tmp_path_factory):
                    check=True, cwd=d)
     subprocess.run([*FFMPEG, "-c:v", "libx265", "-x265-params", "log-level=none:keyint=50", "-hls_time", "2",
                     "-hls_list_size", "0", d / "ts265.m3u8"], check=True)
+    for n, extra in ("d", ["-use_template", "1"]), ("l", ["-use_template", "0"]):
+        subprocess.run([*FFMPEG, "-f", "dash", "-seg_duration", "2", *extra, "-init_seg_name", n + "init$RepresentationID$.m4s",
+                        "-media_seg_name", n + "seg$RepresentationID$-$Number%05d$.m4s", d / (n + ".mpd")], check=True)
     (d / "x.txt").write_text("hello")
     return d
 
@@ -93,6 +96,21 @@ def test_playlists(site, name):
                 status, _, body = await get("/" + line)
                 assert status == 200 and len(body) == (site / line).stat().st_size
                 out += body
+        return out
+    red, green, count = look(drive(site, work))
+    assert not red and count == 250 and [t for t in green if t < 3] and [t for t in green if t > 8.5]
+
+
+@pytest.mark.parametrize("name,manifest", [("d", True), ("l", True), ("d", False)])
+def test_dash(site, name, manifest):
+    async def work(get):
+        if manifest:
+            assert (await get(f"/{name}.mpd"))[0] == 200
+        out = (await get(f"/{name}init0.m4s"))[2]
+        for path in sorted(site.glob(name + "seg0-*.m4s")):
+            status, _, body = await get("/" + path.name)
+            assert status == 200 and len(body) == path.stat().st_size
+            out += body
         return out
     red, green, count = look(drive(site, work))
     assert not red and count == 250 and [t for t in green if t < 3] and [t for t in green if t > 8.5]
