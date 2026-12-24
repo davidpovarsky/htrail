@@ -20,3 +20,17 @@ Append-only.
   of the newest screen.
 - **Rejected:** sending frames through the shared image pool. Its places are counted, so a full page plus a video would
   turn images into placeholders, and unique frames would push the page's images out of the answer cache.
+
+## 2026-12-24: Video in native apps, filtered in the file itself (release 20261224-v9-app-video, staged, NOT live)
+
+- **Choice:** a loopback service (`server/pureline-video-apps`) fetches the media, judges sampled pictures and
+  releases bytes only up to the last allowed one. Blocked parts are hidden in place, at the same size, by rewriting the
+  slices (flat or frozen picture). No re-encoding; offsets, ranges and playlists stay valid. H.264 and H.265 in MP4,
+  fragmented MP4 and MPEG-TS.
+- **Failures hide.** Formats it cannot read yet pass as before and are counted: VP9, AV1, protected (DRM) video, and
+  the private container of the YouTube app. Apps that refuse our certificate are not seen by the server at all.
+- **Known gap:** DASH segments whose header the service never saw are refused, so such a video does not play.
+- **Web pages** pass both this and the page guard; an app can show its own HTML that never got the page script. Cost:
+  a page video opened after about 8 s instead of 5 s in one measurement.
+- **Rejected:** re-encoding (two ARM cores); blocking video apps (the owner refused it as a solution); decoding inside
+  the proxy process (would slow images and share its memory limit).
