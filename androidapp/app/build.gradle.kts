@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.davidpovarsky.pureline"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "com.davidpovarsky.pureline"
         minSdk = 29
