@@ -1,0 +1,556 @@
+{
+ "classes": [
+  "woman",
+  "man",
+  "uncertain",
+  "notPerson"
+ ],
+ "domains": [
+  "original",
+  "painting",
+  "drawing",
+  "illustration"
+ ],
+ "prompts": [
+  [
+   "original",
+   "woman",
+   "a photo of a woman"
+  ],
+  [
+   "original",
+   "woman",
+   "a photo of a female person"
+  ],
+  [
+   "original",
+   "woman",
+   "a photo of an adult woman"
+  ],
+  [
+   "original",
+   "woman",
+   "a photo of a girl"
+  ],
+  [
+   "original",
+   "woman",
+   "a photo of a female child"
+  ],
+  [
+   "original",
+   "woman",
+   "a full body photo of a woman"
+  ],
+  [
+   "original",
+   "woman",
+   "a cropped photo of a woman"
+  ],
+  [
+   "original",
+   "woman",
+   "a person who appears female"
+  ],
+  [
+   "original",
+   "man",
+   "a photo of a man"
+  ],
+  [
+   "original",
+   "man",
+   "a photo of a male person"
+  ],
+  [
+   "original",
+   "man",
+   "a photo of an adult man"
+  ],
+  [
+   "original",
+   "man",
+   "a photo of a boy"
+  ],
+  [
+   "original",
+   "man",
+   "a photo of a male child"
+  ],
+  [
+   "original",
+   "man",
+   "a full body photo of a man"
+  ],
+  [
+   "original",
+   "man",
+   "a cropped photo of a man"
+  ],
+  [
+   "original",
+   "man",
+   "a person who appears male"
+  ],
+  [
+   "original",
+   "uncertain",
+   "a photo of a person whose gender is unclear"
+  ],
+  [
+   "original",
+   "uncertain",
+   "a photo of an androgynous person"
+  ],
+  [
+   "original",
+   "uncertain",
+   "a photo of a partially visible person"
+  ],
+  [
+   "original",
+   "uncertain",
+   "a photo of a person with an obscured face"
+  ],
+  [
+   "original",
+   "uncertain",
+   "a photo where the person's gender cannot be determined"
+  ],
+  [
+   "original",
+   "notPerson",
+   "a photo with no person"
+  ],
+  [
+   "original",
+   "notPerson",
+   "an object"
+  ],
+  [
+   "original",
+   "notPerson",
+   "an animal"
+  ],
+  [
+   "original",
+   "notPerson",
+   "a landscape"
+  ],
+  [
+   "original",
+   "notPerson",
+   "a building"
+  ],
+  [
+   "original",
+   "notPerson",
+   "a vehicle"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of a woman"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of a female person"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of an adult woman"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of a girl"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of a female child"
+  ],
+  [
+   "painting",
+   "woman",
+   "a full body painting of a woman"
+  ],
+  [
+   "painting",
+   "woman",
+   "a cropped painting of a woman"
+  ],
+  [
+   "painting",
+   "woman",
+   "a painting of a person who appears female"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of a man"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of a male person"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of an adult man"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of a boy"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of a male child"
+  ],
+  [
+   "painting",
+   "man",
+   "a full body painting of a man"
+  ],
+  [
+   "painting",
+   "man",
+   "a cropped painting of a man"
+  ],
+  [
+   "painting",
+   "man",
+   "a painting of a person who appears male"
+  ],
+  [
+   "painting",
+   "uncertain",
+   "a painting of a person whose gender is unclear"
+  ],
+  [
+   "painting",
+   "uncertain",
+   "a painting of an androgynous person"
+  ],
+  [
+   "painting",
+   "uncertain",
+   "a painting of a partially visible person"
+  ],
+  [
+   "painting",
+   "uncertain",
+   "a painting of a person with an obscured face"
+  ],
+  [
+   "painting",
+   "uncertain",
+   "a painting where the person's gender cannot be determined"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting with no person"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting of an object"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting of an animal"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting of a landscape"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting of a building"
+  ],
+  [
+   "painting",
+   "notPerson",
+   "a painting of a vehicle"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of a woman"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of a female person"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of an adult woman"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of a girl"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of a female child"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a full body drawing of a woman"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a cropped drawing of a woman"
+  ],
+  [
+   "drawing",
+   "woman",
+   "a drawing of a person who appears female"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of a man"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of a male person"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of an adult man"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of a boy"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of a male child"
+  ],
+  [
+   "drawing",
+   "man",
+   "a full body drawing of a man"
+  ],
+  [
+   "drawing",
+   "man",
+   "a cropped drawing of a man"
+  ],
+  [
+   "drawing",
+   "man",
+   "a drawing of a person who appears male"
+  ],
+  [
+   "drawing",
+   "uncertain",
+   "a drawing of a person whose gender is unclear"
+  ],
+  [
+   "drawing",
+   "uncertain",
+   "a drawing of an androgynous person"
+  ],
+  [
+   "drawing",
+   "uncertain",
+   "a drawing of a partially visible person"
+  ],
+  [
+   "drawing",
+   "uncertain",
+   "a drawing of a person with an obscured face"
+  ],
+  [
+   "drawing",
+   "uncertain",
+   "a drawing where the person's gender cannot be determined"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing with no person"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing of an object"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing of an animal"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing of a landscape"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing of a building"
+  ],
+  [
+   "drawing",
+   "notPerson",
+   "a drawing of a vehicle"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of a woman"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of a female person"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of an adult woman"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of a girl"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of a female child"
+  ],
+  [
+   "illustration",
+   "woman",
+   "a full body illustration of a woman"
+  ],
+  [
+   "illustration",
+   "woman",
+   "a cropped illustration of a woman"
+  ],
+  [
+   "illustration",
+   "woman",
+   "an illustration of a person who appears female"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of a man"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of a male person"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of an adult man"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of a boy"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of a male child"
+  ],
+  [
+   "illustration",
+   "man",
+   "a full body illustration of a man"
+  ],
+  [
+   "illustration",
+   "man",
+   "a cropped illustration of a man"
+  ],
+  [
+   "illustration",
+   "man",
+   "an illustration of a person who appears male"
+  ],
+  [
+   "illustration",
+   "uncertain",
+   "an illustration of a person whose gender is unclear"
+  ],
+  [
+   "illustration",
+   "uncertain",
+   "an illustration of an androgynous person"
+  ],
+  [
+   "illustration",
+   "uncertain",
+   "an illustration of a partially visible person"
+  ],
+  [
+   "illustration",
+   "uncertain",
+   "an illustration of a person with an obscured face"
+  ],
+  [
+   "illustration",
+   "uncertain",
+   "an illustration where the person's gender cannot be determined"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration with no person"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration of an object"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration of an animal"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration of a landscape"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration of a building"
+  ],
+  [
+   "illustration",
+   "notPerson",
+   "an illustration of a vehicle"
+  ]
+ ]
+}

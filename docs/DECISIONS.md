@@ -34,3 +34,18 @@ Append-only.
   a page video opened after about 8 s instead of 5 s in one measurement.
 - **Rejected:** re-encoding (two ARM cores); blocking video apps (the owner refused it as a solution); decoding inside
   the proxy process (would slow images and share its memory limit).
+
+## 2026-12-24: SigLIP 2 instead of MobileCLIP2 (separate engine, NOT live, activation needs the owner's approval)
+
+- **Choice:** Google SigLIP 2 base patch16-224 (Apache-2.0), 108 prompts averaged over four picture styles. A person is
+  hidden when "woman" beats both "man" and "not a person" by a cosine margin of 0.002. If no person or face is found,
+  the whole picture is judged; before, nothing was. The rest of the pipeline and the answer format are unchanged.
+- **Why:** MobileCLIP2 weights are for research only, which blocks selling.
+- **Measured, full pipeline, 620 labelled pictures (309 to hide, 311 to allow):** 5 missed and 10 wrongly hidden; the
+  current engine 17 and 16. The margin was chosen on these same pictures (0.0015 to 0.004 gave the same misses), so
+  expect somewhat worse on new ones. Five of the 10 wrong ones come from NudeNet alone.
+- **Rejected:** a softmax over the four classes ("uncertain" took the score of clear women); SigLIP 2 base-384,
+  large-384 and so400m-384 (3 to 16 times slower, no clear gain on 620 pictures); PE-Core B16 (more wrong blocks on
+  the 152-picture set).
+- **Open:** NudeNet's weights declare AGPL-3.0 and still need a replacement or a licence before selling. Freepik,
+  Falconsai and Marqo were tried and caught at most 2 of the 15 pictures NudeNet reacts to.

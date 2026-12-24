@@ -1,0 +1,66 @@
+# Detection engine with SigLIP 2. NudeNet stays beside it: no licensed replacement is proven yet.
+[proxy]
+mode = "regular"
+max_parallel_images = 2
+max_queued_images = 8
+max_body_bytes = 4194304
+request_timeout_seconds = 18
+fail_action = "replace"
+ignore_hosts = []
+
+[runtime]
+process_workers = 2
+mock_models = false
+intra_op_threads = 1
+inter_op_threads = 1
+max_concurrent_inference = 2
+provider_priority = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+
+[models.mobileclip]
+path = "/srv/pureline-poc/models/siglip2_vision.onnx"
+prompt_embeddings_path = "/srv/pureline-poc/models/siglip2_prompts.npz"
+adapter = "siglip2-image"
+input_size = 224
+input_name = "pixel_values"
+output_name = "embedding"
+temperature = 100.0
+# Lead of "woman" over "man" and "notPerson". 0.0015 to 0.004 gave the same misses on 620 images.
+minimum_margin = 0.002
+
+[models.person]
+path = "/srv/pureline-poc/models/person_detector_official_decoded.onnx"
+
+[models.nudenet]
+path = "/srv/pureline-poc/models/nudenet320n.onnx"
+labels_path = "/srv/pureline-poc/models/nudenet_labels.json"
+
+[models.manifest]
+path = "/srv/pureline-poc/models/runtime-manifest-siglip2.json"
+
+[cache]
+enabled = false
+memory_entries = 256
+sqlite_path = "/tmp/pureline-gpu-no-cache.sqlite3"
+ttl_seconds = 86400
+
+[diagnostics]
+enabled = false
+directory = "/tmp/pureline-gpu-no-diagnostics"
+store_urls = false
+store_image_bytes = false
+store_crops = false
+max_jsonl_bytes = 5000000
+
+[processing]
+maximum_person_crops = 12
+maximum_dimension = 1536
+maximum_total_pixels = 4194304
+animated_image_mode = "replace"
+
+# The margin above already decides; 0.5 is where "woman" leads by exactly that margin.
+[policy]
+woman_min_score = 0.5
+woman_min_margin_over_man = 0.0
+face_fallback_woman_min_score = 0.5
+whole_image_fallback_woman_min_score = 0.5
+block_woman_without_margin_if_score_at_least = 0.5
