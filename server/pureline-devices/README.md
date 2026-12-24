@@ -1,6 +1,6 @@
 # Devices and levels
 
-The shared base for the apps on every system. Not part of a release yet; the reasons are in `docs/DECISIONS.md`.
+The shared base for the apps on every system, live since release `20261225-v13-devices`. What an app must do: `docs/PLATFORM_APPS.md`. Reasons: `docs/DECISIONS.md`.
 
 - `registry.py`: customers, people, devices and one-time codes (SQLite).
 - `tunnel.py`: the WireGuard interface for all devices and its only path, into the proxy.

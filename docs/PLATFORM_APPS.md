@@ -1,0 +1,41 @@
+# What every Pureline app does
+
+One server filters for all systems. An app joins, connects, shows the truth, and leaves. The reference is `macapp/`.
+Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxapp/`) and uses that system's own interface and VPN mechanism.
+
+## Joining
+
+1. The person types a one-time code: 10 letters and digits, valid 15 minutes. Remove spaces and hyphens, make it upper case.
+2. The app makes a WireGuard key pair. The private key never leaves the device.
+3. `POST {join address}/v1/enroll` with JSON `code`, `public_key`, `name` (up to 60 characters), `platform` (`macos`, `windows`, `linux`, `android`, `ios`).
+   Only HTTPS. Current test address: `https://pureline-130-110-238-163.nip.io`; keep it in one build setting.
+4. The answer: `address`, `token`, `dns`, `endpoint`, `server_public_key`, `allowed_ips`, `certificate` (PEM). 400 with `error: bad_code` means a wrong or old code.
+5. Tunnel: address `/32`, MTU 1280, keepalive 25, all `allowed_ips`. IPv6 goes in too and stops there, so it cannot go around the filter.
+6. If any later step fails, call `DELETE /v1/device`, because the code is spent.
+
+Keep the private key and the token in the system's protected storage, never in a log, a command line or a plain file others can read.
+
+## Staying joined
+
+- `GET /v1/device` with `Authorization: Bearer TOKEN`, about every 30 seconds while the window is open: `name`, `person`, `level`
+  (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
+- Leaving: `DELETE /v1/device` first, then disconnect, remove the certificate and forget everything.
+- The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
+
+## The sentence on screen
+
+"On" appears only when pictures are really checked: the tunnel is up, and
+`GET http://192.0.2.2/.well-known/pureline/health?nonce=<32 hex digits>` through it returned the same `nonce`, `schema` 1, `ready` true,
+a 64-digit `runtime_manifest`, `coverage.ipv4` "filtered" and a `timestamp` within 15 seconds.
+Then, in this order: removed from the account, level `none` ("ללא סינון"), level `blocked` ("הגלישה חסומה"), certificate not approved yet, on.
+See `macapp/Sources/MacStatus.swift`. The Hebrew and English texts are in `macapp/Resources` and
+`iosapp/WireGuardIntegration/App/Localizations` (section "Household home screen"); change only the name of the device. Everyday Hebrew, right to left.
+Turning filtering off asks for confirmation. Look: quiet, one accent colour, `#1F5C4A` on light and `#73C7A6` on dark.
+
+## Testing
+
+- Never run a full tunnel on a machine someone else uses or that you reach over the network: it cuts everyone off. Use a separate network
+  namespace, a virtual machine, or limited routes in a debug-only build.
+- Do not add the certificate to the trust store of a machine people use; check with a tool that takes the certificate as an argument.
+- Unit tests run against the real join service on loopback, started by `macapp/Tests/join_service.py CERTIFICATE.pem`.
+- A code for one real test comes from `manage.py` on the server (`server/pureline-devices`). Remove the person or device afterwards.
