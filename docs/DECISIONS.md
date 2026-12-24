@@ -44,6 +44,9 @@ Append-only.
 - **Measured, full pipeline, 620 labelled pictures (309 to hide, 311 to allow):** 5 missed and 10 wrongly hidden; the
   current engine 17 and 16. The margin was chosen on these same pictures (0.0015 to 0.004 gave the same misses), so
   expect somewhat worse on new ones. Five of the 10 wrong ones come from NudeNet alone.
+- **Moving pictures:** 240 of the same labelled pictures as moving, compressed 640x360 video, three frames each: 4 of
+  360 forbidden frames shown and 12 of 360 allowed ones hidden; the current engine 18 and 21.
+- **Speed:** a set of 120 pictures took 3.6 s instead of 3.2 s, engine only, mean of four runs each on the same GPU type.
 - **Rejected:** a softmax over the four classes ("uncertain" took the score of clear women); SigLIP 2 base-384,
   large-384 and so400m-384 (3 to 16 times slower, no clear gain on 620 pictures); PE-Core B16 (more wrong blocks on
   the 152-picture set).
