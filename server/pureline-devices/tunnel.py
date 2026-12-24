@@ -4,6 +4,7 @@ The proxy's built-in WireGuard server cannot serve several customers: it does no
 which inner address a device uses, so one device could pose as another, and its list of
 devices is fixed until a restart. The kernel enforces the address of every key.
 """
+import argparse
 import subprocess
 
 from registry import NETWORK
@@ -39,6 +40,24 @@ class Tunnel:
         run(self.wg, "syncconf", self.interface, "/dev/stdin", text=config(self.private_key, self.port, peers))
 
 
+def holes(wg, tun, port):
+    """The host's own firewall rejects forwarding and unknown ports, so these must be let through.
+
+    They only undo that rejection: the table in set_up still decides what a device may reach.
+    """
+    rules = [("FORWARD", "-i", wg, "-o", tun, "-j", "ACCEPT"), ("FORWARD", "-i", tun, "-o", wg, "-j", "ACCEPT")]
+    return rules + ([("INPUT", "-p", "udp", "--dport", str(port), "-j", "ACCEPT")] if port else [])
+
+
+def tear_down(wg, tun, port=0):
+    """Remove everything set_up made; missing parts are fine."""
+    for command in (*(("iptables", "-D", *rule) for rule in holes(wg, tun, port)),
+                    ("ip", "rule", "del", "iif", wg, "lookup", TABLE, "priority", "100"),
+                    ("ip", "link", "del", wg), ("ip", "link", "del", tun),
+                    ("nft", "delete", "table", "inet", "pureline_devices")):
+        subprocess.run(command, capture_output=True, timeout=20)
+
+
 def set_up(tunnel, tun, user, mtu=1420):
     """Create both interfaces and the only path between them. Needs root."""
     wg = tunnel.interface
@@ -52,6 +71,8 @@ def set_up(tunnel, tun, user, mtu=1420):
     iifname "{wg}" oifname != "{tun}" drop; iifname "{tun}" oifname != "{wg}" drop;
     iifname != "{wg}" oifname "{tun}" drop; iifname != "{tun}" oifname "{wg}" drop; }}
 }}""")
+    for rule in holes(wg, tun, tunnel.port):
+        run("iptables", "-I", rule[0], "1", *rule[1:])
     for name in (wg, tun):
         run("sysctl", "-qw", f"net.ipv6.conf.{name}.disable_ipv6=1")
         run("ip", "link", "set", name, "mtu", str(mtu), "up")
@@ -61,3 +82,25 @@ def set_up(tunnel, tun, user, mtu=1420):
     run("ip", "route", "add", str(NETWORK), "dev", wg)
     run("ip", "route", "add", "default", "dev", tun, "table", TABLE)
     run("ip", "rule", "add", "iif", wg, "lookup", TABLE, "priority", "100")
+
+
+def main():
+    p = argparse.ArgumentParser(description="Create or remove the network of all devices. Needs root.")
+    p.add_argument("action", choices=("up", "down"))
+    p.add_argument("--interface", default="wgpure0")
+    p.add_argument("--tun", default="pltun0")
+    p.add_argument("--port", type=int, required=True)
+    p.add_argument("--user", required=True)
+    a = p.parse_args()
+    tear_down(a.interface, a.tun, a.port)  # also before "up": a half-made network must not stop the next start
+    if a.action == "up":
+        try:
+            # Keys and devices come from the join service, which alone knows them.
+            set_up(Tunnel(a.interface, "", a.port), a.tun, a.user)
+        except Exception:
+            tear_down(a.interface, a.tun, a.port)
+            raise
+
+
+if __name__ == "__main__":
+    main()

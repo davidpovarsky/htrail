@@ -102,6 +102,16 @@ def main():
     tunnel = Tunnel(a.interface, Path(a.key_file).read_text().strip(), a.port, a.wg)
     devices = Devices(Registry(a.db), tunnel, a.endpoint, Path(a.certificate).read_text())
     devices.sync()
+
+    def keep_in_step():
+        # Devices removed by hand (manage.py) lose their key here; the proxy already refuses them.
+        pause = threading.Event()
+        while not pause.wait(60):
+            try:
+                devices.sync()
+            except Exception as error:
+                print(f"device list not applied: {type(error).__name__}", flush=True)
+    threading.Thread(target=keep_in_step, daemon=True).start()
     ThreadingHTTPServer(("127.0.0.1", a.listen), handler_for(devices)).serve_forever()
 
 

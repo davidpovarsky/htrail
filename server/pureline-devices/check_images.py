@@ -1,8 +1,8 @@
 """The devices base with a whole release and the real image engine, beside the live service.
 
-Run as root on the server: python3 -B check_images.py RELEASE_DIR WG LABELLED_FOLDER RESULTS_JSON
-The proxy runs in the same private namespaces as check_devices.py, loads every add-on of the
-release in its live order, and has its own certificate, cache and relay. Only the GPU itself is
+Run as root on the server: python3 -B check_images.py RELEASE_DIR WG LABELLED_FOLDER RESULTS_JSON [RECEIPT]
+The proxy runs in the same private namespaces as check_devices.py, with today's entrance and the
+new one together, loads every add-on in its live order, and has its own certificate, cache and relay. Only the GPU itself is
 shared with the live service, so the number of pictures is kept small.
 RESULTS_JSON is the output of ../pureline-siglip2/check_quality.py for the same engine.
 """
@@ -28,7 +28,8 @@ ROOT = pathlib.Path("/srv/pureline-poc")
 CLIENT_PYTHON = ROOT / "modal-client/.venv/bin/python"
 # Unlike runuser this becomes the program itself, so signals reach it.
 AS_USER = ("setpriv", "--reuid", USER, "--regid", USER, "--init-groups")
-RELAY, OLD_MODE_PORT, EACH = 18221, 51822, 12
+RELAY, OLD_PORT, EACH = 18221, 51820, 12
+OLD = "pldev-d"  # uses today's entrance, as the owner's iPad does
 ADDONS = ("media_route.py", "modal_addon.py", "video_addon.py", "network_policy.py",
           "transport_diagnostics_v3.py", "pureline_health.py", "wireguard_lifecycle.py")
 SITE = r'''
@@ -96,7 +97,7 @@ def choose(folder, results):
     return chosen
 
 
-def main(release, wg, folder, results_file):
+def main(release, wg, folder, results_file, receipt=None):
     release, results, running, numbers = pathlib.Path(release), {}, [], {}
     before = live()
 
@@ -135,7 +136,7 @@ def main(release, wg, folder, results_file):
 
         sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=Test origin",
            "-addext", "subjectAltName=DNS:site.test", "-keyout", tmp / "site.key", "-out", tmp / "site.pem")
-        for ns in (S, O, *CLIENTS):
+        for ns in (S, O, *CLIENTS, OLD):
             sh("ip", "netns", "add", ns)
             sh("ip", "-n", ns, "link", "set", "lo", "up")
         sh("ip", "-n", S, "link", "add", "up0", "type", "veth", "peer", "name", "up1", "netns", O)
@@ -151,9 +152,11 @@ def main(release, wg, folder, results_file):
         people = [registry.add_person(customer, n, level) for n, level in (("a", "high"), ("b", "none"), ("c", "high"))]
         sh("chown", "-R", USER, work)
         os.chmod(work / "server.key", 0o600)
-        sh("ip", "netns", "exec", S, sys.executable, "-B", "-c",
-           "import sys; sys.path.insert(0, sys.argv[1]); from tunnel import *; "
-           "set_up(Tunnel('wgpure0', '', 0), 'pltun0', sys.argv[2])", HERE, USER)
+        # Like the real server, whose own firewall refuses to forward anything unknown.
+        sh("ip", "netns", "exec", S, "iptables", "-A", "FORWARD", "-j", "REJECT")
+        network = ["ip", "netns", "exec", S, sys.executable, "-B", code / "tunnel.py"], ["--port", PORT, "--user", USER]
+        for _ in range(2):  # the second time replaces what the first left
+            sh(*network[0], "up", *network[1])
 
         def start_relay():
             process = start(None, *AS_USER, "env", f"PURELINE_RELAY_PORT={RELAY}", "PYTHONDONTWRITEBYTECODE=1",
@@ -175,25 +178,26 @@ def main(release, wg, folder, results_file):
         until((work / "relay.sock").exists)
         start(S, *AS_USER, sys.executable, "-c", BRIDGE, "18220", work / "relay.sock")
 
-        def proxy(mode, name, with_devices):
+        def proxy(modes, name):
             manifest = json.loads((release / "runtime-manifest.json").read_text())["identity"]
             args = [*AS_USER, "env", "PYTHONDONTWRITEBYTECODE=1", f"PURELINE_RUNTIME_MANIFEST_ID={manifest}",
                     f"PURELINE_TRANSPORT_DIAGNOSTICS_PATH={work}/{name}-transport.json",
                     f"PURELINE_TRANSPORT_LIFECYCLE_PATH={work}/{name}-stop.json",
-                    *([f"PURELINE_DEVICES_DB={db}"] if with_devices else []), VENV + "mitmdump", "--mode", mode, "--listen-host", "0.0.0.0"]
+                    f"PURELINE_DEVICES_DB={db}", VENV + "mitmdump",
+                    *(x for mode in modes for x in ("--mode", mode)), "--listen-host", "0.0.0.0"]
             for o in (f"confdir={work}/{name}", f"local_image_filter_config={code}/production.toml", "flow_detail=0",
                       "connection_strategy=lazy", "ssl_insecure=false", "pureline_http3_mode=tcp",
                       "pureline_quic_fast_reject=true", f"ssl_verify_upstream_trusted_ca={tmp}/site.pem"):
                 args += ["--set", o]
-            for addon in (*(["device_addon.py"] if with_devices else []), *ADDONS):
+            for addon in ("device_addon.py", *ADDONS):
                 args += ["-s", code / addon]
             return start(S, *args, stderr=(tmp / f"{name}.log").open("w"), log=True)
 
-        def stop(process, name):
+        def stop(process, name, servers):
             process.send_signal(signal.SIGINT)  # nice, ip and setpriv all replace themselves by the proxy
             ended = until(lambda: process.poll() is not None, 25)
             state = json.loads((work / f"{name}-stop.json").read_text())
-            check(name + "_clean_shutdown", [ended, state["phase"], state["native_servers"]], [True, "stopped", 1])
+            check(name + "_clean_shutdown", [ended, state["phase"], state["native_servers"]], [True, "stopped", servers])
 
         def connect(ns, dev, private, public, address, port):
             (tmp / "client.key").write_text(private)
@@ -245,20 +249,25 @@ def main(release, wg, folder, results_file):
             return round(statistics.median(a[2] for a in answers if a)) if any(answers) else None
 
         a, b, c = CLIENTS
-        woman, original = chosen[0][0], chosen[0][2]
+        woman = chosen[0][0]
         until((lambda: inside(S, "import socket; socket.create_connection(('127.0.0.1', int(sys.argv[1])), 1); print('up')", API) == "up"))
         join(0), join(1)
         results["engine_ready"] = engine_awake()
-        main_proxy = proxy("tun:pltun0", "tun", True)
+        main_proxy = proxy((f"wireguard@{OLD_PORT}", "regular@127.0.0.1:18530", "tun:pltun0"), "tun")
         ours, theirs = work / "tun/mitmproxy-ca-cert.pem", tmp / "site.pem"
         results["proxy_started"] = until(lambda: ours.exists() and get(a, "", ours, 4) is not None, 40)
         assert results["proxy_started"], "proxy did not start"
+        pair = json.loads((work / "tun/wireguard.conf").read_text())
+        connect(OLD, "pldev9", pair["client_key"], sh(wg, "pubkey", input=pair["server_key"]), "10.0.0.1", OLD_PORT)
+        results["todays_entrance_works"] = until(lambda: get(OLD, "", ours, 5) is not None, 30)
+
         check("encryption_opened_only_with_filtering", [get(a, "", theirs, 8) is None, get(b, "", theirs, 8) is not None,
                                                         get(b, "", ours, 8) is None], [True] * 3)
-        with concurrent.futures.ThreadPoolExecutor(2) as pool:  # both people at the same moment
-            high, none = pool.map(all_pictures, (a, b), (ours, theirs))
+        with concurrent.futures.ThreadPoolExecutor(3) as pool:  # all at the same moment
+            high, none, today = pool.map(all_pictures, (a, b, OLD), (ours, theirs, ours))
         check("high_level_pictures_wrong", judged(high), [])
         check("no_filtering_pictures_changed", untouched(none), [])
+        check("todays_entrance_pictures_wrong", judged(today), [])
         join(2)
         again = all_pictures(c, ours)
         check("third_person_pictures_wrong", judged(again), [])
@@ -271,6 +280,7 @@ def main(release, wg, folder, results_file):
         registry.set_level(people[2], "blocked")
         time.sleep(2)
         check("blocked_gets_nothing", [get(c, woman, ours, 6), get(c, "", ours, 6)], [None, None])
+        check("todays_entrance_undisturbed", judged(all_pictures(OLD, ours)), [])
 
         # An engine that does not answer must never let a picture through unchecked. The
         # variant has other bytes, so no earlier answer fits it.
@@ -283,29 +293,17 @@ def main(release, wg, folder, results_file):
         check("no_engine_no_picture", lost is None or lost[1] != hashlib.sha256(variant).hexdigest())
         numbers["without_engine"] = lost and [lost[0], lost[2]]
         check("no_engine_unfiltered_person", get(c, "new", theirs, 10) is not None)
-        stop(main_proxy, "tun")
-
-        # The edited shutdown reporting must keep working in the mode the live server uses today.
-        start_relay()
-        results["engine_ready_again"] = engine_awake()
-        old = proxy(f"wireguard@{OLD_MODE_PORT}", "plain", False)
-        keys = work / "plain/wireguard.conf"
-        until(lambda: keys.exists() and keys.stat().st_size > 0, 40)
-        pair = json.loads(keys.read_text())
-        sh("ip", "-n", c, "link", "del", "pldev2")
-        connect(c, "pldev9", pair["client_key"], sh(wg, "pubkey", input=pair["server_key"]), "10.0.0.1", OLD_MODE_PORT)
-        results["todays_mode_works"] = until(lambda: get(c, "", work / "plain/mitmproxy-ca-cert.pem", 5) is not None, 30)
-        # In its first moments the release answers every picture with a placeholder.
-        seen = []
-        until(lambda: seen.append(get(c, woman, work / "plain/mitmproxy-ca-cert.pem", 60)) or (seen[-1] or "")[0:1] == ("blur",), 10)
-        check("todays_mode_filters", [seen[-1] and seen[-1][0], any(x and x[1] == original for x in seen)], ["blur", False])
-        stop(old, "plain")
+        stop(main_proxy, "tun", 2)
+        sh(*network[0], "down", *network[1])
+        left = [sh("ip", "-n", S, "-o", "link"), sh("ip", "-n", S, "rule"), sh("ip", "netns", "exec", S, "nft", "list", "ruleset"),
+                sh("ip", "netns", "exec", S, "iptables", "-S")]
+        check("network_removed", [w for w in ("wgpure0", "pltun0", "pureline_devices", str(PORT)) if any(w in x for x in left)], [])
     except Exception as error:
         results["error"] = f"{type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}"[:600]
     finally:
         for p in running:
             p.terminate()
-        for ns in (S, O, *CLIENTS):
+        for ns in (S, O, *CLIENTS, OLD):
             pids = subprocess.run(["ip", "netns", "pids", ns], capture_output=True, text=True).stdout.split()
             if pids:
                 subprocess.run(["kill", *pids], capture_output=True)
@@ -316,9 +314,13 @@ def main(release, wg, folder, results_file):
         temporary.cleanup()
     check("live_service_untouched", live(), before)
     print(json.dumps({"results": results, "numbers": numbers}, indent=1))
-    return 0 if len(results) >= 15 and all(v is True for v in results.values()) else 1
+    passed = len(results) >= 15 and all(v is True for v in results.values())
+    if receipt and passed:  # the activation of a release asks for this
+        pathlib.Path(receipt).write_text(json.dumps(
+            {"passed": True, "manifest": json.loads((release / "runtime-manifest.json").read_text())["identity"]}))
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
     assert os.geteuid() == 0
-    sys.exit(main(*sys.argv[1:5]))
+    sys.exit(main(*sys.argv[1:6]))
