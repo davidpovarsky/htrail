@@ -31,7 +31,10 @@ final class PurelineHomeUITests: XCTestCase {
 
     @MainActor
     private func reach(_ element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0..<8 where !element.isHittable { app.swipeUp() }
+        // A row that only peeks in at the bottom counts as hittable, but the tap
+        // lands on the edge of the screen and does nothing.
+        let bottom = app.windows.firstMatch.frame.maxY - 60
+        for _ in 0..<8 where !element.isHittable || element.frame.maxY > bottom { app.swipeUp() }
         XCTAssertTrue(element.isHittable, "\(element)")
     }
 
@@ -124,6 +127,36 @@ final class PurelineHomeUITests: XCTestCase {
     }
 
     @MainActor
+    func testSortingAndNarrowingTheList() {
+        let app = launch("connected", household: true)
+        defer { app.terminate() }
+        openYosef(app)
+        let sort = app.buttons["pureline.list.sort"].firstMatch
+        reach(sort, in: app)
+        sort.tap()
+        app.buttons["רמת הסינון"].firstMatch.tap()
+        let mail = app.buttons["pureline.person.app.Mail"].firstMatch
+        let whatsApp = app.buttons["pureline.person.app.WhatsApp"].firstMatch
+        reach(whatsApp, in: app)
+        XCTAssertLessThan(mail.frame.minY, whatsApp.frame.minY)
+        capture(app, "list-sorted")
+        let filter = app.buttons["pureline.list.filter"].firstMatch
+        if !filter.isHittable { app.swipeDown() }
+        filter.tap()
+        capture(app, "list-filter-menu")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "סוג התוכן")).firstMatch.tap()
+        app.buttons["הודעות ורשתות חברתיות"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["pureline.list.clear"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(mail.waitForNonExistence(timeout: 5))
+        reach(whatsApp, in: app)
+        capture(app, "list-narrowed")
+        let clear = app.buttons["pureline.list.clear"].firstMatch
+        if !clear.isHittable { app.swipeDown() }
+        clear.tap()
+        XCTAssertTrue(mail.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testAddingAWebsiteByHand() {
         let app = launch("connected", household: true)
         defer { app.terminate() }
@@ -180,7 +213,9 @@ final class PurelineHomeUITests: XCTestCase {
         search.tap()
         search.typeText("Notepad X")
         app.buttons["pureline.add-app.by-name"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["pureline.person.app.Notepad X"].firstMatch.waitForExistence(timeout: 5))
+        let byName = app.buttons["pureline.person.app.Notepad X"].firstMatch
+        for _ in 0..<4 where !byName.waitForExistence(timeout: 2) { app.swipeDown() }
+        XCTAssertTrue(byName.exists)
     }
 
     @MainActor

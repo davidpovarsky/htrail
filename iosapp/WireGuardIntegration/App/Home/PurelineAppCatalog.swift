@@ -5,10 +5,12 @@ struct PurelineCatalogApp: Identifiable, Equatable, Sendable, Decodable {
     let bundleID: String
     let publisher: String
     let icon: URL?
+    let genre: Int?
     var id: String { bundleID }
 
     private enum CodingKeys: String, CodingKey {
         case name = "trackName", bundleID = "bundleId", publisher = "artistName", icon = "artworkUrl100"
+        case genre = "primaryGenreId"
     }
 }
 

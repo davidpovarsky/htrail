@@ -17,11 +17,27 @@ struct PurelineAddAppView: View {
     var body: some View {
         NavigationStack {
             List {
+                // Above the results: below them it moved when an answer arrived, and a tap
+                // meant for it could add a store app instead.
+                Section {
+                    if !name.isEmpty {
+                        Button(String(format: PurelineL10n.text("Add “%@” by name"), name)) {
+                            add(.init(name: name, access: access))
+                        }
+                        .disabled(existing.contains(name))
+                        .accessibilityIdentifier("pureline.add-app.by-name")
+                    }
+                } footer: {
+                    Text(PurelineL10n.text("An app that is not in the App Store, such as one on a computer, can be added by name."))
+                }
                 if !results.isEmpty {
                     Section("App Store") {
                         ForEach(results) { app in
                             let listed = existing.contains(app.bundleID)
-                            Button { add(.init(name: app.name, bundleID: app.bundleID, access: access)) } label: {
+                            Button {
+                                add(.init(name: app.name, bundleID: app.bundleID, access: access,
+                                          type: PurelineContentType(storeGenre: app.genre)))
+                            } label: {
                                 HStack(spacing: 12) {
                                     PurelineItemIcon(source: .app(bundleID: app.bundleID), name: app.name)
                                     VStack(alignment: .leading, spacing: 2) {
@@ -42,17 +58,6 @@ struct PurelineAddAppView: View {
                         .foregroundStyle(.secondary)
                 case .done where results.isEmpty: Text(PurelineL10n.text("No such app was found.")).foregroundStyle(.secondary)
                 default: EmptyView()
-                }
-                Section {
-                    if !name.isEmpty {
-                        Button(String(format: PurelineL10n.text("Add “%@” by name"), name)) {
-                            add(.init(name: name, access: access))
-                        }
-                        .disabled(existing.contains(name))
-                        .accessibilityIdentifier("pureline.add-app.by-name")
-                    }
-                } footer: {
-                    Text(PurelineL10n.text("An app that is not in the App Store, such as one on a computer, can be added by name."))
                 }
             }
             .searchable(text: $term, placement: .navigationBarDrawer(displayMode: .always),

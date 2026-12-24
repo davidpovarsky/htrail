@@ -75,10 +75,11 @@ final class PurelineHomeTests: XCTestCase {
     }
 
     func testStoreAnswerIsRead() throws {
-        let json = #"{"resultCount":1,"results":[{"trackName":"WhatsApp","bundleId":"net.whatsapp.WhatsApp","artistName":"WhatsApp Inc.","artworkUrl100":"https://example.com/i.jpg","price":0}]}"#
+        let json = #"{"resultCount":1,"results":[{"trackName":"WhatsApp","bundleId":"net.whatsapp.WhatsApp","artistName":"WhatsApp Inc.","artworkUrl100":"https://example.com/i.jpg","primaryGenreId":6005}]}"#
         let app = try XCTUnwrap(PurelineAppCatalog.decode(Data(json.utf8)).first)
         XCTAssertEqual(app.bundleID, "net.whatsapp.WhatsApp")
         XCTAssertEqual(app.icon?.host(), "example.com")
+        XCTAssertEqual(PurelineContentType(storeGenre: app.genre), .social)
     }
 
     /// Adding something by hand must never loosen the filtering by itself.
@@ -87,11 +88,50 @@ final class PurelineHomeTests: XCTestCase {
         let person = try XCTUnwrap(home.members.first { $0.level == .medium })
         home.addSite("example.com", to: person.id)
         home.addSite("example.com", to: person.id)
-        XCTAssertEqual(home.member(person.id)?.sites, [.init(host: "example.com", access: .medium)])
+        let added = try XCTUnwrap(home.member(person.id)?.sites)
+        XCTAssertEqual(added.map(\.host), ["example.com"])
+        XCTAssertEqual(added.first?.access, .medium)
         home.add(.init(name: "WhatsApp", bundleID: "net.whatsapp.WhatsApp", access: .unfiltered), to: person.id)
         XCTAssertEqual(home.member(person.id)?.apps, person.apps)
         home.remove(site: "example.com", from: person.id)
         XCTAssertEqual(home.member(person.id)?.sites, [])
+    }
+
+    func testSortingAndNarrowingTheLists() {
+        let now = Date.now
+        func app(_ name: String, _ access: PurelineAppAccess, _ type: PurelineContentType, added: Double, changed: Double) -> PurelineManagedApp {
+            .init(name: name, access: access, type: type, addedAt: now.addingTimeInterval(-added * 86_400),
+                  changedAt: now.addingTimeInterval(-changed * 86_400))
+        }
+        let items = [app("B", .high, .games, added: 10, changed: 1), app("A", .blocked, .social, added: 2, changed: 2),
+                     app("C", .unfiltered, .games, added: 40, changed: 20)]
+        func names(_ options: PurelineListOptions) -> String { options.apply(to: items, now: now).map(\.name).joined() }
+        XCTAssertEqual(names(.init(order: .added)), "ABC")
+        XCTAssertEqual(names(.init(order: .changed)), "BAC")
+        XCTAssertEqual(names(.init(order: .level)), "CBA")
+        XCTAssertEqual(names(.init(order: .type)), "ABC")
+        XCTAssertEqual(names(.init(order: .name)), "ABC")
+        XCTAssertEqual(names(.init(order: .name, type: .games)), "BC")
+        XCTAssertEqual(names(.init(access: .blocked)), "A")
+        XCTAssertEqual(names(.init(added: .week)), "A")
+        XCTAssertEqual(names(.init(changed: .week)), "AB")
+        XCTAssertEqual(names(.init(type: .games, added: .month)), "B")
+        var narrowed = PurelineListOptions(order: .level, kind: .apps, access: .low)
+        narrowed.clearFilters()
+        XCTAssertEqual(narrowed, .init(order: .level))
+    }
+
+    /// "Last change" is about the filtering choice, not about any edit.
+    func testOnlyALevelChangeMovesTheChangeDate() throws {
+        let home = PurelineHousehold.sample()
+        let person = try XCTUnwrap(home.members.first)
+        let app = try XCTUnwrap(person.apps.first)
+        home.update(app: app.id, of: person.id) { $0.type = .music; $0.access = app.access }
+        XCTAssertEqual(home.member(person.id)?.apps.first?.changedAt, app.changedAt)
+        home.update(app: app.id, of: person.id) { $0.access = .blocked }
+        let changed = try XCTUnwrap(home.member(person.id)?.apps.first)
+        XCTAssertGreaterThan(changed.changedAt, app.changedAt)
+        XCTAssertEqual(changed.addedAt, app.addedAt)
     }
 
     /// A household without a service behind it must not appear by default.

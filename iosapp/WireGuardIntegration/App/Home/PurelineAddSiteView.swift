@@ -2,11 +2,12 @@ import SwiftUI
 
 struct PurelineAddSiteView: View {
     let existing: Set<String>
-    let onAdd: (String) -> Void
+    let onAdd: (String, PurelineContentType) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var address = ""
     @State private var problem: String?
+    @State private var type = PurelineContentType.other
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -31,6 +32,11 @@ struct PurelineAddSiteView: View {
                         Text(PurelineL10n.text("You can also paste a link. The choice applies to the whole website."))
                     }
                 }
+                Section {
+                    Picker(PurelineL10n.text("Type of content"), selection: $type) {
+                        ForEach(PurelineContentType.allCases) { Text($0.title).tag($0) }
+                    }
+                }
             }
             .onChange(of: address) { problem = nil }
             .onAppear { focused = true }
@@ -53,7 +59,7 @@ struct PurelineAddSiteView: View {
             return
         }
         guard !existing.contains(host) else { problem = PurelineL10n.text("Already on the list"); return }
-        onAdd(host)
+        onAdd(host, type)
         dismiss()
     }
 }
