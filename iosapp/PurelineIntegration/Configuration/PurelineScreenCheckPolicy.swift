@@ -28,10 +28,19 @@ nonisolated struct PurelineScreenCheckPolicy: Equatable, Sendable {
         guard configuration.models.mobileCLIP2 || configuration.models.nudeNet else {
             return builtIn(because: "models: none enabled")
         }
-        return Self(configuration: configuration, usesBuiltIn: false, reason: nil)
+        return Self(configuration: forScreens(configuration), usesBuiltIn: false, reason: nil)
     }
 
     private static func builtIn(because reason: String) -> Self {
-        Self(configuration: .builtIn, usesBuiltIn: true, reason: reason)
+        Self(configuration: forScreens(.builtIn), usesBuiltIn: true, reason: reason)
+    }
+
+    /// The whole-image fallback asks "woman or man?" even when no person was
+    /// found. That suits a single photo, but a screen without people is mostly
+    /// text and icons, so any answer there is a guess.
+    private static func forScreens(_ configuration: PurelineFilterConfiguration) -> PurelineFilterConfiguration {
+        var configuration = configuration
+        configuration.personDetection.useWholeImageFallback = false
+        return configuration
     }
 }

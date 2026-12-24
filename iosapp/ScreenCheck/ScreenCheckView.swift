@@ -20,15 +20,25 @@ struct ScreenCheckToolbarLink: View {
 @available(iOS 27.0, *)
 struct ScreenCheckView: View {
     @ObservedObject private var controller = ScreenCheckController.shared
+    #if PURELINE_SCREEN_TIME
+    @ObservedObject private var coveredApps = ScreenCheckCoveredApps.shared
+    private var canStart: Bool { !coveredApps.isEmpty }
+    #else
+    private let canStart = true
+    #endif
 
     var body: some View {
         Form {
             Section {
                 switch controller.phase {
                 case .idle, .failed:
+                    #if PURELINE_SCREEN_TIME
+                    ScreenCheckCoveredAppsButton()
+                    #endif
                     Button(PurelineL10n.text("Start screen check"), systemImage: "play.fill") {
                         Task { await controller.start() }
                     }
+                    .disabled(!canStart)
                     .accessibilityIdentifier("pureline.screen-check.start")
                 case .preparing, .choosing:
                     HStack { ProgressView(); Text(PurelineL10n.text("Preparing…")) }
@@ -71,6 +81,9 @@ struct ScreenCheckView: View {
                     row("Battery use per hour", controller.batteryPerHour.map {
                         ($0 / 100).formatted(.percent.precision(.fractionLength(0...1)))
                     } ?? PurelineL10n.text("After 10 minutes, not charging"))
+                    if let finding = controller.lastFinding {
+                        row("Last finding", finding)
+                    }
                     if !controller.lastReasons.isEmpty {
                         row("Last unfinished check", controller.lastReasons.joined(separator: ", "))
                     }
