@@ -125,6 +125,11 @@ struct PurelineMemberView: View {
         } else {
             return item.type.title
         }
-        return String(format: PurelineL10n.text(format), date.formatted(.relative(presentation: .named)))
+        // Older than a week: the date itself. The system's Hebrew wording for two
+        // months reads "לפני חודשיים (2)".
+        let recent = date > .now.addingTimeInterval(-7 * 86_400)
+        let when = recent ? date.formatted(.relative(presentation: .named))
+            : date.formatted(date: .abbreviated, time: .omitted)
+        return String(format: PurelineL10n.text(format), when)
     }
 }
