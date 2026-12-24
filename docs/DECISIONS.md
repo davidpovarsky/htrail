@@ -118,3 +118,14 @@ Append-only.
 - **Rejected:** remembering by address (the same address can later serve another image); matching similar images
   (a near match could open a forbidden one); storing blurred copies unencrypted.
 - **When customers get different strictness levels**, the level must become part of the key.
+## 2026-12-24: Embedded pictures release activated
+
+- `20261224-v11-embedded-images` is live since 18:57 UTC with the owner's approval; the production checks passed. Undo with that
+  release's `rollback.py` on the server (returns to v10). Not yet checked on the owner's iPad.
+
+## 2026-12-24: Image memory release activated
+
+- `20261224-v12-image-memory` went live at 19:14 UTC with the owner's approval; the production checks passed. Undo with
+  that release's `rollback.py` on the server (returns to v11). The next server release must start from this branch.
+- Seen once, in the first second after the start: one GPU call ran into its 18 s limit and that image was replaced.
+  Cause not recorded; the next 239 images were fine.
