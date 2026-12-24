@@ -47,6 +47,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.bounds = None
         self.header_capacity = 10
         self.header_timeout = 18.0
+        self.inspection_timeout = 18.0
         self.queue_timeout = 54.0
         self.header_peak_active = 0
         self.admission = FairAdmission(self.header_capacity)
@@ -81,13 +82,17 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         queued = int(proxy.get("max_queued_images", 8))
         self.header_capacity = workers + queued
         self.header_timeout = float(proxy.get("request_timeout_seconds", 18))
+        # Separate from the origin limit above: a sleeping GPU may need most of a
+        # minute, but a stuck website must not hold an image slot for that long.
+        self.inspection_timeout = float(proxy.get(
+            "image_inspection_timeout_seconds", self.header_timeout))
         self.queue_timeout = min(60.0, max(0.1, float(proxy.get(
             "image_queue_wait_seconds", self.header_timeout * 3))))
         self.admission = FairAdmission(self.header_capacity, maximum_waiters=int(proxy.get(
             "max_waiting_image_requests", 256)))
         candidate_pool = BoundedProcessPool(
             self.worker_command(), workers=workers, queued=queued,
-            timeout=self.header_timeout,
+            timeout=self.inspection_timeout,
             result_cache_bytes=32 * 1024 * 1024,
             result_cache_entries=512, result_cache_seconds=600.0,
         )
@@ -190,8 +195,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.active_inspections[flow.id] = (flow.client_conn.id, asyncio.current_task())
         try:
             started = time.monotonic()
-            deadline = flow.metadata.get(DEADLINE_KEY)
-            remaining = None if deadline is None else deadline - time.monotonic()
+            # Counted from the start of the download so the client always gets an
+            # answer inside its own request timeout.
+            acquired = flow.metadata.get("pureline_acquisition_started")
+            remaining = None if acquired is None else (
+                acquired + self.inspection_timeout - time.monotonic())
             value = await self.pool.inspect(content, mime_type, timeout=remaining)
             timings = value.get("pureline_timings", {})
             flow.metadata["pureline_pool_wait_ms"] = timings.get("pool_wait_ms", 0)

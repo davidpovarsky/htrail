@@ -11,7 +11,7 @@ def request(path,body=None,mime=None):
     if mime:headers["X-Image-Mime"]=mime;headers["Content-Type"]="application/octet-stream"
     req=urllib.request.Request(URL+path,data=body,headers=headers)
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with opener.open(req,timeout=23.0) as r:
+    with opener.open(req,timeout=54.0) as r:
         data=r.read(32*1024*1024+1)
         if r.status!=200 or len(data)>32*1024*1024:raise ValueError("relay response invalid")
     return json.loads(data)

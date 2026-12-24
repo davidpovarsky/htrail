@@ -27,13 +27,18 @@ ALERTS = {
 CATEGORIES = frozenset(ALERTS.values()) | {
     "certificate_verification", "hostname_mismatch", "self_signed", "signature_or_cipher",
     "timeout", "reset", "connection_closed", "network_unreachable", "local_capacity",
-    "local_body_limit", "local_deadline", "local_cancel", "quic_protocol", "quic_untrusted_root", "other",
+    "local_body_limit", "local_deadline", "local_cancel", "quic_protocol", "quic_untrusted_root",
+    "client_disconnected", "other",
 }
 
 
 def error_category(value):
     """Never return any substring of an untrusted error message."""
     text = str(value or "").lower()[:8192]
+    # Many pinned apps drop the connection without a TLS alert. Checked first
+    # because the message embeds a host name that could match a later pattern.
+    if "client disconnected during the handshake" in text:
+        return "client_disconnected"
     if "quic_cert_root_not_known" in text:
         return "quic_untrusted_root"
     # QUIC CRYPTO_ERROR is 0x100 + TLS alert. mitmproxy 12.2.3 serializes

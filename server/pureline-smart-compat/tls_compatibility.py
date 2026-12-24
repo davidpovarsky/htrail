@@ -1,13 +1,15 @@
 """Central, reviewed TLS compatibility policy and dynamic adaptive cache.
 
 No browsing records are written to disk. Opaque routing is deliberately not a
-content verdict. Only exact, configured host names, original TCP/443 TLS
-ClientHello and a current public DNS binding can qualify. Failures never
-authorize an unknown destination, and unverified external sources can never
-modify policy automatically.
+content verdict. Only configured host names or reviewed domain suffixes, original
+TCP/443 TLS ClientHello and a current public DNS binding can qualify. Failures
+never authorize an unknown destination, and unverified external sources can never
+modify policy automatically. The Cloudflare "Do Not Inspect" snapshot is reviewed,
+ships inside the release and can only add adaptive entries: such a host is still
+inspected until this device's own app rejects the certificate.
 """
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 import ipaddress
 import json
@@ -24,14 +26,32 @@ HOST_RE = re.compile(
 )
 SERVICE_ID_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?\Z")
 MODES = frozenset(("opaque", "adaptive", "inspect", "deny"))
-REASONS = frozenset(("unknown_ca", "certificate_rejected"))
-MAX_HOSTS = 128
-MAX_SERVICES = 32
-MAX_POLICY_BYTES = 65536
+# A silent disconnect is weaker evidence than a TLS alert (browsers also drop
+# spare connections), so it needs more repeats and no earlier success.
+DISCONNECT = "client_disconnected"
+FAILURES_REQUIRED = {"unknown_ca": 2, "certificate_rejected": 2, DISCONNECT: 3}
+MAX_HOSTS = 1024
+MAX_SERVICES = 64
+MAX_POLICY_BYTES = 131072
 MAX_CACHE = 512
+MAX_OBSERVED = 1024
+MAX_ADDRESSES = 32
+MAX_RESOLVE_QUEUE = 64
 FAIL_WINDOW = 120
-CACHE_TTL = 600
+# A day, so a pinned app does not have to fail again after every short pause.
+CACHE_TTL = 86400
+SUCCESS_TTL = 86400
 DNS_TTL = 180
+# iOS may keep using an address well after its DNS answer.
+OBSERVED_TTL = 3600
+# Shared hosting: a suffix rule here would cover unrelated sites and images.
+SHARED_DOMAINS = frozenset((
+    "akadns.net", "akamai.net", "akamaiedge.net", "akamaihd.net", "amazonaws.com",
+    "appspot.com", "azureedge.net", "azurefd.net", "cloudflare.com", "cloudfront.net",
+    "edgekey.net", "fastly.net", "ggpht.com", "google.com", "googleapis.com",
+    "googleusercontent.com", "googlevideo.com", "gstatic.com", "imgix.net",
+    "trafficmanager.net", "windows.net", "co.uk", "com.au", "co.il", "co.jp", "com.br",
+))
 
 
 def host_name(value):
@@ -65,9 +85,18 @@ class Policy:
     rules: dict
     source: str = ""
     service_ids: tuple = ()
+    suffixes: dict = field(default_factory=dict)
 
     def mode(self, host):
-        return self.rules.get(host_name(host), "inspect")
+        name = host_name(host)
+        if name in self.rules:
+            return self.rules[name]
+        # The most specific reviewed suffix wins, on whole labels only.
+        while name:
+            if name in self.suffixes:
+                return self.suffixes[name]
+            name = name.partition(".")[2]
+        return "inspect"
 
     @property
     def route_hosts(self):
@@ -84,11 +113,18 @@ class Policy:
 
     @property
     def counts(self):
-        return {m: sum(v == m for v in self.rules.values()) for m in sorted(MODES)}
+        return {m: sum(v == m for r in (self.rules, self.suffixes) for v in r.values())
+                for m in sorted(MODES)}
+
+
+def suffix_name(value):
+    if not value or host_name(value) != value or value in SHARED_DOMAINS:
+        raise ValueError("reviewed non-shared domain suffix required")
+    return value
 
 
 def parse_policy(data):
-    if not isinstance(data, dict) or data.get("schema") != 2 or type(data.get("revision")) is not int or data["revision"] < 1:
+    if not isinstance(data, dict) or data.get("schema") not in (2, 3) or type(data.get("revision")) is not int or data["revision"] < 1:
         raise ValueError("invalid compatibility policy version")
     source = data.get("source")
     if not isinstance(source, str) or not source.strip() or len(source) > 512:
@@ -97,6 +133,7 @@ def parse_policy(data):
     if not isinstance(groups, list) or not 1 <= len(groups) <= MAX_SERVICES:
         raise ValueError("invalid services")
     rules = {}
+    suffixes = {}
     seen_services = []
     seen_service_set = set()
     for group in groups:
@@ -113,16 +150,45 @@ def parse_policy(data):
         for row in group_rules:
             if not isinstance(row, dict) or row.get("mode") not in MODES:
                 raise ValueError("invalid mode")
+            if "suffix" in row:
+                if data["schema"] < 3 or "host" in row or row["suffix"] in suffixes:
+                    raise ValueError("unique schema 3 suffix required")
+                suffixes[suffix_name(row["suffix"])] = row["mode"]
+                continue
             h = row.get("host")
             if not h or host_name(h) != h or h in rules:
                 raise ValueError("exact unique hostname required")
             rules[h] = row["mode"]
-    if len(rules) > MAX_HOSTS:
+    if len(rules) + len(suffixes) > MAX_HOSTS:
         raise ValueError("too many hosts")
-    return Policy(data["revision"], rules, source=source.strip(), service_ids=tuple(seen_services))
+    return Policy(data["revision"], rules, source=source.strip(),
+                  service_ids=tuple(seen_services), suffixes=suffixes)
 
 
-def read_policy(path, root_owned=False):
+def merge_catalog(policy, data):
+    """Add the reviewed Cloudflare snapshot. It can only ever add adaptive rules."""
+    if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("apps"), list):
+        raise ValueError("invalid compatibility catalog")
+    suffixes = dict(policy.suffixes)
+    for app in data["apps"]:
+        if not isinstance(app, dict) or type(app.get("id")) is not int or not app.get("domains"):
+            raise ValueError("invalid catalog application")
+        for domain in app["domains"]:
+            suffix_name(domain)
+            # The curated file wins, so the catalog cannot loosen or tighten it.
+            if policy.mode(domain) == "inspect":
+                suffixes.setdefault(domain, "adaptive")
+    if len(policy.rules) + len(suffixes) > MAX_HOSTS:
+        raise ValueError("too many hosts")
+    return replace(policy, suffixes=suffixes)
+
+
+def read_policy(path, root_owned=False, catalog=None):
+    policy = parse_policy(read_json(path, root_owned))
+    return policy if catalog is None else merge_catalog(policy, read_json(catalog, root_owned))
+
+
+def read_json(path, root_owned=False):
     path = Path(path)
     if root_owned:
         parent = path.parent
@@ -139,25 +205,30 @@ def read_policy(path, root_owned=False):
             raw = f.read(MAX_POLICY_BYTES + 1)
         if len(raw) > MAX_POLICY_BYTES:
             raise ValueError("oversized policy")
-        return parse_policy(json.loads(raw))
+        return json.loads(raw)
     finally:
         os.close(fd)
 
 
 class TLSCompatibility:
-    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False):
+    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None):
         self.config_path = Path(config)
+        self.catalog_path = Path(catalog) if catalog else None
         self.clock = clock
         self.resolve = resolver or self.system_resolve
-        self.policy = read_policy(self.config_path, root_owned=root_owned)
+        self.policy = read_policy(self.config_path, root_owned=root_owned, catalog=self.catalog_path)
         self.previous_policy = None
         self.lock = threading.RLock()
         self.addresses = {}
         self.pending = OrderedDict()
         self.cache = OrderedDict()
+        self.succeeded = OrderedDict()
+        self.observed = OrderedDict()
+        self.resolve_queue = OrderedDict()
         self.stop_event = threading.Event()
         self.wakeup = threading.Event()
         self.worker = None
+        self.refresh_due = False
 
     @staticmethod
     def system_resolve(host):
@@ -166,6 +237,51 @@ class TLSCompatibility:
     @property
     def patterns(self):
         return self.policy.patterns
+
+    def observe(self, host, addresses):
+        """Remember a server-side DNS answer for a listed name (memory only)."""
+        host = host_name(host)
+        ips = [ip for x in addresses if (ip := public_ip(x)) is not None]
+        with self.lock:
+            if not ips or self.policy.mode(host) not in ("opaque", "adaptive"):
+                return False
+            now = self.clock()
+            expires, known = self.observed.pop(host, (0, ()))
+            # CDNs rotate answers: keep the recent ones too, newest first.
+            merged = dict.fromkeys(ips + (list(known) if expires > now else []))
+            self.observed[host] = (now + OBSERVED_TTL, tuple(merged)[:MAX_ADDRESSES])
+            while len(self.observed) > MAX_OBSERVED:
+                self.observed.popitem(last=False)
+            return True
+
+    def request_resolve(self, host):
+        """Resolve a listed name in the background; never blocks the proxy."""
+        host = host_name(host)
+        with self.lock:
+            if (self.policy.mode(host) not in ("opaque", "adaptive")
+                    or len(self.resolve_queue) >= MAX_RESOLVE_QUEUE):
+                return
+            self.resolve_queue[host] = True
+        self.wakeup.set()
+
+    def resolve_requested(self):
+        while not self.stop_event.is_set():
+            with self.lock:
+                if not self.resolve_queue:
+                    return
+                host, _ = self.resolve_queue.popitem(last=False)
+            try:
+                self.observe(host, self.resolve(host))
+            except (OSError, ValueError, TypeError):
+                pass
+
+    def bound_addresses(self, host):
+        now = self.clock()
+        ips = set()
+        for expires, known in (self.addresses.get(host, (0, ())), self.observed.get(host, (0, ()))):
+            if expires > now:
+                ips.update(known)
+        return ips
 
     def refresh(self):
         policy = self.policy
@@ -192,11 +308,16 @@ class TLSCompatibility:
         self.refresh()
 
         def loop():
+            refreshed = time.monotonic()
             while not self.stop_event.is_set():
                 self.wakeup.wait(30)
                 self.wakeup.clear()
-                if not self.stop_event.is_set():
+                self.resolve_requested()
+                if not self.stop_event.is_set() and (
+                        self.refresh_due or time.monotonic() - refreshed >= 30):
+                    self.refresh_due = False
                     self.refresh()
+                    refreshed = time.monotonic()
 
         self.worker = threading.Thread(target=loop, daemon=True, name="pureline-compatibility-dns")
         self.worker.start()
@@ -215,13 +336,16 @@ class TLSCompatibility:
             self.policy = policy
             self.pending.clear()
             self.cache.clear()
+            self.succeeded.clear()
+            self.observed.clear()
             self.addresses = {h: v for h, v in self.addresses.items() if h in policy.dns_hosts}
+        self.refresh_due = True
         self.wakeup.set()
         return True
 
     def reload_from_file(self, path=None, root_owned=True):
         """Reload a reviewed local policy file. Never accepts unverified external sources."""
-        new_policy = read_policy(path or self.config_path, root_owned=root_owned)
+        new_policy = read_policy(path or self.config_path, root_owned=root_owned, catalog=self.catalog_path)
         return self.install(new_policy)
 
     def rollback(self):
@@ -232,7 +356,10 @@ class TLSCompatibility:
             self.policy, self.previous_policy = self.previous_policy, None
             self.pending.clear()
             self.cache.clear()
+            self.succeeded.clear()
+            self.observed.clear()
             self.addresses = {h: v for h, v in self.addresses.items() if h in self.policy.dns_hosts}
+        self.refresh_due = True
         self.wakeup.set()
         return True
 
@@ -257,6 +384,9 @@ class TLSCompatibility:
         for k, v in list(self.cache.items()):
             if v <= now:
                 self.cache.pop(k, None)
+        for k, v in list(self.succeeded.items()):
+            if v <= now:
+                self.succeeded.pop(k, None)
 
     def target_key(self, context, host):
         """Validate destination and return an ephemeral per-client key."""
@@ -267,11 +397,9 @@ class TLSCompatibility:
             mode = self.policy.mode(host)
             if mode not in ("opaque", "adaptive"):
                 return None
-            now = self.clock()
-            entry = self.addresses.get(host)
-            if not entry or entry[0] <= now or not entry[1]:
+            ips = self.bound_addresses(host)
+            if not ips:
                 return None
-            ips = entry[1]
             dst = server.address[0].lower().rstrip(".")
             if dst != host and public_ip(dst) not in ips:
                 return None
@@ -283,7 +411,9 @@ class TLSCompatibility:
                 return None
             # Scope adaptive decisions to the current device source and destination.
             source = str(ipaddress.ip_address(client_peer[0]))
-            return (host, dst, source)
+            # The address is checked above on every connection, not stored in the
+            # key: CDNs rotate addresses and each one would need new failures.
+            return (host, source)
         except (ValueError, TypeError, AttributeError, IndexError):
             return None
 
@@ -296,7 +426,10 @@ class TLSCompatibility:
                 return "inspect"
             key = self.target_key(context, host)
             if key is None:
-                return "deny"
+                self.request_resolve(host)
+                # Inspecting an adaptive host is the strict choice; blocking it
+                # would only break a listed site after a DNS change.
+                return "deny" if mode == "opaque" else "inspect"
             if mode == "opaque":
                 return "opaque"
             self.prune()
@@ -306,8 +439,8 @@ class TLSCompatibility:
             return "inspect"
 
     def failure(self, data, category):
-        # Only actual downstream certificate alerts, never timeouts or upstream errors.
-        if category not in REASONS:
+        # Only downstream certificate rejections, never timeouts or upstream errors.
+        if category not in FAILURES_REQUIRED:
             return False
         conn, context = data.conn, data.context
         if conn is not context.client or getattr(data, "is_dtls", False) or getattr(conn, "tls_established", False):
@@ -322,6 +455,8 @@ class TLSCompatibility:
             self.prune()
             if key in self.cache:
                 return False
+            if category == DISCONNECT and key in self.succeeded:
+                return False
             now = self.clock()
             cid = str(getattr(conn, "id", ""))
             if not cid:
@@ -330,7 +465,7 @@ class TLSCompatibility:
             if cid in ids:
                 return False
             ids = ids + (cid,)
-            if len(ids) >= 2:
+            if len(ids) >= FAILURES_REQUIRED[category]:
                 self.pending.pop(key, None)
                 self.cache[key] = now + CACHE_TTL
                 self.cache.move_to_end(key)
@@ -350,15 +485,20 @@ class TLSCompatibility:
             key = self.target_key(context, host)
             if key is not None:
                 self.pending.pop(key, None)
+                self.succeeded.pop(key, None)
+                self.succeeded[key] = self.clock() + SUCCESS_TTL
+                while len(self.succeeded) > MAX_CACHE:
+                    self.succeeded.popitem(last=False)
 
 
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "tls-compatibility.json"
-    pol = read_policy(target)
+    catalog = target.parent / "cloudflare-do-not-inspect.json"
+    pol = read_policy(target, catalog=catalog if catalog.exists() else None)
     print(json.dumps({
         "valid": True,
         "revision": pol.revision,
         "services": list(pol.service_ids),
         "counts": pol.counts,
-        "total_hosts": len(pol.rules),
+        "total_hosts": len(pol.rules) + len(pol.suffixes),
     }, sort_keys=True))

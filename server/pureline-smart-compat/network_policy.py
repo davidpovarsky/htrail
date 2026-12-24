@@ -10,13 +10,15 @@ TLS compatibility routing is separated cleanly from content inspection:
   only when SNI and current public DNS bindings match.
 - `adaptive` hosts are inspected by default; only repeated downstream client
   certificate rejections (`unknown_ca` / `certificate_rejected`) promote a
-  per-device ephemeral cache entry.
+  per-device ephemeral cache entry. The host list includes Cloudflare's
+  reviewed "Do Not Inspect" applications; that catalog alone exempts nothing.
 - `deny` hosts are explicitly blocked before forwarding.
 - Unknown destinations are never authorized by failures.
 """
 from collections import Counter
 import hashlib
 import importlib.metadata
+import ipaddress
 import os
 from pathlib import Path
 import struct
@@ -30,6 +32,8 @@ from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
 from tls_compatibility import TLSCompatibility, host_name
 from transport_diagnostics_v3 import error_category
+
+TUNNEL_DNS = ("10.0.0.53", 53)
 
 EXPECTED_SOURCES = {
     "addons/next_layer.py": "b1d73d92b4c43c93956131bbf0ef0c05a36b668809dbe5035d76a9421394530d",
@@ -63,7 +67,8 @@ class PurelineNetworkPolicy:
     def __init__(self, policy_path=None):
         self.counts = Counter()
         self.tls_compat = TLSCompatibility(
-            Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json"
+            Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json",
+            catalog=None if policy_path else Path(__file__).resolve().parent / "cloudflare-do-not-inspect.json",
         )
 
     def load(self, loader):
@@ -178,10 +183,30 @@ class PurelineNetworkPolicy:
             # RFC7838. Omitting the header alone does not clear old cache state.
             flow.response.headers["Alt-Svc"] = "clear"
 
+    def _observe_dns(self, flow):
+        """Bind listed names to addresses the server itself just resolved."""
+        question = getattr(flow.request, "question", None)
+        if question is None or question.type not in (types.A, types.AAAA):
+            return
+        # Only the tunnel's own resolver is trusted. An answer from a resolver
+        # chosen on the device could bind an approved name to any address.
+        if getattr(flow.server_conn, "address", None) == TUNNEL_DNS:
+            addresses = []
+            for record in flow.response.answers:
+                if record.type in (types.A, types.AAAA):
+                    try:
+                        addresses.append(str(ipaddress.ip_address(record.data)))
+                    except ValueError:
+                        pass
+            self.tls_compat.observe(question.name, addresses)
+        else:
+            self.tls_compat.request_resolve(question.name)
+
     def dns_response(self, flow):
         response = flow.response
         if response is None:
             return
+        self._observe_dns(flow)
         changed = False
         https_seen = False
         for field in ("answers", "additionals"):

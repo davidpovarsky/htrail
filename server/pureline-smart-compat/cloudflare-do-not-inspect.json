@@ -1,0 +1,623 @@
+{
+ "schema": 1,
+ "source": "Cloudflare Resource Library, applications marked Do Not Inspect",
+ "generated": "2026-12-24",
+ "apps": [
+  {
+   "id": 648,
+   "name": "Kolide",
+   "domains": [
+    "k2device.kolide.com"
+   ]
+  },
+  {
+   "id": 649,
+   "name": "Notion",
+   "domains": [
+    "notion.com",
+    "www.notion.so"
+   ]
+  },
+  {
+   "id": 650,
+   "name": "Southwest Mobile App",
+   "domains": [
+    "mobile.southwest.com",
+    "smetrics.southwest.com"
+   ]
+  },
+  {
+   "id": 651,
+   "name": "Adobe Sign",
+   "domains": [
+    "adobesign.com",
+    "adobesigncdn.com",
+    "documentcloud.adobe.com",
+    "echocdn.com",
+    "echosign.com"
+   ]
+  },
+  {
+   "id": 654,
+   "name": "Amazon Alexa",
+   "domains": [
+    "latinum.amazon.com"
+   ]
+  },
+  {
+   "id": 655,
+   "name": "Amazon Echo",
+   "domains": [
+    "pindorama.amazon.com"
+   ]
+  },
+  {
+   "id": 657,
+   "name": "Apple",
+   "domains": [
+    "account.apple.com",
+    "aidc.apple.com",
+    "albert.apple.com",
+    "api.edu.apple.com",
+    "api.ent.apple.com",
+    "appattest.apple.com",
+    "appldnld.apple.com",
+    "apple-relay.apple.com",
+    "appleid.apple.com",
+    "audiocontentdownload.apple.com",
+    "axm-adm-enroll.apple.com",
+    "axm-adm-mdm.apple.com",
+    "axm-adm-scep.apple.com",
+    "axm-app.apple.com",
+    "bpapi.apple.com",
+    "business.apple.com",
+    "captive.apple.com",
+    "certs.apple.com",
+    "cl1.apple.com",
+    "cl2.apple.com",
+    "cl3.apple.com",
+    "cl4.apple.com",
+    "cl5.apple.com",
+    "clientflow.apple.com",
+    "configuration.apple.com",
+    "crl.apple.com",
+    "cssubmissions.apple.com",
+    "deviceenrollment.apple.com",
+    "deviceservices-external.apple.com",
+    "diagassets.apple.com",
+    "doh.dns.apple.com",
+    "download.developer.apple.com",
+    "ecommerce2.apple.com",
+    "ess.apple.com",
+    "experiments.apple.com",
+    "exposure-notification.apple.com",
+    "fba.apple.com",
+    "fpservices-prod1.apple.com",
+    "gateway.icloud.com",
+    "gc.apple.com",
+    "gdmf-ados.apple.com",
+    "gdmf.apple.com",
+    "gg.apple.com",
+    "gil.apple.com",
+    "gnf-mdn.apple.com",
+    "gnf-mr.apple.com",
+    "gs-loc.apple.com",
+    "gs.apple.com",
+    "gsa.apple.com",
+    "gsas.apple.com",
+    "gsra.apple.com",
+    "guzzoni.apple.com",
+    "humb.apple.com",
+    "icloud.apple.com",
+    "identity.apple.com",
+    "idmsa.apple.com",
+    "idv-prod1.apple.com",
+    "ig.apple.com",
+    "init-kt.apple.com",
+    "ipcdn.apple.com",
+    "iphone-ld.apple.com",
+    "iphonesubmissions.apple.com",
+    "iprofiles.apple.com",
+    "iwork.apple.com",
+    "kt-prod.apple.com",
+    "lcdn-locator.apple.com",
+    "lcdn-registration.apple.com",
+    "ls.apple.com",
+    "mask-api.icloud.com",
+    "mask-h2.icloud.com",
+    "mask.icloud.com",
+    "mdmenrollment.apple.com",
+    "mesu.apple.com",
+    "metrics.icloud.com",
+    "nc-pod2-smp-device.apple.com",
+    "nc-pod4-smp-device.apple.com",
+    "news-assets.apple.com",
+    "news-edge.apple.com",
+    "ocsp.apple.com",
+    "ocsp2.apple.com",
+    "oscdn.apple.com",
+    "osrecovery.apple.com",
+    "p303-fmip.icloud.com",
+    "p46-fmip.icloud.com",
+    "pancake.apple.com",
+    "pba.apple.com",
+    "pcr.apple.com",
+    "phobos.apple.com",
+    "phonesubmissions.apple.com",
+    "playgrounds-assets-cdn.apple.com",
+    "playgrounds-cdn.apple.com",
+    "pos-device.apple.com",
+    "ppq.apple.com",
+    "provider-api.health.apple.com",
+    "push.apple.com",
+    "radarsubmissions.apple.com",
+    "school.apple.com",
+    "securemetrics.apple.com",
+    "sequoia.apple.com",
+    "serverstatus.apple.com",
+    "setup.icloud.com",
+    "skl.apple.com",
+    "smoot.apple.com",
+    "smp-device-content.apple.com",
+    "smp-device.apple.com",
+    "smp-paymentservices.apple.com",
+    "sq-device.apple.com",
+    "static.ips.apple.com",
+    "statici.icloud.com",
+    "stocks-data-service.apple.com",
+    "suconfig.apple.com",
+    "swallow.apple.com",
+    "swcdn.apple.com",
+    "swdist.apple.com",
+    "swdownload.apple.com",
+    "swscan.apple.com",
+    "sylvan.apple.com",
+    "tbsc.apple.com",
+    "time-ios.apple.com",
+    "time-macos.apple.com",
+    "time.apple.com",
+    "valid.apple.com",
+    "weather-data.apple.com",
+    "wkms-public.apple.com",
+    "wps.apple.com",
+    "ws-ee-maidsvc.icloud.com",
+    "www.apple.com",
+    "xp-cdn.apple.com",
+    "xp.apple.com"
+   ]
+  },
+  {
+   "id": 665,
+   "name": "DocHub",
+   "domains": [
+    "dochub.com"
+   ]
+  },
+  {
+   "id": 667,
+   "name": "Evernote",
+   "domains": [
+    "announce.evernote.com",
+    "cd1.evernote.com",
+    "www.evernote.com"
+   ]
+  },
+  {
+   "id": 672,
+   "name": "GoTo Meeting",
+   "domains": [
+    "accounts.logme.in",
+    "app.goto.com",
+    "cdngetgo.com",
+    "getgo.com",
+    "getgocdn.com",
+    "getgoservices.com",
+    "getgoservices.net",
+    "goto-rtc.com",
+    "gotomeet.at",
+    "gotomeet.me",
+    "gotomeeting.com",
+    "gotoroom.com",
+    "gotostage.com",
+    "gototraining.com",
+    "gotowebinar.com",
+    "joingotomeeting.com",
+    "jointraining.com",
+    "joinwebinar.com",
+    "logmein.com",
+    "logmein.eu",
+    "logmeininc.com",
+    "meet.goto.com",
+    "openvoice.com",
+    "webinar.com"
+   ]
+  },
+  {
+   "id": 681,
+   "name": "Monday",
+   "domains": [
+    "api.monday.com"
+   ]
+  },
+  {
+   "id": 682,
+   "name": "Nest",
+   "domains": [
+    "home.nest.com",
+    "production.nest.com"
+   ]
+  },
+  {
+   "id": 683,
+   "name": "Okta",
+   "domains": [
+    "okta-emea.com",
+    "okta-gov.com",
+    "okta.com",
+    "okta.mil",
+    "oktacdn.com",
+    "oktapreview.com"
+   ]
+  },
+  {
+   "id": 685,
+   "name": "PayPal",
+   "domains": [
+    "api-m.paypal.com"
+   ]
+  },
+  {
+   "id": 694,
+   "name": "Sonos",
+   "domains": [
+    "ws.sonos.com"
+   ]
+  },
+  {
+   "id": 697,
+   "name": "Squareup",
+   "domains": [
+    "api.squareup.com"
+   ]
+  },
+  {
+   "id": 698,
+   "name": "SurveyMonkey",
+   "domains": [
+    "logentries.com",
+    "mobile.surveymonkey.com"
+   ]
+  },
+  {
+   "id": 699,
+   "name": "Tesla Car App",
+   "domains": [
+    "owner-api.teslamotors.com"
+   ]
+  },
+  {
+   "id": 702,
+   "name": "USAA Mobile App",
+   "domains": [
+    "usaa.com"
+   ]
+  },
+  {
+   "id": 706,
+   "name": "Wells Fargo Mobile App",
+   "domains": [
+    "wellsfargo.com"
+   ]
+  },
+  {
+   "id": 710,
+   "name": "Zoom",
+   "domains": [
+    "zoom.us",
+    "zoomgov.com"
+   ]
+  },
+  {
+   "id": 735,
+   "name": "Duo",
+   "domains": [
+    "duosecurity.com"
+   ]
+  },
+  {
+   "id": 742,
+   "name": "Stripe",
+   "domains": [
+    "q.stripe.com",
+    "stripecdn.com"
+   ]
+  },
+  {
+   "id": 756,
+   "name": "Grab",
+   "domains": [
+    "gundam.grabtaxi.com",
+    "p.grabtaxi.com"
+   ]
+  },
+  {
+   "id": 762,
+   "name": "Swiggy",
+   "domains": [
+    "pos.swiggy.com"
+   ]
+  },
+  {
+   "id": 763,
+   "name": "Zomato",
+   "domains": [
+    "api.zomato.com"
+   ]
+  },
+  {
+   "id": 778,
+   "name": "American Express",
+   "domains": [
+    "americanexpress.com"
+   ]
+  },
+  {
+   "id": 779,
+   "name": "HSBC",
+   "domains": [
+    "hsbc.com"
+   ]
+  },
+  {
+   "id": 780,
+   "name": "Monzo",
+   "domains": [
+    "monzo.com",
+    "monzo.me"
+   ]
+  },
+  {
+   "id": 781,
+   "name": "NatWest",
+   "domains": [
+    "natwest.com"
+   ]
+  },
+  {
+   "id": 782,
+   "name": "Revolut",
+   "domains": [
+    "revolut.com"
+   ]
+  },
+  {
+   "id": 783,
+   "name": "Acorns",
+   "domains": [
+    "acorns.com"
+   ]
+  },
+  {
+   "id": 784,
+   "name": "ActivoBank",
+   "domains": [
+    "activobank.pt"
+   ]
+  },
+  {
+   "id": 785,
+   "name": "Bank of America",
+   "domains": [
+    "bankofamerica.com"
+   ]
+  },
+  {
+   "id": 786,
+   "name": "Chase Bank",
+   "domains": [
+    "chase.com"
+   ]
+  },
+  {
+   "id": 787,
+   "name": "Coinbase",
+   "domains": [
+    "coinbase.com"
+   ]
+  },
+  {
+   "id": 788,
+   "name": "ETRADE",
+   "domains": [
+    "etrade.com",
+    "etrade.net"
+   ]
+  },
+  {
+   "id": 789,
+   "name": "Fidelity",
+   "domains": [
+    "fidelity.com"
+   ]
+  },
+  {
+   "id": 790,
+   "name": "MB Way",
+   "domains": [
+    "mbway.pt"
+   ]
+  },
+  {
+   "id": 791,
+   "name": "N26",
+   "domains": [
+    "n26.com"
+   ]
+  },
+  {
+   "id": 792,
+   "name": "Novo Banco",
+   "domains": [
+    "novobanco.pt"
+   ]
+  },
+  {
+   "id": 793,
+   "name": "Robinhood",
+   "domains": [
+    "robinhood.com"
+   ]
+  },
+  {
+   "id": 794,
+   "name": "Santander",
+   "domains": [
+    "santander.com"
+   ]
+  },
+  {
+   "id": 795,
+   "name": "Schwab",
+   "domains": [
+    "schwab.com"
+   ]
+  },
+  {
+   "id": 796,
+   "name": "Titan",
+   "domains": [
+    "titanvest.com"
+   ]
+  },
+  {
+   "id": 797,
+   "name": "Vanguard",
+   "domains": [
+    "vanguard.com"
+   ]
+  },
+  {
+   "id": 798,
+   "name": "Wealthfront",
+   "domains": [
+    "wealthfront.com"
+   ]
+  },
+  {
+   "id": 821,
+   "name": "Uber",
+   "domains": [
+    "cn-dc1.oojoovae.org",
+    "cn-dc1.uber.com",
+    "cn-geo1.uber.com",
+    "cn-phx2.cfe.uber.com",
+    "cn-phx2.uber.com",
+    "csp.uber.com",
+    "eos-webview.uber.com",
+    "www.ubereats.com"
+   ]
+  },
+  {
+   "id": 1073,
+   "name": "Ring",
+   "domains": [
+    "ring.com",
+    "ring.devices.a2z.com",
+    "rings.solutions"
+   ]
+  },
+  {
+   "id": 1322,
+   "name": "MyQ",
+   "domains": [
+    "partner-identity.myq-cloud.com"
+   ]
+  },
+  {
+   "id": 1862,
+   "name": "ChatGPT",
+   "domains": [
+    "app.launchdarkly.com",
+    "browser-intake-datadog.hq.com",
+    "cdn.auth0.com",
+    "cdn.workos.com",
+    "chatgpt.com",
+    "clientstream.launchdarkly.com",
+    "ct.sendgrid.net",
+    "events.launchdarkly.com",
+    "featureassets.org",
+    "featuregates.org",
+    "featuresgate.org",
+    "forwarder.workos.com",
+    "images.workoscdn.com",
+    "ingest.sentry.io",
+    "intercom.io",
+    "intercomcdn.com",
+    "js.stripe.com",
+    "oaistatic.com",
+    "oaiusercontent.com",
+    "openai.azure.com",
+    "openai.com",
+    "openaiapis.com",
+    "prodregistryv2.org",
+    "rum.browser-intake-datadoghq.com",
+    "setup.workos.com",
+    "statsig.com",
+    "statsigapi.net"
+   ]
+  },
+  {
+   "id": 1914,
+   "name": "CapitalOne",
+   "domains": [
+    "app-analytics-services.com",
+    "capitalone-resources.digital-cloud.medallia.com",
+    "capitalone.md-apis.medallia.com",
+    "config.sdk.kochava.com",
+    "ecm.capitalone.com",
+    "fastly-mobile-collector.newrelic.com",
+    "firebase-settings.crashlytics.com",
+    "m-mobile.cf8e40b84d.capitalonegslbex.com",
+    "m.capitalone.com",
+    "mobile-collector.newrelic.com",
+    "potomac-clickstream.capitalone.com",
+    "prod.lb.sc4.medallia.com",
+    "restricted.sdk.kochava.com"
+   ]
+  },
+  {
+   "id": 2378,
+   "name": "CommBank",
+   "domains": [
+    "cba.data.adobedc.net",
+    "me.apple-dns.net"
+   ]
+  },
+  {
+   "id": 2421,
+   "name": "Barclays",
+   "domains": [
+    "barclays.com",
+    "barx.com",
+    "home.barclays",
+    "live.barcap.com",
+    "rum.hlx.page"
+   ]
+  },
+  {
+   "id": 3111,
+   "name": "Ramp",
+   "domains": [
+    "ramp.com",
+    "rampgov.com"
+   ]
+  },
+  {
+   "id": 3114,
+   "name": "Navan",
+   "domains": [
+    "navan.com"
+   ]
+  }
+ ]
+}

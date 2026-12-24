@@ -8,6 +8,7 @@ max_parallel_images = 4
 max_queued_images = 16
 max_body_bytes = 4194304
 request_timeout_seconds = 24
+image_inspection_timeout_seconds = 55
 fail_action = "replace"
 ignore_hosts = []
 
@@ -38,12 +39,12 @@ path = "/srv/pureline-poc/models/runtime-manifest-fully-official.json"
 [cache]
 enabled = true
 memory_entries = 256
-sqlite_path = "/srv/pureline-poc/cache/20261206-v6-smart-compat/decisions.sqlite3"
+sqlite_path = "/srv/pureline-poc/cache/20261224-v6-cold-start-catalog/decisions.sqlite3"
 ttl_seconds = 86400
 
 [diagnostics]
 enabled = true
-directory = "/srv/pureline-poc/diagnostics/20261206-v6-smart-compat"
+directory = "/srv/pureline-poc/diagnostics/20261224-v6-cold-start-catalog"
 store_urls = false
 store_image_bytes = false
 store_crops = false

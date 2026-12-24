@@ -21,6 +21,13 @@ DEADLINE_SECONDS=22.0
 HARD_RPC_SECONDS=36.0
 STARTUP_SECONDS=115.0
 HARD_STARTUP_SECONDS=128.0
+# Must stay below scaledown_window: after this idle time the GPU may be gone,
+# so readiness is awaited on its own clock before any image deadline starts.
+WARM_IDLE_SECONDS=35.0
+# How long one image may wait here, cold start included. Browsers abandon an
+# image after about 60 s, so the relay answers before that.
+JOB_SECONDS=52.0
+SLOT_WAIT_SECONDS=5.0
 GPU=modal.Cls.from_name(NAME,"PurelineGPU").with_options(region="eu",routing_region="eu-west",max_containers=1,scaledown_window=45)()
 SLOTS=threading.BoundedSemaphore(4)
 
@@ -68,19 +75,48 @@ class Job:
     created:float
     future:Future
 
+WARM=object()
+
 class Batcher:
     """One bounded outstanding RPC, short coalescing window, per-input expiry."""
-    def __init__(self,remote,window=.012):
+    def __init__(self,remote,ready=None,window=.012):
         self.remote=remote
+        self.ready=ready
+        self.warming=False
+        self.warm_queued=False
+        self.last_ok=time.monotonic()
         self.window=window
         self.q=queue.Queue(maxsize=16)
         self.last_start=0.0
         self.thread=threading.Thread(target=self.run,daemon=True)
         self.thread.start()
     def healthy(self):
-        return self.thread.is_alive() and (not self.last_start or time.monotonic()-self.last_start<HARD_RPC_SECONDS)
+        limit=HARD_STARTUP_SECONDS if self.warming else HARD_RPC_SECONDS
+        started=self.last_start
+        return self.thread.is_alive() and (not started or time.monotonic()-started<limit)
+    def cold(self):
+        return self.ready is not None and time.monotonic()-self.last_ok>=WARM_IDLE_SECONDS
+    def prewarm(self):
+        """Start loading the GPU for a page that is only now opening."""
+        if self.warm_queued or self.warming or not self.cold():return False
+        self.warm_queued=True
+        try:self.q.put_nowait(WARM)
+        except queue.Full:
+            self.warm_queued=False
+            return False
+        return True
+    def warm(self):
+        started=time.monotonic()
+        self.warming=True
+        self.last_start=started
+        try:
+            self.ready()
+            self.last_ok=time.monotonic()
+        finally:
+            self.last_start=0.0
+            self.warming=False
     def submit(self,body,mime):
-        j=Job(body,mime,time.time()+DEADLINE_SECONDS,time.monotonic(),Future())
+        j=Job(body,mime,time.time()+JOB_SECONDS,time.monotonic(),Future())
         self.q.put_nowait(j)
         try:return j.future.result(timeout=max(0,j.expires-time.time()))
         except FutureTimeout:
@@ -91,15 +127,31 @@ class Batcher:
         while True:
             first=carry or self.q.get()
             carry=None
+            if first is WARM:
+                try:
+                    if self.cold():self.warm()
+                except Exception as e:emit("warm_error",reason=type(e).__name__)
+                finally:self.warm_queued=False
+                continue
             jobs=[first];size=len(first.body);until=time.monotonic()+self.window
             while len(jobs)<MAX_BATCH_ITEMS:
                 remaining=until-time.monotonic()
                 if remaining<=0:break
                 try:j=self.q.get(timeout=remaining)
                 except queue.Empty:break
+                if j is WARM:
+                    self.warm_queued=False
+                    continue
                 if size+len(j.body)>min(MAX_BATCH_BYTES,TARGET_INLINE_BYTES):
                     carry=j;break
                 jobs.append(j);size+=len(j.body)
+            if self.cold():
+                try:self.warm()
+                except Exception as e:
+                    emit("warm_error",reason=type(e).__name__)
+                    for j in jobs:
+                        if j.future.set_running_or_notify_cancel():j.future.set_exception(ValueError("remote unavailable"))
+                    continue
             eligible=[]
             for j in jobs:
                 if j.expires<=time.time():
@@ -110,12 +162,16 @@ class Batcher:
             started=time.monotonic()
             self.last_start=started
             try:
-                remaining=min(j.expires-time.time() for j in eligible)
-                res=direct_with_deadline(self.remote, ([(j.body,j.mime,j.expires) for j in eligible],),
-                                         time.monotonic()+min(DEADLINE_SECONDS,remaining))
+                # The GPU worker refuses deadlines more than 35 s ahead, so it
+                # gets the short inspection limit, never the full waiting time.
+                remaining=min(DEADLINE_SECONDS,min(j.expires-time.time() for j in eligible))
+                expires=time.time()+remaining
+                res=direct_with_deadline(self.remote, ([(j.body,j.mime,expires) for j in eligible],),
+                                         time.monotonic()+remaining)
                 rpc_ms=round((time.monotonic()-started)*1000,2)
                 rows=res.get("rows") if isinstance(res,dict) and res.get("backend")==BACKEND else None
                 if not isinstance(rows,list) or len(rows)!=len(eligible):raise ValueError("bad batch response")
+                self.last_ok=time.monotonic()
                 for j,row in zip(eligible,rows):
                     try:
                         if j.expires<=time.time():raise TimeoutError("late result")
@@ -128,6 +184,7 @@ class Batcher:
                         j.future.set_exception(ValueError("remote image failed"))
                         emit("image_error",reason=type(e).__name__,remote_reason=row.get("error","validation") if isinstance(row,dict) and row.get("ok") is False else "validation",rpc_ms=rpc_ms,batch_size=len(eligible))
             except Exception as e:
+                self.last_ok=float("-inf")  # Recheck readiness before the next image.
                 emit("batch_error",reason=type(e).__name__,batch_size=len(eligible),rpc_ms=round((time.monotonic()-started)*1000,2))
                 for j in eligible:
                     if not j.future.done():j.future.set_exception(ValueError("remote batch failed"))
@@ -166,9 +223,11 @@ class Handler(BaseHTTPRequestHandler):
         ready=BATCHER.healthy()
         self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND})
     def do_POST(self):
+        if self.path=="/warm" and self.authorized():
+            self.send_obj(202,{"ok":True,"started":BATCHER.prewarm()});return
         if self.path!="/filter" or not self.authorized():
             self.send_obj(403,{"ok":False});return
-        if not BATCHER.healthy() or not SLOTS.acquire(blocking=False):
+        if not BATCHER.healthy() or not SLOTS.acquire(timeout=SLOT_WAIT_SECONDS):
             self.send_obj(503,{"ok":False});return
         try:
             if self.headers.get("Transfer-Encoding") is not None:raise ValueError("unsupported transfer")
@@ -191,7 +250,7 @@ if __name__=="__main__":
         BATCHER,boot_started,startup_limit=HARD_STARTUP_SECONDS,rpc_limit=HARD_RPC_SECONDS),emit=emit)
     watchdog.start()
     ready_gpu()
-    BATCHER=Batcher(GPU.inspect_batch.remote)
+    BATCHER=Batcher(GPU.inspect_batch.remote,ready=ready_gpu)
     server=BoundedHTTP(("127.0.0.1",int(os.environ.get("PURELINE_RELAY_PORT","18220"))),Handler)
     emit("relay_ready")
     server.serve_forever(poll_interval=.2)

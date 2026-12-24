@@ -30,6 +30,10 @@ def watchdog_status(batcher, boot_started, *, clock=time.monotonic,
     if not batcher.thread.is_alive():
         return "batch_worker_stopped"
     started = batcher.last_start
+    if getattr(batcher, "warming", False):
+        # A scaled-to-zero GPU needs up to a minute to load. Killing the relay
+        # at the RPC limit here turned one slow start into a page of failures.
+        return "warm_stalled" if started and now - started >= startup_limit else None
     if started and now - started >= rpc_limit:
         return "rpc_stalled"
     return None

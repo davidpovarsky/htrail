@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261206-v6-smart-compat"
-OUT_DIR = B / "modal-client/v6-smart-compat-20261206"
+R = B / "releases/20261224-v6-cold-start-catalog"
+OUT_DIR = B / "modal-client/v6-cold-start-catalog-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -31,7 +31,7 @@ def run_unit_tests():
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026120602 and pol.counts["opaque"] == 13 and pol.counts["adaptive"] == 30
+    assert pol.revision == 2026122401 and pol.counts["opaque"] == 16 and pol.counts["adaptive"] == 27
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host
@@ -83,7 +83,7 @@ def run_unit_tests():
     results["opaque_routing_and_dns_binding"] = True
 
     # Adaptive host starts as inspect
-    host = "cdn.oaistatic.com"
+    host = "cdn.workos.com"
     ctx1 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="c1", sni=host)
     assert compat.decision(ctx1, host) == "inspect"
 
@@ -124,7 +124,7 @@ def run_unit_tests():
     results["adaptive_promotion_and_device_isolation"] = True
 
     # Cache TTL expiry
-    now[0] += tc.CACHE_TTL + 1
+    now[0] += tc.CACHE_TTL + tc.FAIL_WINDOW
     compat.refresh()  # refresh DNS so DNS TTL doesn't expire
     assert compat.decision(c1, host) == "inspect"
     results["adaptive_cache_ttl_expiry"] = True
@@ -177,7 +177,7 @@ def curl_probe(proxy, url, ca=None, extra_args=(), timeout=15):
     }
 
 
-def fetch_full(proxy, url, ca=None, timeout=28):
+def fetch_full(proxy, url, ca=None, timeout=62):
     cmd = ["curl", "-fsS", "--noproxy", "", "--max-time", str(timeout), "-x", f"http://127.0.0.1:{proxy}", "-D", "-"]
     if ca:
         cmd += ["--cacert", str(ca)]
@@ -233,7 +233,7 @@ def run_staging_integration(mode="staging"):
                 proxy = free_port()
                 env = dict(
                     os.environ,
-                    PURELINE_RELAY_PORT="18220",
+                    PURELINE_RELAY_PORT=os.environ.get("PURELINE_RELAY_PORT", "18220"),
                     PURELINE_RUNTIME_MANIFEST_ID=MANIFEST,
                     PURELINE_TRANSPORT_DIAGNOSTICS_PATH=str(d / "transport.json"),
                     PURELINE_TRANSPORT_LIFECYCLE_PATH=str(d / "lifecycle.json"),
@@ -277,8 +277,9 @@ def run_staging_integration(mode="staging"):
 
             report["health_before"] = health_before
             cov = health_before["coverage"]
-            assert cov["tls_passthrough_hosts"] == 13 and cov["tls_adaptive_hosts"] == 30
-            assert cov["tls_policy_revision"] == 2026120602 and cov["opaque_content_inspection"] is False
+            full = tc.read_policy(R / "tls-compatibility.json", catalog=R / "cloudflare-do-not-inspect.json").counts
+            assert cov["tls_passthrough_hosts"] == full["opaque"] and cov["tls_adaptive_hosts"] == full["adaptive"]
+            assert cov["tls_policy_revision"] == 2026122401 and cov["opaque_content_inspection"] is False
 
             # A. ChatGPT core opaque hosts (system CA, NO Pureline CA!)
             core_hosts = [
@@ -290,6 +291,13 @@ def run_staging_integration(mode="staging"):
             report["chatgpt_core_opaque"] = dict(zip(core_hosts, core_res))
             assert all(r["rc"] == 0 and r["ssl_verify"] == "0" and r["http"] != "000" for r in core_res), report["chatgpt_core_opaque"]
 
+            # A2. A subdomain that no exact rule lists: first use may only resolve it.
+            curl_probe(proxy, "https://cdn.openai.com/")
+            time.sleep(1.5)
+            suffix_probe = curl_probe(proxy, "https://cdn.openai.com/")
+            report["openai_suffix"] = suffix_probe
+            assert suffix_probe["rc"] == 0 and suffix_probe["ssl_verify"] == "0"
+
             # B. ChatGPT WebSocket Upgrade probe on ws.chatgpt.com (system CA)
             ws_probe = curl_probe(
                 proxy, "https://ws.chatgpt.com/",
@@ -298,9 +306,9 @@ def run_staging_integration(mode="staging"):
             report["chatgpt_ws_probe"] = ws_probe
             assert ws_probe["rc"] == 0 and ws_probe["ssl_verify"] == "0"
 
-            # C. Adaptive host (cdn.oaistatic.com):
+            # C. Adaptive host:
             # 1) Inspected when client trusts Pureline CA
-            ad_host = "cdn.oaistatic.com"
+            ad_host = "cdn.workos.com"
             ad_inspected = curl_probe(proxy, f"https://{ad_host}/", ca=ca)
             # 2) Simulated pinned client rejecting Pureline CA twice -> promoted -> 3rd succeeds with system CA
             ad_fail1 = curl_probe(proxy, f"https://{ad_host}/")

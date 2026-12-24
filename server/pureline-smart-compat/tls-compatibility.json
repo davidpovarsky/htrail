@@ -1,7 +1,7 @@
 {
-  "schema": 2,
-  "revision": 2026120602,
-  "source": "OpenAI Help Center 9247338 (ChatGPT network recommendations) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated exact hosts; 2026-12-06",
+  "schema": 3,
+  "revision": 2026122401,
+  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; 2026-12-24",
   "services": [
     {
       "id": "chatgpt-core",
@@ -57,6 +57,18 @@
         {
           "host": "tcr9i.chat.openai.com",
           "mode": "opaque"
+        },
+        {
+          "suffix": "openai.com",
+          "mode": "opaque"
+        },
+        {
+          "suffix": "chatgpt.com",
+          "mode": "opaque"
+        },
+        {
+          "suffix": "oaistatic.com",
+          "mode": "opaque"
         }
       ]
     },
@@ -64,27 +76,15 @@
       "id": "chatgpt-support",
       "rules": [
         {
+          "suffix": "oaiusercontent.com",
+          "mode": "adaptive"
+        },
+        {
           "host": "files.oaiusercontent.com",
           "mode": "adaptive"
         },
         {
-          "host": "cdn.oaistatic.com",
-          "mode": "adaptive"
-        },
-        {
-          "host": "persistent.oaistatic.com",
-          "mode": "adaptive"
-        },
-        {
-          "host": "cdn.platform.openai.com",
-          "mode": "adaptive"
-        },
-        {
           "host": "cdn.openaimerge.com",
-          "mode": "adaptive"
-        },
-        {
-          "host": "realtime.chatgpt.com",
           "mode": "adaptive"
         },
         {

@@ -1,0 +1,94 @@
+"""Suffix rules, silent certificate pinning and the Cloudflare snapshot."""
+import json, types, unittest
+from pathlib import Path
+import tls_compatibility as tc
+
+HERE = Path(__file__).resolve().parent
+IP, OTHER, BAD = "93.184.216.34", "93.184.216.35", "8.8.8.8"
+
+
+def context(ip=IP, client="10.0.0.2", cid="c", sni=None):
+    c = types.SimpleNamespace(transport_protocol="tcp", tls_established=False, peername=(client, 5), id=cid, sni=sni)
+    return types.SimpleNamespace(client=c, server=types.SimpleNamespace(address=(ip, 443), peername=None))
+
+
+class Catalog(unittest.TestCase):
+    def setUp(self):
+        self.now = 1000.0
+        self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", clock=lambda: self.now,
+                                       resolver=lambda h: {IP}, catalog=HERE / "cloudflare-do-not-inspect.json")
+
+    def fail(self, host, category, cid, ip=IP):
+        c = context(ip, cid=cid, sni=host)
+        return self.tls.failure(types.SimpleNamespace(conn=c.client, context=c), category)
+
+    def succeed(self, host):
+        c = context(sni=host)
+        self.tls.successful_inspection(types.SimpleNamespace(conn=c.client, context=c))
+
+    def test_every_openai_subdomain_is_exempt_when_bound(self):
+        for host in ("brand-new.chatgpt.com", "files.openai.com", "cdn.oaistatic.com", "a.b.openai.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "opaque")
+            self.assertEqual(self.tls.decision(context(BAD), host), "deny")
+
+    def test_lookalikes_stay_inspected(self):
+        for host in ("notopenai.com", "openai.com.evil.example", "chatgpt.com.example"):
+            self.assertFalse(self.tls.observe(host, [IP]))
+            self.assertEqual(self.tls.decision(context(), host), "inspect")
+
+    def test_unbound_suffix_is_denied_then_resolved(self):
+        self.assertEqual(self.tls.decision(context(), "new.openai.com"), "deny")
+        self.tls.resolve_requested()
+        self.assertEqual(self.tls.decision(context(), "new.openai.com"), "opaque")
+
+    def test_catalog_never_exempts_on_its_own(self):
+        apps = json.loads((HERE / "cloudflare-do-not-inspect.json").read_text())["apps"]
+        for app in apps:
+            for host in app["domains"]:
+                if app["id"] != 1862:
+                    self.assertEqual(self.tls.policy.mode(host), "adaptive", host)
+        self.tls.observe("www.chase.com", [IP])
+        self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
+
+    def test_catalog_app_is_exempt_after_rejections_across_rotating_addresses(self):
+        host = "api.chase.com"
+        self.tls.observe(host, [IP]); self.tls.observe(host, [OTHER])
+        self.assertFalse(self.fail(host, "certificate_rejected", "1", IP))
+        self.assertTrue(self.fail(host, "unknown_ca", "2", OTHER))
+        self.assertEqual(self.tls.decision(context(OTHER), host), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(BAD), host), "inspect")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.9"), host), "inspect")
+        self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
+
+    def test_silent_disconnect_needs_three_and_no_prior_success(self):
+        host = "m.revolut.com"
+        self.tls.observe(host, [IP])
+        self.assertEqual([self.fail(host, tc.DISCONNECT, str(i)) for i in range(3)], [False, False, True])
+        host = "oaiusercontent.com"
+        self.tls.observe(host, [IP]); self.succeed(host)
+        self.assertFalse(any(self.fail(host, tc.DISCONNECT, str(i)) for i in range(6)))
+        self.assertEqual(self.tls.decision(context(), host), "inspect")
+
+    def test_unlisted_and_image_sites_never_qualify(self):
+        for host in ("www.google.com", "encrypted-tbn0.gstatic.com", "www.instagram.com", "i.pinimg.com"):
+            self.tls.observe(host, [IP])
+            self.assertFalse(any(self.fail(host, "unknown_ca", str(i)) for i in range(5)))
+            self.assertEqual(self.tls.decision(context(), host), "inspect")
+
+    def test_shared_domains_and_opaque_catalog_are_refused(self):
+        base = {"schema": 3, "revision": 1, "source": "x"}
+        for bad in ("google.com", "googleusercontent.com", "co.uk", "com", "*.openai.com"):
+            with self.assertRaises(ValueError):
+                tc.parse_policy({**base, "services": [{"id": "a", "rules": [{"suffix": bad, "mode": "opaque"}]}]})
+        with self.assertRaises(ValueError):
+            tc.merge_catalog(self.tls.policy, {"schema": 1, "apps": [{"id": 1, "domains": ["gstatic.com"]}]})
+
+    def test_observed_addresses_expire(self):
+        self.tls.observe("x.openai.com", [IP])
+        self.now += tc.OBSERVED_TTL + 1
+        self.assertEqual(self.tls.decision(context(), "x.openai.com"), "deny")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
