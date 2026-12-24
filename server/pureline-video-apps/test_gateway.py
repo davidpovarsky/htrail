@@ -18,6 +18,7 @@ def site(tmp_path_factory):
     d = tmp_path_factory.mktemp("site")
     subprocess.run([*FFMPEG, "-movflags", "+faststart", d / "a.mp4"], check=True)
     subprocess.run([*FFMPEG, d / "late.mp4"], check=True)
+    subprocess.run([*FFMPEG, "-movflags", "+frag_keyframe+empty_moov+default_base_moof+global_sidx", d / "parts.mp4"], check=True)
     subprocess.run([*FFMPEG, "-hls_time", "2", "-hls_list_size", "0", d / "ts.m3u8"], check=True)
     subprocess.run([*FFMPEG, "-hls_time", "2", "-hls_list_size", "0", "-hls_segment_type", "fmp4", d / "f.m3u8"],
                    check=True, cwd=d)
@@ -56,7 +57,7 @@ def drive(site, work, judge=classify):
     return asyncio.run(main())
 
 
-@pytest.mark.parametrize("name", ["a.mp4", "late.mp4"])
+@pytest.mark.parametrize("name", ["a.mp4", "late.mp4", "parts.mp4"])
 def test_whole_and_ranges_agree(site, name):
     data = (site / name).read_bytes()
 

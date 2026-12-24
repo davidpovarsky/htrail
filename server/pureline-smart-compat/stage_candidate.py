@@ -10,16 +10,20 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261224-v8-video"
-PREV = B / "releases/20261224-v7-image-speed"
+NAME = "20261224-v9-app-video"
+PREV = B / "releases/20261224-v8-video"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v8-video-20261224"
+WORK = B / "modal-client/v9-app-video-20261224"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/modal_pipe_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
 VIDEO = ["video_addon.py", "video_guard.js"]
+APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py"]
+# Video decoding stays out of the proxy's own environment.
+GATE_ENV = B / "video-gate/venv-1"
+GATE_PINS = ["av==19.1.0", "numpy==2.3.5", "aiohttp==3.14.5", "pillow==12.3.0"]
 
 assert os.geteuid() == 0
 src = Path(sys.argv[1]).resolve()
@@ -28,7 +32,8 @@ assert NAME not in live, "refusing to modify the live release"
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
 shutil.copytree(PREV, REL, ignore=shutil.ignore_patterns("__pycache__", "runtime-manifest.json"))
-for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO)):
+for folder, names in (("pureline-smart-compat", SMART), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO),
+                      ("pureline-video-apps", APPS)):
     for name in names:
         shutil.copyfile(src / folder / name, REL / name)
 for p in [REL, *REL.rglob("*")]:
@@ -42,6 +47,13 @@ for d in (B / "cache" / NAME, B / "diagnostics" / NAME, WORK):
     os.chmod(d, 0o750)
 shutil.copyfile(src / "pureline-smart-compat/smart_compat_test_suite.py", WORK / "smart_compat_test_suite.py")
 os.chmod(WORK / "smart_compat_test_suite.py", 0o644)
+
+if not (GATE_ENV / "ready").exists():
+    shutil.rmtree(GATE_ENV, ignore_errors=True)
+    GATE_ENV.parent.mkdir(mode=0o755, exist_ok=True)
+    subprocess.check_call(["python3", "-m", "venv", str(GATE_ENV)])
+    subprocess.check_call([str(GATE_ENV / "bin/pip"), "install", "-q", "--no-cache-dir", "--only-binary=:all:", *GATE_PINS])
+    (GATE_ENV / "ready").touch()
 
 py = str(B / ".venv/bin/python")
 for p in REL.rglob("*.py"):

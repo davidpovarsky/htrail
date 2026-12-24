@@ -206,6 +206,24 @@ def read_moov(data, at, end):
     return tracks
 
 
+def read_sidx(data, at, end, after):
+    """[(first byte, last byte)] of every fragment run. `after` is where the box ends in the file."""
+    wide = data[at]
+    p = at + 12
+    place = after + number(data, p + (8 if wide else 4), 8 if wide else 4)
+    p += 16 if wide else 8
+    count, p, out = number(data, p + 2, 2), p + 4, []
+    if p + count * 12 > end:
+        raise Unsupported("bad table")
+    for i in range(count):
+        size = number(data, p + i * 12)
+        if size >> 31:
+            raise Unsupported("nested index")
+        out.append((place, place + size - 1))
+        place += size
+    return out
+
+
 def read_moof(data, start, at, end, tracks):
     """Picture samples of one fragment. `start` is the file position of the fragment."""
     result = {}

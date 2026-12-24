@@ -35,7 +35,7 @@ VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet
 SEGMENT = 24 << 20          # largest transport-stream segment judged whole
 INDEX = 32 << 20
 PARALLEL = 3                # pictures being judged at once, all videos together
-FRAME_SECONDS = 45.0
+FRAME_SECONDS = 50.0
 TOKEN_HEADER = "X-Pureline-Token"
 
 
@@ -92,6 +92,7 @@ class Gateway:
         self.judge, self.token = classify, token
         self.places = asyncio.Semaphore(PARALLEL)
         self.index = OrderedDict()   # address -> tracks of its movie header
+        self.parts = OrderedDict()   # address -> places of its fragments, when listed
         self.maps = OrderedDict()    # segment address -> address of its header
         self.verdicts = OrderedDict()
         self.counts, self.session = COUNTS, None
@@ -115,9 +116,17 @@ class Gateway:
         return await asyncio.shield(task)
 
     async def look(self, body):
-        async with self.places:
-            async with asyncio.timeout(FRAME_SECONDS):
-                action = await self.judge(body)
+        for attempt in (0, 1):
+            try:
+                async with self.places:
+                    async with asyncio.timeout(FRAME_SECONDS):
+                        action = await self.judge(body)
+                break
+            except Exception:
+                # One lost answer would hide everything up to the next key picture.
+                self.counts["verdict_retry"] += 1
+                if attempt:
+                    raise
         self.counts["frame_" + action] += 1
         return action
 
@@ -153,7 +162,7 @@ class Gateway:
 
     async def header(self, address, headers):
         """Tracks of a file whose movie header has not passed by, fetched separately."""
-        if address in self.index:
+        if self.indexed(address):
             self.index.move_to_end(address)
             return self.index[address]
         at = 0
@@ -167,6 +176,8 @@ class Gateway:
                         raise Unsupported("large index")
                     data = await self.part(address, headers, at + inner, at + stop - 1)
                     tracks = mp4_index.read_moov(data, body - inner, stop - inner)
+                    if not any(t.samples for t in tracks.values()):
+                        await self.fragments(address, headers, at + stop)
                     self.keep(address, tracks)
                     return tracks
                 if stop is None:
@@ -177,9 +188,31 @@ class Gateway:
             at += inner
         raise Unsupported("no index")
 
+    def indexed(self, address):
+        """A header seen passing by does not say where the fragments are."""
+        tracks = self.index.get(address)
+        return bool(tracks) and (address in self.parts or any(t.samples for t in tracks.values()))
+
+    async def fragments(self, address, headers, at):
+        """Players may ask for any part of a fragmented file; its own list says where parts start."""
+        self.remember(self.parts, address, (), 200)
+        try:
+            head = await self.part(address, headers, at, at + 65535)
+        except Unsupported:
+            return
+        inner = 0
+        while (found := mp4_index.box(head, inner, len(head))) and found[2] and found[0] != b"moof":
+            if found[0] == b"sidx" and found[2] <= len(head):
+                self.remember(self.parts, address, mp4_index.read_sidx(head, found[1], found[2], at + found[2]), 200)
+                return
+            inner = found[2]
+
     def keep(self, address, tracks):
         if tracks:
             self.remember(self.index, address, tracks, 24)
+            # Long films have large tables; the newest always stays.
+            while len(self.index) > 1 and sum(len(t.samples) for x in self.index.values() for t in x.values()) > 400_000:
+                self.index.popitem(last=False)
 
     def read_playlist(self, address, text):
         """Which header belongs to which segment, straight from the playlist."""
@@ -221,10 +254,10 @@ class Gateway:
             wanted = None
         first, last = wanted or (0, None)
         start, stop, tracks = first, last, None
-        if wanted and first and address in self.index:
+        if wanted and (first or last is not None) and self.indexed(address):
             tracks = self.index[address]
         if wanted and tracks is not None:
-            start, stop = self.widen(tracks, first, last)
+            start, stop = self.widen(tracks, first, last, self.parts.get(address, ()))
         extra = {"Accept-Encoding": "identity"}
         if wanted:
             extra["Range"] = f"bytes={start}-{'' if stop is None else stop}"
@@ -248,16 +281,26 @@ class Gateway:
                 if kind or self.looks_like_video(origin):
                     self.counts["passed_" + (kind or "unknown_video")] += 1
                 return await self.plain(request, origin, head, None)
-            if tracks is None and wanted and start:
+            if tracks is None and wanted and (start or last is not None and last > len(head)) \
+                    and self.maps.get(address, address) == address:
+                # A range may end inside a picture, so its end must be known as well.
                 origin.close()
                 await self.header(address, headers)
+                if not self.indexed(address):
+                    raise Unsupported("no tracks")
                 return await self.media(request, address, headers)
             return await self.movie(request, origin, address, headers, head, wanted, start, first, last, total, tracks)
 
-    def widen(self, tracks, first, last):
+    @staticmethod
+    def widen(tracks, first, last, parts=()):
         """Start at the key picture before the range and end after its last picture."""
         samples = [s for t in tracks.values() if t.kind == b"vide" for s in t.samples]
         start, stop, key = first, last, None
+        for a, b in parts:
+            if a <= first <= b:
+                start = a
+            if last is not None and a <= last <= b:
+                stop = b
         for s in samples:
             if s.key:
                 key = s.at

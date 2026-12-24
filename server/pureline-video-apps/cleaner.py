@@ -23,6 +23,7 @@ av.logging.set_level(None)
 logging.getLogger("libav").setLevel(logging.CRITICAL)
 
 GAP = .45           # seconds between judged pictures
+CLOSE = .12         # flashing pictures are judged at most this often
 CUT = 14            # mean brightness change that counts as a new scene
 EDGE = 960          # smaller pictures missed small figures
 PAD = .5            # seconds kept hidden after a blocked picture
@@ -77,10 +78,15 @@ class Decoder:
                 if frame.pts is None:
                     raise Unsupported("picture without a time")
                 now, small = frame.pts / 90000, thumb(frame)
-                if (self.last is None or now - self.when >= GAP or small.shape != self.last.shape
-                        or np.abs(small - self.last).mean() >= CUT):
+                cut = (self.last is None or small.shape != self.last.shape
+                       or np.abs(small - self.last).mean() >= CUT)
+                # `last` stays as it was, so a change right after a judged picture is
+                # still seen as one a moment later. Nothing past it is released before.
+                if cut and self.last is not None and now - self.when < CLOSE:
+                    self.frame = now, frame
+                elif cut or now - self.when >= GAP:
                     # The picture before a change closes the old scene.
-                    if self.frame is not None and self.frame[0] > self.when:
+                    if cut and self.frame is not None and self.frame[0] - self.when >= CLOSE:
                         picked.append((self.frame[0], jpeg(self.frame[1])))
                     picked.append((now, jpeg(frame)))
                     self.last, self.when, self.frame = small, now, None
