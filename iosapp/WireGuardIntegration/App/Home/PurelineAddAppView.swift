@@ -76,6 +76,7 @@ struct PurelineAddAppView: View {
             try await Task.sleep(for: .milliseconds(400))
             let found = try await PurelineAppCatalog.search(name)
             try Task.checkCancellation()
+            await PurelineIconStore.shared.remember(found)
             results = found
             phase = .done
         } catch {

@@ -21,9 +21,22 @@ actor PurelineIconStore {
 
     private var loads: [PurelineIconSource: Task<UIImage?, Never>] = [:]
 
+    private var addresses: [String: URL] = [:]
+
+    /// Search answers already hold the icon addresses. A lookup per result would
+    /// use up Apple's request limit after one or two searches.
+    func remember(_ apps: [PurelineCatalogApp]) {
+        for app in apps { addresses[app.bundleID] = app.icon }
+    }
+
     func icon(for source: PurelineIconSource) async -> UIImage? {
         if let load = loads[source] { return await load.value }
-        let load = Task { await Self.load(source) }
+        var address: URL?
+        if case .app(let bundleID) = source { address = addresses[bundleID] }
+        let load = Task { [address] in
+            if let address { return await Self.image(at: address) }
+            return await Self.load(source)
+        }
         loads[source] = load
         let image = await load.value
         // A failure is not remembered, so the icon can appear once online again.
