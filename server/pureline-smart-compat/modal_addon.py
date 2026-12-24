@@ -1,4 +1,4 @@
-"""Use the previously verified bounded admission path, replacing only the worker command."""
+"""Use the verified bounded admission path with the Modal relay and newest-screen-first order."""
 from pathlib import Path
 import asyncio
 import os
@@ -8,6 +8,8 @@ import urllib.request
 PACKAGE=Path(__file__).resolve().parent
 sys.path.insert(0,str(PACKAGE))
 from downstream.pureline_addon_candidate import PurelineVerifiedFilter
+from downstream.relay_pool import WAVE, RelayPool
+from downstream.scroll_admission import ScrollAdmission
 
 PREWARM_INTERVAL_SECONDS=15.0
 
@@ -32,8 +34,19 @@ class PurelineModalFilter(PurelineVerifiedFilter):
         self.last_prewarm=float("-inf")
         self.prewarm_task=None
 
-    def worker_command(self):
-        return ["/srv/pureline-poc/modal-client/.venv/bin/python",str(PACKAGE/"downstream/modal_pipe_worker.py"),str(self.runtime.settings.source_path or "")]
+    def create_admission(self,maximum_waiters):
+        return ScrollAdmission(self.header_capacity,maximum_waiters=maximum_waiters)
+
+    def create_pool(self,workers,queued):
+        # A reader scrolls back within minutes: keep an hour of answers in memory.
+        return RelayPool("/srv/pureline-poc/modal-client/relay.token",slots=workers+queued,
+            timeout=self.inspection_timeout,result_cache_bytes=64*1024*1024,
+            result_cache_entries=1024,result_cache_seconds=3600.0)
+
+    async def inspect(self,content,mime_type,flow):
+        # The pool starts its task in this context, so the relay sees the wave too.
+        WAVE.set(self.admission.wave(flow.id))
+        return await super().inspect(content,mime_type,flow)
 
     def _prewarm(self,request):
         # Only a page being opened wakes the GPU. The VPN is always on, so
@@ -41,6 +54,7 @@ class PurelineModalFilter(PurelineVerifiedFilter):
         if (request.method.upper()!="GET"
                 or request.headers.get("sec-fetch-dest","").lower()!="document"):
             return
+        self.admission.waves.page_opened()
         now=time.monotonic()
         if now-self.last_prewarm<PREWARM_INTERVAL_SECONDS:
             return
