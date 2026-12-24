@@ -169,13 +169,13 @@
 "Filtered" = "מסונן";
 "Open" = "פתוח";
 "Blocked" = "חסום";
-"Add a person" = "הוספת בן בית";
+"Add a person" = "הוספת בן משפחה";
 "Name" = "שם";
 "Add" = "הוספה";
 "Cancel" = "ביטול";
 "This device" = "המכשיר הזה";
 "No devices yet" = "עדיין אין מכשירים";
-"People" = "בני הבית";
+"People" = "בני המשפחה";
 "Sample data. These choices do not change the filtering." = "נתוני הדגמה. הבחירות כאן לא משנות את הסינון.";
 "%1$@ asks to open %2$@" = "בקשה מ%1$@: לפתוח את %2$@";
 "Pictures inside %@ are not filtered." = "התמונות בתוך %@ לא מסוננות.";
