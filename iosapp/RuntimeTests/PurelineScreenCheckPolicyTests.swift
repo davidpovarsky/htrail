@@ -43,4 +43,24 @@ final class PurelineScreenCheckPolicyTests: XCTestCase {
         saved.models.mobileCLIP2 = false; saved.models.nudeNet = false
         XCTAssertTrue(PurelineScreenCheckPolicy.resolve(saved: saved).usesBuiltIn)
     }
+
+    /// The step after the policy: the simulator has no screen capture, so this is
+    /// the furthest the start of a check can be followed without a device.
+    func testFallbackPolicyLoadsTheModelsAndChecksAScreenshot() async throws {
+        let store = PurelineFilterConfigurationStore(directory: directory)
+        var old = PurelineFilterConfiguration.builtIn
+        old.failurePolicy.classifierError = .failOpen
+        try old.normalizedData().write(to: store.lastGoodURL)
+        let policy = PurelineScreenCheckPolicy.resolve(from: store)
+
+        let analyzer = DirectImageSafetyAnalyzer()
+        await analyzer.apply(configuration: policy.configuration, revisionHash: "test")
+        let prepared = try await analyzer.prepareIfNeeded()
+        XCTAssertTrue(prepared)
+
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "ClassificationImageSelected", withExtension: "png"))
+        let decision = try await analyzer.classify(imageData: Data(contentsOf: url), mimeType: "image/png")
+        XCTAssertTrue(decision.modelsRun.contains("NudeNet320n"), "\(decision)")
+        XCTAssertTrue(decision.modelsRun.contains("MobileCLIP2-S2"), "\(decision)")
+    }
 }
