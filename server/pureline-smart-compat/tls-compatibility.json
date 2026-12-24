@@ -1,0 +1,194 @@
+{
+  "schema": 2,
+  "revision": 2026120602,
+  "source": "OpenAI Help Center 9247338 (ChatGPT network recommendations) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated exact hosts; 2026-12-06",
+  "services": [
+    {
+      "id": "chatgpt-core",
+      "rules": [
+        {
+          "host": "ab.chatgpt.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "ios.chat.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "ws.chatgpt.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "chatgpt.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "chat.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "auth.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "auth0.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "setup.auth.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "api.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "android.chat.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "desktop.chat.openai.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "desktop.chatgpt.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "tcr9i.chat.openai.com",
+          "mode": "opaque"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-support",
+      "rules": [
+        {
+          "host": "files.oaiusercontent.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "cdn.oaistatic.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "persistent.oaistatic.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "cdn.platform.openai.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "cdn.openaimerge.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "realtime.chatgpt.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "register.appattest.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "humb.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "challenges.cloudflare.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "cdn.workos.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "forwarder.workos.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "frontend-apps-multi-region.workos.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "images.workoscdn.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "setup.workos.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "workos.imgix.net",
+          "mode": "adaptive"
+        },
+        {
+          "host": "js.stripe.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "js.intercomcdn.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "o207216.ingest.sentry.io",
+          "mode": "adaptive"
+        },
+        {
+          "host": "o33249.ingest.sentry.io",
+          "mode": "adaptive"
+        },
+        {
+          "host": "rum.browser-intake-datadoghq.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "apple-system-pinning",
+      "rules": [
+        {
+          "host": "gateway.icloud.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "init.itunes.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "bag.itunes.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "xp.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "gs.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "mesu.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "gdmf.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "ocsp2.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "valid.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "certs.apple.com",
+          "mode": "adaptive"
+        }
+      ]
+    }
+  ]
+}
