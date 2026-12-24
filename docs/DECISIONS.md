@@ -99,4 +99,6 @@ Append-only.
 - **Rejected:** rewriting them on the server. The page would have to wait for every verdict before the rest of it could
   pass, and pictures built in the browser (`blob:`) would still not be seen.
 - **Rejected:** a blur as the waiting cover; a test page with 60 thumbnails became very slow in Safari's engine.
-- **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Not checked on a real Google page or iPad.
+- **Release:** `20261224-v11-embedded-images`, staged on top of the live v10. Checked on a real Bing page in Safari's engine;
+  Google answered the test browser with its robot check, so its page and the iPad are still open.
+- **Also fixed:** pages on HTTP/1.1 that start with tiny packets came out blank, in every release since v8.
