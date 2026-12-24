@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261224-v9-app-video"
-OUT_DIR = B / "modal-client/v9-app-video-20261224"
+R = B / "releases/20261224-v10-siglip2"
+OUT_DIR = B / "modal-client/v10-siglip2-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))

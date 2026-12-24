@@ -7,7 +7,7 @@ import base64, hashlib, hmac, json, os, queue, select, socket, threading, time
 import modal
 from relay_recovery import direct_with_deadline, HardDeadlineWatchdog, watchdog_status
 
-NAME="pureline-v6-private-t4-fast-20261224"
+NAME="pureline-siglip2-private-t4-20261224"
 BACKEND="modal-t4-v6-opt"
 ROOT=Path("/srv/pureline-poc/modal-client")
 TOKEN=(ROOT/"relay.token").read_text().strip()

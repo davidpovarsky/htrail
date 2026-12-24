@@ -1,4 +1,4 @@
-"""Atomic activation for 20261224-v9-app-video with automatic rollback on failure."""
+"""Atomic activation for 20261224-v10-siglip2 with automatic rollback on failure."""
 import datetime
 import hashlib
 import json
@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261224-v9-app-video"
-S = B / "modal-client/v9-app-video-20261224"
-BACK = B / "rollback/20261224-v9-app-video"
+REL = B / "releases/20261224-v10-siglip2"
+S = B / "modal-client/v10-siglip2-20261224"
+BACK = B / "rollback/20261224-v10-siglip2"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -21,7 +21,7 @@ staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
-assert "20261224-v9-app-video" not in M.read_text(), "already active"
+assert "20261224-v10-siglip2" not in M.read_text(), "already active"
 BACK.mkdir(parents=True, exist_ok=True)
 os.chmod(BACK, 0o700)
 
@@ -60,16 +60,16 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service
 After=pureline-modal-relay.service pureline-video-gate.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v9-app-video).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261224-v10-siglip2).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v9-app-video/transport.json
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v9-app-video/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261224-v10-siglip2/transport.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261224-v10-siglip2/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v10-siglip2/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v9-app-video/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v9-app-video/media_route.py -s /srv/pureline-poc/releases/20261224-v9-app-video/modal_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/video_addon.py -s /srv/pureline-poc/releases/20261224-v9-app-video/network_policy.py -s /srv/pureline-poc/releases/20261224-v9-app-video/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v9-app-video/pureline_health.py -s /srv/pureline-poc/releases/20261224-v9-app-video/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261224-v10-siglip2/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261224-v10-siglip2/media_route.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/modal_addon.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/video_addon.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/network_policy.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/pureline_health.py -s /srv/pureline-poc/releases/20261224-v10-siglip2/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -79,7 +79,7 @@ StartLimitBurst=2
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v10-siglip2/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -87,7 +87,7 @@ CPUQuota=50%
 TasksMax=120
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261224-v10-siglip2/relay_wait.py
 """.encode("utf-8")
 
 G = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
@@ -100,9 +100,9 @@ After=network-online.target pureline-modal-relay.service
 Type=simple
 User=chatgpt-agent
 Group=chatgpt-agent
-WorkingDirectory=/srv/pureline-poc/releases/20261224-v9-app-video
+WorkingDirectory=/srv/pureline-poc/releases/20261224-v10-siglip2
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261224-v9-app-video/gateway.py
+ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261224-v10-siglip2/gateway.py
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
@@ -143,7 +143,7 @@ if previous_gate is not None:
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
 import os, pathlib, subprocess, tempfile
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v9-app-video")
+BACK = pathlib.Path("/srv/pureline-poc/rollback/20261224-v10-siglip2")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 assert os.geteuid() == 0
