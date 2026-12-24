@@ -191,3 +191,9 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - A background service holds the membership, so filtering starts with the PC and the window needs no administrator rights. Any person signed in to the PC can turn filtering off, as on the other systems; a lock is a separate feature.
 - WPF with the Windows 11 theme, not WinUI 3: the same look for this small window, one self-contained folder, and no extra runtime to install.
 - The real connection is tested on a throwaway GitHub machine, because a tunnel on a PC in use would take over its browsing.
+
+## 2026-12-25: Android app
+
+- WireGuard's official Android library in the app's own process, with Android's "Always-on VPN" for restarts, not our own background service: Android gives a running VPN what it needs.
+- All apps go through the tunnel. Apps that refuse a person's certificate are not sent around the filter; which of them to open, if any, is a product decision.
+- The app's own calls accept the system's certificates and the one it joined with, not every certificate installed on the device.

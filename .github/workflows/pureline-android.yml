@@ -1,0 +1,60 @@
+name: Pureline Android
+
+on:
+  push:
+    paths: ["androidapp/**", "server/pureline-devices/**", ".github/workflows/pureline-android.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            androidapp
+            macapp/Tests
+            server/pureline-devices
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Tests, lint and builds
+        working-directory: androidapp
+        run: ./gradlew --console=plain testDebugUnitTest lintDebug assembleDebug assembleRelease assembleDebugAndroidTest
+      - name: Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-36;google_apis;x86_64"
+          yes | $T/sdkmanager "$I" emulator >/dev/null 2>&1 || true
+          echo no | $T/avdmanager create avd -n check -k "$I" -d pixel_7 >/dev/null
+          nohup $ANDROID_HOME/emulator/emulator -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 >emulator.txt 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -30 emulator.txt; exit 1; }
+          adb shell settings put global window_animation_scale 0
+          adb install -t -g androidapp/app/build/outputs/apk/debug/app-debug.apk
+          adb install -t androidapp/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+      - name: Pictures of every state
+        run: |
+          mkdir -p pictures
+          adb shell am instrument -w com.davidpovarsky.pureline.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
+          grep -q '^OK (' result.txt
+          adb pull /sdcard/Android/data/com.davidpovarsky.pureline/files/pictures/. pictures
+      - name: Real connection
+        # Runs only while a fresh one-time code is stored; the code is useless after one run or 15 minutes.
+        env:
+          CODE: ${{ secrets.PURELINE_JOIN_CODE }}
+        run: |
+          if [ -z "$CODE" ]; then echo "No join code, skipped."; exit 0; fi
+          androidapp/check_live.sh pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: pictures
+          retention-days: 3
+          if-no-files-found: ignore

@@ -1,0 +1,159 @@
+package com.davidpovarsky.pureline
+
+import java.io.File
+import java.net.URI
+import java.nio.file.Files
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Test
+
+class DeviceTest {
+    private class FakeTunnel : Tunnel {
+        override var up = false
+        var configuration: String? = null
+        var refuses = false
+        override fun start(configuration: String) { check(!refuses); this.configuration = configuration; up = true }
+        override fun stop() { up = false }
+    }
+    private class FakeCertificates : Certificates { val known = mutableSetOf<String>(); override fun trusted(pem: String) = pem in known }
+    private class FakeVault : Vault { var value = Saved(); var refuses = false
+        override fun load() = value
+        override fun save(value: Saved) { check(!refuses); this.value = value } }
+
+    /** The real join service (server/pureline-devices) on this computer, with a stand-in for its tunnel. */
+    private class Server : AutoCloseable {
+        private val folder = Files.createTempDirectory("pureline").toFile()
+        private val process: Process
+        val url: String
+        val codes: List<String>
+        init {
+            val pem = File(folder, "ca.pem").apply { writeText(PEM) }
+            val ready = File(folder, "ready.json")
+            process = ProcessBuilder(System.getenv("PURELINE_PYTHON") ?: "python3", "-B",
+                "${System.getenv("PURELINE_ROOT")}/macapp/Tests/join_service.py", pem.path, ready.path).redirectErrorStream(true).start()
+            var tries = 0
+            while (!(ready.exists() && ready.readText().endsWith("}")) && process.isAlive && tries++ < 200) Thread.sleep(50)
+            check(process.isAlive) { process.inputStream.bufferedReader().readText() }
+            val json = JSONObject(ready.readText())
+            url = json.getString("url")
+            codes = json.getJSONArray("codes").let { List(it.length(), it::getString) }
+        }
+        fun count() = URI("$url/count").toURL().readText()
+        override fun close() { process.destroyForcibly().waitFor(5, TimeUnit.SECONDS); folder.deleteRecursively() }
+    }
+
+    private val tunnel = FakeTunnel()
+    private val certificates = FakeCertificates()
+    private val vault = FakeVault()
+    private var ready = true
+    private val open = lazy { Server() }
+    private val server by open
+    private fun device(url: String = server.url) = Device(tunnel, certificates, vault, { JoinClient(url, local = true) }, { ready })
+    private fun Device.sentence() = Sentence.of(state.value)
+
+    @After fun close() { if (open.isInitialized()) server.close() }
+
+    @Test fun `joins, filters and leaves with the real service`() = runBlocking {
+        val device = device()
+        val code = server.codes[0]
+        device.join(" ${code.take(5).lowercase()}-${code.drop(5)} ", "Phone")
+        val state = device.state.value
+        assertNull(state.problem)
+        assertEquals(listOf("דנה", "high", Phase.Checking), listOf(state.person, state.level, state.phase))
+        assertTrue("AllowedIPs = 0.0.0.0/0, ::/0" in tunnel.configuration!!)
+        assertTrue("DNS = 10.0.0.53" in tunnel.configuration!!)
+
+        device.refresh()
+        assertEquals(Sentence.Approval, device.sentence()) // never "on" before the approval
+        certificates.known += PEM
+        device.refresh()
+        assertEquals(Sentence.On, device.sentence())
+        assertEquals("1", server.count())
+
+        val again = device() // the app was closed and opened
+        assertTrue(again.state.value.joined)
+        again.leave()
+        assertEquals("0", server.count())
+        assertFalse(again.state.value.joined)
+        assertFalse(tunnel.up)
+        assertNull(vault.value.member)
+        assertTrue(again.state.value.leftover) // Android lets only the person remove the certificate
+        certificates.known.clear()
+        again.refresh()
+        assertEquals(Saved(), vault.value)
+    }
+
+    @Test fun `a failed join leaves nothing behind`() = runBlocking {
+        vault.refuses = true
+        val device = device()
+        device.join(server.codes[0], "Phone")
+        assertEquals(Problem.System, device.state.value.problem)
+        assertEquals("0", server.count())
+        assertFalse(tunnel.up)
+        device.join("AAAAAAAAAA", "Phone")
+        assertEquals(Problem.BadCode, device.state.value.problem)
+    }
+
+    @Test fun `removal from the account is shown and can be finished here`() = runBlocking {
+        device().join(server.codes[0], "Phone")
+        JoinClient(server.url, local = true).leave(vault.value.member!!.token)
+        val device = device()
+        device.refresh()
+        assertEquals(Sentence.Removed, device.sentence())
+        device.leave()
+        assertFalse(device.state.value.joined)
+    }
+
+    @Test fun `a silent filter is never shown as on`() = runBlocking {
+        vault.value = Saved(Membership("t", PEM, "דנה", "high", "x", wanted = true))
+        certificates.known += PEM
+        val device = device("http://127.0.0.1:1")
+        device.turnOn()
+        ready = false
+        repeat(3) { device.refresh() }
+        assertEquals(Sentence.Unconfirmed, device.sentence())
+        device.turnOff()
+        assertEquals(Sentence.Off, device.sentence())
+        device.startedBySystem() // the person turned it off, so it stays off
+        assertFalse(tunnel.up)
+        tunnel.refuses = true
+        device.turnOn()
+        assertEquals(Sentence.Failed, device.sentence())
+    }
+
+    @Test fun `joining needs https`() {
+        for (address in listOf("http://example.com", "", null, "ftp://x", "https:"))
+            assertEquals(address, Problem.NotOpen, assertThrows(PurelineException::class.java) { JoinClient(address, local = true) }.problem)
+        assertThrows(PurelineException::class.java) { JoinClient("http://127.0.0.1", local = false) }
+    }
+
+    @Test fun `an answer cannot add settings or drop the default route`() {
+        val good = Joined("10.64.0.2", "t", "10.0.0.53", "192.0.2.1:51822", "k=", "pem", listOf("0.0.0.0/0", "::/0"))
+        assertTrue("PublicKey = k=" in Device.configuration(good, "p"))
+        assertThrows(PurelineException::class.java) { Device.configuration(good.copy(endpoint = "x\nExcludedApplications = a"), "p") }
+        assertThrows(PurelineException::class.java) { Device.configuration(good.copy(allowedIps = listOf("10.0.0.0/8")), "p") }
+    }
+
+    @Test fun `level and removal come before on`() {
+        val on = State(joined = true, phase = Phase.On, trusted = true, level = "high")
+        assertEquals(Sentence.On, Sentence.of(on))
+        assertEquals(Sentence.Unfiltered, Sentence.of(on.copy(level = "none", trusted = false)))
+        assertEquals(Sentence.Blocked, Sentence.of(on.copy(level = "blocked")))
+        assertEquals(Sentence.Removed, Sentence.of(on.copy(removed = true)))
+        assertEquals(R.string.level_unknown, Sentence.level("medium"))
+    }
+
+    @Test fun `only a fresh answer from a ready filter counts`() {
+        val nonce = "a".repeat(32)
+        fun answer(n: String = nonce, ready: String = "true", time: Long = 1_800_000_000, ipv4: String = "filtered") =
+            """{"schema":1,"nonce":"$n","ready":$ready,"runtime_manifest":"${"b".repeat(64)}","timestamp":$time,"coverage":{"ipv4":"$ipv4","ipv6":"blocked"}}"""
+        assertTrue(Health.valid(answer(), nonce, 1_800_000_000))
+        for (bad in listOf(answer(n = "x"), answer(ready = "false"), answer(ready = "\"true\""), answer(time = 1_799_999_900), answer(ipv4 = "open"), "{}", "[]", "<html>"))
+            assertFalse(bad, Health.valid(bad, nonce, 1_800_000_000))
+    }
+
+    private companion object { const val PEM = "-----BEGIN CERTIFICATE-----\ntest\n-----END CERTIFICATE-----\n" }
+}
