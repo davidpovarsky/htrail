@@ -32,6 +32,30 @@ class Catalog(unittest.TestCase):
             self.assertEqual(self.tls.decision(context(), host), "opaque")
             self.assertEqual(self.tls.decision(context(BAD), host), "deny")
 
+    def test_gemini_backend_is_exempt_only_after_the_app_rejects(self):
+        host = "robinfrontend-pa.googleapis.com"
+        self.tls.observe(host, [IP])
+        self.assertEqual(self.tls.decision(context(), host), "inspect")
+        self.assertEqual([self.fail(host, tc.DISCONNECT, str(i)) for i in range(3)], [False, False, True])
+        self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.9"), host), "inspect")
+
+    def test_google_images_and_other_services_never_qualify(self):
+        for host in ("encrypted-tbn0.gstatic.com", "lh3.googleusercontent.com", "www.google.com", "googleapis.com",
+                     "storage.googleapis.com", "-pa.googleapis.com", "a.b-pa.googleapis.com", "x-pa.googleapis.com.evil.example",
+                     "x-pa.example.com", "xpa.googleapis.com", "gemini.gstatic.com"):
+            self.tls.observe(host, [IP])
+            self.assertFalse(any(self.fail(host, "certificate_rejected", str(i)) for i in range(6)), host)
+            self.assertEqual(self.tls.decision(context(), host), "inspect", host)
+
+    def test_label_ending_is_strict(self):
+        for row in ({"label_ending": "-pa", "parent": "googleapis.com", "mode": "opaque"},
+                    {"label_ending": "", "parent": "googleapis.com", "mode": "adaptive"},
+                    {"label_ending": "pa", "parent": "googleapis.com", "mode": "adaptive"},
+                    {"label_ending": "-pa", "mode": "adaptive"}):
+            with self.assertRaises(ValueError):
+                tc.parse_policy({"schema": 4, "revision": 1, "source": "x", "services": [{"id": "a", "rules": [row]}]})
+
     def test_lookalikes_stay_inspected(self):
         for host in ("notopenai.com", "openai.com.evil.example", "chatgpt.com.example"):
             self.assertFalse(self.tls.observe(host, [IP]))

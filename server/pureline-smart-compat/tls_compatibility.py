@@ -86,11 +86,17 @@ class Policy:
     source: str = ""
     service_ids: tuple = ()
     suffixes: dict = field(default_factory=dict)
+    # Parent domain -> required ending of the one label before it. Adaptive only.
+    label_endings: dict = field(default_factory=dict)
 
     def mode(self, host):
         name = host_name(host)
         if name in self.rules:
             return self.rules[name]
+        label, _, parent = name.partition(".")
+        ending = self.label_endings.get(parent)
+        if ending and label.endswith(ending) and label != ending:
+            return "adaptive"
         # The most specific reviewed suffix wins, on whole labels only.
         while name:
             if name in self.suffixes:
@@ -113,8 +119,10 @@ class Policy:
 
     @property
     def counts(self):
-        return {m: sum(v == m for r in (self.rules, self.suffixes) for v in r.values())
-                for m in sorted(MODES)}
+        counts = {m: sum(v == m for r in (self.rules, self.suffixes) for v in r.values())
+                  for m in sorted(MODES)}
+        counts["adaptive"] += len(self.label_endings)
+        return counts
 
 
 def suffix_name(value):
@@ -124,7 +132,7 @@ def suffix_name(value):
 
 
 def parse_policy(data):
-    if not isinstance(data, dict) or data.get("schema") not in (2, 3) or type(data.get("revision")) is not int or data["revision"] < 1:
+    if not isinstance(data, dict) or data.get("schema") not in (2, 3, 4) or type(data.get("revision")) is not int or data["revision"] < 1:
         raise ValueError("invalid compatibility policy version")
     source = data.get("source")
     if not isinstance(source, str) or not source.strip() or len(source) > 512:
@@ -134,6 +142,7 @@ def parse_policy(data):
         raise ValueError("invalid services")
     rules = {}
     suffixes = {}
+    label_endings = {}
     seen_services = []
     seen_service_set = set()
     for group in groups:
@@ -155,6 +164,15 @@ def parse_policy(data):
                     raise ValueError("unique schema 3 suffix required")
                 suffixes[suffix_name(row["suffix"])] = row["mode"]
                 continue
+            if "label_ending" in row:
+                # For one owner's app backends on a domain too shared for a suffix rule.
+                ending, parent = row["label_ending"], row.get("parent")
+                if (data["schema"] < 4 or "host" in row or row["mode"] != "adaptive"
+                        or not isinstance(ending, str) or not re.fullmatch(r"-[a-z0-9]{2,16}", ending)
+                        or not parent or host_name(parent) != parent or parent in label_endings):
+                    raise ValueError("unique schema 4 adaptive label ending required")
+                label_endings[parent] = ending
+                continue
             h = row.get("host")
             if not h or host_name(h) != h or h in rules:
                 raise ValueError("exact unique hostname required")
@@ -162,7 +180,8 @@ def parse_policy(data):
     if len(rules) + len(suffixes) > MAX_HOSTS:
         raise ValueError("too many hosts")
     return Policy(data["revision"], rules, source=source.strip(),
-                  service_ids=tuple(seen_services), suffixes=suffixes)
+                  service_ids=tuple(seen_services), suffixes=suffixes,
+                  label_endings=label_endings)
 
 
 def merge_catalog(policy, data):
