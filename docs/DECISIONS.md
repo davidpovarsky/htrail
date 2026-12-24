@@ -45,3 +45,11 @@ Append-only.
   were blocked. The part shown before the threshold was reached has already been seen. Not yet applied to the web page
   script, and meant to become a per-customer setting.
 - **Hardware is not a design limit** (owner): the current server is for testing only.
+
+## 2026-12-24: YouTube's private format is filtered in place
+
+- YouTube answers one POST with parts of several files mixed together (UMP). `ump.py` sends every video part through the
+  MP4 or WebM cleaner and returns the same number of bytes in the same order; encrypted or unknown media is refused.
+- Checked on real traffic of the YouTube web player, not yet on the iPad app, whose requests may differ or refuse our
+  certificate. Pages keep using the page guard; only requests without browser headers take this path.
+- WebM inside YouTube's format is covered. Ordinary WebM files in apps are still not filtered.

@@ -19,7 +19,7 @@ NAMES = re.compile(r"\.(?:mp4|m4v|mov|m4s|m4f|cmfv|mp4v|ts|m2ts|mts|m3u8|mpd)(?:
 MARKS = re.compile(r"(?:mime(?:_?type)?=video|video_mp4|video%2Fmp4)", re.I)
 OTHER = re.compile(r"\.(?:jpe?g|png|gif|webp|avif|heic|svg|ico|js|css|json|html?|woff2?|ttf|m4a|mp3|aac|vtt|srt)$", re.I)
 VIDEO = ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "audio/mpegurl", "audio/x-mpegurl",
-         "application/dash+xml")
+         "application/dash+xml", "application/vnd.yt-ump")
 KNOWN_SECONDS = 6 * 3600
 KNOWN_HOSTS = 500
 
@@ -38,6 +38,10 @@ class MediaRoute:
 
     def wants(self, request):
         path = request.path.split("?", 1)[0]
+        if request.method == "POST":
+            # The YouTube app. Pages send the same, but with this header, and have the guard.
+            return bool(request.pretty_host.endswith(".googlevideo.com") and "sec-fetch-dest" not in request.headers
+                        and path in ("/videoplayback", "/initplayback"))
         if request.method != "GET" or request.path.startswith("/.well-known/pureline/") or OTHER.search(path):
             return False
         # A page's own scripts and documents: the page guard covers their video.

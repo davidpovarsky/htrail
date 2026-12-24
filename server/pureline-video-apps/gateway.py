@@ -28,11 +28,13 @@ from policy import WholeVideo
 from cleaner import COUNTS, GAP, Mp4Cleaner
 from h264_blank import Unsupported
 from ts_cleaner import clean_ts, tail
+from ump import Formats, UmpCleaner
 
 HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "te", "trailer", "upgrade", "host",
        "content-length", "proxy-authorization", "proxy-authenticate"}
 OWN = {"x-pureline-origin", "x-pureline-token"}
 PIECE = 64 << 10
+UMP = "application/vnd.yt-ump"
 VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet-stream", "application/x-binary")
 SEGMENT = 24 << 20          # largest transport-stream segment judged whole
 INDEX = 32 << 20
@@ -105,6 +107,7 @@ class Gateway:
         self.verdicts = OrderedDict()
         self.videos = OrderedDict()  # address of a part -> address of the video it belongs to
         self.limit = WholeVideo()
+        self.formats = Formats()
         self.counts, self.session = COUNTS, None
 
     async def start(self, app):
@@ -175,13 +178,13 @@ class Gateway:
         while len(store) > limit:
             store.popitem(last=False)
 
-    def ask(self, address, headers, extra=()):
+    def ask(self, address, headers, extra=(), body=None):
         headers = {**headers, **dict(extra)}
         url = URL(address, encoded=True)
         if not ALLOW_PRIVATE and re.fullmatch(r"[\d.]+|\[.*\]", url.raw_host or ""):
             if not ipaddress.ip_address(url.host).is_global:
                 raise Refused("private address")
-        return self.session.get(url, headers=headers, allow_redirects=False)
+        return self.session.request("GET" if body is None else "POST", url, data=body, headers=headers, allow_redirects=False)
 
     async def part(self, address, headers, first, last):
         async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
@@ -292,6 +295,9 @@ class Gateway:
         address = request.headers.get("X-Pureline-Origin", "") + request.raw_path
         headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
         try:
+            if request.method == "POST" and request.content_length is not None and request.content_length <= 4 << 20 \
+                    and (URL(address).host or "").endswith(".googlevideo.com" if not ALLOW_PRIVATE else ""):
+                return await self.youtube(request, address, headers, await request.read())
             if request.method != "GET":
                 raise Refused("method")
             return await self.media(request, address, headers)
@@ -325,6 +331,8 @@ class Gateway:
                 return await self.plain(request, origin, b"", None)
             if origin.status == 200:
                 start, wanted = 0, None
+            if origin.headers.get("Content-Type", "").lower().startswith(UMP):
+                return await self.mixed(request, origin)
             head = await self.peek(origin)
             total = self.total(origin)
             kind = kind_of(head)
@@ -353,6 +361,40 @@ class Gateway:
                     raise Unsupported("no tracks")
                 return await self.media(request, address, headers)
             return await self.movie(request, origin, address, headers, head, wanted, start, first, last, total, tracks)
+
+    async def youtube(self, request, address, headers, body):
+        async with self.ask(address, headers, {"Accept-Encoding": "identity"}.items(), body) as origin:
+            if origin.status == 200 and origin.headers.get("Content-Type", "").lower().startswith(UMP):
+                return await self.mixed(request, origin)
+            if origin.status == 200 and self.looks_like_video(origin):
+                raise Unsupported("unknown youtube answer")
+            return await self.plain(request, origin, b"", None)
+
+    async def mixed(self, request, origin):
+        """YouTube's format: several files in one answer, passed on part by part."""
+        cleaner, out = UmpCleaner(self.judge_for, self.formats), None
+        try:
+            async for piece in origin.content.iter_chunked(PIECE):
+                ready = await cleaner.feed(piece)
+                if ready and out is None:
+                    out = await self.stream(request, origin, origin.status, self.reply(origin), None)
+                if ready:
+                    await out.write(ready)
+            ready = await cleaner.end()
+            if out is None:
+                out = await self.stream(request, origin, origin.status, self.reply(origin), None)
+            await out.write(ready)
+            await out.write_eof()
+            self.counts["youtube_answers"] += 1
+        except Unsupported as error:
+            if out is None:
+                raise
+            self.counts["stopped_" + str(error).replace(" ", "_")[:40]] += 1
+            if request.transport:
+                request.transport.abort()
+        finally:
+            cleaner.cancel()
+        return out
 
     @staticmethod
     def widen(tracks, first, last, parts=()):
