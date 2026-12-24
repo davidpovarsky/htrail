@@ -1,0 +1,347 @@
+"""Decide which parts of a video may be seen, and hide the rest while the bytes flow.
+
+Pictures are decoded in order, samples of them are judged, and bytes are released only
+up to the last picture that was allowed. After a blocked picture everything stays hidden
+until a key picture that was itself allowed. Any failure hides; nothing is guessed.
+"""
+from __future__ import annotations
+
+import asyncio
+import io
+import logging
+from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor
+
+import av
+import numpy as np
+
+import mp4_index
+from h264_blank import Blanker, Unsupported, hide_sample, split
+from h265_blank import Blanker265
+
+av.logging.set_level(None)
+logging.getLogger("libav").setLevel(logging.CRITICAL)
+
+GAP = .45           # seconds between judged pictures
+CUT = 14            # mean brightness change that counts as a new scene
+EDGE = 960          # smaller pictures missed small figures
+PAD = .5            # seconds kept hidden after a blocked picture
+LOOK_AHEAD = 12     # judged pictures in flight for one video
+CODECS = {b"avc1": "h264", b"avc3": "h264", b"hvc1": "hevc", b"hev1": "hevc"}
+BLANKERS = {"h264": Blanker, "hevc": Blanker265}
+WORKERS = ThreadPoolExecutor(2, thread_name_prefix="decode")
+COUNTS = Counter()
+
+
+def jpeg(frame):
+    scale = min(1, EDGE / max(frame.width, frame.height))
+    image = frame.to_image(width=max(2, int(frame.width * scale) & ~1), height=max(2, int(frame.height * scale) & ~1))
+    out = io.BytesIO()
+    image.save(out, "JPEG", quality=82)
+    return out.getvalue()
+
+
+def thumb(frame):
+    plane = frame.planes[0]
+    luma = np.frombuffer(plane, np.uint8)
+    if frame.format.name.endswith(("10le", "12le")):
+        luma = luma.view("<u2").reshape(-1, plane.line_size // 2)[:frame.height, :frame.width] >> 2
+    else:
+        luma = luma.reshape(-1, plane.line_size)[:frame.height, :frame.width]
+    return luma[::max(1, frame.height // 27), ::max(1, frame.width // 48)].astype(np.int16)
+
+
+class Decoder:
+    """Turns pictures in stream order into the few that need a verdict. Runs in a worker."""
+
+    def __init__(self, codec, extra):
+        self.codec, self.extra = codec, extra
+        self.restart()
+
+    def restart(self):
+        self.context = av.CodecContext.create(self.codec, "r")
+        if self.extra:
+            self.context.extradata = self.extra
+        self.context.thread_count = 1
+        self.last, self.when, self.frame = None, None, None
+
+    def feed(self, items):
+        """items: (data, pts) or None for the end. Returns [(pts, jpeg)] to judge."""
+        picked = []
+        for item in items:
+            packet = None
+            if item is not None:
+                packet = av.Packet(item[0])
+                packet.pts = round(item[1] * 90000)
+            for frame in self.context.decode(packet):
+                if frame.pts is None:
+                    raise Unsupported("picture without a time")
+                now, small = frame.pts / 90000, thumb(frame)
+                if (self.last is None or now - self.when >= GAP or small.shape != self.last.shape
+                        or np.abs(small - self.last).mean() >= CUT):
+                    # The picture before a change closes the old scene.
+                    if self.frame is not None and self.frame[0] > self.when:
+                        picked.append((self.frame[0], jpeg(self.frame[1])))
+                    picked.append((now, jpeg(frame)))
+                    self.last, self.when, self.frame = small, now, None
+                else:
+                    self.frame = now, frame
+            if item is None:
+                if self.frame is not None:
+                    picked.append((self.frame[0], jpeg(self.frame[1])))
+                self.restart()
+        return picked
+
+
+class Picture:
+    __slots__ = ("data", "pts", "key", "at", "result", "group")
+
+    def __init__(self, data, pts, key, at):
+        self.data, self.pts, self.key, self.at, self.result, self.group = data, pts, key, at, None, 0
+
+
+class Gate:
+    """Pictures in, the same number of same-size pictures out, hidden where needed.
+
+    A group runs from one key picture to the next and is decoded on its own, so a new
+    group can always be judged, whatever happened before it.
+    """
+
+    def __init__(self, codec, extra, hide, classify):
+        self.hide, self.classify = hide, classify
+        self.decoder = Decoder(codec, extra)
+        self.waiting = deque()      # pictures without a result, in stream order
+        self.verdicts = deque()     # (pts, group, task)
+        self.group, self.batch = 0, []
+        self.closed = {}            # group -> all its verdicts are known to be queued
+        self.clear = {}             # group -> allowed up to this time
+        self.blocked = set()
+        self.hidden_until = float("-inf")
+        self.hiding = None          # group being hidden
+
+    async def push(self, picture):
+        if picture.key and self.batch_group():
+            await self.end_group()
+        if picture.key or not self.group:
+            self.group += 1
+        picture.group = self.group
+        self.waiting.append(picture)
+        self.batch.append((picture.data, picture.pts))
+        if len(self.batch) >= 8:
+            await self.decode()
+
+    def batch_group(self):
+        return bool(self.group and self.group not in self.closed)
+
+    async def end_group(self):
+        self.batch.append(None)
+        await self.decode()
+        self.closed[self.group] = True
+
+    async def decode(self):
+        batch, self.batch = self.batch, []
+        if not batch:
+            return
+        if self.group in self.blocked:
+            if batch[-1] is None:
+                self.decoder.restart()
+            return
+        try:
+            picked = await asyncio.get_running_loop().run_in_executor(WORKERS, self.decoder.feed, batch)
+        except Exception as error:
+            COUNTS["decode_" + type(error).__name__] += 1
+            self.blocked.add(self.group)
+            self.decoder.restart()
+            return
+        for pts, body in picked:
+            self.verdicts.append((pts, self.group, asyncio.ensure_future(self.classify(body))))
+        self.settle()
+        while len(self.verdicts) > LOOK_AHEAD:
+            await self.wait_one()
+
+    def settle(self):
+        while self.verdicts and self.verdicts[0][2].done():
+            pts, group, task = self.verdicts.popleft()
+            if group in self.blocked:
+                task.exception() if not task.cancelled() else None
+                continue
+            try:
+                allowed = task.result() == "allow"
+            except Exception:
+                COUNTS["verdict_failed"] += 1
+                allowed = False
+            if allowed and pts >= self.hidden_until:
+                self.clear[group] = max(pts, self.clear.get(group, pts))
+            else:
+                if not allowed:
+                    COUNTS["blocked_moments"] += 1
+                    self.hidden_until = pts + PAD
+                self.blocked.add(group)
+
+    async def wait_one(self):
+        await asyncio.wait([self.verdicts[0][2]])
+        self.settle()
+
+    def ready(self):
+        """Results that are final, in stream order."""
+        open_groups = {group for _, group, _ in self.verdicts}
+        while self.waiting:
+            p = self.waiting[0]
+            if self.hiding != p.group:
+                if p.pts <= self.clear.get(p.group, float("-inf")):
+                    p.result = p.data
+                elif p.group in self.blocked or (p.group in self.closed and p.group not in open_groups):
+                    self.hiding = p.group
+                else:
+                    return
+            if self.hiding == p.group:
+                p.result = self.hide(p.data)
+                COUNTS["hidden"] += 1
+            self.waiting.popleft()
+            yield p
+
+    async def finish(self):
+        if self.batch_group():
+            await self.end_group()
+        while self.verdicts:
+            await self.wait_one()
+
+    def cancel(self):
+        for _, _, task in self.verdicts:
+            task.cancel()
+
+
+def hider(track):
+    blanker = BLANKERS[supported(track)]()
+    for unit in track.units:
+        blanker.learn(unit)
+
+    def learn(data):
+        """Tables inside a shown picture may be needed to hide a later one."""
+        for unit in split(data, track.prefix):
+            if unit:
+                blanker.learn(unit)
+    return lambda data: hide_sample(blanker, data, track.prefix), learn if track.codec in (b"avc3", b"hev1") else None
+
+
+def supported(track):
+    if track.codec not in CODECS or not track.units and track.codec not in (b"avc3", b"hev1"):
+        raise Unsupported(track.codec.decode("latin1"))
+    return CODECS[track.codec]
+
+
+class Mp4Cleaner:
+    """Bytes of an MP4 from position `at` in, the same bytes with hidden pictures out.
+
+    `tracks` is needed when the bytes do not start with the movie header. Any whole or
+    fragmented file works; pictures must be stored in decoding order, as all do.
+    """
+
+    def __init__(self, classify, at=0, tracks=None):
+        self.classify, self.tracks = classify, tracks or {}
+        self.data, self.base, self.next = bytearray(), at, at
+        self.gate, self.todo = None, deque()
+        self.known = False
+        self.given = any(t.samples for t in self.tracks.values())
+        if tracks:
+            self.prepare([s for t in self.video() for s in t.samples])
+        if self.given and at:
+            self.next = float("inf")  # the middle of a file: no box starts here
+
+    def video(self):
+        return [t for t in self.tracks.values() if t.kind == b"vide"]
+
+    def prepare(self, samples):
+        video = self.video()
+        if not video:
+            return
+        if len(video) > 1:
+            raise Unsupported("several video tracks")
+        if self.gate is None:
+            hide, self.learn = hider(video[0])
+            self.gate = Gate(supported(video[0]), video[0].extra, hide, self.classify)
+        last = self.todo[-1].at if self.todo else self.base - 1
+        for s in samples:
+            if s.at < self.base or not s.size:
+                continue
+            if s.at <= last:
+                raise Unsupported("pictures out of order")
+            last = s.at
+            self.todo.append(s)
+        self.known = self.known or bool(samples)
+
+    def boxes(self):
+        """Read box headers up to the bytes that have arrived."""
+        end = self.base + len(self.data)
+        while self.next < end:
+            found = mp4_index.box(self.data, self.next - self.base, len(self.data))
+            if found is None:
+                return
+            kind, body, stop = found
+            if not kind.isalnum() and kind not in (b"free", b"\xa9too"):
+                raise Unsupported("not a box")
+            if kind in (b"moov", b"moof"):
+                if stop is None or stop > len(self.data):
+                    if stop is None or stop - body > 32 << 20:
+                        raise Unsupported("large index")
+                    return
+                if kind == b"moov" and not self.given:
+                    self.tracks = mp4_index.read_moov(self.data, body, stop)
+                    self.prepare([s for t in self.video() for s in t.samples])
+                elif kind == b"moof":
+                    if not self.tracks:
+                        raise Unsupported("fragment without a header")
+                    found = mp4_index.read_moof(self.data, self.next, body, stop, self.tracks)
+                    self.known = True
+                    for samples in found.values():
+                        self.prepare(samples)
+            elif kind == b"mdat" and not self.known and not (self.tracks and not self.video()):
+                raise Unsupported("pictures before the index")
+            self.next = float("inf") if stop is None else self.base + stop
+
+    async def feed(self, chunk):
+        self.data += chunk
+        self.boxes()
+        end = self.base + len(self.data)
+        while self.todo and self.todo[0].at + self.todo[0].size <= end:
+            s = self.todo.popleft()
+            body = bytes(self.data[s.at - self.base:s.at - self.base + s.size])
+            if self.learn and s.key:
+                self.learn(body)
+            await self.gate.push(Picture(body, s.pts, s.key, s.at))
+        return self.take()
+
+    def take(self):
+        limit = self.base + len(self.data)
+        if self.gate:
+            for p in self.gate.ready():
+                if len(p.result) != len(p.data):
+                    raise Unsupported("size changed")
+                self.data[p.at - self.base:p.at - self.base + len(p.data)] = p.result
+            if self.gate.waiting:
+                limit = min(limit, self.gate.waiting[0].at)
+        if self.todo:
+            limit = min(limit, self.todo[0].at)
+        if self.next < limit:
+            limit = self.next  # an index that has not fully arrived
+        out = bytes(self.data[:limit - self.base])
+        del self.data[:len(out)]
+        self.base += len(out)
+        return out
+
+    async def end(self):
+        if self.gate:
+            await self.gate.finish()
+        out = self.take()
+        if self.data and (self.todo or self.gate and self.gate.waiting):
+            # Cut off inside a picture: those bytes were never judged.
+            COUNTS["cut_picture"] += 1
+            self.data[self.todo[0].at - self.base if self.todo else 0:] = b"\0" * len(
+                self.data[self.todo[0].at - self.base if self.todo else 0:])
+        out += bytes(self.data)
+        self.data.clear()
+        return out
+
+    def cancel(self):
+        if self.gate:
+            self.gate.cancel()

@@ -178,6 +178,19 @@ class Cabac:
             s[0] += 1
         self.renew()
 
+    def bypass(self, bit):
+        self.low <<= 1
+        if bit:
+            self.low += self.range
+        if self.low >= 1024:
+            self.low -= 1024
+            self.put(1)
+        elif self.low < 512:
+            self.put(0)
+        else:
+            self.low -= 512
+            self.waiting += 1
+
     def end(self, last):
         self.range -= 2
         if not last:
@@ -197,6 +210,8 @@ def ue_bits(n):
 class Blanker:
     """Knows the parameter sets of one stream and hides its slices."""
 
+    header_size, filler = 1, b"\x0c"
+
     def __init__(self):
         self.sps, self.pps, self.cache = {}, {}, {}
 
@@ -213,7 +228,7 @@ class Blanker:
         self.cache.clear()
 
     def header(self, nal):
-        """Return (first macroblock, bit length of the header, slice facts, unescaped unit)."""
+        """Return (first macroblock, (header bits, their number), slice facts)."""
         kind, ref = nal[0] & 31, nal[0] >> 5 & 3
         raw = unescape(nal[1:])
         r = Bits(raw[:400])
@@ -247,7 +262,7 @@ class Blanker:
             r.ue()
         if slice_type == 1:
             r.u(1)
-        refs = list(p["refs"])
+        refs, weights = list(p["refs"]), None
         if slice_type != 2:
             if r.u(1):
                 refs[0] = r.ue() + 1
@@ -258,13 +273,17 @@ class Blanker:
                     while r.ue() != 3:
                         r.ue()
         if (p["weighted"] and slice_type == 0) or (p["bipred"] == 1 and slice_type == 1):
+            # The brightness table would tint a repeated picture, so the hidden slice
+            # gets a neutral one: no weights for any reference.
+            start, lists = r.at, refs[:1 + (slice_type == 1)]
             r.ue(), r.ue()
-            for count in refs[:1 + (slice_type == 1)]:
+            for count in lists:
                 for _ in range(count):
                     if r.u(1):
                         r.se(), r.se()
                     if r.u(1):
                         r.se(), r.se(), r.se(), r.se()
+            weights = start, r.at, 2 + 2 * sum(lists)
         if ref:
             if kind == 5:
                 r.u(2)
@@ -278,7 +297,15 @@ class Blanker:
         if p["deblock"] and r.ue() != 1:
             r.se(), r.se()
         total = s["width"] * s["rows"] // (1 + field)
-        return first, r.at, (slice_type, p["cabac"], init, qp, s["width"], total), raw
+        end, r.at = r.at, 0
+        if weights is None:
+            head, size = r.u(end), end
+        else:
+            start, stop, neutral = weights
+            head = (r.u(start) << 2 | 3) << (neutral - 2)  # two zero codes, then flags off
+            r.at = stop
+            head, size = head << (end - stop) | r.u(end - stop), start + neutral + end - stop
+        return first, (head, size), (slice_type, p["cabac"], init, qp, s["width"], total)
 
     def data(self, first, count, facts, align):
         """Bits of `count` hidden macroblocks, stop bit included."""
@@ -327,14 +354,12 @@ class Blanker:
                     raise Unsupported("extended stream")
                 out.append(nal)
                 continue
-            first, at, facts, raw = heads[n]
+            first, (value, size), facts = heads[n]
             later = [h[0] for m, h in heads.items() if m > n and h[0] > first]
             count = (min(later) if later else facts[5]) - first
             if count <= 0:
                 raise Unsupported("slice order")
-            bits = self.data(first, count, facts, -at % 8)
-            head = Bits(raw[:400])
-            value, size = head.u(at), at
+            bits = self.data(first, count, facts, -size % 8)
             value = value << len(bits) | int("".join(map(str, bits)), 2)
             size += len(bits)
             body = (value << -size % 8).to_bytes((size + 7) // 8, "big")
@@ -347,15 +372,15 @@ class Blanker:
         return out
 
 
-def pack(nals, sizes, prefix):
+def pack(nals, sizes, prefix, filler=b"\x0c"):
     """Lay units out in exactly the original space. `prefix` is the length-field size."""
     out = bytearray()
     for nal, size in zip(nals, sizes):
         spare = size - len(nal)
-        if spare >= prefix + 2:
+        if spare >= prefix + len(filler) + 1:
             fill = spare - prefix
             out += len(nal).to_bytes(prefix, "big") + nal
-            out += fill.to_bytes(prefix, "big") + b"\x0c" + b"\xff" * (fill - 2) + b"\x80"
+            out += fill.to_bytes(prefix, "big") + filler + b"\xff" * (fill - len(filler) - 1) + b"\x80"
         else:
             out += size.to_bytes(prefix, "big") + nal + b"\0" * spare
     return bytes(out)
@@ -377,7 +402,7 @@ def hide_sample(blanker, sample, prefix=4):
     for nal in nals:
         if nal:
             blanker.learn(nal)
-    out = pack(blanker.hide(nals), [len(n) for n in nals], prefix)
+    out = pack(blanker.hide(nals), [len(n) for n in nals], prefix, blanker.filler)
     if len(out) != len(sample):
         raise Unsupported("size changed")
     return out
