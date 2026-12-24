@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 import HTTrailCore
 
-/// Product home. The existing Capture/API workspace is retained as an advanced
-/// sheet, while certificate checks and local target preparation stay in AppModel.
+/// Hosts the product home. The inherited Capture/API workspace is a sheet, while
+/// certificate checks and local target preparation stay in AppModel.
 struct RootTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var vpn: VPNController
@@ -26,15 +26,24 @@ struct RootTabView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        PurelineHomeView(
+            coordinator: coordinator,
+            household: .launchSample(),
+            onLocalConnect: { Task { await connectLocal() } },
+            onDisconnect: stopCapturePresentation,
+            localPreflightBusy: checkingLocal
+        ) {
+            // Profiles, certificates and on-device mode stay reachable, but as
+            // settings of this device instead of being the product's first screen.
             PurelineConnectionView(
                 coordinator: coordinator,
                 onLocalConnect: { Task { await connectLocal() } },
                 onLocalSetup: { Task { await checkLocalSetup() } },
                 onLocalSettings: { openAdvanced(tab: 5) },
                 onDisconnect: stopCapturePresentation,
-                onAdvanced: { openAdvanced(tab: 0) },
-                localPreflightBusy: checkingLocal
+                onAdvanced: advancedAction,
+                localPreflightBusy: checkingLocal,
+                title: PurelineL10n.text("Connection settings")
             )
         }
         .sheet(item: $presented) { destination in
@@ -75,6 +84,15 @@ struct RootTabView: View {
             if tab > 0 { openAdvanced(tab: tab) }
             #endif
         }
+    }
+
+    /// Capture and API tools are developer features. Customers never see them.
+    private var advancedAction: (() -> Void)? {
+        #if DEBUG
+        return { openAdvanced(tab: 0) }
+        #else
+        return nil
+        #endif
     }
 
     private func openAdvanced(tab: Int) {
@@ -185,6 +203,9 @@ private struct PurelineAdvancedToolsSheet: View {
             AdvancedToolsTabView()
         }
         .presentationDragIndicator(.visible)
+        // These inherited screens are drawn for a dark background only.
+        .preferredColorScheme(.dark)
+        .tint(Theme.color.accent)
     }
 }
 

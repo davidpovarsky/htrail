@@ -7,8 +7,6 @@ struct HTTrailiOSApp: App {
     @StateObject private var model = AppModel()
     @StateObject private var vpn = VPNController()
 
-    init() { Self.configureAppearance() }
-
     var body: some Scene {
         WindowGroup {
             Group {
@@ -24,12 +22,14 @@ struct HTTrailiOSApp: App {
             }
                 .environmentObject(model)
                 .environmentObject(vpn)
-                .preferredColorScheme(.dark)
-                .tint(Theme.color.accent)
                 // Always-visible floating "hide keyboard" button, app-wide.
                 .modifier(FloatingKeyboardDismiss())
                 // Breakpoints can fire from any tab — present globally.
-                .sheet(item: $model.pendingBreakpoint) { _ in BreakpointSheet().environmentObject(model) }
+                .sheet(item: $model.pendingBreakpoint) { _ in
+                    // Drawn for a dark background, unlike the product screens.
+                    BreakpointSheet().environmentObject(model)
+                        .preferredColorScheme(.dark).tint(Theme.color.accent)
+                }
                 // Tail flows captured by the background Packet Tunnel extension.
                 .onReceive(Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()) { _ in
                     model.refreshSharedFlows()
@@ -37,50 +37,6 @@ struct HTTrailiOSApp: App {
                     model.refreshCaptureStatus()
                 }
         }
-    }
-
-    /// Match the HTTrail design: translucent dark nav + tab bars over the deep
-    /// indigo app background.
-    static func configureAppearance() {
-        let nav = UINavigationBarAppearance()
-        nav.configureWithOpaqueBackground()
-        nav.backgroundColor = UIColor(Theme.color.base).withAlphaComponent(0.92)
-        nav.shadowColor = UIColor.white.withAlphaComponent(0.06)
-        nav.titleTextAttributes = [.foregroundColor: UIColor(Theme.color.text)]
-        // Design header: 28px / weight 800 / letter-spacing -.02em.
-        nav.largeTitleTextAttributes = [
-            .foregroundColor: UIColor(Theme.color.text),
-            .font: UIFont.systemFont(ofSize: 28, weight: .heavy),
-            .kern: -0.5,
-        ]
-        UINavigationBar.appearance().standardAppearance = nav
-        UINavigationBar.appearance().scrollEdgeAppearance = nav
-        UINavigationBar.appearance().compactAppearance = nav
-
-        // Translucent, blurred tab bar over the deep indigo background to match the
-        // design's `rgba(11,9,26,.85)` + `backdrop-filter:blur(20px)` chrome.
-        let tab = UITabBarAppearance()
-        tab.configureWithDefaultBackground()
-        tab.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
-        tab.backgroundColor = UIColor(Theme.color.base).withAlphaComponent(0.85)
-        tab.shadowColor = UIColor.white.withAlphaComponent(0.08)
-
-        // Active tab tinted with the accent, inactive in the faint tertiary tier,
-        // labels at the design's ~9.5px / semibold.
-        let normalColor = UIColor(Theme.color.textFaint)
-        let selectedColor = UIColor(Theme.color.accent)
-        let labelFont = UIFont.systemFont(ofSize: 10, weight: .semibold)
-        let item = UITabBarItemAppearance()
-        item.normal.iconColor = normalColor
-        item.normal.titleTextAttributes = [.foregroundColor: normalColor, .font: labelFont]
-        item.selected.iconColor = selectedColor
-        item.selected.titleTextAttributes = [.foregroundColor: selectedColor, .font: labelFont]
-        tab.stackedLayoutAppearance = item
-        tab.inlineLayoutAppearance = item
-        tab.compactInlineLayoutAppearance = item
-
-        UITabBar.appearance().standardAppearance = tab
-        UITabBar.appearance().scrollEdgeAppearance = tab
     }
 }
 

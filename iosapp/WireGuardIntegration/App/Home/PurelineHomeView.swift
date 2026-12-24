@@ -1,0 +1,148 @@
+import SwiftUI
+
+/// Product home: this device first, then the people in the household.
+/// A split view gives iPhone a pushed list and iPad a sidebar from one source.
+struct PurelineHomeView<Settings: View>: View {
+    private enum Route: Hashable { case thisDevice, member(UUID) }
+
+    @ObservedObject private var coordinator: PurelineVPNCoordinator
+    @State private var household: PurelineHousehold?
+    private let onLocalConnect: (() -> Void)?
+    private let onDisconnect: (() -> Void)?
+    private let localPreflightBusy: Bool
+    private let settings: () -> Settings
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var route: Route?
+    @State private var addingMember = false
+    @State private var newName = ""
+
+    init(coordinator: PurelineVPNCoordinator, household: PurelineHousehold?,
+         onLocalConnect: (() -> Void)? = nil, onDisconnect: (() -> Void)? = nil,
+         localPreflightBusy: Bool = false, @ViewBuilder settings: @escaping () -> Settings) {
+        self.coordinator = coordinator
+        _household = State(initialValue: household)
+        self.onLocalConnect = onLocalConnect
+        self.onDisconnect = onDisconnect
+        self.localPreflightBusy = localPreflightBusy
+        self.settings = settings
+    }
+
+    var body: some View {
+        NavigationSplitView {
+            List(selection: $route) {
+                Section {
+                    NavigationLink(value: Route.thisDevice) { deviceRow }
+                        .accessibilityIdentifier("pureline.home.device")
+                }
+                if let household { people(household) }
+            }
+            .navigationTitle(household == nil ? "Pureline" : PurelineL10n.text("Our home"))
+            .toolbar {
+                if household != nil {
+                    Button(PurelineL10n.text("Add a person"), systemImage: "plus") { addingMember = true }
+                        .accessibilityIdentifier("pureline.home.add")
+                }
+            }
+        } detail: {
+            NavigationStack { detail }
+                // A pushed settings page belongs to the row it was opened from.
+                .id(route)
+        }
+        .tint(PurelineStyle.accent)
+        .alert(PurelineL10n.text("Add a person"), isPresented: $addingMember) {
+            TextField(PurelineL10n.text("Name"), text: $newName)
+            Button(PurelineL10n.text("Add")) { household?.addMember(named: newName); newName = "" }
+            Button(PurelineL10n.text("Cancel"), role: .cancel) { newName = "" }
+        }
+        // iPad shows both columns, so an empty detail would look broken.
+        // On iPhone a preselected row would skip the home screen.
+        .onChange(of: sizeClass, initial: true) { _, new in
+            if new == .regular, route == nil { route = .thisDevice }
+        }
+        .task {
+            while !Task.isCancelled {
+                await coordinator.refresh()
+                coordinator.refreshTelemetry()
+                do { try await Task.sleep(for: .seconds(3)) } catch { return }
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await coordinator.refresh(); coordinator.refreshTelemetry() }
+            } else if phase == .background {
+                // An inactive iPad window can still be fully visible; only
+                // leaving the screen ends monitoring.
+                coordinator.pauseMonitoring()
+            }
+        }
+    }
+
+    private var deviceRow: some View {
+        let summary = coordinator.deviceSummary
+        return HStack(spacing: 14) {
+            PurelineStatusMark(summary: summary, size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(summary.title).font(.headline)
+                    .accessibilityIdentifier("pureline.home.status")
+                Text(PurelineL10n.text("This device")).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 6)
+    }
+
+    @ViewBuilder
+    private func people(_ household: PurelineHousehold) -> some View {
+        Section {
+            ForEach(household.members) { member in
+                NavigationLink(value: Route.member(member.id)) {
+                    HStack(spacing: 14) {
+                        PurelineMemberMark(name: member.name)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(member.name).font(.headline)
+                            Text(member.devices.isEmpty ? PurelineL10n.text("No devices yet")
+                                 : member.devices.formatted(.list(type: .and)))
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 8)
+                        Text(member.level.title).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("pureline.home.member")
+            }
+        } header: {
+            Text(PurelineL10n.text("People"))
+        } footer: {
+            Text(PurelineL10n.text("Sample data. These choices do not change the filtering."))
+        }
+        ForEach(household.requests) { request in
+            Section {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(String(format: PurelineL10n.text("%1$@ asks to open %2$@"),
+                                household.member(request.memberID)?.name ?? "", request.app))
+                        .font(.headline)
+                    Text(String(format: PurelineL10n.text("Pictures inside %@ are not filtered."), request.app))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                Button(PurelineL10n.text("Approve")) { household.resolve(request, approved: true) }
+                    .accessibilityIdentifier("pureline.home.approve")
+                Button(PurelineL10n.text("Do not approve"), role: .destructive) {
+                    household.resolve(request, approved: false)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        switch route {
+        case .member(let id):
+            if let household { PurelineMemberView(household: household, memberID: id) }
+        case .thisDevice, nil:
+            PurelineDeviceView(coordinator: coordinator, onLocalConnect: onLocalConnect,
+                               onDisconnect: onDisconnect, localPreflightBusy: localPreflightBusy,
+                               settings: settings)
+        }
+    }
+}

@@ -13,6 +13,7 @@ struct PurelineConnectionView: View {
     var onDisconnect: (() -> Void)?
     var onAdvanced: (() -> Void)?
     var localPreflightBusy = false
+    let title: String
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @State private var importing = false
@@ -21,11 +22,12 @@ struct PurelineConnectionView: View {
     init(coordinator: PurelineVPNCoordinator? = nil,
          onLocalConnect: (() -> Void)? = nil, onLocalSetup: (() -> Void)? = nil,
          onLocalSettings: (() -> Void)? = nil, onDisconnect: (() -> Void)? = nil,
-         onAdvanced: (() -> Void)? = nil, localPreflightBusy: Bool = false) {
+         onAdvanced: (() -> Void)? = nil, localPreflightBusy: Bool = false,
+         title: String = "Pureline") {
         self.coordinator = coordinator ?? .shared
         self.onLocalConnect = onLocalConnect; self.onLocalSetup = onLocalSetup
         self.onLocalSettings = onLocalSettings; self.onDisconnect = onDisconnect
-        self.onAdvanced = onAdvanced; self.localPreflightBusy = localPreflightBusy
+        self.onAdvanced = onAdvanced; self.localPreflightBusy = localPreflightBusy; self.title = title
     }
 
     var body: some View {
@@ -103,7 +105,7 @@ struct PurelineConnectionView: View {
             }
             #endif
         }
-        .navigationTitle("Pureline")
+        .navigationTitle(title)
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .task {
             while !Task.isCancelled {

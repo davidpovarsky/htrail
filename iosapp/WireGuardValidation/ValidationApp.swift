@@ -4,17 +4,23 @@ import SwiftUI
 struct PurelineWireGuardValidationApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                #if DEBUG
-                if UserDefaults.standard.bool(forKey: "purelineLab") {
-                    PurelineFilteringLabView()
-                } else {
-                    PurelineWireGuardView()
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "purelineHome") {
+                PurelineHomeView(coordinator: .shared, household: .launchSample()) {
+                    PurelineConnectionView(title: PurelineL10n.text("Connection settings"))
                 }
-                #else
-                PurelineWireGuardView()
-                #endif
+            } else {
+                NavigationStack {
+                    if UserDefaults.standard.bool(forKey: "purelineLab") {
+                        PurelineFilteringLabView()
+                    } else {
+                        PurelineWireGuardView()
+                    }
+                }
             }
+            #else
+            NavigationStack { PurelineWireGuardView() }
+            #endif
         }
     }
 }

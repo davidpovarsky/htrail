@@ -1,5 +1,20 @@
 import XCTest
 
+/// The full app opens on the home screen; the focused host opens directly on
+/// the connection settings. The same assertions run in both.
+@MainActor
+func openConnectionSettings(_ app: XCUIApplication) {
+    let settings = app.buttons["pureline.device.settings"]
+    let preview = app.staticTexts["pureline.connection.preview"]
+    let row = app.descendants(matching: .any)["pureline.home.device"].firstMatch
+    XCTAssertTrue(row.waitForExistence(timeout: 8) || preview.exists)
+    guard !preview.exists else { return }
+    if !settings.exists { row.tap() }
+    XCTAssertTrue(settings.waitForExistence(timeout: 5))
+    for _ in 0..<4 where !settings.isHittable { app.swipeUp() }
+    settings.tap()
+}
+
 final class PurelineConnectionUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -8,6 +23,7 @@ final class PurelineConnectionUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-purelineConnectionPreview", state, "-purelinePreviewMode", mode]
         app.launch()
+        openConnectionSettings(app)
         XCTAssertTrue(app.staticTexts["pureline.connection.preview"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["No VPN is running in this preview."].exists)
         return app
@@ -105,6 +121,7 @@ final class PurelineFullAppConnectionUITests: XCTestCase {
         app.launchArguments = ["-purelineConnectionPreview", "disconnected", "-purelinePreviewMode", "remote"]
         app.launch()
         defer { app.terminate() }
+        openConnectionSettings(app)
         XCTAssertTrue(app.staticTexts["pureline.connection.preview"].waitForExistence(timeout: 20))
         let advanced = app.buttons["pureline.connection.advanced"]
         for _ in 0..<5 where !advanced.isHittable { app.swipeUp() }
@@ -134,6 +151,7 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
                                "-purelineConnectionPreview", state, "-purelinePreviewMode", mode]
         if largeText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
         app.launch()
+        openConnectionSettings(app)
         XCTAssertTrue(app.staticTexts["pureline.connection.preview"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["ה־VPN אינו פועל בתצוגת ההדגמה."].exists)
         return app
