@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261224-v6-cold-start-catalog"
-OUT_DIR = B / "modal-client/v6-cold-start-catalog-20261224"
+R = B / "releases/20261224-v6-gemini"
+OUT_DIR = B / "modal-client/v6-gemini-20261224"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -31,7 +31,7 @@ def run_unit_tests():
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026122401 and pol.counts["opaque"] == 16 and pol.counts["adaptive"] == 27
+    assert pol.revision == 2026122402 and pol.counts["opaque"] == 16 and pol.counts["adaptive"] == 36
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host
@@ -279,7 +279,7 @@ def run_staging_integration(mode="staging"):
             cov = health_before["coverage"]
             full = tc.read_policy(R / "tls-compatibility.json", catalog=R / "cloudflare-do-not-inspect.json").counts
             assert cov["tls_passthrough_hosts"] == full["opaque"] and cov["tls_adaptive_hosts"] == full["adaptive"]
-            assert cov["tls_policy_revision"] == 2026122401 and cov["opaque_content_inspection"] is False
+            assert cov["tls_policy_revision"] == 2026122402 and cov["opaque_content_inspection"] is False
 
             # A. ChatGPT core opaque hosts (system CA, NO Pureline CA!)
             core_hosts = [
@@ -327,6 +327,14 @@ def run_staging_integration(mode="staging"):
             assert ad_fail1["rc"] == 60 and ad_fail2["rc"] == 60
             assert ad_after["rc"] == 0 and ad_after["ssl_verify"] == "0" and ad_after["http"] != "000"
             assert health_after_ad["coverage"]["tls_adaptive_active"] >= 1
+
+            # C2. A pinned Gemini backend recovers after its rejections; Google image hosts never do.
+            gemini, images = "https://proactivebackend-pa.googleapis.com/", "https://encrypted-tbn0.gstatic.com/"
+            gem = [curl_probe(proxy, gemini) for _ in range(4)]
+            img = [curl_probe(proxy, images) for _ in range(4)]
+            report["gemini_lifecycle"] = {"backend": gem, "google_images": img}
+            assert gem[0]["rc"] == 60 and gem[-1]["rc"] == 0 and gem[-1]["ssl_verify"] == "0"
+            assert all(r["rc"] == 60 for r in img)
 
             # D. Unapproved host (example.com) NEVER promotes even after 3 rejections
             un_f1 = curl_probe(proxy, "https://example.com/")

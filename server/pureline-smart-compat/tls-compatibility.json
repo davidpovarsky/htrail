@@ -1,7 +1,7 @@
 {
-  "schema": 3,
-  "revision": 2026122401,
-  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; 2026-12-24",
+  "schema": 4,
+  "revision": 2026122402,
+  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24",
   "services": [
     {
       "id": "chatgpt-core",
@@ -186,6 +186,49 @@
         },
         {
           "host": "certs.apple.com",
+          "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini",
+      "rules": [
+        {
+          "label_ending": "-pa",
+          "parent": "googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "label_ending": "-pa",
+          "parent": "clients6.google.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "gemini.google.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "content-push.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "play.google.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "push.clients6.google.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "accounts.google.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "oauth2.googleapis.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "oauthaccountmanager.googleapis.com",
           "mode": "adaptive"
         }
       ]
