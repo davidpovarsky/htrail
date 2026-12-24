@@ -77,6 +77,8 @@ Append-only.
 - **Moving pictures:** 240 of the same labelled pictures as moving, compressed 640x360 video, three frames each: 4 of
   360 forbidden frames shown and 12 of 360 allowed ones hidden; the current engine 18 and 21.
 - **Speed:** a set of 120 pictures took 3.6 s instead of 3.2 s, engine only, mean of four runs each on the same GPU type.
+- **Release:** `20261224-v10-siglip2`, staged on top of the live v9 with only the engine and release names changed. All
+  server checks passed on the side; the way back is v9 with the old engine.
 - **Rejected:** a softmax over the four classes ("uncertain" took the score of clear women); SigLIP 2 base-384,
   large-384 and so400m-384 (3 to 16 times slower, no clear gain on 620 pictures); PE-Core B16 (more wrong blocks on
   the 152-picture set).
