@@ -16,4 +16,6 @@ Pictures of every state, without installing: a Debug build with `--preview FOLDE
 Real connection: `Tests/check_live.ps1`, only on the throwaway machine of `.github/workflows/pureline-windows.yml`.
 Its build has `LimitedRoutes`: just Wikipedia goes through the tunnel. That build does not filter the PC and must never be given to anyone.
 
+Known limit: programs that insist on a revocation list (Windows' own `curl` without `--ssl-no-revoke`) refuse the filter's certificates.
+
 Not done yet: a signed installer, automatic updates, and a lock against turning filtering off.

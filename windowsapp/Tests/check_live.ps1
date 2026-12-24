@@ -15,8 +15,9 @@ function WaitFor([string] $Key) {
     foreach ($i in 1..20) { $now = Ask 'state'; if ($now.key -eq $Key) { return $true }; Start-Sleep 2 }
     Write-Host "still $($now.key) $($now.state.Error)"; return $false
 }
-# No connection reuse and no fallback: each line is one new request through the tunnel.
-function Get-Page([string] $Url) { (curl.exe -sS --max-time 25 -o NUL -w '%{http_code} %header{x-local-image-filter}' $Url 2>&1 | Out-String).Trim() }
+# Each call is one new request. Windows' curl also wants a revocation list, which certificates made by a filter do not have;
+# browsers do not ask for one. Whether the certificate is trusted is still checked.
+function Get-Page([string] $Url) { (curl.exe -sS --ssl-no-revoke --max-time 25 -o NUL -w '%{http_code} %header{x-local-image-filter}' $Url 2>&1 | Out-String).Trim() }
 $picture = 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/250px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg'
 try {
     $results.installed = Run '--install'
