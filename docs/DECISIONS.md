@@ -53,3 +53,9 @@ Append-only.
 - Checked on real traffic of the YouTube web player, not yet on the iPad app, whose requests may differ or refuse our
   certificate. Pages keep using the page guard; only requests without browser headers take this path.
 - WebM inside YouTube's format is covered. Ordinary WebM files in apps are still not filtered.
+
+## 2026-12-24: The whole-video rule also covers web pages
+
+- Same file and default (off) as for apps. The server sends the rule with each verdict and the page script counts, since
+  only the page knows which video a picture belongs to. The hidden look-ahead copy often reaches the limit before the
+  viewer does. The count starts again when the page is reloaded; nothing about videos is stored on the server.

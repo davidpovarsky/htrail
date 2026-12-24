@@ -8,5 +8,7 @@ Live since 2026-12-24 in release `20261224-v8-video`; undo with that release's `
 Not covered: native apps, and pages a site's service worker serves from its own cache without the script.
 Copy-protected video cannot be read, so it stays blurred.
 
+Optional rule, off by default: hide a whole video once enough of its moments were blocked. Settings: `../pureline-video-apps/policy.py`.
+
 Tests: `pytest test_video_addon.py`, and `python e2e_check.py <media folder> [chrome|webkit]`. The media folder holds
 `clip.mp4` and `frag.mp4` (fragmented): 12 s, 640x360, green with red from 4 s to 7 s, 30 fps.

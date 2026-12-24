@@ -16,6 +16,7 @@ from mitmproxy.tools.dump import DumpMaster
 from PIL import Image
 from playwright.async_api import async_playwright
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "pureline-video-apps"))
 import video_addon
 
 MEDIA = Path(sys.argv[1]).resolve()
@@ -43,6 +44,9 @@ CASES = {
     "mse": (TAG % "" + MSE, {}),
     "strict-csp": (TAG % "src=/clip.mp4", {
         "content-security-policy": "default-src 'none'; media-src 'self'"}),
+    # The whole-video rule is on for these: once closed, the green end stays hidden too.
+    "whole-file": (TAG % "src=/clip.mp4", {}),
+    "whole-mse": (TAG % "" + MSE, {}),
 }
 
 
@@ -88,6 +92,13 @@ async def classify(body):
     return "blur" if red > green else "allow"
 
 
+class Rule:
+    enabled = False
+
+    def current(self):
+        return {"enabled": self.enabled, "share": .2, "at_least": 2}
+
+
 class ToSite:
     def __init__(self, port):
         self.port = port
@@ -115,6 +126,7 @@ async def main():
     master = DumpMaster(Options(listen_host="127.0.0.1", listen_port=0),
                         with_termlog=False, with_dumper=False)
     guard = video_addon.PurelineVideo(classify)
+    guard.limit = Rule()
     master.addons.add(ToSite(site.server_port), guard)
     started = asyncio.Event()
 
@@ -133,6 +145,7 @@ async def main():
             proxy={"server": f"http://127.0.0.1:{port}", "bypass": "<-loopback>"}, **options)
 
         async def case(name):
+            guard.limit.enabled = name.startswith("whole")
             page = await browser.new_page(viewport={"width": 700, "height": 420})
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -149,6 +162,7 @@ async def main():
                 states.append(await page.evaluate(STATE))
                 await page.wait_for_timeout(1300)
             log = await page.evaluate("log")
+            closed = await page.evaluate("[...__guards.values()].some(g => g.closed)")
             await page.close()
             # The displayed colour decides; the clock only where pixels are unreadable,
             # since reordered frames can shift a picture by a frame or two.
@@ -159,6 +173,8 @@ async def main():
             first = next((round(w - log[0][0]) for w, _, clear, _ in rows if clear), None)
             return name, {
                 "frames": len(log), "blocked_frames": sum(r[3] for r in rows), "leaked_count": len(leaks), "leaked": leaks[:5],
+                "closed": closed, "end_frames": sum(t >= 7.5 for _, t, _, _ in rows),
+                "end_shown": sum(bool(clear) for _, t, clear, _ in rows if t >= 7.5),
                 "allowed_part_shown": round(sum(safe) / max(1, len(safe)), 2),
                 "first_shown_ms": first, "errors": errors[:3],
                 **({"states": states} if ONLY else {})}
@@ -166,7 +182,11 @@ async def main():
         # One at a time: a browser throttles pages that are not in front.
         for name in [n for n in CASES if ONLY in (None, n)]:
             name, result = await case(name)
-            failed |= bool(result["leaked_count"]) or result["allowed_part_shown"] < .5
+            if name.startswith("whole"):
+                bad = not result["closed"] or result["end_shown"] or not result["end_frames"]
+            else:
+                bad = result["closed"] or result["allowed_part_shown"] < .5
+            failed |= bool(result["leaked_count"] or bad)
             print(name, json.dumps(result), flush=True)
         await browser.close()
     print("addon", guard.counts)
