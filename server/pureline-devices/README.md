@@ -14,3 +14,6 @@ Shutdown reporting for the TUN mode is in `deploy/pureline-wireguard-20261128/wi
 Tests: `python -m unittest test_devices`, and as root on the server, in separate network namespaces:
 `python3 -B check_devices.py RELEASE_DIR [path to wg]`. Copy the edited `wireguard_lifecycle.py` to `../changed/` first
 when the release does not have it yet.
+
+With the whole release and the real image engine, also in its own network, and only small numbers of pictures because the
+GPU is shared with the live service: `python3 -B check_images.py RELEASE_DIR WG LABELLED_FOLDER RESULTS_JSON`.

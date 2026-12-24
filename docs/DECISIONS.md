@@ -163,3 +163,17 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Joining needs HTTPS;** the address is empty until the owner opens the join service. Until then a connection file works.
 - **Before a release:** a build signed with the Network Extension permission, and a check of the real tunnel. None was run yet.
 - **Tests need a Mac with a signed-in screen** (`scaleway-mac`); over SSH without one, the test runner cannot start the app.
+
+## 2026-12-25: The devices base works with the whole release and the real image engine (still NOT live)
+
+- `check_images.py` ran all add-ons of release v12 behind the devices base, with 26 pictures over HTTPS per person, two
+  people at once: full filtering hid 13 of 13 and left 13 of 13 unchanged; without filtering nothing was opened or changed;
+  blocked got nothing; and with the engine gone, a placeholder came instead of the picture.
+- The edited shutdown reporting also works in the WireGuard mode the live server uses today.
+- **Order matters at start:** the proxy refuses to start before the relay answers, and until its image part is ready every
+  picture gets a placeholder. A check that asks too early sees "replace"; that is not a fault.
+- **Not covered:** real phones and computers, many people for hours, and video.
+- Seen once in about 700 pictures: one took 29 seconds before it was judged correctly. Cause not recorded; the path to the
+  GPU is the same as in the live release, where one slow call was seen too.
+- **Plan for a release:** keep today's WireGuard port and add the new entrance beside it in the same proxy, so the iPad
+  does not have to join again. Both entrances in one process were not tested yet.
