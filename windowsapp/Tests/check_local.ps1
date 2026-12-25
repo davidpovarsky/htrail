@@ -32,8 +32,11 @@ try {
     Note locked ((Ask 'lock', '2468').state.Locked)
     Note off_refused ((Ask 'off').state.Error -eq 'lock.held')
     Note uninstall_refused (-not (Run (InstalledApp) '--uninstall', '--quiet'))
-    Stop-Service 'WireGuardTunnel$Pureline' -Force
-    Note comes_back_when_stopped (Until { (Get-Service 'WireGuardTunnel$Pureline').Status -eq 'Running' } 20)
+    # Not Stop-Service: the app may start the connection again before Stop-Service has seen it stopped, and then that fails.
+    $first = TunnelProcess
+    sc.exe stop 'WireGuardTunnel$Pureline' | Out-Host
+    Note comes_back_when_stopped (Until { $now = TunnelProcess; $now -and $now -ne $first } 30)
+    Note still_blocks_after_that (Until { (Beside '1.1.1.1' 443) -eq 'blocked' } 15)
     Note wrong_code ((Ask 'unlock', '1111').state.Error -eq 'lock.wrong')
 
     $before = TunnelProcess
