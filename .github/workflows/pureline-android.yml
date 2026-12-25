@@ -31,6 +31,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME" # the two tools look in different places
           T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-36;google_apis;x86_64"
           yes | $T/sdkmanager "$I" emulator >/dev/null 2>&1 || true
           echo no | $T/avdmanager create avd -n check -k "$I" -d pixel_7 >/dev/null
