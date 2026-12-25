@@ -139,6 +139,19 @@ public class DeviceTests
         Assert.Equal("status.off", Sentence.For(device.State).Key);
     }
 
+    [Fact]
+    public async Task Leaving_speaks_to_the_server_outside_the_tunnel_and_filtering_returns_if_it_fails()
+    {
+        vault.Value = new("t", "pem", "דנה", "high");
+        var during = new List<TunnelState>();
+        var device = new Device(tunnel, certificates, vault, () => { during.Add(tunnel.State); return new JoinClient("http://127.0.0.1:1"); }, () => Task.FromResult(true));
+        await device.TurnOn();
+        await device.Leave();
+        Assert.All(during, state => Assert.Equal(TunnelState.Stopped, state));
+        Assert.Equal("join.unreachable", device.State.Error);
+        Assert.Equal((true, TunnelState.Running), (device.State.Joined, tunnel.State));
+    }
+
     [Theory]
     [InlineData("http://example.com"), InlineData(""), InlineData(null), InlineData("ftp://x")]
     public void Joining_needs_https(string? address) => Assert.Equal("join.notOpen", Assert.Throws<PurelineException>(() => new JoinClient(address)).Key);

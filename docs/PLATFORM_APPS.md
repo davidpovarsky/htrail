@@ -19,7 +19,11 @@ Keep the private key and the token in the system's protected storage, never in a
 
 - `GET /v1/device` with `Authorization: Bearer TOKEN`, about every 30 seconds while the window is open: `name`, `person`, `level`
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
-- Leaving: `DELETE /v1/device` first, then disconnect, remove the certificate and forget everything.
+- Leaving: disconnect, `DELETE /v1/device` over the ordinary network, then remove the certificate and forget everything. Not through the
+  tunnel: the server closes it while removing the device, so the answer never arrives. If the request fails, connect again and keep everything.
+  The Mac app still asks through the tunnel and must change before it is used with all routes.
+- Known gap: a device removed by someone else while connected cannot hear the 401, for the same reason. It shows "not confirmed" and has no
+  internet until filtering is turned off there. The server has to keep answering such a device; that needs its next release.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
 
 ## The sentence on screen

@@ -17,4 +17,6 @@ The rest runs on the throwaway emulator of `.github/workflows/pureline-android.y
   server passes its addresses unfiltered. Nothing was opened for this, and it needs a decision.
 - After a restart filtering comes back only with Android's own "Always-on VPN"; "Block connections without VPN" closes the gaps.
 
+The approval was made on Android 16 with the file this app saves: Settings, the warning, `Pureline.crt`; other makers' menus differ.
+
 Not done yet: signing and Google Play, and a lock against turning filtering off.

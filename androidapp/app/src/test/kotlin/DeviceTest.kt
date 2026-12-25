@@ -97,6 +97,17 @@ class DeviceTest {
         assertEquals(Problem.BadCode, device.state.value.problem)
     }
 
+    @Test fun `leaving speaks to the server outside the tunnel, and filtering returns if it fails`() = runBlocking {
+        vault.value = Saved(Membership("t", PEM, "דנה", "high", "x", wanted = true))
+        val during = mutableListOf<Boolean>()
+        val device = Device(tunnel, certificates, vault, { during += tunnel.up; JoinClient("http://127.0.0.1:1", local = true) }, { ready })
+        device.turnOn()
+        device.leave()
+        assertEquals(listOf(false), during)
+        assertEquals(Problem.Unreachable, device.state.value.problem)
+        assertTrue(device.state.value.joined && tunnel.up)
+    }
+
     @Test fun `removal from the account is shown and can be finished here`() = runBlocking {
         device().join(server.codes[0], "Phone")
         JoinClient(server.url, local = true).leave(vault.value.member!!.token)

@@ -83,12 +83,18 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
 
     public Task TurnOff() => Work(() => { tunnel.Stop(); return Task.CompletedTask; });
 
-    /// <summary>The server is told first: a device it still knows could not join again cleanly.</summary>
+    /// <summary>
+    /// Outside the tunnel: the server closes it while removing the device, so an answer through it never arrives.
+    /// If the server cannot be told, filtering comes back, because a device it still knows could not join again cleanly.
+    /// </summary>
     public Task Leave() => Work(async () =>
     {
         if (member == null) return;
-        try { await service().Leave(member.Token); }
+        var connected = tunnel.State is TunnelState.Running or TunnelState.Starting;
+        if (connected) tunnel.Stop();
+        try { await LeaveOutside(member.Token); }
         catch (PurelineException refused) when (refused.Key == "join.removed") { }
+        catch (PurelineException) when (connected) { Connect(); throw; }
         tunnel.Remove();
         certificates.Remove(member.Certificate);
         vault.Save(null);
@@ -118,6 +124,16 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
             member = next;
         }
         catch (PurelineException refused) { removed |= refused.Key == "join.removed"; }  // offline: keep the last known level
+    }
+
+    async Task LeaveOutside(string token)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try { await service().Leave(token); return; }
+            // The ordinary network may need a moment after the tunnel.
+            catch (PurelineException refused) when (refused.Key == "join.unreachable" && attempt < 2) { await Task.Delay(1000); }
+        }
     }
 
     void Connect()

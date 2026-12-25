@@ -108,13 +108,20 @@ class Device(
     /** Android started the VPN by itself, after a restart or a closed app. */
     suspend fun startedBySystem() = work { if (saved.member?.wanted == true && !tunnel.up) connect() }
 
-    /** The server is told first: a device it still knows could not join again cleanly. */
+    /**
+     * Outside the tunnel: the server closes it while removing the device, so an answer through it never arrives.
+     * If the server cannot be told, filtering comes back, because a device it still knows could not join again cleanly.
+     */
     suspend fun leave() = work {
         val member = saved.member ?: return@work
-        try { service(member.certificate).leave(member.token) } catch (error: PurelineException) {
-            if (error.problem != Problem.Removed) throw error
+        val connected = tunnel.up
+        if (connected) tunnel.stop()
+        try { leaveOutside(member.token) } catch (error: PurelineException) {
+            if (error.problem != Problem.Removed) {
+                if (connected) connect()
+                throw error
+            }
         }
-        tunnel.stop()
         save(Saved(null, member.certificate.takeIf(certificates::trusted)))
         removed = false
         failed = false
@@ -148,6 +155,15 @@ class Device(
             }
         }
         publish()
+    }
+
+    private fun leaveOutside(token: String) {
+        val client = service(null)
+        repeat(2) { // the ordinary network may need a moment after the tunnel
+            try { return client.leave(token) } catch (error: PurelineException) { if (error.problem != Problem.Unreachable) throw error }
+            Thread.sleep(1_000)
+        }
+        client.leave(token)
     }
 
     private fun connect() {
