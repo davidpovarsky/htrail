@@ -71,6 +71,9 @@ def person_entry(pid, source, lead, bbox=(0.1, 0.1, 0.4, 0.8), conf=0.85, not_pe
     }
 
 
+OK = dict.fromkeys(("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2"), "success")
+
+
 def make_policy(level="strict"):
     base = types.SimpleNamespace(block_action=FilterAction.BLUR, fail_action=FilterAction.REPLACE)
     return CalibratedSigLIP2Policy(base, {"strictness_level": level})
@@ -132,6 +135,20 @@ class Tests(unittest.TestCase):
         female_head = person_entry("face-head-1", "yunetHead", +0.025, bbox=(0.76, 0.21, 0.08, 0.12), conf=0.88)
         resp_mixed = {"people": [fg_man, bg_fragment, female_head], "nudity": {"fullImageRawDetections": []}, "summary": {"moduleStatuses": statuses}}
         self.assertEqual(policy.evaluate(resp_mixed).action, FilterAction.BLUR)
+
+    def test_woman_in_a_mixed_crowd_is_hidden_when_head_and_body_agree(self):
+        """Both were too unsure alone, so a woman in the second row of an audience was shown."""
+        man = person_entry("person-1", "yoloPersonDetector", -0.030, bbox=(0.4, 0.2, 0.5, 0.8), conf=0.9)
+        body = person_entry("person-2", "yoloPersonDetector", -0.002, bbox=(0.1, 0.3, 0.1, 0.2), conf=0.6)
+        head = person_entry("face-head-1", "yunetHead", +0.0094, bbox=(0.1, 0.3, 0.06, 0.08))
+        policy = make_policy()
+
+        def decide(*people):
+            return policy.evaluate({"summary": {"moduleStatuses": OK}, "people": list(people)}).action
+
+        self.assertEqual(decide(man, body, head), FilterAction.BLUR)
+        self.assertEqual(decide(man, head), FilterAction.ALLOW)  # a head alone, among men
+        self.assertEqual(decide(man, body), FilterAction.ALLOW)
 
     def test_nudenet_ignores_objects_and_shirtless_man_false_breast_but_catches_male_nudity(self):
         policy = make_policy("strict")

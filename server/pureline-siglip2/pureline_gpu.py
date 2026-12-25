@@ -13,7 +13,8 @@ RELEASE=ROOT/"releases/20261224-v6-cold-start-catalog"
 HERE=ROOT/"modal-client"
 REMOTE="/opt/pureline-v6"
 # A test copy gets its own app name, so deploying it can never replace the live engine.
-NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-id-20261224")
+# Each engine release has a new name too: the previous release goes back to its own engine.
+NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-accuracy-20261225")
 SIGLIP=Path(__file__).resolve().parent
 FAST=Path(os.environ.get("PURELINE_FAST_DOWNSTREAM",SIGLIP.parent/"pureline-image-speed/downstream"))
 BASE="nvidia/cuda@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49"
