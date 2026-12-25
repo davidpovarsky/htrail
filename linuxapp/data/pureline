@@ -1,0 +1,2 @@
+#!/usr/bin/sh
+PYTHONPATH=/usr/share/pureline exec /usr/bin/python3 -sP -m pureline.main "$@"

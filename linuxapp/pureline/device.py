@@ -1,0 +1,149 @@
+"""This computer's membership and connection. Nothing here draws; every call may take seconds."""
+import sys
+import threading
+import time
+from dataclasses import dataclass, replace
+
+from . import Cancelled, Problem
+from .join import new_keys
+from .vault import Membership
+
+LEVEL_EVERY = 30
+
+
+@dataclass(frozen=True)
+class State:
+    joined: bool = False
+    profile: bool = False  # the computer has a connection, perhaps made by another user of it
+    phase: str = "off"  # off, connecting, checking, on, unconfirmed, failed
+    trusted: bool = False
+    removed: bool = False
+    person: str = ""
+    level: str = ""
+    busy: bool = False
+    error: str | None = None
+
+
+class Device:
+    def __init__(self, network, certificates, vault, service, health):
+        self.network, self.certificates, self.vault = network, certificates, vault
+        self.service, self.health = service, health
+        self.lock = threading.Lock()  # one operation at a time; the regular check never waits for it
+        self.member = None
+        self.removed = self.failed = self.answered = self.busy = False
+        self.silent, self.level_read = 0, float("-inf")
+        self.error = None
+        try:
+            self.member = vault.load()
+        except Problem as problem:
+            self.error = problem.key
+
+    def state(self):
+        member, tunnel = self.member, self.network.state()
+        if tunnel == "running":
+            phase = "on" if self.answered else "checking" if self.silent < 3 else "unconfirmed"
+        elif tunnel == "starting":
+            phase = "connecting"
+        else:
+            phase = "failed" if self.failed else "off"
+        return State(member is not None, self.network.exists(), phase,
+                     member is not None and self.certificates.trusted(member.certificate), self.removed,
+                     member.person if member else "", member.level if member else "", self.busy, self.error)
+
+    def join(self, code, name):
+        def work():
+            service = self.service()
+            private, public = new_keys()
+            joined = service.join(code, public, name)
+            try:
+                self.network.install(joined, private)
+                member = Membership(joined.token, joined.certificate, *service.read(joined.token))
+                self.vault.save(member)
+            except BaseException as error:
+                # The code is spent, so a half-joined device must not stay on the server.
+                for undo in (lambda: service.leave(joined.token), self.network.remove):
+                    try:
+                        undo()
+                    except (Problem, Cancelled):
+                        pass
+                raise Problem("join.rejected") if isinstance(error, Cancelled) else error
+            self.member, self.removed, self.failed = member, False, False
+            self.level_read = time.monotonic()
+        self._work(work)
+
+    def trust(self):
+        self._work(lambda: self.member and self.certificates.trust(self.member.certificate))
+
+    def turn_on(self):
+        def work():
+            self.answered, self.silent, self.failed = False, 0, False
+            try:
+                self.network.start()
+            except Problem:
+                self.failed = True  # the sentence on screen says it; a second message would repeat it
+        self._work(work)
+
+    def turn_off(self):
+        self.failed = False
+        self._work(self.network.stop)
+
+    def leave(self):
+        """The server is told first: a device it still knows could not join again cleanly."""
+        def work():
+            if self.member is None:
+                return
+            try:
+                self.service().leave(self.member.token)
+            except Problem as problem:
+                if problem.key != "join.removed":
+                    raise
+            # From here the membership is over. If the person refuses a step below, it can be repeated.
+            self.removed = True
+            self.network.remove()
+            self.certificates.remove(self.member.certificate)
+            self.vault.save(None)
+            self.member, self.removed, self.failed = None, False, False
+        self._work(work)
+
+    def refresh(self):
+        """Every few seconds: the filter's own answer, and now and then the level."""
+        if self.network.state() == "running":
+            answered = self.health()
+            self.answered, self.silent = answered, 0 if answered else self.silent + 1
+        else:
+            self.answered, self.silent = False, 0
+        member = self.member
+        if member is None or self.busy or time.monotonic() - self.level_read < LEVEL_EVERY:
+            return
+        self.level_read = time.monotonic()
+        try:
+            person, level = self.service().read(member.token)
+        except Problem as problem:  # offline: the last known level stays on screen
+            self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
+            return
+        new = replace(member, person=person, level=level)
+        if new != member and self.lock.acquire(blocking=False):
+            try:
+                if self.member is member:
+                    self.member = new
+                    self.vault.save(new)
+            except Problem:
+                pass  # shown correctly now, and read again next time
+            finally:
+                self.lock.release()
+
+    def _work(self, operation):
+        with self.lock:
+            self.busy, self.error = True, None
+            try:
+                operation()
+            except Problem as problem:
+                self.error = problem.key
+            except Cancelled:
+                pass
+            except Exception as error:
+                # Only the kind of failure: a message can hold addresses or keys.
+                print(f"pureline: {type(error).__name__}", file=sys.stderr)
+                self.error = "error.system"
+            finally:
+                self.busy = False

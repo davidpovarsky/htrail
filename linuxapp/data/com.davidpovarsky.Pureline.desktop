@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Pureline
+Comment=Filters pictures on websites
+Comment[he]=סינון תמונות באתרים
+Exec=pureline
+Icon=com.davidpovarsky.Pureline
+Categories=Network;
+Keywords=filter;pictures;family;
+Keywords[he]=סינון;תמונות;משפחה;
+StartupNotify=true

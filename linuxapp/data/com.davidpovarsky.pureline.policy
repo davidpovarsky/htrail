@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Pureline</vendor>
+  <action id="com.davidpovarsky.pureline.certificate">
+    <description>Change whether this computer trusts Pureline for secure websites</description>
+    <description xml:lang="he">שינוי האמון של המחשב ב־Pureline באתרים מאובטחים</description>
+    <message>Pureline needs your approval to filter secure websites on this computer, or to stop.</message>
+    <message xml:lang="he">צריך את האישור שלך כדי ש־Pureline יסנן אתרים מאובטחים במחשב, או יפסיק.</message>
+    <icon_name>com.davidpovarsky.Pureline</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/pureline-certificate</annotate>
+  </action>
+</policyconfig>
