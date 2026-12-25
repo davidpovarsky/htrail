@@ -41,6 +41,11 @@ class MainActivity : ComponentActivity() {
                 leave = { app.scope.launch { device.leave() } },
                 vpnSettings = { open(Settings.ACTION_VPN_SETTINGS) },
                 certificateSettings = { open(Settings.ACTION_SECURITY_SETTINGS) },
+                apps = if (resources.getBoolean(R.bool.screen_check)) Apps(this)::all else null,
+                choose = { app.scope.launch { device.choose(it) } },
+                screenSettings = { open(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+                lock = { app.scope.launch { device.lock(it) } },
+                unlock = { app.scope.launch { device.unlock(it) } },
             ))
         }
         lifecycleScope.launch {

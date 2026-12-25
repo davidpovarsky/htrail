@@ -1,0 +1,4 @@
+<resources>
+    <!-- Earlier versions of Android cannot show one window without our own covers on it. -->
+    <bool name="screen_check">false</bool>
+</resources>

@@ -3,27 +3,40 @@ package com.davidpovarsky.pureline
 import android.app.Application
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.provider.MediaStore
+import android.util.Base64
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.net.toUri
 import com.wireguard.android.backend.GoBackend
 import com.wireguard.config.Config
 import java.io.File
+import java.net.Proxy
+import java.net.URL
+import java.net.URLConnection
 import java.security.KeyStore
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.Collator
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
-import javax.net.ssl.SSLContext
-import javax.net.ssl.SSLSocketFactory
-import javax.net.ssl.TrustManagerFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import org.json.JSONObject
 import com.wireguard.android.backend.Tunnel as WireGuard
 
@@ -34,24 +47,71 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        device = Device(
-            WireGuardTunnel(this), AndroidCertificates, FileVault(this),
-            { certificate -> JoinClient(BuildConfig.JOIN_URL, sockets = certificate?.let(AndroidCertificates::sockets)) }, Health::ready,
-        )
+        val outside = Outside(this)
+        device = Device(WireGuardTunnel(this), AndroidCertificates, FileVault(this), { JoinClient(joinAddress(), open = outside::open) }, Health::ready)
         GoBackend.setAlwaysOnCallback { scope.launch { device.startedBySystem() } }
+        scope.launch { Screen.running.collect(device::screenCheck) }
+        scope.launch { device.state.collect { Screen.open.value = it.open } }
+        val managed = Managed(this)
+        scope.launch { device.state.map { Triple(it.locked, it.open, it.joined) }.distinctUntilChanged().collect { managed.follow(it.first, it.second, device.certificate()) } }
+        // Also with the window closed: a changed level, a removal, and a locked connection that somebody stopped.
+        scope.launch { while (true) { delay(60_000); if (device.state.value.joined) device.refresh() } }
+    }
+
+    /** A test build can join a service on the computer it is tested from. */
+    private fun joinAddress() =
+        (if (BuildConfig.DEBUG) android.provider.Settings.Global.getString(contentResolver, "pureline_join") else null) ?: BuildConfig.JOIN_URL
+}
+
+/**
+ * Around our own tunnel, which Android allows only to the app that runs it. The server closes the tunnel of a removed device and answers
+ * nothing to a blocked one, so through it neither would learn that it was removed or opened again.
+ */
+class Outside(context: Context) {
+    private val networks = context.getSystemService(ConnectivityManager::class.java)
+
+    fun open(address: URL): URLConnection {
+        @Suppress("DEPRECATION") // the callback replacement would have to run all the time for one question a minute
+        val direct = networks.allNetworks.firstOrNull {
+            networks.getNetworkCapabilities(it)?.run {
+                hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN) && hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            } == true
+        }
+        return direct?.openConnection(address, Proxy.NO_PROXY) ?: address.openConnection()
+    }
+}
+
+/** The apps the person can open with the screen check. Not browsers: they accept the certificate, and the ordinary filter is better. */
+class Apps(context: Context) {
+    class One(val id: String, val name: String, val icon: Bitmap)
+    private val packages = context.packageManager
+    private val own = context.packageName
+
+    fun all(): List<One> {
+        // An address no app claims for itself is opened only by browsers.
+        val page = Intent(Intent.ACTION_VIEW, "https://pureline.invalid".toUri()).addCategory(Intent.CATEGORY_BROWSABLE)
+        val browsers = packages.queryIntentActivities(page, PackageManager.MATCH_ALL).map { it.activityInfo.packageName }.toSet()
+        return packages.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .map { it.activityInfo.applicationInfo }.distinctBy { it.packageName }
+            .filter { it.packageName != own && it.packageName !in browsers }
+            .map { One(it.packageName, packages.getApplicationLabel(it).toString(), packages.getApplicationIcon(it).toBitmap(96, 96)) }
+            .sortedWith(compareBy(Collator.getInstance()) { it.name })
     }
 }
 
 /** WireGuard's own library: Android's VPN service, and blocking of what the tunnel does not carry. */
-class WireGuardTunnel(context: Context) : Tunnel {
+class WireGuardTunnel(private val context: Context) : Tunnel {
     private val backend = GoBackend(context)
     private val name = object : WireGuard {
         override fun getName() = "Pureline"
         override fun onStateChange(newState: WireGuard.State) = Unit
     }
     override val up get() = backend.getState(name) == WireGuard.State.UP
-    override fun start(configuration: String) {
-        backend.setState(name, WireGuard.State.UP, configuration.byteInputStream().use(Config::parse))
+    override fun start(configuration: String, around: Set<String>) {
+        // An app that was removed from the phone meanwhile would stop the whole connection.
+        val present = around.filter { it != context.packageName && runCatching { context.packageManager.getPackageInfo(it, 0) }.isSuccess }
+        val text = if (present.isEmpty()) configuration else configuration.replaceFirst("[Interface]", "[Interface]\nExcludedApplications = ${present.joinToString(", ")}")
+        backend.setState(name, WireGuard.State.UP, text.byteInputStream().use(Config::parse))
     }
     override fun stop() { backend.setState(name, WireGuard.State.DOWN, null) }
 }
@@ -78,7 +138,9 @@ class FileVault(context: Context) : Vault {
             Saved(json.optJSONObject("member")?.let {
                 Membership(it.getString("token"), it.getString("certificate"), it.getString("person"), it.getString("level"),
                     it.getString("configuration"), it.getBoolean("wanted"))
-            }, if (json.has("old")) json.getString("old") else null)
+            }, if (json.has("old")) json.getString("old") else null, json.optJSONObject("lock")?.let {
+                CodeLock(Base64.decode(it.getString("salt"), 0), Base64.decode(it.getString("hash"), 0), it.getInt("wrong"), it.getLong("until"))
+            }, json.optJSONArray("chosen")?.let { list -> List(list.length(), list::getString).toSet() }.orEmpty())
         }
     } catch (error: Exception) {
         Log.write(error) // unreadable, for example after a restore: join again
@@ -92,6 +154,11 @@ class FileVault(context: Context) : Vault {
                 .put("level", it.level).put("configuration", it.configuration).put("wanted", it.wanted))
         }
         value.oldCertificate?.let { json.put("old", it) }
+        value.lock?.let {
+            json.put("lock", JSONObject().put("salt", Base64.encodeToString(it.salt, Base64.NO_WRAP)).put("hash", Base64.encodeToString(it.hash, Base64.NO_WRAP))
+                .put("wrong", it.wrong).put("until", it.until))
+        }
+        json.put("chosen", JSONArray(value.chosen))
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
         val bytes = cipher.iv + cipher.doFinal(json.toString().toByteArray())
         val stream = file.startWrite()
@@ -104,19 +171,6 @@ object AndroidCertificates : Certificates {
     private fun known() = KeyStore.getInstance("AndroidCAStore").apply { load(null) }
 
     override fun trusted(pem: String): Boolean = try { known().getCertificateAlias(read(pem)) != null } catch (error: Exception) { Log.write(error); false }
-
-    /**
-     * For our own calls to the join service. Inside the tunnel the filter answers with its certificate, which apps do not accept
-     * even after the person approved it. So these calls accept the system's certificates and that one, and no other.
-     */
-    fun sockets(pem: String): SSLSocketFactory {
-        val system = known()
-        val both = KeyStore.getInstance(KeyStore.getDefaultType()).apply { load(null) }
-        system.aliases().asSequence().filter { it.startsWith("system:") }.forEach { both.setCertificateEntry(it, system.getCertificate(it)) }
-        both.setCertificateEntry("pureline", read(pem))
-        val managers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(both) }.trustManagers
-        return SSLContext.getInstance("TLS").apply { init(null, managers, null) }.socketFactory
-    }
 
     /** Since Android 11 an app cannot offer a certificate; the person installs it in Settings, from the Downloads folder. */
     fun saveToDownloads(context: Context, pem: String) {

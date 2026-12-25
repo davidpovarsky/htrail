@@ -23,8 +23,21 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+      - uses: actions/cache@v4
+        id: models
+        with:
+          path: androidapp/app/src/main/assets/models/*.onnx
+          key: pureline-models-${{ hashFiles('androidapp/models.py') }}
+      - name: Detection models
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv /tmp/models && /tmp/models/bin/pip -q install onnx==1.19.1 onnxruntime==1.23.2 onnx-ir numpy
+          /tmp/models/bin/python androidapp/models.py
+          ls -l androidapp/app/src/main/assets/models
       - name: Tests, lint and builds
         working-directory: androidapp
+        env:
+          PURELINE_BUILD: ${{ github.run_number }}
         run: ./gradlew --console=plain testDebugUnitTest lintDebug assembleDebug assembleRelease assembleDebugAndroidTest
       - name: Emulator
         run: |
@@ -46,7 +59,19 @@ jobs:
           adb shell am instrument -w com.davidpovarsky.pureline.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
           grep -q '^OK (' result.txt
           adb pull /sdcard/Android/data/com.davidpovarsky.pureline/files/pictures/. pictures
+      - name: Screen check, the way around the filter and the lock
+        run: |
+          mkdir samples; cd samples
+          # Public domain: Leonardo, a self-portrait by van Gogh, and a landscape by Constable.
+          get() { curl -sSfL -A "pureline-check" -o "$1.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/$2?width=960"; }
+          get woman "Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+          get man "Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg"
+          get place "John_Constable_The_Hay_Wain.jpg"
+          file *.jpg; cd ..
+          python3 -c "import PIL, numpy" 2>/dev/null || sudo apt-get install -y -q python3-pil python3-numpy >/dev/null
+          bash androidapp/check_screen.sh pictures samples
       - name: Real connection
+        if: always()
         # Runs only while a fresh one-time code is stored; the code is useless after one run or 15 minutes.
         env:
           CODE: ${{ secrets.PURELINE_JOIN_CODE }}

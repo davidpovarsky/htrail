@@ -51,4 +51,9 @@ val State.connected get() = phase == Phase.On || phase == Phase.Checking || phas
     Problem.Removed -> R.string.join_removed
     Problem.System -> R.string.error_system
     Problem.VpnRefused -> R.string.error_vpn
+    Problem.LockShort -> R.string.lock_short
+    Problem.LockHeld -> R.string.lock_held
+    Problem.LockWrong -> R.string.lock_wrong
+    Problem.LockWait -> R.string.lock_wait
+    Problem.LockNotReady -> R.string.lock_not_ready
 }

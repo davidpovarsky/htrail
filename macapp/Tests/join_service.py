@@ -25,10 +25,13 @@ Base = handler_for(Devices(registry, NoTunnel(), "192.0.2.1:51821", Path(sys.arg
 
 class Handler(Base):
     def do_GET(self):
-        self.answer(200, len(registry.peers())) if self.path == "/count" else super().do_GET()
+        if self.path == "/remove-all":
+            with registry.write() as db:
+                db.execute("DELETE FROM devices")
+        self.answer(200, len(registry.peers())) if self.path in ("/count", "/remove-all") else super().do_GET()
 
 
-server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+server = ThreadingHTTPServer(("127.0.0.1", int(sys.argv[3]) if len(sys.argv) > 3 else 0), Handler)
 Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/pureline-join-test.json").write_text(json.dumps(
     {"url": f"http://127.0.0.1:{server.server_port}", "codes": [registry.make_code(person) for _ in range(2)]}))
 server.serve_forever()

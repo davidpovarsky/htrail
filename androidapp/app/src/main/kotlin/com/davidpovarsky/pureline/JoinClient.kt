@@ -3,12 +3,12 @@ package com.davidpovarsky.pureline
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
-import javax.net.ssl.HttpsURLConnection
-import javax.net.ssl.SSLSocketFactory
+import java.net.URL
+import java.net.URLConnection
 import org.json.JSONException
 import org.json.JSONObject
 
-enum class Problem { NotOpen, BadCode, Rejected, Unreachable, Removed, System, VpnRefused }
+enum class Problem { NotOpen, BadCode, Rejected, Unreachable, Removed, System, VpnRefused, LockShort, LockHeld, LockWrong, LockWait, LockNotReady }
 
 /** A failure with a text for the person. */
 class PurelineException(val problem: Problem) : Exception(problem.name)
@@ -19,7 +19,7 @@ data class Joined(
 )
 
 /** Talks to the join service (server/pureline-devices/service.py). See docs/PLATFORM_APPS.md. */
-class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private val sockets: SSLSocketFactory? = null) {
+class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private val open: (URL) -> URLConnection = URL::openConnection) {
     private val base: URI
 
     init {
@@ -51,13 +51,12 @@ class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private v
         try { read(JSONObject(text)) } catch (_: JSONException) { throw PurelineException(Problem.Rejected) }
 
     private fun send(method: String, path: String, token: String?, body: JSONObject? = null): String {
-        val connection = base.resolve(path).toURL().openConnection() as HttpURLConnection
+        val connection = open(base.resolve(path).toURL()) as HttpURLConnection
         try {
             connection.requestMethod = method
             connection.connectTimeout = 15_000
             connection.readTimeout = 15_000
             connection.instanceFollowRedirects = false // a token must not travel to another address
-            if (sockets != null) (connection as? HttpsURLConnection)?.sslSocketFactory = sockets
             if (token != null) connection.setRequestProperty("Authorization", "Bearer $token")
             if (body != null) {
                 val bytes = body.toString().toByteArray()
