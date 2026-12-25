@@ -192,6 +192,18 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - WPF with the Windows 11 theme, not WinUI 3: the same look for this small window, one self-contained folder, and no extra runtime to install.
 - The real connection is tested on a throwaway GitHub machine, because a tunnel on a PC in use would take over its browsing.
 
+## 2026-12-25: Windows app, second round
+
+- **Lock:** a code kept on the PC, not on the server: the server has no customer login yet. The way out of a forgotten code is
+  removing the PC from the account, so there is no master code. Rejected: hiding from administrators; it does not work and looks like malware.
+- **Updates** are signed with a key of our own besides the code signature, so whoever controls the download address cannot install
+  anything. Each version has its own folder: replacing files in place would need the tunnel to stop, a gap in filtering.
+- **Asking around the tunnel** happens in the tunnel's process, the only one WireGuard's firewall lets out. Rejected: stopping the
+  tunnel for a moment to ask, which is a moment without filtering that somebody could cause on purpose.
+- **Home network:** one added rule in WireGuard's source. Rejected: routes of 0.0.0.0/1 and 128.0.0.0/1, which open the home network
+  but also switch off WireGuard's whole protection against traffic beside the tunnel.
+- **Installer:** Inno Setup only unpacks; the app installs itself, because updates need the same steps without a person.
+
 ## 2026-12-25: Android app
 
 - WireGuard's official Android library in the app's own process, with Android's "Always-on VPN" for restarts, not our own background service: Android gives a running VPN what it needs.
