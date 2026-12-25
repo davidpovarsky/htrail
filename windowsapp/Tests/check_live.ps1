@@ -13,16 +13,19 @@ $browse = {
         foreach ($i in 1..20) { try { if ((Invoke-RestMethod "http://127.0.0.1:$Port/status" -TimeoutSec 2).value.ready) { break } } catch { }; Start-Sleep -Milliseconds 500 }
         $at = "http://127.0.0.1:$Port/session/$((Invoke-RestMethod "http://127.0.0.1:$Port/session" -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 60).value.sessionId)"
         $look = @{ args = @(); script = 'const n=performance.getEntriesByType("navigation")[0]||{};const open=[...document.querySelectorAll("img,script[src],iframe")].filter(e=>e.tagName=="IMG"&&!e.complete&&e.loading!="lazy").map(e=>e.currentSrc.split("/")[2]);' +
-            'return {host:location.hostname,title:document.title,state:document.readyState,shown:Math.round(n.domContentLoadedEventEnd||0),done:Math.round(n.loadEventEnd||0),files:performance.getEntriesByType("resource").length,open:[...new Set(open)].slice(0,6).join(","),slow:performance.getEntriesByType("resource").sort((a,b)=>b.duration-a.duration).slice(0,3).map(r=>Math.round(r.duration)+" "+r.name.split("/")[2]).join(", ")}' } | ConvertTo-Json
+            'return {host:location.hostname,kind:document.contentType,title:document.title,state:document.readyState,shown:Math.round(n.domContentLoadedEventEnd||0),done:Math.round(n.loadEventEnd||0),files:performance.getEntriesByType("resource").length,open:[...new Set(open)].slice(0,6).join(","),slow:performance.getEntriesByType("resource").sort((a,b)=>b.duration-a.duration).slice(0,3).map(r=>Math.round(r.duration)+" "+r.name.split("/")[2]).join(", ")}' } | ConvertTo-Json
         foreach ($url in $Urls) {
             $seen = $null
             try {
+                # A page that is still loading would make the next one fail.
+                $null = Invoke-RestMethod "$at/url" -Method Post -Body '{"url":"about:blank"}' -ContentType 'application/json' -TimeoutSec 60; Start-Sleep -Milliseconds 500
                 $null = Invoke-RestMethod "$at/url" -Method Post -Body (@{ url = $url } | ConvertTo-Json) -ContentType 'application/json' -TimeoutSec 60
                 $end = (Get-Date).AddSeconds(45); $domain = (([uri]$url).Host -split '\.', 2)[1]
                 do { Start-Sleep -Milliseconds 700
                     try { $now = (Invoke-RestMethod "$at/execute/sync" -Method Post -Body $look -ContentType 'application/json' -TimeoutSec 20).value; if ("$($now.host)".EndsWith($domain)) { $seen = $now } } catch { }
                 } while ((Get-Date) -lt $end -and "$($seen.state)" -ne 'complete')
-                if (-not $seen -or -not $seen.shown -or -not $seen.title) { "$Name $url FAILED state $($seen.state) title $($seen.title) files $($seen.files)" }
+                # Once the filter answered a whole page with a picture; its title looked like a page's.
+                if (-not $seen.shown -or -not $seen.title -or $seen.kind -ne 'text/html') { "$Name $url FAILED state $($seen.state) kind $($seen.kind) title $($seen.title) files $($seen.files)" }
                 else { "$Name $url '$($seen.title)' shown $($seen.shown) ms, $(if ($seen.done) { "done $($seen.done) ms" } else { "NOT DONE, open: $($seen.open)" }), $($seen.files) files, slowest: $($seen.slow)" }
             } catch { "$Name $url FAILED $("$($_.ErrorDetails.Message)$($_.Exception.Message)" -replace '\s+', ' ')" }
         }
