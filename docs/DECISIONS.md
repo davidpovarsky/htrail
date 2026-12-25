@@ -220,3 +220,20 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Cost:** a picture takes about 0.3 s instead of 0.23 s (median over the network), because more crops are examined.
 - **Rejected:** lowering NudeNet's thresholds (it sees nothing in most paintings and drawings, and hides swimmers);
   one averaged "nude" text instead of the closest one (caught clearly less at the same number of false blocks).
+
+## 2026-12-25: The calibrated engine is live as v14; groups are judged at least as strictly as in v13
+
+- **Live** since 12:30 UTC as release `20261225-v14-accuracy`, level `strict`, on its own engine app. Going back needs the
+  release `20261225-v13-devices` on disk (the device entrance also still runs from it) and that release's engine app.
+- **Why the extra rule:** three sets of new crowd pictures in a row, labelled before any answer was opened, each showed
+  women, mostly from behind, whom v13 hides. The calibration texts move every person towards a man.
+- **Choice:** with three or more people in the picture, every body is also scored with v13's texts, on the same embedding.
+  If v13 would have taken one for a woman, the picture is hidden. Again 12 people are examined instead of 10: in 42 of 96
+  large crowds a body that looked like a woman was number 11 or 12. A fourth unseen set of 98 pictures then passed.
+- **Measured on all 2,468 labelled pictures** (v13 against v14): nudity hidden 88 against 123 of 138, ordinary pictures
+  hidden by mistake 110 against 73 of 1,244, single women hidden 484 against 488 of 495. Engine time per picture, median
+  0.11 against 0.20 s. In the 621 pictures of three or more people nobody v13 took for a woman is shown.
+- **Known limits:** two pictures of women and three with nudity outside groups are hidden by v13 and shown by v14, and
+  both miss the women in two of the 98 last group pictures.
+- **Rejected:** lowering the limits for people in groups one by one. Each step fixed the pictures it was made for, and the
+  next unseen set failed again.

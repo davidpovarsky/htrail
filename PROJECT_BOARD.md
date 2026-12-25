@@ -12,6 +12,16 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 - [ ] `PurelineFilterConfigurationStore.loadActive()` never recovers when `last-good.json` itself fails today's rules, for example a policy saved by an older build. The screen check now falls back on its own, but on-device VPN filtering still refuses to connect until "Restore Default" is used.
 - [ ] Apple's Family Controls distribution entitlement was requested on 24 December 2026. Once granted, build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
 
+## Browsing check of release v14 — 25 December 2026
+
+36 real pages, directly and through the release (`server/pureline-smart-compat/serve_beside.py`). Nothing got worse than in v13. Found in both releases:
+
+- [ ] National Geographic is unreadable: its scripts fetch SVG files as text, many at once. When no place is free (`image-admission-full`) the answer is a PNG, which the page then prints. Requests that say they accept JSON or scripts are not queued, they only get a place that happens to be free.
+- [ ] The same happens to tracking requests that answer with a tiny GIF (TikTok, Dynamic Yield). Harmless to look at, but they take image places.
+- [ ] Some static SVG logos are still refused (hidabroot.org, cloudflare.com, jpegxl.info).
+- [ ] The empty revocation list of mitmproxy 12.2.3 runs out five days after the proxy starts. Windows programs that check it may then refuse our certificates (read in the code, not reproduced).
+- [ ] A device with level `blocked` cannot reach even the join address, so it does not hear that its level was raised.
+
 ## Development checkpoint — 14 December 2026
 
 The isolated VPN resume patch on `52275c3` requires local filtering evidence to follow the first preference observation after monitoring resumes. It rejects pre-pause and during-pause heartbeats, while preserving current evidence on ordinary unchanged refreshes and retaining existing profile-change invalidation. Two focused XCTest source scenarios cover those boundaries. `git diff --check` passed; native XCTest remains **NOT_RUN** for Codex, including the four prior profile-change tests. No device, filtering-performance or release acceptance is inferred. See [the source validation note](docs/validation/PURELINE_VPN_RESUME_2026-12-14.md).
