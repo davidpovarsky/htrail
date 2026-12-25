@@ -66,6 +66,9 @@ nudenet_explicit_female_threshold = 0.72
 # Bare torso plus a faint explicit part. Both are needed, see downstream/siglip2_model.py.
 nudenet_trace_threshold = 0.2
 nudenet_torso_threshold = 0.5
+# How clearly SigLIP 2 must prefer "nude" over every ordinary text, alone and with a faint NudeNet sign.
+nudity_margin = 0.03
+nudity_trace_margin = 0.02
 woman_min_score = 0.5
 woman_min_margin_over_man = 0.0
 face_fallback_woman_min_score = 0.5

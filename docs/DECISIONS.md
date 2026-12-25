@@ -206,3 +206,17 @@ Append-only. Major product and architecture choices, with the alternatives that 
   showed `37–41` out-of-fold errors vs `25` with semantic multi-detector calibration); synthetic `2x2` quadrant crops on
   every image (added false blocks on partial male shoulders/objects); shifting the whole `man` prototype aggressively
   toward rear-view crowds without relative-area gating (regressed small mixed-group photos).
+
+## 2026-12-25: Naked men are recognised by SigLIP 2 itself (tested on a separate copy, NOT live)
+
+- **Measured on 2,148 new pictures, labelled by eye before any answer was opened** (current engine against the calibrated
+  one with this change, level `strict`): women missed 11 against 8 of 495, nudity missed 50 against 17 of 138, false blocks
+  110 against 50 of 1,244. The first calibrated version missed slightly more nudity than the current engine.
+- **Choice:** the embedding of every crop is also compared with texts about nudity and with ordinary texts. The picture is
+  hidden when a nudity text leads by 0.03, or by 0.02 together with a faint NudeNet sign. It costs no extra model run.
+  The margins were chosen on 1,908 of the pictures. On the 240 that were not used, nudity caught rose from 9 to 17 of 27,
+  and no dressed person, boxer, wrestler or swimmer was hidden by this rule.
+- **Still missed:** mostly statues, and some art and old photographs of men.
+- **Cost:** a picture takes about 0.3 s instead of 0.23 s (median over the network), because more crops are examined.
+- **Rejected:** lowering NudeNet's thresholds (it sees nothing in most paintings and drawings, and hides swimmers);
+  one averaged "nude" text instead of the closest one (caught clearly less at the same number of false blocks).

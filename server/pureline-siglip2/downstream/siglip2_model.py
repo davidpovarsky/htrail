@@ -92,6 +92,16 @@ def raw_lead_from_scores(scores: dict[str, float], base_margin: float = 0.002, t
     return base_margin + logit / temperature
 
 
+def nudity_score(nude, ordinary):
+    """0.5 where the best "nude" text equals the best ordinary one; 0 when neither really fits.
+
+    Stored between the class scores, which the pinned pipeline allows only from 0 to 1.
+    """
+    nude, lead = float(np.max(nude)), float(np.max(nude) - np.max(ordinary))
+    # Below 0.1 no text describes the crop (logos, noise), so the lead means nothing.
+    return 0.0 if nude < 0.1 else 1.0 / (1.0 + float(np.exp(-100.0 * lead)))
+
+
 def bbox_overlap(box_a: dict[str, float] | BoundingBox, box_b: dict[str, float] | BoundingBox) -> float:
     ax = box_a["x"] if isinstance(box_a, dict) else box_a.x
     ay = box_a["y"] if isinstance(box_a, dict) else box_a.y
@@ -115,8 +125,12 @@ class SigLIP2Classifier:
         with np.load(prompt_embeddings_path, allow_pickle=False) as bundle:
             self.class_names = [str(v) for v in bundle["class_names"].tolist()]
             embeddings = np.asarray(bundle["embeddings"], dtype=np.float32)
+            nudity = [np.asarray(bundle[name], dtype=np.float32) for name in ("nude", "ordinary")]
         if self.class_names != CLASSES or embeddings.shape != (4, DIMENSION) or not np.isfinite(embeddings).all():
             raise InferenceError("Unexpected SigLIP 2 prompt embeddings")
+        if any(v.ndim != 2 or v.shape[1] != DIMENSION or not len(v) or not np.isfinite(v).all() for v in nudity):
+            raise InferenceError("Unexpected SigLIP 2 nudity embeddings")
+        self.nude, self.ordinary = (v / np.linalg.norm(v, axis=1, keepdims=True) for v in nudity)
         self.embeddings = embeddings / np.linalg.norm(embeddings, axis=1, keepdims=True)
         self.session = session
         self.input_size = int(config["input_size"])
@@ -136,12 +150,15 @@ class SigLIP2Classifier:
         if embedding.size != DIMENSION or not np.isfinite(embedding).all():
             raise InferenceError("SigLIP 2 produced an invalid embedding")
         norm = float(np.linalg.norm(embedding))
+        unit = embedding / max(norm, 1e-12)
         scores = scores_from_cosines(
-            self.embeddings @ (embedding / max(norm, 1e-12)),
+            self.embeddings @ unit,
             self.minimum_margin,
             self.temperature,
         )
         winner = max(scores, key=scores.get)
+        # Added after the winner is chosen: it is a second question about the same crop, not a class.
+        scores["nude"] = nudity_score(self.nude @ unit, self.ordinary @ unit)
         return PersonClassification(
             person_id=person_id,
             crop_id=crop_id,
@@ -354,6 +371,8 @@ class CalibratedSigLIP2Policy:
         self.nude_male_threshold = float(policy_cfg.get("nudenet_explicit_male_threshold", 0.55))
         self.nude_trace_threshold = float(policy_cfg.get("nudenet_trace_threshold", 0.2))
         self.nude_torso_threshold = float(policy_cfg.get("nudenet_torso_threshold", 0.5))
+        self.nudity_margin = float(policy_cfg.get("nudity_margin", 0.03))
+        self.nudity_trace_margin = float(policy_cfg.get("nudity_trace_margin", 0.02))
         self.nude_female_threshold = float(policy_cfg.get("nudenet_explicit_female_threshold", 0.72))
 
     def evaluate(self, response: dict) -> FilterDecision:
@@ -484,6 +503,30 @@ class CalibratedSigLIP2Policy:
             torso = strongest({"MALE_BREAST_EXPOSED", "FEMALE_BREAST_EXPOSED", "BELLY_EXPOSED"})
             if trace >= self.nude_trace_threshold and torso >= self.nude_torso_threshold:
                 reasons.append(f"bare torso={torso:.4f} with explicit trace={trace:.4f}")
+
+        # NudeNet knows photos of women. It sees nothing in most drawings, paintings and statues of
+        # naked men, and calls a naked man in a photo a woman. SigLIP 2 does recognise them, from the
+        # crops it already examined. Heads are left out, a bare face or shoulder is not nudity.
+        explicit = max(
+            (
+                float(d.get("confidence", 0.0))
+                for key in ("fullImageRawDetections", "personCropRawDetections")
+                for d in response.get("nudity", {}).get(key, [])
+                if d.get("rawLabel")
+                in {"MALE_GENITALIA_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "ANUS_EXPOSED", "BUTTOCKS_EXPOSED"}
+            ),
+            default=0.0,
+        )
+        margin = self.nudity_trace_margin if explicit >= self.nude_trace_threshold else self.nudity_margin
+        for p in people:
+            if p.get("detection", {}).get("source") == "yunetHead" or not isinstance(p.get("mobileCLIP2"), dict):
+                continue
+            nude = float(p["mobileCLIP2"].get("scores", {}).get("nude", 0.0))
+            lead = raw_lead_from_scores({"woman": nude}, 0.0, 100.0)
+            if lead >= margin:
+                pid = str(p.get("personId", "unknown"))
+                reasons.append(f"{pid}: nude lead={lead:.4f}>={margin:.4f}")
+                evidence_ids.append(pid)
 
         if reasons:
             return FilterDecision(

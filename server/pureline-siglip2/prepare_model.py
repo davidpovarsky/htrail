@@ -1,10 +1,13 @@
 """Export Google's official SigLIP 2 weights to ONNX and encode the prompts, once, on Modal.
 
 Run with the modal client's Python: prepare_model.py. Writes build/ next to this file.
+With --prompts-only the existing siglip2_vision.onnx stays, so a change of texts keeps the tested model.
 """
 import hashlib
 import io
 import json
+import os
+import sys
 from pathlib import Path
 
 import modal
@@ -46,8 +49,12 @@ def export(prompts):
                 if ec == c:
                     base_c = base_c + float(weight) * extra_feats[idx_e]
             rows.append(unit(base_c))
+        nudity = {name: unit(model.get_text_features(**processor(
+            text=[t.lower() for t in texts], padding="max_length", max_length=64,
+            truncation=True, return_tensors="pt"))).numpy().astype("float32") for name, texts in prompts["nudity"].items()}
     npz = io.BytesIO()
-    np.savez(npz, class_names=np.array(prompts["classes"]), embeddings=torch.stack(rows).numpy().astype("float32"))
+    np.savez(npz, class_names=np.array(prompts["classes"]), embeddings=torch.stack(rows).numpy().astype("float32"),
+             **nudity)
 
     class Vision(torch.nn.Module):
         def __init__(self):
@@ -73,8 +80,17 @@ if __name__ == "__main__":
         raise SystemExit(f"ONNX differs from the original model: {difference}")
     build = HERE / "build"
     build.mkdir(exist_ok=True)
-    (build / "siglip2_vision.onnx").write_bytes(onnx)
-    (build / "siglip2_prompts.npz").write_bytes(npz)
+
+    def write(name, data):
+        # A new file, never a write into the old one: test copies share the live model by hard link.
+        temporary = build / (name + ".new")
+        temporary.write_bytes(data)
+        os.replace(temporary, build / name)
+    if "--prompts-only" in sys.argv:
+        onnx = (build / "siglip2_vision.onnx").read_bytes()
+    else:
+        write("siglip2_vision.onnx", onnx)
+    write("siglip2_prompts.npz", npz)
 
     def described(name, data):
         return {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "file": name}
@@ -87,5 +103,5 @@ if __name__ == "__main__":
         "outputs": [{"name": "embedding", "type": "tensor(float)", "shape": [1, 768]}],
         "classNames": prompts["classes"], "artifacts": [described("siglip2_prompts.npz", npz)],
         "source": MODEL, "revision": revision, "license": "Apache-2.0"}]
-    (build / "runtime-manifest-siglip2.json").write_text(json.dumps(manifest, indent=1))
+    write("runtime-manifest-siglip2.json", json.dumps(manifest, indent=1).encode())
     print("exported", revision, "largest difference", difference, vision)

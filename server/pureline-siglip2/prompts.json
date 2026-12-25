@@ -594,5 +594,37 @@
    "a book cover with flowers lipstick or abstract eyes",
    0.16
   ]
- ]
+ ],
+ "nudity": {
+  "nude": [
+   "a photo of a naked man",
+   "a photo of a nude person",
+   "a painting of a nude man",
+   "a drawing of a nude man",
+   "an engraving of a nude man",
+   "a sculpture of a nude man",
+   "an academic study of a male nude"
+  ],
+  "ordinary": [
+   "a photo of a shirtless man in swimming shorts",
+   "a photo of a man in a swimsuit",
+   "a photo of a shirtless athlete",
+   "a photo of a clothed man",
+   "a photo of a clothed woman",
+   "a portrait of a man in a suit",
+   "a painting of a clothed man",
+   "a drawing of a clothed person",
+   "a statue of a clothed man",
+   "a cartoon character",
+   "a photo of a baby",
+   "a close-up of a face",
+   "a photo of a hand",
+   "a photo of an object",
+   "a photo of food",
+   "a photo of an animal",
+   "a photo of a crowd of people",
+   "a photo of clothing on a white background",
+   "a logo"
+  ]
+ }
 }

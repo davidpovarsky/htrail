@@ -16,6 +16,7 @@ from siglip2_model import (
     NudityOnBodiesOnly,
     SigLIP2Classifier,
     WholeImageWhenNobodyFound,
+    nudity_score,
     raw_lead_from_scores,
     scores_from_cosines,
 )
@@ -38,6 +39,8 @@ def classifier(value):
             path,
             class_names=np.array(["woman", "man", "uncertain", "notPerson"]),
             embeddings=np.eye(4, 768, dtype="float32"),
+            nude=np.eye(768, dtype="float32")[4:6],
+            ordinary=np.eye(768, dtype="float32")[6:9],
         )
         return SigLIP2Classifier(
             Session(value),
@@ -187,6 +190,29 @@ class Tests(unittest.TestCase):
                                  ("face-head-1", []), ("whole-image-1", [])]:
             self.assertEqual(wrapped.detect(None, person_id=person), expected, person)
         self.assertEqual(wrapped.detector, "session owner")
+
+    def test_nudity_is_a_second_question_that_never_changes_the_class(self):
+        value = np.zeros((1, 768), dtype="float32")
+        value[0, 1], value[0, 5], value[0, 7] = 0.3, 0.2, 0.1
+        found = classifier(value).classify(Image.new("RGB", (50, 50)), "p", "c")
+        self.assertEqual(found.predicted_class, "man")
+        self.assertGreater(found.scores["nude"], 0.99)
+        self.assertEqual(nudity_score([0.09], [0.0]), 0.0)
+
+    def test_nude_man_in_a_painting_is_hidden_without_nudenet(self):
+        def decide(lead, source="yoloPersonDetector", raw=()):
+            man = person_entry("p", source, -0.05)
+            man["mobileCLIP2"]["scores"]["nude"] = nudity_score([0.15], [0.15 - lead])
+            return make_policy().evaluate({
+                "summary": {"moduleStatuses": {n: "success" for n in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}},
+                "people": [man], "nudity": {"fullImageRawDetections": list(raw), "personCropRawDetections": []}}).action
+        faint = [{"rawLabel": "FEMALE_GENITALIA_EXPOSED", "confidence": 0.25}]
+        self.assertEqual(decide(0.031), FilterAction.BLUR)
+        self.assertEqual(decide(0.031, "wholeImageFallback"), FilterAction.BLUR)
+        self.assertEqual(decide(0.029), FilterAction.ALLOW)
+        self.assertEqual(decide(0.021, raw=faint), FilterAction.BLUR)
+        self.assertEqual(decide(0.019, raw=faint), FilterAction.ALLOW)
+        self.assertEqual(decide(0.06, "yunetHead"), FilterAction.ALLOW)
 
     def test_strictness_levels_are_monotone(self):
         statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}
