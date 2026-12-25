@@ -36,8 +36,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -47,6 +47,8 @@ class App : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     lateinit var device: Device
         private set
+    lateinit var managed: Managed
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -55,10 +57,13 @@ class App : Application() {
         GoBackend.setAlwaysOnCallback { scope.launch { device.startedBySystem() } }
         scope.launch { Screen.running.collect(device::screenCheck) }
         scope.launch { device.state.collect { Screen.open.value = it.open } }
-        val managed = Managed(this)
-        scope.launch { device.state.map { Triple(it.locked, it.open, it.joined) }.distinctUntilChanged().collect { managed.follow(it.first, it.second, device.certificate()) } }
+        managed = Managed(this)
+        scope.launch {
+            combine(managed.owner, device.state) { owner, state -> listOf(owner, state.locked, state.open, state.joined) to state }.distinctUntilChangedBy { it.first }
+                .collect { (_, state) -> managed.follow(state.locked, state.open, device.certificate()) }
+        }
         // Also with the window closed: a changed level, a removal, and a locked connection that somebody stopped.
-        scope.launch { while (true) { delay(60_000); if (device.state.value.joined) device.refresh() } }
+        scope.launch { while (true) { delay(60_000); managed.look(); if (device.state.value.joined) device.refresh() } }
     }
 
     /** A test build can join a service on the computer it is tested from. */

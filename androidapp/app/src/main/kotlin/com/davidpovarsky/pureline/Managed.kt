@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.os.UserManager
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Only names this app to Android as one that may manage a phone. */
 class Administrator : DeviceAdminReceiver()
@@ -18,8 +19,13 @@ class Managed(private val context: Context) {
     private val policies = context.getSystemService(DevicePolicyManager::class.java)
     private val me = ComponentName(context, Administrator::class.java)
 
+    /** Android does not tell an app that is already running that it now manages the phone, so somebody has to look. */
+    val owner = MutableStateFlow(false)
+    fun look() { owner.value = policies.isDeviceOwnerApp(context.packageName) }
+    init { look() }
+
     fun follow(locked: Boolean, around: Set<String>, certificate: String?) {
-        if (!policies.isDeviceOwnerApp(context.packageName)) return
+        if (!owner.value) return
         try {
             // Here the person does not have to approve it in Settings.
             if (certificate != null && !AndroidCertificates.trusted(certificate)) policies.installCaCert(me, certificate.toByteArray())

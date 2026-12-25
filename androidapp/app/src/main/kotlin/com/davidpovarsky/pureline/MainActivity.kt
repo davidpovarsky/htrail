@@ -53,6 +53,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() { super.onStart(); app.managed.look() }
+
     private fun withVpn(action: suspend () -> Unit) {
         val question = VpnService.prepare(this)
         if (question == null) app.scope.launch { action() } else { afterApproval = action; vpnApproval.launch(question) }

@@ -15,8 +15,8 @@ sample() { adb shell am start -W -n $SAMPLE "$@" >/dev/null; }
 answered() { r=$(adb logcat -d -s PurelineSample | sed -n "s/.*$1 //p" | tr -d '\r'); [ -n "$r" ]; }
 page() { adb logcat -c; sample --es page $PAGE --es name "$1"; within 25 answered "$1" >/dev/null; answered "$1"; echo "$r"; }
 # A program that was never chosen.
-other() { adb shell "su shell curl -s -m 8 -o /dev/null -w '%{http_code}' $PAGE" | tr -d '\r'; }
-logs() { adb logcat -d | grep -E "AndroidRuntime: |Pureline *:|WireGuard/GoBackend|ANR in com.davidpovarsky" | tail -"$1" | cut -c1-200; }
+other() { adb shell "printf 'HEAD / HTTP/1.0\r\n\r\n' | su shell nc -w 6 1.1.1.1 80" 2>&1 | grep -q ^HTTP && echo yes || echo no; }
+logs() { adb logcat -d | grep -E "AndroidRuntime: |Pureline *:|ANR in com.davidpovarsky" | tail -"$1" | cut -c1-200; }
 covered() { python3 "$HERE/check_covers.py" "$OUT/screen-$1.png" "$PICTURES/$1.jpg"; }
 
 adb root >/dev/null; adb wait-for-device
@@ -33,7 +33,7 @@ adb shell mkdir -p $FILES; adb push "$PICTURES/." $FILES/ >/dev/null; adb shell 
 
 adb shell am start -W -n $P/.MainActivity >/dev/null
 check "another app has internet before joining" "$(page before)" 200
-check "and so has a program" "$(other)" 200
+check "and so has a program" "$(other)" yes
 joined=$(ask join "$CODE"); echo "     $joined"
 check joined "$(has "$joined" "joined=true level=high.*problem=null")" yes
 check "another app has none beside the tunnel" "$(page inside)" none
@@ -43,7 +43,7 @@ adb shell settings put secure enabled_accessibility_services $P/$P.ScreenCheck; 
 check "engine loaded" "$(within 60 is running true)" yes
 sleep 3
 check "now it goes around" "$(page around)" 200
-check "and only it" "$(other)" 000
+check "and only it" "$(other)" no
 
 for kind in woman man place; do
   before=$(measure looks)
@@ -64,13 +64,13 @@ adb shell settings put secure enabled_accessibility_services '""'
 check "engine stopped" "$(within 20 is running false)" yes
 sleep 3
 check "the chosen app is inside again" "$(page again)" none
-check "the others too" "$(other)" 000
+check "the others too" "$(other)" no
 
 # A phone managed by Pureline from the start: the approval is silent and the lock holds. Last, because it cannot be undone here.
 approved() { [ "$(adb shell ls /data/misc/user/0/cacerts-added 2>/dev/null | wc -l)" -ge 1 ]; }
 removed() { [[ $(ask state) == Removed* ]]; }
 echo "     $(adb shell dpm set-device-owner $P/.Administrator 2>&1 | tr "\n" " " | cut -c1-300)"
-adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5
+adb shell input keyevent HOME; sleep 1; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5
 echo "     $(ask on)"
 check "approval without a person" "$(within 15 approved)" yes
 logs 20
