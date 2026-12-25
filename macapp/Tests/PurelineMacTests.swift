@@ -18,8 +18,13 @@ private final class FakeVPN: PurelineVPNManaging {
     var refuses = false
     func load() async throws -> PurelineVPNSystemState { state }
     func disableOnDemand() async throws {}
-    func stop(profileIDs: [String]) { state.profiles = [] }
-    func start(_ mode: PurelineVPNMode, whileCurrent: () -> Bool) async throws {}
+    func stop(profileIDs: [String]) {
+        state.profiles = [.init(id: "test", mode: .remote, status: .disconnected, selected: true)]
+        onChange?()
+    }
+    func start(_ mode: PurelineVPNMode, whileCurrent: () -> Bool) async throws {
+        state.profiles = [.init(id: "test", mode: mode, status: .connected, selected: true)]
+    }
     func installRemote(_ source: String) async throws {
         if refuses { throw PurelineVPNFailure.message("refused") }
         _ = try PurelineWGProfile.parse(source)
@@ -81,6 +86,27 @@ struct StatusTests {
         for key in ["status.removed", "status.unfiltered", "status.blocked", "status.approval"] {
             #expect(hebrew[key + ".title"] != nil && hebrew[key + ".detail"] != nil)
         }
+    }
+}
+
+@MainActor
+struct LeaveTests {
+    @Test func leavingSpeaksToTheServerOutsideTheTunnelAndFilteringReturnsIfItFails() async throws {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = MacMembership(token: "t", certificate: "", device: nil)
+        try await vpn.start(.remote, whileCurrent: { true })
+        let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+        await coordinator.refresh()
+        #expect(coordinator.anyActive)
+        var during: [Bool] = []
+        let device = MacDevice(coordinator: coordinator, store: memory, service: {
+            during.append(!vpn.state.active.isEmpty)
+            return try PurelineJoinService(address: "https://127.0.0.1:1")
+        })
+        await device.leave()
+        #expect(!during.isEmpty && !during.contains(true))
+        #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
+        #expect(device.membership != nil && coordinator.anyActive)
     }
 }
 

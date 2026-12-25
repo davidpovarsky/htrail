@@ -103,18 +103,33 @@ final class MacDevice {
         }
     }
 
-    /// The server is told first: a device it still knows could not join again cleanly.
+    /// Outside the tunnel: the server closes it while removing the device, so an answer through it never arrives.
+    /// If the server cannot be told, filtering comes back, because a device it still knows could not join again cleanly.
     func leave() async {
         guard let membership else { return }
         await work {
-            do { try await self.service().leave(token: membership.token) }
-            catch PurelineJoinService.Failure.removed {}
-            _ = await self.coordinator.disconnectAndWait()
+            let connected = self.coordinator.anyActive
+            do {
+                if connected, await !self.coordinator.disconnectAndWait() { throw PurelineJoinService.Failure.unreachable }
+                try await self.leaveOutside(token: membership.token)
+            } catch PurelineJoinService.Failure.removed {
+            } catch {
+                if connected { _ = await self.coordinator.connect(.remote) }
+                throw error
+            }
             if let certificate = PurelineCertificate.read(pem: membership.certificate) { PurelineCertificate.remove(certificate) }
             try self.store.save(nil)
             self.membership = nil
             self.certificateTrusted = false
         }
+    }
+
+    private func leaveOutside(token: String) async throws {
+        for _ in 0..<2 {  // the ordinary network may need a moment after the tunnel
+            do { return try await service().leave(token: token) } catch PurelineJoinService.Failure.unreachable {}
+            try await Task.sleep(for: .seconds(1))
+        }
+        try await service().leave(token: token)
     }
 
     /// The level is decided elsewhere, so it is read again now and then.
