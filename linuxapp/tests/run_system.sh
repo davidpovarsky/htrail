@@ -8,6 +8,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 read -r CODE || CODE=
 box=pureline-system-$$
 trap 'podman rm -f -t 0 "$box" >/dev/null 2>&1' EXIT
+trap 'exit 1' INT TERM
 podman run -d --name "$box" --systemd=always --privileged --dns=none pureline-test /usr/sbin/init >/dev/null
 inside() { podman exec -i "$box" "$@"; }
 podman cp "$package" "$box:/root/"
@@ -24,6 +25,7 @@ inside sh -eu -c '
   desktop-file-validate /usr/share/applications/com.davidpovarsky.Pureline.desktop'
 code=0
 inside env CODE="$CODE" dbus-run-session sh -c '
+  mkdir -p ~/.cache ~/.local/share/keyrings
   printf test | gnome-keyring-daemon --unlock --components=secrets >/dev/null
   exec python3 -B /root/check_system.py' || code=$?
 # Uninstalling takes everything along.

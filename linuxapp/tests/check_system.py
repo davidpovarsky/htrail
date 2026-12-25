@@ -24,7 +24,7 @@ from pureline.vault import Keyring
 PAGE = "https://en.wikipedia.org/wiki/Torah"
 PICTURE = ("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/"
            "250px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg")
-results = {}
+results, STARTED = {}, time.monotonic()
 
 
 def run(*command, given=None):
@@ -38,6 +38,7 @@ def get(address):
 
 def check(name, value, seen=""):
     results[name] = bool(value)
+    print(f"{time.monotonic() - STARTED:5.1f}s {name} {'ok' if value else 'FAILED'}", file=sys.stderr, flush=True)
     if not value:
         print(f"{name}: {str(seen)[:600]}", file=sys.stderr)
 
@@ -113,19 +114,20 @@ def tunnel_with_a_server_here():
     private, public = new_keys()
     Path("/tmp/far.key").write_text(private)
     for command in ("ip netns add far", "ip link add far0 type veth peer name far1 netns far", "ip addr add 198.51.100.1/30 dev far0",
-                    "ip link set far0 up", "ip -n far addr add 198.51.100.2/30 dev far1", "ip -n far link set far1 up",
-                    "ip -n far link set lo up", "ip -n far link add wgfar type wireguard",
-                    "ip netns exec far wg set wgfar listen-port 51822 private-key /tmp/far.key",
-                    "ip -n far addr add 192.0.2.2/32 dev wgfar", "ip -n far link set wgfar up", "ip -n far route add 10.64.0.0/16 dev wgfar"):
-        run(*command.split())
-    far = subprocess.Popen(["ip", "netns", "exec", "far", sys.executable, "-c", FAR])
+                    "ip link set far0 up", "FAR ip addr add 198.51.100.2/30 dev far1", "FAR ip link set far1 up",
+                    "FAR ip link set lo up", "FAR ip link add wgfar type wireguard",
+                    "FAR wg set wgfar listen-port 51822 private-key /tmp/far.key",
+                    "FAR ip addr add 192.0.2.2/32 dev wgfar", "FAR ip link set wgfar up", "FAR ip route add 10.64.0.0/16 dev wgfar"):
+        # Not "ip -n": it also mounts /sys, which a container may not do.
+        run(*command.replace("FAR", "nsenter --net=/run/netns/far").split())
+    far = subprocess.Popen(["nsenter", "--net=/run/netns/far", sys.executable, "-c", FAR])
     pem = Path("/tmp/certificate/root").read_text()
 
     class Service:
         level, gone = "high", False
 
         def join(self, code, key, name):
-            run("ip", "netns", "exec", "far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
+            run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
             return Joined("10.64.0.9", "token", "10.0.0.53", "198.51.100.2:51822", public, pem, ("0.0.0.0/0", "::/0"))
 
         def read(self, token):
@@ -138,6 +140,8 @@ def tunnel_with_a_server_here():
     device = Device(net, store, Keyring(), lambda: service, health.ready)
     device.join("x", "x")
     check("local_joined", device.state().joined, device.state().error)
+    if not device.state().joined:
+        return far.kill()
     check("local_kept_in_keyring", Keyring().load() == device.member and Keyring().load() is not None)
     device.turn_on()
     check("local_asks_for_approval", wait_for(device, "status.approval"))
@@ -153,6 +157,18 @@ def tunnel_with_a_server_here():
     device.leave()
     check("local_left", service.gone and not device.state().joined and not net.exists() and not store.trusted(pem)
           and Keyring().load() is None, device.state().error)
+
+
+def app_opens():
+    """The installed program itself, on a screen that nobody sees."""
+    seen = run("env", "GSK_RENDERER=cairo", "LANG=he_IL.UTF-8", "xvfb-run", "-a", "timeout", "20", sys.executable, "-B", "-c", """
+import sys; sys.path.insert(0, "/usr/share/pureline")
+from pureline.main import App, GLib
+app = App()
+GLib.timeout_add_seconds(5, lambda: (print("shown", app.window.shown), print("asks", app.window.entry.get_visible()), app.quit()) and False)
+app.run([])
+import os; sys.stdout.flush(); os._exit(0)""")
+    check("app_opens", "shown State(joined=False" in seen and "error=None" in seen and "asks True" in seen, seen)
 
 
 def wait_for(device, key):
@@ -218,6 +234,7 @@ def live(code):
 
 if __name__ == "__main__":
     try:
+        app_opens()
         certificate_store()
         tunnel_without_server()
         tunnel_with_a_server_here()

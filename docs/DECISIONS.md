@@ -184,3 +184,15 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - New devices use UDP 51822. 51820 stays the iPad's; 51821 is used by another service on the Tailscale address.
 - The join address is public over HTTPS, with two paths only. Joining needs a one-time code (50 random bits, 15 minutes); everything else needs the device's own token. Managing people stays on the server (`manage.py`) until there is a customer login.
 - The address is a nip.io name for testing. A name of our own is needed before customers, because an app keeps the address it was built with.
+
+## 2026-12-25: Linux app (linuxapp/, Fedora and GNOME)
+
+- **Choice:** one WireGuard connection that belongs to NetworkManager, reached over its own D-Bus interface. It keeps the key in a file
+  only the system can read, routes everything (IPv6 too) and all name lookups into the tunnel, and brings it back after a restart, so
+  there is no background service of ours. Python with GTK 4 and libadwaita, like the other GNOME bases; a small RPM without compiled code.
+- **For the whole computer, not per user.** Rejected: a connection only for the user who joined; it ends when that user signs out and
+  leaves the next one unfiltered without a word. Another user who opens the app is told that the computer is already connected, not "on".
+- **The certificate** goes into the system's trust store for websites only, through a small helper that asks for the administrator's
+  password each time. The state shown is read from what programs really trust, not from what we asked for.
+- **A restart turns filtering on again** even if it was turned off before; NetworkManager remembers a manual stop only until then.
+- **Not covered:** browsers with a certificate store of their own (Chrome, and browsers installed from Flathub) were not tested.
