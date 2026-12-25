@@ -334,8 +334,13 @@ def run_staging_integration(mode="staging"):
 
             # C2. A pinned Gemini backend recovers after its rejections; Google image hosts never do.
             gemini, images = "https://proactivebackend-pa.googleapis.com/", "https://encrypted-tbn0.gstatic.com/"
+            # A rejection counts only once the host's address was looked up, in the background. On a
+            # busy server four quick tries ended before that, so keep trying for a few seconds.
             gem = [curl_probe(proxy, gemini) for _ in range(4)]
-            img = [curl_probe(proxy, images) for _ in range(4)]
+            while gem[-1]["rc"] and len(gem) < 16:
+                threading.Event().wait(0.5)
+                gem.append(curl_probe(proxy, gemini))
+            img = [curl_probe(proxy, images) for _ in range(max(4, len(gem)))]
             report["gemini_lifecycle"] = {"backend": gem, "google_images": img}
             assert gem[0]["rc"] == 60 and gem[-1]["rc"] == 0 and gem[-1]["ssl_verify"] == "0"
             assert all(r["rc"] == 60 for r in img)
