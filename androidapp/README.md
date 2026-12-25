@@ -15,7 +15,7 @@ Before a build: `models.py` downloads the detection models (about 115 MB, not in
 Tests: `./gradlew testDebugUnitTest`; they start the real join service with Python (`PURELINE_PYTHON` when `python3` is not it).
 The rest runs on the throwaway emulator of `.github/workflows/pureline-android.yml`: pictures of every state;
 `check_screen.sh`, the screen check, the way around the filter and the lock; and `check_live.sh`, a real connection with all of the
-emulator's traffic, only when a join code is stored.
+emulator's traffic, only when the commit message has `[live]`; it needs a fresh join code in the secret `PURELINE_JOIN_CODE`.
 
 ## What Android does not allow
 

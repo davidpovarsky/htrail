@@ -24,7 +24,7 @@ class AskReceiver : BroadcastReceiver() {
                 when (intent.getStringExtra("do")) {
                     "ordinary" -> return@runCatching page(value, null)
                     "approved" -> return@runCatching page(value, certificate)
-                    "join" -> { device.join(value, "Android check"); device.saveCertificate { certificate = it } }
+                    "join" -> { device.join(value, "Android check"); certificate = device.certificate() }
                     "on" -> device.turnOn()
                     "off" -> device.turnOff()
                     "leave" -> device.leave()

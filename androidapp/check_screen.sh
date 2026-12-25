@@ -15,7 +15,7 @@ sample() { adb shell am start -W -n $SAMPLE "$@" >/dev/null; }
 answered() { r=$(adb logcat -d -s PurelineSample | sed -n "s/.*$1 //p" | tr -d '\r'); [ -n "$r" ]; }
 page() { adb logcat -c; sample --es page $PAGE --es name "$1"; within 25 answered "$1" >/dev/null; answered "$1"; echo "$r"; }
 # A program that was never chosen.
-other() { adb shell "printf 'HEAD / HTTP/1.0\r\n\r\n' | su shell nc -w 6 1.1.1.1 80" 2>&1 | grep -q ^HTTP && echo yes || echo no; }
+other() { adb shell "(printf 'HEAD / HTTP/1.0\r\n\r\n'; sleep 4) | su shell nc -w 6 1.1.1.1 80" 2>&1 | grep -q ^HTTP && echo yes || echo no; }
 logs() { adb logcat -d | grep -E "AndroidRuntime: |Pureline *:|ANR in com.davidpovarsky" | tail -"$1" | cut -c1-200; }
 covered() { python3 "$HERE/check_covers.py" "$OUT/screen-$1.png" "$PICTURES/$1.jpg"; }
 

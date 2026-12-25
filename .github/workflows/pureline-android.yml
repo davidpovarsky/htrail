@@ -59,6 +59,13 @@ jobs:
           adb shell am instrument -w com.davidpovarsky.pureline.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
           grep -q '^OK (' result.txt
           adb pull /sdcard/Android/data/com.davidpovarsky.pureline/files/pictures/. pictures
+      - name: Real connection
+        # On the live server, so only when the commit asks for it, right after a fresh one-time code was stored in the secret.
+        if: contains(github.event.head_commit.message, '[live]')
+        env:
+          CODE: ${{ secrets.PURELINE_JOIN_CODE }}
+        run: |
+          androidapp/check_live.sh pictures
       - name: Screen check, the way around the filter and the lock
         run: |
           mkdir samples; cd samples
@@ -70,14 +77,6 @@ jobs:
           file *.jpg; cd ..
           python3 -c "import PIL, numpy" 2>/dev/null || sudo apt-get install -y -q python3-pil python3-numpy >/dev/null
           bash androidapp/check_screen.sh pictures samples
-      - name: Real connection
-        if: always()
-        # Runs only while a fresh one-time code is stored; the code is useless after one run or 15 minutes.
-        env:
-          CODE: ${{ secrets.PURELINE_JOIN_CODE }}
-        run: |
-          if [ -z "$CODE" ]; then echo "No join code, skipped."; exit 0; fi
-          androidapp/check_live.sh pictures
       - uses: actions/upload-artifact@v4
         if: always()
         with:
