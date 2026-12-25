@@ -150,6 +150,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(decide(man, head), FilterAction.ALLOW)  # a head alone, among men
         self.assertEqual(decide(man, body), FilterAction.ALLOW)
 
+    def test_two_women_in_an_audience_are_hidden_together(self):
+        man = person_entry("person-1", "yoloPersonDetector", -0.030, bbox=(0.3, 0.2, 0.5, 0.8), conf=0.9)
+        women = [person_entry(f"person-{n}", "yoloPersonDetector", +0.007, bbox=(0.1 * n, 0.6, 0.1, 0.2), conf=0.6) for n in (2, 3)]
+        policy = make_policy()
+
+        def decide(*people):
+            return policy.evaluate({"summary": {"moduleStatuses": OK}, "people": list(people)}).action
+
+        self.assertEqual(decide(man, *women), FilterAction.BLUR)
+        self.assertEqual(decide(man, women[0]), FilterAction.ALLOW)
+
+    def test_as_many_people_are_examined_as_the_engine_before(self):
+        """With 10 the clearest woman of an audience was never looked at: she was person 12."""
+        import inspect
+        self.assertGreaterEqual(inspect.signature(ComplementaryPersonAndFaceDetector.__init__).parameters["max_yolox"].default, 12)
+
     def test_nudenet_ignores_objects_and_shirtless_man_false_breast_but_catches_male_nudity(self):
         policy = make_policy("strict")
         statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}

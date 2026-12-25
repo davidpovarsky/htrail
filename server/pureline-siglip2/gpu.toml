@@ -52,7 +52,8 @@ store_crops = false
 max_jsonl_bytes = 5000000
 
 [processing]
-maximum_person_crops = 20
+# 12 people, 3 upper bodies, 6 heads and the whole picture.
+maximum_person_crops = 22
 maximum_dimension = 1536
 maximum_total_pixels = 4194304
 animated_image_mode = "replace"

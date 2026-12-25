@@ -23,12 +23,14 @@ DIMENSION = 768
 # A head needs this much less lead when a body in the same picture also leans towards a woman.
 HEAD_WITH_BODY_RELIEF = 0.007
 BODY_LEANS_WOMAN = -0.003
+# Two people of a group who each lead by this much are enough, even when neither passes alone.
+TWO_BODIES_MARGIN = 0.005
 
 # Calibrated multi-level strictness presets (verifiable via strictness_level in gpu.toml or per-request).
 STRICTNESS_PROFILES: dict[str, dict[str, float]] = {
     "ultra_strict": {
         "body_margin": -0.0020,
-        "crowd_fragment_margin": 0.0110,
+        "crowd_fragment_margin": 0.0080,
         "micro_margin": 0.0180,
         "upper_body_margin": 0.0030,
         "face_head_margin": 0.0110,
@@ -37,7 +39,7 @@ STRICTNESS_PROFILES: dict[str, dict[str, float]] = {
     },
     "strict_plus": {
         "body_margin": 0.0005,
-        "crowd_fragment_margin": 0.0140,
+        "crowd_fragment_margin": 0.0090,
         "micro_margin": 0.0200,
         "upper_body_margin": 0.0050,
         "face_head_margin": 0.0140,
@@ -46,7 +48,7 @@ STRICTNESS_PROFILES: dict[str, dict[str, float]] = {
     },
     "strict": {
         "body_margin": 0.0020,
-        "crowd_fragment_margin": 0.0160,
+        "crowd_fragment_margin": 0.0100,
         "micro_margin": 0.0220,
         "upper_body_margin": 0.0060,
         "face_head_margin": 0.0150,
@@ -210,7 +212,7 @@ class ComplementaryPersonAndFaceDetector:
         *,
         face_score_threshold: float = 0.58,
         max_input_dimension: int = 768,
-        max_yolox: int = 10,
+        max_yolox: int = 12,  # not fewer: in 42 of 96 crowds a woman was person 11 or 12
         max_upper: int = 3,
         max_faces: int = 6,
     ):
@@ -434,6 +436,8 @@ class CalibratedSigLIP2Policy:
         body_leads = [lead for lead in map(get_lead, yolox_people) if lead is not None]
         body_leans_woman = max(body_leads, default=-1.0) >= BODY_LEANS_WOMAN
 
+        two_bodies = sum(lead >= TWO_BODIES_MARGIN for lead in body_leads) >= 2
+
         reasons: list[str] = []
         evidence_ids: list[str] = []
         has_face_fallback = any(p.get("detection", {}).get("source") == "faceFallback" for p in people)
@@ -465,6 +469,8 @@ class CalibratedSigLIP2Policy:
                     req = self.profile["crowd_fragment_margin"]
                 else:
                     req = self.profile["body_margin"]
+                if two_bodies:
+                    req = min(req, TWO_BODIES_MARGIN)
             elif src == "yoloxUpperBody":
                 req = self.profile["upper_body_margin"]
             elif src == "yunetHead":
