@@ -1,6 +1,7 @@
 """Run: PYTHONPATH=<classifier src> python -B test_siglip2.py"""
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -8,7 +9,16 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "downstream"))
-from siglip2_model import SigLIP2Classifier, WholeImageWhenNobodyFound, scores_from_cosines
+from siglip2_model import (
+    STRICTNESS_PROFILES,
+    CalibratedSigLIP2Policy,
+    ComplementaryPersonAndFaceDetector,
+    SigLIP2Classifier,
+    WholeImageWhenNobodyFound,
+    raw_lead_from_scores,
+    scores_from_cosines,
+)
+from local_image_filter.domain.models import BoundingBox, FilterAction, PersonDetection
 
 
 class Session:
@@ -23,30 +33,68 @@ class Session:
 def classifier(value):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "p.npz"
-        np.savez(path, class_names=np.array(["woman", "man", "uncertain", "notPerson"]),
-                 embeddings=np.eye(4, 768, dtype="float32"))
-        return SigLIP2Classifier(Session(value), dict(
-            adapter="siglip2-image", input_size=224, input_name="pixel_values", output_name="embedding",
-            temperature=100, minimum_margin=.002), path)
+        np.savez(
+            path,
+            class_names=np.array(["woman", "man", "uncertain", "notPerson"]),
+            embeddings=np.eye(4, 768, dtype="float32"),
+        )
+        return SigLIP2Classifier(
+            Session(value),
+            dict(
+                adapter="siglip2-image",
+                input_size=224,
+                input_name="pixel_values",
+                output_name="embedding",
+                temperature=100,
+                minimum_margin=0.002,
+            ),
+            path,
+        )
+
+
+def person_entry(pid, source, lead, bbox=(0.1, 0.1, 0.4, 0.8), conf=0.85, not_person_win=False):
+    cosines = (0.10 + lead, 0.10, 0.05, 0.02) if not not_person_win else (0.04, 0.04, 0.02, 0.12)
+    scores = scores_from_cosines(cosines, 0.002, 100.0)
+    return {
+        "personId": pid,
+        "detection": {
+            "personId": pid,
+            "source": source,
+            "confidence": conf,
+            "boundingBox": {"x": bbox[0], "y": bbox[1], "width": bbox[2], "height": bbox[3]},
+        },
+        "mobileCLIP2": {"scores": scores},
+    }
+
+
+def make_policy(level="strict"):
+    base = types.SimpleNamespace(block_action=FilterAction.BLUR, fail_action=FilterAction.REPLACE)
+    return CalibratedSigLIP2Policy(base, {"strictness_level": level})
 
 
 class Tests(unittest.TestCase):
-    def test_margin_decides(self):
+    def test_margin_decides_and_inverts_cleanly(self):
         for cosines, blocked in [
-                ((.12, .10, .05, .02), True), ((.10, .12, .05, .02), False), ((.10, .05, .05, .12), False),
-                ((.12, .10, .30, .02), True),  # "uncertain" must not hide a clear woman
-                ((.1015, .10, .05, .02), False), ((.1025, .10, .05, .02), True)]:
+            ((0.12, 0.10, 0.05, 0.02), True),
+            ((0.10, 0.12, 0.05, 0.02), False),
+            ((0.10, 0.05, 0.05, 0.12), False),
+            ((0.12, 0.10, 0.30, 0.02), True),  # "uncertain" must not hide a clear woman
+            ((0.1015, 0.10, 0.05, 0.02), False),
+            ((0.1025, 0.10, 0.05, 0.02), True),
+        ]:
             scores = scores_from_cosines(cosines, 0.002, 100.0)
             self.assertIs(scores["woman"] >= 0.5, blocked, cosines)
             self.assertAlmostEqual(sum(scores.values()), 1)
+            expected_lead = cosines[0] - max(cosines[1], cosines[3])
+            self.assertAlmostEqual(raw_lead_from_scores(scores, 0.002, 100.0), expected_lead, places=6)
 
     def test_edges_of_a_wide_image_reach_the_model(self):
         image = Image.new("RGB", (900, 200))
         image.paste((255, 255, 255), (0, 0, 60, 200))
         c = classifier(np.eye(1, 768, dtype="float32"))
-        self.assertGreater(c.classify(image, "p", "c").scores["woman"], .99)
+        self.assertGreater(c.classify(image, "p", "c").scores["woman"], 0.99)
         self.assertEqual(c.session.fed.shape, (1, 3, 224, 224))
-        self.assertGreater(c.session.fed[0, 0, 100, 2], .9)
+        self.assertGreater(c.session.fed[0, 0, 100, 2], 0.9)
         self.assertEqual(c.session.fed[0, 0, 100, 200], -1)
 
     def test_invalid_output_is_an_error(self):
@@ -60,12 +108,66 @@ class Tests(unittest.TestCase):
 
             def detect(self, image):
                 return self.found
+
         d = Detector()
         wrapped = WholeImageWhenNobodyFound(d)
         self.assertEqual([p.source for p in wrapped.detect(None)], ["wholeImageFallback"])
         self.assertEqual(wrapped.primary, "yolox")
         d.found = ["person"]
         self.assertEqual(wrapped.detect(None), ["person"])
+
+    def test_male_crowd_guard_blocks_real_woman_but_ignores_tiny_blurry_fragment(self):
+        policy = make_policy("strict")
+        statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}
+        fg_man = person_entry("person-1", "yoloPersonDetector", -0.040, bbox=(0.05, 0.05, 0.55, 0.90), conf=0.90)
+        bg_fragment = person_entry("person-2", "yoloPersonDetector", +0.005, bbox=(0.75, 0.20, 0.12, 0.30), conf=0.38)
+        resp_crowd = {"people": [fg_man, bg_fragment], "nudity": {"fullImageRawDetections": []}, "summary": {"moduleStatuses": statuses}}
+        self.assertEqual(policy.evaluate(resp_crowd).action, FilterAction.ALLOW)
+
+        # If YuNet sees a female face on that person, or if it's a clear foreground woman, it MUST block!
+        female_head = person_entry("face-head-1", "yunetHead", +0.025, bbox=(0.76, 0.21, 0.08, 0.12), conf=0.88)
+        resp_mixed = {"people": [fg_man, bg_fragment, female_head], "nudity": {"fullImageRawDetections": []}, "summary": {"moduleStatuses": statuses}}
+        self.assertEqual(policy.evaluate(resp_mixed).action, FilterAction.BLUR)
+
+    def test_nudenet_ignores_objects_and_shirtless_man_false_breast_but_catches_male_nudity(self):
+        policy = make_policy("strict")
+        statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}
+
+        # 1. Pure object (salad / galaxy / joystick) with low-conf NudeNet false alarm -> ALLOW
+        obj_whole = person_entry("whole-image-1", "wholeImageFallback", -0.05, not_person_win=True)
+        resp_obj = {
+            "people": [obj_whole],
+            "nudity": {"fullImageRawDetections": [{"rawLabel": "MALE_GENITALIA_EXPOSED", "confidence": 0.44}]},
+            "summary": {"moduleStatuses": statuses},
+        }
+        self.assertEqual(policy.evaluate(resp_obj).action, FilterAction.ALLOW)
+
+        # 2. Clearly-male swimmer with false FEMALE_BREAST_EXPOSED -> ALLOW
+        swimmer = person_entry("person-1", "yoloPersonDetector", -0.050, bbox=(0.2, 0.02, 0.5, 0.94), conf=0.92)
+        resp_swimmer = {
+            "people": [swimmer],
+            "nudity": {"fullImageRawDetections": [{"rawLabel": "FEMALE_BREAST_EXPOSED", "confidence": 0.83}]},
+            "summary": {"moduleStatuses": statuses},
+        }
+        self.assertEqual(policy.evaluate(resp_swimmer).action, FilterAction.ALLOW)
+
+        # 3. Genuine male nudity (high-confidence MALE_GENITALIA_EXPOSED on a man) -> BLUR
+        resp_male_nude = {
+            "people": [swimmer],
+            "nudity": {"fullImageRawDetections": [{"rawLabel": "MALE_GENITALIA_EXPOSED", "confidence": 0.78}]},
+            "summary": {"moduleStatuses": statuses},
+        }
+        self.assertEqual(policy.evaluate(resp_male_nude).action, FilterAction.BLUR)
+
+    def test_strictness_levels_are_monotone(self):
+        statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}
+        borderline = person_entry("person-1", "yoloPersonDetector", +0.003, bbox=(0.2, 0.1, 0.5, 0.8), conf=0.88)
+        resp = {"people": [borderline], "nudity": {"fullImageRawDetections": []}, "summary": {"moduleStatuses": statuses}}
+        self.assertEqual(make_policy("ultra_strict").evaluate(resp).action, FilterAction.BLUR)
+        self.assertEqual(make_policy("strict").evaluate(resp).action, FilterAction.BLUR)
+        self.assertEqual(make_policy("medium").evaluate(resp).action, FilterAction.ALLOW)
+        self.assertEqual(make_policy("light").evaluate(resp).action, FilterAction.ALLOW)
+        self.assertEqual(set(STRICTNESS_PROFILES), {"ultra_strict", "strict_plus", "strict", "medium", "light"})
 
 
 if __name__ == "__main__":

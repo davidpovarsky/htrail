@@ -184,3 +184,25 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - New devices use UDP 51822. 51820 stays the iPad's; 51821 is used by another service on the Tailscale address.
 - The join address is public over HTTPS, with two paths only. Joining needs a one-time code (50 random bits, 15 minutes); everything else needs the device's own token. Managing people stays on the server (`manage.py`) until there is a customer login.
 - The address is a nip.io name for testing. A name of our own is needed before customers, because an app keeps the address it was built with.
+
+## 2026-12-25: Calibrated SigLIP 2 multi-detector fusion, NudeNet gating, and SVG/zstd/JXL transport fixes (NOT live)
+
+- **Measured on 1,600 blindly labelled real-web images across 63 sites (8 balanced groups):** live `v12` SigLIP 2 had
+  19 misses (`4.44%`), 61 false blocks (`6.21%`), and 37 format/decode replacements (`22` `SVG`, `15` `image/jxl`), plus
+  `unsupported-content-encoding` on `zstd`-compressed responses. `NudeNet` caused `20/61` false blocks while adding `0`
+  unique catches on `428` forbidden images.
+- **Choice:** run `YuNet` head-and-shoulders alongside `YOLOX` (plus upper-body crops on large foreground boxes) so women
+  standing beside or behind foreground men are caught; require stronger `woman` lead on small/low-confidence background
+  fragments inside male crowds; gate `NudeNet` to high-confidence explicit nudity on person-present images (preserving
+  male nudity protection while stopping food/logo/galaxy/shirtless-swimmer false blocks); add `calibration_extras`
+  prompts for text screenshots, book covers, and rear-view male crowds; add bounded `zstd` HTTP decoding, strip
+  `image/jxl` from `Accept` (with magic-byte MIME sniffing), allow `ico`/`bmp`, and expand static `SVG` support
+  (`data-*`/`aria-*`, passive `var()`, `<mask>`/`<filter>`, standalone `<symbol>` sprites, safe W3C `DOCTYPE`).
+  Result on the 1,582 decodable benchmark images (`strict` default): **13 misses (`3.04%`)** and **12 false blocks
+  (`1.22%`)** (`98.23%` unambiguous accuracy; `medium`: `15` misses / `8` false blocks, `98.37%`); static `SVG`
+  rejections dropped from `22` to `3` dynamic/animated files. Five named levels (`ultra_strict`, `strict_plus`,
+  `strict`, `medium`, `light`) are configured in `gpu.toml` (which is hashed into `ENGINE` for `VerdictStore`).
+- **Rejected:** fine-tuning a 768-dim linear probe directly on the 1,600-image benchmark (`5`-fold site-disjoint CV
+  showed `37–41` out-of-fold errors vs `25` with semantic multi-detector calibration); synthetic `2x2` quadrant crops on
+  every image (added false blocks on partial male shoulders/objects); shifting the whole `man` prototype aggressively
+  toward rear-view crowds without relative-area gating (regressed small mixed-group photos).

@@ -52,13 +52,16 @@ store_crops = false
 max_jsonl_bytes = 5000000
 
 [processing]
-maximum_person_crops = 12
+maximum_person_crops = 20
 maximum_dimension = 1536
 maximum_total_pixels = 4194304
 animated_image_mode = "replace"
 
-# The margin above already decides; 0.5 is where "woman" leads by exactly that margin.
+# Calibrated multi-detector policy; strictness_level supports: ultra_strict, strict_plus, strict, medium, light.
 [policy]
+strictness_level = "strict"
+nudenet_explicit_male_threshold = 0.68
+nudenet_explicit_female_threshold = 0.72
 woman_min_score = 0.5
 woman_min_margin_over_man = 0.0
 face_fallback_woman_min_score = 0.5

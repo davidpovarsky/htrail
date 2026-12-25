@@ -1,12 +1,15 @@
-"""Build the pipeline with SigLIP 2. Counterpart of the MobileCLIP2 release's file."""
+"""Build the calibrated SigLIP 2 pipeline with complementary person/face detection and policy."""
 from runtime_contract import RUNTIME, prepare_runtime
 
 prepare_runtime()
 
 from local_image_filter.runtime import container
 from downstream.animation_pipeline import AnimationInspectingPipeline
-from downstream.face_fallback import FaceFallbackPersonDetector
-from downstream.siglip2_model import SigLIP2Classifier, WholeImageWhenNobodyFound
+from downstream.siglip2_model import (
+    CalibratedSigLIP2Policy,
+    ComplementaryPersonAndFaceDetector,
+    SigLIP2Classifier,
+)
 from downstream.strong_blur import StrongBlurPipeline
 from downstream.svg_pipeline import SVGInspectingPipeline
 
@@ -23,15 +26,25 @@ def build_verified_runtime(settings):
         raise RuntimeError("Correct decoded YOLOX model not selected")
     if settings.section("proxy").get("fail_action") != "replace":
         raise RuntimeError("Bounded format inspection requires fail-closed replacement")
-    runtime.pipeline.person_detector = WholeImageWhenNobodyFound(FaceFallbackPersonDetector(
+
+    runtime.pipeline.person_detector = ComplementaryPersonAndFaceDetector(
         runtime.pipeline.person_detector,
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
-        score_threshold=0.65,
-    ))
+        face_score_threshold=0.58,
+    )
+    mc_cfg = settings.section("models").get("mobileclip", {})
+    runtime.pipeline.policy = CalibratedSigLIP2Policy(
+        runtime.pipeline.policy,
+        settings.section("policy"),
+        base_margin=float(mc_cfg.get("minimum_margin", 0.002)),
+        temperature=float(mc_cfg.get("temperature", 100.0)),
+    )
     processing = settings.section("processing")
-    runtime.pipeline = SVGInspectingPipeline(AnimationInspectingPipeline(
-        StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),
-        maximum_bytes=int(settings.section("proxy").get("max_body_bytes", 4_194_304)),
-        maximum_seconds=float(settings.section("proxy").get("request_timeout_seconds", 18)),
-    ))
+    runtime.pipeline = SVGInspectingPipeline(
+        AnimationInspectingPipeline(
+            StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),
+            maximum_bytes=int(settings.section("proxy").get("max_body_bytes", 4_194_304)),
+            maximum_seconds=float(settings.section("proxy").get("request_timeout_seconds", 18)),
+        )
+    )
     return runtime

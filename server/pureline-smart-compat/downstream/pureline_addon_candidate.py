@@ -74,7 +74,17 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     async def running(self):
         super().running()
-        self.eligibility.allowed_content_types.add("image/svg+xml")
+        self.eligibility.allowed_content_types.update({
+            "image/svg+xml",
+            "image/x-icon",
+            "image/vnd.microsoft.icon",
+            "image/ico",
+            "image/bmp",
+            "image/x-ms-bmp",
+            "image/jpg",
+            "image/pjpeg",
+            "image/apng",
+        })
         proxy = self.runtime.settings.section("proxy")
         workers = min(int(self.runtime.settings.section("runtime").get("process_workers", 2)),
                       int(proxy.get("max_parallel_images", 2)),

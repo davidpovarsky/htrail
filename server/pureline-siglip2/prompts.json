@@ -552,5 +552,47 @@
    "notPerson",
    "an illustration of a vehicle"
   ]
+ ],
+ "calibration_extras": [
+  [
+   "woman",
+   "a cartoon or video game cover showing a woman",
+   0.05
+  ],
+  [
+   "woman",
+   "a woman with tied back hair in casual clothes",
+   0.05
+  ],
+  [
+   "man",
+   "a blurry photo of a man from behind in a crowd",
+   0.05
+  ],
+  [
+   "man",
+   "the back of a man's head and shoulders",
+   0.03
+  ],
+  [
+   "man",
+   "ultra orthodox jewish men wearing black hats and suits",
+   0.03
+  ],
+  [
+   "notPerson",
+   "a screenshot of text or a social media post",
+   0.16
+  ],
+  [
+   "notPerson",
+   "a tweet or text document on a white or black background",
+   0.14
+  ],
+  [
+   "notPerson",
+   "a book cover with flowers lipstick or abstract eyes",
+   0.16
+  ]
  ]
 }
