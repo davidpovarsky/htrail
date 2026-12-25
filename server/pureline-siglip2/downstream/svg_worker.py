@@ -14,6 +14,10 @@ from pathlib import Path
 MAX_INPUT = 1048576
 MAX_PIXELS = 1048576
 MAX_SIDE = 1024
+BLEND_MODES = frozenset(
+    "normal multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light "
+    "difference exclusion hue saturation color luminosity".split()
+)
 
 # Safe external-subset-free W3C SVG 1.0/1.1 DOCTYPE header only (no '[' internal subset).
 _SAFE_DOCTYPE_RE = re.compile(
@@ -45,7 +49,7 @@ def main():
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".vendor-svg"))
     from defusedxml import ElementTree
-    from PIL import Image
+    from PIL import Image, ImageChops
     import tinycss2
     from cairosvg.surface import PNGSurface
 
@@ -148,12 +152,12 @@ def main():
             if t.type == "error":
                 raise ValueError("invalid-css")
             if t.type == "url":
-                if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", t.value):
+                if not re.fullmatch(r"#[A-Za-z0-9_][A-Za-z0-9_.:-]*", t.value):
                     raise ValueError("external-css-resource")
             if t.type == "function":
                 if t.lower_name == "url":
                     value = tinycss2.serialize(t.arguments).strip().strip("'\"")
-                    if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", value):
+                    if not re.fullmatch(r"#[A-Za-z0-9_][A-Za-z0-9_.:-]*", value):
                         raise ValueError("external-css-resource")
                 elif t.lower_name not in {
                     "rgb",
@@ -173,17 +177,32 @@ def main():
             if hasattr(t, "content") and t.content is not None:
                 check_tokens(t.content)
 
-    def declarations(values):
+    def declarations(values, outer=None):
+        """`outer` is the outermost tag when these are its own style; its size and place are harmless."""
         nonlocal normalized_compositing
         resolved = _resolve_css_vars(values)
         for d in tinycss2.parse_declaration_list(resolved, skip_comments=True, skip_whitespace=True):
             if d.type != "declaration":
                 raise ValueError("unsupported-css")
             if d.lower_name in {"isolation", "mix-blend-mode"}:
-                allowed = {"auto", "isolate"} if d.lower_name == "isolation" else {"normal", "multiply"}
+                # Our renderer ignores blending, so such a file is never passed on: the viewer gets
+                # the drawn picture that was judged. That makes every standard mode safe.
+                allowed = {"auto", "isolate"} if d.lower_name == "isolation" else BLEND_MODES
                 if tinycss2.serialize(d.value).strip().lower() not in allowed:
                     raise ValueError("unsupported-compositing-mode")
                 normalized_compositing = True
+            elif outer is not None and d.lower_name in {"position", "width", "height"}:
+                # The usual way to keep an icon collection out of sight. A real size replaces the
+                # attribute, as in a browser, so the drawing that is judged has the same edges.
+                size = tinycss2.serialize(d.value).strip().lower()
+                if d.lower_name != "position" and size != "auto" and not re.fullmatch(r"0(px)?|[0-9.]+%", size):
+                    outer.set(d.lower_name, size)
+            elif d.lower_name == "mask-type":
+                # Our renderer masks by opacity only, which never hides more than either type does.
+                if tinycss2.serialize(d.value).strip().lower() not in {"alpha", "luminance"}:
+                    raise ValueError("unsupported-css-property")
+            elif d.lower_name == "background" and tinycss2.serialize(d.value).strip().lower() == "none":
+                pass
             elif d.lower_name not in props:
                 raise ValueError("unsupported-css-property")
             check_tokens(d.value)
@@ -211,6 +230,10 @@ def main():
         if tag == "metadata":
             if parent is not None:
                 metadata_children_to_prune.append((parent, node))
+            continue
+        if tag == "image" and parent is not None and not any(local(k) in {"href", "src"} for k in node.attrib):
+            # Shows nothing in a browser, but our renderer would fail on the whole file.
+            metadata_children_to_prune.append((parent, node))
             continue
         if tag == "use":
             has_use = True
@@ -255,12 +278,18 @@ def main():
                     raise ValueError("unsupported-style-type")
             if attr == "d":
                 path_chars += len(value)
-                if len(value) > 100000 or path_chars > 200000:
+                if len(value) > 100000 or path_chars > 400000:
                     raise ValueError("svg-path-limit")
             if attr == "style":
                 resolved_style = _resolve_css_vars(value)
                 node.attrib[raw] = resolved_style
-                declarations(resolved_style)
+                declarations(resolved_style, root if node is root else None)
+                if node is root:
+                    # Already handled above. Left in place, `width:0` makes our renderer draw nothing.
+                    node.attrib[raw] = ";".join(
+                        d.serialize() for d in tinycss2.parse_declaration_list(
+                            resolved_style, skip_comments=True, skip_whitespace=True)
+                        if d.lower_name not in {"position", "width", "height"})
             elif attr == "enable-background":
                 if "url(" in value.lower():
                     raise ValueError("external-css-resource")
@@ -295,14 +324,44 @@ def main():
         except ValueError:
             pass
 
-    # Standalone <symbol> sprites with no internal <use> would otherwise render blank white
-    # while external HTML <use href="sprite.svg#id"> displays their uninspected contents.
+    # A collection of <symbol> icons draws nothing by itself, while a page shows any of them with
+    # <use href="icons.svg#id">. Lay them out side by side, so each one is really judged. They are
+    # often inside <defs>, which is never drawn, so they must also move out of there.
     if symbols and not has_use:
-        if not root.get("viewBox") and symbols[0].get("viewBox"):
-            root.set("viewBox", symbols[0].get("viewBox"))
+        if normalized_compositing:
+            raise ValueError("unsupported-compositing-mode")
+        parents = {child: node for node in root.iter() for child in node}
+        name = lambda tag: f"{{{svg_ns}}}{tag}" if root.tag.startswith("{") else tag
+        rest = root.makeelement(name("svg"), {k: v for k, v in root.attrib.items() if k in {"viewBox", "width", "height"}})
+        for child in list(root):
+            if local(child.tag) not in {"defs", "style", "symbol"}:
+                root.remove(child)
+                rest.append(child)
+        cells = [rest] if len(rest) else []
         for sym in symbols:
-            sym.tag = f"{{{svg_ns}}}g" if sym.tag.startswith("{") else "g"
-            sym.attrib.pop("viewBox", None)
+            up = parents.get(sym)
+            while up is not None and local(up.tag) != "symbol":
+                up = parents.get(up)
+            if up is None:
+                cells.append(sym)
+        columns = math.ceil(math.sqrt(len(cells)))
+        side = min(256, MAX_SIDE // columns)
+        if side < 32:
+            raise ValueError("svg-symbol-limit")
+        for index, cell in enumerate(cells):
+            if cell is not rest:
+                (rest if cell in list(rest) else parents[cell]).remove(cell)
+                if not cell.get("viewBox") and cell.get("width") and cell.get("height"):
+                    cell.set("viewBox", f"0 0 {cell.get('width')} {cell.get('height')}")
+            cell.tag = name("svg")
+            cell.set("x", str(index % columns * side))
+            cell.set("y", str(index // columns * side))
+            cell.set("width", str(side))
+            cell.set("height", str(side))
+            root.append(cell)
+        root.attrib.pop("viewBox", None)
+        root.set("width", str(columns * side))
+        root.set("height", str(math.ceil(len(cells) / columns) * side))
 
     def dimension(value, fallback):
         if value is None or "%" in value:
@@ -351,16 +410,29 @@ def main():
             return inline[url]
         raise ValueError("resource-fetch-denied")
 
-    png = PNGSurface.convert(
-        bytestring=serialized_svg,
-        unsafe=False,
-        url_fetcher=fetch_inline_only,
-        output_width=w,
-        output_height=h,
-        parent_width=width,
-        parent_height=height,
-        background_color="#ffffff",
-    )
+    def draw(background):
+        return PNGSurface.convert(
+            bytestring=serialized_svg,
+            unsafe=False,
+            url_fetcher=fetch_inline_only,
+            output_width=w,
+            output_height=h,
+            parent_width=width,
+            parent_height=height,
+            background_color=background,
+        )
+
+    png = draw("#ffffff")
+    with Image.open(io.BytesIO(draw(None))) as im:
+        *_, alpha = im.convert("RGBA").split()
+        light = im.convert("RGBA").convert("L").point(lambda v: 255 * (v > 225))
+    # White parts, made for a dark page, vanish on white: neither the model nor the viewer would
+    # see them. This grey shows both light and dark parts.
+    drawn = alpha.point(lambda v: 255 * (v > 127))
+    drawn_count = drawn.histogram()[255]
+    if drawn_count and drawn_count < w * h and (
+            ImageChops.darker(light, drawn).histogram()[255] > 0.02 * drawn_count):
+        png = draw("#505050")
     if len(png) > 4194304:
         raise ValueError("raster-byte-limit")
     with Image.open(io.BytesIO(png)) as im:

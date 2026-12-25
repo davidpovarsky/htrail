@@ -29,6 +29,27 @@ import tls_compatibility as tc
 def run_unit_tests():
     results = {}
 
+    # 0. Image files fetched by scripts wait for a place; pages, scripts and data never do.
+    from downstream.pureline_addon_candidate import critical_resource
+    asks = lambda path, accept="*/*", dest="empty": critical_resource(types.SimpleNamespace(
+        path=path, headers={"sec-fetch-dest": dest, "accept": accept}))
+    assert not asks("/icons/all.svg?v=2", "application/json, text/plain, */*") and not asks("/a.PNG")
+    assert asks("/api/x.svg/list", "application/json") and asks("/a.svg", dest="document") and asks("/x", "text/html")
+    results["script_images_are_queued"] = True
+    from downstream.pureline_addon_candidate import as_svg_for_scripts
+    from mitmproxy import http
+
+    def answered(action, dest, path="/icons.svg"):
+        flow = types.SimpleNamespace(request=types.SimpleNamespace(path=path, headers={"sec-fetch-dest": dest}),
+                                     metadata={}, response=http.Response.make(200, b"PIXELS", {
+                                         "content-type": "image/png", "x-local-image-filter": action}))
+        as_svg_for_scripts(flow)
+        return flow.response.content
+    assert answered("replace", "empty") == b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+    assert b"base64,UElYRUxT" in answered("blur", "empty")
+    assert answered("replace", "image") == answered("replace", "empty", "/a.png") == b"PIXELS"
+    results["scripts_never_get_png_for_svg"] = True
+
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
     assert pol.revision == 2026122404 and pol.counts["opaque"] == 35 and pol.counts["adaptive"] == 123

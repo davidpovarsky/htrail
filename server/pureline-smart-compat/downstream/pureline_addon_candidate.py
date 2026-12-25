@@ -1,6 +1,7 @@
 """Pinned downstream runtime with fair, payload-bounded image admission."""
 from __future__ import annotations
 import asyncio
+import base64
 import sys
 import time
 from pathlib import Path
@@ -16,12 +17,15 @@ from downstream.pureline_http_addon import apply_replacement
 from local_image_filter.image.rewrite import create_failure_placeholder
 from downstream.process_pool import BoundedProcessPool
 from downstream.worker_protocol import decode_outcome
-from downstream.http_input import DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
+from downstream.http_input import AMBIGUOUS, DEADLINE_KEY, MAXIMUM_IMAGE_BYTES, image_response
 from downstream.http_body_bounds import install_http_body_bounds
 from downstream.fair_admission import (
     FairAdmission, AdmissionFailure, BODYLESS_KEY, TERMINAL_KEY,
 )
 from mitmproxy import ctx, http
+
+
+IMAGE_ENDINGS = (".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".ico", ".bmp")
 
 
 def critical_resource(request):
@@ -30,11 +34,42 @@ def critical_resource(request):
     if destination in {"document", "iframe", "frame", "script", "style", "font",
                        "audio", "video", "worker", "sharedworker", "serviceworker"}:
         return True
+    # Scripts fetch icon files as text and print whatever comes back. Unqueued, a busy moment
+    # answered them with a PNG, which nationalgeographic.com then showed as pages of garbage.
+    if request.path.partition("?")[0].lower().endswith(IMAGE_ENDINGS):
+        return False
     accept = request.headers.get("accept", "").lower()
     return any(mime in accept for mime in (
         "text/html", "text/css", "application/javascript", "text/javascript",
         "application/json", "text/event-stream", "application/wasm",
     ))
+
+
+def as_svg_for_scripts(flow):
+    """A script that fetched an SVG as text gets SVG back, holding only what may be shown.
+
+    It puts the answer into the page as text, so the bytes of a PNG appear as garbage.
+    """
+    response = flow.response
+    if (response is None or not response.headers.get("x-local-image-filter")
+            or flow.request.headers.get("sec-fetch-dest", "").lower() != "empty"
+            or not (flow.metadata.get("pureline_was_svg")
+                    or flow.request.path.partition("?")[0].lower().endswith(".svg"))):
+        return
+    mime = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if mime not in {"image/png", "image/jpeg", "image/webp"}:
+        return
+    inner = b""
+    if response.headers["x-local-image-filter"] != "replace":
+        inner = (b'<image width="100%" height="100%" href="data:' + mime.encode() + b";base64,"
+                 + base64.b64encode(response.content) + b'"/>')
+    response.content = b'<svg xmlns="http://www.w3.org/2000/svg">' + inner + b"</svg>"
+    response.headers["content-type"] = "image/svg+xml"
+
+
+# Fonts and scripts are often sent without a real type, so they must be read before we know they
+# are no picture. These extra places are for that alone; a real picture still waits for the engine.
+UNTYPED_PLACES = 24
 
 
 class PurelineVerifiedFilter(PurelineRemoteFilter):
@@ -44,6 +79,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.active_inspections = {}
         self.reserved_images = {}
         self.request_waiters = {}
+        self.untyped = set()
         self.bounds = None
         self.header_capacity = 10
         self.header_timeout = 18.0
@@ -137,6 +173,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     def _release(self, flow_id):
         self.reserved_images.pop(flow_id, None)
+        self.untyped.discard(flow_id)
         self.admission.release(flow_id)
 
     @staticmethod
@@ -147,6 +184,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         body, content_type = create_failure_placeholder(b"", text="Image temporarily unavailable")
         apply_replacement(flow.response, body, content_type, reason=reason)
         flow.response.stream = False
+        as_svg_for_scripts(flow)
 
     async def requestheaders(self, flow):
         super().requestheaders(flow)
@@ -185,6 +223,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
 
     def responseheaders(self, flow):
         super().responseheaders(flow)
+        mime = flow.response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        flow.metadata["pureline_was_svg"] = mime == "image/svg+xml"
         if not image_response(flow):
             self._release(flow.id)
             flow.metadata.pop(DEADLINE_KEY, None)
@@ -204,7 +244,11 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             # request cannot wait here safely. Admit only if a payload slot is
             # available; otherwise the HTTP seam returns a valid replacement
             # and cancels just its upstream stream, never the client transport.
-            if not self.admission.try_acquire(flow.id, flow.client_conn.id):
+            if self.admission.try_acquire(flow.id, flow.client_conn.id):
+                pass
+            elif mime in AMBIGUOUS and len(self.untyped) < UNTYPED_PLACES:
+                self.untyped.add(flow.id)
+            else:
                 self._count("image_unanticipated_capacity_placeholders")
                 self._replace(flow, "image-admission-full")
                 return
@@ -254,10 +298,12 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                                     ("pureline_cache_state", "x-pureline-cache")]:
                     if key in flow.metadata:
                         flow.response.headers[header] = str(flow.metadata[key])
+            as_svg_for_scripts(flow)
             self._release(flow.id)
 
     def _cancel_flow(self, flow_id):
         self.admission.cancel(flow_id)
+        self.untyped.discard(flow_id)
         self.reserved_images.pop(flow_id, None)
         pending = self.active_inspections.get(flow_id)
         if pending and pending[1] is not asyncio.current_task():

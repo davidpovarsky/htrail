@@ -16,9 +16,17 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 
 36 real pages, directly and through the release (`server/pureline-smart-compat/serve_beside.py`). Nothing got worse than in v13. Found in both releases:
 
-- [ ] National Geographic is unreadable: its scripts fetch SVG files as text, many at once. When no place is free (`image-admission-full`) the answer is a PNG, which the page then prints. Requests that say they accept JSON or scripts are not queued, they only get a place that happens to be free.
-- [ ] The same happens to tracking requests that answer with a tiny GIF (TikTok, Dynamic Yield). Harmless to look at, but they take image places.
-- [ ] Some static SVG logos are still refused (hidabroot.org, cloudflare.com, jpegxl.info).
+Fixed on 25 December 2026 on this branch and tried beside the live service, **not live yet** (needs a new release and engine, `test_svg.py` covers the drawing):
+
+- [x] National Geographic was unreadable: its scripts fetch SVG icons as text, the check refused them for harmless style settings, and the page printed the PNG they got instead. Those settings are accepted now, and a script that asked for SVG always gets SVG back.
+- [x] Icon collections inside `<defs>` were judged as a blank picture and let through. Every icon is now drawn in a grid and judged. White parts were invisible to the model too, and are now drawn on grey.
+- [x] The hidabroot.org logo and similar files with blend modes are shown as the drawing that was judged.
+- [x] Fonts and scripts without a real type got a PNG when all image places were taken (ynet.co.il). They have 24 places of their own for being read.
+
+Still open:
+
+- [ ] A collection that also uses its own icons (`<use>`) is drawn as before, so an icon it does not use itself is not judged.
+- [ ] Refused as before: SVG with `@media` rules or animation (stackoverflow.com icon, one jpegxl.info picture), and the icon collection of cloudflare.com, which uses blend modes.
 - [ ] The empty revocation list of mitmproxy 12.2.3 runs out five days after the proxy starts. Windows programs that check it may then refuse our certificates (read in the code, not reproduced).
 - [ ] A device with level `blocked` cannot reach even the join address, so it does not hear that its level was raised.
 
