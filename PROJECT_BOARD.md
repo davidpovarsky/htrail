@@ -27,7 +27,7 @@ Fixed on 25 December 2026 on this branch and tried beside the live service, **no
 
 Still open:
 
-- [ ] winget's store source (`storeedgefd.dsp.mp.microsoft.com`) fails through the filter. The name does not exist in public DNS as seen from the server, so find out on Windows what it really asks for.
+- [ ] winget's `msstore` source (`storeedgefd.dsx.mp.microsoft.com`) fails through the filter. Its log shows that it pins Microsoft's public root, so inspecting probably always breaks it (not tested directly). Before letting it pass, check whether the Store app also gets pictures or other content to filter from there. The `winget` source works.
 - [ ] A collection that also uses its own icons (`<use>`) is drawn as before, so an icon it does not use itself is not judged.
 - [ ] Refused as before: SVG with `@media` rules or animation (stackoverflow.com icon, one jpegxl.info picture), and the icon collection of cloudflare.com, which uses blend modes.
 - [ ] The empty revocation list of mitmproxy 12.2.3 runs out five days after the proxy starts. Windows programs that check it may then refuse our certificates (read in the code, not reproduced).
