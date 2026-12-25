@@ -15,7 +15,7 @@ from pathlib import Path
 if not Path("/run/.containerenv").exists():
     sys.exit("Only inside the throwaway container.")
 sys.path.insert(0, "/usr/share/pureline")
-from pureline import health, network, sentence
+from pureline import Problem, health, network, sentence
 from pureline.certificate import HELPER, Certificates
 from pureline.device import Device
 from pureline.join import Joined, JoinService, new_keys
@@ -124,7 +124,7 @@ def tunnel_with_a_server_here():
     pem = Path("/tmp/certificate/root").read_text()
 
     class Service:
-        level, gone = "high", False
+        level, gone, reachable = "high", False, True
 
         def join(self, code, key, name):
             run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
@@ -134,6 +134,12 @@ def tunnel_with_a_server_here():
             return "Test", self.level
 
         def leave(self, token):
+            # Like the live server: the peer goes first, so an answer through the tunnel would be lost.
+            peer = run("nsenter", "--net=/run/netns/far", "wg", "show", "wgfar", "peers").strip()
+            if self.reachable:
+                run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "remove")
+            if through_tunnel("1.1.1.1") or not self.reachable:
+                raise Problem("join.unreachable")
             self.gone = True
 
     service, net, store = Service(), network.Network(), Certificates(command=(HELPER,))
@@ -151,6 +157,10 @@ def tunnel_with_a_server_here():
     check("local_level_changes", wait_for(device, "status.blocked"))
     service.level, device.level_read = "high", float("-inf")
     check("local_on_again", wait_for(device, "status.on"))
+    service.reachable = False
+    device.leave()
+    check("local_failed_leave_filters_again", device.state().joined and wait_for(device, "status.on"), device.state().error)
+    service.reachable = True
     far.kill()
     device.refresh()
     check("local_not_on_without_an_answer", device.state().phase != "on")

@@ -75,27 +75,34 @@ class Device:
         self._work(lambda: self.member and self.certificates.trust(self.member.certificate))
 
     def turn_on(self):
-        def work():
-            self.answered, self.silent, self.failed = False, 0, False
-            try:
-                self.network.start()
-            except Problem:
-                self.failed = True  # the sentence on screen says it; a second message would repeat it
-        self._work(work)
+        self._work(self._start)
+
+    def _start(self):
+        self.answered, self.silent, self.failed = False, 0, False
+        try:
+            self.network.start()
+        except Problem:
+            self.failed = True  # the sentence on screen says it; a second message would repeat it
 
     def turn_off(self):
         self.failed = False
         self._work(self.network.stop)
 
     def leave(self):
-        """The server is told first: a device it still knows could not join again cleanly."""
+        """The server is told before anything is forgotten: a device it still knows could not join again cleanly."""
         def work():
             if self.member is None:
                 return
+            # Over the ordinary network: the server closes this computer's tunnel before it answers,
+            # so through the tunnel the answer would never arrive.
+            connected = self.network.state() != "stopped"
+            self.network.stop()
             try:
                 self.service().leave(self.member.token)
             except Problem as problem:
                 if problem.key != "join.removed":
+                    if connected:
+                        self._start()  # still a member, so filtering must not stay off
                     raise
             # From here the membership is over. If the person refuses a step below, it can be repeated.
             self.removed = True

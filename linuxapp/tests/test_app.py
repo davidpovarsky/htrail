@@ -122,6 +122,29 @@ def test_leaving_can_be_finished_later(server):
     assert not device.state().joined and not store.ok
 
 
+def test_leaving_goes_around_the_tunnel(server):
+    """The server closes the tunnel before it answers, so the request must not depend on it."""
+    device, network, *_ = make(server)
+    device.join(server["codes"][0], "x")
+    device.turn_on()
+    real, seen = device.service, []
+
+    class Unreachable:
+        def leave(self, token):
+            seen.append(network.now)
+            raise Problem("join.unreachable")
+    device.service = Unreachable
+    device.leave()
+    assert seen == ["stopped"] and network.now == "running"  # not left, so filtering is back
+    assert device.state().joined and not device.state().removed and device.state().error == "join.unreachable"
+    device.turn_off()
+    device.leave()
+    assert network.now == "stopped"  # it was off, and stays off
+    device.service = real
+    device.leave()
+    assert device.state() == State() and devices_on(server) == b"0"
+
+
 def test_removed_elsewhere_and_changed_level(server):
     device, *_ , vault = make(server)
     device.join(server["codes"][0], "x")
