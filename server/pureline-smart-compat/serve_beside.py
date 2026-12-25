@@ -1,6 +1,8 @@
 """A staged release beside the live one, for real browsing before activation.
 
-Run as the service user: python -B serve_beside.py RELEASE_DIR PROXY_PORT RELAY_PORT
+Run as the service user: python -B serve_beside.py RELEASE_DIR PROXY_PORT RELAY_PORT [ENGINE_RELEASE_DIR]
+With ENGINE_RELEASE_DIR an older release is judged by that release's engine, so that only the
+proxies are compared and the live engine is left alone.
 It listens on loopback only and has its own certificate, caches, relay and video service.
 Ends on SIGTERM, or when its standard input closes (so it never outlives the ssh session).
 """
@@ -32,8 +34,9 @@ def awake(port):
     return False
 
 
-def main(release, port, relay):
+def main(release, port, relay, engine=None):
     release = pathlib.Path(release).resolve()
+    engine = pathlib.Path(engine or release).resolve()
     assert not {int(port), int(relay)} & LIVE_PORTS, "those ports belong to the live service"
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     running = []
@@ -61,7 +64,7 @@ def main(release, port, relay):
                                             stdin=subprocess.DEVNULL, **more))
 
         try:
-            start(B / "modal-client/.venv/bin/python", "-B", release / "modal_relay.py",
+            start(B / "modal-client/.venv/bin/python", "-B", engine / "modal_relay.py",
                   cwd=B / "modal-client", stdout=subprocess.DEVNULL)
             start(B / "video-gate/venv-1/bin/python", "-B", release / "gateway.py", stdout=subprocess.DEVNULL)
             # Not the release's relay_wait.py: that one always asks the live relay.
@@ -86,4 +89,4 @@ def main(release, port, relay):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
