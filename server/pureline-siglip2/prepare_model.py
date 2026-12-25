@@ -41,10 +41,11 @@ def export(prompts):
             truncation=True, return_tensors="pt")))
         text = all_feats[:len(base_texts)]
         extra_feats = all_feats[len(base_texts):]
-        rows = []
+        rows, plain = [], []
         for c in prompts["classes"]:
             base_c = unit(sum(unit(text[[i for i, p in enumerate(prompts["prompts"]) if p[:2] == [d, c]]].mean(0))
                               for d in prompts["domains"]))
+            plain.append(base_c)  # without the extras: how release v13 judged, kept for groups
             for idx_e, (ec, _, weight) in enumerate(extras):
                 if ec == c:
                     base_c = base_c + float(weight) * extra_feats[idx_e]
@@ -54,7 +55,7 @@ def export(prompts):
             truncation=True, return_tensors="pt"))).numpy().astype("float32") for name, texts in prompts["nudity"].items()}
     npz = io.BytesIO()
     np.savez(npz, class_names=np.array(prompts["classes"]), embeddings=torch.stack(rows).numpy().astype("float32"),
-             **nudity)
+             before=torch.stack(plain).numpy().astype("float32"), **nudity)
 
     class Vision(torch.nn.Module):
         def __init__(self):

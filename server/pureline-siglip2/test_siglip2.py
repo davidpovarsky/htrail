@@ -39,6 +39,7 @@ def classifier(value):
             path,
             class_names=np.array(["woman", "man", "uncertain", "notPerson"]),
             embeddings=np.eye(4, 768, dtype="float32"),
+            before=np.eye(4, 768, dtype="float32"),
             nude=np.eye(768, dtype="float32")[4:6],
             ordinary=np.eye(768, dtype="float32")[6:9],
         )
@@ -160,6 +161,18 @@ class Tests(unittest.TestCase):
 
         self.assertEqual(decide(man, *women), FilterAction.BLUR)
         self.assertEqual(decide(man, women[0]), FilterAction.ALLOW)
+
+    def test_group_is_judged_at_least_as_strictly_as_the_release_before(self):
+        def decide(before, count, level="strict"):
+            people = [person_entry(f"person-{n}", "yoloPersonDetector", -0.030, bbox=(0.2 * n, 0.2, 0.2, 0.7)) for n in range(count)]
+            people[-1]["mobileCLIP2"]["scores"]["womanBefore"] = before
+            return make_policy(level).evaluate({"summary": {"moduleStatuses": OK}, "people": people}).action
+
+        self.assertEqual(decide(0.51, 3), FilterAction.BLUR)
+        self.assertEqual(decide(0.49, 3), FilterAction.ALLOW)
+        self.assertEqual(decide(0.51, 2), FilterAction.ALLOW)
+        self.assertEqual(decide(0.51, 3, "ultra_strict"), FilterAction.BLUR)
+        self.assertEqual(decide(0.51, 3, "medium"), FilterAction.ALLOW)
 
     def test_as_many_people_are_examined_as_the_engine_before(self):
         """With 10 the clearest woman of an audience was never looked at: she was person 12."""

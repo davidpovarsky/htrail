@@ -25,6 +25,8 @@ HEAD_WITH_BODY_RELIEF = 0.007
 BODY_LEANS_WOMAN = -0.003
 # Two people of a group who each lead by this much are enough, even when neither passes alone.
 TWO_BODIES_MARGIN = 0.005
+# From this many people on, a picture is a group (see `group_before` in the policy).
+GROUP_SIZE = 3
 
 # Calibrated multi-level strictness presets (verifiable via strictness_level in gpu.toml or per-request).
 STRICTNESS_PROFILES: dict[str, dict[str, float]] = {
@@ -131,8 +133,12 @@ class SigLIP2Classifier:
             self.class_names = [str(v) for v in bundle["class_names"].tolist()]
             embeddings = np.asarray(bundle["embeddings"], dtype=np.float32)
             nudity = [np.asarray(bundle[name], dtype=np.float32) for name in ("nude", "ordinary")]
+            before = np.asarray(bundle["before"], dtype=np.float32)
         if self.class_names != CLASSES or embeddings.shape != (4, DIMENSION) or not np.isfinite(embeddings).all():
             raise InferenceError("Unexpected SigLIP 2 prompt embeddings")
+        if before.shape != (4, DIMENSION) or not np.isfinite(before).all():
+            raise InferenceError("Unexpected SigLIP 2 embeddings of the release before")
+        self.before = before / np.linalg.norm(before, axis=1, keepdims=True)
         if any(v.ndim != 2 or v.shape[1] != DIMENSION or not len(v) or not np.isfinite(v).all() for v in nudity):
             raise InferenceError("Unexpected SigLIP 2 nudity embeddings")
         self.nude, self.ordinary = (v / np.linalg.norm(v, axis=1, keepdims=True) for v in nudity)
@@ -164,6 +170,8 @@ class SigLIP2Classifier:
         winner = max(scores, key=scores.get)
         # Added after the winner is chosen: it is a second question about the same crop, not a class.
         scores["nude"] = nudity_score(self.nude @ unit, self.ordinary @ unit)
+        # The same crop with the texts of release v13, for groups. Costs one small multiplication.
+        scores["womanBefore"] = scores_from_cosines(self.before @ unit, 0.002, 100.0)["woman"]
         return PersonClassification(
             person_id=person_id,
             crop_id=crop_id,
@@ -440,6 +448,18 @@ class CalibratedSigLIP2Policy:
 
         reasons: list[str] = []
         evidence_ids: list[str] = []
+
+        # The tuned texts and margins wrongly hide far fewer pictures, but three sets of new crowd
+        # pictures each showed women, mostly from behind, that release v13 hides. So in a group a
+        # person whom v13 took for a woman still hides the picture.
+        group_before = self.level not in ("medium", "light") and len(yolox_people) >= GROUP_SIZE
+        for p in yolox_people if group_before else ():
+            before = float((p.get("mobileCLIP2") or {}).get("scores", {}).get("womanBefore", 0.0))
+            if before >= 0.5:
+                pid = str(p.get("personId", "unknown"))
+                reasons.append(f"{pid}: woman in a group, as before={before:.4f}")
+                evidence_ids.append(pid)
+
         has_face_fallback = any(p.get("detection", {}).get("source") == "faceFallback" for p in people)
 
         for p in people:
