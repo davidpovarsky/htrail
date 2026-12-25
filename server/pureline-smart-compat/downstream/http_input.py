@@ -26,6 +26,10 @@ def image_response(flow):
         return False
     if response.status_code in {204, 304} or 100 <= response.status_code < 200:
         return False
+    # Browsers follow a redirect and never show its body. ynet.co.il sends one without a type for
+    # its front page, and on a full image queue the whole page became our placeholder picture.
+    if response.status_code in {301, 302, 303, 307, 308} and response.headers.get("location"):
+        return False
     mime = response.headers.get("content-type", "").split(";", 1)[0].lower().strip()
     return mime.startswith("image/") or mime in AMBIGUOUS
 

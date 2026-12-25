@@ -1,4 +1,5 @@
 """Isolated unit, adaptive TLS, ChatGPT compatibility, and Modal proxy regression suite."""
+import asyncio
 import concurrent.futures
 import io
 import ipaddress
@@ -49,6 +50,36 @@ def run_unit_tests():
     assert b"base64,UElYRUxT" in answered("blur", "empty")
     assert answered("replace", "image") == answered("replace", "empty", "/a.png") == b"PIXELS"
     results["scripts_never_get_png_for_svg"] = True
+
+    from downstream.http_input import image_response
+    from downstream.pureline_addon_v2 import PurelineRemoteFilter
+    from local_image_filter.domain.models import FilterAction
+    from local_image_filter.proxy.filters import ResponseEligibility
+
+    def handled(status, headers, body=b"\x89PNG\r\n\x1a\nrest"):
+        seen = []
+
+        class Filter(PurelineRemoteFilter):
+            async def inspect(self, content, mime, flow):
+                seen.append(mime)
+                return types.SimpleNamespace(decision=types.SimpleNamespace(action=FilterAction.BLUR), cache_hit=False,
+                                             replacement_bytes=b"BLURRED", replacement_mime_type="image/png", response={})
+        f = Filter()
+        f.runtime = types.SimpleNamespace(settings=types.SimpleNamespace(section=lambda name: {}))
+        f.eligibility = ResponseEligibility({"allowed_content_types": ["image/png"]})
+        f.semaphore = object()
+        flow = types.SimpleNamespace(request=types.SimpleNamespace(method="GET", headers={}, pretty_host="a.example"),
+                                     metadata={}, response=http.Response.make(status, body, headers))
+        picture = image_response(flow)
+        asyncio.run(f.response(flow))
+        return picture, seen, flow.response.status_code, flow.response.content
+    png = ["image/png"]
+    assert handled(301, {"location": "https://a.example/"}, b"")[:3] == (False, [], 301)
+    assert handled(301, {"content-type": "image/png"})[0]
+    assert handled(200, {"content-type": "image/png"}) == (True, png, 200, b"BLURRED")
+    assert handled(404, {"content-type": "image/png"}) == handled(404, {}) == (True, png, 404, b"BLURRED")
+    assert handled(404, {}, b"<html>") == (True, [], 404, b"<html>")
+    results["redirects_pass_and_error_pictures_are_judged"] = True
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")

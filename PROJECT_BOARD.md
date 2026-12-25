@@ -23,6 +23,8 @@ Fixed on 25 December 2026 on this branch and tried beside the live service, **no
 - [x] The hidabroot.org logo and similar files with blend modes are shown as the drawing that was judged.
 - [x] Fonts and scripts without a real type got a PNG when all image places were taken (ynet.co.il). They have 24 places of their own for being read.
 
+- [x] A page could turn into our placeholder picture: ynet.co.il redirects its front page without a content type, and such an answer needed an image place. Seen once by Chrome in the Windows check. Redirects are never treated as pictures now.
+- [x] Pictures sent with an error status (404 and others) were shown without being judged. They are judged now.
 - [x] Windows got no security updates: 11 update and Defender addresses use Microsoft's private certificates and Windows accepts no other, so they pass unopened. Not yet tried on a Windows PC. Downloads run over plain HTTP and already worked.
 
 Still open:
