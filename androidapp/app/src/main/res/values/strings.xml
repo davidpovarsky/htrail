@@ -56,7 +56,10 @@
     <string name="screen_title">Other apps</string>
     <string name="screen_detail">Many apps do not open while filtering is on. You can choose apps to open, and Pureline will cover pictures in them by what appears on the screen.</string>
     <string name="screen_action">Choose apps</string>
-    <string name="screen_chosen">%1$d apps chosen.</string>
+    <plurals name="screen_chosen">
+        <item quantity="one">%1$d app chosen.</item>
+        <item quantity="other">%1$d apps chosen.</item>
+    </plurals>
     <string name="screen_off_title">Turn on the screen check</string>
     <string name="screen_off_detail">Without the screen check, the apps you chose stay behind the filter and may not open. In Accessibility settings, choose Pureline and turn it on.</string>
     <string name="screen_consent_title">Check the screen in the apps you chose?</string>

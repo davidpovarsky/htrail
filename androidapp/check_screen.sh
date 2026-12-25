@@ -14,10 +14,14 @@ looked() { [ "$(measure looks)" -ge "$1" ]; }
 sample() { adb shell am start -W -n $SAMPLE "$@" >/dev/null; }
 answered() { r=$(adb logcat -d -s PurelineSample | sed -n "s/.*$1 //p" | tr -d '\r'); [ -n "$r" ]; }
 page() { adb logcat -c; sample --es page $PAGE --es name "$1"; within 25 answered "$1" >/dev/null; answered "$1"; echo "$r"; }
+# A program that was never chosen.
+other() { adb shell "su shell curl -s -m 8 -o /dev/null -w '%{http_code}' $PAGE" | tr -d '\r'; }
+logs() { adb logcat -d | grep -E "AndroidRuntime: |Pureline *:|WireGuard/GoBackend|ANR in com.davidpovarsky" | tail -"$1" | cut -c1-200; }
 covered() { python3 "$HERE/check_covers.py" "$OUT/screen-$1.png" "$PICTURES/$1.jpg"; }
 
 adb root >/dev/null; adb wait-for-device
 adb shell appops set $P ACTIVATE_VPN allow
+adb shell settings put global hide_error_dialogs 1 # the slow emulator covers the pictures with "System UI is not responding"
 openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=Pureline check" -addext basicConstraints=critical,CA:TRUE -keyout "$WORK/key.pem" -out "$WORK/ca.pem" 2>/dev/null
 python3 "$HERE/../macapp/Tests/join_service.py" "$WORK/ca.pem" "$WORK/ready.json" 18080 >"$WORK/service.txt" 2>&1 & SERVICE=$!
 trap 'kill $SERVICE 2>/dev/null' EXIT
@@ -29,6 +33,7 @@ adb shell mkdir -p $FILES; adb push "$PICTURES/." $FILES/ >/dev/null; adb shell 
 
 adb shell am start -W -n $P/.MainActivity >/dev/null
 check "another app has internet before joining" "$(page before)" 200
+check "and so has a program" "$(other)" 200
 joined=$(ask join "$CODE"); echo "     $joined"
 check joined "$(has "$joined" "joined=true level=high.*problem=null")" yes
 check "another app has none beside the tunnel" "$(page inside)" none
@@ -38,6 +43,7 @@ adb shell settings put secure enabled_accessibility_services $P/$P.ScreenCheck; 
 check "engine loaded" "$(within 60 is running true)" yes
 sleep 3
 check "now it goes around" "$(page around)" 200
+check "and only it" "$(other)" 000
 
 for kind in woman man place; do
   before=$(measure looks)
@@ -52,20 +58,22 @@ check "place shown" "$(covered place)" shown
 sample --es pictures place.jpg,woman.jpg,man.jpg; sleep 8; photo screen-list
 adb shell input swipe 500 1700 500 900 300; sleep 8; photo screen-scrolled; echo "     scrolled: $(ask measure)"
 sample --ez secure true --es pictures woman.jpg; sleep 5; photo screen-secure
-adb logcat -d | grep -E "AndroidRuntime: |Pureline +:|ANR in com.davidpovarsky" | tail -20 | cut -c1-200
+logs 20
 
 adb shell settings put secure enabled_accessibility_services '""'
 check "engine stopped" "$(within 20 is running false)" yes
 sleep 3
 check "the chosen app is inside again" "$(page again)" none
+check "the others too" "$(other)" 000
 
 # A phone managed by Pureline from the start: the approval is silent and the lock holds. Last, because it cannot be undone here.
 approved() { [ "$(adb shell ls /data/misc/user/0/cacerts-added 2>/dev/null | wc -l)" -ge 1 ]; }
 removed() { [[ $(ask state) == Removed* ]]; }
-echo "     $(adb shell dpm set-device-owner $P/.Administrator 2>&1 | tail -1 | cut -c1-160)"
+echo "     $(adb shell dpm set-device-owner $P/.Administrator 2>&1 | tr "\n" " " | cut -c1-300)"
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5
 echo "     $(ask on)"
 check "approval without a person" "$(within 15 approved)" yes
+logs 20
 check lock "$(has "$(ask lock 2468)" "problem=null locked=true")" yes
 check "locked: turning off refused" "$(has "$(ask off)" "problem=LockHeld")" yes
 check "locked: leaving refused" "$(has "$(ask leave)" "joined=true.*problem=LockHeld")" yes

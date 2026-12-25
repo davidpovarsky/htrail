@@ -2,12 +2,15 @@ package com.davidpovarsky.pureline
 
 import android.app.Application
 import android.content.ContentValues
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.IBinder
 import android.provider.MediaStore
 import android.util.Base64
 import android.security.keystore.KeyGenParameterSpec
@@ -106,14 +109,27 @@ class WireGuardTunnel(private val context: Context) : Tunnel {
         override fun getName() = "Pureline"
         override fun onStateChange(newState: WireGuard.State) = Unit
     }
+    /**
+     * Keeps the library's service alive while filtering is on. To change the apps the library closes the tunnel and opens another in the same
+     * service, but closing also ends the service, a moment later, and that silently closed the new tunnel too: no filtering at all.
+     */
+    private var held = false
+    private val hold = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName, binder: IBinder) = Unit
+        override fun onServiceDisconnected(name: ComponentName) = Unit
+    }
     override val up get() = backend.getState(name) == WireGuard.State.UP
     override fun start(configuration: String, around: Set<String>) {
         // An app that was removed from the phone meanwhile would stop the whole connection.
         val present = around.filter { it != context.packageName && runCatching { context.packageManager.getPackageInfo(it, 0) }.isSuccess }
         val text = if (present.isEmpty()) configuration else configuration.replaceFirst("[Interface]", "[Interface]\nExcludedApplications = ${present.joinToString(", ")}")
+        if (!held) held = context.bindService(Intent(context, GoBackend.VpnService::class.java), hold, Context.BIND_AUTO_CREATE)
         backend.setState(name, WireGuard.State.UP, text.byteInputStream().use(Config::parse))
     }
-    override fun stop() { backend.setState(name, WireGuard.State.DOWN, null) }
+    override fun stop() {
+        backend.setState(name, WireGuard.State.DOWN, null)
+        if (held) { held = false; context.unbindService(hold) }
+    }
 }
 
 /** Membership, encrypted with a key that never leaves the device's protected key store. */

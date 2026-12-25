@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -126,7 +127,7 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
         }
         Card(
             stringResource(R.string.screen_title),
-            if (state.chosen.isEmpty()) stringResource(R.string.screen_detail) else stringResource(R.string.screen_chosen, state.chosen.size),
+            if (state.chosen.isEmpty()) stringResource(R.string.screen_detail) else pluralStringResource(R.plurals.screen_chosen, state.chosen.size, state.chosen.size),
             stringResource(R.string.screen_action), !state.busy && !state.locked, urgent = false,
         ) { question = "apps" }
         Spacer(Modifier.height(16.dp))

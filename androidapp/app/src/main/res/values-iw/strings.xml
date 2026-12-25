@@ -55,7 +55,11 @@
     <string name="screen_title">אפליקציות אחרות</string>
     <string name="screen_detail">הרבה אפליקציות לא נפתחות כשהסינון פועל. אפשר לבחור אפליקציות שייפתחו, ו-Pureline יכסה בהן תמונות לפי מה שמופיע על המסך.</string>
     <string name="screen_action">בחירת אפליקציות</string>
-    <string name="screen_chosen">נבחרו %1$d אפליקציות.</string>
+    <plurals name="screen_chosen">
+        <item quantity="one">נבחרה אפליקציה אחת.</item>
+        <item quantity="two">נבחרו שתי אפליקציות.</item>
+        <item quantity="other">נבחרו %1$d אפליקציות.</item>
+    </plurals>
     <string name="screen_off_title">נשאר להפעיל את בדיקת המסך</string>
     <string name="screen_off_detail">בלי בדיקת המסך, האפליקציות שבחרת נשארות מאחורי הסינון ואולי לא ייפתחו. בהגדרות הנגישות בוחרים Pureline ומפעילים.</string>
     <string name="screen_consent_title">לבדוק את המסך באפליקציות שבחרת?</string>
