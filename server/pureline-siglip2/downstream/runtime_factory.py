@@ -8,6 +8,7 @@ from downstream.animation_pipeline import AnimationInspectingPipeline
 from downstream.siglip2_model import (
     CalibratedSigLIP2Policy,
     ComplementaryPersonAndFaceDetector,
+    NudityOnBodiesOnly,
     SigLIP2Classifier,
 )
 from downstream.strong_blur import StrongBlurPipeline
@@ -32,6 +33,7 @@ def build_verified_runtime(settings):
         RUNTIME / "official-candidate/face_yunet_2026may.onnx",
         face_score_threshold=0.58,
     )
+    runtime.pipeline.nudenet = NudityOnBodiesOnly(runtime.pipeline.nudenet)
     mc_cfg = settings.section("models").get("mobileclip", {})
     runtime.pipeline.policy = CalibratedSigLIP2Policy(
         runtime.pipeline.policy,

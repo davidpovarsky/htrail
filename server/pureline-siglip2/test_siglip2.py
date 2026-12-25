@@ -13,6 +13,7 @@ from siglip2_model import (
     STRICTNESS_PROFILES,
     CalibratedSigLIP2Policy,
     ComplementaryPersonAndFaceDetector,
+    NudityOnBodiesOnly,
     SigLIP2Classifier,
     WholeImageWhenNobodyFound,
     raw_lead_from_scores,
@@ -158,6 +159,34 @@ class Tests(unittest.TestCase):
             "summary": {"moduleStatuses": statuses},
         }
         self.assertEqual(policy.evaluate(resp_male_nude).action, FilterAction.BLUR)
+
+    def test_faint_male_nudity_needs_a_bare_torso_and_an_explicit_trace(self):
+        statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}
+        man = person_entry("person-1", "yoloPersonDetector", -0.050, bbox=(0.2, 0.02, 0.5, 0.94), conf=0.92)
+        torso, trace = ("FEMALE_BREAST_EXPOSED", 0.76), ("MALE_GENITALIA_EXPOSED", 0.26)
+        for full, crop, action in [
+            ([torso], [trace], FilterAction.BLUR),
+            ([torso], [], FilterAction.ALLOW),  # a swimmer
+            ([trace], [], FilterAction.ALLOW),  # food, hands
+            ([torso, ("FEMALE_GENITALIA_EXPOSED", 0.55)], [], FilterAction.ALLOW),  # a swimmer, seen in tests
+            ([("BUTTOCKS_EXPOSED", 0.59)], [], FilterAction.BLUR),
+        ]:
+            rows = lambda items: [{"rawLabel": label, "confidence": value} for label, value in items]
+            response = {
+                "people": [man],
+                "nudity": {"fullImageRawDetections": rows(full), "personCropRawDetections": rows(crop)},
+                "summary": {"moduleStatuses": statuses},
+            }
+            self.assertEqual(make_policy().evaluate(response).action, action, (full, crop))
+
+    def test_nudity_check_skips_helper_crops_but_never_the_full_image_or_a_body(self):
+        inner = types.SimpleNamespace(detect=lambda image, **k: ["seen"], detector="session owner")
+        wrapped = NudityOnBodiesOnly(inner)
+        self.assertEqual(wrapped.detect(None, source="fullImage"), ["seen"])
+        for person, expected in [("person-1", ["seen"]), ("face-person-1", ["seen"]), ("upper-person-1", []),
+                                 ("face-head-1", []), ("whole-image-1", [])]:
+            self.assertEqual(wrapped.detect(None, person_id=person), expected, person)
+        self.assertEqual(wrapped.detector, "session owner")
 
     def test_strictness_levels_are_monotone(self):
         statuses = {k: "success" for k in ("imageDecode", "nudeNetFullImage", "personDetection", "mobileCLIP2")}

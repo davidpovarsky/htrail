@@ -307,6 +307,27 @@ class ComplementaryPersonAndFaceDetector:
         return detections
 
 
+class NudityOnBodiesOnly:
+    """Skips the second nudity check on helper crops.
+
+    Why: upper-body, head and whole-image crops only show parts of what the full image and the
+    body crops already showed to NudeNet. Checking them again doubled its time for nothing.
+    """
+
+    HELPERS = ("upper-", "face-head-", "whole-image-")
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+    def detect(self, image, *args, **kwargs):
+        if str(kwargs.get("person_id") or "").startswith(self.HELPERS):
+            return []
+        return self.inner.detect(image, *args, **kwargs)
+
+
 class CalibratedSigLIP2Policy:
     """Source-aware thresholds, relative-size male crowd guard, and gender-consistent NudeNet."""
 
@@ -330,7 +351,9 @@ class CalibratedSigLIP2Policy:
                 profile[key] = float(policy_cfg[key])
         self.level = level
         self.profile = profile
-        self.nude_male_threshold = float(policy_cfg.get("nudenet_explicit_male_threshold", 0.68))
+        self.nude_male_threshold = float(policy_cfg.get("nudenet_explicit_male_threshold", 0.55))
+        self.nude_trace_threshold = float(policy_cfg.get("nudenet_trace_threshold", 0.2))
+        self.nude_torso_threshold = float(policy_cfg.get("nudenet_torso_threshold", 0.5))
         self.nude_female_threshold = float(policy_cfg.get("nudenet_explicit_female_threshold", 0.72))
 
     def evaluate(self, response: dict) -> FilterDecision:
@@ -446,6 +469,21 @@ class CalibratedSigLIP2Policy:
                 ):
                     reasons.append(f"{lbl}={conf:.4f} (threshold={self.nude_female_threshold:.4f})")
                     evidence_ids.append(str(nd.get("detectionId", lbl)))
+
+            # A naked man is often seen only faintly, and his chest is then named a female breast,
+            # which is rightly ignored on men. A bare torso together with a trace of genitals or
+            # buttocks is still nudity. Neither sign alone is enough: swimmers have the first,
+            # food and hands give the second. FEMALE_GENITALIA is left out, swimmers trigger it.
+            nudity = response.get("nudity", {})
+            seen = list(nudity.get("fullImageRawDetections", [])) + list(nudity.get("personCropRawDetections", []))
+
+            def strongest(labels):
+                return max((float(d.get("confidence", 0.0)) for d in seen if d.get("rawLabel") in labels), default=0.0)
+
+            trace = strongest({"MALE_GENITALIA_EXPOSED", "ANUS_EXPOSED", "BUTTOCKS_EXPOSED"})
+            torso = strongest({"MALE_BREAST_EXPOSED", "FEMALE_BREAST_EXPOSED", "BELLY_EXPOSED"})
+            if trace >= self.nude_trace_threshold and torso >= self.nude_torso_threshold:
+                reasons.append(f"bare torso={torso:.4f} with explicit trace={trace:.4f}")
 
         if reasons:
             return FilterDecision(

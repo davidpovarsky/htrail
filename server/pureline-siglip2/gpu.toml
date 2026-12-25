@@ -60,8 +60,12 @@ animated_image_mode = "replace"
 # Calibrated multi-detector policy; strictness_level supports: ultra_strict, strict_plus, strict, medium, light.
 [policy]
 strictness_level = "strict"
-nudenet_explicit_male_threshold = 0.68
+# 0.55, not 0.68: a painted nude man scored 0.59, while no ordinary picture of 1,833 passed 0.50.
+nudenet_explicit_male_threshold = 0.55
 nudenet_explicit_female_threshold = 0.72
+# Bare torso plus a faint explicit part. Both are needed, see downstream/siglip2_model.py.
+nudenet_trace_threshold = 0.2
+nudenet_torso_threshold = 0.5
 woman_min_score = 0.5
 woman_min_margin_over_man = 0.0
 face_fallback_woman_min_score = 0.5
