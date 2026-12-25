@@ -203,6 +203,8 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Home network:** one added rule in WireGuard's source. Rejected: routes of 0.0.0.0/1 and 128.0.0.0/1, which open the home network
   but also switch off WireGuard's whole protection against traffic beside the tunnel.
 - **Installer:** Inno Setup only unpacks; the app installs itself, because updates need the same steps without a person.
+- **List of revoked certificates:** installed by the app. Ruled out first: that curl failed because only some addresses went through the
+  tunnel; it failed the same way with all of them. Not chosen: an address of the list inside every certificate, which needs a server release.
 
 ## 2026-12-25: Android app
 

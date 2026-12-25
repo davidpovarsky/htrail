@@ -10,6 +10,7 @@ One program, four roles (`Program.cs`): the window; `--service`, which holds the
 - `WindowsParts.cs`: protected files, certificate, tunnel. `Background.cs`: the service and its pipe to the window.
 - `Outside.cs`: asks the account around the tunnel, from the tunnel's own process. `Lock.cs`: the code that keeps filtering on.
 - `Setup.cs`: one folder for each version, and going back when a new one does not answer. `Update.cs`: signed updates.
+- `Revocations.cs`: the filter's list of revoked certificates, without which curl and similar programs refuse every page.
 - `home_network.go`: our one rule in WireGuard's firewall, for printers and other devices at home.
 - `Sentence.cs`: the sentence on screen. `Texts/`: Hebrew and English.
 
