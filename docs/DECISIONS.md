@@ -237,3 +237,19 @@ Append-only. Major product and architecture choices, with the alternatives that 
   both miss the women in two of the 98 last group pictures.
 - **Rejected:** lowering the limits for people in groups one by one. Each step fixed the pictures it was made for, and the
   next unseen set failed again.
+
+## 2026-12-25: The opening: one line closes the shield
+
+- **What:** On a full launch one line comes down both sides of the shield, closes, and the check mark is drawn in it.
+  0.9 s, with the launch screen in the same colour. A tap skips it. With Reduce Motion the finished picture only fades
+  in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pureline.swift`, two lines in
+  `HTTrailiOSApp`.

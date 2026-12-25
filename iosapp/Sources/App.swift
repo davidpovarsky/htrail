@@ -7,7 +7,10 @@ struct HTTrailiOSApp: App {
     @StateObject private var model = AppModel()
     @StateObject private var vpn = VPNController()
 
+    @UIApplicationDelegateAdaptor(AppOpeningDelegate.self) private var openingDelegate
+
     init() {
+        AppOpening.shared.install(.pureline)
         #if canImport(ScreenCaptureKit) && !PURELINE_REMOTE_BUILD
         ScreenCheckCoverFactory.removeLeftoverCover()
         #endif
