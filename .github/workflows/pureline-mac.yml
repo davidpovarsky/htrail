@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # Only this one: the other submodule is large and the Mac app does not use it.
+      - run: git submodule update --init --depth 1 Vendor/WireGuard
       - uses: actions/setup-go@v5
         with:
           go-version: 1.26.5
