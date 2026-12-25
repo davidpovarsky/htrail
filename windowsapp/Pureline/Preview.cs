@@ -19,6 +19,7 @@ public static class Preview
             ("setup", null), ("join", on with { Joined = false }), ("badcode", on with { Joined = false, Error = "join.badCode" }),
             ("approval", on with { Trusted = false }), ("on", on), ("off", on with { Phase = Phase.Off }), ("unconfirmed", on with { Phase = Phase.Unconfirmed }),
             ("unfiltered", on with { Level = "none" }), ("blocked", on with { Level = "blocked" }), ("removed", on with { Removed = true }),
+            ("locked", on with { Locked = true }), ("lock", on), ("unlock", on with { Locked = true, Error = "lock.wrong" }),
         };
         foreach (var dark in new[] { false, true })
             foreach (var hebrew in new[] { true, false })
@@ -28,6 +29,7 @@ public static class Preview
                 foreach (var (name, state) in states)
                 {
                     var window = new HomeWindow(live: false) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -4000, Top = 0, ShowInTaskbar = false, ShowActivated = false };
+                    if (name is "lock" or "unlock") window.Show(name);
                     window.Render(state, installed: false);
                     window.Show();
                     window.UpdateLayout();

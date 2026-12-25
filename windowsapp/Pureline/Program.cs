@@ -10,16 +10,23 @@ public static class Program
         switch (arguments)
         {
             case ["/service", var file]:
+                _ = Task.Run(Outside.Watch);
                 return WireGuardTunnel.Run(file);
             case ["--service"]:
                 ServiceBase.Run(new BackgroundService());
                 return 0;
             case ["--install"]:
                 return Try(() => { Setup.Install(); return Task.CompletedTask; });
-            case ["--uninstall"]:
+            case ["--uninstall", .. var how]:
                 // Windows' list of apps starts this without full rights.
                 return Try(async () =>
                 {
+                    if (Setup.Held && !await Setup.Freed())
+                    {
+                        if (how is not ["--quiet"]) System.Windows.MessageBox.Show(Texts.Get("lock.uninstall"), "Pureline", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information,
+                            System.Windows.MessageBoxResult.OK, Texts.Hebrew ? System.Windows.MessageBoxOptions.RtlReading | System.Windows.MessageBoxOptions.RightAlign : 0);
+                        throw new InvalidOperationException("locked");
+                    }
                     if (Environment.IsPrivilegedProcess) await Setup.Uninstall();
                     else if (!await Setup.Elevate("--uninstall")) throw new InvalidOperationException("not removed");
                 });

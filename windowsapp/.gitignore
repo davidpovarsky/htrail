@@ -2,3 +2,4 @@ bin/
 obj/
 native/
 *.user
+out/

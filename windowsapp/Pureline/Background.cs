@@ -67,9 +67,14 @@ public sealed class BackgroundService : ServiceBase
     protected override void OnStart(string[] args)
     {
         Store.Prepare();
-        var device = new Device(new WireGuardTunnel(), new Certificates(), new Vault(), JoinClient.Configured, Health.Ready);
+#if DEBUG
+        if (File.Exists(Path.Combine(AppContext.BaseDirectory, "broken-for-test"))) throw new InvalidOperationException("broken for the test");
+#endif
+        var device = new Device(new WireGuardTunnel(), new Certificates(), new Vault(), JoinClient.Configured, Health.Ready, Outside.Last);
         _ = Task.Run(() => Watch(device, stop.Token));
         _ = Task.Run(() => Serve(device, stop.Token));
+        _ = Task.Run(() => Update.Watch(stop.Token));
+        _ = Task.Run(Setup.RemoveOldVersions);
     }
 
     // The tunnel is a service of its own, so filtering goes on when this one restarts.
@@ -111,6 +116,8 @@ public sealed class BackgroundService : ServiceBase
                     "on" => device.TurnOn(),
                     "off" => device.TurnOff(),
                     "leave" => device.Leave(),
+                    "lock" => device.SetLock(request.Code ?? ""),
+                    "unlock" => device.Unlock(request.Code ?? ""),
                     _ => Task.CompletedTask,
                 });
                 limit.CancelAfter(TimeSpan.FromSeconds(5));

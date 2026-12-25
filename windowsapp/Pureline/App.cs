@@ -13,9 +13,10 @@ public sealed class App : Application
 #if DEBUG
         if (arguments is ["--preview", ..]) return Preview.Run(arguments);
 #endif
+        var quiet = arguments is ["--quiet"];  // at sign-in: only the icon
         using var single = new System.Threading.Mutex(true, @"Local\Pureline.Window", out var first);
         using var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Pureline.Show");
-        if (!first) { show.Set(); return 0; }
+        if (!first) { if (!quiet) show.Set(); return 0; }
 
         var app = new App { ThemeMode = ThemeMode.System, ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var window = new HomeWindow();
@@ -40,8 +41,18 @@ public sealed class App : Application
             icon.Icon = StatusMark.TrayIcon(sentence.Mark);
             old?.Dispose();
         };
-        window.Show();
-        return app.Run();
+        (string Program, bool Quiet)? newer = null;
+        window.Updated += program => { newer = (program, !window.IsVisible); app.Shutdown(); };
+        if (quiet) window.Watch(); else window.Show();
+        var result = app.Run();
+        if (newer is { } next)
+        {
+            // The old files are about to go. The name must be free first, or the new window would only wake this one.
+            single.Dispose();
+            icon.Visible = false;
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(next.Program, next.Quiet ? "--quiet" : "") { UseShellExecute = false })?.Dispose();
+        }
+        return result;
     }
 }
 

@@ -27,7 +27,8 @@ sealed class FakeCertificates : ICertificates
     public void Remove(string pem) => Known.Remove(pem);
 }
 
-sealed class FakeVault : IVault { public Membership? Value; public Membership? Load() => Value; public void Save(Membership? value) => Value = value; }
+sealed class FakeVault : IVault { public Membership? Value; public CodeLock? Code; public Membership? Load() => Value; public void Save(Membership? value) => Value = value;
+    public CodeLock? LoadLock() => Code; public void SaveLock(CodeLock? value) => Code = value; }
 
 /// <summary>The real join service (server/pureline-devices) on this computer, with a stand-in for its tunnel.</summary>
 public sealed class JoinServer : IDisposable
@@ -79,7 +80,7 @@ public class DeviceTests
         var state = device.State;
         Assert.Null(state.Error);
         Assert.Equal(("דנה", "high", Phase.Checking), (state.Person, state.Level, state.Phase));
-        Assert.Contains("AllowedIPs = 0.0.0.0/0, ::/0", tunnel.Configuration);
+        Assert.Contains("AllowedIPs = 0.0.0.0/0, ::/0, 10.0.0.53/32, 192.0.2.2/32", tunnel.Configuration);
         Assert.Contains("DNS = 10.0.0.53", tunnel.Configuration);
 
         await device.Refresh();
@@ -152,6 +153,62 @@ public class DeviceTests
         Assert.Equal((true, TunnelState.Running), (device.State.Joined, tunnel.State));
     }
 
+    [Fact]
+    public async Task A_locked_PC_stays_on_until_the_code_or_the_account_opens_it()
+    {
+        vault.Value = new("t", "pem", "דנה", "high");
+        Report? report = null;
+        Device Fresh() => new(tunnel, certificates, vault, () => throw new PurelineException("join.unreachable"), () => Task.FromResult(true), () => report);
+        var device = Fresh();
+        await device.TurnOn();
+        await device.SetLock("2468");
+        Assert.Equal("lock.notReady", device.State.Error);  // not approved yet
+        await device.Trust();
+        await device.SetLock("246");
+        Assert.Equal("lock.short", device.State.Error);
+        await device.SetLock("2468");
+        Assert.True(device.State.Locked);
+        await device.TurnOff();
+        Assert.Equal(("lock.held", TunnelState.Running), (device.State.Error, tunnel.State));
+        await device.Leave();
+        Assert.Equal(("lock.held", true), (device.State.Error, device.State.Joined));
+
+        tunnel.State = TunnelState.Stopped;  // stopped and disapproved behind its back
+        certificates.Known.Clear();
+        await device.Refresh();
+        Assert.Equal((TunnelState.Running, 1), (tunnel.State, certificates.Known.Count));
+
+        for (var i = 0; i < 5; i++) await device.Unlock("0000");
+        Assert.Equal("lock.wrong", device.State.Error);
+        device = Fresh();  // a restart does not give new guesses
+        await device.Unlock("2468");
+        Assert.Equal(("lock.wait", true), (device.State.Error, device.State.Locked));
+        vault.Code = vault.Code! with { Until = default };
+        device = Fresh();
+        await device.Unlock("2468");
+        Assert.Null(device.State.Error);
+        Assert.False(device.State.Locked);
+
+        await device.SetLock("1357");
+        report = new(Report.Mark("somebody else"), DateTime.UtcNow, true, "", "");
+        await device.Refresh();
+        Assert.True(device.State.Locked);
+        report = new(Report.Mark("t"), DateTime.UtcNow, true, "", "");
+        await device.Refresh();
+        Assert.Equal((true, false), (device.State.Removed, device.State.Locked));
+    }
+
+    [Fact]
+    public async Task A_blocked_PC_learns_from_outside_the_tunnel_that_it_was_opened()
+    {
+        vault.Value = new("t", "pem", "דנה", "blocked");
+        var device = new Device(tunnel, certificates, vault, () => throw new PurelineException("join.unreachable"), () => Task.FromResult(false),
+            () => new(Report.Mark("t"), DateTime.UtcNow, false, "דנה", "high"));
+        await device.TurnOn();
+        await device.Refresh();
+        Assert.Equal(("high", "high"), (device.State.Level, vault.Value.Level));
+    }
+
     [Theory]
     [InlineData("http://example.com"), InlineData(""), InlineData(null), InlineData("ftp://x")]
     public void Joining_needs_https(string? address) => Assert.Equal("join.notOpen", Assert.Throws<PurelineException>(() => new JoinClient(address)).Key);
@@ -163,6 +220,27 @@ public class DeviceTests
         Assert.Contains("PublicKey = k=", Device.Configuration(good, "p"));
         Assert.Throws<PurelineException>(() => Device.Configuration(good with { Endpoint = "x\nPreUp = calc" }, "p"));
         Assert.Throws<PurelineException>(() => Device.Configuration(good with { AllowedIps = ["10.0.0.0/8"] }, "p"));
+    }
+}
+
+public class UpdateTests
+{
+    [Fact]
+    public void Only_a_newer_release_with_our_signature_is_taken()
+    {
+        using var ours = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        using var other = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var key = ours.ExportSubjectPublicKeyInfo();
+        byte[] Feed(ECDsa by, string version)
+        {
+            var release = JsonSerializer.SerializeToUtf8Bytes(new Release(version, "https://example.com/a.zip", "00"));
+            return JsonSerializer.SerializeToUtf8Bytes(new { Release = release, Signature = by.SignData(release, HashAlgorithmName.SHA256) });
+        }
+        var now = new Version(1, 2, 0, 0);
+        Assert.Equal("1.2.1", Update.Newer(Feed(ours, "1.2.1"), key, now)?.Version);
+        Assert.Null(Update.Newer(Feed(ours, "1.2.0"), key, now));
+        Assert.Null(Update.Newer(Feed(ours, "1.1.9"), key, now));
+        Assert.Throws<InvalidDataException>(() => Update.Newer(Feed(other, "9.0.0"), key, now));
     }
 }
 

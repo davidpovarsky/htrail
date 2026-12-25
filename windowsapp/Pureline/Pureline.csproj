@@ -17,6 +17,9 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <!-- The public join address (deploy/pureline-devices-join). Empty makes the app say joining is not open. -->
     <PurelineJoinUrl>https://pureline-130-110-238-163.nip.io</PurelineJoinUrl>
+    <!-- Where signed updates are published, and the public half of the key that signs them (release.ps1). Empty: no updates. -->
+    <PurelineUpdateUrl></PurelineUpdateUrl>
+    <PurelineUpdateKey></PurelineUpdateKey>
   </PropertyGroup>
   <!-- Test build for a shared or remote PC: only Wikipedia goes through the tunnel. Never give it to anyone. -->
   <PropertyGroup Condition="'$(LimitedRoutes)' == 'true' and '$(Configuration)' == 'Debug'">
@@ -28,6 +31,8 @@
     <Using Remove="System.Drawing" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
     <AssemblyMetadata Include="JoinUrl" Value="$(PurelineJoinUrl)" />
+    <AssemblyMetadata Include="UpdateUrl" Value="$(PurelineUpdateUrl)" />
+    <AssemblyMetadata Include="UpdateKey" Value="$(PurelineUpdateKey)" />
     <InternalsVisibleTo Include="Pureline.Tests" />
     <EmbeddedResource Include="Texts\*.json" LogicalName="%(Filename)%(Extension)" />
     <!-- From build_native.ps1: WireGuard's own service library and signed driver. -->

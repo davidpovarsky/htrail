@@ -54,5 +54,21 @@
   "leave.question": "Remove this PC from the account?",
   "leave.message": "Filtering on this PC will stop. Connecting it again needs a new code.",
   "menu.open": "Open Pureline",
-  "menu.quit": "Close the app"
+  "menu.quit": "Close the app",
+  "lock.action": "Lock with a code",
+  "lock.question": "Lock filtering?",
+  "lock.message": "Once locked, only someone who knows the code can turn filtering off or remove this PC.",
+  "lock.code": "New code (at least 4 characters)",
+  "lock.again": "The same code again",
+  "lock.on": "Filtering is locked. Turning it off or removing this PC needs the code.",
+  "unlock.action": "Unlock",
+  "unlock.question": "Unlock filtering",
+  "unlock.code": "The code",
+  "unlock.message": "Type the code chosen when filtering was locked. Forgot it? Whoever manages filtering at home can remove this PC from the account, which opens the lock.",
+  "lock.held": "Filtering is locked. Unlock it first.",
+  "lock.short": "The code is too short. It needs at least 4 characters.",
+  "lock.wrong": "The code is wrong.",
+  "lock.wait": "Too many attempts. Try again later.",
+  "lock.notReady": "Filtering can be locked only when it is connected and approved on this PC.",
+  "lock.uninstall": "Pureline is locked with a code. To remove it, unlock it first in the Pureline window."
 }

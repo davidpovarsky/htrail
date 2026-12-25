@@ -38,16 +38,21 @@ public static class Store
 
 public sealed class Vault : IVault
 {
-    readonly string path = Path.Combine(Store.Folder, "membership.bin");
+    static readonly string Member = Path.Combine(Store.Folder, "membership.bin"), LockFile = Path.Combine(Store.Folder, "lock.bin");
 
-    public Membership? Load()
+    public Membership? Load() => Read<Membership>(Member);
+    public void Save(Membership? value) => Write(Member, value);
+    public CodeLock? LoadLock() => Read<CodeLock>(LockFile);
+    public void SaveLock(CodeLock? value) => Write(LockFile, value);
+
+    static T? Read<T>(string path) where T : class
     {
         if (!File.Exists(path)) return null;
-        try { return JsonSerializer.Deserialize<Membership>(ProtectedData.Unprotect(File.ReadAllBytes(path), null, DataProtectionScope.LocalMachine)); }
+        try { return JsonSerializer.Deserialize<T>(ProtectedData.Unprotect(File.ReadAllBytes(path), null, DataProtectionScope.LocalMachine)); }
         catch (Exception error) when (error is CryptographicException or JsonException) { Log.Write(error); return null; }
     }
 
-    public void Save(Membership? value)
+    static void Write<T>(string path, T? value) where T : class
     {
         if (value == null) File.Delete(path);
         else Store.Write(path, ProtectedData.Protect(JsonSerializer.SerializeToUtf8Bytes(value), null, DataProtectionScope.LocalMachine));
@@ -102,16 +107,18 @@ public sealed partial class WireGuardTunnel : ITunnel
         Remove();
         Store.Write(File_, System.Text.Encoding.UTF8.GetBytes(configuration));
         Commands.Run("sc.exe", "create", ServiceName, "type=", "own", "start=", "auto", "depend=", "Nsi/TcpIp",
-            "DisplayName=", "Pureline connection", "binPath=", $"\"{Environment.ProcessPath}\" /service \"{File_}\"");
+            "DisplayName=", "Pureline connection", "binPath=", Command(Environment.ProcessPath!));
         Commands.Run("sc.exe", "sidtype", ServiceName, "unrestricted");  // WireGuard's firewall rules depend on it
         Commands.Run("sc.exe", "failure", ServiceName, "reset=", "60", "actions=", "restart/2000/restart/5000/restart/30000");
     }
+
+    public static string Command(string program) => $"\"{program}\" /service \"{File_}\"";
 
     public void Start() => With(service =>
     {
         // Also after a restart of the PC, until the person turns it off.
         Commands.Run("sc.exe", "config", ServiceName, "start=", "auto");
-        if (service.Status == ServiceControllerStatus.Stopped) service.Start();
+        if (service.Status == ServiceControllerStatus.Stopped) { Outside.Remember(); service.Start(); }
         return true;
     });
 
@@ -137,7 +144,7 @@ public sealed partial class WireGuardTunnel : ITunnel
         File.Delete(File_);
     }
 
-    static bool Installed => Array.Exists(ServiceController.GetServices(), s => s.ServiceName == ServiceName);
+    public static bool Installed => Array.Exists(ServiceController.GetServices(), s => s.ServiceName == ServiceName);
 
     public TunnelState State => With(service => service.Status switch
     {

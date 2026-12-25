@@ -13,8 +13,14 @@ $work = Join-Path ($env:RUNNER_TEMP ?? $env:TEMP) 'pureline-native'
 $source = Join-Path $work 'source'
 New-Item -ItemType Directory -Force $native, $work | Out-Null
 if (-not (Test-Path $source)) { git clone -q https://github.com/WireGuard/wireguard-windows $source }
-git -C $source checkout -q $commit
+git -C $source checkout -q --force $commit
 if ($LASTEXITCODE) { throw 'WireGuard source not found' }
+Copy-Item "$PSScriptRoot\home_network.go" "$source\tunnel\firewall\"
+$rules = "$source\tunnel\firewall\blocker.go"
+$text = [IO.File]::ReadAllText($rules)
+$place = "err = permitDHCPIPv4(session, baseObjects, 12)"
+if ($text.Split($place).Count -ne 2) { throw 'WireGuard''s firewall changed; look at home_network.go again' }
+[IO.File]::WriteAllText($rules, $text.Replace($place, "err = permitHomeNetwork(session, baseObjects, 12)`n`t`t`tif err != nil {`n`t`t`t`treturn wrapErr(err)`n`t`t`t}`n`n`t`t`t$place"))
 foreach ($item in $downloads) {
     $name, $url, $hash = $item
     $folder = Join-Path $work $name

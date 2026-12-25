@@ -18,15 +18,21 @@ public sealed record Membership(string Token, string Certificate, string Person,
 /// <summary>A failure with a text for the person; Key is an entry in Texts.</summary>
 public sealed class PurelineException(string key) : Exception(key) { public string Key => Message; }
 
+/// <summary>Settings of the build, from Pureline.csproj.</summary>
+public static class Build
+{
+    public static string? Value(string key) => typeof(Build).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == key)?.Value;
+}
+
 /// <summary>Talks to the join service (server/pureline-devices/service.py). See docs/PLATFORM_APPS.md.</summary>
-public sealed class JoinClient
+public sealed class JoinClient : IDisposable
 {
     sealed record Device([property: JsonPropertyName("person")] string Person, [property: JsonPropertyName("level")] string Level);
     sealed record Refusal([property: JsonPropertyName("error")] string Error);
 
     readonly HttpClient http;
 
-    public JoinClient(string? address)
+    public JoinClient(string? address, HttpMessageHandler? handler = null)
     {
         // Only HTTPS: the answer holds the certificate this PC is asked to trust.
         var allowed = Uri.TryCreate(address, UriKind.Absolute, out var url) && url.Scheme == "https";
@@ -34,11 +40,13 @@ public sealed class JoinClient
         allowed = allowed || url is { Scheme: "http", Host: "127.0.0.1" };
 #endif
         if (!allowed) throw new PurelineException("join.notOpen");
-        http = new HttpClient { BaseAddress = url, Timeout = TimeSpan.FromSeconds(15) };
+        http = new HttpClient(handler ?? new SocketsHttpHandler()) { BaseAddress = url, Timeout = TimeSpan.FromSeconds(15) };
     }
 
-    public static JoinClient Configured() => new(typeof(JoinClient).Assembly
-        .GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "JoinUrl")?.Value);
+    public static string? Address => Build.Value("JoinUrl");
+    public static JoinClient Configured() => new(Address);
+    public static JoinClient Configured(HttpMessageHandler handler) => new(Address, handler);
+    public void Dispose() => http.Dispose();
 
     public static string Clean(string code) => new(code.ToUpperInvariant().Where(char.IsAsciiLetterOrDigit).ToArray());
 

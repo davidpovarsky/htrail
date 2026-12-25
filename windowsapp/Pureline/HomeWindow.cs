@@ -18,6 +18,7 @@ public sealed class HomeWindow : Window
     bool asking;
 
     public event Action<Sentence>? StateShown;
+    public event Action<string>? Updated;
 
     public HomeWindow(bool live = true)
     {
@@ -33,7 +34,15 @@ public sealed class HomeWindow : Window
         Content = page;
         if (!live) return;
         timer.Tick += async (_, _) => await Ask(new("state"));
-        Loaded += async (_, _) => { await Ask(new("state")); timer.Start(); };
+        Loaded += (_, _) => Watch();
+    }
+
+    /// <summary>Also without the window, for the icon.</summary>
+    public async void Watch()
+    {
+        if (timer.IsEnabled) return;
+        timer.Start();
+        await Ask(new("state"));
     }
 
     async Task Ask(Request request)
@@ -44,8 +53,16 @@ public sealed class HomeWindow : Window
         var state = await Pipe.Ask(request);
         asking = false;
         if (request.Action != "state") shown.Note = "changed";
+        if (state is { Version.Length: > 0 } && state.Version != Update.Current.ToString(3) && Setup.InstalledProgram is { } program && program != Environment.ProcessPath)
+        {
+            timer.Stop();
+            Updated?.Invoke(program);
+            return;
+        }
         Render(state, state != null || Setup.Installed);
     }
+
+    internal void Show(string about) => question = about;  // for the preview pictures
 
     /// <summary>Draws again only when something changed, so typing and focus are not lost.</summary>
     public void Render(State? state, bool installed, bool busy = false)
@@ -57,6 +74,7 @@ public sealed class HomeWindow : Window
         page.IsEnabled = !next.Item4;
         if (state == null) Install(installed);
         else if (!state.Joined) Join();
+        else if (question is "lock" or "unlock") Code(question);
         else if (question != null) Confirm(state);
         else Connected(state);
         if (next.Item3 is { } problem) page.Children.Add(Line(Texts.Get(problem), Look.Attention, "pureline.error"));
@@ -105,6 +123,15 @@ public sealed class HomeWindow : Window
         if (!state.Trusted && !state.Removed) page.Children.Add(Approval());
         page.Children.Add(Person(state));
         var row = new DockPanel { Margin = new(0, 22, 0, 0), LastChildFill = false };
+        if (state.Locked)
+        {
+            var open = Plain(Texts.Get("unlock.action"), "pureline.unlock", () => Question("unlock"));
+            DockPanel.SetDock(open, Dock.Left);
+            row.Children.Add(open);
+            page.Children.Add(Line(Texts.Get("lock.on"), Look.Quiet, "pureline.locked"));
+            page.Children.Add(row);
+            return;
+        }
         if (!state.Removed)
         {
             // Without filtering there is nothing to turn off, only a connection to end.
@@ -122,10 +149,44 @@ public sealed class HomeWindow : Window
         var leave = Link(Texts.Get("leave.action"), "pureline.leave", () => Question("leave"));
         DockPanel.SetDock(leave, Dock.Right);
         row.Children.Add(leave);
+        if (state.Trusted && !state.Removed && state.Phase is (Phase.On or Phase.Checking or Phase.Unconfirmed))
+        {
+            var close = Link(Texts.Get("lock.action"), "pureline.lock", () => Question("lock"));
+            close.Margin = new(0, 0, 18, 0);
+            DockPanel.SetDock(close, Dock.Right);
+            row.Children.Add(close);
+        }
         page.Children.Add(row);
     }
 
     Task Question(string about) { question = about; Again(); return Task.CompletedTask; }
+
+    /// <summary>Setting the lock asks for the code twice, because nobody can read it back.</summary>
+    void Code(string about)
+    {
+        Heading(new(about, Mark.Attention), Texts.Get(about + ".question"), Texts.Get(about + ".message"));
+        PasswordBox Field(string name, string id)
+        {
+            var field = new PasswordBox { FontSize = 18, MaxLength = 64, Margin = new(0, 6, 0, 0), Padding = new(10, 8, 10, 8), FlowDirection = FlowDirection.LeftToRight };
+            AutomationProperties.SetAutomationId(field, id);
+            AutomationProperties.SetName(field, Texts.Get(name));
+            page.Children.Add(new TextBlock { Text = Texts.Get(name), Foreground = Look.Brush(Look.Quiet), Margin = new(0, 16, 0, 0) });
+            page.Children.Add(field);
+            return field;
+        }
+        var code = Field(about == "lock" ? "lock.code" : "unlock.code", "pureline.lockcode");
+        var again = about == "lock" ? Field("lock.again", "pureline.lockagain") : null;
+        var go = Strong(Texts.Get(about + ".action"), "pureline.confirm", () => Ask(new(about, code.Password)));
+        (go.IsDefault, go.IsEnabled) = (true, false);
+        void Check() => go.IsEnabled = code.Password.Length >= CodeLock.Shortest && (again == null || again.Password == code.Password);
+        code.PasswordChanged += (_, _) => Check();
+        if (again != null) again.PasswordChanged += (_, _) => Check();
+        var stay = Plain(Texts.Get("cancel.action"), "pureline.cancel", () => { question = null; Again(); return Task.CompletedTask; });
+        stay.IsCancel = true;
+        stay.Margin = new(10, 0, 0, 0);
+        page.Children.Add(Row(go, stay));
+        if (live) Dispatcher.BeginInvoke(() => Keyboard.Focus(code), DispatcherPriority.Input);
+    }
 
     /// <summary>In the window itself: a message box would ignore the theme and the reading direction.</summary>
     void Confirm(State state)
