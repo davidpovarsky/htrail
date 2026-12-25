@@ -52,7 +52,7 @@ def run_unit_tests():
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026122404 and pol.counts["opaque"] == 35 and pol.counts["adaptive"] == 123
+    assert pol.revision == 2026122501 and pol.counts["opaque"] == 46 and pol.counts["adaptive"] == 123
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host
@@ -304,7 +304,7 @@ def run_staging_integration(mode="staging"):
             cov = health_before["coverage"]
             full = tc.read_policy(R / "tls-compatibility.json", catalog=R / "cloudflare-do-not-inspect.json").counts
             assert cov["tls_passthrough_hosts"] == full["opaque"] and cov["tls_adaptive_hosts"] == full["adaptive"]
-            assert cov["tls_policy_revision"] == 2026122404 and cov["opaque_content_inspection"] is False
+            assert cov["tls_policy_revision"] == 2026122501 and cov["opaque_content_inspection"] is False
 
             # A. ChatGPT core opaque hosts (system CA, NO Pureline CA!)
             core_hosts = [

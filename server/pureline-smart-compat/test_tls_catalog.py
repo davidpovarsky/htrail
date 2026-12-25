@@ -67,6 +67,17 @@ class Catalog(unittest.TestCase):
             self.fail(host, "certificate_rejected", "1"); self.fail(host, "certificate_rejected", "2")
             self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque", host)
 
+    def test_windows_gets_security_updates_and_nothing_else_opens(self):
+        # Windows accepts only Microsoft's own certificate here, so inspecting stops all updates.
+        for host in ("slscr.update.microsoft.com", "fe3cr.delivery.mp.microsoft.com", "wdcp.microsoft.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "opaque", host)
+            self.assertEqual(self.tls.decision(context(BAD), host), "deny", host)
+        # Pages and store pictures are inspected as always, and so is anything new under these names.
+        for host in ("www.microsoft.com", "www.bing.com", "www.catalog.update.microsoft.com", "store-images.s-microsoft.com",
+                     "displaycatalog.mp.microsoft.com", "new.update.microsoft.com", "slscr.update.microsoft.com.evil.example"):
+            self.assertEqual(self.tls.policy.mode(host), "inspect", host)
+
     def test_private_relay_cannot_go_around_the_filter(self):
         for host in ("mask.icloud.com", "mask-h2.icloud.com", "apple-relay.apple.com"):
             self.tls.observe(host, [IP])

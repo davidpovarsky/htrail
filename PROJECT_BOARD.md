@@ -23,8 +23,11 @@ Fixed on 25 December 2026 on this branch and tried beside the live service, **no
 - [x] The hidabroot.org logo and similar files with blend modes are shown as the drawing that was judged.
 - [x] Fonts and scripts without a real type got a PNG when all image places were taken (ynet.co.il). They have 24 places of their own for being read.
 
+- [x] Windows got no security updates: 11 update and Defender addresses use Microsoft's private certificates and Windows accepts no other, so they pass unopened. Not yet tried on a Windows PC. Downloads run over plain HTTP and already worked.
+
 Still open:
 
+- [ ] winget's store source (`storeedgefd.dsp.mp.microsoft.com`) fails through the filter. The name does not exist in public DNS as seen from the server, so find out on Windows what it really asks for.
 - [ ] A collection that also uses its own icons (`<use>`) is drawn as before, so an icon it does not use itself is not judged.
 - [ ] Refused as before: SVG with `@media` rules or animation (stackoverflow.com icon, one jpegxl.info picture), and the icon collection of cloudflare.com, which uses blend modes.
 - [ ] The empty revocation list of mitmproxy 12.2.3 runs out five days after the proxy starts. Windows programs that check it may then refuse our certificates (read in the code, not reproduced).

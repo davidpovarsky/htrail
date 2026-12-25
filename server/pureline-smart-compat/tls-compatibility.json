@@ -1,7 +1,7 @@
 {
   "schema": 5,
-  "revision": 2026122404,
-  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24; messaging and mail opened by the owner 2026-12-24, Telegram ranges from core.telegram.org/resources/cidr.txt",
+  "revision": 2026122501,
+  "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24; messaging and mail opened by the owner 2026-12-24, Telegram: core.telegram.org/resources/cidr.txt; Windows Update: Microsoft Learn",
   "services": [
     {
       "id": "chatgpt-core",
@@ -433,6 +433,55 @@
           "label_ending": "-spclient",
           "parent": "spotify.com",
           "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "windows-update-private-root",
+      "rules": [
+        {
+          "host": "fe2.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "fe2cr.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "fe3.delivery.mp.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "fe3cr.delivery.mp.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "slscr.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "sls.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "tsfe.trafficshaping.dsp.mp.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "geo.prod.do.dsp.mp.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "settings-win.data.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "wdcp.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "wdcpalt.microsoft.com",
+          "mode": "opaque"
         }
       ]
     },
