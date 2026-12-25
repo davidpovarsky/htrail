@@ -21,8 +21,8 @@ Keep the private key and the token in the system's protected storage, never in a
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
 - Leaving: disconnect, `DELETE /v1/device` over the ordinary network, then remove the certificate and forget everything. Not through the
   tunnel: the server closes it while removing the device, so the answer never arrives. If the request fails, connect again and keep everything.
-- Known gap: a device removed by someone else while connected cannot hear the 401, for the same reason. It shows "not confirmed" and has no
-  internet until filtering is turned off there. The server has to keep answering such a device; that needs its next release.
+- A device removed by someone else while connected cannot hear the 401 through the tunnel, for the same reason. Android and Windows ask around
+  the tunnel; the other apps show "not confirmed" and have no internet until filtering is turned off there.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
 
 ## The sentence on screen
