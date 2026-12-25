@@ -74,6 +74,7 @@ public sealed class BackgroundService : ServiceBase
         _ = Task.Run(() => Watch(device, stop.Token));
         _ = Task.Run(() => Serve(device, stop.Token));
         _ = Task.Run(() => Update.Watch(stop.Token));
+        _ = Task.Run(() => Revocations.Watch(new Vault(), new Certificates(), stop.Token));
         _ = Task.Run(Setup.RemoveOldVersions);
     }
 

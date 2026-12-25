@@ -66,7 +66,7 @@ public sealed class Certificates : ICertificates
 
     public void Trust(string pem) => Use(pem, OpenFlags.ReadWrite, (store, ours) => { store.Add(ours); return true; });
 
-    public void Remove(string pem) => Use(pem, OpenFlags.ReadWrite, (store, ours) => { store.Remove(ours); return true; });
+    public void Remove(string pem) => Use(pem, OpenFlags.ReadWrite, (store, ours) => { store.Remove(ours); Revocations.Remove(pem); return true; });
 
     static bool Use(string pem, OpenFlags flags, Func<X509Store, X509Certificate2, bool> action)
     {

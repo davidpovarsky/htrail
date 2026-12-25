@@ -272,4 +272,27 @@ public class TextAndHealthTests
         foreach (var bad in new[] { Answer(n: "x"), Answer(ready: "false"), Answer(time: 1_799_999_900), Answer(ipv4: "open"), "{}", "[]", "<html>" })
             Assert.False(Health.Valid(bad, nonce, now), bad);
     }
+
+    [Fact]
+    public void OnlyTheFiltersOwnRevocationListIsKept()
+    {
+        using var key = System.Security.Cryptography.RSA.Create(2048);
+        using var other = System.Security.Cryptography.RSA.Create(2048);
+        X509Certificate2 Make(System.Security.Cryptography.RSA with)
+        {
+            var request = new CertificateRequest("CN=filter", with, System.Security.Cryptography.HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1);
+            request.CertificateExtensions.Add(new X509BasicConstraintsExtension(true, false, 0, true));
+            request.CertificateExtensions.Add(new X509SubjectKeyIdentifierExtension(request.PublicKey, false));
+            return request.Create(request.SubjectName, X509SignatureGenerator.CreateForRSA(with, System.Security.Cryptography.RSASignaturePadding.Pkcs1),
+                DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddDays(9), [0x01, 0x00]).CopyWithPrivateKey(with);
+        }
+        byte[] List(X509Certificate2 by) => new CertificateRevocationListBuilder().Build(by, 1, DateTimeOffset.UtcNow.AddDays(5),
+            System.Security.Cryptography.HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1);
+        using var ours = Make(key);
+        using var theirs = Make(other);
+        Assert.EndsWith("/mitmproxy-256.crl", Revocations.Address(ours.ExportCertificatePem()));
+        Assert.True(Revocations.Signed(ours.ExportCertificatePem(), List(ours)));
+        Assert.False(Revocations.Signed(ours.ExportCertificatePem(), List(theirs)));  // the same name, another key
+        Assert.False(Revocations.Signed(ours.ExportCertificatePem(), [1, 2, 3]));
+    }
 }
