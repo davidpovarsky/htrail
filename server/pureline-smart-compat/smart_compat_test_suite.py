@@ -19,8 +19,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261225-v14-accuracy"
-OUT_DIR = B / "modal-client/v14-accuracy-20261225"
+R = B / "releases/20261225-v15-pages"
+OUT_DIR = B / "modal-client/v15-pages-20261225"
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -80,6 +80,26 @@ def run_unit_tests():
     assert handled(404, {"content-type": "image/png"}) == handled(404, {}) == (True, png, 404, b"BLURRED")
     assert handled(404, {}, b"<html>") == (True, [], 404, b"<html>")
     results["redirects_pass_and_error_pictures_are_judged"] = True
+
+    from downstream.pureline_addon_candidate import PurelineVerifiedFilter, TERMINAL_KEY
+
+    def when_full(status, headers, untyped_free=False):
+        f = PurelineVerifiedFilter()
+        f.bounds, f.pool = object(), types.SimpleNamespace(closed=False)
+        if not untyped_free:
+            f.untyped = {str(i) for i in range(24)}
+        for i in range(f.header_capacity):
+            assert f.admission.try_acquire(f"other{i}", f"client{i}")
+        flow = types.SimpleNamespace(id="page", client_conn=types.SimpleNamespace(id="me"), metadata={},
+                                     request=types.SimpleNamespace(method="GET", path="/", headers={"sec-fetch-dest": "document"}),
+                                     response=http.Response.make(status, b"", headers))
+        f.responseheaders(flow)
+        return flow.metadata.get(TERMINAL_KEY), flow.response.status_code, len(f.untyped)
+    assert when_full(301, {"location": "https://a.example/"}) == (None, 301, 24)
+    assert when_full(200, {"content-type": "image/png"}, True)[0] == "image-admission-full"
+    assert when_full(200, {"content-type": "application/octet-stream"}, True) == (None, 200, 1)
+    assert when_full(200, {"content-type": "application/octet-stream"})[0] == "image-admission-full"
+    results["a_full_queue_never_replaces_a_redirect"] = True
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")

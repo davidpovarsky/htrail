@@ -1,4 +1,4 @@
-"""Atomic activation for 20261225-v14-accuracy with automatic rollback on failure."""
+"""Atomic activation for 20261225-v15-pages with automatic rollback on failure."""
 import datetime
 import hashlib
 import json
@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261225-v14-accuracy"
-S = B / "modal-client/v14-accuracy-20261225"
-BACK = B / "rollback/20261225-v14-accuracy"
+REL = B / "releases/20261225-v15-pages"
+S = B / "modal-client/v15-pages-20261225"
+BACK = B / "rollback/20261225-v15-pages"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -21,8 +21,8 @@ staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
-assert "20261225-v14-accuracy" not in M.read_text(), "already active"
-assert "releases/20261225-v13-devices/" in M.read_text(), "this release only follows 20261225-v13-devices"
+assert "20261225-v15-pages" not in M.read_text(), "already active"
+assert "releases/20261225-v14-accuracy/" in M.read_text(), "this release only follows 20261225-v14-accuracy"
 assert (S / "images-receipt.json").exists(), "run check_images.py on this release first"
 assert json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
 BACK.mkdir(parents=True, exist_ok=True)
@@ -63,21 +63,21 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261225-v14-accuracy).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261225-v15-pages).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261225-v14-accuracy/transport.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261225-v15-pages/transport.json
 Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
 # The new entrance needs this one device node; every other one stays closed.
 PrivateDevices=no
 DevicePolicy=closed
 DeviceAllow=/dev/net/tun rw
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261225-v14-accuracy/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261225-v15-pages/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v14-accuracy/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261225-v14-accuracy/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261225-v14-accuracy/device_addon.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/media_route.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/modal_addon.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/video_addon.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/network_policy.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/pureline_health.py -s /srv/pureline-poc/releases/20261225-v14-accuracy/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261225-v15-pages/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261225-v15-pages/device_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/media_route.py -s /srv/pureline-poc/releases/20261225-v15-pages/modal_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/video_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/network_policy.py -s /srv/pureline-poc/releases/20261225-v15-pages/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261225-v15-pages/pureline_health.py -s /srv/pureline-poc/releases/20261225-v15-pages/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -87,7 +87,7 @@ StartLimitBurst=2
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v14-accuracy/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -95,7 +95,7 @@ CPUQuota=50%
 TasksMax=120
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v14-accuracy/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/relay_wait.py
 """.encode("utf-8")
 
 G = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
@@ -108,9 +108,9 @@ After=network-online.target pureline-modal-relay.service
 Type=simple
 User=chatgpt-agent
 Group=chatgpt-agent
-WorkingDirectory=/srv/pureline-poc/releases/20261225-v14-accuracy
+WorkingDirectory=/srv/pureline-poc/releases/20261225-v15-pages
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261225-v14-accuracy/gateway.py
+ExecStart=/srv/pureline-poc/video-gate/venv-1/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/gateway.py
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
@@ -161,7 +161,7 @@ if previous_gate is not None:
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
 import os, pathlib, subprocess, tempfile
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261225-v14-accuracy")
+BACK = pathlib.Path("/srv/pureline-poc/rollback/20261225-v15-pages")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 assert os.geteuid() == 0
