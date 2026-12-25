@@ -18,6 +18,7 @@ from pureline.certificate import Certificates
 from pureline.device import Device, State
 from pureline.join import Joined, JoinService, clean_code, clean_name, new_keys
 from pureline.network import settings_for
+from pureline.outside import networks
 
 
 class Network:
@@ -130,12 +131,14 @@ def test_leaving_goes_around_the_tunnel(server):
     real, seen = device.service, []
 
     class Unreachable:
+        def address(self): return ""
+
         def leave(self, token):
             seen.append(network.now)
             raise Problem("join.unreachable")
     device.service = Unreachable
     device.leave()
-    assert seen == ["stopped"] and network.now == "running"  # not left, so filtering is back
+    assert set(seen) == {"stopped"} and network.now == "running"  # not left, so filtering is back
     assert device.state().joined and not device.state().removed and device.state().error == "join.unreachable"
     device.turn_off()
     device.leave()
@@ -210,6 +213,46 @@ def test_code_name_and_keys():
     assert clean_name("\a\n") == "Linux" and len(clean_name("א" * 80)) == 60
     private, public = new_keys()
     assert len(private) == len(public) == 44 and new_keys()[0] != private
+
+
+def test_the_filters_own_addresses_win_over_a_home_network():
+    peer = settings_for(Joined("10.64.0.2", "t", "10.0.0.53", "192.0.2.1:1", "k", "", ("0.0.0.0/0", "::/0")), "k")["wireguard"]["peers"][0]
+    assert peer["allowed-ips"] == ["0.0.0.0/0", "::/0", "10.0.0.53/32", "192.0.2.2/32"]
+
+
+def test_a_blocked_or_removed_computer_still_hears_about_it(server):
+    """Through the tunnel nothing answers it, so the question goes around."""
+    device, network, _, vault = make(server)
+    device.join(server["codes"][0], "x")
+    asked, said = [], ["blocked"]
+
+    class Service:
+        def address(self): return "203.0.113.9"
+
+        def read(self, token, around=None):
+            asked.append(around)
+            if around is None:
+                raise Problem("join.unreachable")
+            if said[0] == "removed":
+                raise Problem("join.removed")
+            return "דנה", said[0]
+    device.service = Service
+    device.turn_on()
+    assert vault.value.server == "203.0.113.9"
+    for level in ("blocked", "high"):
+        said[0], device.level_read = level, float("-inf")
+        device.refresh()
+        assert device.state().level == level
+    said[0], device.level_read = "removed", float("-inf")
+    device.refresh()
+    assert device.state().removed and asked == ["203.0.113.9"] * 3
+
+
+def test_ways_out_leave_the_tunnel_aside():
+    row = "{} {} 0100000A 0003 0 0 {} {} 0 0 0"
+    table = "\n".join(["head", row.format("wlan0", "00000000", 600, "00000000"), row.format("pureline", "00000000", 50, "00000000"),
+                       row.format("eth0", "00000000", 100, "00000000"), row.format("eth1", "0000000A", 1, "00FFFFFF")])
+    assert networks(table) == ["eth0", "wlan0"]
 
 
 def test_a_connection_without_the_default_route_is_refused():

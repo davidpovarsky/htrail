@@ -2,6 +2,8 @@
 import base64
 import http.client
 import json
+import socket
+import ssl
 import subprocess
 import urllib.error
 import urllib.parse
@@ -9,6 +11,7 @@ import urllib.request
 from dataclasses import dataclass
 
 from . import JOIN_URL, Problem
+from .outside import connect
 
 
 @dataclass(frozen=True)
@@ -45,6 +48,28 @@ class _NoRedirects(urllib.request.HTTPRedirectHandler):
         return None  # urllib would send the token along to the new address
 
 
+class _Outside(urllib.request.HTTPSHandler):
+    """Requests that leave through the ordinary network even while the tunnel holds everything else."""
+
+    def __init__(self, known):
+        super().__init__()
+        self.known = known
+
+    def https_open(self, request):
+        known, context = self.known, ssl.create_default_context()
+
+        class Connection(http.client.HTTPSConnection):
+            def connect(self):
+                link = connect(self.host, self.port, known)
+                try:
+                    link.settimeout(15)
+                    self.sock = context.wrap_socket(link, server_hostname=self.host)
+                except BaseException:
+                    link.close()
+                    raise
+        return self.do_open(Connection, request)
+
+
 class JoinService:
     def __init__(self, base=JOIN_URL, loopback=False):
         address = urllib.parse.urlsplit(base or "")
@@ -66,9 +91,18 @@ class JoinService:
         except (KeyError, TypeError):
             raise Problem("join.rejected") from None
 
-    def read(self, token):
-        """(person, level) as they are now."""
-        answer = self._send("GET", "device", token=token)
+    def address(self):
+        """Where the service is now, or "" when that cannot be found out."""
+        try:
+            return socket.getaddrinfo(urllib.parse.urlsplit(self.base).hostname, 443, socket.AF_INET)[0][4][0]
+        except (OSError, IndexError):
+            return ""
+
+    def read(self, token, around=None):
+        """(person, level) as they are now. `around` asks beside the tunnel and is the last known address, or ""."""
+        opener = self.open if around is None else urllib.request.build_opener(
+            _NoRedirects, urllib.request.ProxyHandler({}), _Outside(around)).open
+        answer = self._send("GET", "device", token=token, opener=opener)
         try:
             return str(answer["person"]), str(answer["level"])
         except (KeyError, TypeError):
@@ -77,14 +111,14 @@ class JoinService:
     def leave(self, token):
         self._send("DELETE", "device", token=token)
 
-    def _send(self, method, path, body=None, token=None):
+    def _send(self, method, path, body=None, token=None, opener=None):
         request = urllib.request.Request(f"{self.base}/v1/{path}", method=method,
                                          data=None if body is None else json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json"})
         if token:
             request.add_header("Authorization", f"Bearer {token}")
         try:
-            with self.open(request, timeout=15) as answer:
+            with (opener or self.open)(request, timeout=15) as answer:
                 return json.loads(answer.read(65536))
         except urllib.error.HTTPError as refused:
             if refused.code == 401:

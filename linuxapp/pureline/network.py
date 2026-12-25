@@ -10,6 +10,7 @@ from gi.repository import Gio, GLib
 from . import Cancelled, Problem
 
 INTERFACE = "pureline"
+HEALTH_ADDRESS = "192.0.2.2"
 # Fixed, so there is never more than one and it is found again after a reinstall.
 UUID = "5a1f6f0e-3c0b-4b8e-9d0e-707572656c69"
 
@@ -30,6 +31,10 @@ def settings_for(joined, private_key):
     def number(value):
         return GLib.Variant("u", value)
 
+    # The filter's own two addresses by name too: many home networks use 10.0.0.x, and that nearer
+    # route would win over the tunnel's, so names would be asked at home and go around the filter.
+    routes = list(dict.fromkeys([*joined.allowed_ips, joined.dns + "/32", HEALTH_ADDRESS + "/32"]))
+
     def address(value, prefix):
         return GLib.Variant("aa{sv}", [{"address": text(value), "prefix": number(prefix)}])
     return {
@@ -37,7 +42,7 @@ def settings_for(joined, private_key):
                        "interface-name": text(INTERFACE), "autoconnect": GLib.Variant("b", True)},
         "wireguard": {"private-key": text(private_key), "mtu": number(1280), "peers": GLib.Variant("aa{sv}", [{
             "public-key": text(joined.server_public_key), "endpoint": text(joined.endpoint),
-            "persistent-keepalive": number(25), "allowed-ips": GLib.Variant("as", list(joined.allowed_ips))}])},
+            "persistent-keepalive": number(25), "allowed-ips": GLib.Variant("as", routes)}])},
         # A negative priority with the domain "~." means that no other name server is asked.
         "ipv4": {"method": text("manual"), "address-data": address(joined.address, 32),
                  "dns-data": GLib.Variant("as", [joined.dns]), "dns-search": GLib.Variant("as", ["~."]),

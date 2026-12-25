@@ -196,3 +196,6 @@ Append-only. Major product and architecture choices, with the alternatives that 
   password each time. The state shown is read from what programs really trust, not from what we asked for.
 - **A restart turns filtering on again** even if it was turned off before; NetworkManager remembers a manual stop only until then.
 - **Not covered:** browsers with a certificate store of their own (Chrome, and browsers installed from Flathub) were not tested.
+- **Asked beside the tunnel:** whether the level changed or the computer was removed, because a blocked or removed one gets no answer through
+  it. The request is tied to an ordinary network card; the server's last address is kept, since names cannot be looked up then either.
+- **The filter's name server and health address have routes of their own,** because on a home network of 10.0.0.x the nearer route would win.

@@ -1,6 +1,6 @@
 Name:           pureline
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Filters pictures on websites
 # Not published; the licence is the owner's to choose.
 License:        LicenseRef-Proprietary

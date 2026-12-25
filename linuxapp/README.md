@@ -5,6 +5,7 @@ Pictures are filtered on the server; the computer only sends its traffic there.
 
 - `pureline/network.py`: the tunnel, a WireGuard connection that NetworkManager keeps. Closing the window does not end it.
 - `pureline/device.py`: joining, the true state, leaving. `join.py` talks to the join service, `health.py` asks the filter itself.
+- `pureline/outside.py`: the way beside the tunnel, only to ask about this computer's membership; a blocked or removed one hears nothing through it.
 - `pureline/sentence.py` and `texts/`: the one sentence on screen, in Hebrew and English. `window.py` only draws it.
 - `pureline/vault.py`: the membership, in the person's keyring.
 - `data/pureline-certificate`: the only part that runs as administrator; trusts or removes one certificate, for websites only.

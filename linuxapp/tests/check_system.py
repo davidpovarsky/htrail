@@ -55,7 +55,7 @@ def certificate_store():
     folder = Path("/tmp/certificate")
     folder.mkdir()
     for name, extra in (("root", []), ("leaf", ["-addext", "basicConstraints=critical,CA:FALSE"])):
-        run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=Test {name}", "-days", "2",
+        run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=Test {name}", "-days", "2", "-addext", "subjectAltName=IP:203.0.113.9",
             "-keyout", str(folder / (name + ".key")), "-out", str(folder / name), *extra)
     pem, store = (folder / "root").read_text(), Certificates(command=(HELPER,))
     before = store.bundle.read_text()
@@ -77,13 +77,17 @@ def tunnel_without_server():
     time.sleep(1)
     check("does_not_start_by_itself", net.state() == "stopped")
     check("key_only_for_system", key_file().stat().st_mode & 0o77 == 0 and key_file().stat().st_uid == 0)
+    for command in ("ip link add home type dummy", "ip addr add 10.0.0.77/24 dev home", "ip link set home up"):
+        run(*command.split())  # a home network with the numbers that the filter's name server uses
     before = run("ip", "route", "get", "1.1.1.1")
     net.start()
     check("tunnel_up", net.state() == "running")
     check("ipv4_through_tunnel", through_tunnel("1.1.1.1"), run("ip", "route", "get", "1.1.1.1"))
     check("ipv6_through_tunnel", through_tunnel("2606:4700::1111"), run("ip", "-6", "route", "get", "2606:4700::1111"))
+    check("home_network_does_not_take_names", through_tunnel("10.0.0.53") and through_tunnel("192.0.2.2")
+          and "dev home " in run("ip", "route", "get", "10.0.0.9"), run("ip", "route", "get", "10.0.0.53"))
     shown = run("wg", "show", network.INTERFACE)
-    check("tunnel_settings", "persistent keepalive: every 25 seconds" in shown and "0.0.0.0/0, ::/0" in shown and
+    check("tunnel_settings", "persistent keepalive: every 25 seconds" in shown and "0.0.0.0/0, ::/0, 10.0.0.53/32, 192.0.2.2/32" in shown and
           "mtu 1280" in run("ip", "link", "show", network.INTERFACE), shown.replace(public, ""))
     names = run("resolvectl", "status", network.INTERFACE)
     check("names_through_tunnel", "DNS Servers: 10.0.0.53" in names and "DNS Domain: ~." in names and "+DefaultRoute" in names, names)
@@ -92,6 +96,7 @@ def tunnel_without_server():
     net.stop()
     check("tunnel_down", net.state() == "stopped" and run("ip", "route", "get", "1.1.1.1") == before)
     net.remove()
+    run("ip", "link", "del", "home")
     check("connection_removed", not net.exists() and not key_file().exists())
 
 
@@ -107,6 +112,48 @@ class Answer(http.server.BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(data)
 http.server.HTTPServer(("192.0.2.2", 80), Answer).serve_forever()
 """
+
+
+# The join service as the internet sees it, not through the tunnel.
+ACCOUNT = """
+import http.server, json, pathlib, ssl
+class Answer(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *_): pass
+    def do_GET(self):
+        level = pathlib.Path("/tmp/level").read_text()
+        data = json.dumps({"person": "Test", "level": level}).encode()
+        self.send_response(401 if level == "removed" else 200)
+        self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+server = http.server.HTTPServer(("203.0.113.9", 443), Answer)
+context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+context.load_cert_chain("/tmp/certificate/root", "/tmp/certificate/root.key")
+server.socket = context.wrap_socket(server.socket, server_side=True)
+server.serve_forever()
+"""
+
+
+def news_around_the_tunnel(device, service):
+    """The far side drops this computer, as the live server does with a blocked or removed one."""
+    for command in ("FAR ip addr add 203.0.113.9/32 dev lo", "ip route add default via 198.51.100.2 dev far0 metric 1"):
+        run(*command.replace("FAR", "nsenter --net=/run/netns/far").split())
+    account = subprocess.Popen(["nsenter", "--net=/run/netns/far", sys.executable, "-c", ACCOUNT])
+    peer = run("nsenter", "--net=/run/netns/far", "wg", "show", "wgfar", "peers").strip()
+    run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "remove")
+    time.sleep(1)
+    ordinary, device.service = device.service, lambda: JoinService("https://203.0.113.9")
+    try:
+        check("around_needed", through_tunnel("203.0.113.9") and "200" not in run(
+            "curl", "-sS", "--max-time", "3", "-o", "/dev/null", "-w", "%{http_code}", "https://203.0.113.9/v1/device"))
+        for level in ("blocked", "high", "removed"):
+            Path("/tmp/level").write_text(level)
+            device.level_read = float("-inf")
+            device.refresh()
+            check(f"around_hears_{level}", device.state().removed if level == "removed" else device.state().level == level, device.state())
+    finally:
+        account.kill()
+        device.service, device.removed = ordinary, False
+        run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "allowed-ips", "10.64.0.9/32")
+        run("ip", "route", "del", "default", "via", "198.51.100.2", "dev", "far0", "metric", "1")
 
 
 def tunnel_with_a_server_here():
@@ -130,8 +177,11 @@ def tunnel_with_a_server_here():
             run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
             return Joined("10.64.0.9", "token", "10.0.0.53", "198.51.100.2:51822", public, pem, ("0.0.0.0/0", "::/0"))
 
-        def read(self, token):
+        def read(self, token, around=None):
             return "Test", self.level
+
+        def address(self):
+            return "203.0.113.9"
 
         def leave(self, token):
             # Like the live server: the peer goes first, so an answer through the tunnel would be lost.
@@ -157,6 +207,9 @@ def tunnel_with_a_server_here():
     check("local_level_changes", wait_for(device, "status.blocked"))
     service.level, device.level_read = "high", float("-inf")
     check("local_on_again", wait_for(device, "status.on"))
+    news_around_the_tunnel(device, service)
+    device.level_read = float("-inf")
+    check("local_on_after_news", wait_for(device, "status.on"))
     service.reachable = False
     device.leave()
     check("local_failed_leave_filters_again", device.state().joined and wait_for(device, "status.on"), device.state().error)

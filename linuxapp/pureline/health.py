@@ -6,9 +6,7 @@ import secrets
 import socket
 import time
 
-from .network import INTERFACE
-
-ADDRESS = "192.0.2.2"
+from .network import HEALTH_ADDRESS as ADDRESS, INTERFACE
 
 
 def ready():

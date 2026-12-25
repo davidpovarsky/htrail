@@ -57,7 +57,7 @@ class Device:
             joined = service.join(code, public, name)
             try:
                 self.network.install(joined, private)
-                member = Membership(joined.token, joined.certificate, *service.read(joined.token))
+                member = Membership(joined.token, joined.certificate, *service.read(joined.token), service.address())
                 self.vault.save(member)
             except BaseException as error:
                 # The code is spent, so a half-joined device must not stay on the server.
@@ -77,7 +77,25 @@ class Device:
     def turn_on(self):
         self._work(self._start)
 
+    def _tell_leaving(self):
+        for attempt in (1, 2, 3):
+            try:
+                return self.service().leave(self.member.token)
+            except Problem as problem:
+                if problem.key != "join.unreachable" or attempt == 3:
+                    raise
+                time.sleep(1)  # the ordinary network may need a moment after the tunnel
+
     def _start(self):
+        # Now, because a computer whose level is "blocked" cannot look names up afterwards.
+        if self.member and self.network.state() == "stopped":
+            try:
+                address = self.service().address()
+                if address and address != self.member.server:
+                    self.member = replace(self.member, server=address)
+                    self.vault.save(self.member)
+            except Problem:
+                pass  # only a help for later; filtering must start without it
         self.answered, self.silent, self.failed = False, 0, False
         try:
             self.network.start()
@@ -98,7 +116,7 @@ class Device:
             connected = self.network.state() != "stopped"
             self.network.stop()
             try:
-                self.service().leave(self.member.token)
+                self._tell_leaving()
             except Problem as problem:
                 if problem.key != "join.removed":
                     if connected:
@@ -124,7 +142,7 @@ class Device:
             return
         self.level_read = time.monotonic()
         try:
-            person, level = self.service().read(member.token)
+            person, level = self._read(member)
         except Problem as problem:  # offline: the last known level stays on screen
             self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
             return
@@ -138,6 +156,16 @@ class Device:
                 pass  # shown correctly now, and read again next time
             finally:
                 self.lock.release()
+
+    def _read(self, member):
+        if self.network.state() == "stopped":
+            return self.service().read(member.token)
+        try:
+            return self.service().read(member.token, around=member.server)
+        except Problem as problem:
+            if problem.key == "join.removed":
+                raise
+            return self.service().read(member.token)  # some networks let only the tunnel out
 
     def _work(self, operation):
         with self.lock:

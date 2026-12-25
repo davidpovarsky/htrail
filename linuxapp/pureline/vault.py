@@ -18,6 +18,7 @@ class Membership:
     certificate: str
     person: str
     level: str
+    server: str = ""  # where the join service was last found; a blocked computer cannot look names up
 
 
 class Keyring:
