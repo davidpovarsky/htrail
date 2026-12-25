@@ -7,8 +7,8 @@ extension AppOpeningArt {
         .init(name: "Pureline", launch: .init(opening: 0x1aa6c1), paper: [.init(opening: 0x33d2d4), .init(opening: 0x0079ae)], seconds: 0.9) { canvas in
             let light = AppOpeningCanvas.Fill.gradient([.white, .init(opening: 0xb9e9fb)], from: .init(x: 0, y: 67), to: .init(x: 0, y: 453))
             canvas.group(around: .init(x: 261, y: 260), { .at(scale: 1 + 0.05 * sin(.pi * openingPart($0, 0.5, 0.72))) }) { shield in
-                for side in ["M261 88C302 122 352 139 396 143Q411 145 411 160V246C411 338 344 398 261 434",
-                             "M261 88C220 122 170 139 126 143Q111 145 111 160V246C111 338 178 398 261 434"] {
+                for side in ["M261 88C302 122 352 139 396 143Q411 145 411 160V246C411 338 342 402 261 433",
+                             "M261 88C220 122 170 139 126 143Q111 145 111 160V246C111 338 180 402 261 433"] {
                     shield.line(.svg(side), light, width: 38) { openingEase(openingPart($0, 0, 0.56)) }
                 }
             }
