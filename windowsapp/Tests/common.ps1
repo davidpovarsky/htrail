@@ -2,10 +2,18 @@
 $ErrorActionPreference = 'Stop'
 if (-not $env:CI) { throw 'Only for a throwaway CI machine: this takes over all of its browsing.' }
 $results = [ordered]@{}
+# While the tunnel is up the machine may lose GitHub, and with it what was printed; the file is shown by a later step.
+Start-Transcript "$env:RUNNER_TEMP/check.log" | Out-Null
+# Not Start-Process -Wait: that also waits for everything the program started.
+function Start-Limited([string] $File, [string[]] $What, [int] $Seconds) {
+    $p = Start-Process $File -ArgumentList $What -PassThru
+    $null = $p.Handle  # without it the exit code is lost
+    if ($p.WaitForExit($Seconds * 1000)) { return $p.ExitCode }
+    Write-Host "no end after $Seconds seconds: $File $What"; $p.Kill($true); return -1
+}
 function Note([string] $Name, $Value) { $results[$Name] = $Value; Write-Host "$(Get-Date -Format HH:mm:ss) $Name = $Value" }
 function Ask([string[]] $What) {
-    $p = Start-Process $App -ArgumentList (@('--ask') + $What) -Wait -PassThru
-    if ($p.ExitCode) { return @{ key = 'no answer' } }
+    if ((Start-Limited $App (@('--ask') + $What) 95) -ne 0) { return @{ key = 'no answer' } }
     $lines = Get-Content pureline-state.json
     return @{ state = $lines[0] | ConvertFrom-Json; key = $lines[1] }
 }
@@ -16,12 +24,10 @@ function Until([scriptblock] $Condition, [int] $Seconds = 40) {
     return $false
 }
 function WaitFor([string] $Key) { Until { (Ask 'state').key -eq $Key } }
-function Run([string] $File, [string[]] $What) { (Start-Process $File -ArgumentList $What -Wait -PassThru).ExitCode -eq 0 }
+function Run([string] $File, [string[]] $What) { (Start-Limited $File $What 150) -eq 0 }
 function InstalledApp { (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Pureline).DisplayIcon }
 function TunnelProcess { (Get-CimInstance Win32_Service -Filter "Name='WireGuardTunnel`$Pureline'").ProcessId }
 function ServicePath { (Get-CimInstance Win32_Service -Filter "Name='PurelineService'").PathName }
-# If the check hangs with the tunnel up, the machine could not even report that.
-$guard = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-Command', 'Start-Sleep 720; Stop-Service PurelineService -Force; Stop-Service ''WireGuardTunnel$Pureline'' -Force'
 # What a connection on the ordinary network card gets: 'open', 'blocked' (by the firewall, at once), 'silent', or another error.
 function Beside([string] $Address, [int] $Port) {
     $card = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.InterfaceAlias -ne 'Pureline' })[0]
@@ -35,7 +41,7 @@ function Beside([string] $Address, [int] $Port) {
     finally { $socket.Dispose() }
 }
 function Finish {
-    Stop-Process $guard -Force -ErrorAction SilentlyContinue
+    Get-Service 'PurelineService', 'WireGuardTunnel$Pureline' -ErrorAction SilentlyContinue | Format-Table Name, Status | Out-Host
     $results | ConvertTo-Json
     Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-12) } -ErrorAction SilentlyContinue |
         Where-Object Message -match 'Pureline' | Select-Object -First 10 | ForEach-Object { "$($_.TimeCreated) $($_.Message.Substring(0, [Math]::Min(700, $_.Message.Length)))" }

@@ -2,7 +2,7 @@ name: Pureline Windows
 
 on:
   push:
-    paths: ["windowsapp/**", "server/pureline-devices/**", ".github/workflows/pureline-windows.yml"]
+    paths: ["windowsapp/**", "macapp/Tests/join_service.py", "server/pureline-devices/**", ".github/workflows/pureline-windows.yml"]
 
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
   local:
     # Its own machine: it takes over all of that machine's traffic.
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     needs: windows
     defaults:
       run:
@@ -72,12 +72,20 @@ jobs:
           key: wireguard-${{ hashFiles('windowsapp/build_native.ps1', 'windowsapp/home_network.go') }}
           fail-on-cache-miss: true
       - name: Install, lock, update, go back, remove
+        timeout-minutes: 9
         run: windowsapp/Tests/check_local.ps1
+      - name: Free the machine and show the log
+        if: always()
+        run: |
+          foreach ($name in 'PurelineService', 'WireGuardTunnel$Pureline') { sc.exe config $name start= disabled }
+          Get-Process Pureline -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (Test-Path "$env:RUNNER_TEMP/check.log") { Get-Content "$env:RUNNER_TEMP/check.log" }
+          exit 0
 
   live:
     # Its own machine: it takes over all of that machine's traffic.
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     needs: windows
     defaults:
       run:
@@ -101,6 +109,7 @@ jobs:
           key: wireguard-${{ hashFiles('windowsapp/build_native.ps1', 'windowsapp/home_network.go') }}
           fail-on-cache-miss: true
       - name: Real connection
+        timeout-minutes: 12
         # Runs only while a fresh one-time code is stored; the code is useless after one run or 15 minutes.
         env:
           CODE: ${{ secrets.PURELINE_JOIN_CODE }}
@@ -108,3 +117,10 @@ jobs:
           if (-not $env:CODE) { Write-Host 'No join code, skipped.'; exit 0 }
           dotnet publish windowsapp/Pureline -c Debug -r win-x64 --self-contained -o out/live
           windowsapp/Tests/check_live.ps1 -App (Resolve-Path out/live/Pureline.exe) -Code $env:CODE -Server 130.110.238.163
+      - name: Free the machine and show the log
+        if: always()
+        run: |
+          foreach ($name in 'PurelineService', 'WireGuardTunnel$Pureline') { sc.exe config $name start= disabled }
+          Get-Process Pureline -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (Test-Path "$env:RUNNER_TEMP/check.log") { Get-Content "$env:RUNNER_TEMP/check.log" }
+          exit 0
