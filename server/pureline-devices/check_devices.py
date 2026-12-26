@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE))
 from registry import NETWORK, Registry
 from tunnel import Tunnel, set_up
 
-VENV = "/srv/pureline-poc/.venv/bin/"
+VENV = os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226") + "/bin/"
 USER = "chatgpt-agent"
 S, O, CLIENTS = "pldev-s", "pldev-o", ("pldev-a", "pldev-b", "pldev-c")
 SERVER, ORIGIN, PRIVATE = "93.184.215.1", "93.184.215.14", "10.42.9.9"

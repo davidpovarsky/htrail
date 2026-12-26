@@ -19,6 +19,8 @@ import urllib.error
 import urllib.request
 
 B = pathlib.Path("/srv/pureline-poc")
+# Environments are replaced, never changed in place, so that going back is only a path.
+VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226"))
 LIVE_PORTS = {18220, 18240, 18530}
 ADDONS = ("media_route.py", "modal_addon.py", "video_addon.py", "network_policy.py",
           "transport_diagnostics_v3.py", "pureline_health.py")
@@ -72,7 +74,7 @@ def main(release, port, relay, engine=None):
             options = (f"confdir={tmp}/certs", f"local_image_filter_config={tmp}/proxy.toml", "flow_detail=0",
                        "connection_strategy=lazy", "ssl_insecure=false", "pureline_http3_mode=tcp",
                        "pureline_quic_fast_reject=true")
-            start(B / ".venv/bin/mitmdump", "--mode", f"regular@127.0.0.1:{port}", "-q",
+            start(VENV / "bin/mitmdump", "--mode", f"regular@127.0.0.1:{port}", "-q",
                   *(x for o in options for x in ("--set", o)), *(x for a in ADDONS for x in ("-s", release / a)))
             print("READY", flush=True)
             sys.stdin.read()

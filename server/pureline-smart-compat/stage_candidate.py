@@ -61,7 +61,7 @@ if not (GATE_ENV / "ready").exists():
     subprocess.check_call([str(GATE_ENV / "bin/pip"), "install", "-q", "--no-cache-dir", "--only-binary=:all:", *GATE_PINS])
     (GATE_ENV / "ready").touch()
 
-py = str(B / ".venv/bin/python")
+py = os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226") + "/bin/python"
 for p in REL.rglob("*.py"):
     compile(p.read_text(), str(p), "exec")
 print("POLICY_VALID:", subprocess.check_output([py, "-B", str(REL / "tls_compatibility.py")], text=True).strip())

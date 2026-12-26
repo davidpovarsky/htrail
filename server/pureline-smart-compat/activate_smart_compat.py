@@ -75,9 +75,9 @@ DevicePolicy=closed
 DeviceAllow=/dev/net/tun rw
 Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261225-v15-pages/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv-20261226/bin/python -B /srv/pureline-poc/releases/20261225-v15-pages/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261225-v15-pages/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261225-v15-pages/device_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/media_route.py -s /srv/pureline-poc/releases/20261225-v15-pages/modal_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/video_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/network_policy.py -s /srv/pureline-poc/releases/20261225-v15-pages/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261225-v15-pages/pureline_health.py -s /srv/pureline-poc/releases/20261225-v15-pages/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv-20261226/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261225-v15-pages/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261225-v15-pages/device_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/media_route.py -s /srv/pureline-poc/releases/20261225-v15-pages/modal_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/video_addon.py -s /srv/pureline-poc/releases/20261225-v15-pages/network_policy.py -s /srv/pureline-poc/releases/20261225-v15-pages/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261225-v15-pages/pureline_health.py -s /srv/pureline-poc/releases/20261225-v15-pages/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -227,7 +227,7 @@ try:
     run(["systemctl", "restart", "pureline-poc.service"], 70)
     receipt["state"] = "validating"
     save()
-    run(["runuser", "-u", "chatgpt-agent", "--", str(B / ".venv/bin/python"), "-B",
+    run(["runuser", "-u", "chatgpt-agent", "--", "/srv/pureline-poc/.venv-20261226/bin/python", "-B",
          str(S / "smart_compat_test_suite.py"), "production"], 180)
     prod = json.loads((S / "production-receipt.json").read_text())
     assert prod["passed"] and prod["integration"]["manifest"] == manifest
