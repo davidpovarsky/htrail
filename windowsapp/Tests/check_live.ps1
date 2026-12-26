@@ -33,6 +33,27 @@ $browse = {
     } catch { "$Name FAILED $($_.Exception.Message)" }
     finally { Stop-Process $process -Force -ErrorAction SilentlyContinue }
 }
+# Windows Update for real: look, and download the smallest update it offers. Its servers refuse a filter in between.
+$update = {
+    param([bool] $Download)
+    try {
+        $session = New-Object -ComObject Microsoft.Update.Session
+        $found = $session.CreateUpdateSearcher().Search('IsInstalled=0')
+        "UPDATE search result $($found.ResultCode), $($found.Updates.Count) offered"
+        $small = $found.Updates | Where-Object { -not $_.IsDownloaded } | Sort-Object MaxDownloadSize | Select-Object -First 1
+        if ($Download -and $small) {
+            if (-not $small.EulaAccepted) { $small.AcceptEula() }
+            $list = New-Object -ComObject Microsoft.Update.UpdateColl; $null = $list.Add($small)
+            $loader = $session.CreateUpdateDownloader(); $loader.Updates = $list
+            "UPDATE download result $($loader.Download().ResultCode) of $($small.Title), up to $([Math]::Round($small.MaxDownloadSize / 1MB, 1)) MB"
+        }
+    } catch { "UPDATE FAILED $($_.Exception.Message)" }
+}
+function Get-Update([bool] $Download) {
+    $job = Start-Job $update -ArgumentList $Download
+    if (-not (Wait-Job $job -Timeout 180)) { 'UPDATE no end after 180 seconds' }
+    Receive-Job $job; Remove-Job $job -Force
+}
 function Start-Browsers {
     @(@("$env:EDGEWEBDRIVER\msedgedriver.exe", 'MicrosoftEdge', 'ms:edgeOptions', '--headless=new', 9515),
       @("$env:CHROMEWEBDRIVER\chromedriver.exe", 'chrome', 'goog:chromeOptions', '--headless=new', 9516),
@@ -43,7 +64,7 @@ $sites = 'https://www.google.com/', 'https://www.youtube.com/', 'https://www.yne
 try {
     # What the same sites answer without the filter: some refuse data centres, and that is not the filter's doing.
     $direct = @{}; $sites | ForEach-Object { $direct[$_] = (Get-Page $_).Split(' ')[0] }
-    Write-Host '--- without the filter'; Start-Browsers | Out-Host
+    Write-Host '--- without the filter'; Start-Browsers | Out-Host; Get-Update $false | Out-Host
     Note installed (Run $App '--install')
     $App = InstalledApp
     $joined = Ask 'join', $Code
@@ -64,14 +85,16 @@ try {
     Write-Host '--- with the filter'
     $pages_seen = Start-Browsers; $pages_seen | Out-Host
     foreach ($name in 'MicrosoftEdge', 'chrome', 'firefox') { $own = @($pages_seen | Where-Object { $_ -like "$name *" }); Note $name ($own.Count -eq $sites.Count -and -not ($own -match "FAILED|Privacy error|Warning: ")) }
-    # Not passed or failed, only told: programs that bring their own list of trusted certificates, and Windows itself.
+    # Not passed or failed, only told: programs that bring their own list of trusted certificates.
     foreach ($program in @(
         @('PowerShell', { (Invoke-WebRequest https://www.microsoft.com -TimeoutSec 25).StatusCode }), @('git', { git ls-remote https://github.com/git/git HEAD 2>&1 }),
         @('Node', { node -e "fetch('https://example.com').then(r=>console.log(r.status),e=>console.log(e.cause?.code))" }),
         @('Python', { python -c "import urllib.request as u;print(u.urlopen('https://example.com',timeout=20).status)" 2>&1 | Select-Object -Last 1 }),
-        @('winget', { winget search --id Mozilla.Firefox --exact --disable-interactivity --accept-source-agreements 2>&1 | Select-Object -Last 1 }),
-        @('Windows Update', { (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher().Search('IsInstalled=0').ResultCode })))
+        @('winget', { winget search --id Mozilla.Firefox --exact --disable-interactivity --accept-source-agreements 2>&1 | Select-Object -Last 1 })))
     { try { Write-Host "program $($program[0]): $(& $program[1])" } catch { Write-Host "program $($program[0]): FAILED $($_.Exception.Message)" } }
+
+    $updates = @(Get-Update $true); $updates | Out-Host
+    Note windows_update ([bool]($updates -match 'search result 2') -and -not ($updates -match 'FAILED|no end|download result [^2]'))
 
     Note account_heard_outside (Until { Test-Path "$env:ProgramData\Pureline\account.json" } 40)
     Note locked ((Ask 'lock', '2468').state.Locked)

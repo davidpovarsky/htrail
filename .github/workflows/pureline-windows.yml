@@ -109,7 +109,7 @@ jobs:
           key: wireguard-${{ hashFiles('windowsapp/build_native.ps1', 'windowsapp/home_network.go') }}
           fail-on-cache-miss: true
       - name: Real connection
-        timeout-minutes: 12
+        timeout-minutes: 16
         # Runs only while a fresh one-time code is stored; the code is useless after one run or 15 minutes.
         env:
           CODE: ${{ secrets.PURELINE_JOIN_CODE }}
