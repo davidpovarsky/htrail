@@ -367,3 +367,27 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Asked beside the tunnel:** whether the level changed or the computer was removed, because a blocked or removed one gets no answer through
   it. The request is tied to an ordinary network card; the server's last address is kept, since names cannot be looked up then either.
 - **The filter's name server and health address have routes of their own,** because on a home network of 10.0.0.x the nearer route would win.
+
+## 2026-12-26: Choices for apps that cannot be filtered (not live)
+
+- A family manager can set a person's choice locally. Otherwise each device can decide only for itself. Keep the
+  device value underneath the person's setting so that removing the latter restores it. The proxy reads levels and
+  choices together, keeps the last complete snapshot on error and disconnects devices whose effective policy changed.
+- Assign exact reviewed rules to one app each. A suffix reference (`*.example.org`) includes the domain itself, but a
+  more specific policy entry decides separately. Stream references can cover a whole stream or individual mail hosts.
+  Shared sign-in, operating system services and infrastructure keep their existing policy.
+- **Rejected** a device token that can change the whole family, a global compatibility toggle, and inferring app
+  identity from a shared IP. None separates people and programs safely. Refusing all traffic at an adaptive host
+  would also take away its filtered website. Opening without a DNS match would trust a name supplied by the client.
+  On a shared raw address and port the protocol cannot tell providers apart, so an explicit block wins.
+
+## 2026-12-27: Owner decision on apps awaiting a choice (not live)
+
+- Store the default per device at enrollment. Only a client that sends `"app_choices": true` can offer the user
+  a way to open an app, so only those enrollments start with `block`. Existing devices, older clients and imported
+  WireGuard connections keep the previous routing. System entries are outside this default.
+- Resolve the person's choice first, then the device's choice, then its default. Keep an unanswered choice null
+  in the API. Clearing a device choice restores its own default. A failed read preserves the last complete snapshot.
+  Without a trusted snapshot the proxy refuses registry devices.
+- **Rejected** a date cutoff, which cannot identify a capable client, and a default shared by a whole person,
+  whose devices can have different versions. Saving a block for every app would hide which choices are still pending.

@@ -184,5 +184,149 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.tls.decision(context(), "x.openai.com"), "deny")
 
 
+class AppChoices(unittest.TestCase):
+    def setUp(self):
+        self.rows = tc.read_json(HERE / "unfiltered-apps.json")
+        self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", resolver=lambda h: {IP},
+                                       catalog=HERE / "cloudflare-do-not-inspect.json",
+                                       apps=HERE / "unfiltered-apps.json")
+        self.a, self.b = context(), context(client="10.0.0.3")
+        self.a.client.pureline_app_choices = {}
+
+    def test_reject_unknown_and_overlapping_references(self):
+        for refs in ({"services": ["bad"]}, {"entries": ["instagram.com"]}, {"streams": ["bad"]},
+                     {"stream_hosts": ["bad"]}, {"entries": ["*.unknown.example"]},
+                     {"entries": ["i.instagram.com", "i.instagram.com"]}, {"services": ["social-api"]},
+                     {"streams": ["mail"]}, {"entries": ["*.whatsapp.net"]}, {"typo": ["signal"]}):
+            row = {"id": "new", "name": {"he": "חדש", "en": "New"}, "group": "work", **refs}
+            with self.assertRaises(ValueError, msg=refs):
+                tc.with_apps(self.tls.policy, [*self.rows, row])
+        with self.assertRaises(ValueError):
+            tc.with_apps(self.tls.policy, self.rows * 2)
+
+    def test_no_choice_for_every_reviewed_entry(self):
+        policy = tc.read_policy(HERE / "tls-compatibility.json", catalog=HERE / "cloudflare-do-not-inspect.json")
+        hosts = set(policy.rules) | set(policy.suffixes) | {"probe." + h for h in policy.suffixes}
+        hosts.update("probe" + e + "." + h for h, e in policy.label_endings.items())
+        for host in sorted(hosts):
+            mode = policy.mode(host)
+            self.assertEqual(self.tls.decision(self.a, host), "deny" if mode in ("deny", "opaque") else "inspect", host)
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(self.a, host), "inspect" if mode == "adaptive" else mode, host)
+            if mode == "adaptive":
+                self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+                self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
+                self.assertEqual(self.tls.decision(self.b, host), "inspect", host)
+        for stream in policy.streams:
+            for host in stream.hosts:
+                self.tls.observed.clear()
+                self.tls.observe(host, [IP])
+                for port in stream.ports:
+                    self.a.server.address = (IP, port)
+                    self.assertTrue(self.tls.stream_allowed(self.a, stream.kind), host)
+            for net in stream.networks:
+                for port in stream.ports:
+                    self.a.server.address = (str(net[1]), port)
+                    self.assertTrue(self.tls.stream_allowed(self.a, stream.kind), net)
+
+    def reject_twice(self, c, host):
+        c.client.sni = host
+        data = types.SimpleNamespace(conn=c.client, context=c)
+        result = []
+        for c.client.id in ("first", "second"):
+            result.append(self.tls.failure(data, "unknown_ca"))
+        return result
+
+    def test_blocked_start_applies_only_to_app_entries(self):
+        self.a.client.pureline_block_undecided = True
+        for host in ("chat.signal.org", "i.instagram.com", "x.push.apple.com", "auth.openai.com",
+                     "tas03.sls.update.microsoft.com", "api.stripe.com", "firestore.googleapis.com",
+                     "login.microsoftonline.com", "ingest.sentry.io"):
+            self.tls.observe(host, [IP])
+        self.assertEqual(self.tls.decision(self.a, "chat.signal.org"), "deny")
+        self.assertEqual(self.tls.decision(self.b, "chat.signal.org"), "opaque")  # imported WireGuard
+        self.assertEqual(self.reject_twice(self.a, "i.instagram.com"), [False, False])
+        self.assertEqual(self.tls.decision(self.a, "i.instagram.com"), "inspect")
+        self.a.client.pureline_app_choices = {"instagram": "open", "signal": "open"}
+        self.assertEqual(self.tls.decision(self.a, "i.instagram.com"), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(self.a, "chat.signal.org"), "opaque")
+        for host in ("x.push.apple.com", "auth.openai.com", "tas03.sls.update.microsoft.com"):
+            self.assertEqual(self.tls.decision(self.a, host), "opaque")
+        for host in ("api.stripe.com", "firestore.googleapis.com", "login.microsoftonline.com", "ingest.sentry.io"):
+            self.assertEqual(self.reject_twice(self.a, host), [False, True])
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+        self.a.server.address = self.b.server.address = ("149.154.167.51", 443)
+        self.assertFalse(self.tls.stream_allowed(self.a, "raw"))
+        self.assertTrue(self.tls.stream_allowed(self.b, "raw"))
+
+    def test_block_overrides_promotions_and_never_trains_the_cache(self):
+        host = "i.instagram.com"
+        self.tls.observe(host, [IP])
+        self.assertEqual(self.reject_twice(self.a, host), [False, True])
+        self.a.client.pureline_app_choices = {"instagram": "block"}
+        self.assertEqual(self.tls.decision(self.a, host), "inspect")
+        other = "graph.instagram.com"
+        self.tls.observe(other, [IP])
+        self.assertEqual(self.reject_twice(self.a, other), [False, False])
+        self.assertFalse(self.tls.pending)
+        self.assertEqual(self.reject_twice(self.b, other), [False, True])
+        self.assertEqual(self.tls.decision(self.b, other), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(self.a, other), "inspect")
+
+    def test_open_requires_binding_and_matches_only_the_winning_entry(self):
+        for app, host in (("instagram", "i.instagram.com"), ("spotify", "de-spclient.spotify.com"),
+                          ("chase", "api.chase.com"), ("leumi", "online.leumi.co.il")):
+            self.a.client.pureline_app_choices = {app: "open"}
+            self.assertEqual(self.tls.decision(self.a, host), "inspect")
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+            self.assertEqual(self.tls.decision(self.b, host), "inspect")
+            self.a.server.peername = (BAD, 443)
+            self.assertEqual(self.tls.decision(self.a, host), "inspect")
+            self.a.server.peername = None
+            self.a.server.address = (BAD, 443)
+            self.assertEqual(self.tls.decision(self.a, host), "inspect")
+            self.a.server.address = (IP, 443)
+        self.a.client.pureline_app_choices = {app: "open" for app in self.tls.policy.apps}
+        for host in ("mask.icloud.com", "www.instagram.com", "accounts.google.com", "api.stripe.com",
+                     "login.gov.il", "robinfrontend-pa.googleapis.com", "ingest.sentry.io"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(self.a, host), "deny" if host == "mask.icloud.com" else "inspect")
+        self.a.client.pureline_app_choices = {"instagram": "open"}
+        self.tls.observe("graph.facebook.com", [IP])
+        self.assertEqual(self.tls.decision(self.a, "graph.facebook.com"), "inspect")
+
+    def test_opaque_and_always_on(self):
+        for host in ("chat.signal.org", "new.openai.com", "auth.openai.com", "x.push.apple.com",
+                     "tas03.sls.update.microsoft.com"):
+            self.tls.observe(host, [IP])
+            self.a.client.pureline_app_choices = {"signal": "block", "chatgpt": "block"}
+            expected = "deny" if host in ("chat.signal.org", "new.openai.com") else "opaque"
+            self.assertEqual(self.tls.decision(self.a, host), expected)
+            self.assertEqual(self.tls.decision(self.b, host), "opaque")
+            self.a.client.pureline_app_choices = {"signal": "open", "chatgpt": "open"}
+            self.assertEqual(self.tls.decision(self.a, host), "opaque")
+            self.a.server.address = (BAD, 443)
+            self.assertEqual(self.tls.decision(self.a, host), "deny")
+            self.a.server.address = (IP, 443)
+
+    def test_stream_blocks_cover_ranges_and_shared_ips_but_leave_web_filtered(self):
+        self.tls.observe("g.whatsapp.net", [IP])
+        self.tls.observe("imap.gmail.com", [OTHER])
+        self.tls.observe("smtp.fastmail.com", [OTHER])
+        for app, ip, port, kind in (("whatsapp", IP, 5222, "raw"), ("gmail", OTHER, 993, "mail"),
+                                    ("telegram", "149.154.167.51", 443, "raw"),
+                                    ("telegram", "2001:b28:f23d::1", 80, "raw")):
+            self.a.server.address = self.b.server.address = (ip, port)
+            self.a.client.pureline_app_choices = {app: "block", "fastmail": "open"}
+            self.assertFalse(self.tls.stream_allowed(self.a, kind))
+            self.assertTrue(self.tls.stream_allowed(self.b, kind))
+            self.assertEqual(self.tls.decision(self.a, "web.telegram.org"), "inspect")
+            self.a.client.pureline_app_choices = {app: "open"}
+            self.assertTrue(self.tls.stream_allowed(self.a, kind))
+            self.a.server.address = (BAD, port)
+            self.assertFalse(self.tls.stream_allowed(self.a, kind))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -27,7 +27,8 @@ class Devices:
             self.tunnel.sync(self.registry.peers())
 
     def enroll(self, body):
-        joined = self.registry.enroll(body.get("code"), body.get("public_key"), body.get("name"), body.get("platform"))
+        joined = self.registry.enroll(body.get("code"), body.get("public_key"), body.get("name"),
+                                      body.get("platform"), body.get("app_choices", False))
         try:
             self.sync()
         except Exception:
@@ -54,32 +55,63 @@ def handler_for(devices):
             self.end_headers()
             self.wfile.write(data)
 
-        def device(self):
+        def device(self, valid_path):
             match = re.fullmatch(r"Bearer ([\w-]{20,100})", self.headers.get("Authorization", ""))
-            found = devices.registry.device_by_token(match[1]) if match and self.path == "/v1/device" else None
+            found = devices.registry.device_by_token(match[1]) if match and valid_path else None
             if found is None:
-                self.answer(401 if self.path == "/v1/device" else 404, {"error": "refused"})
+                self.answer(401 if valid_path else 404, {"error": "refused"})
             return found
 
         def do_GET(self):
-            if device := self.device():
-                self.answer(200, device)
+            if self.path == "/v1/device":
+                if device := self.device(True):
+                    self.answer(200, device)
+                return
+            try:
+                if device := self.device(self.path == "/v1/apps"):
+                    self.answer(200, devices.registry.apps(device["address"]))
+            except Exception:
+                self.answer(503, {"error": "unavailable"})
 
         def do_DELETE(self):
-            if device := self.device():
+            if device := self.device(self.path == "/v1/device"):
                 devices.registry.remove_device(device["device"])
                 devices.sync()
                 self.answer(200, {"removed": True})
 
+        def body(self):
+            size = int(self.headers.get("Content-Length", ""))
+            if not 0 < size <= MAXIMUM_BODY:
+                raise Refused("bad_request")
+            body = json.loads(self.rfile.read(size))
+            if not isinstance(body, dict):
+                raise Refused("bad_request")
+            return body
+
+        def do_PUT(self):
+            try:
+                match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
+                device = self.device(match is not None)
+                if not device:
+                    return
+                body = self.body()
+                if body.keys() != {"choice"}:
+                    raise Refused("bad_choice")
+                devices.registry.set_device_choice(device["device"], match[1], body["choice"])
+                self.answer(200, body)
+            except Refused as error:
+                status = {"managed": 409, "unknown_app": 404, "unknown_device": 401}.get(str(error), 400)
+                self.answer(status, {"error": str(error)})
+            except ValueError:
+                self.answer(400, {"error": "bad_request"})
+            except Exception:
+                self.answer(503, {"error": "unavailable"})
+
         def do_POST(self):
             try:
-                size = int(self.headers.get("Content-Length", ""))
-                if self.path != "/v1/enroll" or not 0 < size <= MAXIMUM_BODY:
+                if self.path != "/v1/enroll":
                     raise Refused("bad_request")
-                body = json.loads(self.rfile.read(size))
-                if not isinstance(body, dict):
-                    raise Refused("bad_request")
-                self.answer(200, devices.enroll(body))
+                self.answer(200, devices.enroll(self.body()))
             except Refused as error:
                 self.answer(400, {"error": str(error)})
             except ValueError:

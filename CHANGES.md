@@ -17,6 +17,23 @@ Area: the whole repository; branch `feature/pureline-unified-20261226`.
 - **Must not break:** work done before this file existed has no entry here. Read `docs/DECISIONS.md` and the system's own
   README before changing it.
 
+## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
+
+Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+
+- **Was:** the same compatibility rules opened unreadable traffic for everyone, either immediately or after
+  certificate failures.
+- **Changed:** a bilingual catalog links apps to reviewed rules. The device token can list apps and set or clear
+  that device's choice. Only enrollment with `"app_choices": true` starts unanswered apps blocked. Clearing a choice
+  restores the stored device default. A person's choice through `manage.py` takes priority. The proxy ends affected connections
+  and keeps the last complete settings if the registry cannot be read.
+- **Why:** households can refuse unfiltered traffic while older clients without a choice screen remain usable.
+- **Must not break:** existing devices and imported WireGuard routing, level precedence, DNS binding, system services and
+  explicit denials. A block must override cached exceptions while keeping adaptive websites filtered.
+- **Tests:** `test_devices` covers migration, enrollment flags, read failures, isolation and HTTP status codes.
+  `test_tls_catalog` covers reviewed rules, system services, binding, cache and streams. `test_app_connections`
+  checks two defaults in one family, manager precedence, resets, disconnects, mail and levels.
+
 ## 2026-12-26: Devices divided between several proxy processes (NOT live)
 
 Area: `server/pureline-devices/tunnel.py`, `server/pureline-relay-recovery/modal_relay.py`,
