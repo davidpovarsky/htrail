@@ -14,7 +14,7 @@ case "$platform" in
   *) echo "error: the tunnel engine is not built for $platform" >&2; exit 1 ;;
 esac
 
-export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:/usr/local/opt/rustup/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 if ! command -v cargo >/dev/null; then
   echo "error: Rust is missing. Install it from https://rustup.rs; rust-toolchain.toml selects the version." >&2
   exit 1

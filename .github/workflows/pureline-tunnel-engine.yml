@@ -70,3 +70,31 @@ jobs:
           grep -E "error:|✘|Test run|Executed|BUILD|TEST" build.txt | sort -u | head -40
           [ $result = 0 ] || tail -40 build.txt
           exit $result
+  # The same builds on an Intel Mac, for when GitHub has no Apple silicon to spare. It cannot run arm64 tests.
+  intel:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 Vendor/WireGuard && (command -v xcodegen || brew install --quiet xcodegen)
+      - name: Test the engine
+        working-directory: Packages/PurelineTunnelEngine
+        run: rustup toolchain install && cargo test --locked
+      - name: Build the iPad tunnel
+        if: always()
+        working-directory: iosapp
+        run: |
+          xcodegen generate -q --spec project.wireguard-validation.yml
+          xcodebuild build -destination generic/platform=iOS -project PurelineWireGuardValidation.xcodeproj -scheme PurelineWireGuardValidation \
+            -configuration Release -derivedDataPath "$RUNNER_TEMP/DDi" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO >build.txt 2>&1 \
+            || { grep -E "error:" build.txt | sort -u | head -30; tail -30 build.txt; exit 1; }
+          find "$RUNNER_TEMP/DDi/Build/Products" -path '*.appex/*' -type f -perm +111 -exec ls -l {} \; -exec lipo -archs {} \;
+      - name: Build the Mac app
+        if: always()
+        working-directory: macapp
+        run: |
+          xcodegen generate -q
+          xcodebuild build -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DDm" -destination generic/platform=macOS \
+            CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= >build.txt 2>&1 \
+            || { grep -E "error:" build.txt | sort -u | head -30; tail -30 build.txt; exit 1; }
+          find "$RUNNER_TEMP/DDm/Build/Products" -path '*.appex/*' -type f -perm +111 -exec ls -l {} \; -exec lipo -archs {} \;
