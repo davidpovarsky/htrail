@@ -1,0 +1,72 @@
+name: Pureline tunnel engine
+
+# Temporary, for the change of engine on this branch only.
+on:
+  push:
+    branches: [feature/pureline-gotatun-20261226]
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test on a Mac
+        working-directory: Packages/PurelineTunnelEngine
+        run: rustup toolchain install && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 Vendor/WireGuard && brew install --quiet xcodegen
+      - run: rustup toolchain install
+        working-directory: Packages/PurelineTunnelEngine
+      - name: Build and test the Mac app
+        working-directory: macapp
+        run: |
+          xcodegen generate -q
+          xcodebuild build-for-testing -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "platform=macOS,arch=arm64" CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= >build.txt 2>&1 \
+            || { grep -E "error:" build.txt | sort -u | head -30; tail -30 build.txt; exit 1; }
+          ext=$(find "$RUNNER_TEMP/DD/Build/Products" -name 'PacketTunnel.appex' | head -1)
+          find "$ext" -type f -perm +111 -exec sh -c 'ls -l "$1"; strings -a "$1" | grep -m3 -i gotatun; ! strings -a "$1" | grep -q "go.buildid"' _ {} \;
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /dev/null -out "$RUNNER_TEMP/ca.pem" -days 2 -subj "/CN=Pureline test" 2>/dev/null
+          python3 -B Tests/join_service.py "$RUNNER_TEMP/ca.pem" & service=$!
+          for _ in $(seq 50); do [ -s /tmp/pureline-join-test.json ] && break; sleep 0.2; done
+          result=0
+          xcodebuild test-without-building -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "platform=macOS,arch=arm64" -testLanguage he >test.txt 2>&1 || result=$?
+          kill $service
+          grep -E "error:|✘|✔|Test run|failed|crash" test.txt | head -60
+          exit $result
+  ipad:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [iphoneos, iphonesimulator]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 Vendor/WireGuard && brew install --quiet xcodegen
+      - run: rustup toolchain install
+        working-directory: Packages/PurelineTunnelEngine
+      - name: Build the tunnel, and test it in the simulator
+        working-directory: iosapp
+        run: |
+          xcodegen generate -q --spec project.wireguard-validation.yml
+          if [ "${{ matrix.sdk }}" = iphoneos ]; then
+            action="build -destination generic/platform=iOS"
+          else
+            action="test -destination id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print([d["udid"] for r in json.load(sys.stdin)["devices"].values() for d in r if "iPad" in d["name"]][-1])')"
+          fi
+          result=0
+          xcodebuild $action -project PurelineWireGuardValidation.xcodeproj -scheme PurelineWireGuardValidation -configuration ${{ matrix.sdk == 'iphoneos' && 'Release' || 'Debug' }} \
+            -derivedDataPath "$RUNNER_TEMP/DD" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO >build.txt 2>&1 || result=$?
+          grep -E "error:|✘|Test run|Executed|BUILD|TEST" build.txt | sort -u | head -40
+          [ $result = 0 ] || tail -40 build.txt
+          exit $result
