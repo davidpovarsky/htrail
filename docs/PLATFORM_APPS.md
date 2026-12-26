@@ -29,8 +29,8 @@ Keep the private key and the token in the system's protected storage, never in a
 - The filter's certificates do not say where a list of revoked certificates is, and Windows' own curl and similar programs refuse such a
   page. Windows accepts a list it already holds, so the app installs the one the filter signs (`windowsapp/Pureline/Revocations.cs`).
   The filter signs it when it starts, for 7 days from two days earlier, so today it runs out when the filter runs longer than about 5 days.
-- Programs with their own list of certificates (Node, for example) still refuse. Windows Update and some other Microsoft services
-  refuse any filter in between; the server has to let their exact names through.
+- Programs with their own list of certificates (Node, for example) still refuse. Windows Update refuses any filter in between, so the
+  server lets its names through (since v16; checked with a real search and download). Windows' push service and winget's Store source still fail.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
 
 ## The sentence on screen

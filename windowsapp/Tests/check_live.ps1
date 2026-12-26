@@ -18,7 +18,9 @@ $browse = {
             $seen = $null
             try {
                 # A page that is still loading would make the next one fail.
-                $null = Invoke-RestMethod "$at/url" -Method Post -Body '{"url":"about:blank"}' -ContentType 'application/json' -TimeoutSec 60; Start-Sleep -Milliseconds 500
+                # Firefox reports the page it stopped as an error of this step; that says nothing about the next site.
+                try { $null = Invoke-RestMethod "$at/url" -Method Post -Body '{"url":"about:blank"}' -ContentType 'application/json' -TimeoutSec 60 } catch { }
+                Start-Sleep 1
                 $go = @{ Uri = "$at/url"; Method = 'Post'; Body = (@{ url = $url } | ConvertTo-Json); ContentType = 'application/json'; TimeoutSec = 60 }
                 # Firefox may still be stopping the page before; that is told, and tried once more.
                 try { $null = Invoke-RestMethod @go } catch { if ("$($_.ErrorDetails.Message)" -notmatch 'NS_BINDING_ABORTED') { throw }; "$Name $url aborted once"; Start-Sleep 3; $null = Invoke-RestMethod @go }
