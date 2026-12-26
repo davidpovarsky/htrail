@@ -1,0 +1,14 @@
+[
+{"label": "pages10", "length": 36, "warm": 8, "parts": [{"n": 10}]},
+{"label": "pages20", "length": 36, "warm": 8, "parts": [{"n": 20}]},
+{"label": "pages30", "length": 36, "warm": 8, "parts": [{"n": 30}]},
+{"label": "pages45", "length": 40, "warm": 10, "parts": [{"n": 45}]},
+{"label": "pages70", "length": 40, "warm": 10, "parts": [{"n": 70}]},
+{"label": "pages20b", "length": 38, "warm": 8, "parts": [{"n": 20}]},
+{"label": "pages25", "length": 38, "warm": 8, "parts": [{"n": 25}]},
+{"label": "heavy8", "length": 30, "warm": 8, "parts": [{"n": 8, "think": "12s", "new": "0.8"}]},
+{"label": "download4", "length": 20, "warm": 5, "parts": [{"n": 4, "mode": "download"}]},
+{"label": "video25", "length": 26, "warm": 6, "parts": [{"n": 25, "mode": "video"}]},
+{"label": "pages10_video5", "length": 36, "warm": 8, "parts": [{"n": 10}, {"n": 5, "mode": "video"}]},
+{"label": "pages15_video7", "length": 36, "warm": 8, "parts": [{"n": 15}, {"n": 7, "mode": "video"}]}
+]
