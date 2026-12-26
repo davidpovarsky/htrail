@@ -315,3 +315,29 @@ Append-only. Major product and architecture choices, with the alternatives that 
   Partout (GPL or a paid license); AmneziaWG (brings Xray and many more dependencies); Mullvad's own wireguard-go fork
   (they left it for GotaTun); copying Mullvad's iOS code (GPL).
 - **Kept on purpose:** a change of network keeps the session and the counters; a lost socket is replaced, never fatal.
+## 2026-12-25: Windows app
+
+- WireGuard's official embeddable service, not our own code around its driver: it also sets routes and name servers and blocks traffic outside the tunnel.
+- A background service holds the membership, so filtering starts with the PC and the window needs no administrator rights. Any person signed in to the PC can turn filtering off, as on the other systems; a lock is a separate feature.
+- WPF with the Windows 11 theme, not WinUI 3: the same look for this small window, one self-contained folder, and no extra runtime to install.
+- The real connection is tested on a throwaway GitHub machine, because a tunnel on a PC in use would take over its browsing.
+
+## 2026-12-25: Windows app, second round
+
+- **Lock:** a code kept on the PC, not on the server: the server has no customer login yet. The way out of a forgotten code is
+  removing the PC from the account, so there is no master code. Rejected: hiding from administrators; it does not work and looks like malware.
+- **Updates** are signed with a key of our own besides the code signature, so whoever controls the download address cannot install
+  anything. Each version has its own folder: replacing files in place would need the tunnel to stop, a gap in filtering.
+- **Asking around the tunnel** happens in the tunnel's process, the only one WireGuard's firewall lets out. Rejected: stopping the
+  tunnel for a moment to ask, which is a moment without filtering that somebody could cause on purpose.
+- **Home network:** one added rule in WireGuard's source. Rejected: routes of 0.0.0.0/1 and 128.0.0.0/1, which open the home network
+  but also switch off WireGuard's whole protection against traffic beside the tunnel.
+- **Installer:** Inno Setup only unpacks; the app installs itself, because updates need the same steps without a person.
+- **List of revoked certificates:** installed by the app. Ruled out first: that curl failed because only some addresses went through the
+  tunnel; it failed the same way with all of them. Not chosen: an address of the list inside every certificate, which needs a server release.
+
+## 2026-12-25: Android app
+
+- WireGuard's official Android library in the app's own process, with Android's "Always-on VPN" for restarts, not our own background service: Android gives a running VPN what it needs.
+- All apps go through the tunnel. Apps that refuse a person's certificate are not sent around the filter; which of them to open, if any, is a product decision.
+- The app's own calls accept the system's certificates and the one it joined with, not every certificate installed on the device.

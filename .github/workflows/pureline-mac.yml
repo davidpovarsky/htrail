@@ -1,0 +1,44 @@
+name: Pureline Mac
+
+on:
+  push:
+    paths: ["macapp/**", "iosapp/WireGuardIntegration/**", "Packages/PurelineWireGuard/**", "server/pureline-devices/**", ".github/workflows/pureline-mac.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      # Only this one: the other submodule is large and the Mac app does not use it.
+      - run: git submodule update --init --depth 1 Vendor/WireGuard
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 1.26.5
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          mkdir -p "$HOME/toolchains" && ln -s "$(go env GOROOT)" "$HOME/toolchains/go1.26.5" # where the project looks for it
+          brew install --quiet xcodegen
+          cd macapp && xcodegen generate -q
+          xcodebuild build-for-testing -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "platform=macOS,arch=arm64" CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= >build.txt 2>&1 \
+            || { grep -E "error:" build.txt | sort -u | head -30; tail -30 build.txt; exit 1; }
+      - name: Tests
+        run: |
+          cd macapp
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /dev/null -out "$RUNNER_TEMP/ca.pem" -days 2 -subj "/CN=Pureline test" 2>/dev/null
+          python3 -B Tests/join_service.py "$RUNNER_TEMP/ca.pem" & service=$!
+          for _ in $(seq 50); do [ -s /tmp/pureline-join-test.json ] && break; sleep 0.2; done
+          result=0
+          xcodebuild test-without-building -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "platform=macOS,arch=arm64" -testLanguage he >test.txt 2>&1 || result=$?
+          kill $service
+          grep -E "error:|✘|✔|Test run|failed|crash" test.txt | head -60
+          exit $result

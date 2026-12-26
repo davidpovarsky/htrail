@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The filter's own answer. This reserved address exists only inside the tunnel. -->
+    <domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">192.0.2.2</domain></domain-config>
+</network-security-config>

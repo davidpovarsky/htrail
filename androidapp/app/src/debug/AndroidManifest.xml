@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test builds only: lets Tests/check_live.sh work the app from a shell. -->
+        <receiver android:name=".AskReceiver" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

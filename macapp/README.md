@@ -13,6 +13,7 @@ Build: `xcodegen generate`, then the `Pureline` scheme (Apple silicon, macOS 14 
 The tunnel needs a build signed with the Network Extension permission; an unsigned build shows the screens only.
 Previews: launch arguments `-purelineConnectionPreview connected -purelinePreviewLevel high`.
 
+The tests run on GitHub's Mac (`.github/workflows/pureline-mac.yml`), unsigned.
 Tests against the real join service: start `Tests/join_service.py CERTIFICATE.pem` first, otherwise those are skipped.
 
 Signed test build: pass `CODE_SIGN_IDENTITY="Apple Development"` and the two profile names as `PURELINE_APP_PROFILE` and `PURELINE_TUNNEL_PROFILE`.
