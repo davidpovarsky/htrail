@@ -14,7 +14,7 @@ NAME = "20261226-v16-updates"
 PREV = B / "releases/20261225-v15-pages"
 REL = B / "releases" / NAME
 WORK = B / "modal-client/v16-updates-20261226"
-SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
+SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
          "downstream/http_input.py", "downstream/modal_pipe_worker.py"]

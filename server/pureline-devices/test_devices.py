@@ -2,6 +2,7 @@
 import base64
 import json
 import os
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -97,6 +98,74 @@ class RegistryTest(Case):
         self.assertEqual(levels.refresh(), set())
         levels.db.close()  # Windows cannot delete an open file
 
+    def test_upgrade_while_proxy_running_and_read_failure(self):
+        a, b = self.join(), self.join()
+        with self.r.write() as db:
+            db.execute("ALTER TABLE devices DROP COLUMN undecided")
+            db.execute("DROP TABLE person_app_choices")
+            db.execute("DROP TABLE device_app_choices")
+        levels = Levels(self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        self.assertEqual(levels.choices, {})
+        self.assertEqual(levels.get(a["address"]), "high")
+        upgraded = Registry(self.db)
+        self.assertEqual(len(upgraded.peers()), 2)
+        self.assertEqual(upgraded.read("SELECT undecided FROM devices"), [("today",), ("today",)])
+        self.assertEqual(levels.refresh(), set())
+        self.assertEqual(levels.undecided, {a["address"]: "today", b["address"]: "today"})
+        upgraded.set_device_choice(a["device"], "telegram", "block")
+        self.assertEqual(levels.refresh(), {a["address"]})
+        self.assertEqual(levels.choices, {a["address"]: {"telegram": "block"}})
+        upgraded.set_person_choice(self.person, "telegram", "open")
+        self.assertEqual(levels.refresh(), {a["address"], b["address"]})
+        self.assertEqual(levels.choices[a["address"]], {"telegram": "open"})
+        upgraded.set_person_choice(self.person, "telegram", None)
+        self.assertEqual(levels.refresh(), {a["address"], b["address"]})
+        with upgraded.write() as db:
+            db.execute("DROP TABLE device_app_choices")
+        with self.assertRaises(sqlite3.Error):
+            levels.refresh()
+        self.assertEqual(levels.choices, {a["address"]: {"telegram": "block"}})
+        Registry(self.db)
+        self.assertEqual(levels.refresh(), {a["address"]})
+
+    def test_blocked_start_survives_read_failure_and_restart(self):
+        a = self.join(app_choices=True)
+        b = self.join(app_choices=False)
+        levels = Levels(self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        starts = {a["address"]: "block", b["address"]: "today"}
+        self.assertEqual(levels.undecided, starts)
+        with self.r.write() as db:
+            db.execute("DROP TABLE person_app_choices")
+        with self.assertRaises(sqlite3.Error):
+            levels.refresh()
+        self.assertEqual(levels.undecided, starts)
+        cold = Levels(self.db)
+        with self.assertRaises(sqlite3.Error):
+            cold.refresh()
+        self.addCleanup(cold.db.close)
+        self.assertIsNone(cold.get(a["address"]))
+        Registry(self.db)
+        cold.refresh()
+        self.assertEqual(cold.undecided, starts)
+
+    def test_choices_belong_to_their_person_and_device(self):
+        a = self.join()
+        self.r.set_device_choice(a["device"], "signal", "block")
+        self.r.set_person_choice(self.person, "signal", "open")
+        self.refused("managed", self.r.set_device_choice, a["device"], "signal", None)
+        self.refused("unknown_app", self.r.set_person_choice, self.person, "missing", "block")
+        self.refused("bad_choice", self.r.set_person_choice, self.person, "signal", 1)
+        self.r.remove_device(a["device"])
+        self.assertEqual(self.r.read("SELECT * FROM device_app_choices"), [])
+        self.assertEqual(len(self.r.read("SELECT * FROM person_app_choices")), 1)
+        with self.r.write() as db:
+            db.execute("DELETE FROM people WHERE id=?", (self.person,))
+        self.assertEqual(self.r.read("SELECT * FROM person_app_choices"), [])
+
     def test_every_peer_gets_only_its_own_address(self):
         a = self.join()
         text = config("k", 1, self.r.peers())
@@ -136,6 +205,66 @@ class ServiceTest(Case):
         self.assertEqual(self.call("DELETE", "/v1/device", token=joined["token"])[0], 200)
         self.assertEqual(self.tunnel.peers, [])
         self.assertEqual(self.call("GET", "/v1/device", token=joined["token"])[0], 401)
+
+    def test_enrollment_capability_is_a_boolean_and_does_not_spend_a_bad_request(self):
+        body = self.body()
+        for bad in (None, 0, 1, "true", [], {}):
+            self.assertEqual(self.call("POST", "/v1/enroll", {**body, "app_choices": bad}),
+                             (400, {"error": "bad_request"}))
+        for value, expected in ((True, "block"), (False, "today")):
+            status, device = self.call("POST", "/v1/enroll", {**body, "app_choices": value})
+            self.assertEqual(status, 200)
+            token = device["token"]
+            settings = self.call("GET", "/v1/apps", token=token)[1]
+            self.assertEqual(settings["undecided"], expected)
+            self.assertTrue(all(a["choice"] is None and not a["managed"] for a in settings["apps"]))
+            self.assertNotIn("undecided", self.call("GET", "/v1/device", token=token)[1])
+            for choice in ("open", None):
+                self.assertEqual(self.call("PUT", "/v1/apps/telegram", {"choice": choice}, token)[0], 200)
+                settings = self.call("GET", "/v1/apps", token=token)[1]
+                self.assertEqual(settings["undecided"], expected)
+                self.assertEqual(next(a["choice"] for a in settings["apps"] if a["id"] == "telegram"), choice)
+            body = self.body()
+
+    def test_apps_are_private_and_managed(self):
+        a, b = [self.call("POST", "/v1/enroll", self.body())[1] for _ in range(2)]
+        path = "/v1/apps/telegram"
+
+        def app(device):
+            status, body = self.call("GET", "/v1/apps", token=device["token"])
+            self.assertEqual(status, 200)
+            self.assertEqual(body["undecided"], "today")
+            rows = body["apps"]
+            self.assertEqual(len(rows), len({r["id"] for r in rows}))
+            return next(r for r in rows if r["id"] == "telegram")
+
+        def put(choice):
+            return self.call("PUT", path, {"choice": choice}, a["token"])
+
+        self.assertEqual(self.call("GET", "/v1/apps")[0], 401)
+        self.assertEqual(self.call("PUT", path, {"choice": "open"}, "x" * 43)[0], 401)
+        self.assertEqual(self.call("DELETE", "/v1/apps", token=a["token"])[0], 404)
+        self.assertEqual(self.call("PUT", "/v1/apps/missing", {"choice": "open"}, a["token"])[0], 404)
+        for bad in ({}, {"choice": False}, {"choice": []}, {"choice": "allow"},
+                    {"choice": "open", "device": b["device"]}):
+            self.assertEqual(self.call("PUT", path, bad, a["token"])[0], 400)
+        self.assertEqual(app(a), {"id": "telegram", "name": {"he": "טלגרם", "en": "Telegram"},
+                                  "group": "messaging", "managed": False, "choice": None})
+        self.assertEqual(put("open")[0], 200)
+        self.assertEqual(app(a)["choice"], "open")
+        self.assertIsNone(app(b)["choice"])
+        self.r.set_person_choice(self.person, "telegram", "block")
+        for device in (a, b):
+            self.assertEqual(app(device)["choice"], "block")
+            self.assertTrue(app(device)["managed"])
+        for choice in ("block", "open", None):
+            self.assertEqual(put(choice), (409, {"error": "managed"}))
+        self.r.set_person_choice(self.person, "telegram", None)
+        self.assertEqual(app(a)["choice"], "open")
+        self.assertEqual(put("block")[0], 200)
+        self.assertEqual(put(None)[0], 200)
+        self.assertIsNone(app(a)["choice"])
+        self.assertNotIn("apps", self.call("GET", "/v1/device", token=a["token"])[1])
 
     def test_failed_tunnel_leaves_no_device(self):
         self.tunnel.broken = True

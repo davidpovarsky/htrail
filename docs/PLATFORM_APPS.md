@@ -8,6 +8,8 @@ Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxa
 1. The person types a one-time code: 10 letters and digits, valid 15 minutes. Remove spaces and hyphens, make it upper case.
 2. The app makes a WireGuard key pair. The private key never leaves the device.
 3. `POST {join address}/v1/enroll` with JSON `code`, `public_key`, `name` (up to 60 characters), `platform` (`macos`, `windows`, `linux`, `android`, `ios`).
+   Apps with a screen for choosing which apps to open send `"app_choices": true`. Older clients can omit it.
+   If supplied, it must be a JSON boolean. Any other value returns 400 `bad_request` without spending the code.
    Only HTTPS. Current test address: `https://pureline-130-110-238-163.nip.io`; keep it in one build setting.
 4. The answer: `address`, `token`, `dns`, `endpoint`, `server_public_key`, `allowed_ips`, `certificate` (PEM). 400 with `error: bad_code` means a wrong or old code.
 5. Tunnel: address `/32`, MTU 1280, keepalive 25, all `allowed_ips`. IPv6 goes in too and stops there, so it cannot go around the filter.
@@ -21,6 +23,38 @@ Keep the private key and the token in the system's protected storage, never in a
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
 - Leaving: `DELETE /v1/device` first, then disconnect, remove the certificate and forget everything.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
+
+## Apps that cannot be filtered
+
+Use the same HTTPS address and bearer token as for `/v1/device`. These choices apply to the signed-in device's
+tunnel address. They cover the listed network services wherever they are used, including in a browser. The server
+cannot identify the program that made a connection.
+
+- `GET /v1/apps` returns an object with `undecided` (`"block"` or `"today"`) and an `apps` array.
+  Each item has a stable `id`, `name` with `he` and `en`, `group`, optional `ios` and
+  `android` arrays of verified identifiers, the effective `choice` (`"block"`, `"open"` or null) and `managed`.
+- Show all entries, even without an identifier. List null choices under “needs a choice”. A managed row is read-only.
+  For a null choice, apply the device's `undecided` setting. Only devices enrolled with `"app_choices": true` start
+  with `block`. False, omission and existing enrollments keep `today` (the original compatibility rules).
+  Updating an app after enrollment does not change the default. Imported WireGuard connections keep the original rules.
+- `PUT /v1/apps/{id}` takes exactly `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}` and returns the saved
+  choice. Null restores this device's default. A person's setting wins on every device and leaves device settings
+  intact. Refresh after 409 `managed` or 404 `unknown_app`. A bad choice returns 400. Handle 401 as for `/v1/device`.
+- At level `high`, an explicit or default block refuses unreadable connections and keeps adaptive
+  destinations under inspection even after certificate failures. A browser that accepts the certificate still works.
+  Open allows an adaptive destination through without waiting for failures. It still needs the reviewed name,
+  port and current address binding. Other web pages stay filtered. Denied destinations stay denied.
+- Raw chat and mail have no reliable app name. Their rules apply only to the listed addresses and ports. If two
+  providers share one such address and port, blocking either stops that stream for both until the addresses separate.
+  Gmail, Outlook and the other mail entries control mail protocols, not webmail. Telegram includes its listed networks.
+- An effective change ends that device's existing connections. Level `none` still passes traffic without inspection
+  and `blocked` still refuses it. App choices do not change the level or the health check.
+
+**Always on** means the existing system policy still applies. Apple activation, push and system services, Windows
+Update, shared sign-in (including Google, Microsoft, OpenAI and government login), shared Google backends,
+Stripe, Sentry and other shared infrastructure have no switch. This does not open denied services such as Private
+Relay. Gemini covers its own site only. The Facebook API is also used by other Meta clients, the ChatGPT switch
+includes the OpenAI API, and switching a bank domain affects all clients of that domain.
 
 ## The sentence on screen
 

@@ -62,7 +62,7 @@ class PurelineDevices:
 
     @staticmethod
     def disconnect(addresses):
-        """Open connections keep the old level, so a stricter one must end them."""
+        """Open connections keep the old level and app choices."""
         server = ctx.master.addons.get("proxyserver")
         for handler in list(server.connections.values()) if server else ():
             client = handler.client
@@ -85,6 +85,9 @@ class PurelineDevices:
                 or not allowed_target(top.context.server.address)):
             client.error = "refused by device policy"
             return
+        if level == "high":
+            client.pureline_app_choices = self.levels.choices.get(client.peername[0], {})
+            client.pureline_block_undecided = self.levels.undecided[client.peername[0]] != "today"
         if level == "none" and top.context.server.address not in (TUNNEL_DNS, HEALTH):
             # Without filtering there is no reason to open this person's encryption.
             layer = TCPLayer if client.transport_protocol == "tcp" else UDPLayer
