@@ -353,3 +353,17 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected:** the usual whole-matrix 8-bit model. On 150 real crops it changed about one decision in five; 8 bits in small blocks is the replacement.
 - **Lock:** a code on the device, with the Windows rules. On an ordinary phone Settings can still stop the VPN; only a phone managed from the start holds.
 - The app's calls to the join service now always go outside the tunnel, so the exception for the filter's own certificate was removed.
+## 2026-12-25: Linux app (linuxapp/, Fedora and GNOME)
+
+- **Choice:** one WireGuard connection that belongs to NetworkManager, reached over its own D-Bus interface. It keeps the key in a file
+  only the system can read, routes everything (IPv6 too) and all name lookups into the tunnel, and brings it back after a restart, so
+  there is no background service of ours. Python with GTK 4 and libadwaita, like the other GNOME bases; a small RPM without compiled code.
+- **For the whole computer, not per user.** Rejected: a connection only for the user who joined; it ends when that user signs out and
+  leaves the next one unfiltered without a word. Another user who opens the app is told that the computer is already connected, not "on".
+- **The certificate** goes into the system's trust store for websites only, through a small helper that asks for the administrator's
+  password each time. The state shown is read from what programs really trust, not from what we asked for.
+- **A restart turns filtering on again** even if it was turned off before; NetworkManager remembers a manual stop only until then.
+- **Not covered:** browsers with a certificate store of their own (Chrome, and browsers installed from Flathub) were not tested.
+- **Asked beside the tunnel:** whether the level changed or the computer was removed, because a blocked or removed one gets no answer through
+  it. The request is tied to an ordinary network card; the server's last address is kept, since names cannot be looked up then either.
+- **The filter's name server and health address have routes of their own,** because on a home network of 10.0.0.x the nearer route would win.

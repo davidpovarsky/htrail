@@ -1,0 +1,311 @@
+"""The installed package against the real parts of a Fedora system: NetworkManager, the certificate store, the keyring.
+
+Only inside a throwaway container with its own network (tests/run_system.sh): it takes over the whole connection and
+changes which certificates are trusted. With a join code it also makes one real connection to the live server and leaves.
+Prints one line of JSON; without a code only the parts that need no server are checked.
+"""
+import json
+import os
+import ssl
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+if not Path("/run/.containerenv").exists():
+    sys.exit("Only inside the throwaway container.")
+sys.path.insert(0, "/usr/share/pureline")
+from pureline import Problem, health, network, sentence
+from pureline.certificate import HELPER, Certificates
+from pureline.device import Device
+from pureline.join import Joined, JoinService, new_keys
+from pureline.vault import Keyring
+
+PAGE = "https://en.wikipedia.org/wiki/Torah"
+PICTURE = ("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/"
+           "250px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg")
+results, STARTED = {}, time.monotonic()
+
+
+def run(*command, given=None):
+    done = subprocess.run(command, input=given, capture_output=True, text=True)
+    return done.stdout + (done.stderr if done.returncode else "")
+
+
+def get(address):
+    return run("curl", "-sS", "--max-time", "20", "-o", "/dev/null", "-w", "%{http_code} %header{x-local-image-filter}", address).strip()
+
+
+def check(name, value, seen=""):
+    results[name] = bool(value)
+    print(f"{time.monotonic() - STARTED:5.1f}s {name} {'ok' if value else 'FAILED'}", file=sys.stderr, flush=True)
+    if not value:
+        print(f"{name}: {str(seen)[:600]}", file=sys.stderr)
+
+
+def key_file():
+    return Path("/etc/NetworkManager/system-connections/Pureline.nmconnection")
+
+
+def through_tunnel(address):
+    return f"dev {network.INTERFACE} " in run("ip", "route", "get", address)
+
+
+def certificate_store():
+    folder = Path("/tmp/certificate")
+    folder.mkdir()
+    for name, extra in (("root", []), ("leaf", ["-addext", "basicConstraints=critical,CA:FALSE"])):
+        run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=Test {name}", "-days", "2", "-addext", "subjectAltName=IP:203.0.113.9",
+            "-keyout", str(folder / (name + ".key")), "-out", str(folder / name), *extra)
+    pem, store = (folder / "root").read_text(), Certificates(command=(HELPER,))
+    before = store.bundle.read_text()
+    store.trust(pem)
+    check("certificate_trusted", store.trusted(pem))
+    lists = {kind: "# Pureline\n" in (store.bundle.parent / f"{kind}-ca-bundle.pem").read_text() for kind in ("tls", "email", "objsign")}
+    check("certificate_for_websites_only", lists == {"tls": True, "email": False, "objsign": False}, lists)
+    store.remove(pem)
+    check("certificate_removed", not store.trusted(pem) and store.bundle.read_text() == before)
+    for bad in ((folder / "leaf").read_text(), pem + pem, "", (folder / "root.key").read_text(), pem + "x" * 20000):
+        check("helper_refuses", results.get("helper_refuses", True) and subprocess.run([HELPER, "add"], input=bad, text=True,
+              capture_output=True).returncode != 0 and not Path("/etc/pki/ca-trust/source/pureline.pem").exists(), bad[:40])
+
+
+def tunnel_without_server():
+    # A peer with our own public key would be ignored, so it gets another one.
+    net, (private, _), (_, public) = network.Network(), new_keys(), new_keys()
+    net.install(Joined("10.64.0.9", "t", "10.0.0.53", "192.0.2.1:51822", public, "", ("0.0.0.0/0", "::/0")), private)
+    time.sleep(1)
+    check("does_not_start_by_itself", net.state() == "stopped")
+    check("key_only_for_system", key_file().stat().st_mode & 0o77 == 0 and key_file().stat().st_uid == 0)
+    for command in ("ip link add home type dummy", "ip addr add 10.0.0.77/24 dev home", "ip link set home up"):
+        run(*command.split())  # a home network with the numbers that the filter's name server uses
+    before = run("ip", "route", "get", "1.1.1.1")
+    net.start()
+    check("tunnel_up", net.state() == "running")
+    check("ipv4_through_tunnel", through_tunnel("1.1.1.1"), run("ip", "route", "get", "1.1.1.1"))
+    check("ipv6_through_tunnel", through_tunnel("2606:4700::1111"), run("ip", "-6", "route", "get", "2606:4700::1111"))
+    check("home_network_does_not_take_names", through_tunnel("10.0.0.53") and through_tunnel("192.0.2.2")
+          and "dev home " in run("ip", "route", "get", "10.0.0.9"), run("ip", "route", "get", "10.0.0.53"))
+    shown = run("wg", "show", network.INTERFACE)
+    check("tunnel_settings", "persistent keepalive: every 25 seconds" in shown and "0.0.0.0/0, ::/0, 10.0.0.53/32, 192.0.2.2/32" in shown and
+          "mtu 1280" in run("ip", "link", "show", network.INTERFACE), shown.replace(public, ""))
+    names = run("resolvectl", "status", network.INTERFACE)
+    check("names_through_tunnel", "DNS Servers: 10.0.0.53" in names and "DNS Domain: ~." in names and "+DefaultRoute" in names, names)
+    started = time.monotonic()
+    check("silence_is_not_on", health.ready() is False and time.monotonic() - started < 9)
+    net.stop()
+    check("tunnel_down", net.state() == "stopped" and run("ip", "route", "get", "1.1.1.1") == before)
+    net.remove()
+    run("ip", "link", "del", "home")
+    check("connection_removed", not net.exists() and not key_file().exists())
+
+
+# Stands in for the filter's own answer, at its own address, on the far side of a real tunnel.
+FAR = """
+import http.server, json, sys, time, urllib.parse
+class Answer(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *_): pass
+    def do_GET(self):
+        nonce = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("nonce", [""])[0]
+        data = json.dumps({"schema": 1, "nonce": nonce, "ready": True, "runtime_manifest": "0" * 64,
+                           "timestamp": int(time.time()), "coverage": {"ipv4": "filtered", "ipv6": "blocked"}}).encode()
+        self.send_response(200); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(data)
+http.server.HTTPServer(("192.0.2.2", 80), Answer).serve_forever()
+"""
+
+
+# The join service as the internet sees it, not through the tunnel.
+ACCOUNT = """
+import http.server, json, pathlib, ssl
+class Answer(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *_): pass
+    def do_GET(self):
+        level = pathlib.Path("/tmp/level").read_text()
+        data = json.dumps({"person": "Test", "level": level}).encode()
+        self.send_response(401 if level == "removed" else 200)
+        self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+server = http.server.HTTPServer(("203.0.113.9", 443), Answer)
+context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+context.load_cert_chain("/tmp/certificate/root", "/tmp/certificate/root.key")
+server.socket = context.wrap_socket(server.socket, server_side=True)
+server.serve_forever()
+"""
+
+
+def news_around_the_tunnel(device, service):
+    """The far side drops this computer, as the live server does with a blocked or removed one."""
+    for command in ("FAR ip addr add 203.0.113.9/32 dev lo", "ip route add default via 198.51.100.2 dev far0 metric 1"):
+        run(*command.replace("FAR", "nsenter --net=/run/netns/far").split())
+    account = subprocess.Popen(["nsenter", "--net=/run/netns/far", sys.executable, "-c", ACCOUNT])
+    peer = run("nsenter", "--net=/run/netns/far", "wg", "show", "wgfar", "peers").strip()
+    run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "remove")
+    time.sleep(1)
+    ordinary, device.service = device.service, lambda: JoinService("https://203.0.113.9")
+    try:
+        check("around_needed", through_tunnel("203.0.113.9") and "200" not in run(
+            "curl", "-sS", "--max-time", "3", "-o", "/dev/null", "-w", "%{http_code}", "https://203.0.113.9/v1/device"))
+        for level in ("blocked", "high", "removed"):
+            Path("/tmp/level").write_text(level)
+            device.level_read = float("-inf")
+            device.refresh()
+            check(f"around_hears_{level}", device.state().removed if level == "removed" else device.state().level == level, device.state())
+    finally:
+        account.kill()
+        device.service, device.removed = ordinary, False
+        run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "allowed-ips", "10.64.0.9/32")
+        run("ip", "route", "del", "default", "via", "198.51.100.2", "dev", "far0", "metric", "1")
+
+
+def tunnel_with_a_server_here():
+    """Joins a stand-in service and sees the state follow a real tunnel, with the real keyring."""
+    private, public = new_keys()
+    Path("/tmp/far.key").write_text(private)
+    for command in ("ip netns add far", "ip link add far0 type veth peer name far1 netns far", "ip addr add 198.51.100.1/30 dev far0",
+                    "ip link set far0 up", "FAR ip addr add 198.51.100.2/30 dev far1", "FAR ip link set far1 up",
+                    "FAR ip link set lo up", "FAR ip link add wgfar type wireguard",
+                    "FAR wg set wgfar listen-port 51822 private-key /tmp/far.key",
+                    "FAR ip addr add 192.0.2.2/32 dev wgfar", "FAR ip link set wgfar up", "FAR ip route add 10.64.0.0/16 dev wgfar"):
+        # Not "ip -n": it also mounts /sys, which a container may not do.
+        run(*command.replace("FAR", "nsenter --net=/run/netns/far").split())
+    far = subprocess.Popen(["nsenter", "--net=/run/netns/far", sys.executable, "-c", FAR])
+    pem = Path("/tmp/certificate/root").read_text()
+
+    class Service:
+        level, gone, reachable = "high", False, True
+
+        def join(self, code, key, name):
+            run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
+            return Joined("10.64.0.9", "token", "10.0.0.53", "198.51.100.2:51822", public, pem, ("0.0.0.0/0", "::/0"))
+
+        def read(self, token, around=None):
+            return "Test", self.level
+
+        def address(self):
+            return "203.0.113.9"
+
+        def leave(self, token):
+            # Like the live server: the peer goes first, so an answer through the tunnel would be lost.
+            peer = run("nsenter", "--net=/run/netns/far", "wg", "show", "wgfar", "peers").strip()
+            if self.reachable:
+                run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", peer, "remove")
+            if through_tunnel("1.1.1.1") or not self.reachable:
+                raise Problem("join.unreachable")
+            self.gone = True
+
+    service, net, store = Service(), network.Network(), Certificates(command=(HELPER,))
+    device = Device(net, store, Keyring(), lambda: service, health.ready)
+    device.join("x", "x")
+    check("local_joined", device.state().joined, device.state().error)
+    if not device.state().joined:
+        return far.kill()
+    check("local_kept_in_keyring", Keyring().load() == device.member and Keyring().load() is not None)
+    device.turn_on()
+    check("local_asks_for_approval", wait_for(device, "status.approval"))
+    device.trust()
+    check("local_on", wait_for(device, "status.on"))
+    service.level, device.level_read = "blocked", float("-inf")
+    check("local_level_changes", wait_for(device, "status.blocked"))
+    service.level, device.level_read = "high", float("-inf")
+    check("local_on_again", wait_for(device, "status.on"))
+    news_around_the_tunnel(device, service)
+    device.level_read = float("-inf")
+    check("local_on_after_news", wait_for(device, "status.on"))
+    service.reachable = False
+    device.leave()
+    check("local_failed_leave_filters_again", device.state().joined and wait_for(device, "status.on"), device.state().error)
+    service.reachable = True
+    far.kill()
+    device.refresh()
+    check("local_not_on_without_an_answer", device.state().phase != "on")
+    device.leave()
+    check("local_left", service.gone and not device.state().joined and not net.exists() and not store.trusted(pem)
+          and Keyring().load() is None, device.state().error)
+
+
+def app_opens():
+    """The installed program itself, on a screen that nobody sees."""
+    seen = run("env", "GSK_RENDERER=cairo", "LANG=he_IL.UTF-8", "xvfb-run", "-a", "timeout", "20", sys.executable, "-B", "-c", """
+import sys; sys.path.insert(0, "/usr/share/pureline")
+from pureline.main import App, GLib
+app = App()
+GLib.timeout_add_seconds(5, lambda: (print("shown", app.window.shown), print("asks", app.window.entry.get_visible()), app.quit()) and False)
+app.run([])
+import os; sys.stdout.flush(); os._exit(0)""")
+    check("app_opens", "shown State(joined=False" in seen and "error=None" in seen and "asks True" in seen, seen)
+
+
+def wait_for(device, key):
+    for _ in range(12):
+        device.refresh()
+        if sentence.sentence(device.state())[0] == key:
+            return True
+        time.sleep(2)
+    print(device.state().phase, device.state().error, file=sys.stderr)
+    return False
+
+
+def live(code):
+    net, store = network.Network(), Certificates(command=(HELPER,))
+    device = Device(net, store, Keyring(), JoinService, health.ready)
+    direct = get(PICTURE)
+    try:
+        device.join(code, "Linux check")
+        state = device.state()
+        check("joined", state.joined and state.level == "high" and not state.error, state.error)
+        if not state.joined:
+            return
+        token = device.member.token
+        check("kept_in_keyring", Device(net, store, Keyring(), JoinService, health.ready).state().joined)
+        device.turn_on()
+        check("asks_for_approval", wait_for(device, "status.approval"))
+        check("not_trusted_yet", not get(PAGE).startswith("200"))
+        device.trust()
+        check("on", wait_for(device, "status.on"))
+        check("page", get(PAGE).startswith("200"), get(PAGE))
+        seen = get(PICTURE)
+        check("picture_blurred", seen == "200 blur", seen)
+        check("ipv6_stopped", not run("curl", "-6sS", "--max-time", "4", "-o", "/dev/null", "-w", "%{http_code}", PAGE).startswith("200"))
+        device.level_read = float("-inf")
+        try:
+            check("level_through_tunnel", JoinService().read(token)[1] == "high")
+        except Exception as error:
+            check("level_through_tunnel", False, error)
+        device.turn_off()
+        check("off", device.state().phase == "off")
+        check("direct_when_off", get(PICTURE) == direct, get(PICTURE))
+        device.turn_on()
+        check("on_again", wait_for(device, "status.on"))
+        pem = device.member.certificate
+        device.leave()
+        check("left_while_on", not device.state().joined and not device.state().error, device.state().error)
+        if device.member is not None:
+            device.turn_off()
+            device.leave()
+            check("left_after_off", not device.state().joined, device.state().error)
+        check("nothing_left", not net.exists() and not store.trusted(pem) and Keyring().load() is None)
+        try:
+            JoinService().read(token)
+            check("server_forgot", False)
+        except Exception as error:
+            check("server_forgot", getattr(error, "key", "") == "join.removed", error)
+        check("direct_after_leaving", get(PICTURE) == direct)
+    finally:
+        if device.member is not None:
+            device.turn_off()
+            device.leave()
+
+
+if __name__ == "__main__":
+    try:
+        app_opens()
+        certificate_store()
+        tunnel_without_server()
+        tunnel_with_a_server_here()
+        if code := os.environ.get("CODE"):
+            live(code)
+    except Exception as error:
+        results["error"] = f"{type(error).__name__} {getattr(error, 'key', '')}"
+        raise
+    finally:
+        print(json.dumps(results))
+    sys.exit(0 if all(v is True for v in results.values()) else 1)

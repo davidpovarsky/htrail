@@ -1,0 +1,45 @@
+#!/usr/bin/python3 -I
+"""Runs as the system administrator after the person's approval (pkexec). `add` trusts the one certificate
+given on standard input, for websites only; `remove` takes away that one. Nothing else can be changed here."""
+import os
+import subprocess
+import sys
+
+PLACE = "/etc/pki/ca-trust/source/pureline.pem"
+BEGIN, END = "-----BEGIN CERTIFICATE-----", "-----END CERTIFICATE-----"
+
+
+def openssl(*arguments, given):
+    done = subprocess.run(["/usr/bin/openssl", "x509", *arguments], input=given, capture_output=True, text=True)
+    if done.returncode:
+        sys.exit("pureline: not a certificate")
+    return done.stdout
+
+
+def add():
+    given = sys.stdin.read(16385)
+    if len(given) > 16384 or given.count("-----BEGIN") != 1 or not given.strip().startswith(BEGIN) or not given.strip().endswith(END):
+        sys.exit("pureline: exactly one certificate is expected")
+    if "CA:TRUE" not in openssl("-noout", "-ext", "basicConstraints", given=given):
+        sys.exit("pureline: this certificate cannot vouch for websites")
+    # Only for websites: it must not vouch for software or mail.
+    trusted = openssl("-trustout", "-addtrust", "serverAuth", "-setalias", "Pureline", given=given)
+    new = PLACE + ".new"
+    with open(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644), "w") as file:
+        file.write(trusted)
+    os.replace(new, PLACE)
+
+
+def remove():
+    try:
+        os.unlink(PLACE)
+    except FileNotFoundError:
+        pass
+
+
+actions = {"add": add, "remove": remove}
+if len(sys.argv) != 2 or sys.argv[1] not in actions:
+    sys.exit("pureline-certificate add | remove")
+os.umask(0o022)
+actions[sys.argv[1]]()
+sys.exit(subprocess.run(["/usr/bin/update-ca-trust"]).returncode)

@@ -1,0 +1,7 @@
+# A Fedora system without a screen of its own, for the tests. Build: podman build -t pureline-test tests
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf -y -q --setopt=install_weak_deps=False --nodocs install \
+      systemd systemd-resolved NetworkManager polkit openssl ca-certificates python3-gobject gobject-introspection gtk4 libadwaita \
+      libsecret gnome-keyring rpm-build python3-devel desktop-file-utils python3-pytest xorg-x11-server-Xvfb dbus-daemon \
+      wireguard-tools iproute curl procps-ng adwaita-icon-theme google-noto-sans-hebrew-vf-fonts glibc-langpack-he \
+    && dnf clean all -q
