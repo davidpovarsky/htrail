@@ -11,7 +11,7 @@ targets:
     dependencies:REPLACE:
       - package: WireGuardKit
         product: WireGuardKit
-      - target: WireGuardGoBridge
+      - target: TunnelEngine
       - package: HTTrail
         product: HTTrailCore
       - target: EmbeddedImageFilter

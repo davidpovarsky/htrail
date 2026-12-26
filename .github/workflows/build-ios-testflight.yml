@@ -19,6 +19,11 @@ on:
         description: Validate and upload the exported IPA to App Store Connect/TestFlight
         type: boolean
         default: true
+      mac_runner:
+        description: macos-26-intel is the fallback when GitHub has no Apple silicon Mac free
+        type: choice
+        options: [macos-latest, macos-26-intel]
+        default: macos-latest
 
 permissions:
   actions: read
@@ -29,8 +34,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # PyTorch has no Intel Mac build and a Linux conversion rounds differently, so an
+  # Intel run takes the weight file from the signed build of run 48698061406 (kept
+  # until 2027-01-10). It is used only if it matches the frozen SHA-256.
+  models:
+    if: ${{ inputs.mac_runner == 'macos-26-intel' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: HTTrail-signed-ipa-1001
+          run-id: 48698061406
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/signed
+      - name: Take the qualified weight file and compose the exact models
+        run: |
+          set -Eeuo pipefail
+          expected=aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9
+          ipa="$(find "$RUNNER_TEMP/signed" -name '*.ipa' -print -quit)"
+          unzip -q "$ipa" '*/weight.bin' -d "$RUNNER_TEMP/ipa"
+          find "$RUNNER_TEMP/ipa" -name weight.bin -exec sha256sum {} + | tee "$RUNNER_TEMP/weights.txt"
+          weight="$(sed -n "s/^$expected  //p" "$RUNNER_TEMP/weights.txt" | head -1)"
+          test -n "$weight"
+          target="$RUNNER_TEMP/converted/MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights"
+          mkdir -p "$target"
+          cp "$weight" "$target/weight.bin"
+          python3 scripts/compose_qualified_mobileclip_source.py \
+            --converted-models "$RUNNER_TEMP/converted" --output-models "$RUNNER_TEMP/qualified-mobileclip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-mobileclip
+          path: ${{ runner.temp }}/qualified-mobileclip
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
   build-and-distribute:
-    runs-on: macos-latest
+    needs: models
+    if: ${{ !cancelled() && (needs.models.result == 'success' || needs.models.result == 'skipped') }}
+    runs-on: ${{ inputs.mac_runner }}
     timeout-minutes: 240
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -64,23 +108,9 @@ jobs:
       - name: Verify pinned classifier source
         run: test "$(git -C Vendor/AI-Image-Classifier rev-parse HEAD)" = "5291eedb9b46fa978e36ccec4f5504b017afe809"
 
-      - name: Set up pinned WireGuard Go
-        uses: actions/setup-go@v6
-        with:
-          go-version: '1.26.5'
-          cache: false
-
-      - name: Expose pinned Go to Xcode
-        shell: bash
-        run: |
-          go_root="$(go env GOROOT)"
-          test "$(go env GOVERSION)" = 'go1.26.5'
-          # project.yml passes this absolute path to --go, independent of Xcode's PATH.
-          bridge_root="$HOME/toolchains/go1.26.5"
-          mkdir -p "$HOME/toolchains"
-          test -e "$bridge_root" || ln -s "$go_root" "$bridge_root"
-          test "$(PATH=/usr/bin:/bin "$bridge_root/bin/go" env GOVERSION)" = 'go1.26.5'
-          PATH=/usr/bin:/bin "$bridge_root/bin/go" version
+      - name: Set up Rust for the tunnel engine
+        working-directory: Packages/PurelineTunnelEngine
+        run: rustup toolchain install
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -236,10 +266,18 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
+      - name: Download the qualified models
+        if: ${{ inputs.mac_runner == 'macos-26-intel' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: qualified-mobileclip
+          path: ${{ runner.temp }}/qualified-mobileclip
+
       - name: Prepare verified image-filter models
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          PURELINE_QUALIFIED_MOBILECLIP_MODELS: ${{ inputs.mac_runner == 'macos-26-intel' && format('{0}/qualified-mobileclip', runner.temp) || '' }}
         run: |
           chmod +x scripts/prepare_image_filter_models.sh
           scripts/prepare_image_filter_models.sh

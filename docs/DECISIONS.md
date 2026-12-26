@@ -286,3 +286,32 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Limits:** a very busy device still has one core. The video judge and its places are shared by all.
 - **Before a release:** services for the further processes, release scripts that know them, and the owner's yes. The live
   server has 2 cores that are already busy, so it gains only on a server with more cores.
+## 2026-12-25: The opening: one line closes the shield
+
+- **What:** On a full launch one line comes down both sides of the shield, closes, and the check mark is drawn in it.
+  0.9 s, with the launch screen in the same colour. A tap skips it. With Reduce Motion the finished picture only fades
+  in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pureline.swift`, two lines in
+  `HTTrailiOSApp`.
+
+## 2026-12-26: The iPad and Mac tunnel runs on GotaTun instead of the wireguard-go of 2023
+
+- **Why:** Owner request: maintained and fully current infrastructure instead of the old engine. WireGuard's own Apple
+  code had no change on its main branch since February 2023 and pulls a wireguard-go of that month.
+- **Choice:** GotaTun 0.11.0 (December 2026, MPL-2.0). It is in active development at Mullvad, was audited in February
+  2026, and carries Mullvad's own iOS app since version 2026.7.
+- **WireGuardKit's Swift code stays.** It sets up the network, follows changes of network and translates addresses on
+  IPv6-only networks. No maintained replacement with a suitable license was found. `Packages/PurelineTunnelEngine` offers
+  it the same C functions as before.
+- **Rejected:** only updating wireguard-go under the old code (current, but nobody maintains the Apple side of it);
+  Partout (GPL or a paid license); AmneziaWG (brings Xray and many more dependencies); Mullvad's own wireguard-go fork
+  (they left it for GotaTun); copying Mullvad's iOS code (GPL).
+- **Kept on purpose:** a change of network keeps the session and the counters; a lost socket is replaced, never fatal.

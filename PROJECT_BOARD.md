@@ -2,6 +2,19 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## New tunnel engine — 26 December 2026
+
+Branch `feature/pureline-gotatun-20261226` runs the iPad and Mac tunnel on GotaTun (`Packages/PurelineTunnelEngine`, reasons in `docs/DECISIONS.md`).
+
+- [x] Engine tests pass on Linux and on a Mac; the Mac app and the iPad tunnel build with it, and the Mac app's tests pass.
+- [x] Against wireguard-go of October 2026 in separate Linux networks: change of network during a download, 12 s and 285 s outages, off and on again.
+- [ ] Try it on a real iPad: Wi-Fi to cellular and back, a night of sleep, battery, and a network that has only IPv6. GotaTun's timers wake four times a second; Mullvad suspends the engine while the device sleeps, which this app does not do.
+- [ ] A Mac that builds the apps needs rustup now, and no longer needs Go.
+- GitHub had no free Apple silicon Macs that evening. `macos-26-intel` started at once and builds the arm64 apps too, but cannot run their tests.
+- [x] TestFlight build 1301 (504a7a20, 26 December 2026) carries the new engine.
+- [ ] Build 1301 has no screen check: it was built with Xcode 26.6, and without the iOS 27 SDK `canImport(ScreenCaptureKit)` is false, so the feature drops out without an error. `macos-latest` has the same Xcode. Build the next one with Xcode 27, and let the TestFlight workflow stop when that SDK is missing.
+- [ ] The Intel fallback in the TestFlight workflow takes its model weights from an artifact that expires on 10 January 2027.
+
 ## Screen check prototype — 24 December 2026
 
 Branch `feature/pureline-screen-check-20261224` checks the screen itself (ScreenCaptureKit, iOS 27) so apps that reject the certificate are also covered. It classifies on the device with the active filter policy and measures decision time and battery use.
