@@ -258,3 +258,15 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - mitmproxy 12.2.3 declares Brotli <=1.2.0 but works with 1.2.1. An ordinary reinstall would bring the old decoder back;
   the `brotli_decoder` test then fails.
 - **Rejected for this urgent fix:** mitmproxy 12.3.2, which asks for 1.2.1 itself, because it changes far more than the decoder.
+
+## 2026-12-26: Release v16 is live: Pillow 13, and Windows' numbered update servers
+
+- **Live** since 20:06 UTC as `20261226-v16-updates`, with the engine app `pureline-siglip2-private-t4-updates-20261226`.
+  Going back needs `20261225-v15-pages`, its engine app, `.venv-20261226` and `video-gate/venv-1`.
+- **Pillow 13** in the proxy, the video service and the engine, which opens every picture itself. It decodes the same, but
+  shrinks pictures very slightly differently: of 2,148 pictures 3 decisions changed, all from shown to blurred.
+- The engine's library list is `server/pureline-siglip2/requirements-gpu.lock`; before, it was only on the server.
+- **Windows Update** also uses numbered servers (`tas02`). Everything under `cws.update.microsoft.com` and
+  `sls.update.microsoft.com` passes unopened, and the known ones are also named, so that their addresses are ready in advance.
+- **Rejected:** a family rule alone, because the first connection to a name nobody looked up before fails.
+- The engine sleeps after 45 seconds without pictures and needs about 10 seconds to wake up. Not changed here.
