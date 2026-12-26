@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: All systems on one branch
+
+Area: the whole repository; branch `feature/pureline-unified-20261226`.
+
+- **Was:** the server, iPad and Mac, Windows, Android and Linux work sat on separate branches.
+- **Changed:** they are merged here, with the full history of each: `parts` (server v16 and the division between
+  processes), `gotatun` (which already held the opening), `windows-complete`, `android-complete` and `linux`.
+- **Why:** a change that touches every system needs one base.
+- **Conflicts, documentation only:** `docs/DECISIONS.md` keeps every entry of all branches. `docs/PLATFORM_APPS.md` keeps
+  the Windows notes, and Android's newer text about a removed device instead of the older "Known gap".
+- **Must not break:** work done before this file existed has no entry here. Read `docs/DECISIONS.md` and the system's own
+  README before changing it.
+
 ## 2026-12-26: Devices divided between several proxy processes (NOT live)
 
 Area: `server/pureline-devices/tunnel.py`, `server/pureline-relay-recovery/modal_relay.py`,
