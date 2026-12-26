@@ -1,6 +1,6 @@
 {
   "schema": 5,
-  "revision": 2026122601,
+  "revision": 2026122701,
   "source": "OpenAI Help Center 9247338 (disable TLS inspection for all OpenAI domains) & 20001323 (certificate pinning), Apple HT210060 (enterprise network hosts); curated hosts and OpenAI-owned suffixes; Forcepoint certificate-pinned application list (Google Gemini) & Cloudflare Resource Library app 1340; 2026-12-24; common services surveyed through the filter 2026-12-24; messaging and mail opened by the owner 2026-12-24, Telegram: core.telegram.org/resources/cidr.txt; Windows Update: Microsoft Learn",
   "services": [
     {
@@ -214,6 +214,43 @@
         {
           "host": "oauthaccountmanager.googleapis.com",
           "mode": "adaptive"
+        }
+      ]
+    },
+    {
+      "id": "apple-app-install",
+      "rules": [
+        {
+          "host": "testflight.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "buy.itunes.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "iosapps.itunes.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "iosapps-ssl.itunes.apple.com",
+          "mode": "opaque"
+        },
+        {
+          "suffix": "itunes.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "suffix": "apps.apple.com",
+          "mode": "adaptive"
+        },
+        {
+          "host": "video-ssl.itunes.apple.com",
+          "mode": "inspect"
+        },
+        {
+          "host": "play.itunes.apple.com",
+          "mode": "inspect"
         }
       ]
     },

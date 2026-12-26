@@ -8,7 +8,7 @@ modify policy automatically. The Cloudflare "Do Not Inspect" snapshot is reviewe
 ships inside the release and can only add adaptive entries: such a host is still
 inspected until this device's own app rejects the certificate.
 """
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 import ipaddress
@@ -27,9 +27,12 @@ HOST_RE = re.compile(
 SERVICE_ID_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?\Z")
 MODES = frozenset(("opaque", "adaptive", "inspect", "deny"))
 # A silent disconnect is weaker evidence than a TLS alert (browsers also drop
-# spare connections), so it needs more repeats and no earlier success.
+# spare connections), so it needs more repeats.
 DISCONNECT = "client_disconnected"
 FAILURES_REQUIRED = {"unknown_ca": 2, "certificate_rejected": 2, DISCONNECT: 3}
+# A browser that opened the same address earlier used to block an app's silent refusals for a
+# day (Gemini never connected). This many in a row, with no success between, count anyway.
+DISCONNECTS_AFTER_SUCCESS = 5
 MAX_HOSTS = 1024
 MAX_SERVICES = 64
 MAX_POLICY_BYTES = 131072
@@ -72,6 +75,16 @@ def host_name(value):
     if tld.isdigit():
         return ""
     return name
+
+
+def company(host):
+    """Coarse on purpose: enough to see whose app is refused, not what was visited."""
+    end = ".".join(host.split(".")[-2:])
+    if end in ("apple.com", "icloud.com", "icloud-content.com", "mzstatic.com", "cdn-apple.com", "apple-cloudkit.com"):
+        return "apple"
+    if end in ("google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "youtube.com"):
+        return "google"
+    return "other"
 
 
 def public_ip(value):
@@ -127,6 +140,12 @@ class Policy:
     @property
     def dns_hosts(self):
         return self.stream_hosts | {h for h, m in self.rules.items() if m in {"opaque", "adaptive"}}
+
+    def names_exactly(self, host):
+        """One reviewed app address, not a whole family that may also carry pictures."""
+        label, _, parent = host.partition(".")
+        ending = self.label_endings.get(parent)
+        return host in self.rules or bool(ending and label.endswith(ending) and label != ending)
 
     def needs_address(self, host):
         return self.mode(host) in ("opaque", "adaptive") or host in self.stream_hosts
@@ -281,6 +300,9 @@ class TLSCompatibility:
         self.pending = OrderedDict()
         self.cache = OrderedDict()
         self.succeeded = OrderedDict()
+        # Why refusals did not open an address: fixed reasons and a company, never a host name.
+        self.refusals = Counter()
+        self.last_refusal = None
         self.observed = OrderedDict()
         self.resolve_queue = OrderedDict()
         self.stop_event = threading.Event()
@@ -512,7 +534,13 @@ class TLSCompatibility:
                 return "adaptive_opaque"
             return "inspect"
 
+    def refused(self, reason):
+        self.last_refusal = reason
+        self.refusals[reason] += 1
+        return False
+
     def failure(self, data, category):
+        self.last_refusal = None
         # Only downstream certificate rejections, never timeouts or upstream errors.
         if category not in FAILURES_REQUIRED:
             return False
@@ -522,15 +550,18 @@ class TLSCompatibility:
         host = host_name(getattr(conn, "sni", None))
         with self.lock:
             if self.policy.mode(host) != "adaptive":
-                return False
+                return self.refused("refusal_unlisted_" + company(host))
             key = self.target_key(context, host)
             if key is None:
-                return False
+                return self.refused("refusal_address_unknown")
             self.prune()
             if key in self.cache:
                 return False
+            required = FAILURES_REQUIRED[category]
             if category == DISCONNECT and key in self.succeeded:
-                return False
+                if not self.policy.names_exactly(host):
+                    return self.refused("refusal_after_success")
+                required = DISCONNECTS_AFTER_SUCCESS
             now = self.clock()
             cid = str(getattr(conn, "id", ""))
             if not cid:
@@ -539,7 +570,7 @@ class TLSCompatibility:
             if cid in ids:
                 return False
             ids = ids + (cid,)
-            if len(ids) >= FAILURES_REQUIRED[category]:
+            if len(ids) >= required:
                 self.pending.pop(key, None)
                 self.cache[key] = now + CACHE_TTL
                 self.cache.move_to_end(key)
@@ -550,7 +581,7 @@ class TLSCompatibility:
             self.pending.move_to_end(key)
             while len(self.pending) > MAX_CACHE:
                 self.pending.popitem(last=False)
-            return False
+            return self.refused("refusal_waiting_for_more")
 
     def successful_inspection(self, data):
         conn, context = data.conn, data.context
