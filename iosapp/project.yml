@@ -16,17 +16,17 @@ packages:
     url: https://github.com/swhitty/FlyingFox.git
     from: 0.27.0
 aggregateTargets:
-  WireGuardGoBridge:
+  TunnelEngine:
     targets: []
     buildScripts:
-      - name: Build official WireGuard Go bridge
+      - name: Build the tunnel engine
         script: |
-          python3 "$PROJECT_DIR/../scripts/build_wireguard_bridge.py" --source-root "$PROJECT_DIR/.." --platform "$PLATFORM_NAME" --go "$HOME/toolchains/go1.26.5/bin/go" --minimum-ios "$IPHONEOS_DEPLOYMENT_TARGET" --output-root "$PURELINE_WIREGUARD_BUILD_ROOT"
+          "$PROJECT_DIR/../scripts/build_tunnel_engine.sh" "$PURELINE_TUNNEL_ENGINE_BUILD_ROOT"
         basedOnDependencyAnalysis: false
     settings:
       base:
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
-        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        PURELINE_TUNNEL_ENGINE_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-tunnel-engine"
         ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
   EmbeddedImageFilter:
@@ -172,7 +172,7 @@ targets:
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
-      - target: WireGuardGoBridge
+      - target: TunnelEngine
       - package: HTTrail
         product: HTTrailCore
       - target: EmbeddedImageFilter
@@ -248,8 +248,8 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.0"
-        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
-        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_TUNNEL_ENGINE_BUILD_ROOT)/$(PLATFORM_NAME)"
+        PURELINE_TUNNEL_ENGINE_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-tunnel-engine"
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
         ENABLE_USER_SCRIPT_SANDBOXING: NO
 
@@ -288,7 +288,7 @@ targets:
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
-      - target: WireGuardGoBridge
+      - target: TunnelEngine
       - package: HTTrail
         product: HTTrailCore
       - target: ImageFilterCore
@@ -318,8 +318,8 @@ targets:
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "8"
         SWIFT_VERSION: "5.0"
-        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
-        PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-20261127/WireGuard"
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_TUNNEL_ENGINE_BUILD_ROOT)/$(PLATFORM_NAME)"
+        PURELINE_TUNNEL_ENGINE_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-tunnel-engine"
         IPHONEOS_DEPLOYMENT_TARGET: "26.5"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../../Frameworks"
         ENABLE_USER_SCRIPT_SANDBOXING: NO

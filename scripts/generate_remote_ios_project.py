@@ -40,15 +40,12 @@ def derive(base: dict) -> dict:
     required = {"HTTrailiOS", "PacketTunnel", "ImageFilterCore", "EmbeddedImageFilter"}
     if not required.issubset(spec.get("targets", {})):
         raise SystemExit("Unexpected base project targets; review the Remote variant before regenerating.")
-    if "WireGuardGoBridge" not in spec.get("aggregateTargets", {}):
-        raise SystemExit("The base project must include the WireGuard Go bridge aggregate target.")
+    if "TunnelEngine" not in spec.get("aggregateTargets", {}):
+        raise SystemExit("The base project must include the tunnel engine aggregate target.")
     if not {"HTTrail", "WireGuardKit"}.issubset(spec.get("packages", {})):
         raise SystemExit("The full application and WireGuard packages must be present.")
 
     spec["name"] = "PurelineRemote"
-    for phase in spec["aggregateTargets"]["WireGuardGoBridge"].get("buildScripts", []):
-        if "build_wireguard_bridge.py" in phase.get("script", ""):
-            phase["script"] = phase["script"].rstrip() + " --jobs 2\n"
     spec["packages"] = {name: value for name, value in spec["packages"].items()
                         if name in {"HTTrail", "WireGuardKit"}}
     spec["targets"] = {name: value for name, value in spec["targets"].items()
@@ -122,7 +119,7 @@ done
     ]
     tunnel["dependencies"] = [item for item in tunnel["dependencies"]
                               if item.get("package") == "WireGuardKit"
-                              or item.get("target") == "WireGuardGoBridge"]
+                              or item.get("target") == "TunnelEngine"]
     tunnel["info"]["path"] = "RemoteIntegration/Extension/Info.plist"
     tunnel["info"]["properties"]["CFBundleDisplayName"] = "Pureline Remote Tunnel"
     tunnel["entitlements"]["path"] = "RemoteIntegration/Extension/PacketTunnel.entitlements"

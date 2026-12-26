@@ -36,7 +36,7 @@ let package = Package(
                 "Makefile"
             ],
             publicHeadersPath: ".",
-            linkerSettings: [.linkedLibrary("wg-go")]
+            linkerSettings: [.linkedLibrary("pureline_tunnel_engine")]
         )
     ]
 )

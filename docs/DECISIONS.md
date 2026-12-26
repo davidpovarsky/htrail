@@ -253,3 +253,17 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
 - **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pureline.swift`, two lines in
   `HTTrailiOSApp`.
+
+## 2026-12-26: The iPad and Mac tunnel runs on GotaTun instead of the wireguard-go of 2023
+
+- **Why:** Owner request: maintained and fully current infrastructure instead of the old engine. WireGuard's own Apple
+  code had no change on its main branch since February 2023 and pulls a wireguard-go of that month.
+- **Choice:** GotaTun 0.11.0 (December 2026, MPL-2.0). It is in active development at Mullvad, was audited in February
+  2026, and carries Mullvad's own iOS app since version 2026.7.
+- **WireGuardKit's Swift code stays.** It sets up the network, follows changes of network and translates addresses on
+  IPv6-only networks. No maintained replacement with a suitable license was found. `Packages/PurelineTunnelEngine` offers
+  it the same C functions as before.
+- **Rejected:** only updating wireguard-go under the old code (current, but nobody maintains the Apple side of it);
+  Partout (GPL or a paid license); AmneziaWG (brings Xray and many more dependencies); Mullvad's own wireguard-go fork
+  (they left it for GotaTun); copying Mullvad's iOS code (GPL).
+- **Kept on purpose:** a change of network keeps the session and the counters; a lost socket is replaced, never fatal.

@@ -7,13 +7,13 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    ARCHS: arm64 # The Go bridge is built for Apple silicon only.
+    ARCHS: arm64 # The tunnel engine is built for Apple silicon only.
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: NA6HPWARQ2
     ENABLE_HARDENED_RUNTIME: YES
-    PURELINE_WIREGUARD_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-wireguard-mac/WireGuard"
-    LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_WIREGUARD_BUILD_ROOT)/$(PLATFORM_NAME)"
+    PURELINE_TUNNEL_ENGINE_BUILD_ROOT: "$(HOME)/caches/DerivedData/pureline-tunnel-engine"
+    LIBRARY_SEARCH_PATHS: "$(inherited) $(PURELINE_TUNNEL_ENGINE_BUILD_ROOT)/$(PLATFORM_NAME)"
     # The public join address (deploy/pureline-devices-join). Empty makes the app say joining is not open.
     # Set to PURELINE_LIMITED_ROUTES for a test on a shared Mac; see README.md.
     PURELINE_TEST_FLAGS: ""
@@ -23,12 +23,12 @@ packages:
   WireGuardKit:
     path: ../Packages/PurelineWireGuard
 aggregateTargets:
-  WireGuardGoBridge:
+  TunnelEngine:
     targets: []
     buildScripts:
-      - name: Build official WireGuard Go bridge
+      - name: Build the tunnel engine
         script: |
-          python3 "$PROJECT_DIR/../scripts/build_wireguard_bridge.py" --source-root "$PROJECT_DIR/.." --platform "$PLATFORM_NAME" --go "$HOME/toolchains/go1.26.5/bin/go" --minimum-macos "$MACOSX_DEPLOYMENT_TARGET" --jobs 2 --output-root "$PURELINE_WIREGUARD_BUILD_ROOT"
+          "$PROJECT_DIR/../scripts/build_tunnel_engine.sh" "$PURELINE_TUNNEL_ENGINE_BUILD_ROOT"
         basedOnDependencyAnalysis: false
     settings:
       base:
@@ -54,7 +54,7 @@ targets:
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
-      - target: WireGuardGoBridge
+      - target: TunnelEngine
       - target: PacketTunnel
         embed: true
     info:
@@ -93,7 +93,7 @@ targets:
     dependencies:
       - package: WireGuardKit
         product: WireGuardKit
-      - target: WireGuardGoBridge
+      - target: TunnelEngine
       - sdk: NetworkExtension.framework
     info:
       path: Extension/Info.plist

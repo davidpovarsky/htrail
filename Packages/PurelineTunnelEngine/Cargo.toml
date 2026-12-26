@@ -1,0 +1,23 @@
+[package]
+name = "pureline-tunnel-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+description = "GotaTun behind the C interface that WireGuardKit calls"
+
+[lib]
+name = "pureline_tunnel_engine"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+gotatun = { version = "=0.11.0", default-features = false, features = ["aws-lc-rs", "device"] }
+libc = "0.2"
+tokio = { version = "1", features = ["net", "rt-multi-thread", "sync", "time"] }
+
+[profile.release]
+# A panic must end the extension, so that the system starts it again, and never leave a tunnel that looks connected.
+panic = "abort"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
