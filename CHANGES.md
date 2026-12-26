@@ -22,6 +22,26 @@ Area: the texts of the iPad, Mac, Windows, Android and Linux apps, and the few v
 - **Tests:** the interface tests in `iosapp/WireGuardUITests` and `PurelineVPNLifecycleTests` check the new words,
   including the warnings.
 
+## 2026-12-27: Leaving on the Mac when the VPN's state cannot be read
+
+Area: `macapp/Sources/MacDevice.swift` (`disconnectAndWait`), `macapp/Tests/PurelineMacTests.swift`.
+
+- **Was:** a failed read of the VPN's state counted as disconnected, so the app could tell the server to remove the device
+  through a tunnel that was still running, and the answer never arrived. The test's stand-in VPN did not report a start,
+  so its reconnection could fail unnoticed.
+- **Changed:** only a confirmed disconnection counts. The stand-in reports a start, and the test checks the reconnection.
+- **Must not break:** the server is told only outside the tunnel; if it cannot be told, the device stays joined.
+- **Test:** `theServerIsNotToldWhileTheTunnelCannotBeRead`.
+
+## 2026-12-27: The Mac checks fit the new tunnel engine
+
+Area: `.github/workflows/pureline-mac.yml`, `docs/PLATFORM_APPS.md`.
+
+- **Was:** the workflow prepared Go, which the Mac app no longer uses, and did not run when only the engine changed.
+- **Changed:** it installs the Rust version the engine names, and runs on changes to the engine and its build script. The
+  platform document now says correctly which apps ask around the tunnel, add their own routes and remove the certificate.
+- **Must not break:** a change to `Packages/PurelineTunnelEngine` or `scripts/build_tunnel_engine.sh` runs the Mac checks.
+
 ## 2026-12-27: All systems on one branch
 
 Area: the whole repository; branch `feature/pureline-unified-20261226`.
