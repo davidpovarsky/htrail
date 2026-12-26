@@ -83,6 +83,49 @@ class Catalog(unittest.TestCase):
                      "displaycatalog.mp.microsoft.com", "new.update.microsoft.com", "evilsls.update.microsoft.com", "slscr.update.microsoft.com.evil.example"):
             self.assertEqual(self.tls.policy.mode(host), "inspect", host)
 
+    def test_testflight_and_the_app_store_can_install(self):
+        # Apple's own list says its services fail when inspected. TestFlight then said that it could
+        # not connect to App Store Connect (2026-12-26).
+        for host in ("testflight.apple.com", "buy.itunes.apple.com", "iosapps-ssl.itunes.apple.com"):
+            self.assertIn(host, self.tls.policy.dns_hosts)
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "opaque", host)
+            self.assertEqual(self.tls.decision(context(BAD), host), "deny", host)
+        for host in ("p51-buy.itunes.apple.com", "amp-api.apps.apple.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(context(), host), "inspect", host)
+            for i in range(3): self.fail(host, tc.DISCONNECT, str(i))
+            self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque", host)
+        # Store pictures, film previews and iCloud photos stay filtered.
+        for host in ("is1-ssl.mzstatic.com", "video-ssl.itunes.apple.com", "play.itunes.apple.com",
+                     "cvws.icloud-content.com", "www.icloud.com"):
+            self.assertEqual(self.tls.policy.mode(host), "inspect", host)
+
+    def test_an_app_is_recognised_although_the_browser_opened_the_same_address(self):
+        # Gemini's app only disconnects. One visit in Safari used to hide that for a day.
+        host = "gemini.google.com"
+        self.tls.observe(host, [IP]); self.succeed(host)
+        n = tc.DISCONNECTS_AFTER_SUCCESS
+        self.assertEqual([self.fail(host, tc.DISCONNECT, str(i)) for i in range(n)], [False] * (n - 1) + [True])
+        self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.9"), host), "inspect")
+
+    def test_a_working_browser_that_drops_spare_connections_opens_nothing(self):
+        host = "accounts.google.com"
+        self.tls.observe(host, [IP]); self.succeed(host)
+        for i in range(60):
+            self.assertFalse(self.fail(host, tc.DISCONNECT, str(i)))
+            if i % 4 == 3: self.succeed(host)
+        for i in range(100, 130):   # few and far apart
+            self.now += 40
+            self.assertFalse(self.fail(host, tc.DISCONNECT, str(i)))
+        self.assertEqual(self.tls.decision(context(), host), "inspect")
+
+    def test_refusals_are_counted_without_host_names(self):
+        self.fail("x.example.com", tc.DISCONNECT, "1"); self.fail("www.googleapis.com", tc.DISCONNECT, "2")
+        self.fail("m.revolut.com", tc.DISCONNECT, "3", BAD)
+        self.assertEqual(set(self.tls.refusals), {"refusal_unlisted_other", "refusal_unlisted_google", "refusal_address_unknown"})
+
     def test_private_relay_cannot_go_around_the_filter(self):
         for host in ("mask.icloud.com", "mask-h2.icloud.com", "apple-relay.apple.com"):
             self.tls.observe(host, [IP])
@@ -155,13 +198,13 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.tls.decision(context(client="10.0.0.9"), host), "inspect")
         self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
 
-    def test_silent_disconnect_needs_three_and_no_prior_success(self):
+    def test_silent_disconnect_needs_three_and_a_family_no_prior_success(self):
         host = "m.revolut.com"
         self.tls.observe(host, [IP])
         self.assertEqual([self.fail(host, tc.DISCONNECT, str(i)) for i in range(3)], [False, False, True])
         host = "oaiusercontent.com"
         self.tls.observe(host, [IP]); self.succeed(host)
-        self.assertFalse(any(self.fail(host, tc.DISCONNECT, str(i)) for i in range(6)))
+        self.assertFalse(any(self.fail(host, tc.DISCONNECT, str(i)) for i in range(20)))
         self.assertEqual(self.tls.decision(context(), host), "inspect")
 
     def test_unlisted_and_image_sites_never_qualify(self):

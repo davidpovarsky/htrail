@@ -190,6 +190,8 @@ class PurelineNetworkPolicy:
         category = error_category(getattr(data.conn, "error", None))
         if self.tls_compat.failure(data, category):
             self._mark_policy("adaptive_tls_promoted", stage="handshake", side="client")
+        elif self.tls_compat.last_refusal:
+            self._mark_policy(self.tls_compat.last_refusal, stage="handshake", side="client")
 
     def tls_established_client(self, data):
         self.tls_compat.successful_inspection(data)
