@@ -6,6 +6,9 @@ public enum Phase { Off, Connecting, Checking, On, Unconfirmed, Failed }
 public sealed record State(bool Joined, Phase Phase, bool Trusted, bool Removed, string Person, string Level, bool Busy, string? Error,
     bool Locked = false, string Version = "");
 
+/// <summary>The answer about the apps that cannot be filtered. List is null when it could not be read; Problem is an entry in Texts.</summary>
+public sealed record AppsAnswer(AppList? List, string? Problem = null);
+
 public enum TunnelState { Stopped, Starting, Running, Failed }
 
 public interface ITunnel
@@ -130,6 +133,25 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         vault.SaveLock(null);
         (member, held, removed) = (null, null, false);
     });
+
+    public async Task<AppsAnswer> Apps()
+    {
+        if (member is not { } current) return new(null, "apps.failed");
+        try { return new(await service().Apps(current.Token)); }
+        catch (PurelineException) { return new(null, "apps.failed"); }
+    }
+
+    public async Task<AppsAnswer> Choose(string app, string choice)
+    {
+        // Checked here too, not only in the window: anybody signed in to this PC can speak to the service.
+        if (Locked) return (await Apps()) with { Problem = "lock.held" };
+        if (member is { } current)
+            try { await service().Choose(current.Token, app, choice); }
+            catch (PurelineException) { }
+        // Always read again: saving closes this PC's connections, so the answer to it can get lost.
+        var now = await Apps();
+        return now.List?.Apps.Any(a => a.Id == app && a.Choice == choice) == true ? now : now with { Problem = "apps.notSaved" };
+    }
 
     /// <summary>Called every few seconds: the filter's own answer, and now and then the level.</summary>
     public async Task Refresh()

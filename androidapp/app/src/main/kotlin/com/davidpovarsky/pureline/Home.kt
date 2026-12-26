@@ -266,8 +266,12 @@ private fun Heading(mark: Mark, @StringRes title: Int, @StringRes detail: Int) {
     // Read aloud when it changes, because the person may be waiting for it.
     Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
         Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(6.dp))
-        Text(stringResource(detail), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+        // Empty when the title already says everything.
+        val more = stringResource(detail)
+        if (more.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            Text(more, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+        }
     }
     Spacer(Modifier.height(28.dp))
 }

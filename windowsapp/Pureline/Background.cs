@@ -9,12 +9,12 @@ using System.Text.Json;
 namespace Pureline;
 
 /// <summary>What the window asks of the service: one line each way.</summary>
-public sealed record Request(string Action, string? Code = null);
+public sealed record Request(string Action, string? Code = null, string? App = null);
 
 public static class Pipe
 {
     public const string Name = "Pureline.Control";
-    const int MaximumLine = 4096;
+    const int MaximumLine = 4096, MaximumAnswer = 262144;  // the list of apps is long; what callers send is not
 
     public static NamedPipeServerStream Listen(bool first)
     {
@@ -29,7 +29,9 @@ public static class Pipe
     }
 
     /// <summary>Null when the service does not answer.</summary>
-    public static async Task<State?> Ask(Request request)
+    public static Task<State?> Ask(Request request) => Ask<State>(request);
+
+    public static async Task<T?> Ask<T>(Request request) where T : class
     {
         try
         {
@@ -37,7 +39,7 @@ public static class Pipe
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(90));
             await pipe.ConnectAsync(3000, limit.Token);
             await Write(pipe, request, limit.Token);
-            return JsonSerializer.Deserialize<State>(await Read(pipe, limit.Token));
+            return JsonSerializer.Deserialize<T>(await Read(pipe, limit.Token, MaximumAnswer));
         }
         catch (Exception error) when (error is IOException or System.TimeoutException or OperationCanceledException or UnauthorizedAccessException or JsonException) { return null; }
     }
@@ -48,11 +50,11 @@ public static class Pipe
         await pipe.FlushAsync(stop);
     }
 
-    public static async Task<string> Read(Stream pipe, CancellationToken stop)
+    public static async Task<string> Read(Stream pipe, CancellationToken stop, int maximum = MaximumLine)
     {
         var (line, one) = (new List<byte>(), new byte[1]);
         while (await pipe.ReadAsync(one, stop) == 1 && one[0] != '\n')
-            if (line.Count < MaximumLine) line.Add(one[0]); else throw new IOException("line too long");
+            if (line.Count < maximum) line.Add(one[0]); else throw new IOException("line too long");
         return Encoding.UTF8.GetString([.. line]);
     }
 }
@@ -110,6 +112,11 @@ public sealed class BackgroundService : ServiceBase
             {
                 limit.CancelAfter(TimeSpan.FromSeconds(5));  // a silent caller must not hold a place
                 var request = JsonSerializer.Deserialize<Request>(await Pipe.Read(pipe, limit.Token));
+                if (request?.Action is "apps" or "choose")
+                {
+                    await Pipe.Write(pipe, request.Action == "apps" ? await device.Apps() : await device.Choose(request.App ?? "", request.Code ?? ""), stop);
+                    return;
+                }
                 await (request?.Action switch
                 {
                     "join" => device.Join(request.Code ?? "", Environment.MachineName),

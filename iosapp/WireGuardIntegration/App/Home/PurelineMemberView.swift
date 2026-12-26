@@ -35,8 +35,6 @@ struct PurelineMemberView: View {
                     .labelsHidden()
                 } header: {
                     Text(PurelineL10n.text("When a video has forbidden parts"))
-                } footer: {
-                    Text(PurelineL10n.text("Blocking stops the whole video, including its permitted parts."))
                 }
                 let member = household.members[index]
                 if !member.apps.isEmpty || !member.sites.isEmpty {

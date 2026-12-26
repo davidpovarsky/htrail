@@ -67,6 +67,26 @@ Stripe, Sentry and other shared infrastructure have no switch. This does not ope
 Relay. Gemini covers its own site only. The Facebook API is also used by other Meta clients, the ChatGPT switch
 includes the OpenAI API, and switching a bank domain affects all clients of that domain.
 
+**The screen**, the same everywhere with each system's own controls: a row on the main screen, only at level `high`, not after removal and not
+while locked. Title, one line of warning, search, then "צריך לבחור" and "כבר נבחר". A row is a coloured first letter, the name, the state and
+the system's own menu with "לחסום" and "לפתוח בלי סינון". The letter's colour is number (sum of the bytes of `id`) mod 8 in
+`linuxapp/pureline/apps_page.py`. The texts are the `apps.*` entries of `linuxapp/pureline/texts`. After a `PUT`, whether or not an answer came,
+read the list again and show that: saving closes the device's connections, so the answer can get lost.
+
+## Wording
+
+The same words in every app; only the name of the device changes. Everyday spoken Hebrew, as people talk.
+
+1. The title or the button says it. Add a description only if it tells something they do not: what to do now, what is not
+   filtered, what a choice causes, or what happens to private data. Otherwise leave the description empty; the apps then show none.
+2. One short sentence. No "how it works", no "this usually takes a moment", no repeating the title.
+3. Never drop a warning: filtering may not be working, an app is not filtered, a picture may appear before it is covered.
+4. "The filter is on" only when it is confirmed (next section). When it is not, say "לא בטוח שהסינון פועל".
+5. An error says what happened and what to do next, without technical terms.
+6. "בני המשפחה", not "בני הבית". "אי אפשר", "צריך", "לא"; not "לא ניתן", "יש ל...", "אינו". Neutral forms ("אפשר לנסות שוב"),
+   not commands to a man ("נסה שוב").
+7. "קובץ חיבור", "בדיקת החיבור", "הסינון במכשיר"; not profile, handshake, policy, tunnel or engine.
+
 ## The sentence on screen
 
 "On" appears only when pictures are really checked: the tunnel is up, and

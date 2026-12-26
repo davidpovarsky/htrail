@@ -186,7 +186,8 @@ class HomeWindow(Adw.ApplicationWindow):
         box.append(Gtk.Image(icon_name=ICONS[mark], halign=Gtk.Align.CENTER, margin_bottom=8, css_classes=["pl-mark", mark],
                              accessible_role=Gtk.AccessibleRole.PRESENTATION))
         box.append(label(title, "title-1"))
-        box.append(label(detail, "dim-label"))
+        if detail:  # empty when the title already says everything
+            box.append(label(detail, "dim-label"))
         return box
 
     def _button(self, key, action, *classes, sensitive=True):

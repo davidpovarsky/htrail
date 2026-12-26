@@ -61,7 +61,7 @@ struct PurelineConnectionView: View {
                 .pickerStyle(.segmented)
                 .disabled(coordinator.busy || localPreflightBusy)
                 .accessibilityIdentifier("pureline.connection.mode")
-                Text(modeExplanation).font(.subheadline).foregroundStyle(.secondary)
+                if let modeNote { Text(modeNote).font(.subheadline).foregroundStyle(.secondary) }
             }
 
             connectionSection
@@ -93,8 +93,6 @@ struct PurelineConnectionView: View {
                 Section {
                     Button(PurelineL10n.text("Advanced tools"), systemImage: "wrench.and.screwdriver", action: onAdvanced)
                         .accessibilityIdentifier("pureline.connection.advanced")
-                } footer: {
-                    Text(PurelineL10n.text("Capture, saved sessions, API tools, and detailed setup remain available here."))
                 }
             }
 
@@ -139,14 +137,12 @@ struct PurelineConnectionView: View {
         }
     }
 
-    private var modeExplanation: String {
-        if coordinator.selectedMode == .remote {
-            return PurelineL10n.text("Images are checked on your configured server through WireGuard. Your server's certificate must be installed and trusted.")
-        }
-        if !PurelineVPNCoordinator.supportsLocalFiltering {
-            return PurelineL10n.text("On-device filtering is unavailable in this Remote edition. Use the full Pureline app for local models.")
-        }
-        return PurelineL10n.text("Images are checked by the on-device engine for apps that use the system HTTP proxy. This mode uses the local Pureline certificate.")
+    /// Only what the chosen mode does not do. The picker already names the mode.
+    private var modeNote: String? {
+        guard coordinator.selectedMode == .local else { return nil }
+        return PurelineVPNCoordinator.supportsLocalFiltering
+            ? PurelineL10n.text("Local mode covers HTTP/HTTPS traffic that follows the system proxy. It does not route every IPv4 or IPv6 packet.")
+            : PurelineL10n.text("On-device filtering is unavailable in this Remote edition. Use the full Pureline app for local models.")
     }
 
     private var connectionSection: some View {
@@ -159,9 +155,6 @@ struct PurelineConnectionView: View {
                 Text(coordinator.phase.title)
                     .font(.title2.weight(.semibold))
                     .accessibilityIdentifier("pureline.connection.phase")
-                if coordinator.phase == .disconnecting {
-                    Text(PurelineL10n.text("Waiting for iOS to release the current connection.")).font(.footnote).foregroundStyle(.secondary)
-                }
                 Button(action: primaryAction) {
                     Label(primaryTitle, systemImage: coordinator.anyActive || coordinator.busy ? "power" : "shield.lefthalf.filled")
                         .font(.headline)
@@ -222,7 +215,9 @@ struct PurelineConnectionView: View {
         Section(PurelineL10n.text("Filtering status")) {
             Label(coordinator.filtering.title, systemImage: coordinator.filtering.symbol)
                 .accessibilityIdentifier("pureline.connection.filter")
-            Text(coordinator.filtering.detail).font(.footnote).foregroundStyle(.secondary)
+            if !coordinator.filtering.detail.isEmpty {
+                Text(coordinator.filtering.detail).font(.footnote).foregroundStyle(.secondary)
+            }
             switch coordinator.filtering {
             case .remoteReady(let date):
                 LabeledContent(PurelineL10n.text("Last server verification")) { Text(date, style: .relative) }
@@ -245,9 +240,6 @@ struct PurelineConnectionView: View {
                 ? PurelineL10n.text("Server reports support") : PurelineL10n.text("Server route not verified"))
             Text(PurelineL10n.text("This server currently has no verified IPv6 path. The app requests system traffic containment; IPv6-only connectivity may be unavailable. Device coverage must be checked on your network."))
                 .font(.footnote).foregroundStyle(.secondary)
-        } else {
-            Text(PurelineL10n.text("Local mode covers HTTP/HTTPS traffic that follows the system proxy. It does not route every IPv4 or IPv6 packet."))
-                .font(.footnote).foregroundStyle(.secondary)
         }
     }
 
@@ -268,15 +260,11 @@ struct PurelineConnectionView: View {
             connectionIssueSection
             Section(PurelineL10n.text("Remote certificate")) {
                 Text(PurelineL10n.text("Install the CA supplied by your filtering server, then enable full trust in Settings → General → About → Certificate Trust Settings."))
-                Text(PurelineL10n.text("Server readiness does not confirm certificate trust in Safari or other apps. The server CA and the local HTTrail CA are separate."))
-                    .font(.footnote).foregroundStyle(.secondary)
             }
             if let onLocalSetup {
                 Section(PurelineL10n.text("Local certificate and profile")) {
                     Button(PurelineL10n.text("Set up local filtering"), systemImage: "doc.badge.gearshape", action: onLocalSetup)
                         .accessibilityIdentifier("pureline.connection.local-setup")
-                    Text(PurelineL10n.text("Approve the local VPN and CA profile in Settings, and enable full certificate trust before connecting."))
-                        .font(.footnote).foregroundStyle(.secondary)
                 }
             }
             Section(PurelineL10n.text("Coverage limits")) {
@@ -325,7 +313,7 @@ struct PurelineConnectionDiagnosticsView: View {
             }
             Section(PurelineL10n.text("Filtering")) {
                 Text(coordinator.filtering.title)
-                Text(coordinator.filtering.detail).font(.footnote)
+                if !coordinator.filtering.detail.isEmpty { Text(coordinator.filtering.detail).font(.footnote) }
                 Button(PurelineL10n.text("Verify filtering server"), systemImage: "checkmark.shield") { coordinator.refreshTelemetry() }
                     .disabled(coordinator.system.status(.remote) != .connected)
             }

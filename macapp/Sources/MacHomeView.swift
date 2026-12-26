@@ -160,7 +160,9 @@ struct MacHomeView: View {
             Text(title).font(.title.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("pureline.mac.status")
-            Text(detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if !detail.isEmpty {
+                Text(detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }

@@ -1,5 +1,5 @@
 "join.title" = "Connect this Mac";
-"join.detail" = "Enter the code you got from the person who manages filtering at home.";
+"join.detail" = "The code comes from whoever manages filtering at home.";
 "join.code" = "Join code";
 "join.action" = "Join";
 "join.file" = "I have a connection file";
@@ -16,15 +16,15 @@
 "status.approval.title" = "Approval is missing";
 "status.approval.detail" = "Until you approve, secure websites will not open properly.";
 "status.unfiltered.title" = "No filtering";
-"status.unfiltered.detail" = "This Mac is connected, but pictures are not checked. That is your level.";
+"status.unfiltered.detail" = "Pictures are not checked. That is how your level is set.";
 "status.blocked.title" = "Browsing is blocked";
-"status.blocked.detail" = "That is your level. The person who manages filtering at home can change it.";
+"status.blocked.detail" = "That is how your level is set. Whoever manages filtering at home can change it.";
 "status.removed.title" = "This Mac was removed";
 "status.removed.detail" = "To connect again, remove it here too and ask for a new code.";
 "person.level" = "Filtering level";
 "leave.action" = "Remove this Mac";
 "leave.question" = "Remove this Mac from the account?";
-"leave.message" = "Filtering on this Mac will stop. Connecting it again needs a new code.";
+"leave.message" = "Filtering here will stop. Connecting again needs a new code.";
 "menu.open" = "Open Pureline";
 "menu.quit" = "Quit";
 "disconnect.action" = "Disconnect";

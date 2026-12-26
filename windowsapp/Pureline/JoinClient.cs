@@ -15,6 +15,14 @@ public sealed record Joined(
 
 public sealed record Membership(string Token, string Certificate, string Person, string Level);
 
+/// <summary>An app the filter cannot look into. Choice is block, open or null when nobody chose yet; Managed ones are chosen elsewhere.</summary>
+public sealed record UnfilteredApp(
+    [property: JsonPropertyName("id")] string Id, [property: JsonPropertyName("name")] Dictionary<string, string> Names,
+    [property: JsonPropertyName("choice")] string? Choice, [property: JsonPropertyName("managed")] bool Managed);
+
+/// <summary>Undecided says what happens to an app nobody chose for: "block", or "today", as before this list existed.</summary>
+public sealed record AppList([property: JsonPropertyName("apps")] UnfilteredApp[] Apps, [property: JsonPropertyName("undecided")] string Undecided);
+
 /// <summary>A failure with a text for the person; Key is an entry in Texts.</summary>
 public sealed class PurelineException(string key) : Exception(key) { public string Key => Message; }
 
@@ -51,13 +59,23 @@ public sealed class JoinClient : IDisposable
     public static string Clean(string code) => new(code.ToUpperInvariant().Where(char.IsAsciiLetterOrDigit).ToArray());
 
     public Task<Joined> Join(string code, string publicKey, string name) => Send<Joined>(HttpMethod.Post, "/v1/enroll",
-        null, new { code = Clean(code), public_key = publicKey, name = name[..Math.Min(name.Length, 60)], platform = "windows" });
+        null, new { code = Clean(code), public_key = publicKey, name = name[..Math.Min(name.Length, 60)], platform = "windows",
+        app_choices = true });  // this app can show the list
 
     public async Task<(string Person, string Level)> Read(string token)
     {
         var device = await Send<Device>(HttpMethod.Get, "/v1/device", token);
         return (device.Person, device.Level);
     }
+
+    public async Task<AppList> Apps(string token)
+    {
+        var list = await Send<AppList>(HttpMethod.Get, "/v1/apps", token);
+        return list.Apps != null && list.Apps.All(a => a is { Id: not null, Names: not null }) ? list : throw new PurelineException("join.rejected");
+    }
+
+    public Task Choose(string token, string app, string choice) =>
+        Send<object>(HttpMethod.Put, "/v1/apps/" + Uri.EscapeDataString(app), token, new { choice });
 
     public Task Leave(string token) => Send<object>(HttpMethod.Delete, "/v1/device", token);
 

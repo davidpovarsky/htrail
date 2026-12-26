@@ -199,6 +199,31 @@ public class DeviceTests
     }
 
     [Fact]
+    public async Task Apps_that_cannot_be_filtered_are_chosen_here_but_not_while_locked()
+    {
+        using var server = new JoinServer();
+        var device = New(server.Url);
+        Assert.Equal("apps.failed", (await device.Apps()).Problem);
+        await device.Join(server.Codes[0], "PC");
+        var list = (await device.Apps()).List!;
+        Assert.Equal("block", list.Undecided);  // a new PC starts with them blocked
+        Assert.True(list.Apps.Length > 50 && list.Apps.All(a => a.Choice == null && !a.Managed && a.Names["he"] != ""));
+        foreach (var choice in new[] { "block", "open" })
+        {
+            var answer = await device.Choose("whatsapp", choice);
+            Assert.Null(answer.Problem);
+            Assert.Equal("whatsapp", Assert.Single(answer.List!.Apps, a => a.Choice == choice).Id);
+        }
+        Assert.Equal("apps.notSaved", (await device.Choose("no-such-app", "open")).Problem);
+
+        await device.Trust();
+        await device.SetLock("2468");
+        var refused = await device.Choose("telegram", "open");
+        Assert.Equal("lock.held", refused.Problem);
+        Assert.Null(refused.List!.Apps.Single(a => a.Id == "telegram").Choice);
+    }
+
+    [Fact]
     public async Task A_blocked_PC_learns_from_outside_the_tunnel_that_it_was_opened()
     {
         vault.Value = new("t", "pem", "דנה", "blocked");

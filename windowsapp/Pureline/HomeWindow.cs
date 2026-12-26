@@ -16,6 +16,7 @@ public sealed class HomeWindow : Window
     (State? State, bool Installed, string? Note, bool Busy, bool Dark) shown = (null, true, "never", false, false);
     string? note, question;
     bool asking;
+    AppsWindow? apps;
 
     public event Action<Sentence>? StateShown;
     public event Action<string>? Updated;
@@ -70,6 +71,7 @@ public sealed class HomeWindow : Window
         var next = (state, installed, note ?? state?.Error, busy || state is { Busy: true }, Look.Dark);
         if (next == shown) return;
         shown = next;
+        if (state is not { Joined: true } || !ChoosesApps(state)) apps?.Close();
         page.Children.Clear();
         page.IsEnabled = !next.Item4;
         if (state == null) Install(installed);
@@ -79,6 +81,34 @@ public sealed class HomeWindow : Window
         else Connected(state);
         if (next.Item3 is { } problem) page.Children.Add(Line(Texts.Get(problem), Look.Attention, "pureline.error"));
         StateShown?.Invoke(state is { Joined: true } ? Sentence.For(state) : new(state == null ? (installed ? "service" : "setup") : "join", Mark.Plus));
+    }
+
+    /// <summary>At the other levels nothing or everything passes, and a locked PC is not changed.</summary>
+    static bool ChoosesApps(State state) => state is { Removed: false, Locked: false } && state.Level is not ("none" or "blocked");
+
+    Button AppsRow()
+    {
+        var arrow = new TextBlock { Text = "\uE76C", FontFamily = new("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 12, VerticalAlignment = VerticalAlignment.Center,
+            Foreground = Look.Brush(Look.Quiet), RenderTransformOrigin = new(0.5, 0.5), RenderTransform = new ScaleTransform(Texts.Hebrew ? -1 : 1, 1) };
+        var row = new DockPanel();
+        DockPanel.SetDock(arrow, Dock.Right);
+        row.Children.Add(arrow);
+        row.Children.Add(new TextBlock { Text = Texts.Get("apps.title"), FontSize = 15 });
+        var button = new Button { Content = row, Padding = new(16, 12, 16, 12), Margin = new(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        AutomationProperties.SetAutomationId(button, "pureline.apps");
+        AutomationProperties.SetName(button, Texts.Get("apps.title"));
+        button.Click += (_, _) =>
+        {
+            if (apps == null)
+            {
+                apps = new AppsWindow { Owner = this };
+                apps.Closed += (_, _) => apps = null;
+                apps.Show();
+                _ = apps.Load();
+            }
+            else apps.Activate();
+        };
+        return button;
     }
 
     void Again() { shown.Note = "changed"; Render(shown.State, shown.Installed); }
@@ -122,6 +152,7 @@ public sealed class HomeWindow : Window
         Heading(Sentence.For(state));
         if (!state.Trusted && !state.Removed) page.Children.Add(Approval());
         page.Children.Add(Person(state));
+        if (ChoosesApps(state)) page.Children.Add(AppsRow());
         var row = new DockPanel { Margin = new(0, 22, 0, 0), LastChildFill = false };
         if (state.Locked)
         {
@@ -208,7 +239,9 @@ public sealed class HomeWindow : Window
         AutomationProperties.SetHeadingLevel(text, AutomationHeadingLevel.Level1);
         AutomationProperties.SetLiveSetting(text, AutomationLiveSetting.Polite);
         page.Children.Add(text);
-        var small = Line(detail ?? sentence.Detail, Look.Quiet, "pureline.detail");
+        // Empty when the title already says everything.
+        if ((detail ?? sentence.Detail) is not { Length: > 0 } more) return;
+        var small = Line(more, Look.Quiet, "pureline.detail");
         small.Margin = new(0, 4, 0, 0);
         page.Children.Add(small);
     }

@@ -37,6 +37,15 @@ public static class Preview
                     Save((FrameworkElement)window.Content, dark, Path.Combine(folder, $"{name}-{(hebrew ? "he" : "en")}-{(dark ? "dark" : "light")}.png"));
                     window.Close();
                 }
+                var some = new AppsWindow(_ => Task.FromResult<AppsAnswer?>(null)) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -4000, Top = 0, ShowActivated = false };
+                UnfilteredApp App(string id, string he, string en, string? choice, bool managed = false) => new(id, new() { ["he"] = he, ["en"] = en }, choice, managed);
+                some.Draw(new(new([App("instagram", "אינסטגרם", "Instagram", null), App("facebook", "פייסבוק", "Facebook", null), App("whatsapp", "וואטסאפ", "WhatsApp", "open"),
+                    App("telegram", "טלגרם", "Telegram", "block"), App("maccabi", "מכבי", "Maccabi", "open", true)], "block")));
+                some.Show();
+                some.UpdateLayout();
+                some.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                Save((FrameworkElement)((System.Windows.Controls.ScrollViewer)some.Content).Content, dark, Path.Combine(folder, $"apps-{(hebrew ? "he" : "en")}-{(dark ? "dark" : "light")}.png"));
+                some.Close();
             }
         return 0;
     }
