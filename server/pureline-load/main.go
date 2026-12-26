@@ -1,5 +1,5 @@
-// Load test parts for the Pureline proxy: "origin" (websites), "engine" (stand-in for the relay
-// and the GPU, with measured speed) and "browse" (many devices, each on its own tunnel address).
+// Load test parts for the Pureline proxy: "origin" (websites) and "browse" (many devices, each on
+// its own tunnel address).
 package main
 
 import (
@@ -8,8 +8,6 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/tls"
-	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -26,7 +24,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 )
 
@@ -80,58 +77,6 @@ func origin(addr, cert, key string) {
 	})
 	s := &http.Server{Addr: addr, Handler: h, ErrorLog: log.New(io.Discard, "", 0)}
 	log.Fatal(s.ListenAndServeTLS(cert, key))
-}
-
-func engine(addr, token string, places int, each time.Duration) {
-	gpu := make(chan int, places) // places/each = pictures per second
-	var done, waiting, peak int64
-	blurred := base64.StdEncoding.EncodeToString(append(append([]byte{}, pic...), 'b'))
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/stats" {
-			fmt.Fprintf(w, "%d %d", atomic.LoadInt64(&done), atomic.SwapInt64(&peak, 0))
-			return
-		}
-		if r.Header.Get("X-Pureline-Token") != token {
-			w.WriteHeader(403)
-			return
-		}
-		var v any
-		switch r.URL.Path {
-		case "/health":
-			v = map[string]any{"ready": true, "backend": "modal-t4-v6-opt"}
-		case "/engine":
-			v = map[string]any{"engine": "load-test"}
-		case "/warm":
-			w.WriteHeader(202)
-			v = map[string]any{"ok": true, "started": false}
-		default:
-			body, e := io.ReadAll(r.Body)
-			if e != nil {
-				return
-			}
-			n := atomic.AddInt64(&waiting, 1)
-			for p := atomic.LoadInt64(&peak); n > p && !atomic.CompareAndSwapInt64(&peak, p, n); p = atomic.LoadInt64(&peak) {
-			}
-			gpu <- 1
-			time.Sleep(each)
-			<-gpu
-			atomic.AddInt64(&waiting, -1)
-			atomic.AddInt64(&done, 1)
-			d := sha256.Sum256(body)
-			action, rep, mime := "allow", any(nil), any(nil)
-			if d[0] < 66 { // 26% hidden, as in the live log
-				action, rep, mime = "blur", blurred, "image/jpeg"
-			}
-			v = map[string]any{"ok": true, "backend": "modal-t4-v6-opt", "engine": "load-test", "model_ms": 90, "rpc_ms": 250, "relay_queue_ms": 1, "batch_size": 1,
-				"outcome": map[string]any{"content_hash": hex.EncodeToString(d[:]), "response": map[string]any{}, "cache_hit": false,
-					"decision":    map[string]any{"action": action, "reasons": []string{}, "evidenceIds": []string{}, "modelEvidenceComplete": true},
-					"replacement": rep, "replacement_mime_type": mime}}
-		}
-		b, _ := json.Marshal(v)
-		w.Header().Set("Content-Length", strconv.Itoa(len(b)))
-		w.Write(b)
-	})
-	log.Fatal(http.ListenAndServe(addr, nil))
 }
 
 type tally struct {
@@ -290,9 +235,6 @@ func main() {
 	addr := f.String("addr", "", "")
 	cert := f.String("cert", "", "")
 	key := f.String("key", "", "")
-	token := f.String("token", "", "")
-	places := f.Int("places", 8, "")
-	each := f.Duration("each", 240*time.Millisecond, "")
 	first := f.Int("first", 1, "")
 	n := f.Int("n", 1, "")
 	think := f.Duration("think", 30*time.Second, "")
@@ -305,8 +247,6 @@ func main() {
 	switch os.Args[1] {
 	case "origin":
 		origin(*addr, *cert, *key)
-	case "engine":
-		engine(*addr, *token, *places, *each)
 	case "browse":
 		browse(*first, *n, *think, *length, *warm, *addr, *mode, *imgs, *fresh)
 	}

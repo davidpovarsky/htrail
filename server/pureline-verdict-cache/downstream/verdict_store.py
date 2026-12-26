@@ -17,6 +17,7 @@ import hmac
 import json
 import os
 import sqlite3
+import tempfile
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +32,7 @@ IDLE_DAYS = 90
 PRUNE_EVERY = 500
 MAX_PENDING_WRITES = 64
 ROW_OVERHEAD = 120
+OPEN_ATTEMPTS = 10
 
 
 def cacheable(result):
@@ -67,15 +69,21 @@ class VerdictStore:
     def _open(self):
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.secret = self._load_secret()
-        try:
-            self.db = self._connect()
-        except sqlite3.DatabaseError as error:
-            if isinstance(error, sqlite3.OperationalError):
-                raise  # Locked or no space: the file itself may be fine.
-            # A damaged cache has nothing worth repairing.
-            for suffix in ("", "-wal", "-shm"):
-                Path(str(self.path) + suffix).unlink(missing_ok=True)
-            self.db = self._connect()
+        for attempt in range(OPEN_ATTEMPTS):
+            try:
+                self.db = self._connect()
+                break
+            except sqlite3.OperationalError:
+                # Another proxy process may be creating the file at this moment.
+                if attempt == OPEN_ATTEMPTS - 1:
+                    raise  # Locked or no space: the file itself may be fine.
+                time.sleep(.2)
+            except sqlite3.DatabaseError:
+                # A damaged cache has nothing worth repairing.
+                for suffix in ("", "-wal", "-shm"):
+                    Path(str(self.path) + suffix).unlink(missing_ok=True)
+                self.db = self._connect()
+                break
         self._prune()
 
     def _connect(self):
@@ -95,13 +103,18 @@ class VerdictStore:
 
     def _load_secret(self):
         path = self.path.with_name("verdicts.key")
-        try:
-            handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        except FileExistsError:
-            pass
-        else:
-            with os.fdopen(handle, "wb") as file:
-                file.write(os.urandom(32))
+        if not path.exists():
+            # Complete before it gets its name: a second proxy process starting at the same
+            # moment read a half-written key, deleted it, and each kept a key of its own.
+            handle, draft = tempfile.mkstemp(dir=path.parent, prefix="verdicts.key.")
+            try:
+                with os.fdopen(handle, "wb") as file:
+                    file.write(os.urandom(32))
+                os.link(draft, path)
+            except FileExistsError:
+                pass
+            finally:
+                os.unlink(draft)
         secret = path.read_bytes()
         if len(secret) != 32:
             path.unlink()  # Cut off while it was written; the next start makes a new one.

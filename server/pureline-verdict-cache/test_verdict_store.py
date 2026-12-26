@@ -44,6 +44,21 @@ class Store(unittest.IsolatedAsyncioTestCase):
         db.close()
         return rows
 
+    async def test_two_proxy_processes_start_together(self):
+        for _ in range(20):
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "new/v.sqlite3"
+                both = [VerdictStore(path) for _ in range(2)]
+                try:
+                    await asyncio.gather(*(s.get("e", b"-", "image/png") for s in both))
+                    both[0].put("e", IMAGE, "image/png", answer())
+                    await both[0].get("e", b"-", "image/png")  # after the write, on the same thread
+                    self.assertIsNotNone(await both[1].get("e", IMAGE, "image/png"))
+                    self.assertEqual([s.metrics["errors"] for s in both], [0, 0])
+                finally:
+                    for s in both:
+                        s.close()
+
     async def test_answer_survives_a_restart(self):
         store = self.open()
         self.assertIsNone(await store.get("engine-1", IMAGE, "image/jpeg"))

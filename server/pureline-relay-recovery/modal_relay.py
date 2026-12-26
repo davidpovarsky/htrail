@@ -32,10 +32,12 @@ WARM_IDLE_SECONDS=35.0
 JOB_SECONDS=52.0
 SLOT_WAIT_SECONDS=5.0
 GPU=modal.Cls.from_name(NAME,"PurelineGPU").with_options(region="eu",routing_region="eu-west",max_containers=1,scaledown_window=45)()
-# The proxy admits 28 images at once, web pages 2 video frames and app video 3;
-# the spare places are for health and warm calls.
-SLOTS=threading.BoundedSemaphore(38)
-MAX_WAITING=38
+# How many proxy processes ask this relay, see ../pureline-devices/tunnel.py.
+PARTS=int(os.environ.get("PURELINE_PARTS","1"))
+# Each proxy admits 28 images at once, web pages 2 video frames and app video 3;
+# the spare places are for health and warm calls. Too few places turn pictures black.
+MAX_WAITING=10+28*PARTS
+SLOTS=threading.BoundedSemaphore(MAX_WAITING)
 PARALLEL_RPCS=int(os.environ.get("PURELINE_PARALLEL_RPCS","4"))
 OLDEST_EVERY=4
 ABANDON_CHECK_SECONDS=.25
@@ -236,8 +238,8 @@ class Batcher:
 
 class BoundedHTTP(ThreadingHTTPServer):
     daemon_threads=True
-    request_queue_size=64
-    capacity=threading.BoundedSemaphore(46)
+    request_queue_size=64*PARTS
+    capacity=threading.BoundedSemaphore(MAX_WAITING+8)
     def process_request(self,request,address):
         if not self.capacity.acquire(blocking=False):
             self.shutdown_request(request);return

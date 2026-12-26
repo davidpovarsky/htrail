@@ -6,6 +6,7 @@ Preserves the existing content policy. All allowed images are forwarded unchange
 from __future__ import annotations
 
 import json
+import os
 from collections import Counter
 from pathlib import Path
 from time import monotonic
@@ -83,7 +84,9 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         super().running()
         assert self.runtime is not None
         self._health_file = (
-            self.runtime.settings.path("diagnostics.directory") / "transport-summary.json"
+            # Several proxy processes share the folder, each with its own numbers.
+            self.runtime.settings.path("diagnostics.directory")
+            / f"transport-summary{os.environ.get('PURELINE_PART', '')}.json"
             if self.runtime.settings.section("diagnostics").get("enabled", False)
             else None
         )

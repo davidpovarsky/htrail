@@ -2,6 +2,7 @@
 import base64
 import json
 import os
+import re
 import tempfile
 import threading
 import unittest
@@ -12,7 +13,7 @@ from pathlib import Path
 
 from registry import CODE_SECONDS, Levels, Refused, Registry
 from service import Devices, handler_for
-from tunnel import config
+from tunnel import SHARES, TABLE, config, divide, names, routes
 
 
 def key():
@@ -102,6 +103,28 @@ class RegistryTest(Case):
         text = config("k", 1, self.r.peers())
         self.assertIn(f"AllowedIPs = {a['address']}/32", text)
         self.assertEqual(text.count("AllowedIPs"), 1)
+
+
+class PartsTest(unittest.TestCase):
+    def test_undivided_is_what_runs_today(self):
+        self.assertEqual(names("pltun0", 1), ["pltun0"])
+        self.assertEqual(routes("wgpure0", 1), [("iif", "wgpure0", "lookup", "7764", "priority", "100")])
+        self.assertEqual(divide("wgpure0", ["pltun0"]), "")
+
+    def test_every_share_goes_to_a_part_that_exists(self):
+        for parts in range(2, SHARES + 1):
+            marks = {rule[3]: int(rule[5]) - TABLE for rule in routes("wgpure0", parts)}
+            text = divide("wgpure0", names("pltun0", parts))
+            shares = re.findall(r"0\.0\.0\.(\d+) : (0x[0-9a-f]+)", text)
+            answers = re.findall(r'"pltun(\d+)" : (0x[0-9a-f]+)', text)
+            self.assertEqual({mark: int(n) for n, mark in answers}, marks)
+            self.assertEqual([int(n) for n, _ in shares], list(range(SHARES)))
+            self.assertEqual({marks[mark] for _, mark in shares}, set(range(parts)))
+            self.assertEqual(len(names("pltun0", parts)), parts)
+
+    def test_impossible_numbers_are_refused(self):
+        for parts in (0, -1, SHARES + 1):
+            self.assertRaises(ValueError, names, "pltun0", parts)
 
 
 class ServiceTest(Case):

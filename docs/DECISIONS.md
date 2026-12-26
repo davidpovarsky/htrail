@@ -258,3 +258,19 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - mitmproxy 12.2.3 declares Brotli <=1.2.0 but works with 1.2.1. An ordinary reinstall would bring the old decoder back;
   the `brotli_decoder` test then fails.
 - **Rejected for this urgent fix:** mitmproxy 12.3.2, which asks for 1.2.1 itself, because it changes far more than the decoder.
+
+## 2026-12-26: Devices divided between several proxy processes (NOT live)
+
+- **Before:** one proxy process, so one processor core for everybody. In the load test it was full at 20-25 active readers,
+  and a bigger server would not have helped.
+- **Choice:** `tunnel.py --parts N`. The kernel gives each device, by its fixed address, to one of N processes. Apps,
+  keys and the join service do not change, and with N=1 the network is the same as before.
+- **Rejected:** dividing by connection. A device's level, its closed connections and the list of apps that refuse our
+  certificate are kept inside one process, so a device must stay with one.
+- **Rejected:** a WireGuard port for each process. The app would have to know about it, and N could not change later.
+- **Found while testing:** without a mark on the answers too, the kernel's check of the way back drops all of them when
+  `rp_filter` is on, as it is by default on Ubuntu.
+- **Also fixed:** two proxies starting together could each keep a different key for the saved verdicts.
+- **Limits:** a very busy device still has one core. The video judge and its places are shared by all.
+- **Before a release:** services for the further processes, release scripts that know them, and the owner's yes. The live
+  server has 2 cores that are already busy, so it gains only on a server with more cores.
