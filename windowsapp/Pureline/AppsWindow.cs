@@ -96,11 +96,11 @@ public sealed class AppsWindow : Window
         Filter();
     }
 
-    static string Name(UnfilteredApp app) => app.Names.GetValueOrDefault(Texts.Hebrew ? "he" : "en") ?? app.Id;
+    static string NameOf(UnfilteredApp app) => app.Names.GetValueOrDefault(Texts.Hebrew ? "he" : "en") ?? app.Id;
 
     DockPanel Row(UnfilteredApp app)
     {
-        var (name, row) = (Name(app), new DockPanel { Margin = new(14, 7, 14, 7), MinHeight = 38 });
+        var (name, row) = (NameOf(app), new DockPanel { Margin = new(14, 7, 14, 7), MinHeight = 38 });
         var colour = Colours[System.Text.Encoding.UTF8.GetBytes(app.Id).Sum(b => b) % Colours.Length];
         var letter = new Border
         {
@@ -109,7 +109,7 @@ public sealed class AppsWindow : Window
         };
         DockPanel.SetDock(letter, Dock.Left);
         row.Children.Add(letter);
-        var state = Tag(app.Choice);
+        var state = StateTag(app.Choice);
         FrameworkElement end = app.Managed ? state : Menu(app, name, state);
         end.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(end, Dock.Right);
@@ -142,7 +142,7 @@ public sealed class AppsWindow : Window
         return button;
     }
 
-    static Border Tag(string? choice)
+    static Border StateTag(string? choice)
     {
         var (key, back, text) = (choice, Look.Dark) switch
         {

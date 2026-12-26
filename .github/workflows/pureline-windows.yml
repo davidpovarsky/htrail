@@ -2,7 +2,7 @@ name: Pureline Windows
 
 on:
   push:
-    paths: ["windowsapp/**", "macapp/Tests/join_service.py", "server/pureline-devices/**", ".github/workflows/pureline-windows.yml"]
+    paths: ["windowsapp/**", "macapp/Tests/join_service.py", "server/pureline-devices/**", "server/pureline-smart-compat/*.json", ".github/workflows/pureline-windows.yml"]
 
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
             windowsapp
             macapp/Tests
             server/pureline-devices
+            server/pureline-smart-compat
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -60,6 +61,7 @@ jobs:
             windowsapp
             macapp/Tests
             server/pureline-devices
+            server/pureline-smart-compat
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -97,6 +99,7 @@ jobs:
             windowsapp
             macapp/Tests
             server/pureline-devices
+            server/pureline-smart-compat
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x

@@ -1,10 +1,13 @@
 """The real join service with a stand-in for the VPN interface, for the Mac and Windows tests."""
 import json
+import os
 import sys
 import tempfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+if os.name == "nt":  # the list of apps is read the way the Linux server does, and Windows lacks these two
+    os.O_NOFOLLOW, os.O_NONBLOCK = os.O_BINARY, 0
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server/pureline-devices"))
 from registry import Registry
 from service import Devices, handler_for
