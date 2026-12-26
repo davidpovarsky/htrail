@@ -1,6 +1,8 @@
 <resources>
     <color name="background">#F3F3F1</color>
     <color name="brand">#1F5C4A</color>
+    <color name="cover">#D9DBD8</color>
+    <color name="cover_text">#3C403E</color>
     <style name="Pureline" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
     </style>

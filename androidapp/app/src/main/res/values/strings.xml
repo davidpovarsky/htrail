@@ -53,4 +53,36 @@
     <string name="leftover_title">An old approval is left</string>
     <string name="leftover_detail">This device still trusts Pureline. You can remove that in Settings, under user credentials.</string>
     <string name="leftover_action">Go to Settings</string>
+    <string name="screen_title">Other apps</string>
+    <string name="screen_detail">Many apps do not open while filtering is on. You can choose apps to open, and Pureline will cover pictures in them by what appears on the screen.</string>
+    <string name="screen_action">Choose apps</string>
+    <plurals name="screen_chosen">
+        <item quantity="one">%1$d app chosen.</item>
+        <item quantity="other">%1$d apps chosen.</item>
+    </plurals>
+    <string name="screen_off_title">Turn on the screen check</string>
+    <string name="screen_off_detail">Without the screen check, the apps you chose stay behind the filter and may not open. In Accessibility settings, choose Pureline and turn it on.</string>
+    <string name="screen_consent_title">Check the screen in the apps you chose?</string>
+    <string name="screen_consent">Pureline uses Android\'s accessibility service to see what appears in the apps you chose and to cover pictures of women and nudity. The check happens on the phone. No picture is saved or sent.\n\nA picture may appear for a moment before it is covered, and the battery will drain faster.</string>
+    <string name="screen_consent_action">I understand, continue</string>
+    <string name="screen_service_short">Covers pictures in the apps you chose</string>
+    <string name="screen_service">Pureline looks at the screen only in the apps you chose, and covers pictures of women and nudity. The check happens on the phone. No picture is saved or sent.</string>
+    <string name="screen_unseeable">This app does not allow this screen to be checked, so it is covered.</string>
+    <string name="apps_title">Which apps to open?</string>
+    <string name="apps_detail">The apps you mark do not go through the ordinary filter. Pureline checks the screen in them instead. Browsers are not listed, because the ordinary filter works in them.</string>
+    <string name="apps_save">Save</string>
+    <string name="lock_action">Lock with a code</string>
+    <string name="lock_question">Lock filtering?</string>
+    <string name="lock_message">Once locked, only someone who knows the code can turn filtering off here, remove the device or add apps.\n\nOn an ordinary phone the VPN can still be disconnected, or Pureline removed, in Settings. A full lock is possible only on a phone set up as managed from the start.</string>
+    <string name="lock_code">New code (at least 4 characters)</string>
+    <string name="lock_again">The same code again</string>
+    <string name="lock_on">Filtering is locked. Turning it off or removing this device needs the code.</string>
+    <string name="unlock_action">Unlock</string>
+    <string name="unlock_code">The code</string>
+    <string name="unlock_message">Type the code chosen when filtering was locked. Forgot it? Whoever manages filtering at home can remove this device from the account, which opens the lock.</string>
+    <string name="lock_held">Filtering is locked. Unlock it first.</string>
+    <string name="lock_short">The code is too short. It needs at least 4 characters.</string>
+    <string name="lock_wrong">The code is wrong.</string>
+    <string name="lock_wait">Too many attempts. Try again later.</string>
+    <string name="lock_not_ready">Filtering can be locked only when it is connected and approved on this device.</string>
 </resources>

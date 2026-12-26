@@ -52,4 +52,37 @@
     <string name="leftover_title">נשאר אישור ישן</string>
     <string name="leftover_detail">המכשיר עדיין סומך על Pureline. אפשר להסיר את זה בהגדרות, תחת אישורי משתמש.</string>
     <string name="leftover_action">מעבר להגדרות</string>
+    <string name="screen_title">אפליקציות אחרות</string>
+    <string name="screen_detail">הרבה אפליקציות לא נפתחות כשהסינון פועל. אפשר לבחור אפליקציות שייפתחו, ו-Pureline יכסה בהן תמונות לפי מה שמופיע על המסך.</string>
+    <string name="screen_action">בחירת אפליקציות</string>
+    <plurals name="screen_chosen">
+        <item quantity="one">נבחרה אפליקציה אחת.</item>
+        <item quantity="two">נבחרו שתי אפליקציות.</item>
+        <item quantity="other">נבחרו %1$d אפליקציות.</item>
+    </plurals>
+    <string name="screen_off_title">נשאר להפעיל את בדיקת המסך</string>
+    <string name="screen_off_detail">בלי בדיקת המסך, האפליקציות שבחרת נשארות מאחורי הסינון ואולי לא ייפתחו. בהגדרות הנגישות בוחרים Pureline ומפעילים.</string>
+    <string name="screen_consent_title">לבדוק את המסך באפליקציות שבחרת?</string>
+    <string name="screen_consent">Pureline משתמש בשירות הנגישות של Android כדי לראות מה מופיע באפליקציות שבחרת ולכסות תמונות של נשים ועירום. הבדיקה נעשית בטלפון. שום תמונה לא נשמרת ולא נשלחת.\n\nתמונה יכולה להופיע לרגע לפני שהיא מכוסה, והסוללה תתרוקן מהר יותר.</string>
+    <string name="screen_consent_action">הבנתי, להמשיך</string>
+    <string name="screen_service_short">מכסה תמונות באפליקציות שבחרת</string>
+    <string name="screen_service">Pureline מסתכל על המסך רק באפליקציות שבחרת, ומכסה תמונות של נשים ועירום. הבדיקה נעשית בטלפון. שום תמונה לא נשמרת ולא נשלחת.</string>
+    <string name="screen_unseeable">האפליקציה לא מרשה לבדוק את המסך הזה, לכן הוא מכוסה.</string>
+    <string name="apps_title">אילו אפליקציות לפתוח?</string>
+    <string name="apps_detail">האפליקציות שמסמנים לא עוברות דרך הסינון הרגיל. Pureline בודק בהן את המסך במקום זה. דפדפנים לא מופיעים כאן, כי בהם הסינון הרגיל עובד.</string>
+    <string name="apps_save">שמירה</string>
+    <string name="lock_action">נעילה בקוד</string>
+    <string name="lock_question">לנעול את הסינון?</string>
+    <string name="lock_message">אחרי הנעילה, רק מי שיודע את הקוד יוכל לכבות את הסינון כאן, להסיר את המכשיר או להוסיף אפליקציות.\n\nבטלפון רגיל עדיין אפשר לנתק את ה-VPN או למחוק את Pureline בהגדרות. נעילה מלאה אפשרית רק בטלפון שהוגדר מההתחלה לניהול.</string>
+    <string name="lock_code">קוד חדש (לפחות 4 תווים)</string>
+    <string name="lock_again">אותו קוד שוב</string>
+    <string name="lock_on">הסינון נעול. כדי לכבות אותו או להסיר את המכשיר צריך את הקוד.</string>
+    <string name="unlock_action">פתיחת הנעילה</string>
+    <string name="unlock_code">הקוד</string>
+    <string name="unlock_message">מקלידים את הקוד שנבחר כשנעלו את הסינון. שכחתם אותו? מי שמנהל את הסינון בבית יכול להסיר את המכשיר מהחשבון, וזה פותח את הנעילה.</string>
+    <string name="lock_held">הסינון נעול. קודם פותחים את הנעילה.</string>
+    <string name="lock_short">הקוד קצר מדי. צריך לפחות 4 תווים.</string>
+    <string name="lock_wrong">הקוד לא נכון.</string>
+    <string name="lock_wait">היו יותר מדי ניסיונות. אפשר לנסות שוב מאוחר יותר.</string>
+    <string name="lock_not_ready">אפשר לנעול רק כשהסינון מחובר ויש לו אישור במכשיר.</string>
 </resources>

@@ -15,7 +15,8 @@ class DeviceTest {
         override var up = false
         var configuration: String? = null
         var refuses = false
-        override fun start(configuration: String) { check(!refuses); this.configuration = configuration; up = true }
+        var around = emptySet<String>()
+        override fun start(configuration: String, around: Set<String>) { check(!refuses); this.configuration = configuration; this.around = around; up = true }
         override fun stop() { up = false }
     }
     private class FakeCertificates : Certificates { val known = mutableSetOf<String>(); override fun trusted(pem: String) = pem in known }
@@ -51,7 +52,8 @@ class DeviceTest {
     private var ready = true
     private val open = lazy { Server() }
     private val server by open
-    private fun device(url: String = server.url) = Device(tunnel, certificates, vault, { JoinClient(url, local = true) }, { ready })
+    private fun device(url: String = server.url) = Device(tunnel, certificates, vault, { JoinClient(url, local = true) }, { ready }, { time })
+    private var time = 0L
     private fun Device.sentence() = Sentence.of(state.value)
 
     @After fun close() { if (open.isInitialized()) server.close() }
@@ -133,6 +135,90 @@ class DeviceTest {
         tunnel.refuses = true
         device.turnOn()
         assertEquals(Sentence.Failed, device.sentence())
+    }
+
+    private val member = Membership("t", PEM, "דנה", "high", "x", wanted = true)
+    private val offline = "http://127.0.0.1:1"
+
+    @Test fun `a locked device cannot be turned off, removed or opened further without the code`() = runBlocking {
+        vault.value = Saved(member, chosen = setOf("a", "b"))
+        device(offline).lock("1234")
+        assertNull(vault.value.lock) // not connected yet
+        val device = device(offline)
+        device.turnOn()
+        device.lock("1234")
+        assertEquals(Problem.LockNotReady, device.state.value.problem) // not approved yet
+        certificates.known += PEM
+        device.lock("123")
+        assertEquals(Problem.LockShort, device.state.value.problem)
+        device.lock("1234")
+        assertTrue(device.state.value.locked)
+        for (action in listOf<suspend () -> Unit>({ device.turnOff() }, { device.leave() }, { device.lock("5678") }, { device.choose(setOf("a", "b", "c")) })) {
+            action()
+            assertEquals(Problem.LockHeld, device.state.value.problem)
+        }
+        assertTrue(tunnel.up && device.state.value.joined)
+        device.choose(setOf("a")) // fewer apps only filter more
+        assertEquals(setOf("a"), vault.value.chosen)
+
+        assertTrue(device(offline).state.value.locked) // the app was closed and opened
+        tunnel.stop() // somebody stopped the VPN in Settings
+        device.refresh()
+        assertTrue(tunnel.up)
+        device.unlock("1234")
+        assertFalse(device.state.value.locked)
+        device.turnOff()
+        assertFalse(tunnel.up)
+    }
+
+    @Test fun `guessing the code gets slower, also after a restart`() = runBlocking {
+        vault.value = Saved(member, lock = CodeLock.create("1234"))
+        repeat(5) { device(offline).unlock("0000") }
+        val device = device(offline)
+        device.unlock("1234")
+        assertEquals(Problem.LockWait, device.state.value.problem)
+        time = 60_000
+        device.unlock("0000")
+        time = 120_000
+        device.unlock("1234")
+        assertEquals(Problem.LockWait, device.state.value.problem) // now two minutes
+        time = 180_000
+        device.unlock("1234")
+        assertFalse(device.state.value.locked)
+    }
+
+    @Test fun `removal from the account opens the lock`() = runBlocking {
+        val device = device()
+        device.join(server.codes[0], "Phone")
+        certificates.known += PEM
+        device.lock("1234")
+        assertTrue(device.state.value.locked)
+        URI("${server.url}/remove-all").toURL().readText()
+        val again = device()
+        again.refresh()
+        assertFalse(again.state.value.locked)
+        again.leave()
+        assertNull(vault.value.lock)
+    }
+
+    @Test fun `a chosen app goes around the filter only while the screen check runs`() = runBlocking {
+        vault.value = Saved(member)
+        val device = device(offline)
+        device.turnOn()
+        device.choose(setOf("a"))
+        assertEquals(emptySet<String>(), tunnel.around)
+        device.screenCheck(true)
+        assertEquals(setOf("a"), tunnel.around)
+        assertEquals(setOf("a"), device.state.value.open)
+        device.screenCheck(false)
+        assertEquals(emptySet<String>(), tunnel.around)
+        assertEquals(emptySet<String>(), device.state.value.open)
+
+        vault.value = Saved(member.copy(level = "blocked"), chosen = setOf("a"))
+        val blocked = device(offline)
+        blocked.turnOn()
+        blocked.screenCheck(true)
+        assertEquals(emptySet<String>(), tunnel.around) // blocked means blocked
     }
 
     @Test fun `joining needs https`() {

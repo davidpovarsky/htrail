@@ -17,6 +17,13 @@ data class State(
     val person: String = "", val level: String = "", val busy: Boolean = false, val problem: Problem? = null,
     /** The certificate of an account this device left is still approved; Android lets only the person remove it. */
     val leftover: Boolean = false,
+    val locked: Boolean = false,
+    /** Apps the person chose to open with the screen check, because they refuse the certificate. */
+    val chosen: Set<String> = emptySet(),
+    /** Those of them that go around the filter now. */
+    val open: Set<String> = emptySet(),
+    /** The screen check is running, so a chosen app may be opened. */
+    val checking: Boolean = false,
 )
 
 data class Membership(
@@ -27,18 +34,24 @@ data class Membership(
     val wanted: Boolean,
 )
 
-data class Saved(val member: Membership? = null, val oldCertificate: String? = null)
+data class Saved(val member: Membership? = null, val oldCertificate: String? = null, val lock: CodeLock? = null, val chosen: Set<String> = emptySet())
 
-interface Tunnel { val up: Boolean; fun start(configuration: String); fun stop() }
+interface Tunnel {
+    val up: Boolean
+    /** `around`: apps that do not go through the tunnel. */
+    fun start(configuration: String, around: Set<String>)
+    fun stop()
+}
 interface Certificates { fun trusted(pem: String): Boolean }
 interface Vault { fun load(): Saved; fun save(value: Saved) }
 
 /** This device's membership and connection. One operation at a time. */
 class Device(
     private val tunnel: Tunnel, private val certificates: Certificates, private val vault: Vault,
-    /** Gets the certificate this device joined with, because inside the tunnel the filter answers with it. */
-    private val service: (certificate: String?) -> JoinClient,
+    /** Always speaks around the tunnel: a removed or blocked device gets no answer through it. */
+    private val service: () -> JoinClient,
     private val health: () -> Boolean,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val gate = Mutex()
     private var saved = vault.load()
@@ -50,6 +63,8 @@ class Device(
     private var silent = 0
     private var problem: Problem? = null
     private var levelRead = 0L
+    private var checking = false
+    private var open = emptySet<String>()
     private val shown = MutableStateFlow(State())
     val state: StateFlow<State> = shown
 
@@ -68,21 +83,26 @@ class Device(
             trusted = member != null && certificates.trusted(member.certificate),
             removed = removed, person = member?.person.orEmpty(), level = member?.level.orEmpty(), busy = busy, problem = problem,
             leftover = saved.oldCertificate?.let(certificates::trusted) == true,
+            locked = locked, chosen = saved.chosen, open = if (tunnel.up) open else emptySet(), checking = checking,
         )
     }
 
     private fun save(value: Saved) { vault.save(value); saved = value }
 
+    /** Removal from the account opens the lock, so a forgotten code can always be solved by whoever manages the account. */
+    private val locked get() = saved.lock != null && saved.member != null && !removed
+    private fun needsUnlocked() { if (locked) throw PurelineException(Problem.LockHeld) }
+
     suspend fun join(code: String, name: String) = work {
         if (saved.member != null) return@work
-        val client = service(null)
+        val client = service()
         val keys = KeyPair()
         val joined = client.join(code, keys.publicKey.toBase64(), name)
         try {
             val configuration = configuration(joined, keys.privateKey.toBase64())
             val (person, level) = client.read(joined.token)
             val old = saved.oldCertificate.takeIf { it != joined.certificate }
-            save(Saved(Membership(joined.token, joined.certificate, person, level, configuration, wanted = true), old))
+            save(Saved(Membership(joined.token, joined.certificate, person, level, configuration, wanted = true), old, chosen = saved.chosen))
         } catch (error: Exception) {
             // The code is spent, so a half-joined device must not stay on the server.
             try { client.leave(joined.token) } catch (_: PurelineException) { }
@@ -100,6 +120,7 @@ class Device(
     }
 
     suspend fun turnOff() = work {
+        needsUnlocked()
         saved.member?.let { save(saved.copy(member = it.copy(wanted = false))) }
         tunnel.stop()
         failed = false
@@ -114,6 +135,7 @@ class Device(
      */
     suspend fun leave() = work {
         val member = saved.member ?: return@work
+        needsUnlocked()
         val connected = tunnel.up
         if (connected) tunnel.stop()
         try { leaveOutside(member.token) } catch (error: PurelineException) {
@@ -122,12 +144,44 @@ class Device(
                 throw error
             }
         }
-        save(Saved(null, member.certificate.takeIf(certificates::trusted)))
+        save(Saved(null, member.certificate.takeIf(certificates::trusted), chosen = saved.chosen))
         removed = false
         failed = false
     }
 
+    suspend fun lock(code: String) = work {
+        needsUnlocked()
+        // Locking a device that does not filter yet would keep it that way.
+        if (saved.member?.let { tunnel.up && certificates.trusted(it.certificate) } != true) throw PurelineException(Problem.LockNotReady)
+        save(saved.copy(lock = CodeLock.create(code)))
+    }
+
+    suspend fun unlock(code: String) = work {
+        val lock = saved.lock ?: return@work
+        if (lock.until > clock()) throw PurelineException(Problem.LockWait)
+        val opens = lock.opens(code)
+        save(saved.copy(lock = if (opens) null else lock.afterWrong(clock())))
+        if (!opens) throw PurelineException(Problem.LockWrong)
+    }
+
+    suspend fun choose(apps: Set<String>) = work {
+        // Choosing fewer apps only filters more.
+        if (!saved.chosen.containsAll(apps)) needsUnlocked()
+        save(saved.copy(chosen = apps))
+        reopen()
+    }
+
+    /** The screen check started or stopped. Without it the chosen apps go back behind the filter. */
+    suspend fun screenCheck(on: Boolean) = work(quiet = true) { checking = on; reopen() }
+
+    /** Only a filtered person's apps go around the filter; a blocked one's would otherwise have internet. */
+    private fun allowed() = saved.chosen.takeIf { checking && !removed && saved.member?.level !in listOf("none", "blocked") }.orEmpty()
+
+    private fun reopen() { if (tunnel.up && allowed() != open) connect() }
+
     suspend fun saveCertificate(write: (String) -> Unit) = work { saved.member?.let { write(it.certificate) } }
+
+    fun certificate() = saved.member?.certificate
 
     suspend fun refused() = work { throw PurelineException(Problem.VpnRefused) }
 
@@ -139,26 +193,28 @@ class Device(
         } else { answered = false; silent = 0 }
         if (saved.oldCertificate?.let(certificates::trusted) == false && !busy) save(saved.copy(oldCertificate = null))
 
+        if (locked && saved.member?.wanted == true && !tunnel.up && !busy) work(quiet = true) { connect() }
         val current = saved.member
         if (current != null && !busy && now() - levelRead >= 30_000) {
             levelRead = now()
             try {
-                val (person, level) = service(current.certificate).read(current.token)
+                val (person, level) = service().read(current.token)
                 removed = false
                 gate.withLock {
                     val latest = saved.member
                     if (latest?.token == current.token && (person != latest.person || level != latest.level))
                         save(saved.copy(member = latest.copy(person = person, level = level)))
+                    reopen()
                 }
             } catch (error: PurelineException) {
-                if (error.problem == Problem.Removed) removed = true // offline: keep the last known level
+                if (error.problem == Problem.Removed) gate.withLock { removed = true; reopen() } // offline: keep the last known level
             }
         }
         publish()
     }
 
     private fun leaveOutside(token: String) {
-        val client = service(null)
+        val client = service()
         repeat(2) { // the ordinary network may need a moment after the tunnel
             try { return client.leave(token) } catch (error: PurelineException) { if (error.problem != Problem.Unreachable) throw error }
             Thread.sleep(1_000)
@@ -170,14 +226,18 @@ class Device(
         answered = false; silent = 0; failed = true; starting = true
         publish()
         try {
-            tunnel.start(saved.member!!.configuration)
+            val around = allowed()
+            tunnel.start(saved.member!!.configuration, around)
+            open = around
             failed = false
         } finally { starting = false }
     }
 
-    private suspend fun work(operation: () -> Unit) = withContext(Dispatchers.IO) {
+    /** Quiet: nobody asked for it on screen, so an earlier message stays. */
+    private suspend fun work(quiet: Boolean = false, operation: () -> Unit) = withContext(Dispatchers.IO) {
         gate.withLock {
-            busy = true; problem = null
+            busy = true
+            if (!quiet) problem = null
             publish()
             try { operation() }
             catch (error: CancellationException) { throw error }

@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.LayoutDirection
 import java.io.File
 import java.util.Locale
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -25,10 +26,13 @@ class PicturesTest {
 
     @Test fun all() {
         val on = State(joined = true, phase = Phase.On, trusted = true, person = "דנה", level = "high")
+        val apps = Apps(rule.activity).all()
+        assertTrue(apps.isNotEmpty() && apps.none { it.id == "com.android.chrome" || it.id == rule.activity.packageName })
         val states = mapOf(
             "join" to State(), "bad" to State(problem = Problem.BadCode), "leftover" to State(leftover = true),
             "on" to on, "off" to on.copy(phase = Phase.Off), "approval" to on.copy(trusted = false), "unconfirmed" to on.copy(phase = Phase.Unconfirmed),
             "unfiltered" to on.copy(level = "none"), "blocked" to on.copy(level = "blocked"), "removed" to on.copy(removed = true),
+            "locked" to on.copy(locked = true, chosen = setOf("a", "b"), checking = true), "check-off" to on.copy(chosen = setOf("a")),
         )
         var shown by mutableStateOf(Triple(State(), "iw", false))
         rule.setContent {
@@ -39,7 +43,7 @@ class PicturesTest {
             CompositionLocalProvider(
                 LocalContext provides context, LocalConfiguration provides configuration, LocalResources provides context.resources,
                 LocalLayoutDirection provides if (language == "iw") LayoutDirection.Rtl else LayoutDirection.Ltr,
-            ) { key(shown) { Home(state, Actions(), dark) } }
+            ) { key(shown) { Home(state, Actions(apps = { apps }), dark) } }
         }
         val folder = File(rule.activity.getExternalFilesDir(null), "pictures").apply { mkdirs() }
         for ((name, state) in states) for (language in listOf("iw", "en")) for (dark in listOf(false, true)) {

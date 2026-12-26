@@ -1,10 +1,14 @@
 package com.davidpovarsky.pureline
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -16,10 +20,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -28,12 +35,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class Actions(
     val join: (String) -> Unit = {}, val approve: () -> Unit = {}, val turnOn: () -> Unit = {}, val turnOff: () -> Unit = {},
     val leave: () -> Unit = {}, val vpnSettings: () -> Unit = {}, val certificateSettings: () -> Unit = {},
+    /** The apps to choose from; none on an Android that cannot check the screen. */
+    val apps: (() -> List<Apps.One>)? = null, val choose: (Set<String>) -> Unit = {}, val screenSettings: () -> Unit = {},
+    val lock: (String) -> Unit = {}, val unlock: (String) -> Unit = {},
 )
 
 private val Light = lightColorScheme(
@@ -103,8 +118,26 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
             }
         }
     }
-    Spacer(Modifier.height(24.dp))
-    if (!state.removed) {
+    Spacer(Modifier.height(16.dp))
+    val filtered = !state.removed && state.trusted && state.level !in listOf("none", "blocked")
+    if (filtered && actions.apps != null) {
+        if (state.chosen.isNotEmpty() && !state.checking) {
+            Card(R.string.screen_off_title, R.string.screen_off_detail, R.string.approval_action, true) { question = "consent" }
+            Spacer(Modifier.height(16.dp))
+        }
+        Card(
+            stringResource(R.string.screen_title),
+            if (state.chosen.isEmpty()) stringResource(R.string.screen_detail) else pluralStringResource(R.plurals.screen_chosen, state.chosen.size, state.chosen.size),
+            stringResource(R.string.screen_action), !state.busy && !state.locked, urgent = false,
+        ) { question = "apps" }
+        Spacer(Modifier.height(16.dp))
+    }
+    Spacer(Modifier.height(8.dp))
+    if (!state.removed && state.locked) {
+        Text(stringResource(R.string.lock_on), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(14.dp))
+        FilledTonalButton({ question = "unlock" }, Modifier.fillMaxWidth().heightIn(min = 52.dp), !state.busy) { Text(stringResource(R.string.unlock_action)) }
+    } else if (!state.removed) {
         val size = Modifier.fillMaxWidth().heightIn(min = 52.dp)
         when {
             state.busy || state.phase == Phase.Connecting -> FilledTonalButton({}, size, false) { Waiting() }
@@ -113,20 +146,99 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
             state.connected -> FilledTonalButton(actions.turnOff, size) { Text(stringResource(R.string.disconnect_action)) }
             else -> Button(actions.turnOn, size) { Text(stringResource(if (state.phase == Phase.Failed) R.string.retry_action else R.string.on_action)) }
         }
+        if (state.connected && state.trusted)
+            TextButton({ question = "lock" }, Modifier.fillMaxWidth(), !state.busy) { Text(stringResource(R.string.lock_action)) }
         TextButton(actions.vpnSettings, Modifier.fillMaxWidth()) { Text(stringResource(R.string.always_action)) }
     }
-    TextButton({ question = "leave" }, Modifier.fillMaxWidth(), !state.busy) { Text(stringResource(R.string.leave_action)) }
+    if (!state.locked) TextButton({ question = "leave" }, Modifier.fillMaxWidth(), !state.busy) { Text(stringResource(R.string.leave_action)) }
     Trouble(state.problem)
 
-    question?.let { asked ->
-        val off = asked == "off"
-        AlertDialog(
-            { question = null },
-            { TextButton({ question = null; if (off) actions.turnOff() else actions.leave() }) { Text(stringResource(if (off) R.string.off_action else R.string.leave_action)) } },
-            dismissButton = { TextButton({ question = null }) { Text(stringResource(R.string.cancel_action)) } },
-            title = { Text(stringResource(if (off) R.string.off_question else R.string.leave_question)) },
-            text = { Text(stringResource(if (off) R.string.off_message else R.string.leave_message)) },
-        )
+    val close = { question = null }
+    when (question) {
+        "off" -> Ask(R.string.off_question, R.string.off_message, R.string.off_action, close, actions.turnOff)
+        "leave" -> Ask(R.string.leave_question, R.string.leave_message, R.string.leave_action, close, actions.leave)
+        // Android and Google Play want this explained and agreed to before the accessibility settings.
+        "consent" -> Ask(R.string.screen_consent_title, R.string.screen_consent, R.string.screen_consent_action, close, actions.screenSettings)
+        "lock" -> AskCode(R.string.lock_question, R.string.lock_message, R.string.lock_action, true, close, actions.lock)
+        "unlock" -> AskCode(R.string.unlock_action, R.string.unlock_message, R.string.unlock_action, false, close, actions.unlock)
+        "apps" -> actions.apps?.let { Choose(it, state.chosen, close, actions.choose) }
+    }
+}
+
+@Composable
+private fun Ask(@StringRes title: Int, @StringRes message: Int, @StringRes action: Int, close: () -> Unit, yes: () -> Unit) = AlertDialog(
+    close,
+    { TextButton({ close(); yes() }) { Text(stringResource(action)) } },
+    dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel_action)) } },
+    title = { Text(stringResource(title)) },
+    text = { Text(stringResource(message), Modifier.verticalScroll(rememberScrollState())) },
+)
+
+/** `fresh`: a new code, typed twice, because a mistake would lock everybody out. */
+@Composable
+private fun AskCode(@StringRes title: Int, @StringRes message: Int, @StringRes action: Int, fresh: Boolean, close: () -> Unit, yes: (String) -> Unit) {
+    // Not saveable: a code must not be written to the saved state of the screen.
+    var code by remember { mutableStateOf("") }
+    var again by remember { mutableStateOf("") }
+    val ready = if (fresh) code.length >= CodeLock.SHORTEST && code == again else code.isNotEmpty()
+    AlertDialog(
+        close,
+        { TextButton({ close(); yes(code) }, enabled = ready) { Text(stringResource(action)) } },
+        dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel_action)) } },
+        title = { Text(stringResource(title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(message))
+                Spacer(Modifier.height(16.dp))
+                Secret(code, if (fresh) R.string.lock_code else R.string.unlock_code, "lock") { code = it }
+                if (fresh) {
+                    Spacer(Modifier.height(8.dp))
+                    Secret(again, R.string.lock_again, "again") { again = it }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun Secret(value: String, @StringRes label: Int, tag: String, change: (String) -> Unit) = OutlinedTextField(
+    value, { change(it.take(CodeLock.LONGEST)) }, Modifier.fillMaxWidth().testTag(tag), singleLine = true, label = { Text(stringResource(label)) },
+    visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+)
+
+@Composable
+private fun Choose(load: () -> List<Apps.One>, before: Set<String>, close: () -> Unit, save: (Set<String>) -> Unit) {
+    var chosen by remember { mutableStateOf(before) }
+    val apps by produceState<List<Apps.One>?>(null) { value = withContext(Dispatchers.IO) { load() } }
+    Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.safeDrawingPadding().widthIn(max = 520.dp).padding(top = 24.dp)) {
+                Text(stringResource(R.string.apps_title), Modifier.padding(horizontal = 24.dp).semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.apps_detail), Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(12.dp))
+                val list = apps
+                if (list == null) Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) { Waiting() }
+                else LazyColumn(Modifier.weight(1f).testTag("apps")) {
+                    items(list, { it.id }) { app ->
+                        val on = app.id in chosen
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(on, role = Role.Checkbox) { chosen = if (it) chosen + app.id else chosen - app.id }.padding(24.dp, 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Image(app.icon.asImageBitmap(), null, Modifier.size(40.dp))
+                            Text(app.name, Modifier.weight(1f).padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyLarge)
+                            Checkbox(on, null)
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().padding(24.dp, 12.dp), Arrangement.spacedBy(12.dp)) {
+                    TextButton(close, Modifier.weight(1f)) { Text(stringResource(R.string.cancel_action)) }
+                    // An app that was removed from the phone meanwhile leaves the choice too.
+                    Button({ close(); save(chosen intersect list.orEmpty().map { it.id }.toSet()) }, Modifier.weight(1f), list != null) { Text(stringResource(R.string.apps_save)) }
+                }
+            }
+        }
     }
 }
 
@@ -162,15 +274,22 @@ private fun Heading(mark: Mark, @StringRes title: Int, @StringRes detail: Int) {
 
 @Composable
 private fun Card(@StringRes title: Int, @StringRes detail: Int, @StringRes action: Int, enabled: Boolean, onClick: () -> Unit) =
-    Surface(Modifier.fillMaxWidth(), RoundedCornerShape(16.dp), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onSurface) {
-        Column(Modifier.padding(18.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(stringResource(detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(14.dp))
-            Button(onClick, enabled = enabled) { Text(stringResource(action)) }
-        }
+    Card(stringResource(title), stringResource(detail), stringResource(action), enabled, urgent = true, onClick)
+
+/** `urgent`: something is missing until the person does it. */
+@Composable
+private fun Card(title: String, detail: String, action: String, enabled: Boolean, urgent: Boolean, onClick: () -> Unit) = Surface(
+    Modifier.fillMaxWidth(), RoundedCornerShape(16.dp),
+    if (urgent) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.onSurface,
+) {
+    Column(Modifier.padding(18.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(4.dp))
+        Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(14.dp))
+        if (urgent) Button(onClick, enabled = enabled) { Text(action) } else FilledTonalButton(onClick, enabled = enabled) { Text(action) }
     }
+}
 
 @Composable
 private fun Trouble(problem: Problem?) {

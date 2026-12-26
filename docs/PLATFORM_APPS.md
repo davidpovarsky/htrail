@@ -24,8 +24,8 @@ Keep the private key and the token in the system's protected storage, never in a
   tunnel: the server closes it while removing the device, so the answer never arrives. If the request fails, connect again and keep everything.
 - A blocked device gets no answer through the tunnel either, so it does not hear that its level was raised. Windows asks around the
   tunnel (`windowsapp/Pureline/Outside.cs`); the other apps do not yet.
-- Known gap: a device removed by someone else while connected cannot hear the 401, for the same reason. It shows "not confirmed" and has no
-  internet until filtering is turned off there. The server has to keep answering such a device; that needs its next release.
+- A device removed by someone else while connected cannot hear the 401 through the tunnel, for the same reason. Android and Windows ask around
+  the tunnel; the other apps show "not confirmed" and have no internet until filtering is turned off there.
 - The filter's certificates do not say where a list of revoked certificates is, and Windows' own curl and similar programs refuse such a
   page. Windows accepts a list it already holds, so the app installs the one the filter signs (`windowsapp/Pureline/Revocations.cs`).
   The filter signs it when it starts, for 7 days from two days earlier, so today it runs out when the filter runs longer than about 5 days.

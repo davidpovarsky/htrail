@@ -341,3 +341,15 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - WireGuard's official Android library in the app's own process, with Android's "Always-on VPN" for restarts, not our own background service: Android gives a running VPN what it needs.
 - All apps go through the tunnel. Apps that refuse a person's certificate are not sent around the filter; which of them to open, if any, is a product decision.
 - The app's own calls accept the system's certificates and the one it joined with, not every certificate installed on the device.
+
+## 2026-12-25: Android apps that refuse the certificate get the screen check, as on iOS
+
+- **Choice (owner):** the person picks the apps. Only those go around the tunnel, only while the screen check runs, and never for a blocked
+  person. An accessibility service looks at their windows and covers people it would hide. Android 14 and newer.
+- **Rejected:** opening such apps without a check, and leaving them closed.
+- **Rejected:** recording the screen (MediaProjection): it asks again at every start and sees our own covers, so it would examine the cover.
+- The judging runs on the phone, not on the server: pictures from inside private apps do not leave it.
+- Same models and margins as the server's strict level, except NudeNet, whose licence (AGPL) does not suit an app that is sold.
+- **Rejected:** the usual whole-matrix 8-bit model. On 150 real crops it changed about one decision in five; 8 bits in small blocks is the replacement.
+- **Lock:** a code on the device, with the Windows rules. On an ordinary phone Settings can still stop the VPN; only a phone managed from the start holds.
+- The app's calls to the join service now always go outside the tunnel, so the exception for the filter's own certificate was removed.
