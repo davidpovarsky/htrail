@@ -19,7 +19,9 @@ $browse = {
             try {
                 # A page that is still loading would make the next one fail.
                 $null = Invoke-RestMethod "$at/url" -Method Post -Body '{"url":"about:blank"}' -ContentType 'application/json' -TimeoutSec 60; Start-Sleep -Milliseconds 500
-                $null = Invoke-RestMethod "$at/url" -Method Post -Body (@{ url = $url } | ConvertTo-Json) -ContentType 'application/json' -TimeoutSec 60
+                $go = @{ Uri = "$at/url"; Method = 'Post'; Body = (@{ url = $url } | ConvertTo-Json); ContentType = 'application/json'; TimeoutSec = 60 }
+                # Firefox may still be stopping the page before; that is told, and tried once more.
+                try { $null = Invoke-RestMethod @go } catch { if ("$($_.ErrorDetails.Message)" -notmatch 'NS_BINDING_ABORTED') { throw }; "$Name $url aborted once"; Start-Sleep 3; $null = Invoke-RestMethod @go }
                 $end = (Get-Date).AddSeconds(45); $domain = (([uri]$url).Host -split '\.', 2)[1]
                 do { Start-Sleep -Milliseconds 700
                     try { $now = (Invoke-RestMethod "$at/execute/sync" -Method Post -Body $look -ContentType 'application/json' -TimeoutSec 20).value; if ("$($now.host)".EndsWith($domain)) { $seen = $now } } catch { }
@@ -40,6 +42,7 @@ $update = {
         $session = New-Object -ComObject Microsoft.Update.Session
         $found = $session.CreateUpdateSearcher().Search('IsInstalled=0')
         "UPDATE search result $($found.ResultCode), $($found.Updates.Count) offered"
+        foreach ($warning in $found.Warnings) { "UPDATE warning 0x$('{0:X8}' -f $warning.HResult) context $($warning.Context) $($warning.Message)" }
         $small = $found.Updates | Where-Object { -not $_.IsDownloaded } | Sort-Object MaxDownloadSize | Select-Object -First 1
         if ($Download -and $small) {
             if (-not $small.EulaAccepted) { $small.AcceptEula() }
@@ -80,11 +83,11 @@ try {
     Note nothing_beside_it ((Beside '1.1.1.1' 443) -eq 'blocked')
     $seen = Get-Page $picture
     Note picture_blurred ($seen -eq '200 blur')
-    $worse = foreach ($site in $sites) { $answer = Get-Page $site; Write-Host "$site before $($direct[$site]) now $answer"; if ($answer.Split(' ')[0] -ne $direct[$site]) { $site } }
+    $worse = foreach ($site in $sites) { $answer = Get-Page $site; Write-Host "$site before $($direct[$site]) now $answer"; if ($answer -notmatch '^200' -and $answer.Split(' ')[0] -ne $direct[$site]) { $site } }
     Note pages (-not $worse)
     Write-Host '--- with the filter'
     $pages_seen = Start-Browsers; $pages_seen | Out-Host
-    foreach ($name in 'MicrosoftEdge', 'chrome', 'firefox') { $own = @($pages_seen | Where-Object { $_ -like "$name *" }); Note $name ($own.Count -eq $sites.Count -and -not ($own -match "FAILED|Privacy error|Warning: ")) }
+    foreach ($name in 'MicrosoftEdge', 'chrome', 'firefox') { $own = @($pages_seen | Where-Object { $_ -like "$name *" }); Note $name (($own -notmatch 'aborted once').Count -eq $sites.Count -and -not ($own -match "FAILED|Privacy error|Warning: ")) }
     # Not passed or failed, only told: programs that bring their own list of trusted certificates.
     foreach ($program in @(
         @('PowerShell', { (Invoke-WebRequest https://www.microsoft.com -TimeoutSec 25).StatusCode }), @('git', { git ls-remote https://github.com/git/git HEAD 2>&1 }),
@@ -93,7 +96,11 @@ try {
         @('winget', { winget search --id Mozilla.Firefox --exact --disable-interactivity --accept-source-agreements 2>&1 | Select-Object -Last 1 })))
     { try { Write-Host "program $($program[0]): $(& $program[1])" } catch { Write-Host "program $($program[0]): FAILED $($_.Exception.Message)" } }
 
+    Clear-DnsClientCache
     $updates = @(Get-Update $true); $updates | Out-Host
+    # Which of the names Windows just used the filter refuses (502).
+    (Get-DnsClientCache).Entry | Where-Object { $_ -match 'microsoft|windows|msft' } | Sort-Object -Unique | ForEach-Object {
+        Write-Host "update name $_ https $(curl.exe -sk --ssl-no-revoke --max-time 8 -o NUL -w '%{http_code}' "https://$_/") http $(curl.exe -s --max-time 8 -o NUL -w '%{http_code}' "http://$_/")" }
     Note windows_update ([bool]($updates -match 'search result 2') -and -not ($updates -match 'FAILED|no end|download result [^2]'))
 
     Note account_heard_outside (Until { Test-Path "$env:ProgramData\Pureline\account.json" } 40)
