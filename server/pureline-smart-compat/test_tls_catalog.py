@@ -74,6 +74,10 @@ class Catalog(unittest.TestCase):
             self.tls.observe(host, [IP])
             self.assertEqual(self.tls.decision(context(), host), "opaque", host)
             self.assertEqual(self.tls.decision(context(BAD), host), "deny", host)
+        # A family has no address until a device asks for one, and until then the first try fails.
+        # The servers known today are therefore named too, and looked up in advance.
+        for host in ("sls.update.microsoft.com", "tas02.sls.update.microsoft.com", "tas02.cws.update.microsoft.com"):
+            self.assertIn(host, self.tls.policy.dns_hosts)
         # Pages and store pictures are inspected as always, and so is anything new under these names.
         for host in ("www.microsoft.com", "www.bing.com", "www.catalog.update.microsoft.com", "store-images.s-microsoft.com",
                      "displaycatalog.mp.microsoft.com", "new.update.microsoft.com", "evilsls.update.microsoft.com", "slscr.update.microsoft.com.evil.example"):

@@ -106,7 +106,7 @@ def run_unit_tests():
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026122601 and pol.counts["opaque"] == 47 and pol.counts["adaptive"] == 123
+    assert pol.revision == 2026122601 and pol.counts["opaque"] == 50 and pol.counts["adaptive"] == 123
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host

@@ -480,6 +480,18 @@
           "mode": "opaque"
         },
         {
+          "host": "sls.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "tas02.sls.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
+          "host": "tas02.cws.update.microsoft.com",
+          "mode": "opaque"
+        },
+        {
           "suffix": "cws.update.microsoft.com",
           "mode": "opaque"
         },
