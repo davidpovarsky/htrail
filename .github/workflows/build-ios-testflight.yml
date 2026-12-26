@@ -34,22 +34,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # PyTorch has no Intel Mac build, so an Intel run gets its models from Linux.
-  # Every file must match the frozen SHA-256 list, on both sides.
+  # PyTorch has no Intel Mac build and a Linux conversion rounds differently, so an
+  # Intel run takes the weight file from the signed build of run 48698061406 (kept
+  # until 2027-01-10). It is used only if it matches the frozen SHA-256.
   models:
     if: ${{ inputs.mac_runner == 'macos-26-intel' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: git submodule update --init --depth 1 Vendor/AI-Image-Classifier
-      - uses: actions/setup-python@v6
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.11'
-      - name: Convert MobileCLIP and compare with the qualified files
+          name: HTTrail-signed-ipa-1001
+          run-id: 48698061406
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/signed
+      - name: Take the qualified weight file and compose the exact models
         run: |
-          python -m pip install --quiet torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-          PURELINE_QUALIFIED_MODELS_OUTPUT="$RUNNER_TEMP/qualified-mobileclip" bash scripts/prepare_image_filter_models.sh
+          set -Eeuo pipefail
+          expected=aeddb3adbdfe179261639817572e49d1d1c19213f84a3bd913a7736e075388a9
+          ipa="$(find "$RUNNER_TEMP/signed" -name '*.ipa' -print -quit)"
+          unzip -q "$ipa" '*/weight.bin' -d "$RUNNER_TEMP/ipa"
+          find "$RUNNER_TEMP/ipa" -name weight.bin -exec sha256sum {} + | tee "$RUNNER_TEMP/weights.txt"
+          weight="$(sed -n "s/^$expected  //p" "$RUNNER_TEMP/weights.txt" | head -1)"
+          test -n "$weight"
+          target="$RUNNER_TEMP/converted/MobileCLIP2S2ImageEncoder.mlpackage/Data/com.apple.CoreML/weights"
+          mkdir -p "$target"
+          cp "$weight" "$target/weight.bin"
+          python3 scripts/compose_qualified_mobileclip_source.py \
+            --converted-models "$RUNNER_TEMP/converted" --output-models "$RUNNER_TEMP/qualified-mobileclip"
       - uses: actions/upload-artifact@v4
         with:
           name: qualified-mobileclip

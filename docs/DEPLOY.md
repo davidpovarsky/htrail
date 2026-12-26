@@ -97,8 +97,9 @@ artifact. CI derives `CFBundleVersion` as `GITHUB_RUN_NUMBER * 100 +
 GITHUB_RUN_ATTEMPT`, so reruns have a distinct TestFlight build number.
 
 When GitHub has no Apple silicon Mac free, choose `macos-26-intel` as `mac_runner`.
-The image-filter models are then converted on Linux, since PyTorch has no Intel Mac
-build, and accepted only if every file matches the qualified SHA-256 list.
+The model weights then come from an earlier signed build, since PyTorch has no
+Intel Mac build, and are accepted only if they match the qualified SHA-256. That
+build's artifact expires on 2027-01-10; the run id is in the workflow.
 
 Before spending time on the archive, upload-enabled runs use the App Store
 Connect API to confirm an app record exists for `com.davidpovarsky.pureline`.

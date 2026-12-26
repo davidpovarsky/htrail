@@ -71,15 +71,6 @@ if [ ! -d "$IMAGE_PACKAGE" ] || [ ! -s "$PROMPTS" ] || [ ! -s "$MANIFEST" ] || [
   )
 fi
 
-# Export for a build machine that cannot convert. Core ML cannot run here, so the
-# check is the exact SHA-256 of every file against the qualified source manifest.
-if [ -n "${PURELINE_QUALIFIED_MODELS_OUTPUT:-}" ]; then
-  python "$ROOT_DIR/scripts/compose_qualified_mobileclip_source.py" \
-    --repo-root "$ROOT_DIR" --converted-models "$CONVERTED_DIR" \
-    --output-models "$PURELINE_QUALIFIED_MODELS_OUTPUT"
-  exit 0
-fi
-
 VERIFY_JSON="$CACHE_ROOT/conversion-verification.json"
 (
   cd "$VENDOR_DIR"
