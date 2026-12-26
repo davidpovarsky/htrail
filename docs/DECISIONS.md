@@ -249,3 +249,12 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected:** trusting Microsoft's private root on the server (Windows would still refuse us); opening whole Microsoft
   domains (pages and store pictures live there too); letting fonts and scripts skip the image check by what the request
   says about itself (an app can write anything there). They got places of their own to be read in instead.
+
+## 2026-12-26: The proxy's Python environment is replaced, never changed in place
+
+- **Live** since 18:43 UTC: `/srv/pureline-poc/.venv-20261226`, which differs from `.venv` only in Brotli 1.2.1. The old
+  decoder could be made to write outside its buffer by any website (CVE-2026-111497).
+- `switch_environment.py` changes the path in the service, restarts only the proxy, and goes back by itself if a check fails.
+- mitmproxy 12.2.3 declares Brotli <=1.2.0 but works with 1.2.1. An ordinary reinstall would bring the old decoder back;
+  the `brotli_decoder` test then fails.
+- **Rejected for this urgent fix:** mitmproxy 12.3.2, which asks for 1.2.1 itself, because it changes far more than the decoder.
