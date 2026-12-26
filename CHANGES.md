@@ -4,6 +4,20 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (NOT live)
+
+Area: `server/pureline-video/image_guard.js`, `video_addon.py`.
+
+- **Was:** Google writes its first 12 pictures into the page and then replaces each with a file. The hiding rule covers
+  only pictures written into the page, so it ended at the replacement, while the browser still painted the old picture.
+  Seen in Safari on an iPad simulator with a file that arrives late.
+- **Changed:** a hidden picture that a file replaces keeps the grey (`data-pureline-waiting`) until the file is loaded,
+  decoded, and still the one the page asks for.
+- **Must not break:**
+  - The mark is set by the page's observer, before the next paint. Setting it later shows the picture again.
+  - A file that fails to load removes the mark, so nothing stays grey for ever.
+- **Tests:** `handover` and `handover-missing` in `server/pureline-video/e2e_images.py`. Both look at the pixels.
+
 ## 2026-12-27: Apps that refuse our certificate were not recognised: TestFlight and Gemini (NOT live)
 
 Area: `server/pureline-smart-compat/tls_compatibility.py`, `tls-compatibility.json`, `network_policy.py`.

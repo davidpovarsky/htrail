@@ -11,6 +11,7 @@ import json
 import random
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from mitmproxy.options import Options
@@ -53,6 +54,11 @@ CASES = {
                f"<img id=b {SIZE}><script nonce=x>a.src='{RED}';b.src='{GREEN}'</script>", {
                    "content-security-policy": "script-src 'nonce-x' 'strict-dynamic'; object-src 'none'"}, True),
     "swap": (f"<img id=a {SIZE} src='{GREEN}'><script>setTimeout(()=>a.src='{RED}',1500)</script>", {}, None),
+    # Google Images: the first pictures are embedded, then a file replaces each one. The file takes a while.
+    "handover": (f"<img id=a {SIZE} src='data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='>"
+                 f"<script>setTimeout(()=>a.src='{RED}',300);setTimeout(()=>a.src='/file/green',450)</script>", {}, True),
+    # The same with a file that never arrives: nothing may stay visible or loop.
+    "handover-missing": (f"<img id=a {SIZE} src='{RED}'><img {SIZE} src='{GREEN}'><script>setTimeout(()=>a.src='/file/none',100)</script>", {}, True),
     "copied-mark": (f"<img data-pureline-picture {SIZE} src='{RED}'><img {SIZE} src='{GREEN}'>", {}, True),
     "blob": (f"<script>{BLOB % repr(RED)};{BLOB % repr(GREEN)}</script>", {}, True),
     "background": (f"<div style='width:200px;height:150px;background-image:url({RED})'></div>"
@@ -81,6 +87,13 @@ class Site(BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path.startswith("/file/"):
+            time.sleep(1.5)
+            body = base64.b64decode(GREEN.split(",")[1]) if self.path.endswith("green") else b""
+            self.send_response(200 if body else 404)
+            self.send_header("content-type", "image/jpeg"); self.send_header("content-length", str(len(body)))
+            self.end_headers(); self.wfile.write(body)
+            return
         html, headers, _ = CASES.get(self.path.strip("/"), ("", {}, None))
         body = f"<!doctype html><html><head><title>t</title></head><body style='margin:0;background:#fff'>{html}".encode()
         self.send_response(200)

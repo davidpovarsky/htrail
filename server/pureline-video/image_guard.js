@@ -13,6 +13,7 @@
   const ENDPOINT = "/.well-known/pureline/picture";
   const CLEAR = "data-pureline-picture";     // on <img>: allowed
   const HIDE = "data-pureline-background";   // on any element: background not allowed yet
+  const WAIT = "data-pureline-waiting";      // on <img>: a file replaces a hidden picture
   const SHORT = 1000;         // characters: spacers and small icons, no room for a photo
   const ICON = 48;            // pixels
   const EDGE = 960;
@@ -31,6 +32,7 @@
   const verdicts = new Map();   // address -> promise of { allow, cover }
   const covers = new Set();     // our own blurred stand-ins
   const handled = new WeakMap();
+  const hidden = new WeakSet();     // holds an embedded picture that was not allowed (yet)
   const replaced = new WeakMap();   // how often: a page may keep putting its picture back
   const backgrounds = new WeakMap();   // apart from handled: an <img> can have both
   const waiting = [];
@@ -123,15 +125,27 @@
   // same cover again and again without end, and Safari's engine closed the page.
   const shown = (image) => (chosen(image) && image.currentSrc) || image.src;
   // Writing an attribute wakes the observer even when nothing changes: an endless loop.
-  const allow = (image) => { if (!image.hasAttribute(CLEAR)) image.setAttribute(CLEAR, ""); };
+  const allow = (image) => { hidden.delete(image); if (!image.hasAttribute(CLEAR)) image.setAttribute(CLEAR, ""); };
+  const release = (image) => { hidden.delete(image); if (image.hasAttribute(WAIT)) image.removeAttribute(WAIT); };
+  /* Google Images swaps its first pictures for files. The style only hides embedded ones, but
+     the browser keeps painting the old picture until the filtered file is there. */
+  function handOver(image, url) {
+    if (!hidden.has(image)) return;
+    if (!image.hasAttribute(WAIT)) image.setAttribute(WAIT, "");
+    if (!url || !image.complete) return;   // the load or error event comes back here
+    const show = () => { if (shown(image) === url && image.complete) release(image); };
+    image.decode().then(show, show);
+  }
   function checkImage(image) {
     const url = shown(image);
     if (!embedded(url)) {
       handled.delete(image);
       // The attribute must never outlive the picture it was given for.
       if (image.hasAttribute(CLEAR)) image.removeAttribute(CLEAR);
+      handOver(image, url);
       return;
     }
+    if (image.hasAttribute(WAIT)) image.removeAttribute(WAIT);   // the style hides it again
     if (handled.get(image) === url && image.hasAttribute(CLEAR)) return;
     if (covers.has(url) || (/^\s*data:/i.test(url) && url.length < SHORT)) {
       const first = !handled.has(image) && image.complete;
@@ -143,6 +157,7 @@
       return;
     }
     if (image.hasAttribute(CLEAR)) image.removeAttribute(CLEAR);
+    hidden.add(image);
     if (!image.complete || !(image.naturalWidth || /^\s*data:image\/svg/i.test(url))) return;   // the load event comes back here
     handled.set(image, url);
     judge(url, image, image).then((answer) => {
@@ -195,8 +210,9 @@
         if (r.type === "attributes") check(r.target);
         else for (const n of r.addedNodes) scan(n);
       }
-    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "srcset", "style", CLEAR] });
-    root.addEventListener("load", (e) => { if (e.target.localName === "img") checkImage(e.target); }, true);
+    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "srcset", "style", CLEAR, WAIT] });
+    for (const event of ["load", "error"])
+      root.addEventListener(event, (e) => { if (e.target.localName === "img") checkImage(e.target); }, true);
     scan(root);
   }
   // The video guard already puts the shared style into shadow roots.
