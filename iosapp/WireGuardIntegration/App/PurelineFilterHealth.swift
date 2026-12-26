@@ -75,9 +75,9 @@ enum PurelineFilteringState: Equatable {
     }
     var detail: String {
         switch self {
-        case .off: return PurelineL10n.text("Connect to check the filtering path.")
-        case .checking: return PurelineL10n.text("The tunnel is connected. Waiting for a fresh server response.")
-        case .remoteReady: return PurelineL10n.text("A fresh response confirms that the configured server's filter workers are available.")
+        case .off: return ""
+        case .checking: return ""
+        case .remoteReady: return ""
         case .unavailable(let reason), .localPending(let reason): return reason
         case .localPolicyApplied: return PurelineL10n.text("The extension acknowledged the current policy. Models load as images arrive; this status does not certify model readiness or every app's coverage.")
         }

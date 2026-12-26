@@ -19,16 +19,14 @@ struct PurelineAddAppView: View {
             List {
                 // Above the results: below them it moved when an answer arrived, and a tap
                 // meant for it could add a store app instead.
-                Section {
-                    if !name.isEmpty {
+                if !name.isEmpty {
+                    Section {
                         Button(String(format: PurelineL10n.text("Add “%@” by name"), name)) {
                             add(.init(name: name, access: access))
                         }
                         .disabled(existing.contains(name))
                         .accessibilityIdentifier("pureline.add-app.by-name")
                     }
-                } footer: {
-                    Text(PurelineL10n.text("An app that is not in the App Store, such as one on a computer, can be added by name."))
                 }
                 if !results.isEmpty {
                     Section("App Store") {

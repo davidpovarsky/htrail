@@ -62,7 +62,7 @@ final class PurelineConnectionUITests: XCTestCase {
         toggle.tap()
         XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "VPN connected")
         XCTAssertFalse(error.exists)
-        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("Filter server ready"))
+        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("filtering server is answering"))
         screenshot("Pureline-retry-cleared-error-UI-preview")
         app.terminate()
     }
@@ -71,7 +71,7 @@ final class PurelineConnectionUITests: XCTestCase {
     func testConnectedTunnelAndUnavailableFilterRemainSeparate() {
         let app = launch("filter-unavailable")
         XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "VPN connected")
-        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("could not be verified"))
+        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("may not be working"))
         screenshot("Pureline-tunnel-without-filter-verification-UI-preview")
         app.buttons["pureline.connection.toggle"].tap()
         XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "Disconnected")
@@ -97,17 +97,17 @@ final class PurelineConnectionUITests: XCTestCase {
         add(accessibility)
         screenshot("Pureline-delayed-counters-UI-preview")
         XCTAssertTrue(row.exists, "The identified traffic freshness field must be present")
-        XCTAssertTrue(fieldText.contains("Waiting or stale"), "The traffic field must explicitly mark the counters stale: \(fieldText)")
-        XCTAssertFalse(fieldText.contains("Current"), "Stale counters must not be labeled current")
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Tunnel counters are delayed")).firstMatch.exists)
+        XCTAssertTrue(fieldText.contains("Not up to date"), "The traffic field must explicitly mark the counters stale: \(fieldText)")
+        XCTAssertFalse(fieldText.contains("Up to date"), "Stale counters must not be labeled current")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "figures were not updated")).firstMatch.exists)
         app.terminate()
     }
 
     @MainActor
     func testLocalAppliedPolicyDoesNotClaimModelsAreReady() {
         let app = launch("local-applied", mode: "local")
-        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("Local policy applied"))
-        let qualification = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "does not certify model readiness")).firstMatch
+        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("On-device filtering is running"))
+        let qualification = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "does not guarantee that every picture")).firstMatch
         XCTAssertTrue(qualification.exists)
         screenshot("Pureline-local-policy-status-UI-preview")
         app.terminate()
@@ -184,8 +184,8 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
         for _ in 0..<6 where !diagnostics.isHittable { app.swipeUp() }
         XCTAssertTrue(diagnostics.isHittable)
         diagnostics.tap()
-        XCTAssertTrue(app.navigationBars["אבחון החיבור"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["רענון מצב החיבור"].exists)
+        XCTAssertTrue(app.navigationBars["בדיקת החיבור"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["רענון"].exists)
         capture(app, "Pureline-Hebrew-diagnostics")
     }
 
@@ -193,11 +193,11 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
     func testHebrewRetryClearsErrorWithoutClaimingUniversalCoverage() {
         let app = launch("failed")
         defer { app.terminate() }
-        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "נדרשת בדיקת החיבור")
+        XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "יש בעיה בחיבור")
         let error = app.staticTexts["pureline.connection.error"]
         for _ in 0..<4 where !error.isHittable { app.swipeUp() }
         XCTAssertTrue(error.exists)
-        XCTAssertTrue(error.label.contains("המעבר הקודם"))
+        XCTAssertTrue(error.label.contains("החיבור הקודם"))
         capture(app, "Pureline-Hebrew-error")
         let toggle = app.buttons["pureline.connection.toggle"]
         for _ in 0..<5 where !toggle.isHittable { app.swipeDown() }
@@ -205,7 +205,7 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
         toggle.tap()
         XCTAssertEqual(app.staticTexts["pureline.connection.phase"].label, "ה־VPN מחובר")
         XCTAssertFalse(error.exists)
-        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("שרת הסינון מוכן"))
+        XCTAssertTrue(app.staticTexts["pureline.connection.filter"].label.contains("שרת הסינון עונה"))
         capture(app, "Pureline-Hebrew-recovered")
     }
 
@@ -216,8 +216,8 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
         let status = app.staticTexts["pureline.connection.filter"]
         for _ in 0..<8 where !status.isHittable { app.swipeUp() }
         XCTAssertTrue(status.exists)
-        XCTAssertTrue(status.label.contains("המדיניות המקומית הוחלה"))
-        let detail = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "מצב זה אינו מאמת את מוכנות המודלים")).firstMatch
+        XCTAssertTrue(status.label.contains("הסינון במכשיר פועל"))
+        let detail = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "לא מבטיח שכל תמונה")).firstMatch
         for _ in 0..<4 where !detail.isHittable { app.swipeUp() }
         XCTAssertTrue(detail.isHittable, "The full qualification must remain reachable at accessibility text sizes.")
         capture(app, "Pureline-Hebrew-large-text-local")
@@ -225,8 +225,8 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
         for _ in 0..<6 where !profiles.isHittable { app.swipeUp() }
         XCTAssertTrue(profiles.isHittable)
         profiles.tap()
-        XCTAssertTrue(app.navigationBars["פרופילים ותעודות"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["פרופיל מרוחק"].exists)
+        XCTAssertTrue(app.navigationBars["קובץ חיבור ותעודות"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["קובץ חיבור"].exists)
         capture(app, "Pureline-Hebrew-large-text-profiles")
     }
 
@@ -244,11 +244,11 @@ final class PurelineHebrewConnectionUITests: XCTestCase {
         guard setup.exists else { throw XCTSkip("This assertion requires the full application host.") }
         XCTAssertTrue(setup.isHittable)
         setup.tap()
-        XCTAssertTrue(app.navigationBars["הגדרת סינון במכשיר"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["פרופיל VPN מקומי"].exists)
-        XCTAssertTrue(app.staticTexts["אמון בתעודה המקומית"].exists)
+        XCTAssertTrue(app.navigationBars["הגדרת הסינון במכשיר"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["VPN לסינון במכשיר"].exists)
+        XCTAssertTrue(app.staticTexts["תעודה לסינון במכשיר"].exists)
         XCTAssertFalse(app.buttons["pureline.local-setup.install"].isEnabled)
-        let distinction = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "התעודה המקומית נפרדת מתעודת השרת המרוחק")).firstMatch
+        let distinction = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "זו תעודה אחרת מתעודת השרת")).firstMatch
         for _ in 0..<5 where !distinction.isHittable { app.swipeUp() }
         XCTAssertTrue(distinction.isHittable)
         let recheck = app.buttons["pureline.local-setup.recheck"]

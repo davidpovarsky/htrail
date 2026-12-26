@@ -4,6 +4,24 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Shorter and clearer texts in all apps
+
+Area: the texts of the iPad, Mac, Windows, Android and Linux apps, and the few views that show them.
+
+- **Was:** almost every title had a description that repeated it or explained the technology ("This usually takes a few
+  seconds", "Images on websites are checked before they appear"), and the iPad's connection settings spoke of policies,
+  handshakes and engines.
+- **Changed:** descriptions that add nothing are gone, the rest is one short everyday sentence, and all apps use the same
+  words. An empty description is not drawn. The iPad's device page no longer lists "connection: connected" and
+  "filter: answering" under a title that says the same. Texts on the iPad keep their old English keys; the words shown are
+  in both `Pureline.strings` files.
+- **Why:** the owner found the descriptions unnecessary and generic while testing build 1301.
+- **Must not break:** the rules in `docs/PLATFORM_APPS.md`, section "Wording". The warnings stay: pictures in WhatsApp, Mail
+  and some apps are not filtered; on-device mode leaves some apps out; a working connection does not prove that every
+  picture was checked; Android may show a picture for a moment; the screen is not saved or sent.
+- **Tests:** the interface tests in `iosapp/WireGuardUITests` and `PurelineVPNLifecycleTests` check the new words,
+  including the warnings.
+
 ## 2026-12-27: All systems on one branch
 
 Area: the whole repository; branch `feature/pureline-unified-20261226`.

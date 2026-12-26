@@ -610,7 +610,7 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
             acknowledgementAt: Date(), engineHeartbeat: Date())
         if case .localPolicyApplied = subject.filtering {} else { XCTFail("Matching current policy not shown") }
-        XCTAssertTrue(subject.filtering.detail.contains("does not certify model readiness"))
+        XCTAssertTrue(subject.filtering.detail.contains("does not guarantee that every picture"))
         subject.setLocalEvidence(enabled: true, isLocalTarget: true, revisionMatches: true,
             acknowledgementAt: Date(), engineHeartbeat: Date().addingTimeInterval(-10))
         if case .localPending = subject.filtering {} else { XCTFail("Stale heartbeat accepted") }

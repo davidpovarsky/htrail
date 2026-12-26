@@ -30,9 +30,11 @@ struct PurelineDeviceView<Settings: View>: View {
                         .font(.largeTitle.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("pureline.device.status")
-                    Text(summary.detail)
-                        .font(.body).foregroundStyle(.secondary)
-                        .accessibilityIdentifier("pureline.device.detail")
+                    if !summary.detail.isEmpty {
+                        Text(summary.detail)
+                            .font(.body).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("pureline.device.detail")
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .listRowBackground(Color.clear)
@@ -50,8 +52,6 @@ struct PurelineDeviceView<Settings: View>: View {
 
             if coordinator.phase == .connected {
                 Section {
-                    LabeledContent(PurelineL10n.text("Connection"), value: PurelineL10n.text("Connected"))
-                    LabeledContent(PurelineL10n.text("Filter"), value: filterAnswer)
                     if let date = checkedAt {
                         LabeledContent(PurelineL10n.text("Last checked")) {
                             Text(date, format: .dateTime.hour().minute().second())
@@ -125,14 +125,6 @@ struct PurelineDeviceView<Settings: View>: View {
     private func disconnect() {
         coordinator.requestDisconnect()
         onDisconnect?()
-    }
-
-    private var filterAnswer: String {
-        switch coordinator.filtering {
-        case .remoteReady, .localPolicyApplied: PurelineL10n.text("Answering")
-        case .off, .checking: PurelineL10n.text("Checking")
-        case .unavailable, .localPending: PurelineL10n.text("Not confirmed")
-        }
     }
 
     private var checkedAt: Date? {

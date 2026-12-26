@@ -9,6 +9,7 @@ struct PurelineDeviceSummary: Equatable {
     }
 
     let state: State
+    /// Empty when the title already says everything.
     let detail: String
 
     init(state: State, detail: String) {
@@ -23,10 +24,10 @@ struct PurelineDeviceSummary: Equatable {
             switch filtering {
             case .remoteReady, .localPolicyApplied:
                 state = .on
-                detail = PurelineL10n.text("Images on websites are checked before they appear.")
+                detail = ""
             case .off, .checking:
                 state = .checking
-                detail = PurelineL10n.text("The connection is up. Waiting for the filter to answer.")
+                detail = ""
             case .unavailable:
                 state = .unconfirmed
                 detail = PurelineL10n.text("The connection is up, but the filtering server did not answer.")
@@ -36,10 +37,10 @@ struct PurelineDeviceSummary: Equatable {
             }
         case .connecting, .reconnecting:
             state = .connecting
-            detail = PurelineL10n.text("This usually takes a few seconds.")
+            detail = ""
         case .disconnecting:
             state = .disconnecting
-            detail = PurelineL10n.text("This usually takes a few seconds.")
+            detail = ""
         case .failed:
             state = .failed
             detail = error ?? PurelineL10n.text("Images are not being checked now.")
@@ -51,7 +52,7 @@ struct PurelineDeviceSummary: Equatable {
                 detail = PurelineL10n.text("Add the connection file you received to start filtering.")
             } else {
                 state = .off
-                detail = error ?? PurelineL10n.text("Images are not being checked now.")
+                detail = error ?? ""
             }
         }
     }

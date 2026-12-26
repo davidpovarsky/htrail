@@ -33,6 +33,20 @@ Keep the private key and the token in the system's protected storage, never in a
   server lets its names through (since v16; checked with a real search and download). Windows' push service and winget's Store source still fail.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
 
+## Wording
+
+The same words in every app; only the name of the device changes. Everyday spoken Hebrew, as people talk.
+
+1. The title or the button says it. Add a description only if it tells something they do not: what to do now, what is not
+   filtered, what a choice causes, or what happens to private data. Otherwise leave the description empty; the apps then show none.
+2. One short sentence. No "how it works", no "this usually takes a moment", no repeating the title.
+3. Never drop a warning: filtering may not be working, an app is not filtered, a picture may appear before it is covered.
+4. "The filter is on" only when it is confirmed (next section). When it is not, say "לא בטוח שהסינון פועל".
+5. An error says what happened and what to do next, without technical terms.
+6. "בני המשפחה", not "בני הבית". "אי אפשר", "צריך", "לא"; not "לא ניתן", "יש ל...", "אינו". Neutral forms ("אפשר לנסות שוב"),
+   not commands to a man ("נסה שוב").
+7. "קובץ חיבור", "בדיקת החיבור", "הסינון במכשיר"; not profile, handshake, policy, tunnel or engine.
+
 ## The sentence on screen
 
 "On" appears only when pictures are really checked: the tunnel is up, and

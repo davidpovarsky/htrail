@@ -71,9 +71,9 @@ final class PurelineHomeUITests: XCTestCase {
     func testUnverifiedFilterIsNotShownAsOn() {
         let app = launch("filter-unavailable")
         defer { app.terminate() }
-        XCTAssertEqual(app.staticTexts["pureline.home.status"].label, "הסינון לא אומת")
+        XCTAssertEqual(app.staticTexts["pureline.home.status"].label, "לא בטוח שהסינון פועל")
         openDevice(app)
-        XCTAssertTrue(app.staticTexts["pureline.device.detail"].label.contains("לא ענה"))
+        XCTAssertTrue(app.staticTexts["pureline.device.detail"].label.contains("לא עונה"))
         capture(app, "device-unconfirmed")
     }
 
@@ -94,7 +94,7 @@ final class PurelineHomeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["בינונית"].firstMatch.waitForExistence(timeout: 5))
         capture(app, "person")
         // A one-line picker row is exposed as a button, not as static text.
-        let block = app.buttons["לחסום את הסרטון אחרי כמה קטעים"].firstMatch
+        let block = app.buttons["לחסום את כל הסרטון אחרי כמה קטעים"].firstMatch
         reach(block, in: app)
         XCTAssertFalse(block.isSelected)
         block.tap()

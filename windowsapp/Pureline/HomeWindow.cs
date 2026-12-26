@@ -208,7 +208,9 @@ public sealed class HomeWindow : Window
         AutomationProperties.SetHeadingLevel(text, AutomationHeadingLevel.Level1);
         AutomationProperties.SetLiveSetting(text, AutomationLiveSetting.Polite);
         page.Children.Add(text);
-        var small = Line(detail ?? sentence.Detail, Look.Quiet, "pureline.detail");
+        // Empty when the title already says everything.
+        if ((detail ?? sentence.Detail) is not { Length: > 0 } more) return;
+        var small = Line(more, Look.Quiet, "pureline.detail");
         small.Margin = new(0, 4, 0, 0);
         page.Children.Add(small);
     }
