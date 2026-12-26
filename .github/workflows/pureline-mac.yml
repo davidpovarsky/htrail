@@ -2,7 +2,7 @@ name: Pureline Mac
 
 on:
   push:
-    paths: ["macapp/**", "iosapp/WireGuardIntegration/**", "Packages/PurelineWireGuard/**", "server/pureline-devices/**", ".github/workflows/pureline-mac.yml"]
+    paths: ["macapp/**", "iosapp/WireGuardIntegration/**", "Packages/PurelineWireGuard/**", "Packages/PurelineTunnelEngine/**", "scripts/build_tunnel_engine.sh", "server/pureline-devices/**", ".github/workflows/pureline-mac.yml"]
 
 permissions:
   contents: read
@@ -15,16 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       # Only this one: the other submodule is large and the Mac app does not use it.
       - run: git submodule update --init --depth 1 Vendor/WireGuard
-      - uses: actions/setup-go@v5
-        with:
-          go-version: 1.26.5
-          cache: false
+      - name: Set up Rust for the tunnel engine
+        working-directory: Packages/PurelineTunnelEngine
+        run: rustup toolchain install
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Build
         run: |
-          mkdir -p "$HOME/toolchains" && ln -s "$(go env GOROOT)" "$HOME/toolchains/go1.26.5" # where the project looks for it
           brew install --quiet xcodegen
           cd macapp && xcodegen generate -q
           xcodebuild build-for-testing -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \

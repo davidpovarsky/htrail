@@ -10,8 +10,9 @@ Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxa
 3. `POST {join address}/v1/enroll` with JSON `code`, `public_key`, `name` (up to 60 characters), `platform` (`macos`, `windows`, `linux`, `android`, `ios`).
    Only HTTPS. Current test address: `https://pureline-130-110-238-163.nip.io`; keep it in one build setting.
 4. The answer: `address`, `token`, `dns`, `endpoint`, `server_public_key`, `allowed_ips`, `certificate` (PEM). 400 with `error: bad_code` means a wrong or old code.
-5. Tunnel: address `/32`, MTU 1280, keepalive 25, all `allowed_ips`, and `dns` and `192.0.2.2` also as routes of their own (`/32`):
-   on a home network of 10.0.0.x, common with Israeli routers, the nearer route would send name lookups to the home router. IPv6 goes in too and stops there, so it cannot go around the filter.
+5. Tunnel: address `/32`, MTU 1280, keepalive 25, all `allowed_ips`. Windows and Linux also give `dns` and `192.0.2.2` routes of their own (`/32`):
+   on a home network of 10.0.0.x, common with Israeli routers, the nearer route would send name lookups to the home router. The Mac and Android
+   apps do not add them; whether they need to was not checked. IPv6 goes in too and stops there, so it cannot go around the filter.
 6. If any later step fails, call `DELETE /v1/device`, because the code is spent.
 
 Keep the private key and the token in the system's protected storage, never in a log, a command line or a plain file others can read.
@@ -22,16 +23,17 @@ Keep the private key and the token in the system's protected storage, never in a
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
 - Leaving: disconnect, `DELETE /v1/device` over the ordinary network, then remove the certificate and forget everything. Not through the
   tunnel: the server closes it while removing the device, so the answer never arrives. If the request fails, connect again and keep everything.
-- A blocked device gets no answer through the tunnel either, so it does not hear that its level was raised. Windows asks around the
-  tunnel (`windowsapp/Pureline/Outside.cs`); the other apps do not yet.
-- A device removed by someone else while connected cannot hear the 401 through the tunnel, for the same reason. Android and Windows ask around
-  the tunnel; the other apps show "not confirmed" and have no internet until filtering is turned off there.
+- A blocked device gets no answer through the tunnel either, so it does not hear that its level was raised. Windows, Android and Linux ask
+  around the tunnel (`windowsapp/Pureline/Outside.cs`, `Outside` in `AndroidParts.kt`, `_read` in `linuxapp/pureline/device.py`); the Mac app does not yet.
+- A device removed by someone else while connected cannot hear the 401 through the tunnel, for the same reason. Windows, Android and Linux ask
+  around the tunnel; the Mac app shows "not confirmed" and has no internet until filtering is turned off there.
 - The filter's certificates do not say where a list of revoked certificates is, and Windows' own curl and similar programs refuse such a
   page. Windows accepts a list it already holds, so the app installs the one the filter signs (`windowsapp/Pureline/Revocations.cs`).
   The filter signs it when it starts, for 7 days from two days earlier, so today it runs out when the filter runs longer than about 5 days.
 - Programs with their own list of certificates (Node, for example) still refuse. Windows Update refuses any filter in between, so the
   server lets its names through (since v16; checked with a real search and download). Windows' push service and winget's Store source still fail.
-- The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
+- The certificate is trusted only after the person's own approval, and only this one certificate is added or removed. On an ordinary Android
+  device the app cannot remove it: it remembers the certificate and the person removes it in the system's settings.
 
 ## Wording
 

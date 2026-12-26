@@ -16,7 +16,11 @@ private final class FakeVPN: PurelineVPNManaging {
     var state = PurelineVPNSystemState()
     var installed: String?
     var refuses = false
-    func load() async throws -> PurelineVPNSystemState { state }
+    var unreadable = false
+    func load() async throws -> PurelineVPNSystemState {
+        if unreadable { throw PurelineVPNFailure.message("unreadable") }
+        return state
+    }
     func disableOnDemand() async throws {}
     func stop(profileIDs: [String]) {
         state.profiles = [.init(id: "test", mode: .remote, status: .disconnected, selected: true)]
@@ -24,6 +28,7 @@ private final class FakeVPN: PurelineVPNManaging {
     }
     func start(_ mode: PurelineVPNMode, whileCurrent: () -> Bool) async throws {
         state.profiles = [.init(id: "test", mode: mode, status: .connected, selected: true)]
+        onChange?()  // as the system does; without it the coordinator waits for its deadline and reports a failure
     }
     func installRemote(_ source: String) async throws {
         if refuses { throw PurelineVPNFailure.message("refused") }
@@ -107,6 +112,25 @@ struct LeaveTests {
         #expect(!during.isEmpty && !during.contains(true))
         #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
         #expect(device.membership != nil && coordinator.anyActive)
+        #expect(coordinator.phase == .connected && coordinator.error == nil)
+    }
+
+    @Test func theServerIsNotToldWhileTheTunnelCannotBeRead() async throws {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = MacMembership(token: "t", certificate: "", device: nil)
+        try await vpn.start(.remote, whileCurrent: { true })
+        let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+        await coordinator.refresh()
+        #expect(coordinator.anyActive)
+        var asked = false
+        let device = MacDevice(coordinator: coordinator, store: memory, service: {
+            asked = true
+            return try PurelineJoinService(address: "https://127.0.0.1:1")
+        })
+        vpn.unreadable = true
+        await device.leave()
+        #expect(!asked && device.membership != nil)
+        #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
     }
 }
 
