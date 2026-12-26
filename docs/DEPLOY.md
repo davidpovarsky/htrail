@@ -101,6 +101,9 @@ The model weights then come from an earlier signed build, since PyTorch has no
 Intel Mac build, and are accepted only if they match the qualified SHA-256. That
 build's artifact expires on 2027-01-10; the run id is in the workflow.
 
+Both choices have Xcode 26, which leaves the screen check out of the app without an
+error. A build that should include it needs Xcode 27.
+
 Before spending time on the archive, upload-enabled runs use the App Store
 Connect API to confirm an app record exists for `com.davidpovarsky.pureline`.
 Apple requires this record before the first upload. If it is absent, the workflow
