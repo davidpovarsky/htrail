@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261225-v15-pages"
-PREV = B / "releases/20261225-v14-accuracy"
+NAME = "20261226-v16-updates"
+PREV = B / "releases/20261225-v15-pages"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v15-pages-20261225"
+WORK = B / "modal-client/v16-updates-20261226"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
@@ -27,8 +27,8 @@ VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]
 # Video decoding stays out of the proxy's own environment.
-GATE_ENV = B / "video-gate/venv-1"
-GATE_PINS = ["av==19.1.0", "numpy==2.3.5", "aiohttp==3.14.5", "pillow==12.3.0"]
+GATE_ENV = B / "video-gate/venv-2"
+GATE_PINS = ["av==19.1.0", "numpy==2.3.5", "aiohttp==3.14.5", "pillow==13.0.0"]
 
 assert os.geteuid() == 0
 src = Path(sys.argv[1]).resolve()
@@ -61,7 +61,7 @@ if not (GATE_ENV / "ready").exists():
     subprocess.check_call([str(GATE_ENV / "bin/pip"), "install", "-q", "--no-cache-dir", "--only-binary=:all:", *GATE_PINS])
     (GATE_ENV / "ready").touch()
 
-py = os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226") + "/bin/python"
+py = os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b") + "/bin/python"
 for p in REL.rglob("*.py"):
     compile(p.read_text(), str(p), "exec")
 print("POLICY_VALID:", subprocess.check_output([py, "-B", str(REL / "tls_compatibility.py")], text=True).strip())
@@ -73,7 +73,7 @@ prev = json.loads((PREV / "runtime-manifest.json").read_text())
 policy = json.loads((REL / "tls-compatibility.json").read_text())
 manifest = {"schema": 1, "identity": identity, "files": files,
             **{k: prev[k] for k in ("backend", "filter_base", "gpu_compute_region", "routing_region")},
-            "gpu_app": "pureline-siglip2-private-t4-pages-20261225",
+            "gpu_app": "pureline-siglip2-private-t4-updates-20261226",
             "tls_compatibility": {k: policy[k] for k in ("schema", "revision", "source")}}
 (REL / "runtime-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 os.chmod(REL / "runtime-manifest.json", 0o644)

@@ -20,9 +20,10 @@ from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
 # Environments are replaced, never changed in place, so that going back is only a path.
-VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226"))
-R = B / "releases/20261225-v15-pages"
-OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v15-pages-20261225"))
+VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b"))
+GATE = B / "video-gate/venv-2/bin/python"
+R = B / "releases/20261226-v16-updates"
+OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v16-updates-20261226"))
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -105,7 +106,7 @@ def run_unit_tests():
 
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026122501 and pol.counts["opaque"] == 46 and pol.counts["adaptive"] == 123
+    assert pol.revision == 2026122601 and pol.counts["opaque"] == 47 and pol.counts["adaptive"] == 123
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host
@@ -231,6 +232,10 @@ def run_unit_tests():
     import brotli
     from downstream.http_input import BoundedContentError, _brotli_decode
     assert tuple(map(int, brotli.__version__.split(".")[:3])) >= (1, 2, 1), brotli.__version__
+    # Pillow before 13 has several known ways to write outside its memory from a crafted picture.
+    import PIL
+    gate = subprocess.check_output([str(GATE), "-c", "import PIL;print(PIL.__version__)"], text=True)
+    assert all(int(v.split(".")[0]) >= 13 for v in (PIL.__version__, gate)), (PIL.__version__, gate)
     picture = secrets.token_bytes(200_000) + bytes(400_000)
     packed = brotli.compress(picture, quality=5)
     assert _brotli_decode(packed, 1_000_000) == picture
@@ -240,7 +245,7 @@ def run_unit_tests():
         except BoundedContentError:
             continue
         raise AssertionError("a cut or oversized picture was accepted")
-    results["brotli_decoder"] = True
+    results["libraries_that_open_foreign_data"] = True
 
     return results
 
@@ -350,7 +355,7 @@ def run_staging_integration(mode="staging"):
                     args += ["-s", str(R / addon)]
                 # The same video service as in production, on a port of its own.
                 env["PURELINE_VIDEO_PORT"] = str(free_port())
-                gate = subprocess.Popen([str(B / "video-gate/venv-1/bin/python"), "-B", str(R / "gateway.py")],
+                gate = subprocess.Popen([str(GATE), "-B", str(R / "gateway.py")],
                                         env=env, stdout=log_f, stderr=subprocess.STDOUT)
                 proc = subprocess.Popen(args, env=env, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True)
                 ca = d / "certs/mitmproxy-ca-cert.pem"
@@ -374,7 +379,7 @@ def run_staging_integration(mode="staging"):
             cov = health_before["coverage"]
             full = tc.read_policy(R / "tls-compatibility.json", catalog=R / "cloudflare-do-not-inspect.json").counts
             assert cov["tls_passthrough_hosts"] == full["opaque"] and cov["tls_adaptive_hosts"] == full["adaptive"]
-            assert cov["tls_policy_revision"] == 2026122501 and cov["opaque_content_inspection"] is False
+            assert cov["tls_policy_revision"] == 2026122601 and cov["opaque_content_inspection"] is False
 
             # A. ChatGPT core opaque hosts (system CA, NO Pureline CA!)
             core_hosts = [

@@ -7,7 +7,7 @@ import base64, hashlib, hmac, json, os, queue, select, socket, threading, time
 import modal
 from relay_recovery import direct_with_deadline, HardDeadlineWatchdog, watchdog_status
 
-NAME="pureline-siglip2-private-t4-pages-20261225"
+NAME="pureline-siglip2-private-t4-updates-20261226"
 BACKEND="modal-t4-v6-opt"
 # Reported by the GPU itself: a fingerprint of its models, thresholds and code.
 ENGINE=None

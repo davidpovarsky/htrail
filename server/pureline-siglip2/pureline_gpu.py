@@ -14,7 +14,7 @@ HERE=ROOT/"modal-client"
 REMOTE="/opt/pureline-v6"
 # A test copy gets its own app name, so deploying it can never replace the live engine.
 # Each engine release has a new name too: the previous release goes back to its own engine.
-NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-pages-20261225")
+NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-updates-20261226")
 SIGLIP=Path(__file__).resolve().parent
 FAST=Path(os.environ.get("PURELINE_FAST_DOWNSTREAM",SIGLIP.parent/"pureline-image-speed/downstream"))
 BASE="nvidia/cuda@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49"
@@ -27,7 +27,7 @@ manifest["models"]=[m for m in manifest["models"] if m["role"]!="mobileCLIP2"]
 image=(modal.Image.from_registry(BASE,add_python="3.12")
     .entrypoint([])
     .apt_install("libcairo2=1.18.0-3build1")
-    .pip_install_from_requirements(str(HERE/"v6-modal-20261204-requirements.lock"),extra_options="--require-hashes --no-deps --only-binary=:all:")
+    .pip_install_from_requirements(str(SIGLIP/"requirements-gpu.lock"),extra_options="--require-hashes --no-deps --only-binary=:all:")
     .pip_install_from_requirements(str(HERE/"v6-modal-20261204-opencv.lock"),extra_options="--require-hashes --no-deps --only-binary=:all: --target /srv/pureline-poc/official-candidate/vendor"))
 files={}
 for rel, expected in contract["classifier_files"].items():
@@ -65,7 +65,7 @@ sources={**files,str(SIGLIP/"gpu.toml"):"gpu.toml",str(Path(__file__).resolve())
 sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in ("siglip2_model.py","runtime_factory.py","svg_worker.py")})
 sources.update({str(SIGLIP/"build"/n):"build/"+n for n in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json")})
 sources.update({str(FAST/n):"fast/"+n for n in ("strong_blur.py","fast_decode.py","gpu_turn.py")})
-sources.update({str(HERE/n):n for n in ("v6-modal-20261204-requirements.lock","v6-modal-20261204-opencv.lock")})
+sources.update({str(SIGLIP/"requirements-gpu.lock"):"requirements-gpu.lock",str(HERE/"v6-modal-20261204-opencv.lock"):"v6-modal-20261204-opencv.lock"})
 ENGINE=hashlib.sha256(json.dumps([BASE,sorted((name,sha(Path(path))) for path,name in sources.items())]).encode()).hexdigest()
 app=modal.App(NAME,include_source=False)
 
