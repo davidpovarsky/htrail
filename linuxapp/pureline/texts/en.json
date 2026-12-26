@@ -51,5 +51,19 @@
   "certificate.failed": "The computer did not save the approval. You can try again.",
   "status.other.title": "This computer is already connected",
   "status.other.detail": "Another user of this computer connected it, so this window cannot tell whether filtering is on.",
-  "join.again": "Connect again with a code"
+  "join.again": "Connect again with a code",
+  "apps.title": "Apps that cannot be filtered",
+  "apps.note": "Images in these apps are not checked.",
+  "apps.untilBlocked": "Until you choose, they are blocked.",
+  "apps.untilToday": "Until you choose, they work as before.",
+  "apps.search": "Search",
+  "apps.toChoose": "To choose",
+  "apps.chosen": "Chosen",
+  "apps.undecided": "Not chosen yet",
+  "apps.block": "Block",
+  "apps.open": "Open without filtering",
+  "apps.managed": "Set by whoever manages filtering at home",
+  "apps.nothing": "No such app was found.",
+  "apps.failed": "The list could not be loaded",
+  "apps.notSaved": "The choice was not saved. You can try again."
 }

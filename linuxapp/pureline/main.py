@@ -24,11 +24,18 @@ class Actions:
 
     def __init__(self, device, changed):
         self.device, self.changed, self.worker = device, changed, ThreadPoolExecutor(1)
+        self.lists = ThreadPoolExecutor(1)  # reading the list of apps must not wait for a connection being made
 
     def __getattr__(self, name):
         if name == "join":
             return lambda code: self._run(self.device.join, code, GLib.get_host_name())
         return lambda: self._run(getattr(self.device, name))
+
+    def apps(self, done):
+        self.lists.submit(lambda: GLib.idle_add(done, self.device.apps()))
+
+    def choose(self, app, choice, done):
+        self.lists.submit(lambda: GLib.idle_add(done, *self.device.choose(app, choice)))
 
     def _run(self, operation, *values):
         # Shown as busy at once, before the worker gets to it.

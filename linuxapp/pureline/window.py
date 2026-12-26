@@ -4,6 +4,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gtk, Pango
 
+from .apps_page import STYLE as APPS_STYLE, AppsPage
 from .join import clean_code
 from .sentence import level_name, sentence, text
 
@@ -22,12 +23,12 @@ STYLE = """
 .pl-level.high { background: %(high)s; color: %(on_high)s; }
 .pl-level.none, .pl-level.unknown { background: %(none)s; color: %(on_none)s; }
 .pl-level.blocked { background: %(blocked)s; color: %(on_blocked)s; }
-"""
+""" + APPS_STYLE
 # The colours of the other apps: iosapp/WireGuardIntegration/App/Home (PurelineStyle, PurelineLevelBadge).
 LIGHT = dict(accent="#1F5C4A", on_accent="#FFFFFF", high="#BFE6CF", on_high="#0F5134", none="#E1E4E6", on_none="#454B50",
-             blocked="#F9D3CF", on_blocked="#8E1F17")
+             blocked="#F9D3CF", on_blocked="#8E1F17", open="#FBE3C4", on_open="#7A4300")
 DARK = dict(accent="#73C7A6", on_accent="#000000", high="#174630", on_high="#93E0B6", none="#3A3D40", on_none="#D3D7DA",
-            blocked="#54211D", on_blocked="#FFB0A8")
+            blocked="#54211D", on_blocked="#FFB0A8", open="#4F3511", on_open="#FFCE8F")
 
 
 def use_style():
@@ -62,7 +63,9 @@ class HomeWindow(Adw.ApplicationWindow):
         self.toasts.set_child(Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER,
                                                  child=Adw.Clamp(maximum_size=400, child=self.body)))
         view.set_content(self.toasts)
-        self.set_content(view)
+        self.pages = Adw.NavigationView()
+        self.pages.add(Adw.NavigationPage(title="Pureline", tag="home", child=view))
+        self.set_content(self.pages)
 
     def show(self, state):
         if state == self.shown:
@@ -138,6 +141,11 @@ class HomeWindow(Adw.ApplicationWindow):
             known = state.level if state.level in ("high", "none", "blocked") else "unknown"
             row.add_suffix(Gtk.Label(label=level_name(state.level), valign=Gtk.Align.CENTER, css_classes=["pl-level", known]))
             group.add(row)
+        if state.level == "high" and not state.removed:  # at the other levels nothing or everything passes
+            apps = Adw.ActionRow(title=text("apps.title"), activatable=True)
+            apps.add_suffix(Gtk.Image(icon_name="go-next-symbolic", accessible_role=Gtk.AccessibleRole.PRESENTATION))
+            apps.connect("activated", lambda _: self.pages.push(AppsPage(self.actions)))
+            group.add(apps)
         remove = Adw.ButtonRow(title=text("leave.action"), sensitive=not state.busy)
         remove.connect("activated", lambda _: self._ask("leave", "leave.action", self.actions.leave))
         group.add(remove)

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "linuxapp"))
 from pureline import Cancelled, Problem, health, sentence
 from pureline.certificate import Certificates
 from pureline.device import Device, State
-from pureline.join import Joined, JoinService, clean_code, clean_name, new_keys
+from pureline.join import App, AppList, Joined, JoinService, clean_code, clean_name, new_keys
 from pureline.network import settings_for
 from pureline.outside import networks
 
@@ -248,6 +248,38 @@ def test_a_blocked_or_removed_computer_still_hears_about_it(server):
     assert device.state().removed and asked == ["203.0.113.9"] * 3
 
 
+def test_choosing_for_apps_that_cannot_be_filtered(server):
+    device, network, *_ = make(server)
+    assert device.apps() is None  # nobody joined yet
+    device.join(server["codes"][0], "x")
+    found = device.apps()
+    assert found.blocked and len(found.apps) > 50 and not any(a.choice or a.managed for a in found.apps)
+    device.network.now = "running"  # asked beside the tunnel, or through it where that is the only way
+    for choice in ("block", "open"):
+        found, kept = device.choose("whatsapp", choice)
+        assert kept and [a.id for a in found.apps if a.choice == choice] == ["whatsapp"]
+    found, kept = device.choose("no-such-app", "open")
+    assert not kept and found is not None
+    network.now = "stopped"
+    device.service().leave(device.member.token)
+    assert device.apps() is None and device.state().removed
+
+
+def test_a_choice_whose_answer_got_lost_still_counts(server):
+    device, *_ = make(server)
+    device.join(server["codes"][0], "x")
+    real = device.service
+
+    class Lost:
+        def apps(self, *values, **way): return real().apps(*values, **way)
+
+        def choose(self, *values, **way):
+            real().choose(*values, **way)
+            raise Problem("join.unreachable")
+    device.service = Lost
+    assert device.choose("telegram", "block")[1]
+
+
 def test_ways_out_leave_the_tunnel_aside():
     row = "{} {} 0100000A 0003 0 0 {} {} 0 0 0"
     table = "\n".join(["head", row.format("wlan0", "00000000", 600, "00000000"), row.format("pureline", "00000000", 50, "00000000"),
@@ -402,3 +434,57 @@ def find(widget, label):
         if (found := find(child, label)) is not None:
             return found
         child = child.get_next_sibling()
+
+
+APPS = AppList((App("instagram", {"he": "אינסטגרם", "en": "Instagram"}), App("facebook", {"he": "פייסבוק", "en": "Facebook"}),
+                App("whatsapp", {"he": "וואטסאפ", "en": "WhatsApp"}, "open"),
+                App("telegram", {"he": "טלגרם", "en": "Telegram"}, "block"),
+                App("maccabi", {"he": "מכבי", "en": "Maccabi"}, "open", True)), True)
+
+
+def test_the_list_of_apps(window):
+    from pureline.apps_page import AppsPage
+    window.actions = asked = Asked()
+    window.pages.push(page := AppsPage(asked))
+    (name, answer), = asked.calls
+    assert name == "apps"
+    answer(None)
+    pump(0.1)
+    assert sentence.text("apps.failed") == page.failed.get_title() and page.stack.get_visible_child() is page.failed
+    answer(APPS)
+    pump(0.5)
+    said = texts_in(page.groups)
+    assert [said.count(sentence.text(k)) for k in ("apps.undecided", "level.none", "level.blocked", "apps.managed")] == [2, 2, 1, 1]
+    assert sentence.text("apps.untilBlocked") in page.note.get_label()
+    folder = ROOT / "linuxapp/.pictures"
+    if folder.is_dir():
+        for scheme in ("light", "dark"):
+            draw(window, folder / f"apps-{scheme}.png", scheme)
+    page.search.set_text("tele")
+    page._filter()
+    assert [row.get_title() for _, row, _ in page.rows if row.get_visible()] == ["טלגרם"]
+    page.search.set_text("zzz")
+    page._filter()
+    assert page.nothing.get_visible()
+    page.search.set_text("")
+    page._filter()
+    rows = {row.get_title(): row for _, row, _ in page.rows}
+    assert rows["מכבי"].get_activatable_widget() is None  # chosen by someone else
+    rows["אינסטגרם"].get_activatable_widget().activate_action("row.choose", GLib_string("block"))
+    name, app, choice, done = asked.calls[-1]
+    assert (name, app, choice) == ("choose", "instagram", "block") and not page.groups.get_sensitive()
+    done(APPS, False)
+    assert page.groups.get_sensitive()
+    window.pages.pop()
+
+
+def GLib_string(value):
+    from gi.repository import GLib
+    return GLib.Variant("s", value)
+
+
+def test_the_way_to_the_list_exists_only_where_choices_matter(window):
+    window.actions = Asked()
+    for name, there in (("on", True), ("off", True), ("unfiltered", False), ("blocked", False), ("removed", False)):
+        window.show(CASES[name])
+        assert (sentence.text("apps.title") in texts_in(window.body)) == there, name

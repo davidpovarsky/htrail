@@ -15,6 +15,21 @@ from .outside import connect
 
 
 @dataclass(frozen=True)
+class App:
+    """An app the filter cannot look into. `choice` is block, open or "" when nobody chose yet."""
+    id: str
+    names: dict
+    choice: str = ""
+    managed: bool = False  # chosen by whoever manages filtering, so this computer cannot change it
+
+
+@dataclass(frozen=True)
+class AppList:
+    apps: tuple
+    blocked: bool  # what happens to an app nobody chose for: blocked, or as before this list existed
+
+
+@dataclass(frozen=True)
 class Joined:
     address: str
     token: str
@@ -82,7 +97,8 @@ class JoinService:
 
     def join(self, code, public_key, name):
         answer = self._send("POST", "enroll", body={"code": clean_code(code), "name": clean_name(name),
-                                                    "platform": "linux", "public_key": public_key})
+                                                    "platform": "linux", "public_key": public_key,
+                                                    "app_choices": True})  # this app can show the list
         try:
             values = {key: answer[key] for key in Joined.__dataclass_fields__}
             if not all(isinstance(v, str) for k, v in values.items() if k != "allowed_ips"):
@@ -100,13 +116,26 @@ class JoinService:
 
     def read(self, token, around=None):
         """(person, level) as they are now. `around` asks beside the tunnel and is the last known address, or ""."""
-        opener = self.open if around is None else urllib.request.build_opener(
-            _NoRedirects, urllib.request.ProxyHandler({}), _Outside(around)).open
-        answer = self._send("GET", "device", token=token, opener=opener)
+        answer = self._send("GET", "device", token=token, opener=self._way(around))
         try:
             return str(answer["person"]), str(answer["level"])
         except (KeyError, TypeError):
             raise Problem("join.rejected") from None
+
+    def _way(self, around):
+        return self.open if around is None else urllib.request.build_opener(
+            _NoRedirects, urllib.request.ProxyHandler({}), _Outside(around)).open
+
+    def apps(self, token, around=None):
+        answer = self._send("GET", "apps", token=token, opener=self._way(around))
+        try:
+            return AppList(tuple(App(str(a["id"]), {k: str(v) for k, v in a["name"].items()}, a["choice"] or "",
+                                     a["managed"] is True) for a in answer["apps"]), answer["undecided"] == "block")
+        except (KeyError, TypeError, AttributeError):
+            raise Problem("join.rejected") from None
+
+    def choose(self, token, app, choice, around=None):
+        self._send("PUT", "apps/" + urllib.parse.quote(app, safe=""), {"choice": choice}, token, self._way(around))
 
     def leave(self, token):
         self._send("DELETE", "device", token=token)

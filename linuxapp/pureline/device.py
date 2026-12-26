@@ -142,7 +142,7 @@ class Device:
             return
         self.level_read = time.monotonic()
         try:
-            person, level = self._read(member)
+            person, level = self._ask(member, "read")
         except Problem as problem:  # offline: the last known level stays on screen
             self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
             return
@@ -157,15 +157,35 @@ class Device:
             finally:
                 self.lock.release()
 
-    def _read(self, member):
-        if self.network.state() == "stopped":
-            return self.service().read(member.token)
+    def apps(self):
+        """The apps that cannot be filtered, or None when the list cannot be read now."""
+        member = self.member
         try:
-            return self.service().read(member.token, around=member.server)
+            return self._ask(member, "apps") if member else None
+        except Problem as problem:
+            self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
+            return None
+
+    def choose(self, app, choice):
+        """(the list as it is now or None, whether the choice was kept)."""
+        try:
+            self._ask(self.member, "choose", app, choice)
+        except (Problem, AttributeError):
+            pass
+        # Always read again: saving closes this computer's connections, so the answer to it can get lost.
+        now = self.apps()
+        return now, now is not None and any(a.id == app and a.choice == choice for a in now.apps)
+
+    def _ask(self, member, question, *values):
+        ask = lambda **way: getattr(self.service(), question)(member.token, *values, **way)
+        if self.network.state() == "stopped":
+            return ask()
+        try:
+            return ask(around=member.server)
         except Problem as problem:
             if problem.key == "join.removed":
                 raise
-            return self.service().read(member.token)  # some networks let only the tunnel out
+            return ask()  # some networks let only the tunnel out
 
     def _work(self, operation):
         with self.lock:
