@@ -170,6 +170,7 @@ extension PurelineVPNCoordinator {
         for _ in 0..<50 where busy || anyActive {
             try? await Task.sleep(for: .milliseconds(200))
         }
-        return !anyActive
+        // When the system cannot be read, nothing counts as active although the tunnel may still run.
+        return !anyActive && phase == .disconnected
     }
 }
