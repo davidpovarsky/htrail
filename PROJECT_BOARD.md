@@ -16,7 +16,7 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 
 36 real pages, directly and through the release (`server/pureline-smart-compat/serve_beside.py`). Nothing got worse than in v13. Found in both releases:
 
-Fixed on 25 December 2026 on this branch and tried beside the live service, **not live yet** (needs a new release and engine, `test_svg.py` covers the drawing):
+Fixed and live since release `20261225-v15-pages`, 26 December 2026 (`test_svg.py` covers the drawing):
 
 - [x] National Geographic was unreadable: its scripts fetch SVG icons as text, the check refused them for harmless style settings, and the page printed the PNG they got instead. Those settings are accepted now, and a script that asked for SVG always gets SVG back.
 - [x] Icon collections inside `<defs>` were judged as a blank picture and let through. Every icon is now drawn in a grid and judged. White parts were invisible to the model too, and are now drawn on grey.

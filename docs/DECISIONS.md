@@ -237,3 +237,15 @@ Append-only. Major product and architecture choices, with the alternatives that 
   both miss the women in two of the 98 last group pictures.
 - **Rejected:** lowering the limits for people in groups one by one. Each step fixed the pictures it was made for, and the
   next unseen set failed again.
+
+## 2026-12-26: Release v15 is live: what is judged in SVG files, and Windows Update passes unopened
+
+- **Live** since 18:20 UTC as `20261225-v15-pages`. Going back needs `20261225-v14-accuracy` and its engine app; the device
+  entrance still runs from `20261225-v13-devices`.
+- **SVG:** every icon of a collection is drawn side by side and judged, and white parts are drawn on grey. Before, a
+  collection inside `<defs>` was judged as a blank picture and let through. A file with blend modes is shown as the drawing
+  that was judged, because our renderer ignores blending.
+- **Windows Update:** 11 exact addresses pass unopened. Microsoft pins them, so Windows accepts no certificate of ours.
+- **Rejected:** trusting Microsoft's private root on the server (Windows would still refuse us); opening whole Microsoft
+  domains (pages and store pictures live there too); letting fonts and scripts skip the image check by what the request
+  says about itself (an app can write anything there). They got places of their own to be read in instead.
