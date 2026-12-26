@@ -5,7 +5,7 @@ use std::{
     error::Error,
     fmt::Write,
     os::fd::RawFd,
-    sync::Mutex,
+    sync::{Arc, Mutex},
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
@@ -19,16 +19,20 @@ use gotatun::{
 };
 use tokio::{
     runtime::{self, Runtime},
-    time::timeout,
+    time::{sleep, timeout},
 };
 
 use crate::{tun::Tun, udp::Sockets};
 
+const RECONNECT_INTERVAL: Duration = Duration::from_secs(25);
+
 pub type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
+
+type Engine = Device<(Sockets, Tun, Tun)>;
 
 pub struct Tunnel {
     runtime: Runtime,
-    device: Device<(Sockets, Tun, Tun)>,
+    device: Arc<Engine>,
     tun: Tun,
     sockets: Sockets,
     /// GotaTun forgets the last handshake when its session expires; the app shows it for longer.
@@ -67,6 +71,18 @@ impl Tunnel {
                 )
                 .build(),
         )?;
+        let device = Arc::new(device);
+        // After 90 seconds without an answer GotaTun stops trying until the device sends something.
+        // A tunnel with a keepalive must come back by itself, or notifications stop arriving.
+        runtime.spawn({
+            let device = device.clone();
+            async move {
+                loop {
+                    sleep(RECONNECT_INTERVAL).await;
+                    connect(&device).await;
+                }
+            }
+        });
         Ok(Self {
             runtime,
             device,
@@ -76,11 +92,12 @@ impl Tunnel {
         })
     }
 
+    /// Shutting the runtime down ends every task, and with them the last use of the interface.
     pub fn stop(self) {
         let Self {
             runtime, device, ..
         } = self;
-        let _ = runtime.block_on(async { timeout(Duration::from_secs(3), device.stop()).await });
+        let _ = runtime.block_on(async { timeout(Duration::from_secs(3), device.suspend()).await });
         runtime.shutdown_timeout(Duration::from_secs(1));
     }
 
@@ -139,9 +156,8 @@ impl Tunnel {
         let _inside = self.runtime.enter();
         self.tun.refresh_mtu();
         self.sockets.rebind()?;
-        let peers = self.runtime.block_on(self.device.write(async |device| {
-            let peers = device.peers().await;
-            for current in &peers {
+        self.runtime.block_on(self.device.write(async |device| {
+            for current in device.peers().await {
                 // Turning the keepalive off and on again makes the next one due at once.
                 if let Some(seconds) = current.peer.keepalive {
                     let key = current.peer.public_key;
@@ -153,19 +169,8 @@ impl Tunnel {
                         .await;
                 }
             }
-            peers
         }))?;
-        // Without a live session there is nothing to keep alive, and after a long time without a
-        // network GotaTun has given up trying. This sends one handshake; its timers do the rest.
-        for current in peers
-            .iter()
-            .filter(|current| current.peer.keepalive.is_some())
-        {
-            let handshake = self.device.force_handshake(&current.peer.public_key);
-            let _ = self
-                .runtime
-                .block_on(async { timeout(Duration::from_millis(50), handshake).await });
-        }
+        self.runtime.block_on(connect(&self.device));
         Ok(())
     }
 
@@ -218,6 +223,17 @@ impl Tunnel {
             }
         }
         text
+    }
+}
+
+/// Starts a handshake with every peer that has a keepalive but no live session.
+async fn connect(device: &Engine) {
+    for current in device.peers().await {
+        if current.peer.keepalive.is_some() {
+            // It is sent at once. Waiting for the answer is up to GotaTun's timers.
+            let handshake = device.force_handshake(&current.peer.public_key);
+            let _ = timeout(Duration::from_millis(50), handshake).await;
+        }
     }
 }
 
