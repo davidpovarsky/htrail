@@ -85,4 +85,22 @@
     <string name="lock_wrong">הקוד לא נכון.</string>
     <string name="lock_wait">היו יותר מדי ניסיונות. אפשר לנסות שוב מאוחר יותר.</string>
     <string name="lock_not_ready">אפשר לנעול רק אחרי שהסינון מחובר ומאושר.</string>
+    <string name="unfiltered_title">אפליקציות שאי אפשר לסנן</string>
+    <string name="unfiltered_note">התמונות באפליקציות האלה לא נבדקות.</string>
+    <string name="unfiltered_until_blocked">עד שבוחרים, הן חסומות.</string>
+    <string name="unfiltered_until_today">עד שבוחרים, הן פועלות כמו קודם.</string>
+    <string name="unfiltered_search">חיפוש</string>
+    <string name="unfiltered_to_choose">צריך לבחור</string>
+    <string name="unfiltered_chosen">כבר נבחר</string>
+    <string name="unfiltered_undecided">עוד לא נבחר</string>
+    <string name="unfiltered_block">לחסום</string>
+    <string name="unfiltered_open">לפתוח בלי סינון</string>
+    <string name="unfiltered_managed">נקבע אצל מי שמנהל את הסינון בבית</string>
+    <string name="unfiltered_nothing">לא מצאנו אפליקציה כזאת.</string>
+    <string name="unfiltered_failed">לא הצלחנו לטעון את הרשימה</string>
+    <string name="unfiltered_not_saved">הבחירה לא נשמרה. אפשר לנסות שוב.</string>
+    <string name="unfiltered_screen">לפתוח עם בדיקת מסך</string>
+    <string name="unfiltered_screen_detail">תמונה יכולה להופיע לרגע לפני שהיא מכוסה.</string>
+    <string name="unfiltered_checked">עם בדיקת מסך</string>
+    <string name="back_action">חזרה</string>
 </resources>

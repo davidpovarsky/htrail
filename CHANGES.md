@@ -4,6 +4,20 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
+
+Area: `linuxapp/`, `windowsapp/`, `androidapp/`; the service part has its own entry below.
+
+- **Was:** apps such as WhatsApp opened without filtering and nobody was told which, or could choose.
+- **Changed:** a row on the main screen opens the list from the server, with "to choose" and "chosen", and a menu of the system's own for each app.
+  The apps join with `app_choices`, so on a new device these apps are blocked until somebody chooses. Android can also open an installed app with
+  the screen check: the server then keeps blocking it, and the phone sends it around the tunnel only while the check runs.
+- **Why:** owner request, with one design and each system's own controls.
+- **Must not break:** while locked, the choice is refused by the background service (Windows) and by `Device` (Android), not only hidden. After saving, the
+  list is always read again, because saving closes the device's connections and the answer can get lost. Only an app that shows this list may send
+  `app_choices`, or its person cannot open anything.
+- **Tests:** `test_app.py` (Linux), `PurelineTests.cs` (Windows), `DeviceTest.kt` and `UnfilteredAppsTest.kt` (Android), against the real service.
+
 ## 2026-12-27: Shorter and clearer texts in all apps
 
 Area: the texts of the iPad, Mac, Windows, Android and Linux apps, and the few views that show them.

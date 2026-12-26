@@ -11,6 +11,9 @@ import kotlinx.coroutines.withContext
 
 enum class Phase { Off, Connecting, Checking, On, Unconfirmed, Failed }
 
+/** What to do with an app that cannot be filtered. */
+enum class Decision { Block, Screen, Open }
+
 /** What the screen needs to know. */
 data class State(
     val joined: Boolean = false, val phase: Phase = Phase.Off, val trusted: Boolean = false, val removed: Boolean = false,
@@ -169,6 +172,38 @@ class Device(
         if (!saved.chosen.containsAll(apps)) needsUnlocked()
         save(saved.copy(chosen = apps))
         reopen()
+    }
+
+    /** The apps that cannot be filtered, or null when the list cannot be read now. */
+    suspend fun unfiltered(): AppList? = withContext(Dispatchers.IO) {
+        val member = saved.member ?: return@withContext null
+        try { service().apps(member.token) } catch (_: PurelineException) { null }
+    }
+
+    /**
+     * The list as it is afterwards, and whether the choice was kept. `Screen` stays blocked on the server, because the
+     * app goes around the tunnel only while the screen check runs; without the check it must not open.
+     */
+    suspend fun decide(app: UnfilteredApp, decision: Decision): Pair<AppList?, Boolean> {
+        val choice = if (decision == Decision.Open) "open" else "block"
+        var kept = false
+        withContext(Dispatchers.IO) {
+            gate.withLock {
+                val member = saved.member
+                if (member == null || locked) return@withLock
+                // Going back behind the filter comes first, so that a failure below never leaves an app open.
+                if (decision != Decision.Screen && saved.chosen.any(app.packages::contains)) {
+                    save(saved.copy(chosen = saved.chosen - app.packages))
+                    runCatching(::reopen).onFailure { if (it is Exception) Log.write(it) else throw it }
+                }
+                try { service().choose(member.token, app.id, choice) } catch (_: PurelineException) { }
+            }
+        }
+        val now = unfiltered() // always read again: the answer to a saved choice can get lost
+        kept = !locked && now?.apps?.any { it.id == app.id && it.choice == choice } == true
+        if (kept && decision == Decision.Screen) work(quiet = true) { save(saved.copy(chosen = saved.chosen + app.packages)); reopen() }
+        publish()
+        return now to kept
     }
 
     /** The screen check started or stopped. Without it the chosen apps go back behind the filter. */

@@ -18,6 +18,20 @@ data class Joined(
     val serverPublicKey: String, val certificate: String, val allowedIps: List<String>,
 )
 
+/** An app the filter cannot look into. */
+data class UnfilteredApp(
+    val id: String, val names: Map<String, String>,
+    /** block, open, or null when nobody chose yet. */
+    val choice: String? = null,
+    /** Chosen by whoever manages filtering, so this device cannot change it. */
+    val managed: Boolean = false,
+    /** Its names in Android, where they are known. */
+    val packages: Set<String> = emptySet(),
+)
+
+/** `blocked`: what happens to an app nobody chose for; otherwise it works as before this list existed. */
+data class AppList(val apps: List<UnfilteredApp>, val blocked: Boolean)
+
 /** Talks to the join service (server/pureline-devices/service.py). See docs/PLATFORM_APPS.md. */
 class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private val open: (URL) -> URLConnection = URL::openConnection) {
     private val base: URI
@@ -32,6 +46,7 @@ class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private v
 
     fun join(code: String, publicKey: String, name: String): Joined {
         val body = JSONObject().put("code", clean(code)).put("public_key", publicKey).put("name", name.take(60)).put("platform", "android")
+            .put("app_choices", true) // this app can show the list
         return parse(send("POST", "/v1/enroll", null, body)) {
             val ips = it.getJSONArray("allowed_ips")
             Joined(
@@ -44,6 +59,24 @@ class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private v
     /** The person's name and level. */
     fun read(token: String): Pair<String, String> =
         parse(send("GET", "/v1/device", token)) { it.getString("person") to it.getString("level") }
+
+    fun apps(token: String): AppList = parse(send("GET", "/v1/apps", token)) { answer ->
+        val rows = answer.getJSONArray("apps")
+        AppList(List(rows.length()) {
+            val row = rows.getJSONObject(it)
+            val names = row.getJSONObject("name")
+            val packages = row.optJSONArray("android")
+            UnfilteredApp(
+                row.getString("id"), names.keys().asSequence().associateWith(names::getString),
+                if (row.isNull("choice")) null else row.getString("choice"), row.getBoolean("managed"),
+                packages?.let { list -> List(list.length(), list::getString).toSet() }.orEmpty(),
+            )
+        }, answer.getString("undecided") == "block")
+    }
+
+    fun choose(token: String, app: String, choice: String) {
+        send("PUT", "/v1/apps/" + java.net.URLEncoder.encode(app, "UTF-8"), token, JSONObject().put("choice", choice))
+    }
 
     fun leave(token: String) { send("DELETE", "/v1/device", token) }
 

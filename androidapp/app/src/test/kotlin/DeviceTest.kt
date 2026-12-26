@@ -221,6 +221,31 @@ class DeviceTest {
         assertEquals(emptySet<String>(), tunnel.around) // blocked means blocked
     }
 
+    @Test fun `apps that cannot be filtered are chosen here, but not while locked`() = runBlocking {
+        val device = device()
+        assertNull(device.unfiltered())
+        device.join(server.codes[0], "Phone")
+        certificates.known += PEM
+        val list = device.unfiltered()!!
+        assertTrue(list.blocked && list.apps.size > 50 && list.apps.none { it.choice != null || it.managed }) // a new phone starts with them blocked
+        fun choice(of: AppList?) = of!!.apps.single { it.id == "whatsapp" }.choice
+        val app = list.apps.single { it.id == "whatsapp" }.copy(packages = setOf("com.whatsapp"))
+        var (now, kept) = device.decide(app, Decision.Open)
+        assertTrue(kept); assertEquals("open", choice(now))
+
+        device.screenCheck(true)
+        device.decide(app, Decision.Screen).let { now = it.first; kept = it.second }
+        assertTrue(kept); assertEquals("block", choice(now)) // without the screen check it must stay closed
+        assertEquals(setOf("com.whatsapp"), tunnel.around)
+        device.decide(app, Decision.Block).let { now = it.first; kept = it.second }
+        assertTrue(kept); assertEquals("block", choice(now)); assertEquals(emptySet<String>(), tunnel.around)
+        assertFalse(device.decide(app.copy(id = "no-such-app"), Decision.Open).second)
+
+        device.lock("1234")
+        device.decide(app, Decision.Open).let { now = it.first; kept = it.second }
+        assertFalse(kept); assertEquals("block", choice(now))
+    }
+
     @Test fun `joining needs https`() {
         for (address in listOf("http://example.com", "", null, "ftp://x", "https:"))
             assertEquals(address, Problem.NotOpen, assertThrows(PurelineException::class.java) { JoinClient(address, local = true) }.problem)

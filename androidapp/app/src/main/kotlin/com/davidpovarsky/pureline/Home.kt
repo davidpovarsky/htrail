@@ -48,6 +48,10 @@ class Actions(
     val leave: () -> Unit = {}, val vpnSettings: () -> Unit = {}, val certificateSettings: () -> Unit = {},
     /** The apps to choose from; none on an Android that cannot check the screen. */
     val apps: (() -> List<Apps.One>)? = null, val choose: (Set<String>) -> Unit = {}, val screenSettings: () -> Unit = {},
+    val unfiltered: suspend () -> AppList? = { null },
+    val decide: suspend (UnfilteredApp, Decision) -> Pair<AppList?, Boolean> = { _, _ -> null to false },
+    /** Those of the names that are on this device. */
+    val installed: (Set<String>) -> Set<String> = { emptySet() },
     val lock: (String) -> Unit = {}, val unlock: (String) -> Unit = {},
 )
 
@@ -119,6 +123,15 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
         }
     }
     Spacer(Modifier.height(16.dp))
+    if (!state.removed && !state.locked && state.level !in listOf("none", "blocked")) {
+        Surface({ question = "unfiltered" }, Modifier.fillMaxWidth().testTag("unfiltered"), !state.busy, RoundedCornerShape(16.dp), MaterialTheme.colorScheme.surfaceContainer) {
+            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.unfiltered_title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Icon(painterResource(R.drawable.arrow_forward), null, Modifier.size(20.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+    }
     val filtered = !state.removed && state.trusted && state.level !in listOf("none", "blocked")
     if (filtered && actions.apps != null) {
         if (state.chosen.isNotEmpty() && !state.checking) {
@@ -161,6 +174,7 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
         "consent" -> Ask(R.string.screen_consent_title, R.string.screen_consent, R.string.screen_consent_action, close, actions.screenSettings)
         "lock" -> AskCode(R.string.lock_question, R.string.lock_message, R.string.lock_action, true, close, actions.lock)
         "unlock" -> AskCode(R.string.unlock_action, R.string.unlock_message, R.string.unlock_action, false, close, actions.unlock)
+        "unfiltered" -> UnfilteredApps(state, actions, close)
         "apps" -> actions.apps?.let { Choose(it, state.chosen, close, actions.choose) }
     }
 }
@@ -302,4 +316,4 @@ private fun Trouble(problem: Problem?) {
     Text(stringResource(problem.text), Modifier.semantics { liveRegion = LiveRegionMode.Assertive }, color = MaterialTheme.colorScheme.tertiary)
 }
 
-@Composable private fun Waiting() = CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+@Composable internal fun Waiting() = CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
