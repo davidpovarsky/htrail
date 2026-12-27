@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Let new image requests survive a previous cancellation (not live)
+
+- In `server/pureline-image-speed/downstream/process_pool.py` new subscribers could join an inspection
+  already being cancelled, so they all received the previous client's cancellation.
+- Wait for cleanup within the new subscriber's original deadline and look up shared work again.
+  The worker must stay owned during cleanup and one new inspection must serve matching requests.
+- `test_image_queue.py` pauses cleanup in a single-slot pool, times out one arrival and checks that
+  ten others share one fresh verdict and return the slot.
+
 ## 2026-12-27 — Keep the oldest image moving across relay batches (not live)
 
 - A second image too large for the batch spent a turn and moved to the front. With one image per

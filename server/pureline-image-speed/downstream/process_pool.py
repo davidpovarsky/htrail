@@ -174,7 +174,19 @@ class BoundedProcessPool:
                 return result
             self.cache_bytes -= size
             self.metrics["parent_cache_bytes"] = self.cache_bytes
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + deadline_seconds
         shared = self.inflight.get(key)
+        while shared is not None and shared.subscribers == 0:
+            # The last subscriber is reaping this worker. Wait without inheriting
+            # its cancellation or spending a second slot on the same image.
+            await asyncio.wait((shared.task,), timeout=deadline - loop.time())
+            if loop.time() >= deadline:
+                self.metrics["subscriber_timeouts"] += 1
+                raise InspectionTimeout()
+            if self.closed:
+                raise InspectionFailure("worker-pool-closed")
+            shared = self.inflight.get(key)
         coalesced = shared is not None
         if shared is None:
             if len(self.inflight) >= self.capacity:
@@ -190,7 +202,7 @@ class BoundedProcessPool:
             self.metrics["coalesced"] += 1
         shared.subscribers += 1
         try:
-            async with asyncio.timeout(deadline_seconds):
+            async with asyncio.timeout_at(deadline):
                 result = copy.deepcopy(await asyncio.shield(shared.task))
                 result.setdefault("pureline_timings", {})["cache_state"] = (
                     "coalesced" if coalesced else "worker-hit" if result.get("cache_hit") else "miss")
