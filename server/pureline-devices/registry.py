@@ -6,9 +6,13 @@ is ever stored here. Joining needs a one-time code that belongs to one person.
 import base64
 import hashlib
 import ipaddress
+import os
 import secrets
 import sqlite3
+import sys
 import time
+from functools import cache
+from pathlib import Path
 from contextlib import closing, contextmanager
 
 # Clear of the server's own networks (10.42/16, Docker, Tailscale) and of the tunnel DNS.
@@ -18,6 +22,7 @@ NETWORK = ipaddress.ip_network("10.64.0.0/10")
 LEVELS = ("high", "none", "blocked")
 PLATFORMS = ("ios", "macos", "windows", "android", "linux")
 CODE_SECONDS = 15 * 60
+CHOICE_TABLES = {"person": "people", "device": "devices"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS customers(id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT UNIQUE, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,7 +32,71 @@ CREATE TABLE IF NOT EXISTS devices(id INTEGER PRIMARY KEY AUTOINCREMENT,
   public_key TEXT NOT NULL UNIQUE, address TEXT NOT NULL UNIQUE, token BLOB NOT NULL UNIQUE, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS codes(code BLOB PRIMARY KEY,
   person INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS person_app_choices(
+  person INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE, app TEXT NOT NULL,
+  choice TEXT NOT NULL CHECK(choice IN ('block','open')), PRIMARY KEY(person,app));
+CREATE TABLE IF NOT EXISTS device_app_choices(
+  device INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE, app TEXT NOT NULL,
+  choice TEXT NOT NULL CHECK(choice IN ('block','open')), PRIMARY KEY(device,app));
 """
+
+
+# The manager's rows come last, replacing any device choice for the same app.
+CHOICES = """
+SELECT d.address,c.app,c.choice,0 AS managed FROM devices d JOIN device_app_choices c ON c.device=d.id
+UNION ALL
+SELECT d.address,c.app,c.choice,1 AS managed FROM devices d JOIN person_app_choices c ON c.person=d.person
+"""
+
+
+def check_schema(db):
+    # Prepare the queries even for empty tables. Never repair missing policy data with empty rows.
+    db.execute(CHOICES + " LIMIT 0")
+    db.execute("SELECT d.undecided,d.choice_version,p.choice_version FROM devices d,people p LIMIT 0")
+    triggers = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
+    if any(f"{owner}_choice_{op}" not in triggers for owner in CHOICE_TABLES for op in ("insert", "update", "delete")):
+        raise sqlite3.DatabaseError("missing app choice triggers")
+
+
+def upgrade(db):
+    # Also accept an intact, unmarked database from the first app-choice implementation.
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    existing = any(row[1] == "undecided" for row in db.execute("PRAGMA table_info(devices)"))
+    if existing or tables & {"person_app_choices", "device_app_choices"}:
+        db.execute(CHOICES + " LIMIT 0")
+        db.execute("SELECT undecided FROM devices LIMIT 0")
+    for statement in SCHEMA.strip().rstrip(";").split(";"):
+        db.execute(statement)
+    if not existing:
+        db.execute("ALTER TABLE devices ADD COLUMN undecided TEXT NOT NULL DEFAULT 'today'"
+                   " CHECK(undecided IN ('today','block'))")
+    for owner, table in CHOICE_TABLES.items():
+        db.execute(f"ALTER TABLE {table} ADD COLUMN choice_version INTEGER NOT NULL DEFAULT 0")
+        for op, ids in (("insert", f"NEW.{owner}"), ("delete", f"OLD.{owner}"), ("update", f"OLD.{owner},NEW.{owner}")):
+            db.execute(f"CREATE TRIGGER {owner}_choice_{op} AFTER {op} ON {owner}_app_choices BEGIN"
+                       f" UPDATE {table} SET choice_version=choice_version+1 WHERE id IN ({ids}); END")
+    db.execute("PRAGMA user_version=1")
+
+
+def save_choice(db, owner, key, app, choice):
+    table = owner + "_app_choices"
+    if choice is None:
+        db.execute(f"DELETE FROM {table} WHERE {owner}=? AND app=?", (key, app))
+    else:
+        db.execute(f"INSERT INTO {table} VALUES(?,?,?) ON CONFLICT({owner},app)"
+                   " DO UPDATE SET choice=excluded.choice WHERE choice<>excluded.choice", (key, app, choice))
+
+
+@cache
+def app_catalog():
+    # Staging puts both server components in one directory.
+    folder = Path(__file__).resolve().parent
+    if not (folder / "tls_compatibility.py").exists():
+        folder = folder.parent / "pureline-smart-compat"
+        sys.path.insert(0, str(folder))
+    from tls_compatibility import read_policy
+    return read_policy(folder / "tls-compatibility.json", catalog=folder / "cloudflare-do-not-inspect.json",
+                       apps=folder / "unfiltered-apps.json").apps
 
 
 class Refused(ValueError):
@@ -58,8 +127,13 @@ class Registry:
     def __init__(self, path, clock=time.time):
         self.path, self.clock = str(path), clock
         # Not WAL: the proxy opens this file read-only, and WAL readers must write.
-        with closing(sqlite3.connect(self.path)) as db:
-            db.executescript(SCHEMA)
+        with self.write() as db:
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version == 0:
+                upgrade(db)
+            elif version != 1:
+                raise sqlite3.DatabaseError("unknown registry version")
+            check_schema(db)
 
     @contextmanager
     def write(self):
@@ -95,6 +169,41 @@ class Registry:
             if not db.execute("UPDATE people SET level=? WHERE id=?", (level, person)).rowcount:
                 raise Refused("unknown_person")
 
+    def apps(self, address):
+        rows = self.read(f"SELECT * FROM ({CHOICES}) WHERE address=? ORDER BY managed", address)
+        effective = {app: (choice, bool(managed)) for _, app, choice, managed in rows}
+        result = []
+        for app, info in app_catalog().items():
+            choice, managed = effective.get(app, (None, False))
+            result.append({**info, "choice": choice, "managed": managed})
+        undecided, = self.read("SELECT undecided FROM devices WHERE address=?", address)[0]
+        return {"undecided": undecided, "apps": result}
+
+    @staticmethod
+    def check_choice(app, choice):
+        if app not in app_catalog():
+            raise Refused("unknown_app")
+        if choice not in ("block", "open", None):
+            raise Refused("bad_choice")
+
+    def set_person_choice(self, person, app, choice):
+        self.check_choice(app, choice)
+        with self.write() as db:
+            if not db.execute("SELECT 1 FROM people WHERE id=?", (person,)).fetchone():
+                raise Refused("unknown_person")
+            save_choice(db, "person", person, app, choice)
+
+    def set_device_choice(self, device, app, choice):
+        self.check_choice(app, choice)
+        with self.write() as db:
+            # Check and write in one transaction, also when clearing an override.
+            row = db.execute("SELECT person FROM devices WHERE id=?", (device,)).fetchone()
+            if not row:
+                raise Refused("unknown_device")
+            if db.execute("SELECT 1 FROM person_app_choices WHERE person=? AND app=?", (row[0], app)).fetchone():
+                raise Refused("managed")
+            save_choice(db, "device", device, app, choice)
+
     def make_code(self, person):
         # 50 random bits for 15 minutes: guessing is hopeless, so no lockout that others could trigger.
         code = base64.b32encode(secrets.token_bytes(7)).decode()[:10]
@@ -105,7 +214,10 @@ class Registry:
             db.execute("INSERT INTO codes VALUES(?,?,?)", (digest(code), person, int(self.clock()) + CODE_SECONDS))
         return code
 
-    def enroll(self, code, public_key, name, platform):
+    def enroll(self, code, public_key, name, platform, app_choices=False):
+        if type(app_choices) is not bool:
+            raise Refused("bad_request")
+        undecided = "block" if app_choices else "today"
         key, name = clean_key(public_key), clean_name(name)
         if platform not in PLATFORMS:
             raise Refused("bad_platform")
@@ -117,8 +229,9 @@ class Registry:
                 raise Refused("bad_code")
             if db.execute("SELECT 1 FROM devices WHERE public_key=?", (key,)).fetchone():
                 raise Refused("key_in_use")
-            device = db.execute("INSERT INTO devices(person,name,platform,public_key,address,token,created) VALUES(?,?,?,?,?,?,?)",
-                                (row[0], name, platform, key, "", digest(token), int(self.clock()))).lastrowid
+            device = db.execute("INSERT INTO devices(person,name,platform,public_key,address,token,created,undecided)"
+                                " VALUES(?,?,?,?,?,?,?,?)",
+                                (row[0], name, platform, key, "", digest(token), int(self.clock()), undecided)).lastrowid
             if device >= NETWORK.num_addresses - 1:
                 raise Refused("network_full")
             # From the row number, which is never reused: a new device cannot inherit
@@ -146,16 +259,69 @@ class Levels:
 
     def __init__(self, path):
         self.path, self.db, self.version, self.known = str(path), None, None, {}
+        self.identity = None
+        self.choices = {}
+        self.undecided = {}
+        self.has_choices = False
+        self.cache = {}
+
+    def owner_choices(self, cache, owner, key, version):
+        stamp = (owner, key, version)
+        if stamp not in cache:
+            rows = self.cache.get(stamp)
+            if rows is None:
+                rows = dict(self.db.execute(f"SELECT app,choice FROM {owner}_app_choices WHERE {owner}=?", (key,)))
+                if any(choice not in ("block", "open") for choice in rows.values()):
+                    raise ValueError("invalid stored choice")
+            cache[stamp] = rows
+        return cache[stamp]
+
+    def file_identity(self):
+        info = os.stat(self.path)
+        return info.st_dev, info.st_ino
 
     def refresh(self):
-        """Return the addresses whose level changed or that were removed."""
-        if self.db is None:
-            self.db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, timeout=1)
+        """Return removed addresses and those with a changed level or effective app choice."""
+        identity = self.file_identity()
+        if identity != self.identity:
+            # Both SQLite's data_version and owner counters can repeat in a restored file.
+            # Keep the published snapshot until the replacement passes every read.
+            db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, timeout=.01)
+            if self.db is not None:
+                self.db.close()
+            self.db, self.identity, self.version, self.cache = db, identity, None, {}
         version = self.db.execute("PRAGMA data_version").fetchone()[0]
         if version == self.version:
             return set()
-        fresh = dict(self.db.execute("SELECT d.address,p.level FROM devices d JOIN people p ON p.id=d.person"))
-        changed = {a for a, level in self.known.items() if fresh.get(a) != level}
+        choices, cache, fresh, undecided = {}, {}, {}, {}
+        # Publish one complete snapshot. After upgrade a missing table is a read failure.
+        with self.db:
+            self.db.execute("BEGIN")
+            if self.has_choices or self.db.execute("PRAGMA user_version").fetchone()[0] or self.db.execute(
+                "SELECT 1 FROM pragma_table_info('devices') WHERE name='undecided' UNION ALL "
+                "SELECT 1 FROM sqlite_master WHERE name IN ('device_app_choices','person_app_choices')"
+            ).fetchone():
+                check_schema(self.db)
+                rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version"
+                                       " FROM devices d JOIN people p ON p.id=d.person")
+                for address, level, start, device, dv, person, pv in rows:
+                    fresh[address], undecided[address] = level, start
+                    own = self.owner_choices(cache, "device", device, dv)
+                    managed = self.owner_choices(cache, "person", person, pv)
+                    if own or managed:
+                        choices[address] = own | managed if managed else own
+                has_choices = True
+            else:
+                fresh = dict(self.db.execute("SELECT d.address,p.level FROM devices d JOIN people p ON p.id=d.person"))
+                undecided = dict.fromkeys(fresh, "today")
+                has_choices = False
+        if self.file_identity() != identity:
+            raise sqlite3.OperationalError("registry replaced during refresh")
+        changed = {a for a, level in self.known.items()
+                   if fresh.get(a) != level or choices.get(a) != self.choices.get(a)
+                   or undecided.get(a) != self.undecided.get(a)}
+        self.choices, self.undecided, self.cache = choices, undecided, cache
+        self.has_choices = has_choices
         self.known, self.version = fresh, version
         return changed
 

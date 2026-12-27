@@ -4,6 +4,72 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: One script opens the app choices and closes them again (NOT live)
+
+Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.
+
+- **Was:** the join service and the public address had to be changed by hand after the proxy, and undone by hand before
+  a rollback. The live picture worker pool (`process_pool.py`) existed only on the server.
+- **Changed:** the script saves the registry, the service unit and our part of the shared web server file, opens the
+  service and then the address, checks each step and puts both back on failure. The release's `rollback.py` closes the
+  choices first. The worker pool is now in Git, unchanged from the live file, and staged from there.
+- **Why:** an older proxy ignores blocks, so a half-open or wrongly ordered change would show a block that does nothing.
+- **Must not break:** other projects' parts of the shared web server file, and the order: close first, then roll back.
+- **Tests:** `Opening` in `server/pureline-devices/test_app_release.py`.
+
+## 2026-12-27: Keep app choices effective through restores and temporary failures (NOT live)
+
+Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+
+- **Was:** Gemini backends could learn exceptions despite a block. Replacing the registry left the proxy on
+  the old file. Image outages refused app operations, and mail history overflow could deny unrelated providers indefinitely.
+- **Changed:** blocked Gemini backends stay inspected. The reader checks the file device and inode and discards
+  cached versions on replacement. The join service checks choice readiness on loopback independently of image
+  health. Mail overflow remembers addresses, expires after a gap and moves back when space opens. The rollback
+  instructions pause enrollment and list devices joined during v16 for owner review.
+- **Why:** an acknowledged choice must take effect even during recovery. V16 silently gives new devices the
+  `today` default, including those requesting `app_choices`.
+- **Must not break:** shared Google services, sign-in, push, installs, updates, captive portals, per-device learning,
+  the last readable snapshot, full release checks or blocks on shared mail addresses.
+- **Tests:** `test_tls_catalog` covers cached and new exceptions, shared hosts and bounded mail history.
+  `test_devices` covers replacement, read failure, recovery and all three app operations. `test_app_connections`
+  checks the loopback probe and full release health during a simulated relay outage.
+
+## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (NOT live)
+
+- **Changed:** the proxy checks the app choice before counting refusals. It keeps the anonymous counters and
+  the five-drop rule for eligible hosts. The catalog rejects system entries, including app installation.
+- **Why:** repeated drops must never open a blocked app, and a blocked default must never disable system services.
+- **Tests:** `AppChoices` in `server/pureline-smart-compat/test_tls_catalog.py` checks both defaults, explicit
+  blocks, previously learned exceptions and system routes.
+
+## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
+
+Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pureline-devices-join/`.
+
+- **Was:** the same compatibility rules opened unreadable traffic for everyone, either immediately or after
+  certificate failures.
+- **Changed:** a bilingual catalog links apps to reviewed rules. The device token can list apps and set or clear
+  that device's choice. Only enrollment with `"app_choices": true` starts unanswered apps blocked. Clearing a choice
+  restores the stored device default. A person's choice through `manage.py` takes priority. The proxy ends affected connections
+  and keeps the last complete settings if the registry cannot be read.
+- **Installed apps:** the catalog now supplies verified Android packages and iOS bundle IDs through `GET /v1/apps`
+  so Android can offer to open a matching installed app with the screen check. Omit unverified platforms and
+  keep each identifier under one app per platform. These lists do not change traffic rules or choices.
+- **Review fixes:** Caddy forwards only the two app operations with the existing body limit. The enrollment
+  service checks proxy capability and release identity. A read-only check covers proxy, service and public routes.
+  Marked databases refuse missing choice data. Unchanged choices skip writes and only changed owners' choices
+  are reread. Shared sign-in hosts stay outside app control. Mail blocks survive DNS rotation and shared bindings.
+- **Why:** households can refuse unfiltered traffic while older clients without a choice screen remain usable.
+- **Must not break:** existing devices and imported WireGuard routing, level precedence, DNS binding, system services and
+  explicit denials. A block must override cached exceptions while keeping adaptive websites filtered.
+  V16 cannot enforce blocks. Restore the public routes and enrollment service before rolling the proxy back.
+- **Tests:** `test_devices` covers migration, enrollment flags, read failures, isolation, HTTP status codes and
+  both identifier lists in the apps response. `test_tls_catalog` covers identifier uniqueness, reviewed rules,
+  system services, binding, cache and streams. `test_app_connections`
+  checks two defaults in one family, manager precedence, resets, disconnects, mail and levels.
+  `test_app_release` checks the public block, mismatched components and credential-free release probes.
+
 ## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (live since 2026-12-27, v17)
 
 Area: `server/pureline-video/image_guard.js`, `video_addon.py`.

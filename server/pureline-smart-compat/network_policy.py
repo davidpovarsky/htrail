@@ -72,6 +72,7 @@ class PurelineNetworkPolicy:
         self.counts = Counter()
         self.tls_compat = TLSCompatibility(
             Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json",
+            apps=None if policy_path else Path(__file__).resolve().parent / "unfiltered-apps.json",
             catalog=None if policy_path else Path(__file__).resolve().parent / "cloudflare-do-not-inspect.json",
         )
 
@@ -126,7 +127,12 @@ class PurelineNetworkPolicy:
         server = ctx.master.addons.get("proxyserver")
         handler = server.connections.get(client.id) if server is not None else None
         top = getattr(handler, "layer", None)
-        if isinstance(top, TransparentProxy) and self.tls_compat.stream_allowed(top.context, "mail"):
+        if not isinstance(top, TransparentProxy) or getattr(client, "error", None):
+            return
+        decision = self.tls_compat.stream_decision(top.context, "mail")
+        if decision == "deny":
+            client.error = "refused by mail policy"
+        elif decision == "pass":
             top.context.layers.clear()
             handler.layer = TCPLayer(top.context, ignore=True)
             self._mark_policy("approved_mail_passthrough")
