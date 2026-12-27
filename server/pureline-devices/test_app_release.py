@@ -175,13 +175,122 @@ class Opening(unittest.TestCase):
                     open_choices.main("restore-public", "-", root)
                 self.assertEqual(live.read_bytes(), other)
                 docker.assert_not_called()
-                (root / "caddy-before").write_bytes(b"damaged")
+                (release_ops.caddy_folder(root) / "caddy-before").write_bytes(b"damaged")
                 with self.assertRaisesRegex(RuntimeError, "damaged"):
                     open_choices.main("restore-public", "-", root)
                 foreign = plain.replace(b" {\n", b" {\n# foreign\n", 1)
                 live.write_bytes(foreign)
                 self.assertIn(b"unknown join block", manual("accounts")[1])
                 self.assertEqual(live.read_bytes(), foreign)
+
+    def caddy_pair(self):
+        block = "deploy/pureline-devices-join/Caddyfile.accounts.block"
+        return tuple(b'a.test { respond "first" }\r\n' + data + b'b.test { respond "second" }\r\n'
+                     for data in (live(block).encode(), (SMART.parents[1] / block).read_bytes()))
+
+    def test_refresh_survives_exit_at_each_publication_step(self):
+        old, new = self.caddy_pair()
+        neighbor = b"changed.example {}\r\n"
+        for cut in range(1, 50):
+            with tempfile.TemporaryDirectory() as folder, self.subTest(cut=cut):
+                root = Path(folder)
+                path = root / "Caddyfile"
+                release_ops.save_caddy(root, old, new)
+                release_ops.finish_caddy(root)
+                path.write_bytes(new + neighbor)
+                with patch.object(open_choices, "CADDY", path), patch.object(open_choices, "validate"), \
+                        patch.object(subprocess, "check_call"):
+                    pid = os.fork()
+                    if pid == 0:
+                        steps = []
+                        def boundary(fn):
+                            def call(*args, **kwargs):
+                                result = fn(*args, **kwargs)
+                                steps.append(fn.__name__)
+                                if len(steps) == cut:
+                                    os._exit(71)
+                                return result
+                            return call
+                        fdopen = os.fdopen
+                        def writer(*args):
+                            file = fdopen(*args)
+                            file.write = boundary(file.write)
+                            file.flush = boundary(file.flush)
+                            return file
+                        try:
+                            os.fdopen = writer
+                            os.fsync = boundary(os.fsync)
+                            os.replace = boundary(os.replace)
+                            open_choices.install_caddy(new + neighbor, open_choices.marked(old), root)
+                            os._exit(0)
+                        except BaseException:
+                            os._exit(72)
+                    status = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+                    self.assertIn(status, (0, 71))
+                    for _ in range(2):
+                        current = open_choices.repair_image(root, path.read_bytes())
+                        open_choices.install_caddy(current, open_choices.marked(old), root)
+                        self.assertEqual(path.read_bytes(), old + neighbor)
+                    if not status:
+                        self.assertGreater(cut, 5)
+                        return
+        self.fail("did not exhaust publication boundaries")
+
+    def test_short_write_compensation_is_checked_and_resumable(self):
+        old, new = self.caddy_pair()
+        for source, target in ((old, new), (new, old)):
+            for cut in ("edit", 0, 100, 1050, 1200, len(source)):
+                with tempfile.TemporaryDirectory() as folder, self.subTest(size=len(source), cut=cut):
+                    root = Path(folder)
+                    path = root / "Caddyfile"
+                    path.write_bytes(source)
+                    release_ops.save_caddy(root, old, new)
+                    release_ops.finish_caddy(root)
+                    partial = target[:1200] + source[1200:]
+                    original_open = Path.open
+                    def interrupt(file, mode="r", *args, **kwargs):
+                        raw = original_open(file, mode, *args, **kwargs)
+                        if file != path or mode != "r+b":
+                            return raw
+                        def write(data):
+                            if data == target:
+                                count = raw.write(data[:1200])
+                                if cut == "edit":
+                                    os.pwrite(raw.fileno(), b"!", 0)
+                                return count
+                            if cut == "edit":
+                                return raw.write(data)
+                            raw.write(data[:cut])
+                            os._exit(71)
+                        proxy = Mock(wraps=raw)
+                        proxy.write.side_effect = write
+                        return contextlib.closing(proxy)
+                    with patch.object(open_choices, "CADDY", path), patch.object(open_choices, "validate"), \
+                            patch.object(subprocess, "check_call"), patch.object(tempfile, "mkstemp", side_effect=OSError(28, "full")):
+                        pid = os.fork()
+                        if not pid:
+                            try:
+                                with patch.object(Path, "open", interrupt):
+                                    open_choices.install_caddy(source, open_choices.marked(target), root)
+                            except open_choices.CaddyChanged:
+                                os._exit(73)
+                            except BaseException:
+                                os._exit(72)
+                            os._exit(0)
+                        status = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+                        if cut == "edit":
+                            self.assertEqual(path.read_bytes(), b"!" + partial[1:])
+                            self.assertEqual(status, 73)
+                            continue
+                        self.assertEqual(status, 71)
+                        torn = source[:cut] + partial[cut:]
+                        self.assertEqual(path.read_bytes(), torn)
+                        with self.assertRaises(open_choices.CaddyChanged):
+                            open_choices.repair_image(root, torn[:-1] + b"!")
+                        for _ in range(2):
+                            current = open_choices.repair_image(root, path.read_bytes())
+                            open_choices.install_caddy(current, open_choices.marked(old), root)
+                            self.assertEqual(path.read_bytes(), old)
 
     def test_edit_after_validation_stops_before_write_or_reload(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -588,7 +697,7 @@ class Activation(unittest.TestCase):
 
     def exercise(self, fail=None, *, prior_catalog=True, preserve=False, fault=None, gate_state="active", matrix=None,
                  catalog_running=False, accounts=True, address_fault=None, manual_mode=False, glitch=None,
-                 changed=False, full=False):
+                 changed=False, full=False, race=None):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
@@ -897,6 +1006,12 @@ class Activation(unittest.TestCase):
                     calls.append((action, name, OLD not in main.read_text()))
                 return 0
 
+            switches = []
+            def switch_mode(returning):
+                if race == ("switch", returning) and not switches:
+                    installer = live_manual if returning else manual
+                    switches.append(installer() if accounts else installer("accounts"))
+
             def run(args, **kwargs):
                 nonlocal back, recovering
                 code, out = 0, ""
@@ -916,6 +1031,15 @@ class Activation(unittest.TestCase):
                     hit("GET " + url)
                     self.assertNotIn("-k", args)
                     out = "401"
+                    if url.endswith("/v1/account"):
+                        self.assertEqual(url, f"https://{host}/v1/account")
+                        out = "401" if accounts else "404"
+                        if race == ("answer", recovering) and not switches:
+                            switches.append("wrong mode")
+                            out = "404" if accounts else "401"
+                        if race == ("locked", recovering):
+                            installer = live_manual if recovering else manual
+                            switches.append(installer() if accounts else installer("accounts"))
                     if url.endswith("/v1/apps"):
                         where = "public" if url.startswith("https://") else "local"
                         current = release.name in main.read_text()
@@ -939,6 +1063,7 @@ class Activation(unittest.TestCase):
                     where = "public" if "--host" in args else "local"
                     if where == "public":
                         self.assertIn(args[-1] + " {", caddy.read_text())
+                        switch_mode(True)
                     hit(where + " routes")
                     calls.append(("probe", where, False))
                     code = int(fault == where or (where == "public" and fault == "relay-exited"))
@@ -1027,11 +1152,21 @@ class Activation(unittest.TestCase):
             def check(stage, host):
                 hit("check " + stage)
                 calls.append(("check", stage))
+                if stage == "public":
+                    switch_mode(False)
                 if fail == "open" and stage == "public":
                     raise RuntimeError("public unavailable")
 
+            locked_records = []
+            def check_lock(name):
+                with caddy.open() as other, self.assertRaises(BlockingIOError):
+                    fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                locked_records.append(name)
+
             replace = Path.replace
             def restore(path, destination):
+                if race == ("locked", True) and destination == active:
+                    check_lock("active")
                 hit("publish " + destination.name)
                 if fault == "join-file" and recovering and destination == join:
                     raise OSError("replacement failed")
@@ -1041,6 +1176,13 @@ class Activation(unittest.TestCase):
             def install(src, dst, **kwargs):
                 if not isinstance(src, Path):
                     hit("install " + Path(dst).name)
+                    if race == ("locked", recovering):
+                        if dst == back / "recovery.json":
+                            check_lock("results")
+                        elif dst == back / "activation-receipt.json":
+                            state = json.loads(Path(src).read_bytes())["state"]
+                            if state in ("activated", "rolled_back"):
+                                check_lock(state)
                 return atomic(src, dst, **kwargs)
 
             def remove(path, *args, **kwargs):
@@ -1048,12 +1190,14 @@ class Activation(unittest.TestCase):
                     hit("remove " + path.name)
                 return unlink(path, *args, **kwargs)
 
+            if matrix is not None or (race and race[0] == "locked"):
+                stack.enter_context(patch.object(os, "replace", install))
             if matrix is not None:
                 stack.enter_context(patch.object(os, "fsync", lambda fd: None))
-                stack.enter_context(patch.object(os, "replace", install))
                 stack.enter_context(patch.object(Path, "unlink", remove))
             stack.enter_context(patch.object(Path, "replace", restore))
             stack.enter_context(patch.object(runpy, "run_path", previous_check))
+            stack.enter_context(patch.object(release_ops, "CADDY", caddy))
             stack.enter_context(patch.multiple(open_choices, HERE=release, BACK=back, UNIT=join, CADDY=caddy,
                                                REGISTRY=db, check=check))
             stack.enter_context(patch.object(open_choices.time, "sleep", advance))
@@ -1135,6 +1279,40 @@ class Activation(unittest.TestCase):
                 self.assertEqual(gate.name in running, gate_state == "active")
                 return operations
 
+            if race:
+                kind, returning = race
+                if fail or (not returning and kind != "locked"):
+                    with self.assertRaises(SystemExit):
+                        exec(script, {})
+                    receipt = json.loads((back / "activation-receipt.json").read_text())
+                    incomplete = returning and kind != "locked"
+                    self.assertEqual(receipt["state"], "rollback_incomplete" if incomplete else "rolled_back")
+                else:
+                    exec(script, {})
+                    assert_set(NEW)
+                    incomplete = kind != "locked"
+                    if incomplete:
+                        with self.assertRaisesRegex(SystemExit, "Resume with"):
+                            rollback()
+                    else:
+                        rollback()
+                if kind == "switch":
+                    self.assertEqual(switches, [(0, b"")])
+                elif kind == "locked":
+                    self.assertEqual(len(switches), 1)
+                    self.assertIn(b"locked", switches[0][1])
+                    expected = ["results", "active"] if returning else ["activated"]
+                    self.assertEqual(locked_records, expected + (["rolled_back"] if fail else []))
+                else:
+                    self.assertEqual(switches, ["wrong mode"])
+                if incomplete:
+                    self.assertEqual(active.read_text(), str(back))
+                    self.assertNotIn("ROLLBACK_COMPLETE", output.getvalue())
+                    self.assertNotEqual(set(json.loads((back / "recovery.json").read_text()).values()), {"ok"})
+                    assert_set(OLD, public=False)
+                    rollback()
+                assert_set(OLD)
+                return
             if fault == "damaged-preflight":
                 save = open_choices.save_caddy
                 def damage(folder, old, new):
@@ -1331,7 +1509,7 @@ class Activation(unittest.TestCase):
                     loaded[join.name] = running[join.name] = join.read_text()
                     self.assertEqual(manual() if accounts else manual("accounts"), (0, b""))
                     self.assertEqual(open_choices.marked(caddy.read_bytes()), opposite.encode())
-                    self.assertEqual((back / "caddy-after").read_bytes(), caddy.read_bytes())
+                    self.assertEqual((release_ops.caddy_folder(back) / "caddy-after").read_bytes(), caddy.read_bytes())
                     if address_fault:
                         held = disturb_address()
                         with self.assertRaisesRegex(SystemExit, "Resume with"):
@@ -1512,6 +1690,14 @@ class Activation(unittest.TestCase):
         for fault in ("pending", "copies", "missing-join"):
             with self.subTest(fault=fault):
                 self.exercise(fault=fault)
+
+    def test_mode_must_match_through_success_record(self):
+        for accounts in (True, False):
+            for phase in ("activation", "automatic", "manual"):
+                for kind in ("switch", "answer", "locked"):
+                    with self.subTest(accounts=accounts, phase=phase, kind=kind):
+                        self.exercise("timer" if phase == "automatic" else None, accounts=accounts,
+                                      race=(kind, phase != "activation"))
 
     def test_changed_block_on_a_full_disk(self):
         for fault in ("copies", "damaged-preflight", "torn-forward", "torn-return", "before-truncate",

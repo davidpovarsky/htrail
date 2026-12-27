@@ -38,6 +38,14 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   blocks. Restore the filter and join first, then validate before reloading Caddy.
 - **Tests** change the accounts block, exhaust space at each switch step, damage saved images, edit
   the shared file, interrupt both writes and retry recovery.
+- **Review fixes** an interrupted refresh could mix two backups. A short write could erase a concurrent
+  edit or leave an unrecognizable second partial write. A manual mode change could slip past the last probe.
+  Publish a refreshed, verified pair through one atomic pointer change. Before compensating, verify the
+  exact partial bytes and record the reversal by renaming the intent. Leave v22 and v23 attempts to their
+  own saved helpers. Under the nonblocking Caddy lock, check the marked block and GET `/v1/account`
+  (401 with accounts, 404 without) and keep the lock through the success record and active pointer change.
+- **Regression tests** exit processes at refresh boundaries and partway through compensation, preserve
+  an edit that ignores the lock, and race the manual installer against activation and both return paths.
 
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 

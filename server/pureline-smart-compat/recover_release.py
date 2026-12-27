@@ -10,7 +10,7 @@ import time
 
 from release_ops import (FORWARD, RETURN, PendingJob, budget, check_unit, command, control, engine_ready, flag,
                          install_atomic, limit, process_matches, progress, require, require_switch_unit, settle, show,
-                         switch_command, sync)
+                         switch_command, sync, verified_public)
 
 back = Path(__file__).resolve().parent
 active = back.parents[1] / "active"
@@ -242,18 +242,32 @@ def recover():
         recover_other_services()
     if warning:
         progress(f"cannot mark recovery ({warning})")
+    if results.get("verify return") == "ok" and all(value == "ok" for value in results.values()):
+        if step("finish return", finish_return):
+            return
+    save_results()
+    raise RuntimeError("unfinished steps")
+
+
+def save_results():
     try:
         install_atomic(json.dumps(results).encode(), log, 0o600)
     except OSError as error:
         progress(f"cannot write recovery.json ({error})")
-    if results.get("verify return") != "ok" or any(value != "ok" for value in results.values()):
-        raise RuntimeError("unfinished steps")
-    previous = back / "previous-active"
-    if previous.exists():
-        previous.replace(active)
-    else:
-        active.unlink()
-    sync(active.parent)
+
+
+def finish_return():
+    block = verified(back / "rollback-join.caddy", plan["block"])
+    with verified_public(old, block, plan["host"]):
+        save_results()
+        previous = back / "previous-active"
+        if previous.exists():
+            previous.replace(active)
+        else:
+            active.unlink()
+        sync(active.parent)
+        if "on_return" in globals():
+            on_return()
 
 
 def recover_other_services():

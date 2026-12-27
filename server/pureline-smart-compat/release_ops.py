@@ -195,17 +195,68 @@ def flag(unit, key):
     return code == 0
 
 
+CADDY = Path("/pds/caddy/etc/caddy/Caddyfile")
+MARKER = re.compile(rb"^# (BEGIN|END) PURELINE DEVICE JOIN(?:\r?\n|\Z)", re.M)
+
+
+def marked(data):
+    markers = list(MARKER.finditer(data))
+    if [m[1] for m in markers] != [b"BEGIN", b"END"]:
+        raise RuntimeError("the marked block must exist exactly once")
+    return data[markers[0].start():markers[1].end()]
+
+
+@contextmanager
+def verified_public(folder, block, host):
+    # The helper released its lock before the final service checks. Exclude open_join.sh through commit.
+    with CADDY.open("rb") as file:
+        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+        def verify():
+            file.seek(0)
+            require(marked(file.read()) == block and os.path.samefile(file.fileno(), CADDY),
+                    "public join block changed before completion")
+
+        verify()
+        accounts = block == (folder / "Caddyfile.accounts.block").read_bytes()
+        require(accounts or block == (folder / "Caddyfile.block").read_bytes(), "unknown public join block")
+        # The apps and enrollment routes answer identically in both modes.
+        reply = subprocess.run(["curl", "-q", "--noproxy", "*", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+                                "--max-time", "10", f"https://{host}/v1/account"],
+                               capture_output=True, text=True, timeout=limit(15))
+        require(not reply.returncode and reply.stdout == ("401" if accounts else "404"), "wrong public account mode")
+        verify()
+        yield
+
+
+def caddy_folder(back):
+    pointer = back / "caddy-current"
+    if not pointer.exists():
+        return back
+    name = pointer.read_text()
+    require(re.fullmatch(r"caddy-pair-[a-z0-9_]+", name), "invalid Caddy backup pointer")
+    return back / name
+
+
 def save_caddy(back, before, after):
-    """Publish the intent last. Keep both complete images private to this attempt."""
+    # Keep the original layout for the first pair. A refresh must never overwrite the active images.
+    refresh = (back / "caddy-before").exists() or (back / "caddy-current").exists()
+    folder = Path(tempfile.mkdtemp(dir=back, prefix="caddy-pair-")) if refresh else back
     for name, data in (("caddy-before", before), ("caddy-after", after)):
-        install_atomic(data, back / name, 0o600)
+        install_atomic(data, folder / name, 0o600)
+        require((folder / name).read_bytes() == data, "damaged Caddy write backup")
     hashes = [hashlib.sha256(data).hexdigest() for data in (before, after)]
-    install_atomic(json.dumps(hashes).encode(), back / "caddy-write.json", 0o600)
+    marker = folder / "caddy-write.json"
+    install_atomic(json.dumps(hashes).encode(), marker, 0o600)
+    require(json.loads(marker.read_text()) == hashes, "damaged Caddy write backup")
+    if folder != back:
+        sync(back)
+        install_atomic(folder.name.encode(), back / "caddy-current", 0o600)
 
 
 def pending_caddy(back):
-    markers = [path for path in back.iterdir()
-               if path.name == "caddy-write.json" or path.name.startswith("caddy-undo-")]
+    markers = [path for path in caddy_folder(back).iterdir()
+               if path.name.startswith(("caddy-write", "caddy-undo"))]
     require(len(markers) <= 1, "ambiguous Caddy write backup")
     return markers[0] if markers else None
 
@@ -213,8 +264,8 @@ def pending_caddy(back):
 def finish_caddy(back):
     pending = pending_caddy(back)
     if pending:
-        pending.replace(back / "caddy-hashes.json")
-        sync(back)
+        pending.replace(pending.with_name("caddy-hashes.json"))
+        sync(pending.parent)
 
 
 def command(text, field="ExecStart"):
