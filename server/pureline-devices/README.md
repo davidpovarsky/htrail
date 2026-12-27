@@ -48,12 +48,12 @@ Back up both while writes are paused. The proxy only needs the registry.
    executable format used by activation. Replace `CLIENT_ID` with the registered public ID.
 
    ```text
-   --accounts-db /srv/pureline-poc/devices/accounts.sqlite3 --public https://pureline-130-110-238-163.nip.io --client-id CLIENT_ID --signups invited
+   --accounts-db /srv/pureline-poc/devices/accounts.sqlite3 --public https://pureline-130-110-238-163.nip.io --client-id CLIENT_ID --public-key /etc/pureline/itorah-public.pem --signups invited
    ```
 
-   Prefer adding `--public-key /etc/pureline/itorah-public.pem` with the verified Ed25519 public
-   key and `cryptography` installed for the service interpreter. Without it, the service relies on
-   the direct verified TLS exchange. Only use `--signups open` to allow self-registration.
+   The file holds iTorah's verified Ed25519 public key (public, not a secret). The service does not
+   start without it, and its interpreter needs `cryptography`. Only use `--signups open` to allow
+   self-registration.
 4. Run `systemctl daemon-reload` and `systemctl restart pureline-devices-join.service`. Check
    `python3 -B check_app_release.py service` in the release and expect 401 `signed_out` on an
    anonymous loopback GET of `/v1/account`. Release activation must select the staged block by
@@ -87,6 +87,7 @@ python3 -B manage.py "$D" accounts "$A" approve WAITING_ID
 python3 -B manage.py "$D" list
 python3 -B manage.py "$D" accounts "$A" move PERSON_ID CUSTOMER_ID
 python3 -B manage.py "$D" accounts "$A" disable CUSTOMER_ID
+python3 -B manage.py "$D" accounts "$A" reopen CUSTOMER_ID WAITING_ID
 ```
 
 The account listing gives a waiting or customer number, provider and first 12 hex characters
@@ -95,6 +96,26 @@ from a manual household. It cancels unused join codes for that person and preser
 devices, levels and app settings. Disable ends all sessions, cancels pending join codes and
 blocks further sign-in. Existing devices stay filtered. Manual households remain unlimited.
 Accounts allow 12 people and 30 devices, checked again when a device enrolls.
+
+### When an iTorah account is deleted
+
+Every minute, and once at the start, the service asks iTorah which of the accounts it knows were
+deleted (`POST /oauth/pureline/accounts`, up to 50 at a time). iTorah reports only deletions it recorded.
+An account that is merely missing there, for example after restoring a backup, is not reported. The
+answer is signed with the key above and carries the question's random number. If someone signed in or was
+approved while iTorah answered, that account waits for the next minute. A question that fails ends the
+round, and the next round goes on behind it. For a deleted account Pureline ends all sessions, cancels unused
+codes and forgets the iTorah identity. People, levels, app settings and devices stay exactly as they
+are, so filtering goes on. The listing shows the family as `closed`.
+
+A new iTorah account of the same person is a stranger: it waits for approval like any other. After
+checking independently who it is, `reopen CUSTOMER_ID WAITING_ID` gives it the closed family. Don't
+`approve` it first, since that creates a new, empty family. Reopen also hands over a disabled family,
+never an open one.
+
+If iTorah doesn't answer, answers with an error or is back on a version without this question, nothing
+is closed. The log says `account check fails, deleted accounts stay open` once, and `account check works
+again` later. Look for the first line after every change on either side.
 
 ### Browser and API
 
@@ -111,8 +132,9 @@ The join service accepts account cookies only. Every change needs the exact publ
 `Content-Type: application/json`, including DELETE. Times are Unix seconds.
 
 - `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined, ref).
-  A device's `ref` names the code it finished joining with. It is null for a device that joined by hand
-  or before accounts. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
+  A device's `ref` names the code it finished joining with, also when that code was made by hand while
+  accounts were on. It is null while the device is still joining, if it joined before accounts were on,
+  if the mark couldn't be written, and about a day after joining, when the mark is deleted. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
   unexpired code. Device sessions always see empty `devices` and `codes` lists.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a

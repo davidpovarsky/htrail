@@ -9,7 +9,7 @@ const freePort = () => new Promise(done => {
   const s = net.createServer().listen(0, "127.0.0.1", () => { const {port} = s.address(); s.close(() => done(port)); });
 });
 
-async function trial(browser, walk, {seconds = 900, clock = 0} = {}) {
+async function trial(browser, walk, {seconds = 900, clock = 0, pause = false} = {}) {
   const port = await freePort(), home = `http://127.0.0.1:${port}`;
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "pureline-site-")), broken = path.join(folder, "broken");
   const server = spawn(process.env.PYTHON || "python3", ["-B", "check_accounts.py", "--public", home, "--code-seconds", String(seconds), "--broken", broken], {cwd: __dirname, stdio: ["ignore", "pipe", "inherit"]});
@@ -19,6 +19,7 @@ async function trial(browser, walk, {seconds = 900, clock = 0} = {}) {
   try {
     await new Promise((ready, stop) => { server.stdout.once("data", ready); server.once("exit", () => stop(Error("the trial did not start"))); });
     const page = await context.newPage(), errors = [];
+    if (pause) await page.clock.install();
     context.on("page", p => p.on("pageerror", e => errors.push(e.message)));
     page.on("pageerror", e => errors.push(e.message));
     await context.route("**/*", r => new URL(r.request().url()).origin === home ? r.continue() : r.abort());
@@ -84,6 +85,10 @@ const DAY = 86400000;
 const settings = {
   "an expired code is never reported as used": {seconds: 5},
   "joining just before expiry is still reported": {seconds: 3},
+  "a code is hidden at its end, also without a connection": {seconds: 6},
+  "a code is hidden after the computer slept, and shown again if it is still good": {pause: true},
+  "a device that never finishes joining is not waited for forever": {pause: true},
+  "connecting ends after a minute, also without a connection": {pause: true},
   "a computer whose clock is a day ahead": {clock: DAY},
   "a computer whose clock is a day behind": {clock: -DAY},
 };
@@ -179,6 +184,98 @@ const walks = {
     await walk.page.waitForSelector("#new-code", {state: "visible"});
     assert(!await walk.page.locator("#device-done").isVisible(), "a failed join was reported as a success");
     assert.equal(await walk.page.locator(".device").count(), 1);
+  },
+  "a slow join is waited for": async ({broken, page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    fs.writeFileSync(broken, "12");
+    let finished = false;
+    const joining = enroll(await code(page), "מחשב איטי").then(() => { finished = true; });
+    await page.waitForSelector("#device-wait", {state: "visible"});
+    assert.match(await page.locator("#device-wait").innerText(), /מחברים את המכשיר/);
+    while (!finished) {
+      const [ready, done, again, over] = await Promise.all(["#device-ready", "#device-done", "#new-code"].map(id => page.locator(id).isVisible()).concat(finished));
+      if (!over) assert(!ready && !done && !again, "something else was shown while joining");
+      await page.waitForTimeout(200);
+    }
+    await joining;
+    await page.waitForSelector("#device-done", {state: "visible"});
+    assert.match(await page.locator("#device-done").innerText(), /מחשב איטי/);
+    assert(!await page.locator("#device-wait").isVisible());
+  },
+  "a slow join that fails offers a new code": async ({broken, page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    // Made to wait like a slow join, and then removed as the server does after a failure.
+    fs.writeFileSync(broken, "8");
+    const joining = enroll(await code(page), "מחשב");
+    await page.waitForSelector("#device-wait", {state: "visible"});
+    await page.evaluate(() => ask("GET", "").then(a => ask("DELETE", "/devices/" + a.people[0].devices[0].id)));
+    await page.waitForSelector("#new-code", {state: "visible"});
+    assert(!await page.locator("#device-done").isVisible() && !await page.locator("#device-wait").isVisible());
+    await joining;
+  },
+  "a code is hidden at its end, also without a connection": async ({page, add, connect}) => {
+    await add("דנה");
+    // The answer with the code arrives late, and nothing after it arrives at all.
+    await page.route("**/v1/account/codes", async route => {
+      const response = await route.fetch();
+      await new Promise(go => setTimeout(go, 3000));
+      await route.fulfill({response});
+    });
+    await page.route("**/v1/account", route => route.abort());
+    const asked = Date.now();
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await page.waitForSelector("#device-ready", {state: "hidden"});
+    assert(Date.now() - asked < 7500, "the code stayed after its end");
+    assert(await page.locator("#new-code").isVisible());
+    await page.unroute("**/v1/account");
+    await page.waitForTimeout(4000);
+    assert(!await page.locator("#device-ready").isVisible() && !await page.locator("#device-done").isVisible());
+  },
+  "a code is hidden after the computer slept, and shown again if it is still good": async ({page, add, connect}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await page.route("**/v1/account", route => route.abort());
+    await page.clock.fastForward(16 * 60000);  // the timers fire once, as after sleep
+    await page.waitForSelector("#device-ready", {state: "hidden"});
+    assert(await page.locator("#new-code").isVisible());
+    // The server never slept here, so its answer says that the code is good.
+    await page.unroute("**/v1/account");
+    await page.clock.runFor(4000);
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    assert.match(await page.locator("#left").innerText(), /15 דקות/);
+    assert(!await page.locator("#new-code").isVisible());
+  },
+  "a device that never finishes joining is not waited for forever": async ({broken, page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    fs.writeFileSync(broken, "10");
+    const joining = enroll(await code(page), "מחשב").catch(() => {});
+    for (let n = 0; n < 40 && !await page.locator("#new-code").isVisible(); n++) { await page.clock.runFor(3000); await page.waitForTimeout(40); }
+    assert.match(await page.locator("#device-wait").innerText(), /לא ידוע/);
+    assert(await page.locator("#new-code").isVisible() && !await page.locator("#device-done").isVisible());
+    await joining;
+  },
+  "connecting ends after a minute, also without a connection": async ({broken, page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    fs.writeFileSync(broken, "8");
+    const joining = enroll(await code(page), "מחשב").catch(() => {});
+    for (let n = 0; n < 20 && !await page.locator("#device-wait").isVisible(); n++) { await page.clock.runFor(3000); await page.waitForTimeout(40); }
+    await page.route("**/v1/account", route => route.abort());
+    await page.clock.runFor(50000);
+    assert.match(await page.locator("#device-wait").innerText(), /מחברים/);
+    await page.clock.runFor(12000);
+    assert.match(await page.locator("#device-wait").innerText(), /לא ידוע/);
+    assert(await page.locator("#new-code").isVisible());
+    await joining;
   },
   "a computer whose clock is a day ahead": wrongClock,
   "a computer whose clock is a day behind": wrongClock,

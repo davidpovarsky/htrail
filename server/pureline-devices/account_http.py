@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from accounts import Accounts, LOGIN_SECONDS
-from provider import ITorah
+from provider import ASK_AT_ONCE, ITorah
 from registry import Refused, digest
 
 LOGIN = "__Host-pureline-login"
@@ -25,6 +25,8 @@ STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_found":
 def configured(args, registry):
     if not (args.accounts_db and args.public and args.client_id):
         return None
+    if not args.public_key:
+        raise ValueError("--public-key is needed to check iTorah's answers")
     url = urlsplit(args.public)
     if (not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?::[0-9]+)?", args.public)
             or not url.hostname or url.port == 0):
@@ -59,6 +61,23 @@ class Website:
         self.store, self.public, self.provider, self.site = store, public, provider, site
         self.lock = threading.Lock()
         self.minute, self.counts = None, Counter()
+
+    def follow_provider(self):
+        """Once around all accounts: ends the management of families whose iTorah account was deleted.
+
+        An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
+        keep the others from being asked about.
+        """
+        self.store.registry.forget_joined()
+        name = self.provider.name
+        start = self.store.place(name)
+        for after, last in (start, "\U0010ffff"), ("", start):
+            while batch := self.store.batch(name, after, last, ASK_AT_ONCE):
+                after = max(batch)
+                self.store.remember_place(name, after)
+                gone = set(self.provider.gone(list(batch)))
+                if gone:
+                    self.store.close(name, {subject: batch[subject] for subject in gone})
 
     def limit(self, handler, action, per_peer, total):
         # Caddy replaces X-Real-IP. The global budget also bounds the number of counters.

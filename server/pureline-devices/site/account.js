@@ -14,6 +14,7 @@ const SIGNIN = {
   not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
+const JOINING = 60000;  // longer than the server may need to connect a device
 let people = [], asked = 0;
 /* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
 let shown = null, opener;
@@ -163,56 +164,81 @@ function openDevice(person) {
   newCode(person);
 }
 
+/* Time since now. The first clock may stop while the computer sleeps, and the second may be corrected; the larger time counts. */
+function stopwatch() {
+  const steady = performance.now(), date = Date.now();
+  return () => Math.max(performance.now() - steady, Date.now() - date);
+}
+
 function newCode(person) {
-  const ready = $("device-ready"), again = $("new-code");
-  const mine = shown = {};
-  ready.hidden = $("device-done").hidden = true;
-  again.hidden = false;
+  const again = $("new-code"), mine = shown = {}, issued = stopwatch();
+  const known = new Set(people.flatMap(p => p.devices.map(d => d.id)));
+  let state;
+  const view = (now, text) => {
+    if (now === state) return;
+    state = now;
+    $("device-ready").hidden = state !== "code";
+    $("device-wait").hidden = state !== "joining" && state !== "unknown";
+    $("device-done").hidden = state !== "done";
+    again.hidden = !["asking", "again", "unknown"].includes(state);
+    if (text) $(state === "done" ? "device-done" : "device-wait").textContent = text;
+  };
+  view("asking");
   again.onclick = () => newCode(person);
   busy(again, "device-error", async () => {
-    // Times come from the server and are counted here without the computer's own clock, which may be wrong.
-    const asked = performance.now(), {code, ref, left} = await ask("POST", "/codes", {person: person.id});
+    const {code, ref, left} = await ask("POST", "/codes", {person: person.id});
     // Another person's window, or a newer code, may be open by now.
     if (mine !== shown) return;
     // After the # it stays in the browser and out of every server log.
     $("qr").replaceChildren(qrImage(location.origin + "/join#" + code, "קוד QR לחיבור המכשיר"));
     $("code").textContent = code.slice(0, 5) + " " + code.slice(5);
     $("here").href = "pureline://join?code=" + code;
-    ready.hidden = false;
-    again.hidden = true;
-    (async () => {
-      let end = asked + left * 1000, missing = 0;
+    follow(ref, left, issued);
+  });
+
+  /* The server says how many seconds are left. They count from before the question was sent, so a code never looks good for too long. */
+  async function follow(ref, left, since) {
+    let joining;
+    const tick = () => {
+      if (mine !== shown) return clearInterval(timer);
+      if (state === "joining" && joining() > JOINING)
+        return view("unknown", "לא ידוע אם החיבור הסתיים. אם המכשיר לא עובד, נסו קוד חדש.");
+      if (state !== "code") return;
+      const minutes = Math.ceil((left * 1000 - since()) / 60000);
+      if (minutes < 1) return view("again");
+      $("left").textContent = minutes === 1 ? "הקוד תקף לעוד דקה." : `הקוד תקף לעוד ${minutes} דקות.`;
+    };
+    const timer = setInterval(tick, 1000);
+    view("code");
+    tick();
+    try {
+      let missing = 0;
       while (true) {
-        const minutes = Math.max(1, Math.ceil((end - performance.now()) / 60000));
-        $("left").textContent = minutes === 1 ? "הקוד תקף לעוד דקה." : `הקוד תקף לעוד ${minutes} דקות.`;
         await new Promise(done => setTimeout(done, 3000));
-        if (mine !== shown) return;
-        const over = performance.now() >= end;
+        if (mine !== shown || state === "unknown") return;
+        const sent = stopwatch();
         try { if (!await refresh()) continue; } catch (problem) {
           if (problem.message === "signed_out") return;
-          if (over) break;
-          continue;  // a short loss of connection; the code is still good
+          continue;  // a short loss of connection
         }
         if (mine !== shown) return;
-        const now = people.find(p => p.id === person.id), device = now?.devices.find(d => d.ref === ref);
+        const now = people.find(p => p.id === person.id), waiting = now?.codes.find(c => c.ref === ref);
         // Only a device that finished joining with this very code is a success. A used or expired code alone says nothing.
-        if (device) {
-          ready.hidden = true;
-          $("device-done").textContent = `${apart(device.name)} מחובר.`;
-          $("device-done").hidden = false;
-          return;
-        }
-        const waiting = now?.codes.find(c => c.ref === ref);
+        const device = now?.devices.find(d => d.ref === ref);
+        if (device) return view("done", `${apart(device.name)} מחובר.`);
         if (waiting) {
-          end = performance.now() + waiting.left * 1000;
-          missing = 0;
-        } else if (over || ++missing === 3) break;  // the device may be finishing right now
+          [left, since, missing] = [waiting.left, sent, 0];
+          view("code");
+          tick();
+        } else if (now?.devices.some(d => !d.ref && !known.has(d.id))) {
+          // The code was used, and the server is still connecting the device.
+          joining ??= stopwatch();
+          view("joining", "מחברים את המכשיר…");
+          tick();
+        } else if (++missing === 3) return view("again");
       }
-      if (mine !== shown) return;
-      ready.hidden = true;
-      again.hidden = false;
-    })();
-  });
+    } finally { clearInterval(timer); }
+  }
 }
 
 function askRemoval(device) {

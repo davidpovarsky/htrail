@@ -1,9 +1,11 @@
 """Local browser trial only. No iTorah, real device registry, WireGuard or proxy."""
 import argparse
+import base64
 import hmac
 import re
 import secrets
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -16,6 +18,8 @@ from service import Devices, JoinServer, handler_for
 
 
 class StandIn:
+    name = "trial"
+
     def __init__(self, public):
         match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})", public)
         if not match or int(match[1]) > 65535:
@@ -33,7 +37,10 @@ class StandIn:
     def exchange(self, code, verifier):
         if not hmac.compare_digest(code, self.code(verifier)):
             raise ValueError
-        return "trial", "local-parent"
+        return self.name, "local-parent"
+
+    def gone(self, subjects):
+        return []
 
 
 class TrialTunnel:
@@ -42,10 +49,13 @@ class TrialTunnel:
 
     def sync(self, peers):
         if self.broken and self.broken.exists():
-            raise RuntimeError
+            seconds = self.broken.read_text()
+            if not seconds:
+                raise RuntimeError
+            time.sleep(int(seconds))
 
     def public_key(self):
-        return "trial"
+        return base64.b64encode(b"T" * 32).decode()
 
 
 def main():
@@ -53,7 +63,7 @@ def main():
     parser.add_argument("--public", default="http://127.0.0.1:18261")
     parser.add_argument("--site", type=Path, default=SITE)
     parser.add_argument("--code-seconds", type=int, default=registry.CODE_SECONDS)
-    parser.add_argument("--broken", type=Path, help="while this file exists, no device can finish joining")
+    parser.add_argument("--broken", type=Path, help="while this file exists, joining fails, or takes the number of seconds written in it")
     args = parser.parse_args()
     registry.CODE_SECONDS = args.code_seconds
     try:

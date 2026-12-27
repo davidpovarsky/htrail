@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS waiting(id INTEGER PRIMARY KEY AUTOINCREMENT, provide
 CREATE TABLE IF NOT EXISTS pending(state BLOB PRIMARY KEY, browser BLOB, device INTEGER, expires INTEGER);
 CREATE TABLE IF NOT EXISTS sessions(token BLOB PRIMARY KEY, account TEXT REFERENCES accounts,
   device INTEGER NOT NULL, expires INTEGER);
+CREATE TABLE IF NOT EXISTS asked(provider TEXT PRIMARY KEY, subject TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS session_account ON sessions(account);
 CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
 """
 
@@ -36,6 +38,20 @@ def create_account(db, provider, subject, now):
     db.execute("DELETE FROM waiting WHERE provider=? AND subject=?", (provider, subject))
     customer = db.execute("INSERT INTO customers(account,created) VALUES(?,?)", (account, now)).lastrowid
     return account, customer
+
+
+def standing(db, provider, subject):
+    return (db.execute("SELECT a.id,a.disabled FROM identities i JOIN accounts a ON a.id=i.account"
+                       " WHERE i.provider=? AND i.subject=?", (provider, subject)).fetchone(),
+            db.execute("SELECT s.token FROM identities i JOIN sessions s ON s.account=i.account"
+                       " WHERE i.provider=? AND i.subject=? ORDER BY s.token", (provider, subject)).fetchall())
+
+
+def lock(db, account):
+    db.execute("UPDATE accounts SET disabled=1 WHERE id=?", (account,))
+    db.execute("DELETE FROM sessions WHERE account=?", (account,))
+    db.execute("DELETE FROM codes WHERE person IN (SELECT p.id FROM people p JOIN customers c ON c.id=p.customer"
+               " WHERE c.account=?)", (account,))
 
 
 def family(db, customer, device_session, now):
@@ -71,6 +87,7 @@ class Accounts:
     def transaction(self, *, attach=False, read=False):
         with closing(sqlite3.connect(self.path, isolation_level=None)) as db:
             db.execute("PRAGMA foreign_keys=ON")
+            db.execute("PRAGMA secure_delete=ON")
             if attach:
                 db.execute("ATTACH DATABASE ? AS registry", (self.registry.path,))
             db.execute("BEGIN" if read else "BEGIN IMMEDIATE")
@@ -167,9 +184,12 @@ class Accounts:
             for key, provider, subject in db.execute("SELECT id,provider,subject FROM waiting ORDER BY id"):
                 yield "waiting", key, provider, digest(subject).hex()[:12]
             for key, provider, subject, disabled in db.execute(
-                    "SELECT c.id,i.provider,i.subject,a.disabled FROM identities i JOIN accounts a ON a.id=i.account"
-                    " JOIN customers c ON c.account=a.id ORDER BY c.id"):
-                yield "disabled" if disabled else "customer", key, provider, digest(subject).hex()[:12]
+                    "SELECT c.id,i.provider,i.subject,a.disabled FROM accounts a JOIN customers c ON c.account=a.id"
+                    " LEFT JOIN identities i ON i.account=a.id ORDER BY c.id"):
+                if subject is None:
+                    yield "closed", key, "-", "-"  # its provider account was deleted
+                else:
+                    yield "disabled" if disabled else "customer", key, provider, digest(subject).hex()[:12]
 
     def approve(self, key):
         with self.transaction(attach=True) as (db, now):
@@ -180,12 +200,52 @@ class Accounts:
 
     def disable(self, customer):
         with self.transaction(attach=True) as (db, _):
-            row = db.execute("UPDATE accounts SET disabled=1 WHERE id=(SELECT account FROM customers WHERE id=?)"
-                             " RETURNING id", (customer,)).fetchone()
+            row = db.execute("SELECT id FROM accounts WHERE id=(SELECT account FROM customers WHERE id=?)", (customer,)).fetchone()
             if not row:
                 raise Refused("not_found")
-            db.execute("DELETE FROM sessions WHERE account=?", row)
-            db.execute("DELETE FROM codes WHERE person IN (SELECT id FROM people WHERE customer=?)", (customer,))
+            lock(db, row[0])
+
+    def batch(self, provider, after, last, size):
+        """The next accounts to ask about, each with what is known of it now."""
+        with self.transaction(read=True) as (db, _):
+            rows = db.execute("SELECT subject FROM identities WHERE provider=:p AND subject>:a AND subject<=:l"
+                              " UNION SELECT subject FROM waiting WHERE provider=:p AND subject>:a AND subject<=:l"
+                              " ORDER BY subject LIMIT :n", dict(p=provider, a=after, l=last, n=size)).fetchall()
+            return {subject: standing(db, provider, subject) for subject, in rows}
+
+    def place(self, provider):
+        with self.transaction(read=True) as (db, _):
+            row = db.execute("SELECT subject FROM asked WHERE provider=?", (provider,)).fetchone()
+            return row[0] if row else ""
+
+    def remember_place(self, provider, subject):
+        with self.transaction() as (db, _):
+            db.execute("INSERT INTO asked VALUES(?,?) ON CONFLICT(provider) DO UPDATE SET subject=excluded.subject"
+                       " WHERE subject<>excluded.subject", (provider, subject))
+
+    def close(self, provider, deleted):
+        """The provider deleted these accounts. People, devices and levels stay; only reopen() gives the family a new manager."""
+        with self.transaction(attach=True) as (db, _):
+            for subject, before in deleted.items():
+                if standing(db, provider, subject) != before:
+                    continue  # signed in, approved or changed since the question; the next round asks again
+                row = db.execute("DELETE FROM identities WHERE provider=? AND subject=? RETURNING account",
+                                 (provider, subject)).fetchone()
+                if row:
+                    lock(db, row[0])
+                for table in "waiting", "asked":
+                    db.execute(f"DELETE FROM {table} WHERE provider=? AND subject=?", (provider, subject))
+
+    def reopen(self, customer, key):
+        with self.transaction(attach=True) as (db, _):
+            account = db.execute("SELECT a.id FROM accounts a JOIN customers c ON c.account=a.id"
+                                 " WHERE c.id=? AND a.disabled=1", (customer,)).fetchone()
+            person = db.execute("DELETE FROM waiting WHERE id=? RETURNING provider,subject", (key,)).fetchone()
+            if not account or not person:
+                raise Refused("not_found")
+            db.execute("DELETE FROM identities WHERE account=?", account)
+            db.execute("INSERT INTO identities VALUES(?,?,?)", person + account)
+            db.execute("UPDATE accounts SET disabled=0 WHERE id=?", account)
 
     def move(self, person, customer):
         with self.transaction(attach=True) as (db, _):

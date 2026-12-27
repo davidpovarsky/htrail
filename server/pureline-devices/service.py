@@ -18,7 +18,7 @@ from pathlib import Path
 
 from account_http import FILES, configured
 from check_app_release import proxy_ready
-from registry import Refused, Registry
+from registry import Refused, Registry, clean_key
 from tunnel import DNS, Tunnel
 
 MAXIMUM_BODY = 4096
@@ -32,6 +32,7 @@ class Devices:
     def __init__(self, registry, tunnel, endpoint, certificate):
         self.registry, self.tunnel = registry, tunnel
         self.endpoint, self.certificate = endpoint, certificate
+        self.server_key = None
         self.lock = threading.Lock()
 
     def sync(self):
@@ -41,6 +42,12 @@ class Devices:
     def enroll(self, body):
         if body.get("app_choices") is True and not proxy_ready(choices_only=True):
             raise RuntimeError("app choices unavailable")
+        if not self.server_key:
+            # Before the code is spent: a device that joined must not depend on another program for the answer.
+            try:
+                self.server_key = clean_key(self.tunnel.public_key())
+            except Refused:
+                raise RuntimeError("invalid server key") from None
         joined = self.registry.enroll(body.get("code"), body.get("public_key"), body.get("name"),
                                       body.get("platform"), body.get("app_choices", False))
         try:
@@ -48,13 +55,20 @@ class Devices:
         except Exception:
             self.registry.remove_device(joined["device"])
             raise
+        return {**joined, "dns": DNS, "endpoint": self.endpoint, "server_public_key": self.server_key,
+                "allowed_ips": ["0.0.0.0/0", "::/0"],  # IPv6 enters and stops here, so it cannot go around the filter
+                "certificate": self.certificate}
+
+    def answered(self, device, code):
         if self.registry.account_limits:
             # Only now has the device really joined. A failure here costs the page its confirmation, not the device its place.
             with suppress(sqlite3.Error):
-                self.registry.record_joined(joined["device"], body["code"])
-        return {**joined, "dns": DNS, "endpoint": self.endpoint, "server_public_key": self.tunnel.public_key(),
-                "allowed_ips": ["0.0.0.0/0", "::/0"],  # IPv6 enters and stops here, so it cannot go around the filter
-                "certificate": self.certificate}
+                self.registry.record_joined(device, code)
+
+    def unanswered(self, device):
+        # It never got its settings and can't come back for them.
+        self.registry.remove_device(device)
+        self.sync()
 
 
 class RequestInput(io.RawIOBase):
@@ -262,13 +276,21 @@ def handler_for(devices, website=None):
             try:
                 if self.path != "/v1/enroll":
                     raise Refused("bad_request")
-                self.answer(200, devices.enroll(self.body()))
+                body = self.body()
+                joined = devices.enroll(body)
             except Refused as error:
                 self.answer(400, {"error": str(error)})
             except ValueError:
                 self.answer(400, {"error": "bad_request"})
             except Exception:
                 self.answer(503, {"error": "unavailable"})
+            else:
+                try:
+                    self.answer(200, joined)
+                except OSError:
+                    devices.unanswered(joined["device"])
+                    raise
+                devices.answered(joined["device"], body["code"])
 
     return Handler
 
@@ -301,6 +323,22 @@ def main():
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
+
+    def follow_provider():
+        pause, failing = threading.Event(), False
+        while True:
+            try:
+                website.follow_provider()
+                if failing:
+                    print("account check works again", flush=True)
+                failing = False
+            except Exception as error:
+                if not failing:
+                    print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
+                failing = True
+            pause.wait(60)
+    if website:
+        threading.Thread(target=follow_provider, daemon=True).start()
     JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 
