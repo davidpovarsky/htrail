@@ -123,6 +123,24 @@ def clean_name(value):
     return value.strip()
 
 
+def check_capacity(db, customer, *, people=0, devices=0):
+    if people and db.execute("SELECT count(*) FROM people WHERE customer=?", (customer,)).fetchone()[0] + people > 12:
+        raise Refused("too_many_people")
+    if devices:
+        count, = db.execute("SELECT count(*) FROM devices d JOIN people p ON p.id=d.person WHERE p.customer=?",
+                            (customer,)).fetchone()
+        if count + devices > 30:
+            raise Refused("too_many_devices")
+
+
+def issue_code(db, person, now):
+    code = base64.b32encode(secrets.token_bytes(7)).decode()[:10]
+    expires = int(now) + CODE_SECONDS
+    db.execute("DELETE FROM codes WHERE expires<=?", (now,))
+    db.execute("INSERT INTO codes VALUES(?,?,?)", (digest(code), person, expires))
+    return {"code": code, "expires": expires}
+
+
 class Registry:
     def __init__(self, path, clock=time.time):
         self.path, self.clock = str(path), clock
@@ -158,8 +176,11 @@ class Registry:
         if level not in LEVELS:
             raise Refused("unknown_level")
         with self.write() as db:
-            if not db.execute("SELECT 1 FROM customers WHERE id=?", (customer,)).fetchone():
+            row = db.execute("SELECT account FROM customers WHERE id=?", (customer,)).fetchone()
+            if not row:
                 raise Refused("unknown_customer")
+            if row[0] is not None:
+                check_capacity(db, customer, people=1)
             return db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,?)", (customer, clean_name(name), level)).lastrowid
 
     def set_level(self, person, level):
@@ -206,13 +227,10 @@ class Registry:
 
     def make_code(self, person):
         # 50 random bits for 15 minutes: guessing is hopeless, so no lockout that others could trigger.
-        code = base64.b32encode(secrets.token_bytes(7)).decode()[:10]
         with self.write() as db:
             if not db.execute("SELECT 1 FROM people WHERE id=?", (person,)).fetchone():
                 raise Refused("unknown_person")
-            db.execute("DELETE FROM codes WHERE expires<=?", (self.clock(),))
-            db.execute("INSERT INTO codes VALUES(?,?,?)", (digest(code), person, int(self.clock()) + CODE_SECONDS))
-        return code
+            return issue_code(db, person, self.clock())["code"]
 
     def enroll(self, code, public_key, name, platform, app_choices=False):
         if type(app_choices) is not bool:
@@ -229,6 +247,10 @@ class Registry:
                 raise Refused("bad_code")
             if db.execute("SELECT 1 FROM devices WHERE public_key=?", (key,)).fetchone():
                 raise Refused("key_in_use")
+            owner = db.execute("SELECT c.id FROM customers c JOIN people p ON p.customer=c.id"
+                               " WHERE p.id=? AND c.account IS NOT NULL", row).fetchone()
+            if owner:
+                check_capacity(db, owner[0], devices=1)
             device = db.execute("INSERT INTO devices(person,name,platform,public_key,address,token,created,undecided)"
                                 " VALUES(?,?,?,?,?,?,?,?)",
                                 (row[0], name, platform, key, "", digest(token), int(self.clock()), undecided)).lastrowid

@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Link Pureline accounts to existing households (NOT live)
+
+Area: `server/pureline-devices/`.
+
+- **Was:** a person and their devices could only be managed by hand.
+- **Changed:** link an opaque customer account to identities and expiring cookie sessions in separate SQLite storage. Add invitations, moves, disabling and transactional limits for account households.
+- **Why:** a parent can connect one device without leaving family management access behind.
+- **Must not break:** keep manual households unlimited, preserve existing filtering and leave the v21 registry schema alone.
+- **Tests:** `StoreTest` checks concurrent limits, invitation and session handling, moves and the original v21 reader and writer.
+
 ## 2026-12-27: Verify iTorah sign-in for Pureline (NOT live)
 
 Area: `server/pureline-devices/provider.py`.

@@ -1,4 +1,9 @@
 """Pureline sign-in, using local fixtures only."""
+import io
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
 import json
 import secrets
 import tempfile
@@ -8,6 +13,10 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qsl, urlsplit
 
+import manage
+from accounts import Accounts
+from registry import Levels, Refused
+from test_devices import Case, FakeTunnel, key
 import provider
 from provider import ITorah, encode
 
@@ -111,3 +120,145 @@ class ProviderTest(unittest.TestCase):
         self.token()
         with self.assertRaises(InvalidSignature):
             self.exchange()
+
+
+def together(call, values):
+    barrier = threading.Barrier(2)
+
+    def attempt(value):
+        barrier.wait(timeout=5)
+        try:
+            return call(value)
+        except Refused as error:
+            return str(error)
+
+    with ThreadPoolExecutor(2) as workers:
+        return list(workers.map(attempt, values))
+
+
+class StoreTest(Case):
+    def setUp(self):
+        super().setUp()
+        self.path = self.db.with_name("accounts.db")
+        self.store = Accounts(self.path, self.r)
+        self.login = lambda device=False: self.store.signin("test", SUBJECT, device)
+
+    def command(self, *args):
+        with redirect_stdout(io.StringIO()) as output:
+            manage.main(self.db, "accounts", self.path, *map(str, args))
+        return output.getvalue()
+
+    def test_invite_approve_move_disable(self):
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios", True)
+        self.r.set_device_choice(joined["device"], "signal", "open")
+        rows = self.r.read("SELECT * FROM devices")
+        self.assertIsNone(self.login())
+        self.assertIsNone(self.login())
+        waiting = self.command("list")
+        self.assertEqual(waiting.count("waiting"), 1)
+        self.assertNotIn(SUBJECT, waiting)
+        customer = int(self.command("approve", waiting.split()[1]).split()[1])
+        known = self.command("list")
+        self.assertIn("customer", known)
+        self.assertNotIn(SUBJECT, known)
+        self.assertNotIn(SUBJECT.encode(), self.db.read_bytes())
+        session, _ = self.login()
+        second, _ = self.login(True)
+        self.assertEqual(self.store.request(session, "family")[0], {"people": []})
+        self.command("move", self.person, customer)
+        self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
+        self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("open",)])
+        self.assertEqual(self.store.request(session, "family")[0]["people"][0]["id"], self.person)
+        with self.assertRaises(Refused):
+            self.command("move", self.person, customer)
+        code = self.store.request(session, "codes", self.person)[0]["code"]
+        self.command("disable", customer)
+        self.assertIn("disabled", self.command("list"))
+        self.assertIsNone(self.login())
+        self.store.signups = "open"
+        self.assertIsNone(self.login())
+        for token in session, second:
+            with self.assertRaisesRegex(Refused, "signed_out"):
+                self.store.request(token, "family")
+        with self.assertRaisesRegex(Refused, "bad_code"):
+            self.r.enroll(code, key(), "Mac", "macos")
+        self.assertEqual(self.r.device_by_token(joined["token"])["level"], "high")
+        self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
+
+    def test_pending_waiting_and_secrets(self):
+        with self.assertRaises(ValueError):
+            Accounts(self.db, self.r)
+        with patch("accounts.MAX_WAITING", 2):
+            for subject in ("old", "kept", "new"):
+                self.store.signin("test", subject, False)
+        with self.store.transaction() as (db, _):
+            self.assertEqual(db.execute("SELECT subject FROM waiting ORDER BY id").fetchall(), [("kept",), ("new",)])
+        with patch("accounts.MAX_PENDING", 1):
+            state, verifier = self.store.start(True)
+            with self.assertRaisesRegex(Refused, "slow_down"):
+                self.store.start(False)
+            self.now += 600
+            self.assertIsNone(self.store.consume(state, verifier))
+            self.store.start(False)
+        self.store.signups = "open"
+        session, _ = self.login()
+        for value in state, verifier, session:
+            self.assertEqual(len(value), 43)
+            self.assertNotIn(value.encode(), self.path.read_bytes())
+
+    def test_racing_people_and_enrollments(self):
+        self.store.signups = "open"
+        token, _ = self.login()
+        customer = list(self.store.listing())[0][1]
+        for _ in range(11):
+            person = self.r.add_person(customer, "test")
+        results = together(lambda name: self.store.request(token, "people", name), ["one", "two"])
+        self.assertEqual(results.count("too_many_people"), 1)
+        with self.assertRaisesRegex(Refused, "too_many_people"):
+            self.store.move(self.person, customer)
+        with self.assertRaisesRegex(Refused, "too_many_people"):
+            self.r.add_person(customer, "test")
+        for _ in range(29):
+            self.r.enroll(self.r.make_code(person), key(), "phone", "ios")
+        codes = [self.store.request(token, "codes", person)[0]["code"], self.r.make_code(person)]
+        results = together(lambda code: self.r.enroll(code, key(), "Mac", "macos"), codes)
+        self.assertEqual(results.count("too_many_devices"), 1)
+        self.assertEqual(len(self.r.peers()), 30)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.store.request(token, "codes", person)
+        # The existing NULL household has neither limit.
+        for _ in range(13):
+            self.r.add_person(1, "test")
+        for _ in range(31):
+            self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")
+        customer = self.r.add_customer()
+        self.assertGreater(customer, 1)
+        self.store.signin("test", "other", False)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.store.move(self.person, list(self.store.listing())[-1][1])
+
+    def test_v21_registry_rollback_and_session_only_writes(self):
+        ref = "origin/feature/pureline-refused-addresses-20261227:server/pureline-devices/registry.py"
+        source = subprocess.check_output(["git", "show", ref], cwd=Path(__file__).parent)
+        old = {"__file__": str(Path(__file__).with_name("registry.py"))}
+        exec(compile(source, ref, "exec"), old)
+        schema = self.r.read("SELECT * FROM sqlite_master")
+        self.store.signups = "open"
+        token, _ = self.login()
+        person = self.store.request(token, "people", "Child")[0]["id"]
+        joined = self.r.enroll(self.store.request(token, "codes", person)[0]["code"], key(), "phone", "ios")
+        levels = Levels(self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        before = levels.version
+        self.store.request(token, "session")
+        self.login()
+        levels.refresh()
+        self.assertEqual(levels.version, before)
+        self.assertEqual(self.r.read("SELECT * FROM sqlite_master"), schema)
+        registry = old["Registry"](self.db)
+        self.assertEqual(registry.read("PRAGMA user_version"), [(1,)])
+        self.assertEqual(registry.device_by_token(joined["token"])["person"], "Child")
+        self.assertEqual(registry.peers(), self.r.peers())
+        registry.set_level(person, "blocked")
+        self.assertEqual(levels.refresh(), {joined["address"]})
