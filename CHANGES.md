@@ -25,6 +25,23 @@ in `server/pureline-video/video_addon.py`.
 - **Tests:** `Store` in `test_verdict_store.py`, `Pool` in `test_image_speed.py` and the embedded-picture checks
   in `test_video_addon.py`.
 
+## 2026-12-27: Recover a stalled video check and release decided MP4 pictures sooner (NOT live)
+
+Area: `server/pureline-video/` and `server/pureline-video-apps/`.
+
+- A lost frame response could hold a browser slot and a previous live approval indefinitely. Bound the request
+  and body read to 25 seconds, resolve canvas errors as unknown and expire a live allow after two refresh intervals.
+  An active loop stuck after four failures retries the same snapshot after five seconds. Keep only one delayed
+  retry per player. Never clear an unknown group or use a later picture for that retry.
+- A short MP4 could wait for the final verdict before sending its first approved picture. At EOF drain only
+  prefixes the existing gate has finalized, through the same range writer. Preserve the whole-video path,
+  ordering, length, offsets, keyframe and failure rules. A slow engine can still starve an unbuffered player.
+- Hidden H.265 slices could carry motion forward. Disable temporal motion prediction in replacements and remove
+  its associated fields. Refuse a replacement that cannot fit instead of returning an original slice.
+  Preserve visible pictures and keep every successful rewrite the same size.
+- Tests include `e2e_check.py` (recovery), `test_gateway.py` (delayed tail), and `test_blank.py` (H.265
+  multi-slice motion and size failure). No change to models, levels, cover appearance or the default whole-video rule.
+
 ## 2026-12-27: One script opens the app choices and closes them again (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.

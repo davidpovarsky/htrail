@@ -2,6 +2,15 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## Video follow-up — 27 December 2026
+
+- [ ] Verify representation identity when a cross-origin viewer is unreadable. The same address and duration
+  yielded a green anonymous scout and a red visible picture in Chromium. Preserve working cross-origin playback.
+- [ ] Cover direct media navigation, cached unguarded pages, inline frames, declarative shadow roots and animated
+  blob images. Check plain WebM separately from WebM inside YouTube UMP.
+- [ ] Measure native buffering, fullscreen, PiP, certificate handling and YouTube app traffic on the owner's iPad.
+  Compare MP4 startup and rebuffering together when the engine is slow.
+
 ## Screen check prototype — 24 December 2026
 
 Branch `feature/pureline-screen-check-20261224` checks the screen itself (ScreenCaptureKit, iOS 27) so apps that reject the certificate are also covered. It classifies on the device with the active filter policy and measures decision time and battery use.
