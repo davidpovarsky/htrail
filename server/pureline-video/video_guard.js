@@ -23,6 +23,7 @@
   const SPEED = 2;            // above 2, Safari shows only the key frames of a file
   const FRAME_EDGE = 960;    // 640 missed a small figure that 960 caught
   const PARALLEL = 2;
+  const KEPT = 8;            // failed pictures one player keeps for another try
   const REQUEST_MS = 25000;  // server allows 20 seconds, plus transport
   const REFRESH_MS = 700;
   const CLEAR = 1, BLOCK = 2;
@@ -276,11 +277,12 @@
       this.video = video; this.cells = new Map(); this.key = null; this.scout = null;
       this.live = null; this.liveBusy = false; this.liveClearSince = 0;
       this.shown = null; this.cover = null; this.from = 0; this.group = null; this.marks = [];
+      this.failed = []; this.retrying = false;
     }
     reset(key) {
       this.key = key; this.cells.clear(); this.marks = []; this.live = null; this.group = null; this.from = 0;
       this.token = {}; this.closed = false; this.bad = new Set(); this.good = new Set();
-      this.retrying = null;
+      this.failed = []; this.retrying = false;
       this.dropScout();
       const src = this.video.currentSrc || this.video.src;
       const object = mirrorable(this.video.srcObject) ? this.video.srcObject : sourcesByUrl.get(src);
@@ -400,26 +402,33 @@
         const wait = group.start - this.video.currentTime;
         return (group.last < this.video.currentTime + 0.4 ? 500 - wait : wait) + (this.visible() ? 0 : 1000);
       };
-      // A short loop can be in its unsampled last fraction at either retry check.
-      const needed = () => this.visible() && ((this.video.loop && this.video.duration <= MAX_GAP)
-        || this.cells.get(this.cell(this.video.currentTime))?.has(group));
+      // A loop comes back to each of its pictures.
+      const needed = () => this.video.loop || this.cells.get(this.cell(this.video.currentTime))?.has(group);
       const ask = (left) => classify(frame, rank).then(async (verdict) => {
         if (this.token !== token) return;
         if (verdict) { group.verdict = verdict; this.count(group.start, verdict); return; }
         if (left) {
           await delay(400);
           if (this.token === token) ask(left - 1);
-        } else if (!this.retrying && needed()) {
-          // A looping clip can stay on the same failed group forever. Retain
-          // at most one such snapshot per player, never substitute a later frame.
-          this.retrying = group;
-          await delay(5000);
-          if (this.token !== token) return;
-          this.retrying = null;
-          if (needed()) ask(0);
+        } else if (needed() && this.failed.length < KEPT) {
+          this.failed.push(() => { if (needed()) return ask(0); });
+          this.retry(token);
         }
       });
       ask(3);
+    }
+    /* A looping clip can stay on the same failed pictures forever. They are asked
+     * again one after the other; a later picture never answers for them. */
+    async retry(token) {
+      if (this.retrying) return;
+      this.retrying = true;
+      while (this.failed.length) {
+        await delay(5000);
+        while (this.token === token && !this.visible()) await delay(250);
+        if (this.token !== token) return;   // a reset has started a list of its own
+        await this.failed.shift()();
+      }
+      this.retrying = false;
     }
     visible() {
       if (document.hidden || !this.video.isConnected) return false;
@@ -515,7 +524,7 @@
       s.left = box.left + "px"; s.top = box.top + "px"; s.width = box.width + "px"; s.height = box.height + "px";
     }
     dispose() {
-      this.token = null;
+      this.token = null; this.failed = [];
       if (this.cover) this.cover.remove();
       this.dropScout();
     }

@@ -100,6 +100,16 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Must not break** avoid blocking proxy requests or reviving expired verdicts.
 - **Tests** measured files, low-space startup, suppressed inserts and touches, continued reads and recovery.
 
+## 2026-12-27: Ask again for every failed picture of a looping video (NOT live)
+
+Area: `server/pureline-video/video_guard.js`.
+
+- **Was:** one player kept only one failed picture for a later try. When a second one failed meanwhile, or the loop was at
+  another moment at the time of the check, it was forgotten and the video stayed covered.
+- **Changed:** up to eight failed pictures wait their turn, one request at a time, five seconds apart, only while the video
+  is near the screen. A new source or removal clears them. With more than eight failures the rest stays covered, as before.
+- **Do not break:** a missing answer never opens a picture, and no later picture answers for a failed one. `e2e_loop.py`.
+
 ## 2026-12-27: Keep TLS learning and owner review across releases (NOT live)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
