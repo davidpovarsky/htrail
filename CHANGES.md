@@ -4,6 +4,30 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Verify the private SigLIP T4 comparison before sending pictures
+
+- **Was** — A same-sized archive with its own matching manifest and two unrelated test app builds could pass. The comparison discarded the model manifest fingerprint and accepted incomplete CUDA provider lists. Its default hourly price was illustrative.
+- **Changed** — Pin both input files. Require approved archive positions, an explicit test environment and distinct expected engine hashes for a run. Verify each copy before sending pictures to it, validate row identity, provider consistency and timings, compare the model manifest and typed JSON evidence, and report rejection classes by original position. Use the published T4, two-core and 4 GiB rates with broad EU placement.
+- **Why** — A matching result from the wrong builds, data or provider cannot establish parity or throughput.
+- **Must not break** — Budget-only mode stays offline. Keep the test-only names, alternating order, original tar positions, score and replacement comparisons, and a nonzero exit even on matching errors. No deployment, relay, cache or filter policy changes.
+- **Tests** — Nine offline checks in `test_compare_test_copies.py`, including an end-to-end fake Modal client, wrong builds, evidence identity, selection and pricing. No real GPU calls.
+
+## 2026-12-27 — Keep SigLIP test exports separate and tied to the baseline
+
+- **Was** — A linked experiment directory or reused temporary path could overwrite default files. Prompt refresh could relabel a substituted graph as FP32 and pair retained weights with another revision. Selection accepted experiments with stale prompts or revisions.
+- **Changed** — Reject linked build directories, write via fresh temporary files that keep the normal 0644 mode, verify the retained graph against the default manifest, export prompts from its revision and match experimental provenance to the baseline before packaging.
+- **Why** — Prevent testing or deploying a different model by mistake.
+- **Must not break** — Keep the single-image FP32 default, distinct opt-in experiments, shared hard-linked artifacts, class order, policy and original graph on a prompt refresh.
+- **Tests** — `test_batch.ExportTests` covers aliases, retained graph identity and pinned refresh. `test_exact_inputs.Speed` rejects stale exports.
+
+## 2026-12-27 — Check the actual JPEG returned by the blur pipeline
+
+- **Was** — A cache hit was compared with output from the same rewrite path. Returning the original pixels or changing JPEG quality escaped the test.
+- **Changed** — Check the MIME and bytes from a nonuniform input against an independently encoded blur.
+- **Why** — A correct block decision must still conceal the picture.
+- **Must not break** — Keep the existing size-relative blur and quality 80 output.
+- **Tests** — `test_blur_encodes_the_filtered_pixels_at_original_quality` fails with either mutation.
+
 ## 2026-12-27 — Reuse exact image work and isolate SigLIP speed experiments (not live)
 
 Area covers `server/pureline-siglip2/` and `server/pureline-image-speed/downstream/strong_blur.py`.

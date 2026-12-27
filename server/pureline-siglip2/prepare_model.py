@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import tempfile
 from pathlib import Path
 
 import modal
@@ -110,47 +111,58 @@ def export_vision(model, batch_crops, fp16):
 
 
 def main(argv=None):
+    from model_build import build_path, read_build
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompts-only", action="store_true")
     parser.add_argument("--batch-crops", action="store_true")
     parser.add_argument("--fp16", action="store_true")
     args = parser.parse_args(argv)
-    baseline = HERE / "build"
+    baseline = build_path(HERE, False, False)
+    build = build_path(HERE, args.batch_crops, args.fp16)
     experimental = args.batch_crops or args.fp16
-    if experimental:
-        if args.prompts_only:
-            parser.error("Test builds reuse the existing prompts")
-        manifest = json.loads((baseline / "runtime-manifest-siglip2.json").read_text())
-        old, = [m for m in manifest["models"] if m["role"] == "mobileCLIP2"]
+    if experimental and args.prompts_only:
+        parser.error("Test builds reuse the existing prompts")
+    if experimental or args.prompts_only:
+        manifest, old = read_build(baseline)
         revision = old["revision"]
+        if not revision or old["source"] != MODEL:
+            raise ValueError("Unverified SigLIP 2 baseline")
+    if experimental:
         npz = (baseline / "siglip2_prompts.npz").read_bytes()
         artifact, = old["artifacts"]
-        if (not revision or old["source"] != MODEL or artifact["file"] != "siglip2_prompts.npz"
+        if (artifact["file"] != "siglip2_prompts.npz"
                 or hashlib.sha256(npz).hexdigest() != artifact["sha256"]):
             raise ValueError("Unverified SigLIP 2 test inputs")
         classes = old["classNames"]
         with app.run():
             difference, onnx = export.remote(None, revision, args.batch_crops, args.fp16)
-        build = HERE / ("build" + ("-batch" if args.batch_crops else "") + ("-fp16" if args.fp16 else ""))
     else:
         prompts = json.loads((HERE / "prompts.json").read_text())
-        with app.run():
-            revision, difference, npz, onnx = export.remote(prompts)
-        manifest = json.loads(Path("/srv/pureline-poc/models/runtime-manifest-fully-official.json").read_text())
         classes = prompts["classes"]
-        build = baseline
+        if args.prompts_only:
+            # Retain the verified vision graph and pair it only with text from that revision.
+            onnx = (baseline / "siglip2_vision.onnx").read_bytes()
+            if (old["runtimeFile"] != "siglip2_vision.onnx"
+                    or hashlib.sha256(onnx).hexdigest() != old["runtimeSHA256"]):
+                raise ValueError("SigLIP baseline graph changed")
+            with app.run():
+                _, difference, npz, _ = export.remote(prompts, revision)
+        else:
+            with app.run():
+                revision, difference, npz, onnx = export.remote(prompts)
+            manifest = json.loads(Path("/srv/pureline-poc/models/runtime-manifest-fully-official.json").read_text())
     if difference > 1e-3:
         raise SystemExit(f"ONNX differs from the original model: {difference}")
     build.mkdir(exist_ok=True)
 
     def write(name, data):
         # A new file, never a write into the old one: test copies share the live model by hard link.
-        temporary = build / (name + ".new")
-        temporary.write_bytes(data)
-        os.replace(temporary, build / name)
-    if args.prompts_only:
-        onnx = (build / "siglip2_vision.onnx").read_bytes()
-    else:
+        with tempfile.NamedTemporaryFile(dir=build, delete=False) as temporary:
+            temporary.write(data)
+        os.chmod(temporary.name, 0o644)  # temporary files start private; the build must stay readable as before
+        os.replace(temporary.name, build / name)
+    if not args.prompts_only:
         write("siglip2_vision.onnx", onnx)
     write("siglip2_prompts.npz", npz)
 
