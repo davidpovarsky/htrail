@@ -4,6 +4,7 @@ import base64
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -351,3 +352,20 @@ class Connections(unittest.TestCase):
         self.db.set_person_choice(self.person, "gmail", "open")
         self.db.set_level(self.person, "blocked")
         self.assertEqual(self.connect(a)[0].client.error, "refused by device policy")
+
+
+class StartUp(unittest.TestCase):
+    def test_no_connection_is_decided_before_the_first_dns_answers(self):
+        """Started in a thread, the first ChatGPT connections after every restart were refused."""
+        network, order = network_policy.PurelineNetworkPolicy(), []
+        network._validate = lambda: None
+        network.tls_compat.start = lambda: (time.sleep(.05), order.append("addresses known"))
+
+        async def main():
+            starting = asyncio.create_task(network.running())
+            await asyncio.sleep(0)
+            order.append("connection")
+            await starting
+        asyncio.run(main())
+        self.assertEqual(order, ["addresses known", "connection"])
+

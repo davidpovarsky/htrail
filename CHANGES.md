@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Know the addresses before taking the first connection (NOT live)
+
+Area: `server/pureline-smart-compat/network_policy.py`.
+
+- **Was:** while preparing v21 the start-up work moved to a thread. Connections then arrived before the first DNS answers,
+  and hosts that pass unopened, ChatGPT's among them, were refused right after every restart. Never live.
+- **Changed:** start-up holds the event loop again until the first answers are in, as in v20.
+- **Must not break:** do not move `start()` off the loop unless connections are held some other way.
+- **Tests:** `StartUp` in `test_app_connections.py`; the staged suite's ChatGPT probes found it.
+
 ## 2026-12-27 — Recover the v21 services together (NOT live)
 
 - **Was** a failed join or catalogue stop could leave the proxy and relay on different releases.

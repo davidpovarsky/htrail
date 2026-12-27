@@ -125,7 +125,9 @@ class PurelineNetworkPolicy:
     async def running(self):
         try:
             self._validate()
-            await asyncio.to_thread(self.tls_compat.start)
+            # Holds the loop on purpose, once, at start-up: in a thread, the first connections
+            # came before the first DNS answers and every unopened host was refused.
+            self.tls_compat.start()
         except exceptions.OptionsError:
             ctx.master.shutdown()
             raise
