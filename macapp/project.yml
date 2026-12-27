@@ -80,11 +80,16 @@ targets:
     entitlements:
       path: Pureline.entitlements
       properties:
+        # TestFlight and the App Store take only sandboxed Mac apps. Approving the certificate is allowed inside it.
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-only: true # the connection file
         com.apple.developer.networking.networkextension: [packet-tunnel-provider]
         keychain-access-groups: ["$(AppIdentifierPrefix)com.davidpovarsky.pureline"]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.pureline
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PURELINE_REMOTE_BUILD $(PURELINE_TEST_FLAGS)"
         PROVISIONING_PROFILE_SPECIFIER: "$(PURELINE_APP_PROFILE)"
 
