@@ -15,6 +15,8 @@ Previews: launch arguments `-purelineConnectionPreview connected -purelinePrevie
 
 The tests run on GitHub's Mac (`.github/workflows/pureline-mac.yml`), unsigned.
 Tests against the real join service: start `Tests/join_service.py CERTIFICATE.pem` first, otherwise those are skipped.
+On a Mac where nobody is signed in to the screen, `xcodebuild test` cannot start. Build for testing, then `Tests/run_direct.sh DERIVED_DATA`
+runs the same tests, with the join service.
 
 Signed test build: pass `CODE_SIGN_IDENTITY="Apple Development"` and the two profile names as `PURELINE_APP_PROFILE` and `PURELINE_TUNNEL_PROFILE`.
 On a shared or remote Mac add `PURELINE_TEST_FLAGS=PURELINE_LIMITED_ROUTES` (Debug only): just Wikipedia goes through the tunnel,
