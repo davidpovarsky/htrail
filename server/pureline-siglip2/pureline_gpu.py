@@ -8,14 +8,19 @@ import threading
 import time
 import modal
 
+from model_build import select_build
+
 ROOT=Path("/srv/pureline-poc")
 RELEASE=ROOT/"releases/20261224-v6-cold-start-catalog"
 HERE=ROOT/"modal-client"
 REMOTE="/opt/pureline-v6"
 # A test copy gets its own app name, so deploying it can never replace the live engine.
 # Each engine release has a new name too: the previous release goes back to its own engine.
-NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-updates-20261226")
+NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-svg-20261227")
 SIGLIP=Path(__file__).resolve().parent
+BUILD=select_build(SIGLIP, NAME, os.environ)
+DOWNSTREAM=("siglip2_model.py","runtime_factory.py","svg_worker.py","exact_inputs.py")
+ARTIFACTS=("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json")
 FAST=Path(os.environ.get("PURELINE_FAST_DOWNSTREAM",SIGLIP.parent/"pureline-image-speed/downstream"))
 BASE="nvidia/cuda@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49"
 def sha(path):
@@ -52,18 +57,19 @@ for rel in ["runtime_contract.py","runtime-contract.json","approved-ui-rasters.j
 for local,remote in sorted(files.items()):
     image=image.add_local_file(local,remote,copy=True)
 image=image.add_local_file(str(SIGLIP/"gpu.toml"),REMOTE+"/gpu.toml",copy=True)
-for name in ("siglip2_model.py","runtime_factory.py","svg_worker.py"):
+for name in DOWNSTREAM:
     image=image.add_local_file(str(SIGLIP/"downstream"/name),REMOTE+"/downstream/"+name,copy=True)
-for name in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json"):
-    image=image.add_local_file(str(SIGLIP/"build"/name),str(ROOT/"models"/name),copy=True)
+for name in ARTIFACTS:
+    image=image.add_local_file(str(BUILD/name),str(ROOT/"models"/name),copy=True)
 image=image.env({"PURELINE_CLASSIFIER_SOURCE":"/srv/pureline-poc/source","PURELINE_RUNTIME_ROOT":"/srv/pureline-poc","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1","PYTHONPATH":REMOTE})
 for name in ("strong_blur.py","fast_decode.py","gpu_turn.py"):
     image=image.add_local_file(str(FAST/name),REMOTE+"/downstream/"+name,copy=True)
 # Answers are remembered per engine, so everything that can change an answer must be in
 # this fingerprint: models, thresholds, prompts, code and pinned libraries.
 sources={**files,str(SIGLIP/"gpu.toml"):"gpu.toml",str(Path(__file__).resolve()):"pureline_gpu.py"}
-sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in ("siglip2_model.py","runtime_factory.py","svg_worker.py")})
-sources.update({str(SIGLIP/"build"/n):"build/"+n for n in ("siglip2_vision.onnx","siglip2_prompts.npz","runtime-manifest-siglip2.json")})
+sources[str(SIGLIP/"model_build.py")]="model_build.py"
+sources.update({str(SIGLIP/"downstream"/n):"siglip2/"+n for n in DOWNSTREAM})
+sources.update({str(BUILD/n):"build/"+n for n in ARTIFACTS})
 sources.update({str(FAST/n):"fast/"+n for n in ("strong_blur.py","fast_decode.py","gpu_turn.py")})
 sources.update({str(SIGLIP/"requirements-gpu.lock"):"requirements-gpu.lock",str(HERE/"v6-modal-20261204-opencv.lock"):"v6-modal-20261204-opencv.lock"})
 ENGINE=hashlib.sha256(json.dumps([BASE,sorted((name,sha(Path(path))) for path,name in sources.items())]).encode()).hexdigest()

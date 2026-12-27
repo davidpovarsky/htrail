@@ -24,7 +24,7 @@ replacement tables. The proxy can read the original database before that upgrade
 
 ## Releasing app choices
 
-For `20261227-v20-refused`, `activate_smart_compat.py` validates the proxy first, then runs that
+For `20261227-v21-refused`, `activate_smart_compat.py` validates the proxy first, then runs that
 release's `open_choices.py open` with the hostname from its Caddy block. The helper saves the registry,
 join unit and marked Caddy block. It checks proxy readiness, switches enrollment, checks the service,
 then installs and checks the public routes. The network unit stays unchanged. Activation requires

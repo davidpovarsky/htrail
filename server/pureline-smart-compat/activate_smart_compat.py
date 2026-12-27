@@ -1,4 +1,4 @@
-"""Atomic activation for 20261227-v20-refused with automatic rollback on failure."""
+"""Atomic activation for 20261227-v21-refused with automatic rollback on failure."""
 import datetime
 import hashlib
 import json
@@ -10,9 +10,9 @@ import sys
 import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261227-v20-refused"
-S = B / "modal-client/v20-refused-20261227"
-BACK = B / "rollback/20261227-v20-refused"
+REL = B / "releases/20261227-v21-refused"
+S = B / "modal-client/v21-refused-20261227"
+BACK = B / "rollback/20261227-v21-refused"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -22,8 +22,8 @@ staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
-assert "20261227-v20-refused" not in M.read_text(), "already active"
-assert "releases/20261227-v19-renewal/" in M.read_text(), "this release only follows 20261227-v19-renewal"
+assert "20261227-v21-refused" not in M.read_text(), "already active"
+assert "releases/20261227-v20-gateway/" in M.read_text(), "this release only follows 20261227-v20-gateway"
 assert (S / "images-receipt.json").exists(), "run check_images.py on this release first"
 assert json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
 BACK.mkdir(parents=True, exist_ok=True)
@@ -64,23 +64,23 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261227-v20-refused).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261227-v21-refused).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v20-refused/transport.json
-Environment=PURELINE_OPENINGS_PATH=/srv/pureline-poc/cache/20261227-v20-refused/openings.json
-Environment=PURELINE_REFUSED_ADDRESSES_PATH=/srv/pureline-poc/diagnostics/20261227-v20-refused/refused.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport.json
+Environment=PURELINE_OPENINGS_PATH=/srv/pureline-poc/cache/20261227-v21-refused/openings.json
+Environment=PURELINE_REFUSED_ADDRESSES_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/refused.json
 Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
 # The new entrance needs this one device node; every other one stays closed.
 PrivateDevices=no
 DevicePolicy=closed
 DeviceAllow=/dev/net/tun rw
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261227-v20-refused/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv-20261226b/bin/python -B /srv/pureline-poc/releases/20261227-v20-refused/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv-20261226b/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv-20261226b/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261227-v20-refused/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261227-v20-refused/device_addon.py -s /srv/pureline-poc/releases/20261227-v20-refused/media_route.py -s /srv/pureline-poc/releases/20261227-v20-refused/modal_addon.py -s /srv/pureline-poc/releases/20261227-v20-refused/video_addon.py -s /srv/pureline-poc/releases/20261227-v20-refused/network_policy.py -s /srv/pureline-poc/releases/20261227-v20-refused/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261227-v20-refused/pureline_health.py -s /srv/pureline-poc/releases/20261227-v20-refused/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv-20261226b/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261227-v21-refused/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261227-v21-refused/device_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/media_route.py -s /srv/pureline-poc/releases/20261227-v21-refused/modal_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/video_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/network_policy.py -s /srv/pureline-poc/releases/20261227-v21-refused/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261227-v21-refused/pureline_health.py -s /srv/pureline-poc/releases/20261227-v21-refused/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = """[Unit]
@@ -90,7 +90,7 @@ StartLimitBurst=2
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v20-refused/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -98,7 +98,7 @@ CPUQuota=50%
 TasksMax=120
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v20-refused/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/relay_wait.py
 """.encode("utf-8")
 
 G = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
@@ -111,9 +111,9 @@ After=network-online.target pureline-modal-relay.service
 Type=simple
 User=chatgpt-agent
 Group=chatgpt-agent
-WorkingDirectory=/srv/pureline-poc/releases/20261227-v20-refused
+WorkingDirectory=/srv/pureline-poc/releases/20261227-v21-refused
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/srv/pureline-poc/video-gate/venv-2/bin/python -B /srv/pureline-poc/releases/20261227-v20-refused/gateway.py
+ExecStart=/srv/pureline-poc/video-gate/venv-2/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/gateway.py
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
@@ -164,11 +164,11 @@ def install_catalog():
 
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
-PREV = B / "releases/20261227-v19-renewal"
+PREV = B / "releases/20261227-v20-gateway"
 [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (REL / "Caddyfile.block").read_text(), re.M)
 old_join = JOIN.read_text()
 [old_folder] = re.findall(r"^ExecStart=/usr/bin/python3 -B (\S+)/service\.py ", old_join, re.M)
-if pathlib.Path(old_folder) not in (PREV, B / "releases/20261227-v18-choices"):
+if pathlib.Path(old_folder) not in (PREV, B / "releases/20261227-v19-renewal"):
     raise RuntimeError("unexpected previous join release")
 # Preserve the actual starting state for diagnosis, but never reinstall the broken v18/v19 pair.
 (BACK / "original-join.service").write_text(old_join)
@@ -194,7 +194,7 @@ else:
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
 import json, os, pathlib, subprocess, tempfile, time
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261227-v20-refused")
+BACK = pathlib.Path("/srv/pureline-poc/rollback/20261227-v21-refused")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 assert os.geteuid() == 0
@@ -203,7 +203,7 @@ def install(src, dst):
     with os.fdopen(fd, "wb") as f:
         f.write(src.read_bytes()); f.flush(); os.fsync(f.fileno())
     os.chmod(name, 0o644); os.replace(name, dst)
-release = pathlib.Path("/srv/pureline-poc/releases/20261227-v20-refused")
+release = pathlib.Path("/srv/pureline-poc/releases/20261227-v21-refused")
 join = pathlib.Path("/etc/systemd/system/pureline-devices-join.service")
 saved_catalog = BACK / "catalog-state.json"
 if (BACK / "previous-join.caddy").exists():

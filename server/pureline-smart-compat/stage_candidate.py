@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261227-v20-refused"
-PREV = B / "releases/20261227-v19-renewal"
+NAME = "20261227-v21-refused"
+PREV = B / "releases/20261227-v20-gateway"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v20-refused-20261227"
+WORK = B / "modal-client/v21-refused-20261227"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
          "company-families.json", "build_cloudflare_catalog.py", "pureline-catalog.service", "pureline-catalog.timer",
          "refused_addresses.py", "refusal_store.py", "opening_store.py",
@@ -77,7 +77,7 @@ prev = json.loads((PREV / "runtime-manifest.json").read_text())
 policy = json.loads((REL / "tls-compatibility.json").read_text())
 manifest = {"schema": 1, "identity": identity, "files": files,
             **{k: prev[k] for k in ("backend", "filter_base", "gpu_compute_region", "routing_region")},
-            "gpu_app": "pureline-siglip2-private-t4-updates-20261226",
+            "gpu_app": "pureline-siglip2-private-t4-svg-20261227",
             "tls_compatibility": {k: policy[k] for k in ("schema", "revision", "source")}}
 (REL / "runtime-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 os.chmod(REL / "runtime-manifest.json", 0o644)

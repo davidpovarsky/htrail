@@ -23,8 +23,8 @@ B = pathlib.Path("/srv/pureline-poc")
 # Environments are replaced, never changed in place, so that going back is only a path.
 VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b"))
 GATE = B / "video-gate/venv-2/bin/python"
-R = B / "releases/20261227-v20-refused"
-OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v20-refused-20261227"))
+R = B / "releases/20261227-v21-refused"
+OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v21-refused-20261227"))
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))

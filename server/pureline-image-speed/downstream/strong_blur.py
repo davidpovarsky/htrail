@@ -22,15 +22,21 @@ def blur(image,configured_radius):
     return small.resize(image.size,Image.Resampling.BICUBIC),radius
 
 class StrongBlurPipeline:
-    def __init__(self,inner,configured_radius=32.0):
+    def __init__(self,inner,configured_radius=32.0,*,analyze_with_image=None):
+        self.analyze_with_image=analyze_with_image
         self.inner=inner;self.configured_radius=float(configured_radius)
     def __getattr__(self,name):return getattr(self.inner,name)
     def filter_bytes(self,content,mime_type,source_url=None):
-        outcome=self.inner.analyze(content,mime_type,source_url)
+        image=None
+        if self.analyze_with_image is None:
+            outcome=self.inner.analyze(content,mime_type,source_url)
+        else:
+            outcome,image=self.analyze_with_image(self.inner,content,mime_type,source_url)
         action=outcome.decision.action
         if action not in (FilterAction.BLUR,FilterAction.REPLACE):return outcome
         p=self.inner.settings["processing"]
-        image=decode_image(content,maximum_dimension=int(p["maximum_dimension"]),maximum_total_pixels=int(p["maximum_total_pixels"]),animated_image_mode=str(p.get("animated_image_mode","replace")))
+        if image is None:  # A cache hit has no decoded pixels.
+            image=decode_image(content,maximum_dimension=int(p["maximum_dimension"]),maximum_total_pixels=int(p["maximum_total_pixels"]),animated_image_mode=str(p.get("animated_image_mode","replace")))
         details={}
         if action==FilterAction.BLUR:
             blurred,radius=blur(image.image,self.configured_radius)

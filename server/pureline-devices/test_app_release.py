@@ -119,9 +119,9 @@ class Opening(unittest.TestCase):
             self.assertEqual(run.call_args_list[-1].args[0][:2], ["systemctl", "restart"])
 
 
-OLD = "20261227-v19-renewal"
-NEW = "20261227-v20-refused"
-STALE = "20261227-v18-choices"
+OLD = "20261227-v20-gateway"
+NEW = "20261227-v21-refused"
+STALE = "20261227-v19-renewal"
 
 
 class Activation(unittest.TestCase):
@@ -129,7 +129,7 @@ class Activation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
-            work = root / "modal-client/v20-refused-20261227"
+            work = root / "modal-client/v21-refused-20261227"
             back = root / "rollback" / NEW
             main = root / "pureline-poc.service.d/90-verified-candidate.conf"
             relay = root / "pureline-modal-relay.service.d/90-v6-modal.conf"

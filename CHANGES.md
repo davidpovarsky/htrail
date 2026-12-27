@@ -214,6 +214,65 @@ Area: `server/pureline-smart-compat/activate_smart_compat.py`.
 - **Changed:** the last activation step runs the release's `open_choices.py`, which checks the service and the public address.
 - **Must not break:** keep it last. When it fails it restores itself, and the previous proxy that returns still matches it.
 
+## 2026-12-27 — Verify the private SigLIP T4 comparison before sending pictures
+
+- **Was** — A same-sized archive with its own matching manifest and two unrelated test app builds could pass. The comparison discarded the model manifest fingerprint and accepted incomplete CUDA provider lists. Its default hourly price was illustrative.
+- **Changed** — Pin both input files. Require approved archive positions, an explicit test environment and distinct expected engine hashes for a run. Verify each copy before sending pictures to it, validate row identity, provider consistency and timings, compare the model manifest and typed JSON evidence, and report rejection classes by original position. Use the published T4, two-core and 4 GiB rates with broad EU placement.
+- **Why** — A matching result from the wrong builds, data or provider cannot establish parity or throughput.
+- **Must not break** — Budget-only mode stays offline. Keep the test-only names, alternating order, original tar positions, score and replacement comparisons, and a nonzero exit even on matching errors. No deployment, relay, cache or filter policy changes.
+- **Tests** — Nine offline checks in `test_compare_test_copies.py`, including an end-to-end fake Modal client, wrong builds, evidence identity, selection and pricing. No real GPU calls.
+
+## 2026-12-27 — Keep SigLIP test exports separate and tied to the baseline
+
+- **Was** — A linked experiment directory or reused temporary path could overwrite default files. Prompt refresh could relabel a substituted graph as FP32 and pair retained weights with another revision. Selection accepted experiments with stale prompts or revisions.
+- **Changed** — Reject linked build directories, write via fresh temporary files that keep the normal 0644 mode, verify the retained graph against the default manifest, export prompts from its revision and match experimental provenance to the baseline before packaging.
+- **Why** — Prevent testing or deploying a different model by mistake.
+- **Must not break** — Keep the single-image FP32 default, distinct opt-in experiments, shared hard-linked artifacts, class order, policy and original graph on a prompt refresh.
+- **Tests** — `test_batch.ExportTests` covers aliases, retained graph identity and pinned refresh. `test_exact_inputs.Speed` rejects stale exports.
+
+## 2026-12-27 — Check the actual JPEG returned by the blur pipeline
+
+- **Was** — A cache hit was compared with output from the same rewrite path. Returning the original pixels or changing JPEG quality escaped the test.
+- **Changed** — Check the MIME and bytes from a nonuniform input against an independently encoded blur.
+- **Why** — A correct block decision must still conceal the picture.
+- **Must not break** — Keep the existing size-relative blur and quality 80 output.
+- **Tests** — `test_blur_encodes_the_filtered_pixels_at_original_quality` fails with either mutation.
+
+## 2026-12-27 — Reuse exact image work and isolate SigLIP speed experiments (not live)
+
+Area covers `server/pureline-siglip2/` and `server/pureline-image-speed/downstream/strong_blur.py`.
+
+- **Was** — A blur or replacement decoded the same image twice. Each detector made extra RGB copies.
+  NudeNet could inspect the full frame again as a body crop. The SigLIP export only accepted one crop.
+- **Changed** — Reuse the decoded frame for output and successful full-frame NudeNet boxes for identical
+  crops within that frame. Build the same detector tensors with fewer copies. Keep the original single-crop FP32
+  graph by default. Separate test builds can batch all crops of one picture or use FP16. A comparison tool
+  checks two named test copies against the same picture manifest and estimates the cost before any calls.
+- **Why** — Extra crops account for most of the measured increase. Batching and FP16 changed scores in
+  local trials, so both require an explicit test build and switch. Include the selected files in the engine
+  fingerprint to isolate remembered answers. Ignore experimental build directories in Git.
+- **Must not break** — Keep crop order, all body and helper scores including `womanBefore` and `nude`,
+  distinct per-crop detections, the original policy, failure handling, replacement bytes and the CUDA lock.
+  Never share frame data between requests or let an experiment replace the default artifacts.
+- **Tests** — `test_exact_inputs.py` compares pinned tensors, rewrite reuse, crop evidence, failure and cache paths,
+  packaging and fingerprints. `test_batch.py` checks alignment, isolation, invalid outputs, copy removal and
+  export selection. `test_compare_test_copies.py` checks input identity, test-only names, mock transport and
+  detection of score, evidence and action changes. Existing SigLIP, fast decode and blur tests also apply.
+
+## 2026-12-27: A photo inside an SVG file could be shown without being judged (NOT live)
+
+Area: `server/pureline-siglip2/downstream/svg_worker.py`.
+
+- **Was:** an allowed SVG is passed on as the original file. Our renderer applies masks by opacity only and skips most filters, so
+  it drew a cover that a browser leaves out. Our check saw the cover, and the browser showed the photo beneath it. Seen offline with
+  colour squares in four of seven test files, with v18 and v19 code alike. No real page doing this is known.
+- **Changed:** a file that holds an embedded photo is always replaced by the drawing that was judged, as blended files already are.
+  An icon collection with a photo and a mask or filter is refused.
+- **Why:** only what was judged may be shown.
+- **Must not break:** drawings without photos stay SVG files. Scripts that ask for SVG still get SVG around the picture. Collections
+  without masks and filters are judged as before.
+- **Tests:** `test_a_photo_under_a_cover_is_never_passed_on` in `test_svg.py`.
+
 ## 2026-12-27: Renew the proxy's revocation list while it runs (live since 2026-12-27, v19)
 
 Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.

@@ -512,3 +512,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
   units and their states before installation. Rollback restores the prior proxy and join pair and
   reinstates previous scheduling or removes the new units. Refresh failure leaves the last good
   addresses in use and is visible to the owner without affecting connections.
+
+## 2026-12-27 — Preserve image evidence while reducing repeated work (not live)
+
+- Reuse only exact inputs within a single frame. A body covering the whole frame can use the same successful
+  NudeNet detector boxes. The original adapter still produces distinct IDs and coordinates. Keep the original
+  decoded pixels through rewrite and the same dimensions, resampling, normalization and precision for all models.
+- Keep the fixed single-crop FP32 export by default. Test copies can select per-picture batching or FP16.
+  Both changed scores locally, even though no action changed on the small experimental sample.
+- Rejected stopping after the first blocking reason because later evidence and errors would disappear.
+  Smaller detector resolutions can move boxes. Cross-picture model batches can delay a request behind another
+  picture and complicate cancellation. Leave wake and idle settings alone until measured on a separate T4.
