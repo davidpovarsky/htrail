@@ -4,6 +4,21 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Android managed setup and recovery of the filtering lock
+
+Area: `androidapp/`.
+
+- **Was:** managed setup required a developer command. A clock correction could stretch a wait for weeks,
+  a broken membership looked like a new phone, and a failed write or restart could undo a release.
+- **Changed:** added Android setup handlers and a local signed-APK QR payload tool. While locked, protect
+  user switching, debugging and Settings reset along with the VPN and app. Retry individual policy failures.
+  Use elapsed time and boot count. Recover the newest of two encrypted copies and remember account removal.
+- **Must not break:** ordinary installation, joining with a separate code, calls, updates and recovery reset.
+  Release by code after the bounded wait or by confirmed account removal even during it. Retry a failed save.
+  Never turn a damaged record into a new membership or accept an old account's answer for a new one.
+- **Tests:** `DeviceTest`, `FileVaultTest`, `ManagementTest`, `test_provisioning.py` and the managed phase of
+  `check_screen.sh` with `ManagedTest`. Real first-boot enrollment still needs a new or reset phone.
+
 ## 2026-12-27: Getting out of a Linux filtering lock after an interruption
 
 Area: `linuxapp/`.

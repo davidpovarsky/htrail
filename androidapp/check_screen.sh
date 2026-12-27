@@ -68,22 +68,29 @@ check "the others too" "$(other)" no
 
 # A phone managed by Pureline from the start: the approval is silent and the lock holds. Last, because it cannot be undone here.
 approved() { [ "$(adb shell ls /data/misc/user/0/cacerts-added 2>/dev/null | wc -l)" -ge 1 ]; }
-removed() { [[ $(ask state) == Removed* ]]; }
 echo "     $(adb shell dpm set-device-owner $P/.Administrator 2>&1 | tr "\n" " " | cut -c1-300)"
 adb shell input keyevent HOME; sleep 1; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5
 echo "     $(ask on)"
 check "approval without a person" "$(within 15 approved)" yes
 logs 20
-check lock "$(has "$(ask lock 2468)" "problem=null locked=true")" yes
-check "locked: turning off refused" "$(has "$(ask off)" "problem=LockHeld")" yes
-check "locked: leaving refused" "$(has "$(ask leave)" "joined=true.*problem=LockHeld")" yes
-sleep 3
-check "locked: always on, nothing beside it" "$(adb shell settings get secure always_on_vpn_app | tr -d '\r') $(adb shell settings get secure always_on_vpn_lockdown | tr -d '\r')" "$P 1"
-check "locked: cannot be removed" "$(has "$(adb uninstall $P 2>&1)" Failure)" yes
-adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 2; photo screen-locked
-check "wrong code" "$(has "$(ask unlock 1111)" "LockWrong locked=true")" yes
-check "right code" "$(has "$(ask unlock 2468)" "problem=null locked=false")" yes
-curl -s http://127.0.0.1:18080/remove-all >/dev/null
-check "hears that it was removed, although the tunnel is up" "$(within 50 removed)" yes
-check left "$(has "$(ask leave)" "joined=false.*problem=null")" yes
+check "device owner cannot be removed" "$(has "$(adb uninstall $P 2>&1)" Failure)" yes
+# Locking turns off debugging, including adb reverse. Use the emulator's alias for this machine's loopback.
+adb shell settings put global pureline_join http://10.0.2.2:18080
+python3 - "$OUT/screen-locked.png" "$S" "$P" <<'END' || BAD=1
+import socket, subprocess, sys
+from pathlib import Path
+
+with socket.create_server(("127.0.0.1", 18081)) as server:
+    server.settimeout(160)
+    test = subprocess.Popen(["adb", "shell", "am", "instrument", "-w", "-e", "managed", "yes",
+                             "-e", "class", sys.argv[3] + ".ManagedTest",
+                             sys.argv[2] + "/androidx.test.runner.AndroidJUnitRunner"])
+    with server.accept()[0] as client:
+        client.settimeout(15)
+        picture = client.makefile("rb").read()
+    if not picture.startswith(b"\x89PNG") or not picture.endswith(b"IEND\xaeB`\x82"):
+        sys.exit("Managed test failed: " + repr(picture[:100]))
+    Path(sys.argv[1]).write_bytes(picture)
+    print("ok   managed restrictions, wrong code, release by code and by account removal")
+END
 exit $BAD

@@ -32,7 +32,8 @@ class MainActivity : ComponentActivity() {
         val device = app.device
         setContent {
             val state by device.state.collectAsState()
-            Home(state, Actions(
+            val managed by app.managed.owner.collectAsState()
+            Home(state.copy(managed = managed), Actions(
                 // Android's question comes first, because a code can be used only once.
                 join = { code -> withVpn { device.join(code, Build.MODEL) } },
                 approve = ::approve,
