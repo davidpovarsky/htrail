@@ -28,7 +28,7 @@ class Devices:
             self.tunnel.sync(self.registry.peers())
 
     def enroll(self, body):
-        if body.get("app_choices") is True and not proxy_ready():
+        if body.get("app_choices") is True and not proxy_ready(choices_only=True):
             raise RuntimeError("app choices unavailable")
         joined = self.registry.enroll(body.get("code"), body.get("public_key"), body.get("name"),
                                       body.get("platform"), body.get("app_choices", False))
@@ -71,7 +71,7 @@ def handler_for(devices):
                     self.answer(200, device)
                 return
             try:
-                if device := self.device(self.path == "/v1/apps" and proxy_ready()):
+                if device := self.device(self.path == "/v1/apps" and proxy_ready(choices_only=True)):
                     self.answer(200, devices.registry.apps(device["address"]))
             except Exception:
                 self.answer(503, {"error": "unavailable"})
@@ -94,7 +94,7 @@ def handler_for(devices):
         def do_PUT(self):
             try:
                 match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
-                device = self.device(match is not None and proxy_ready())
+                device = self.device(match is not None and proxy_ready(choices_only=True))
                 if not device:
                     return
                 body = self.body()

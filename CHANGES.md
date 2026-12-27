@@ -4,6 +4,24 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep app choices effective through restores and temporary failures (NOT live)
+
+Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+
+- **Was:** Gemini backends could learn exceptions despite a block. Replacing the registry left the proxy on
+  the old file. Image outages refused app operations, and mail history overflow could deny unrelated providers indefinitely.
+- **Changed:** blocked Gemini backends stay inspected. The reader checks the file device and inode and discards
+  cached versions on replacement. The join service checks choice readiness on loopback independently of image
+  health. Mail overflow remembers addresses, expires after a gap and moves back when space opens. The rollback
+  instructions pause enrollment and list devices joined during v16 for owner review.
+- **Why:** an acknowledged choice must take effect even during recovery. V16 silently gives new devices the
+  `today` default, including those requesting `app_choices`.
+- **Must not break:** shared Google services, sign-in, push, installs, updates, captive portals, per-device learning,
+  the last readable snapshot, full release checks or blocks on shared mail addresses.
+- **Tests:** `test_tls_catalog` covers cached and new exceptions, shared hosts and bounded mail history.
+  `test_devices` covers replacement, read failure, recovery and all three app operations. `test_app_connections`
+  checks the loopback probe and full release health during a simulated relay outage.
+
 ## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (NOT live)
 
 - **Changed:** the proxy checks the app choice before counting refusals. It keeps the anonymous counters and

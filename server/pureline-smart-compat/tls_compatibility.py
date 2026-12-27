@@ -38,6 +38,12 @@ SYSTEM_ENTRIES = frozenset((
     "api.ebay.com", "api.dropboxapi.com", "app.asana.com", "*.api-m.paypal.com", "*.accounts.logme.in",
     "*.cdn.auth0.com", "api.stripe.com", "js.stripe.com", "challenges.cloudflare.com",
 ))
+# The -pa rules also serve unrelated Google apps. Only these reviewed backends
+# inherit a Gemini block. An explicit open must never grant them passthrough.
+GEMINI_BACKENDS = frozenset(
+    f"{label}.{parent}" for label in ("robinfrontend-pa", "proactivebackend-pa")
+    for parent in ("googleapis.com", "clients6.google.com")
+)
 # A silent disconnect is weaker evidence than a TLS alert (browsers also drop
 # spare connections), so it needs more repeats.
 DISCONNECT = "client_disconnected"
@@ -52,6 +58,8 @@ MAX_CACHE = 512
 MAX_OBSERVED = 1024
 MAX_ADDRESSES = 32
 MAX_MAIL_HISTORY = 8192
+MAX_MAIL_OVERFLOW = 1024
+MAIL_OVERFLOW_BUCKETS = 1024
 MAIL_HISTORY_TTL = 86400
 MAX_RESOLVE_QUEUE = 64
 FAIL_WINDOW = 120
@@ -384,7 +392,8 @@ class TLSCompatibility:
         self.last_refusal = None
         self.observed = OrderedDict()
         self.mail_history = {}
-        self.mail_overflow = set()
+        self.mail_overflow = {}
+        self.mail_buckets = {}
         self.resolve_queue = OrderedDict()
         self.stop_event = threading.Event()
         self.wakeup = threading.Event()
@@ -406,22 +415,40 @@ class TLSCompatibility:
             return
         # Check old bindings before adding the incoming ones. A gap after 24 hours
         # ends an association, but continuously shared addresses stay protected.
-        live = {ip for source in (self.addresses, self.observed) for until, ips in source.values()
-                if until > now for ip in ips}
-        for ip, names in list(self.mail_history.items()):
-            if ip not in live:
+        live = {ip for source in (self.addresses, self.observed) for host in hosts
+                if (binding := source.get(host)) and binding[0] > now for ip in binding[1]}
+        self.expire_mail(self.mail_history, live, now)
+        self.expire_mail(self.mail_overflow, live, now)
+        if self.mail_buckets:
+            untracked = live.difference(self.mail_history, self.mail_overflow)
+            self.expire_mail(self.mail_buckets, {hash(ip) % MAIL_OVERFLOW_BUCKETS for ip in untracked}, now)
+        while self.mail_overflow and len(self.mail_history) < MAX_MAIL_HISTORY:
+            ip, names = self.mail_overflow.popitem()
+            self.mail_history[ip] = names
+        for host in hosts.intersection(answers):
+            for ip in answers[host]:
+                names = self.mail_history.get(ip) or self.mail_overflow.get(ip)
+                if names is None:
+                    # Beyond both exact limits, keep bounded negative evidence. Colliding
+                    # untracked IPs can deny each other until a gap, never grant access.
+                    bucket = hash(ip) % MAIL_OVERFLOW_BUCKETS
+                    if len(self.mail_history) < MAX_MAIL_HISTORY:
+                        self.mail_history[ip] = names = self.mail_buckets.get(bucket, {}).copy()
+                    elif len(self.mail_overflow) < MAX_MAIL_OVERFLOW:
+                        self.mail_overflow[ip] = names = self.mail_buckets.get(bucket, {}).copy()
+                    else:
+                        names = self.mail_buckets.setdefault(bucket, {})
+                names[host] = now + MAIL_HISTORY_TTL
+
+    @staticmethod
+    def expire_mail(history, live, now):
+        for key, names in list(history.items()):
+            if key not in live:
                 for name in list(names):
                     if names[name] <= now:
                         del names[name]
                 if not names:
-                    del self.mail_history[ip]
-        for host in hosts.intersection(answers):
-            for ip in answers[host]:
-                if ip not in self.mail_history and len(self.mail_history) >= MAX_MAIL_HISTORY:
-                    # Losing a blocked name could open another provider on the same IP.
-                    self.mail_overflow.add(host)
-                    continue
-                self.mail_history.setdefault(ip, {})[host] = now + MAIL_HISTORY_TTL
+                    del history[key]
 
     def observe(self, host, addresses):
         """Remember a server-side DNS answer for a listed name (memory only)."""
@@ -612,6 +639,11 @@ class TLSCompatibility:
         default = "block" if getattr(context.client, "pureline_block_undecided", False) else None
         return choices.get(app, default)
 
+    def tls_choice(self, context, host, entry):
+        if host in GEMINI_BACKENDS and self.choice(context, "gemini.google.com") == "block":
+            return "block"
+        return self.choice(context, entry)
+
     def stream_decision(self, context, kind):
         """A raw stream has no hostname. On a shared address a block must win."""
         try:
@@ -627,9 +659,11 @@ class TLSCompatibility:
                     if stream.kind != kind or address[1] not in stream.ports:
                         continue
                     if kind == "mail":
-                        names = self.mail_history.get(ip, {})
-                        for host in stream.hosts:
-                            if (host in names or host in self.mail_overflow) and self.choice(context, "host:" + host) == "block":
+                        names = self.mail_history.get(ip) or self.mail_overflow.get(ip)
+                        if names is None:
+                            names = self.mail_buckets.get(hash(ip) % MAIL_OVERFLOW_BUCKETS, {})
+                        for host in stream.hosts.intersection(names):
+                            if self.choice(context, "host:" + host) == "block":
                                 return "deny"
                     if any(ip in n for n in stream.networks):
                         if self.choice(context, "stream:" + stream.id) == "block":
@@ -654,7 +688,7 @@ class TLSCompatibility:
                 return "deny"
             if mode == "inspect":
                 return "inspect"
-            choice = self.choice(context, entry)
+            choice = self.tls_choice(context, host, entry)
             if choice == "block":
                 return "deny" if mode == "opaque" else "inspect"
             key = self.target_key(context, host)
@@ -691,7 +725,7 @@ class TLSCompatibility:
             mode, entry = self.policy.match(host)
             if mode != "adaptive":
                 return self.refused("refusal_unlisted_" + company(host))
-            if self.choice(context, entry) is not None:
+            if self.tls_choice(context, host, entry) is not None:
                 return self.refused("refusal_app_choice")
             key = self.target_key(context, host)
             if key is None:
