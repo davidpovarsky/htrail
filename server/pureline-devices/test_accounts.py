@@ -1001,7 +1001,7 @@ class BrowserTest(Case):
         first, _ = self.handoff(previous=website)
         both = website + "; " + first
         self.assertEqual(self.api(both)[0], 200)
-        self.assertEqual(self.api(both, "GET", "/ticket")[:2], (200, {"for": "app", "expires_in": 600}))
+        self.assertEqual(self.api(both, "GET", "/ticket")[:2], (200, {"for": "app", "expires_in": 30 * 86400}))
         second, _ = self.handoff("app-once", previous=both)
         self.assertEqual(self.api(both, "GET", "/ticket")[:2], (401, {"error": "signed_out"}))
         both = website + "; " + second
@@ -1029,7 +1029,7 @@ class BrowserTest(Case):
                 return "trial", "local-parent"
             with patch.object(self.provider, "exchange", slow):
                 handoff, verifier = self.handoff(kind, ttl=595)
-            self.assertEqual(self.api(handoff, "GET", "/ticket")[1]["expires_in"], 595)
+            self.assertEqual(self.api(handoff, "GET", "/ticket")[1]["expires_in"], lifetime - 5)
             self.now += 575
             ticket = self.api(handoff, "POST", "/ticket", {})[1]["ticket"]
             self.now += 19

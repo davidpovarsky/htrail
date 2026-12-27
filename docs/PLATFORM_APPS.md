@@ -41,7 +41,8 @@ or request and response bodies. Keep the device token separate from the account 
    `__Host-pureline-app` cookie (Secure, HttpOnly, SameSite=Lax, Path=/) replaces any unfinished
    handoff and leaves the website session alone. The page reads `GET /v1/account/ticket` for
    `{"for":"app","expires_in":N}` or `app-once` and asks before continuing. Without the cookie
-   or after expiry it gets 401 `signed_out`. To cancel, DELETE that path for `{"signed_out":true}`.
+   or after expiry it gets 401 `signed_out`. N is how long the app's
+   permission would last. To cancel, DELETE that path for `{"signed_out":true}`.
    To continue, POST `{}` there for `{"ticket":"…"}`. Both changes require the exact public Origin
    and JSON, and clear the cookie. GET spends nothing.
 3. Accept only `pureline://account?ticket=TICKET` or `pureline://account?error=not_invited`,

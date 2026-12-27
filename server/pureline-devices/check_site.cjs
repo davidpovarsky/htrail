@@ -179,7 +179,7 @@ const walks = {
     assert.equal((await call(page, "POST", "/v1/account/ticket", {})).status, 401);
     // One device only, and after three minutes less time is left.
     await enter("app-once");
-    assert.match(await page.locator("#what").innerText(), /המכשיר הזה.*10 דקות/);
+    assert.match(await page.locator("#what").innerText(), /במכשיר הזה.*10 דקות/);
     if (pictures) await page.screenshot({path: pictures + "/app-device.png", fullPage: true});
     elapsed(180);
     await page.goto(home + "/app");

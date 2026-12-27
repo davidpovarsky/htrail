@@ -246,9 +246,10 @@ class Accounts:
             row = find_grant(db, stored, now)
             if not row:
                 raise Refused("signed_out")
-            account, proof, started, lifetime, expires = row
+            account, proof, started, lifetime, _ = row
             if method == "GET":
-                return {"for": "app-once" if lifetime == ONCE_SECONDS else "app", "expires_in": expires - now}
+                # What the parent agrees to: how long the app's permission would last, not this cookie.
+                return {"for": "app-once" if lifetime == ONCE_SECONDS else "app", "expires_in": started + lifetime - now}
             db.execute("DELETE FROM sessions WHERE token=?", (stored,))
             if method == "DELETE":
                 return {"signed_out": True}

@@ -22,8 +22,8 @@ Area: `server/pureline-devices/`, the accounts Caddy block, release staging and 
   rollback because `none` stays unfiltered. Ship the matching confirmation page with these routes.
 - **Tests:** `test_accounts` covers iTorah, approval and expiry boundaries, scoped access, ownership
   changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Also ran
-  `test_devices`, `test_app_release` and local Caddy. The version 1 Chromium walk expects the website
-  cookie to be lost. Version 2 keeps it.
+  `test_devices`, `test_app_release` and local Caddy. `check_site.cjs` covers the confirmation page and
+  “כניסה מחדש” in the windows that remove a device or allow free removal.
 
 ## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
 
