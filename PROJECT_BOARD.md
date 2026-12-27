@@ -11,6 +11,10 @@ This is the living project record for useful discoveries, decisions and remainin
 
 ## Video follow-up — 27 December 2026
 
+- [ ] When nine groups of a looping video fail together, the eight retained pictures can
+  recover while the ninth stays covered. Resample dropped groups when visible again,
+  keeping the eight-picture memory bound and covering each group until judged.
+
 - [ ] Verify representation identity when a cross-origin viewer is unreadable. The same address and duration
   yielded a green anonymous scout and a red visible picture in Chromium. Preserve working cross-origin playback.
 - [ ] Cover direct media navigation, cached unguarded pages, inline frames, declarative shadow roots and animated

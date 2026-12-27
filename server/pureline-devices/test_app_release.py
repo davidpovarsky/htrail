@@ -1,5 +1,6 @@
 """Release checks use only fake connections here, never the public join address."""
 import contextlib
+import fcntl
 import io
 import json
 import os
@@ -190,7 +191,8 @@ class Activation(unittest.TestCase):
         rows = json.loads(Path(env["PURELINE_REFUSED_ADDRESSES_PATH"]).read_text())["data"]
         self.assertIn("new.independent.example", rows)
 
-    def exercise(self, previous, fail=None, *, upgrade=False, fault=None, gate_state="active"):
+    def exercise(self, previous, fail=None, *, upgrade=False, fault=None, gate_state="active", matrix=None,
+                 catalog_running=False):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
@@ -232,7 +234,8 @@ class Activation(unittest.TestCase):
             previous_gate = f"{root}/releases/{OLD}/gateway.py"
             if gate_state != "absent":
                 gate.write_text(previous_gate)
-            calls, pids = [], {}
+            calls = []
+            active = root / "rollback/active"
             prior_proxy = OLD
 
             proxy, engine = "pureline-poc.service", "pureline-modal-relay.service"
@@ -241,21 +244,36 @@ class Activation(unittest.TestCase):
             loaded = {name: path.read_text() for name, path in units.items() if path.exists()}
             running = {**loaded, net.name: "network"}
             enabled_units = {timer.name} if timer.exists() else set()
-            running.pop(catalog.name, None)
+            if not catalog_running:
+                running.pop(catalog.name, None)
             if gate_state == "active":
                 enabled_units.add(gate.name)
             else:
                 running.pop(gate.name, None)
+            pids = {unit: i for i, unit in enumerate(running, 10)}
             initial_enabled = enabled_units.copy()
             recovering = False
+            operations = {"activate": [], "recover": []}
+            injected = None
+
+            def hit(label):
+                nonlocal injected
+                phase = "recover" if recovering else "activate"
+                steps = operations[phase]
+                steps.append(label)
+                if matrix == (phase, len(steps)):
+                    injected = label
+                    raise OSError("fixture failure at " + label)
 
             def control(args, **kwargs):
                 if args[0] == "docker":
+                    hit("Caddy " + args[4])
                     if recovering and fault == "caddy":
                         raise OSError
                     return 0
                 self.assertEqual(args[0], "systemctl")
                 action, name = args[1], args[-1]
+                hit(" ".join(args[1:3] if action == "show" else args[1:]))
                 if name in (catalog.name, timer.name):
                     calls.append(("catalog", action, name))
                 if action == "show":
@@ -272,20 +290,24 @@ class Activation(unittest.TestCase):
                 if "--now" in args:
                     action = "stop" if action == "disable" else "start"
                 if action in ("restart", "stop", "start"):
+                    self.assertEqual(active.read_text(), str(back))
                     self.assertTrue((back / "complete.json").is_file())
                     self.assertNotEqual(name, net.name)
-                    if recovering and action == "restart" and name == fault:
+                    if recovering and ((action == "restart" and name == fault)
+                                       or (action == "stop" and fault == "stop " + name)):
                         raise OSError
                     if action == "stop":
                         running.pop(name, None)
+                        if recovering and name == join.name and fault == "stopped":
+                            raise OSError
                     else:
                         if name == proxy:
                             self.assertNotIn(timer.name, running)
                             self.assertNotIn(join.name, running)
                         if name == join.name:
-                            self.assertIn(str(root / "releases" / (prior_proxy if recovering else release.name)) + "/", running[proxy])
+                            self.assertIn(str(Path(loaded[name].split(" -B ")[1].split()[0]).parent) + "/", running[proxy])
                         running[name] = loaded[name]
-                        pids[name] = pids.get(name, 1) + 1
+                        pids[name] = max(pids.values()) + 1
                     calls.append((action, name, OLD not in main.read_text()))
                 return 0
 
@@ -293,6 +315,8 @@ class Activation(unittest.TestCase):
                 nonlocal back, recovering
                 code, out = 0, ""
                 if args[0] == "systemctl":
+                    if args[1].startswith("is-"):
+                        hit(" ".join(args[1:]))
                     if args[1] == "is-active":
                         code = 0 if args[-1] in running else 3
                     elif args[1] == "is-enabled":
@@ -303,6 +327,7 @@ class Activation(unittest.TestCase):
                         code = 1
                 elif args[0] == "curl":
                     url = args[-1]
+                    hit("GET " + url)
                     self.assertNotIn("-k", args)
                     out = "401"
                     if url.endswith("/v1/apps"):
@@ -312,53 +337,85 @@ class Activation(unittest.TestCase):
                         if (current and fail == where) or (release.name if current else prior_proxy) not in join.read_text():
                             out = "404"
                 elif args[0] == "runuser":
+                    hit("production probes")
                     calls.append("proxy checked")
                     code = int(fail == "proxy")
-                elif args[2] == str(back / "rollback.py"):
-                    try:
-                        rollback()
-                    except SystemExit:
-                        code = 1
                 elif args[2].endswith("/check_app_release.py"):
                     self.assertEqual(args[3], "routes")
                     where = "public" if "--host" in args else "local"
                     if where == "public":
                         self.assertIn(args[-1] + " {", caddy.read_text())
+                    hit(where + " routes")
                     calls.append(("probe", where, False))
-                    code = int(fault == where)
+                    code = int(fault == where or (where == "public" and fault == "relay-exited"))
                 else:
                     self.assertEqual(args[2], str(release / "open_choices.py"))
                     if args[3] == "prepare":
                         back = Path(args[-1])
                         recovering = False
+                    hit(args[3])
                     calls.append(args[3])
                     try:
-                        open_choices.main(*args[3:])
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            open_choices.main(*args[3:])
                     except OSError:
                         code = 1
                 return subprocess.CompletedProcess(args, code, out, "")
 
-            def rollback():
+            def rollback(script_path=None):
                 nonlocal recovering
                 recovering = True
-                script_path = back / "rollback.py"
+                script_path = script_path or back / "rollback.py"
                 exec(script_path.read_text(), {"__file__": str(script_path)})
 
-            def previous_check(path):
-                self.assertEqual(Path(path), root / "releases" / prior_proxy / "check_app_release.py")
-                return {"proxy_ready": lambda *, choices_only: choices_only and fault != "manifest"}
+            run_path = runpy.run_path
+            def previous_check(path, **kwargs):
+                nonlocal recovering
+                if Path(path).name == "rollback.py":
+                    recovering = True
+                    return run_path(path, **kwargs)
+                hit("check manifest")
+                return {"proxy_ready": lambda *, choices_only: (choices_only and fault != "manifest"
+                        and str(Path(path).parent) + "/" in running.get(proxy, ""))}
+
+            read_bytes = Path.read_bytes
+            def cmdline(path):
+                if path.parent.parent == Path("/proc"):
+                    [unit] = [u for u in running if pids[u] == int(path.parent.name)]
+                    hit("running " + unit)
+                    return running[unit].encode()
+                if recovering and path.name.startswith(".attempt-"):
+                    hit("verify " + path.name.removeprefix("." + back.name + "-"))
+                return read_bytes(path)
+            stack.enter_context(patch.object(Path, "read_bytes", cmdline))
 
             def check(stage, host):
+                hit("check " + stage)
                 calls.append(("check", stage))
                 if fail == "open" and stage == "public":
                     raise RuntimeError("public unavailable")
 
             replace = Path.replace
             def restore(path, destination):
+                hit("publish " + destination.name)
                 if fault == "join-file" and recovering and destination == join:
                     raise OSError("replacement failed")
                 return replace(path, destination)
 
+            atomic, unlink = os.replace, Path.unlink
+            def install(src, dst, **kwargs):
+                if not isinstance(src, Path):
+                    hit("install " + Path(dst).name)
+                return atomic(src, dst, **kwargs)
+
+            def remove(path, *args, **kwargs):
+                if path == active or path in units.values():
+                    hit("remove " + path.name)
+                return unlink(path, *args, **kwargs)
+
+            if matrix is not None:
+                stack.enter_context(patch.object(os, "replace", install))
+                stack.enter_context(patch.object(Path, "unlink", remove))
             stack.enter_context(patch.object(Path, "replace", restore))
             stack.enter_context(patch.object(runpy, "run_path", previous_check))
             stack.enter_context(patch.multiple(open_choices, HERE=release, BACK=back, UNIT=join, CADDY=caddy,
@@ -367,9 +424,66 @@ class Activation(unittest.TestCase):
             stack.enter_context(patch.object(pwd, "getpwnam", return_value=pwd.getpwuid(os.getuid())))
             stack.enter_context(patch.object(os, "geteuid", return_value=0))
             stack.enter_context(patch.multiple(subprocess, run=run, check_call=control, check_output=control))
-            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            output = stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
             script = (Path(__file__).resolve().parents[1] / "pureline-smart-compat/activate_smart_compat.py").read_text()
             script = script.replace("/srv/pureline-poc", temp).replace("/etc/systemd/system", temp)
+            def assert_set(version):
+                for name in (proxy, engine, gate.name, join.name):
+                    if name != gate.name or gate_state == "active" or version == NEW:
+                        self.assertIn(str(root / "releases" / version) + "/", running.get(name, ""), name)
+
+            def refuse_replay(path):
+                count = sum(map(len, operations.values()))
+                with self.assertRaisesRegex(SystemExit, "finished or superseded"):
+                    rollback(path)
+                self.assertEqual(sum(map(len, operations.values())), count)
+
+            if matrix is not None:
+                command = None
+                initial_pids = pids.copy()
+                try:
+                    exec(script, {})
+                except OSError:
+                    self.assertIsNotNone(injected)
+                    self.assertFalse(active.exists())
+                except SystemExit as error:
+                    self.assertEqual(error.code, 1)
+                    receipt = json.loads(output.getvalue())
+                    command = receipt.get("resume")
+                else:
+                    assert_set(NEW)
+                    try:
+                        rollback()
+                    except SystemExit as error:
+                        command = str(error).split("Resume with ")[-1]
+                if matrix != (None, None):
+                    self.assertIsNotNone(injected)
+                if injected == "stop " + join.name and matrix[0] == "activate":
+                    self.assertEqual(pids[join.name], initial_pids[join.name])
+                if command:
+                    self.assertEqual(command, f"python3 -B {back}/rollback.py")
+                    current = NEW if NEW in running.get(proxy, "") else OLD
+                    assert_set(current)
+                    if injected == "stop " + join.name:
+                        self.assertEqual(current, NEW)
+                    if injected == "stop " + catalog.name:
+                        self.assertEqual(current, OLD)
+                    before_retry = pids.copy()
+                    rollback(Path(command.split()[-1]))
+                    if current == OLD:
+                        for name in (proxy, engine, join.name, gate.name):
+                            if name in running:
+                                self.assertEqual(pids[name], before_retry[name], name)
+                assert_set(OLD)
+                self.assertFalse(active.exists())
+                self.assertEqual(enabled_units, initial_enabled)
+                self.assertEqual(caddy.read_text(), original)
+                self.assertEqual(loaded, {name: path.read_text() for name, path in units.items() if path.exists()})
+                self.assertEqual(running.get(timer.name), "old " + timer.name if previous == OLD else None)
+                self.assertEqual(catalog.name in running, catalog_running)
+                self.assertEqual(gate.name in running, gate_state == "active")
+                return operations
+
             if fail == "state-link":
                 (root / "tls-state").symlink_to(work)
                 mode = work.stat().st_mode
@@ -394,19 +508,34 @@ class Activation(unittest.TestCase):
                 with self.assertRaises(SystemExit) as error:
                     exec(script, {})
                 self.assertEqual(error.exception.code, 1)
+                if fault == "stopped":
+                    self.assertFalse(active.exists())
+                    fault = None
                 if fault:
                     receipt = json.loads((back / "activation-receipt.json").read_text())
                     self.assertEqual(receipt["state"], "rollback_incomplete")
                     self.assertIn(str(back / "rollback.py"), receipt["resume"])
-                    self.assertIn(("restart", proxy, False), calls)
-                    self.assertEqual(join.name in running, fault not in ("manifest", "join-file"))
-                    if fault == "manifest":
-                        self.assertNotIn(timer.name, running)
-                    else:
-                        self.assertEqual(running[timer.name], "old " + timer.name)
-                    self.assertIn("restore public", json.loads((back / "recovery.json").read_text()))
+                    self.assertEqual(join.name in running, fault != "manifest")
+                    current = NEW if fault in ("join-file", "stop " + join.name) else OLD
+                    if fault == "stop " + join.name:
+                        self.assertIn(NEW, main.read_text())
+                        self.assertEqual(running[join.name], join.read_text())
+                        self.assertEqual(running[gate.name], gate.read_text())
+                        self.assertEqual(running[engine], relay.read_text())
+                    for unit in (proxy, engine, gate.name, join.name):
+                        if unit in running:
+                            self.assertIn(current, running[unit])
+                    if fault == "relay-exited":
+                        del running[engine]
+                    healthy = {u: pids[u] for u in (proxy, engine, gate.name, join.name) if u in running}
+                    before_retry = len(calls)
+                    partial = fault
                     fault = None
-                    rollback()
+                    rollback(Path(receipt["resume"].split()[-1]))
+                    if partial == "public":
+                        self.assertEqual(calls[before_retry:], [("probe", "public", False)])
+                    if current == OLD:
+                        self.assertEqual(healthy, {u: pids[u] for u in healthy})
             else:
                 exec(script, {})
                 self.assertEqual(join.read_text(), before.replace(previous, NEW))
@@ -418,6 +547,18 @@ class Activation(unittest.TestCase):
                     rollback()
                 self.assertEqual(len(calls), count)
                 marker.write_bytes(complete)
+                if upgrade:
+                    staged = Path(json.loads(complete)["files"][engine][1])
+                    valid = staged.read_bytes()
+                    staged.write_bytes(b"damaged")
+                    with self.assertRaisesRegex(SystemExit, "incomplete"):
+                        rollback()
+                    staged.write_bytes(valid)
+                    with (active.parent / ".lock").open("a") as lock:
+                        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        with self.assertRaises(BlockingIOError):
+                            rollback()
+                    self.assertEqual(len(calls), count)
                 recovering = False
                 state = root / "tls-state"
                 self.assertEqual(state.stat().st_mode & 0o777, 0o700)
@@ -446,7 +587,12 @@ class Activation(unittest.TestCase):
                         "v21-refused-20261227", "v22-fixture-20261228")
                     prior_proxy = NEW
                     with patch.multiple(open_choices, HERE=release, BACK=back):
+                        with (active.parent / ".lock").open("a") as lock:
+                            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                            with self.assertRaises(BlockingIOError):
+                                exec(next_script, {})
                         exec(next_script, {})
+                        refuse_replay(first_back / "rollback.py")
                         self.route(smart, main)
                         rollback()
                     release, back, prior_proxy = first_release, first_back, OLD
@@ -460,9 +606,11 @@ class Activation(unittest.TestCase):
                     caddy.write_text(original)
                     exec(script, {})
                     self.assertNotEqual(first_back, back)
+                    refuse_replay(first_back / "rollback.py")
                     self.assertTrue((first_back / "complete.json").exists())
                     self.route(smart, main)
                     rollback()
+            refuse_replay(back / "rollback.py")
             receipt = json.loads((back / "activation-receipt.json").read_text())
             self.assertEqual(receipt["state"], "rollback_incomplete" if "resume" in receipt else "rolled_back" if fail else "activated")
             self.assertEqual(receipt["previous_join_release"], previous)
@@ -495,13 +643,34 @@ class Activation(unittest.TestCase):
             else:
                 self.assertLess(calls.index("proxy checked"), calls.index("open"))
                 self.assertIn("restore-public", calls[restore + 1:])
-            self.assertLess(calls.index(("stop", join.name, True)), restore)
-            self.assertGreater(calls.index(("start", join.name, False)), restore)
-            self.assertEqual([c for c in calls if c[0] == "probe"][-2:],
-                             [("probe", "local", False), ("probe", "public", False)])
+            self.assertTrue(any(c[:2] == ("stop", join.name) for c in calls[:restore]))
+            self.assertIn(("start", join.name, False), calls[restore + 1:])
+            for where in ("local", "public"):
+                self.assertIn(("probe", where, False), calls[restore:])
+
+    def test_every_activation_and_recovery_operation_fails_once(self):
+        table = self.exercise(OLD, matrix=(None, None))
+        for phase, steps in table.items():
+            for index, name in enumerate(steps, 1):
+                with self.subTest(phase=phase, index=index, operation=name):
+                    self.exercise(OLD, matrix=(phase, index))
+        for previous, state in ((OLD, "disabled"), (STALE, "absent")):
+            options = dict(gate_state=state, catalog_running=previous == OLD)
+            alternate = self.exercise(previous, matrix=(None, None), **options)
+            for index, name in enumerate(alternate["recover"], 1):
+                if name not in table["recover"]:
+                    with self.subTest(gate=state, operation=name):
+                        self.exercise(previous, matrix=("recover", index), **options)
+
+    def test_failed_stops_keep_a_matched_set_with_and_without_prior_timer(self):
+        for previous in (OLD, STALE):
+            for fault in ("stop pureline-catalog.service", "stop pureline-devices-join.service", "stopped"):
+                with self.subTest(previous=previous, fault=fault):
+                    self.exercise(previous, "timer", fault=fault)
 
     def test_recovery_is_independent_and_resumable(self):
-        for fault in ("pureline-modal-relay.service", "pureline-video-gate.service", "manifest", "join-file", "caddy", "public", "local"):
+        for fault in ("pureline-modal-relay.service", "pureline-video-gate.service", "manifest",
+                      "join-file", "caddy", "public", "local", "relay-exited"):
             with self.subTest(fault=fault):
                 self.exercise(OLD, "timer", fault=fault)
 

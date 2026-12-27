@@ -26,7 +26,8 @@ replacement tables. The proxy can read the original database before that upgrade
 
 For `20261227-v21-refused`, activation first saves the units, scheduling state, marked Caddy
 block and a checked registry backup under `/srv/pureline-poc/rollback/20261227-v21-refused/attempt-*`.
-Only a directory with `complete.json` is ready. Activation pauses refresh and enrollment, validates
+`complete.json` marks a prepared backup. Only the attempt named by `/srv/pureline-poc/rollback/active`
+can recover under the shared lock. Activation pauses enrollment and refresh, validates
 the proxy against the staged engine, then runs the release's `open_choices.py`. The network unit stays up.
 Loopback and public HTTPS must return 401 for unauthenticated app requests and the service's
 400 `bad_public_key` for an invalid enrollment. Recheck with
@@ -36,7 +37,8 @@ The previous proxy must run from `20261227-v20-gateway`. A stale `20261227-v19-r
 is saved for diagnosis. Automatic and manual recovery both restore v20 enrollment only after
 checking the running v20 proxy and its choice snapshot. Public routing is recovered separately.
 Use the exact `python3 -B …/rollback.py` command printed for an incomplete attempt. Its
-`recovery.json` lists the results. Never copy the registry backup over new enrollments.
+`recovery.json` lists the results. A retry checks the running releases and skips completed work.
+Catalogue recovery can remain pending while enrollment is available. Never copy the registry backup over new enrollments.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.

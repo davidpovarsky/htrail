@@ -125,6 +125,7 @@ class Refusals:
         self.pending = OrderedDict()
         self.successes = OrderedDict()
         self.retry = OrderedDict()
+        self.deleting = set()
         self.evicted_success = {}
         self.changes = OrderedDict()
         self.devices = {}
@@ -191,6 +192,10 @@ class Refusals:
                 if len(self.retry) > MAX_ROWS:
                     self.retry.popitem(last=False)
             self.changes.clear()
+            self.deleting.update(h for h in self.devices if self.suppressed(h, now))
+            for h in list(self.retry):
+                if self.suppressed(h, now):
+                    del self.retry[h]
         with directory(self.path) as folder:
             rows, dirty = read_rows(folder, self.path.name, today, self.host_name, self.thresholds)
             devices = {h: self.devices.get(h, set()) for h in rows}
@@ -209,13 +214,16 @@ class Refusals:
                            kind=change["kind"])
                 dirty = True
             with lock:
-                for host in list(rows):
-                    if self.suppressed(host, now):
-                        del rows[host]
-                        dirty = True
+                # Keep only actual rows until publication, even if the one-day window ends.
+                self.deleting = {h for h in rows if h in self.deleting or self.suppressed(h, now)}
+                for host in self.deleting:
+                    self.retry.pop(host, None)
+                    del rows[host]
+                    dirty = True
             while len(rows) > MAX_ROWS:
                 del rows[min(rows, key=lambda h: rows[h]["last"])]
             if dirty:
                 write_private(folder, self.path.name, rows)
+            self.deleting.clear()
             self.retry.clear()
             self.devices = {h: devices[h] for h in rows}

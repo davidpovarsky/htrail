@@ -4,6 +4,38 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Recover the v21 services together (NOT live)
+
+- **Was** a failed join or catalogue stop could leave the proxy and relay on different releases.
+- **Changed** pause enrollment before switching the set. Verify running processes and the proxy manifest before reopening enrollment. Recover scheduling separately.
+- **Why** the relay must serve the engine the proxy expects. Catalogue availability is independent of enrollment.
+- **Must not break** leave a working set alone if join cannot pause. Report unfinished scheduling work.
+- **Tests** fail individual activation and recovery steps, including failed stops before and after taking effect, and check running versions before retry.
+
+## 2026-12-27 — Resume only the active v21 attempt (NOT live)
+
+- **Was** an obsolete rollback could stop a later release. Retrying a failed public probe interrupted local enrollment.
+- **Changed** serialize both paths, publish one active attempt before switching services, verify restore inputs and reuse completed steps.
+- **Why** a saved backup can outlive the release it recovered.
+- **Must not break** a partial attempt remains resumable with its printed command. Healthy processes keep their PIDs.
+- **Tests** cover lock contention, damaged backups, reactivation, a later release, completed attempts, retry after a relay exit and public-only retry.
+
+## 2026-12-27 — Retry removal of resolved refusals (NOT live)
+
+- **Was** a failed file replacement could leave a resolved host listed after the suppression window ended.
+- **Changed** keep outstanding deletions in bounded memory until the private file is updated.
+- **Why** a successful handshake resolves a pending report even during a disk outage.
+- **Must not break** retain unrelated refusals and keep successful visits off disk.
+- **Tests** fail replacement, advance more than a day and verify only the unrelated row survives.
+
+## 2026-12-27 — Recheck verdict cache disk space during bursts (NOT live)
+
+- **Was** optional writes could continue for a minute after disk space ran low.
+- **Changed** also sample before the next write after 64 MiB of records or allocation growth and after a disk-full error.
+- **Why** a burst can consume the remaining headroom between timed samples.
+- **Must not break** continue reads and keep space checks on the disk worker.
+- **Tests** cross the volume threshold and simulate both OS and SQLite disk-full errors with a readable cached verdict.
+
 ## 2026-12-27 — Apply the outer name policy to TLS connections with ECH (NOT live)
 
 - **Was** the presence of ECH forced inspection even after a listed app refused the certificate.

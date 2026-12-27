@@ -1421,6 +1421,19 @@ class RefusedAddresses(unittest.TestCase):
             self.event(cid)
         self.assertNotIn("opened", self.flush()[self.host])
 
+    def test_failed_deletion_outlasts_success_window(self):
+        other = "keep.independent.example"
+        for host in (self.host, other):
+            for cid in ("a", "b"):
+                self.event(cid, host=host)
+        self.assertIn(self.host, self.flush())
+        self.event("ok", None, source="10.0.0.3")
+        with patch.object(os, "replace", side_effect=OSError), self.assertRaises(OSError):
+            self.flush()
+        self.now += tc.SUCCESS_TTL + 1
+        self.assertEqual(set(self.flush()), {other})
+        self.assertNotIn(self.host, self.path.read_text())
+
     def test_legacy_success_rows_and_flags_are_removed_on_idle_flush(self):
         self.event("a")
         self.event("b")

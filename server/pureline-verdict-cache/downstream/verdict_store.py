@@ -12,6 +12,7 @@ with the secret file, cannot show or list any image.
 from __future__ import annotations
 
 import asyncio
+import errno
 import hashlib
 import hmac
 import json
@@ -33,6 +34,7 @@ IDLE_DAYS = 90
 PRUNE_EVERY = 500
 MAX_PENDING_WRITES = 64
 ROW_OVERHEAD = 120
+SPACE_INTERVAL = 64 * 1024 * 1024
 MIN_FREE = 700 * 1024 * 1024
 JOURNAL_LIMIT = 4 * 1024 * 1024
 
@@ -58,6 +60,7 @@ class VerdictStore:
         self.total = 0
         self.read_only = False
         self.next_space_check = 0
+        self.bytes_written = 0
         self.writable = False
         self.db = None
         # One thread owns the connection, so the proxy's event loop never waits for the disk.
@@ -67,7 +70,10 @@ class VerdictStore:
     def _guard(self, work, *args):
         try:
             return work(*args)
-        except Exception:
+        except Exception as error:
+            if (getattr(error, "errno", None) == errno.ENOSPC
+                    or getattr(error, "sqlite_errorcode", None) == sqlite3.SQLITE_FULL):
+                self.next_space_check = 0
             self.metrics["errors"] += 1
             return None
 
@@ -110,7 +116,8 @@ class VerdictStore:
 
     def _can_write(self):
         now = time.monotonic()
-        if now >= self.next_space_check:
+        if now >= self.next_space_check or self.bytes_written >= SPACE_INTERVAL:
+            self.bytes_written = 0
             self.next_space_check = now + 60
             self.writable = False
             try:
@@ -120,13 +127,15 @@ class VerdictStore:
                 pass
         return self.writable
 
-    def _measure(self):
+    def _measure(self, written=0):
         allocated = 0
         for suffix in ("", "-wal", "-shm"):
             try:
                 allocated += Path(str(self.path) + suffix).stat().st_blocks * 512
             except FileNotFoundError:
                 pass
+        # WAL growth can exceed payload size. Reused pages still count toward the next sample.
+        self.bytes_written += max(written, allocated - self.metrics.get("disk_bytes", allocated))
         self.metrics["disk_bytes"] = allocated
 
     def _load_secret(self):
@@ -206,7 +215,7 @@ class VerdictStore:
             self.total += size
             self.metrics["stored"] += 1
         self.writes += 1
-        self._measure()
+        self._measure(size if added else 0)
         if self.total > self.max_bytes or self.writes % PRUNE_EVERY == 0:
             self._prune()
 

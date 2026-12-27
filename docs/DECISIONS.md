@@ -626,3 +626,24 @@ On an unopened connection the proxy cannot verify the encrypted inner name or HT
 authority. A different HTTP Host header inside TLS presents the same limitation even
 without ECH. The DNS check limits the destination address but cannot distinguish sites
 served by that address.
+
+## 2026-12-27 — One active release switch and independent catalogue recovery (NOT live)
+
+Keep proxy, relay, gate and enrollment together. If enrollment cannot be paused, leave
+the running set in place. Inspect the running process command line because a manager
+reload can change the command for the next start while the old process still runs.
+Require matching proxy choices before starting enrollment. Reject making a catalogue
+stop a prerequisite for the proxy alone. A failed scheduling step stays pending while
+the previous release can serve devices.
+
+Use one lock and atomically name the active attempt after preparing restore files and
+before changing services. A complete backup alone cannot authorize a rollback. Retire
+the attempt on success, reinstating the previous release's attempt if present. Keep
+step results so retrying an external probe does not interrupt verified local services.
+Recheck processes on resume because they can exit between attempts.
+
+Keep failed refusal deletions in memory separately from the one-day suppression window.
+Reject a durable list of successful hosts. A process loss during a disk outage can still
+lose a pending deletion. For the optional verdict cache, supplement timed checks with
+write volume, allocation growth including the WAL, and disk-full errors. Sampling on
+the worker avoids a filesystem probe on every request and cannot reserve free space.

@@ -74,6 +74,32 @@ class Store(unittest.IsolatedAsyncioTestCase):
         store.put("e", b"new", "image/jpeg", answer(b"new"))
         self.assertTrue(await store.get("e", b"new", "image/jpeg"))
 
+    async def test_space_sample_after_write_volume_and_disk_full(self):
+        import errno
+        from unittest.mock import patch
+        from verdict_store import MIN_FREE
+        store = self.open()
+        await store.get("e", IMAGE, "image/jpeg")
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = MIN_FREE - 1
+            store.bytes_written = 64 * 1024 * 1024 - 1
+            store.put("e", IMAGE, "image/jpeg", answer())
+            store.put("e", b"extra", "image/jpeg", answer(b"extra"))
+            self.assertIsNone(await store.get("e", b"extra", "image/jpeg"))
+            self.assertEqual(usage.call_count, 1)
+            full = sqlite3.OperationalError("database full")
+            full.sqlite_errorcode = sqlite3.SQLITE_FULL
+            for error in (OSError(errno.ENOSPC, "disk full"), full):
+                usage.reset_mock()
+                store.writable = True
+                with patch.object(store, "_write", side_effect=error):
+                    store.put("e", b"bad", "image/jpeg", answer(b"bad"))
+                    await store.get("e", IMAGE, "image/jpeg")
+                store.put("e", b"extra", "image/jpeg", answer(b"extra"))
+                self.assertIsNone(await store.get("e", b"extra", "image/jpeg"))
+                self.assertEqual(usage.call_count, 1)
+                self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+
     async def test_low_space_startup_avoids_creation_and_reads_existing_rows(self):
         from unittest.mock import patch
         with patch("verdict_store.shutil.disk_usage") as usage:

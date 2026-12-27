@@ -1,11 +1,13 @@
 """Atomic activation for 20261227-v21-refused with automatic rollback on failure."""
 import datetime
+import fcntl
 import hashlib
 import json
 import os
 import pathlib
 import pwd
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -15,6 +17,7 @@ REL = B / "releases/20261227-v21-refused"
 PREV = B / "releases/20261227-v20-gateway"
 STATE = B / "tls-state"
 S = B / "modal-client/v21-refused-20261227"
+ACTIVE = B / "rollback/active"
 BACK = B / "rollback/20261227-v21-refused"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
@@ -222,6 +225,12 @@ def sync(path):
 
 
 def prepare_recovery():
+    if ACTIVE.exists():
+        previous = pathlib.Path(ACTIVE.read_text())
+        if (previous.parent.name != PREV.name or (previous / "recovery.json").exists()
+                or json.loads((previous / "activation-receipt.json").read_text())["state"] != "activated"):
+            raise RuntimeError("unfinished activation, resume " + str(previous / "rollback.py"))
+        (BACK / "previous-active").write_text(str(previous))
     run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
     [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "previous-join.caddy").read_text(), re.M)
     rb_path.write_bytes((REL / "recover_release.py").read_bytes())
@@ -258,6 +267,7 @@ def prepare_recovery():
         plan = dict(old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags)
         install_atomic(json.dumps(plan).encode(), BACK / "complete.json")
         sync(BACK)
+        install_atomic(str(BACK).encode(), ACTIVE)
     except BaseException:
         (BACK / "complete.json").unlink(missing_ok=True)
         for _, staged, _ in files.values():
@@ -266,17 +276,7 @@ def prepare_recovery():
 
 
 units = ["pureline-poc.service", "pureline-modal-relay.service"]
-receipt = {
-    "state": "preflight",
-    "manifest": manifest,
-    "previous_join_release": pathlib.Path(old_folder).name,
-    "old_main_sha": sha(M),
-    "old_relay_sha": sha(R),
-    "new_main_sha": hashlib.sha256(proposed_main).hexdigest(),
-    "new_relay_sha": hashlib.sha256(proposed_relay).hexdigest(),
-    "before": {u: status(u) for u in units},
-    "entrance_before": entrance(),
-}
+
 
 def save():
     receipt["at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -285,76 +285,95 @@ def save():
     os.chmod(tmp, 0o600)
     tmp.replace(BACK / "activation-receipt.json")
 
-assert all(x["ActiveState"] == "active" for x in receipt["before"].values())
-assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
-prepare_state()
-save()
-prepare_recovery()
-try:
-    if timer.exists():
-        run(["systemctl", "disable", "--now", timer.name], 30)
-    if catalog.exists():
-        run(["systemctl", "stop", catalog.name], 30)
-    run(["systemctl", "stop", JOIN.name], 30)
-    install_atomic(proposed_relay, R)
-    install_atomic(proposed_main, M)
-    install_atomic(proposed_gate, G)
-    run(["systemctl", "daemon-reload"], 15)
-    run(["systemctl", "enable", G.name], 15)
-    run(["systemctl", "restart", G.name], 30)
-    receipt["state"] = "relay-starting"
-    save()
-    run(["systemctl", "restart", "pureline-modal-relay.service"], 150)
-    assert status(units[1])["ActiveState"] == "active"
-    receipt["state"] = "proxy-starting"
-    save()
-    run(["systemctl", "restart", "pureline-poc.service"], 70)
-    receipt["state"] = "validating"
-    save()
-    run(["runuser", "-u", "chatgpt-agent", "--", "/srv/pureline-poc/.venv-20261226b/bin/python", "-B",
-         str(S / "smart_compat_test_suite.py"), "production"], 180)
-    prod = json.loads((S / "production-receipt.json").read_text())
-    assert prod["passed"] and prod["integration"]["manifest"] == manifest
-    if prod["integration"]["engine"] != engine:
-        raise RuntimeError("production engine differs from staging")
-    receipt["production_checks"] = prod
-    receipt["after"] = {u: status(u) for u in units}
-    assert all(x["ActiveState"] == "active" and x["NRestarts"] == "0" for x in receipt["after"].values())
-    assert all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units)
-    receipt["state"] = "opening-choices"
-    save()
-    run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 600)
-    receipt["entrance_after"] = entrance()
-    if receipt["entrance_after"] != receipt["entrance_before"] or JOIN.read_text() != expected_join:
-        raise RuntimeError("unexpected device entrance change")
-    receipt["apps"] = {"local": probe("http://127.0.0.1:18260/v1/apps"),
-                       "public": probe(f"https://{public_host}/v1/apps")}
-    if receipt["apps"] != {"local": "401", "public": "401"}:
-        raise RuntimeError("app choices unavailable")
-    install_catalog()
-    receipt["state"] = "activated"
-    save()
-except BaseException as e:
-    receipt["error"] = f"{type(e).__name__}: {str(e)[:300]}"
-    try:
-        run(["/usr/bin/python3", "-B", str(rb_path)], 1200)
-        receipt["state"] = "rolled_back"
-    except Exception as x:
-        receipt["state"] = "rollback_incomplete"
-        receipt["resume"] = f"python3 -B {rb_path}"
-        receipt["rollback_error"] = type(x).__name__
-    try:
-        save()
-    except OSError:
-        receipt["receipt_write_failed"] = True
-    print(json.dumps(receipt, indent=2), flush=True)
-    sys.exit(1)
 
-print(json.dumps({
-    "state": receipt["state"],
-    "manifest": receipt["manifest"],
-    "before": receipt["before"],
-    "after": receipt["after"],
-    "production_passed": receipt["production_checks"]["passed"],
-    "rollback_script": str(rb_path),
-}, indent=2), flush=True)
+with (ACTIVE.parent / ".lock").open("a") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    if (M.read_bytes() != prev_main or R.read_bytes() != prev_relay or JOIN.read_text() != old_join
+            or (G.read_bytes() if G.exists() else None) != previous_gate):
+        raise RuntimeError("release changed during preparation")
+    receipt = {
+        "state": "preflight",
+        "manifest": manifest,
+        "previous_join_release": pathlib.Path(old_folder).name,
+        "old_main_sha": sha(M),
+        "old_relay_sha": sha(R),
+        "new_main_sha": hashlib.sha256(proposed_main).hexdigest(),
+        "new_relay_sha": hashlib.sha256(proposed_relay).hexdigest(),
+        "before": {u: status(u) for u in units},
+        "entrance_before": entrance(),
+    }
+
+    assert all(x["ActiveState"] == "active" for x in receipt["before"].values())
+    assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
+    prepare_state()
+    save()
+    prepare_recovery()
+    try:
+        sync(ACTIVE.parent)
+        run(["systemctl", "stop", JOIN.name], 30)
+        if timer.exists():
+            run(["systemctl", "disable", "--now", timer.name], 30)
+        if catalog.exists():
+            run(["systemctl", "stop", catalog.name], 30)
+        install_atomic(proposed_relay, R)
+        install_atomic(proposed_main, M)
+        install_atomic(proposed_gate, G)
+        run(["systemctl", "daemon-reload"], 15)
+        run(["systemctl", "enable", G.name], 15)
+        run(["systemctl", "restart", G.name], 30)
+        receipt["state"] = "relay-starting"
+        save()
+        run(["systemctl", "restart", "pureline-modal-relay.service"], 150)
+        assert status(units[1])["ActiveState"] == "active"
+        receipt["state"] = "proxy-starting"
+        save()
+        run(["systemctl", "restart", "pureline-poc.service"], 70)
+        receipt["state"] = "validating"
+        save()
+        run(["runuser", "-u", "chatgpt-agent", "--", "/srv/pureline-poc/.venv-20261226b/bin/python", "-B",
+             str(S / "smart_compat_test_suite.py"), "production"], 180)
+        prod = json.loads((S / "production-receipt.json").read_text())
+        assert prod["passed"] and prod["integration"]["manifest"] == manifest
+        if prod["integration"]["engine"] != engine:
+            raise RuntimeError("production engine differs from staging")
+        receipt["production_checks"] = prod
+        receipt["after"] = {u: status(u) for u in units}
+        assert all(x["ActiveState"] == "active" and x["NRestarts"] == "0" for x in receipt["after"].values())
+        assert all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units)
+        receipt["state"] = "opening-choices"
+        save()
+        run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 600)
+        receipt["entrance_after"] = entrance()
+        if receipt["entrance_after"] != receipt["entrance_before"] or JOIN.read_text() != expected_join:
+            raise RuntimeError("unexpected device entrance change")
+        receipt["apps"] = {"local": probe("http://127.0.0.1:18260/v1/apps"),
+                           "public": probe(f"https://{public_host}/v1/apps")}
+        if receipt["apps"] != {"local": "401", "public": "401"}:
+            raise RuntimeError("app choices unavailable")
+        install_catalog()
+        receipt["state"] = "activated"
+        save()
+    except BaseException as e:
+        receipt["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+        try:
+            runpy.run_path(str(rb_path), init_globals={"lock_fd": lock.fileno()})
+            receipt["state"] = "rolled_back"
+        except (Exception, SystemExit) as x:
+            receipt["state"] = "rollback_incomplete"
+            receipt["resume"] = f"python3 -B {rb_path}"
+            receipt["rollback_error"] = type(x).__name__
+        try:
+            save()
+        except OSError:
+            receipt["receipt_write_failed"] = True
+        print(json.dumps(receipt, indent=2), flush=True)
+        sys.exit(1)
+
+    print(json.dumps({
+        "state": receipt["state"],
+        "manifest": receipt["manifest"],
+        "before": receipt["before"],
+        "after": receipt["after"],
+        "production_passed": receipt["production_checks"]["passed"],
+        "rollback_script": str(rb_path),
+    }, indent=2), flush=True)
