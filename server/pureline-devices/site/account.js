@@ -329,6 +329,14 @@ $("signout").addEventListener("click", event => busy(event.currentTarget, "famil
   await ask("DELETE", "/session");
   show("signin");
 }));
+$("signout-all").addEventListener("click", () => {
+  complain("signout-error");
+  open("signout-dialog");
+});
+$("signout-yes").addEventListener("click", event => busy(event.currentTarget, "signout-error", async () => {
+  await ask("DELETE", "/sessions");
+  show("signin");
+}));
 $("retry").addEventListener("click", load);
 
 const error = new URLSearchParams(location.search).get("error");

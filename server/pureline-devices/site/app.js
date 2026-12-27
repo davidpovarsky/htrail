@@ -1,5 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
+let handoff;  // the very sign-in this page describes; another one may finish in the same browser
 
 function failed(reason) {
   const number = document.cookie.match(/(?:^|; )__Host-pureline-request=([0-9]{4})(?:;|$)/)?.[1];
@@ -25,7 +26,7 @@ function back(answer) {
 async function ask(method) {
   const answer = await fetch("/v1/account/ticket", {
     method, cache: "no-store", credentials: "same-origin", redirect: "error", signal: AbortSignal.timeout(15000),
-    ...(method === "GET" ? {} : {headers: {"Content-Type": "application/json"}, body: "{}"}),
+    ...(method === "GET" ? {} : {headers: {"Content-Type": "application/json"}, body: JSON.stringify({handoff})}),
   });
   if (!answer.ok) throw Error();
   return answer.json();
@@ -63,8 +64,9 @@ async function decide(approve) {
   history.replaceState(null, "", "/app");
   if (error !== null) return failed(error);
   try {
-    const {for: scope, expires_in: seconds} = await ask("GET");
-    if (!["app", "app-once"].includes(scope) || !(seconds > 0)) throw Error();
+    const answer = await ask("GET"), {for: scope, expires_in: seconds} = answer;
+    if (!["app", "app-once"].includes(scope) || !(seconds > 0) || typeof answer.handoff !== "string") throw Error();
+    handoff = answer.handoff;
     describe(scope, seconds);
   } catch { return failed("failed"); }
   $("yes").addEventListener("click", () => decide(true));
