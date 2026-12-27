@@ -107,3 +107,44 @@ class Pictures(unittest.IsolatedAsyncioTestCase):
                 self.inspect.assert_not_awaited()
                 self.assertEqual(response.content, body)
                 self.assertNotIn("x-local-image-filter", response.headers)
+
+    async def test_image_destination_and_untyped_statuses_are_checked(self):
+        self.inspect.side_effect = TimeoutError
+        gif = b"GIF89a" + b"damaged"
+        for status, headers in ((200, {"content-type": "text/plain"}), (203, {}), (302, {}), (404, {})):
+            with self.subTest(status=status):
+                self.inspect.reset_mock()
+                response = await self.send(gif, headers, status=status, request={"sec-fetch-dest": "image"})
+                self.assertFalse(response.stream)
+                self.inspect.assert_awaited_once_with(gif, "image/gif", timeout=unittest.mock.ANY)
+                self.assertEqual(response.content, b"hidden")
+
+    async def test_partial_image_destination_cannot_pass_as_text(self):
+        response = await self.send(b"fragment", {"content-type": "text/plain", "content-range": "bytes 5-12/15"},
+                                   status=206, request={"sec-fetch-dest": "image"})
+        self.assertEqual(response.content, b"hidden")
+        self.assertNotIn("content-range", response.headers)
+        self.inspect.assert_not_awaited()
+
+    async def test_pages_and_real_redirects_still_pass_during_outage(self):
+        self.proxy.pool = None
+        for status, headers, dest in ((200, {"content-type": "text/html"}, "document"),
+                                      (302, {"location": "/next"}, "image"),
+                                      (304, {}, "image"), (204, {}, "image")):
+            with self.subTest(status=status):
+                body = b"<p>text</p>" if status == 200 else b""
+                response = await self.send(body, headers, status=status, request={"sec-fetch-dest": dest})
+                self.assertEqual((response.content, response.status_code), (body, status))
+                self.assertNotIn("x-local-image-filter", response.headers)
+
+    async def test_allowed_picture_keeps_origin_status(self):
+        body = b"GIF89a"
+        self.inspect.return_value = {
+            "content_hash": hashlib.sha256(body).hexdigest(), "cache_hit": False,
+            "decision": {"action": "allow", "reasons": [], "modelEvidenceComplete": True},
+            "response": {}, "replacement_mime_type": None, "replacement": None,
+        }
+        for status in (203, 302, 404):
+            response = await self.send(body, {}, status=status)
+            self.assertEqual((response.status_code, response.content), (status, body))
+            self.assertEqual(response.headers["x-local-image-filter"], "allow")

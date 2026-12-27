@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Check mislabeled image requests and non-redirect bodies (not live)
+
+- A browser image request labeled as text could stream immediately. Untyped pictures on responses such as 203 or 302 without Location skipped signature detection.
+- Use the image destination as an additional buffering signal. Check signatures on every eligible status and withhold unidentified fragments requested as pictures. Preserve the original status after a successful check.
+- Keep real redirects, bodyless responses and ordinary pages independent of the engine. Keep 206 subject to the existing range checks. Covered in `test_picture_response.py`.
+
 ## 2026-12-27 — Recognize pictures after decoding an untyped response (not live)
 
 - The SVG check skipped byte order marks and comments, but mistook XML containing SVG for a picture. The AVIF check read the version as a brand and skipped compatible brands. Untyped TIFF and JPEG XL were missed.

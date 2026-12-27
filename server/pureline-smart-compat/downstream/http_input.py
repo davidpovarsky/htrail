@@ -20,6 +20,10 @@ class BoundedContentError(ValueError):
         super().__init__(reason)
 
 
+def image_destination(request):
+    return request.headers.get("sec-fetch-dest", "").strip().lower() == "image"
+
+
 def image_response(flow):
     response = flow.response
     if response is None or flow.request.method.upper() == "HEAD":
@@ -31,7 +35,7 @@ def image_response(flow):
     if response.status_code in {301, 302, 303, 307, 308} and response.headers.get("location"):
         return False
     mime = response.headers.get("content-type", "").split(";", 1)[0].lower().strip()
-    return mime.startswith("image/") or mime in AMBIGUOUS
+    return mime.startswith("image/") or mime in AMBIGUOUS or image_destination(flow.request)
 
 
 def _zlib_decode(content, maximum, *, gzip):

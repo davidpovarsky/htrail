@@ -14,7 +14,7 @@ from time import monotonic
 from mitmproxy import http
 from downstream.pureline_http_addon import LocalImageFilterAddon, apply_replacement
 from local_image_filter.image.rewrite import create_failure_placeholder
-from downstream.http_input import AMBIGUOUS, image_response, bounded_content, BoundedContentError
+from downstream.http_input import image_destination, image_response, bounded_content, BoundedContentError
 
 STREAMING_TYPES = frozenset({
     "text/event-stream",
@@ -159,8 +159,7 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         response = flow.response
         if response is None:
             return
-        mime = self._mime_type(response)
-        if mime.startswith("image/") or mime in AMBIGUOUS:
+        if image_response(flow):
             response.stream = False
             return  # image responses must be buffered so the AI can analyze
         # No downstream inspection mutates non-image bodies. Let HTML, CSS,
@@ -186,27 +185,30 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             self._count("image_pipeline_failure")
             return
         status = response.status_code
-        if status in (200, 206) or status >= 400:
-            if mime in MIME_ALIASES:
-                response.headers["content-type"] = MIME_ALIASES[mime]
+        if mime in MIME_ALIASES:
+            response.headers["content-type"] = MIME_ALIASES[mime]
+            self._count("image_mime_corrected")
+        elif mime == "image/jxl" or not mime.startswith("image/"):
+            if recognized := sniff_image_mime(content):
+                response.headers["content-type"] = recognized
                 self._count("image_mime_corrected")
-            elif mime in AMBIGUOUS or mime == "image/jxl":
-                # Some CDNs label GIF/PNG/WebP fallbacks as image/jxl or octet-stream.
-                if recognized := sniff_image_mime(content):
-                    response.headers["content-type"] = recognized
-                    self._count("image_mime_corrected")
+            elif content and image_destination(flow.request):
+                # A partial image may have neither a signature nor a trustworthy type.
+                body, content_type = create_failure_placeholder(b"", text="Image decoding unavailable")
+                apply_replacement(response, body, content_type, reason="image-destination-format-unavailable")
+                self._count("image_pipeline_failure")
+                return
         if response.status_code >= 500:
             self._count("origin_http_5xx")
         elif response.status_code >= 400:
             self._count("origin_http_4xx")
-        # A browser shows a picture that arrives with an error status, but the pinned rules skip
-        # it, so it went through unjudged. Judge it like any other and give the status back.
-        judged_error = (status >= 400 and bool(content)
-                        and self._mime_type(response).startswith("image/"))
-        if judged_error:
+        # True redirects were excluded above. Preserve the partial-content eligibility check.
+        judged_status = (status not in (200, 206) and bool(content)
+                         and self._mime_type(response).startswith("image/"))
+        if judged_status:
             response.status_code = 200
         await super().response(flow, inspected_content=content)
-        if judged_error and response.headers.get("x-local-image-filter") != "replace":
+        if judged_status and response.headers.get("x-local-image-filter") != "replace":
             response.status_code = status
         action = response.headers.get("x-local-image-filter", "")
         if action in {"allow", "blur", "replace"}:
