@@ -37,7 +37,7 @@ with patch.object(sys, "path", [str(SMART), *sys.path]):
     import open_choices
 
 OLD, NEW = release_names.PREVIOUS, release_names.NAME
-LIVE_COMMIT = "e8b7870"
+LIVE_COMMIT = "104912a"
 
 
 @cache

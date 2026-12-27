@@ -36,7 +36,7 @@ Back up both while writes are paused. The proxy only needs the registry.
 
 1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
    `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
-   The switch from `20261227-v22-accounts` to `20261227-v23-video` preserves the installed mode.
+   The switch from `20261227-v23-video` to `20261227-v24-movies` preserves the installed mode.
    With invited sign-in already enabled, keep the existing options and accounts block.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,

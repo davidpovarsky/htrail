@@ -1,8 +1,8 @@
 """Edit this pair for the next release. Recovery keeps the pair saved at activation."""
 import re
 
-NAME = "20261227-v23-video"
-PREVIOUS = "20261227-v22-accounts"
+NAME = "20261227-v24-movies"
+PREVIOUS = "20261227-v23-video"
 
 
 def work_name(name):
