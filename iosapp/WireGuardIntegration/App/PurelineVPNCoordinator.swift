@@ -20,7 +20,12 @@ enum PurelineConnectionPhase: String, CaseIterable {
 /// serialized; system status is always reloaded before a competing start.
 @MainActor
 final class PurelineVPNCoordinator: ObservableObject {
+    #if os(iOS)
+    // The capture tools can be opened before the home screen. Read the lock first.
+    static var shared: PurelineVPNCoordinator { PurelineDevice.shared.coordinator }
+    #else
     static let shared = PurelineVPNCoordinator()
+    #endif
     static var supportsTunnel: Bool {
         #if targetEnvironment(simulator)
         false
@@ -107,8 +112,20 @@ final class PurelineVPNCoordinator: ObservableObject {
     var remoteProfile: PurelineVPNProfileState? { system.selected(.remote) }
     var isStatisticsFresh: Bool { statisticsAt.map { Date().timeIntervalSince($0) <= 10 } ?? false }
 
+    var lockFailure: (any LocalizedError)?
+
+    func checkRemoval(token: String, confirmed: @escaping @MainActor () -> Void) {
+        backend.checkRemoval(token: token) { Task { @MainActor in confirmed() } }
+    }
+
+    private var mayChange: Bool {
+        guard let lockFailure else { return true }
+        error = lockFailure.localizedDescription
+        return false
+    }
+
     func select(_ mode: PurelineVPNMode) {
-        guard mode != selectedMode else { return }
+        guard mode != selectedMode, mayChange else { return }
         let shouldSwitch = intent?.target != nil || anyActive
         selectedMode = mode
         UserDefaults.standard.set(mode.rawValue, forKey: "purelineSelectedMode")
@@ -121,16 +138,20 @@ final class PurelineVPNCoordinator: ObservableObject {
     }
 
     @discardableResult
-    func requestConnection(_ mode: PurelineVPNMode) -> UInt64 {
+    func requestConnection(_ mode: PurelineVPNMode) -> UInt64? {
+        guard mode == .remote || mayChange else { return nil }
         selectedMode = mode
         UserDefaults.standard.set(mode.rawValue, forKey: "purelineSelectedMode")
         return request(target: mode)
     }
 
-    func requestDisconnect() { _ = request(target: nil) }
+    func requestDisconnect() {
+        guard mayChange else { return }
+        _ = request(target: nil)
+    }
 
     func connect(_ mode: PurelineVPNMode) async -> Bool {
-        let token = requestConnection(mode)
+        guard let token = requestConnection(mode) else { return false }
         if let lastCompletion, lastCompletion.0 == token { return lastCompletion.1 }
         return await withCheckedContinuation { completions[token, default: []].append($0) }
     }
@@ -234,7 +255,8 @@ final class PurelineVPNCoordinator: ObservableObject {
                     let chosen = fresh.selected(target)
                     let conflicts = fresh.active.filter { $0.id != chosen?.id }
                     if conflicts.isEmpty, chosen?.status == .connected {
-                        if preparedGeneration == current.generation,
+                        // start also restores the reconnect rule when Settings left the tunnel running.
+                        if (preparedGeneration == current.generation || (lockFailure != nil && chosen?.onDemand == false)),
                            startedGeneration != current.generation {
                             try await backend.start(target, whileCurrent: { self.intent?.generation == current.generation })
                             guard intent?.generation == current.generation else { continue }
@@ -251,7 +273,7 @@ final class PurelineVPNCoordinator: ObservableObject {
                            [.connecting, .reasserting].contains(chosen.status) {
                             // Adopt a connection already starting/reasserting
                             // without disabling its own reconnect rule.
-                        } else {
+                        } else if lockFailure == nil {
                             try await backend.disableOnDemand()
                         }
                         guard intent?.generation == current.generation else { continue }
@@ -406,12 +428,14 @@ final class PurelineVPNCoordinator: ObservableObject {
     }
 
     private func installProfile(_ operation: () async throws -> Void) async {
+        guard mayChange else { return }
         guard previewName == nil else {
             error = PurelineL10n.text("Profile installation is unavailable in a UI preview."); return
         }
         // Join an in-flight read before taking the preference mutation lease.
         // refresh() completes after that serialized read has been published.
         await refresh()
+        guard mayChange else { return }
         guard !busy, !profileMutation, !anyActive else {
             error = PurelineL10n.text("Disconnect before changing a VPN profile."); return
         }

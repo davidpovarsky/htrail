@@ -402,3 +402,23 @@ Append-only. Major product and architecture choices, with the alternatives that 
   change to the user's keyring cannot open the lock. The parent and child need separate logins to keep the parent's token private.
 - An ordinary uninstall checks the saved lock even when the service is down. An administrator can still stop the service
   or force removal. The guard leaves a deleted connection alone.
+
+## 2026-12-27: Open proposal — protecting Pureline outside the app
+
+- **Unmanaged Mac.** Give the child a standard account and keep the administrator password with the parent.
+  None of the options below prevents an administrator from switching off the VPN in System Settings.
+- A [signed, notarized installer](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) can install root-owned files in a protected directory.
+  The customer authorizes installation. Check the enclosing directory too, since write access there can permit deletion. An administrator can remove the files as root.
+- A bundled [SMAppService LaunchDaemon](https://developer.apple.com/documentation/servicemanagement/smappservice) needs [administrator approval](https://developer.apple.com/videos/play/wwdc2022/10096/).
+  It could watch for outages after the window closes. It needs a way to coordinate with the user's VPN owner. An administrator can disable the background item or remove the bundle.
+- [Immutable file flags](https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/ShellScriptSecurity/ShellScriptSecurity.html) impede updates too.
+  The owner or root can clear a user flag. A system flag requires root and may need recovery access to undo. Reject both for normal installs.
+- [Developer ID distribution](https://developer.apple.com/documentation/technotes/tn3134-network-extension-provider-deployment) requires a packet tunnel system extension in place of our Mac App Store app extension.
+  Sign with the appropriate entitlements and have the customer approve activation. A [system extension](https://developer.apple.com/documentation/systemextensions) serves all users but deleting the app can remove it.
+  Apple's [nonremovable settings](https://developer.apple.com/documentation/devicemanagement/systemextensions) require management.
+- **Supervised iPad.** Back up first. [Manual supervision](https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0) erases an existing device. Enroll a new one at setup.
+  Use nonremovable enrollment and a managed [VPN payload](https://developer.apple.com/documentation/devicemanagement/vpn) with VPNType VPN, VPNSubType the app ID and ProviderBundleIdentifier the extension ID.
+  Adapt provisioning for the managed profile and its key reference. Set [ProviderType packet-tunnel, OnDemandEnabled 1, OnDemandUserOverrideDisabled 1](https://developer.apple.com/documentation/devicemanagement/vpn/vpn-data.dictionary)
+  and a catch-all Connect rule. This locks the Connect On Demand toggle. IncludeAllNetworks controls routing. Neither promises uninterrupted service.
+  [allowVPNCreation false and allowAppRemoval false](https://developer.apple.com/documentation/devicemanagement/restrictions) restrict competing configurations and app removal. Managed apps can still create VPNs.
+  [Always On VPN](https://developer.apple.com/documentation/devicemanagement/networkvpnalwayson) requires IKEv2. It cannot make this third-party WireGuard tunnel always on.

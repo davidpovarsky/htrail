@@ -15,6 +15,7 @@ private final class VPNFixture: PurelineVPNManaging {
     var starts: [PurelineVPNMode] = []
     var stops: [String] = []
     var installs = 0
+    var removals = 0
     var startGate: (() async -> Void)?
     var statisticsReply: ((Data?) -> Void)?
 
@@ -37,8 +38,12 @@ private final class VPNFixture: PurelineVPNManaging {
         guard whileCurrent() else { throw CancellationError() }
         XCTAssertTrue(state.active.allSatisfy { $0.mode == mode && $0.selected }, "Competing profile was started")
         starts.append(mode)
+        if let index = state.profiles.firstIndex(where: { $0.mode == mode && $0.selected }) {
+            state.profiles[index].onDemand = true
+        }
         if state.status(mode) != .connected { emit(mode, .connecting) }
     }
+    func removeRemote() async throws { removals += 1 }
     func installRemote(_ source: String) async throws { installs += 1 }
     func installLocal(port: Int) async throws { installs += 1 }
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws { statisticsReply = reply }
@@ -49,11 +54,22 @@ private final class VPNFixture: PurelineVPNManaging {
             $0.id == id ? PurelineVPNProfileState(id: $0.id, mode: $0.mode, status: status,
                 selected: $0.selected, endpoint: $0.endpoint, routesIPv6: $0.routesIPv6,
                 configurationReference: $0.configurationReference,
-                connectedAt: status == .disconnected ? nil : $0.connectedAt) : $0
+                connectedAt: status == .disconnected ? nil : $0.connectedAt, onDemand: $0.onDemand) : $0
         }
         onChange?()
     }
 }
+
+#if os(iOS)
+private final class DeviceMemory: PurelineMembershipStoring {
+    var member: PurelineMembership?
+    var lock: PurelineCodeLock?
+    func load() -> PurelineMembership? { member }
+    func save(_ value: PurelineMembership?) { member = value }
+    func loadLock() -> PurelineCodeLock? { lock }
+    func saveLock(_ lock: PurelineCodeLock?) { self.lock = lock }
+}
+#endif
 
 @MainActor
 final class PurelineVPNLifecycleTests: XCTestCase {
@@ -71,6 +87,111 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         }
         XCTFail("Expected lifecycle event did not arrive", file: file, line: line)
     }
+
+    #if os(iOS)
+    func testLockRequiresMembershipRemoteConnectionAndApproval() async {
+        let fixture = VPNFixture(), memory = DeviceMemory()
+        let subject = coordinator(fixture)
+        let unjoined = PurelineDevice(coordinator: subject, store: memory)
+        await unjoined.lock(code: "1234")
+        XCTAssertFalse(unjoined.locked)
+        memory.member = .init(token: "test", certificate: "", device: nil, trusted: false)
+        fixture.emit(.remote, .connected)
+        await subject.refresh()
+        let untrusted = PurelineDevice(coordinator: subject, store: memory)
+        await untrusted.lock(code: "1234")
+        XCTAssertFalse(untrusted.locked)
+        memory.member?.trusted = true
+        let device = PurelineDevice(coordinator: subject, store: memory)
+        fixture.emit(.remote, .disconnected)
+        await subject.refresh()
+        await device.lock(code: "1234")
+        XCTAssertFalse(device.locked)
+        fixture.emit(.local, .connected)
+        await subject.refresh()
+        await device.lock(code: "1234")
+        XCTAssertFalse(device.locked)
+        fixture.emit(.local, .disconnected)
+        fixture.emit(.remote, .connected)
+        await subject.refresh()
+        await device.lock(code: "1234")
+        XCTAssertTrue(device.locked)
+        XCTAssertNotNil(memory.lock)
+    }
+
+    func testReinstallKeepsOnlyALockWithAMembership() async throws {
+        let memory = DeviceMemory()
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        memory.member = .init(token: "test", certificate: "", device: nil, trusted: true)
+        let device = PurelineDevice(coordinator: coordinator(VPNFixture()), store: memory)
+        XCTAssertTrue(device.locked)
+        memory.member = nil
+        let orphan = PurelineDevice(coordinator: coordinator(VPNFixture()), store: memory)
+        XCTAssertFalse(orphan.locked)
+        XCTAssertNil(memory.lock)
+    }
+
+    func testLockedProfilesCannotBeReplacedStoppedOrSwitched() async throws {
+        let fixture = VPNFixture(), memory = DeviceMemory()
+        memory.member = .init(token: "test", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        let subject = coordinator(fixture)
+        let device = PurelineDevice(coordinator: subject, store: memory)
+        let held = PurelineCodeLock.Failure.held.localizedDescription
+        // Even during an external stop the profile is protected.
+        await subject.installRemote("replacement")
+        XCTAssertEqual(subject.error, held)
+        await PurelineWGController(coordinator: subject).install("import")
+        let installed = await subject.installLocal(port: 8080)
+        await subject.removeRemote()
+        XCTAssertFalse(installed)
+        XCTAssertEqual(fixture.installs, 0)
+        XCTAssertEqual(fixture.removals, 0)
+        fixture.emit(.remote, .connected)
+        await subject.refresh()
+        subject.select(.local)
+        XCTAssertNil(subject.requestConnection(.local))
+        let connected = await subject.connect(.local)
+        XCTAssertFalse(connected)
+        XCTAssertEqual(subject.selectedMode, .remote)
+        subject.requestDisconnect()
+        await PurelineWGController(coordinator: subject).disconnect()
+        XCTAssertEqual(subject.error, held)
+        XCTAssertFalse(subject.busy)
+        XCTAssertEqual(fixture.onDemandSaves, 0)
+        XCTAssertTrue(fixture.stops.isEmpty && fixture.starts.isEmpty)
+        await device.unlock(code: "1234")
+        subject.requestDisconnect()
+        await eventually { fixture.stops == ["remote"] }
+        fixture.emit(.remote, .disconnected)
+        await eventually { !subject.busy }
+    }
+
+    func testLockedRepairRestoresOnDemandAndStartsOnlyOncePerStop() async throws {
+        let fixture = VPNFixture(), memory = DeviceMemory()
+        memory.member = .init(token: "test", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        let subject = coordinator(fixture)
+        let device = PurelineDevice(coordinator: subject, store: memory, service: {
+            throw PurelineJoinService.Failure.unreachable
+        })
+        fixture.emit(.remote, .connected)
+        await device.keepOn()
+        await eventually { fixture.starts == [.remote] && !subject.busy }
+        await device.keepOn()
+        XCTAssertFalse(subject.busy)
+        fixture.emit(.remote, .disconnected)
+        await device.keepOn()
+        await eventually { fixture.starts == [.remote, .remote] }
+        await device.keepOn()
+        fixture.emit(.remote, .connected)
+        await eventually { !subject.busy }
+        XCTAssertEqual(fixture.starts, [.remote, .remote])
+        XCTAssertEqual(fixture.onDemandSaves, 0)
+        XCTAssertTrue(device.locked)
+    }
+
+    #endif
 
     func testAllNEStatusesAreProjectedWithoutPretendingTheyAreConnected() async {
         let fixture = VPNFixture()

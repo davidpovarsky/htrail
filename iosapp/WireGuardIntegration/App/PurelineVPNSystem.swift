@@ -32,6 +32,7 @@ struct PurelineVPNProfileState: Equatable {
     // profile when intermediate statuses were not observed. Kept in app memory
     // only; a missing system value does not invent a session identifier.
     var connectedAt: Date? = nil
+    var onDemand = false
 
     static func representsSameConnection(_ previous: Self?, _ current: Self?) -> Bool {
         guard let previous, let current else { return previous == nil && current == nil }
@@ -95,10 +96,12 @@ protocol PurelineVPNManaging: AnyObject {
     func installRemote(_ source: String) async throws
     func removeRemote() async throws
     func installLocal(port: Int) async throws
+    func checkRemoval(token: String, confirmed: @escaping () -> Void)
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws
 }
 
 extension PurelineVPNManaging {
+    func checkRemoval(token: String, confirmed: @escaping () -> Void) {}
     func removeRemote() async throws {}
 }
 
@@ -173,7 +176,9 @@ final class PurelineVPNSystem: PurelineVPNManaging {
                     selected: manager === selected[mode], endpoint: proto?.serverAddress ?? "",
                     routesIPv6: proto?.providerConfiguration?["routesIPv6"] as? Bool ?? false,
                     configurationReference: mode == .remote ? proto?.passwordReference : nil,
-                    connectedAt: manager.connection.connectedDate)
+                    connectedAt: manager.connection.connectedDate,
+                    onDemand: manager.isEnabled && manager.isOnDemandEnabled
+                        && manager.onDemandRules?.first is NEOnDemandRuleConnect)
             }
             loadedStatuses = Dictionary(zip(managers, profiles).map { (ObjectIdentifier($0.connection), $1.status) },
                                         uniquingKeysWith: { _, last in last })
@@ -320,12 +325,23 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         try await manager.loadFromPreferences()
     }
 
+    func checkRemoval(token: String, confirmed: @escaping () -> Void) {
+        guard let message = try? JSONEncoder().encode(PurelineRemovalCheck(token: token)) else { return }
+        try? send(message) { data in
+            if data == PurelineRemovalCheck.confirmed { confirmed() }
+        }
+    }
+
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws {
+        try send(PurelineWGContract.statisticsMessage, reply: reply)
+    }
+
+    private func send(_ message: Data, reply: @escaping (Data?) -> Void) throws {
         guard let session = selected[.remote]?.connection as? NETunnelProviderSession,
               session.status == .connected else { reply(nil); return }
         // A preference reload replaces the manager; keep this session alive until
         // it answers, otherwise the reply is lost and traffic stays at zero.
-        try session.sendProviderMessage(PurelineWGContract.statisticsMessage) { data in
+        try session.sendProviderMessage(message) { data in
             withExtendedLifetime(session) { reply(data) }
         }
     }

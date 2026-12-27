@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A filtering code on Mac, iPad and iPhone (logic only)
+
+- **Was:** profile changes and disconnects could bypass filtering. Decoding the account response hid a removal 401.
+- **Changed:** the shared device and VPN coordinator enforce the code, save waits in the device keychain and restore
+  the remote connection and on-demand rule while running. The tunnel provider can check removal when the peer stops answering.
+  The optional child build has a separate app removal rule. See `macapp/README.md` for limits and screen calls.
+- **Must not break:** a keychain error, offline service or server failure never opens the lock. Preserve waits across restarts.
+  Only a correct code or a verified 401 for this membership opens it. Discard a leftover lock only when membership is absent.
+- **Tests:** `macapp/Tests/PurelineMacTests.swift` and `iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift`.
+
 ## 2026-12-27: One filtering lock for everyone on a Linux computer
 
 Area: `linuxapp/`.

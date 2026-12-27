@@ -89,14 +89,16 @@ struct PurelineJoinService {
     }
 
     func device(token: String) async throws -> Device {
-        guard let device = try? JSONDecoder().decode(Device.self, from: try await send("GET", "v1/device", token: token)) else {
+        let data = try await send("GET", "v1/device", token: token)
+        guard let device = try? JSONDecoder().decode(Device.self, from: data) else {
             throw Failure.rejected
         }
         return device
     }
 
     func apps(token: String) async throws -> AppList {
-        guard let list = try? JSONDecoder().decode(AppList.self, from: try await send("GET", "v1/apps", token: token)) else {
+        let data = try await send("GET", "v1/apps", token: token)
+        guard let list = try? JSONDecoder().decode(AppList.self, from: data) else {
             throw Failure.rejected
         }
         return list
@@ -147,7 +149,10 @@ struct PurelineJoinService {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         let data: Data, response: URLResponse
-        do { (data, response) = try await session.data(for: request) } catch { throw Failure.unreachable }
+        do { (data, response) = try await session.data(for: request, delegate: PurelineRemovalCheck.NoRedirect()) }
+        catch { throw Failure.unreachable }
+        // A login page or another service reached by a redirect cannot revoke this membership.
+        guard response.url == request.url else { throw Failure.unreachable }
         switch (response as? HTTPURLResponse)?.statusCode {
         case 200: return data
         case 401: throw Failure.removed
