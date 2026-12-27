@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shlex
 import sys
+import shutil
 import subprocess
 import tempfile
 import time
@@ -196,6 +197,7 @@ def flag(unit, key):
 
 
 CADDY = Path("/pds/caddy/etc/caddy/Caddyfile")
+ROOM = 500 << 20
 MARKER = re.compile(rb"^# (BEGIN|END) PURELINE DEVICE JOIN(?:\r?\n|\Z)", re.M)
 
 
@@ -204,6 +206,12 @@ def marked(data):
     if [m[1] for m in markers] != [b"BEGIN", b"END"]:
         raise RuntimeError("the marked block must exist exactly once")
     return data[markers[0].start():markers[1].end()]
+
+
+def require_room(*places):
+    # A disk that fills up in the middle of a switch is what makes a return hard, so refuse to begin.
+    for place in places:
+        require(shutil.disk_usage(place).free >= ROOM, f"less than {ROOM >> 20} MB free for {place}")
 
 
 @contextmanager

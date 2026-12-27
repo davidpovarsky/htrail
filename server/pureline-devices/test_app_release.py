@@ -1233,9 +1233,12 @@ class Activation(unittest.TestCase):
 
             if fail in ("cold", "openings", "refused", "account-block", "registry", "wg", "listen", "pending", "loaded",
                         "process", "override", "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new",
-                        "verify-old", "public-before", "docker", "bad-new", "bad-old", "bad-block", "unknown", "unreadable",
+                        "verify-old", "public-before", "docker", "small-disk", "bad-new", "bad-old", "bad-block", "unknown", "unreadable",
                         "wrong-release"):
-                message = "cannot read join parser" if fail == "unreadable" else "."
+                message = {"unreadable": "cannot read join parser", "small-disk": "MB free"}.get(fail, ".")
+                if fail == "small-disk":
+                    room = SimpleNamespace(free=release_ops.ROOM - 1)
+                    stack.enter_context(patch.object(shutil, "disk_usage", return_value=room))
                 with self.assertRaisesRegex(RuntimeError, message):
                     exec(script, {})
                 self.assertEqual(active.read_text(), str(prior))
@@ -1731,7 +1734,8 @@ class Activation(unittest.TestCase):
 
     def test_preflight_rejects_disagreement_before_stops(self):
         for failure in ("cold", "openings", "refused", "account-block", "registry", "wg", "listen", "pending", "loaded", "process", "override",
-                        "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new", "verify-old", "public-before", "docker"):
+                        "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new", "verify-old", "public-before", "docker",
+                        "small-disk"):
             with self.subTest(failure=failure):
                 self.exercise(failure)
 

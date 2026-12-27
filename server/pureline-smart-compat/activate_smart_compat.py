@@ -17,8 +17,8 @@ import sys
 import tempfile
 import time
 
-from release_ops import (FORWARD, budget, check_unit, command, control, engine_ready, flag, install_atomic,
-                         limit, progress, release_lock, require, require_switch_unit, show, switch_command, sync, verified_public)
+from release_ops import (CADDY, FORWARD, budget, check_unit, command, control, engine_ready, flag, install_atomic,
+                         limit, progress, release_lock, require, require_room, require_switch_unit, show, switch_command, sync, verified_public)
 from release_names import NAME, PREVIOUS, work_name
 
 control = partial(control, forward=True)
@@ -405,6 +405,7 @@ with release_lock(B) as lock:
     require(receipt["entrance_before"]["services"] == ["active"] * 2
             and receipt["entrance_before"]["without_a_token"] == "401", "device entrance unavailable")
     app = preflight()
+    require_room(B, CADDY.parent)
     BACK.mkdir(parents=True, exist_ok=True)
     os.chmod(BACK, 0o700)
     BACK = pathlib.Path(tempfile.mkdtemp(dir=BACK, prefix="attempt-"))

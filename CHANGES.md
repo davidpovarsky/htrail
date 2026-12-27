@@ -44,6 +44,8 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   exact partial bytes and record the reversal by renaming the intent. Leave v22 and v23 attempts to their
   own saved helpers. Under the nonblocking Caddy lock, check the marked block and GET `/v1/account`
   (401 with accounts, 404 without) and keep the lock through the success record and active pointer change.
+- **Free space** a release now refuses to begin with less than 500 MB free where it writes. Do not lower it to get
+  a release through: a disk that fills up during the switch is what makes a return hard.
 - **Regression tests** exit processes at refresh boundaries and partway through compensation, preserve
   an edit that ignores the lock, and race the manual installer against activation and both return paths.
 
