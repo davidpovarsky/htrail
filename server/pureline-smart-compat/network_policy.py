@@ -175,7 +175,11 @@ class PurelineNetworkPolicy:
                 raise
             # mitmproxy continues after addon errors, even with a partially selected raw layer.
             nextlayer.layer = DeniedDatagramLayer(nextlayer.context)
-            self._mark_policy("datagram_selection_failed_denied", transport="udp")
+            # A telemetry exception would expose the original selector error in its traceback.
+            try:
+                self._mark_policy("datagram_selection_failed_denied", transport="udp")
+            except Exception:
+                pass
 
     def _select_layer(self, nextlayer):
         # ScriptLoader precedes the built-in NextLayer in 12.2.3. Evaluate the

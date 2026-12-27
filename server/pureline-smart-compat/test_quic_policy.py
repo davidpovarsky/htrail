@@ -52,6 +52,16 @@ class QuicPolicyTests(unittest.TestCase):
         self.assertIsInstance(selected, network_policy.DeniedDatagramLayer)
         self.assertEqual([type(c) for c in selected.handle_event(events.Start())], [commands.CloseConnection])
 
+    def test_broken_diagnostics_cannot_expose_a_udp_selector_error(self):
+        self.master.addons["nextlayer"] = Mock()
+        self.master.addons["nextlayer"].next_layer.side_effect = ValueError("sensitive.invalid")
+        self.master.addons["transportdiagnostics"] = diagnostics = Mock()
+        diagnostics.mark.side_effect = OSError("diagnostics unavailable")
+        selected = self.select(b"short")
+        self.assertIsInstance(selected, network_policy.DeniedDatagramLayer)
+        self.assertEqual(self.policy.counts["datagram_selection_failed_denied"], 1)
+        self.assertEqual([type(c) for c in selected.handle_event(events.Start())], [commands.CloseConnection])
+
     def test_unavailable_refusal_layer_closes_instead_of_leaving_quic_installed(self):
         with patch.object(network_policy, "RefuseQuicLayer", side_effect=RuntimeError):
             selected = self.select(b"\xc0\x00\x00\x00\x01" + bytes(1195))

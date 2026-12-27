@@ -4,6 +4,13 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep UDP selection errors out of diagnostics tracebacks (NOT live)
+
+- **Was** a second exception while reporting a UDP selection failure exposed the original error in the traceback.
+- **Changed** `server/pureline-smart-compat/network_policy.py` keeps the local count and tolerates a failed report
+  after installing the denial layer. Preserve the client close without forwarding or logging packet details.
+- **Test** `test_quic_policy.py` makes selection and reporting fail together and checks the count and close.
+
 ## 2026-12-27 — Count HTTP fallback traffic by IP family and exclude unopened connections (NOT live)
 
 - **Was** transport v3 grouped IPv4 and IPv6 HTTP traffic as unknown. Two local replies could also look
