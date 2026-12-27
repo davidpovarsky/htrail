@@ -22,6 +22,8 @@ Area: `.github/workflows/pureline-mac.yml`, `docs/PLATFORM_APPS.md`.
 - **Was:** the workflow prepared Go, which the Mac app no longer uses, and did not run when only the engine changed.
 - **Changed:** it installs the Rust version the engine names, and runs on changes to the engine and its build script. The
   platform document now says correctly which apps ask around the tunnel, add their own routes and remove the certificate.
+- **Also:** the tests against the real join service were skipped without a word, because its file was not there when they
+  started. The workflow now waits up to 90 seconds and fails if the service is still missing.
 - **Must not break:** a change to `Packages/PurelineTunnelEngine` or `scripts/build_tunnel_engine.sh` runs the Mac checks.
 
 ## 2026-12-27: All systems on one branch
