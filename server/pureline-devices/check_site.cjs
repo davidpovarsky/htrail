@@ -186,7 +186,7 @@ const walks = {
     await page.locator("#open").waitFor();
     assert(/^pureline:\/\/account\?ticket=[A-Za-z0-9_-]{43}$/.test(await page.locator("#open").getAttribute("href")));
     assert(!await page.locator("#ask").isVisible());
-    assert.equal((await call(page, "POST", "/v1/account/ticket", {})).status, 401);
+    assert.equal((await call(page, "POST", "/v1/account/ticket", {handoff: "x"})).status, 401);
     // One device only, and after three minutes less time is left.
     await enter("app-once");
     assert.match(await page.locator("#what").innerText(), /במכשיר הזה.*10 דקות/);
