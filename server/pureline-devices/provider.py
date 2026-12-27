@@ -106,12 +106,14 @@ class ITorah:
         """Which of these accounts, at most ASK_AT_ONCE, iTorah has deleted. Anything but a full signed answer is an error."""
         nonce, client = encode(secrets.token_bytes(32)), self.params["client_id"]
         answer = post("accounts", "application/json", json.dumps(dict(client_id=client, nonce=nonce, subjects=subjects)))
-        # The nonce makes the answer fresh, so the two servers' clocks don't matter here.
         claims = self.signed(answer["answer"], "pureline-accounts+jwt")
-        gone = claims["gone"]
+        if claims.keys() != {"iss", "aud", "scope", "client_id", "nonce", "iat", "exp", "gone"}:
+            raise ValueError
+        gone, issued, now = claims["gone"], claims["iat"], time.time()
         if ((claims["iss"], claims["aud"], claims["scope"], claims["client_id"], claims["nonce"])
                 != (ISSUER, RESOURCE, ACCOUNTS_SCOPE, client, nonce)
-                or type(gone) is not list or not set(gone) <= set(subjects)):
+                or type(issued) is not int or type(claims["exp"]) is not int or claims["exp"] != issued + 60 or not issued - 30 <= now < issued + 60
+                or gone != [subject for subject in subjects if subject in gone]):
             raise ValueError
         return gone
 

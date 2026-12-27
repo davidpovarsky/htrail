@@ -88,6 +88,7 @@ const settings = {
   "a code is hidden at its end, also without a connection": {seconds: 6},
   "a code is hidden after the computer slept, and shown again if it is still good": {pause: true},
   "a device that never finishes joining is not waited for forever": {pause: true},
+  "connecting ends after a minute, also without a connection": {pause: true},
   "a computer whose clock is a day ahead": {clock: DAY},
   "a computer whose clock is a day behind": {clock: -DAY},
 };
@@ -259,6 +260,21 @@ const walks = {
     for (let n = 0; n < 40 && !await page.locator("#new-code").isVisible(); n++) { await page.clock.runFor(3000); await page.waitForTimeout(40); }
     assert.match(await page.locator("#device-wait").innerText(), /לא ידוע/);
     assert(await page.locator("#new-code").isVisible() && !await page.locator("#device-done").isVisible());
+    await joining;
+  },
+  "connecting ends after a minute, also without a connection": async ({broken, page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    fs.writeFileSync(broken, "8");
+    const joining = enroll(await code(page), "מחשב").catch(() => {});
+    for (let n = 0; n < 20 && !await page.locator("#device-wait").isVisible(); n++) { await page.clock.runFor(3000); await page.waitForTimeout(40); }
+    await page.route("**/v1/account", route => route.abort());
+    await page.clock.runFor(50000);
+    assert.match(await page.locator("#device-wait").innerText(), /מחברים/);
+    await page.clock.runFor(12000);
+    assert.match(await page.locator("#device-wait").innerText(), /לא ידוע/);
+    assert(await page.locator("#new-code").isVisible());
     await joining;
   },
   "a computer whose clock is a day ahead": wrongClock,

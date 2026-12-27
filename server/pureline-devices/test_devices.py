@@ -2,12 +2,18 @@
 import base64
 import json
 import os
+import socket
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
+from contextlib import closing
+from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -44,6 +50,43 @@ class Case(unittest.TestCase):
         self.db = Path(folder.name) / "devices.sqlite3"
         self.r = Registry(self.db, clock=lambda: self.now)
         self.person = self.r.add_person(self.r.add_customer(), "דנה")
+
+
+class ProgramTest(Case):
+    def test_service_runs_without_the_servers_key(self):
+        """Accounts off, as today: only joining may depend on it."""
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "Mac", "macos")
+        folder = self.db.parent
+        (folder / "wg").write_text('#!/bin/sh\n[ "$1" = syncconf ] || [ -e "$0.works" ] && { cat >/dev/null; echo ' + key() + "; }\n")
+        (folder / "wg").chmod(0o755)
+        (folder / "any").write_text("any")
+        with socket.socket() as free:
+            free.bind(("127.0.0.1", 0))
+            port = free.getsockname()[1]
+        self.r.clock = time.time
+        code = self.r.make_code(self.person)
+        program = subprocess.Popen([sys.executable, "-B", str(Path(__file__).with_name("service.py")), "--db", str(self.db),
+                                    "--key-file", str(folder / "any"), "--certificate", str(folder / "any"), "--endpoint", "x",
+                                    "--listen", str(port), "--wg", str(folder / "wg")])
+        self.addCleanup(program.wait)
+        self.addCleanup(program.terminate)
+
+        def ask(method, path, body=None, **headers):
+            for _ in range(100):
+                try:
+                    with closing(HTTPConnection("127.0.0.1", port, timeout=5)) as conn:
+                        conn.request(method, path, body and json.dumps(body), headers)
+                        reply = conn.getresponse()
+                        reply.read()
+                        return reply.status
+                except ConnectionRefusedError:
+                    time.sleep(.1)
+            self.fail("the service didn't start")
+        body = dict(code=code, public_key=key(), name="phone", platform="ios")
+        self.assertEqual(ask("GET", "/v1/device", Authorization="Bearer " + joined["token"]), 200)
+        self.assertEqual(ask("POST", "/v1/enroll", body), 503)
+        (folder / "wg.works").touch()
+        self.assertEqual(ask("POST", "/v1/enroll", body), 200)
 
 
 class RegistryTest(Case):

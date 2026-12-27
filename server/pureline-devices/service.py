@@ -32,8 +32,7 @@ class Devices:
     def __init__(self, registry, tunnel, endpoint, certificate):
         self.registry, self.tunnel = registry, tunnel
         self.endpoint, self.certificate = endpoint, certificate
-        # Once, at the start: a device that has spent its code must not depend on another program for the answer.
-        self.server_key = clean_key(tunnel.public_key())
+        self.server_key = None
         self.lock = threading.Lock()
 
     def sync(self):
@@ -43,6 +42,12 @@ class Devices:
     def enroll(self, body):
         if body.get("app_choices") is True and not proxy_ready(choices_only=True):
             raise RuntimeError("app choices unavailable")
+        if not self.server_key:
+            # Before the code is spent: a device that joined must not depend on another program for the answer.
+            try:
+                self.server_key = clean_key(self.tunnel.public_key())
+            except Refused:
+                raise RuntimeError("invalid server key") from None
         joined = self.registry.enroll(body.get("code"), body.get("public_key"), body.get("name"),
                                       body.get("platform"), body.get("app_choices", False))
         try:

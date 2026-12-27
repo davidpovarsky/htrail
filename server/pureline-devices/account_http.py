@@ -63,11 +63,21 @@ class Website:
         self.minute, self.counts = None, Counter()
 
     def follow_provider(self):
-        """Ends the management of families whose iTorah account was deleted. An error changes nothing; ask again later."""
+        """Once around all accounts: ends the management of families whose iTorah account was deleted.
+
+        An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
+        keep the others from being asked about.
+        """
         self.store.registry.forget_joined()
-        subjects = self.store.subjects(self.provider.name)
-        for start in range(0, len(subjects), ASK_AT_ONCE):
-            self.store.close(self.provider.name, self.provider.gone(subjects[start:start + ASK_AT_ONCE]))
+        name = self.provider.name
+        start = self.store.place(name)
+        for after, last in (start, "\U0010ffff"), ("", start):
+            while batch := self.store.batch(name, after, last, ASK_AT_ONCE):
+                after = max(batch)
+                self.store.remember_place(name, after)
+                gone = set(self.provider.gone(list(batch)))
+                if gone:
+                    self.store.close(name, {subject: batch[subject] for subject in gone})
 
     def limit(self, handler, action, per_peer, total):
         # Caddy replaces X-Real-IP. The global budget also bounds the number of counters.

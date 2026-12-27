@@ -198,8 +198,11 @@ function newCode(person) {
 
   /* The server says how many seconds are left. They count from before the question was sent, so a code never looks good for too long. */
   async function follow(ref, left, since) {
+    let joining;
     const tick = () => {
       if (mine !== shown) return clearInterval(timer);
+      if (state === "joining" && joining() > JOINING)
+        return view("unknown", "לא ידוע אם החיבור הסתיים. אם המכשיר לא עובד, נסו קוד חדש.");
       if (state !== "code") return;
       const minutes = Math.ceil((left * 1000 - since()) / 60000);
       if (minutes < 1) return view("again");
@@ -209,10 +212,10 @@ function newCode(person) {
     view("code");
     tick();
     try {
-      let missing = 0, joining;
+      let missing = 0;
       while (true) {
         await new Promise(done => setTimeout(done, 3000));
-        if (mine !== shown) return;
+        if (mine !== shown || state === "unknown") return;
         const sent = stopwatch();
         try { if (!await refresh()) continue; } catch (problem) {
           if (problem.message === "signed_out") return;
@@ -229,9 +232,9 @@ function newCode(person) {
           tick();
         } else if (now?.devices.some(d => !d.ref && !known.has(d.id))) {
           // The code was used, and the server is still connecting the device.
-          view("joining", "מחברים את המכשיר…");
           joining ??= stopwatch();
-          if (joining() > JOINING) return view("unknown", "לא ידוע אם החיבור הסתיים. אם המכשיר לא עובד, נסו קוד חדש.");
+          view("joining", "מחברים את המכשיר…");
+          tick();
         } else if (++missing === 3) return view("again");
       }
     } finally { clearInterval(timer); }

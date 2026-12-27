@@ -34,7 +34,7 @@ from check_accounts import StandIn
 from provider import ITorah, encode
 from registry import Refused, Registry, digest
 from service import Devices, JoinServer, handler_for
-from test_devices import Case, FakeTunnel, key
+from test_devices import SERVER_KEY, Case, FakeTunnel, key
 
 V21 = "38ae8e5fdaea268995edf8fba28d5f227a95cc26"
 PUBLIC = "https://join.example"
@@ -165,20 +165,21 @@ class ProviderTest(unittest.TestCase):
             self.exchange()
 
     def test_gone_accounts(self):
-        other = "itorah-account:" + secret()
+        other, now = "itorah-account:" + secret(), int(time.time())
 
         def ask(sign=SIGNER.sign, kind="pureline-accounts+jwt", **changes):
             def read(_):
                 sent = json.loads(self.conn.request.call_args.args[2])
                 claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:accounts",
-                              client_id=CLIENT, nonce=sent["nonce"], iat=1, exp=61, gone=[other]) | changes
+                              client_id=CLIENT, nonce=sent["nonce"], iat=now, exp=now + 60, gone=[other]) | changes
                 return json.dumps(dict(answer=signed(claims, sign, kind))).encode()
             self.response.read.side_effect = read
             return self.provider.gone([SUBJECT, other])
 
         self.assertEqual(ask(), [other])
         self.assertEqual(ask(gone=[]), [])
-        first, second = (call.args for call in self.conn.request.call_args_list)
+        self.assertEqual(ask(gone=[SUBJECT, other]), [SUBJECT, other])
+        first, second = (call.args for call in self.conn.request.call_args_list[:2])
         self.assertEqual(first[:2], ("POST", "/oauth/pureline/accounts"))
         self.assertEqual(first[3], {"Content-Type": "application/json"})
         sent = json.loads(first[2])
@@ -187,6 +188,8 @@ class ProviderTest(unittest.TestCase):
         self.assertNotEqual(sent["nonce"], json.loads(second[2])["nonce"])
         for changes in (dict(iss="other"), dict(aud="other"), dict(scope=provider.SCOPE), dict(client_id=secret()),
                         dict(nonce=secret()), dict(gone=["itorah-account:" + secret()]), dict(gone=other), dict(gone=None),
+                        dict(gone=[other, other]), dict(gone=[other, SUBJECT]), dict(iat=now - 60, exp=now), dict(exp=now + 61),
+                        dict(iat=now + 35, exp=now + 95), dict(iat=True, exp=61), dict(exp=now + 60.0), dict(more=1),
                         dict(kind="at+jwt")):
             with self.assertRaises((ValueError, TypeError), msg=changes):
                 ask(**changes)
@@ -276,10 +279,9 @@ class StoreTest(Case):
         kept = [self.r.read(f"SELECT * FROM {table}") for table in ("customers", "people", "devices")]
         self.store.signups = "invited"
         self.store.signin("test", "asked", False)
-        self.assertEqual(set(self.store.subjects("test")), {SUBJECT, "other", "asked"})
-        for _ in range(2):  # an answer that comes twice changes nothing more
-            self.store.close("test", [SUBJECT, "asked", "never seen"])
-            self.assertEqual(self.store.subjects("test"), ["other"])
+        for expected in ["asked", SUBJECT, "other"], ["other"]:  # another round changes nothing more
+            asked, = self.round(lambda subjects: [name for name in subjects if name != "other"])
+            self.assertEqual(asked, expected)
             for token in session, limited:
                 with self.assertRaisesRegex(Refused, "signed_out"):
                     self.store.request(token, "family")
@@ -313,34 +315,66 @@ class StoreTest(Case):
         self.assertIsNone(self.store.signin("test", "new account", False))
         self.assertEqual(self.store.request(self.login()[0], "family")[0]["people"][0]["id"], person)
 
-    def test_asks_about_everyone_and_an_error_changes_nothing(self):
-        self.store.signups = "open"
-        names = [f"account {n}" for n in range(120)]
-        tokens = {name: self.store.signin("itorah", name, False)[0] for name in names}
-        self.store.signin("elsewhere", "stranger", False)
-        asked, answers = [], iter([names[:1], TimeoutError(), names[:1], [], names[60:61]])
+    def round(self, answer):
+        """One round with an answer(subjects) in iTorah's place. Returns what was asked."""
+        asked = []
 
         def gone(subjects):
             asked.append(subjects)
-            answer = next(answers)
-            if isinstance(answer, Exception):
-                raise answer
-            return [name for name in answer if name in subjects]
-        web = Website(self.store, PUBLIC, SimpleNamespace(name="itorah", gone=gone))
+            return answer(subjects)
+        web = Website(self.store, PUBLIC, SimpleNamespace(name="test", gone=gone))
+        try:
+            web.follow_provider()
+        except TimeoutError:
+            asked.append("failed")
+        return asked
+
+    def test_a_batch_that_fails_keeps_nobody_else_waiting(self):
+        self.store.signups = "open"
+        names = [f"account {n:03}" for n in range(101)]
+        tokens = {name: self.store.signin("test", name, False)[0] for name in names}
+        self.store.signin("elsewhere", "stranger", False)
+        parts = names[:50], names[50:100], names[100:]
 
         def is_open(name):
             try:
                 return bool(self.store.request(tokens[name], "family"))
             except Refused:
                 return False
-        with patch.object(self.store, "subjects", return_value=names):
-            with self.assertRaises(TimeoutError):
-                web.follow_provider()
-            self.assertTrue(is_open(names[60]))
-            web.follow_provider()
-        self.assertEqual([len(subjects) for subjects in asked], [50, 50, 50, 50, 20])
-        self.assertEqual(asked[2] + asked[3] + asked[4], names)
-        self.assertEqual([name for name in names if not is_open(name)], [names[0]])
+        self.assertEqual(self.round(lambda _: []), list(parts))
+        # The middle always fails. The last account, deleted, is reached in the next round, also by a new process.
+        def answer(subjects):
+            if names[60] in subjects:
+                raise TimeoutError
+            return [name for name in subjects if name == names[100]]
+        self.assertEqual(self.round(answer), [parts[0], parts[1], "failed"])
+        self.assertTrue(is_open(names[100]))
+        self.store = Accounts(self.path, self.r, "open")
+        self.assertEqual(self.round(answer), [parts[2], parts[0], parts[1], "failed"])
+        self.assertEqual([name for name in names if not is_open(name)], [names[100]])
+        self.assertNotIn(names[100].encode(), self.path.read_bytes())  # nothing of a deleted account is kept
+        # Everybody is asked about once, wherever the round starts.
+        asked = self.round(lambda _: [])
+        self.assertEqual(sorted(sum(asked, [])), names[:100])
+
+    def test_a_change_since_the_question_closes_nothing(self):
+        self.store.signups = "open"
+        old, _ = self.login()
+        self.store.signups = "invited"
+        self.store.signin("test", "asks", False)
+        waiting, = [row[1] for row in self.store.listing() if row[0] == "waiting"]
+        signed_in = []
+
+        def answer(subjects):  # while iTorah answers, one signs in and the other is approved
+            signed_in.append(self.login()[0])
+            self.store.approve(waiting)
+            return subjects
+        self.round(answer)
+        for token in old, *signed_in:
+            self.store.request(token, "family")
+        self.assertEqual([row[0] for row in self.store.listing()], ["customer"] * 2)
+        self.round(lambda subjects: subjects)  # nothing happened meanwhile, so the same answer counts
+        self.assertEqual([row[0] for row in self.store.listing()], ["closed"] * 2)
 
     def test_marks_of_finished_joining_are_forgotten(self):
         old = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")["device"]
@@ -768,14 +802,21 @@ class BrowserTest(Case):
         parent = self.login()
         person = self.add(parent)
         issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
-        # The server's own key is read and checked before any code can be spent.
-        for wrong in ("", "server", "A" * 43 + "="):
-            with patch.object(FakeTunnel, "public_key", return_value=wrong), self.assertRaises(Refused):
-                Devices(self.r, FakeTunnel(), "trial", "trial")
-        with patch.object(self.devices.tunnel, "public_key", side_effect=RuntimeError) as asked:
-            body = dict(code=issue()["code"], public_key=key(), name="phone", platform="ios")
+        # Without the server's own key only joining fails, and neither the code nor the device's key is spent.
+        body = dict(code=issue()["code"], public_key=key(), name="phone", platform="ios")
+        with patch.object(self.devices.tunnel, "public_key") as asked:
+            for wrong in ("", "server", "A" * 43 + "=", RuntimeError()):
+                asked.side_effect = [wrong]
+                self.assertEqual(self.call("POST", "/v1/enroll", body=body)[:2], (503, {"error": "unavailable"}))
+                self.assertEqual(self.api(parent)[0], 200)
+                self.assertEqual(self.call("GET", "/v1/device")[0], 401)
+        self.assertEqual(self.r.read("SELECT * FROM devices"), [])
+        status, answer, _ = self.call("POST", "/v1/enroll", body=body)
+        self.assertEqual((status, answer["server_public_key"]), (200, SERVER_KEY))
+        # Once read, it isn't needed again.
+        body |= dict(code=issue()["code"], public_key=key())
+        with patch.object(self.devices.tunnel, "public_key", side_effect=RuntimeError):
             self.assertEqual(self.call("POST", "/v1/enroll", body=body)[0], 200)
-            asked.assert_not_called()
         # An answer that can't be delivered leaves no device, no mark and no taken key.
         before = self.r.read("SELECT * FROM devices")
         body |= dict(code=issue()["code"], public_key=key())
