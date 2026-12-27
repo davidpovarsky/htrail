@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep eviction working with the verdict integrity field (not live)
+
+- The preceding in-memory check added a fourth field. Eviction in
+  `server/pureline-image-speed/downstream/process_pool.py` still unpacked three, so a full cache
+  dropped its oldest entry without crediting its bytes or inserting the next verdict.
+- Read the size from the updated record. Preserve oldest-first eviction and accurate byte counts.
+- `test_image_queue.py` fills a one-entry cache and checks eviction, reuse and byte accounting.
+
 ## 2026-12-27 — Recheck in-memory verdicts before delivery (not live)
 
 - A swapped entry or damaged JSON that still parsed could return an allow for a hidden picture.

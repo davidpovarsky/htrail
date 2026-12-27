@@ -44,6 +44,16 @@ class Queue(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(worker.exchange.await_count, 4)
         self.assertEqual(pool.cache_bytes, sum(entry[1] for entry in pool.cache.values()))
 
+    async def test_memory_eviction_keeps_new_verdict_and_correct_byte_count(self):
+        pool = BoundedProcessPool((), workers=1, result_cache_entries=1)
+        self.addAsyncCleanup(pool.close)
+        pool.workers[0].exchange = AsyncMock(side_effect=[verdict(b"first"), verdict(b"next")])
+        await pool.inspect(b"first", "image/png")
+        await pool.inspect(b"next", "image/png")
+        self.assertEqual(pool.metrics["parent_cache_evictions"], 1)
+        self.assertTrue((await pool.inspect(b"next", "image/png"))["cache_hit"])
+        self.assertEqual(pool.cache_bytes, sum(entry[1] for entry in pool.cache.values()))
+
     async def test_expiry_during_memory_decode_requires_a_new_verdict(self):
         pool = BoundedProcessPool((), workers=1)
         self.addAsyncCleanup(pool.close)

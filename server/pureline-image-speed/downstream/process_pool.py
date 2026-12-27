@@ -250,7 +250,7 @@ class BoundedProcessPool:
             return
         while self.cache and (self.cache_bytes + size > self.cache_limit
                               or len(self.cache) >= self.cache_entries):
-            _, (_, removed, _) = self.cache.popitem(last=False)
+            _, (_, removed, _, _) = self.cache.popitem(last=False)
             self.cache_bytes -= removed
             self.metrics["parent_cache_evictions"] += 1
         expires = time.monotonic() + self.cache_seconds
