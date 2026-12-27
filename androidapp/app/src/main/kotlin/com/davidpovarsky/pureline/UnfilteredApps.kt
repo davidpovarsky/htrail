@@ -54,7 +54,7 @@ internal fun UnfilteredApps(state: State, actions: Actions, close: () -> Unit) {
     val scope = rememberCoroutineScope()
     LaunchedEffect(again) { waiting = true; list = actions.unfiltered(); waiting = false }
 
-    Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.safeDrawingPadding(), Alignment.TopCenter) {
                 LazyColumn(Modifier.widthIn(max = 520.dp).fillMaxSize().testTag("unfiltered-list"), contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 24.dp)) {

@@ -1,6 +1,7 @@
 """The real join service with a stand-in for the VPN interface, for the Mac and Windows tests."""
 import json
 import os
+import socket
 import sys
 import tempfile
 from http.server import ThreadingHTTPServer
@@ -34,6 +35,7 @@ class Handler(Base):
         self.answer(200, len(registry.peers())) if self.path in ("/count", "/remove-all") else super().do_GET()
 
 
+socket.getfqdn = lambda *_: "localhost"  # the server asks for its own name, which can take a Mac half a minute
 server = ThreadingHTTPServer(("127.0.0.1", int(sys.argv[3]) if len(sys.argv) > 3 else 0), Handler)
 Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/pureline-join-test.json").write_text(json.dumps(
     {"url": f"http://127.0.0.1:{server.server_port}", "codes": [registry.make_code(person) for _ in range(2)]}))

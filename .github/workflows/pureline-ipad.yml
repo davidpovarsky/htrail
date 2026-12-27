@@ -1,0 +1,46 @@
+name: Pureline iPad
+
+on:
+  push:
+    paths: ["iosapp/WireGuardIntegration/**", "iosapp/WireGuardTests/**", "iosapp/WireGuardUITests/**", "iosapp/WireGuardValidation/**", "iosapp/project.wireguard-validation.yml", ".github/workflows/pureline-ipad.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  # The connection, joining and home screens in their own small app; the full app needs models that are not in the repository.
+  ipad:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 Vendor/WireGuard
+      - name: Set up Rust for the tunnel engine
+        working-directory: Packages/PurelineTunnelEngine
+        run: rustup toolchain install
+      - name: Build
+        run: |
+          brew install --quiet xcodegen
+          cd iosapp && xcodegen generate -q --spec project.wireguard-validation.yml
+          device=$(xcrun simctl list devices available | grep -E "iPad (Air|Pro) 11" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          (xcrun simctl boot "$device" || true) &
+          xcodebuild build-for-testing -project PurelineWireGuardValidation.xcodeproj -scheme PurelineWireGuardUI -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "id=$device" CODE_SIGNING_ALLOWED=NO >build.txt 2>&1 \
+            || { grep -E "error:" build.txt | sort -u | head -30; tail -30 build.txt; exit 1; }
+      - name: Tests
+        run: |
+          cd iosapp
+          result=0
+          xcodebuild test-without-building -project PurelineWireGuardValidation.xcodeproj -scheme PurelineWireGuardUI -derivedDataPath "$RUNNER_TEMP/DD" \
+            -destination "id=$DEVICE" -resultBundlePath "$RUNNER_TEMP/r.xcresult" \
+            -only-testing:PurelineWireGuardTests -only-testing:PurelineWireGuardUITests/PurelineUnfilteredAppsUITests >test.txt 2>&1 || result=$?
+          grep -E "error:|failed|Executed|crash" test.txt | head -60
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/r.xcresult" --output-path "$RUNNER_TEMP/pictures" || true
+          exit $result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          retention-days: 3
