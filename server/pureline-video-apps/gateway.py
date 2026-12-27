@@ -190,7 +190,11 @@ class Gateway:
         async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
             if r.status != 206 or not r.headers.get("Content-Range", "").startswith(f"bytes {first}-"):
                 raise Unsupported("origin without ranges")
-            return await r.content.read(last - first + 1) if last - first < PIECE else await self.whole(r, last - first + 1)
+            # One read returns only what has arrived so far, which cuts a header that comes in pieces.
+            out = bytearray()
+            while len(out) <= last - first and (piece := await r.content.read(last - first + 1 - len(out))):
+                out += piece
+            return bytes(out)
 
     @staticmethod
     async def whole(r, limit):
@@ -216,6 +220,8 @@ class Gateway:
                     if stop is None or stop - inner > INDEX:
                         raise Unsupported("large index")
                     data = await self.part(address, headers, at + inner, at + stop - 1)
+                    if len(data) != stop - inner:
+                        raise Unsupported("incomplete index")
                     tracks = mp4_index.read_moov(data, body - inner, stop - inner)
                     if not any(t.samples for t in tracks.values()):
                         await self.fragments(address, headers, at + stop)

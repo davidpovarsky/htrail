@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261227-v19-renewal"
-PREV = B / "releases/20261227-v18-choices"
+NAME = "20261227-v20-gateway"
+PREV = B / "releases/20261227-v19-renewal"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v19-renewal-20261227"
+WORK = B / "modal-client/v20-gateway-20261227"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py", "pureline_health.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",

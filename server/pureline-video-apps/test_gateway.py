@@ -33,12 +33,14 @@ def site(tmp_path_factory):
     return d
 
 
-def drive(site, work, judge=classify):
+def drive(site, work, judge=classify, serve=None):
     async def main():
         gateway.ALLOW_PRIVATE = True
 
         async def origin(request):
             path = site / request.path.lstrip("/")
+            if serve and (answer := await serve(request, path)) is not None:
+                return answer
             return web.FileResponse(path) if path.is_file() else web.Response(status=404, text="gone")
         app = web.Application()
         app.router.add_get("/{p:.*}", origin)
@@ -116,6 +118,40 @@ def test_dash(site, name, manifest):
         return out
     red, green, count = look(drive(site, work))
     assert not red and count == 250 and [t for t in green if t < 3] and [t for t in green if t > 8.5]
+
+
+def test_header_arriving_in_pieces_still_hides(site):
+    """A header cut by the network once left a segment without a video track, so it went out unchecked."""
+    calls = []
+
+    async def serve(request, path):
+        wanted = re.fullmatch(r"bytes=(\d+)-(\d+)", request.headers.get("Range", ""))
+        if path.name != "init.mp4" or not wanted:
+            return None
+        data = path.read_bytes()
+        first, last = int(wanted[1]), min(int(wanted[2]), len(data) - 1)
+        if first >= len(data):
+            return web.Response(status=416)
+        answer = web.StreamResponse(status=206, headers={"Content-Range": f"bytes {first}-{last}/{len(data)}"})
+        answer.content_length = last - first + 1
+        await answer.prepare(request)
+        await answer.write(data[first:first + 210])
+        await asyncio.sleep(.05)
+        await answer.write(data[first + 210:last + 1])
+        return answer
+
+    async def judge(body):
+        calls.append(body)
+        return "blur"
+
+    async def work(get):
+        await get("/f.m3u8")
+        for path in sorted(site.glob("f*.m4s"))[:2]:
+            before = len(calls)
+            status, _, body = await get("/" + path.name)
+            assert status == 200 and len(calls) > before
+            assert body != path.read_bytes()
+    drive(site, work, judge, serve)
 
 
 def test_other_content_is_untouched(site):
