@@ -24,20 +24,16 @@ replacement tables. The proxy can read the original database before that upgrade
 
 ## Releasing app choices
 
-Keep the previous proxy, enrollment unit and Caddy block. Back up the registry consistently before migration.
-Run the following read-only checks from the **new immutable release** on the host. Stop at the first failure.
-They compare the running proxy's manifest and capabilities with this release, then check the expected 401
-responses without credentials or a choice body.
+For `20261227-v20-refused`, `activate_smart_compat.py` validates the proxy first, then runs that
+release's `open_choices.py open` with the hostname from its Caddy block. The helper saves the registry,
+join unit and marked Caddy block. It checks proxy readiness, switches enrollment, checks the service,
+then installs and checks the public routes. The network unit stays unchanged. Activation requires
+a credential-free 401 from `GET /v1/apps` on loopback and public HTTPS, plus the existing device check.
+For a read-only recheck, run `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
 
-1. Activate the **proxy first**. As before, `activate_smart_compat.py` leaves both device units alone. Run
-   `python3 -B check_app_release.py proxy`. At this stage the original registry schema is allowed.
-2. Point **pureline-devices-join.service** at this same release's `service.py`, preserving its settings and
-   database. Restart only that enrollment service. Once the proxy reads the upgrade, run
-   `python3 -B check_app_release.py service`. The network unit stays unchanged.
-3. Install the **public HTTPS routes last**. Replace just the marked block with
-   `deploy/pureline-devices-join/Caddyfile.block`. The first-install script skips a block that already exists.
-   Validate and reload Caddy, then run `python3 -B check_app_release.py public --host JOIN_HOSTNAME`.
-   Offer the choice screen and capable enrollment only after this passes.
+Automatic rollback and the saved `rollback.py` close choices and pause enrollment before restoring v19.
+They start enrollment from v19 even if it originally pointed at v18 and check both app routes again.
+The activation receipt records the original join release.
 
 The enrollment service checks the local proxy on port 18530 for each app route and capable enrollment.
 Its loopback probe verifies the release, choice support and a readable choice snapshot independently

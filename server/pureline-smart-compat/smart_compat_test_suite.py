@@ -23,8 +23,8 @@ B = pathlib.Path("/srv/pureline-poc")
 # Environments are replaced, never changed in place, so that going back is only a path.
 VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b"))
 GATE = B / "video-gate/venv-2/bin/python"
-R = B / "releases/20261227-v19-renewal"
-OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v19-renewal-20261227"))
+R = B / "releases/20261227-v20-refused"
+OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v20-refused-20261227"))
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -33,6 +33,15 @@ import tls_compatibility as tc
 
 def run_unit_tests():
     results = {}
+
+    refused = unittest.defaultTestLoader.loadTestsFromNames(
+        ["test_tls_catalog.RefusedAddresses", "test_tls_catalog.ChatGPTFiles"])
+    review = unittest.TextTestRunner().run(refused)
+    results["refused_addresses"] = review.testsRun > 0 and review.wasSuccessful()
+
+    apple = unittest.defaultTestLoader.loadTestsFromName("test_tls_catalog.ApplePrivateRoot")
+    sign_in = unittest.TextTestRunner().run(apple)
+    results["apple_private_root"] = sign_in.testsRun > 0 and sign_in.wasSuccessful()
 
     crl = unittest.defaultTestLoader.loadTestsFromName("test_crl_renewal")
     renewal = unittest.TextTestRunner().run(crl)

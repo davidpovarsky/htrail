@@ -10,11 +10,12 @@ import sys
 from pathlib import Path
 
 B = Path("/srv/pureline-poc")
-NAME = "20261227-v19-renewal"
-PREV = B / "releases/20261227-v18-choices"
+NAME = "20261227-v20-refused"
+PREV = B / "releases/20261227-v19-renewal"
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v19-renewal-20261227"
+WORK = B / "modal-client/v20-refused-20261227"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
+         "refused_addresses.py", "refusal_store.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py", "pureline_health.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
          "downstream/http_input.py", "downstream/modal_pipe_worker.py"]
@@ -52,7 +53,7 @@ for d in (B / "cache" / NAME, B / "diagnostics" / NAME, WORK):
     d.mkdir(parents=True, exist_ok=True)
     os.chown(d, uid, gid)
     os.chmod(d, 0o750)
-for name in ("smart_compat_test_suite.py", "test_crl_renewal.py"):
+for name in ("smart_compat_test_suite.py", "test_crl_renewal.py", "test_tls_catalog.py"):
     shutil.copyfile(src / "pureline-smart-compat" / name, WORK / name)
     os.chmod(WORK / name, 0o644)
 

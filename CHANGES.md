@@ -4,6 +4,88 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep Apple sign-in working with a different cached address (NOT live)
+
+Area: `server/pureline-smart-compat/`.
+
+- **Was:** v19 closed sign-in connections to `gsa.apple.com` and `gsas.apple.com` when the device
+  used an Apple address missing from the proxy's current DNS answers.
+- **Changed:** on a DNS miss, only an opaque rule belonging to `apple-private-root` can also pass
+  over TCP/443 to a public destination in 17.0.0.0/8. A connected peer must also be in that block
+  on port 443. Keep requesting background resolution.
+- **Why:** devices can retain an earlier address or receive a different answer from another resolver.
+- **Must not break:** Private Relay denials, app choices, other hosts' DNS checks and certificate validation.
+  Never add a fallback address to DNS or the learned exception cache.
+- **Tests:** `ApplePrivateRoot` in `test_tls_catalog.py` and the staged unit checks cover both reported
+  addresses, the service's suffixes, outside peers, transport, other services and Private Relay.
+
+## 2026-12-27: Recognise ChatGPT file refusals across changing upload names (NOT live)
+
+Area: `server/pureline-smart-compat/tls_compatibility.py` and the staged compatibility checks.
+
+- **Was:** each upload name started over. A successful browser connection could also prevent silent
+  refusals from counting on a suffix host for a day. An iPad upload failed certificate verification.
+- **Changed:** only the reviewed `oaiusercontent.com` family shares pending refusals, recent successes and
+  the one-day exception per device. A success anywhere in the family clears the streak. After a success,
+  require five consecutive drops within two minutes. Two certificate alerts still qualify separately.
+- **Why:** an app can retry an upload on a different address while a working browser drops spare connections.
+- **Must not break:** check each destination against its own DNS binding. Keep ChatGPT blocks, device
+  isolation, the normal three-drop threshold before success and all other suffix rules intact.
+- **Tests:** `ChatGPTFiles`, `Catalog` and `AppChoices` in `test_tls_catalog.py` cover rotating hosts,
+  duplicate connections, browser successes, expiry, DNS, shared domains and blocked devices.
+
+## 2026-12-27: Bound address writes and keep terminal output printable (NOT live)
+
+Area: `server/pureline-smart-compat/refusal_store.py` and `refused_addresses.py`.
+
+- **Was:** the reader checked file size but writes relied on row limits alone. Command parsing and error
+  output could echo input before the host validation used by the listing.
+- **Changed:** check encoded size before creating a temporary file. Reject nonprinting command arguments
+  before parsing and escape errors before printing them.
+- **Why:** keep all writes within the reader's size limit and prevent terminal control characters in output.
+- **Must not break:** private atomic replacement, background writes, explicit approval and plain owner output.
+- **Tests:** `RefusedAddresses` checks the byte limit, rejected names, output, disk errors and approval isolation.
+
+## 2026-12-27: Keep a private summary of repeated unlisted certificate refusals (NOT live)
+
+Area: `server/pureline-smart-compat/`.
+
+- **Was:** anonymous totals could identify the company but left the owner unable to review a failing host.
+- **Changed:** with `PURELINE_REFUSED_ADDRESSES_PATH` set, save up to 256 date-only host summaries for 30 days.
+  Require repeated certificate alerts or five silent drops from one device in two minutes. A successful handshake
+  suppresses silent reports from that device for a day. Count distinct devices in memory only.
+- **Why:** find possible app failures without collecting routine browsing, identifiers or individual events.
+- **Must not break:** listed hosts and blocked choices stay out. Writes are private, atomic and off the connection
+  path. Keep names out of health and diagnostics counters. A refusal alone grants nothing.
+- **Tests:** `RefusedAddresses` in `test_tls_catalog.py` and the health and diagnostics test in `test_app_connections.py`.
+
+## 2026-12-27: Let the owner approve or withdraw one exact address (NOT live)
+
+Area: `server/pureline-smart-compat/refused_addresses.py`, `tls_compatibility.py` and `network_policy.py`.
+
+- **Was:** adding a new adaptive address required a policy release.
+- **Changed:** root can list, dismiss, approve or withdraw. The proxy rereads up to 128 trusted approvals and
+  forgets learned exceptions on withdrawal. Reject shared domains, protected media and webmail, and existing rules.
+- **Why:** let the owner review a name while keeping inspection as the starting point for every device.
+- **Must not break:** require the usual DNS binding and each device's own refusals. Devices blocking undecided
+  apps stay inspected. A missing or invalid approval file leaves only the reviewed base policy.
+- **Tests:** `Catalog` and `RefusedAddresses` exercise protected names, file trust, reload, expiry and isolation.
+
+## 2026-12-27: Activate the proxy and enrollment together in v20 (NOT live)
+
+Area: `server/pureline-smart-compat/` and `server/pureline-devices/README.md`.
+
+- **Was:** activating v19 could leave enrollment on v18. The manifest mismatch hid app choices and stopped
+  capable devices joining even though the proxy checks passed.
+- **Changed:** stage `20261227-v20-refused` from v19. After proxy validation run the release's choice helper
+  and require unauthenticated 401 locally and publicly. Both rollback paths pause enrollment before restoring
+  the proxy, restart the matching v19 join unit and check the routes again.
+- **Why:** successful activation must include working app choices and enrollment.
+- **Must not break:** preserve manifest checks, network service, registry, other Caddy sites and join settings.
+  Keep the actual original unit even when rollback needs to correct its release.
+- **Tests:** `Activation` in `test_app_release.py` runs the scripts with fake systemctl and curl for both starting units,
+  standalone rollback and four failure stages. The suite also covers the helper and manifest probes.
+
 ## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (NOT live)
 
 Area: `server/pureline-verdict-cache/`, `server/pureline-image-speed/`, and the embedded-picture cache

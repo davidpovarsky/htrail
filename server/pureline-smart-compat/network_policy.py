@@ -7,7 +7,8 @@ It does not disable TLS validation or alter images.
 
 TLS compatibility routing is separated cleanly from content inspection:
 - `opaque` hosts from the reviewed registry are forwarded unchanged over TCP/443
-  only when SNI and current public DNS bindings match.
+  when SNI and current public DNS bindings match. Only apple-private-root
+  also accepts an Apple destination and peer in 17/8 on a DNS miss.
 - `adaptive` hosts are inspected by default; only repeated downstream client
   certificate rejections (`unknown_ca` / `certificate_rejected`) promote a
   per-device ephemeral cache entry. The host list includes Cloudflare's
@@ -34,7 +35,7 @@ from mitmproxy.proxy.layers.modes import TransparentProxy
 from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
-from tls_compatibility import TLSCompatibility, host_name
+from tls_compatibility import APPROVED_PATH, TLSCompatibility, host_name
 from transport_diagnostics_v3 import error_category
 
 TUNNEL_DNS = ("10.0.0.53", 53)
@@ -72,6 +73,7 @@ class PurelineNetworkPolicy:
         self.counts = Counter()
         self.tls_compat = TLSCompatibility(
             Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json",
+            approved_path=None if policy_path else APPROVED_PATH,
             apps=None if policy_path else Path(__file__).resolve().parent / "unfiltered-apps.json",
             catalog=None if policy_path else Path(__file__).resolve().parent / "cloudflare-do-not-inspect.json",
         )

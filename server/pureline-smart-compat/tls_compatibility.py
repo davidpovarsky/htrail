@@ -1,10 +1,11 @@
 """Central, reviewed TLS compatibility policy and dynamic adaptive cache.
 
-No browsing records are written to disk. Opaque routing is deliberately not a
-content verdict. Only configured host names or reviewed domain suffixes, original
-TCP/443 TLS ClientHello and a current public DNS binding can qualify. Failures
-never authorize an unknown destination, and unverified external sources can never
-modify policy automatically. The Cloudflare "Do Not Inspect" snapshot is reviewed,
+Only repeated unlisted refusals can enter the private review file.
+Opaque routing requires a reviewed name and the original TCP/443 TLS ClientHello.
+Only Apple's private-root service may substitute its own network for a current
+public DNS binding. Failures never authorize an unknown destination.
+Unverified external sources can never modify policy automatically.
+The Cloudflare "Do Not Inspect" snapshot is reviewed,
 ships inside the release and can only add adaptive entries: such a host is still
 inspected until this device's own app rejects the certificate.
 """
@@ -20,6 +21,8 @@ import stat
 import sys
 import threading
 import time
+
+from refusal_store import Refusals
 
 HOST_RE = re.compile(
     r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:[.][a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+\Z"
@@ -69,10 +72,10 @@ SUCCESS_TTL = 86400
 DNS_TTL = 180
 # iOS may keep using an address well after its DNS answer.
 OBSERVED_TTL = 3600
-# Shared hosting: a suffix rule here would cover unrelated sites and images.
 # Protocols the filter cannot read at all, opened only by the owner's decision.
 # "raw" is chat traffic that is neither TLS nor HTTP; "mail" is IMAP, POP and SMTP.
 STREAM_PORTS = {"raw": frozenset((80, 443, 5222)), "mail": frozenset((143, 465, 587, 993, 995))}
+# Shared hosting: a suffix rule here would cover unrelated sites and images.
 SHARED_DOMAINS = frozenset((
     "akadns.net", "akamai.net", "akamaiedge.net", "akamaihd.net", "amazonaws.com",
     "appspot.com", "azureedge.net", "azurefd.net", "cloudflare.com", "cloudfront.net",
@@ -80,6 +83,10 @@ SHARED_DOMAINS = frozenset((
     "googleusercontent.com", "googlevideo.com", "gstatic.com", "imgix.net",
     "trafficmanager.net", "windows.net", "co.uk", "com.au", "co.il", "co.jp", "com.br",
 ))
+
+# ChatGPT file uploads rotate names even between retries.
+ADAPTIVE_FAMILIES = frozenset({"oaiusercontent.com"})
+APPLE_NETWORK = ipaddress.ip_network("17.0.0.0/8")
 
 
 def host_name(value):
@@ -96,6 +103,12 @@ def host_name(value):
     tld = name.rsplit(".", 1)[-1]
     if tld.isdigit():
         return ""
+    if tld.startswith("0x"):
+        try:
+            socket.inet_aton(name)  # Also reject legacy dotted hexadecimal IPv4 literals.
+            return ""
+        except OSError:
+            pass
     return name
 
 
@@ -115,6 +128,22 @@ def public_ip(value):
         return ip if ip.is_global and not ip.is_multicast and not ip.is_unspecified else None
     except (ValueError, TypeError):
         return None
+
+
+def apple_private_destination(server):
+    # Apple owns all of 17/8. Even a false SNI can only reach Apple through this fallback.
+    try:
+        peer = getattr(server, "peername", None)
+        if peer is None and getattr(server, "connected", False):
+            return False
+        endpoints = (server.address,) if peer is None else (server.address, peer)
+        for endpoint in endpoints:
+            ip = public_ip(endpoint[0])
+            if endpoint[1] != 443 or ip is None or ip not in APPLE_NETWORK:
+                return False
+        return True
+    except (AttributeError, IndexError, TypeError):
+        return False
 
 
 @dataclass(frozen=True)
@@ -172,6 +201,16 @@ class Policy:
     @property
     def dns_hosts(self):
         return self.stream_hosts | {h for h, m in self.rules.items() if m in {"opaque", "adaptive"}}
+
+    def learning_scope(self, host, entry):
+        for family in ADAPTIVE_FAMILIES:
+            if family in SHARED_DOMAINS or self.suffixes.get(family) != "adaptive":
+                continue
+            suffix = "*." + family
+            if entry == suffix or (entry == host and host.endswith("." + family)
+                                   and self.owners.get(entry) == self.owners.get(suffix)):
+                return suffix
+        return host
 
     def names_exactly(self, host):
         """One reviewed app address, not a whole family that may also carry pictures."""
@@ -373,15 +412,68 @@ def read_json(path, root_owned=False):
         os.close(fd)
 
 
+APPROVED_PATH = Path("/etc/pureline-approved-addresses.json")
+MAX_APPROVED = 128
+# Keep the picture, video and web clients protected by the catalog tests out of owner exceptions too.
+PROTECTED = frozenset("""
+    cdninstagram.com fbcdn.net www.instagram.com www.facebook.com pbs.twimg.com redd.it pinimg.com
+    scdn.co assets.grok.com media-amazon.com ebayimg.com ssl-images-amazon.com ytimg.com youtube.com
+    sc-cdn.net app.snapchat.com web.whatsapp.com www.whatsapp.com web.telegram.org edge-mqtt.facebook.com
+    gateway.facebook.com outlook.office365.com content.dropboxapi.com netflix.com tiktok.com
+    mzstatic.com icloud-content.com www.icloud.com store-images.s-microsoft.com displaycatalog.mp.microsoft.com
+    www.microsoft.com www.bing.com www.catalog.update.microsoft.com
+""".split())
+
+
+def approval_problem(policy, host):
+    if not host or host_name(host) != host or len(host) > 253:
+        return "exact DNS name required"
+    if policy.match(host)[1] is not None or host in policy.stream_hosts:
+        return "existing policy rule"
+    domain = host
+    while domain:
+        if domain in SHARED_DOMAINS:
+            return "shared domain"
+        if domain in PROTECTED:
+            return "protected pictures, video or web client"
+        domain = domain.partition(".")[2]
+    return None
+
+
+def read_approved(path, policy):
+    try:
+        entries = read_json(path, root_owned=True)
+    except FileNotFoundError:
+        return {}
+    if not isinstance(entries, list) or len(entries) > MAX_APPROVED:
+        raise ValueError("invalid approval list")
+    approved = {}
+    for entry in entries:
+        if not isinstance(entry, list) or len(entry) != 2:
+            raise ValueError("invalid approval")
+        host, token = entry
+        if (approval_problem(policy, host) or host in approved or not isinstance(token, str)
+                or not re.fullmatch("[0-9a-f]{32}", token)):
+            raise ValueError("invalid approval")
+        approved[host] = token
+    return approved
+
+
 class TLSCompatibility:
-    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None, apps=None):
+    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None, apps=None,
+                 approved_path=None):
         self.config_path = Path(config)
         self.catalog_path = Path(catalog) if catalog else None
         self.apps_path = apps
         self.clock = clock
         self.resolve = resolver or self.system_resolve
         self.policy = read_policy(self.config_path, root_owned=root_owned, catalog=self.catalog_path, apps=self.apps_path)
+        self.base_policy = self.policy
         self.previous_policy = None
+        self.approved_path = approved_path
+        self.approved = {}
+        path = os.environ.get("PURELINE_REFUSED_ADDRESSES_PATH")
+        self.recorder = Refusals(path, host_name, FAILURES_REQUIRED, DISCONNECT, FAIL_WINDOW, SUCCESS_TTL) if path else None
         self.lock = threading.RLock()
         self.addresses = {}
         self.pending = OrderedDict()
@@ -518,6 +610,43 @@ class TLSCompatibility:
             prior.update(fresh)
             self.addresses = prior
 
+    def reload_approvals(self):
+        base = self.base_policy
+        try:
+            approved = read_approved(self.approved_path, base)
+        except Exception:
+            approved = {}
+        with self.lock:
+            if base is not self.base_policy or approved == self.approved:
+                return
+            # An approval token changes even if withdraw and reapprove occur between polls.
+            removed = {h for h, token in self.approved.items() if approved.get(h) != token}
+            for entries in (self.cache, self.pending, self.succeeded):
+                for key in list(entries):
+                    if key[0] in removed:
+                        del entries[key]
+            for host in removed:
+                self.addresses.pop(host, None)
+                self.observed.pop(host, None)
+                self.resolve_queue.pop(host, None)
+            self.approved = approved
+            self.policy = replace(base, rules={**base.rules, **dict.fromkeys(approved, "adaptive")}) if approved else base
+            self.refresh_due = True
+            self.wakeup.set()
+
+    def approval_loop(self):
+        while not self.stop_event.is_set():
+            self.reload_approvals()
+            self.stop_event.wait(1)
+
+    def file_loop(self):
+        while not self.stop_event.is_set():
+            try:
+                self.recorder.flush(self.lock, self.clock())
+            except Exception:
+                pass  # Diagnostics must not interrupt routing or print a host.
+            self.stop_event.wait(1)
+
     def start(self):
         self.refresh()
 
@@ -535,6 +664,11 @@ class TLSCompatibility:
 
         self.worker = threading.Thread(target=loop, daemon=True, name="pureline-compatibility-dns")
         self.worker.start()
+        # A slow diagnostics disk or owner edit must not delay a withdrawal.
+        if self.approved_path:
+            threading.Thread(target=self.approval_loop, daemon=True, name="pureline-approvals").start()
+        if self.recorder:
+            threading.Thread(target=self.file_loop, daemon=True, name="pureline-refusals").start()
 
     def stop(self):
         self.stop_event.set()
@@ -546,8 +680,9 @@ class TLSCompatibility:
         with self.lock:
             if policy.revision <= self.policy.revision:
                 return False
-            self.previous_policy = self.policy
-            self.policy = policy
+            self.previous_policy = self.base_policy
+            self.policy = self.base_policy = policy
+            self.approved = {}
             self.pending.clear()
             self.cache.clear()
             self.succeeded.clear()
@@ -567,7 +702,9 @@ class TLSCompatibility:
         with self.lock:
             if self.previous_policy is None:
                 return False
-            self.policy, self.previous_policy = self.previous_policy, None
+            self.policy = self.base_policy = self.previous_policy
+            self.previous_policy = None
+            self.approved = {}
             self.pending.clear()
             self.cache.clear()
             self.succeeded.clear()
@@ -584,7 +721,7 @@ class TLSCompatibility:
             resolved = sum(1 for h, v in self.addresses.items() if h in self.policy.dns_hosts and v[0] > now and v[1])
             return {
                 "revision": self.policy.revision,
-                **self.policy.counts,
+                **self.base_policy.counts,
                 "adaptive_cache_entries": len(self.cache),
                 "adaptive_pending_entries": len(self.pending),
                 "dns_resolved_hosts": resolved,
@@ -602,13 +739,20 @@ class TLSCompatibility:
             if v <= now:
                 self.succeeded.pop(k, None)
 
+    @staticmethod
+    def device_key(context, scope):
+        try:
+            if context.client.transport_protocol != "tcp" or context.server.address[1] != 443:
+                return None
+            return scope, str(ipaddress.ip_address(context.client.peername[0]))
+        except (ValueError, TypeError, AttributeError, IndexError):
+            return None
+
     def target_key(self, context, host):
         """Validate destination and return an ephemeral per-client key."""
         try:
-            client, server = context.client, context.server
-            if client.transport_protocol != "tcp" or not server.address or server.address[1] != 443:
-                return None
-            mode = self.policy.mode(host)
+            server = context.server
+            mode, entry = self.policy.match(host)
             if mode not in ("opaque", "adaptive"):
                 return None
             ips = self.bound_addresses(host)
@@ -620,14 +764,9 @@ class TLSCompatibility:
             peer = getattr(server, "peername", None)
             if peer and public_ip(peer[0]) not in ips:
                 return None
-            client_peer = getattr(client, "peername", None)
-            if not client_peer:
-                return None
-            # Scope adaptive decisions to the current device source and destination.
-            source = str(ipaddress.ip_address(client_peer[0]))
-            # The address is checked above on every connection, not stored in the
-            # key: CDNs rotate addresses and each one would need new failures.
-            return (host, source)
+            # Only the learning key is shared. Bindings always belong to the original host.
+            scope = self.policy.learning_scope(host, entry) if mode == "adaptive" else host
+            return self.device_key(context, scope)
         except (ValueError, TypeError, AttributeError, IndexError):
             return None
 
@@ -640,6 +779,8 @@ class TLSCompatibility:
         return choices.get(app, default)
 
     def tls_choice(self, context, host, entry):
+        if host in self.approved and getattr(context.client, "pureline_block_undecided", False):
+            return "block"
         if host in GEMINI_BACKENDS and self.choice(context, "gemini.google.com") == "block":
             return "block"
         return self.choice(context, entry)
@@ -694,6 +835,9 @@ class TLSCompatibility:
             key = self.target_key(context, host)
             if key is None:
                 self.request_resolve(host)
+                if (mode == "opaque" and entry in self.policy.services.get("apple-private-root", ())
+                        and self.device_key(context, host) is not None and apple_private_destination(context.server)):
+                    return "opaque"
                 # Inspecting an adaptive host is the strict choice; blocking it
                 # would only break a listed site after a DNS change.
                 return "deny" if mode == "opaque" else "inspect"
@@ -712,6 +856,16 @@ class TLSCompatibility:
         self.refusals[reason] += 1
         return False
 
+    def unlisted_event(self, context, host, category):
+        client = context.client
+        if (not self.recorder or not host or host in self.policy.stream_hosts
+                or getattr(client, "pureline_block_undecided", False)
+                or self.tls_choice(context, host, None) == "block"):
+            return
+        key = self.device_key(context, host)
+        if key is not None:
+            self.recorder.event(key, str(getattr(client, "id", "") or ""), category, self.clock())
+
     def failure(self, data, category):
         self.last_refusal = None
         # Only downstream certificate rejections, never timeouts or upstream errors.
@@ -723,6 +877,8 @@ class TLSCompatibility:
         host = host_name(getattr(conn, "sni", None))
         with self.lock:
             mode, entry = self.policy.match(host)
+            if entry is None:
+                self.unlisted_event(context, host, category)
             if mode != "adaptive":
                 return self.refused("refusal_unlisted_" + company(host))
             if self.tls_choice(context, host, entry) is not None:
@@ -733,20 +889,27 @@ class TLSCompatibility:
             self.prune()
             if key in self.cache:
                 return False
+            family = key[0].startswith("*.")
             required = FAILURES_REQUIRED[category]
             if category == DISCONNECT and key in self.succeeded:
-                if not self.policy.names_exactly(host):
+                if not family and not self.policy.names_exactly(host):
                     return self.refused("refusal_after_success")
                 required = DISCONNECTS_AFTER_SUCCESS
             now = self.clock()
             cid = str(getattr(conn, "id", ""))
             if not cid:
                 return False
-            expires, ids = self.pending.get(key, (now + FAIL_WINDOW, ()))
+            expires, ids = self.pending.get(key, (now + FAIL_WINDOW, {}))
             if cid in ids:
                 return False
-            ids = ids + (cid,)
-            if len(ids) >= required:
+            # A sibling's spare connection cannot substitute for a certificate alert.
+            silent = category == DISCONNECT
+            ids[cid] = silent
+            enough = len(ids) >= required
+            if family and enough:
+                drops = list(ids.values())
+                enough = all(drops[-required:]) if silent else drops.count(False) >= required
+            if enough:
                 self.pending.pop(key, None)
                 self.cache[key] = now + CACHE_TTL
                 self.cache.move_to_end(key)
@@ -763,7 +926,19 @@ class TLSCompatibility:
         conn, context = data.conn, data.context
         host = host_name(getattr(conn, "sni", None))
         with self.lock:
-            key = self.target_key(context, host)
+            mode, entry = self.policy.match(host)
+            if entry is None:
+                if conn is context.client and not getattr(data, "is_dtls", False):
+                    self.unlisted_event(context, host, None)
+                return
+            scope = self.policy.learning_scope(host, entry) if mode == "adaptive" else host
+            if scope != host:
+                # A successful inspection before DNS arrives can only make learning stricter.
+                if conn is not context.client or getattr(data, "is_dtls", False):
+                    return
+                key = self.device_key(context, scope)
+            else:
+                key = self.target_key(context, host)
             if key is not None:
                 self.pending.pop(key, None)
                 self.succeeded.pop(key, None)

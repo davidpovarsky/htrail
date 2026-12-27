@@ -1,0 +1,80 @@
+"""Run in the active release as root: list | approve HOST | dismiss HOST | withdraw HOST."""
+import argparse
+from datetime import datetime, UTC
+import os
+from pathlib import Path
+import secrets
+import sys
+
+from refusal_store import directory, read_rows, replace_json
+from tls_compatibility import (APPROVED_PATH, FAILURES_REQUIRED, MAX_APPROVED, approval_problem,
+                               host_name, read_approved, read_policy)
+
+HERE = Path(__file__).resolve().parent
+
+
+def manage(action, host, policy, refused, approved):
+    if action in ("approve", "withdraw"):
+        with directory(approved) as folder:
+            entries = read_approved(approved, policy)
+            if action == "approve":
+                problem = approval_problem(policy, host)
+                if problem:
+                    raise ValueError(problem)
+                if host in entries:
+                    raise ValueError("already approved")
+                if len(entries) >= MAX_APPROVED:
+                    raise ValueError("approval limit reached")
+                entries[host] = secrets.token_hex(16)
+            elif entries.pop(host, None) is None:
+                raise ValueError("not approved")
+            replace_json(folder, approved.name, sorted(entries.items()), 0o644)
+        print("approved" if action == "approve" else "withdrawn", host)
+        return
+
+    with directory(refused) as folder:
+        rows, dirty = read_rows(folder, refused.name, datetime.now(UTC).date(), host_name, FAILURES_REQUIRED)
+        if action == "dismiss":
+            if rows.pop(host, None) is None:
+                raise ValueError("not listed")
+            dirty = True
+        if dirty:
+            replace_json(folder, refused.name, rows)
+    if action == "dismiss":
+        print("dismissed", host)
+        return
+    entries = read_approved(approved, policy)
+    print("Host  First  Last  Refusals  Devices  Kind  Status")
+    for name in sorted(rows.keys() | entries.keys()):
+        row = rows.get(name)
+        values = [row[key] for key in ("first", "last", "count", "devices", "kind")] if row else ["-"] * 5
+        available = "pending" if len(entries) < MAX_APPROVED else "approval limit reached"
+        status = "approved" if name in entries else approval_problem(policy, name) or available
+        if row and row["opened"]:
+            status += " (also opened successfully, likely a website)"
+        print(name, *values, status, sep="  ")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("list")
+    for action in ("approve", "dismiss", "withdraw"):
+        commands.add_parser(action).add_argument("host")
+    if any(not arg.isprintable() for arg in sys.argv[1:]):
+        parser.error("invalid command or address")
+    args = parser.parse_args()
+    if os.geteuid() != 0:
+        parser.error("run as root")
+    refused = Path(os.environ.get("PURELINE_REFUSED_ADDRESSES_PATH") or
+                   HERE.parent.parent / "diagnostics" / HERE.name / "refused.json")
+    policy = read_policy(HERE / "tls-compatibility.json", root_owned=True,
+                         catalog=HERE / "cloudflare-do-not-inspect.json", apps=HERE / "unfiltered-apps.json")
+    manage(args.action, getattr(args, "host", None), policy, refused, APPROVED_PATH)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, TypeError, RecursionError) as error:
+        raise SystemExit(ascii(str(error))[1:-1]) from None

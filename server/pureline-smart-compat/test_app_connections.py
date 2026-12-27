@@ -70,6 +70,26 @@ class Connections(unittest.TestCase):
         with self.assertLogs(level="ERROR"):
             self.assertFalse(pureline_health.compatibility_coverage()["app_choices"])
 
+    def test_refused_address_does_not_enter_diagnostics_or_health(self):
+        self.addCleanup(self.devices.levels.db.close)
+        host = "appstoreconnect.apple.com"
+        with tempfile.TemporaryDirectory() as folder, patch.dict(
+                os.environ, PURELINE_REFUSED_ADDRESSES_PATH=str(Path(folder) / "refused.json")):
+            network = network_policy.PurelineNetworkPolicy()
+            addons = device_addon.ctx.master.addons
+            addons["purelinenetworkpolicy"] = network
+            addons["purelinedevices"] = self.devices
+            addons["transportdiagnostics"] = diagnostics = Mock()
+            for i in range(5):
+                client = SimpleNamespace(id=str(i), transport_protocol="tcp", peername=("10.0.0.2", 5),
+                                         sni=host, error="client disconnected during the handshake " + host)
+                context = SimpleNamespace(client=client, server=SimpleNamespace(address=("8.8.8.8", 443)))
+                network.tls_failed_client(SimpleNamespace(conn=client, context=context))
+            tls = network.tls_compat
+            self.assertIn(host, tls.recorder.changes)
+            self.assertEqual(network.counts, {"refusal_unlisted_apple": 5})
+            self.assertNotIn(host, str((diagnostics.mock_calls, pureline_health.compatibility_coverage())))
+
     def test_loopback_choice_probe_is_independent_of_image_health(self):
         self.addCleanup(self.devices.levels.db.close)
         addons = device_addon.ctx.master.addons

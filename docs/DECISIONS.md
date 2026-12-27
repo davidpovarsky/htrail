@@ -352,3 +352,78 @@ Append-only. Major product and architecture choices, with the alternatives that 
   Rejected loosening the pixel tolerance or copying an original oversize slice through.
 - Keep the cross-origin scout, two-layer routing and sampling policy unchanged pending separate review.
   Removing a layer loses coverage, and increasing the picture interval can miss even more short scenes.
+
+## 2026-12-27: Review repeated refusals without a browsing history (NOT live)
+
+- Count distinct connections within 120 seconds on a single device and host. Two certificate alerts qualify.
+  Count silent disconnects separately and require five with no successful handshake on that device in the
+  last day. Reject combining spare connections with an alert or using the more permissive rule for named apps.
+- The optional diagnostics file holds only the host, first and last UTC dates, refusal count up to 128,
+  device count (1, 2 or 3+), latest qualifying kind and whether any device also succeeded. Keep at most
+  256 names and expire them 30 days after the last refusal. Success cannot extend retention.
+- Keep device addresses and connection IDs only in bounded memory. After restart the saved distinct count is
+  a lower bound until the process observes more distinct devices. Reject persistent hashes or adding counts
+  across restarts, which would respectively create tracking identifiers or double-count returning devices.
+- A background writer replaces the private file under a directory lock shared with the owner tool.
+  Reject per-connection writes or putting host names into counters, logs or health responses.
+
+## 2026-12-27: Owner approval only permits adaptive inspection (NOT live)
+
+- As root in the active release, run `python3 -B refused_addresses.py list`, `approve HOST`, `dismiss HOST`
+  or `withdraw HOST`. Dismiss removes the summary. Withdrawal removes the permission. The proxy polls
+  `/etc/pureline-approved-addresses.json` every second, independently of diagnostics. Each approval has a
+  fresh random identifier so even a withdrawal followed immediately by reapproval clears earlier learning.
+- Allow up to 128 exact names outside existing rules, shared domains and protected media or web clients.
+  Reject the whole approval file if any entry or ownership check fails. Keep the base policy and its version
+  separate so a policy update, rollback or broken file cannot retain an obsolete exception.
+- An approved address has no app catalog entry and no choice that a device or manager can grant.
+  With `pureline_block_undecided` it stays inspected, including after earlier learning. Reject treating it
+  as a system service exempt from that default. Otherwise the usual TCP/443 and public DNS checks apply,
+  and only that device's own repeated failures can open that exact host for one day.
+- Reject automatic approval and global passthrough. A deliberate refusal or a damaged diagnostics file
+  must never grant access to another device. Withdrawal clears cached and pending decisions for future connections.
+
+## 2026-12-27: Switch enrollment after the proxy passes and recover a matched pair (NOT live)
+
+- V20 uses its own `open_choices.py` and the staged public hostname. Check both unauthenticated app routes
+  through the helper and require a 401 on local and public GET before declaring success. Reject relying
+  on active units, a healthy proxy or the device route alone. They all passed with v18 enrollment on v19.
+- Save the actual original join unit and record its release. During either rollback, restore the saved public
+  block if opening started and stop enrollment across the proxy switch. Restore the v19 join executable with
+  the original arguments, then verify both app endpoints. Reject blindly restoring a mismatched v18 unit
+  or relaxing the manifest comparison. The saved public block may already expose choices.
+
+## 2026-12-27: Share refusal history only for ChatGPT file uploads (NOT live)
+
+- The winning adaptive suffix for `oaiusercontent.com` and its matching exact entry
+  `files.oaiusercontent.com` use one learning key per device. Check each actual name against its own
+  current DNS answers and app choice before learning or passing traffic. A ChatGPT block takes priority.
+  Reject pooling every suffix, any shared domain, or the addresses returned by DNS.
+- A successful inspected TCP/443 handshake on any member resets that device's pending family failures,
+  even if the proxy has yet to learn that name's DNS binding. Success can only make learning stricter.
+  For a day after success, require five consecutive silent drops instead of three. Two certificate alerts
+  qualify independently. All qualifying attempts must be distinct and within the same two-minute window.
+- Reject a day-long veto after a browser success because an app on the same device may still refuse the
+  certificate. Reject counting spare drops across successful loads. The proxy cannot distinguish a browser
+  from the app if the browser itself meets a refusal threshold. The resulting day of uninspected access
+  covers that device's file family, including its browser.
+
+## 2026-12-27: Bound serialized summaries and validate owner output (NOT live)
+
+- Keep both the row caps and a 128 KiB encoded byte cap before writing. Reject relying on row counts alone
+  because a future schema change could produce a file the reader refuses.
+- Validate every row before displaying any of them. Reject nonprinting command arguments and escape
+  exception text. Reject relying on host validation alone because the argument parser can report an error first.
+
+## 2026-12-27: Accept Apple's own network for private-root services on a DNS miss (NOT live)
+
+- Keep the normal binding check first and request a fresh DNS answer on a miss. Only the winning
+  opaque entries of `apple-private-root` qualify, including the reviewed `ess.apple.com` and
+  `push.apple.com` suffixes. Require public TCP/443 endpoints inside 17.0.0.0/8 for the fallback.
+  Check the original destination and any peer separately. A connected socket needs a known peer.
+- This permits uninspected TLS to any public Apple address in that block when the client presents a
+  qualifying name, even if the address serves a different Apple service. Apple owns the block, so a
+  false name still reaches only Apple. The network check cannot establish which service answers.
+  Private Relay names remain denied. The proxy learns no new binding or adaptive exception from this.
+- Reject hard-coding the two observed addresses because answers rotate. Reject granting the fallback
+  to every Apple name or every opaque rule, or treating a match at one endpoint as proof of the other.

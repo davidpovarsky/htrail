@@ -1,6 +1,11 @@
 """Release checks use only fake connections here, never the public join address."""
+import contextlib
+import io
 import json
+import os
 import re
+import sqlite3
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,6 +117,145 @@ class Opening(unittest.TestCase):
             self.assertEqual((unit.read_text(), caddy.read_text()), before)
             self.assertEqual(seen[:3], [("proxy", False, False), ("service", True, False), ("public", True, True)])
             self.assertEqual(run.call_args_list[-1].args[0][:2], ["systemctl", "restart"])
+
+
+OLD = "20261227-v19-renewal"
+NEW = "20261227-v20-refused"
+STALE = "20261227-v18-choices"
+
+
+class Activation(unittest.TestCase):
+    def exercise(self, previous, fail=None):
+        with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+            root = Path(temp)
+            release = root / "releases" / NEW
+            work = root / "modal-client/v20-refused-20261227"
+            back = root / "rollback" / NEW
+            main = root / "pureline-poc.service.d/90-verified-candidate.conf"
+            relay = root / "pureline-modal-relay.service.d/90-v6-modal.conf"
+            gate = root / "pureline-video-gate.service"
+            join = root / "pureline-devices-join.service"
+            net = root / "pureline-devices-net.service"
+            caddy = root / "Caddyfile"
+            db = root / "devices.sqlite3"
+            sqlite3.connect(db).close()
+            for path in (release, work, main.parent, relay.parent):
+                path.mkdir(parents=True)
+            (release / "runtime-manifest.json").write_text('{"identity":"new"}')
+            for name in ("staging", "production"):
+                (work / f"{name}-receipt.json").write_text('{"passed":true,"integration":{"manifest":"new"}}')
+            (work / "images-receipt.json").write_text('{"passed":true,"manifest":"new"}')
+            block = "# BEGIN PURELINE DEVICE JOIN\njoin.example {\n}\n# END PURELINE DEVICE JOIN\n"
+            (release / "Caddyfile.block").write_text(block)
+            original = "other\n" + block.replace("join.example", "earlier.example")
+            caddy.write_text(original)
+            before = f"ExecStart=/usr/bin/python3 -B {root}/releases/{previous}/service.py --db keep\n"
+            join.write_text(before)
+            net.write_text("network")
+            main.write_text(f"releases/{OLD}/")
+            relay.write_text("relay")
+            gate.write_text("gate")
+            calls, pids = [], {}
+
+            def control(args, **kwargs):
+                if args[0] == "docker":
+                    return 0
+                self.assertEqual(args[0], "systemctl")
+                if args[1] == "show":
+                    return f"ActiveState=active\nMainPID={pids.get(args[2], 1)}\nNRestarts=0\n"
+                if args[1] in ("restart", "stop", "start"):
+                    self.assertNotEqual(args[2], net.name)
+                    pids[args[2]] = pids.get(args[2], 1) + 1
+                    calls.append((args[1], args[2], NEW in main.read_text()))
+                return 0
+
+            def run(args, **kwargs):
+                code, out = 0, ""
+                if args[0] == "systemctl":
+                    control(args)
+                elif args[0] == "curl":
+                    url = args[-1]
+                    self.assertNotIn("-k", args)
+                    out = "401"
+                    if url.endswith("/v1/apps"):
+                        where = "public" if url.startswith("https://join.example/") else "local"
+                        current = NEW in main.read_text()
+                        calls.append(("probe", where, current))
+                        if (current and fail == where) or (NEW if current else OLD) not in join.read_text():
+                            out = "404"
+                elif args[0] == "runuser":
+                    calls.append("proxy checked")
+                    code = int(fail == "proxy")
+                elif args[2] == str(back / "rollback.py"):
+                    rollback()
+                else:
+                    self.assertEqual(args[2:], [str(release / "open_choices.py"), "open", "join.example"])
+                    calls.append("open")
+                    open_choices.main(*args[3:])
+                return subprocess.CompletedProcess(args, code, out, "")
+
+            def check_call(args, **kwargs):
+                if args[0] == "/usr/bin/python3":
+                    self.assertEqual(args[2:], [str(release / "open_choices.py"), "close"])
+                    calls.append("close")
+                    open_choices.main("close")
+                else:
+                    return control(args)
+
+            def rollback():
+                exec((back / "rollback.py").read_text(), {})
+
+            def check(stage, host):
+                if fail == "open" and stage == "public":
+                    raise RuntimeError("public unavailable")
+
+            stack.enter_context(patch.multiple(open_choices, HERE=release, BACK=back, UNIT=join, CADDY=caddy,
+                                               REGISTRY=db, check=check))
+            stack.enter_context(patch.object(open_choices.time, "sleep"))
+            stack.enter_context(patch.object(os, "geteuid", return_value=0))
+            stack.enter_context(patch.multiple(subprocess, run=run, check_call=check_call, check_output=control))
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            script = (Path(__file__).resolve().parents[1] / "pureline-smart-compat/activate_smart_compat.py").read_text()
+            script = script.replace("/srv/pureline-poc", temp).replace("/etc/systemd/system", temp)
+            if fail:
+                with self.assertRaises(SystemExit) as error:
+                    exec(script, {})
+                self.assertEqual(error.exception.code, 1)
+            else:
+                exec(script, {})
+                self.assertEqual(join.read_text(), before.replace(previous, NEW))
+                self.assertIn(f"PURELINE_REFUSED_ADDRESSES_PATH={root}/diagnostics/{NEW}/refused.json", main.read_text())
+                self.assertEqual(caddy.read_text(), "other\n" + block)
+                self.assertIn(("probe", "local", True), calls)
+                self.assertIn(("probe", "public", True), calls)
+                rollback()
+            receipt = json.loads((back / "activation-receipt.json").read_text())
+            self.assertEqual(receipt["state"], "rolled_back" if fail else "activated")
+            self.assertEqual(receipt["previous_join_release"], previous)
+            self.assertEqual((back / "original-join.service").read_text(), before)
+            self.assertEqual(join.read_text(), before.replace(previous, OLD))
+            self.assertEqual((main.read_text(), relay.read_text(), gate.read_text()), (f"releases/{OLD}/", "relay", "gate"))
+            self.assertEqual(caddy.read_text(), original)
+            restore = calls.index(("restart", "pureline-poc.service", False))
+            if fail == "proxy":
+                self.assertNotIn("open", calls)
+            else:
+                self.assertLess(calls.index("proxy checked"), calls.index("open"))
+                self.assertLess(calls.index("close"), restore)
+            self.assertLess(calls.index(("stop", join.name, True)), restore)
+            self.assertGreater(calls.index(("start", join.name, False)), restore)
+            self.assertEqual(calls[-2:], [("probe", "local", False), ("probe", "public", False)])
+
+    def test_activation_and_standalone_rollback(self):
+        for previous in (STALE, OLD):
+            with self.subTest(previous=previous):
+                self.exercise(previous)
+
+    def test_automatic_rollback(self):
+        for fail in ("proxy", "open", "local", "public"):
+            for previous in (STALE, OLD):
+                with self.subTest(fail=fail, previous=previous):
+                    self.exercise(previous, fail)
 
 
 if __name__ == "__main__":
