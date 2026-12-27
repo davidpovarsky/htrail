@@ -43,6 +43,6 @@
 "lock.held" = "Filtering is locked. Unlock it first.";
 "lock.short" = "The code must have 4 to 64 characters.";
 "lock.wrong" = "The code is wrong.";
-"lock.wait" = "Too many attempts. Try again later.";
+"lock.wait" = "Too many attempts. Try again later, in an hour at most.";
 "lock.notReady" = "Filtering can be locked only once it is connected and approved.";
 "lock.storage" = "The lock cannot be read or saved right now. You can try again.";
