@@ -43,7 +43,8 @@ KNOWN_SECONDS = 3600.0
 STYLE_TEXT = (
     "video:not([data-pureline-clear]){filter:blur(var(--pureline-blur,64px)) "
     "saturate(.7) brightness(.85)!important;clip-path:inset(0)!important}"
-    'img:is([src^="data:" i],[src^="blob:" i],[srcset*="data:" i],[srcset*="blob:" i])'
+    # The second kind: a hidden picture that a file is just replacing (see handOver).
+    'img[data-pureline-waiting],img:is([src^="data:" i],[src^="blob:" i],[srcset*="data:" i],[srcset*="blob:" i])'
     # A flat light grey, not a blur: sixty blurred thumbnails made a page stutter.
     ":not([data-pureline-picture]){filter:contrast(0) opacity(.18)!important}"
     "[data-pureline-background]{background-image:none!important}"

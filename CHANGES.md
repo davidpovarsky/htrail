@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (NOT live)
+
+- **Changed:** the proxy checks the app choice before counting refusals. It keeps the anonymous counters and
+  the five-drop rule for eligible hosts. The catalog rejects system entries, including app installation.
+- **Why:** repeated drops must never open a blocked app, and a blocked default must never disable system services.
+- **Tests:** `AppChoices` in `server/pureline-smart-compat/test_tls_catalog.py` checks both defaults, explicit
+  blocks, previously learned exceptions and system routes.
+
 ## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
 
 Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pureline-devices-join/`.
@@ -26,6 +34,38 @@ Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pu
   `test_tls_catalog` covers reviewed rules, system services, binding, cache and streams. `test_app_connections`
   checks two defaults in one family, manager precedence, resets, disconnects, mail and levels.
   `test_app_release` checks the public block, mismatched components and credential-free release probes.
+
+## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (NOT live)
+
+Area: `server/pureline-video/image_guard.js`, `video_addon.py`.
+
+- **Was:** Google writes its first 12 pictures into the page and then replaces each with a file. The hiding rule covers
+  only pictures written into the page, so it ended at the replacement, while the browser still painted the old picture.
+  Seen in Safari on an iPad simulator with a file that arrives late.
+- **Changed:** a hidden picture that a file replaces keeps the grey (`data-pureline-waiting`) until the file is loaded,
+  decoded, and still the one the page asks for.
+- **Must not break:**
+  - The mark is set by the page's observer, before the next paint. Setting it later shows the picture again.
+  - A file that fails to load removes the mark, so nothing stays grey for ever.
+- **Tests:** `handover` and `handover-missing` in `server/pureline-video/e2e_images.py`. Both look at the pixels.
+
+## 2026-12-27: Apps that refuse our certificate were not recognised: TestFlight and Gemini (NOT live)
+
+Area: `server/pureline-smart-compat/tls_compatibility.py`, `tls-compatibility.json`, `network_policy.py`.
+
+- **Was:** an app that only drops the connection was ignored for a day if anything on the device, such as Safari, had
+  opened the same address. TestFlight's addresses were not listed at all. In the minute TestFlight failed the server
+  counted 37 dropped connections and opened none of them. The exact addresses are not known, because none are recorded.
+- **Changed:** for one exactly named app address, 5 drops in a row within two minutes count, also after an earlier
+  success. TestFlight and app installation pass unopened, and the rest of Apple's store passes after the app refuses.
+  The anonymous counters now say why a refusal opened nothing, and whether it was Apple, Google or another company.
+- **Why:** Apple's list for networks says that its services fail when inspected. Our owner saw both failures.
+- **Must not break:**
+  - A whole family of addresses, which may carry pictures, still never opens by drops after a success.
+  - Store pictures, film previews and iCloud photos stay filtered.
+  - The counters never hold a host name.
+- **Tests:** `test_testflight_and_the_app_store_can_install`, `test_an_app_is_recognised_although_the_browser_opened_the_same_address`,
+  `test_a_working_browser_that_drops_spare_connections_opens_nothing`, `test_refusals_are_counted_without_host_names`.
 
 ## 2026-12-26: Devices divided between several proxy processes (NOT live)
 
