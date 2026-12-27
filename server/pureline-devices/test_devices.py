@@ -290,6 +290,8 @@ class ServiceTest(Case):
                     {"choice": "open", "device": b["device"]}):
             self.assertEqual(self.call("PUT", path, bad, a["token"])[0], 400)
         self.assertEqual(app(a), {"id": "telegram", "name": {"he": "טלגרם", "en": "Telegram"},
+                                  "android": ["org.telegram.messenger", "org.thunderdog.challegram"],
+                                  "ios": ["ph.telegra.Telegraph"],
                                   "group": "messaging", "managed": False, "choice": None})
         self.assertEqual(put("open")[0], 200)
         self.assertEqual(app(a)["choice"], "open")
