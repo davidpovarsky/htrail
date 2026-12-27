@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Close UDP on transport selection failures (NOT live)
+
+- **Was** mitmproxy continued after an addon exception with a partially selected layer, including raw UDP.
+- **Changed** `server/pureline-smart-compat/network_policy.py` installs a denying layer before reporting an
+  interrupted UDP selection, including failure to create the QUIC refusal layer.
+- **Must not break** no origin open or forwarding on failure. Preserve normal DNS, TCP and QUIC selection.
+- **Tests** `test_quic_policy.py` interrupts raw selection and refusal setup, then runs the built-in selector.
+
 ## 2026-12-27 — Judge the pictures of QuickTime movies (NOT live)
 
 - **Was** every QuickTime movie, such as a .mov from an iPhone, passed the app video gate without a single check.

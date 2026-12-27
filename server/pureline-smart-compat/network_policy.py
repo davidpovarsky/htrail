@@ -168,6 +168,16 @@ class PurelineNetworkPolicy:
             self._mark_policy("approved_mail_passthrough")
 
     def next_layer(self, nextlayer):
+        try:
+            self._select_layer(nextlayer)
+        except Exception:
+            if nextlayer.context.client.transport_protocol != "udp":
+                raise
+            # mitmproxy continues after addon errors, even with a partially selected raw layer.
+            nextlayer.layer = DeniedDatagramLayer(nextlayer.context)
+            self._mark_policy("datagram_selection_failed_denied", transport="udp")
+
+    def _select_layer(self, nextlayer):
         # ScriptLoader precedes the built-in NextLayer in 12.2.3. Evaluate the
         # reviewed TLS compatibility policy for initial TCP/443 TLS ClientHello
         # traffic before delegating to NextLayer for standard protocol selection.
