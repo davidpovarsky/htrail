@@ -243,6 +243,23 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.tls.decision(context(), "x.openai.com"), "deny")
 
 
+class PublicBindings(unittest.TestCase):
+    def test_nonpublic_addresses_cannot_grant_tls_passthrough(self):
+        tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", resolver=lambda h: {IP})
+        host = "x.openai.com"
+        tls.observe(host, [IP])
+        for address in ("fec0::1", "::ffff:100.64.0.1", "::ffff:224.0.0.1",
+                        "::ffff:127.0.0.1", "100.64.0.1", "fd00::1"):
+            with self.subTest(address=address):
+                tls.observe(host, [address])
+                self.assertEqual(tls.decision(context(address), host), "deny")
+                connected = context(IP)
+                connected.server.peername = (address, 443)
+                self.assertEqual(tls.decision(connected, host), "deny")
+        self.assertEqual(tls.decision(context(IP), host), "opaque")
+        self.assertEqual(tls.bound_addresses(host), {tc.public_ip(IP)})
+
+
 class ApplePrivateRoot(unittest.TestCase):
     def setUp(self):
         self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", resolver=lambda h: {IP},

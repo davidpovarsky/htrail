@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep nonpublic destinations out of TLS exceptions (not live)
+
+- Python 3.12 reported site-local IPv6 and mapped shared or multicast IPv4 destinations as global. A matching DNS answer could then allow uninspected TLS.
+- Check the mapped destination's own flags and exclude site-local IPv6. Retain the original address for exact DNS and peer matching.
+- Preserve public bindings and Apple's existing exception. `PublicBindings` in `test_tls_catalog.py` checks destinations, peers and retained DNS answers.
+
 ## 2026-12-27 — Check mislabeled image requests and non-redirect bodies (not live)
 
 - A browser image request labeled as text could stream immediately. Untyped pictures on responses such as 203 or 302 without Location skipped signature detection.

@@ -128,7 +128,11 @@ def company(host):
 def public_ip(value):
     try:
         ip = ipaddress.ip_address(value)
-        return ip if ip.is_global and not ip.is_multicast and not ip.is_unspecified else None
+        # Some Python versions mark site-local and mapped nonpublic addresses as global.
+        if ip.version == 6 and ip.is_site_local:
+            return None
+        target = (ip.ipv4_mapped or ip) if ip.version == 6 else ip
+        return ip if target.is_global and not target.is_multicast and not target.is_unspecified else None
     except (ValueError, TypeError):
         return None
 
