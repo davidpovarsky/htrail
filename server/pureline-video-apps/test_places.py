@@ -263,3 +263,45 @@ def test_short_fragment_header_stays_retryable():
         assert "file" not in gate.parts
 
     asyncio.run(run())
+
+
+def sidx(count, nested=False):
+    row = ((1000 | (1 << 31 if nested else 0)).to_bytes(4, "big")) + bytes(8)
+    body = bytes(12) + bytes(8) + bytes(2) + count.to_bytes(2, "big") + row * count
+    return (len(body) + 8).to_bytes(4, "big") + b"sidx" + body
+
+
+@pytest.mark.parametrize("before", [0, 70_000])
+@pytest.mark.parametrize("count", [3, 5458, 5459, 20_000])
+def test_long_lists_are_read_in_full(count, before):
+    """A list over 64 KB was taken for a cut one, so videos of an hour and a half never played."""
+    free = before.to_bytes(4, "big") + b"free" + bytes(before - 8) if before else b""
+    file = free + sidx(count) + bytes(64)
+    first = len(free) + len(sidx(count))
+
+    async def run():
+        gate, cut = gateway.Gateway(None, "test"), [True]
+
+        async def part(address, headers, a, b, *, eof_ok=False):
+            return (file[:first - 1] if cut[0] else file)[a:b + 1]
+        gate.part = part
+        await gate.fragments("file", {}, 0)
+        assert "file" not in gate.parts  # a cut list is never final
+        cut[0] = False
+        await gate.fragments("file", {}, 0)
+        assert len(gate.parts["file"]) == count
+        assert gate.parts["file"][0] == (first, first + 999)
+        assert gate.parts["file"][-1] == (first + 1000 * (count - 1), first + 1000 * count - 1)
+    asyncio.run(run())
+
+
+def test_list_of_lists_counts_as_no_list():
+    async def run():
+        gate = gateway.Gateway(None, "test")
+
+        async def part(address, headers, a, b, *, eof_ok=False):
+            return (sidx(3, nested=True) + bytes(64))[a:b + 1]
+        gate.part = part
+        await gate.fragments("file", {}, 0)
+        assert gate.parts["file"] == ()
+    asyncio.run(run())

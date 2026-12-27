@@ -335,22 +335,41 @@ class Gateway:
 
     async def fragments(self, address, headers, at):
         """Players may ask for any part of a fragmented file; its own list says where parts start."""
-        # indexed() treats even an empty entry as final. Never publish a pending read.
-        parts = ()
+        # indexed() treats even an empty entry as final. Never publish a pending or cut read.
         try:
-            head = await self.part(address, headers, at, at + 65535, eof_ok=True)
+            parts = await self.listed(address, headers, at)
         except Unsupported:
             return
-        inner = 0
-        while (found := mp4_index.box(head, inner, len(head))) and found[2] and found[0] != b"moof":
-            if found[0] == b"sidx":
-                if found[2] > len(head):
-                    return
-                parts = mp4_index.read_sidx(head, found[1], found[2], at + found[2])
-                break
-            inner = found[2]
-        if found is not None or inner == len(head):  # retry a truncated box header
+        if parts is not None:
             self.remember(self.parts, address, parts, 200)
+
+    async def listed(self, address, headers, at):
+        """Places of the fragments, () when the file has no usable list, None when the answer was cut."""
+        for _ in range(12):
+            head, inner = await self.part(address, headers, at, at + 65535, eof_ok=True), 0
+            while (found := mp4_index.box(head, inner, len(head))):
+                kind, body, stop = found
+                if stop is None or kind == b"moof":
+                    return ()
+                if kind == b"sidx":
+                    if stop - inner > INDEX:
+                        return None
+                    data = head[inner:stop]
+                    if stop > len(head):  # hours of video: the list itself is longer than one probe
+                        data = await self.part(address, headers, at + inner, at + stop - 1)
+                    if len(data) != stop - inner:
+                        return None
+                    try:
+                        return mp4_index.read_sidx(data, body - inner, stop - inner, at + stop)
+                    except Unsupported:
+                        return ()  # read in full, but it lists other lists: the same as a file without one
+                inner = stop
+            if inner == len(head):
+                return ()
+            if inner < len(head):
+                return None  # a truncated box header is retried
+            at += inner  # a box longer than the probe stands before the list
+        return None
 
     def start_of(self, address):
         """The header file of a segment, when a playlist or manifest named it."""

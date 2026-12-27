@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Read long fragment lists in full (NOT live)
+
+- **Was** the fix for cut index reads took every list over 64 KB for a cut one and refused it each time, so fragmented
+  videos of about an hour and a half and more stopped playing. A large box before the list, or a list of lists, did the same.
+- **Changed** fetch the whole declared list, up to the 32 MB limit of the movie header, and step over large boxes before it.
+  A list of lists that was read in full counts as no list, as on v22 after the first request.
+- **Why** only a cut answer must stay unpublished. A long one is complete.
+- **Must not break** a list that arrives short is never final and is asked for again.
+- **Tests** lists of 3, 5,458, 5,459 and 20,000 parts, with and without a 70 KB box before them, cut once and then whole.
+
 ## 2026-12-27 — Test the video switch from the live accounts release (NOT live)
 
 - **Was** the switch tests still built v21, so they stopped before exercising the v22-accounts to v23-video switch.
