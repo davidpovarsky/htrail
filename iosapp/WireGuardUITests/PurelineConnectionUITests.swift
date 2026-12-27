@@ -6,11 +6,12 @@ import XCTest
 class PurelineDevicePagesTestCase: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    func launch(_ state: String, hebrew: Bool = true, largeText: Bool = false) -> XCUIApplication {
+    func launch(_ state: String, hebrew: Bool = true, largeText: Bool = false, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-purelineConnectionPreview", state, "-purelinePreviewMode", "remote",
                                "-AppleLanguages", hebrew ? "(he)" : "(en)", "-AppleLocale", hebrew ? "he_IL" : "en_US"]
         if largeText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+        app.launchArguments += extra
         app.launch()
         let status = app.staticTexts["pureline.device.status"]
         let home = app.staticTexts["pureline.home.status"]
@@ -129,6 +130,67 @@ final class PurelineConnectionUITests: PurelineDevicePagesTestCase {
         open("pureline.help.technical", in: app)
         XCTAssertFalse(app.staticTexts["איפה התמונות נבדקות"].exists)
         capture(app, "technical-large-text")
+    }
+}
+
+/// The filtering code, on a device that joined with a code. The preview keeps the lock in memory and starts with the code 2468.
+final class PurelineLockUITests: PurelineDevicePagesTestCase {
+    private let joined = ["-purelinePreviewLevel", "high"]
+
+    func testLockingLeavesOnlyTheCode() {
+        let app = launch("connected", extra: joined)
+        defer { app.terminate() }
+        let lock = app.buttons["pureline.device.lock"]
+        reach(lock, in: app)
+        lock.tap()
+        let code = app.secureTextFields["pureline.lock.code"], again = app.secureTextFields["pureline.lock.again"]
+        let action = app.buttons["pureline.lock.action"]
+        XCTAssertTrue(code.waitForExistence(timeout: 5))
+        capture(app, "lock")
+        XCTAssertFalse(action.isEnabled)
+        code.tap(); code.typeText("1357")
+        again.tap(); again.typeText("1358")
+        XCTAssertTrue(app.staticTexts["pureline.lock.problem"].waitForExistence(timeout: 5))
+        XCTAssertFalse(action.isEnabled)
+        capture(app, "lock-mismatch")
+        again.typeText(XCUIKeyboardKey.delete.rawValue + "7")
+        XCTAssertTrue(action.isEnabled)
+        action.tap()
+        XCTAssertTrue(code.waitForNonExistence(timeout: 10))
+        assertLocked(app)
+    }
+
+    func testOnlyTheRightCodeOpens() {
+        let app = launch("connected", extra: joined + ["-purelinePreviewLocked", "YES"])
+        defer { app.terminate() }
+        assertLocked(app)
+        capture(app, "locked")
+        let unlock = app.buttons["pureline.device.unlock"]
+        reach(unlock, in: app)
+        unlock.tap()
+        let code = app.secureTextFields["pureline.lock.code"], action = app.buttons["pureline.lock.action"]
+        XCTAssertTrue(code.waitForExistence(timeout: 5))
+        capture(app, "unlock")
+        code.tap(); code.typeText("1111")
+        action.tap()
+        let problem = app.staticTexts["pureline.lock.problem"]
+        XCTAssertTrue(problem.waitForExistence(timeout: 10))
+        XCTAssertEqual(problem.label, "הקוד לא נכון.")
+        capture(app, "unlock-wrong")
+        code.tap(); code.typeText("2468")
+        action.tap()
+        XCTAssertTrue(code.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["pureline.device.toggle"].waitForExistence(timeout: 5))
+        reach(app.buttons["pureline.device.lock"], in: app)
+        capture(app, "unlocked")
+    }
+
+    /// Nothing that turns filtering off, removes the device or changes the connection may stay on the page.
+    private func assertLocked(_ app: XCUIApplication) {
+        XCTAssertTrue(app.buttons["pureline.device.unlock"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.swipeUp() }
+        for id in ["toggle", "lock", "leave", "settings", "apps"] { XCTAssertFalse(app.buttons["pureline.device." + id].exists, id) }
+        for _ in 0..<4 { app.swipeDown() }
     }
 }
 

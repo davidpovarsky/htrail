@@ -34,7 +34,7 @@ jobs:
           result=0
           xcodebuild test-without-building -project PurelineWireGuardValidation.xcodeproj -scheme PurelineWireGuardUI -derivedDataPath "$RUNNER_TEMP/DD" \
             -destination "id=$DEVICE" -resultBundlePath "$RUNNER_TEMP/r.xcresult" \
-            -only-testing:PurelineWireGuardTests -only-testing:PurelineWireGuardUITests/PurelineUnfilteredAppsUITests >test.txt 2>&1 || result=$?
+            -only-testing:PurelineWireGuardTests -only-testing:PurelineWireGuardUITests/PurelineLockUITests -only-testing:PurelineWireGuardUITests/PurelineUnfilteredAppsUITests >test.txt 2>&1 || result=$?
           grep -E "error:|failed|Executed|crash" test.txt | head -60
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/r.xcresult" --output-path "$RUNNER_TEMP/pictures" || true
           exit $result

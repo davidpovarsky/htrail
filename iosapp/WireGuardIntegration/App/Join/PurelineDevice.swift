@@ -90,6 +90,17 @@ struct PurelineKeychainMembership: PurelineMembershipStoring {
     }
 }
 
+#if DEBUG && os(iOS)
+private final class PurelinePreviewMembership: PurelineMembershipStoring {
+    private var member: PurelineMembership?
+    private var lock: PurelineCodeLock?
+    func load() -> PurelineMembership? { member }
+    func save(_ value: PurelineMembership?) { member = value }
+    func loadLock() -> PurelineCodeLock? { lock }
+    func saveLock(_ lock: PurelineCodeLock?) { self.lock = lock }
+}
+#endif
+
 @MainActor @Observable
 final class PurelineDevice {
     private(set) var membership: PurelineMembership?
@@ -102,13 +113,18 @@ final class PurelineDevice {
 
     #if os(iOS)
     static let shared: PurelineDevice = {
-        let device = PurelineDevice(coordinator: PurelineVPNCoordinator())
+        let coordinator = PurelineVPNCoordinator()
         #if DEBUG
+        // A preview may not read or change what this device really remembers.
+        let preview = coordinator.previewName != nil
+        let device = PurelineDevice(coordinator: coordinator, store: preview ? PurelinePreviewMembership() : PurelineKeychainMembership())
         let settings = UserDefaults.standard
-        if device.coordinator.previewName != nil {
+        if preview {
             device.preview(level: settings.string(forKey: "purelinePreviewLevel"), trusted: !settings.bool(forKey: "purelinePreviewUntrusted"),
                            locked: settings.bool(forKey: "purelinePreviewLocked"))
         }
+        #else
+        let device = PurelineDevice(coordinator: coordinator)
         #endif
         return device
     }()

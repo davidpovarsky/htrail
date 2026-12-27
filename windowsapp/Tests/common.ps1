@@ -30,7 +30,9 @@ function TunnelProcess { (Get-CimInstance Win32_Service -Filter "Name='WireGuard
 function ServicePath { (Get-CimInstance Win32_Service -Filter "Name='PurelineService'").PathName }
 # What a connection on the ordinary network card gets: 'open', 'blocked' (by the firewall, at once), 'silent', or another error.
 function Beside([string] $Address, [int] $Port) {
-    $card = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.InterfaceAlias -ne 'Pureline' })[0]
+    # Not Get-NetIPConfiguration: it fails altogether when one card of the machine is listed twice.
+    $card = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Where-Object InterfaceAlias -ne 'Pureline' | Sort-Object RouteMetric | Select-Object -First 1
+    if (-not $card) { throw 'No ordinary network card with a way out.' }
     $socket = [Net.Sockets.Socket]::new('InterNetwork', 'Stream', 'Tcp')
     $socket.SetSocketOption('IP', 31, [Net.IPAddress]::HostToNetworkOrder([int]$card.InterfaceIndex))
     try { if ($socket.ConnectAsync($Address, $Port).Wait(3000)) { 'open' } else { 'silent' } }
