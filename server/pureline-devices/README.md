@@ -40,9 +40,10 @@ Back up both while writes are paused. The proxy only needs the registry.
 ### Enable on an authorized release
 
 1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
-   `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
+   `accounts.py`, `account_http.py`, `provider.py` and all ten files in `site/` beside `service.py`.
    The switch from `20261227-v24-muse` to `20261227-v26-family` preserves the installed mode.
-   With invited sign-in already enabled, keep the existing options and accounts block.
+   With invited sign-in already enabled, keep the existing options, including `--signups invited`.
+   Activation selects the accounts block from the new release so the approval page and ticket routes match.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
    run `python3 server.py owner-register-pureline https://pureline-130-110-238-163.nip.io/account/callback`.
@@ -109,7 +110,7 @@ Accounts allow 12 people and 30 devices, checked again when a device enrolls.
 Only the command line can select an active family as owner. Selecting another replaces the mark.
 `owner none` removes it. Disabling or closing the family clears the mark, even if the family reopens.
 
-In invited mode a waiting sign-in redirects to `/?error=not_invited` or `/connect?error=not_invited` and
+In invited mode a waiting sign-in redirects to `/?error=not_invited`, `/connect?error=not_invited` or `/app?error=not_invited` and
 sets the ten-minute cookie `__Host-pureline-request=4821`, which only the page reads. The number is not in
 the address, where a link could make somebody pass on another person's number. The four-digit number identifies a request for discussion
 and grants no access. Verify the applicant independently. Repeat sign-ins keep the number and time.
@@ -161,9 +162,44 @@ The service discards the access token after verifying the identity. There is no 
 `GET /account/signin` starts a ten-minute browser-bound login. The callback consumes the state
 before contacting iTorah. Both cookies use `__Host-`, Path=/, Secure, HttpOnly and SameSite=Lax.
 The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute session at
-`/connect` instead. A new login replaces the browser's current session. Neither lifetime slides.
-The join service accepts account cookies only. Every change needs the exact public Origin and
-`Content-Type: application/json`, including DELETE. Times are Unix seconds.
+`/connect` instead. A new website or connection login replaces that browser session. Neither lifetime slides.
+Cookie changes require the exact public Origin. All changes require `Content-Type: application/json`,
+including DELETE. Times are Unix seconds.
+
+For app sign-in, ticket exchange, bearer headers and per-person app choices see
+[the app contract](../../docs/PLATFORM_APPS.md#family-management-in-the-app-not-live).
+Version 2 reserves `for=app` for the parent's device (30 days). On a child's device use only
+`for=app-once` (600 seconds). All lifetimes and freshness start at the provider callback.
+The separate `__Host-pureline-app` handoff cookie lasts ten minutes and leaves the website signed in.
+GET `/v1/account/ticket` reports the kind, seconds of app access left and a public 43-character
+`handoff` name derived from the cookie with a separate digest prefix. Send exactly
+`{"handoff":"…"}` from that display on POST for a single-use ticket or DELETE to cancel.
+Success clears that cookie. Bad fields give 400 `bad_request`. A stale button with a newer
+cookie gets 409 `changed` and leaves that sign-in intact. Ask again. A ticket lasts at most
+60 seconds and cannot extend the session. POST `/v1/account/token` exchanges ticket and verifier.
+Only `app-once` requires the enrolled device token as `device`. Exchange checks ownership in
+the same transaction. A wrong verifier or unrelated device spends the ticket.
+
+The new `app_pending` and `app_sessions` tables leave the original pending and session layouts intact.
+Each handoff cookie, ticket and app token has a distinct digest prefix before hashing, so the
+previous release cannot read one as a browser cookie. Its sign-out everywhere and disable commands
+still clear them. Keep the accounts file through rollback. Restore the matching site and Caddy block.
+
+A scoped session permits only GET the account (one person and one device, no codes), removal of
+that device and sign-out here. Other actions return 403 `not_allowed`. A missing device or one
+that moved to another family returns 404 `not_found` for reads and removal. All management
+sessions report `fresh` seconds left on GET. Like approvals, these actions require a callback
+0 to 600 seconds ago inclusive. Otherwise they return 403 `sign_in_again` without changing anything.
+
+- Change to level `none`, change to `leave=free` or remove a device.
+- Issue a code when either `none` or `free` applies.
+- Change the person's stored app choice to `open` or `null` (no choice).
+
+**A recent sign-in does not prove that the parent is there.** It only proves that this browser was connected recently.
+See [what a recent sign-in proves](../../docs/DECISIONS.md#2026-12-27--what-a-recent-sign-in-proves).
+
+Unchanged settings, `block` and moving from `blocked` to `high` remain available. The
+connection-only browser session omits `fresh` and expires 600 seconds after callback.
 
 - `GET /v1/account` returns people with id, name, level, leave and devices (id, name, platform, joined, ref).
   A device's `ref` names the code it finished joining with, also when that code was made by hand while
@@ -176,11 +212,12 @@ The join service accepts account cookies only. Every change needs the exact publ
   `{"approved":true}`. With `{"approve":false}` it deletes only the request and returns
   `{"approved":false}`. Use the permanent row ID in the path. The number can be reused.
   The owner must have signed in to this ordinary session within 600 seconds, inclusive.
-  An older session gets 403 `{"error":"sign_in_again"}`. Everyone else, including a device session,
+  An older session gets 403 `{"error":"sign_in_again"}`. Other callers, except scoped tokens,
   gets 404 `{"error":"not_found"}`, as does a missing, answered or expired ID.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high` with `leave` set to `approval`.
-- `PUT /v1/account/people/1` with only `{"leave":"free"}` or `{"leave":"approval"}` changes the rule for
-  that person's devices immediately and returns 200 with `{}`. Only an ordinary session of that family can change it.
+- `PUT /v1/account/people/1` sets either `leave` or `level`. Ordinary family cookies and app sessions
+  can also GET `/v1/account/people/1/apps` and PUT `/v1/account/people/1/apps/telegram`.
+  Device sessions cannot read or change these choices.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
   non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
   used, expired or failed on the way. Count down from `left`, not by the visitor's clock.
@@ -189,11 +226,18 @@ The join service accepts account cookies only. Every change needs the exact publ
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
 
-One process limits sign-in starts to 12 per address and 120 total per minute, code requests
-to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
+One process limits sign-in starts, ticket creation and live ticket exchanges each to 12 per address
+and 120 total per minute. Only a matching live handoff counts toward ticket creation. Missing
+or expired handoffs and invalid ticket guesses use a separate 12 per address, tracking up to
+256 addresses. Excess calls return 429 `slow_down`. Code requests allow 30 and 600 respectively.
+Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
 
-The join listener allows 16 request threads. When 12 are busy, only complete device
-requests can start another thread. Up to 32 sockets can wait for more data or a device
+The join listener allows 16 request threads. With accounts enabled, after ten are busy only
+complete device or selected family requests can start (account GET, person PUT, current
+session DELETE, app page and script, tickets, token and per-person app routes). At most two
+family requests can probe the proxy at once. Others wait up to 250 ms for a place before
+getting 503 `unavailable`. The final four slots
+always belong to device requests. Up to 32 sockets can wait for more data or a device
 slot. When that queue is full, an unfinished request makes room for a new one that may be a
 device. A complete device request is never dropped for a newcomer. Excess visitors can be
 disconnected. The ten-second receive deadline starts at
@@ -227,8 +271,9 @@ For approval walks, start the trial with `--identity PATH`. Put `owner` or `stra
 before each sign-in. Use separate browser contexts to keep the owner signed in while the stranger
 applies and signs in again after approval. Keep the default trial mode for the existing walks.
 
-Run `python3 -B -m unittest test_accounts` with commits `38ae8e5` and `e56239b` available locally.
-For switch tests, set `LIVE_COMMIT` in `test_app_release.py` to the commit serving `PREVIOUS`.
+Run `python3 -B -m unittest test_accounts` with commits `38ae8e5`, `e56239b` and `104912a` available locally.
+For switch tests, set `LIVE_COMMIT` in `test_app_release.py` to the commit serving `PREVIOUS` (here `cbc7861`).
+Put Caddy on `PATH` for the loopback ticket test (tested with 2.10.2).
 
 For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
 `server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips
@@ -243,13 +288,20 @@ ITORAH_CHECKOUT=~/projects/pureline-accounts/itorah-signin python3 -B -m unittes
 
 Keep `release_names.py` and `release_ops.py` beside the release tools. Use the rendered files from staging.
 For an accounts release, include `server/pureline-devices/site.sha256` in the source archive.
-It pins the eight pages and assets and both Caddy blocks. Regenerate it only after reviewing changes
+It pins the ten pages and assets and both Caddy blocks. Regenerate it only after reviewing changes
 to those files, from the root of a clean checkout of the reviewed source commit.
 
 ```sh
 ( cd server/pureline-devices && sha256sum site/* &&
   cd ../../deploy/pureline-devices-join && sha256sum Caddyfile*.block ) > server/pureline-devices/site.sha256
 ```
+
+Before activation (which can return automatically) and before a manual return,
+[list unfiltered person IDs and notify the owner](#returning-family-management-to-v24-muse).
+
+**Required before every switch:** save a copy of the whole shared Caddyfile and its SHA-256 on another machine that may
+hold the other sites' settings, and note the time. After any interrupted return, also one that reports success, compare
+the whole live file with that copy and account for every difference before calling the return finished.
 
 From the smart-compat tools directory, run as root in a dedicated transient unit so a killed switch takes its helpers with it.
 
@@ -265,10 +317,6 @@ the proxy against the staged engine, then runs the release's `open_choices.py`. 
 Loopback and public HTTPS must return 401 for unauthenticated app requests and the service's
 400 `bad_public_key` for an invalid enrollment. Recheck with
 `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
-
-**Required before every switch:** save a copy of the whole shared Caddyfile and its SHA-256 on another machine that may
-hold the other sites' settings, and note the time. After any interrupted return, also one that reports success, compare
-the whole live file with that copy and account for every difference before calling the return finished.
 
 Before the first stop, allow up to 65 seconds for a test picture through the running relay and a gate check.
 A failed warm-up leaves services running. From the first stop the worst-case wait budget is **600 seconds**.
@@ -336,6 +384,46 @@ of the image workers and relay. All three release checks still require full prox
 An absent, stale or mismatched proxy hides the routes with 404 and rejects capable enrollment with 503
 before consuming a code. A regular device read or removal still works.
 
+## Returning family management to v24-muse
+
+Return only to `20261227-v24-muse` (`cbc7861`). Never use `5e83032` as a base or return target.
+That draft gives a one-device token access to the whole family. Keep both databases and restore
+the matching join service, site and Caddy block together using the switch procedure above.
+
+**Anyone at `none` stays unfiltered. The parent cannot change that level in v24-muse.**
+Before returning, run this read-only query on the retained registry. It prints only person IDs,
+including people without devices. Tell the owner which IDs will stay unfiltered. Never report names.
+
+```sh
+python3 -B - <<'PYTHON'
+import sqlite3
+db = sqlite3.connect("file:/srv/pureline-poc/devices/devices.sqlite3?mode=ro", uri=True)
+for (person_id,) in db.execute("SELECT id FROM people WHERE level='none' ORDER BY id"):
+    print(person_id)
+db.close()
+PYTHON
+```
+
+Ask the owner which IDs should return to filtering. Leave the others unchanged. For each approved
+ID, run the following from the active release directory, replacing `PERSON_ID` with the number.
+Rerun the read-only query to verify the change. After an automatic return, repeat the check and
+notify the owner of any changes.
+
+```sh
+python3 -B manage.py /srv/pureline-poc/devices/devices.sqlite3 level PERSON_ID high
+```
+
+V24-muse still serves browser sessions, people, devices and unused codes. It reads waiting
+requests by ID and ignores their numbers and timestamps. It ignores the owner mark, leave
+rules and connection history, so even supervised devices can leave. It leaves `app_pending`
+and `app_sessions` unread. Neither bearer headers nor browser cookies grant access with an app
+token. Expiration, account disablement or signing out everywhere can still delete the underlying
+sessions and their linked grants.
+
+V26-family keeps the old browser sessions, numbers any waiting requests added during the return
+and reads the saved leave rules again. It resumes only unexpired, unrevoked app sessions with
+their original scope. A one-device session still sees only its own device and no join codes.
+
 ## Rolling back to v16
 
 **V16 does not enforce app blocks, including manager blocks and blocked defaults.** Stop offering the feature.
@@ -372,10 +460,10 @@ GPU is shared with the live service: `python3 -B check_images.py RELEASE_DIR WG 
 ## Upgrading device removal (NOT live)
 
 The first upgrade keeps existing people `free` and treats existing devices as connected. Mark supervised
-people explicitly. Both changes commit together. Keep registry version 1 for the proxy and v21 rollback.
-To return to `e56239b`, restore its join service, website and accounts Caddy block. Keep both databases.
-Like v21, it allows self-removal and cannot track handshakes. On upgrade again, the saved rules still apply
-and devices added during rollback count as connected.
+people explicitly. Both changes commit together. Keep registry version 1 for the proxy and v24-muse.
+Follow the [family return steps](#returning-family-management-to-v24-muse) above. V24-muse allows
+self-removal and cannot track handshakes. On upgrade again, the saved rules still apply and devices
+added during rollback count as connected.
 
 The service remembers handshakes every minute and at DELETE. A failed join can be undone before the first
 handshake. If WireGuard cannot report the peer, a supervised device cannot remove itself. Run `test_accounts`, `test_devices` and `test_app_release`

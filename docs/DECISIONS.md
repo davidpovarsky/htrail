@@ -662,7 +662,8 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
   With a configured PEM also verify Ed25519. Otherwise verified TLS authenticates the response.
   Reject tokens supplied by browsers or apps and long-lived provider credentials. Pureline
   sessions are local, so provider logout or deletion alone cannot end them.
-- Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
+- **Replaced by [Family management inside Pureline](#family-management-inside-pureline-not-live).**
+  Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
   connection and an ordinary 30-day cookie for family management. A child receives a code or
   QR only. A URL fragment keeps the QR code out of HTTP requests. The app must confirm joining.
 - Attach the registry to the account transaction. Serialize session checks, family ownership,
@@ -718,3 +719,73 @@ A device token used to be enough to leave. The parent now removes a connected su
 from the account. Adults can use `free`. Reject a blanket ban because installed apps use DELETE
 to undo an unfinished join. Remember the first observed handshake across restarts. Keep existing
 people `free` until marked and test migration and rollback with v21 at registry version 1.
+
+## 2026-12-27: Family management inside Pureline (NOT live)
+
+The owner approved managing the family inside the app. This replaces “Reject parent bearer
+sessions in apps” in the earlier parent sign-in decision. A separate private-browser sign-in
+gives the parent 30 days for the family on their own device or ten minutes for one child’s device. The connection-only flow still
+hands out one code. Waiting requests and approvals stay on the owner's website.
+
+The earlier rejection kept a parent's access off a child's device, where a stored session could
+turn filtering off. Its other parts stand: connecting a device still gives only one code, and the
+app must confirm joining. What covers the risk now:
+
+- On a child's device the app keeps nothing. The session lives in memory, for ten minutes at most,
+  opens only that device's page, and ends when the app is left.
+- On a parent's own device the 30-day session is in the keychain and opens only with Face ID or
+  Touch ID, never with the device passcode. A new face or finger makes it unreadable.
+- A session reaches only its own family. It cannot see or answer requests to manage, and closing,
+  disabling or signing out everywhere ends it on the server.
+
+Return to a same-origin page so form-action checks do not block the provider callback.
+Only a one-use ticket goes into the app link. Bind it to the initiating app's verifier because
+another app may receive the link. Reject putting a bearer token in a URL or reusing a browser
+cookie as a bearer. Separate digest prefixes preserve this boundary on rollback. Use the same
+session deletion and registry transactions so sign-out, account closure and filtering still apply.
+
+### Version 2 — one enrolled device and recent sign-in (NOT live)
+
+A short family-wide token would still let a child's device change filtering for everyone.
+Bind `app-once` to the enrolled device at exchange, recheck its family on use and allow only
+viewing it, removing it and signing out here. Reserve `app` for the parent's own device.
+The browser asks before passing a ticket and keeps its family cookie separate.
+
+A stored session alone must not switch off filtering, allow unsupervised removal or remove a
+device. Use the same 600-second inclusive window as approvals, starting at the provider
+callback. Waiting for consent or exchanging a ticket cannot extend it. Check ownership first
+so an expired window reveals nothing about another household. Keep stricter settings and
+unchanged values available throughout a family session.
+
+### Version 2 — confirm the permission shown and protect join codes (NOT live)
+
+A second sign-in in the same browser can replace a one-device permission with family access.
+Require the public name from the displayed handoff on both buttons. A cookie alone cannot say
+which permission the parent saw. On mismatch leave the newer sign-in untouched.
+
+A join code can connect another device without filtering or with free removal. Require a recent
+sign-in for either case and for changing a person's app choice to `open` or clearing it, since
+clearing can restore a device's own exception. Compare the stored person choice so retries
+remain safe. Count from callback even for the ten-minute connection flow. Reject times before it.
+Roll back only to live v23. The earlier draft at `5e83032` gives scoped tokens family access.
+
+### 2026-12-27 — Return target for the combined family release
+
+The v26-family switch supersedes the v23 return above. Restore the live v24-muse release
+(`cbc7861`) with its own join service and Caddy block, retaining both databases. The existing
+release pair pins this target. A second selector could disagree with the saved recovery plan.
+
+### 2026-12-27 — What a recent sign-in proves
+
+Checked against iTorah's live code (`0a6b3ec`) with test accounts. A sign-in at most ten minutes old proves that a
+browser was connected recently. **It does not prove that the parent is there:**
+
+- Within ten minutes of an iTorah sign-in, the same browser signs in to Pureline again with one click and no password.
+- Later iTorah asks again, but Google or GitHub may answer from their own open session without asking the person.
+- Pureline counts from its callback, not from the real sign-in, so the two windows can add up to about twenty minutes.
+- iTorah ignores `prompt=login` and `max_age` and sends no `auth_time`. Its 30-day session outlives signing out here.
+
+A child with the parent's unlocked device, or on a shared family browser, may therefore turn filtering off. The check
+stays because it is stricter than what serves today, where a 30-day website session is enough. It is not the protection
+that version 2 above was meant to give. What should count as proof is the owner's decision and is still open. Until then
+no app with family management goes out.

@@ -4,6 +4,49 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Join app management to v26-family on live v24-muse (NOT live)
+
+- **Was** the reviewed app changes used an older staging script and described a return to v23.
+- **Changed** stage ten site files with both reviewed Caddy blocks and check ticket cancellation through Caddy.
+  Size the interrupted-write fixture from the actual blocks to keep its 4096-byte boundary and torn neighbor.
+  Exercise the signed-in household and both app scopes across a return to `cbc7861` and a second upgrade.
+- **Why** the approval page, join service and public routes must switch together. The previous service ignores
+  app permissions and leave rules but still applies `none`. Report affected person IDs to the owner before returning.
+- **Known limit** a recent sign-in proves only that the browser was connected recently, not that the parent is there.
+  The README, the app contract and `docs/DECISIONS.md` now say so. Do not describe it as proof of the parent.
+- **Must not break** keep both databases, invited sign-in and the v24-muse to v26-family pair. Never use
+  `5e83032` as a base or return target. A one-device session must never grant family access.
+
+## 2026-12-27: Manage the family from the Pureline app (NOT live)
+
+Area: `server/pureline-devices/`, the accounts Caddy block, release staging and the app contract.
+
+- **Was:** family management required the website. The operator alone could change levels and per-person app choices.
+- **Changed (version 2):** the first draft gave a child's device ten minutes of family access and
+  started the clock at exchange. Limit it to that enrolled device and start all clocks at callback.
+  Parents use a separate 30-day family session on their own device. Require a recent sign-in to
+  switch filtering off, allow free removal or remove a device. Share the registry with the website.
+  A separate handoff cookie supports checking, confirming and cancelling without signing out the website.
+  Both buttons now name the permission shown so a second sign-in cannot replace it under an open page.
+  Require recent sign-in for codes at `none` or `free` and changes to app `open` or `null`. Count
+  connection sessions from callback using their ten-minute lifetime. Keep missing handoffs out of
+  the shared approval budget and wait up to 250 ms for a proxy slot during bursts.
+- **Why:** the owner approved management in the app. A short session alone did not protect the rest of
+  the family. Isolate invalid exchanges and bound proxy waits so junk traffic cannot exhaust real
+  exchanges or take device workers. Reserve capacity for family requests and preserve four device slots.
+- **Must not break:** keep approvals on the website, recheck ownership, spend a ticket on bad proof,
+  revoke sessions on closure and keep v23 (`104912a`) able to open both databases. Check levels at
+  rollback because `none` stays unfiltered. Never roll back to `5e83032`, which gives one-device
+  tokens family access. Ship the matching confirmation page with these routes.
+- **Tests:** `test_accounts` covers iTorah, approval and expiry boundaries, scoped access, ownership
+  changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Added stale
+  buttons, strict JSON, 120 anonymous attempts, code and choice freshness, delayed callbacks,
+  reversed clocks and five simultaneous lists. Checked PUT and DELETE bodies through Caddy. Also ran
+  `test_devices`, `test_app_release` and local Caddy. All 23
+  `check_site.cjs` checks passed. They cover the confirmation page with a second sign-in in the same browser,
+  “כניסה מחדש” in the windows that remove a device, allow free removal or give a code, and the website's new
+  “יציאה מכל המכשירים”, which the app points to when it cannot end its own sign-in.
+
 ## 2026-12-27 — Put the family accounts release on top of the live v24-muse (NOT live)
 
 - **Was** the accounts release was prepared as `v24-family` on v23. The Muse fix went live first as v24-muse,

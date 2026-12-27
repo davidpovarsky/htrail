@@ -1,4 +1,4 @@
-"""Release checks use only fake connections here, never the public join address."""
+"""Release checks use test doubles and loopback only, never the public join address."""
 import argparse
 import ast
 import base64
@@ -8,16 +8,20 @@ import io
 import hashlib
 import importlib.util
 from functools import cache
+from http.client import HTTPConnection
 import json
 import os
 import pwd
 import shutil
+import socket
 import sys
 import re
 import runpy
 import sqlite3
 import subprocess
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -42,6 +46,65 @@ LIVE_COMMIT = "cbc7861"
 @cache
 def live(name):
     return subprocess.check_output(["git", "show", f"{LIVE_COMMIT}:{name}"], cwd=SMART, text=True)
+
+
+@contextlib.contextmanager
+def serving(server):
+    with server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield server.server_port
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def local_request(port, method, path, headers=None, body=None):
+    with contextlib.closing(HTTPConnection("127.0.0.1", port, timeout=5)) as conn:
+        conn.request(method, path, body, headers or {})
+        reply = conn.getresponse()
+        data = reply.read()
+        return reply.status, json.loads(data) if reply.headers.get_content_type() == "application/json" else data
+
+
+@contextlib.contextmanager
+def caddy_on_loopback(root, block, port, upstream):
+    origin = f"http://127.0.0.1:{port}"
+    # Only change the two endpoints. Disable the admin listener and configuration persistence.
+    block, count = re.subn(r"^[a-z0-9.-]+ \{$", origin + " {\n\tbind 127.0.0.1", block, count=1, flags=re.M)
+    if count != 1 or block.count("127.0.0.1:18260") != 2:
+        raise ValueError("unexpected staged join endpoints")
+    config = root / "Caddyfile"
+    config.write_text("{\n admin off\n persist_config off\n}\n" +
+                      block.replace("127.0.0.1:18260", f"127.0.0.1:{upstream}"))
+    with subprocess.Popen(["caddy", "run", "--config", config], cwd=root,
+                          env=dict(os.environ, HOME=str(root)), stderr=subprocess.PIPE) as proc:
+        try:
+            deadline = time.monotonic() + 10
+            while proc.poll() is None and time.monotonic() < deadline:
+                try:
+                    with socket.create_connection(("127.0.0.1", port), timeout=1):
+                        break
+                except ConnectionRefusedError:
+                    time.sleep(.05)
+            else:
+                raise RuntimeError(proc.stderr.read().decode() if proc.poll() is not None else "Caddy start timed out")
+            yield
+        finally:
+            proc.terminate()
+            proc.communicate(timeout=10)
+
+
+def app_handoff(store, identity, lifetime):
+    from accounts import secret
+    from provider import challenge
+
+    verifier = secret()
+    pending = store.start(False, challenge(verifier), lifetime)
+    device, proof, lifetime, started = store.consume(*pending)
+    cookie, _ = store.signin(*identity, device, proof=proof, lifetime=lifetime, started=started)
+    return cookie, verifier
 
 
 def installer(folder, caddy, *, previous=False):
@@ -261,11 +324,13 @@ class Opening(unittest.TestCase):
     def test_whole_block_inside_an_interrupted_shared_file(self):
         before, after = map(open_choices.marked, self.caddy_pair())
         site = b'http://127.0.0.1:18786 {\n\trespond "neighbor"\n}\n'
+        # On shrink, the stale tail starts at the neighbor's closing brace, even as routes grow.
+        tail = b"#" + b"X" * (len(after) - len(before) - 4) + b"\n"
         for leading in (False, True):
             first = site.replace(b"18786", b"18785") if leading else b""
-            prefix = first + b"#" + b"x" * (2689 - len(first)) + b"\n"
+            prefix = first + b"#" + b"x" * (4096 - len(after) - len(first) - 2) + b"\n"
             for growing in (True, False):
-                suffix = site if growing else b"#" + b"q" * 150 + b"\n" + site + b"#" + b"X" * 158 + b"\n"
+                suffix = site if growing else b"#" + b"q" * 150 + b"\n" + site + tail
                 old, new = (prefix + block + suffix for block in (before, after))
                 for refreshed in (False, True):
                     with self.subTest(leading=leading, growing=growing, refreshed=refreshed), \
@@ -276,6 +341,7 @@ class Opening(unittest.TestCase):
                         else:
                             release_ops.finish_caddy(root)
                             open_choices.begin_caddy(root, new, old)
+                            self.assertEqual(new[len(old):], b"}\n" + tail)
                             torn = old + new[len(old):]
                         # Even one unexplained byte beyond the marked block must stop the return.
                         path.write_bytes(torn + b"!")
@@ -762,11 +828,15 @@ class Activation(unittest.TestCase):
             store.start(False)
             store.remember_place(*identity)
             person = registry.add_person(customer, "Child")
-            registry.add_person(customer, "Adult")
+            adult = registry.add_person(customer, "Adult")
             code = registry.make_code(person)
             device = registry.enroll(code, base64.b64encode(os.urandom(32)).decode(), "Tablet", "ios", app_choices=True)
             registry.record_joined(device["device"], code)
             registry.make_code(person)
+            code = registry.make_code(adult)
+            free = registry.enroll(code, base64.b64encode(os.urandom(32)).decode(), "Phone", "android")
+            registry.record_joined(free["device"], code)
+            registry.make_code(adult)
             managed, personal = list(app_catalog())[:2]
             registry.set_person_choice(person, managed, "block")
             registry.set_device_choice(device["device"], personal, "open")
@@ -778,7 +848,11 @@ class Activation(unittest.TestCase):
         original = {path: self.database(path) for path in (db, account_db)}
         self.assertNotIn("leave", original[db]["people"])
         self.assertNotIn("number", original[account_db]["waiting"])
+        self.assertNotIn("app_sessions", original[account_db])
+        self.assertNotIn("app_pending", original[account_db])
+        self.assertEqual(len(original[db]["codes"]["code"]), 2)
         upgraded = {}
+        tokens = []
         rules = ["free", "free"]
         state = db.parents[1] / "tls-state"
         state.mkdir(mode=0o700)
@@ -794,8 +868,42 @@ class Activation(unittest.TestCase):
                 expected = families
                 if folder.name == NEW:
                     people = [row | {"leave": rule} for row, rule in zip(families[0][0]["people"], rules, strict=True)]
-                    expected = [({"people": people}, False), families[1]]
+                    expected = [({"people": people, "fresh": 600}, False), families[1]]
                 self.assertEqual([current.request(token, "family") for token in sessions], expected)
+                return expected[0][0]
+
+            def check_http(website, registry, family):
+                devices = service["Devices"](registry, None, "", "")
+                handler = service["handler_for"](devices, website)
+                with serving(service["JoinServer"](("127.0.0.1", 0), handler)) as port:
+                    def get(path, **headers):
+                        return local_request(port, "GET", path, headers)
+
+                    for enrolled, rule in ((device, "approval"), (free, "free")):
+                        row = registry.device_by_token(enrolled["token"])
+                        self.assertEqual(row.get("leave"), rule if folder.name == NEW else None)
+                        self.assertEqual(get("/v1/device", Authorization="Bearer " + enrolled["token"]), (200, row))
+                    if not enabled:
+                        self.assertEqual(get("/v1/account")[0], 404)
+                        return
+                    cookie = sys.modules["account_http"].SESSION + "="
+                    self.assertEqual(get("/v1/account", Cookie=cookie + sessions[0]), (200, family))
+                    for token in tokens:
+                        denied = (401, {"error": "signed_out"})
+                        self.assertEqual(get("/v1/account", Cookie=cookie + token), denied)
+                        reply = get("/v1/account", Authorization="Bearer " + token)
+                        if folder.name == OLD:
+                            # v24 ignores the app tables. Neither digest can authorize a browser session.
+                            self.assertEqual(reply, denied)
+                        elif token == tokens[0]:
+                            self.assertEqual(reply, (200, family))
+                        else:
+                            scoped = family["people"][0] | {"codes": []}
+                            self.assertEqual(reply, (200, {"people": [scoped], "fresh": 600}))
+                    if folder.name == OLD:
+                        headers = {"Cookie": cookie + sessions[0], "Origin": website.public, "Content-Type": "application/json"}
+                        self.assertEqual(local_request(port, "PUT", f"/v1/account/people/{adult}", headers,
+                                                       b'{"level":"high"}'), (404, {"error": "not_found"}))
 
             def parse_only(parser):
                 args = parse(parser, argv)
@@ -809,14 +917,14 @@ class Activation(unittest.TestCase):
                 self.assertEqual(current.path, account_db)
                 self.assertEqual(registry.device_by_token(device["token"])["address"], device["address"])
                 self.assertEqual(registry.apps(device["address"]), choices)
-                check_family(current)
                 if not upgraded:
+                    check_family(current)
                     self.assertEqual(folder.name, NEW)
                     for path, tables in original.items():
                         migrated = self.database(path)
                         for name, columns in tables.items():
                             self.assertEqual({key: migrated[name][key] for key in columns}, columns, name)
-                    self.assertEqual(registry.read("SELECT connected FROM devices"), [(1,)])
+                    self.assertEqual(registry.read("SELECT connected FROM devices"), [(1,), (1,)])
                     number = current.signin(*waiting, False)
                     self.assertIn(number, range(1000, 10000))
                     self.assertEqual(list(current.listing()), listing)
@@ -836,10 +944,27 @@ class Activation(unittest.TestCase):
                     self.assertEqual(requests[1][0], "waiting")
                     self.assertEqual(requests[:1] + requests[2:], listing)
                     listing.insert(1, requests[1])
+                    from accounts import ONCE_SECONDS, SESSION_SECONDS, secret
+                    from provider import challenge
+
+                    for lifetime in (SESSION_SECONDS, ONCE_SECONDS):
+                        cookie, verifier = app_handoff(current, identity, lifetime)
+                        name = current.ticket(cookie, "GET")["handoff"]
+                        ticket = current.ticket(cookie, "POST", name, lambda: None)["ticket"]
+                        body = dict(ticket=ticket, verifier=verifier)
+                        if lifetime == ONCE_SECONDS:
+                            body["device"] = device["token"]
+                        tokens.append(current.exchange(body, lambda: None)["token"])
+                    current.start(False, challenge(secret()), ONCE_SECONDS)
+                    self.assertEqual(current.request(tokens[0], "level", (adult, "none"), bearer=True), ({}, False))
+                    for family, _ in families:
+                        family["people"][1]["level"] = "none"
                     upgraded.update({path: self.database(path) for path in original})
                     saved.update({path: path.read_bytes() for path in upgraded})
                     self.assertEqual(upgraded[account_db]["waiting"]["number"], [number, second])
-                    check_family(current)
+                    self.assertEqual(upgraded[account_db]["app_sessions"]["device"], [None, device["device"]])
+                    self.assertEqual(len(upgraded[account_db]["app_pending"]["state"]), 1)
+                check_http(website, registry, check_family(current))
                 raise StopIteration
 
             with self.release_imports(folder):
@@ -853,6 +978,8 @@ class Activation(unittest.TestCase):
                 levels = sys.modules["registry"].Levels(proxy_db)
                 try:
                     levels.refresh()
+                    self.assertEqual(levels.get(free["address"]), "none")
+                    self.assertEqual(levels.get(device["address"]), "high")
                     self.assertEqual(levels.choices[device["address"]], {managed: "block", personal: "open"})
                     self.assertEqual(levels.undecided[device["address"]], "block")
                 finally:
@@ -961,6 +1088,13 @@ class Activation(unittest.TestCase):
                 self.assertNotEqual(activated, original)
             inode = caddy.stat().st_ino
             previous = "unexpected" if fail == "wrong-release" else OLD
+            if fail in ("draft-proxy", "draft-join"):
+                draft = subprocess.check_output(
+                    ["git", "show", "5e83032:server/pureline-smart-compat/stage_candidate.py"], cwd=SMART, text=True)
+                draft_name = re.search(r'^NAME = "([^"]+)"', draft, re.M)[1]
+                self.assertNotEqual(draft_name, OLD)
+                if fail == "draft-join":
+                    previous = draft_name
             (root / "key").touch()
             (root / "cert").touch()
             account_db = db.with_name("accounts.sqlite3")
@@ -1049,6 +1183,8 @@ class Activation(unittest.TestCase):
             proxy, engine = "pureline-poc.service", "pureline-modal-relay.service"
             units = {proxy: main, engine: relay, gate.name: gate, join.name: join, timer.name: timer, catalog.name: catalog}
             previous_main = template("main", old_id)
+            if fail == "draft-proxy":
+                previous_main = previous_main.replace(OLD, draft_name)
             if fail in ("openings", "refused"):
                 previous_main = previous_main.replace(f"/{fail}.json", "/elsewhere.json")
             main.write_text(previous_main)
@@ -1438,8 +1574,10 @@ class Activation(unittest.TestCase):
             if fail in ("cold", "openings", "refused", "account-block", "registry", "wg", "listen", "pending", "loaded",
                         "process", "override", "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new",
                         "verify-old", "public-before", "docker", "small-disk", "bad-new", "bad-old", "bad-block", "unknown", "unreadable",
-                        "wrong-release"):
-                message = {"unreadable": "cannot read join parser", "small-disk": "MB free"}.get(fail, ".")
+                        "wrong-release", "draft-proxy", "draft-join"):
+                message = {"unreadable": "cannot read join parser", "small-disk": "MB free",
+                           "draft-proxy": f"this release only follows {OLD}",
+                           "draft-join": "unexpected previous join release"}.get(fail, ".")
                 if fail == "small-disk":
                     room = SimpleNamespace(free=release_ops.ROOM - 1)
                     stack.enter_context(patch.object(shutil, "disk_usage", return_value=room))
@@ -1920,6 +2058,9 @@ class Activation(unittest.TestCase):
             receipt = json.loads((back / "activation-receipt.json").read_text())
             self.assertEqual(receipt["state"], "rollback_incomplete" if "resume" in receipt else "rolled_back" if fail else "activated")
             self.assertEqual(receipt["previous_join_release"], previous)
+            plan = json.loads((back / "complete.json").read_text())
+            self.assertEqual(plan["old"], str(older))
+            self.assertEqual(plan["service"], hashlib.sha256(live("server/pureline-devices/service.py").encode()).hexdigest())
             self.assertEqual((back / "original-join.service").read_text(), before)
             assert_set(OLD)
             if preserve:
@@ -2050,6 +2191,79 @@ class Activation(unittest.TestCase):
         for fail in ("bad-new", "bad-old", "bad-block", "unknown", "unreadable", "wrong-release"):
             with self.subTest(fail=fail):
                 self.exercise(fail)
+
+    def test_unsafe_draft_cannot_be_the_base_or_return_release(self):
+        self.assertEqual((LIVE_COMMIT, OLD), ("cbc7861", "20261227-v24-muse"))
+        for fail in ("draft-proxy", "draft-join"):
+            with self.subTest(fail=fail):
+                self.exercise(fail)
+
+    @unittest.skipUnless(shutil.which("caddy"), "put Caddy on PATH for the loopback ticket check")
+    def test_staged_ticket_cancellation_through_caddy(self):
+        # Reuse the staging sandbox so the block, handler and approval page come from one sealed tree.
+        with patch.object(sys, "path", [str(SMART), *sys.path]):
+            from test_stage_candidate import Staging
+        staging = Staging()
+        self.addCleanup(staging.doCleanups)
+        staging.setUp()
+        folder = staging.stage()
+        with self.release_imports(folder):
+            from account_http import APP, Website
+            from accounts import Accounts, ONCE_SECONDS
+            from registry import Registry
+            from service import JoinServer, handler_for
+
+            with socket.socket() as listener:
+                listener.bind(("127.0.0.1", 0))
+                port = listener.getsockname()[1]
+            origin = f"http://127.0.0.1:{port}"
+            root = staging.root
+            store = Accounts(root / "accounts.db", Registry(root / "devices.db"), "open")
+            website = Website(store, origin, None)
+            reached, bodies = [], []
+
+            class Handler(handler_for(None, website)):
+                def body(self, **kwargs):
+                    data = super().body(**kwargs)
+                    bodies.append(data)
+                    return data
+
+                def parse_request(self):
+                    if super().parse_request():
+                        reached.append((self.command, self.path))
+                        return True
+                    return False
+
+            with serving(JoinServer(("127.0.0.1", 0), Handler)) as upstream:
+                unit = f"ExecStart=/usr/bin/python3 -B {folder}/service.py --accounts-db db --public {origin} --client-id id"
+                block = open_choices.block_for(unit).decode()
+                with caddy_on_loopback(root, block, port, upstream):
+                    for path, file in (("/app", "app.html"), ("/app.js", "app.js")):
+                        self.assertEqual(local_request(port, "GET", path), (200, (folder / "site" / file).read_bytes()))
+                    ticket = "/v1/account/ticket"
+                    for method in ("POST", "DELETE"):
+                        cookie, _ = app_handoff(store, ("test", "parent"), ONCE_SECONDS)
+                        headers = {"Cookie": APP + "=" + cookie, "Origin": origin, "Content-Type": "application/json"}
+                        status, info = local_request(port, "GET", ticket, headers)
+                        self.assertEqual(status, 200)
+                        body = json.dumps({"handoff": info["handoff"]}).encode()
+                        reached.clear()
+                        for verb, path in (("PUT", ticket), ("PATCH", ticket), ("HEAD", ticket), ("OPTIONS", ticket),
+                                           ("DELETE", ticket.upper()), ("DELETE", ticket + "/1"),
+                                           ("DELETE", ticket + "/"), ("DELETE", ticket + "?x"),
+                                           ("DELETE", "/v1/account/token"), ("DELETE", "/app"),
+                                           ("DELETE", "/v1/account/people/1"), ("DELETE", "/ticket")):
+                            self.assertEqual(local_request(port, verb, path, headers, body)[0], 404, (verb, path))
+                        self.assertEqual(reached, [])
+                        status, result = local_request(port, method, ticket, headers, body)
+                        self.assertEqual(reached, [(method, ticket)])
+                        self.assertEqual(status, 200)
+                        self.assertEqual(bodies.pop(), {"handoff": info["handoff"]})
+                        if method == "DELETE":
+                            self.assertEqual(result, {"signed_out": True})
+                        else:
+                            self.assertIn("ticket", result)
+                        self.assertEqual(local_request(port, "GET", ticket, headers)[0], 401)
 
     def test_every_activation_and_recovery_operation_fails_once(self):
         table = self.exercise(matrix=(None, None))

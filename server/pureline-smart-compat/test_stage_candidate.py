@@ -24,7 +24,7 @@ import switch_environment
 
 SERVER = Path(__file__).resolve().parents[1]
 MODULES = ("accounts.py", "account_http.py", "provider.py")
-ASSETS = ("index.html", "join.html", "connect.html", "account.css", "account.js", "join.js", "connect.js", "qr.js")
+ASSETS = ("app.html", "app.js", "index.html", "join.html", "connect.html", "account.css", "account.js", "join.js", "connect.js", "qr.js")
 
 
 class Staging(unittest.TestCase):
@@ -256,7 +256,8 @@ class Staging(unittest.TestCase):
         with self.assertRaisesRegex(FileNotFoundError, block.name):
             self.stage()
         block.write_bytes(source)
-        for path, data in ((site / "account.js", b""), (site / "index.html", b"older"), (block, b"")):
+        for path, data in ((site / "app.html", b"older"), (site / "app.js", b"older"),
+                           (site / "account.js", b""), (site / "index.html", b"older"), (block, b"")):
             with self.subTest(changed=path.name):
                 original = path.read_bytes()
                 path.write_bytes(data)
