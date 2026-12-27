@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A child's device cannot leave Pureline by itself (NOT live)
+
+Area: `server/pureline-devices/` (`registry.py`, `service.py`, `tunnel.py`, `manage.py`), `docs/PLATFORM_APPS.md`.
+
+- **Was:** any device could remove itself from the account with its own token, also a child's.
+- **Changed:** each person has a rule, `approval` or `free`. With `approval` the server answers 403 `needs_approval`, and only removal from the
+  account counts as the parent's approval. New people start with `approval`. People who already exist stay `free` until
+  `manage.py leave PERSON approval`. `GET /v1/device` tells the app the rule in `leave`.
+- **Why:** owner's decision that removal needs the parent's password.
+- **Must not break:** an app that could not finish joining may still remove itself, as long as its tunnel never connected. A `free` device leaves
+  also when WireGuard cannot be read. The registry stays at version 1, so v21 can open it after going back. Joining answers as before.
+- **Tests:** `test_devices.py`. `check_devices.py` and `check_live.py` check both rules on a real tunnel; not run yet.
+
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/network_policy.py`.

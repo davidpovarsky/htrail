@@ -23,9 +23,21 @@ class Devices:
         self.endpoint, self.certificate = endpoint, certificate
         self.lock = threading.Lock()
 
-    def sync(self):
+    def sync(self, *, observe=False):
         with self.lock:  # two at once could leave out the newer device
-            self.tunnel.sync(self.registry.peers())
+            try:
+                if observe:
+                    self.registry.observe_handshakes(self.tunnel.handshakes)
+            finally:
+                # A failed read must not keep a peer removed by the manager.
+                self.tunnel.sync(self.registry.peers())
+
+    def leave(self, device):
+        with self.lock:
+            removed = self.registry.observe_handshakes(self.tunnel.handshakes, leaving=device)
+            if removed:
+                self.tunnel.sync(self.registry.peers())
+            return removed
 
     def enroll(self, body):
         if body.get("app_choices") is True and not proxy_ready(choices_only=True):
@@ -78,9 +90,15 @@ def handler_for(devices):
 
         def do_DELETE(self):
             if device := self.device(self.path == "/v1/device"):
-                devices.registry.remove_device(device["device"])
-                devices.sync()
-                self.answer(200, {"removed": True})
+                try:
+                    if devices.leave(device["device"]):
+                        self.answer(200, {"removed": True})
+                    else:
+                        self.answer(403, {"error": "needs_approval"})
+                except Refused:
+                    self.answer(401, {"error": "refused"})
+                except Exception:
+                    self.answer(503, {"error": "unavailable"})
 
         def body(self):
             size = int(self.headers.get("Content-Length", ""))
@@ -143,7 +161,7 @@ def main():
         pause = threading.Event()
         while not pause.wait(60):
             try:
-                devices.sync()
+                devices.sync(observe=True)
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()

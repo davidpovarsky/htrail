@@ -166,11 +166,13 @@ def main(release, wg):
             args += ["-s", code / name]
         proxy = start(S, *args, stderr=(tmp / "proxy.log").open("w"))
 
-        def api(method, path, body=None, token=None):
+        def api(method, path, body=None, token=None, expected=200):
             text = inside(S, "import urllib.request as u,urllib.error\n"
                           "r=u.Request(sys.argv[1],method=sys.argv[2],data=sys.argv[3].encode() or None,headers={'Authorization':'Bearer '+sys.argv[4]})\n"
-                          "print(u.urlopen(r,timeout=8).read().decode())",
-                          f"http://127.0.0.1:{API}{path}", method, json.dumps(body) if body else "", token or "x")
+                          "try: response=u.urlopen(r,timeout=8)\n"
+                          "except urllib.error.HTTPError as e: response=e\n"
+                          "if response.code == int(sys.argv[5]): print(response.read().decode())",
+                          f"http://127.0.0.1:{API}{path}", method, json.dumps(body) if body else "", token or "x", expected)
             return json.loads(text) if text.startswith("{") else {}
 
         def join(index):
@@ -230,6 +232,11 @@ def main(release, wg):
         registry.set_level(people[2], "blocked")
         check("blocked_person", web(2), "none")
         check("device_reads_own_level", api("GET", "/v1/device", token=c["token"]).get("level"), "blocked")
+        check("approval_required", api("GET", "/v1/device", token=a["token"]).get("leave"), "approval")
+        check("device_cannot_leave", api("DELETE", "/v1/device", token=a["token"], expected=403), {"error": "needs_approval"})
+        check("still_filtered", web(0), "filtered")
+        registry.set_leave(people[0], "free")
+        check("free_to_leave", api("GET", "/v1/device", token=a["token"]).get("leave"), "free")
         check("device_leaves", api("DELETE", "/v1/device", token=a["token"]), {"removed": True})
         check("removed_device_closed", web(0), "none")
         check("rest_still_work", web(1), "filtered")
