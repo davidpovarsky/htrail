@@ -161,11 +161,8 @@ class Batcher:
                     raise
     def pick(self):
         """Newest wave first; every fourth pick takes the oldest so none starves."""
-        self.picks+=1
-        if self.picks%OLDEST_EVERY==0:j=self.waiting[0]
-        else:j=max(self.waiting,key=lambda x:x.wave)
-        self.waiting.remove(j)
-        return j
+        if (self.picks+1)%OLDEST_EVERY==0:return self.waiting[0]
+        return max(self.waiting,key=lambda x:x.wave)
     def take(self):
         """Collect the next batch. Called only when the GPU is ready for it."""
         limit=min(MAX_BATCH_BYTES,TARGET_INLINE_BYTES)
@@ -176,11 +173,13 @@ class Batcher:
                 self.waiting=[j for j in self.waiting if not j.future.cancelled()]
                 if self.waiting:
                     j=self.pick()
-                    if jobs and size+len(j.body)>limit:
-                        self.waiting.insert(0,j);break
+                    # A deferred image keeps its position and its turn in the next batch.
+                    if jobs and size+len(j.body)>limit:break
+                    self.waiting.remove(j)
                     if j.expires<=time.time():
                         j.future.cancel();continue
                     if j.future.set_running_or_notify_cancel():
+                        self.picks+=1
                         jobs.append(j);size+=len(j.body)
                     if until is None:until=time.monotonic()+self.window
                     continue

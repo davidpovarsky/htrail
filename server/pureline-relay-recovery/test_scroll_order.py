@@ -37,6 +37,16 @@ class ScrollOrder(unittest.TestCase):
         self.assertEqual(sorted(order[:4]), ["new0", "new1", "new2", "old0"])
         self.assertEqual(len(order), 10)
 
+    def test_large_images_do_not_spend_the_oldest_turn_on_a_deferred_pick(self):
+        b = relay.Batcher(self.remote, parallel=0, window=0)
+        body = bytes(relay.TARGET_INLINE_BYTES // 2 + 1)
+        for wave in [1] + [2] * 9:
+            b.waiting.append(relay.Job(body, "image/png", relay.time.time() + 30,
+                                       relay.time.monotonic(), relay.Future(), wave=wave))
+        order = [b.take()[0].wave for _ in range(10)]
+        self.assertEqual(order[:4], [2, 2, 2, 1])
+        self.assertFalse(b.waiting)
+
     def test_calls_run_in_parallel_and_watchdog_sees_the_oldest(self):
         b = relay.Batcher(self.remote, parallel=3)
         threads = [self.send(b, str(i), 1) for i in range(3)]

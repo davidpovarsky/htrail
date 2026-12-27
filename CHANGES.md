@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep the oldest image moving across relay batches (not live)
+
+- A second image too large for the batch spent a turn and moved to the front. With one image per
+  batch the oldest could miss every fourth turn until all newer requests finished.
+- In `server/pureline-relay-recovery/modal_relay.py` count only jobs accepted into a batch.
+  Keep deferred requests in arrival order, newest-wave priority and both batch limits.
+- `test_scroll_order.py` checks the first four grants with ten images that fit only one at a time.
+
 ## 2026-12-27 — Reuse exact image work and isolate SigLIP speed experiments (not live)
 
 Area covers `server/pureline-siglip2/` and `server/pureline-image-speed/downstream/strong_blur.py`.
