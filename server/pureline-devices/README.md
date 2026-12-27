@@ -22,10 +22,10 @@ the proxy. The first upgrade creates the choice tables, version counters and tri
 An incomplete marked database requires recovery from an intact backup. Never reset its version or create empty
 replacement tables. The proxy can read the original database before that upgrade.
 
-## Parent sign-in (NOT live)
+## Parent sign-in
 
-Accounts require all three options on the loopback join service. Without any one, v21 behavior
-applies even for previously linked customers. There are no household limits. Unknown routes
+Accounts require all three options on the loopback join service. Without any one, accounts stay
+off even for previously linked customers. There are no household limits. Unknown routes
 return 404 `refused` on loopback for GET, DELETE and PUT, and 400 `bad_request` for POST.
 The default public block answers unknown paths with 404. Only account responses add
 `Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on
@@ -36,8 +36,8 @@ Back up both while writes are paused. The proxy only needs the registry.
 
 1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
    `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
-   Activation from v21 leaves accounts off. Do not restage over v21. While the active attempt
-   belongs to v21, leave its plain block in place. It lacks the manual installer's recovery helper.
+   The switch from `20261227-v22-accounts` to `20261227-v23-video` preserves the installed mode.
+   With invited sign-in already enabled, keep the existing options and accounts block.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
    run `python3 server.py owner-register-pureline https://pureline-130-110-238-163.nip.io/account/callback`.
@@ -58,10 +58,10 @@ Back up both while writes are paused. The proxy only needs the registry.
    `python3 -B check_app_release.py service` in the release and expect 401 `signed_out` on an
    anonymous loopback GET of `/v1/account`. Release activation must select the staged block by
    the join unit's options. Use `Caddyfile.accounts.block` only with `--accounts-db`, `--public`
-   and `--client-id` together. Otherwise use the v21 `Caddyfile.block`. Both keep the v21 device
+   and `--client-id` together. Otherwise use the plain `Caddyfile.block`. Both keep the same device
    paths and methods. For manual installation as root, run
    `bash deploy/pureline-devices-join/open_join.sh accounts` for accounts or omit `accounts`
-   for the v21 block. The installer backs up the shared file and replaces only the marked block.
+   for the plain block. The installer backs up the shared file and replaces only the marked block.
    It locks the shared file and validates through stdin before writing in place. On failure it
    verifies and reloads the previous bytes. An intervening edit stops the operation. On a
    conflict or failed recovery, check the shared file and active configuration against the
@@ -73,8 +73,8 @@ Back up both while writes are paused. The proxy only needs the registry.
    the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity
    independently before approving it. The parent signs in again after approval.
 6. To close access, install the default block, remove the new arguments, reload systemd and
-   restart join. A rollback to v21 works directly from either mode. Keep both databases.
-   V21 reads registry version 1 and ignores the account store. Stored sessions can remain valid on
+   restart join. Automatic and manual rollback restore the mode saved before activation.
+   Keep both databases. Stored sessions can remain valid on
    reactivation until expiry, so disable an account first if access must be revoked.
 
 ### Manage from the release directory
@@ -180,7 +180,8 @@ run this in that tab's developer console while the code is visible. It reports o
 
 Reload, remove the device and sign out. Also try `/account/signin?for=device`. Once a code is
 issued, refreshing `/connect` requires another login. Stop the trial with Ctrl-C.
-Run `python3 -B -m unittest test_accounts` in a checkout with the v21 commit `38ae8e5` for the rollback test.
+The registry compatibility test in `test_accounts` needs commit `38ae8e5` locally.
+For switch tests, set `LIVE_COMMIT` in `test_app_release.py` to the commit serving `PREVIOUS`.
 
 For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
 `server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips
@@ -231,7 +232,7 @@ The proxy, relay and join units must point to `PREVIOUS`. Both return paths rest
 gate before waiting on enrollment, refresh or Caddy. For each unit, any installed, staged or saved copy
 matching the plan suffices. The proxy must load its choices before enrollment resumes.
 If the shared file is locked, the marked bytes are unknown or the saved block changed, only the public
-step needs repair. While v21 runs behind the accounts block, account pages may fail.
+step needs repair. Account pages may fail until the block matches the restored join unit.
 If nothing was printed, wait for the switch unit to exit. Read `/srv/pureline-poc/rollback/active` as root.
 Check that it names the intended `rollback/<NAME>/attempt-*` and that `complete.json` lists the right old and new releases.
 Run the following for that attempt, even if `recovery.json` is missing.

@@ -4,6 +4,17 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Test the video switch from the live accounts release (NOT live)
+
+- **Was** the switch tests still built v21, so they stopped before exercising the v22-accounts to v23-video switch.
+- **Changed** pin the previous release to `LIVE_COMMIT` in `test_app_release.py`. Use its units, join service,
+  Caddy blocks and active rollback attempt. Start with invited accounts enabled by default and also test accounts off.
+- **Why** the live join unit and public block changed after activation. Returning must restore that installed mode.
+- **Must not break** keep both databases, sessions, public key path, household choices and refused addresses.
+  Each gate must load its own gateway and cleaner together.
+- **Tests** check both modes after switching, after a manual return and after a timer failure forces automatic return.
+  Check that the previous attempt stays intact and becomes active again.
+
 ## 2026-12-27 — v22 is live: parent accounts, invited only
 
 - **Was** v21 with manual households only. **Changed** v22-accounts serves since 17:57 UTC, with iTorah a45e1c0. The account
