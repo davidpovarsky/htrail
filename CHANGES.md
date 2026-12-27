@@ -603,3 +603,12 @@ Area: `server/pureline-verdict-cache/downstream/verdict_store.py`.
 - Keep page ordering, relay limits, idle policy, sample selection, verdict checks, byte order and concealment intact.
   Cover shared work, actual disconnects, timing privacy, restart, missing evidence, partial replies and deadlines
   in `test_gateway.py` and `test_places.py`.
+
+## 2026-12-27 — Keep interrupted reads and denials consistent (NOT live)
+
+- Publish a fragment index only after the read succeeds. Interrupting the probe used to leave a
+  cached initialization header marked complete, so a later range could miss the picture check.
+  Reject tiny unmapped fragment ranges and retry after an origin error.
+- Keep v21 request completion when the optional whole-video rule is enabled. A late denial must
+  affect later sections even if the first viewer disconnects. Keep ordinary disconnect cleanup.
+- Regression tests in `test_places.py` cover interrupted and failed index reads and a denial after disconnect.

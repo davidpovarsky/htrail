@@ -260,8 +260,10 @@ class Gateway:
                 raise Refused("private address")
         return self.session.request("GET" if body is None else "POST", url, data=body, headers=headers, allow_redirects=False)
 
-    async def part(self, address, headers, first, last):
+    async def part(self, address, headers, first, last, *, eof_ok=False):
         async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
+            if eof_ok and r.status == 416 and r.headers.get("Content-Range") == f"bytes */{first}":
+                return b""  # Standalone init file ending exactly at moov.
             if r.status != 206 or not r.headers.get("Content-Range", "").startswith(f"bytes {first}-"):
                 raise Unsupported("origin without ranges")
             # One read returns only what has arrived so far, which cuts a header that comes in pieces.
@@ -316,17 +318,21 @@ class Gateway:
 
     async def fragments(self, address, headers, at):
         """Players may ask for any part of a fragmented file; its own list says where parts start."""
-        self.remember(self.parts, address, (), 200)
+        # indexed() treats even an empty entry as final. Never publish a pending read.
+        parts = ()
         try:
-            head = await self.part(address, headers, at, at + 65535)
+            head = await self.part(address, headers, at, at + 65535, eof_ok=True)
         except Unsupported:
             return
         inner = 0
         while (found := mp4_index.box(head, inner, len(head))) and found[2] and found[0] != b"moof":
-            if found[0] == b"sidx" and found[2] <= len(head):
-                self.remember(self.parts, address, mp4_index.read_sidx(head, found[1], found[2], at + found[2]), 200)
-                return
+            if found[0] == b"sidx":
+                if found[2] > len(head):
+                    return
+                parts = mp4_index.read_sidx(head, found[1], found[2], at + found[2])
+                break
             inner = found[2]
+        self.remember(self.parts, address, parts, 200)
 
     def start_of(self, address):
         """The header file of a segment, when a playlist or manifest named it."""
@@ -379,6 +385,17 @@ class Gateway:
         headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
         timing = PieceTiming()
         request[TIMING] = timing
+        if not self.limit.current()["enabled"]:
+            return await self._dispatch(request, address, headers, timing)
+        # A disconnected viewer still contributes to the whole-video rule, as on v21.
+        work = asyncio.create_task(self._dispatch(request, address, headers, timing))
+        try:
+            return await asyncio.shield(work)
+        except asyncio.CancelledError:
+            await work
+            raise
+
+    async def _dispatch(self, request, address, headers, timing):
         try:
             if request.method == "POST" and request.content_length is not None and request.content_length <= 4 << 20 \
                     and (URL(address).host or "").endswith(".googlevideo.com" if not ALLOW_PRIVATE else ""):
@@ -615,6 +632,10 @@ class Gateway:
         if tracks is None and (known := self.start_of(address)) and known != address:
             with request[TIMING].measure("download"):
                 tracks = await self.header(known, plain)
+
+        if wanted and start and len(head) < 8 and any(
+                t.kind == b"vide" and not t.samples for t in (tracks or {}).values()):
+            raise Unsupported("unmapped fragment range")
 
         async def begin(tracks):
             cleaner = Mp4Cleaner(classify, start, tracks)

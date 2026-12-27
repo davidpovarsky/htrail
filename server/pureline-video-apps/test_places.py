@@ -142,3 +142,74 @@ def test_places_override_is_bounded(monkeypatch):
         else:
             monkeypatch.setenv("PURELINE_VIDEO_PLACES", value)
         assert runpy.run_path(gateway.__file__)["PARALLEL"] == expected
+
+
+def test_interrupted_fragment_probe_is_not_an_index():
+    from types import SimpleNamespace
+
+    async def run():
+        gate = gateway.Gateway(None, "test")
+        gate.index["file"] = {1: SimpleNamespace(samples=[])}
+        entered = asyncio.Event()
+
+        async def read(*args, **kwargs):
+            entered.set()
+            await asyncio.Event().wait()
+
+        gate.part = read
+        probe = asyncio.create_task(gate.fragments("file", {}, 0))
+        await entered.wait()
+        while_reading = gate.indexed("file")
+        probe.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await probe
+        assert not gate.indexed("file") and not while_reading
+
+    asyncio.run(run())
+
+
+def test_disconnect_preserves_whole_video_decision():
+    from aiohttp.test_utils import make_mocked_request
+
+    async def run():
+        sent, answer = asyncio.Event(), asyncio.Event()
+
+        async def judge(body):
+            sent.set()
+            await answer.wait()
+            return "blur"
+
+        gate = gateway.Gateway(judge, "test")
+        gate.limit.current = lambda: dict(enabled=True, share=0.5, at_least=1)
+
+        async def media(*args):
+            await gate.judge_for("clip")(b"frame", 0)
+
+        gate.media = media
+        request = make_mocked_request("GET", "/clip", headers={gateway.TOKEN_HEADER: "test"})
+        handler = asyncio.create_task(gate.serve(request))
+        await asyncio.wait_for(sent.wait(), 5)
+        handler.cancel()
+        await asyncio.sleep(0)
+        answer.set()
+        with pytest.raises(asyncio.CancelledError):
+            await handler
+        await asyncio.gather(*gate.verdicts.values())
+        assert gate.limit.closed("clip")
+        assert not gate.sent and not gate.waiters
+
+    asyncio.run(run())
+
+
+def test_failed_fragment_probe_is_not_an_index():
+    async def run():
+        gate = gateway.Gateway(None, "test")
+
+        async def failed(*args, **kwargs):
+            raise gateway.Unsupported("origin without ranges")
+
+        gate.part = failed
+        await gate.fragments("file", {}, 0)
+        assert "file" not in gate.parts
+
+    asyncio.run(run())
