@@ -4,6 +4,37 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Deleting an iTorah account closes the family's management (NOT live)
+
+Area: `server/pureline-devices/` (`provider.py`, `accounts.py`, `account_http.py`, `service.py`, `manage.py`, `README.md`).
+
+- **Was:** after an iTorah account was deleted, a browser that was already signed in could manage the family for up to 30 days, also add people.
+- **Changed:** every minute the join service asks iTorah which accounts are gone. It then ends their sessions, cancels unused codes and forgets the identity.
+  `manage.py ... accounts ... reopen CUSTOMER WAITING` gives a closed or disabled family to an account that waits for approval. `--public-key` is now required,
+  because this answer and every sign-in are checked against iTorah's signature.
+- **Why:** the owner decided to fix this before the first activation. Asking, instead of iTorah calling here and retrying, needs no secret, no queue, and can't
+  slow or stop a deletion there.
+- **Must not break:** the family's people, levels, app settings and devices don't change, so filtering goes on. No new account gets an old family by itself. Only a
+  complete, signed answer to this very question closes anything; an error, a 404 or silence changes nothing.
+- **Tests:** `test_deleted_account_closes_the_family_until_reopened`, `test_asks_about_everyone_and_an_error_changes_nothing`, `test_gone_accounts`,
+  `test_itorah_loopback` (the real iTorah program, a real deletion).
+
+## 2026-12-27: Nothing after the code is spent can end in a false "connected" (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `registry.py`, `site/`, `check_accounts.py`, `check_site.cjs`).
+
+- **Was:** the server's own key was read after the device had joined and was marked as joined. If that failed, the app got an error, the website said
+  "connected", and the device's key stayed taken. An expired code stayed on the screen when refreshes failed or the computer slept. A join of about 11 seconds
+  made the website offer a new code. The marks were kept forever.
+- **Changed:** the server's key is read and checked once, when the service starts. A device is marked only after its answer was sent, and removed again if the
+  answer couldn't be sent. The page hides the code at its end by itself, counting from before the question was sent and with the larger of two clocks. While
+  the server is still connecting a device it says so, for up to a minute. A mark is deleted a day after its device joined.
+- **Why:** the fourth review before release.
+- **Must not break:** no step that can fail may come between spending the code and the answer, except the tunnel, whose failure removes the device.
+  With accounts off the replies stay those of v21.
+- **Tests:** `test_nothing_can_fail_silently_after_the_code_is_spent`, `test_marks_of_finished_joining_are_forgotten`, and walks for a slow join, a failed one, one
+  that never ends, a lost connection and a sleeping computer.
+
 ## 2026-12-27: Only a device that finished joining counts as connected (NOT live)
 
 Area: `server/pureline-devices/` (`registry.py`, `service.py`, `accounts.py`, `site/account.js`, `check_accounts.py`, `check_site.cjs`).

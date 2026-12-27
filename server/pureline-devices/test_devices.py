@@ -21,11 +21,14 @@ def key():
     return base64.b64encode(os.urandom(32)).decode()
 
 
+SERVER_KEY = key()
+
+
 class FakeTunnel:
     broken, peers = False, []
 
     def public_key(self):
-        return "server"
+        return SERVER_KEY
 
     def sync(self, peers):
         if self.broken:

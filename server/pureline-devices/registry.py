@@ -22,6 +22,7 @@ NETWORK = ipaddress.ip_network("10.64.0.0/10")
 LEVELS = ("high", "none", "blocked")
 PLATFORMS = ("ios", "macos", "windows", "android", "linux")
 CODE_SECONDS = 15 * 60
+JOINED_SECONDS = 86400
 CHOICE_TABLES = {"person": "people", "device": "devices"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS customers(id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT UNIQUE, created INTEGER NOT NULL);
@@ -279,6 +280,11 @@ class Registry:
             db.execute("CREATE TABLE IF NOT EXISTS joined(device INTEGER PRIMARY KEY REFERENCES devices(id) ON DELETE CASCADE,"
                        " ref TEXT NOT NULL)")
         self.account_limits = True
+
+    def forget_joined(self):
+        """The mark only serves the page that shows the code."""
+        with self.write() as db:
+            db.execute("DELETE FROM joined WHERE device IN (SELECT id FROM devices WHERE created<?)", (self.clock() - JOINED_SECONDS,))
 
     def record_joined(self, device, code):
         with self.write() as db:

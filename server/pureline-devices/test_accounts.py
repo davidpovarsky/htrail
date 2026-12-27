@@ -15,11 +15,15 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stderr, redirect_stdout
-from http.client import HTTPConnection, parse_headers
+from http.client import HTTPConnection, HTTPException, parse_headers
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import ANY, patch
 from urllib.parse import parse_qsl, urlsplit
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 import account_http
 import manage
@@ -40,6 +44,17 @@ SUBJECT = "itorah-account:" + "a" * 43
 
 def secret():
     return secrets.token_urlsafe(32)
+
+
+SIGNER = Ed25519PrivateKey.generate()
+KEYS = tempfile.TemporaryDirectory()
+KEY = Path(KEYS.name) / "public.pem"
+KEY.write_bytes(SIGNER.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+
+
+def signed(claims, sign=SIGNER.sign, kind="at+jwt"):
+    data = encode(json.dumps(dict(typ=kind, alg="EdDSA")).encode()) + "." + encode(json.dumps(claims).encode())
+    return data + "." + encode(sign(data.encode()))
 
 
 def params(url):
@@ -64,22 +79,19 @@ provider.token_worker()
 
 class ProviderTest(unittest.TestCase):
     def setUp(self):
-        self.provider = ITorah(PUBLIC, CLIENT)
+        self.provider = ITorah(PUBLIC, CLIENT, KEY)
         self.code, self.verifier = secret(), secret()
         now = int(time.time())
         self.claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:signin",
                            client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
-        self.enterContext(patch("provider.post_token", provider.request_token))
+        self.enterContext(patch("provider.post", provider.request))
         self.connection = self.enterContext(patch("provider.HTTPSConnection"))
         self.conn = self.connection.return_value
         self.response = self.conn.getresponse.return_value
         self.response.status = 200
 
-    def token(self, sign=lambda _: bytes(64), **changes):
-        header = encode(b'{"typ":"at+jwt","alg":"EdDSA"}')
-        body = encode(json.dumps(self.claims | changes).encode())
-        data = f"{header}.{body}"
-        token = data + "." + encode(sign(data.encode()))
+    def token(self, sign=SIGNER.sign, kind="at+jwt", **changes):
+        token = signed(self.claims | changes, sign, kind)
         self.response.read.return_value = json.dumps(dict(token_type="Bearer", scope=provider.SCOPE,
                                                           expires_in=900, access_token=token)).encode()
 
@@ -144,23 +156,46 @@ class ProviderTest(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             self.exchange()
 
-    def test_pinned_key(self):
-        try:
-            from cryptography.exceptions import InvalidSignature
-            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-            from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
-        except ImportError:
-            self.skipTest("optional cryptography unavailable")
-        private = Ed25519PrivateKey.generate()
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "public.pem"
-            path.write_bytes(private.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
-            self.provider = ITorah(PUBLIC, CLIENT, path)
-        self.token(private.sign)
-        self.assertEqual(self.exchange(), ("itorah", SUBJECT))
-        self.token()
+    def test_wrong_key_or_kind(self):
+        self.token(Ed25519PrivateKey.generate().sign)
         with self.assertRaises(InvalidSignature):
             self.exchange()
+        self.token(kind="pureline-accounts+jwt")
+        with self.assertRaises(ValueError):
+            self.exchange()
+
+    def test_gone_accounts(self):
+        other = "itorah-account:" + secret()
+
+        def ask(sign=SIGNER.sign, kind="pureline-accounts+jwt", **changes):
+            def read(_):
+                sent = json.loads(self.conn.request.call_args.args[2])
+                claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:accounts",
+                              client_id=CLIENT, nonce=sent["nonce"], iat=1, exp=61, gone=[other]) | changes
+                return json.dumps(dict(answer=signed(claims, sign, kind))).encode()
+            self.response.read.side_effect = read
+            return self.provider.gone([SUBJECT, other])
+
+        self.assertEqual(ask(), [other])
+        self.assertEqual(ask(gone=[]), [])
+        first, second = (call.args for call in self.conn.request.call_args_list)
+        self.assertEqual(first[:2], ("POST", "/oauth/pureline/accounts"))
+        self.assertEqual(first[3], {"Content-Type": "application/json"})
+        sent = json.loads(first[2])
+        self.assertEqual(sent, dict(client_id=CLIENT, nonce=sent["nonce"], subjects=[SUBJECT, other]))
+        self.assertRegex(sent["nonce"], r"^[A-Za-z0-9_-]{43}$")
+        self.assertNotEqual(sent["nonce"], json.loads(second[2])["nonce"])
+        for changes in (dict(iss="other"), dict(aud="other"), dict(scope=provider.SCOPE), dict(client_id=secret()),
+                        dict(nonce=secret()), dict(gone=["itorah-account:" + secret()]), dict(gone=other), dict(gone=None),
+                        dict(kind="at+jwt")):
+            with self.assertRaises((ValueError, TypeError), msg=changes):
+                ask(**changes)
+        with self.assertRaises(InvalidSignature):
+            ask(sign=Ed25519PrivateKey.generate().sign)
+        for status in (302, 400, 404, 503):
+            self.response.status = status
+            with self.assertRaises(ValueError):
+                ask()
 
 
 def together(call, values):
@@ -225,6 +260,102 @@ class StoreTest(Case):
             self.r.enroll(code, key(), "Mac", "macos")
         self.assertEqual(self.r.device_by_token(joined["token"])["level"], "high")
         self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
+
+    def test_deleted_account_closes_the_family_until_reopened(self):
+        self.store.signups = "open"
+        session, limited = self.login()[0], self.login(True)[0]
+        other, _ = self.store.signin("test", "other", False)
+        elsewhere, _ = self.store.signin("elsewhere", SUBJECT, False)
+        person = self.store.request(session, "people", "Child")[0]["id"]
+        their = self.store.request(other, "people", "Child")[0]["id"]
+        joined = self.r.enroll(self.store.request(session, "codes", person)[0]["code"], key(), "phone", "ios")
+        self.r.set_level(person, "blocked")
+        open_code = self.store.request(session, "codes", person)[0]["code"]
+        their_code = self.store.request(other, "codes", their)[0]["code"]
+        customer, = self.r.read("SELECT customer FROM people WHERE id=?", person)[0]
+        kept = [self.r.read(f"SELECT * FROM {table}") for table in ("customers", "people", "devices")]
+        self.store.signups = "invited"
+        self.store.signin("test", "asked", False)
+        self.assertEqual(set(self.store.subjects("test")), {SUBJECT, "other", "asked"})
+        for _ in range(2):  # an answer that comes twice changes nothing more
+            self.store.close("test", [SUBJECT, "asked", "never seen"])
+            self.assertEqual(self.store.subjects("test"), ["other"])
+            for token in session, limited:
+                with self.assertRaisesRegex(Refused, "signed_out"):
+                    self.store.request(token, "family")
+            with self.assertRaisesRegex(Refused, "bad_code"):
+                self.r.enroll(open_code, key(), "Mac", "macos")
+            self.assertEqual([self.r.read(f"SELECT * FROM {table}") for table in ("customers", "people", "devices")], kept)
+            self.assertEqual(self.r.device_by_token(joined["token"])["level"], "blocked")
+        self.assertIn(f"closed\t{customer}\t-\t-", self.command("list"))
+        for token in other, elsewhere:
+            self.store.request(token, "family")
+        self.r.enroll(their_code, key(), "Mac", "macos")
+        # The same person's new account is a stranger until the owner says otherwise.
+        self.assertIsNone(self.store.signin("test", "new account", False))
+        self.assertIsNone(self.login())
+        waiting = {row[3]: row[1] for row in self.store.listing() if row[0] == "waiting"}[digest("new account").hex()[:12]]
+        for wrong in ((customer + 1, waiting), (customer, 999)):
+            with self.assertRaisesRegex(Refused, "not_found"):
+                self.command("reopen", *wrong)
+        self.command("reopen", customer, waiting)
+        token, _ = self.store.signin("test", "new account", False)
+        found = self.store.request(token, "family")[0]["people"]
+        self.assertEqual([(p["id"], p["level"], [d["id"] for d in p["devices"]]) for p in found], [(person, "blocked", [joined["device"]])])
+        self.assertIsNone(self.login())
+        with self.assertRaisesRegex(Refused, "signed_out"):  # an old session doesn't come back with the family
+            self.store.request(session, "family")
+        with self.assertRaisesRegex(Refused, "not_found"):  # an open family can't be handed over
+            self.command("reopen", customer, [row[1] for row in self.store.listing() if row[0] == "waiting"][0])
+        # A family that was disabled by hand can be handed over too, and its earlier account loses it.
+        self.command("disable", customer)
+        self.command("reopen", customer, [row[1] for row in self.store.listing() if row[0] == "waiting"][0])
+        self.assertIsNone(self.store.signin("test", "new account", False))
+        self.assertEqual(self.store.request(self.login()[0], "family")[0]["people"][0]["id"], person)
+
+    def test_asks_about_everyone_and_an_error_changes_nothing(self):
+        self.store.signups = "open"
+        names = [f"account {n}" for n in range(120)]
+        tokens = {name: self.store.signin("itorah", name, False)[0] for name in names}
+        self.store.signin("elsewhere", "stranger", False)
+        asked, answers = [], iter([names[:1], TimeoutError(), names[:1], [], names[60:61]])
+
+        def gone(subjects):
+            asked.append(subjects)
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return [name for name in answer if name in subjects]
+        web = Website(self.store, PUBLIC, SimpleNamespace(name="itorah", gone=gone))
+
+        def is_open(name):
+            try:
+                return bool(self.store.request(tokens[name], "family"))
+            except Refused:
+                return False
+        with patch.object(self.store, "subjects", return_value=names):
+            with self.assertRaises(TimeoutError):
+                web.follow_provider()
+            self.assertTrue(is_open(names[60]))
+            web.follow_provider()
+        self.assertEqual([len(subjects) for subjects in asked], [50, 50, 50, 50, 20])
+        self.assertEqual(asked[2] + asked[3] + asked[4], names)
+        self.assertEqual([name for name in names if not is_open(name)], [names[0]])
+
+    def test_marks_of_finished_joining_are_forgotten(self):
+        old = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")["device"]
+        self.r.record_joined(old, "x")
+        self.now += 86400
+        new = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")["device"]
+        self.r.record_joined(new, "y")
+        web = Website(self.store, PUBLIC, SimpleNamespace(name="itorah", gone=None))
+        web.follow_provider()
+        self.assertEqual(len(self.r.read("SELECT * FROM joined")), 2)
+        self.now += 1
+        before = self.r.read("SELECT * FROM devices")
+        web.follow_provider()
+        self.assertEqual(self.r.read("SELECT device FROM joined"), [(new,)])
+        self.assertEqual(self.r.read("SELECT * FROM devices"), before)
 
     def test_pending_waiting_and_secrets(self):
         with self.assertRaises(ValueError):
@@ -354,8 +485,13 @@ class BrowserTest(Case):
         self.web = Website(self.store, self.public, self.provider, self.site)
         self.server.RequestHandlerClass = handler_for(self.devices, self.web)
         threading.Thread(target=self.server.serve_forever, args=(.01,), daemon=True).start()
+        self.addCleanup(self.idle)  # the mark of a joined device is written after the answer
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
+
+    def idle(self):
+        for thread, _ in list(self.server.workers.values()):
+            thread.join(10)
 
     def call(self, method, path, cookie="", body=None, **extra):
         headers = {"Cookie": cookie, "Origin": self.public, "Content-Type": "application/json"} | extra
@@ -543,7 +679,7 @@ class BrowserTest(Case):
         self.enterContext(patch("provider.EXCHANGES", threading.BoundedSemaphore(1)))
         pool = self.enterContext(ThreadPoolExecutor(1))
         start = time.monotonic()
-        future = pool.submit(provider.post_token, trial="local")
+        future = pool.submit(provider.post, "token", "text/plain", "trial")
         with listener.accept()[0] as upstream:
             upstream.settimeout(1)
             with upstream.makefile("rb") as stream:
@@ -552,7 +688,7 @@ class BrowserTest(Case):
                 self.assertEqual(len(stream.read(size)), size)
             upstream.sendall(b"HTTP/1.0 200 OK\r\nContent-Length: 500\r\n\r\n{")
             with self.assertRaises(ValueError):
-                provider.post_token(trial="busy")
+                provider.post("token", "text/plain", "busy")
             while not future.done() and time.monotonic() - start < 8:
                 try:
                     upstream.sendall(b" ")
@@ -570,7 +706,7 @@ class BrowserTest(Case):
             with local_token_server(1, f"{hook} = lambda *a, **kw: time.sleep(30)"), patch("provider.EXCHANGE_SECONDS", 2):
                 start = time.monotonic()
                 with self.assertRaises(TimeoutError):
-                    provider.post_token(trial="local")
+                    provider.post("token", "text/plain", "trial")
                 self.assertLess(time.monotonic() - start, 4)
 
     def test_only_outstanding_code_refs_for_each_person(self):
@@ -603,11 +739,13 @@ class BrowserTest(Case):
         issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
         join = lambda code: self.call("POST", "/v1/enroll", body=dict(code=code, public_key=key(), name="phone", platform="ios"))
         devices = lambda: [d["ref"] for d in self.api(parent)[1]["people"][0]["devices"]]
+
         first, second, third = issue(), issue(), issue()
         seen = []
         with patch.object(self.devices.tunnel, "sync", side_effect=lambda peers: seen.append(devices())):
             self.assertEqual(join(first["code"].lower())[0], 200)
         self.assertEqual(seen, [[None]])  # not a success before the tunnel took it
+        self.idle()  # the mark follows the answer
         self.assertEqual(devices(), [first["ref"]])
         self.devices.tunnel.broken = True
         self.assertEqual(join(second["code"])[0], 503)
@@ -616,6 +754,8 @@ class BrowserTest(Case):
         # The device is what matters: a mark that can't be written doesn't undo its joining.
         with patch.object(self.r, "record_joined", side_effect=sqlite3.OperationalError):
             self.assertEqual(join(third["code"])[0], 200)
+            self.assertEqual(devices(), [first["ref"], None])
+            self.idle()
         self.assertEqual(devices(), [first["ref"], None])
         # Joined by hand, or before accounts existed.
         self.r.enroll(self.r.make_code(person), key(), "old", "ios")
@@ -623,6 +763,34 @@ class BrowserTest(Case):
         self.assertEqual(self.api(self.login(True))[1]["people"][0]["devices"], [])
         self.r.remove_device(1)
         self.assertEqual(self.r.read("SELECT * FROM joined"), [])
+
+    def test_nothing_can_fail_silently_after_the_code_is_spent(self):
+        parent = self.login()
+        person = self.add(parent)
+        issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
+        # The server's own key is read and checked before any code can be spent.
+        for wrong in ("", "server", "A" * 43 + "="):
+            with patch.object(FakeTunnel, "public_key", return_value=wrong), self.assertRaises(Refused):
+                Devices(self.r, FakeTunnel(), "trial", "trial")
+        with patch.object(self.devices.tunnel, "public_key", side_effect=RuntimeError) as asked:
+            body = dict(code=issue()["code"], public_key=key(), name="phone", platform="ios")
+            self.assertEqual(self.call("POST", "/v1/enroll", body=body)[0], 200)
+            asked.assert_not_called()
+        # An answer that can't be delivered leaves no device, no mark and no taken key.
+        before = self.r.read("SELECT * FROM devices")
+        body |= dict(code=issue()["code"], public_key=key())
+        answers = []
+
+        def cut(handler, status, *rest):
+            answers.append(status)
+            raise BrokenPipeError
+        with patch.object(self.server.RequestHandlerClass, "answer", cut), redirect_stdout(io.StringIO()):
+            with self.assertRaises((HTTPException, OSError)):
+                self.call("POST", "/v1/enroll", body=body)
+        self.assertEqual(answers, [200])
+        self.assertEqual(self.r.read("SELECT * FROM devices"), before)
+        self.assertEqual(self.devices.tunnel.peers, self.r.peers())
+        self.assertEqual(self.call("POST", "/v1/enroll", body=body | dict(code=issue()["code"]))[0], 200)
 
     def test_body_size_boundary(self):
         cookie = self.login()
@@ -797,9 +965,11 @@ class BrowserTest(Case):
                 self.assertEqual(list(headers), ["Server", "Date", "Content-Type", "Cache-Control", "Content-Length"])
 
     def test_configuration_and_no_app_redirect(self):
-        options = dict(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT, public_key=None, signups="invited")
+        options = dict(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT, public_key=KEY, signups="invited")
         for field in ("public", "accounts_db", "client_id"):
             self.assertIsNone(configured(SimpleNamespace(**(options | {field: None})), self.r))
+        with self.assertRaisesRegex(ValueError, "--public-key"):
+            configured(SimpleNamespace(**(options | {"public_key": None})), self.r)
         for bad in ("http://example.org", "http://127.0.0.1.evil:1", "https://join.example/path", self.public):
             with self.assertRaises(ValueError):
                 configured(SimpleNamespace(**(options | {"public": bad})), self.r)
@@ -829,7 +999,7 @@ class BrowserTest(Case):
 
     def test_configured_provider_does_not_persist_tokens(self):
         options = SimpleNamespace(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT,
-                                  public_key=None, signups="open")
+                                  public_key=KEY, signups="open")
         web = configured(options, self.r)
         self.server.RequestHandlerClass = handler_for(self.devices, web)
         start, login = self.start()
@@ -837,10 +1007,10 @@ class BrowserTest(Case):
         now = int(time.time())
         claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope=provider.SCOPE,
                       client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
-        access = ".".join([encode(b'{"typ":"at+jwt","alg":"EdDSA"}'), encode(json.dumps(claims).encode()), encode(bytes(64))])
+        access = signed(claims)
         callback = f"/account/callback?code={code}&state={params(start)['state']}&iss={provider.ISSUER}"
         response = dict(token_type="Bearer", access_token=access, scope=provider.SCOPE, expires_in=900)
-        with patch("provider.post_token", return_value=response) as post:
+        with patch("provider.post", return_value=response) as post:
             self.assertEqual(self.call("GET", callback, login)[2]["Location"], "/")
         self.assertEqual(post.call_count, 1)
         for value in (access, code):
@@ -850,9 +1020,6 @@ class BrowserTest(Case):
 
     @unittest.skipUnless(os.environ.get("ITORAH_CHECKOUT"), "set ITORAH_CHECKOUT for the real iTorah loopback test")
     def test_itorah_loopback(self):
-        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-        from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
-
         checkout = Path(os.environ["ITORAH_CHECKOUT"]).expanduser().resolve(strict=True)
         with patch.object(sys, "path", [str(checkout), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
             import server as itorah
@@ -879,11 +1046,15 @@ class BrowserTest(Case):
         public_key.write_bytes(oauth.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
         threading.Thread(target=oauth.serve_forever, args=(.01,), daemon=True).start()
         self.addCleanup(oauth.shutdown)
-        subject = "itorah-account:" + secret()
+        identity = oauth.store.customer_credentials("trial@example.invalid", "FixtureOnlyPassword", "signup", "local", now)
+        with closing(oauth.store.connect()) as db, db:
+            oauth.store.record_customer(db, identity)
+        subject = identity[0]
         fresh = oauth.store.create_customer_session(subject, "trial-parent", now, fresh=True)
         options = SimpleNamespace(public=PUBLIC, accounts_db=self.store.path, client_id=client,
                                   public_key=public_key, signups="open")
-        self.server.RequestHandlerClass = handler_for(self.devices, configured(options, self.r))
+        web = configured(options, self.r)
+        self.server.RequestHandlerClass = handler_for(self.devices, web)
 
         def visit(method, path, form=None, expected=303):
             headers = {"Cookie": itorah.USER_COOKIE + "=" + fresh, "Origin": token_auth.PUBLIC,
@@ -912,6 +1083,18 @@ class BrowserTest(Case):
         with self.store.transaction() as (db, _):
             self.assertIsNotNone(db.execute("SELECT 1 FROM identities WHERE provider='itorah' AND subject=?",
                                             (subject,)).fetchone())
+
+        with local_token_server(oauth.server_port):
+            web.follow_provider()
+            self.assertEqual(self.api(session)[0], 200)
+            self.assertEqual(self.api(session, "POST", "/people", {"name": "Child"}, Origin=PUBLIC)[0], 200)
+            oauth.store.delete_account(None, fresh, now)
+            with patch.object(oauth.store, "pureline_client", None), self.assertRaises(ValueError):
+                web.follow_provider()  # the older iTorah release answers 404
+            self.assertEqual(self.api(session)[0], 200)
+            web.follow_provider()
+        self.assertEqual(self.api(session)[0], 401)
+        self.assertEqual([row[0] for row in self.store.listing()], ["closed"])
 
 
 class RoutingTest(unittest.TestCase):
