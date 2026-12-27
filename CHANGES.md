@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Restore a changed public Caddy block on a full disk (NOT live)
+
+- **Was** rollback could restore all four services but leave the new accounts block in place when
+  the disk had no room for another pair of Caddyfile backups.
+- **Changed** read back and verify both complete images before the first stop. Reuse them in either
+  direction by renaming the synced hash file. Record the written prefix when undoing a torn switch.
+- **Why** a return can itself be interrupted. The next run needs to prove exactly which bytes belong
+  to the switch without allocating new recovery files.
+- **Must not break** preserve the bind-mounted inode, neighboring sites, foreign edits and unchanged
+  blocks. Restore the filter and join first, then validate before reloading Caddy.
+- **Tests** change the accounts block, exhaust space at each switch step, damage saved images, edit
+  the shared file, interrupt both writes and retry recovery.
+
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 
 - **Was** an empty fragment map could make the gateway read compressed picture bytes as a box header.

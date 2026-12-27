@@ -19,7 +19,7 @@ from contextlib import closing
 from pathlib import Path
 
 from check_app_release import check
-from release_ops import control, finish_caddy, install_atomic, save_caddy
+from release_ops import control, finish_caddy, install_atomic, pending_caddy, save_caddy, sync
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("/srv/pureline-poc")
@@ -78,7 +78,7 @@ def checked_caddy(previous_unit, restore=None, back=None):
     with CADDY.open("rb") as file:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = file.read()
-    if back and (back / "caddy-write.json").exists():
+    if back:
         data = repair_image(back, data)
     if marked(data) not in known:
         raise RuntimeError("join address changed outside activation")
@@ -98,10 +98,29 @@ class CaddyChanged(RuntimeError):
     pass
 
 
-def repair_image(back, data):
+def caddy_images(back, marker):
     before, after = [(back / name).read_bytes() for name in ("caddy-before", "caddy-after")]
-    if [hashlib.sha256(x).hexdigest() for x in (before, after)] != json.loads((back / "caddy-write.json").read_text()):
+    if [hashlib.sha256(x).hexdigest() for x in (before, after)] != json.loads(marker.read_text()):
         raise CaddyChanged("damaged Caddy write backup")
+    return before, after
+
+
+def repair_image(back, data):
+    marker = pending_caddy(back)
+    if not marker:
+        return data
+    before, after = caddy_images(back, marker)
+    if marker.name != "caddy-write.json":
+        # A return can itself be interrupted while undoing a torn forward write.
+        prefix = marker.stem.removeprefix("caddy-undo-")
+        if prefix != "full":
+            n = int(prefix)
+            if not 0 < n <= len(after):
+                raise CaddyChanged("invalid Caddy write length")
+            after = after[:n] + before[n:]
+            if data == after:
+                return before  # The return was announced but its source is still torn.
+        before, after = after, before
     # A single write at offset zero, interrupted before truncate, leaves exactly this suffix.
     n = len(os.path.commonprefix([after, data]))
     if data in (before, after):
@@ -109,6 +128,27 @@ def repair_image(back, data):
     if n and data == after[:n] + before[n:]:
         return after
     raise CaddyChanged("shared file differs from both saved images and any interrupted write")
+
+
+def begin_caddy(back, actual, logical, proposed):
+    marker = pending_caddy(back) or back / "caddy-hashes.json"
+    if marker.exists() or (back / "complete.json").exists():
+        before, after = caddy_images(back, marker)
+        if (actual, proposed) == (before, after):
+            pending = back / "caddy-write.json"
+        elif (logical, proposed) == (after, before):
+            # Record the exact source by renaming the synced intent, without allocating another copy.
+            prefix = "full" if actual == after else len(os.path.commonprefix([after, actual]))
+            pending = back / f"caddy-undo-{prefix}.json"
+        else:
+            pending = None
+        if pending:
+            if marker != pending:
+                marker.replace(pending)
+            sync(back)
+            return
+    # A manual mode switch or neighboring site edit can require a different pair.
+    save_caddy(back, actual, proposed)
 
 
 def validate(data):
@@ -135,14 +175,14 @@ def install_caddy(before, block, back=None):
 
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         actual = f.read()
-        logical = repair_image(back, actual) if back and (back / "caddy-write.json").exists() else actual
+        logical = repair_image(back, actual) if back else actual
         if logical != before:
             raise CaddyChanged("Caddyfile changed before installation")
         verify(actual)
         validate(proposed)
         if proposed != actual:
             if back and not (actual != logical and logical == proposed):
-                save_caddy(back, actual, proposed)
+                begin_caddy(back, actual, logical, proposed)
             verify(actual)
             try:
                 update(proposed)
@@ -207,6 +247,8 @@ def prepare(back):
             raise RuntimeError("public block does not match previous join unit")
     validate(proposed)
     save_caddy(back, original, proposed)
+    if caddy_images(back, back / "caddy-write.json") != (original, proposed):
+        raise CaddyChanged("Caddy write backup differs from preflight")
     finish_caddy(back)
     copy = back / "devices-before.sqlite3"
     with closing(sqlite3.connect(f"file:{REGISTRY}?mode=ro", uri=True)) as live, closing(sqlite3.connect(copy)) as kept:

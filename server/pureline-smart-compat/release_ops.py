@@ -203,9 +203,16 @@ def save_caddy(back, before, after):
     install_atomic(json.dumps(hashes).encode(), back / "caddy-write.json", 0o600)
 
 
+def pending_caddy(back):
+    markers = [path for path in back.iterdir()
+               if path.name == "caddy-write.json" or path.name.startswith("caddy-undo-")]
+    require(len(markers) <= 1, "ambiguous Caddy write backup")
+    return markers[0] if markers else None
+
+
 def finish_caddy(back):
-    pending = back / "caddy-write.json"
-    if pending.exists():
+    pending = pending_caddy(back)
+    if pending:
         pending.replace(back / "caddy-hashes.json")
         sync(back)
 

@@ -506,7 +506,8 @@ class Activation(unittest.TestCase):
                 self.assertEqual(path.read_text(), expected)
 
     def exercise(self, fail=None, *, prior_catalog=True, preserve=False, fault=None, gate_state="active", matrix=None,
-                 catalog_running=False, accounts=True, address_fault=None, manual_mode=False, glitch=None):
+                 catalog_running=False, accounts=True, address_fault=None, manual_mode=False, glitch=None,
+                 changed=False, full=False):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
@@ -544,6 +545,9 @@ class Activation(unittest.TestCase):
             self.assertEqual(names["NAME"], OLD, "update LIVE_COMMIT to match PREVIOUS")
             manual = installer(release, caddy)
             live_manual = installer(older, caddy, previous=True)
+            if changed:
+                path = release / "Caddyfile.accounts.block"
+                path.write_bytes(path.read_bytes().replace(b" {\n", b" {\n\t# next release\n", 1))
             for name in ("service.py", "check_app_release.py", "accounts.py", "account_http.py", "provider.py",
                          "registry.py", "tunnel.py"):
                 (older / name).write_text(live("server/pureline-devices/" + name))
@@ -555,10 +559,16 @@ class Activation(unittest.TestCase):
             account_block = (older / "Caddyfile.accounts.block").read_text()
             old_block, opposite = (account_block, plain) if accounts else (plain, account_block)
             observed = opposite if fail == "account-block" else old_block
+            opposite = (release / ("Caddyfile.block" if accounts else "Caddyfile.accounts.block")).read_text()
             if fail == "unknown":
                 observed = observed.replace(" {\n", " {\n# another writer\n")
             caddy.write_bytes(b"other\r\n" + observed.encode() + b"last\r\n")
             original = b"other\r\n" + old_block.encode() + b"last\r\n"
+            candidate = (release / ("Caddyfile.accounts.block" if accounts else "Caddyfile.block")).read_bytes()
+            activated = b"other\r\n" + candidate + b"last\r\n"
+            if changed:
+                self.assertNotEqual(activated, original)
+            inode = caddy.stat().st_ino
             previous = "unexpected" if fail == "wrong-release" else OLD
             (root / "key").touch()
             (root / "cert").touch()
@@ -685,6 +695,10 @@ class Activation(unittest.TestCase):
                 steps.append(label)
                 if matrix == (phase, len(steps)):
                     injected = label
+                    if full:
+                        # All subsequent atomic writes fail, including retries in the return helper.
+                        stack.enter_context(patch.object(tempfile, "mkstemp", side_effect=OSError(28, "full")))
+                        return
                     raise OSError("fixture failure at " + label)
 
             queries = []
@@ -972,7 +986,8 @@ class Activation(unittest.TestCase):
                 self.assertEqual(join.read_text(), expected)
                 self.assertEqual(running[join.name], expected)
                 if public:
-                    self.assertEqual(caddy.read_bytes(), original)
+                    self.assertEqual(caddy.read_bytes(), original if version == OLD else activated)
+                    self.assertEqual(caddy.stat().st_ino, inode)
                     self.assertEqual(active.read_text(), str(prior if version == OLD else back))
                 self.assertEqual({p: p.read_bytes() for p in prior.iterdir()}, prior_files)
                 if preserve:
@@ -1016,9 +1031,10 @@ class Activation(unittest.TestCase):
                         command = str(error).split("Resume with ")[-1]
                 if matrix != (None, None):
                     self.assertIsNotNone(injected)
-                if injected == "stop " + join.name and matrix[0] == "activate":
+                if not full and injected == "stop " + join.name and matrix[0] == "activate":
                     self.assertEqual(pids[join.name], initial_pids[join.name])
                 if command:
+                    self.assertFalse(full, "the first return must finish with no space for new files")
                     self.assertEqual(command, release_ops.switch_command(back / "rollback.py"))
                     self.assertIn(OLD, running[proxy])
                     healthy = {u: pids[u] for u in (proxy, engine, join.name, gate.name) if OLD in running.get(u, "")}
@@ -1032,6 +1048,70 @@ class Activation(unittest.TestCase):
                 self.assertEqual(catalog.name in running, catalog_running)
                 self.assertEqual(gate.name in running, gate_state == "active")
                 return operations
+
+            if fault == "damaged-preflight":
+                save = open_choices.save_caddy
+                def damage(folder, old, new):
+                    save(folder, old, new)
+                    (folder / "caddy-after").write_bytes(b"damaged")
+                with patch.object(open_choices, "save_caddy", damage), self.assertRaisesRegex(RuntimeError, "damaged"):
+                    exec(script, {})
+                self.assertNotIn("stop " + join.name, operations["activate"])
+                assert_set(OLD)
+                return
+            if fault in ("torn-forward", "torn-return", "before-truncate", "foreign-return", "damaged-return"):
+                exec(script, {})
+                assert_set(NEW)
+                stack.enter_context(patch.object(tempfile, "mkstemp", side_effect=OSError(28, "full")))
+                if fault in ("torn-forward", "torn-return", "before-truncate"):
+                    source = activated
+                    if fault == "torn-forward":
+                        # Recreate the pending forward write from the actual attempt's synced images.
+                        (back / "caddy-hashes.json").replace(back / "caddy-write.json")
+                        cut = len(original) * 3 // 4
+                        source = activated[:cut] + original[cut:]
+                        caddy.write_bytes(source)
+                    n = len(original) if fault == "before-truncate" else len(original) // 2
+                    # Simulate process death before truncate, including loss of the compensating write.
+                    real_open = Path.open
+                    def interrupt(path, mode="r", *args, **kwargs):
+                        file = real_open(path, mode, *args, **kwargs)
+                        if path != caddy or mode != "r+b":
+                            return file
+                        writer = Mock(wraps=file)
+                        def crash(data):
+                            if data == original:
+                                file.write(data[:n])
+                            raise KeyboardInterrupt
+                        writer.write.side_effect = crash
+                        return contextlib.closing(writer)
+                    with patch.object(Path, "open", interrupt), self.assertRaises(KeyboardInterrupt):
+                        rollback()
+                    torn = original[:n] + source[n:]
+                    self.assertEqual(caddy.read_bytes(), torn)
+                    caddy.write_bytes(torn[:-1] + b"!")
+                    with self.assertRaisesRegex(SystemExit, "Resume with"):
+                        rollback()
+                    self.assertEqual(caddy.read_bytes(), torn[:-1] + b"!")
+                    self.assertNotIn("Caddy reload", operations["recover"])
+                    caddy.write_bytes(torn)
+                else:
+                    target = caddy if fault == "foreign-return" else back / "caddy-before"
+                    intact = target.read_bytes()
+                    damaged = intact.replace(host.encode(), b"foreign.example")
+                    target.write_bytes(damaged)
+                    with self.assertRaisesRegex(SystemExit, "Resume with"):
+                        rollback()
+                    self.assertEqual(target.read_bytes(), damaged)
+                    self.assertNotIn("Caddy reload", operations["recover"])
+                    target.write_bytes(intact)
+                assert_set(OLD, public=False)
+                healthy = pids.copy()
+                rollback()
+                self.assertEqual(pids, healthy)
+                assert_set(OLD)
+                refuse_replay(back / "rollback.py")
+                return
 
             if fail == "state-link":
                 (root / "tls-state").symlink_to(work)
@@ -1338,6 +1418,19 @@ class Activation(unittest.TestCase):
         for fault in ("pending", "copies", "missing-join"):
             with self.subTest(fault=fault):
                 self.exercise(fault=fault)
+
+    def test_changed_block_on_a_full_disk(self):
+        for fault in ("copies", "damaged-preflight", "torn-forward", "torn-return", "before-truncate",
+                      "foreign-return", "damaged-return"):
+            with self.subTest(fault=fault):
+                self.exercise(fault=fault, changed=True)
+
+    def test_disk_fills_at_each_step_with_different_blocks(self):
+        table = self.exercise(matrix=(None, None), changed=True, full=True)
+        for phase, steps in table.items():
+            for index, name in enumerate(steps, 1):
+                with self.subTest(phase=phase, index=index, operation=name):
+                    self.exercise(matrix=(phase, index), changed=True, full=True)
 
     def test_recheck_installed_files_and_timer_even_if_progress_is_lost(self):
         for fault in ("lost", "empty", "stale"):
