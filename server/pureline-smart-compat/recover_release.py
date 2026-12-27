@@ -24,9 +24,9 @@ def step(name, work, *args, tries=1):
     previous = results.get(name)
     for _ in range(tries):
         try:
-            work(*args)
-            results[name] = "ok"
-            return True
+            done = work(*args) is not False
+            results[name] = "ok" if done else "restarted"
+            return done
         except Exception as error:
             results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
     if results[name] != previous:
@@ -77,6 +77,8 @@ def restore(unit):
 
 def running(unit, *, once=False):
     state = show(unit, "ActiveState", "MainPID", once=once)
+    if unit == proxy and state["ActiveState"] == "activating":
+        raise PendingJob(unit + " is starting")
     if state["ActiveState"] != "active" or state["MainPID"] == "0":
         return False
     target, _, digest = files[unit]
@@ -91,7 +93,8 @@ def ensure(unit):
         control("stop", gate, once=True)
     elif not running(unit, once=True):
         control("restart", unit, once=True)
-        require(running(unit, once=True), "unexpected running release for " + unit)
+        return False  # Check the process on the next pass, after its dependencies.
+    return True
 
 
 def enroll():
@@ -108,14 +111,13 @@ def enroll():
     restore(join)
     control("daemon-reload")
     ready = runpy.run_path(str(old / "check_app_release.py"))["proxy_ready"]
-    for _ in range(15):
-        if running(proxy) and limit(3) == 3 and ready(choices_only=True):
+    while True:
+        if step(proxy, ensure, proxy) and limit(3) == 3 and ready(choices_only=True):
             if not running(join):
                 control("start", join)
             require(running(join), "unexpected join command")
             return
         time.sleep(limit(1))
-    raise RuntimeError("proxy has not loaded app choices")
 
 
 def probe(script, *args, timeout=35):
@@ -127,21 +129,24 @@ def probe(script, *args, timeout=35):
 
 def recover_core():
     progress("restoring filter units")
-    pending = [proxy, relay]
+    core = [proxy, relay]
     if files[gate][2] or Path(files[gate][0]).exists():
-        pending.append(gate)
+        core.append(gate)
     loaded = set()
-    while pending:
+    while True:
         # Load all available files before restarting any dependent unit.
-        prepared = [u for u in pending if u not in loaded
+        prepared = [u for u in core if u not in loaded
                     and (not files[u][2] or step("restore " + u, restore, u))]
         if prepared and step("reload core", control, "daemon-reload"):
             loaded.update(prepared)
-        for unit in pending.copy():
-            if unit in loaded and step(unit, ensure, unit):
-                pending.remove(unit)
-        if pending:
-            time.sleep(limit(1))
+        # A relay restart can make the proxy exit cleanly after we already checked it.
+        stable = True
+        for unit in core:
+            if unit not in loaded or not step(unit, ensure, unit):
+                stable = False
+        if stable:
+            break
+        time.sleep(limit(1))
     if Path(files[gate][0]).exists():
         if not step("gate enablement", control, "enable" if flags[gate]["enabled"] else "disable", gate):
             return

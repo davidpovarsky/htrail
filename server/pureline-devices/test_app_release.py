@@ -614,6 +614,10 @@ class Activation(unittest.TestCase):
                     for field in ("ExecStart", "ExecStartPre", "ExecStartPost"):
                         if field + "=" in text:
                             props[field] = "argv[]=" + " ".join(release_ops.command(text, field)) + " ;"
+                    if (glitch == "loading" and recovering and u == proxy and "-pActiveState" in args
+                            and OLD in running.get(proxy, "") and "loading" not in calls):
+                        calls.append("loading")
+                        props["ActiveState"] = "activating"
                     if recovering and fault == "pending" and u == catalog.name:
                         props.update(Job="87", TimeoutStartUSec="5min", TimeoutStopUSec="10s")
                     if u == proxy and queued and fail == "late-proxy":
@@ -642,9 +646,13 @@ class Activation(unittest.TestCase):
                     self.assertNotEqual(name, net.name)
                     if fail == "late-proxy" and action == "restart" and name == proxy and not recovering:
                         running.pop(proxy)
-                        queued.extend([""] + ["75"] * (112 if glitch == "edge" else 14))
+                        if glitch != "overlap":
+                            queued.extend([""] + ["75"] * (112 if glitch == "edge" else 14))
                         advance(kwargs["timeout"])
                         raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+                    if recovering and glitch == "overlap" and name == engine and action == "restart":
+                        self.assertIn(OLD, running.pop(proxy))  # Clean exit, no automatic restart.
+                        advance(8)
                     if fail in ("slow", "both-slow") and name == engine and action == "restart":
                         running.pop(engine, None)
                         advance(min(115, kwargs["timeout"]))
@@ -766,6 +774,17 @@ class Activation(unittest.TestCase):
                         held = disturb_address()
                     return run_path(path, **kwargs)
                 hit("check manifest")
+                if glitch in ("enrolling", "loading"):
+                    checks = 0
+                    def ready(*, choices_only):
+                        nonlocal checks
+                        checks += 1
+                        if choices_only and checks <= 3:
+                            if glitch == "enrolling" and checks == 1:
+                                running.pop(proxy)
+                            return False
+                        return OLD in running.get(proxy, "")
+                    return {"proxy_ready": ready}
                 return {"proxy_ready": lambda *, choices_only: ((choices_only or fault != "health") and fault != "manifest"
                         and str(Path(path).parent) + "/" in running.get(proxy, ""))}
 
@@ -922,20 +941,26 @@ class Activation(unittest.TestCase):
                     rollback()
                 self.assertFalse(active.exists())
                 assert_set(OLD)
-                self.assertEqual(operations["recover"].count("restart " + proxy), 1)
+                steps = operations["recover"]
+                self.assertEqual(steps.count("restart " + proxy), 2 if glitch in ("overlap", "enrolling") else 1)
+                if glitch == "overlap":
+                    before_join = steps[:steps.index("show " + join.name)]
+                    last_start = before_join.index("restart " + proxy, before_join.index("restart " + engine))
+                    for unit in (proxy, engine, gate.name):
+                        self.assertIn("running " + unit, before_join[last_start:])
                 if glitch == "edge":
-                    self.assertEqual(elapsed, 182)
+                    self.assertEqual(elapsed, 182 + 1)  # One final pass after the restart.
                     self.assertEqual(queued, [])
                 return queries
             if fail in ("late-stop", "late-proxy", "slow", "both-slow"):
                 with self.assertRaises(SystemExit):
                     exec(script, {})
                 if fail == "late-proxy":
-                    self.assertEqual(elapsed, 84)
+                    self.assertEqual(elapsed, 84 + 1)
                 if fail in ("slow", "both-slow"):
                     self.assertEqual(operations["activate"].count("restart " + engine), 1)
                     if fail == "slow":
-                        self.assertEqual(elapsed, 230)
+                        self.assertEqual(elapsed, 230 + 1)
                         self.assertEqual(operations["recover"].count("restart " + engine), 1)
                     else:
                         self.assertEqual(elapsed, release_ops.FORWARD + release_ops.RETURN)
@@ -1227,6 +1252,12 @@ class Activation(unittest.TestCase):
 
         with patch.object(argparse.ArgumentParser, "parse_args", parse_only), self.assertRaises(StopIteration):
             main()
+
+    def test_proxy_exits_during_relay_restart_or_enrollment(self):
+        for fail in (None, "late-proxy"):
+            for glitch in ("overlap", "enrolling", "loading"):
+                with self.subTest(automatic=bool(fail), glitch=glitch):
+                    self.exercise(fail, glitch=glitch)
 
     def test_one_status_timeout_at_each_return_query(self):
         for fail in (None, "late-proxy"):
