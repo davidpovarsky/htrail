@@ -4,7 +4,7 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: Know the addresses before taking the first connection (NOT live)
+## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/network_policy.py`.
 
@@ -14,7 +14,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break:** do not move `start()` off the loop unless connections are held some other way.
 - **Tests:** `StartUp` in `test_app_connections.py`; the staged suite's ChatGPT probes found it.
 
-## 2026-12-27 — Recover the v21 services together (NOT live)
+## 2026-12-27 — Recover the v21 services together (live since 2026-12-27, v21)
 
 - **Was** a failed join or catalogue stop could leave the proxy and relay on different releases.
 - **Changed** pause enrollment before switching the set. Verify running processes and the proxy manifest before reopening enrollment. Recover scheduling separately.
@@ -22,7 +22,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** leave a working set alone if join cannot pause. Report unfinished scheduling work.
 - **Tests** fail individual activation and recovery steps, including failed stops before and after taking effect, and check running versions before retry.
 
-## 2026-12-27 — Resume only the active v21 attempt (NOT live)
+## 2026-12-27 — Resume only the active v21 attempt (live since 2026-12-27, v21)
 
 - **Was** an obsolete rollback could stop a later release. Retrying a failed public probe interrupted local enrollment.
 - **Changed** serialize both paths, publish one active attempt before switching services, verify restore inputs and reuse completed steps.
@@ -30,7 +30,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** a partial attempt remains resumable with its printed command. Healthy processes keep their PIDs.
 - **Tests** cover lock contention, damaged backups, reactivation, a later release, completed attempts, retry after a relay exit and public-only retry.
 
-## 2026-12-27 — Retry removal of resolved refusals (NOT live)
+## 2026-12-27 — Retry removal of resolved refusals (live since 2026-12-27, v21)
 
 - **Was** a failed file replacement could leave a resolved host listed after the suppression window ended.
 - **Changed** keep outstanding deletions in bounded memory until the private file is updated.
@@ -38,7 +38,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** retain unrelated refusals and keep successful visits off disk.
 - **Tests** fail replacement, advance more than a day and verify only the unrelated row survives.
 
-## 2026-12-27 — Recheck verdict cache disk space during bursts (NOT live)
+## 2026-12-27 — Recheck verdict cache disk space during bursts (live since 2026-12-27, v21)
 
 - **Was** optional writes could continue for a minute after disk space ran low.
 - **Changed** also sample before the next write after 64 MiB of records or allocation growth and after a disk-full error.
@@ -46,7 +46,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** continue reads and keep space checks on the disk worker.
 - **Tests** cross the volume threshold and simulate both OS and SQLite disk-full errors with a readable cached verdict.
 
-## 2026-12-27 — Apply the outer name policy to TLS connections with ECH (NOT live)
+## 2026-12-27 — Apply the outer name policy to TLS connections with ECH (live since 2026-12-27, v21)
 
 - **Was** the presence of ECH forced inspection even after a listed app refused the certificate.
 - **Changed** v21 uses the visible name with or without ECH. This supersedes the earlier inspection rule below.
@@ -54,7 +54,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** keep per-device refusal learning, DNS binding, app blocks and deny rules.
 - **Tests** use a GREASE ClientHello before and after refusal, on another device and at an unrelated address.
 
-## 2026-12-27 — Exclude shared ECH cover names from approvals (NOT live)
+## 2026-12-27 — Exclude shared ECH cover names from approvals (live since 2026-12-27, v21)
 
 - **Was** an owner could approve `cloudflare-ech.com` as a company.
 - **Changed** reserve that domain and ECH-labelled names across approvals, family rules, suffixes and catalogue updates.
@@ -62,7 +62,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** deny rules still win. Ordinary names such as `tech` remain eligible.
 - **Tests** check direct and inherited rules, subdomains, case, a final dot and the TLS routing hook.
 
-## 2026-12-27 — Keep encrypted client names on the inspection path (NOT live)
+## 2026-12-27 — Keep encrypted client names on the inspection path (live since 2026-12-27, v21)
 
 - **Was** an ECH outer name could reuse an opening for that name.
 - **Changed** send ECH ClientHello messages through normal TLS inspection even for a known outer name.
@@ -70,7 +70,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** keep deny rules, per-device learning, DNS binding and UDP 443 rejection.
 - **Tests** real TLS and QUIC inputs, synthetic ECH extension, missing and mismatched SNI, case, final dot and HTTP/2.
 
-## 2026-12-27 — Prepare a complete rollback point for each v21 attempt (NOT live)
+## 2026-12-27 — Prepare a complete rollback point for each v21 attempt (live since 2026-12-27, v21)
 
 - **Was** retries reused the first join backup and recovery allocated files after stopping services.
 - **Changed** save a fresh checked database copy, Caddy block and units, stage restores beside their targets and sync the completion marker last.
@@ -78,7 +78,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** keep the last complete attempt, the Caddy bind mount, other sites and current enrollment data.
 - **Tests** failed staging, missing marker, short Caddy write, intervening edit and repeated activation.
 
-## 2026-12-27 — Recover v20 services independently (NOT live)
+## 2026-12-27 — Recover v20 services independently (live since 2026-12-27, v21)
 
 - **Was** one failed restart or public check could skip other local work and leave v21 scheduling active.
 - **Changed** pause enrollment and refresh first, restore unit files and flags, reload systemd and verify running releases. Record each result and print a resume command on incomplete recovery.
@@ -86,7 +86,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** only start v20 enrollment beside the matching v20 proxy, including when the original join unit was stale.
 - **Tests** fake loaded and running services, disabled and absent gates, individual failures, manifest mismatch and resumed rollback.
 
-## 2026-12-27 — Check enrollment on both sides of the switch (NOT live)
+## 2026-12-27 — Check enrollment on both sides of the switch (live since 2026-12-27, v21)
 
 - **Was** app routes could pass with the public enrollment route missing.
 - **Changed** check the shipped Caddy expression and require the service's 400 bad_public_key response locally and publicly after both switches.
@@ -94,7 +94,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** the probe cannot consume a code or change peers.
 - **Tests** missing routes, wrong error bodies, loopback service and fake activation and rollback.
 
-## 2026-12-27 — Verify every picture engine answer (NOT live)
+## 2026-12-27 — Verify every picture engine answer (live since 2026-12-27, v21)
 
 - **Was** an uncached video frame could observe a changed engine while the pool kept an old allow.
 - **Changed** check the release app and staged fingerprint, observe each reply in its own slot, invalidate remembered decisions and reject stale work.
@@ -102,7 +102,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** frames stay uncached and independent of image slots. Preserve the strict relay health response.
 - **Tests** frame between picture requests, late reply, app and fingerprint mismatches, relay identity and activation.
 
-## 2026-12-27 — Keep only unresolved refusals for fourteen days (NOT live)
+## 2026-12-27 — Keep only unresolved refusals for fourteen days (live since 2026-12-27, v21)
 
 - **Was** the private queue kept names and successful-use flags for thirty days. Failed writes lost pending changes.
 - **Changed** remove successful hosts and legacy flags, suppress all devices for a day in memory, retry bounded batches and expire idle rows. Remove explicit probe names from receipts.
@@ -110,7 +110,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** no device identifiers on disk and no automatic approvals.
 - **Tests** cross-device success, legacy cleanup, idle expiry, failed replacement and retry.
 
-## 2026-12-27 — Bound saved openings across clock changes and concurrent writes (NOT live)
+## 2026-12-27 — Bound saved openings across clock changes and concurrent writes (live since 2026-12-27, v21)
 
 - **Was** absolute expiry could extend a short opening and a stale process could overwrite a newer snapshot.
 - **Changed** authenticate the save time and remaining seconds, reject reversed clocks and excess lifetimes, and compare snapshots under the directory lock.
@@ -118,7 +118,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** preserve per-device identity, authenticated policy binding and safe handling of unknown formats.
 - **Tests** independent wall changes, both lifetime ceilings, same-format writers and tampered files.
 
-## 2026-12-27 — Reject incomplete reviewed catalogue answers (NOT live)
+## 2026-12-27 — Reject incomplete reviewed catalogue answers (live since 2026-12-27, v21)
 
 - **Was** one application could disappear behind an apparently healthy aggregate count.
 - **Changed** validate DNS syntax before exclusions and reject loss of any previously represented application.
@@ -126,7 +126,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** keep the reviewed-only feed, intentional exclusions and global change limits.
 - **Tests** whitespace and excluded-only replacements, byte-for-byte fallback and owner status.
 
-## 2026-12-27 — Repair obsolete approvals from the owner tool (NOT live)
+## 2026-12-27 — Repair obsolete approvals from the owner tool (live since 2026-12-27, v21)
 
 - **Was** a policy conflict disabled list and withdraw, and equivalent DNS spellings failed.
 - **Changed** validate file structure independently for repair, show conflicts and normalize ASCII case and one root dot.
@@ -134,7 +134,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** the proxy rejects the entire conflicting file. Use ASCII IDN labels and reject malformed input.
 - **Tests** mixed approvals, conflicting rules, withdrawal, case, dots and IDN input.
 
-## 2026-12-27 — Narrow reviewed company families (NOT live)
+## 2026-12-27 — Narrow reviewed company families (live since 2026-12-27, v21)
 
 - **Was** sixteen broad company rules could include public pages, shared material or shops, or lacked sufficient confidence.
 - **Changed** keep family expansion only for Apple, Anthropic, Tailscale, Capital One, myQ and Kolide. Exclude the removed domains from blanket approval.
@@ -142,7 +142,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** preserve individual reviewed rules, app blocks and media exclusions.
 - **Tests** check each removed family and per-device isolation for the retained families.
 
-## 2026-12-27 — Reuse unchanged enrollment identities (NOT live)
+## 2026-12-27 — Reuse unchanged enrollment identities (live since 2026-12-27, v21)
 
 - **Was** every registry change recomputed identities for all devices.
 - **Changed** reuse the identity for an unchanged row and token digest in both registry layouts.
@@ -150,7 +150,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** an address or row reused by another device cannot inherit an opening.
 - **Tests** count identity calculations across choice changes and test address reuse.
 
-## 2026-12-27 — Reserve free space while reading cached verdicts (NOT live)
+## 2026-12-27 — Reserve free space while reading cached verdicts (live since 2026-12-27, v21)
 
 - **Was** row totals omitted SQLite allocation and optional writes continued under disk pressure.
 - **Changed** count allocated database, WAL and shared memory bytes, set a journal size limit and sample free space on the worker at most once per minute.
@@ -158,7 +158,7 @@ Area: `server/pureline-smart-compat/network_policy.py`.
 - **Must not break** avoid blocking proxy requests or reviving expired verdicts.
 - **Tests** measured files, low-space startup, suppressed inserts and touches, continued reads and recovery.
 
-## 2026-12-27: Ask again for every failed picture of a looping video (NOT live)
+## 2026-12-27: Ask again for every failed picture of a looping video (live since 2026-12-27, v21)
 
 Area: `server/pureline-video/video_guard.js`.
 
@@ -168,7 +168,7 @@ Area: `server/pureline-video/video_guard.js`.
   is near the screen. A new source or removal clears them. With more than eight failures the rest stays covered, as before.
 - **Do not break:** a missing answer never opens a picture, and no later picture answers for a failed one. `e2e_loop.py`.
 
-## 2026-12-27: Keep TLS learning and owner review across releases (NOT live)
+## 2026-12-27: Keep TLS learning and owner review across releases (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
 
@@ -181,7 +181,7 @@ Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
 - **Tests:** activate v21, learn, activate a later release, roll back through v21 and v20, then reactivate.
   Check symlink refusal, incompatible formats and a newer writer replacing the file before shutdown.
 
-## 2026-12-27: Pair v21 with its picture engine and verify the rollback relay (NOT live)
+## 2026-12-27: Pair v21 with its picture engine and verify the rollback relay (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`, `server/pureline-devices/` and `server/pureline-siglip2/`.
 
@@ -192,7 +192,7 @@ Area: `server/pureline-smart-compat/`, `server/pureline-devices/` and `server/pu
 - **Must not break:** keep production on single-crop FP32 and keep both engine apps separate.
 - **Tests:** release identity and rollback fixtures, SigLIP build and input tests, SVG and video suites.
 
-## 2026-12-27: Review company domains once and learn each address separately (NOT live)
+## 2026-12-27: Review company domains once and learn each address separately (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`.
 
@@ -208,7 +208,7 @@ Area: `server/pureline-smart-compat/`.
 - **Tests:** `test_tls_catalog.py` covers both App Store Connect names, all reviewed domains, exclusions,
   device isolation, choices and withdrawal. `test_app_connections.py` retains the unlisted privacy check.
 
-## 2026-12-27: Refresh reviewed Cloudflare addresses daily (NOT live)
+## 2026-12-27: Refresh reviewed Cloudflare addresses daily (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`.
 
@@ -222,7 +222,7 @@ Area: `server/pureline-smart-compat/`.
 - **Tests:** fake paginated HTTPS responses cover validation, thresholds, unreviewed names, app
   blocks, live reload, removals, unsafe files and fallback. No live API calls.
 
-## 2026-12-27: Install the catalog timer after release checks (NOT live)
+## 2026-12-27: Install the catalog timer after release checks (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/test_app_release.py`.
 
@@ -234,7 +234,7 @@ Area: `server/pureline-smart-compat/` and `server/pureline-devices/test_app_rele
 - **Tests:** fake systemctl and curl cover both previous join releases, absent and existing units,
   early failures, timer failure and standalone rollback. Both units pass local systemd verification.
 
-## 2026-12-27: Keep learned TLS openings across proxy restarts (NOT live)
+## 2026-12-27: Keep learned TLS openings across proxy restarts (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
 
@@ -249,7 +249,7 @@ Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
 - **Tests:** `LearnedOpenings`, `Connections` and the activation suite cover restarts, expiry, privacy,
   corruption, file limits, slow storage, enrollment reuse, blocks, changed approvals and unit configuration.
 
-## 2026-12-27: Learn an adaptive TLS refusal on the first clear signal (NOT live)
+## 2026-12-27: Learn an adaptive TLS refusal on the first clear signal (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`.
 
@@ -263,7 +263,7 @@ Area: `server/pureline-smart-compat/`.
 - **Tests:** real TLS 1.2 and 1.3 client failure hooks, simulated time, family and device isolation,
   success resets, the protected host catalog and the staged unit checks.
 
-## 2026-12-27: Keep Apple sign-in working with a different cached address (NOT live)
+## 2026-12-27: Keep Apple sign-in working with a different cached address (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`.
 
@@ -278,7 +278,7 @@ Area: `server/pureline-smart-compat/`.
 - **Tests:** `ApplePrivateRoot` in `test_tls_catalog.py` and the staged unit checks cover both reported
   addresses, the service's suffixes, outside peers, transport, other services and Private Relay.
 
-## 2026-12-27: Recognise ChatGPT file refusals across changing upload names (NOT live)
+## 2026-12-27: Recognise ChatGPT file refusals across changing upload names (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/tls_compatibility.py` and the staged compatibility checks.
 
@@ -293,7 +293,7 @@ Area: `server/pureline-smart-compat/tls_compatibility.py` and the staged compati
 - **Tests:** `ChatGPTFiles`, `Catalog` and `AppChoices` in `test_tls_catalog.py` cover rotating hosts,
   duplicate connections, browser successes, expiry, DNS, shared domains and blocked devices.
 
-## 2026-12-27: Bound address writes and keep terminal output printable (NOT live)
+## 2026-12-27: Bound address writes and keep terminal output printable (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/refusal_store.py` and `refused_addresses.py`.
 
@@ -305,7 +305,7 @@ Area: `server/pureline-smart-compat/refusal_store.py` and `refused_addresses.py`
 - **Must not break:** private atomic replacement, background writes, explicit approval and plain owner output.
 - **Tests:** `RefusedAddresses` checks the byte limit, rejected names, output, disk errors and approval isolation.
 
-## 2026-12-27: Keep a private summary of repeated unlisted certificate refusals (NOT live)
+## 2026-12-27: Keep a private summary of repeated unlisted certificate refusals (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/`.
 
@@ -318,7 +318,7 @@ Area: `server/pureline-smart-compat/`.
   path. Keep names out of health and diagnostics counters. A refusal alone grants nothing.
 - **Tests:** `RefusedAddresses` in `test_tls_catalog.py` and the health and diagnostics test in `test_app_connections.py`.
 
-## 2026-12-27: Let the owner approve or withdraw one exact address (NOT live)
+## 2026-12-27: Let the owner approve or withdraw one exact address (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/refused_addresses.py`, `tls_compatibility.py` and `network_policy.py`.
 
@@ -330,7 +330,7 @@ Area: `server/pureline-smart-compat/refused_addresses.py`, `tls_compatibility.py
   apps stay inspected. A missing or invalid approval file leaves only the reviewed base policy.
 - **Tests:** `Catalog` and `RefusedAddresses` exercise protected names, file trust, reload, expiry and isolation.
 
-## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (NOT live)
+## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (live since 2026-12-27, v21)
 
 Area: `server/pureline-verdict-cache/`, `server/pureline-image-speed/`, and the embedded-picture cache
 in `server/pureline-video/video_addon.py`.
@@ -351,7 +351,7 @@ in `server/pureline-video/video_addon.py`.
 - **Tests:** `Store` in `test_verdict_store.py`, `Pool` in `test_image_speed.py` and the embedded-picture checks
   in `test_video_addon.py`.
 
-## 2026-12-27: Recover a stalled video check and release decided MP4 pictures sooner (NOT live)
+## 2026-12-27: Recover a stalled video check and release decided MP4 pictures sooner (live since 2026-12-27, v21)
 
 Area: `server/pureline-video/` and `server/pureline-video-apps/`.
 
