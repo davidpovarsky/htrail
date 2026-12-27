@@ -7,7 +7,7 @@ import base64, hashlib, hmac, json, os, queue, select, socket, threading, time
 import modal
 from relay_recovery import direct_with_deadline, HardDeadlineWatchdog, watchdog_status
 
-NAME="pureline-siglip2-private-t4-updates-20261226"
+NAME="pureline-siglip2-private-t4-svg-20261227"
 BACKEND="modal-t4-v6-opt"
 # Reported by the GPU itself: a fingerprint of its models, thresholds and code.
 ENGINE=None
@@ -221,7 +221,7 @@ class Batcher:
                     out=verify(row,j.body,j.mime)
                     model_ms=float(row["model_ms"])
                     queue_ms=round((started-j.created)*1000,2)
-                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"engine":row.get("engine"),"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
+                    j.future.set_result({"ok":True,"outcome":out,"model_ms":model_ms,"backend":BACKEND,"app":NAME,"engine":row.get("engine"),"rpc_ms":rpc_ms,"relay_queue_ms":queue_ms,"batch_size":len(eligible)})
                     emit("image_result",action=out["decision"]["action"],model_ms=model_ms,rpc_ms=rpc_ms,queue_ms=queue_ms,batch_size=len(eligible))
                 except Exception as e:
                     j.future.set_exception(ValueError("remote image failed"))
@@ -271,7 +271,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_obj(403,{"ready":False});return
         # Not part of /health: other releases and tools accept only its exact answer.
         if self.path=="/engine":
-            self.send_obj(200,{"engine":ENGINE});return
+            self.send_obj(200,{"app":NAME,"engine":ENGINE});return
         ready=BATCHER.healthy()
         self.send_obj(200 if ready else 503,{"ready":ready,"backend":BACKEND})
     def do_POST(self):

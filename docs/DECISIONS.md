@@ -238,6 +238,22 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected:** lowering the limits for people in groups one by one. Each step fixed the pictures it was made for, and the
   next unseen set failed again.
 
+## 2026-12-25: The opening: one line closes the shield
+
+- **What:** On a full launch one line comes down both sides of the shield, closes, and the check mark is drawn in it.
+  0.9 s, with the launch screen in the same colour. A tap skips it. With Reduce Motion the finished picture only fades
+  in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pureline.swift`, two lines in
+  `HTTrailiOSApp`.
+
 ## 2026-12-26: Release v15 is live: what is judged in SVG files, and Windows Update passes unopened
 
 - **Live** since 18:20 UTC as `20261225-v15-pages`. Going back needs `20261225-v14-accuracy` and its engine app; the device
@@ -305,6 +321,198 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
   rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
 
+## 2026-12-27: Engine changes and recovery of remembered pictures (NOT live)
+
+- Keep the exact encrypted store. Start a new generation of memory entries and shared requests when the relay
+  reports an engine change. A switch learned during a disk lookup invalidates that lookup. Old disk rows remain
+  usable by their own engine after rollback. Embedded pictures share work by the bytes of the submitted JPEG.
+- Reject expired rows even between maintenance passes. Remove a bad row only while its contents and day still
+  match the failed lookup. Choose eviction victims inside the same transaction that deletes them.
+- **Rejected** testing engine isolation only after clearing RAM. The old test passed while the running pool could
+  still reuse an obsolete answer. Clearing RAM alone would also leave older in-flight work able to repopulate it.
+- **Rejected** overwriting every existing disk row or deleting by name alone after a failed read. Either can erase
+  a concurrent repair. The extra size check on overflow costs a scan but protects a peer's completed trim.
+- **Rejected** using a URL or a visual match to grant access. Different pictures in the private comparison shared
+  even identical perceptual hashes. Genuine copies can remove or add the very content that determines a decision.
+  Any experiment carrying a hide to smaller copies stays offline until the owner changes the existing decision.
+
+## 2026-12-27: Video recovery, MP4 delivery and H.265 concealment (NOT live)
+
+- A page slot now has a 25 s transport deadline around fetch and body consumption, allowing for the existing 20 s
+  server budget. A live approval gets one 700 ms refresh interval after refresh becomes due. A missing answer
+  then leaves the viewer blurred. A still-needed failed group can retry its original snapshot after 5 s.
+  Rejected keeping a stale allow until a reply arrives, reopening a failed cell from a different picture, and
+  retrying all historical cells. The last option would retain frames and crowd out current work.
+- At MP4 EOF, send the same final prefixes as during streaming while later verdicts are pending. Leave the
+  optional whole-video path unchanged. Rejected waiting for every verdict on short files because the initial
+  picture could wait on an unrelated failure. Rejected releasing speculative frames or increasing engine
+  concurrency. Earlier delivery helps startup but can move a wait into playback on an unbuffered client.
+- In H.265 concealment, inherited temporal motion moved previously approved edges across the replacement.
+  Disable temporal prediction and omit the collocated reference bits it controls. Reject an oversize rewrite.
+  Rejected loosening the pixel tolerance or copying an original oversize slice through.
+- Keep the cross-origin scout, two-layer routing and sampling policy unchanged pending separate review.
+  Removing a layer loses coverage, and increasing the picture interval can miss even more short scenes.
+
+## 2026-12-27: Review repeated refusals without a browsing history (NOT live)
+
+- Count distinct connections within 120 seconds on a single device and host. Two certificate alerts qualify.
+  Count silent disconnects separately and require five with no successful handshake on that device in the
+  last day. Reject combining spare connections with an alert or using the more permissive rule for named apps.
+- The optional diagnostics file holds only the host, first and last UTC dates, refusal count up to 128,
+  device count (1, 2 or 3+), latest qualifying kind and whether any device also succeeded. Keep at most
+  256 names and expire them 30 days after the last refusal. Success cannot extend retention.
+- Keep device addresses and connection IDs only in bounded memory. After restart the saved distinct count is
+  a lower bound until the process observes more distinct devices. Reject persistent hashes or adding counts
+  across restarts, which would respectively create tracking identifiers or double-count returning devices.
+- A background writer replaces the private file under a directory lock shared with the owner tool.
+  Reject per-connection writes or putting host names into counters, logs or health responses.
+
+## 2026-12-27: Owner approval only permits adaptive inspection (NOT live)
+
+- As root in the active release, run `python3 -B refused_addresses.py list`, `approve HOST`, `dismiss HOST`
+  or `withdraw HOST`. Dismiss removes the summary. Withdrawal removes the permission. The proxy polls
+  `/etc/pureline-approved-addresses.json` every second, independently of diagnostics. Each approval has a
+  fresh random identifier so even a withdrawal followed immediately by reapproval clears earlier learning.
+- Allow up to 128 exact names outside existing rules, shared domains and protected media or web clients.
+  Reject the whole approval file if any entry or ownership check fails. Keep the base policy and its version
+  separate so a policy update, rollback or broken file cannot retain an obsolete exception.
+- An approved address has no app catalog entry and no choice that a device or manager can grant.
+  With `pureline_block_undecided` it stays inspected, including after earlier learning. Reject treating it
+  as a system service exempt from that default. Otherwise the usual TCP/443 and public DNS checks apply,
+  and only that device's own repeated failures can open that exact host for one day.
+- Reject automatic approval and global passthrough. A deliberate refusal or a damaged diagnostics file
+  must never grant access to another device. Withdrawal clears cached and pending decisions for future connections.
+
+## 2026-12-27: Switch enrollment after the proxy passes and recover a matched pair (NOT live)
+
+- V20 uses its own `open_choices.py` and the staged public hostname. Check both unauthenticated app routes
+  through the helper and require a 401 on local and public GET before declaring success. Reject relying
+  on active units, a healthy proxy or the device route alone. They all passed with v18 enrollment on v19.
+- Save the actual original join unit and record its release. During either rollback, restore the saved public
+  block if opening started and stop enrollment across the proxy switch. Restore the v19 join executable with
+  the original arguments, then verify both app endpoints. Reject blindly restoring a mismatched v18 unit
+  or relaxing the manifest comparison. The saved public block may already expose choices.
+
+## 2026-12-27: Share refusal history only for ChatGPT file uploads (NOT live)
+
+- The winning adaptive suffix for `oaiusercontent.com` and its matching exact entry
+  `files.oaiusercontent.com` use one learning key per device. Check each actual name against its own
+  current DNS answers and app choice before learning or passing traffic. A ChatGPT block takes priority.
+  Reject pooling every suffix, any shared domain, or the addresses returned by DNS.
+- A successful inspected TCP/443 handshake on any member resets that device's pending family failures,
+  even if the proxy has yet to learn that name's DNS binding. Success can only make learning stricter.
+  For a day after success, require five consecutive silent drops instead of three. Two certificate alerts
+  qualify independently. All qualifying attempts must be distinct and within the same two-minute window.
+- Reject a day-long veto after a browser success because an app on the same device may still refuse the
+  certificate. Reject counting spare drops across successful loads. The proxy cannot distinguish a browser
+  from the app if the browser itself meets a refusal threshold. The resulting day of uninspected access
+  covers that device's file family, including its browser.
+
+## 2026-12-27: Bound serialized summaries and validate owner output (NOT live)
+
+- Keep both the row caps and a 128 KiB encoded byte cap before writing. Reject relying on row counts alone
+  because a future schema change could produce a file the reader refuses.
+- Validate every row before displaying any of them. Reject nonprinting command arguments and escape
+  exception text. Reject relying on host validation alone because the argument parser can report an error first.
+
+## 2026-12-27: Accept Apple's own network for private-root services on a DNS miss (NOT live)
+
+- Keep the normal binding check first and request a fresh DNS answer on a miss. Only the winning
+  opaque entries of `apple-private-root` qualify, including the reviewed `ess.apple.com` and
+  `push.apple.com` suffixes. Require public TCP/443 endpoints inside 17.0.0.0/8 for the fallback.
+  Check the original destination and any peer separately. A connected socket needs a known peer.
+- This permits uninspected TLS to any public Apple address in that block when the client presents a
+  qualifying name, even if the address serves a different Apple service. Apple owns the block, so a
+  false name still reaches only Apple. The network check cannot establish which service answers.
+  Private Relay names remain denied. The proxy learns no new binding or adaptive exception from this.
+- Reject hard-coding the two observed addresses because answers rotate. Reject granting the fallback
+  to every Apple name or every opaque rule, or treating a match at one endpoint as proof of the other.
+
+## 2026-12-27: Distinguish a silent refusal from an early close (NOT live)
+
+- A downstream `unknown_ca` or `certificate_rejected` opens a bound adaptive route for one device
+  for 24 hours. Most observed failures had no alert. Reject treating every close as a refusal.
+  In pinned mitmproxy 12.2.3 the client layer drains the OpenSSL output BIO into send commands
+  before reporting a disconnect. Require a full, non-resumed TLS 1.2 server flight through ServerDone
+  or TLS 1.3 through the server Finished message, a certificate and an empty output BIO. Selecting
+  a certificate alone proves too little. This establishes handoff to the transport, not delivery.
+  Ignore known early closes. Where evidence is unavailable keep the old repeat threshold.
+- Someone leaving a page at that moment, including a browser abandoning a spare connection, can
+  open a listed host for their device for an hour if it has no success in the last day. This covers
+  the reviewed ChatGPT file family together. A later qualifying refusal after expiry during the
+  first day gives a day, as does an alert during the hour. Success resets the streak. After success
+  exact entries and that family need five distinct silent closes in two minutes. Other suffixes
+  still cannot open silently after success. Unknown hosts retain the separate review thresholds.
+- Reject a day for one silent close. An app and a browser can produce the same evidence. Picture,
+  video and webmail sites stay out of the adaptive list because passing their encrypted traffic
+  through would hide that content from inspection. Keep the explicit protected-host tests.
+
+## 2026-12-27: Persist only active openings, bound to the enrollment (NOT live)
+
+- The registry normally assigns a tunnel address by indexing the network with an increasing device
+  row ID. A restore can reuse both. Include the ID and a separate digest derived from the random
+  enrollment token digest in the in-memory device key. Disconnect old clients when enrollment changes.
+  Reject address-only identity for registered devices. Legacy WireGuard retains its source address.
+- Use HMAC-SHA256 over the policy identity, approval generation, host or family and device key.
+  Authenticate the entire set including expiries and the one-hour marker. Reject plain hashes since
+  the catalog and address range are easy to enumerate. Protect the separate random key as carefully
+  as the cache. Possession of both allows testing candidate identities.
+- `PURELINE_OPENINGS_PATH` selects the file and its sibling with `.key` appended. Both are private
+  0600 files replaced atomically without following links. Limit the cache to 512 openings. Read and
+  write off the event loop, combining bursts and flushing at orderly shutdown. A crash can lose the
+  latest updates. Unset paths use RAM only. A broken file or key starts empty. Loopback release probes
+  start fresh on restart.
+- Check the current rule, app choice and destination before looking up an opening. A changed approval
+  token invalidates old entries even after reapproval. Reject persisting a device history. Successes,
+  pending counts and the memory of an expired hour stay in RAM. A restart drops expired openings, so
+  a new silent close after such a restart can receive another hour. A restart also clears the success
+  window. An active opening keeps only its remaining time.
+
+## 2026-12-27: Approve companies while learning refusals per address (NOT live)
+
+- The owner now reviews a company domain once. The bundled list covers 22 companies using domains
+  from the existing app, service and Cloudflare lists. Apple covers `apple.com`, `icloud.com`,
+  `apple-cloudkit.com` and `cdn-apple.com`. Do not scrape Apple's published list.
+- Use a whole-label match for unlisted subdomains. Reject deriving ownership from every suffix in
+  a vendor feed. Some entries describe analytics, hosting, sign-in or payment services for many apps.
+  Do not expand shared domains, shops, social networks or media services. Leave mixed-use domains
+  such as GitHub, Dropbox and Notion's hosted pages to their existing rules. Keep existing reviewed
+  endpoints for excluded companies separate from eligibility for new addresses.
+- `refused_addresses.py approve example.com` grants eligibility to subdomains. `approve api.example.com`
+  retains exact-host scope. The explicit family marker prevents old approval files from growing
+  into company-wide approvals. Use two-label company domains only and reject known shared suffixes.
+  The owner must verify company ownership. Withdrawing the domain invalidates learned entries for
+  its subdomains even if the owner approves it again between reloads.
+- Reject opening the company on one refusal. Every new host needs its own destination binding and
+  refusal by that device. Only the reviewed ChatGPT upload family pools refusals. A selectable app's
+  block wins. An explicit app open still requires a refusal for new family addresses. Apple and
+  Stripe follow their system rules. Unknown owner-approved families stay inspected when undecided
+  apps are blocked. No eligible family host needs a new pending entry.
+- Keep bare and www addresses, known media and webmail filtered, including Apple's media labels.
+  An explicit inspect or deny rule wins. This cannot identify the contents of another encrypted
+  endpoint. A picture served on another eligible company host can pass uninspected on a device
+  that refused the certificate for that host. A browser can trigger the same temporary opening.
+
+## 2026-12-27: Separate the root catalog refresh from proxy routing (NOT live)
+
+- A daily systemd timer runs the updater as root with the existing Resource Library configuration.
+  Use one HTTPS origin, no redirects, at most 40 pages and 16 MiB total. Keep credentials out of
+  proxy configuration, errors and status. The proxy reads only the root-owned `hosts.json` under
+  `/var/lib/pureline-catalog`. The owner command also reads the private `status.json` there.
+- Require the reviewed IDs to remain marked. Display other marked apps for review only. Filter
+  candidates before comparing distinct addresses with the previous accepted set or the shipped
+  baseline. Reject incomplete or oversized answers, more than one third missing or over 100 new
+  addresses. Replace the file atomically only on success. An absent or unsafe runtime file uses
+  shipped policy. The proxy reloads in the existing background policy reader.
+- Reject importing new suffixes or letting the API select a routing mode. New addresses are exact,
+  adaptive and subject to the corresponding block even if the owner previously approved the address.
+  Preserve curated entries and suppress withdrawn catalog-only endpoints. Changes to effective policy
+  invalidate prior learning just as a policy replacement does.
+- Reject enabling the timer before the proxy and local and public join checks pass. Back up both
+  units and their states before installation. Rollback restores the prior proxy and join pair and
+  reinstates previous scheduling or removes the new units. Refresh failure leaves the last good
+  addresses in use and is visible to the owner without affecting connections.
+
 ## 2026-12-27 — Preserve image evidence while reducing repeated work (not live)
 
 - Reuse only exact inputs within a single frame. A body covering the whole frame can use the same successful
@@ -315,3 +523,191 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - Rejected stopping after the first blocking reason because later evidence and errors would disappear.
   Smaller detector resolutions can move boxes. Cross-picture model batches can delay a request behind another
   picture and complicate cancellation. Leave wake and idle settings alone until measured on a separate T4.
+
+## 2026-12-27: Keep TLS state independent of release installation (NOT live)
+
+- Activation creates `/srv/pureline-poc/tls-state` for `chatgpt-agent`. Open the directory without
+  following links and require that owner on reuse. Keep the openings, separate HMAC key and pending
+  refusal summaries private there. The owner tool uses the same default path. Diagnostics stay per release.
+- Reject copying the files at activation or restoring a snapshot at rollback. Either can lose changes
+  or bring back superseded state. A release that does not understand the files leaves them alone.
+  Version 1 wraps each payload independently. Reject unknown versions, including on the final write.
+  The opening still depends on the effective policy, enrollment, approval generation and expiry.
+- The gateway release introduced the enrollment switch. The replacement in v21 accepts v20 or a stale
+  v19 join unit, records the original and restores a v20 unit on either rollback path. Reject restoring
+  a stale unit verbatim because the manifest check would hide app choices.
+
+## 2026-12-27: Roll back the relay and picture engine together (NOT live)
+
+- `20261227-v21-refused` uses `pureline-siglip2-private-t4-svg-20261227`. Keep the single-crop FP32
+  build. Clear the batching and FP16 experiment flags from the release services.
+- Reject replacing the old engine app or editing the v21 relay to point backward. Validate the
+  previous relay command before saving it. Restoring the v20 gateway command runs its own relay,
+  which selects `pureline-siglip2-private-t4-updates-20261226`.
+
+## 2026-12-27 — v21 release review and recovery (NOT live)
+
+- Each activation prepares an independent private backup. Check the SQLite copy and prepare
+  replacement files on the target filesystems before stopping anything. Sync the completion
+  marker last. Reusing a release directory lost intervening edits. Creating temporary files
+  during rollback could fail after enrollment stopped. Caddy needs its original bind-mounted
+  inode, so check space first, write in place and restore the original bytes on a short write.
+- Use the same attempt's recovery helper for automatic rollback and manual retry. Stop the
+  refresh timer, job and join service before switching. Restore files independently, reload
+  systemd, check new process IDs and release paths and restore prior scheduling and gate
+  activity. Check the old release's own proxy manifest and app snapshot before joining.
+  Waiting for public HTTPS or unrelated image health first could strand local enrollment.
+  A failed step leaves an incomplete result and a command to retry that attempt.
+- A credential-free app check can pass with enrollment missing. Also send a deliberately
+  invalid key to POST `/v1/enroll` on loopback and public HTTPS in both directions. Require
+  the exact service error. Reject spending a real enrollment code as an activation probe.
+- The parent's enrollment directory and its protected recovery copy may contain device names.
+  Removing names would make the parent's list ambiguous. This exception does not extend to
+  diagnostics or learning files. Keep live registry changes on rollback. Reuse unchanged
+  enrollment identities. Defer moving registry reads to a worker until identity freshness
+  and disconnect ordering can be tested together.
+
+## 2026-12-27 — Routing and private state after review (NOT live)
+
+- An ECH cover name is insufficient evidence of the inner destination. Inspect even when
+  the outer name has an opening. Treat dummy ECH extensions the same way since the proxy
+  cannot distinguish them reliably. Keep the approved silent-close hour, ChatGPT file scope
+  and Apple private-root network exception. None authorizes another device's adaptive opening.
+- Keep the private refusal queue for owner review. Reject both removing the queue and keeping
+  successful-use history. Any successful client handshake removes that host on the next
+  worker flush and suppresses it across devices for a day. Suppression lives in RAM and
+  ends on restart. Persisting suppression would itself record successful visits. Discard
+  legacy successful rows, strip old flags, expire after 14 days even while idle and retry a
+  bounded unpublished batch after I/O failure.
+- Authenticate the wall-clock save time and remaining lifetime together. Discard backward
+  clock movement and durations above one hour or one day as applicable. Older absolute
+  expiries cannot prove either bound. A directory lock alone cannot prevent stale shutdown
+  writes. Compare the loaded snapshot and key while holding that lock and skip a stale save.
+- Retain family expansion for Apple, Anthropic, Tailscale, Capital One, myQ and Kolide.
+  Exclude Monday, SurveyMonkey, Trello, Square, Evernote and Stripe from company-wide
+  approval given the risk of public user material or commerce. Also drop DeepSeek, Mistral,
+  1Password, Bitwarden, Todoist, Moovit, Southwest, Tesla, Uber and PayPal where sharing,
+  browsing or commerce could not be ruled out offline. This narrows wildcard coverage.
+  Existing reviewed endpoints remain separate. A retained company can still serve a picture
+  on another address where that same device refused.
+- A malformed name or a vanished application invalidates the whole refresh. Aggregate
+  thresholds alone hid small losses. Keep runtime approval validation strict. Let the
+  owner list and withdraw structurally valid conflicts independently of policy. Normalize
+  ASCII case and one final dot, requiring ASCII A-labels for international names to avoid
+  inconsistent Unicode conversion.
+
+## 2026-12-27 — Engine identity and disk pressure (NOT live)
+
+- Pin the app in the release manifest and the production fingerprint to the verified staging
+  run. Observe every answer, including uncached video frames. Reject obsolete replies and
+  change the generation used by both memory layers. Disk lookups remain fingerprint-specific.
+  Waiting for the next picture miss could reuse an obsolete allow. Caching video frames
+  would displace useful picture decisions.
+- Keep logical row pruning and measure allocated SQLite, WAL and shared-memory bytes separately.
+  A journal size limit controls retained space after resets. It cannot cap a live WAL.
+  Below 700 MiB free, skip optional cache writes and continue reads. Sample on the worker at
+  most once per minute. Reject synchronous disk checks per request or a disruptive full vacuum.
+
+## 2026-12-27 — Use the visible TLS name even when ECH is present (NOT live)
+
+This supersedes the ECH decision in the v21 review. Chrome, Cronet, Electron and WebView
+can send a dummy GREASE extension on an ordinary handshake. The proxy cannot reliably
+distinguish it from real ECH. Reject forcing inspection on every such connection because
+a listed app could keep failing after the device had already refused the certificate.
+
+Apply the existing rules to the visible outer name. Adaptive learning still requires
+that device's own refusal and a destination bound to that name by DNS. The extension
+grants no permission. Keep app blocks and deny rules. Reserve `cloudflare-ech.com` and
+names with a separate `ech` token, including numbered variants, so a shared cover cannot
+inherit permission from a company, catalogue or suffix. This naming convention can miss
+a provider using an unrelated name and can exclude an ordinary service with that token.
+
+On an unopened connection the proxy cannot verify the encrypted inner name or HTTP
+authority. A different HTTP Host header inside TLS presents the same limitation even
+without ECH. The DNS check limits the destination address but cannot distinguish sites
+served by that address.
+
+## 2026-12-27 — One active release switch and independent catalogue recovery (NOT live)
+
+Keep proxy, relay, gate and enrollment together. If enrollment cannot be paused, leave
+the running set in place. Inspect the running process command line because a manager
+reload can change the command for the next start while the old process still runs.
+Require matching proxy choices before starting enrollment. Reject making a catalogue
+stop a prerequisite for the proxy alone. A failed scheduling step stays pending while
+the previous release can serve devices.
+
+Use one lock and atomically name the active attempt after preparing restore files and
+before changing services. A complete backup alone cannot authorize a rollback. Retire
+the attempt on success, reinstating the previous release's attempt if present. Keep
+step results so retrying an external probe does not interrupt verified local services.
+Recheck processes on resume because they can exit between attempts.
+
+Keep failed refusal deletions in memory separately from the one-day suppression window.
+Reject a durable list of successful hosts. A process loss during a disk outage can still
+lose a pending deletion. For the optional verdict cache, supplement timed checks with
+write volume, allocation growth including the WAL, and disk-full errors. Sampling on
+the worker avoids a filesystem probe on every request and cannot reserve free space.
+
+## 2026-12-27: Parent sign-in on the join host (NOT live)
+
+- Map the verified provider and subject to a random Pureline account in the existing
+  `customers.account` column. Keep identity and session tables in a second SQLite file.
+  Reject a registry migration or storing provider IDs beside devices. V21 must still open the
+  registry and session traffic must not trigger proxy policy reloads.
+- Consume the browser-bound state before exchange. The temporary HttpOnly cookie supplies
+  the server's S256 verifier. Only digests of that value, state and session tokens go to disk.
+  Accept credentials only from the fixed iTorah HTTPS token endpoint. Check the response
+  scope and lifetime against the access claims. The identity-only service issues no refresh
+  grant and has no revocation endpoint. Refuse any response containing a refresh token.
+  With a configured PEM also verify Ed25519. Otherwise verified TLS authenticates the response.
+  Reject tokens supplied by browsers or apps and long-lived provider credentials. Pureline
+  sessions are local, so provider logout or deletion alone cannot end them.
+- Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
+  connection and an ordinary 30-day cookie for family management. A child receives a code or
+  QR only. A URL fragment keeps the QR code out of HTTP requests. The app must confirm joining.
+- Attach the registry to the account transaction. Serialize session checks, family ownership,
+  capacity checks and changes, including spending a device session with its one code. Checking
+  capacity only at code creation would allow two outstanding codes to claim the last slot.
+  Reject moving people between accounts. An operator may adopt a manual household's person
+  without reissuing device identities. Disable access without disconnecting filtered devices.
+- Keep the site closed by default and require approval by default once configured. Forward
+  only the listed methods and paths. Suppress Caddy access logs and handle upstream failures
+  locally because a default error log can include a callback query even with access logs off.
+
+## 2026-12-27: Bound join traffic and preserve the v21 fallback (NOT live)
+
+- Keep the v21 public block and direct responses when account options are absent. A single
+  expanded block would forward disabled routes and change device method handling. Activation
+  must match the block to the join arguments, including during rollback.
+- Track outstanding codes by a second, domain-separated hash of the stored digest. A new
+  device alone cannot identify which code was spent. Avoid a registry migration so the v21
+  proxy can keep reading the same file.
+- Admit requests before creating threads. Under load, inspect buffered bytes without waiting
+  for a sender. Waiting for a request line on the listener would stall every route.
+- Run each bounded token exchange in a separate process. A thread with a timed wait would
+  leave DNS or a trickling response running after the callback had returned. Keep the fixed
+  HTTPS destination and pass exchange data through pipes only.
+
+## 2026-12-27 — Four app video checks and cancellation at the gateway (NOT live)
+
+- Try four FIFO places, matching the relay's four calls. On generated feeds, dropping abandoned work helped
+  even at three. Four reduced waits further. Six and above bought less extra throughput, delayed page pictures
+  and spent more time waiting inside the engine. The mixed relay trace alone cannot establish a live gain.
+  Keep three as a gateway-only startup override. Keep the existing look-ahead, two decoders, pairing window,
+  page waves, oldest pick and idle window.
+- Reject visible-first ordering. The gateway has no playhead, even an oracle worsened concurrent playback,
+  and reordering at the relay can overtake page pictures. Cancel queued work on a real disconnect only.
+  Keep shared results and let a sent check finish under its place. Releasing it early could oversubscribe
+  the relay. Hold the place through a short retry delay to bound traffic when a restart refuses calls.
+- Use a bounded anonymous response history on the authenticated local health route. A fresh random key
+  groups playlist siblings within the gateway process. Stage times may overlap. Never persist the history.
+
+## 2026-12-27 — Record whole-video decisions when the picture check finishes (NOT live)
+
+- With the optional rule enabled, register distinct video and moment pairs on the shared check.
+  Apply its answer before waking callers. Account for a cached answer at lookup. Keep the existing
+  policy thresholds and moment sets. Failed checks produce no decision.
+- Supersedes keeping the request alive for this rule. Shielding the handler cannot prevent a
+  failed response write, interrupted origin or cleaner exception from cancelling the waiter.
+  The sent check already owns a place until completion and can update every interested video
+  without retaining the HTTP handler. Drop unsent work when its last viewer leaves.

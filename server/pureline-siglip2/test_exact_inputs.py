@@ -94,6 +94,18 @@ class Speed(unittest.TestCase):
             self.assertEqual(result.replacement_bytes, again.replacement_bytes)
             self.assertIsNone(exact_inputs._frame.get())
 
+    def test_blur_encodes_the_filtered_pixels_at_original_quality(self):
+        # Repeating the same implementation on a cache hit would miss a clear-image leak.
+        pixels = np.random.default_rng(11).integers(0, 256, (121, 259, 3), dtype=np.uint8)
+        source = Image.fromarray(pixels)
+        data, expected = io.BytesIO(), io.BytesIO()
+        source.save(data, format="PNG")
+        blurred, _ = strong_blur.blur(source, 32.0)
+        blurred.save(expected, format="JPEG", quality=80)
+        result = self.pipeline(FilterAction.BLUR).filter_bytes(data.getvalue(), "image/png")
+        self.assertEqual(result.replacement_mime_type, "image/jpeg")
+        self.assertEqual(result.replacement_bytes, expected.getvalue())
+
     def test_batch_is_per_request_and_keeps_order(self):
         pipe = self.pipeline(FilterAction.ALLOW, batch=True)
         for _ in range(2):
@@ -140,6 +152,19 @@ class Speed(unittest.TestCase):
                      "runtime-manifest-siglip2.json", "siglip2_prompts.npz", "siglip2_vision.onnx"):
             self.assertIn(name, uploaded)
             self.assertNotEqual(assemble(name), initial)
+
+    def test_experiment_cannot_use_stale_prompts_or_revision(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("build", "build-fp16"):
+                (root / name).mkdir()
+            original = {"role": "mobileCLIP2", "revision": "current", "artifacts": [{"sha256": "new"}]}
+            (root / "build/runtime-manifest-siglip2.json").write_text(json.dumps({"models": [original]}))
+            for update in ({"revision": "old"}, {"artifacts": [{"sha256": "old"}]}):
+                vision = {**original, "fp16": True, **update}
+                (root / "build-fp16/runtime-manifest-siglip2.json").write_text(json.dumps({"models": [vision]}))
+                with self.assertRaises(ValueError):
+                    select_build(root, "pureline-speed-test-new", {"PURELINE_FP16": "1"})
 
     def test_export_selection_is_explicit(self):
         with TemporaryDirectory() as tmp:

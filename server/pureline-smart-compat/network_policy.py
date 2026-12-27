@@ -7,11 +7,11 @@ It does not disable TLS validation or alter images.
 
 TLS compatibility routing is separated cleanly from content inspection:
 - `opaque` hosts from the reviewed registry are forwarded unchanged over TCP/443
-  only when SNI and current public DNS bindings match.
-- `adaptive` hosts are inspected by default; only repeated downstream client
-  certificate rejections (`unknown_ca` / `certificate_rejected`) promote a
-  per-device ephemeral cache entry. The host list includes Cloudflare's
-  reviewed "Do Not Inspect" applications; that catalog alone exempts nothing.
+  when SNI and current public DNS bindings match. Only apple-private-root
+  also accepts an Apple destination and peer in 17/8 on a DNS miss.
+- `adaptive` hosts start inspected. A downstream certificate alert or qualifying
+  handshake disconnect can open one device's route temporarily. Cloudflare's
+  reviewed "Do Not Inspect" catalog alone exempts nothing.
 - `deny` hosts are explicitly blocked before forwarding.
 - Unknown destinations are never authorized by failures.
 - `streams` (WhatsApp, Telegram, mail) are forwarded unread, by the owner's
@@ -19,12 +19,14 @@ TLS compatibility routing is separated cleanly from content inspection:
   TLS or HTTP on the same addresses are still inspected.
 """
 from collections import Counter
+import asyncio
 import hashlib
 import importlib.metadata
 import ipaddress
 import os
 from pathlib import Path
 import struct
+from OpenSSL import SSL
 from mitmproxy import ctx, exceptions
 from mitmproxy.addons.next_layer import NeedsMoreData
 from mitmproxy.net.tls import starts_like_tls_record
@@ -34,12 +36,14 @@ from mitmproxy.proxy.layers.modes import TransparentProxy
 from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
-from tls_compatibility import TLSCompatibility, host_name
+from build_cloudflare_catalog import RUNTIME
+from tls_compatibility import APPROVED_PATH, TLSCompatibility, host_name
 from transport_diagnostics_v3 import error_category
 
 TUNNEL_DNS = ("10.0.0.53", 53)
 
 EXPECTED_SOURCES = {
+    "proxy/layers/tls.py": "76e315d8e64355a757183d3f4dbace43550ce4092d1907547ed9ddf40c6a2c39",
     "addons/next_layer.py": "b1d73d92b4c43c93956131bbf0ef0c05a36b668809dbe5035d76a9421394530d",
     "addons/strip_dns_https_records.py": "a9fdf7989ae579b2c8d114afb3e7f0386c3833eeeccbdd9763c830322d8a2e01",
     "proxy/layers/quic/_stream_layers.py": "98fb9b4efd457413c2d52704a3d94ed8e371a6acc4bc79fe285670f474c0a37c",
@@ -53,6 +57,28 @@ def verify_transport_source():
     return importlib.metadata.version("mitmproxy") == "12.2.3" and all(
         hashlib.sha256((root / path).read_bytes()).hexdigest() == expected
         for path, expected in EXPECTED_SOURCES.items())
+
+
+def certificate_sent(data):
+    """True only for a full server flight handed to mitmproxy's client transport."""
+    tls = getattr(data, "ssl_conn", None)
+    if tls is None:
+        return False
+    try:
+        # 12.2.3 drains this memory BIO into SendData after do_handshake wants input.
+        # A configured leaf alone proves nothing, and resumed handshakes omit it.
+        if (not isinstance(tls, SSL.Connection) or not getattr(tls, "_from_ssl", None)
+                or tls.get_certificate() is None
+                or SSL._lib.SSL_session_reused(tls._ssl)
+                or SSL._lib.BIO_get_mem_data(tls._from_ssl, SSL._ffi.NULL) != 0):
+            return False
+        if tls.get_protocol_version_name() == "TLSv1.3":
+            return bool(tls.get_finished())
+        if tls.get_protocol_version_name() == "TLSv1.2":
+            return tls.get_state_string() == b"SSLv3/TLS write server done"
+    except Exception:
+        pass
+    return None  # Unsupported evidence retains the repeat threshold.
 
 
 class DeniedDatagramLayer(layer.Layer):
@@ -72,6 +98,8 @@ class PurelineNetworkPolicy:
         self.counts = Counter()
         self.tls_compat = TLSCompatibility(
             Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json",
+            approved_path=None if policy_path else APPROVED_PATH,
+            runtime_path=None if policy_path else RUNTIME,
             apps=None if policy_path else Path(__file__).resolve().parent / "unfiltered-apps.json",
             catalog=None if policy_path else Path(__file__).resolve().parent / "cloudflare-do-not-inspect.json",
         )
@@ -94,16 +122,18 @@ class PurelineNetworkPolicy:
         if updated & {"ssl_insecure", "ignore_hosts", "allow_hosts", "udp_hosts", "tcp_hosts", "show_ignored_hosts", "http3", "pureline_http3_mode"}:
             self._validate()
 
-    def running(self):
+    async def running(self):
         try:
             self._validate()
+            # Holds the loop on purpose, once, at start-up: in a thread, the first connections
+            # came before the first DNS answers and every unopened host was refused.
             self.tls_compat.start()
         except exceptions.OptionsError:
             ctx.master.shutdown()
             raise
 
-    def done(self):
-        self.tls_compat.stop()
+    async def done(self):
+        await asyncio.to_thread(self.tls_compat.stop)
 
     def _validate(self):
         if ctx.options.ssl_insecure:
@@ -160,6 +190,7 @@ class PurelineNetworkPolicy:
                     return
                 host = host_name(hello.sni if hello is not None else None)
                 if host:
+                    # GREASE looks like real ECH. Apply the same policy to the visible name in both cases.
                     verdict = self.tls_compat.decision(context, host)
                     if verdict == "opaque":
                         nextlayer.layer = TCPLayer(context, ignore=True)
@@ -194,7 +225,8 @@ class PurelineNetworkPolicy:
 
     def tls_failed_client(self, data):
         category = error_category(getattr(data.conn, "error", None))
-        if self.tls_compat.failure(data, category):
+        sent = certificate_sent(data) if category == "client_disconnected" else None
+        if self.tls_compat.failure(data, category, certificate_sent=sent):
             self._mark_policy("adaptive_tls_promoted", stage="handshake", side="client")
         elif self.tls_compat.last_refusal:
             self._mark_policy(self.tls_compat.last_refusal, stage="handshake", side="client")

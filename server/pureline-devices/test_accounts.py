@@ -1,0 +1,1235 @@
+"""Pureline sign-in, using local fixtures only."""
+import fcntl
+import io
+import json
+import os
+import re
+import secrets
+import sqlite3
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, redirect_stderr, redirect_stdout
+from http.client import HTTPConnection, HTTPException, parse_headers
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import ANY, patch
+from urllib.parse import parse_qsl, urlsplit
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+import account_http
+import manage
+import provider
+from account_http import LOGIN, SESSION, Website, configured
+from accounts import Accounts
+from check_accounts import StandIn
+from provider import ITorah, encode
+from registry import Refused, Registry, digest
+from service import Devices, JoinServer, handler_for
+from test_devices import SERVER_KEY, Case, FakeTunnel, key
+
+V21 = "38ae8e5fdaea268995edf8fba28d5f227a95cc26"
+PUBLIC = "https://join.example"
+CLIENT = "c" * 43
+SUBJECT = "itorah-account:" + "a" * 43
+
+
+def secret():
+    return secrets.token_urlsafe(32)
+
+
+SIGNER = Ed25519PrivateKey.generate()
+KEYS = tempfile.TemporaryDirectory()
+KEY = Path(KEYS.name) / "public.pem"
+KEY.write_bytes(SIGNER.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+
+
+def signed(claims, sign=SIGNER.sign, kind="at+jwt"):
+    data = encode(json.dumps(dict(typ=kind, alg="EdDSA")).encode()) + "." + encode(json.dumps(claims).encode())
+    return data + "." + encode(sign(data.encode()))
+
+
+def params(url):
+    return dict(parse_qsl(urlsplit(url).query))
+
+
+def local_token_server(port, setup=""):
+    command = f"""
+import sys, socket, time
+sys.path.insert(0, {str(Path(provider.__file__).parent)!r})
+import provider
+from http.client import HTTPConnection
+def connect(host, timeout):
+    assert host == provider.HOST
+    return HTTPConnection("127.0.0.1", {port}, timeout=timeout)
+provider.HTTPSConnection = connect
+{setup}
+provider.token_worker()
+"""
+    return patch("provider.TOKEN_COMMAND", [sys.executable, "-B", "-c", command])
+
+
+class ProviderTest(unittest.TestCase):
+    def setUp(self):
+        self.provider = ITorah(PUBLIC, CLIENT, KEY)
+        self.code, self.verifier = secret(), secret()
+        now = int(time.time())
+        self.claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:signin",
+                           client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
+        self.enterContext(patch("provider.post", provider.request))
+        self.connection = self.enterContext(patch("provider.HTTPSConnection"))
+        self.conn = self.connection.return_value
+        self.response = self.conn.getresponse.return_value
+        self.response.status = 200
+
+    def token(self, sign=SIGNER.sign, kind="at+jwt", **changes):
+        token = signed(self.claims | changes, sign, kind)
+        self.response.read.return_value = json.dumps(dict(token_type="Bearer", scope=provider.SCOPE,
+                                                          expires_in=900, access_token=token)).encode()
+
+    def exchange(self):
+        return self.provider.exchange(self.code, self.verifier)
+
+    def test_direct_exchange_only(self):
+        self.token()
+        state = secret()
+        url = self.provider.authorize(state, self.verifier)
+        self.assertTrue(url.startswith("https://api.itorah.pp.ua/oauth/pureline/authorize?"))
+        common = dict(client_id=CLIENT, redirect_uri=PUBLIC + "/account/callback",
+                      resource="https://api.itorah.pp.ua/pureline/v1", scope="pureline:signin")
+        self.assertEqual(params(url), dict(common, state=state, response_type="code", code_challenge_method="S256",
+                                           code_challenge=provider.challenge(self.verifier)))
+        self.assertEqual(self.exchange(), ("itorah", SUBJECT))
+        self.connection.assert_called_once_with("api.itorah.pp.ua", timeout=5)
+        token, = self.conn.request.call_args_list
+        self.assertEqual(token.args[:2], ("POST", "/oauth/pureline/token"))
+        self.assertEqual(dict(parse_qsl(token.args[2])), dict(common, grant_type="authorization_code",
+                                                               code=self.code, code_verifier=self.verifier))
+        self.response.read.assert_called_once_with(8193)
+
+    def test_identity_only_response(self):
+        self.token()
+        answer = json.loads(self.response.read.return_value)
+        for change in (dict(refresh_token=secret()), dict(refresh_token=None), dict(token_type="other"),
+                       dict(scope="elsewhere"), dict(expires_in=True), dict(expires_in=901), dict(expires_in=899)):
+            self.response.read.return_value = json.dumps(answer | change).encode()
+            with self.assertRaises(ValueError):
+                self.exchange()
+        self.assertTrue(all(call.args[1] == "/oauth/pureline/token" for call in self.conn.request.call_args_list))
+
+    def test_subject_forms(self):
+        for subject in ("transit-owner", "itorah-owner", SUBJECT, "transit-customer:" + secret(),
+                        "itorah-customer:" + secret()):
+            self.token(sub=subject)
+            self.assertEqual(self.exchange(), ("itorah", subject))
+
+    def test_bad_claims(self):
+        now = int(time.time())
+        for changes in (dict(iss="elsewhere"), dict(aud="wrong"), dict(scope="other"), dict(client_id=secret()),
+                        dict(parent=None), dict(parent="grant"), dict(sub="wrong"), dict(iat=True),
+                        dict(iat=now - 900, exp=now), dict(iat=now + 40, exp=now + 940),
+                        dict(exp=now + 1000), dict(nbf=now + 60)):
+            self.token(**changes)
+            with self.assertRaises(ValueError):
+                self.exchange()
+
+    def test_redirect_overflow_and_timeout(self):
+        self.token()
+        self.response.status = 302
+        with self.assertRaises(ValueError):
+            self.exchange()
+        self.assertEqual(self.conn.request.call_count, 1)
+        self.response.status = 200
+        self.response.read.return_value = self.response.read.return_value.ljust(8193)
+        with self.assertRaises(ValueError):
+            self.exchange()
+        self.token()
+        self.conn.getresponse.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            self.exchange()
+
+    def test_wrong_key_or_kind(self):
+        self.token(Ed25519PrivateKey.generate().sign)
+        with self.assertRaises(InvalidSignature):
+            self.exchange()
+        self.token(kind="pureline-accounts+jwt")
+        with self.assertRaises(ValueError):
+            self.exchange()
+
+    def test_gone_accounts(self):
+        other, now = "itorah-account:" + secret(), int(time.time())
+
+        def ask(sign=SIGNER.sign, kind="pureline-accounts+jwt", **changes):
+            def read(_):
+                sent = json.loads(self.conn.request.call_args.args[2])
+                claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:accounts",
+                              client_id=CLIENT, nonce=sent["nonce"], iat=now, exp=now + 60, gone=[other]) | changes
+                return json.dumps(dict(answer=signed(claims, sign, kind))).encode()
+            self.response.read.side_effect = read
+            return self.provider.gone([SUBJECT, other])
+
+        self.assertEqual(ask(), [other])
+        self.assertEqual(ask(gone=[]), [])
+        self.assertEqual(ask(gone=[SUBJECT, other]), [SUBJECT, other])
+        first, second = (call.args for call in self.conn.request.call_args_list[:2])
+        self.assertEqual(first[:2], ("POST", "/oauth/pureline/accounts"))
+        self.assertEqual(first[3], {"Content-Type": "application/json"})
+        sent = json.loads(first[2])
+        self.assertEqual(sent, dict(client_id=CLIENT, nonce=sent["nonce"], subjects=[SUBJECT, other]))
+        self.assertRegex(sent["nonce"], r"^[A-Za-z0-9_-]{43}$")
+        self.assertNotEqual(sent["nonce"], json.loads(second[2])["nonce"])
+        for changes in (dict(iss="other"), dict(aud="other"), dict(scope=provider.SCOPE), dict(client_id=secret()),
+                        dict(nonce=secret()), dict(gone=["itorah-account:" + secret()]), dict(gone=other), dict(gone=None),
+                        dict(gone=[other, other]), dict(gone=[other, SUBJECT]), dict(iat=now - 60, exp=now), dict(exp=now + 61),
+                        dict(iat=now + 35, exp=now + 95), dict(iat=True, exp=61), dict(exp=now + 60.0), dict(more=1),
+                        dict(kind="at+jwt")):
+            with self.assertRaises((ValueError, TypeError), msg=changes):
+                ask(**changes)
+        with self.assertRaises(InvalidSignature):
+            ask(sign=Ed25519PrivateKey.generate().sign)
+        for status in (302, 400, 404, 503):
+            self.response.status = status
+            with self.assertRaises(ValueError):
+                ask()
+
+
+def together(call, values):
+    barrier = threading.Barrier(2)
+
+    def attempt(value):
+        barrier.wait(timeout=5)
+        try:
+            return call(value)
+        except Refused as error:
+            return str(error)
+
+    with ThreadPoolExecutor(2) as workers:
+        return list(workers.map(attempt, values))
+
+
+class StoreTest(Case):
+    def setUp(self):
+        super().setUp()
+        self.path = self.db.with_name("accounts.db")
+        self.store = Accounts(self.path, self.r)
+        self.login = lambda device=False: self.store.signin("test", SUBJECT, device)
+
+    def command(self, *args):
+        with redirect_stdout(io.StringIO()) as output:
+            manage.main(self.db, "accounts", self.path, *map(str, args))
+        return output.getvalue()
+
+    def test_invite_approve_move_disable(self):
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios", True)
+        self.r.set_device_choice(joined["device"], "signal", "open")
+        rows = self.r.read("SELECT * FROM devices")
+        self.assertIsNone(self.login())
+        self.assertIsNone(self.login())
+        waiting = self.command("list")
+        self.assertEqual(waiting.count("waiting"), 1)
+        self.assertNotIn(SUBJECT, waiting)
+        customer = int(self.command("approve", waiting.split()[1]).split()[1])
+        known = self.command("list")
+        self.assertIn("customer", known)
+        self.assertNotIn(SUBJECT, known)
+        self.assertNotIn(SUBJECT.encode(), self.db.read_bytes())
+        session, _ = self.login()
+        second, _ = self.login(True)
+        self.assertEqual(self.store.request(session, "family")[0]["people"], [])
+        self.command("move", self.person, customer)
+        self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
+        self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("open",)])
+        self.assertEqual(self.store.request(session, "family")[0]["people"][0]["id"], self.person)
+        with self.assertRaises(Refused):
+            self.command("move", self.person, customer)
+        code = self.store.request(session, "codes", self.person)[0]["code"]
+        self.command("disable", customer)
+        self.assertIn("disabled", self.command("list"))
+        self.assertIsNone(self.login())
+        self.store.signups = "open"
+        self.assertIsNone(self.login())
+        for token in session, second:
+            with self.assertRaisesRegex(Refused, "signed_out"):
+                self.store.request(token, "family")
+        with self.assertRaisesRegex(Refused, "bad_code"):
+            self.r.enroll(code, key(), "Mac", "macos")
+        self.assertEqual(self.r.device_by_token(joined["token"])["level"], "high")
+        self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
+
+    def test_deleted_account_closes_the_family_until_reopened(self):
+        self.store.signups = "open"
+        session, limited = self.login()[0], self.login(True)[0]
+        other, _ = self.store.signin("test", "other", False)
+        elsewhere, _ = self.store.signin("elsewhere", SUBJECT, False)
+        person = self.store.request(session, "people", "Child")[0]["id"]
+        their = self.store.request(other, "people", "Child")[0]["id"]
+        joined = self.r.enroll(self.store.request(session, "codes", person)[0]["code"], key(), "phone", "ios")
+        self.r.set_level(person, "blocked")
+        open_code = self.store.request(session, "codes", person)[0]["code"]
+        their_code = self.store.request(other, "codes", their)[0]["code"]
+        customer, = self.r.read("SELECT customer FROM people WHERE id=?", person)[0]
+        kept = [self.r.read(f"SELECT * FROM {table}") for table in ("customers", "people", "devices")]
+        self.store.signups = "invited"
+        self.store.signin("test", "asked", False)
+        for expected in ["asked", SUBJECT, "other"], ["other"]:  # another round changes nothing more
+            asked, = self.round(lambda subjects: [name for name in subjects if name != "other"])
+            self.assertEqual(asked, expected)
+            for token in session, limited:
+                with self.assertRaisesRegex(Refused, "signed_out"):
+                    self.store.request(token, "family")
+            with self.assertRaisesRegex(Refused, "bad_code"):
+                self.r.enroll(open_code, key(), "Mac", "macos")
+            self.assertEqual([self.r.read(f"SELECT * FROM {table}") for table in ("customers", "people", "devices")], kept)
+            self.assertEqual(self.r.device_by_token(joined["token"])["level"], "blocked")
+        self.assertIn(f"closed\t{customer}\t-\t-", self.command("list"))
+        for token in other, elsewhere:
+            self.store.request(token, "family")
+        self.r.enroll(their_code, key(), "Mac", "macos")
+        # The same person's new account is a stranger until the owner says otherwise.
+        self.assertIsNone(self.store.signin("test", "new account", False))
+        self.assertIsNone(self.login())
+        waiting = {row[3]: row[1] for row in self.store.listing() if row[0] == "waiting"}[digest("new account").hex()[:12]]
+        for wrong in ((customer + 1, waiting), (customer, 999)):
+            with self.assertRaisesRegex(Refused, "not_found"):
+                self.command("reopen", *wrong)
+        self.command("reopen", customer, waiting)
+        token, _ = self.store.signin("test", "new account", False)
+        found = self.store.request(token, "family")[0]["people"]
+        self.assertEqual([(p["id"], p["level"], [d["id"] for d in p["devices"]]) for p in found], [(person, "blocked", [joined["device"]])])
+        self.assertIsNone(self.login())
+        with self.assertRaisesRegex(Refused, "signed_out"):  # an old session doesn't come back with the family
+            self.store.request(session, "family")
+        with self.assertRaisesRegex(Refused, "not_found"):  # an open family can't be handed over
+            self.command("reopen", customer, [row[1] for row in self.store.listing() if row[0] == "waiting"][0])
+        # A family that was disabled by hand can be handed over too, and its earlier account loses it.
+        self.command("disable", customer)
+        self.command("reopen", customer, [row[1] for row in self.store.listing() if row[0] == "waiting"][0])
+        self.assertIsNone(self.store.signin("test", "new account", False))
+        self.assertEqual(self.store.request(self.login()[0], "family")[0]["people"][0]["id"], person)
+
+    def round(self, answer):
+        """One round with an answer(subjects) in iTorah's place. Returns what was asked."""
+        asked = []
+
+        def gone(subjects):
+            asked.append(subjects)
+            return answer(subjects)
+        web = Website(self.store, PUBLIC, SimpleNamespace(name="test", gone=gone))
+        try:
+            web.follow_provider()
+        except TimeoutError:
+            asked.append("failed")
+        return asked
+
+    def test_a_batch_that_fails_keeps_nobody_else_waiting(self):
+        self.store.signups = "open"
+        names = [f"account {n:03}" for n in range(101)]
+        tokens = {name: self.store.signin("test", name, False)[0] for name in names}
+        self.store.signin("elsewhere", "stranger", False)
+        parts = names[:50], names[50:100], names[100:]
+
+        def is_open(name):
+            try:
+                return bool(self.store.request(tokens[name], "family"))
+            except Refused:
+                return False
+        self.assertEqual(self.round(lambda _: []), list(parts))
+        # The middle always fails. The last account, deleted, is reached in the next round, also by a new process.
+        def answer(subjects):
+            if names[60] in subjects:
+                raise TimeoutError
+            return [name for name in subjects if name == names[100]]
+        self.assertEqual(self.round(answer), [parts[0], parts[1], "failed"])
+        self.assertTrue(is_open(names[100]))
+        self.store = Accounts(self.path, self.r, "open")
+        self.assertEqual(self.round(answer), [parts[2], parts[0], parts[1], "failed"])
+        self.assertEqual([name for name in names if not is_open(name)], [names[100]])
+        self.assertNotIn(names[100].encode(), self.path.read_bytes())  # nothing of a deleted account is kept
+        # Everybody is asked about once, wherever the round starts.
+        asked = self.round(lambda _: [])
+        self.assertEqual(sorted(sum(asked, [])), names[:100])
+
+    def test_a_change_since_the_question_closes_nothing(self):
+        self.store.signups = "open"
+        old, _ = self.login()
+        self.store.signups = "invited"
+        self.store.signin("test", "asks", False)
+        waiting, = [row[1] for row in self.store.listing() if row[0] == "waiting"]
+        signed_in = []
+
+        def answer(subjects):  # while iTorah answers, one signs in and the other is approved
+            signed_in.append(self.login()[0])
+            self.store.approve(waiting)
+            return subjects
+        self.round(answer)
+        for token in old, *signed_in:
+            self.store.request(token, "family")
+        self.assertEqual([row[0] for row in self.store.listing()], ["customer"] * 2)
+        self.round(lambda subjects: subjects)  # nothing happened meanwhile, so the same answer counts
+        self.assertEqual([row[0] for row in self.store.listing()], ["closed"] * 2)
+
+    def test_marks_of_finished_joining_are_forgotten(self):
+        old = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")["device"]
+        self.r.record_joined(old, "x")
+        self.now += 86400
+        new = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")["device"]
+        self.r.record_joined(new, "y")
+        web = Website(self.store, PUBLIC, SimpleNamespace(name="itorah", gone=None))
+        web.follow_provider()
+        self.assertEqual(len(self.r.read("SELECT * FROM joined")), 2)
+        self.now += 1
+        before = self.r.read("SELECT * FROM devices")
+        web.follow_provider()
+        self.assertEqual(self.r.read("SELECT device FROM joined"), [(new,)])
+        self.assertEqual(self.r.read("SELECT * FROM devices"), before)
+
+    def test_pending_waiting_and_secrets(self):
+        with self.assertRaises(ValueError):
+            Accounts(self.db, self.r)
+        with patch("accounts.MAX_WAITING", 2):
+            for subject in ("old", "kept", "new"):
+                self.store.signin("test", subject, False)
+        with self.store.transaction() as (db, _):
+            self.assertEqual(db.execute("SELECT subject FROM waiting ORDER BY id").fetchall(), [("kept",), ("new",)])
+        with patch("accounts.MAX_PENDING", 1):
+            state, verifier = self.store.start(True)
+            with self.assertRaisesRegex(Refused, "slow_down"):
+                self.store.start(False)
+            self.now += 600
+            self.assertIsNone(self.store.consume(state, verifier))
+            self.store.start(False)
+        self.store.signups = "open"
+        session, _ = self.login()
+        for value in state, verifier, session:
+            self.assertEqual(len(value), 43)
+            self.assertNotIn(value.encode(), self.path.read_bytes())
+
+    def test_racing_people_and_enrollments(self):
+        self.store.signups = "open"
+        token, _ = self.login()
+        customer = list(self.store.listing())[0][1]
+        for _ in range(11):
+            person = self.r.add_person(customer, "test")
+        results = together(lambda name: self.store.request(token, "people", name), ["one", "two"])
+        self.assertEqual(results.count("too_many_people"), 1)
+        with self.assertRaisesRegex(Refused, "too_many_people"):
+            self.store.move(self.person, customer)
+        with self.assertRaisesRegex(Refused, "too_many_people"):
+            self.r.add_person(customer, "test")
+        for _ in range(29):
+            self.r.enroll(self.r.make_code(person), key(), "phone", "ios")
+        codes = [self.store.request(token, "codes", person)[0]["code"], self.r.make_code(person)]
+        results = together(lambda code: self.r.enroll(code, key(), "Mac", "macos"), codes)
+        self.assertEqual(results.count("too_many_devices"), 1)
+        self.assertEqual(len(self.r.peers()), 30)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.store.request(token, "codes", person)
+        # The existing NULL household has neither limit.
+        for _ in range(13):
+            self.r.add_person(1, "test")
+        for _ in range(31):
+            self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")
+        self.store.signin("test", "other", False)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.store.move(self.person, list(self.store.listing())[-1][1])
+
+    def test_v21_without_options_has_no_limits_even_after_shutdown(self):
+        self.store.signups = "open"
+        self.login()
+        customer = list(self.store.listing())[0][1]
+        off = Registry(self.db, clock=lambda: self.now)
+        for _ in range(13):
+            person = off.add_person(customer, "child")
+        for _ in range(30):
+            off.enroll(off.make_code(person), key(), "phone", "ios")
+        code = off.make_code(person)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.r.enroll(code, key(), "phone", "ios")
+        off.enroll(code, key(), "phone", "ios")
+        self.assertEqual(len(off.peers()), 31)
+
+    def test_v21_registry_rollback_and_session_only_writes(self):
+        ref = V21 + ":server/pureline-devices/registry.py"
+        source = subprocess.check_output(["git", "show", ref], cwd=Path(__file__).parent)
+        old = {"__file__": str(Path(__file__).with_name("registry.py"))}
+        exec(compile(source, ref, "exec"), old)
+        schema = self.r.read("SELECT * FROM sqlite_master")
+        self.store.signups = "open"
+        token, _ = self.login()
+        person = self.store.request(token, "people", "Child")[0]["id"]
+        joined = self.r.enroll(self.store.request(token, "codes", person)[0]["code"], key(), "phone", "ios")
+        levels = old["Levels"](self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        identity = levels.enrollments.copy()
+        other = self.store.request(token, "codes", person)[0]
+        extra = self.r.enroll(other["code"], key(), "tablet", "ios")
+        levels.refresh()
+        self.assertEqual(levels.get(extra["address"]), "high")
+        self.store.request(token, "remove", extra["device"])
+        self.assertEqual(levels.refresh(), {extra["address"]})
+        self.assertEqual(levels.enrollments, identity)
+        before = levels.version
+        self.store.request(token, "session")
+        self.login()
+        levels.refresh()
+        self.assertEqual(levels.version, before)
+        self.assertEqual(self.r.read("SELECT * FROM sqlite_master"), schema)
+        registry = old["Registry"](self.db)
+        self.assertEqual(registry.read("PRAGMA user_version"), [(1,)])
+        self.assertEqual(registry.device_by_token(joined["token"])["person"], "Child")
+        self.assertEqual(registry.peers(), self.r.peers())
+        registry.set_level(person, "blocked")
+        self.assertEqual(levels.refresh(), {joined["address"]})
+        # V21 removes a device together with the mark it doesn't know, and an added table changes nothing for it.
+        self.r.record_joined(joined["device"], other["code"])
+        registry.remove_device(joined["device"])
+        self.assertEqual(self.r.read("SELECT * FROM joined"), [])
+        registry.enroll(registry.make_code(person), key(), "phone", "ios")
+
+    def test_registry_file_is_untouched_until_accounts_are_on(self):
+        fresh = Registry(Path(self.db).with_name("fresh.db"))
+        tables = lambda: {row[0] for row in fresh.read("SELECT name FROM sqlite_master WHERE type='table'")}
+        before = tables()
+        self.assertNotIn("joined", before)
+        for _ in range(2):  # a restart finds the table already there
+            Accounts(Path(self.db).with_name("fresh-accounts.db"), fresh)
+        self.assertEqual(tables() - before, {"joined"})
+        self.assertEqual(fresh.read("PRAGMA user_version"), [(1,)])
+
+
+class BrowserTest(Case):
+    def setUp(self):
+        super().setUp()
+        self.devices = Devices(self.r, FakeTunnel(), "trial", "trial")
+        self.server = JoinServer(("127.0.0.1", 0), handler_for(self.devices))
+        self.public = f"http://127.0.0.1:{self.server.server_port}"
+        self.provider = StandIn(self.public)
+        self.store = Accounts(self.db.with_name("accounts.db"), self.r, "open")
+        self.site = self.db.parent / "site"
+        self.site.mkdir()
+        self.web = Website(self.store, self.public, self.provider, self.site)
+        self.server.RequestHandlerClass = handler_for(self.devices, self.web)
+        threading.Thread(target=self.server.serve_forever, args=(.01,), daemon=True).start()
+        self.addCleanup(self.idle)  # the mark of a joined device is written after the answer
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def idle(self):
+        for thread, _ in list(self.server.workers.values()):
+            thread.join(10)
+
+    def call(self, method, path, cookie="", body=None, **extra):
+        headers = {"Cookie": cookie, "Origin": self.public, "Content-Type": "application/json"} | extra
+        conn = HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            conn.request(method, path, None if body is None else json.dumps(body), headers)
+            reply = conn.getresponse()
+            data = reply.read()
+            if reply.headers.get_content_type() == "application/json":
+                data = json.loads(data)
+            return reply.status, data, reply.headers
+        finally:
+            conn.close()
+
+    def start(self, device=False):
+        status, _, headers = self.call("GET", "/account/signin" + ("?for=device" if device else ""))
+        self.assertEqual(status, 303)
+        cookie = headers["Set-Cookie"]
+        self.assertTrue(cookie.startswith(LOGIN + "="))
+        self.assertIn("Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600", cookie)
+        return headers["Location"].removeprefix(self.public), cookie.split(";")[0]
+
+    def login(self, device=False):
+        status, _, headers = self.call("GET", *self.start(device))
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], "/connect" if device else "/")
+        clear, session = headers.get_all("Set-Cookie")
+        self.assertIn("Max-Age=0", clear)
+        self.assertTrue(session.startswith(SESSION + "="))
+        self.assertIn("Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=" + ("600" if device else "2592000"), session)
+        self.assertNotIn("Domain", session)
+        return session.split(";")[0]
+
+    def api(self, cookie, method="GET", suffix="", body=None, **extra):
+        return self.call(method, "/v1/account" + suffix, cookie, body, **extra)
+
+    def add(self, cookie):
+        status, person, _ = self.api(cookie, "POST", "/people", {"name": " Child "})
+        self.assertEqual(status, 200)
+        self.assertEqual(person, dict(id=person["id"], name="Child", level="high"))
+        return person["id"]
+
+    def enroll(self, cookie, person):
+        status, data, _ = self.api(cookie, "POST", "/codes", {"person": person})
+        self.assertEqual(status, 200)
+        self.assertEqual(data["expires"], self.now + 900)
+        body = dict(code=data["code"], name="phone", public_key=key(), platform="ios")
+        status, joined, _ = self.call("POST", "/v1/enroll", body=body)
+        self.assertEqual(status, 200)
+        self.assertEqual(self.call("POST", "/v1/enroll", body=body)[1], {"error": "bad_code"})
+        return joined
+
+    def socket(self, data):
+        client = self.enterContext(socket.create_connection(self.server.server_address, timeout=5))
+        client.sendall(data)
+        return client
+
+    def test_reserved_workers_and_ceiling(self):
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")
+        auth = {"Authorization": "Bearer " + joined["token"]}
+        body = dict(code=self.r.make_code(self.person), public_key=key(), name="tablet", platform="ios")
+        path, cookie = self.start()
+        slow, held, release = threading.Event(), threading.Event(), threading.Event()
+        original = self.provider.exchange
+
+        def callback(*args):
+            slow.set()
+            release.wait(10)
+            return original(*args)
+
+        def device(*args):
+            held.set()
+            release.wait(10)
+
+        pool = self.enterContext(ThreadPoolExecutor(2))
+        self.addCleanup(release.set)
+        self.enterContext(patch.object(self.provider, "exchange", callback))
+        self.enterContext(patch("service.proxy_ready", return_value=True))
+        self.enterContext(patch("service.WORKERS", 4))
+        self.enterContext(patch("service.DEVICE_RESERVE", 1))
+        waiting = pool.submit(self.call, "GET", path, cookie)
+        self.assertTrue(slow.wait(5))
+        partial = (f"POST /v1/account/people HTTP/1.1\r\nOrigin: {self.public}\r\n"
+                   "Content-Type: application/json\r\nContent-Length: 100\r\n\r\n{").encode()
+        self.socket(partial)
+        self.socket(b"GE")
+        # A fragmented device line, incomplete body and further visitors share no reserved slot.
+        for data in (b"G", b"GET /v1/device HTTP/1.1\r\n", b"POST /v1/enroll HTTP/1.1\r\nContent-Length: 4\r\n\r\n{",
+                     partial, b"GET /account/signin HTTP/1.0\r\n\r\n"):
+            self.socket(data)
+        self.assertEqual(self.call("GET", "/v1/apps", **auth)[0], 200)
+        self.assertEqual(self.call("POST", "/v1/enroll", body=body)[0], 200)
+        self.assertFalse(waiting.done())
+        with patch.object(self.r, "device_by_token", side_effect=device):
+            request = pool.submit(self.call, "GET", "/v1/device", **auth)
+            self.assertTrue(held.wait(5))
+            self.assertEqual(sum(t.is_alive() for t, _ in self.server.workers.values()), 4)
+            with patch.object(self.server, "process_request_thread", wraps=self.server.process_request_thread) as run:
+                extras = [self.socket(b"GET /v1/device HTTP/1.0\r\n\r\n") for _ in range(5)]
+                extras[-1].settimeout(.3)
+                with self.assertRaises(TimeoutError):
+                    extras[-1].recv(1)
+                run.assert_not_called()
+            release.set()
+            self.assertEqual(request.result()[0], 401)
+        for extra in extras:
+            extra.settimeout(5)
+            self.assertIn(b"401", extra.recv(100))
+        self.assertEqual(waiting.result()[2]["Location"], "/")
+
+    def until(self, ready):
+        end = time.monotonic() + 8
+        while not ready():
+            self.assertLess(time.monotonic(), end)
+            time.sleep(.01)
+
+    def closed(self, client):
+        client.settimeout(5)
+        try:
+            return client.recv(1) == b""
+        except ConnectionResetError:
+            return True
+
+    def test_shipped_places_and_full_queue(self):
+        release = threading.Event()
+        self.addCleanup(release.set)
+
+        def page(site, handler, devices):
+            release.wait(15)
+            handler.answer(200, {})
+
+        def device(*args):
+            release.wait(15)
+
+        visitor, phone = b"GET / HTTP/1.0\r\n\r\n", b"GET /v1/device HTTP/1.0\r\nAuthorization: Bearer " + b"x" * 43 + b"\r\n\r\n"
+        busy = lambda: sum(t.is_alive() for t, _ in list(self.server.workers.values()))
+        with patch.object(Website, "serve", page), patch.object(self.r, "device_by_token", side_effect=device):
+            for _ in range(12):
+                self.socket(visitor)
+            self.until(lambda: busy() == 12)
+            self.assertTrue(self.closed(self.socket(visitor)))
+            for _ in range(4):
+                self.socket(phone)
+            self.until(lambda: busy() == 16)
+            unfinished = [self.socket(b"GE") for _ in range(32)]
+            self.until(lambda: len(self.server.pending) == 32)
+            waiting = [self.socket(phone) for _ in range(32)]
+            for client in unfinished:
+                self.assertTrue(self.closed(client))  # an unfinished request makes room for a device
+            for extra in (visitor, phone, b"GE"):
+                self.assertTrue(self.closed(self.socket(extra)))
+            self.assertEqual((busy(), len(self.server.pending)), (16, 32))
+            release.set()
+            for client in waiting:
+                client.settimeout(10)
+                self.assertIn(b" 401 ", client.recv(100))
+
+    def test_total_receive_deadline(self):
+        with patch("service.RECEIVE_SECONDS", 1):
+            for first in (b"G", b"GET / HTTP/1.0\r\nX: ",
+                          b"POST /v1/enroll HTTP/1.0\r\nContent-Length: 100\r\n\r\n{"):
+                start = time.monotonic()
+                client = self.socket(first)
+                client.settimeout(.1)
+                while time.monotonic() - start < 3:
+                    try:
+                        client.sendall(b" ")
+                        client.recv(1)
+                        break
+                    except TimeoutError:
+                        continue
+                    except (BrokenPipeError, ConnectionResetError):
+                        break
+                elapsed = time.monotonic() - start
+                self.assertGreaterEqual(elapsed, .9)
+                self.assertLess(elapsed, 2.5)
+        self.assertEqual(self.call("GET", "/v1/device")[0], 401)
+
+    def test_provider_deadline_and_exchange_slots(self):
+        listener = self.enterContext(socket.socket())
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        listener.settimeout(8)
+        self.enterContext(local_token_server(listener.getsockname()[1]))
+        self.enterContext(patch("provider.EXCHANGES", threading.BoundedSemaphore(1)))
+        pool = self.enterContext(ThreadPoolExecutor(1))
+        start = time.monotonic()
+        future = pool.submit(provider.post, "token", "text/plain", "trial")
+        with listener.accept()[0] as upstream:
+            upstream.settimeout(1)
+            with upstream.makefile("rb") as stream:
+                self.assertTrue(stream.readline().startswith(b"POST "))
+                size = int(parse_headers(stream)["Content-Length"])
+                self.assertEqual(len(stream.read(size)), size)
+            upstream.sendall(b"HTTP/1.0 200 OK\r\nContent-Length: 500\r\n\r\n{")
+            with self.assertRaises(ValueError):
+                provider.post("token", "text/plain", "busy")
+            while not future.done() and time.monotonic() - start < 8:
+                try:
+                    upstream.sendall(b" ")
+                except OSError:
+                    break
+                time.sleep(.2)
+            with self.assertRaises(TimeoutError):
+                future.result(timeout=2)
+            elapsed = time.monotonic() - start
+            self.assertGreaterEqual(elapsed, 4.9)
+            self.assertLess(elapsed, 7.5)
+            self.assertTrue(self.closed(upstream))
+        # The slot must be reusable even if resolution or connect never returns.
+        for hook in ("socket.getaddrinfo", "socket.create_connection"):
+            with local_token_server(1, f"{hook} = lambda *a, **kw: time.sleep(30)"), patch("provider.EXCHANGE_SECONDS", 2):
+                start = time.monotonic()
+                with self.assertRaises(TimeoutError):
+                    provider.post("token", "text/plain", "trial")
+                self.assertLess(time.monotonic() - start, 4)
+
+    def test_only_outstanding_code_refs_for_each_person(self):
+        parent = self.login()
+        first, second = self.add(parent), self.add(parent)
+        def issue(person):
+            status, result, _ = self.api(parent, "POST", "/codes", {"person": person})
+            self.assertEqual(status, 200)
+            self.assertRegex(result["ref"], r"^[0-9a-f]{20}$")
+            self.assertNotIn(result["ref"], digest(result["code"]).hex())
+            return result
+
+        def refs(cookie):
+            return [[c["ref"] for c in p["codes"]] for p in self.api(cookie)[1]["people"]]
+
+        a, b, c = issue(first), issue(first), issue(second)
+        self.assertNotEqual(a["ref"], b["ref"])
+        self.assertEqual(refs(parent), [[a["ref"], b["ref"]], [c["ref"]]])
+        self.assertEqual(refs(self.login(True)), [[], []])
+        self.r.enroll(a["code"], key(), "phone", "ios")
+        self.assertEqual(refs(parent), [[b["ref"]], [c["ref"]]])
+        self.now += 100
+        self.assertEqual((a["left"], self.api(parent)[1]["people"][0]["codes"]), (900, [dict(ref=b["ref"], left=800)]))
+        self.now = b["expires"]
+        self.assertEqual(refs(parent), [[], []])
+
+    def test_device_names_the_code_that_finished_joining(self):
+        parent = self.login()
+        person = self.add(parent)
+        issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
+        join = lambda code: self.call("POST", "/v1/enroll", body=dict(code=code, public_key=key(), name="phone", platform="ios"))
+        devices = lambda: [d["ref"] for d in self.api(parent)[1]["people"][0]["devices"]]
+
+        first, second, third = issue(), issue(), issue()
+        seen = []
+        with patch.object(self.devices.tunnel, "sync", side_effect=lambda peers: seen.append(devices())):
+            self.assertEqual(join(first["code"].lower())[0], 200)
+        self.assertEqual(seen, [[None]])  # not a success before the tunnel took it
+        self.idle()  # the mark follows the answer
+        self.assertEqual(devices(), [first["ref"]])
+        self.devices.tunnel.broken = True
+        self.assertEqual(join(second["code"])[0], 503)
+        self.devices.tunnel.broken = False
+        self.assertEqual(devices(), [first["ref"]])
+        # The device is what matters: a mark that can't be written doesn't undo its joining.
+        with patch.object(self.r, "record_joined", side_effect=sqlite3.OperationalError):
+            self.assertEqual(join(third["code"])[0], 200)
+            self.assertEqual(devices(), [first["ref"], None])
+            self.idle()
+        self.assertEqual(devices(), [first["ref"], None])
+        # Joined by hand, or before accounts existed.
+        self.r.enroll(self.r.make_code(person), key(), "old", "ios")
+        self.assertEqual(devices(), [first["ref"], None, None])
+        self.assertEqual(self.api(self.login(True))[1]["people"][0]["devices"], [])
+        self.r.remove_device(1)
+        self.assertEqual(self.r.read("SELECT * FROM joined"), [])
+
+    def test_nothing_can_fail_silently_after_the_code_is_spent(self):
+        parent = self.login()
+        person = self.add(parent)
+        issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
+        # Without the server's own key only joining fails, and neither the code nor the device's key is spent.
+        body = dict(code=issue()["code"], public_key=key(), name="phone", platform="ios")
+        with patch.object(self.devices.tunnel, "public_key") as asked:
+            for wrong in ("", "server", "A" * 43 + "=", RuntimeError()):
+                asked.side_effect = [wrong]
+                self.assertEqual(self.call("POST", "/v1/enroll", body=body)[:2], (503, {"error": "unavailable"}))
+                self.assertEqual(self.api(parent)[0], 200)
+                self.assertEqual(self.call("GET", "/v1/device")[0], 401)
+        self.assertEqual(self.r.read("SELECT * FROM devices"), [])
+        status, answer, _ = self.call("POST", "/v1/enroll", body=body)
+        self.assertEqual((status, answer["server_public_key"]), (200, SERVER_KEY))
+        # Once read, it isn't needed again.
+        body |= dict(code=issue()["code"], public_key=key())
+        with patch.object(self.devices.tunnel, "public_key", side_effect=RuntimeError):
+            self.assertEqual(self.call("POST", "/v1/enroll", body=body)[0], 200)
+        # An answer that can't be delivered leaves no device, no mark and no taken key.
+        before = self.r.read("SELECT * FROM devices")
+        body |= dict(code=issue()["code"], public_key=key())
+        answers = []
+
+        def cut(handler, status, *rest):
+            answers.append(status)
+            raise BrokenPipeError
+        with patch.object(self.server.RequestHandlerClass, "answer", cut), redirect_stdout(io.StringIO()):
+            with self.assertRaises((HTTPException, OSError)):
+                self.call("POST", "/v1/enroll", body=body)
+        self.assertEqual(answers, [200])
+        self.assertEqual(self.r.read("SELECT * FROM devices"), before)
+        self.assertEqual(self.devices.tunnel.peers, self.r.peers())
+        self.assertEqual(self.call("POST", "/v1/enroll", body=body | dict(code=issue()["code"]))[0], 200)
+
+    def test_body_size_boundary(self):
+        cookie = self.login()
+        for path, payload in (("/v1/account/people", {"name": "Child"}), ("/v1/enroll", {})):
+            for size in (4095, 4096, 4097):
+                if path == "/v1/enroll":
+                    payload = dict(code=self.r.make_code(self.person), name="phone", public_key=key(), platform="ios")
+                data = json.dumps(payload).encode().ljust(size)
+                with closing(HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
+                    conn.request("POST", path, data, {"Origin": self.public, "Cookie": cookie,
+                                                     "Content-Type": "application/json"})
+                    reply = conn.getresponse()
+                    self.assertEqual(reply.status, 200 if size <= 4096 else 400, (path, size))
+                    if size > 4096:
+                        self.assertEqual(json.load(reply), {"error": "bad_request"})
+
+    def test_full_browser_path(self):
+        cookie = self.login()
+        self.assertEqual(self.api(cookie, "POST", "/people", {"name": " "})[:2], (400, {"error": "bad_name"}))
+        person = self.add(cookie)
+        joined = self.enroll(cookie, person)
+        auth = dict(Authorization="Bearer " + joined["token"])
+        self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["person"], "Child")
+        device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now), ref=ANY)
+        self.assertEqual(self.api(cookie)[1]["people"], [dict(id=person, name="Child", level="high", devices=[device], codes=[])])
+        self.assertEqual(self.api(cookie, "DELETE", "/devices/" + str(device["id"]))[1], {"removed": True})
+        self.assertEqual(self.devices.tunnel.peers, [])
+        self.assertEqual(self.call("GET", "/v1/device", **auth)[0], 401)
+        status, body, headers = self.api(cookie, "DELETE", "/session")
+        self.assertEqual((status, body), (200, {"signed_out": True}))
+        self.assertIn("Max-Age=0", headers["Set-Cookie"])
+        self.assertEqual(self.api(cookie)[:2], (401, {"error": "signed_out"}))
+
+    def test_device_session_permissions_and_one_code_under_race(self):
+        ordinary = self.login()
+        person = self.add(ordinary)
+        device = self.enroll(ordinary, person)["device"]
+        limited = self.login(True)
+        self.assertEqual(self.api(limited)[1]["people"], [dict(id=person, name="Child", level="high", devices=[], codes=[])])
+        for path in (f"/devices/{device}", "/sessions"):
+            self.assertEqual(self.api(limited, "DELETE", path)[:2], (403, {"error": "not_allowed"}))
+        self.assertEqual(self.api(ordinary)[1]["people"][0]["devices"][0]["id"], device)
+        new = self.add(limited)
+        self.assertEqual(self.api(limited, "POST", "/codes", {"person": self.person})[0], 404)
+        results = together(lambda p: self.api(limited, "POST", "/codes", {"person": p}), [new, person])
+        self.assertEqual(sorted(result[0] for result in results), [200, 401])
+        self.assertIn("Max-Age=0", next(h["Set-Cookie"] for status, _, h in results if status == 200))
+        self.assertEqual(self.r.read("SELECT count(*) FROM codes"), [(1,)])
+        self.assertEqual(self.api(limited, "POST", "/codes", {"person": person})[0], 401)
+        self.assertEqual(self.api(limited)[0], 401)
+        self.assertEqual(self.api(ordinary)[0], 200)
+        self.assertEqual(self.api(self.login(True), "DELETE", "/session")[0], 200)
+
+    def test_no_cross_family_access_or_bearer_sessions(self):
+        first, limited = self.login(), self.login(True)
+        person = self.add(first)
+        joined = self.enroll(first, person)
+        with patch.object(self.provider, "exchange", return_value=("trial", "second")):
+            second = self.login()
+            other = self.login(True)
+        self.assertEqual(self.api(second)[1]["people"], [])
+        for cookie in second, other:
+            self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[:2], (404, {"error": "not_found"}))
+        self.assertEqual(self.api(second, "DELETE", "/devices/" + str(joined["device"]))[:2],
+                         (404, {"error": "not_found"}))
+        self.assertEqual(self.api(second, "POST", "/people", {"name": "X", "customer": 2})[0], 400)
+        self.add(second)
+        self.assertEqual(len(self.api(first)[1]["people"]), 1)
+        auth = {"Authorization": "Bearer " + first.split("=")[1]}
+        for method, path, body in (("GET", "", None), ("POST", "/codes", {"person": person}),
+                                    ("POST", "/people", {"name": "X"}), ("DELETE", "/devices/1", None),
+                                    ("DELETE", "/session", None), ("DELETE", "/sessions", None)):
+            self.assertEqual(self.api("", method, path, body, **auth)[0], 401)
+        self.assertEqual(self.api("", "POST", "/session", {})[0], 404)
+        self.assertEqual(self.call("GET", "/v1/device", **auth)[0], 401)
+        self.assertEqual(self.api(second, "DELETE", "/session")[0], 200)
+        self.assertEqual(self.api(other)[0], 200)
+        self.assertEqual(self.api(first, "DELETE", "/sessions")[0], 200)
+        for old in first, limited:
+            self.assertEqual(self.api(old)[0], 401)
+        self.assertEqual(self.api(other)[0], 200)
+        self.assertIsNotNone(self.r.device_by_token(joined["token"]))
+
+    def test_origin_and_json_for_every_change(self):
+        cookie = self.login()
+        for method, path in (("POST", "/people"), ("POST", "/codes"), ("DELETE", "/devices/1"),
+                             ("DELETE", "/session"), ("DELETE", "/sessions")):
+            for origin in ("", "null", PUBLIC, self.public + "/"):
+                self.assertEqual(self.api(cookie, method, path, {}, Origin=origin)[:2], (403, {"error": "bad_origin"}))
+            self.assertEqual(self.api(cookie, method, path, {}, **{"Content-Type": "text/plain"})[0], 400)
+        self.assertEqual(self.api(cookie + "; " + cookie)[0], 401)
+        for person in (True, "1", 2**64, None, []):
+            self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[0], 400)
+
+    def test_login_binding_replay_failure_and_cancellation(self):
+        path, cookie = self.start()
+        for bad in ("", LOGIN + "=" + secret(), cookie + "; " + cookie):
+            self.assertEqual(self.call("GET", path, bad)[2]["Location"], "/?error=failed")
+        self.assertEqual(self.call("GET", path, cookie)[2]["Location"], "/")
+        self.assertEqual(self.call("GET", path, cookie)[2]["Location"], "/?error=failed")
+        path, cookie = self.start()
+        self.now += 600
+        self.assertEqual(self.call("GET", path, cookie)[2]["Location"], "/?error=failed")
+        path, cookie = self.start()
+        self.assertEqual(self.call("GET", path.replace("iss=", "iss=x"), cookie)[2]["Location"], "/?error=failed")
+        path, cookie = self.start(True)
+        cancelled = path.split("&code=")[0] + "&error=access_denied"
+        self.assertEqual(self.call("GET", cancelled, cookie)[2]["Location"], "/connect?error=cancelled")
+        path, cookie = self.start(True)
+        with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            with patch.object(self.provider, "exchange", side_effect=TimeoutError("private details")):
+                self.assertEqual(self.call("GET", path, cookie)[2]["Location"], "/connect?error=failed")
+        self.assertEqual(out.getvalue() + err.getvalue(), "")
+        self.assertEqual(self.call("GET", path, cookie)[2]["Location"], "/?error=failed")
+        self.store.signups = "invited"
+        with patch.object(self.provider, "exchange", return_value=("trial", "unknown")):
+            for device, destination in ((True, "/connect"), (False, "/")):
+                reply = self.call("GET", *self.start(device))[2]
+                self.assertEqual(reply["Location"], destination + "?error=not_invited")
+
+    def test_session_expiry_cannot_slide(self):
+        ordinary, limited = self.login(), self.login(True)
+        self.now += 599
+        self.add(limited)
+        self.now += 1
+        self.assertEqual(self.api(limited)[0], 401)
+        self.now += 30 * 86400 - 601
+        self.assertEqual(self.api(ordinary)[0], 200)
+        self.now += 1
+        self.assertEqual(self.api(ordinary)[0], 401)
+
+    def test_rate_limits(self):
+        with patch("account_http.time.monotonic", return_value=600) as clock:
+            cookie = self.login()
+            person = self.add(cookie)
+            for _ in range(11):
+                self.start()
+            self.assertEqual(self.call("GET", "/account/signin")[0], 429)
+            for _ in range(30):
+                self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[0], 200)
+            self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[:2], (429, {"error": "slow_down"}))
+            clock.return_value += 60
+            self.start()
+
+    def test_static_allowlist_and_off(self):
+        for route, name in account_http.FILES.items():
+            (self.site / name).write_text(name)
+            status, data, headers = self.call("GET", route + "?error=failed")
+            self.assertEqual((status, data), (200, name.encode()))
+            self.assertEqual(headers["Referrer-Policy"], "no-referrer")
+            csp = headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertNotIn("unsafe", csp)
+        (self.site / "qr.js").unlink()
+        (self.site / "qr.js").symlink_to(self.db)
+        for path in ("/qr.js", "//account.js", "/%2e%2e/service.py", "/../service.py", "/index.html",
+                     "/account.js/..", "/join.js%00", "/connect.html", "/account/../account.js", "/site/account.css"):
+            self.assertEqual(self.call("GET", path)[0], 404)
+        headers = self.api("")[2]
+        self.assertEqual(headers["Referrer-Policy"], "no-referrer")
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        for path in ("/v1/device", "/v1/apps", "/other"):
+            headers = self.call("GET", path)[2]
+            self.assertNotIn("Referrer-Policy", headers)
+            self.assertNotIn("X-Content-Type-Options", headers)
+        self.server.RequestHandlerClass = handler_for(self.devices)
+        for path in (*account_http.FILES, "/account/signin", "/account/callback", "/v1/account", "/v1/account/people"):
+            for method in "GET", "POST", "DELETE", "PUT":
+                status, body, headers = self.call(method, path)
+                expected = (400, "bad_request") if method == "POST" else (404, "refused")
+                self.assertEqual((status, body), (expected[0], {"error": expected[1]}))
+                self.assertEqual(list(headers), ["Server", "Date", "Content-Type", "Cache-Control", "Content-Length"])
+
+    def test_configuration_and_no_app_redirect(self):
+        options = dict(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT, public_key=KEY, signups="invited")
+        for field in ("public", "accounts_db", "client_id"):
+            self.assertIsNone(configured(SimpleNamespace(**(options | {field: None})), self.r))
+        with self.assertRaisesRegex(ValueError, "--public-key"):
+            configured(SimpleNamespace(**(options | {"public_key": None})), self.r)
+        for bad in ("http://example.org", "http://127.0.0.1.evil:1", "https://join.example/path", self.public):
+            with self.assertRaises(ValueError):
+                configured(SimpleNamespace(**(options | {"public": bad})), self.r)
+        for bad in (PUBLIC, "http://127.0.0.1.evil:1", "http://0.0.0.0:1", "http://127.0.0.1:1@evil.org"):
+            with self.assertRaisesRegex(ValueError, "loopback"):
+                StandIn(bad)
+        for query in ("app=ios", "app=loopback&port=1234", "for=device&for=device", "for=other"):
+            self.assertEqual(self.call("GET", "/account/signin?" + query)[0], 400)
+
+    def test_failed_code_insert_does_not_spend_session(self):
+        token = self.login(True)
+        person = self.add(token)
+        # Fail after the registry insert, while consuming the device session in the other file.
+        with self.store.transaction() as (db, _):
+            db.execute("CREATE TRIGGER fail BEFORE DELETE ON sessions BEGIN SELECT RAISE(ABORT,'busy'); END")
+        self.assertEqual(self.api(token, "POST", "/codes", {"person": person})[0], 503)
+        self.assertEqual(self.r.read("SELECT count(*) FROM codes"), [(0,)])
+        with self.store.transaction() as (db, _):
+            db.execute("DROP TRIGGER fail")
+        self.assertEqual(self.api(token, "POST", "/codes", {"person": person})[0], 200)
+
+    def test_disabled_session_and_fresh_login(self):
+        token = self.login()
+        self.store.disable(list(self.store.listing())[0][1])
+        self.assertEqual(self.api(token)[0], 401)
+        self.assertEqual(self.call("GET", *self.start())[2]["Location"], "/?error=not_invited")
+
+    def test_configured_provider_does_not_persist_tokens(self):
+        options = SimpleNamespace(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT,
+                                  public_key=KEY, signups="open")
+        web = configured(options, self.r)
+        self.server.RequestHandlerClass = handler_for(self.devices, web)
+        start, login = self.start()
+        code = secret()
+        now = int(time.time())
+        claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope=provider.SCOPE,
+                      client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
+        access = signed(claims)
+        callback = f"/account/callback?code={code}&state={params(start)['state']}&iss={provider.ISSUER}"
+        response = dict(token_type="Bearer", access_token=access, scope=provider.SCOPE, expires_in=900)
+        with patch("provider.post", return_value=response) as post:
+            self.assertEqual(self.call("GET", callback, login)[2]["Location"], "/")
+        self.assertEqual(post.call_count, 1)
+        for value in (access, code):
+            for path in (self.store.path, self.db):
+                self.assertNotIn(value.encode(), path.read_bytes())
+
+
+    @unittest.skipUnless(os.environ.get("ITORAH_CHECKOUT"), "set ITORAH_CHECKOUT for the real iTorah loopback test")
+    def test_itorah_loopback(self):
+        checkout = Path(os.environ["ITORAH_CHECKOUT"]).expanduser().resolve(strict=True)
+        with patch.object(sys, "path", [str(checkout), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
+            import server as itorah
+            import token_auth
+        self.assertEqual(Path(itorah.__file__).resolve(), checkout / "server.py")
+        self.assertEqual(Path(token_auth.__file__).resolve(), checkout / "token_auth.py")
+        urls = token_auth.service_urls("pureline")
+        self.assertEqual((urls["issuer"], urls["resource"], urls["scope"]),
+                         (provider.ISSUER, provider.RESOURCE, provider.SCOPE))
+        self.assertTrue(all(provider.SUBJECT.fullmatch(owner) for owner in token_auth.OWNER_SUBJECTS))
+        for prefix in ("itorah-account:", "itorah-customer:", "transit-customer:"):
+            subject = prefix + secret()
+            self.assertTrue(token_auth.CUSTOMER_SUBJECT.fullmatch(subject) and provider.SUBJECT.fullmatch(subject))
+
+        now = int(time.time())
+        path = self.db.with_name("itorah.sqlite3")
+        client = itorah.Store(path).register_pureline(PUBLIC + "/account/callback", now)
+        oauth = JoinServer(("127.0.0.1", 0), itorah.Handler)
+        self.addCleanup(oauth.server_close)
+        with patch.dict(os.environ, ITORAH_PURELINE_CLIENT=client):
+            oauth.store = itorah.Store(path)
+        oauth.key = Ed25519PrivateKey.generate()
+        public_key = self.db.with_name("test.pem")
+        public_key.write_bytes(oauth.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+        threading.Thread(target=oauth.serve_forever, args=(.01,), daemon=True).start()
+        self.addCleanup(oauth.shutdown)
+        identity = oauth.store.customer_credentials("trial@example.invalid", "FixtureOnlyPassword", "signup", "local", now)
+        with closing(oauth.store.connect()) as db, db:
+            oauth.store.record_customer(db, identity)
+        subject = identity[0]
+        fresh = oauth.store.create_customer_session(subject, "trial-parent", now, fresh=True)
+        options = SimpleNamespace(public=PUBLIC, accounts_db=self.store.path, client_id=client,
+                                  public_key=public_key, signups="open")
+        web = configured(options, self.r)
+        self.server.RequestHandlerClass = handler_for(self.devices, web)
+
+        def visit(method, path, form=None, expected=303):
+            headers = {"Cookie": itorah.USER_COOKIE + "=" + fresh, "Origin": token_auth.PUBLIC,
+                       "Content-Type": "application/x-www-form-urlencoded"}
+            with closing(HTTPConnection("127.0.0.1", oauth.server_port, timeout=5)) as connection:
+                connection.request(method, path, form, headers)
+                reply = connection.getresponse()
+                reply.read()
+                self.assertEqual(reply.status, expected)
+                return urlsplit(reply.headers.get("Location", ""))
+
+        authorize, cookie = self.start()
+        self.assertTrue(authorize.startswith(provider.ISSUER + "/authorize?"))
+        approval = visit("GET", authorize.removeprefix(token_auth.PUBLIC))
+        self.assertEqual(approval.path, itorah.UNIFIED_APPROVAL_PATH)
+        visit("GET", approval.path + "?" + approval.query, expected=200)
+        callback = visit("POST", approval.path, approval.query + "&decision=approve")
+        self.assertEqual(callback._replace(query="").geturl(), PUBLIC + "/account/callback")
+
+        with local_token_server(oauth.server_port):
+            status, _, headers = self.call("GET", callback.path + "?" + callback.query, cookie)
+        self.assertEqual((status, headers["Location"]), (303, "/"))
+        session = headers.get_all("Set-Cookie")[-1].split(";")[0]
+        status, answer, _ = self.api(session)
+        self.assertEqual((status, answer["people"]), (200, []))
+        with self.store.transaction() as (db, _):
+            self.assertIsNotNone(db.execute("SELECT 1 FROM identities WHERE provider='itorah' AND subject=?",
+                                            (subject,)).fetchone())
+
+        with local_token_server(oauth.server_port):
+            web.follow_provider()
+            self.assertEqual(self.api(session)[0], 200)
+            self.assertEqual(self.api(session, "POST", "/people", {"name": "Child"}, Origin=PUBLIC)[0], 200)
+            oauth.store.delete_account(None, fresh, now)
+            with patch.object(oauth.store, "pureline_client", None), self.assertRaises(ValueError):
+                web.follow_provider()  # the older iTorah release answers 404
+            self.assertEqual(self.api(session)[0], 200)
+            web.follow_provider()
+        self.assertEqual(self.api(session)[0], 401)
+        self.assertEqual([row[0] for row in self.store.listing()], ["closed"])
+
+
+class RoutingTest(unittest.TestCase):
+    def test_open_join_transaction(self):
+        source = Path(__file__).resolve().parents[2] / "deploy/pureline-devices-join"
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        live = root / "Caddyfile"
+        script = root / "open_join.sh"
+        original = (source / script.name).read_text()
+        target = "/pds/caddy/etc/caddy/Caddyfile"
+        self.assertEqual(original.count(target), 1)
+        script.write_text(original.replace(target, str(live)))
+        for block in source.glob("Caddyfile*.block"):
+            (root / block.name).write_bytes(block.read_bytes())
+        prefix, suffix = b"a.test {}\r\n", b"b.test {}\n"
+        old = prefix + (root / "Caddyfile.block").read_bytes() + suffix
+        new = prefix + (root / "Caddyfile.accounts.block").read_bytes() + suffix
+        docker = root / "docker"
+        docker.write_text("""#!/bin/bash
+set -eu
+if [[ $2 == -i ]]; then
+    [[ $5 == validate && $7 == - ]]
+    cat >validated
+    cp Caddyfile during
+    if [[ $FAIL == edit-before ]]; then echo edit >>Caddyfile; fi
+    [[ $FAIL != validate ]]
+else
+    [[ $4 == reload && $6 == /etc/caddy/Caddyfile ]]
+    cp Caddyfile reload-$(wc -l <calls)
+    echo reload >>calls
+    if [[ $FAIL == edit-after ]]; then echo edit >>Caddyfile; exit 1; fi
+    [[ $FAIL != recovery && ( $FAIL != reload || $(wc -l <calls) == 2 ) ]]
+fi
+""")
+        docker.chmod(0o700)
+
+        def run(before, args, fail, after, reloads, message=b""):
+            live.write_bytes(before)
+            inode = live.stat().st_ino
+            (root / "calls").write_bytes(b"")
+            result = subprocess.run(["bash", script, *args], cwd=root, capture_output=True,
+                                    env=dict(os.environ, PATH=f"{root}:/usr/bin:/bin", FAIL=fail))
+            self.assertEqual(result.returncode == 0, not fail, result.stderr)
+            self.assertIn(message, result.stderr)
+            self.assertEqual(live.stat().st_ino, inode)
+            self.assertEqual(live.read_bytes(), after)
+            self.assertEqual((root / "calls").read_bytes(), b"reload\n" * len(reloads))
+            for i, data in enumerate(reloads):
+                self.assertEqual((root / f"reload-{i}").read_bytes(), data)
+            if fail not in ("locked", "args", "markers"):
+                self.assertEqual((root / "during").read_bytes(), before)
+                self.assertEqual((root / "validated").read_bytes(), new if args else old)
+
+        run(new, [], "", old, [old])
+        run(old, ["accounts"], "", new, [new])
+        run(old, ["account"], "args", old, [], b"usage")
+        run(old + old, [], "markers", old + old, [], b"ambiguous")
+        run(old, ["accounts"], "validate", old, [old], b"verified and reloaded")
+        run(old, ["accounts"], "reload", old, [new, old], b"verified and reloaded")
+        run(old, ["accounts"], "recovery", old, [new, old], b"RECOVERY FAILED")
+        run(old, ["accounts"], "edit-before", old + b"edit\n", [], b"refusing")
+        run(old, ["accounts"], "edit-after", new + b"edit\n", [new], b"refusing")
+        with live.open() as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            run(old, ["accounts"], "locked", old, [], b"locked")
+
+    def test_exact_proxy_routes_and_staging(self):
+        root = Path(__file__).resolve().parents[2]
+        folder = root / "deploy/pureline-devices-join"
+        original = subprocess.check_output(["git", "show", V21 + ":deploy/pureline-devices-join/Caddyfile.block"])
+        self.assertEqual((folder / "Caddyfile.block").read_bytes(), original)
+        block = (folder / "Caddyfile.accounts.block").read_text()
+        device = original.decode().split("@device expression")[1].split("\n\thandle {")[0]
+        self.assertIn("@device expression" + device, block)
+        self.assertIn("log_skip", block)
+        self.assertRegex(block, r"handle_errors\s*\{\s*respond ")
+        self.assertIn("header_up X-Real-IP {remote_host}", block)
+        route = next(line for line in block.splitlines() if "@account expression" in line)
+        paths = set(account_http.FILES) | {"/account/signin", "/account/callback", "/v1/account"}
+        self.assertEqual(set(re.findall(r"'(/[^']*)'", route.split(" || ")[0])), paths)
+        self.assertIn("method('GET')", route.split(" || ")[0])
+        self.assertIn("method('POST') && path('/v1/account/people', '/v1/account/codes')", route)
+        self.assertIn("method('DELETE') && (path('/v1/account/session', '/v1/account/sessions')", route)
+        pattern = re.search(r"path_regexp\('device_id', '([^']+)'", route)[1]
+        self.assertRegex("/v1/account/devices/12", pattern)
+        for bad in ("/v1/account/devices/-1", "/v1/account/devices/1/2", "/v1/account/devices/../2"):
+            self.assertNotRegex(bad, pattern)
+        stage = (root / "server/pureline-smart-compat/stage_candidate.py").read_text()
+        compile(stage, "stage_candidate.py", "exec")
+        for name in ("Caddyfile.block", "Caddyfile.accounts.block", "provider.py", "accounts.py", "account_http.py",
+                     *account_http.FILES.values()):
+            self.assertIn(f'"{name}"', stage)
+        self.assertNotIn("check_accounts.py", stage)
+
+
+if __name__ == "__main__":
+    unittest.main()

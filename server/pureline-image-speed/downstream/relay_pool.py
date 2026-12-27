@@ -66,6 +66,7 @@ class RelaySlot:
         self.ready_info = None
         self.process = None
         self.engine = None
+        self.app = None
 
     async def start(self):
         if self.ready_info is not None:
@@ -84,6 +85,7 @@ class RelaySlot:
                     or out["content_hash"] != hashlib.sha256(content).hexdigest()):
                 raise ValueError("unverified result")
             self.engine = value.get("engine")
+            self.app = value.get("app")
         except (ConnectionError, EOFError) as error:
             raise RelayAway(not isinstance(error, ConnectionRefusedError)) from error
         except (OSError, ValueError, KeyError, IndexError, TypeError,
@@ -101,7 +103,7 @@ class RelaySlot:
 
 
 class RelayPool(BoundedProcessPool):
-    def __init__(self, token_path, *, slots, timeout, store=None, **cache):
+    def __init__(self, token_path, *, slots, timeout, store=None, expected_app=None, expected_engine=None, **cache):
         super().__init__(("relay",), workers=1, queued=0, timeout=timeout, **cache)
         token = Path(token_path).read_text().strip()
         self.workers = [RelaySlot(token) for _ in range(slots)]
@@ -109,26 +111,51 @@ class RelayPool(BoundedProcessPool):
         for worker in self.workers:
             self.available.put_nowait(worker)
         self.capacity = slots
-        self.frames = RelaySlot(token)
+        self.expected_app = expected_app
+        self.expected_engine = expected_engine
         self.store = store
-        self.engine = None
+        self._engine = None
+        self.cache_generation = None
+
+    @property
+    def engine(self):
+        return self._engine
+
+    @engine.setter
+    def engine(self, value):
+        if value != self._engine:
+            self.cache.clear()
+            self.cache_bytes = self.metrics["parent_cache_bytes"] = 0
+            self._engine = value
+            self.cache_generation = object() if value else None
 
     async def stored(self, content, mime_type):
         """An earlier answer of the current engine, or None."""
+        generation = self.cache_generation
         known = self.store and await self.store.get(self.engine, content, mime_type)
-        if not known:
+        if not known or generation is not self.cache_generation:
             return None
         self.metrics["store_hits"] += 1
         known["cache_hit"] = True
         known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
         return known
 
-    def learn(self, slot, content, mime_type, result):
-        # The GPU names its own engine with every answer, so answers of another engine
-        # are never reused, whatever the release files say.
-        self.engine = slot.engine
-        if self.store is not None:
-            self.store.put(slot.engine, content, mime_type, result)
+    def observe(self, app, engine, generation):
+        if ((self.expected_app and (app != self.expected_app or not engine))
+                or (self.expected_engine and engine != self.expected_engine)):
+            self.engine = None
+            raise InspectionRejected("unexpected-engine")
+        # A late reply must neither restore the previous engine nor release an old allow.
+        if generation is not self.cache_generation and engine != self.engine:
+            raise InspectionRejected("obsolete-engine")
+        self.engine = engine
+
+    async def inspect(self, content, mime_type, *, timeout=None):
+        result = await super().inspect(content, mime_type, timeout=timeout)
+        # A coalesced subscriber can wake after another task has seen a switch.
+        if result.pop("_engine", None) != self.engine:
+            raise InspectionRejected("obsolete-engine")
+        return result
 
     async def inspect_frame(self, content, mime_type, wave, *, remember=False):
         """Judge one video frame outside the image places and the answer cache.
@@ -138,14 +165,15 @@ class RelayPool(BoundedProcessPool):
         The caller limits how many frames run at once. Pictures written into a page
         do repeat: `remember` uses the store on disk for them.
         """
-        if not remember:
-            return await self.frames.exchange(content, mime_type, wave)
-        result = await self.stored(content, mime_type)
+        result = await self.stored(content, mime_type) if remember else None
         if result is None:
             # Its own slot: calls overlap, and each must report its own engine.
-            slot = RelaySlot(self.frames.token)
+            slot = RelaySlot(self.workers[0].token)
+            generation = self.cache_generation
             result = await slot.exchange(content, mime_type, wave)
-            self.learn(slot, content, mime_type, result)
+            self.observe(slot.app, slot.engine, generation)
+            if remember and self.store is not None:
+                self.store.put(slot.engine, content, mime_type, result)
         return result
 
     async def warm_up(self, timeout=60.0):
@@ -153,7 +181,8 @@ class RelayPool(BoundedProcessPool):
             for worker in self.workers:
                 await worker.start()
             try:
-                self.engine = (await relay_request("/engine", self.workers[0].token, method="GET")).get("engine")
+                value = await relay_request("/engine", self.workers[0].token, method="GET")
+                self.observe(value.get("app"), value.get("engine"), self.cache_generation)
             except (OSError, ValueError, EOFError, AttributeError):
                 self.engine = None  # Learned from the first answer instead.
 
@@ -184,10 +213,14 @@ class RelayPool(BoundedProcessPool):
         try:
             known = await self.stored(content, mime_type)
             if known is not None:
-                return known
+                return dict(known, _engine=self.engine)
+            generation = self.cache_generation
             async with asyncio.timeout(self.timeout):
                 result = await self._exchange_after_restart(worker, content, mime_type)
-            self.learn(worker, content, mime_type, result)
+            self.observe(worker.app, worker.engine, generation)
+            if self.store is not None:
+                self.store.put(worker.engine, content, mime_type, result)
+            result["_engine"] = worker.engine
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}

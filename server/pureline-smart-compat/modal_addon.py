@@ -1,6 +1,7 @@
 """Use the verified bounded admission path with the Modal relay and newest-screen-first order."""
 from pathlib import Path
 import asyncio
+import json
 import os
 import sys
 import time
@@ -43,7 +44,9 @@ class PurelineModalFilter(PurelineVerifiedFilter):
         # Behind it, answers stay on disk for all users and survive restarts and releases.
         cache=self.runtime.settings.section("cache")
         path=cache.get("verdict_store") if cache.get("enabled") else None
+        manifest=json.loads((PACKAGE/"runtime-manifest.json").read_text())
         return RelayPool("/srv/pureline-poc/modal-client/relay.token",slots=workers+queued,
+            expected_app=manifest["gpu_app"],expected_engine=os.environ.get("PURELINE_EXPECTED_ENGINE"),
             timeout=self.inspection_timeout,store=VerdictStore(path) if path else None,result_cache_bytes=64*1024*1024,
             result_cache_entries=1024,result_cache_seconds=3600.0)
 

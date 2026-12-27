@@ -1,0 +1,8 @@
+[
+  {"id":"apple","company":"Apple","domains":["apple.com","icloud.com","apple-cloudkit.com","cdn-apple.com"]},
+  {"id":"claude","company":"Anthropic","domains":["anthropic.com"]},
+  {"id":"tailscale","company":"Tailscale","domains":["tailscale.com"]},
+  {"id":"capital-one","company":"Capital One","domains":["capitalone.com"]},
+  {"id":"myq","company":"myQ","domains":["myq-cloud.com"]},
+  {"id":"kolide","company":"Kolide","domains":["kolide.com"]}
+]

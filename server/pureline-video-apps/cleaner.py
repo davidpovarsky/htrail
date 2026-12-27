@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import time
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 
@@ -126,6 +127,7 @@ class Gate:
     def __init__(self, codec, extra, hide, classify, show=lambda p: None):
         # hide(picture) gives its hidden bytes; show(picture) is told what was released.
         self.hide, self.show, self.classify = hide, show, classify
+        self.timing = getattr(classify, "timing", None)
         self.decoder = Decoder(codec, extra)
         self.waiting = deque()      # pictures without a result, in stream order
         self.verdicts = deque()     # (pts, group, task)
@@ -163,6 +165,7 @@ class Gate:
             if batch[-1] is None:
                 self.decoder.restart()
             return
+        start = time.monotonic()
         try:
             picked = await asyncio.get_running_loop().run_in_executor(WORKERS, self.decoder.feed, batch)
         except Exception as error:
@@ -170,6 +173,11 @@ class Gate:
             self.blocked.add(self.group)
             self.decoder.restart()
             return
+        finally:
+            if self.timing:
+                self.timing.seconds["decode"] += time.monotonic() - start
+                if self.decoder.shape:
+                    self.timing.quality = "%dx%d" % self.decoder.shape[:2]
         for pts, body in picked:
             self.verdicts.append((pts, self.group, asyncio.ensure_future(
                 self.classify(body, pts) if hasattr(self.classify, "thorough") else self.classify(body))))
@@ -202,6 +210,13 @@ class Gate:
 
     def ready(self):
         """Results that are final, in stream order."""
+        if self.timing:
+            with self.timing.measure("rebuild"):
+                yield from self._ready()
+        else:
+            yield from self._ready()
+
+    def _ready(self):
         open_groups = {group for _, group, _ in self.verdicts}
         while self.waiting:
             p = self.waiting[0]
@@ -219,10 +234,12 @@ class Gate:
             self.waiting.popleft()
             yield p
 
-    async def finish(self):
+    async def finish(self, flush=None):
         if self.batch_group():
             await self.end_group()
         while self.verdicts:
+            if flush:
+                await flush()
             await self.wait_one()
 
     def cancel(self):
@@ -276,7 +293,8 @@ class Mp4Cleaner:
     fragmented file works; pictures must be stored in decoding order, as all do.
     """
 
-    def __init__(self, classify, at=0, tracks=None):
+    def __init__(self, classify, at=0, tracks=None, *, first=0, last=None):
+        self.first, self.last, self.ticks = first, last, 0
         self.classify, self.tracks = classify, tracks or {}
         self.data, self.base, self.next = bytearray(), at, at
         self.gate, self.todo = None, deque()
@@ -289,6 +307,12 @@ class Mp4Cleaner:
 
     def video(self):
         return [t for t in self.tracks.values() if t.kind == b"vide"]
+
+    @property
+    def media_ms(self):
+        video = self.video()
+        if self.ticks and video and video[0].has_clock:
+            return self.ticks * 1000 / video[0].scale
 
     def prepare(self, samples):
         video = self.video()
@@ -345,6 +369,12 @@ class Mp4Cleaner:
             s = self.todo.popleft()
             body = bytes(self.data[s.at - self.base:s.at - self.base + s.size])
             await self.gate.push(Picture(body, s.pts, s.key, s.at))
+            # Only whole pictures in the reply count. Decoding can need bytes on either side.
+            try:
+                if self.ticks is not None and s.at >= self.first and (self.last is None or s.at + s.size <= self.last + 1):
+                    self.ticks = self.ticks + s.ticks if s.ticks else None
+            except Exception:
+                self.ticks = None
         return self.take()
 
     def take(self):
@@ -365,9 +395,15 @@ class Mp4Cleaner:
         self.base += len(out)
         return out
 
-    async def end(self):
+    async def end(self, send=None):
+        async def flush():
+            # A short movie may fit in one read. Release only the same final
+            # prefix as feed(), even when later judgments are still pending.
+            if data := self.take():
+                await send(data)
+
         if self.gate:
-            await self.gate.finish()
+            await self.gate.finish(flush if send else None)
         out = self.take()
         if self.data and (self.todo or self.gate and self.gate.waiting):
             # Cut off inside a picture: those bytes were never judged.

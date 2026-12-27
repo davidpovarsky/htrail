@@ -7,6 +7,10 @@ from dataclasses import dataclass, field
 from h264_blank import Unsupported
 
 CONTAINERS = {b"moov", b"trak", b"mdia", b"minf", b"stbl", b"moof", b"traf", b"mvex"}
+WITHOUT_PICTURES = {b"soun", b"text", b"sbtl", b"subt", b"clcp", b"meta", b"tmcd", b"hint", b"odsm", b"sdsm"}
+PICTURES = {b"avc1", b"avc2", b"avc3", b"avc4", b"hvc1", b"hev1", b"dvh1", b"dvhe", b"dva1", b"dvav", b"vvc1", b"vvi1",
+            b"vp08", b"vp09", b"av01", b"mp4v", b"encv", b"s263", b"h263", b"jpeg", b"mjpa", b"mjpb", b"png ",
+            b"ap4h", b"ap4x", b"apch", b"apcn", b"apcs", b"apco", b"mjp2", b"rle "}
 MAXIMUM_SAMPLES = 2_000_000
 
 
@@ -17,12 +21,15 @@ class Sample:
     dts: float     # seconds
     pts: float
     key: bool
+    ticks: int = 0  # duration in the video track clock
 
 
 @dataclass
 class Track:
     id: int = 0
     kind: bytes = b""
+    doubt: bool = False
+    quicktime: bool = False
     codec: bytes = b""
     scale: int = 1
     prefix: int = 4
@@ -30,6 +37,7 @@ class Track:
     extra: bytes = b""
     defaults: tuple = (0, 0, 0)                 # duration, size, flags
     samples: list = field(default_factory=list)
+    has_clock: bool = False
 
 
 def box(data, at, end):
@@ -99,21 +107,30 @@ def hevc_config(track, body):
 def read_track(data, at, end):
     track, tables = Track(), {}
 
-    def walk(at, end):
+    def walk(at, end, parent):
         for kind, body, stop in children(data, at, end):
             if kind in CONTAINERS:
-                walk(body, stop)
+                walk(body, stop, kind)
+            elif kind == b"hdlr" and parent != b"mdia":
+                track.quicktime = True  # a second one, in minf, names the data source and not the media
             else:
                 tables[kind] = (body, stop)
-    walk(at, end)
+    walk(at, end, b"trak")
     if b"tkhd" in tables:
         at = tables[b"tkhd"][0]
         track.id = number(data, at + (20 if data[at] else 12))
     if b"mdhd" in tables:
-        at = tables[b"mdhd"][0]
-        track.scale = number(data, at + (20 if data[at] else 12)) or 1
+        at, stop = tables[b"mdhd"]
+        clock = at + (20 if data[at] else 12)
+        scale = number(data, clock)
+        track.scale = scale or 1
+        track.has_clock = bool(scale and data[at] in (0, 1) and clock + 4 <= stop)
     if b"hdlr" in tables:
         track.kind = bytes(data[tables[b"hdlr"][0] + 8:tables[b"hdlr"][0] + 12])
+    if track.kind != b"vide":
+        code = bytes(data[tables[b"stsd"][0] + 12:tables[b"stsd"][0] + 16]) if b"stsd" in tables else b""
+        # Pictures under another label. The second one is the header of video media.
+        track.doubt = track.kind not in WITHOUT_PICTURES or code in PICTURES or b"vmhd" in tables
     if track.kind != b"vide" or b"stsd" not in tables:
         return track
     at, end = tables[b"stsd"]
@@ -183,8 +200,9 @@ def read_samples(data, track, tables):
     if len(times) != count or shifts and len(shifts) != count:
         raise Unsupported("bad times")
     scale = track.scale
+    times.append(now)
     return [Sample(places[i], sizes[i], times[i] / scale, (times[i] + (shifts[i] if shifts else 0)) / scale,
-                   keys is None or i in keys) for i in range(count)]
+                   keys is None or i in keys, times[i + 1] - times[i]) for i in range(count)]
 
 
 def read_moov(data, at, end):
@@ -203,22 +221,30 @@ def read_moov(data, at, end):
     for key, value in defaults.items():
         if key in tracks:
             tracks[key].defaults = value
+    # Finding no video must mean that there is none, never that a label was not understood.
+    # Beside a video track such a track is not what plays: the depth picture of an iPhone, for one.
+    if not any(t.kind == b"vide" for t in tracks.values()) and any(t.doubt for t in tracks.values()):
+        raise Unsupported("unknown track")
     return tracks
 
 
 def read_sidx(data, at, end, after):
     """[(first byte, last byte)] of every fragment run. `after` is where the box ends in the file."""
+    if at >= end or data[at] not in (0, 1):
+        raise Unsupported("bad fragment list")
     wide = data[at]
     p = at + 12
     place = after + number(data, p + (8 if wide else 4), 8 if wide else 4)
     p += 16 if wide else 8
     count, p, out = number(data, p + 2, 2), p + 4, []
-    if p + count * 12 > end:
+    if not count or p + count * 12 != end:
         raise Unsupported("bad table")
     for i in range(count):
         size = number(data, p + i * 12)
         if size >> 31:
             raise Unsupported("nested index")
+        if size < 8:
+            raise Unsupported("bad fragment size")
         out.append((place, place + size - 1))
         place += size
     return out
@@ -274,7 +300,7 @@ def read_moof(data, start, at, end, tracks):
                     if p > e:
                         raise Unsupported("bad fragment")
                     result.setdefault(track.id, []).append(Sample(
-                        place, size, now / track.scale, (now + shift) / track.scale, not marks & 0x10000))
+                        place, size, now / track.scale, (now + shift) / track.scale, not marks & 0x10000, step))
                     now += step
                     place += size
     return result

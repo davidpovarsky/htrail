@@ -44,6 +44,80 @@ class Store(unittest.IsolatedAsyncioTestCase):
         db.close()
         return rows
 
+    async def test_wal_is_counted_and_low_space_suspends_only_writes(self):
+        import threading
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from verdict_store import MIN_FREE, JOURNAL_LIMIT
+        store = self.open()
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+        self.assertEqual(store.db.execute("PRAGMA journal_size_limit").fetchone()[0], JOURNAL_LIMIT)
+        files = [Path(str(self.path) + suffix) for suffix in ("", "-wal", "-shm")]
+        self.assertGreater(files[1].stat().st_size, 0)
+        self.assertEqual(store.metrics["disk_bytes"], sum(p.stat().st_blocks * 512 for p in files))
+        loop_thread = threading.get_ident()
+        def low(path):
+            self.assertNotEqual(loop_thread, threading.get_ident())
+            return SimpleNamespace(free=MIN_FREE - 1)
+        self.day += 1
+        store.next_space_check = 0
+        with patch("verdict_store.shutil.disk_usage", side_effect=low) as usage:
+            for _ in range(2):
+                store.put("e", b"new", "image/jpeg", answer(b"new"))
+                self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+                self.assertIsNone(await store.get("e", b"new", "image/jpeg"))
+            self.assertEqual(usage.call_count, 1)
+            self.assertEqual(self.raw("SELECT day FROM verdicts"), [(100,)])
+            self.assertEqual(store.metrics["errors"], 0)
+        store.next_space_check = 0
+        store.put("e", b"new", "image/jpeg", answer(b"new"))
+        self.assertTrue(await store.get("e", b"new", "image/jpeg"))
+
+    async def test_space_sample_after_write_volume_and_disk_full(self):
+        import errno
+        from unittest.mock import patch
+        from verdict_store import MIN_FREE
+        store = self.open()
+        await store.get("e", IMAGE, "image/jpeg")
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = MIN_FREE - 1
+            store.bytes_written = 64 * 1024 * 1024 - 1
+            store.put("e", IMAGE, "image/jpeg", answer())
+            store.put("e", b"extra", "image/jpeg", answer(b"extra"))
+            self.assertIsNone(await store.get("e", b"extra", "image/jpeg"))
+            self.assertEqual(usage.call_count, 1)
+            full = sqlite3.OperationalError("database full")
+            full.sqlite_errorcode = sqlite3.SQLITE_FULL
+            for error in (OSError(errno.ENOSPC, "disk full"), full):
+                usage.reset_mock()
+                store.writable = True
+                with patch.object(store, "_write", side_effect=error):
+                    store.put("e", b"bad", "image/jpeg", answer(b"bad"))
+                    await store.get("e", IMAGE, "image/jpeg")
+                store.put("e", b"extra", "image/jpeg", answer(b"extra"))
+                self.assertIsNone(await store.get("e", b"extra", "image/jpeg"))
+                self.assertEqual(usage.call_count, 1)
+                self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+
+    async def test_low_space_startup_avoids_creation_and_reads_existing_rows(self):
+        from unittest.mock import patch
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = 0
+            store = self.open()
+            store.put("e", IMAGE, "image/jpeg", answer())
+            self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+            self.assertFalse(self.path.parent.exists())
+        store.next_space_check = 0
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+        store.close()
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = 0
+            reader = self.open()
+            self.assertTrue(await reader.get("e", IMAGE, "image/jpeg"))
+            self.assertTrue(reader.read_only)
+
     async def test_answer_survives_a_restart(self):
         store = self.open()
         self.assertIsNone(await store.get("engine-1", IMAGE, "image/jpeg"))
@@ -93,6 +167,41 @@ class Store(unittest.IsolatedAsyncioTestCase):
         self.raw("UPDATE verdicts SET sealed=(SELECT sealed FROM verdicts ORDER BY length(sealed) LIMIT 1)")
         self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
         self.assertEqual(store.metrics["errors"], 1)
+
+    async def test_corrupt_row_can_be_rejudged(self):
+        store = self.open()
+        store.put("e", IMAGE, "image/jpeg", answer())
+        await store.get("e", IMAGE, "image/jpeg")
+        self.raw("UPDATE verdicts SET sealed=zeroblob(length(sealed))")
+        self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertEqual((await store.get("e", IMAGE, "image/jpeg"))["replacement"], BLURRED)
+
+    async def test_read_before_next_prune_does_not_revive_expired_answer(self):
+        store = self.open()
+        for name in (IMAGE, b"boundary"):
+            store.put("e", name, "image/jpeg", answer(name))
+        await store.get("e", IMAGE, "image/jpeg")
+        self.day += 90
+        self.assertIsNotNone(await store.get("e", b"boundary", "image/jpeg"))
+        self.day += 1
+        self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertIsNotNone(await store.get("e", IMAGE, "image/jpeg"))
+
+    async def test_failed_eviction_releases_the_write_lock(self):
+        store = self.open(max_bytes=600)
+        store.put("e", IMAGE, "image/jpeg", answer())
+        await store.get("e", IMAGE, "image/jpeg")
+        self.raw("CREATE TRIGGER stop BEFORE DELETE ON verdicts BEGIN SELECT RAISE(ABORT, 'stop'); END")
+        store.put("e", b"other", "image/jpeg", answer(b"other"))
+        await store.get("e", b"-", "image/jpeg")
+        self.assertEqual(store.metrics["errors"], 1)
+        self.assertFalse(store.db.in_transaction)
+        self.raw("DROP TRIGGER stop")
+        store.put("e", b"new", "image/jpeg", answer(b"new"))
+        self.assertIsNotNone(await store.get("e", b"new", "image/jpeg"))
+        self.assertLessEqual(self.raw("SELECT SUM(size) FROM verdicts")[0][0], 600)
 
     async def test_unused_answers_expire_and_used_ones_stay(self):
         store = self.open(idle_days=90)

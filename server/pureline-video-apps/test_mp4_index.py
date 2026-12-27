@@ -33,5 +33,6 @@ def test_samples_match(name, codec, tmp_path):
         shift = float(packets[0].dts * packets[0].time_base) - found[0].dts
         for s, p in zip(found, packets):
             assert (s.size, s.key) == (p.size, p.is_keyframe)
+            assert video.has_clock and s.ticks / video.scale == float(p.duration * p.time_base)
             assert data[s.at:s.at + s.size] == bytes(p)
             assert abs(s.pts + shift - float(p.pts * p.time_base)) < .002

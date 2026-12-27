@@ -23,6 +23,9 @@
   const SPEED = 2;            // above 2, Safari shows only the key frames of a file
   const FRAME_EDGE = 960;    // 640 missed a small figure that 960 caught
   const PARALLEL = 2;
+  const KEPT = 8;            // failed pictures one player keeps for another try
+  const REQUEST_MS = 25000;  // server allows 20 seconds, plus transport
+  const REFRESH_MS = 700;
   const CLEAR = 1, BLOCK = 2;
 
   const nativeFetch = window.fetch.bind(window);
@@ -49,26 +52,28 @@
   }
   function classify(canvas, rank) {
     return new Promise((resolve) => {
-      let toBlob;
-      try { toBlob = new Promise((ok) => canvas.toBlob(ok, "image/jpeg", 0.82)); }
-      catch (_) { resolve(0); return; }   // unreadable pixels: never allowed
-      toBlob.then((blob) => {
+      new Promise((ok) => canvas.toBlob(ok, "image/jpeg", 0.82)).then((blob) => {
         if (!blob) { resolve(0); return; }
         waiting.push({
           rank, resolve,
           send: async () => {
-            const reply = await nativeFetch(ENDPOINT, {
-              method: "POST", body: blob, credentials: "omit", cache: "no-store",
-              headers: { "content-type": "image/jpeg" },
-            });
-            if (!reply.ok) return 0;
-            const { action, whole_video } = await reply.json();
-            rule = whole_video || null;
-            return action === "allow" ? CLEAR : action === "blur" || action === "replace" ? BLOCK : 0;
+            // A lost response (even after headers) must not hold a page slot forever.
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), REQUEST_MS);
+            try {
+              const reply = await nativeFetch(ENDPOINT, {
+                method: "POST", body: blob, credentials: "omit", cache: "no-store",
+                headers: { "content-type": "image/jpeg" }, signal: controller.signal,
+              });
+              if (!reply.ok) return 0;
+              const { action, whole_video } = await reply.json();
+              rule = whole_video || null;
+              return action === "allow" ? CLEAR : action === "blur" || action === "replace" ? BLOCK : 0;
+            } finally { clearTimeout(timer); }
           },
         });
         pump();
-      });
+      }, () => resolve(0));   // unreadable canvas
     });
   }
 
@@ -272,10 +277,12 @@
       this.video = video; this.cells = new Map(); this.key = null; this.scout = null;
       this.live = null; this.liveBusy = false; this.liveClearSince = 0;
       this.shown = null; this.cover = null; this.from = 0; this.group = null; this.marks = [];
+      this.failed = []; this.retrying = false;
     }
     reset(key) {
       this.key = key; this.cells.clear(); this.marks = []; this.live = null; this.group = null; this.from = 0;
       this.token = {}; this.closed = false; this.bad = new Set(); this.good = new Set();
+      this.failed = []; this.retrying = false;
       this.dropScout();
       const src = this.video.currentSrc || this.video.src;
       const object = mirrorable(this.video.srcObject) ? this.video.srcObject : sourcesByUrl.get(src);
@@ -395,12 +402,33 @@
         const wait = group.start - this.video.currentTime;
         return (group.last < this.video.currentTime + 0.4 ? 500 - wait : wait) + (this.visible() ? 0 : 1000);
       };
-      const ask = (left) => classify(frame, rank).then((verdict) => {
+      // A loop comes back to each of its pictures.
+      const needed = () => this.video.loop || this.cells.get(this.cell(this.video.currentTime))?.has(group);
+      const ask = (left) => classify(frame, rank).then(async (verdict) => {
         if (this.token !== token) return;
-        if (verdict || !left) { group.verdict = verdict; this.count(group.start, verdict); }
-        else return delay(400).then(() => ask(left - 1));
+        if (verdict) { group.verdict = verdict; this.count(group.start, verdict); return; }
+        if (left) {
+          await delay(400);
+          if (this.token === token) ask(left - 1);
+        } else if (needed() && this.failed.length < KEPT) {
+          this.failed.push(() => { if (needed()) return ask(0); });
+          this.retry(token);
+        }
       });
       ask(3);
+    }
+    /* A looping clip can stay on the same failed pictures forever. They are asked
+     * again one after the other; a later picture never answers for them. */
+    async retry(token) {
+      if (this.retrying) return;
+      this.retrying = true;
+      while (this.failed.length) {
+        await delay(5000);
+        while (this.token === token && !this.visible()) await delay(250);
+        if (this.token !== token) return;   // a reset has started a list of its own
+        await this.failed.shift()();
+      }
+      this.retrying = false;
     }
     visible() {
       if (document.hidden || !this.video.isConnected) return false;
@@ -449,9 +477,11 @@
       if (!picture) return 0;
       const live = this.live, now = performance.now();
       const far = !live || difference(picture, live.mark) > CUT;
-      if (far || now - live.at > 700) this.checkLive(picture);
+      if (far || now - live.at > REFRESH_MS) this.checkLive(picture);
       if (!live || (live.verdict !== BLOCK && far)) return 0;
       if (live.verdict === BLOCK) { this.liveClearSince = now; return BLOCK; }
+      // Give a refresh one interval to arrive. A stalled one cannot extend an allow indefinitely.
+      if (now - live.at > 2 * REFRESH_MS) return 0;
       return now - this.liveClearSince < 1200 ? BLOCK : live.verdict;
     }
     update() {
@@ -494,7 +524,7 @@
       s.left = box.left + "px"; s.top = box.top + "px"; s.width = box.width + "px"; s.height = box.height + "px";
     }
     dispose() {
-      this.token = null;
+      this.token = null; this.failed = [];
       if (this.cover) this.cover.remove();
       this.dropScout();
     }

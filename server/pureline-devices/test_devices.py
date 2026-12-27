@@ -2,12 +2,18 @@
 import base64
 import json
 import os
+import socket
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
+from contextlib import closing
+from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -21,11 +27,14 @@ def key():
     return base64.b64encode(os.urandom(32)).decode()
 
 
+SERVER_KEY = key()
+
+
 class FakeTunnel:
     broken, peers = False, []
 
     def public_key(self):
-        return "server"
+        return SERVER_KEY
 
     def sync(self, peers):
         if self.broken:
@@ -41,6 +50,43 @@ class Case(unittest.TestCase):
         self.db = Path(folder.name) / "devices.sqlite3"
         self.r = Registry(self.db, clock=lambda: self.now)
         self.person = self.r.add_person(self.r.add_customer(), "דנה")
+
+
+class ProgramTest(Case):
+    def test_service_runs_without_the_servers_key(self):
+        """Accounts off, as today: only joining may depend on it."""
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "Mac", "macos")
+        folder = self.db.parent
+        (folder / "wg").write_text('#!/bin/sh\n[ "$1" = syncconf ] || [ -e "$0.works" ] && { cat >/dev/null; echo ' + key() + "; }\n")
+        (folder / "wg").chmod(0o755)
+        (folder / "any").write_text("any")
+        with socket.socket() as free:
+            free.bind(("127.0.0.1", 0))
+            port = free.getsockname()[1]
+        self.r.clock = time.time
+        code = self.r.make_code(self.person)
+        program = subprocess.Popen([sys.executable, "-B", str(Path(__file__).with_name("service.py")), "--db", str(self.db),
+                                    "--key-file", str(folder / "any"), "--certificate", str(folder / "any"), "--endpoint", "x",
+                                    "--listen", str(port), "--wg", str(folder / "wg")])
+        self.addCleanup(program.wait)
+        self.addCleanup(program.terminate)
+
+        def ask(method, path, body=None, **headers):
+            for _ in range(100):
+                try:
+                    with closing(HTTPConnection("127.0.0.1", port, timeout=5)) as conn:
+                        conn.request(method, path, body and json.dumps(body), headers)
+                        reply = conn.getresponse()
+                        reply.read()
+                        return reply.status
+                except ConnectionRefusedError:
+                    time.sleep(.1)
+            self.fail("the service didn't start")
+        body = dict(code=code, public_key=key(), name="phone", platform="ios")
+        self.assertEqual(ask("GET", "/v1/device", Authorization="Bearer " + joined["token"]), 200)
+        self.assertEqual(ask("POST", "/v1/enroll", body), 503)
+        (folder / "wg.works").touch()
+        self.assertEqual(ask("POST", "/v1/enroll", body), 200)
 
 
 class RegistryTest(Case):
@@ -134,6 +180,17 @@ class RegistryTest(Case):
         with self.assertRaises(sqlite3.Error):
             Registry(self.db)
         self.assertEqual(upgraded.read("SELECT name FROM sqlite_master WHERE name='device_app_choices'"), [])
+
+    def test_unchanged_enrollment_is_reused_across_registry_updates(self):
+        import registry
+        first = self.join(app_choices=True)
+        levels = Levels(self.db)
+        self.addCleanup(lambda: levels.db.close())
+        with patch.object(registry, "enrollment_id", wraps=registry.enrollment_id) as digest:
+            levels.refresh()
+            self.r.set_device_choice(first["device"], "signal", "block")
+            levels.refresh()
+            self.assertEqual(digest.call_count, 1)
 
     def test_replacement_invalidates_both_versions_and_keeps_last_good_choices(self):
         device = self.join(app_choices=True)
@@ -269,6 +326,11 @@ class ServiceTest(Case):
     def body(self):
         return {"code": self.r.make_code(self.person), "public_key": key(), "name": "PC", "platform": "windows"}
 
+    def test_enrollment_probe_is_non_mutating(self):
+        self.assertEqual(self.call("POST", "/v1/enroll", {"public_key": "!"}), (400, {"error": "bad_public_key"}))
+        self.assertFalse(self.r.peers())
+        self.assertFalse(self.tunnel.peers)
+
     def test_join_read_and_leave(self):
         status, joined = self.call("POST", "/v1/enroll", self.body())
         self.assertEqual((status, len(self.tunnel.peers)), (200, 1))
@@ -286,6 +348,8 @@ class ServiceTest(Case):
         for value, expected in ((True, "block"), (False, "today")):
             status, device = self.call("POST", "/v1/enroll", {**body, "app_choices": value})
             self.assertEqual(status, 200)
+            self.assertEqual(self.tunnel.peers, self.r.peers())
+            self.assertTrue(self.tunnel.peers)
             token = device["token"]
             settings = self.call("GET", "/v1/apps", token=token)[1]
             self.assertEqual(settings["undecided"], expected)

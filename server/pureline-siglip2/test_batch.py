@@ -114,14 +114,24 @@ class ExportTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = self.module.HERE = Path(temp.name)
+        original_read = Path.read_text
+        def read(path, *args, **kwargs):
+            if path.name == "runtime-manifest-fully-official.json":
+                return '{"models": []}'
+            return original_read(path, *args, **kwargs)
+        self.enterContext(patch.object(Path, "read_text", read))
         self.base = self.root / "build"
         self.base.mkdir()
+        self.vision = self.base / "siglip2_vision.onnx"
+        self.vision.write_bytes(b"original graph")
+        (self.root / "prompts.json").write_text(json.dumps({"classes": ["a"]}))
         self.prompts = self.base / "siglip2_prompts.npz"
         self.prompts.write_bytes(b"unchanged")
         self.manifest = self.base / "runtime-manifest-siglip2.json"
         self.manifest.write_text(json.dumps({"models": [
             {"role": "personDetector"},
             {"role": "mobileCLIP2", "source": self.module.MODEL, "revision": "pinned",
+             "runtimeFile": self.vision.name, "runtimeSHA256": hashlib.sha256(self.vision.read_bytes()).hexdigest(),
              "classNames": ["a"], "artifacts": [{"file": self.prompts.name,
                                                   "sha256": hashlib.sha256(b"unchanged").hexdigest()}]},
         ]}))
@@ -138,6 +148,8 @@ class ExportTests(unittest.TestCase):
                 self.module.main(args)
             self.module.export.remote.assert_called_with(None, "pinned", batch, half)
             build = self.root / folder
+            for file in build.iterdir():
+                self.assertEqual(file.stat().st_mode & 0o777, 0o644, file.name)
             models = json.loads((build / self.manifest.name).read_text())["models"]
             self.assertEqual(models[0], {"role": "personDetector"})
             clip = models[1]
@@ -147,6 +159,46 @@ class ExportTests(unittest.TestCase):
                 self.assertEqual(clip[name][0]["type"], "tensor(float)")
             self.assertEqual((build / self.prompts.name).read_bytes(), b"unchanged")
             self.assertEqual(self.manifest.read_bytes(), original)
+
+    def test_experiment_cannot_write_through_a_build_alias(self):
+        self.module.export.remote.return_value = (0.0, b"experimental graph")
+        (self.root / "build-fp16").symlink_to(self.base, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.module.main(["--fp16"])
+        self.module.export.remote.assert_not_called()
+        self.assertEqual(self.vision.read_bytes(), b"original graph")
+
+    def test_old_temporary_link_cannot_truncate_default_graph(self):
+        self.module.export.remote.return_value = (0.0, b"experimental graph")
+        folder = self.root / "build-fp16"
+        folder.mkdir()
+        (folder / "siglip2_vision.onnx.new").hardlink_to(self.vision)
+        with patch("builtins.print"):
+            self.module.main(["--fp16"])
+        self.assertEqual(self.vision.read_bytes(), b"original graph")
+        self.assertEqual((folder / self.vision.name).read_bytes(), b"experimental graph")
+
+    def test_prompt_refresh_cannot_relabel_a_swapped_or_experimental_graph(self):
+        self.module.export.remote.return_value = ("wrong", 0.0, b"new prompts", b"discarded")
+        self.vision.write_bytes(b"other graph")
+        with self.assertRaises(ValueError):
+            self.module.main(["--prompts-only"])
+        self.vision.write_bytes(b"original graph")
+        manifest = json.loads(self.manifest.read_text())
+        manifest["models"][1]["fp16"] = True
+        self.manifest.write_text(json.dumps(manifest))
+        with self.assertRaises(ValueError):
+            self.module.main(["--prompts-only"])
+        self.module.export.remote.assert_not_called()
+
+    def test_prompt_refresh_uses_the_retained_graph_revision(self):
+        self.module.export.remote.return_value = ("pinned", 0.0, b"new prompts", b"discarded")
+        with patch("builtins.print"):
+            self.module.main(["--prompts-only"])
+        self.module.export.remote.assert_called_once_with({"classes": ["a"]}, "pinned")
+        self.assertEqual(self.vision.read_bytes(), b"original graph")
+        self.assertEqual(self.prompts.read_bytes(), b"new prompts")
+        self.assertEqual(json.loads(self.manifest.read_text())["models"][1]["revision"], "pinned")
 
     def test_modified_prompt_artifact_rejected_before_export(self):
         self.prompts.write_bytes(b"changed")

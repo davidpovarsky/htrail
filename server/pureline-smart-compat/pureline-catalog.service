@@ -1,0 +1,16 @@
+[Unit]
+Description=Update reviewed Pureline application addresses
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+StateDirectory=pureline-catalog
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 -B /srv/pureline-poc/releases/@RELEASE@/build_cloudflare_catalog.py
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes

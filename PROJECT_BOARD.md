@@ -2,6 +2,30 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## Device registry follow-up — 27 December 2026
+
+- [ ] Move SQLite reads for new connections, the watcher and health to one worker. The 10 ms
+  busy timeout leaves filesystem latency and full scans on the proxy loop. Coalesce refreshes,
+  publish a complete snapshot together, and hold or refuse clients awaiting a confirmed identity.
+  Keep disconnects on the loop. Test registry replacement, lock contention and address reuse.
+
+## Video follow-up — 27 December 2026
+
+- [ ] Before trying an earlier wake for X, compare visible request headers in the proxy with actual
+  page and app-video submissions from both processes. Count quiet starts with no check too.
+  An opaque API connection exposes no individual requests, and a cached image never reaches the relay.
+
+- [ ] When nine groups of a looping video fail together, the eight retained pictures can
+  recover while the ninth stays covered. Resample dropped groups when visible again,
+  keeping the eight-picture memory bound and covering each group until judged.
+
+- [ ] Verify representation identity when a cross-origin viewer is unreadable. The same address and duration
+  yielded a green anonymous scout and a red visible picture in Chromium. Preserve working cross-origin playback.
+- [ ] Cover direct media navigation, cached unguarded pages, inline frames, declarative shadow roots and animated
+  blob images. Check plain WebM separately from WebM inside YouTube UMP.
+- [ ] Measure native buffering, fullscreen, PiP, certificate handling and YouTube app traffic on the owner's iPad.
+  Compare MP4 startup and rebuffering together when the engine is slow.
+
 ## Screen check prototype — 24 December 2026
 
 Branch `feature/pureline-screen-check-20261224` checks the screen itself (ScreenCaptureKit, iOS 27) so apps that reject the certificate are also covered. It classifies on the device with the active filter policy and measures decision time and battery use.
@@ -11,6 +35,12 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 - [ ] Screen check: a still screen may send no further frames, so never drop the newest one. Follow-up work is on `feature/pureline-screen-check-v2-20261224`. Measure whether the closer look at four parts costs too much time or battery on the iPad.
 - [ ] `PurelineFilterConfigurationStore.loadActive()` never recovers when `last-good.json` itself fails today's rules, for example a policy saved by an older build. The screen check now falls back on its own, but on-device VPN filtering still refuses to connect until "Restore Default" is used.
 - [ ] Apple's Family Controls distribution entitlement was requested on 24 December 2026. Once granted, build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
+
+## Filter examination by level — 27 December 2026
+
+- [ ] The relay's in-memory answers and in-flight requests do not name the engine (the disk store does). After an engine change a running proxy can serve an old decision for up to an hour. Start a fresh proxy pool at every engine switch, or put the engine into the key. Reproduced offline by the review, not on the live server.
+- [ ] Low and medium have no server policy. The `medium` and `light` presets only change how sure the engine must be, and look at no clothing. The owner has to define both levels first.
+- [ ] Fix order from the examination: small and compressed pictures, nudity in art, groups of men hidden by mistake, then a clothing rule. NudeNet stays: without it strict caught 117 instead of 123 of 138 labelled nudity pictures.
 
 ## Browsing check of release v14 — 25 December 2026
 

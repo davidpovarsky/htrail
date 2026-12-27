@@ -28,6 +28,12 @@ from mitmproxy import ctx, http
 IMAGE_ENDINGS = (".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".ico", ".bmp")
 
 
+def own_revocation_list(request):
+    """mitmproxy answers this path itself, on any site, so nothing from the web passes through here unjudged."""
+    tls = ctx.master.addons.get("tlsconfig") if request.path.endswith(".crl") else None
+    return bool(tls) and request.path.endswith(tls.crl_path())
+
+
 def critical_resource(request):
     """Scheduling hints only: every response still undergoes MIME inspection."""
     destination = request.headers.get("sec-fetch-dest", "").lower()
@@ -196,6 +202,8 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                 # App video is judged by its own service. Here it would hold an image
                 # place and turn into a placeholder when judging takes long.
                 or flow.metadata.get("pureline_media")
+                # In a busy moment Windows got a picture instead of the list, and refused the page.
+                or own_revocation_list(flow.request)
                 or critical_resource(flow.request)):
             return
         if not self._ready():

@@ -34,9 +34,17 @@ def check_routes(connect):
             response = conn.getresponse()
             if response.status != 401 or json.loads(response.read(512)) != {"error": "refused"}:
                 raise RuntimeError(f"{method} {path} did not reach the app service (HTTP {response.status})")
+    # Registry.enroll rejects the key before touching any code, peer or device.
+    with closing(connect()) as conn:
+        conn.request("POST", "/v1/enroll", b'{"public_key":"!"}', {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 400 or json.loads(response.read(512)) != {"error": "bad_public_key"}:
+            raise RuntimeError("POST /v1/enroll did not reach the join service")
 
 
 def check(stage, host):
+    if stage == "routes":
+        return check_routes(lambda: HTTPSConnection(host, timeout=10) if host else HTTPConnection("127.0.0.1", 18260, timeout=5))
     if not proxy_ready(require_tables=stage != "proxy"):
         raise RuntimeError("proxy unavailable, mismatched or not enforcing app choices")
     if stage != "proxy":
@@ -47,7 +55,7 @@ def check(stage, host):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("proxy", "service", "public"))
+    parser.add_argument("stage", choices=("proxy", "service", "public", "routes"))
     parser.add_argument("--host", help="public HTTPS hostname (required for public)")
     args = parser.parse_args()
     if args.stage == "public" and not args.host:

@@ -16,7 +16,7 @@ HERE=ROOT/"modal-client"
 REMOTE="/opt/pureline-v6"
 # A test copy gets its own app name, so deploying it can never replace the live engine.
 # Each engine release has a new name too: the previous release goes back to its own engine.
-NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-updates-20261226")
+NAME=os.environ.get("PURELINE_ENGINE_APP","pureline-siglip2-private-t4-svg-20261227")
 SIGLIP=Path(__file__).resolve().parent
 BUILD=select_build(SIGLIP, NAME, os.environ)
 DOWNSTREAM=("siglip2_model.py","runtime_factory.py","svg_worker.py","exact_inputs.py")

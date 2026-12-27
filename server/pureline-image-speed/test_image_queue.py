@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools/filter-quality")]
 from downstream import process_pool
 from downstream.process_pool import BoundedProcessPool, InspectionTimeout
+from downstream.relay_pool import RelayPool
 
 
 def verdict(body):
@@ -125,6 +126,45 @@ class Queue(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(pool.cache)
         self.assertTrue((await pool.inspect(b"image", "image/png"))["cache_hit"])
         self.assertEqual(worker.exchange.await_count, 1)
+
+    async def test_engine_switch_during_cancellation_reuses_the_new_verdict(self):
+        with patch.object(Path, "read_text", return_value=""):
+            pool = RelayPool("unused", slots=2, timeout=5)
+        self.addAsyncCleanup(pool.close)
+        pool.engine = "old"
+        started, stopping, stopped = asyncio.Event(), asyncio.Event(), asyncio.Event()
+
+        async def exchange(slot, content, mime):
+            slot.engine = pool.engine
+            if slot.engine == "old":
+                started.set()
+                try:
+                    await asyncio.Future()
+                finally:
+                    stopping.set()
+                    await stopped.wait()
+            result = verdict(content)
+            result["decision"]["action"] = "replace"
+            return result
+
+        pool._exchange_after_restart = AsyncMock(side_effect=exchange)
+        first = asyncio.create_task(pool.inspect(b"same", "image/png"))
+        await asyncio.wait_for(started.wait(), 2)
+        first.cancel()
+        await asyncio.wait_for(stopping.wait(), 2)
+        try:
+            waiting = asyncio.create_task(pool.inspect(b"same", "image/png"))
+            await asyncio.sleep(0)
+            pool.engine = "new"
+            await pool.inspect(b"same", "image/png")
+        finally:
+            stopped.set()
+        with self.assertRaises(asyncio.CancelledError):
+            await first
+        result = await waiting
+        self.assertEqual(result["decision"]["action"], "replace")
+        self.assertEqual(pool._exchange_after_restart.await_count, 2)
+        self.assertTrue(result["cache_hit"])
 
     async def test_new_subscribers_during_last_cancellation(self):
         pool = BoundedProcessPool((), workers=1, queued=0)

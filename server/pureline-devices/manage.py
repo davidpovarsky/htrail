@@ -1,6 +1,7 @@
-"""People, levels and join codes by hand, until there is a customer login.
+"""People, levels and join codes by hand.
 
 python -B manage.py DATABASE add NAME LEVEL | code PERSON | level PERSON LEVEL | app PERSON APP block|open|clear | remove DEVICE | list
+python -B manage.py DATABASE accounts ACCOUNTS_DB list | approve WAITING | move PERSON CUSTOMER | disable CUSTOMER | reopen CUSTOMER WAITING
 """
 import sys
 
@@ -9,7 +10,24 @@ from registry import Refused, Registry
 
 def main(path, action, *values):
     registry = Registry(path)
-    if action == "add":
+    if action == "accounts":
+        from accounts import Accounts
+        store, command, *args = values
+        accounts = Accounts(store, registry)
+        if command == "list":
+            for row in accounts.listing():
+                print(*row, sep="\t")
+        elif command == "approve":
+            print("customer", accounts.approve(int(args[0])))
+        elif command == "move":
+            accounts.move(*map(int, args))
+        elif command == "disable":
+            accounts.disable(int(args[0]))
+        elif command == "reopen":
+            accounts.reopen(*map(int, args))
+        else:
+            raise SystemExit(__doc__)
+    elif action == "add":
         household = registry.read("SELECT id FROM customers WHERE account IS NULL ORDER BY id LIMIT 1")
         customer = household[0][0] if household else registry.add_customer()
         print("person", registry.add_person(customer, *values))

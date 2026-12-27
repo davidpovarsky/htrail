@@ -22,6 +22,7 @@ NETWORK = ipaddress.ip_network("10.64.0.0/10")
 LEVELS = ("high", "none", "blocked")
 PLATFORMS = ("ios", "macos", "windows", "android", "linux")
 CODE_SECONDS = 15 * 60
+JOINED_SECONDS = 86400
 CHOICE_TABLES = {"person": "people", "device": "devices"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS customers(id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT UNIQUE, created INTEGER NOT NULL);
@@ -117,15 +118,43 @@ def clean_key(value):
     return base64.b64encode(raw).decode()
 
 
+def stored_code(code):
+    return digest(str(code).strip().upper())
+
+
 def clean_name(value):
     if not isinstance(value, str) or not 0 < len(value.strip()) <= 60 or not value.isprintable():
         raise Refused("bad_name")
     return value.strip()
 
 
+def check_capacity(db, customer, *, people=0, devices=0):
+    if people and db.execute("SELECT count(*) FROM people WHERE customer=?", (customer,)).fetchone()[0] + people > 12:
+        raise Refused("too_many_people")
+    if devices:
+        count, = db.execute("SELECT count(*) FROM devices d JOIN people p ON p.id=d.person WHERE p.customer=?",
+                            (customer,)).fetchone()
+        if count + devices > 30:
+            raise Refused("too_many_devices")
+
+
+def code_ref(stored):
+    """Names a code without giving it away."""
+    return hashlib.sha256(b"join-ref" + stored).hexdigest()[:20]
+
+
+def issue_code(db, person, now):
+    code = base64.b32encode(secrets.token_bytes(7)).decode()[:10]
+    expires = int(now) + CODE_SECONDS
+    db.execute("DELETE FROM codes WHERE expires<=?", (now,))
+    db.execute("INSERT INTO codes VALUES(?,?,?)", (digest(code), person, expires))
+    return {"code": code, "expires": expires}
+
+
 class Registry:
     def __init__(self, path, clock=time.time):
         self.path, self.clock = str(path), clock
+        self.account_limits = False
         # Not WAL: the proxy opens this file read-only, and WAL readers must write.
         with self.write() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
@@ -158,8 +187,11 @@ class Registry:
         if level not in LEVELS:
             raise Refused("unknown_level")
         with self.write() as db:
-            if not db.execute("SELECT 1 FROM customers WHERE id=?", (customer,)).fetchone():
+            row = db.execute("SELECT account FROM customers WHERE id=?", (customer,)).fetchone()
+            if not row:
                 raise Refused("unknown_customer")
+            if self.account_limits and row[0] is not None:
+                check_capacity(db, customer, people=1)
             return db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,?)", (customer, clean_name(name), level)).lastrowid
 
     def set_level(self, person, level):
@@ -206,13 +238,10 @@ class Registry:
 
     def make_code(self, person):
         # 50 random bits for 15 minutes: guessing is hopeless, so no lockout that others could trigger.
-        code = base64.b32encode(secrets.token_bytes(7)).decode()[:10]
         with self.write() as db:
             if not db.execute("SELECT 1 FROM people WHERE id=?", (person,)).fetchone():
                 raise Refused("unknown_person")
-            db.execute("DELETE FROM codes WHERE expires<=?", (self.clock(),))
-            db.execute("INSERT INTO codes VALUES(?,?,?)", (digest(code), person, int(self.clock()) + CODE_SECONDS))
-        return code
+            return issue_code(db, person, self.clock())["code"]
 
     def enroll(self, code, public_key, name, platform, app_choices=False):
         if type(app_choices) is not bool:
@@ -224,11 +253,16 @@ class Registry:
         token = secrets.token_urlsafe(32)
         with self.write() as db:
             row = db.execute("DELETE FROM codes WHERE code=? AND expires>? RETURNING person",
-                             (digest(str(code).strip().upper()), self.clock())).fetchone()
+                             (stored_code(code), self.clock())).fetchone()
             if row is None:
                 raise Refused("bad_code")
             if db.execute("SELECT 1 FROM devices WHERE public_key=?", (key,)).fetchone():
                 raise Refused("key_in_use")
+            if self.account_limits:
+                owner = db.execute("SELECT c.id FROM customers c JOIN people p ON p.customer=c.id"
+                                   " WHERE p.id=? AND c.account IS NOT NULL", row).fetchone()
+                if owner:
+                    check_capacity(db, owner[0], devices=1)
             device = db.execute("INSERT INTO devices(person,name,platform,public_key,address,token,created,undecided)"
                                 " VALUES(?,?,?,?,?,?,?,?)",
                                 (row[0], name, platform, key, "", digest(token), int(self.clock()), undecided)).lastrowid
@@ -239,6 +273,22 @@ class Registry:
             address = str(NETWORK[device])
             db.execute("UPDATE devices SET address=? WHERE id=?", (address, device))
         return {"device": device, "address": address, "token": token}
+
+    def follow_accounts(self):
+        """Only with accounts on. A table of its own: v21 and the proxy never read it, and a removed device clears its row."""
+        with self.write() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS joined(device INTEGER PRIMARY KEY REFERENCES devices(id) ON DELETE CASCADE,"
+                       " ref TEXT NOT NULL)")
+        self.account_limits = True
+
+    def forget_joined(self):
+        """The mark only serves the page that shows the code."""
+        with self.write() as db:
+            db.execute("DELETE FROM joined WHERE device IN (SELECT id FROM devices WHERE created<?)", (self.clock() - JOINED_SECONDS,))
+
+    def record_joined(self, device, code):
+        with self.write() as db:
+            db.execute("INSERT INTO joined VALUES(?,?)", (device, code_ref(stored_code(code))))
 
     def remove_device(self, device):
         with self.write() as db:
@@ -254,12 +304,18 @@ class Registry:
         return self.read("SELECT public_key,address FROM devices ORDER BY id")
 
 
+def enrollment_id(device, token_digest):
+    # A restored registry can reuse both a row number and its tunnel address.
+    return f"{device}-" + hashlib.sha256(b"opening-id" + token_digest).hexdigest()
+
+
 class Levels:
     """The proxy's read-only view: tunnel address -> level, reloaded only after a change."""
 
     def __init__(self, path):
         self.path, self.db, self.version, self.known = str(path), None, None, {}
         self.identity = None
+        self.enrollments = {}
         self.choices = {}
         self.undecided = {}
         self.has_choices = False
@@ -293,7 +349,7 @@ class Levels:
         version = self.db.execute("PRAGMA data_version").fetchone()[0]
         if version == self.version:
             return set()
-        choices, cache, fresh, undecided = {}, {}, {}, {}
+        choices, cache, fresh, undecided, enrollments = {}, {}, {}, {}, {}
         # Publish one complete snapshot. After upgrade a missing table is a read failure.
         with self.db:
             self.db.execute("BEGIN")
@@ -302,9 +358,11 @@ class Levels:
                 "SELECT 1 FROM sqlite_master WHERE name IN ('device_app_choices','person_app_choices')"
             ).fetchone():
                 check_schema(self.db)
-                rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version"
+                rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version,d.token"
                                        " FROM devices d JOIN people p ON p.id=d.person")
-                for address, level, start, device, dv, person, pv in rows:
+                for address, level, start, device, dv, person, pv, token in rows:
+                    stamp = ("enrollment", device, token)
+                    enrollments[address] = cache[stamp] = self.cache.get(stamp) or enrollment_id(device, token)
                     fresh[address], undecided[address] = level, start
                     own = self.owner_choices(cache, "device", device, dv)
                     managed = self.owner_choices(cache, "person", person, pv)
@@ -312,14 +370,20 @@ class Levels:
                         choices[address] = own | managed if managed else own
                 has_choices = True
             else:
-                fresh = dict(self.db.execute("SELECT d.address,p.level FROM devices d JOIN people p ON p.id=d.person"))
+                rows = self.db.execute("SELECT d.address,p.level,d.id,d.token FROM devices d JOIN people p ON p.id=d.person")
+                for address, level, device, token in rows:
+                    fresh[address] = level
+                    stamp = ("enrollment", device, token)
+                    enrollments[address] = cache[stamp] = self.cache.get(stamp) or enrollment_id(device, token)
                 undecided = dict.fromkeys(fresh, "today")
                 has_choices = False
         if self.file_identity() != identity:
             raise sqlite3.OperationalError("registry replaced during refresh")
         changed = {a for a, level in self.known.items()
-                   if fresh.get(a) != level or choices.get(a) != self.choices.get(a)
+                   if enrollments.get(a) != self.enrollments.get(a) or fresh.get(a) != level
+                   or choices.get(a) != self.choices.get(a)
                    or undecided.get(a) != self.undecided.get(a)}
+        self.enrollments = enrollments
         self.choices, self.undecided, self.cache = choices, undecided, cache
         self.has_choices = has_choices
         self.known, self.version = fresh, version

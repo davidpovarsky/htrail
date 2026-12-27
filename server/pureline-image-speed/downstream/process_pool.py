@@ -130,6 +130,7 @@ class BoundedProcessPool:
         if not 0 <= result_cache_entries <= 1024 or not 0 <= result_cache_seconds <= 3600:
             raise ValueError("invalid-result-cache-bound")
         self.coalesce = coalesce
+        self.cache_generation = object()
         self.inflight = {}
         self.cache = OrderedDict()
         self.cache_bytes = 0
@@ -182,9 +183,18 @@ class BoundedProcessPool:
                 self.metrics["subscriber_timeouts"] += 1
                 raise InspectionTimeout()
 
-        # Content identity, MIME and this immutable pool/runtime instance form
-        # the key. URLs, validators and client-supplied hashes are never trusted.
-        key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
+        identity = (hashlib.sha256(content).digest(), mime_type.lower().strip())
+        check_deadline()
+        while True:
+            # Cleanup may span an engine change and a fresh inspection of these bytes.
+            key = (*identity, self.cache_generation)
+            shared = self.inflight.get(key)
+            if shared is None or shared.subscribers:
+                break
+            await asyncio.wait((shared.task,), timeout=deadline - loop.time())
+            check_deadline()
+            if self.closed:
+                raise InspectionFailure("worker-pool-closed")
         cached = self._pop_cached(key) if key in self.cache else None
         if cached is not None:
             expires, size, value, integrity = cached
@@ -204,15 +214,6 @@ class BoundedProcessPool:
                                                "cache_state": "parent-hit"}
                 return result
         check_deadline()
-        shared = self.inflight.get(key)
-        while shared is not None and shared.subscribers == 0:
-            # The last subscriber is reaping this worker. Wait without inheriting
-            # its cancellation or spending a second slot on the same image.
-            await asyncio.wait((shared.task,), timeout=deadline - loop.time())
-            check_deadline()
-            if self.closed:
-                raise InspectionFailure("worker-pool-closed")
-            shared = self.inflight.get(key)
         coalesced = shared is not None
         if shared is None:
             if len(self.inflight) >= self.capacity:
@@ -256,8 +257,9 @@ class BoundedProcessPool:
             return
         decision = result.get("decision", {})
         if (self.closed or not self.cache_limit or not self.cache_entries
+                or key[2] is None or key[2] is not self.cache_generation
                 or decision.get("action") not in {"allow", "blur", "replace"}
-                or not decision.get("modelEvidenceComplete")):
+                or decision.get("modelEvidenceComplete") is not True):
             return
         encoded = json.dumps(result, separators=(",", ":")).encode()
         size = len(encoded)

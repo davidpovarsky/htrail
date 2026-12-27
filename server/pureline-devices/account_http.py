@@ -1,0 +1,190 @@
+"""The optional same-origin website and cookie API on the join service."""
+import re
+import threading
+import time
+from collections import Counter
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
+
+from accounts import Accounts, LOGIN_SECONDS
+from provider import ASK_AT_ONCE, ITorah
+from registry import Refused, digest
+
+LOGIN = "__Host-pureline-login"
+SESSION = "__Host-pureline"
+SITE = Path(__file__).with_name("site")
+FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
+         "/account.js": "account.js", "/connect.js": "connect.js", "/join.js": "join.js",
+         "/account.css": "account.css", "/qr.js": "qr.js"}
+TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; "
+       "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_found": 404, "slow_down": 429}
+
+
+def configured(args, registry):
+    if not (args.accounts_db and args.public and args.client_id):
+        return None
+    if not args.public_key:
+        raise ValueError("--public-key is needed to check iTorah's answers")
+    url = urlsplit(args.public)
+    if (not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?::[0-9]+)?", args.public)
+            or not url.hostname or url.port == 0):
+        raise ValueError("--public must be an HTTPS origin without a trailing slash")
+    provider = ITorah(args.public, args.client_id, args.public_key)
+    return Website(Accounts(args.accounts_db, registry, args.signups), args.public, provider)
+
+
+def cookie(name, value="", ttl=0):
+    return "Set-Cookie", f"{name}={value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={ttl}"
+
+
+def read_cookie(headers, name):
+    values = [item.strip().partition("=")[2] for line in headers.get_all("Cookie", [])
+              for item in line.split(";") if item.strip().partition("=")[0] == name]
+    return values[0] if len(values) == 1 else ""
+
+
+def query_params(query):
+    pairs = parse_qsl(query, keep_blank_values=True, strict_parsing=True, max_num_fields=10)
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError
+    return dict(pairs)
+
+
+def redirect(handler, location, *cookies):
+    handler.send_bytes(303, b"", "text/plain", ("Location", location), *cookies)
+
+
+class Website:
+    def __init__(self, store, public, provider, site=SITE):
+        self.store, self.public, self.provider, self.site = store, public, provider, site
+        self.lock = threading.Lock()
+        self.minute, self.counts = None, Counter()
+
+    def follow_provider(self):
+        """Once around all accounts: ends the management of families whose iTorah account was deleted.
+
+        An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
+        keep the others from being asked about.
+        """
+        self.store.registry.forget_joined()
+        name = self.provider.name
+        start = self.store.place(name)
+        for after, last in (start, "\U0010ffff"), ("", start):
+            while batch := self.store.batch(name, after, last, ASK_AT_ONCE):
+                after = max(batch)
+                self.store.remember_place(name, after)
+                gone = set(self.provider.gone(list(batch)))
+                if gone:
+                    self.store.close(name, {subject: batch[subject] for subject in gone})
+
+    def limit(self, handler, action, per_peer, total):
+        # Caddy replaces X-Real-IP. The global budget also bounds the number of counters.
+        peer = digest(handler.headers.get("X-Real-IP") or handler.client_address[0])
+        with self.lock:
+            minute = int(time.monotonic() // 60)
+            if minute != self.minute:
+                self.minute = minute
+                self.counts.clear()
+            if self.counts[action] >= total or self.counts[action, peer] >= per_peer:
+                raise Refused("slow_down")
+            self.counts[action] += 1
+            self.counts[action, peer] += 1
+
+    def signin(self, handler, query):
+        params = query_params(query)
+        if params and params != {"for": "device"}:
+            raise Refused("bad_request")
+        self.limit(handler, "signin", 12, 120)
+        state, verifier = self.store.start(bool(params))
+        redirect(handler, self.provider.authorize(state, verifier), cookie(LOGIN, verifier, LOGIN_SECONDS))
+
+    def finish(self, params, verifier, device, previous):
+        if params.get("iss") != self.provider.issuer:
+            return "failed", None
+        if "error" in params:
+            cancelled = params["error"] == "access_denied" and "code" not in params
+            return ("cancelled" if cancelled else "failed"), None
+        identity = self.provider.exchange(params["code"], verifier)
+        session = self.store.signin(*identity, device, previous)
+        return (None if session else "not_invited"), session
+
+    def callback(self, handler, query):
+        destination, error = "/", "failed"
+        cookies = []
+        try:
+            params = query_params(query)
+            verifier = read_cookie(handler.headers, LOGIN)
+            pending = self.store.consume(params.get("state", ""), verifier)
+            if pending:
+                cookies.append(cookie(LOGIN))
+                destination = "/connect" if pending[0] else "/"
+                error, session = self.finish(params, verifier, pending[0], read_cookie(handler.headers, SESSION))
+                if session:
+                    cookies.append(cookie(SESSION, *session))
+        except Exception:
+            # No response body, redirect, identity or provider exception belongs in a log.
+            error = "failed"
+        redirect(handler, destination + ("?error=" + error if error else ""), *cookies)
+
+    def static(self, handler, path):
+        file = self.site / FILES[path]
+        if self.site.is_symlink() or file.is_symlink() or not file.is_file():
+            raise Refused("not_found")
+        handler.send_bytes(200, file.read_bytes(), TYPES[file.suffix] + "; charset=utf-8",
+                           ("Content-Security-Policy", CSP))
+
+    def serve(self, handler, devices):
+        try:
+            path, _, query = handler.path.partition("?")
+            if handler.requestline.split()[1] != handler.path:
+                raise Refused("not_found")
+            if handler.command == "GET":
+                if path in FILES:
+                    return self.static(handler, path)
+                if path == "/account/signin":
+                    return self.signin(handler, query)
+                if path == "/account/callback":
+                    return self.callback(handler, query)
+            self.api(handler, devices)
+        except Refused as exc:
+            handler.answer(STATUS.get(str(exc), 400), {"error": str(exc)})
+        except (ValueError, RecursionError):
+            handler.answer(400, {"error": "bad_request"})
+        except Exception:
+            handler.answer(503, {"error": "unavailable"})
+
+    def api(self, handler, devices):
+        method, path = handler.command, handler.path
+        value = None
+        if method == "GET" and path == "/v1/account":
+            action = "family"
+        elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes"):
+            action = path.rsplit("/", 1)[1]
+        elif method == "DELETE" and path in ("/v1/account/session", "/v1/account/sessions"):
+            action = path.rsplit("/", 1)[1]
+        elif method == "DELETE" and (match := re.fullmatch(r"/v1/account/devices/([1-9][0-9]{0,18})", path)):
+            action, value = "remove", int(match[1])
+            if value >= 2**63:
+                raise Refused("not_found")
+        else:
+            raise Refused("not_found")
+        headers = handler.headers
+        if method != "GET":
+            if headers.get_all("Origin") != [self.public]:
+                raise Refused("bad_origin")
+            if len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json":
+                raise Refused("bad_request")
+        if method == "POST":
+            field = "name" if action == "people" else "person"
+            body = handler.body()
+            if body.keys() != {field}:
+                raise Refused("bad_request")
+            value = body[field]
+            if action == "codes":
+                self.limit(handler, action, 30, 600)
+        result, clear = self.store.request(read_cookie(headers, SESSION), action, value)
+        if action == "remove":
+            devices.sync()
+        handler.answer(200, result, *([cookie(SESSION)] if clear else []))

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh reviewed Pureline application addresses daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target

@@ -120,6 +120,65 @@ SAMPLER = """() => { window.log=[]; const v=document.querySelector('video');
  v.requestVideoFrameCallback(f); v.currentTime=0; v.play() }"""
 
 
+async def check_recovery(browser):
+    """Exercise both recovery paths with real guard state and short, controlled timers."""
+    page = await browser.new_page()
+    try:
+        # Drive one Guard directly to avoid depending on media decoder timing.
+        guard = video_addon.INJECTED.decode().replace("const REQUEST_MS = 25000", "const REQUEST_MS = 2200")
+        guard = guard.replace("await delay(5000)", "await delay(600)")
+        guard = guard.replace("watch(document);", "window.Guard = Guard;")
+        await page.set_content("""<script>
+          let calls = 0, aborted = false, phase = "scout";
+          window.fetch = async (_, {signal}) => {
+            calls++;
+            if (phase === "scout" && calls <= 4) return new Response("", {status:503});
+            if (phase === "live" && calls === 2) return new Promise((resolve,reject) => {
+              signal.addEventListener("abort", () => {aborted=true; reject(new Error("aborted"))});
+            });
+            return new Response(JSON.stringify({action:"allow"}));
+          };
+        </script>""" + guard)
+        await page.evaluate("""() => {
+          window.v = document.createElement('video');
+          v.muted = v.playsInline = true;
+          document.body.append(v);
+          const g = window.guard = new Guard(v);
+          // Both retry checks fall in the unsampled tail of this one-group loop.
+          v.loop = true;
+          Object.defineProperties(v, {duration:{value:0.8}, currentTime:{value:0.78}});
+          g.key = ""; g.token = {}; g.bad = new Set(); g.good = new Set();
+          const scout = document.createElement('canvas');
+          scout.videoWidth = scout.width; scout.videoHeight = scout.height;
+          g.scout = scout;
+          g.see(0, g.token);
+        }""")
+        await page.wait_for_function("calls === 4", timeout=5000)
+        assert await page.evaluate("guard.known(0) === 0")
+        await page.wait_for_function("guard.known(0) === 1", timeout=5000)
+        assert await page.evaluate("calls === 5")
+        await page.evaluate("""() => {
+          const g=guard;
+          g.scout=null; phase="live"; calls=0;
+          window.c=document.createElement('canvas');
+          c.videoWidth=c.width; c.videoHeight=c.height; c.readyState=2;
+          g.video=c;
+          window.verdict=()=>g.verdict();
+          verdict();
+        }""")
+        await page.wait_for_function("verdict() === 1", timeout=3000)
+        await page.wait_for_function("verdict() === 0 && calls === 2 && !aborted", timeout=3000)
+        await page.wait_for_function("verdict() === 1 && aborted && calls === 3", timeout=5000)
+        await page.evaluate("""() => {
+          HTMLCanvasElement.prototype.toBlob = () => {throw new Error("unreadable")};
+          guard.live = null;
+          verdict();
+        }""")
+        await page.wait_for_function("!guard.liveBusy && guard.live?.verdict === 0", timeout=2000)
+    finally:
+        await page.close()
+
+
 async def main():
     site = ThreadingHTTPServer(("127.0.0.1", 0), Site)
     threading.Thread(target=site.serve_forever, daemon=True).start()
@@ -188,6 +247,9 @@ async def main():
                 bad = result["closed"] or result["allowed_part_shown"] < .5
             failed |= bool(result["leaked_count"] or bad)
             print(name, json.dumps(result), flush=True)
+        if ONLY in (None, "recovery"):
+            await check_recovery(browser)
+            print("recovery ok", flush=True)
         await browser.close()
     print("addon", guard.counts)
     master.shutdown()

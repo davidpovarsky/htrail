@@ -16,28 +16,242 @@ The shared base for the apps on every system, live since release `20261225-v13-d
     or clears this device's choice. Returns 200 with the choice, 400 for invalid input, 401 for invalid credentials,
     404 for an unknown app or 409 `managed` when the person has a setting.
 
-Until customer login exists, use `python -B manage.py DATABASE app PERSON APP block|open|clear` for a person's
-setting. Clearing it restores individual device settings. Use the same validated catalog for the join service and
+For operator-managed app settings use `python -B manage.py DATABASE app PERSON APP block|open|clear`.
+Clearing it restores individual device settings. Use the same validated catalog for the join service and
 the proxy. The first upgrade creates the choice tables, version counters and triggers in one transaction.
 An incomplete marked database requires recovery from an intact backup. Never reset its version or create empty
 replacement tables. The proxy can read the original database before that upgrade.
 
+## Parent sign-in
+
+Accounts require all three options on the loopback join service. Without any one, accounts stay
+off even for previously linked customers. There are no household limits. Unknown routes
+return 404 `refused` on loopback for GET, DELETE and PUT, and 400 `bad_request` for POST.
+The default public block answers unknown paths with 404. Only account responses add
+`Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on
+local storage, with separate filenames, default SQLite rollback journals and private permissions.
+Back up both while writes are paused. The proxy only needs the registry.
+
+### Enable on an authorized release
+
+1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
+   `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
+   The switch from `20261227-v22-accounts` to `20261227-v23-video` preserves the installed mode.
+   With invited sign-in already enabled, keep the existing options and accounts block.
+   The join and proxy releases must match. Save the original join unit and Caddy block.
+2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
+   run `python3 server.py owner-register-pureline https://pureline-130-110-238-163.nip.io/account/callback`.
+   Set `ITORAH_PURELINE_CLIENT` to the returned public ID in that service and restart it.
+   Use the exact same HTTPS origin below with no trailing slash. There is no client secret.
+3. After normal activation, append these arguments to the existing `ExecStart` in
+   `/etc/systemd/system/pureline-devices-join.service`. Keep all existing arguments and the one-line
+   executable format used by activation. Replace `CLIENT_ID` with the registered public ID.
+
+   ```text
+   --accounts-db /srv/pureline-poc/devices/accounts.sqlite3 --public https://pureline-130-110-238-163.nip.io --client-id CLIENT_ID --public-key /etc/pureline/itorah-public.pem --signups invited
+   ```
+
+   The file holds iTorah's verified Ed25519 public key (public, not a secret). The service does not
+   start without it, and its interpreter needs `cryptography`. Only use `--signups open` to allow
+   self-registration.
+4. Run `systemctl daemon-reload` and `systemctl restart pureline-devices-join.service`. Check
+   `python3 -B check_app_release.py service` in the release and expect 401 `signed_out` on an
+   anonymous loopback GET of `/v1/account`. Release activation must select the staged block by
+   the join unit's options. Use `Caddyfile.accounts.block` only with `--accounts-db`, `--public`
+   and `--client-id` together. Otherwise use the plain `Caddyfile.block`. Both keep the same device
+   paths and methods. For manual installation as root, run
+   `bash deploy/pureline-devices-join/open_join.sh accounts` for accounts or omit `accounts`
+   for the plain block. The installer backs up the shared file and replaces only the marked block.
+   It locks the shared file and validates through stdin before writing in place. On failure it
+   verifies and reloads the previous bytes. An intervening edit stops the operation. On a
+   conflict or failed recovery, check the shared file and active configuration against the
+   reported backup before retrying.
+   The lock works only with programs that also take it. An edit by any other program at the exact
+   moment of writing can be lost, so nobody else may change the shared file during the installation.
+   Keep request tracing and debug logging off on every proxy in front of this origin.
+5. Check `python3 -B check_app_release.py public --host pureline-130-110-238-163.nip.io` and open
+   the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity
+   independently before approving it. The parent signs in again after approval.
+6. To close access, install the default block, remove the new arguments, reload systemd and
+   restart join. Automatic and manual rollback restore the mode saved before activation.
+   Keep both databases. Stored sessions can remain valid on
+   reactivation until expiry, so disable an account first if access must be revoked.
+
+### Manage from the release directory
+
+```sh
+D=/srv/pureline-poc/devices/devices.sqlite3
+A=/srv/pureline-poc/devices/accounts.sqlite3
+python3 -B manage.py "$D" accounts "$A" list
+python3 -B manage.py "$D" accounts "$A" approve WAITING_ID
+python3 -B manage.py "$D" list
+python3 -B manage.py "$D" accounts "$A" move PERSON_ID CUSTOMER_ID
+python3 -B manage.py "$D" accounts "$A" disable CUSTOMER_ID
+python3 -B manage.py "$D" accounts "$A" reopen CUSTOMER_ID WAITING_ID
+```
+
+The account listing gives a waiting or customer number, provider and first 12 hex characters
+of SHA-256 of the subject. Approval prints the new customer number. Move accepts only a person
+from a manual household. It cancels unused join codes for that person and preserves enrolled
+devices, levels and app settings. Disable ends all sessions, cancels pending join codes and
+blocks further sign-in. Existing devices stay filtered. Manual households remain unlimited.
+Accounts allow 12 people and 30 devices, checked again when a device enrolls.
+
+### When an iTorah account is deleted
+
+Every minute, and once at the start, the service asks iTorah which of the accounts it knows were
+deleted (`POST /oauth/pureline/accounts`, up to 50 at a time). iTorah reports only deletions it recorded.
+An account that is merely missing there, for example after restoring a backup, is not reported. The
+answer is signed with the key above and carries the question's random number. If someone signed in or was
+approved while iTorah answered, that account waits for the next minute. A question that fails ends the
+round, and the next round goes on behind it. For a deleted account Pureline ends all sessions, cancels unused
+codes and forgets the iTorah identity. People, levels, app settings and devices stay exactly as they
+are, so filtering goes on. The listing shows the family as `closed`.
+
+A new iTorah account of the same person is a stranger: it waits for approval like any other. After
+checking independently who it is, `reopen CUSTOMER_ID WAITING_ID` gives it the closed family. Don't
+`approve` it first, since that creates a new, empty family. Reopen also hands over a disabled family,
+never an open one.
+
+If iTorah doesn't answer, answers with an error or is back on a version without this question, nothing
+is closed. The log says `account check fails, deleted accounts stay open` once, and `account check works
+again` later. Look for the first line after every change on either side.
+
+### Browser and API
+
+The iTorah public client uses S256 and `pureline:signin` at `https://api.itorah.pp.ua/oauth/pureline`.
+The resource is `https://api.itorah.pp.ua/pureline/v1`. A successful token response supplies
+`access_token`, `token_type` (Bearer), `scope` and `expires_in`. A `refresh_token` field is an error.
+The service discards the access token after verifying the identity. There is no revoke request.
+
+`GET /account/signin` starts a ten-minute browser-bound login. The callback consumes the state
+before contacting iTorah. Both cookies use `__Host-`, Path=/, Secure, HttpOnly and SameSite=Lax.
+The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute session at
+`/connect` instead. A new login replaces the browser's current session. Neither lifetime slides.
+The join service accepts account cookies only. Every change needs the exact public Origin and
+`Content-Type: application/json`, including DELETE. Times are Unix seconds.
+
+- `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined, ref).
+  A device's `ref` names the code it finished joining with, also when that code was made by hand while
+  accounts were on. It is null while the device is still joining, if it joined before accounts were on,
+  if the mark couldn't be written, and about a day after joining, when the mark is deleted. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
+  unexpired code. Device sessions always see empty `devices` and `codes` lists.
+- `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
+- `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
+  non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
+  used, expired or failed on the way. Count down from `left`, not by the visitor's clock.
+  Only the one-use code authorizes enrollment. In a device
+  session this atomically ends the session and clears the cookie on success.
+- `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
+  `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
+
+One process limits sign-in starts to 12 per address and 120 total per minute, code requests
+to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
+The waiting list retains the newest 256 distinct requests.
+
+The join listener allows 16 request threads. When 12 are busy, only complete device
+requests can start another thread. Up to 32 sockets can wait for more data or a device
+slot. When that queue is full, an unfinished request makes room for a new one that may be a
+device. A complete device request is never dropped for a newcomer. Excess visitors can be
+disconnected. The ten-second receive deadline starts at
+acceptance and includes the request line, headers and body. JSON bodies allow 4,096 bytes.
+At most three iTorah exchanges can run together. Each has five seconds in total, including
+name lookup, connection and response. A busy or timed-out exchange ends in a failed sign-in.
+
+### Local trial
+
+Run `python3 -B check_accounts.py` from this directory, optionally with `--site PATH_TO_SITE` for
+a separate website worktree. Open `http://127.0.0.1:18261/` in Chromium. Only this trial accepts
+a loopback HTTP origin. It uses a temporary open account, automatic stand-in approval and a fake
+tunnel. Never install its settings. For a browser-only walk, add a person, display a code and
+run this in that tab's developer console while the code is visible. It reports only the level.
+
+```js
+(async () => {
+  const code = document.getElementById("code").textContent.replace(/\s/g, "")
+  const public_key = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+  const joined = await fetch("/v1/enroll", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({code, public_key, name: "Trial", platform: "ios"})})
+  const {token} = await joined.json()
+  const result = await fetch("/v1/device", {headers: {Authorization: "Bearer " + token}})
+  return (await result.json()).level
+})()
+```
+
+Reload, remove the device and sign out. Also try `/account/signin?for=device`. Once a code is
+issued, refreshing `/connect` requires another login. Stop the trial with Ctrl-C.
+The registry compatibility test in `test_accounts` needs commit `38ae8e5` locally.
+For switch tests, set `LIVE_COMMIT` in `test_app_release.py` to the commit serving `PREVIOUS`.
+
+For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
+`server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips
+without the checkout setting. It creates temporary iTorah and Pureline stores, a made-up parent
+and a fresh signing key, runs both handlers on loopback and redirects only the provider connection.
+
+```sh
+ITORAH_CHECKOUT=~/projects/pureline-accounts/itorah-signin python3 -B -m unittest test_accounts.BrowserTest.test_itorah_loopback
+```
+
 ## Releasing app choices
 
-Keep the previous proxy, enrollment unit and Caddy block. Back up the registry consistently before migration.
-Run the following read-only checks from the **new immutable release** on the host. Stop at the first failure.
-They compare the running proxy's manifest and capabilities with this release, then check the expected 401
-responses without credentials or a choice body.
+Keep `release_names.py` and `release_ops.py` beside the release tools. Use the rendered files from staging.
+For an accounts release, include `server/pureline-devices/site.sha256` in the source archive.
+It pins the eight pages and assets and both Caddy blocks. Regenerate it only after reviewing changes
+to those files, from the root of a clean checkout of the reviewed source commit.
 
-1. Activate the **proxy first**. As before, `activate_smart_compat.py` leaves both device units alone. Run
-   `python3 -B check_app_release.py proxy`. At this stage the original registry schema is allowed.
-2. Point **pureline-devices-join.service** at this same release's `service.py`, preserving its settings and
-   database. Restart only that enrollment service. Once the proxy reads the upgrade, run
-   `python3 -B check_app_release.py service`. The network unit stays unchanged.
-3. Install the **public HTTPS routes last**. Replace just the marked block with
-   `deploy/pureline-devices-join/Caddyfile.block`. The first-install script skips a block that already exists.
-   Validate and reload Caddy, then run `python3 -B check_app_release.py public --host JOIN_HOSTNAME`.
-   Offer the choice screen and capable enrollment only after this passes.
+```sh
+( cd server/pureline-devices && sha256sum site/* &&
+  cd ../../deploy/pureline-devices-join && sha256sum Caddyfile*.block ) > server/pureline-devices/site.sha256
+```
+
+From the smart-compat tools directory, run as root in a dedicated transient unit so a killed switch takes its helpers with it.
+
+```sh
+systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec --property=KillMode=control-group /usr/bin/python3 -B "$PWD/activate_smart_compat.py"
+```
+
+Use `NAME` and `PREVIOUS` from `../pureline-smart-compat/release_names.py`. Activation first saves the units,
+scheduling state, marked Caddy block and a checked registry backup under `/srv/pureline-poc/rollback/<NAME>/attempt-*`.
+`complete.json` marks a prepared backup. Only the attempt named by `/srv/pureline-poc/rollback/active`
+can recover under the shared lock. Activation pauses enrollment and refresh, validates
+the proxy against the staged engine, then runs the release's `open_choices.py`. The network unit stays up.
+Loopback and public HTTPS must return 401 for unauthenticated app requests and the service's
+400 `bad_public_key` for an invalid enrollment. Recheck with
+`python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
+
+Before the first stop, allow up to 65 seconds for a test picture through the running relay and a gate check.
+A failed warm-up leaves services running. From the first stop the worst-case wait budget is **600 seconds**.
+Activation gets at most 180 seconds, leaving at least 420 for automatic return. A separate manual return
+gets 420 seconds. All waits and retries share the clock. A start that fails in under 5 seconds gets one
+retry after 1 second, with a 10-second client limit on the second candidate start. A slow failure or timeout
+starts the return immediately. Each unit waits only for its own job within its systemd start or stop timeout
+(both for restart), including time already spent waiting for that command. Elapsed seconds appear on stderr.
+Disk stalls, manager jobs that outlive clients and a failed return can extend the actual interruption.
+
+The proxy, relay and join units must point to `PREVIOUS`. Both return paths restore the proxy, relay and
+gate before waiting on enrollment, refresh or Caddy. For each unit, any installed, staged or saved copy
+matching the plan suffices. The proxy must load its choices before enrollment resumes.
+If the shared file is locked, the marked bytes are unknown or the saved block changed, only the public
+step needs repair. Account pages may fail until the block matches the restored join unit.
+If nothing was printed, wait for the switch unit to exit. Read `/srv/pureline-poc/rollback/active` as root.
+Check that it names the intended `rollback/<NAME>/attempt-*` and that `complete.json` lists the right old and new releases.
+Run the following for that attempt, even if `recovery.json` is missing.
+
+```sh
+attempt=$(cat /srv/pureline-poc/rollback/active) && test -f "$attempt/complete.json" &&
+systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec --property=KillMode=control-group /usr/bin/python3 -B "$attempt/rollback.py"
+```
+
+Check `recovery.json` for full filter health, both join routes and the timer. If the disk is full, read the
+terminal result. A failed report write does not cancel a verified return. After success the pointer may name
+the earlier release's attempt. Check the pair before retrying any failed step.
+Only an exact interrupted write can be repaired automatically. Resolve foreign edits with the other site owners.
+Never restore an old shared file wholesale or copy the registry backup over new enrollments.
+
+Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
+`openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.
+Run `refused_addresses.py list` as root from the active release. Both rollback paths leave the
+directory alone. Returning to a compatible release restores only unexpired, policy-matching openings.
 
 The enrollment service checks the local proxy on port 18530 for each app route and capable enrollment.
 Its loopback probe verifies the release, choice support and a readable choice snapshot independently

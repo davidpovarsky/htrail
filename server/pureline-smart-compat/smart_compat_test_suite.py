@@ -15,6 +15,7 @@ import tempfile
 import threading
 import time
 import types
+import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
@@ -22,8 +23,8 @@ B = pathlib.Path("/srv/pureline-poc")
 # Environments are replaced, never changed in place, so that going back is only a path.
 VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b"))
 GATE = B / "video-gate/venv-2/bin/python"
-R = B / "releases/20261227-v18-choices"
-OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v18-choices-20261227"))
+R = B / "releases/@RELEASE@"
+OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/@WORK@"))
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -33,6 +34,19 @@ import tls_compatibility as tc
 def run_unit_tests():
     results = {}
 
+    refused = unittest.defaultTestLoader.loadTestsFromNames(
+        ["test_tls_catalog.RefusedAddresses", "test_tls_catalog.ChatGPTFiles", "test_tls_catalog.LearnedOpenings"])
+    review = unittest.TextTestRunner().run(refused)
+    results["refused_addresses"] = review.testsRun > 0 and review.wasSuccessful()
+
+    apple = unittest.defaultTestLoader.loadTestsFromName("test_tls_catalog.ApplePrivateRoot")
+    sign_in = unittest.TextTestRunner().run(apple)
+    results["apple_private_root"] = sign_in.testsRun > 0 and sign_in.wasSuccessful()
+
+    crl = unittest.defaultTestLoader.loadTestsFromName("test_crl_renewal")
+    renewal = unittest.TextTestRunner().run(crl)
+    results["crl_renewal"] = renewal.testsRun > 0 and renewal.wasSuccessful()
+
     # 0. Image files fetched by scripts wait for a place; pages, scripts and data never do.
     from downstream.pureline_addon_candidate import critical_resource
     asks = lambda path, accept="*/*", dest="empty": critical_resource(types.SimpleNamespace(
@@ -40,6 +54,18 @@ def run_unit_tests():
     assert not asks("/icons/all.svg?v=2", "application/json, text/plain, */*") and not asks("/a.PNG")
     assert asks("/api/x.svg/list", "application/json") and asks("/a.svg", dest="document") and asks("/x", "text/html")
     results["script_images_are_queued"] = True
+    # Only the proxy's own revocation list skips the queue; any other .crl address is judged as before.
+    from downstream import pureline_addon_candidate as candidate
+    real, tls = candidate.ctx, types.SimpleNamespace(crl_path=lambda: "/mitmproxy-7.crl")
+    candidate.ctx = types.SimpleNamespace(master=types.SimpleNamespace(addons={"tlsconfig": tls}))
+    try:
+        own = lambda path: candidate.own_revocation_list(types.SimpleNamespace(path=path))
+        assert own("/mitmproxy-7.crl") and not own("/mitmproxy-8.crl") and not own("/a.png")
+        candidate.ctx.master.addons = {}
+        assert not own("/mitmproxy-7.crl")
+    finally:
+        candidate.ctx = real
+    results["own_revocation_list_is_not_queued"] = True
     from downstream.pureline_addon_candidate import as_svg_for_scripts
     from mitmproxy import http
 
@@ -177,21 +203,20 @@ def run_unit_tests():
     assert compat.decision(ctx1, "unknown.example.org") == "inspect"
     results["unknown_host_never_promotes"] = True
 
-    # 1st unknown_ca -> pending, still inspect; successful_inspection clears pending
+    # A drop with no TLS evidence still needs repeats until a success clears it.
     c1 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="a1", sni=host)
-    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
+    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), tc.DISCONNECT) is False
     assert compat.decision(c1, host) == "inspect"
     compat.successful_inspection(types.SimpleNamespace(conn=c1.client, context=c1))
     assert compat.snapshot()["adaptive_pending_entries"] == 0
     results["success_clears_pending"] = True
 
-    # 2 distinct connection IDs with unknown_ca -> promoted for device 10.0.0.2 only
+    # A single alert opens only this device. Repeats do not extend the day.
     c1 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="p1", sni=host)
     c2 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="p2", sni=host)
+    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is True
     assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
-    # Duplicate cid must not count as 2nd failure
-    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
-    assert compat.failure(types.SimpleNamespace(conn=c2.client, context=c2, is_dtls=False), "certificate_rejected") is True
+    assert compat.failure(types.SimpleNamespace(conn=c2.client, context=c2, is_dtls=False), "certificate_rejected") is False
     assert compat.decision(c1, host) == "adaptive_opaque"
     # Different device IP remains inspect
     c_other = mk_ctx("93.184.216.34", client_ip="10.0.0.99", cid="o1", sni=host)
@@ -388,7 +413,7 @@ def run_staging_integration(mode="staging"):
             ]
             with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
                 core_res = list(ex.map(lambda h: curl_probe(proxy, f"https://{h}/"), core_hosts))
-            report["chatgpt_core_opaque"] = dict(zip(core_hosts, core_res))
+            report["chatgpt_core_opaque"] = core_res
             assert all(r["rc"] == 0 and r["ssl_verify"] == "0" and r["http"] != "000" for r in core_res), report["chatgpt_core_opaque"]
 
             # A2. A subdomain that no exact rule lists: first use may only resolve it.
@@ -410,21 +435,18 @@ def run_staging_integration(mode="staging"):
             # 1) Inspected when client trusts Pureline CA
             ad_host = "cdn.workos.com"
             ad_inspected = curl_probe(proxy, f"https://{ad_host}/", ca=ca)
-            # 2) Simulated pinned client rejecting Pureline CA twice -> promoted -> 3rd succeeds with system CA
+            # 2) One certificate alert permits the next attempt with the system CA.
             ad_fail1 = curl_probe(proxy, f"https://{ad_host}/")
-            ad_fail2 = curl_probe(proxy, f"https://{ad_host}/")
             ad_after = curl_probe(proxy, f"https://{ad_host}/")
             health_after_ad, _ = get_health(proxy)
             report["adaptive_lifecycle"] = {
-                "host": ad_host,
                 "inspected_with_pureline_ca": ad_inspected,
                 "pin_reject_1": ad_fail1,
-                "pin_reject_2": ad_fail2,
                 "after_promotion_system_ca": ad_after,
                 "adaptive_active_count": health_after_ad["coverage"]["tls_adaptive_active"],
             }
             assert ad_inspected["rc"] == 0 and ad_inspected["ssl_verify"] == "0"
-            assert ad_fail1["rc"] == 60 and ad_fail2["rc"] == 60
+            assert ad_fail1["rc"] == 60
             assert ad_after["rc"] == 0 and ad_after["ssl_verify"] == "0" and ad_after["http"] != "000"
             assert health_after_ad["coverage"]["tls_adaptive_active"] >= 1
 
@@ -502,18 +524,22 @@ def run_staging_integration(mode="staging"):
             token = (B / "modal-client/relay.token").read_text().strip()
             video_port = env["PURELINE_VIDEO_PORT"] if mode == "staging" else "18240"
 
-            def video_counts():
-                answer = subprocess.run(["curl", "-fsS", "--max-time", "5", "--retry", "5", "--retry-connrefused", "-H", "@-",
-                                         f"http://127.0.0.1:{video_port}/health"], input=f"X-Pureline-Token: {token}\n",
+            def local_status(port, path):
+                answer = subprocess.run(["curl", "-q", "--noproxy", "*", "-fsS", "--max-time", "5", "--retry", "5", "--retry-connrefused", "-H", "@-",
+                                         f"http://127.0.0.1:{port}/{path}"], input=f"X-Pureline-Token: {token}\n",
                                         capture_output=True, text=True, check=True, timeout=30)
-                return json.loads(answer.stdout)["counts"]
+                return json.loads(answer.stdout)
 
-            before = video_counts()
+            relay_port = env["PURELINE_RELAY_PORT"] if mode == "staging" else "18220"
+            identity = local_status(int(relay_port), "engine")
+            assert identity["app"] == json.loads((R / "runtime-manifest.json").read_text())["gpu_app"]
+            report["engine"] = identity["engine"]
+            before = local_status(video_port, "health")["counts"]
             base = "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/"
             _, _, playlist, _ = fetch_full(proxy, base + "prog_index.m3u8", ca=ca)
             name = next(x for x in playlist.decode().splitlines() if x.endswith(".ts"))
             status, _, clip, ms = fetch_full(proxy, base + name, ca=ca)
-            after = video_counts()
+            after = local_status(video_port, "health")["counts"]
             report["app_video"] = {"bytes": len(clip), "ms": ms, "segments": after.get("ts_segments", 0) - before.get("ts_segments", 0)}
             assert status == 200 and len(clip) % 188 == 0 and report["app_video"]["segments"] >= 1, report["app_video"]
 

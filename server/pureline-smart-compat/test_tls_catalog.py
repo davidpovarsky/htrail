@@ -1,9 +1,22 @@
 """Suffix rules, silent certificate pinning and the Cloudflare snapshot."""
-import json, types, unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import date, timedelta
+import io
+import json
+import os
 from pathlib import Path
+import tempfile
+import threading
+import types
+import unittest
+from unittest.mock import patch
+
+import build_cloudflare_catalog as feed
+import refusal_store
+import refused_addresses as owner
 import tls_compatibility as tc
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(tc.__file__).resolve().parent
 IP, OTHER, BAD = "93.184.216.34", "93.184.216.35", "8.8.8.8"
 
 
@@ -58,13 +71,14 @@ class Catalog(unittest.TestCase):
                      "mail.google.com", "outlook.office365.com", "photos.google.com", "drive.google.com",
                      "content.dropboxapi.com", "www.netflix.com", "www.tiktok.com"):
             self.assertEqual(self.tls.policy.mode(host), "inspect", host)
+            self.assertTrue(tc.approval_problem(self.tls.policy, host), host)
 
     def test_common_app_backends_stay_inspected_until_rejected(self):
         for host in ("i.instagram.com", "gew4-spclient.spotify.com", "login.bankhapoalim.co.il", "claude.ai",
                      "restaurant-api.wolt.com", "online.maccabi4u.co.il", "login.microsoftonline.com"):
             self.tls.observe(host, [IP])
             self.assertEqual(self.tls.decision(context(), host), "inspect", host)
-            self.fail(host, "certificate_rejected", "1"); self.fail(host, "certificate_rejected", "2")
+            self.assertTrue(self.fail(host, "certificate_rejected", "1"))
             self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque", host)
 
     def test_windows_gets_security_updates_and_nothing_else_opens(self):
@@ -100,6 +114,7 @@ class Catalog(unittest.TestCase):
         for host in ("is1-ssl.mzstatic.com", "video-ssl.itunes.apple.com", "play.itunes.apple.com",
                      "cvws.icloud-content.com", "www.icloud.com"):
             self.assertEqual(self.tls.policy.mode(host), "inspect", host)
+            self.assertTrue(tc.approval_problem(self.tls.policy, host), host)
 
     def test_an_app_is_recognised_although_the_browser_opened_the_same_address(self):
         # Gemini's app only disconnects. One visit in Safari used to hide that for a day.
@@ -184,25 +199,26 @@ class Catalog(unittest.TestCase):
             for host in app["domains"]:
                 # The curated file may exempt outright: OpenAI, and Apple's private-root services.
                 if app["id"] != 1862 and curated.mode(host) == "inspect":
-                    self.assertEqual(self.tls.policy.mode(host), "adaptive", host)
+                    protected = host.count(".") == 1 or host.startswith("www.") or tc.media_host(host)
+                    self.assertEqual(self.tls.policy.mode(host), "inspect" if protected else "adaptive", host)
         self.tls.observe("www.chase.com", [IP])
         self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
 
     def test_catalog_app_is_exempt_after_rejections_across_rotating_addresses(self):
         host = "api.chase.com"
         self.tls.observe(host, [IP]); self.tls.observe(host, [OTHER])
-        self.assertFalse(self.fail(host, "certificate_rejected", "1", IP))
-        self.assertTrue(self.fail(host, "unknown_ca", "2", OTHER))
+        self.assertTrue(self.fail(host, "certificate_rejected", "1", IP))
+        self.assertFalse(self.fail(host, "unknown_ca", "2", OTHER))
         self.assertEqual(self.tls.decision(context(OTHER), host), "adaptive_opaque")
         self.assertEqual(self.tls.decision(context(BAD), host), "inspect")
         self.assertEqual(self.tls.decision(context(client="10.0.0.9"), host), "inspect")
         self.assertEqual(self.tls.decision(context(), "www.chase.com"), "inspect")
 
-    def test_silent_disconnect_needs_three_and_a_family_no_prior_success(self):
+    def test_unknown_flight_needs_three_and_other_suffixes_need_no_success(self):
         host = "m.revolut.com"
         self.tls.observe(host, [IP])
         self.assertEqual([self.fail(host, tc.DISCONNECT, str(i)) for i in range(3)], [False, False, True])
-        host = "oaiusercontent.com"
+        host = "api.chase.com"
         self.tls.observe(host, [IP]); self.succeed(host)
         self.assertFalse(any(self.fail(host, tc.DISCONNECT, str(i)) for i in range(20)))
         self.assertEqual(self.tls.decision(context(), host), "inspect")
@@ -225,6 +241,443 @@ class Catalog(unittest.TestCase):
         self.tls.observe("x.openai.com", [IP])
         self.now += tc.OBSERVED_TTL + 1
         self.assertEqual(self.tls.decision(context(), "x.openai.com"), "deny")
+
+
+class ApplePrivateRoot(unittest.TestCase):
+    def setUp(self):
+        self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", resolver=lambda h: {IP},
+                                       catalog=HERE / "cloudflare-do-not-inspect.json",
+                                       apps=HERE / "unfiltered-apps.json")
+
+    def test_sign_in_with_no_dns_or_a_different_cached_answer(self):
+        for host, local, cached in (("gsa.apple.com", "17.157.64.66", "17.23.96.10"),
+                                    ("gsas.apple.com", "17.157.64.79", "17.32.194.22")):
+            with self.subTest(host=host):
+                self.assertEqual(self.tls.decision(context(cached), host), "opaque")
+                self.assertIn(host, self.tls.resolve_queue)
+                self.tls.resolve_queue.clear()
+                self.tls.observe(host, [local])
+                self.assertEqual(self.tls.decision(context(local), host), "opaque")
+                self.assertNotIn(host, self.tls.resolve_queue)
+                self.assertEqual(self.tls.decision(context(cached), host), "opaque")
+                self.assertIn(host, self.tls.resolve_queue)
+                self.assertNotIn(tc.public_ip(cached), self.tls.bound_addresses(host))
+                for other in (BAD, "10.0.0.1", "18.0.0.1", "16.255.255.255", "17.example.org"):
+                    self.assertEqual(self.tls.decision(context(other), host), "deny", other)
+
+    def test_fallback_requires_apple_destination_and_connected_peer_over_tcp_443(self):
+        host = "gsa.apple.com"
+        c = context("17.23.96.10")
+        self.tls.observe(host, [BAD])  # A peer from DNS cannot be mixed with the network fallback.
+        c.server.connected = True
+        for peer in (None, (BAD, 443), ("10.0.0.1", 443), ("17.32.194.22", 8443)):
+            c.server.peername = peer
+            self.assertEqual(self.tls.decision(c, host), "deny", peer)
+        c.server.peername = ("17.32.194.22", 443)
+        self.assertEqual(self.tls.decision(c, host), "opaque")
+        c.client.transport_protocol = "udp"
+        self.assertEqual(self.tls.decision(c, host), "deny")
+        c.client.transport_protocol = "tcp"
+        for address in ((BAD, 443), ("17.23.96.10", 80), ("17.23.96.10", 8443)):
+            c.server.address = address
+            self.assertEqual(self.tls.decision(c, host), "deny", address)
+
+    def test_only_winning_private_root_rules_qualify(self):
+        c = context("17.23.96.10")
+        c.client.pureline_block_undecided = True
+        for host in ("gs.apple.com", "register.appattest.apple.com", "a.ess.apple.com", "x.push.apple.com"):
+            self.assertEqual(self.tls.decision(c, host), "opaque", host)
+        c.client.pureline_block_undecided = False
+        for host in ("testflight.apple.com", "api.openai.com", "mask.icloud.com",
+                     "mask-h2.icloud.com", "apple-relay.apple.com"):
+            self.assertEqual(self.tls.decision(c, host), "deny", host)
+        c.client.pureline_app_choices = {"instagram": "open"}
+        for host in ("i.instagram.com", "amp-api.apps.apple.com", "gsa.apple.com.example"):
+            self.assertEqual(self.tls.decision(c, host), "inspect", host)
+        self.assertFalse(self.tls.cache or self.tls.pending)
+
+
+class LearnedOpenings(unittest.TestCase):
+    host = "i.instagram.com"
+
+    def setUp(self):
+        self.now = 1000
+        self.path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "openings.json"
+        self.key = self.path.with_suffix(".json.key")
+        self.enterContext(patch.dict(os.environ, PURELINE_OPENINGS_PATH=str(self.path)))
+        self.enterContext(patch("opening_store.time.time", side_effect=lambda: 1800000000 + self.now))
+        self.c = context(sni=self.host)
+        self.data = types.SimpleNamespace(conn=self.c.client, context=self.c)
+        self.tls = self.new()
+
+    def new(self):
+        return tc.TLSCompatibility(HERE / "tls-compatibility.json", clock=lambda: self.now,
+                                   resolver=lambda h: {IP}, catalog=HERE / "cloudflare-do-not-inspect.json",
+                                   apps=HERE / "unfiltered-apps.json")
+
+    def restart(self):
+        self.tls.stop()
+        self.tls = self.new()
+        self.tls.start()
+        self.addCleanup(self.tls.stop)
+
+    def decision(self):
+        self.tls.observe(self.host, [IP])
+        return self.tls.decision(self.c, self.host)
+
+    def drop(self, cid, sent=True):
+        self.c.client.id = str(cid)
+        return self.tls.failure(self.data, tc.DISCONNECT, certificate_sent=sent)
+
+    def test_pre_certificate_drops_never_open_and_one_late_drop_only_gives_an_hour(self):
+        self.assertEqual(self.decision(), "inspect")
+        for i in range(6):
+            self.assertFalse(self.drop(i, False))
+        self.assertFalse(self.tls.pending)
+        self.assertTrue(self.drop(6))
+        self.now += 3599
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.3"), self.host), "inspect")
+        self.now += 1
+        self.assertEqual(self.decision(), "inspect")
+        self.assertTrue(self.drop(7))
+        self.now += 86399
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.now += 1
+        self.assertEqual(self.decision(), "inspect")
+
+    def test_alert_upgrades_short_opening_and_repeats_do_not_extend_it(self):
+        self.decision()
+        self.assertTrue(self.drop(1))
+        self.now += 10
+        self.assertTrue(self.tls.failure(self.data, "certificate_rejected"))
+        self.now += 3600
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.assertFalse(self.tls.failure(self.data, "unknown_ca"))
+        self.now += 82800
+        self.assertEqual(self.decision(), "inspect")
+
+    def test_success_before_dns_still_requires_five_consecutive_sent_drops(self):
+        self.tls.successful_inspection(self.data)
+        self.decision()
+        for i in range(4):
+            self.assertFalse(self.drop(i))
+        self.tls.successful_inspection(self.data)
+        for i in range(4):
+            self.assertFalse(self.drop(i))
+        self.assertFalse(self.drop(3))
+        self.assertTrue(self.drop(4))
+        self.now += 3601
+        self.assertEqual(self.decision(), "adaptive_opaque")
+
+    def test_private_restart_and_current_binding_choice_and_policy(self):
+        self.c.client.pureline_enrollment = "private-enrollment"
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.restart()
+        for path in (self.path, self.key):
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            for name in (self.host, "10.0.0.2", "private-enrollment"):
+                self.assertNotIn(name, path.read_text())
+        self.assertNotIn(json.loads(self.key.read_text())["data"], self.path.read_text())
+        self.c.client.pureline_app_choices = {"instagram": "block"}
+        self.assertEqual(self.decision(), "inspect")
+        self.c.client.pureline_app_choices = {}
+        self.assertEqual(self.tls.decision(context(), self.host), "inspect")
+        self.c.server.peername = (BAD, 443)
+        self.assertEqual(self.decision(), "inspect")
+        self.c.server.peername = None
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.restart()
+        self.tls.install(tc.replace(self.tls.policy, revision=self.tls.policy.revision + 1))
+        self.assertEqual(self.decision(), "inspect")
+
+    def test_restart_only_carries_openings_and_preserves_short_expiry(self):
+        self.restart()
+        self.tls.successful_inspection(self.data)
+        self.assertFalse(self.drop(1))
+        self.restart()
+        self.assertFalse(self.tls.pending or self.tls.succeeded or self.tls.store.restored)
+        self.assertTrue(self.drop(2))
+        self.now += 600
+        self.restart()
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.now += 3000
+        self.assertEqual(self.decision(), "inspect")
+        self.assertTrue(self.drop(3))
+        self.now += 3601
+        self.assertEqual(self.decision(), "adaptive_opaque")
+
+    def test_family_restart_and_expired_entries_are_discarded(self):
+        self.restart()
+        self.c.client.sni = "a.oaiusercontent.com"
+        self.tls.observe(self.c.client.sni, [IP])
+        self.assertTrue(self.drop(1))
+        self.now += 3500
+        self.restart()
+        self.host = "b.oaiusercontent.com"
+        self.assertEqual(self.decision(), "adaptive_opaque")
+        self.now += 100
+        self.restart()
+        self.assertFalse(self.tls.store.restored)
+        self.assertEqual(self.decision(), "inspect")
+
+    def test_withdraw_then_approve_cannot_restore_old_opening(self):
+        self.host = self.c.client.sni = "connect.independent.example"
+        self.restart()
+        self.tls.approved_path = self.path.with_name("approved")
+        with patch.object(tc, "read_approved", return_value={self.host: "a"*32}):
+            self.tls.reload_approvals()
+        self.decision()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.restart()
+        self.tls.approved_path = self.path.with_name("approved")
+        with patch.object(tc, "read_approved", return_value={self.host: "b"*32}):
+            self.tls.reload_approvals()
+        self.assertEqual(self.decision(), "inspect")
+
+    def test_corrupt_unsafe_and_missing_files_start_empty(self):
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.tls.stop()
+        for path in (self.path, self.key):
+            raw = path.read_bytes()
+            for bad in (b"{", b"x" * (refusal_store.MAX_BYTES + 1), b'"' + b"a"*64 + b'"', None):
+                path.unlink()
+                if bad is not None:
+                    path.write_bytes(bad)
+                    path.chmod(0o600)
+                store = self.new().store
+                store.load(self.now, self.tls.policy_id)
+                self.assertFalse(store.restored)
+                path.write_bytes(raw)
+                path.chmod(0o600)
+            path.chmod(0o644)
+            store = self.new().store
+            store.load(self.now, self.tls.policy_id)
+            self.assertFalse(store.restored)
+            path.chmod(0o600)
+            target = path.with_name("moved")
+            path.rename(target)
+            path.symlink_to(target)
+            store = self.new().store
+            store.load(self.now, self.tls.policy_id)
+            self.assertFalse(store.restored)
+            path.unlink()
+            target.rename(path)
+
+    def test_unknown_cache_or_key_version_never_grants_or_overwrites(self):
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.tls.stop()
+        for path in (self.key, self.path):
+            original = path.read_bytes()
+            for version in (0, 2, True):
+                record = json.loads(original)
+                record["version"] = version
+                path.write_text(json.dumps(record))
+                before = path.read_bytes()
+                self.restart()
+                self.assertEqual(self.decision(), "inspect")
+                self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+                self.tls.stop()
+                self.assertEqual(path.read_bytes(), before)
+            path.write_bytes(original)
+
+    def test_shutdown_preserves_newer_file_written_while_running(self):
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.tls.stop()
+        self.restart()
+        record = json.loads(self.path.read_bytes())
+        record["version"] = 2
+        self.path.write_text(json.dumps(record))
+        self.tls.stop()
+        self.assertEqual(json.loads(self.path.read_bytes()), record)
+
+    def test_wall_correction_and_same_version_writer(self):
+        self.restart()
+        other = self.new().store
+        other.load(self.now, self.tls.policy_id)
+        self.decision()
+        self.assertTrue(self.drop(1))
+        self.tls.stop()
+        original = self.path.read_bytes()
+        other.save((self.now, self.tls.policy_id, {}, [], []))
+        self.assertEqual(self.path.read_bytes(), original)
+        for elapsed, kept in ((-60, False), (3601, False), (1800, True)):
+            with patch("opening_store.time.time", return_value=1800000000 + self.now + elapsed):
+                other.load(self.now, self.tls.policy_id)
+                self.assertEqual(bool(other.restored), kept)
+                if kept:
+                    self.assertEqual(next(iter(other.restored.values())), (self.now + 1800, True))
+
+    def test_authenticated_lifetimes_must_fit_their_own_ceiling(self):
+        self.restart()
+        store = self.new().store
+        store.load(self.now, self.tls.policy_id)
+        for lifetime, short in ((3601, True), (86401, False)):
+            saved = 1800000000 + self.now
+            rows = [["0" * 64, lifetime, short]]
+            digest = store.mac(["file", self.tls.policy_id, saved, rows])
+            self.path.write_text(json.dumps({"version": 1, "data": [saved, rows, digest]}))
+            self.path.chmod(0o600)
+            store.load(self.now, self.tls.policy_id)
+            self.assertFalse(store.restored)
+
+    def test_success_overflow_cannot_allow_a_single_drop(self):
+        with patch.object(tc, "MAX_CACHE", 2):
+            self.tls.successful_inspection(self.data)
+            for name in ("claude.ai", "login.microsoftonline.com"):
+                c = context(sni=name)
+                self.tls.successful_inspection(types.SimpleNamespace(conn=c.client, context=c))
+            self.decision()
+            self.assertFalse(self.drop(1))
+
+    def test_bounded_file_and_authenticated_expiries(self):
+        with patch.object(tc, "MAX_CACHE", 2):
+            self.restart()
+            for i in range(4):
+                c = context(client=f"10.0.0.{i+1}", sni=self.host)
+                self.assertTrue(self.tls.failure(types.SimpleNamespace(conn=c.client, context=c), "unknown_ca"))
+            self.tls.stop()
+            saved, rows, digest = json.loads(self.path.read_text())["data"]
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(len(rows[0][0]), 64)
+            rows[0][1] -= 1
+            self.path.write_text(json.dumps({"version": 1, "data": [saved, rows, digest]}))
+            self.restart()
+            self.assertFalse(self.tls.store.restored)
+
+    def test_disk_write_never_holds_routing_lock(self):
+        self.restart()
+        started, release = threading.Event(), threading.Event()
+
+        def slow(snapshot):
+            started.set()
+            release.wait(3)
+            raise OSError()
+        with patch.object(self.tls.store, "save", side_effect=slow):
+            try:
+                self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+                self.assertTrue(started.wait(2))
+                self.assertTrue(self.tls.lock.acquire(timeout=0.5))
+                try:
+                    self.assertEqual(self.decision(), "adaptive_opaque")
+                finally:
+                    self.tls.lock.release()
+            finally:
+                release.set()
+
+    def test_no_path_keeps_only_memory(self):
+        with patch.dict(os.environ, PURELINE_OPENINGS_PATH=""):
+            self.restart()
+            self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+            self.restart()
+            self.assertEqual(self.decision(), "inspect")
+            self.assertFalse(self.path.exists() or self.key.exists())
+
+
+class ChatGPTFiles(unittest.TestCase):
+    names = ("oaiusercontent.com", "files.oaiusercontent.com", "a.oaiusercontent.com",
+             "b.oaiusercontent.com", "c.region.oaiusercontent.com")
+
+    def setUp(self):
+        self.now = 1000
+        self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", clock=lambda: self.now,
+                                       resolver=lambda h: {IP}, catalog=HERE / "cloudflare-do-not-inspect.json",
+                                       apps=HERE / "unfiltered-apps.json")
+        self.a, self.b = context(), context(client="10.0.0.3")
+        for name in self.names:
+            self.tls.observe(name, [IP])
+
+    def event(self, name, cid, kind=tc.DISCONNECT, device=None):
+        c = device or self.a
+        c.client.sni, c.client.id = name, cid
+        data = types.SimpleNamespace(conn=c.client, context=c)
+        if kind is None:
+            return self.tls.successful_inspection(data)
+        return self.tls.failure(data, kind)
+
+    def test_rotating_uploads_share_only_one_devices_refusals(self):
+        a, exact, b, c, d = self.names
+        self.assertFalse(self.event(b, "1"))
+        self.assertFalse(self.event(exact, "1"))
+        self.assertFalse(self.event(c, "2", device=self.b))
+        self.assertFalse(self.event(exact, "2"))
+        self.assertTrue(self.event(d, "3"))
+        for host in self.names:
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+            self.assertEqual(self.tls.decision(self.b, host), "inspect")
+        self.assertEqual(len(self.tls.cache), 1)
+        self.now += tc.CACHE_TTL
+        self.tls.observe(a, [IP])
+        self.assertEqual(self.tls.decision(self.a, a), "inspect")
+
+    def test_success_anywhere_resets_drops_and_five_uninterrupted_drops_count(self):
+        for i in range(6):
+            self.event("fresh.oaiusercontent.com" if i == 0 else self.names[i % 5], "ok", None)
+            for j in range(4):
+                self.assertFalse(self.event(self.names[j], f"{i}-{j}"))
+            self.assertEqual(self.tls.decision(self.a, self.names[-1]), "inspect")
+        self.event(self.names[2], "ok", None, self.b)
+        self.assertTrue(self.event(self.names[4], "last"))
+        self.assertEqual(self.tls.decision(self.a, self.names[0]), "adaptive_opaque")
+
+    def test_alert_needs_current_individual_dns_bindings(self):
+        _, exact, b, c, _ = self.names
+        self.assertFalse(self.event(exact, "3"))
+        self.assertFalse(self.event("new.oaiusercontent.com", "4", "unknown_ca"))
+        self.a.server.peername = (BAD, 443)
+        self.assertFalse(self.event(c, "5", "unknown_ca"))
+        self.a.server.peername = None
+        self.assertTrue(self.event(exact, "6", "unknown_ca"))
+        new = "new.oaiusercontent.com"
+        self.assertEqual(self.tls.decision(context(), new), "inspect")
+        self.tls.observe(new, [OTHER])
+        self.assertEqual(self.tls.decision(context(), new), "inspect")
+        self.assertEqual(self.tls.decision(context(OTHER), new), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(OTHER), b), "inspect")
+        self.now += tc.OBSERVED_TTL
+        self.assertEqual(self.tls.decision(context(OTHER), new), "inspect")
+
+    def test_alert_is_sufficient_even_after_success(self):
+        self.event(self.names[0], "ok", None)
+        for i in range(4):
+            self.assertFalse(self.event(self.names[i], str(i)))
+        self.assertTrue(self.event(self.names[-1], "alert", "unknown_ca"))
+        self.assertFalse(self.event(self.names[0], "one more"))
+        self.assertFalse(self.event(self.names[2], "second alert", "certificate_rejected"))
+
+    def test_block_prevents_learning_and_overrides_cache(self):
+        self.a.client.pureline_app_choices = {"chatgpt": "block"}
+        for i, host in enumerate(self.names):
+            self.assertFalse(self.event(host, str(i), "unknown_ca"))
+        self.assertFalse(self.tls.pending or self.tls.cache)
+        self.a.client.pureline_app_choices.clear()
+        self.assertTrue(self.event(self.names[1], "1", "unknown_ca"))
+        self.assertFalse(self.event(self.names[3], "2", "unknown_ca"))
+        self.a.client.pureline_app_choices = {"chatgpt": "block"}
+        for host in self.names:
+            self.assertEqual(self.tls.decision(self.a, host), "inspect")
+        self.a.client.pureline_app_choices.clear()
+        self.a.client.pureline_block_undecided = True
+        self.assertEqual(self.tls.decision(self.a, self.names[1]), "inspect")
+
+    def test_shared_domains_and_other_families_never_pool(self):
+        self.assertEqual(tc.ADAPTIVE_FAMILIES, {"oaiusercontent.com"})
+        with patch.object(tc, "SHARED_DOMAINS", tc.SHARED_DOMAINS | {"oaiusercontent.com"}):
+            for i, host in enumerate(self.names):
+                self.assertFalse(self.event(host, str(i)))
+        self.assertFalse(self.tls.cache)
+        for i in range(5):
+            name = f"server{i}.chase.com"
+            self.tls.observe(name, [IP])
+            self.assertEqual(self.tls.decision(self.a, name), "inspect")
+            self.assertTrue(self.event(name, str(i), "unknown_ca"))
+        for host in ("notoaiusercontent.com", "oaiusercontent.com.example", "a.oaiusercontent.com.example"):
+            self.assertFalse(self.tls.observe(host, [IP]))
+            self.assertEqual(self.tls.decision(self.a, host), "inspect")
 
 
 class AppChoices(unittest.TestCase):
@@ -261,7 +714,7 @@ class AppChoices(unittest.TestCase):
         for app in tc.read_json(HERE / "cloudflare-do-not-inspect.json")["apps"]:
             if app["name"] in ("Apple", "Duo", "Okta", "Stripe"):
                 for domain in app["domains"]:
-                    entries.add(policy.match(domain)[1])
+                    entries.add(policy.match(domain)[1] or "*." + domain)
         entries.update(("auth.openai.com", "auth0.openai.com", "setup.auth.openai.com", "*.login.gov.il",
                         "accounts.spotify.com", "login5.spotify.com", "ims-na1.adobelogin.com",
                         "identity.bitwarden.com", "login.tailscale.com", "api.amazon.com", "*.captive.apple.com"))
@@ -283,7 +736,7 @@ class AppChoices(unittest.TestCase):
         for host in ("p51-buy.itunes.apple.com", "amp-api.apps.apple.com", "captive.apple.com",
                      "play.google.com", "accounts.google.com", "content-push.googleapis.com"):
             self.tls.observe(host, [IP])
-            self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+            self.assertEqual(self.reject_twice(self.a, host), [True, False], host)
             self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
         for host in ("is1-ssl.mzstatic.com", "video-ssl.itunes.apple.com", "play.itunes.apple.com",
                      "cvws.icloud-content.com"):
@@ -331,7 +784,7 @@ class AppChoices(unittest.TestCase):
                     self.assertFalse(self.tls.failure(data, tc.DISCONNECT), host)
                 self.assertEqual(self.reject_twice(self.a, host), [False, False], host)
                 self.assertEqual(self.tls.decision(self.a, host), "inspect")
-                self.assertEqual(self.reject_twice(self.b, host), [False, True])
+                self.assertEqual(self.reject_twice(self.b, host), [True, False])
                 self.a.client.pureline_app_choices = {}
                 self.a.client.pureline_block_undecided = True
                 self.assertEqual(self.reject_twice(self.a, host), [False, False])
@@ -354,7 +807,7 @@ class AppChoices(unittest.TestCase):
                      "content-push.googleapis.com", "push.clients6.google.com", "play.google.com",
                      "other-pa.googleapis.com", "other-pa.clients6.google.com"):
             self.tls.observe(host, [IP])
-            self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+            self.assertEqual(self.reject_twice(self.a, host), [True, False], host)
             self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
 
     def test_device_identifiers_belong_to_one_app_per_platform(self):
@@ -371,13 +824,20 @@ class AppChoices(unittest.TestCase):
         policy = tc.read_policy(HERE / "tls-compatibility.json", catalog=HERE / "cloudflare-do-not-inspect.json")
         hosts = set(policy.rules) | set(policy.suffixes) | {"probe." + h for h in policy.suffixes}
         hosts.update("probe" + e + "." + h for h, e in policy.label_endings.items())
+        files_learned = False
         for host in sorted(hosts):
             mode = policy.mode(host)
             self.assertEqual(self.tls.decision(self.a, host), "deny" if mode in ("deny", "opaque") else "inspect", host)
             self.tls.observe(host, [IP])
+            if host == "oaiusercontent.com" or host.endswith(".oaiusercontent.com"):
+                if files_learned:
+                    self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+                    self.assertEqual(self.tls.decision(self.b, host), "inspect")
+                    continue
+                files_learned = True
             self.assertEqual(self.tls.decision(self.a, host), "inspect" if mode == "adaptive" else mode, host)
             if mode == "adaptive":
-                self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+                self.assertEqual(self.reject_twice(self.a, host), [True, False], host)
                 self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
                 self.assertEqual(self.tls.decision(self.b, host), "inspect", host)
         for stream in policy.streams:
@@ -416,7 +876,7 @@ class AppChoices(unittest.TestCase):
         for host in ("x.push.apple.com", "auth.openai.com", "tas03.sls.update.microsoft.com"):
             self.assertEqual(self.tls.decision(self.a, host), "opaque")
         for host in ("api.stripe.com", "firestore.googleapis.com", "login.microsoftonline.com", "ingest.sentry.io"):
-            self.assertEqual(self.reject_twice(self.a, host), [False, True])
+            self.assertEqual(self.reject_twice(self.a, host), [True, False])
             self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
         self.a.server.address = self.b.server.address = ("149.154.167.51", 443)
         self.assertFalse(self.tls.stream_allowed(self.a, "raw"))
@@ -430,7 +890,7 @@ class AppChoices(unittest.TestCase):
                      "api.dropboxapi.com", "api.ebay.com"):
             self.tls.observe(host, [IP])
             self.assertEqual(self.tls.decision(self.b, host), "inspect", host)
-            self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+            self.assertEqual(self.reject_twice(self.a, host), [True, False], host)
             self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
         self.tls.observe("api.spotify.com", [IP])
         self.assertEqual(self.tls.decision(self.b, "api.spotify.com"), "adaptive_opaque")
@@ -518,14 +978,14 @@ class AppChoices(unittest.TestCase):
     def test_block_overrides_promotions_and_never_trains_the_cache(self):
         host = "i.instagram.com"
         self.tls.observe(host, [IP])
-        self.assertEqual(self.reject_twice(self.a, host), [False, True])
+        self.assertEqual(self.reject_twice(self.a, host), [True, False])
         self.a.client.pureline_app_choices = {"instagram": "block"}
         self.assertEqual(self.tls.decision(self.a, host), "inspect")
         other = "graph.instagram.com"
         self.tls.observe(other, [IP])
         self.assertEqual(self.reject_twice(self.a, other), [False, False])
         self.assertFalse(self.tls.pending)
-        self.assertEqual(self.reject_twice(self.b, other), [False, True])
+        self.assertEqual(self.reject_twice(self.b, other), [True, False])
         self.assertEqual(self.tls.decision(self.b, other), "adaptive_opaque")
         self.assertEqual(self.tls.decision(self.a, other), "inspect")
 
@@ -582,6 +1042,637 @@ class AppChoices(unittest.TestCase):
             self.assertTrue(self.tls.stream_allowed(self.a, kind))
             self.a.server.address = (BAD, port)
             self.assertFalse(self.tls.stream_allowed(self.a, kind))
+
+
+class RefusedAddresses(unittest.TestCase):
+    host = "connect.independent.example"
+
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.path, self.approved = root / "refused.json", root / "approved.json"
+        self.now = 1000
+        with patch.dict(os.environ, PURELINE_REFUSED_ADDRESSES_PATH=str(self.path)):
+            self.tls = tc.TLSCompatibility(HERE / "tls-compatibility.json", clock=lambda: self.now,
+                                           resolver=lambda h: {IP}, catalog=HERE / "cloudflare-do-not-inspect.json",
+                                           apps=HERE / "unfiltered-apps.json", approved_path=self.approved)
+        self.base = self.tls.policy
+
+    def event(self, cid, kind="unknown_ca", source="10.0.0.2", host=None, blocked=False):
+        c = context(client=source, cid=cid, sni=host or self.host)
+        c.client.pureline_block_undecided = blocked
+        data = types.SimpleNamespace(conn=c.client, context=c)
+        if kind is None:
+            return self.tls.successful_inspection(data)
+        return self.tls.failure(data, kind, certificate_sent=True)
+
+    def flush(self, day=None):
+        self.tls.recorder.flush(self.tls.lock, self.now, day)
+        return json.loads(self.path.read_text())["data"] if self.path.exists() else {}
+
+    def manage(self, action, host=None):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            owner.manage(action, host or self.host, self.base, self.path, self.approved)
+        return out.getvalue()
+
+    def trusted_folder(self):
+        # Exercise the real file checks as a normal user, substituting only the fixture UID.
+        real_stat, real_fstat = Path.stat, os.fstat
+
+        def root(info):
+            return types.SimpleNamespace(st_mode=info.st_mode, st_size=info.st_size, st_uid=0, st_nlink=info.st_nlink)
+
+        self.enterContext(patch.object(Path, "stat", lambda path, **kw: root(real_stat(path, **kw))))
+        self.enterContext(patch.object(os, "fstat", lambda fd: root(real_fstat(fd))))
+
+    def test_apple_family_is_per_host_and_device_even_with_system_default(self):
+        one, two = "appstoreconnect.apple.com", "api.appstoreconnect.apple.com"
+        for host in (one, two, "new.icloud.com", "new.apple-cloudkit.com", "new.cdn-apple.com"):
+            self.assertTrue(self.tls.observe(host, [IP]))
+            self.assertEqual(self.tls.decision(context(), host), "inspect")
+        self.assertFalse(self.event("bad", host="other.apple.com"))
+        self.assertTrue(self.event("a", host=one, blocked=True))
+        self.assertEqual(self.tls.decision(context(), one), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.3"), one), "inspect")
+        self.assertEqual(self.tls.decision(context(BAD), one), "inspect")
+        self.assertEqual(self.tls.decision(context(), two), "inspect")
+        self.assertTrue(self.event("b", host=two))
+        self.assertFalse(self.flush())
+
+    def test_family_requires_own_refusal_even_when_app_is_open(self):
+        for domain, app in self.base.families.items():
+            host = "new." + domain
+            self.assertEqual(self.base.mode(domain), "inspect", domain)
+            self.assertEqual(self.base.mode("www." + domain), "inspect", domain)
+            self.assertTrue(self.tls.observe(host, [IP]), host)
+            c = context(sni=host)
+            data = types.SimpleNamespace(context=c, conn=c.client)
+            if app not in ("apple", "stripe"):
+                c.client.pureline_block_undecided = True
+                self.assertFalse(self.tls.failure(data, "unknown_ca"), host)
+                c.client.pureline_app_choices = {app: "block"}
+                self.assertFalse(self.tls.failure(data, "unknown_ca"), host)
+                c.client.pureline_app_choices = {app: "open"}
+            self.assertEqual(self.tls.decision(c, host), "inspect")
+            self.assertTrue(self.tls.failure(data, "unknown_ca"), host)
+            self.assertEqual(self.tls.decision(c, host), "adaptive_opaque")
+            if app not in ("apple", "stripe"):
+                c.client.pureline_app_choices = {app: "block"}
+                self.assertEqual(self.tls.decision(c, host), "inspect")
+        self.assertFalse(self.tls.recorder.changes)
+
+    def test_media_explicit_rules_and_family_boundaries(self):
+        for name in ("music", "podcasts", "books", "media", "video", "tv", "image", "artwork", "mzstatic", "photos"):
+            for domain in (*tc.APPLE_DOMAINS, "apps.apple.com", "itunes.apple.com"):
+                host = "new-" + name + "." + domain
+                self.assertEqual(self.base.mode(host), "inspect", host)
+                self.assertFalse(feed.usable(657, host))
+                self.assertFalse(self.event("a", host=host))
+        for host in ("notapple.com", "foo.apple.com.example", "music.todoist.com", "www.apple.com"):
+            self.assertEqual(self.base.mode(host), "inspect", host)
+        for mode in ("inspect", "deny"):
+            policy = tc.replace(self.base, rules={**self.base.rules, "one.apple.com": mode},
+                                suffixes={**self.base.suffixes, "two.apple.com": mode})
+            self.assertEqual(policy.mode("one.apple.com"), mode)
+            self.assertEqual(policy.mode("a.two.apple.com"), mode)
+
+    def test_shared_and_media_companies_cannot_expand(self):
+        self.trusted_folder()
+        excluded = ("meta.com facebook.com instagram.com x.com twitter.com tiktok.com snapchat.com pinterest.com "
+                    "reddit.com google.com youtube.com netflix.com spotify.com amazon.com ebay.com imgur.com "
+                    "twitch.tv temu.com whatsapp.com github.io").split()
+        for domain in (*tc.SHARED_DOMAINS, *excluded):
+            with self.subTest(domain=domain):
+                with self.assertRaises(ValueError):
+                    tc.read_families([dict(id="test", company="Example", domains=[domain])])
+                for host in (domain, "new." + domain):
+                    self.assertFalse(feed.usable(649, host))
+                    with self.assertRaises(ValueError):
+                        self.manage("approve", host)
+        self.assertFalse(self.approved.exists())
+
+    def test_public_ech_names_cannot_be_approved_or_inherit_a_rule(self):
+        self.trusted_folder()
+        for domain in ("cloudflare-ech.com", "provider-ech.example"):
+            with self.assertRaises(ValueError):
+                tc.read_families([dict(id="provider", company="Provider", domains=[domain])])
+            with self.assertRaises(ValueError):
+                tc.suffix_name(domain)
+        for name in ("cloudflare-ech.com", "edge.cloudflare-ech.com", "provider-ech.example",
+                     "ech.provider.example", "public-ech.apple.com", "ech.openai.com"):
+            with self.subTest(name=name):
+                self.assertEqual(self.base.match(name), ("inspect", None))
+                self.assertFalse(feed.usable(649, name))
+                with self.assertRaises(ValueError):
+                    self.manage("approve", name.upper() + ".")
+        self.manage("approve", "provider.example")
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.match("ech.provider.example"), ("inspect", None))
+        self.assertEqual(self.tls.policy.mode("tech.provider.example"), "adaptive")
+        denied = tc.replace(self.base, suffixes={"provider.example": "deny"})
+        self.assertEqual(denied.mode("ech.provider.example"), "deny")
+
+    def test_public_and_uncertain_families_removed(self):
+        for domain in "deepseek.com mistral.ai 1password.com bitwarden.com todoist.com trello.com evernote.com monday.com surveymonkey.com moovitapp.com southwest.com teslamotors.com uber.com paypal.com squareup.com stripe.com".split():
+            self.assertNotIn(domain, self.base.families)
+            self.assertTrue(tc.family_problem(domain))
+            self.assertEqual(self.base.mode("new." + domain), "inspect", domain)
+
+    def test_canonical_commands_can_repair_policy_conflicts(self):
+        self.trusted_folder()
+        self.manage("approve", self.host.upper() + ".")
+        self.manage("approve", "xn--bcher-kva.example")
+        for bad in ("bücher.example", "site.test..", "bad\n.example"):
+            with self.assertRaises(ValueError):
+                self.manage("approve", bad)
+        self.base = tc.replace(self.base, rules={**self.base.rules, self.host: "deny"})
+        with self.assertRaises(ValueError):
+            tc.read_approved(self.approved, self.base)
+        self.assertIn("inactive - existing policy rule", self.manage("list"))
+        self.manage("withdraw", self.host.upper() + ".")
+        self.assertEqual(list(tc.read_approved(self.approved, self.base)), ["xn--bcher-kva.example"])
+
+    def test_owner_approves_and_withdraws_a_company_once(self):
+        self.trusted_folder()
+        domain = "independent.example"
+        self.manage("approve", domain)
+        self.tls.reload_approvals()
+        self.assertIn("approved family", self.manage("list"))
+        for host in (domain, "www." + domain, "video." + domain, "new.not" + domain):
+            self.assertEqual(self.tls.policy.mode(host), "inspect")
+        for host in (self.host, "other." + domain):
+            self.assertTrue(self.tls.observe(host, [IP]))
+            self.assertEqual(self.tls.decision(context(), host), "inspect")
+            self.assertFalse(self.event("a", host=host, blocked=True))
+            self.assertTrue(self.event("b", host=host))
+            self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque")
+        self.manage("withdraw", domain)
+        self.manage("approve", domain)
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.decision(context(), self.host), "inspect")
+        self.manage("withdraw", domain)
+        self.tls.reload_approvals()
+        self.assertFalse(self.tls.observe(self.host, [IP]))
+
+    def fake_api(self):
+        self.trusted_folder()
+        self.tls.runtime_path = self.path.with_name("hosts.json")
+        config = self.path.parent
+        self.enterContext(patch.object(feed, "CONFIG", config))
+        (config / "account-id").write_text("a" * 32)
+        (config / "cloudflare-resource-library.token").write_text("fixture-only")
+        self.api = self.enterContext(patch.object(feed, "HTTPSConnection")).return_value
+        return {app: dict(id=app, name="Test " + feed.MARK, hostnames=list(domains))
+                for app, domains in self.base.catalog.items()}
+
+    def refresh(self, rows):
+        from unittest.mock import Mock
+        pages = [dict(success=True, result=list(rows.values())[:4], result_info={"cursor": "next"}),
+                 dict(success=True, result=list(rows.values())[4:])]
+        self.api.getresponse.side_effect = [Mock(status=200, read=Mock(return_value=json.dumps(p).encode()))
+                                            for p in pages]
+        return feed.refresh(self.base, self.tls.runtime_path)
+
+    def test_daily_refresh_pagination_new_app_exclusions_reload_and_fallback(self):
+        rows = self.fake_api()
+        host = "login.new-notion.example"
+        rows[649]["hostnames"] += [host, "new.google.com", "cdn.netflix.com", "images.fresh.example",
+                                   "www.fresh.example", "fresh.example", "mask.icloud.com"]
+        rows[98989] = dict(id=98989, name="Future\x1b " + feed.MARK, hostnames=["future.fresh.example"])
+        self.assertTrue(self.refresh(rows))
+        self.assertIn("cursor=next", self.api.request.call_args.args[1])
+        path = self.tls.runtime_path
+        self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            feed.report(path)
+        self.assertIn("98989", output.getvalue())
+        self.assertNotIn(chr(27), output.getvalue())
+        self.assertNotIn("fixture-only", output.getvalue())
+        self.assertEqual(self.base.mode(host), "inspect")
+        with patch.object(Path, "read_text", side_effect=AssertionError("no credentials in proxy")):
+            self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.additions, {host: "notion"})
+        self.assertEqual(self.tls.policy.mode("sub." + host), "inspect")
+        self.assertEqual(self.tls.policy.mode("mask.icloud.com"), "deny")
+        self.assertTrue(self.tls.observe(host, [IP]))
+        c = context(sni=host)
+        c.client.pureline_app_choices = {"notion": "block"}
+        self.assertFalse(self.tls.failure(types.SimpleNamespace(conn=c.client, context=c), "unknown_ca"))
+        self.assertEqual(self.tls.decision(context(), host), "inspect")
+        self.assertTrue(self.event("1", host=host))
+        self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.3"), host), "inspect")
+        for broken in ("{", "null", '{"schema":1,"hosts":[[98989,"api.future.example"]]}'):
+            path.write_text(broken)
+            self.tls.reload_approvals()
+            self.assertEqual(self.tls.policy.mode(host), "inspect")
+            self.assertEqual(self.tls.policy.mode("api.chase.com"), "adaptive")
+
+    def test_daily_app_block_overrides_existing_exact_and_company_approvals(self):
+        rows = self.fake_api()
+        self.manage("approve", self.host)
+        self.manage("approve", "second.example")
+        for host in (self.host, "new.second.example"):
+            rows[649]["hostnames"].append(host)
+        self.assertTrue(self.refresh(rows))
+        self.tls.reload_approvals()
+        for host in (self.host, "new.second.example"):
+            self.tls.observe(host, [IP])
+            self.assertTrue(self.event("a", host=host))
+            c = context()
+            c.client.pureline_app_choices = {"notion": "block"}
+            self.assertEqual(self.tls.decision(c, host), "inspect")
+            self.assertEqual(self.tls.decision(context(), host), "adaptive_opaque")
+
+    def test_daily_removal_and_unsafe_runtime_revert_to_shipped_policy(self):
+        rows = self.fake_api()
+        added = "added.work.example"
+        rows[649]["hostnames"].append(added)
+        removed = "api.monday.com"
+        rows[681]["hostnames"] = ["new.monday.com"]
+        self.assertTrue(self.refresh(rows))
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.mode(removed), "inspect")
+        self.assertEqual(self.tls.policy.mode(added), "adaptive")
+        path = self.tls.runtime_path
+        path.chmod(0o666)
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.mode(removed), "adaptive")
+        self.assertEqual(self.tls.policy.mode(added), "inspect")
+        path.chmod(0o644)
+        target = path.with_suffix(".other")
+        path.rename(target)
+        path.symlink_to(target)
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.mode(added), "inspect")
+
+    def test_bad_daily_answer_preserves_last_good_file_and_reports_failure(self):
+        rows = self.fake_api()
+        self.assertTrue(self.refresh(rows))
+        path = self.tls.runtime_path
+        original = path.read_bytes()
+        too_many = [f"host{i}.fresh.example" for i in range(101)]
+        for bad in ({}, {**rows, 648: {**rows[648], "hostnames": [" "]}},
+                    {**rows, 648: {**rows[648], "hostnames": ["www.example.com"]}},
+                    {**rows, 649: {**rows[649], "hostnames": too_many}},
+                    {**rows, 657: {**rows[657], "hostnames": ["one.apple.com"]}},
+                    {**rows, 649: {**rows[649], "hostnames": []}}):
+            self.assertFalse(self.refresh(bad))
+            self.assertEqual(original, path.read_bytes())
+            self.assertNotEqual(json.loads(path.with_name(feed.STATUS).read_text())["result"], "ok")
+        with patch.object(feed, "MAX_ANSWER", 16):
+            self.assertFalse(self.refresh(rows))
+        self.api.request.side_effect = RuntimeError("fixture-only")
+        self.assertFalse(self.refresh(rows))
+        self.assertNotIn("fixture-only", path.with_name(feed.STATUS).read_text())
+        self.assertEqual(original, path.read_bytes())
+
+    def test_no_opt_in_no_records_and_no_disk_in_connection_hooks(self):
+        with patch.dict(os.environ, PURELINE_REFUSED_ADDRESSES_PATH=""):
+            self.assertIsNone(tc.TLSCompatibility(HERE / "tls-compatibility.json").recorder)
+        with patch.object(os, "open", side_effect=AssertionError):
+            for i in range(4):
+                self.assertFalse(self.event(str(i)))
+            self.event("ok", None)
+            self.assertEqual(self.tls.decision(context(), self.host), "inspect")
+        self.assertFalse(self.path.exists())
+        self.assertFalse(self.tls.cache or self.tls.pending)
+        self.assertNotIn(self.host, str((self.tls.refusals, self.tls.last_refusal, self.tls.snapshot())))
+
+    def test_browser_drops_never_combine_with_alerts_or_other_devices(self):
+        for i in range(4):
+            self.event(str(i), tc.DISCONNECT)
+        self.event("a")
+        self.event("a")
+        self.event("b", source="10.0.0.3")
+        self.assertFalse(self.flush())
+        self.now += tc.FAIL_WINDOW
+        self.event("c")
+        self.assertFalse(self.flush())
+        self.event("ok", None)
+        for i in range(30):
+            self.event(str(i), tc.DISCONNECT)
+        self.assertFalse(self.flush())
+        self.assertFalse(self.path.exists())
+        for i in range(5):
+            self.event(str(i), tc.DISCONNECT, source="10.0.0.3")
+        self.assertFalse(self.flush())
+        self.now += tc.SUCCESS_TTL
+        for i in range(5):
+            self.event(str(i), tc.DISCONNECT, source="10.0.0.3")
+        self.assertEqual(self.flush()[self.host]["count"], 5)
+
+    def test_eviction_cannot_turn_a_browser_into_a_silent_refusal(self):
+        with patch.object(refusal_store, "MAX_KEYS", 2):
+            self.event("ok", None)
+            for n in range(3):
+                self.event("other", None, host=f"site{n}.example")
+            for i in range(5):
+                self.event(str(i), tc.DISCONNECT)
+            self.assertFalse(self.flush())
+            self.now += tc.SUCCESS_TTL
+            for i in range(5):
+                self.event(str(i), tc.DISCONNECT)
+            self.assertEqual(self.flush()[self.host]["count"], 5)
+
+    def test_only_unlisted_eligible_failures(self):
+        for host in ("video-ssl.itunes.apple.com", "mask.icloud.com", "i.instagram.com", "testflight.apple.com",
+                     "api.chase.com", "imap.gmail.com", "1.2.3.4", "bad/name", "user@site.test"):
+            for i in range(6):
+                self.event(str(i), host=host)
+        for i in range(6):
+            self.event(str(i), blocked=True)
+            self.event(str(i), "timeout")
+        self.assertFalse(self.flush())
+
+    def test_only_summary_reaches_disk_and_success_does_not_extend_retention(self):
+        first = date(2026, 10, 1)
+        for n, expected in enumerate((1, 2, "3+", "3+")):
+            source = f"10.0.0.{n + 2}"
+            with patch.object(refusal_store, "utc_day", return_value=first + timedelta(days=n)):
+                self.event("private-id", source=source)
+                self.event("private-other", "certificate_rejected", source)
+            row = self.flush(first + timedelta(days=n))[self.host]
+            self.assertEqual(row, dict(first=str(first), last=str(first + timedelta(days=n)), count=2*n + 2,
+                                       devices=expected, kind="certificate_rejected"))
+            self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
+        self.assertNotIn("10.0.0.", self.path.read_text())
+        self.assertNotIn("private", self.path.read_text())
+        self.assertIn(self.host, self.flush(first + timedelta(days=16)))
+        with patch.object(refusal_store, "utc_day", return_value=first + timedelta(days=17)):
+            self.tls.stop_event.set()
+            self.tls.file_loop()
+        self.assertEqual(json.loads(self.path.read_text())["data"], {})
+
+    def test_any_success_erases_and_suppresses_all_refusals_for_one_day(self):
+        for i in range(3):
+            self.event(str(i))
+        self.assertIn(self.host, self.flush())
+        self.event("extra")
+        self.event("ok", None, source="10.0.0.3", blocked=True)
+        self.assertFalse(self.flush())
+        self.now += 86399
+        for cid in ("a", "b"):
+            self.event(cid)
+        self.assertFalse(self.flush())
+        self.now += 1
+        for cid in ("c", "d"):
+            self.event(cid)
+        self.assertNotIn("opened", self.flush()[self.host])
+
+    def test_failed_deletion_outlasts_success_window(self):
+        other = "keep.independent.example"
+        for host in (self.host, other):
+            for cid in ("a", "b"):
+                self.event(cid, host=host)
+        self.assertIn(self.host, self.flush())
+        self.event("ok", None, source="10.0.0.3")
+        with patch.object(os, "replace", side_effect=OSError), self.assertRaises(OSError):
+            self.flush()
+        self.now += tc.SUCCESS_TTL + 1
+        self.assertEqual(set(self.flush()), {other})
+        self.assertNotIn(self.host, self.path.read_text())
+
+    def test_legacy_success_rows_and_flags_are_removed_on_idle_flush(self):
+        self.event("a")
+        self.event("b")
+        row = self.flush()[self.host]
+        self.path.write_text(json.dumps({"version": 1, "data": {
+            self.host: dict(row, opened=False), "visited.example": dict(row, opened=True)}}))
+        self.assertEqual(self.flush(), {self.host: row})
+        self.assertNotIn("visited", self.path.read_text())
+        self.assertNotIn("opened", self.path.read_text())
+
+    def test_unknown_summary_format_survives_proxy_and_owner_writes(self):
+        self.event("a")
+        self.event("b")
+        self.flush()
+        record = json.loads(self.path.read_bytes())
+        for version in (0, 2, True):
+            record["version"] = version
+            self.path.write_text(json.dumps(record))
+            before = self.path.read_bytes()
+            self.event(str(version))
+            with self.assertRaisesRegex(ValueError, "unknown TLS state format"):
+                self.flush()
+            with self.assertRaisesRegex(ValueError, "unknown TLS state format"):
+                self.manage("dismiss")
+            self.assertEqual(self.path.read_bytes(), before)
+
+    def test_reject_non_printing_names_before_any_output(self):
+        self.event("a")
+        self.event("b")
+        row = self.flush()[self.host]
+        for control in ("\n", "\r", "\x1b", "\x00", "\u202e"):
+            host = "address" + control + ".example"
+            self.assertFalse(tc.host_name(host))
+            self.path.write_text(json.dumps({"version": 1, "data": {self.host: row, host: row}}))
+            output = io.StringIO()
+            with redirect_stdout(output), self.assertRaisesRegex(ValueError, "invalid refusal"):
+                owner.manage("list", None, self.base, self.path, self.approved)
+            self.assertEqual(output.getvalue(), "")
+            with patch.object(owner.sys, "argv", ["refused_addresses.py", "approve", host]), \
+                    redirect_stderr(output), self.assertRaises(SystemExit):
+                owner.main()
+            self.assertNotIn(host, output.getvalue())
+        self.assertFalse(self.approved.exists())
+
+    def test_file_byte_limit_before_creating_temporary_file(self):
+        with refusal_store.directory(self.path) as folder, patch.object(os, "open", side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError, "oversized"):
+                refusal_store.replace_json(folder, self.path.name, ["a" * refusal_store.MAX_BYTES])
+        self.assertFalse(list(self.path.parent.iterdir()))
+
+    def test_capacity_expiry_and_atomic_failure(self):
+        for i in range(257):
+            for cid in ("a", "b"):
+                self.event(cid, host=f"h{i}.example")
+            if i == 0:
+                self.flush()
+        self.assertEqual(len(self.flush()), 256)
+        self.assertNotIn("h0.example", self.flush())
+        before = self.path.read_bytes()
+        self.event("a")
+        self.event("b")
+        with patch.object(os, "replace", side_effect=OSError), self.assertRaises(OSError):
+            self.flush()
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+        self.assertEqual(self.flush()[self.host]["count"], 2)
+        self.now += tc.FAIL_WINDOW
+        for n in range(refusal_store.MAX_COUNT + 10):
+            self.event(str(n))
+        self.assertEqual(self.flush()[self.host]["count"], refusal_store.MAX_COUNT)
+        with patch.object(refusal_store, "MAX_KEYS", 3):
+            self.now += tc.SUCCESS_TTL
+            for n in range(10):
+                self.event("one", host=f"site{n}.example")
+            self.assertEqual(len(self.tls.recorder.pending), 3)
+            self.now += tc.FAIL_WINDOW
+            self.flush()
+            self.assertFalse(self.tls.recorder.pending)
+
+    def test_symlink_and_disk_fault_do_not_affect_routing(self):
+        target = self.path.with_name("target")
+        target.write_text("unchanged")
+        self.path.symlink_to(target)
+        self.event("a")
+        self.event("b")
+        with self.assertRaises(OSError):
+            self.flush()
+        self.assertTrue(self.path.is_symlink())
+        self.assertEqual(target.read_text(), "unchanged")
+        entered, release = threading.Event(), threading.Event()
+
+        def stall(*args):
+            entered.set()
+            release.wait(5)
+            raise OSError
+
+        with patch.object(self.tls.recorder, "flush", side_effect=stall):
+            worker = threading.Thread(target=self.tls.file_loop)
+            worker.start()
+            try:
+                self.assertTrue(entered.wait(2))
+                self.assertTrue(self.tls.lock.acquire(timeout=1))
+                self.tls.lock.release()
+                self.assertFalse(self.event("c"))
+                self.assertEqual(self.tls.decision(context(), "mask.icloud.com"), "deny")
+            finally:
+                self.tls.stop()
+                release.set()
+                worker.join(2)
+            self.assertFalse(worker.is_alive())
+
+    def test_list_reasons_dismiss_and_no_automatic_approval(self):
+        for host in (self.host, "a.google.com", "i.pinimg.com"):
+            self.event("a", host=host)
+            self.event("b", host=host)
+        self.flush()
+        self.trusted_folder()
+        text = self.manage("list")
+        for part in (self.host, "pending", "shared domain", "protected"):
+            self.assertIn(part, text)
+        self.assertFalse(self.approved.exists())
+        self.manage("dismiss")
+        self.assertNotIn(self.host, self.manage("list"))
+        self.assertFalse(self.approved.exists())
+
+    def test_approval_checks_exact_names_shared_domains_and_existing_rules(self):
+        self.trusted_folder()
+        for host in ("*.example.com", ".example.com", "example", "127.0.0.1", "0x7f.0x1", "::1", "app.example.com/path",
+                     "mask.icloud.com", "video-ssl.itunes.apple.com", "a.openai.com", "api.chase.com",
+                     "imap.gmail.com", "is1-ssl.mzstatic.com", "outlook.office365.com", "www.instagram.com",
+                     *tc.SHARED_DOMAINS, *("a.b." + domain for domain in tc.SHARED_DOMAINS)):
+            with self.assertRaises(ValueError, msg=host):
+                self.manage("approve", host)
+        self.assertFalse(self.approved.exists())
+        self.approved.write_text(json.dumps([[f"h{i}.example", "0"*32] for i in range(128)]))
+        self.approved.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, "limit"):
+            self.manage("approve")
+
+    def test_explicit_adaptive_only_bound_device_cache_and_withdraw(self):
+        self.trusted_folder()
+        self.event("before")
+        self.event("before2")
+        self.manage("approve")
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.mode(self.host), "adaptive")
+        self.assertEqual(self.tls.policy.mode("x." + self.host), "inspect")
+        self.assertFalse(self.event("a"))
+        self.assertFalse(self.event("b"))
+        self.tls.observe(self.host, [IP])
+        self.assertEqual(self.tls.decision(context(), self.host), "inspect")
+        self.assertTrue(self.event("1"))
+        self.assertFalse(self.event("2"))
+        self.assertEqual(self.tls.decision(context(), self.host), "adaptive_opaque")
+        self.assertEqual(self.tls.decision(context(BAD), self.host), "inspect")
+        self.assertEqual(self.tls.decision(context(client="10.0.0.3"), self.host), "inspect")
+        blocked = context()
+        blocked.client.pureline_block_undecided = True
+        self.assertEqual(self.tls.decision(blocked, self.host), "inspect")
+        self.now += tc.CACHE_TTL
+        self.tls.observe(self.host, [IP])
+        self.assertEqual(self.tls.decision(context(), self.host), "inspect")
+        for i in range(6):
+            self.assertFalse(self.event(str(i), blocked=True))
+        self.assertFalse(self.tls.pending or self.tls.cache)
+        self.assertTrue(self.event("3"))
+        self.assertFalse(self.event("4"))
+        self.event("5", source="10.0.0.3")
+        self.manage("withdraw")
+        self.manage("approve")
+        self.tls.reload_approvals()
+        self.assertFalse(self.tls.cache or self.tls.pending)
+        self.manage("withdraw")
+        self.tls.reload_approvals()
+        self.assertIs(self.tls.policy, self.base)
+        self.assertFalse(self.tls.observe(self.host, [IP]))
+
+    def test_reload_without_restart_and_base_policy_changes_win(self):
+        self.trusted_folder()
+        self.manage("approve")
+        activated, withdrawn = threading.Event(), threading.Event()
+        reload = self.tls.reload_approvals
+
+        def checked():
+            reload()
+            (activated if self.tls.approved else withdrawn).set()
+
+        self.tls.reload_approvals = checked
+        self.tls.recorder = None
+        self.tls.start()
+        try:
+            self.assertTrue(activated.wait(3))
+            self.manage("withdraw")
+            self.assertTrue(withdrawn.wait(3))
+            self.assertIs(self.tls.policy, self.base)
+        finally:
+            self.tls.stop()
+        self.manage("approve")
+        reload()
+        for mode in ("inspect", "deny"):
+            self.tls.install(tc.replace(self.base, revision=self.base.revision + 1,
+                                        rules={**self.base.rules, self.host: mode}))
+            reload()
+            self.assertEqual(self.tls.decision(context(), self.host), mode)
+            self.assertFalse(self.tls.approved)
+            self.assertTrue(self.tls.rollback())
+            self.assertIs(self.tls.policy, self.base)
+
+    def test_any_unsafe_approval_invalidates_the_entire_file(self):
+        self.trusted_folder()
+        good = [self.host, "a"*32]
+        for bad in ("{", " " * (tc.MAX_POLICY_BYTES + 1), "null", json.dumps([good, good]),
+                    json.dumps([good, ["www.youtube.com", "b"*32]]), json.dumps([good, ["mask.icloud.com", "b"*32]]),
+                    json.dumps([[f"app{i}.example", "b"*32] for i in range(129)]), "missing", "symlink", "mode", "owner"):
+            self.approved.write_text(json.dumps([good]))
+            self.approved.chmod(0o644)
+            self.tls.reload_approvals()
+            self.assertIn(self.host, self.tls.approved)
+            self.tls.observe(self.host, [IP])
+            self.assertTrue(self.event("a"))
+            if bad in ("missing", "symlink"):
+                self.approved.unlink()
+                if bad == "symlink":
+                    self.path.write_text(json.dumps([good]))
+                    self.path.chmod(0o644)
+                    self.approved.symlink_to(self.path)
+            elif bad == "mode":
+                self.approved.chmod(0o666)
+            elif bad != "owner":
+                self.approved.write_text(bad)
+            if bad == "owner":
+                with patch.object(os, "fstat", return_value=types.SimpleNamespace(st_uid=42, st_size=1, st_mode=0o100644)):
+                    self.tls.reload_approvals()
+            else:
+                self.tls.reload_approvals()
+            self.assertIs(self.tls.policy, self.base)
+            self.assertFalse(self.tls.cache)
+            self.assertEqual(self.tls.decision(context(), "mask.icloud.com"), "deny")
+            self.approved.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

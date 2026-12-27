@@ -327,9 +327,13 @@ def main():
     # A collection of <symbol> icons draws nothing by itself, while a page shows any of them with
     # <use href="icons.svg#id">. Lay them out side by side, so each one is really judged. They are
     # often inside <defs>, which is never drawn, so they must also move out of there.
-    if symbols and not has_use:
+    collection = bool(symbols) and not has_use
+    if collection:
         if normalized_compositing:
             raise ValueError("unsupported-compositing-mode")
+        if inline and any(local(node.tag) in {"mask", "filter"} for node in root.iter()):
+            # The grid cannot replace the file, and the file could show what the grid does not.
+            raise ValueError("unsupported-embedded-image")
         parents = {child: node for node in root.iter() for child in node}
         name = lambda tag: f"{{{svg_ns}}}{tag}" if root.tag.startswith("{") else tag
         rest = root.makeelement(name("svg"), {k: v for k, v in root.attrib.items() if k in {"viewBox", "width", "height"}})
@@ -439,7 +443,9 @@ def main():
         if im.width * im.height > MAX_PIXELS:
             raise ValueError("raster-pixel-limit")
         im.verify()
-    if normalized_compositing:
+    # A browser may drop a cover (black mask, filter) that our renderer draws, and so show a photo that
+    # was never judged. A file holding a photo is therefore never passed on, only the drawing of it.
+    if normalized_compositing or inline and not collection:
         sys.stderr.write("PURELINE_RASTERIZED_ALLOW\n")
     sys.stdout.buffer.write(png)
 

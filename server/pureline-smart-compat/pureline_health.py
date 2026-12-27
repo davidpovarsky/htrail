@@ -1,9 +1,11 @@
-"""Fixed synthetic readiness endpoint on the existing authenticated tunnel.
+"""Proxy CRL renewal and fixed readiness endpoint on the authenticated tunnel.
 
 This is a liveness/readiness observation, not proof of universal filtering.
 No user data is read. No request to the reserved endpoint is sent upstream.
 """
 import asyncio
+from datetime import datetime, UTC
+import logging
 import urllib.request
 from pathlib import Path
 import ipaddress
@@ -11,7 +13,8 @@ import json
 import os
 import re
 import time
-from mitmproxy import ctx, http
+from cryptography import x509
+from mitmproxy import certs, ctx, http
 from mitmproxy.proxy.mode_specs import WireGuardMode, RegularMode
 
 HOST = "192.0.2.2"
@@ -88,6 +91,52 @@ def compatibility_coverage(*, choices_only=False):
     }
 
 
+class CRLRenewal:
+    def __init__(self):
+        self.lock = asyncio.Lock()
+        self.retry_at = 0
+        self.signing = None
+
+    async def requestheaders(self, flow):
+        # TlsConfig.request reads default_crl after all requestheaders hooks.
+        if flow.request.path.endswith(".crl"):
+            tls = ctx.master.addons.get("tlsconfig")
+            if tls and flow.request.path.endswith(tls.crl_path()):
+                await self.refresh(tls.certstore, datetime.now(UTC))
+
+    async def refresh(self, store, now):
+        async with self.lock:
+            if time.monotonic() < self.retry_at:
+                return
+            try:
+                old = x509.load_der_x509_crl(store.default_crl)
+                if old.next_update_utc - now > (old.next_update_utc - old.last_update_utc) / 2:
+                    return
+                # A stuck signing must not hold the request: after two seconds the old list is served. The thread itself
+                # cannot be stopped, so later tries wait for the same one instead of filling the shared pool.
+                if self.signing is None or self.signing.done():
+                    self.signing = asyncio.create_task(self.renew(store, old))
+                    # A failure nobody waits for any more must not print its details in the log.
+                    self.signing.add_done_callback(lambda task: task.cancelled() or task.exception())
+                await asyncio.wait({self.signing}, timeout=2)
+                if not self.signing.done():
+                    raise TimeoutError
+                self.signing.result()
+            except Exception:
+                self.retry_at = time.monotonic() + 300
+                logging.error("CRL renewal failed, keeping previous list")
+
+    async def renew(self, store, old):
+        """Puts the new list in place itself, so a slow signing is used when it ends and not days later, expired."""
+        ca = store.default_ca.to_cryptography()
+        der = await asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca)
+        new = x509.load_der_x509_crl(der)
+        if (new.last_update_utc <= old.last_update_utc or new.issuer != old.issuer
+                or not new.is_signature_valid(ca.public_key())):
+            raise ValueError
+        store.default_crl = der
+
+
 class PurelineHealth:
     async def requestheaders(self, flow):
         request = flow.request
@@ -135,4 +184,4 @@ class PurelineHealth:
             "Pragma": "no-cache", "X-Content-Type-Options": "nosniff"})
 
 
-addons = [PurelineHealth()]
+addons = [PurelineHealth(), CRLRenewal()]
