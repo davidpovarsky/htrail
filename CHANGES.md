@@ -68,6 +68,21 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Must not break** releases without accounts need no website. Recovery uses the names saved with each attempt.
 - **Tests** change the release name, drop each required file, exclude stale and private files and verify manifest hashes.
 
+## 2026-12-27: Only a device that finished joining counts as connected (NOT live)
+
+Area: `server/pureline-devices/` (`registry.py`, `service.py`, `accounts.py`, `site/account.js`, `check_accounts.py`, `check_site.cjs`).
+
+- **Was:** the website concluded success from a code that was gone and a new device. If the shown code failed on the server while another one worked, it
+  still said "connected". The countdown used the visitor's clock, so a wrong clock hid a good code or showed a wrong time.
+- **Changed:** after a device has joined completely, the server notes which code it used, as the non-secret `ref`. The website reports success only for a
+  device with the shown code's `ref`; otherwise it shows the updated list and offers a new code. The server sends the seconds left (`left`) and the page
+  counts them without the clock. This replaces the server time (`now`) of the entry below.
+- **Why:** the third review before release.
+- **Must not break:** the note is a separate table, `joined`, made only when accounts are turned on. Version 1 of the file stays, and v21 opens it, joins and
+  removes devices as before. The note is written after the tunnel accepted the device, and a failure to write it never undoes the joining.
+- **Tests:** `test_device_names_the_code_that_finished_joining`, `test_registry_file_is_untouched_until_accounts_are_on`, the v21 test, and walks with real short
+  codes, a failing tunnel and clocks a day off. The walks read the real server's answers.
+
 ## 2026-12-27: A full queue keeps waiting devices, and an expired code is not called used (NOT live)
 
 Area: `server/pureline-devices/` (`service.py`, `accounts.py`, `site/account.js`, `README.md`).

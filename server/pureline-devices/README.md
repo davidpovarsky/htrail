@@ -109,13 +109,15 @@ The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute s
 The join service accepts account cookies only. Every change needs the exact public Origin and
 `Content-Type: application/json`, including DELETE. Times are Unix seconds.
 
-- `GET /v1/account` returns `now` (the server's time) and people with id, name, level and devices (id, name, platform, joined).
-  Each person also has `codes`, the references of unused, unexpired codes for that person.
-  Device sessions always see empty `devices` and `codes` lists.
+- `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined, ref).
+  A device's `ref` names the code it finished joining with. It is null for a device that joined by hand
+  or before accounts. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
+  unexpired code. Device sessions always see empty `devices` and `codes` lists.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
-- `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires` and a non-secret `ref`.
-  Match this reference when tracking a code. Another device can join with a different code.
-  Expiry also removes a reference: compare `now` with `expires` before calling a missing one used. Only the one-use code authorizes enrollment. In a device
+- `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
+  non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
+  used, expired or failed on the way. Count down from `left`, not by the visitor's clock.
+  Only the one-use code authorizes enrollment. In a device
   session this atomically ends the session and clears the cookie on success.
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.

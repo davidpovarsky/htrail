@@ -1,12 +1,11 @@
 """Pureline accounts. Only family operations need the device registry attached."""
-import hashlib
 import secrets
 import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
 from provider import SECRET
-from registry import Refused, check_capacity, clean_name, digest, issue_code
+from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code
 
 LOGIN_SECONDS = 600
 DEVICE_SECONDS = 600
@@ -39,26 +38,22 @@ def create_account(db, provider, subject, now):
     return account, customer
 
 
-def code_ref(stored):
-    return hashlib.sha256(b"join-ref" + stored).hexdigest()[:20]
-
-
 def family(db, customer, device_session, now):
     if device_session:
         rows = db.execute("SELECT id,name,level FROM people WHERE customer=? ORDER BY id", (customer,))
-        return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows], "now": now}
+        return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows]}
     people = {}
-    for person, name, level, device, label, platform, joined in db.execute(
-            "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created FROM people p"
-            " LEFT JOIN devices d ON d.person=p.id WHERE p.customer=? ORDER BY p.id,d.id", (customer,)):
+    for person, name, level, device, label, platform, joined, ref in db.execute(
+            "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created,j.ref FROM people p"
+            " LEFT JOIN devices d ON d.person=p.id LEFT JOIN joined j ON j.device=d.id WHERE p.customer=? ORDER BY p.id,d.id", (customer,)):
         row = people.setdefault(person, dict(id=person, name=name, level=level, devices=[], codes=[]))
         if device is not None:
-            row["devices"].append(dict(id=device, name=label, platform=platform, joined=joined))
-    for person, stored in db.execute(
-            "SELECT person,code FROM codes JOIN people ON people.id=codes.person"
+            row["devices"].append(dict(id=device, name=label, platform=platform, joined=joined, ref=ref))
+    for person, stored, expires in db.execute(
+            "SELECT person,code,expires FROM codes JOIN people ON people.id=codes.person"
             " WHERE customer=? AND expires>? ORDER BY codes.rowid", (customer, now)):
-        people[person]["codes"].append(code_ref(stored))
-    return {"people": list(people.values()), "now": now}
+        people[person]["codes"].append(dict(ref=code_ref(stored), left=expires - now))
+    return {"people": list(people.values())}
 
 
 class Accounts:
@@ -70,7 +65,7 @@ class Accounts:
             self.path.touch(mode=0o600)
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript(SCHEMA)
-        registry.account_limits = True
+        registry.follow_accounts()
 
     @contextmanager
     def transaction(self, *, attach=False, read=False):
@@ -150,7 +145,7 @@ class Accounts:
                     raise Refused("not_found")
                 check_capacity(db, customer, devices=1)
                 result = issue_code(db, value, now)
-                result["ref"] = code_ref(digest(result["code"]))
+                result |= dict(ref=code_ref(digest(result["code"])), left=result["expires"] - now)
                 if device_session:
                     db.execute("DELETE FROM sessions WHERE token=?", (digest(token),))
                 return result, bool(device_session)
