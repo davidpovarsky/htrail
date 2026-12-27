@@ -253,3 +253,70 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
 - **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Pureline.swift`, two lines in
   `HTTrailiOSApp`.
+
+## 2026-12-26: Release v15 is live: what is judged in SVG files, and Windows Update passes unopened
+
+- **Live** since 18:20 UTC as `20261225-v15-pages`. Going back needs `20261225-v14-accuracy` and its engine app; the device
+  entrance still runs from `20261225-v13-devices`.
+- **SVG:** every icon of a collection is drawn side by side and judged, and white parts are drawn on grey. Before, a
+  collection inside `<defs>` was judged as a blank picture and let through. A file with blend modes is shown as the drawing
+  that was judged, because our renderer ignores blending.
+- **Windows Update:** 11 exact addresses pass unopened. Microsoft pins them, so Windows accepts no certificate of ours.
+- **Rejected:** trusting Microsoft's private root on the server (Windows would still refuse us); opening whole Microsoft
+  domains (pages and store pictures live there too); letting fonts and scripts skip the image check by what the request
+  says about itself (an app can write anything there). They got places of their own to be read in instead.
+
+## 2026-12-26: The proxy's Python environment is replaced, never changed in place
+
+- **Live** since 18:43 UTC: `/srv/pureline-poc/.venv-20261226`, which differs from `.venv` only in Brotli 1.2.1. The old
+  decoder could be made to write outside its buffer by any website (CVE-2026-111497).
+- `switch_environment.py` changes the path in the service, restarts only the proxy, and goes back by itself if a check fails.
+- mitmproxy 12.2.3 declares Brotli <=1.2.0 but works with 1.2.1. An ordinary reinstall would bring the old decoder back;
+  the `brotli_decoder` test then fails.
+- **Rejected for this urgent fix:** mitmproxy 12.3.2, which asks for 1.2.1 itself, because it changes far more than the decoder.
+
+## 2026-12-26: Release v16 is live: Pillow 13, and Windows' numbered update servers
+
+- **Live** since 20:06 UTC as `20261226-v16-updates`, with the engine app `pureline-siglip2-private-t4-updates-20261226`.
+  Going back needs `20261225-v15-pages`, its engine app, `.venv-20261226` and `video-gate/venv-1`.
+- **Pillow 13** in the proxy, the video service and the engine, which opens every picture itself. It decodes the same, but
+  shrinks pictures very slightly differently: of 2,148 pictures 3 decisions changed, all from shown to blurred.
+- The engine's library list is `server/pureline-siglip2/requirements-gpu.lock`; before, it was only on the server.
+- **Windows Update** also uses numbered servers (`tas02`). Everything under `cws.update.microsoft.com` and
+  `sls.update.microsoft.com` passes unopened, and the known ones are also named, so that their addresses are ready in advance.
+- **Rejected:** a family rule alone, because the first connection to a name nobody looked up before fails.
+- The engine sleeps after 45 seconds without pictures and needs about 10 seconds to wake up. Not changed here.
+
+## 2026-12-26: Choices for apps that cannot be filtered (not live)
+
+- A family manager can set a person's choice locally. Otherwise each device can decide only for itself. Keep the
+  device value underneath the person's setting so that removing the latter restores it. The proxy reads levels and
+  choices together, keeps the last complete snapshot on error and disconnects devices whose effective policy changed.
+- Assign exact reviewed rules to one app each. A suffix reference (`*.example.org`) includes the domain itself, but a
+  more specific policy entry decides separately. Stream references can cover a whole stream or individual mail hosts.
+  Shared sign-in, operating system services and infrastructure keep their existing policy.
+- **Rejected** a device token that can change the whole family, a global compatibility toggle, and inferring app
+  identity from a shared IP. None separates people and programs safely. Refusing all traffic at an adaptive host
+  would also take away its filtered website. Opening without a DNS match would trust a name supplied by the client.
+  On a shared raw address and port the protocol cannot tell providers apart, so an explicit block wins.
+
+## 2026-12-27: Owner decision on apps awaiting a choice (not live)
+
+- Store the default per device at enrollment. Only a client that sends `"app_choices": true` can offer the user
+  a way to open an app, so only those enrollments start with `block`. Existing devices, older clients and imported
+  WireGuard connections keep the previous routing. System entries are outside this default.
+- Resolve the person's choice first, then the device's choice, then its default. Keep an unanswered choice null
+  in the API. Clearing a device choice restores its own default. A failed read preserves the last complete snapshot.
+  Without a trusted snapshot the proxy refuses registry devices.
+- **Rejected** a date cutoff, which cannot identify a capable client, and a default shared by a whole person,
+  whose devices can have different versions. Saving a block for every app would hide which choices are still pending.
+
+## 2026-12-27: Keep the app API in step with enforcement (not live)
+
+- Release the proxy, then enrollment, then the two public routes. Reverse that order on rollback.
+  [Release checks and rollback](../server/pureline-devices/README.md#releasing-app-choices) require a matching
+  runtime manifest and a working choice reader. A healthy v16 proxy alone cannot enforce these settings.
+- Exclude shared sign-in endpoints even when an app has no other eligible host. For mail, remember old addresses
+  only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
+- **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
+  rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.

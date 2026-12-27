@@ -146,7 +146,8 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             apply_replacement(response, body, content_type, reason=error.reason)
             self._count("image_pipeline_failure")
             return
-        if response.status_code in (200, 206):
+        status = response.status_code
+        if status in (200, 206) or status >= 400:
             if mime in MIME_ALIASES:
                 response.headers["content-type"] = MIME_ALIASES[mime]
                 self._count("image_mime_corrected")
@@ -159,7 +160,15 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
             self._count("origin_http_5xx")
         elif response.status_code >= 400:
             self._count("origin_http_4xx")
+        # A browser shows a picture that arrives with an error status, but the pinned rules skip
+        # it, so it went through unjudged. Judge it like any other and give the status back.
+        judged_error = (status >= 400 and bool(content)
+                        and self._mime_type(response).startswith("image/"))
+        if judged_error:
+            response.status_code = 200
         await super().response(flow, inspected_content=content)
+        if judged_error and response.headers.get("x-local-image-filter") != "replace":
+            response.status_code = status
         action = response.headers.get("x-local-image-filter", "")
         if action in {"allow", "blur", "replace"}:
             self._count(f"image_{action}")

@@ -8,7 +8,7 @@ modify policy automatically. The Cloudflare "Do Not Inspect" snapshot is reviewe
 ships inside the release and can only add adaptive entries: such a host is still
 inspected until this device's own app rejects the certificate.
 """
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 import ipaddress
@@ -26,16 +26,41 @@ HOST_RE = re.compile(
 )
 SERVICE_ID_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?\Z")
 MODES = frozenset(("opaque", "adaptive", "inspect", "deny"))
+SYSTEM_SERVICES = frozenset((
+    "apple-app-install", "apple-system-pinning", "apple-private-root", "apple-private-relay",
+    "windows-update-private-root", "microsoft-sign-in", "google-app-backends",
+))
+# Shared sign-in and infrastructure also occur inside otherwise selectable services.
+SYSTEM_ENTRIES = frozenset((
+    "auth.openai.com", "auth0.openai.com", "setup.auth.openai.com", "*.login.gov.il",
+    "login5.spotify.com", "accounts.spotify.com", "identity.bitwarden.com", "ims-na1.adobelogin.com",
+    "login.tailscale.com", "graph.facebook.com", "api.x.com", "api.twitter.com", "api.amazon.com",
+    "api.ebay.com", "api.dropboxapi.com", "app.asana.com", "*.api-m.paypal.com", "*.accounts.logme.in",
+    "*.cdn.auth0.com", "api.stripe.com", "js.stripe.com", "challenges.cloudflare.com",
+))
+# The -pa rules also serve unrelated Google apps. Only these reviewed backends
+# inherit a Gemini block. An explicit open must never grant them passthrough.
+GEMINI_BACKENDS = frozenset(
+    f"{label}.{parent}" for label in ("robinfrontend-pa", "proactivebackend-pa")
+    for parent in ("googleapis.com", "clients6.google.com")
+)
 # A silent disconnect is weaker evidence than a TLS alert (browsers also drop
-# spare connections), so it needs more repeats and no earlier success.
+# spare connections), so it needs more repeats.
 DISCONNECT = "client_disconnected"
 FAILURES_REQUIRED = {"unknown_ca": 2, "certificate_rejected": 2, DISCONNECT: 3}
+# A browser that opened the same address earlier used to block an app's silent refusals for a
+# day (Gemini never connected). This many in a row, with no success between, count anyway.
+DISCONNECTS_AFTER_SUCCESS = 5
 MAX_HOSTS = 1024
 MAX_SERVICES = 64
 MAX_POLICY_BYTES = 131072
 MAX_CACHE = 512
 MAX_OBSERVED = 1024
 MAX_ADDRESSES = 32
+MAX_MAIL_HISTORY = 8192
+MAX_MAIL_OVERFLOW = 1024
+MAIL_OVERFLOW_BUCKETS = 1024
+MAIL_HISTORY_TTL = 86400
 MAX_RESOLVE_QUEUE = 64
 FAIL_WINDOW = 120
 # A day, so a pinned app does not have to fail again after every short pause.
@@ -74,6 +99,16 @@ def host_name(value):
     return name
 
 
+def company(host):
+    """Coarse on purpose: enough to see whose app is refused, not what was visited."""
+    end = ".".join(host.split(".")[-2:])
+    if end in ("apple.com", "icloud.com", "icloud-content.com", "mzstatic.com", "cdn-apple.com", "apple-cloudkit.com"):
+        return "apple"
+    if end in ("google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "youtube.com"):
+        return "google"
+    return "other"
+
+
 def public_ip(value):
     try:
         ip = ipaddress.ip_address(value)
@@ -84,6 +119,7 @@ def public_ip(value):
 
 @dataclass(frozen=True)
 class Stream:
+    id: str
     kind: str
     ports: frozenset
     hosts: frozenset = frozenset()
@@ -101,20 +137,29 @@ class Policy:
     label_endings: dict = field(default_factory=dict)
     streams: tuple = ()
 
+    services: dict = field(default_factory=dict)
+    system_domains: frozenset = frozenset()
+    apps: dict = field(default_factory=dict)
+    owners: dict = field(default_factory=dict)
+
     def mode(self, host):
+        return self.match(host)[0]
+
+    def match(self, host):
+        """Return the mode and the exact reviewed entry that won."""
         name = host_name(host)
         if name in self.rules:
-            return self.rules[name]
+            return self.rules[name], name
         label, _, parent = name.partition(".")
         ending = self.label_endings.get(parent)
         if ending and label.endswith(ending) and label != ending:
-            return "adaptive"
+            return "adaptive", "*" + ending + "." + parent
         # The most specific reviewed suffix wins, on whole labels only.
         while name:
             if name in self.suffixes:
-                return self.suffixes[name]
+                return self.suffixes[name], "*." + name
             name = name.partition(".")[2]
-        return "inspect"
+        return "inspect", None
 
     @property
     def route_hosts(self):
@@ -127,6 +172,12 @@ class Policy:
     @property
     def dns_hosts(self):
         return self.stream_hosts | {h for h, m in self.rules.items() if m in {"opaque", "adaptive"}}
+
+    def names_exactly(self, host):
+        """One reviewed app address, not a whole family that may also carry pictures."""
+        label, _, parent = host.partition(".")
+        ending = self.label_endings.get(parent)
+        return host in self.rules or bool(ending and label.endswith(ending) and label != ending)
 
     def needs_address(self, host):
         return self.mode(host) in ("opaque", "adaptive") or host in self.stream_hosts
@@ -156,14 +207,15 @@ def parse_streams(rows):
         kind = row.get("kind") if isinstance(row, dict) else None
         ports, hosts, nets = (row.get(k, []) for k in ("ports", "hosts", "networks")) if kind in STREAM_PORTS else ((), (), ())
         if (not ports or not set(ports) <= STREAM_PORTS[kind] or not (hosts or nets)
-                or not SERVICE_ID_RE.fullmatch(str(row.get("id")))
+                or not isinstance(row.get("id"), str) or not SERVICE_ID_RE.fullmatch(row["id"])
+                or any(s.id == row["id"] for s in streams)
                 or any(not h or host_name(h) != h for h in hosts)):
             raise ValueError("invalid stream")
         nets = tuple(ipaddress.ip_network(n) for n in nets)
         # Only a service's own published ranges, never a large part of the internet.
         if any(not n.is_global or n.prefixlen < (20 if n.version == 4 else 32) for n in nets):
             raise ValueError("stream network too wide")
-        streams.append(Stream(kind, frozenset(ports), frozenset(hosts), nets))
+        streams.append(Stream(row["id"], kind, frozenset(ports), frozenset(hosts), nets))
     return tuple(streams)
 
 
@@ -180,14 +232,14 @@ def parse_policy(data):
     suffixes = {}
     label_endings = {}
     seen_services = []
-    seen_service_set = set()
+    services = {}
     for group in groups:
         if not isinstance(group, dict):
             raise ValueError("invalid service")
         sid = group.get("id")
-        if not isinstance(sid, str) or not SERVICE_ID_RE.fullmatch(sid) or sid in seen_service_set:
+        if not isinstance(sid, str) or not SERVICE_ID_RE.fullmatch(sid) or sid in services:
             raise ValueError("unique valid service id required")
-        seen_service_set.add(sid)
+        services[sid] = []
         seen_services.append(sid)
         group_rules = group.get("rules")
         if not isinstance(group_rules, list) or not group_rules:
@@ -198,6 +250,7 @@ def parse_policy(data):
             if "suffix" in row:
                 if data["schema"] < 3 or "host" in row or row["suffix"] in suffixes:
                     raise ValueError("unique schema 3 suffix required")
+                services[sid].append("*." + row["suffix"])
                 suffixes[suffix_name(row["suffix"])] = row["mode"]
                 continue
             if "label_ending" in row:
@@ -207,11 +260,13 @@ def parse_policy(data):
                         or not isinstance(ending, str) or not re.fullmatch(r"-[a-z0-9]{2,16}", ending)
                         or not parent or host_name(parent) != parent or parent in label_endings):
                     raise ValueError("unique schema 4 adaptive label ending required")
+                services[sid].append("*" + ending + "." + parent)
                 label_endings[parent] = ending
                 continue
             h = row.get("host")
             if not h or host_name(h) != h or h in rules:
                 raise ValueError("exact unique hostname required")
+            services[sid].append(h)
             rules[h] = row["mode"]
     if "streams" in data and data["schema"] < 5:
         raise ValueError("schema 5 streams required")
@@ -219,7 +274,7 @@ def parse_policy(data):
     if len(rules) + len(suffixes) + sum(len(s.hosts) for s in streams) > MAX_HOSTS:
         raise ValueError("too many hosts")
     return Policy(data["revision"], rules, source=source.strip(),
-                  service_ids=tuple(seen_services), suffixes=suffixes,
+                  service_ids=tuple(seen_services), services=services, suffixes=suffixes,
                   label_endings=label_endings, streams=streams)
 
 
@@ -228,22 +283,72 @@ def merge_catalog(policy, data):
     if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("apps"), list):
         raise ValueError("invalid compatibility catalog")
     suffixes = dict(policy.suffixes)
+    system_domains = set(policy.system_domains)
     for app in data["apps"]:
         if not isinstance(app, dict) or type(app.get("id")) is not int or not app.get("domains"):
             raise ValueError("invalid catalog application")
         for domain in app["domains"]:
             suffix_name(domain)
+            if app["id"] in (657, 683, 735, 742):  # Apple, Okta, Duo, Stripe
+                system_domains.add(domain)
             # The curated file wins, so the catalog cannot loosen or tighten it.
             if policy.mode(domain) == "inspect":
                 suffixes.setdefault(domain, "adaptive")
     if len(policy.rules) + len(suffixes) > MAX_HOSTS:
         raise ValueError("too many hosts")
-    return replace(policy, suffixes=suffixes)
+    return replace(policy, suffixes=suffixes, system_domains=frozenset(system_domains))
 
 
-def read_policy(path, root_owned=False, catalog=None):
+def with_apps(policy, rows):
+    """Expand references once. A routing entry has at most one owner."""
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("app list required")
+    entries = set(policy.rules) | {"*." + h for h in policy.suffixes}
+    entries.update("*" + ending + "." + parent for parent, ending in policy.label_endings.items())
+    reserved = {key for service in SYSTEM_SERVICES for key in policy.services.get(service, ())}
+    reserved.update(set(policy.services.get("google-gemini", ())) - {"gemini.google.com"})
+    reserved.update(SYSTEM_ENTRIES)
+    reserved.update(policy.system_domains)
+    reserved.update("*." + domain for domain in policy.system_domains)
+    streams = {s.id: ["stream:" + s.id, *("host:" + h for h in s.hosts)] for s in policy.streams}
+    sources = {"services": policy.services, "streams": streams,
+               "entries": {e: [e] for e in entries},
+               "stream_hosts": {h: ["host:" + h] for h in policy.stream_hosts}}
+    apps, owners = {}, {}
+    for row in rows:
+        if not isinstance(row, dict) or row.keys() - sources.keys() - {"id", "name", "group", "ios", "android"}:
+            raise ValueError("invalid app")
+        app, names = row.get("id"), row.get("name")
+        if (not isinstance(app, str) or not SERVICE_ID_RE.fullmatch(app) or app in apps or app in SYSTEM_SERVICES
+                or not isinstance(names, dict) or not isinstance(row.get("group"), str)
+                or not SERVICE_ID_RE.fullmatch(row["group"])
+                or any(not isinstance(names.get(k), str) or not names[k].strip() for k in ("he", "en"))):
+            raise ValueError("invalid or duplicate app")
+        apps[app] = {k: v for k, v in row.items() if k not in sources}
+        if not row.keys() & sources.keys():
+            raise ValueError("app references required")
+        for kind in row.keys() & (sources.keys() | {"ios", "android"}):
+            refs = row[kind]
+            if not isinstance(refs, list) or not refs or any(not isinstance(r, str) or not r for r in refs):
+                raise ValueError("invalid app references")
+            for ref in refs:
+                keys = sources[kind].get(ref) if kind in sources else [kind + ":" + ref]
+                if not keys:
+                    raise ValueError(f"unknown {kind} reference: {ref}")
+                for key in keys:
+                    if key in reserved:
+                        raise ValueError(f"system entry cannot belong to an app: {key}")
+                    if key in owners:
+                        raise ValueError(f"duplicate app reference: {key}")
+                    owners[key] = app
+    return replace(policy, apps=apps, owners=owners)
+
+
+def read_policy(path, root_owned=False, catalog=None, apps=None):
     policy = parse_policy(read_json(path, root_owned))
-    return policy if catalog is None else merge_catalog(policy, read_json(catalog, root_owned))
+    if catalog is not None:
+        policy = merge_catalog(policy, read_json(catalog, root_owned))
+    return policy if apps is None else with_apps(policy, read_json(apps, root_owned))
 
 
 def read_json(path, root_owned=False):
@@ -269,19 +374,26 @@ def read_json(path, root_owned=False):
 
 
 class TLSCompatibility:
-    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None):
+    def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None, apps=None):
         self.config_path = Path(config)
         self.catalog_path = Path(catalog) if catalog else None
+        self.apps_path = apps
         self.clock = clock
         self.resolve = resolver or self.system_resolve
-        self.policy = read_policy(self.config_path, root_owned=root_owned, catalog=self.catalog_path)
+        self.policy = read_policy(self.config_path, root_owned=root_owned, catalog=self.catalog_path, apps=self.apps_path)
         self.previous_policy = None
         self.lock = threading.RLock()
         self.addresses = {}
         self.pending = OrderedDict()
         self.cache = OrderedDict()
         self.succeeded = OrderedDict()
+        # Why refusals did not open an address: fixed reasons and a company, never a host name.
+        self.refusals = Counter()
+        self.last_refusal = None
         self.observed = OrderedDict()
+        self.mail_history = {}
+        self.mail_overflow = {}
+        self.mail_buckets = {}
         self.resolve_queue = OrderedDict()
         self.stop_event = threading.Event()
         self.wakeup = threading.Event()
@@ -296,6 +408,48 @@ class TLSCompatibility:
     def patterns(self):
         return self.policy.patterns
 
+    def remember_mail(self, answers, now):
+        """Keep negative evidence only. History must never authorize a connection."""
+        hosts = {h for s in self.policy.streams if s.kind == "mail" for h in s.hosts}
+        if not hosts.intersection(answers):
+            return
+        # Check old bindings before adding the incoming ones. A gap after 24 hours
+        # ends an association, but continuously shared addresses stay protected.
+        live = {ip for source in (self.addresses, self.observed) for host in hosts
+                if (binding := source.get(host)) and binding[0] > now for ip in binding[1]}
+        self.expire_mail(self.mail_history, live, now)
+        self.expire_mail(self.mail_overflow, live, now)
+        if self.mail_buckets:
+            untracked = live.difference(self.mail_history, self.mail_overflow)
+            self.expire_mail(self.mail_buckets, {hash(ip) % MAIL_OVERFLOW_BUCKETS for ip in untracked}, now)
+        while self.mail_overflow and len(self.mail_history) < MAX_MAIL_HISTORY:
+            ip, names = self.mail_overflow.popitem()
+            self.mail_history[ip] = names
+        for host in hosts.intersection(answers):
+            for ip in answers[host]:
+                names = self.mail_history.get(ip) or self.mail_overflow.get(ip)
+                if names is None:
+                    # Beyond both exact limits, keep bounded negative evidence. Colliding
+                    # untracked IPs can deny each other until a gap, never grant access.
+                    bucket = hash(ip) % MAIL_OVERFLOW_BUCKETS
+                    if len(self.mail_history) < MAX_MAIL_HISTORY:
+                        self.mail_history[ip] = names = self.mail_buckets.get(bucket, {}).copy()
+                    elif len(self.mail_overflow) < MAX_MAIL_OVERFLOW:
+                        self.mail_overflow[ip] = names = self.mail_buckets.get(bucket, {}).copy()
+                    else:
+                        names = self.mail_buckets.setdefault(bucket, {})
+                names[host] = now + MAIL_HISTORY_TTL
+
+    @staticmethod
+    def expire_mail(history, live, now):
+        for key, names in list(history.items()):
+            if key not in live:
+                for name in list(names):
+                    if names[name] <= now:
+                        del names[name]
+                if not names:
+                    del history[key]
+
     def observe(self, host, addresses):
         """Remember a server-side DNS answer for a listed name (memory only)."""
         host = host_name(host)
@@ -304,6 +458,7 @@ class TLSCompatibility:
             if not ips or not self.policy.needs_address(host):
                 return False
             now = self.clock()
+            self.remember_mail({host: ips}, now)
             expires, known = self.observed.pop(host, (0, ()))
             # CDNs rotate answers: keep the recent ones too, newest first.
             merged = dict.fromkeys(ips + (list(known) if expires > now else []))
@@ -357,6 +512,7 @@ class TLSCompatibility:
             if policy is not self.policy:
                 return
             now = self.clock()
+            self.remember_mail({h: ips for h, (_, ips) in fresh.items()}, now)
             # Keep a bounded previous public DNS answer through brief resolver outages.
             prior = {h: v for h, v in self.addresses.items() if h in policy.dns_hosts and v[0] > now}
             prior.update(fresh)
@@ -403,7 +559,7 @@ class TLSCompatibility:
 
     def reload_from_file(self, path=None, root_owned=True):
         """Reload a reviewed local policy file. Never accepts unverified external sources."""
-        new_policy = read_policy(path or self.config_path, root_owned=root_owned, catalog=self.catalog_path)
+        new_policy = read_policy(path or self.config_path, root_owned=root_owned, catalog=self.catalog_path, apps=self.apps_path)
         return self.install(new_policy)
 
     def rollback(self):
@@ -475,29 +631,66 @@ class TLSCompatibility:
         except (ValueError, TypeError, AttributeError, IndexError):
             return None
 
-    def stream_allowed(self, context, kind):
-        """True only for a reviewed service's own address and port."""
+    def choice(self, context, entry):
+        app = self.policy.owners.get(entry)
+        if app is None:
+            return None  # System and shared entries never inherit the app default.
+        choices = getattr(context.client, "pureline_app_choices", {})
+        default = "block" if getattr(context.client, "pureline_block_undecided", False) else None
+        return choices.get(app, default)
+
+    def tls_choice(self, context, host, entry):
+        if host in GEMINI_BACKENDS and self.choice(context, "gemini.google.com") == "block":
+            return "block"
+        return self.choice(context, entry)
+
+    def stream_decision(self, context, kind):
+        """A raw stream has no hostname. On a shared address a block must win."""
         try:
             address = context.server.address
             if context.client.transport_protocol != "tcp" or not address:
-                return False
+                return None
             ip = public_ip(address[0])
+            if ip is None:
+                return None
+            result = None
             with self.lock:
-                return ip is not None and any(
-                    s.kind == kind and address[1] in s.ports
-                    and (any(ip in n for n in s.networks)
-                         or any(ip in self.bound_addresses(h) for h in s.hosts))
-                    for s in self.policy.streams)
+                for stream in self.policy.streams:
+                    if stream.kind != kind or address[1] not in stream.ports:
+                        continue
+                    if kind == "mail":
+                        names = self.mail_history.get(ip) or self.mail_overflow.get(ip)
+                        if names is None:
+                            names = self.mail_buckets.get(hash(ip) % MAIL_OVERFLOW_BUCKETS, {})
+                        for host in stream.hosts.intersection(names):
+                            if self.choice(context, "host:" + host) == "block":
+                                return "deny"
+                    if any(ip in n for n in stream.networks):
+                        if self.choice(context, "stream:" + stream.id) == "block":
+                            return "deny"
+                        result = "pass"
+                    for host in stream.hosts:
+                        if ip in self.bound_addresses(host):
+                            if self.choice(context, "host:" + host) == "block":
+                                return "deny"
+                            result = "pass"
+            return result
         except (AttributeError, IndexError, TypeError):
-            return False
+            return None
+
+    def stream_allowed(self, context, kind):
+        return self.stream_decision(context, kind) == "pass"
 
     def decision(self, context, host):
         with self.lock:
-            mode = self.policy.mode(host)
+            mode, entry = self.policy.match(host)
             if mode == "deny":
                 return "deny"
             if mode == "inspect":
                 return "inspect"
+            choice = self.tls_choice(context, host, entry)
+            if choice == "block":
+                return "deny" if mode == "opaque" else "inspect"
             key = self.target_key(context, host)
             if key is None:
                 self.request_resolve(host)
@@ -506,13 +699,21 @@ class TLSCompatibility:
                 return "deny" if mode == "opaque" else "inspect"
             if mode == "opaque":
                 return "opaque"
+            if choice == "open":
+                return "adaptive_opaque"
             self.prune()
             if key in self.cache:
                 self.cache.move_to_end(key)
                 return "adaptive_opaque"
             return "inspect"
 
+    def refused(self, reason):
+        self.last_refusal = reason
+        self.refusals[reason] += 1
+        return False
+
     def failure(self, data, category):
+        self.last_refusal = None
         # Only downstream certificate rejections, never timeouts or upstream errors.
         if category not in FAILURES_REQUIRED:
             return False
@@ -521,16 +722,22 @@ class TLSCompatibility:
             return False
         host = host_name(getattr(conn, "sni", None))
         with self.lock:
-            if self.policy.mode(host) != "adaptive":
-                return False
+            mode, entry = self.policy.match(host)
+            if mode != "adaptive":
+                return self.refused("refusal_unlisted_" + company(host))
+            if self.tls_choice(context, host, entry) is not None:
+                return self.refused("refusal_app_choice")
             key = self.target_key(context, host)
             if key is None:
-                return False
+                return self.refused("refusal_address_unknown")
             self.prune()
             if key in self.cache:
                 return False
+            required = FAILURES_REQUIRED[category]
             if category == DISCONNECT and key in self.succeeded:
-                return False
+                if not self.policy.names_exactly(host):
+                    return self.refused("refusal_after_success")
+                required = DISCONNECTS_AFTER_SUCCESS
             now = self.clock()
             cid = str(getattr(conn, "id", ""))
             if not cid:
@@ -539,7 +746,7 @@ class TLSCompatibility:
             if cid in ids:
                 return False
             ids = ids + (cid,)
-            if len(ids) >= FAILURES_REQUIRED[category]:
+            if len(ids) >= required:
                 self.pending.pop(key, None)
                 self.cache[key] = now + CACHE_TTL
                 self.cache.move_to_end(key)
@@ -550,7 +757,7 @@ class TLSCompatibility:
             self.pending.move_to_end(key)
             while len(self.pending) > MAX_CACHE:
                 self.pending.popitem(last=False)
-            return False
+            return self.refused("refusal_waiting_for_more")
 
     def successful_inspection(self, data):
         conn, context = data.conn, data.context
@@ -568,9 +775,11 @@ class TLSCompatibility:
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "tls-compatibility.json"
     catalog = target.parent / "cloudflare-do-not-inspect.json"
-    pol = read_policy(target, catalog=catalog if catalog.exists() else None)
+    apps = target.parent / "unfiltered-apps.json"
+    pol = read_policy(target, catalog=catalog if catalog.exists() else None, apps=apps if len(sys.argv) == 1 else None)
     print(json.dumps({
         "valid": True,
+        "apps": len(pol.apps),
         "revision": pol.revision,
         "services": list(pol.service_ids),
         "counts": pol.counts,

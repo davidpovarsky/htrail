@@ -16,7 +16,7 @@ from mitmproxy.proxy.mode_specs import WireGuardMode, RegularMode
 
 HOST = "192.0.2.2"
 PATH = "/.well-known/pureline/health"
-PATTERN = re.compile(re.escape(PATH) + r"\?nonce=([0-9a-f]{32})\Z")
+PATTERN = re.compile(re.escape(PATH) + r"\?nonce=([0-9a-f]{32})(&choices=1)?\Z")
 
 
 def allowed_mode(client):
@@ -54,9 +54,17 @@ def relay_ready():
         return False
 
 
-def compatibility_coverage():
+def choice_coverage(tls_compat):
+    devices = ctx.master.addons.get("purelinedevices")
+    choices = bool(tls_compat and tls_compat.policy.apps and devices and devices.refresh())
+    return {"app_choices": choices, "choices_loaded": choices and devices.levels.has_choices}
+
+
+def compatibility_coverage(*, choices_only=False):
     policy_addon = ctx.master.addons.get("purelinenetworkpolicy")
     tls_compat = getattr(policy_addon, "tls_compat", None)
+    if choices_only:
+        return choice_coverage(tls_compat)
     if tls_compat is None:
         return {
             "ipv4": "filtered",
@@ -69,6 +77,7 @@ def compatibility_coverage():
         }
     snap = tls_compat.snapshot()
     return {
+        **choice_coverage(tls_compat),
         "ipv4": "filtered",
         "ipv6": "unsupported",
         "tls_passthrough_hosts": snap["opaque"],
@@ -86,7 +95,9 @@ class PurelineHealth:
             return
         # Stop invalid requests at headers without buffering any request body.
         match = PATTERN.fullmatch(request.path) if len(request.path) <= 100 else None
+        choices_only = bool(match and match.group(2))
         valid = (allowed_mode(flow.client_conn) and request.port == 80 and request.scheme == "http"
+                 and (not choices_only or isinstance(flow.client_conn.proxy_mode, RegularMode))
                  and request.method == "GET" and match is not None
                  and request.headers.get("content-length", "0") == "0"
                  and "transfer-encoding" not in request.headers)
@@ -95,8 +106,14 @@ class PurelineHealth:
             return
         manifest = os.environ.get("PURELINE_RUNTIME_MANIFEST_ID", "")
         identity_valid = re.fullmatch(r"[0-9a-f]{64}", manifest) is not None
-        candidate = ctx.master.addons.get("purelineverifiedfilter")
-        ready = identity_valid and pool_ready(candidate) and await asyncio.to_thread(relay_ready)
+        # The loopback join service must be able to save a block during image relay recovery.
+        if choices_only:
+            coverage = compatibility_coverage(choices_only=True)
+            ready = identity_valid and coverage["choices_loaded"]
+        else:
+            candidate = ctx.master.addons.get("purelineverifiedfilter")
+            ready = identity_valid and pool_ready(candidate) and await asyncio.to_thread(relay_ready)
+            coverage = compatibility_coverage()
         # Coverage is a server capability, not a claim about a client's routes.
         # Client-side IPv6 containment is separately reported by the app.
         body = {
@@ -105,7 +122,7 @@ class PurelineHealth:
             "ready": bool(ready),
             "runtime_manifest": manifest if identity_valid else None,
             "timestamp": int(time.time()),
-            "coverage": compatibility_coverage(),
+            "coverage": coverage,
         }
         self._reply(flow, 200 if ready else 503, body)
 

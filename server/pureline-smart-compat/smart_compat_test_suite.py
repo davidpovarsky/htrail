@@ -1,4 +1,5 @@
 """Isolated unit, adaptive TLS, ChatGPT compatibility, and Modal proxy regression suite."""
+import asyncio
 import concurrent.futures
 import io
 import ipaddress
@@ -18,8 +19,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
 B = pathlib.Path("/srv/pureline-poc")
-R = B / "releases/20261225-v14-accuracy"
-OUT_DIR = B / "modal-client/v14-accuracy-20261225"
+# Environments are replaced, never changed in place, so that going back is only a path.
+VENV = pathlib.Path(os.environ.get("PURELINE_VENV", "/srv/pureline-poc/.venv-20261226b"))
+GATE = B / "video-gate/venv-2/bin/python"
+R = B / "releases/20261227-v18-choices"
+OUT_DIR = pathlib.Path(os.environ.get("PURELINE_TEST_OUT", B / "modal-client/v18-choices-20261227"))
 MANIFEST = json.loads((R / "runtime-manifest.json").read_text())["identity"]
 
 sys.path.insert(0, str(R))
@@ -50,9 +54,59 @@ def run_unit_tests():
     assert answered("replace", "image") == answered("replace", "empty", "/a.png") == b"PIXELS"
     results["scripts_never_get_png_for_svg"] = True
 
+    from downstream.http_input import image_response
+    from downstream.pureline_addon_v2 import PurelineRemoteFilter
+    from local_image_filter.domain.models import FilterAction
+    from local_image_filter.proxy.filters import ResponseEligibility
+
+    def handled(status, headers, body=b"\x89PNG\r\n\x1a\nrest"):
+        seen = []
+
+        class Filter(PurelineRemoteFilter):
+            async def inspect(self, content, mime, flow):
+                seen.append(mime)
+                return types.SimpleNamespace(decision=types.SimpleNamespace(action=FilterAction.BLUR), cache_hit=False,
+                                             replacement_bytes=b"BLURRED", replacement_mime_type="image/png", response={})
+        f = Filter()
+        f.runtime = types.SimpleNamespace(settings=types.SimpleNamespace(section=lambda name: {}))
+        f.eligibility = ResponseEligibility({"allowed_content_types": ["image/png"]})
+        f.semaphore = object()
+        flow = types.SimpleNamespace(request=types.SimpleNamespace(method="GET", headers={}, pretty_host="a.example"),
+                                     metadata={}, response=http.Response.make(status, body, headers))
+        picture = image_response(flow)
+        asyncio.run(f.response(flow))
+        return picture, seen, flow.response.status_code, flow.response.content
+    png = ["image/png"]
+    assert handled(301, {"location": "https://a.example/"}, b"")[:3] == (False, [], 301)
+    assert handled(301, {"content-type": "image/png"})[0]
+    assert handled(200, {"content-type": "image/png"}) == (True, png, 200, b"BLURRED")
+    assert handled(404, {"content-type": "image/png"}) == handled(404, {}) == (True, png, 404, b"BLURRED")
+    assert handled(404, {}, b"<html>") == (True, [], 404, b"<html>")
+    results["redirects_pass_and_error_pictures_are_judged"] = True
+
+    from downstream.pureline_addon_candidate import PurelineVerifiedFilter, TERMINAL_KEY
+
+    def when_full(status, headers, untyped_free=False):
+        f = PurelineVerifiedFilter()
+        f.bounds, f.pool = object(), types.SimpleNamespace(closed=False)
+        if not untyped_free:
+            f.untyped = {str(i) for i in range(24)}
+        for i in range(f.header_capacity):
+            assert f.admission.try_acquire(f"other{i}", f"client{i}")
+        flow = types.SimpleNamespace(id="page", client_conn=types.SimpleNamespace(id="me"), metadata={},
+                                     request=types.SimpleNamespace(method="GET", path="/", headers={"sec-fetch-dest": "document"}),
+                                     response=http.Response.make(status, b"", headers))
+        f.responseheaders(flow)
+        return flow.metadata.get(TERMINAL_KEY), flow.response.status_code, len(f.untyped)
+    assert when_full(301, {"location": "https://a.example/"}) == (None, 301, 24)
+    assert when_full(200, {"content-type": "image/png"}, True)[0] == "image-admission-full"
+    assert when_full(200, {"content-type": "application/octet-stream"}, True) == (None, 200, 1)
+    assert when_full(200, {"content-type": "application/octet-stream"})[0] == "image-admission-full"
+    results["a_full_queue_never_replaces_a_redirect"] = True
+
     # 1. Valid policy parse
     pol = tc.read_policy(R / "tls-compatibility.json")
-    assert pol.revision == 2026122501 and pol.counts["opaque"] == 46 and pol.counts["adaptive"] == 123
+    assert pol.revision == 2026122701 and pol.counts["opaque"] == 54 and pol.counts["adaptive"] == 125
     results["policy_parse"] = True
 
     # 2. Reject invalid schemas: wildcard, duplicate host, duplicate service id, missing source, IP host
@@ -172,6 +226,27 @@ def run_unit_tests():
     assert compat.decision(c3, "blocked.example.com") == "inspect"
     results["policy_reload_and_rollback"] = True
 
+    # Any site can send Brotli to this process, and decoders before 1.2.1 could be made to write
+    # outside their buffer (CVE-2026-111497). mitmproxy 12.2.3 still asks pip for 1.2.0, so
+    # an ordinary reinstall would quietly bring the old one back.
+    import brotli
+    from downstream.http_input import BoundedContentError, _brotli_decode
+    assert tuple(map(int, brotli.__version__.split(".")[:3])) >= (1, 2, 1), brotli.__version__
+    # Pillow before 13 has several known ways to write outside its memory from a crafted picture.
+    import PIL
+    gate = subprocess.check_output([str(GATE), "-c", "import PIL;print(PIL.__version__)"], text=True)
+    assert all(int(v.split(".")[0]) >= 13 for v in (PIL.__version__, gate)), (PIL.__version__, gate)
+    picture = secrets.token_bytes(200_000) + bytes(400_000)
+    packed = brotli.compress(picture, quality=5)
+    assert _brotli_decode(packed, 1_000_000) == picture
+    for bad, limit in ((packed[:-9], 1_000_000), (packed, 500_000)):
+        try:
+            _brotli_decode(bad, limit)
+        except BoundedContentError:
+            continue
+        raise AssertionError("a cut or oversized picture was accepted")
+    results["libraries_that_open_foreign_data"] = True
+
     return results
 
 
@@ -265,7 +340,7 @@ def run_staging_integration(mode="staging"):
                 OUT_DIR.mkdir(parents=True, exist_ok=True)
                 log_f = (OUT_DIR / "staging-proxy.log").open("w")
                 args = [
-                    str(B / ".venv/bin/mitmdump"),
+                    str(VENV / "bin/mitmdump"),
                     "--mode", f"regular@127.0.0.1:{proxy}",
                     "--set", "confdir=" + str(d / "certs"),
                     "--set", "local_image_filter_config=" + str(conf),
@@ -280,7 +355,7 @@ def run_staging_integration(mode="staging"):
                     args += ["-s", str(R / addon)]
                 # The same video service as in production, on a port of its own.
                 env["PURELINE_VIDEO_PORT"] = str(free_port())
-                gate = subprocess.Popen([str(B / "video-gate/venv-1/bin/python"), "-B", str(R / "gateway.py")],
+                gate = subprocess.Popen([str(GATE), "-B", str(R / "gateway.py")],
                                         env=env, stdout=log_f, stderr=subprocess.STDOUT)
                 proc = subprocess.Popen(args, env=env, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True)
                 ca = d / "certs/mitmproxy-ca-cert.pem"
@@ -304,7 +379,7 @@ def run_staging_integration(mode="staging"):
             cov = health_before["coverage"]
             full = tc.read_policy(R / "tls-compatibility.json", catalog=R / "cloudflare-do-not-inspect.json").counts
             assert cov["tls_passthrough_hosts"] == full["opaque"] and cov["tls_adaptive_hosts"] == full["adaptive"]
-            assert cov["tls_policy_revision"] == 2026122501 and cov["opaque_content_inspection"] is False
+            assert cov["tls_policy_revision"] == 2026122701 and cov["opaque_content_inspection"] is False
 
             # A. ChatGPT core opaque hosts (system CA, NO Pureline CA!)
             core_hosts = [
@@ -470,7 +545,9 @@ def run_staging_integration(mode="staging"):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "staging"
+    assert pathlib.Path(sys.prefix) == VENV, "run this with the Python of the environment it tests"
     out = {"unit": run_unit_tests(), "integration": run_staging_integration(mode)}
+    out["environment"] = sys.prefix
     out["passed"] = all(out["unit"].values()) and out["integration"]["passed"]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{mode}-receipt.json").write_text(json.dumps(out, indent=2) + "\n")

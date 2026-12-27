@@ -1,10 +1,10 @@
 # BEGIN PURELINE DEVICE JOIN
 # Joining needs a one-time code, reading or leaving needs the device's own token.
-# Only these two paths are public; the service itself listens on loopback.
+# Only device operations and the two app routes reach the loopback service.
 pureline-130-110-238-163.nip.io {
 	header X-Robots-Tag "noindex, nofollow"
 	header Strict-Transport-Security "max-age=31536000"
-	@device path /v1/enroll /v1/device
+	@device expression path('/v1/enroll', '/v1/device') || (method('GET') && path('/v1/apps')) || (method('PUT') && path_regexp('app', '^/v1/apps/[a-z0-9][a-z0-9-]*$'))
 	handle @device {
 		request_body {
 			max_size 4KB
