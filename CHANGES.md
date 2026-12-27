@@ -15,6 +15,7 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   gate saw a file without pictures.
 - **Read again** the table of a QuickTime movie is not kept. Every jump reads the header anew, a few small reads as
   before, because another file may have taken the address. A length that changes during one jump is refused.
+- **Must not break** a fragmented QuickTime movie is never taken for the header of a stream in the same folder.
 - **Now refused** QuickTime movies the gate can't filter, which used to pass unchecked: ProRes HQ, Motion JPEG, PNG,
   JPEG 2000, Animation, uncompressed, and movies with two video tracks.
 - **Must not break** sound, timecode and allowed pictures stay byte for byte.

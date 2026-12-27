@@ -218,6 +218,23 @@ def test_dash(site, name, manifest):
     assert not red and count == 250 and [t for t in green if t < 3] and [t for t in green if t > 8.5]
 
 
+def test_a_quicktime_movie_does_not_disturb_the_stream_beside_it(site):
+    """Its header was taken for that of the next segment, so an allowed stream stopped."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-c:v", "libx265",
+                    "-x265-params", "log-level=none", "-pix_fmt", "yuv420p", "-movflags", "+frag_keyframe+empty_moov", "-f",
+                    "mov", site / "beside.mov"], check=True)
+
+    async def allow(body):
+        return "allow"
+
+    async def work(get):
+        assert (await get("/dinit0.m4s"))[0] == 200
+        for path in sorted(site.glob("dseg0-*.m4s")):
+            assert (await get("/beside.mov"))[0] == 200
+            assert (await get("/" + path.name))[::2] == (200, path.read_bytes())
+    drive(site, work, allow)
+
+
 def test_header_arriving_in_pieces_still_hides(site):
     """A header cut by the network once left a segment without a video track, so it went out unchecked."""
     calls = []

@@ -386,7 +386,9 @@ class Gateway:
 
     def keep(self, address, tracks):
         if tracks:
-            if any(t.kind == b"vide" for t in tracks.values()) and not any(t.samples for t in tracks.values()):
+            # A QuickTime movie is a file of its own, never the header of a stream beside it.
+            if any(t.kind == b"vide" and not t.quicktime for t in tracks.values()) \
+                    and not any(t.samples for t in tracks.values()):
                 self.remember(self.starts, urljoin(address, "."), address, 500)
             # The table of a QuickTime movie is read again for every jump. Another file may be here by then, and
             # a kept table would let its pictures through.
