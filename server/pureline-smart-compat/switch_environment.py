@@ -9,10 +9,11 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
-import tempfile
 
+from release_ops import PendingJob, control, install_atomic, release_lock, require
 from release_names import work_name
 
 B = pathlib.Path("/srv/pureline-poc")
@@ -21,16 +22,14 @@ UNIT = "pureline-poc.service"
 OTHERS = ("pureline-modal-relay.service", "pureline-video-gate.service",
           "pureline-devices-net.service", "pureline-devices-join.service")
 ROLLBACK = '''"""Return the live proxy to the environment it used before."""
-import os, pathlib, subprocess, tempfile
-CONF = pathlib.Path("{conf}")
-now = CONF.read_text()
-assert "{new}/bin/" in now and "releases/{release}/" in now, "something newer is live: use its own rollback"
-fd, name = tempfile.mkstemp(dir=CONF.parent, prefix=".pureline-rb-")
-with os.fdopen(fd, "w") as f:
-    f.write(now.replace("{new}/bin/", "{old}/bin/")); f.flush(); os.fsync(f.fileno())
-os.chmod(name, 0o644); os.replace(name, CONF)
-subprocess.check_call(["systemctl", "daemon-reload"])
-subprocess.check_call(["systemctl", "restart", "{unit}"])
+from pathlib import Path
+from release_ops import control, install_atomic, release_lock, require
+with release_lock(Path({base!r})):
+    conf = Path({conf!r})
+    require(conf.read_text() == {after!r}, "configuration changed, use its own rollback")
+    install_atomic({before!r}, conf)
+    control("daemon-reload")
+    control("restart", {unit!r})
 print("ROLLBACK_COMPLETE")
 '''
 
@@ -43,14 +42,8 @@ def run(*args, timeout=90, **more):
 
 
 def install(text):
-    fd, name = tempfile.mkstemp(dir=CONF.parent, prefix=".pureline-env-")
-    with os.fdopen(fd, "w") as f:
-        f.write(text)
-        f.flush()
-        os.fsync(f.fileno())
-    os.chmod(name, 0o644)
-    os.replace(name, CONF)
-    run("systemctl", "daemon-reload")
+    install_atomic(text.encode(), CONF)
+    control("daemon-reload")
 
 
 def state(unit):
@@ -59,39 +52,53 @@ def state(unit):
 
 
 def main(old, new, work):
+    with release_lock(B):
+        switch(old, new, work)
+
+
+def switch(old, new, work):
     old, new, work = (pathlib.Path(p).resolve() for p in (old, new, work))
-    assert os.geteuid() == 0 and old != new and all(p.parent == B and (p / "bin/mitmdump").is_file() for p in (old, new))
+    require(os.geteuid() == 0 and old != new and all(p.parent == B and (p / "bin/mitmdump").is_file()
+                                                    for p in (old, new)), "invalid environment switch")
     before = CONF.read_text()
     release, = set(re.findall(r"releases/([^/]+)/", before))
     suite = B / "modal-client" / work_name(release) / "smart_compat_test_suite.py"
-    assert suite.is_file(), "missing staged release checks"
+    require(suite.is_file(), "missing staged release checks")
     manifest = json.loads((B / "releases" / release / "runtime-manifest.json").read_text())["identity"]
-    assert f"PURELINE_RUNTIME_MANIFEST_ID={manifest}\n" in before
+    require(f"PURELINE_RUNTIME_MANIFEST_ID={manifest}\n" in before, "unexpected live manifest")
     staged = json.loads((work / "staging-receipt.json").read_text())
-    assert staged["passed"] and staged["integration"]["manifest"] == manifest and staged["environment"] == str(new)
-    assert json.loads((work / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
-    assert before.count(f"{old}/bin/") == 2, "the live service does not run from OLD_ENV"
+    require(staged["passed"] and staged["integration"]["manifest"] == manifest and staged["environment"] == str(new),
+            "staging receipt mismatch")
+    require(json.loads((work / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest},
+            "image receipt mismatch")
+    require(before.count(f"{old}/bin/") == 2, "the live service does not run from OLD_ENV")
     after = before.replace(f"{old}/bin/", f"{new}/bin/")
     back = B / "rollback" / f"{release}{new.name}"
     back.mkdir(mode=0o700, exist_ok=True)
-    (back / "rollback.py").write_text(ROLLBACK.format(conf=CONF, old=old, new=new, release=release, unit=UNIT))
+    shutil.copyfile(pathlib.Path(__file__).with_name("release_ops.py"), back / "release_ops.py")
+    (back / "rollback.py").write_text(ROLLBACK.format(base=str(B), conf=str(CONF), after=after,
+                                                       before=before.encode(), unit=UNIT))
     others = {u: state(u) for u in OTHERS}
-    assert all(s["ActiveState"] == "active" for s in others.values()) and state(UNIT)["ActiveState"] == "active"
+    require(all(s["ActiveState"] == "active" for s in others.values()) and state(UNIT)["ActiveState"] == "active",
+            "inactive service")
     try:
         install(after)
-        run("systemctl", "restart", UNIT)
+        control("restart", UNIT)
         run("runuser", "-u", "chatgpt-agent", "--", "env", f"PURELINE_VENV={new}", f"PURELINE_TEST_OUT={work}",
             str(new / "bin/python"), "-B", str(suite),
             "production", timeout=180)
         live = state(UNIT)
-        assert live["ActiveState"] == "active" and live["NRestarts"] == "0"
+        require(live["ActiveState"] == "active" and live["NRestarts"] == "0", "unstable proxy")
         # What the process really loaded, not what the configuration says.
         loaded = pathlib.Path(f"/proc/{live['MainPID']}/maps").read_text()
-        assert f"{new}/lib" in loaded and f"{old}/lib" not in loaded, "libraries of the old environment are loaded"
-        assert {u: state(u) for u in OTHERS} == others, "another service was disturbed"
+        require(f"{new}/lib" in loaded and f"{old}/lib" not in loaded, "unexpected loaded libraries")
+        require({u: state(u) for u in OTHERS} == others, "another service was disturbed")
+    except PendingJob:
+        raise
     except BaseException as error:
+        require(CONF.read_text() == after, "configuration changed during switch, refusing to overwrite")
         install(before)
-        run("systemctl", "restart", UNIT)
+        control("restart", UNIT)
         print(json.dumps({"state": "rolled_back", "error": f"{type(error).__name__}: {str(error)[:600]}", "after": state(UNIT)}, indent=2))
         sys.exit(1)
     print(json.dumps({"state": "switched", "release": release, "environment": str(new), "after": live,

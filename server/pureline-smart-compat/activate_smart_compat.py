@@ -2,7 +2,6 @@
 import argparse
 import ast
 import datetime
-import fcntl
 import hashlib
 import json
 import os
@@ -11,10 +10,13 @@ import pwd
 import re
 import runpy
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
 
+from release_ops import (check_unit, command, control, engine_ready, flag, install_atomic, release_lock,
+                         require, require_switch_unit, show, switch_command, sync)
 from release_names import NAME, PREVIOUS, work_name
 
 B = pathlib.Path("/srv/pureline-poc")
@@ -27,24 +29,22 @@ BACK = B / "rollback" / NAME
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
-assert os.geteuid() == 0
+require(os.geteuid() == 0, "run as root")
+require_switch_unit(sys.argv[0])
 manifest = json.loads((REL / "runtime-manifest.json").read_text())["identity"]
 staging = json.loads((S / "staging-receipt.json").read_text())
-assert staging["passed"] and staging["integration"]["manifest"] == manifest
+require(staging["passed"] and staging["integration"]["manifest"] == manifest, "staging receipt mismatch")
+venv = pathlib.Path(staging["environment"])
+require(venv.parent == B and venv.name != "..", "unexpected tested environment")
 
 engine = staging["integration"]["engine"]
 if not isinstance(engine, str) or not re.fullmatch("[0-9a-f]{64}", engine):
     raise RuntimeError("staged engine fingerprint missing")
 
-assert NAME not in M.read_text(), "already active"
-assert f"releases/{PREV.name}/" in M.read_text(), f"this release only follows {PREV.name}"
-if not re.search(r"(?m)^ExecStart=\S+ -B " + re.escape(str(PREV / "modal_relay.py")) + r"$", R.read_text()):
-    raise RuntimeError("rollback requires the previous release's own relay")
-assert (S / "images-receipt.json").exists(), "run check_images.py on this release first"
-assert json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
-BACK.mkdir(parents=True, exist_ok=True)
-os.chmod(BACK, 0o700)
-BACK = pathlib.Path(tempfile.mkdtemp(dir=BACK, prefix="attempt-"))
+require(NAME not in M.read_text() and f"releases/{PREV.name}/" in M.read_text(),
+        f"this release only follows {PREV.name}")
+require(json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest},
+        "run check_images.py on this release first")
 
 def prepare_state():
     # A release switch must never replace or recursively chown an existing state tree.
@@ -69,26 +69,9 @@ def prepare_state():
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def install_atomic(src_bytes, dst):
-    fd, name = tempfile.mkstemp(dir=dst.parent, prefix=".pureline-smart-")
-    try:
-        with os.fdopen(fd, "wb") as f:
-            if f.write(src_bytes) != len(src_bytes):
-                raise OSError("short unit write")
-            f.flush()
-            os.fchmod(f.fileno(), 0o644)
-            os.fsync(f.fileno())
-        os.replace(name, dst)
-    finally:
-        pathlib.Path(name).unlink(missing_ok=True)
-
-
 def status(unit):
-    out = subprocess.check_output(
-        ["systemctl", "show", unit, "-p", "MainPID", "-p", "ActiveState", "-p", "NRestarts", "-p", "MemoryCurrent"],
-        text=True,
-    )
-    return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+    return show(unit, "MainPID", "ActiveState", "NRestarts", "MemoryCurrent")
+
 
 def run(args, timeout):
     r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
@@ -99,9 +82,6 @@ def run(args, timeout):
 # Backup current production drop-ins
 prev_main = M.read_bytes()
 prev_relay = R.read_bytes()
-(BACK / "previous-pureline.conf").write_bytes(prev_main)
-(BACK / "previous-relay.conf").write_bytes(prev_relay)
-
 proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
@@ -122,9 +102,9 @@ DevicePolicy=closed
 DeviceAllow=/dev/net/tun rw
 Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/{NAME}/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv-20261226b/bin/python -B {REL}/verify_release.py
+ExecStartPre={venv}/bin/python -B {REL}/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv-20261226b/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config={REL}/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s {REL}/device_addon.py -s {REL}/media_route.py -s {REL}/modal_addon.py -s {REL}/video_addon.py -s {REL}/network_policy.py -s {REL}/transport_diagnostics_v3.py -s {REL}/pureline_health.py -s {REL}/wireguard_lifecycle.py
+ExecStart={venv}/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config={REL}/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s {REL}/device_addon.py -s {REL}/media_route.py -s {REL}/modal_addon.py -s {REL}/video_addon.py -s {REL}/network_policy.py -s {REL}/transport_diagnostics_v3.py -s {REL}/pureline_health.py -s {REL}/wireguard_lifecycle.py
 """.encode("utf-8")
 
 proposed_relay = f"""[Unit]
@@ -188,9 +168,10 @@ catalog = timer.with_suffix(".service")
 def install_catalog():
     for unit in (catalog, timer):
         install_atomic((REL / unit.name).read_bytes(), unit)
-    run(["systemctl", "daemon-reload"], 15)
-    run(["systemctl", "enable", "--now", timer.name], 30)
-    run(["systemctl", "is-active", "--quiet", timer.name], 15)
+    control("daemon-reload", timeout=15)
+    control("enable", timer.name, timeout=30)
+    control("start", timer.name, timeout=30)
+    require(flag(timer.name, "enabled") and flag(timer.name, "active"), "catalogue timer unavailable")
 
 
 class JoinParser(argparse.ArgumentParser):
@@ -248,28 +229,24 @@ def join_units(unit):
     if not match or pathlib.Path(match[1]) != PREV:
         raise RuntimeError("unexpected previous join release")
     arguments = match[2]
+    argv = shlex.split(arguments)
+    previous, _ = join_parser(PREV)
+    args = previous.parse_args(argv)
+    require(args.db == str(B / "devices/devices.sqlite3") and args.listen == 18260,
+            "unexpected join registry or listen port")
+    require(shutil.which(args.wg), "missing WireGuard command for enrollment")
+    require(all(pathlib.Path(name).is_file() for name in (args.key_file, args.certificate)),
+            "missing join key or certificate")
     current, _ = join_parser(REL)
-    current.parse_args(shlex.split(arguments))
-    previous, accepted = join_parser(PREV)
-    # Keep the original quoting of each --option value or --option=value pair.
-    options = re.split(r"\s+(?=--)", arguments.strip())
-    kept = [part for part in options if shlex.split(part)[0].partition("=")[0] in accepted]
-    rollback = arguments if kept == options else " ".join(kept)
-    previous.parse_args(shlex.split(rollback))
-
-    def render(folder, args):
-        line = f"ExecStart=/usr/bin/python3 -B {folder}/service.py {args}"
-        return re.sub(r"^ExecStart=.*$", lambda _: line, unit, flags=re.M)
-
-    return match[1], render(REL, arguments), render(PREV, rollback)
+    current.parse_args(argv)
+    line = f"ExecStart=/usr/bin/python3 -B {REL}/service.py {arguments}"
+    return re.sub(r"^ExecStart=.*$", lambda _: line, unit, flags=re.M)
 
 
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
 old_join = JOIN.read_text()
-old_folder, expected_join, rollback_join = join_units(old_join)
-(BACK / "original-join.service").write_text(old_join)
-(BACK / "rollback-join.service").write_text(rollback_join)
+expected_join = join_units(old_join)
 
 
 def probe(url):
@@ -280,34 +257,74 @@ def entrance():
     return {"services": [status(u.name)["ActiveState"] for u in (NET, JOIN)],
             "without_a_token": probe("http://127.0.0.1:18260/v1/device"), "network_unit": sha(NET)}
 
-if previous_gate is not None:
-    (BACK / "previous-gate.service").write_bytes(previous_gate)
-(BACK / "proposed-pureline.conf").write_bytes(proposed_main)
-(BACK / "proposed-relay.conf").write_bytes(proposed_relay)
+def verify_release(folder, main, relay, gate, join):
+    meta = json.loads((folder / "runtime-manifest.json").read_text())
+    files = {p.relative_to(folder).as_posix(): sha(p) for p in folder.rglob("*")
+             if p.is_file() and p != folder / "runtime-manifest.json"}
+    identity = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    require(files == meta["files"] and identity == meta["identity"], f"changed release files in {folder}")
+    require(all(name in files for name in ("service.py", "check_app_release.py", "verify_release.py",
+                                          "Caddyfile.block", "production.toml")), f"missing startup files in {folder}")
+    app = "pureline-siglip2-private-t4-svg-20261227"
+    require(meta["gpu_app"] == app and re.findall(r'^NAME="([^"]+)"$', (folder / "modal_relay.py").read_text(),
+                                                  re.M) == [app], f"unexpected relay app in {folder}")
+    require("Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml" in relay.splitlines()
+            and all("UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16" in text.splitlines()
+                    for text in (main, relay)), "unexpected picture relay settings")
+    env = [line.split("=", 1)[1] for line in main.splitlines() if line.startswith("Environment=")]
+    require(len({entry.split("=", 1)[0] for entry in env}) == len(env), "duplicate proxy setting")
+    for setting in (f"PURELINE_RUNTIME_MANIFEST_ID={identity}", f"PURELINE_EXPECTED_ENGINE={engine}",
+                    f"PURELINE_DEVICES_DB={B}/devices/devices.sqlite3"):
+        require(setting in env, "unexpected proxy setting " + setting.split("=")[0])
+    pre = command(main, "ExecStartPre")
+    python = pathlib.Path(pre[0])
+    require(pre == [str(python), "-B", str(folder / "verify_release.py")] and python.name == "python"
+            and python.parent.parent.parent == B and python.parent.name == "bin", "unexpected verifier command")
+    expected = command(proposed_main.decode().replace(str(REL), str(folder)).replace(str(venv), str(python.parent.parent)))
+    require(command(main) == expected, "unexpected previous proxy command")
+    for field in ("ExecStart", "ExecStartPost"):
+        require(command(relay, field) == command(proposed_relay.decode().replace(str(REL), str(folder)), field),
+                "unexpected relay " + field)
+    commands = [pre, expected, command(relay), command(relay, "ExecStartPost"), command(join)]
+    if gate:
+        require(command(gate) == command(proposed_gate.decode().replace(str(REL), str(folder))),
+                "unexpected video gate command")
+        commands.append(command(gate))
+    for argv in commands:
+        require(pathlib.Path(argv[0]).is_file() and os.access(argv[0], os.X_OK), "missing executable " + argv[0])
+        for arg in argv[1:]:
+            if arg.startswith(str(folder) + "/"):
+                require(pathlib.Path(arg).is_file(), "missing startup file " + arg)
+    run(["runuser", "-u", "chatgpt-agent", "--", "env", "-i", "PATH=/usr/bin:/bin",
+         "HOME=/home/chatgpt-agent", *env, *pre], 120)
+    return app
 
-rb_path = BACK / "rollback.py"
 
-
-def sync(path):
-    fd = os.open(path, os.O_RDONLY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+def preflight():
+    for path, drop in ((G.with_name(units[0]), M), (G.with_name(units[1]), R), (JOIN, None), (NET, None),
+                       (G, None), (catalog, None), (timer, None)):
+        if drop or path in (NET, JOIN) or path.exists():
+            check_unit(path, drop, running=bool(drop) or path == JOIN or path == G and flag(G.name, "active"))
+    app = verify_release(PREV, prev_main.decode(), prev_relay.decode(),
+                         previous_gate.decode() if previous_gate else None, old_join)
+    verify_release(REL, proposed_main.decode(), proposed_relay.decode(), proposed_gate.decode(), expected_join)
+    engine_ready(B, app, engine, G.exists() and flag(G.name, "active"))
+    return app
 
 
 def prepare_recovery():
     if ACTIVE.exists():
         previous = pathlib.Path(ACTIVE.read_text())
-        if (previous.parent.name != PREV.name or (previous / "recovery.json").exists()
-                or json.loads((previous / "activation-receipt.json").read_text())["state"] != "activated"):
-            raise RuntimeError("unfinished activation, resume " + str(previous / "rollback.py"))
+        require(previous.parent.name == PREV.name, "active attempt belongs to another release")
         (BACK / "previous-active").write_text(str(previous))
     run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
     [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "proposed-join.caddy").read_text(), re.M)
     [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "rollback-join.caddy").read_text(), re.M)
+    require(probe(f"https://{old_host}/v1/apps") == "401", "previous public join route unavailable")
+    prepare_state()
     if JOIN.read_text() != old_join or (BACK / "previous-join.service").read_text() != old_join:
         raise RuntimeError("join unit changed during preparation")
+    shutil.copyfile(REL / "release_ops.py", BACK / "release_ops.py")
     rb_path.write_bytes((REL / "recover_release.py").read_bytes())
     rb_path.chmod(0o700)
     flags, files = {}, {}
@@ -318,10 +335,7 @@ def prepare_recovery():
         for key in ("active", "enabled"):
             value = False
             if unit.exists() and not (unit == catalog and key == "enabled"):
-                code = subprocess.run(["systemctl", "is-" + key, "--quiet", unit.name], timeout=15).returncode
-                if code not in (0, 3 if key == "active" else 1):
-                    raise RuntimeError("cannot determine service state")
-                value = code == 0
+                value = flag(unit.name, key)
             flags[unit.name][key] = value
         if unit.exists() and unit != G:
             (BACK / unit.name).write_bytes(unit.read_bytes())
@@ -339,13 +353,15 @@ def prepare_recovery():
             sync(item)
         sync(BACK)
         sync(BACK.parent)
-        plan = dict(old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags,
+        plan = dict(app=app, engine=engine, old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags,
                     service=sha(PREV / "service.py"), block=sha(BACK / "rollback-join.caddy"))
         install_atomic(json.dumps(plan).encode(), BACK / "complete.json")
         sync(BACK)
         install_atomic(str(BACK).encode(), ACTIVE)
         return public_host
     except BaseException:
+        if ACTIVE.exists() and ACTIVE.read_text() == str(BACK):
+            raise
         (BACK / "complete.json").unlink(missing_ok=True)
         for _, staged, _ in files.values():
             pathlib.Path(staged).unlink(missing_ok=True)
@@ -357,21 +373,17 @@ units = ["pureline-poc.service", "pureline-modal-relay.service"]
 
 def save():
     receipt["at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    tmp = BACK / "activation-receipt.tmp"
-    tmp.write_text(json.dumps(receipt, indent=2) + "\n")
-    os.chmod(tmp, 0o600)
-    tmp.replace(BACK / "activation-receipt.json")
+    install_atomic((json.dumps(receipt, indent=2) + "\n").encode(), BACK / "activation-receipt.json", 0o600)
 
 
-with (ACTIVE.parent / ".lock").open("a") as lock:
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+with release_lock(B) as lock:
     if (M.read_bytes() != prev_main or R.read_bytes() != prev_relay or JOIN.read_text() != old_join
             or (G.read_bytes() if G.exists() else None) != previous_gate):
         raise RuntimeError("release changed during preparation")
     receipt = {
         "state": "preflight",
         "manifest": manifest,
-        "previous_join_release": pathlib.Path(old_folder).name,
+        "previous_join_release": PREV.name,
         "old_main_sha": sha(M),
         "old_relay_sha": sha(R),
         "new_main_sha": hashlib.sha256(proposed_main).hexdigest(),
@@ -380,47 +392,65 @@ with (ACTIVE.parent / ".lock").open("a") as lock:
         "entrance_before": entrance(),
     }
 
-    assert all(x["ActiveState"] == "active" for x in receipt["before"].values())
-    assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
-    prepare_state()
+    require(all(x["ActiveState"] == "active" for x in receipt["before"].values()), "inactive proxy or relay")
+    require(receipt["entrance_before"]["services"] == ["active"] * 2
+            and receipt["entrance_before"]["without_a_token"] == "401", "device entrance unavailable")
+    app = preflight()
+    BACK.mkdir(parents=True, exist_ok=True)
+    os.chmod(BACK, 0o700)
+    BACK = pathlib.Path(tempfile.mkdtemp(dir=BACK, prefix="attempt-"))
+
+    (BACK / "previous-pureline.conf").write_bytes(prev_main)
+    (BACK / "previous-relay.conf").write_bytes(prev_relay)
+
+    (BACK / "original-join.service").write_text(old_join)
+    (BACK / "rollback-join.service").write_text(old_join)
+    if previous_gate is not None:
+        (BACK / "previous-gate.service").write_bytes(previous_gate)
+    (BACK / "proposed-pureline.conf").write_bytes(proposed_main)
+    (BACK / "proposed-relay.conf").write_bytes(proposed_relay)
+
+    rb_path = BACK / "rollback.py"
     save()
     public_host = prepare_recovery()
     try:
         sync(ACTIVE.parent)
-        run(["systemctl", "stop", JOIN.name], 30)
+        control("stop", JOIN.name, timeout=30)
         if timer.exists():
-            run(["systemctl", "disable", "--now", timer.name], 30)
+            control("disable", "--now", timer.name, timeout=30)
         if catalog.exists():
-            run(["systemctl", "stop", catalog.name], 30)
+            control("stop", catalog.name, timeout=30)
         install_atomic(proposed_relay, R)
         install_atomic(proposed_main, M)
         install_atomic(proposed_gate, G)
-        run(["systemctl", "daemon-reload"], 15)
-        run(["systemctl", "enable", G.name], 15)
-        run(["systemctl", "restart", G.name], 30)
+        control("daemon-reload", timeout=15)
+        control("enable", G.name, timeout=15)
+        control("restart", G.name, timeout=30)
         receipt["state"] = "relay-starting"
         save()
-        run(["systemctl", "restart", "pureline-modal-relay.service"], 150)
-        assert status(units[1])["ActiveState"] == "active"
+        control("restart", "pureline-modal-relay.service", timeout=150)
+        require(status(units[1])["ActiveState"] == "active", "relay did not start")
         receipt["state"] = "proxy-starting"
         save()
-        run(["systemctl", "restart", "pureline-poc.service"], 70)
+        control("restart", "pureline-poc.service", timeout=70)
         receipt["state"] = "validating"
         save()
-        run(["runuser", "-u", "chatgpt-agent", "--", "/srv/pureline-poc/.venv-20261226b/bin/python", "-B",
+        run(["runuser", "-u", "chatgpt-agent", "--", "env", f"PURELINE_VENV={venv}", str(venv / "bin/python"), "-B",
              str(S / "smart_compat_test_suite.py"), "production"], 180)
         prod = json.loads((S / "production-receipt.json").read_text())
-        assert prod["passed"] and prod["integration"]["manifest"] == manifest
+        require(prod["passed"] and prod["integration"]["manifest"] == manifest, "production checks failed")
         if prod["integration"]["engine"] != engine:
             raise RuntimeError("production engine differs from staging")
         receipt["production_checks"] = prod
         receipt["after"] = {u: status(u) for u in units}
-        assert all(x["ActiveState"] == "active" and x["NRestarts"] == "0" for x in receipt["after"].values())
-        assert all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units)
+        require(all(x["ActiveState"] == "active" and x["NRestarts"] == "0" for x in receipt["after"].values()),
+                "unstable services")
+        require(all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units),
+                "service did not restart")
         receipt["state"] = "opening-choices"
         save()
         # Allow both 15-attempt route checks, retry sleeps, systemd and both 30 s Caddy operations.
-        run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 1300)
+        run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 1600)
         receipt["entrance_after"] = entrance()
         if receipt["entrance_after"] != receipt["entrance_before"] or JOIN.read_text() != expected_join:
             raise RuntimeError("unexpected device entrance change")
@@ -438,7 +468,7 @@ with (ACTIVE.parent / ".lock").open("a") as lock:
             receipt["state"] = "rolled_back"
         except (Exception, SystemExit) as x:
             receipt["state"] = "rollback_incomplete"
-            receipt["resume"] = f"python3 -B {rb_path}"
+            receipt["resume"] = switch_command(rb_path)
             receipt["rollback_error"] = type(x).__name__
         try:
             save()
@@ -454,4 +484,5 @@ with (ACTIVE.parent / ".lock").open("a") as lock:
         "after": receipt["after"],
         "production_passed": receipt["production_checks"]["passed"],
         "rollback_script": str(rb_path),
+        "rollback_command": switch_command(rb_path),
     }, indent=2), flush=True)

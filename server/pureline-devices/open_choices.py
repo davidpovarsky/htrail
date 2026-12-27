@@ -7,18 +7,20 @@ release: that one ignores every block. The registry stays upgraded; older releas
 import argparse
 import fcntl
 import hashlib
+import json
 import os
 import re
 import shlex
 import sqlite3
 import subprocess
 import sys
-import tempfile
 import time
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
 from check_app_release import check
+from release_ops import control, finish_caddy, install_atomic, save_caddy
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("/srv/pureline-poc")
@@ -67,7 +69,7 @@ def block_for(unit):
     return (folder / ("Caddyfile.accounts.block" if enabled else "Caddyfile.block")).read_bytes()
 
 
-def checked_caddy(previous_unit, restore=None):
+def checked_caddy(previous_unit, restore=None, back=None):
     previous, _ = join_command(previous_unit)
     known = {path.read_bytes() for folder in (previous, HERE)
              for name in ("Caddyfile.block", "Caddyfile.accounts.block")
@@ -77,37 +79,57 @@ def checked_caddy(previous_unit, restore=None):
     with CADDY.open("rb") as file:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = file.read()
+    if back and (back / "caddy-write.json").exists():
+        data = repair_image(back, data)
     if marked(data) not in known:
         raise RuntimeError("join address changed outside activation")
     return data
 
 
 def install_unit(text, *, restore=False):
-    with tempfile.NamedTemporaryFile(dir=UNIT.parent, delete=False) as f:
-        tmp = Path(f.name)
-        try:
-            f.write(text.encode())
-            f.flush()
-            os.fsync(f.fileno())
-            tmp.chmod(0o644)
-            tmp.replace(UNIT)
-        finally:
-            tmp.unlink(missing_ok=True)
-    subprocess.check_call(["systemctl", "daemon-reload"], timeout=30)
+    install_atomic(text.encode(), UNIT)
+    control("daemon-reload", timeout=30)
     if restore:
         folder, _ = join_command(text)
         subprocess.check_call(["/usr/bin/python3", "-B", str(folder / "check_app_release.py"), "proxy"])
-    subprocess.check_call(["systemctl", "restart", UNIT.name], timeout=90)
+    control("restart", UNIT.name, timeout=90)
 
 
 class CaddyChanged(RuntimeError):
     pass
 
 
-def install_caddy(before, block):
+def repair_image(back, data):
+    before, after = [(back / name).read_bytes() for name in ("caddy-before", "caddy-after")]
+    if [hashlib.sha256(x).hexdigest() for x in (before, after)] != json.loads((back / "caddy-write.json").read_text()):
+        raise CaddyChanged("damaged Caddy write backup")
+    # A single write at offset zero, interrupted before truncate, leaves exactly this suffix.
+    n = len(os.path.commonprefix([after, data]))
+    if data in (before, after):
+        return data
+    if n and data == after[:n] + before[n:]:
+        return after
+    raise CaddyChanged("shared file differs from both saved images and any interrupted write")
+
+
+def validate(data):
+    with tempfile.TemporaryFile() as trial:
+        trial.write(data)
+        trial.seek(0)
+        subprocess.check_call(["docker", "exec", "-i", "caddy", "caddy", "validate", "--config", "-",
+                               "--adapter", "caddyfile"], stdin=trial, timeout=30,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def install_caddy(before, block, back=None):
     # Keep the bind-mounted inode. Never truncate before the complete write.
     proposed = with_block(before, block)
     with CADDY.open("r+b", buffering=0) as f:
+        def verify(expected):
+            f.seek(0)
+            if f.read() != expected or not os.path.samestat(os.fstat(f.fileno()), CADDY.stat()):
+                raise CaddyChanged("Caddyfile changed before installation")
+
         def update(data):
             f.seek(0)
             if f.write(data) != len(data):
@@ -116,18 +138,28 @@ def install_caddy(before, block):
             os.fsync(f.fileno())
 
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if f.read() != before or not os.path.samestat(os.fstat(f.fileno()), CADDY.stat()):
+        actual = f.read()
+        logical = repair_image(back, actual) if back and (back / "caddy-write.json").exists() else actual
+        if logical != before:
             raise CaddyChanged("Caddyfile changed before installation")
-        if proposed != before:
+        verify(actual)
+        validate(proposed)
+        if proposed != actual:
+            if back and not (actual != logical and logical == proposed):
+                save_caddy(back, actual, proposed)
+            verify(actual)
             try:
                 update(proposed)
             except BaseException:
-                update(before)
+                update(actual)
                 raise
-        for action in ("validate", "reload"):
-            subprocess.check_call(["docker", "exec", "caddy", "caddy", action, "--config", "/etc/caddy/Caddyfile",
-                                   "--adapter", "caddyfile"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                  timeout=30)
+        verify(proposed)
+        subprocess.check_call(["docker", "exec", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile",
+                               "--adapter", "caddyfile"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                              timeout=30)
+        verify(proposed)
+        if back:
+            finish_caddy(back)
 
 
 def passes(stage, host, tries=15):
@@ -146,13 +178,13 @@ def close(unit, saved_block):
     failed = []
 
     def restore_join():
-        subprocess.check_call(["systemctl", "stop", UNIT.name])
+        control("stop", UNIT.name, timeout=90)
         install_unit(unit, restore=True)
 
     def restore_address():
         if saved_block is not None:
             block = saved_block.read_bytes()
-            install_caddy(checked_caddy(unit, block), block)
+            install_caddy(checked_caddy(unit, block, saved_block.parent), block, saved_block.parent)
 
     for action in (restore_join, restore_address):
         try:
@@ -175,10 +207,11 @@ def prepare(back):
         old_block = block_for(previous)
         with_block(original, old_block)
         (back / "rollback-join.caddy").write_bytes(old_block)
-    with tempfile.TemporaryFile(dir=CADDY.parent) as trial:
-        trial.write(proposed)
-        trial.flush()
-        os.fsync(trial.fileno())
+        if marked(original) != old_block:
+            raise RuntimeError("public block does not match previous join unit")
+    validate(proposed)
+    save_caddy(back, original, proposed)
+    finish_caddy(back)
     copy = back / "devices-before.sqlite3"
     with closing(sqlite3.connect(f"file:{REGISTRY}?mode=ro", uri=True)) as live, closing(sqlite3.connect(copy)) as kept:
         live.backup(kept)
@@ -200,11 +233,11 @@ def main(action, host=None, attempt=None):
     if action in ("check-public", "restore-public"):
         previous = (back / "rollback-join.service").read_text()
         block = (back / "rollback-join.caddy").read_bytes()
-        before = checked_caddy(previous, block)
+        before = checked_caddy(previous, block, back)
         if block != block_for(previous):
             raise RuntimeError("rollback block does not match the join unit")
         if action == "restore-public":
-            install_caddy(before, block)
+            install_caddy(before, block, back)
         return
     if action == "close":
         close(saved_unit.read_text(), saved_block)
@@ -224,7 +257,7 @@ def main(action, host=None, attempt=None):
     try:
         install_unit(new_unit)
         passes("service", None)
-        install_caddy(before, new_block)
+        install_caddy(before, new_block, back)
         passes("public", host)
     except BaseException as error:
         if attempt:

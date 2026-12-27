@@ -1,0 +1,208 @@
+"""Small shared operations. A copy travels with each standalone rollback."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+import time
+
+
+def require(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def install_atomic(data, path, mode=0o644):
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=".pureline-smart-")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            os.fchmod(fd, mode)
+            if f.write(data) != len(data):
+                raise OSError("short write")
+            f.flush()
+            os.fsync(fd)
+        os.replace(name, path)
+        sync(path.parent)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+def release_lock(base):
+    root = base / "rollback"
+    root.mkdir(mode=0o700, exist_ok=True)
+    lock = (root / ".lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        active = root / "active"
+        if active.exists():
+            attempt = Path(active.read_text())
+            require(attempt.parent.parent == root and (attempt / "complete.json").is_file()
+                    and not (attempt / "recovery.json").exists()
+                    and not (attempt / "recovering").exists()
+                    and (attempt / "activation-receipt.json").is_file()
+                    and json.loads((attempt / "activation-receipt.json").read_text()).get("state") == "activated",
+                    f"unfinished switch, check {attempt}/rollback.py")
+        return lock
+    except BaseException:
+        lock.close()
+        raise
+
+
+def show(unit, *fields, timeout=15):
+    out = subprocess.check_output(["systemctl", "show", unit, "--all", *("-p" + f for f in fields)],
+                                  text=True, timeout=timeout)
+    return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+
+
+def switch_command(script):
+    return ("systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec "
+            "--property=KillMode=control-group /usr/bin/python3 -B " + shlex.quote(str(Path(script).resolve())))
+
+
+def require_switch_unit(script):
+    try:
+        state = show("pureline-switch.service", "MainPID", "KillMode", "Transient")
+    except subprocess.SubprocessError as error:
+        raise RuntimeError("run as root with " + switch_command(script)) from error
+    require(state.get("MainPID") == str(os.getpid()) and state.get("KillMode") == "control-group"
+            and state.get("Transient") == "yes", "run as root with " + switch_command(script))
+
+
+class PendingJob(RuntimeError):
+    pass
+
+
+def settle(unit):
+    # A timed-out systemctl client does not cancel the manager's job.
+    for _ in range(6):
+        try:
+            job = show(unit, "Job", timeout=5).get("Job")
+        except subprocess.SubprocessError:
+            job = None
+        if job in ("", "0"):
+            return
+        time.sleep(1)
+    raise PendingJob("job still pending for " + unit)
+
+
+def control(*args, timeout=160):
+    starting = args[0] in ("start", "restart")
+    for attempt in range(3):
+        try:
+            if starting:
+                subprocess.check_call(["systemctl", "reset-failed", args[-1]], timeout=15)
+            subprocess.check_call(["systemctl", *args], timeout=timeout)
+            return
+        except subprocess.TimeoutExpired:
+            if args[-1].endswith((".service", ".timer")):
+                settle(args[-1])
+            raise
+        except (OSError, subprocess.CalledProcessError):
+            if not starting or attempt == 2:
+                raise
+            time.sleep(2)
+
+
+def flag(unit, key):
+    code = subprocess.run(["systemctl", "is-" + key, "--quiet", unit], timeout=15).returncode
+    require(code in (0, 3 if key == "active" else 1), "unknown " + key + " state for " + unit)
+    return code == 0
+
+
+def save_caddy(back, before, after):
+    """Publish the intent last. Keep both complete images private to this attempt."""
+    for name, data in (("caddy-before", before), ("caddy-after", after)):
+        install_atomic(data, back / name, 0o600)
+    hashes = [hashlib.sha256(data).hexdigest() for data in (before, after)]
+    install_atomic(json.dumps(hashes).encode(), back / "caddy-write.json", 0o600)
+
+
+def finish_caddy(back):
+    pending = back / "caddy-write.json"
+    if pending.exists():
+        pending.replace(back / "caddy-hashes.json")
+        sync(back)
+
+
+def command(text, field="ExecStart"):
+    lines = [line.split("=", 1)[1] for line in text.splitlines() if line.startswith(field + "=") and line != field + "="]
+    require(len(lines) == 1, "expected one " + field)
+    return shlex.split(lines[0])
+
+
+def process_matches(pid, expected):
+    if pid == "0":
+        return False
+    actual = Path("/proc", pid, "cmdline").read_bytes().rstrip(b"\0").decode().split("\0")
+    # The kernel prepends the virtual environment's shebang interpreter to mitmdump.
+    if Path(expected[0]).name == "mitmdump" and len(actual) == len(expected) + 1:
+        if Path(actual[0]).parent != Path(expected[0]).parent or not Path(actual[0]).name.startswith("python"):
+            return False
+        actual = actual[1:]
+    return actual == expected
+
+
+def check_unit(path, drop=None, running=False):
+    unit = path.name
+    props = show(unit, "LoadState", "NeedDaemonReload", "FragmentPath", "DropInPaths", "Job",
+                 "ActiveState", "MainPID", "ExecStart", "ExecStartPre", "ExecStartPost", "User",
+                 "Environment", "UnsetEnvironment")
+    require(props.get("Job") in ("", "0"), unit + " has a queued job")
+    require(props["LoadState"] == "loaded" and props["NeedDaemonReload"] == "no"
+            and props["FragmentPath"] == str(path), unit + " missing or awaiting daemon-reload")
+    drops = [str(drop)] if drop else []
+    if unit == "pureline-poc.service":
+        diagnostics = drop.with_name("81-transport-diagnostics.conf")
+        if diagnostics.is_file():
+            drops.insert(0, str(diagnostics))
+    on_disk = sorted(str(f) for f in path.with_name(unit + ".d").glob("*.conf") if not f.name.startswith("."))
+    require(props["DropInPaths"].split() == drops == on_disk, "unexpected drop-ins for " + unit)
+    if unit.endswith(".timer") or unit == "pureline-devices-net.service":
+        return
+    text = (drop or path).read_text()
+    for field in ("ExecStart", "ExecStartPre", "ExecStartPost"):
+        if field != "ExecStart" and field + "=" not in text:
+            continue
+        argv = command(text, field)
+        require(props[field].count("argv[]=") == 1 and "argv[]=" + " ".join(argv) + " ;" in props[field],
+                unit + " loaded " + field + " differs from disk")
+    if running:
+        require(props["ActiveState"] == "active" and process_matches(props["MainPID"], command(text)),
+                "unexpected running command for " + unit)
+    if drop:
+        require(props["User"] == "chatgpt-agent", "unexpected service user for " + unit)
+        env = dict(item.split("=", 1) for item in shlex.split(props["Environment"]))
+        for line in text.splitlines():
+            if line.startswith("Environment="):
+                key, value = line[len("Environment="):].split("=", 1)
+                require(env.get(key) == value, unit + " environment mismatch for " + key)
+        require({"PURELINE_BATCH_CROPS", "PURELINE_FP16"} == set(props["UnsetEnvironment"].split()),
+                "unexpected picture settings for " + unit)
+
+
+def engine_ready(base, app, engine, gate=True):
+    from http.client import HTTPConnection
+    from contextlib import closing
+    token = (base / "modal-client/relay.token").read_text().strip()
+
+    def get(port, path):
+        with closing(HTTPConnection("127.0.0.1", port, timeout=3)) as conn:
+            conn.request("GET", path, headers={"X-Pureline-Token": token})
+            reply = conn.getresponse()
+            require(reply.status == 200, f"unhealthy service on {port}")
+            return json.loads(reply.read(65536))
+
+    require(get(18220, "/engine") == {"app": app, "engine": engine}, "wrong picture engine")
+    if gate:
+        require(get(18240, "/health").get("ready") is True, "video gate unavailable")

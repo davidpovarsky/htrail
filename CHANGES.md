@@ -4,6 +4,44 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Check both releases before stopping enrollment (NOT live)
+
+- **Was** receipts and a release name in a drop-in could hide an unusable fallback, pending unit edits or a
+  join unit that would enable accounts or write to a different registry.
+- **Changed** check disk, loaded units, jobs, running commands, executables, both file maps and both verifiers.
+  Use the tested environment for the candidate and the previous unit's interpreter for the return. Check the
+  relay app and engine, join arguments, registry and marked block. Validate the complete proposed file through Docker.
+- **Why** the first failed check must leave the working services alone.
+- **Must not break** keep v21 plain. A manual account switch on v22 still permits a direct return.
+- **Tests** inject stale commands, overrides, missing binaries, changed files, bad receipts or verifiers,
+  mismatched relay apps, join options, registry, port and Caddy failures before the first stop.
+
+## 2026-12-27 — Recheck the running filter on every return (NOT live)
+
+- **Was** a late stop could outlive its client, start limits could block a recovery and saved progress could
+  outlast the process, unit file or timer it described.
+- **Changed** require a dedicated transient switch unit. Bound manager calls, wait for queued jobs, reset
+  failed starts and retry with a pause. Sync installed files and directories before recording progress.
+  Reconcile the plan with the machine on every retry. Check full proxy health, engine, gate and timer before completion.
+  Staging, environment changes and environment undo take the same nonblocking lock and refuse unfinished switches.
+- **Why** choices alone can remain available during a picture outage. A progress report cannot establish readiness.
+- **Must not break** keep enrollment available with its matching proxy and recover public routing independently.
+  The device README gives the command to resume through `rollback/active` after a lost terminal.
+- **Tests** inject a delayed job, lost PID, failed starts, bad health, lost timer flags, missing or broken
+  progress, a reverted unit, lock contention and unfinished attempts.
+
+## 2026-12-27 — Repair only a proven interrupted Caddy write (NOT live)
+
+- **Was** interruption after an in-place write and before truncate could leave duplicate markers and a neighbor's
+  old suffix. The manual installer could replace unknown marked bytes.
+- **Changed** save the complete private before and after images and their hashes in the attempt before writing.
+  Accept a torn write only when the new prefix and old suffix reproduce every byte. Recheck the inode and bytes
+  around validation and reload. The manual installer refuses foreign marked content.
+- **Why** the single-file bind mount has to retain its inode.
+- **Must not break** a foreign edit stops the public step alone. Never guess which bytes belong to another site.
+- **Tests** interrupt a prefix and a full write before truncate, change a neighboring byte, damage a saved image
+  and edit the file during validation.
+
 ## 2026-12-27 — Restore the filter before the public address (NOT live)
 
 - **Was** a changed Caddy block, a held lock or a damaged saved block could leave the failed release running.

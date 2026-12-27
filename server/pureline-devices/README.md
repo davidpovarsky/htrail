@@ -170,6 +170,13 @@ ITORAH_CHECKOUT=~/projects/pureline-accounts/itorah-signin python3 -B -m unittes
 
 ## Releasing app choices
 
+Keep `release_names.py` and `release_ops.py` beside the release tools. Use the rendered files from staging.
+From the smart-compat tools directory, run as root in a dedicated transient unit so a killed switch takes its helpers with it.
+
+```sh
+systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec --property=KillMode=control-group /usr/bin/python3 -B "$PWD/activate_smart_compat.py"
+```
+
 Use `NAME` and `PREVIOUS` from `../pureline-smart-compat/release_names.py`. Activation first saves the units,
 scheduling state, marked Caddy block and a checked registry backup under `/srv/pureline-poc/rollback/<NAME>/attempt-*`.
 `complete.json` marks a prepared backup. Only the attempt named by `/srv/pureline-poc/rollback/active`
@@ -183,9 +190,18 @@ The proxy, relay and join units must point to `PREVIOUS`. Automatic and manual r
 the gate, relay and proxy, check the proxy's choice snapshot and resume enrollment before touching Caddy.
 If the shared file is locked, the marked bytes are unknown or the saved block changed, only the public
 step needs repair. While v21 runs behind the accounts block, account pages may fail.
-Check `recovery.json`, resolve the conflict or restore the verified backup, then repeat the exact
-`python3 -B …/rollback.py` command printed for the attempt. It checks running releases and skips completed work.
-Catalogue recovery can remain pending while enrollment is available. Never copy the registry backup over new enrollments.
+If nothing was printed, wait for the switch unit to exit. Read `/srv/pureline-poc/rollback/active` as root.
+Check that it names the intended `rollback/<NAME>/attempt-*` and that `complete.json` lists the right old and new releases.
+Run the following for that attempt, even if `recovery.json` is missing.
+
+```sh
+attempt=$(cat /srv/pureline-poc/rollback/active) && test -f "$attempt/complete.json" &&
+systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec --property=KillMode=control-group /usr/bin/python3 -B "$attempt/rollback.py"
+```
+
+Check `recovery.json` for full filter health, both join routes and the timer. Retry the same command after fixing
+any failed step. Only an exact interrupted write can be repaired automatically. Resolve foreign edits with the
+other site owners. Never restore an old shared file wholesale or copy the registry backup over new enrollments.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.

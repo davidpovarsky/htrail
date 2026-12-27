@@ -11,7 +11,7 @@ exec 9<"$file"
 flock -n 9 || { echo "shared Caddyfile is locked" >&2; exit 1; }
 backup=$(mktemp "$file.before-pureline-join-$(date -u +%Y%m%d-%H%M%S).XXXXXX")
 cp -p "$file" "$backup"
-python3 - "$file" "$backup" "$here/$block" <<'PY'
+python3 -B - "$file" "$backup" "$here/$block" <<'PY'
 import os
 import subprocess
 import sys
@@ -31,6 +31,9 @@ else:
         raise SystemExit("ambiguous join markers")
     begin = lines.index(start + b"\n")
     finish = lines.index(end + b"\n", begin + 1)
+    if b"".join(lines[begin:finish + 1]) not in [
+            source.with_name(name).read_bytes() for name in ("Caddyfile.block", "Caddyfile.accounts.block")]:
+        raise SystemExit("unknown join block, refusing to overwrite")
     result = b"".join(lines[:begin] + [block] + lines[finish + 1:])
 
 
@@ -44,6 +47,12 @@ def caddy(action, data=None):
     subprocess.run(cmd, input=data, check=True, timeout=30, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+active = Path("/srv/pureline-poc/rollback/active")
+attempt = Path(active.read_text()) if active.exists() else None
+if attempt:
+    sys.path.insert(0, str(attempt))
+    from release_ops import finish_caddy, save_caddy
+
 with file.open("r+b", buffering=0) as live:
     def verify(expected):
         live.seek(0)
@@ -55,6 +64,9 @@ with file.open("r+b", buffering=0) as live:
 
     def publish(data):
         global expected
+        if attempt:
+            verify(expected)
+            save_caddy(attempt, expected, data)
         verify(expected)
         live.seek(0)
         written = live.write(data)
@@ -65,6 +77,8 @@ with file.open("r+b", buffering=0) as live:
         expected = data
         os.fsync(live.fileno())
         verify(data)
+        if attempt:
+            finish_caddy(attempt)
 
     try:
         caddy("validate", result)
