@@ -201,31 +201,45 @@ class JoinParser(argparse.ArgumentParser):
 def join_parser(folder):
     # Read the literal declarations in main(), including its loop of required names.
     # Never import the service, open the registry or start the tunnel as root.
-    tree = ast.parse((folder / "service.py").read_bytes())
-    [main] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main"]
+    path = folder / "service.py"
     parser = JoinParser(prog=folder.name, add_help=False, allow_abbrev=False)
     accepted = set()
-    for stmt in main.body:
-        if isinstance(stmt, ast.Assign):
-            if isinstance(stmt.value, ast.Call) and getattr(stmt.value.func, "attr", None) == "parse_args":
+    try:
+        tree = ast.parse(path.read_bytes(), filename=str(path))
+        [main] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main"]
+        init, *statements = main.body
+        if ast.unparse(init) != "p = argparse.ArgumentParser()":
+            raise ValueError("expected a literal argument parser")
+        for stmt in statements:
+            if isinstance(stmt, ast.Assign) and ast.unparse(stmt.value) == "p.parse_args()":
+                if not accepted:
+                    raise ValueError("no join options")
                 return parser, accepted
-            continue
-        if isinstance(stmt, ast.For):
-            names = ast.literal_eval(stmt.iter)
-            [stmt] = stmt.body
-        elif isinstance(stmt, ast.Expr):
             names = None
-        else:
-            continue
-        call = stmt.value
-        if not isinstance(call, ast.Call) or getattr(call.func, "attr", None) != "add_argument":
-            continue
-        kwargs = {kw.arg: int if isinstance(kw.value, ast.Name) and kw.value.id == "int"
-                  else ast.literal_eval(kw.value) for kw in call.keywords}
-        for name in names or [ast.literal_eval(call.args[0])]:
-            parser.add_argument(name, **kwargs)
-            accepted.add(name)
-    raise RuntimeError(f"cannot find argument parser in {folder}/service.py")
+            if isinstance(stmt, ast.For) and not stmt.orelse:
+                names = ast.literal_eval(stmt.iter)
+                [body] = stmt.body
+                if not isinstance(names, (tuple, list)) or not names or not isinstance(stmt.target, ast.Name):
+                    raise ValueError("expected literal option names")
+                variable, stmt = stmt.target.id, body
+            if not isinstance(stmt, ast.Expr) or not isinstance(stmt.value, ast.Call) or ast.unparse(stmt.value.func) != "p.add_argument":
+                raise ValueError(f"unsupported parser statement on line {stmt.lineno}")
+            call = stmt.value
+            [arg] = call.args
+            if names is None:
+                names = [ast.literal_eval(arg)]
+            elif not isinstance(arg, ast.Name) or arg.id != variable:
+                raise ValueError("unexpected loop argument")
+            kwargs = {kw.arg: int if kw.arg == "type" and ast.unparse(kw.value) == "int"
+                      else ast.literal_eval(kw.value) for kw in call.keywords}
+            for name in names:
+                if not isinstance(name, str) or not name.startswith("--"):
+                    raise ValueError("expected a long option")
+                parser.add_argument(name, **kwargs)
+                accepted.add(name)
+        raise ValueError("missing parse_args()")
+    except (OSError, SyntaxError, ValueError, TypeError, argparse.ArgumentError) as error:
+        raise RuntimeError(f"cannot read join parser in {path}: {error}") from error
 
 
 def join_units(unit):
@@ -252,12 +266,10 @@ def join_units(unit):
 
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
-[public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (REL / "Caddyfile.block").read_text(), re.M)
 old_join = JOIN.read_text()
 old_folder, expected_join, rollback_join = join_units(old_join)
 (BACK / "original-join.service").write_text(old_join)
 (BACK / "rollback-join.service").write_text(rollback_join)
-(BACK / "rollback-join.caddy").write_bytes((PREV / "Caddyfile.block").read_bytes())
 
 
 def probe(url):
@@ -292,6 +304,7 @@ def prepare_recovery():
             raise RuntimeError("unfinished activation, resume " + str(previous / "rollback.py"))
         (BACK / "previous-active").write_text(str(previous))
     run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
+    [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "proposed-join.caddy").read_text(), re.M)
     [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "rollback-join.caddy").read_text(), re.M)
     if JOIN.read_text() != old_join or (BACK / "previous-join.service").read_text() != old_join:
         raise RuntimeError("join unit changed during preparation")
@@ -331,6 +344,7 @@ def prepare_recovery():
         install_atomic(json.dumps(plan).encode(), BACK / "complete.json")
         sync(BACK)
         install_atomic(str(BACK).encode(), ACTIVE)
+        return public_host
     except BaseException:
         (BACK / "complete.json").unlink(missing_ok=True)
         for _, staged, _ in files.values():
@@ -370,7 +384,7 @@ with (ACTIVE.parent / ".lock").open("a") as lock:
     assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
     prepare_state()
     save()
-    prepare_recovery()
+    public_host = prepare_recovery()
     try:
         sync(ACTIVE.parent)
         run(["systemctl", "stop", JOIN.name], 30)

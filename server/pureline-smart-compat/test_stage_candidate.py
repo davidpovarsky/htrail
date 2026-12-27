@@ -29,9 +29,13 @@ class Staging(unittest.TestCase):
         self.src = self.root / "server"
         shutil.copytree(SERVER, self.src, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
         self.devices = self.src / "pureline-devices"
-        (self.root / "deploy").symlink_to(SERVER.parent / "deploy")
+        self.join = self.root / "deploy/pureline-devices-join"
+        shutil.copytree(SERVER.parent / "deploy" / self.join.name, self.join)
+        wireguard = "pureline-wireguard-20261128"
+        (self.join.parent / wireguard).symlink_to(SERVER.parent / "deploy" / wireguard)
         self.old = self.root / "releases" / release_names.PREVIOUS
         (self.old / "downstream").mkdir(parents=True)
+        (self.old / "Caddyfile.accounts.block").write_bytes(b"stale")
         (self.old / "site").mkdir()
         (self.old / "site/old.js").write_text("stale")
         (self.old / "site/account.js").write_text("stale")
@@ -60,6 +64,7 @@ class Staging(unittest.TestCase):
         with patch.object(release_names, "NAME", "20261229-next"):
             release = self.stage()
             self.assertFalse((release / "site").exists())
+            self.assertFalse((release / "Caddyfile.accounts.block").exists())
             self.assertTrue((self.old / "site/old.js").exists())
             config = (release / "production.toml").read_text()
             self.assertIn(f"/cache/{release.name}/decisions.sqlite3", config)
@@ -90,7 +95,14 @@ class Staging(unittest.TestCase):
                 with self.assertRaises(FileNotFoundError):
                     self.stage()
                 path.write_bytes(b"# new")
+        block = self.join / "Caddyfile.accounts.block"
+        block.unlink(missing_ok=True)
+        with self.assertRaisesRegex(FileNotFoundError, block.name):
+            self.stage()
+        block.write_bytes(subprocess.check_output(["git", "show", "6871f1d:deploy/pureline-devices-join/" + block.name], cwd=SERVER))
         release = self.stage()
+        for name in ("Caddyfile.block", block.name):
+            self.assertEqual((release / name).read_bytes(), (self.join / name).read_bytes())
         self.assertEqual({p.name for p in (release / "site").iterdir()}, set(ASSETS))
         manifest = json.loads((release / "runtime-manifest.json").read_text())
         for path in files:

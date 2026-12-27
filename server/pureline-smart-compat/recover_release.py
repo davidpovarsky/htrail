@@ -159,6 +159,7 @@ def recover():
             if unit in (proxy, join):
                 for name in ("pause join", join, "local routes", "public routes"):
                     results.pop(name, None)
+    probe("open_choices.py", "check-public", "-", str(back))
     catalog_ok = all(step("check " + u, restore, u, True) for u in (catalog, timer))
     paused = pause_catalog()
     recover_core()

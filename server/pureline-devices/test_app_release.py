@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import fcntl
 import io
+from functools import cache
 import json
 import os
 import pwd
@@ -31,6 +32,33 @@ OLD, NEW = release_names.PREVIOUS, release_names.NAME
 STALE = "20261227-v19-renewal"
 ACCOUNT_ARGS = ' --accounts-db "/data/parent accounts" --public=https://join.example --client-id ID --public-key /key --signups invited'
 
+
+@cache
+def pinned(ref, name):
+    return subprocess.check_output(["git", "show", f"{ref}:{name}"], cwd=SMART, text=True)
+
+
+def installer(folder, caddy):
+    for name in ("Caddyfile.block", "Caddyfile.accounts.block", "open_join.sh"):
+        text = pinned("6871f1d", "deploy/pureline-devices-join/" + name)
+        (folder / name).write_text(text.replace("/pds/caddy/etc/caddy/Caddyfile", str(caddy)))
+    docker = folder / "docker"
+    docker.write_text("#!/bin/sh\ncat >/dev/null\n")
+    docker.chmod(0o700)
+
+    def run(*args):
+        # Use the actual shell installer even inside the fake service manager.
+        with subprocess.Popen(["bash", folder / "open_join.sh", *args], cwd=folder,
+                              env=dict(os.environ, PATH=f"{folder}:/usr/bin:/bin"),
+                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as proc:
+            try:
+                _, error = proc.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                raise
+        return proc.returncode, error
+
+    return run
 
 
 class Release(unittest.TestCase):
@@ -116,6 +144,92 @@ class Opening(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             open_choices.with_release("[Service]\n", "/srv/new")
 
+    def test_accounts_require_three_nonempty_values(self):
+        with tempfile.TemporaryDirectory() as folder:
+            here = Path(folder)
+            installer(here, here / "Caddyfile")
+            base = f"ExecStart=/usr/bin/python3 -B {here}/service.py --signups invited --public-key /key"
+            required = [' --accounts-db "/data/parent accounts"', " --public=https://join.example", " --client-id ID"]
+            for mask in range(8):
+                unit = base + "".join(arg for i, arg in enumerate(required) if mask & (1 << i))
+                expected = "Caddyfile.accounts.block" if mask == 7 else "Caddyfile.block"
+                self.assertEqual(open_choices.block_for(unit), (here / expected).read_bytes(), mask)
+            self.assertEqual(open_choices.block_for(unit + " --client-id="), (here / "Caddyfile.block").read_bytes())
+
+    def test_close_and_restore_recognize_only_the_two_releases(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            old, new, caddy = root / "old", root / "new", root / "Caddyfile"
+            old.mkdir()
+            new.mkdir()
+            unit = f"ExecStart=/usr/bin/python3 -B {old}/service.py --port 1\n"
+            for kind in ("previous", "rollback"):
+                (root / f"{kind}-join.service").write_text(unit)
+                (root / f"{kind}-join.caddy").write_text(self.BLOCK.format("old"))
+            blocks = []
+            for directory in (old, new):
+                for suffix in ("", ".accounts"):
+                    blocks.append(self.BLOCK.format(directory.name + suffix).encode())
+                    (directory / f"Caddyfile{suffix}.block").write_bytes(blocks[-1])
+            with patch.multiple(open_choices, HERE=new, CADDY=caddy, UNIT=root / "unit"), \
+                    patch.object(os, "geteuid", return_value=0), patch.object(subprocess, "check_call") as run:
+                for action in ("close", "restore-public"):
+                    for block in blocks:
+                        caddy.write_bytes(block)
+                        open_choices.main(action, "-", root)
+                        self.assertEqual(caddy.read_bytes(), blocks[0])
+                    foreign = self.BLOCK.format("foreign").encode()
+                    caddy.write_bytes(foreign)
+                    run.reset_mock()
+                    with self.assertRaisesRegex(RuntimeError, "outside activation"):
+                        open_choices.main(action, "-", root)
+                    run.assert_not_called()
+                    self.assertEqual(caddy.read_bytes(), foreign)
+                caddy.write_bytes(blocks[0])
+                (root / "previous-join.caddy").write_bytes(foreign)
+                with self.assertRaisesRegex(RuntimeError, "unrecognized saved"):
+                    open_choices.main("close", "-", root)
+                run.assert_not_called()
+
+    def test_shell_and_python_hold_the_same_lock_through_reload(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            caddy = root / "Caddyfile"
+            manual = installer(root, caddy)
+            plain = (root / "Caddyfile.block").read_bytes()
+            enabled = (root / "Caddyfile.accounts.block").read_bytes()
+            caddy.write_bytes(plain)
+
+            def while_python_holds_lock(cmd, **kwargs):
+                self.assertGreater(kwargs["timeout"], 0)
+                code, error = manual()
+                self.assertNotEqual(code, 0)
+                self.assertIn(b"locked", error)
+
+            with patch.object(open_choices, "CADDY", caddy), patch.object(
+                    subprocess, "check_call", side_effect=while_python_holds_lock) as docker:
+                open_choices.install_caddy(plain, enabled)
+                self.assertEqual(docker.call_count, 2)
+
+            # The fake Docker process runs inside the real installer's critical section.
+            (root / "docker").write_text(f"""#!/usr/bin/python3 -B
+import sys
+from pathlib import Path
+sys.path.insert(0, {str(Path(__file__).resolve().parent)!r})
+import open_choices as choices
+sys.stdin.buffer.read()
+choices.CADDY = Path({str(caddy)!r})
+choices.subprocess.check_call = lambda *a, **kw: sys.exit(2)
+try:
+    data = choices.CADDY.read_bytes()
+    choices.install_caddy(data, data)
+except BlockingIOError:
+    sys.exit(0)
+sys.exit(1)
+""")
+            self.assertEqual(manual(), (0, b""))
+            self.assertEqual(caddy.read_bytes(), plain)
+
     def test_short_caddy_write_preserves_original_inode_and_bytes(self):
         with tempfile.TemporaryDirectory() as folder:
             caddy = Path(folder) / "Caddyfile"
@@ -147,7 +261,8 @@ class Opening(unittest.TestCase):
             here.mkdir()
             (here / "Caddyfile.block").write_text(self.BLOCK.format("new"))
             unit, caddy = root / "unit", root / "caddy"
-            before = "ExecStart=/usr/bin/python3 -B /srv/old/service.py --port 1\n", "x\n" + self.BLOCK.format("old")
+            (root / "Caddyfile.block").write_text(self.BLOCK.format("old"))
+            before = f"ExecStart=/usr/bin/python3 -B {root}/service.py --port 1\n", "x\n" + self.BLOCK.format("old")
             unit.write_text(before[0])
             caddy.write_text(before[1])
             seen = []
@@ -167,7 +282,7 @@ class Opening(unittest.TestCase):
             self.assertEqual((unit.read_text(), caddy.read_text()), before)
             self.assertEqual(seen[:3], [("proxy", False, False), ("service", True, False), ("public", True, True)])
             commands = [call.args[0] for call in run.call_args_list]
-            verified = commands.index(["/usr/bin/python3", "-B", "/srv/old/check_app_release.py", "proxy"])
+            verified = commands.index(["/usr/bin/python3", "-B", str(root / "check_app_release.py"), "proxy"])
             self.assertEqual(commands[verified + 1][:2], ["systemctl", "restart"])
 
     def test_intervening_edit_during_service_probe_survives(self):
@@ -177,7 +292,9 @@ class Opening(unittest.TestCase):
             old = self.BLOCK.format("old").replace("\n", "\r\n").encode()
             caddy.write_bytes(old)
             (root / "Caddyfile.block").write_text(self.BLOCK.format("new"))
-            unit.write_text("ExecStart=/usr/bin/python3 -B /srv/old/service.py --port 1\n")
+            (root / "old").mkdir()
+            (root / "old/Caddyfile.block").write_bytes(old)
+            unit.write_text(f"ExecStart=/usr/bin/python3 -B {root}/old/service.py --port 1\n")
             sqlite3.connect(root / "db").close()
 
             def edit(stage, host):
@@ -253,25 +370,30 @@ class Activation(unittest.TestCase):
                     {"passed": True, "integration": {"manifest": "new", "engine": fingerprint}}))
             (work / "images-receipt.json").write_text('{"passed":true,"manifest":"new"}')
             block = "# BEGIN PURELINE DEVICE JOIN\njoin.example {\n}\n# END PURELINE DEVICE JOIN\n"
-            (release / "Caddyfile.block").write_text(block)
             older = root / "releases" / OLD
             older.mkdir()
             old_block = block.replace("join.example", "earlier.example")
+            service = old_service = (Path(__file__).parent / "service.py").read_text()
+            if accounts or upgrade:
+                old_service = pinned("38ae8e5", "server/pureline-devices/service.py")
+                service = pinned("6871f1d", "server/pureline-devices/service.py")
+                old_block = pinned("38ae8e5", "deploy/pureline-devices-join/Caddyfile.block")
+                manual = installer(release, caddy)
+                block = (release / "Caddyfile.block").read_text()
+                self.assertEqual(block, old_block)
+                account_block = (release / "Caddyfile.accounts.block").read_text()
+            else:
+                (release / "Caddyfile.block").write_text(block)
+            (older / "service.py").write_text(old_service)
             (older / "Caddyfile.block").write_text(old_block)
-            observed = block if accounts else old_block
+            if fail == "unreadable":
+                service = service.replace("    a = p.parse_args()", "    more_options(p)\n    a = p.parse_args()")
+            (release / "service.py").write_text(service)
+            observed = account_block if accounts else old_block
+            if fail == "unknown":
+                observed = observed.replace(" {\n", " {\n# another writer\n")
             caddy.write_bytes(b"other\r\n" + observed.encode() + b"last\r\n")
             original = "other\n" + old_block + "last\n"
-            service = (Path(__file__).parent / "service.py").read_text()
-            if accounts or upgrade:
-                service = subprocess.check_output(
-                    ["git", "show", "38ae8e5:server/pureline-devices/service.py"], cwd=SMART, text=True)
-            (older / "service.py").write_text(service)
-            if accounts or upgrade:
-                service = service.replace("    a = p.parse_args()", """    for name in ("--accounts-db", "--public", "--client-id", "--public-key"):
-        p.add_argument(name)
-    p.add_argument("--signups", choices=("invited", "open"))
-    a = p.parse_args()""")
-            (release / "service.py").write_text(service)
             base = (f"ExecStart=/usr/bin/python3 -B {root}/releases/{previous}/service.py"
                     " --db keep --key-file key --certificate cert --endpoint example --listen 18260 --wg /bin/true")
             before = base + (ACCOUNT_ARGS if accounts else "") + "\n"
@@ -386,7 +508,7 @@ class Activation(unittest.TestCase):
                     self.assertNotIn("-k", args)
                     out = "401"
                     if url.endswith("/v1/apps"):
-                        where = "public" if url.startswith("https://join.example/") else "local"
+                        where = "public" if url.startswith("https://") else "local"
                         current = release.name in main.read_text()
                         calls.append(("probe", where, current))
                         if (current and fail == where) or (release.name if current else prior_proxy) not in join.read_text():
@@ -493,8 +615,9 @@ class Activation(unittest.TestCase):
                     rollback(path)
                 self.assertEqual(sum(map(len, operations.values())), count)
 
-            if fail in ("bad-new", "bad-old", "bad-block"):
-                with self.assertRaises(RuntimeError):
+            if fail in ("bad-new", "bad-old", "bad-block", "unknown", "unreadable"):
+                message = "cannot read join parser" if fail == "unreadable" else "."
+                with self.assertRaisesRegex(RuntimeError, message):
                     exec(script, {})
                 self.assertFalse(active.exists())
                 self.assertFalse(any(c[0] in ("stop", "start", "restart") for c in calls))
@@ -594,7 +717,7 @@ class Activation(unittest.TestCase):
                     fault = None
                     rollback(Path(receipt["resume"].split()[-1]))
                     if partial == "public":
-                        self.assertEqual(calls[before_retry:], [("probe", "public", False)])
+                        self.assertEqual(calls[before_retry:], ["check-public", ("probe", "public", False)])
                     if current == OLD:
                         self.assertEqual(healthy, {u: pids[u] for u in healthy})
             else:
@@ -610,7 +733,7 @@ class Activation(unittest.TestCase):
                 marker.write_bytes(complete)
                 if upgrade:
                     saved = back / "rollback-join.caddy"
-                    saved.write_text(block)
+                    saved.write_text(account_block)
                     with self.assertRaisesRegex(SystemExit, "incomplete"):
                         rollback()
                     saved.write_text(old_block)
@@ -635,7 +758,9 @@ class Activation(unittest.TestCase):
                 self.assertIn(f"{release}/modal_relay.py", relay.read_text())
                 for unit in (main, relay):
                     self.assertIn("UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16", unit.read_text())
-                self.assertEqual(caddy.read_bytes(), b"other\r\n" + block.encode() + b"last\r\n")
+                expected = account_block if accounts else block
+                self.assertEqual(caddy.read_bytes(), b"other\r\n" + expected.encode() + b"last\r\n")
+                self.assertEqual((back / "rollback-join.caddy").read_text(), old_block)
                 self.assertIn(("check", "public"), calls)
                 self.assertIn(("check", "service"), calls)
                 self.assertIn(("probe", "local", True), calls)
@@ -648,6 +773,8 @@ class Activation(unittest.TestCase):
                     enabled = join.read_text().rstrip() + ACCOUNT_ARGS + "\n"
                     join.write_text(enabled)
                     loaded[join.name] = running[join.name] = enabled
+                    self.assertEqual(manual("accounts"), (0, b""))
+                    self.assertEqual(open_choices.marked(caddy.read_bytes()), account_block.encode())
                     first_release, first_back = release, back
                     later = "20261228-v22-fixture"
                     release, back = root / "releases" / later, root / "rollback" / later
@@ -662,13 +789,27 @@ class Activation(unittest.TestCase):
                                 exec(script, {})
                         exec(script, {})
                         self.assertEqual(join.read_text(), enabled.replace(NEW, later))
+                        self.assertEqual((back / "rollback-join.caddy").read_text(), account_block)
+                        self.assertEqual(open_choices.marked(caddy.read_bytes()), account_block.encode())
                         refuse_replay(first_back / "rollback.py")
                         self.route(smart, main)
+                        # Turn accounts off by hand on the later release before recovering the enabled one.
+                        self.assertEqual(manual(), (0, b""))
+                        join.write_text(base.replace(OLD, later) + "\n")
+                        loaded[join.name] = running[join.name] = join.read_text()
                         rollback()
+                        self.assertEqual(open_choices.marked(caddy.read_bytes()), account_block.encode())
                         self.assertEqual(join.read_text(), enabled)
                     release, back, prior_proxy = first_release, first_back, OLD
                     self.route(smart, main)
                     contents = {f: f.read_bytes() for f in state.iterdir()}
+                    original_caddy = caddy.read_bytes()
+                    caddy.write_bytes(original_caddy.replace(b"log_skip", b"foreign_edit"))
+                    with self.assertRaisesRegex(SystemExit, "incomplete"):
+                        rollback()
+                    assert_set(NEW)
+                    self.assertIn(b"foreign_edit", caddy.read_bytes())
+                    caddy.write_bytes(original_caddy)
                 rollback()
                 if upgrade:
                     self.assertEqual(join.read_text(), base + "\n")
@@ -740,7 +881,7 @@ class Activation(unittest.TestCase):
         self.exercise(OLD, accounts=True)
 
     def test_invalid_join_inputs_stop_before_services(self):
-        for fail in ("bad-new", "bad-old", "bad-block"):
+        for fail in ("bad-new", "bad-old", "bad-block", "unknown", "unreadable"):
             with self.subTest(fail=fail):
                 self.exercise(OLD, fail, accounts=True)
 

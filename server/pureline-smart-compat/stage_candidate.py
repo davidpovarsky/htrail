@@ -27,6 +27,7 @@ SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py", "downstre
 MEMORY = ["downstream/verdict_store.py"]
 DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py", "check_app_release.py", "open_choices.py"]
 ACCOUNTS = ["accounts.py", "account_http.py", "provider.py"]
+ACCOUNT_BLOCK = "Caddyfile.accounts.block"
 SITE = ["index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"]
 VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
@@ -58,7 +59,7 @@ def device_files(devices):
 def ignore_previous(folder, names):
     skip = {"__pycache__", "runtime-manifest.json"}
     if Path(folder) == PREV:
-        skip.update(["site", *ACCOUNTS])
+        skip.update(["site", ACCOUNT_BLOCK, *ACCOUNTS])
     return skip.intersection(names)
 
 
@@ -67,6 +68,13 @@ src = Path(sys.argv[1]).resolve()
 live = Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf").read_text()
 assert NAME not in live, "refusing to modify the live release"
 devices = device_files(src / "pureline-devices")
+join = src.parent / "deploy/pureline-devices-join"
+blocks = ["Caddyfile.block"]
+if "accounts.py" in devices:
+    blocks.append(ACCOUNT_BLOCK)
+for name in blocks:
+    if not (join / name).is_file():
+        raise FileNotFoundError(join / name)
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
 shutil.copytree(PREV, REL, ignore=ignore_previous)
@@ -77,7 +85,8 @@ for folder, names in (("pureline-smart-compat", SMART), ("pureline-siglip2", SIG
     for name in names:
         copy_source(src / folder / name, REL / name)
 shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
-shutil.copyfile(src.parent / "deploy/pureline-devices-join/Caddyfile.block", REL / "Caddyfile.block")
+for name in blocks:
+    shutil.copyfile(join / name, REL / name)
 for p in [REL, *REL.rglob("*")]:
     os.chown(p, 0, 0)
     os.chmod(p, 0o755 if p.is_dir() else 0o644)
