@@ -7,7 +7,7 @@ import secrets
 import sys
 
 from build_cloudflare_catalog import report, runtime_policy
-from refusal_store import directory, read_rows, replace_json
+from refusal_store import directory, read_rows, replace_json, write_private
 from tls_compatibility import (APPROVED_PATH, FAILURES_REQUIRED, MAX_APPROVED, approval_problem,
                                host_name, read_approved, read_policy, with_approvals)
 
@@ -42,7 +42,7 @@ def manage(action, host, policy, refused, approved):
                 raise ValueError("not listed")
             dirty = True
         if dirty:
-            replace_json(folder, refused.name, rows)
+            write_private(folder, refused.name, rows)
     if action == "dismiss":
         print("dismissed", host)
         return
@@ -73,7 +73,7 @@ def main():
     if os.geteuid() != 0:
         parser.error("run as root")
     refused = Path(os.environ.get("PURELINE_REFUSED_ADDRESSES_PATH") or
-                   HERE.parent.parent / "diagnostics" / HERE.name / "refused.json")
+                   HERE.parent.parent / "tls-state" / "refused.json")
     policy = read_policy(HERE / "tls-compatibility.json", root_owned=True,
                          catalog=HERE / "cloudflare-do-not-inspect.json", apps=HERE / "unfiltered-apps.json")
     if args.action == "list":

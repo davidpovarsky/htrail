@@ -53,6 +53,10 @@ def replace_json(folder, name, data, mode=0o600):
             pass
 
 
+def write_private(folder, name, data):
+    replace_json(folder, name, {"version": 1, "data": data})
+
+
 def private_json(folder, name):
     try:
         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=folder)
@@ -67,9 +71,10 @@ def private_json(folder, name):
     if len(raw) > MAX_BYTES:
         raise ValueError("oversized refusals file")
     value = json.loads(raw)
-    if value is None:
-        raise ValueError("unexpected null")
-    return value
+    if (not isinstance(value, dict) or value.keys() != {"version", "data"}
+            or type(value["version"]) is not int or value["version"] != 1 or value["data"] is None):
+        raise ValueError("unknown TLS state format")
+    return value["data"]
 
 
 def read_rows(folder, name, today, host_name, kinds):
@@ -190,5 +195,5 @@ class Refusals:
             while len(rows) > MAX_ROWS:
                 del rows[min(rows, key=lambda h: rows[h]["last"])]
             if dirty:
-                replace_json(folder, self.path.name, rows)
+                write_private(folder, self.path.name, rows)
             self.devices = {h: devices[h] for h in rows}

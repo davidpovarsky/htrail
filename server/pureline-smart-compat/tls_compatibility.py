@@ -593,6 +593,7 @@ class TLSCompatibility:
         self.store = OpeningStore(path, MAX_CACHE, CACHE_TTL) if path else None
         self.policy_id = policy_id(self.base_policy)
         self.writer = None
+        self.report_writer = None
         self.succeeded = OrderedDict()
         self.evicted_success = {}
         # Why refusals did not open an address: fixed reasons and a company, never a host name.
@@ -768,11 +769,14 @@ class TLSCompatibility:
             self.stop_event.wait(1)
 
     def file_loop(self):
-        while not self.stop_event.is_set():
+        while True:
+            ending = self.stop_event.is_set()
             try:
                 self.recorder.flush(self.lock, self.clock())
             except Exception:
                 pass  # Diagnostics must not interrupt routing or print a host.
+            if ending:
+                return
             self.stop_event.wait(1)
 
     def opening_loop(self):
@@ -826,7 +830,8 @@ class TLSCompatibility:
         if self.approved_path or self.runtime_path:
             threading.Thread(target=self.approval_loop, daemon=True, name="pureline-approvals").start()
         if self.recorder:
-            threading.Thread(target=self.file_loop, daemon=True, name="pureline-refusals").start()
+            self.report_writer = threading.Thread(target=self.file_loop, daemon=True, name="pureline-refusals")
+            self.report_writer.start()
 
     def stop(self):
         self.stop_event.set()
@@ -834,6 +839,8 @@ class TLSCompatibility:
         if self.writer:
             self.store.dirty.set()
             self.writer.join(timeout=3)
+        if self.report_writer:
+            self.report_writer.join(timeout=3)
 
     def reset_learning(self):
         self.approved = {}

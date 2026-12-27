@@ -9,7 +9,7 @@ import secrets
 import threading
 import time
 
-from refusal_store import directory, private_json, replace_json
+from refusal_store import directory, private_json, write_private
 
 
 def encode(value):
@@ -42,13 +42,13 @@ class OpeningStore:
         self.secret = None
         try:
             with directory(self.path) as folder:
+                data = private_json(folder, self.path.name)
                 key = private_json(folder, self.key_name)
                 if key is None:
                     key = secrets.token_hex(32)
-                    replace_json(folder, self.key_name, key)
+                    write_private(folder, self.key_name, key)
                 if not isinstance(key, str) or not re.fullmatch("[0-9a-f]{64}", key):
                     return
-                data = private_json(folder, self.path.name)
                 self.secret = bytes.fromhex(key)
             if data is None:
                 return
@@ -87,4 +87,8 @@ class OpeningStore:
                     for key, expiry, short in active if expiry > now and key[1] not in ("127.0.0.1", "::1"))
         rows = rows[-self.capacity:]
         with directory(self.path) as folder:
-            replace_json(folder, self.path.name, [rows, self.mac(["file", policy, rows])])
+            # An older writer must not clobber a replacement key or a newer format at shutdown.
+            if private_json(folder, self.key_name) != self.secret.hex():
+                return
+            private_json(folder, self.path.name)
+            write_private(folder, self.path.name, [rows, self.mac(["file", policy, rows])])

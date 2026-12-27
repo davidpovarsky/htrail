@@ -523,3 +523,24 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - Rejected stopping after the first blocking reason because later evidence and errors would disappear.
   Smaller detector resolutions can move boxes. Cross-picture model batches can delay a request behind another
   picture and complicate cancellation. Leave wake and idle settings alone until measured on a separate T4.
+
+## 2026-12-27: Keep TLS state independent of release installation (NOT live)
+
+- Activation creates `/srv/pureline-poc/tls-state` for `chatgpt-agent`. Open the directory without
+  following links and require that owner on reuse. Keep the openings, separate HMAC key and pending
+  refusal summaries private there. The owner tool uses the same default path. Diagnostics stay per release.
+- Reject copying the files at activation or restoring a snapshot at rollback. Either can lose changes
+  or bring back superseded state. A release that does not understand the files leaves them alone.
+  Version 1 wraps each payload independently. Reject unknown versions, including on the final write.
+  The opening still depends on the effective policy, enrollment, approval generation and expiry.
+- The gateway release introduced the enrollment switch. The replacement in v21 accepts v20 or a stale
+  v19 join unit, records the original and restores a v20 unit on either rollback path. Reject restoring
+  a stale unit verbatim because the manifest check would hide app choices.
+
+## 2026-12-27: Roll back the relay and picture engine together (NOT live)
+
+- `20261227-v21-refused` uses `pureline-siglip2-private-t4-svg-20261227`. Keep the single-crop FP32
+  build. Clear the batching and FP16 experiment flags from the release services.
+- Reject replacing the old engine app or editing the v21 relay to point backward. Validate the
+  previous relay command before saving it. Restoring the v20 gateway command runs its own relay,
+  which selects `pureline-siglip2-private-t4-updates-20261226`.

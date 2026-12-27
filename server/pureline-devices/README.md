@@ -31,9 +31,15 @@ then installs and checks the public routes. The network unit stays unchanged. Ac
 a credential-free 401 from `GET /v1/apps` on loopback and public HTTPS, plus the existing device check.
 For a read-only recheck, run `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
 
-Automatic rollback and the saved `rollback.py` close choices and pause enrollment before restoring v19.
-They start enrollment from v19 even if it originally pointed at v18 and check both app routes again.
-The activation receipt records the original join release.
+The previous proxy must run from `20261227-v20-gateway`. Enrollment normally uses the same release.
+Activation also accepts a stale `20261227-v19-renewal` join unit and records its original location.
+Automatic rollback and the saved `rollback.py` close choices and pause enrollment before restoring
+the v20 gateway proxy and its own relay. They restart enrollment from v20 and check both routes again.
+
+Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
+`openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.
+Run `refused_addresses.py list` as root from the active release. Both rollback paths leave the
+directory alone. Returning to a compatible release restores only unexpired, policy-matching openings.
 
 The enrollment service checks the local proxy on port 18530 for each app route and capable enrollment.
 Its loopback probe verifies the release, choice support and a readable choice snapshot independently

@@ -4,6 +4,30 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep TLS learning and owner review across releases (NOT live)
+
+Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
+
+- **Was:** the proxy paths for openings, their key and pending refusals included the release name.
+- **Changed:** activation creates a proxy-owned 0700 directory at `/srv/pureline-poc/tls-state`.
+  The proxy and owner tool share versioned 0600 files there. Flush pending reports on orderly shutdown.
+- **Why:** installing a new release should spare devices repeated failures and preserve the owner's queue.
+- **Must not break:** rollback leaves all three files untouched. Ignore unknown formats without replacing
+  them. Keep expiry, device identity, policy and approval checks.
+- **Tests:** activate v21, learn, activate a later release, roll back through v21 and v20, then reactivate.
+  Check symlink refusal, incompatible formats and a newer writer replacing the file before shutdown.
+
+## 2026-12-27: Pair v21 with its picture engine and verify the rollback relay (NOT live)
+
+Area: `server/pureline-smart-compat/`, `server/pureline-devices/` and `server/pureline-siglip2/`.
+
+- **Was:** the joined release had stale documentation and activation did not verify the saved relay path.
+- **Changed:** check the previous relay runs from `20261227-v20-gateway` before activation. Document
+  the v21 engine `pureline-siglip2-private-t4-svg-20261227` and clear experimental runtime flags.
+- **Why:** rollback must select the previous engine through the previous release's own relay.
+- **Must not break:** keep production on single-crop FP32 and keep both engine apps separate.
+- **Tests:** release identity and rollback fixtures, SigLIP build and input tests, SVG and video suites.
+
 ## 2026-12-27: Review company domains once and learn each address separately (NOT live)
 
 Area: `server/pureline-smart-compat/`.
@@ -142,21 +166,6 @@ Area: `server/pureline-smart-compat/refused_addresses.py`, `tls_compatibility.py
   apps stay inspected. A missing or invalid approval file leaves only the reviewed base policy.
 - **Tests:** `Catalog` and `RefusedAddresses` exercise protected names, file trust, reload, expiry and isolation.
 
-## 2026-12-27: Activate the proxy and enrollment together in v20 (NOT live)
-
-Area: `server/pureline-smart-compat/` and `server/pureline-devices/README.md`.
-
-- **Was:** activating v19 could leave enrollment on v18. The manifest mismatch hid app choices and stopped
-  capable devices joining even though the proxy checks passed.
-- **Changed:** stage `20261227-v20-refused` from v19. After proxy validation run the release's choice helper
-  and require unauthenticated 401 locally and publicly. Both rollback paths pause enrollment before restoring
-  the proxy, restart the matching v19 join unit and check the routes again.
-- **Why:** successful activation must include working app choices and enrollment.
-- **Must not break:** preserve manifest checks, network service, registry, other Caddy sites and join settings.
-  Keep the actual original unit even when rollback needs to correct its release.
-- **Tests:** `Activation` in `test_app_release.py` runs the scripts with fake systemctl and curl for both starting units,
-  standalone rollback and four failure stages. The suite also covers the helper and manifest probes.
-
 ## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (NOT live)
 
 Area: `server/pureline-verdict-cache/`, `server/pureline-image-speed/`, and the embedded-picture cache
@@ -195,7 +204,7 @@ Area: `server/pureline-video/` and `server/pureline-video-apps/`.
 - Tests include `e2e_check.py` (recovery), `test_gateway.py` (delayed tail), and `test_blank.py` (H.265
   multi-slice motion and size failure). No change to models, levels, cover appearance or the default whole-video rule.
 
-## 2026-12-27: Never read a video header by halves (NOT live, prepared as v20)
+## 2026-12-27: Never read a video header by halves (NOT live, prepared as 20261227-v20-gateway)
 
 Area: `server/pureline-video-apps/gateway.py`.
 
@@ -205,14 +214,19 @@ Area: `server/pureline-video-apps/gateway.py`.
 - **Must not break:** never go back to a single `content.read(n)`. It returns what has arrived, not `n` bytes.
 - **Tests:** `test_header_arriving_in_pieces_still_hides` fails on the old code.
 
-## 2026-12-27: Activation moves the join service too (NOT live, prepared as v20)
+## 2026-12-27: Activation moves the join service too (NOT live, prepared as 20261227-v20-gateway)
 
 Area: `server/pureline-smart-compat/activate_smart_compat.py`.
 
 - **Was:** activating v19 left the join service on v18. It works only beside a proxy of its own release, so new devices
   could not join and the app choices were closed until it was moved by hand.
-- **Changed:** the last activation step runs the release's `open_choices.py`, which checks the service and the public address.
-- **Must not break:** keep it last. When it fails it restores itself, and the previous proxy that returns still matches it.
+- **Changed:** `20261227-v20-gateway` introduced moving enrollment with the proxy using `open_choices.py`.
+  `20261227-v21-refused` replaces that mechanism with explicit local and public 401 checks and a saved
+  rollback unit matching the v20 proxy, even when the original join unit still pointed to v19.
+- **Why:** the join service requires the same manifest as the proxy to expose app choices.
+- **Must not break:** validate the proxy before switching enrollment. Close choices and pause enrollment
+  before restoring the previous proxy. Preserve the registry, network unit and unrelated Caddy sites.
+- **Tests:** fake systemctl and curl cover both starting units, failure recovery and standalone rollback.
 
 ## 2026-12-27 — Verify the private SigLIP T4 comparison before sending pictures
 

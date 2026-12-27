@@ -3,12 +3,16 @@ import contextlib
 import io
 import json
 import os
+import pwd
+import shutil
+import sys
 import re
 import sqlite3
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import check_app_release as release
@@ -125,7 +129,34 @@ STALE = "20261227-v19-renewal"
 
 
 class Activation(unittest.TestCase):
-    def exercise(self, previous, fail=None):
+    def route(self, smart, main, learn=False):
+        with patch.object(sys, "path", [str(smart), *sys.path]):
+            from tls_compatibility import TLSCompatibility
+        env = dict(re.findall(r"^Environment=(PURELINE_\w+_PATH)=(.+)$", main.read_text(), re.M))
+        with patch.dict(os.environ, env):
+            tls = TLSCompatibility(smart / "tls-compatibility.json", resolver=lambda h: {"8.8.8.8"},
+                                   catalog=smart / "cloudflare-do-not-inspect.json", apps=smart / "unfiltered-apps.json")
+        host = "appstoreconnect.apple.com"
+        client = SimpleNamespace(id="c", sni=host, peername=("10.0.0.2", 1), transport_protocol="tcp")
+        ctx = SimpleNamespace(client=client, server=SimpleNamespace(address=("8.8.8.8", 443)))
+        data = SimpleNamespace(conn=client, context=ctx)
+        tls.start()
+        try:
+            tls.observe(host, ["8.8.8.8"])
+            if learn:
+                self.assertEqual(tls.decision(ctx, host), "inspect")
+                self.assertTrue(tls.failure(data, "unknown_ca"))
+                client.sni = "new.independent.example"
+                for client.id in ("1", "2"):
+                    self.assertFalse(tls.failure(data, "unknown_ca"))
+                client.sni = host
+            self.assertEqual(tls.decision(ctx, host), "adaptive_opaque")
+        finally:
+            tls.stop()
+        rows = json.loads(Path(env["PURELINE_REFUSED_ADDRESSES_PATH"]).read_text())["data"]
+        self.assertIn("new.independent.example", rows)
+
+    def exercise(self, previous, fail=None, *, upgrade=False):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
@@ -160,9 +191,11 @@ class Activation(unittest.TestCase):
             join.write_text(before)
             net.write_text("network")
             main.write_text(f"releases/{OLD}/")
-            relay.write_text("relay")
+            previous_relay = f"ExecStart=/usr/bin/python3 -B {root}/releases/{OLD}/modal_relay.py\n"
+            relay.write_text(previous_relay)
             gate.write_text("gate")
             calls, pids = [], {}
+            prior_proxy = OLD
 
             def control(args, **kwargs):
                 if args[0] == "docker":
@@ -175,7 +208,7 @@ class Activation(unittest.TestCase):
                 if args[1] in ("restart", "stop", "start"):
                     self.assertNotEqual(args[2], net.name)
                     pids[args[2]] = pids.get(args[2], 1) + 1
-                    calls.append((args[1], args[2], NEW in main.read_text()))
+                    calls.append((args[1], args[2], OLD not in main.read_text()))
                 return 0
 
             def run(args, **kwargs):
@@ -190,9 +223,9 @@ class Activation(unittest.TestCase):
                     out = "401"
                     if url.endswith("/v1/apps"):
                         where = "public" if url.startswith("https://join.example/") else "local"
-                        current = NEW in main.read_text()
+                        current = release.name in main.read_text()
                         calls.append(("probe", where, current))
-                        if (current and fail == where) or (NEW if current else OLD) not in join.read_text():
+                        if (current and fail == where) or (release.name if current else prior_proxy) not in join.read_text():
                             out = "404"
                 elif args[0] == "runuser":
                     calls.append("proxy checked")
@@ -223,11 +256,20 @@ class Activation(unittest.TestCase):
             stack.enter_context(patch.multiple(open_choices, HERE=release, BACK=back, UNIT=join, CADDY=caddy,
                                                REGISTRY=db, check=check))
             stack.enter_context(patch.object(open_choices.time, "sleep"))
+            stack.enter_context(patch.object(pwd, "getpwnam", return_value=pwd.getpwuid(os.getuid())))
             stack.enter_context(patch.object(os, "geteuid", return_value=0))
             stack.enter_context(patch.multiple(subprocess, run=run, check_call=check_call, check_output=control))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
             script = (Path(__file__).resolve().parents[1] / "pureline-smart-compat/activate_smart_compat.py").read_text()
             script = script.replace("/srv/pureline-poc", temp).replace("/etc/systemd/system", temp)
+            if fail == "state-link":
+                (root / "tls-state").symlink_to(work)
+                mode = work.stat().st_mode
+                with self.assertRaises(OSError):
+                    exec(script, {})
+                self.assertEqual(work.stat().st_mode, mode)
+                self.assertEqual(relay.read_text(), previous_relay)
+                return
             if fail:
                 with self.assertRaises(SystemExit) as error:
                     exec(script, {})
@@ -235,20 +277,49 @@ class Activation(unittest.TestCase):
             else:
                 exec(script, {})
                 self.assertEqual(join.read_text(), before.replace(previous, NEW))
-                self.assertIn(f"PURELINE_OPENINGS_PATH={root}/cache/{NEW}/openings.json", main.read_text())
-                self.assertIn(f"PURELINE_REFUSED_ADDRESSES_PATH={root}/diagnostics/{NEW}/refused.json", main.read_text())
+                state = root / "tls-state"
+                self.assertEqual(state.stat().st_mode & 0o777, 0o700)
+                self.assertEqual(state.stat().st_uid, os.getuid())
+                self.assertIn(f"PURELINE_OPENINGS_PATH={state}/openings.json", main.read_text())
+                self.assertIn(f"PURELINE_REFUSED_ADDRESSES_PATH={state}/refused.json", main.read_text())
+                self.assertIn(f"{release}/modal_relay.py", relay.read_text())
+                for unit in (main, relay):
+                    self.assertIn("UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16", unit.read_text())
                 self.assertEqual(caddy.read_text(), "other\n" + block)
                 self.assertIn(("probe", "local", True), calls)
                 self.assertIn(("probe", "public", True), calls)
                 self.assertIn(NEW + "/build_cloudflare_catalog.py", catalog.read_text())
                 self.assertIn("OnCalendar=daily", timer.read_text())
+                if upgrade:
+                    self.route(smart, main, learn=True)
+                    first_release, first_back = release, back
+                    later = "20261228-v22-fixture"
+                    release, back = root / "releases" / later, root / "rollback" / later
+                    shutil.copytree(first_release, release)
+                    shutil.copytree(work, root / "modal-client/v22-fixture-20261228")
+                    next_script = script.replace(NEW, later).replace(OLD, NEW).replace(
+                        "v21-refused-20261227", "v22-fixture-20261228")
+                    prior_proxy = NEW
+                    with patch.multiple(open_choices, HERE=release, BACK=back):
+                        exec(next_script, {})
+                        self.route(smart, main)
+                        rollback()
+                    release, back, prior_proxy = first_release, first_back, OLD
+                    self.route(smart, main)
+                    contents = {f: f.read_bytes() for f in state.iterdir()}
                 rollback()
+                if upgrade:
+                    self.assertEqual({f: f.read_bytes() for f in state.iterdir()}, contents)
+                    self.assertNotIn("PURELINE_OPENINGS_PATH", main.read_text())
+                    exec(script, {})
+                    self.route(smart, main)
+                    rollback()
             receipt = json.loads((back / "activation-receipt.json").read_text())
             self.assertEqual(receipt["state"], "rolled_back" if fail else "activated")
             self.assertEqual(receipt["previous_join_release"], previous)
             self.assertEqual((back / "original-join.service").read_text(), before)
             self.assertEqual(join.read_text(), before.replace(previous, OLD))
-            self.assertEqual((main.read_text(), relay.read_text(), gate.read_text()), (f"releases/{OLD}/", "relay", "gate"))
+            self.assertEqual((main.read_text(), relay.read_text(), gate.read_text()), (f"releases/{OLD}/", previous_relay, "gate"))
             self.assertEqual(caddy.read_text(), original)
             for unit in (catalog, timer):
                 if previous == OLD:
@@ -273,6 +344,28 @@ class Activation(unittest.TestCase):
             self.assertGreater(calls.index(("start", join.name, False)), restore)
             self.assertEqual([c for c in calls if c[0] == "probe"][-2:],
                              [("probe", "local", False), ("probe", "public", False)])
+
+    def test_staged_release_and_engine_identity(self):
+        server = Path(__file__).resolve().parents[1]
+        smart = server / "pureline-smart-compat"
+        engine = "pureline-siglip2-private-t4-svg-20261227"
+        stage = (smart / "stage_candidate.py").read_text()
+        self.assertIn(f'NAME = "{NEW}"', stage)
+        self.assertIn(f'PREV = B / "releases/{OLD}"', stage)
+        self.assertIn(f'"gpu_app": "{engine}"', stage)
+        self.assertIn(f'NAME="{engine}"', (server / "pureline-relay-recovery/modal_relay.py").read_text())
+        gpu = (server / "pureline-siglip2/pureline_gpu.py").read_text()
+        self.assertIn(f'NAME=os.environ.get("PURELINE_ENGINE_APP","{engine}")', gpu)
+        for filename in ("production.toml", "smart_compat_test_suite.py", "pureline-catalog.service"):
+            text = (smart / filename).read_text()
+            self.assertIn(NEW, text)
+            self.assertNotIn(OLD, text)
+
+    def test_activation_next_release_and_rollback_through_unaware_proxy(self):
+        self.exercise(OLD, upgrade=True)
+
+    def test_activation_never_follows_state_directory_link(self):
+        self.exercise(OLD, fail="state-link")
 
     def test_activation_and_standalone_rollback(self):
         for previous in (STALE, OLD):

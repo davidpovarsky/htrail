@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import pathlib
+import pwd
 import re
 import subprocess
 import sys
@@ -11,6 +12,8 @@ import tempfile
 
 B = pathlib.Path("/srv/pureline-poc")
 REL = B / "releases/20261227-v21-refused"
+PREV = B / "releases/20261227-v20-gateway"
+STATE = B / "tls-state"
 S = B / "modal-client/v21-refused-20261227"
 BACK = B / "rollback/20261227-v21-refused"
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
@@ -23,11 +26,33 @@ assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
 # A second run would overwrite the saved configuration with the new one.
 assert "20261227-v21-refused" not in M.read_text(), "already active"
-assert "releases/20261227-v20-gateway/" in M.read_text(), "this release only follows 20261227-v20-gateway"
+assert f"releases/{PREV.name}/" in M.read_text(), f"this release only follows {PREV.name}"
+if not re.search(r"(?m)^ExecStart=\S+ -B " + re.escape(str(PREV / "modal_relay.py")) + r"$", R.read_text()):
+    raise RuntimeError("rollback requires the previous release's own relay")
 assert (S / "images-receipt.json").exists(), "run check_images.py on this release first"
 assert json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
 BACK.mkdir(parents=True, exist_ok=True)
 os.chmod(BACK, 0o700)
+
+def prepare_state():
+    # A release switch must never replace or recursively chown an existing state tree.
+    user = pwd.getpwnam("chatgpt-agent")
+    try:
+        STATE.mkdir(mode=0o700)
+    except FileExistsError:
+        created = False
+    else:
+        created = True
+    fd = os.open(STATE, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        if created:
+            os.fchown(fd, user.pw_uid, user.pw_gid)
+        if os.fstat(fd).st_uid != user.pw_uid:
+            raise RuntimeError("unexpected TLS state owner")
+        os.fchmod(fd, 0o700)
+    finally:
+        os.close(fd)
+
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -67,10 +92,11 @@ After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-
 # Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261227-v21-refused).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
 Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport.json
-Environment=PURELINE_OPENINGS_PATH=/srv/pureline-poc/cache/20261227-v21-refused/openings.json
-Environment=PURELINE_REFUSED_ADDRESSES_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/refused.json
+Environment=PURELINE_OPENINGS_PATH={STATE}/openings.json
+Environment=PURELINE_REFUSED_ADDRESSES_PATH={STATE}/refused.json
 Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
 # The new entrance needs this one device node; every other one stays closed.
 PrivateDevices=no
@@ -89,6 +115,7 @@ StartLimitBurst=2
 [Service]
 Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 ExecStart=
 ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/modal_relay.py
 Restart=on-failure
@@ -113,6 +140,7 @@ User=chatgpt-agent
 Group=chatgpt-agent
 WorkingDirectory=/srv/pureline-poc/releases/20261227-v21-refused
 Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 ExecStart=/srv/pureline-poc/video-gate/venv-2/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/gateway.py
 Restart=always
 RestartSec=2
@@ -164,13 +192,12 @@ def install_catalog():
 
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
-PREV = B / "releases/20261227-v20-gateway"
 [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (REL / "Caddyfile.block").read_text(), re.M)
 old_join = JOIN.read_text()
 [old_folder] = re.findall(r"^ExecStart=/usr/bin/python3 -B (\S+)/service\.py ", old_join, re.M)
 if pathlib.Path(old_folder) not in (PREV, B / "releases/20261227-v19-renewal"):
     raise RuntimeError("unexpected previous join release")
-# Preserve the actual starting state for diagnosis, but never reinstall the broken v18/v19 pair.
+# Keep the original for diagnosis. Rollback must pair enrollment with the previous proxy.
 (BACK / "original-join.service").write_text(old_join)
 (BACK / "rollback-join.service").write_text(old_join.replace(old_folder + "/service.py ", str(PREV / "service.py") + " "))
 expected_join = old_join.replace(old_folder + "/service.py ", str(REL / "service.py") + " ")
@@ -280,6 +307,7 @@ def save():
 
 assert all(x["ActiveState"] == "active" for x in receipt["before"].values())
 assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
+prepare_state()
 save()
 changed = False
 try:

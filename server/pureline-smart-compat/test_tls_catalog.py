@@ -379,7 +379,7 @@ class LearnedOpenings(unittest.TestCase):
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             for name in (self.host, "10.0.0.2", "private-enrollment"):
                 self.assertNotIn(name, path.read_text())
-        self.assertNotIn(json.loads(self.key.read_text()), self.path.read_text())
+        self.assertNotIn(json.loads(self.key.read_text())["data"], self.path.read_text())
         self.c.client.pureline_app_choices = {"instagram": "block"}
         self.assertEqual(self.decision(), "inspect")
         self.c.client.pureline_app_choices = {}
@@ -466,6 +466,35 @@ class LearnedOpenings(unittest.TestCase):
             path.unlink()
             target.rename(path)
 
+    def test_unknown_cache_or_key_version_never_grants_or_overwrites(self):
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.tls.stop()
+        for path in (self.key, self.path):
+            original = path.read_bytes()
+            for version in (0, 2, True):
+                record = json.loads(original)
+                record["version"] = version
+                path.write_text(json.dumps(record))
+                before = path.read_bytes()
+                self.restart()
+                self.assertEqual(self.decision(), "inspect")
+                self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+                self.tls.stop()
+                self.assertEqual(path.read_bytes(), before)
+            path.write_bytes(original)
+
+    def test_shutdown_preserves_newer_file_written_while_running(self):
+        self.restart()
+        self.assertTrue(self.tls.failure(self.data, "unknown_ca"))
+        self.tls.stop()
+        self.restart()
+        record = json.loads(self.path.read_bytes())
+        record["version"] = 2
+        self.path.write_text(json.dumps(record))
+        self.tls.stop()
+        self.assertEqual(json.loads(self.path.read_bytes()), record)
+
     def test_success_overflow_cannot_allow_a_single_drop(self):
         with patch.object(tc, "MAX_CACHE", 2):
             self.tls.successful_inspection(self.data)
@@ -482,11 +511,11 @@ class LearnedOpenings(unittest.TestCase):
                 c = context(client=f"10.0.0.{i+1}", sni=self.host)
                 self.assertTrue(self.tls.failure(types.SimpleNamespace(conn=c.client, context=c), "unknown_ca"))
             self.tls.stop()
-            rows, digest = json.loads(self.path.read_text())
+            rows, digest = json.loads(self.path.read_text())["data"]
             self.assertEqual(len(rows), 2)
             self.assertEqual(len(rows[0][0]), 64)
             rows[0][1] -= 1
-            self.path.write_text(json.dumps([rows, digest]))
+            self.path.write_text(json.dumps({"version": 1, "data": [rows, digest]}))
             self.restart()
             self.assertFalse(self.tls.store.restored)
 
@@ -1008,7 +1037,7 @@ class RefusedAddresses(unittest.TestCase):
 
     def flush(self, day=None):
         self.tls.recorder.flush(self.tls.lock, self.now, day)
-        return json.loads(self.path.read_text()) if self.path.exists() else {}
+        return json.loads(self.path.read_text())["data"] if self.path.exists() else {}
 
     def manage(self, action, host=None):
         out = io.StringIO()
@@ -1300,6 +1329,22 @@ class RefusedAddresses(unittest.TestCase):
         self.assertTrue(self.flush(first + timedelta(days=32))[self.host]["opened"])
         self.assertEqual(self.flush(first + timedelta(days=33)), {})
 
+    def test_unknown_summary_format_survives_proxy_and_owner_writes(self):
+        self.event("a")
+        self.event("b")
+        self.flush()
+        record = json.loads(self.path.read_bytes())
+        for version in (0, 2, True):
+            record["version"] = version
+            self.path.write_text(json.dumps(record))
+            before = self.path.read_bytes()
+            self.event(str(version))
+            with self.assertRaisesRegex(ValueError, "unknown TLS state format"):
+                self.flush()
+            with self.assertRaisesRegex(ValueError, "unknown TLS state format"):
+                self.manage("dismiss")
+            self.assertEqual(self.path.read_bytes(), before)
+
     def test_reject_non_printing_names_before_any_output(self):
         self.event("a")
         self.event("b")
@@ -1307,7 +1352,7 @@ class RefusedAddresses(unittest.TestCase):
         for control in ("\n", "\r", "\x1b", "\x00", "\u202e"):
             host = "address" + control + ".example"
             self.assertFalse(tc.host_name(host))
-            self.path.write_text(json.dumps({self.host: row, host: row}))
+            self.path.write_text(json.dumps({"version": 1, "data": {self.host: row, host: row}}))
             output = io.StringIO()
             with redirect_stdout(output), self.assertRaisesRegex(ValueError, "invalid refusal"):
                 owner.manage("list", None, self.base, self.path, self.approved)
