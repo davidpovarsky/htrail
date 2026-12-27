@@ -75,7 +75,7 @@ struct PurelineDeviceView<Settings: View>: View {
             Section {
                 tools
                 NavigationLink(PurelineL10n.text("Something not working?")) {
-                    PurelineConnectionDiagnosticsView(coordinator: coordinator)
+                    PurelineHelpView(coordinator: coordinator)
                 }
                 .accessibilityIdentifier("pureline.device.diagnostics")
                 if !device.locked {

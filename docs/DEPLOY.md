@@ -96,13 +96,17 @@ upload automatically, or disable it to produce and retain only the signed IPA
 artifact. CI derives `CFBundleVersion` as `GITHUB_RUN_NUMBER * 100 +
 GITHUB_RUN_ATTEMPT`, so reruns have a distinct TestFlight build number.
 
-When GitHub has no Apple silicon Mac free, choose `macos-26-intel` as `mac_runner`.
-The model weights then come from an earlier signed build, since PyTorch has no
+The default machine, `xcode-27`, has the iOS 27 SDK that the screen check needs. An
+upload stops when that SDK is missing, and again if the finished app does not link
+ScreenCaptureKit.
+
+For a signed build without an upload, `macos-26-intel` is a fallback when GitHub has no
+Apple silicon Mac free. The model weights then come from an earlier signed build, since PyTorch has no
 Intel Mac build, and are accepted only if they match the qualified SHA-256. That
 build's artifact expires on 2027-01-10; the run id is in the workflow.
 
-Both choices have Xcode 26, which leaves the screen check out of the app without an
-error. A build that should include it needs Xcode 27.
+`macos-latest` and `macos-26-intel` have Xcode 26, which leaves the screen check out of
+the app without an error.
 
 Before spending time on the archive, upload-enabled runs use the App Store
 Connect API to confirm an app record exists for `com.davidpovarsky.pureline`.

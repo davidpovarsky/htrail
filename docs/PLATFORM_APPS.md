@@ -95,7 +95,7 @@ The same words in every app; only the name of the device changes. Everyday spoke
 5. An error says what happened and what to do next, without technical terms.
 6. "בני המשפחה", not "בני הבית". "אי אפשר", "צריך", "לא"; not "לא ניתן", "יש ל...", "אינו". Neutral forms ("אפשר לנסות שוב"),
    not commands to a man ("נסה שוב").
-7. "קובץ חיבור", "בדיקת החיבור", "הסינון במכשיר"; not profile, handshake, policy, tunnel or engine.
+7. "קובץ חיבור", "הסינון במכשיר"; not profile, handshake, policy, tunnel or engine.
 
 ## The sentence on screen
 
