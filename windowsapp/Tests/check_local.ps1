@@ -20,7 +20,7 @@ function Permissions([string] $Name) {
     if (-not $acl) { throw "Cannot read permissions for $Name" }
     return ($acl -split 'S:')[0]
 }
-function Clean {
+function AllGone {
     -not (Get-Service $services -ErrorAction SilentlyContinue) -and -not (Test-Path $data) -and
         -not (Test-Path $programs) -and -not (Test-Path $entry) -and -not (Test-Path $shortcut) -and
         -not (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).Pureline -and
@@ -122,7 +122,7 @@ catch { Note error "$($_.Exception.Message) line $($_.InvocationInfo.ScriptLineN
 finally {
     try {
         if (Test-Path "$data\lock.bin") { $null = Ask 'unlock', '2468' }
-        Note uninstalled ((Run $App '--uninstall', '--quiet') -and (Until { Clean } 10))
+        Note uninstalled ((Run $App '--uninstall', '--quiet') -and (Until { AllGone } 10))
     }
     catch { Note cleanup_error $_.Exception.Message; Note uninstalled $false }
     finally {
@@ -137,7 +137,7 @@ finally {
         }
         foreach ($server in $servers) { Stop-Process -InputObject $server -Force -ErrorAction SilentlyContinue }
         if ($ca) { Remove-Item -LiteralPath "Cert:\CurrentUser\My\$($ca.Thumbprint)" -DeleteKey -ErrorAction SilentlyContinue }
-        Note clean (Clean)
+        Note clean (AllGone)
     }
     Finish
 }
