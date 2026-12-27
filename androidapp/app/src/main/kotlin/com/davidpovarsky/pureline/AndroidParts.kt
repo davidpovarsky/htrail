@@ -12,15 +12,10 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.IBinder
 import android.provider.MediaStore
-import android.util.Base64
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.AtomicFile
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
 import com.wireguard.android.backend.GoBackend
 import com.wireguard.config.Config
-import java.io.File
 import java.net.Proxy
 import java.net.URL
 import java.net.URLConnection
@@ -28,19 +23,14 @@ import java.security.KeyStore
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.Collator
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
-import org.json.JSONArray
-import org.json.JSONObject
 import com.wireguard.android.backend.Tunnel as WireGuard
 
 class App : Application() {
@@ -53,17 +43,23 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         val outside = Outside(this)
-        device = Device(WireGuardTunnel(this), AndroidCertificates, FileVault(this), { JoinClient(joinAddress(), open = outside::open) }, Health::ready)
+        managed = Managed(this)
+        device = Device(WireGuardTunnel(this), AndroidCertificates, FileVault(noBackupFilesDir, managed::hasLockRules),
+            { JoinClient(joinAddress(), open = outside::open) }, Health::ready, android.os.SystemClock::elapsedRealtime,
+            android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1))
         GoBackend.setAlwaysOnCallback { scope.launch { device.startedBySystem() } }
         scope.launch { Screen.running.collect(device::screenCheck) }
         scope.launch { device.state.collect { Screen.open.value = it.open } }
-        managed = Managed(this)
         scope.launch {
-            combine(managed.owner, device.state) { owner, state -> listOf(owner, state.locked, state.open, state.joined) to state }.distinctUntilChangedBy { it.first }
-                .collect { (_, state) -> managed.follow(state.locked, state.open, device.certificate()) }
+            combine(managed.owner, device.state) { owner, state ->
+                listOf(owner, state.locked, state.open, state.joined, state.removed, state.unreadable) to state
+            }.distinctUntilChangedBy { it.first }
+                .collectLatest { (_, state) ->
+                    while (!managed.follow(state, device.certificate())) delay(5_000)
+                }
         }
         // Also with the window closed: a changed level, a removal, and a locked connection that somebody stopped.
-        scope.launch { while (true) { delay(60_000); managed.look(); if (device.state.value.joined) device.refresh() } }
+        scope.launch { while (true) { delay(60_000); managed.look(); device.refresh() } }
     }
 
     /** A test build can join a service on the computer it is tested from. */
@@ -134,56 +130,6 @@ class WireGuardTunnel(private val context: Context) : Tunnel {
     override fun stop() {
         backend.setState(name, WireGuard.State.DOWN, null)
         if (held) { held = false; context.unbindService(hold) }
-    }
-}
-
-/** Membership, encrypted with a key that never leaves the device's protected key store. */
-class FileVault(context: Context) : Vault {
-    private val file = AtomicFile(File(context.noBackupFilesDir, "membership"))
-
-    private fun key(): SecretKey {
-        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey("pureline", null) as? SecretKey)?.let { return it }
-        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").apply {
-            init(KeyGenParameterSpec.Builder("pureline", KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build())
-        }.generateKey()
-    }
-
-    override fun load(): Saved = try {
-        if (!file.baseFile.exists()) Saved() else {
-            val bytes = file.readFully()
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
-            val json = JSONObject(String(cipher.doFinal(bytes, 12, bytes.size - 12)))
-            Saved(json.optJSONObject("member")?.let {
-                Membership(it.getString("token"), it.getString("certificate"), it.getString("person"), it.getString("level"),
-                    it.getString("configuration"), it.getBoolean("wanted"))
-            }, if (json.has("old")) json.getString("old") else null, json.optJSONObject("lock")?.let {
-                CodeLock(Base64.decode(it.getString("salt"), 0), Base64.decode(it.getString("hash"), 0), it.getInt("wrong"), it.getLong("until"))
-            }, json.optJSONArray("chosen")?.let { list -> List(list.length(), list::getString).toSet() }.orEmpty())
-        }
-    } catch (error: Exception) {
-        Log.write(error) // unreadable, for example after a restore: join again
-        Saved()
-    }
-
-    override fun save(value: Saved) {
-        val json = JSONObject()
-        value.member?.let {
-            json.put("member", JSONObject().put("token", it.token).put("certificate", it.certificate).put("person", it.person)
-                .put("level", it.level).put("configuration", it.configuration).put("wanted", it.wanted))
-        }
-        value.oldCertificate?.let { json.put("old", it) }
-        value.lock?.let {
-            json.put("lock", JSONObject().put("salt", Base64.encodeToString(it.salt, Base64.NO_WRAP)).put("hash", Base64.encodeToString(it.hash, Base64.NO_WRAP))
-                .put("wrong", it.wrong).put("until", it.until))
-        }
-        json.put("chosen", JSONArray(value.chosen))
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
-        val bytes = cipher.iv + cipher.doFinal(json.toString().toByteArray())
-        val stream = file.startWrite()
-        try { stream.write(bytes); file.finishWrite(stream) } catch (error: Exception) { file.failWrite(stream); throw error }
     }
 }
 

@@ -3,7 +3,10 @@ package com.davidpovarsky.pureline
 import java.io.File
 import java.net.URI
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.After
@@ -21,7 +24,8 @@ class DeviceTest {
     }
     private class FakeCertificates : Certificates { val known = mutableSetOf<String>(); override fun trusted(pem: String) = pem in known }
     private class FakeVault : Vault { var value = Saved(); var refuses = false
-        override fun load() = value
+        var unreadable = false
+        override fun load(): Saved { check(!unreadable); return value }
         override fun save(value: Saved) { check(!refuses); this.value = value } }
 
     /** The real join service (server/pureline-devices) on this computer, with a stand-in for its tunnel. */
@@ -52,7 +56,7 @@ class DeviceTest {
     private var ready = true
     private val open = lazy { Server() }
     private val server by open
-    private fun device(url: String = server.url) = Device(tunnel, certificates, vault, { JoinClient(url, local = true) }, { ready }, { time })
+    private fun device(url: String = server.url, boot: Int = 0) = Device(tunnel, certificates, vault, { JoinClient(url, local = true) }, { ready }, { time }, boot)
     private var time = 0L
     private fun Device.sentence() = Sentence.of(state.value)
 
@@ -185,6 +189,127 @@ class DeviceTest {
         time = 180_000
         device.unlock("1234")
         assertFalse(device.state.value.locked)
+    }
+
+    @Test fun `a corrected old date cannot renew a wait or buy guesses`() = runBlocking {
+        val code = CodeLock.create("1234")
+        for (date in listOf(1L, Long.MAX_VALUE)) {
+            time = 90_000
+            vault.value = Saved(member, lock = CodeLock(code.salt, code.hash, 5, date))
+            device(offline).unlock("0000")
+            assertEquals(5, vault.value.lock!!.wrong)
+            time += 59_999
+            device(offline).unlock("1234")
+            assertNotNull(vault.value.lock)
+            time++
+            device(offline).unlock("1234")
+            assertNull(vault.value.lock)
+        }
+    }
+
+    @Test fun `five mistakes far ahead cannot charge a month or allow an immediate guess`() = runBlocking {
+        vault.value = Saved(member, lock = CodeLock.create("1234"))
+        val device = device(offline)
+        time = 31L * 86_400_000
+        repeat(5) { device.unlock("0000") }
+        time = 0
+        device.unlock("0000")
+        assertEquals(Problem.LockWait, device.state.value.problem)
+        assertEquals(5, vault.value.lock!!.wrong)
+        time = 60_000
+        device(offline).unlock("1234")
+        assertNull(vault.value.lock)
+    }
+
+    @Test fun `a reboot counts at most one hour from boot and reopening cannot stretch it`() = runBlocking {
+        var code = CodeLock.create("1234")
+        repeat(20) { code = code.afterWrong(9_000_000_000L, 1) }
+        vault.value = Saved(member, lock = code)
+        device(offline, 2).unlock("0000")
+        assertEquals(3_600_000L, vault.value.lock!!.until)
+        time = 3_599_999
+        device(offline, 2).unlock("1234")
+        assertNotNull(vault.value.lock)
+        time++
+        device(offline, 2).unlock("1234")
+        assertNull(vault.value.lock)
+    }
+
+    @Test fun `unreadable storage cannot replace the account and can be retried with the code`() = runBlocking {
+        vault.value = Saved(member, lock = CodeLock.create("1234"))
+        vault.unreadable = true
+        val device = device(offline)
+        device.join("AAAAAAAAAA", "Phone")
+        assertTrue(device.state.value.unreadable && device.state.value.locked)
+        assertEquals(Problem.System, device.state.value.problem)
+        vault.unreadable = false
+        device.unlock("1234")
+        assertFalse(device.state.value.locked)
+        assertEquals(member, vault.value.member)
+        assertNull(vault.value.lock)
+    }
+
+    @Test fun `full storage keeps the wait but cannot veto the right code`() = runBlocking {
+        vault.value = Saved(member, lock = CodeLock.create("1234"))
+        vault.refuses = true
+        val device = device(offline)
+        repeat(5) { device.unlock("0000") }
+        device.unlock("1234")
+        assertEquals(Problem.LockWait, device.state.value.problem)
+        time = 60_000
+        device.unlock("1234")
+        assertFalse(device.state.value.locked)
+        assertEquals(Problem.System, device.state.value.problem)
+        vault.refuses = false
+        device.refresh()
+        assertFalse(device(offline).state.value.locked)
+    }
+
+    @Test fun `removal releases even during a wait with a full disk and survives the retry`() = runBlocking {
+        device().join(server.codes[0], "Phone")
+        var code = CodeLock.create("1234")
+        repeat(5) { code = code.afterWrong(0, 0) }
+        vault.value = vault.value.copy(lock = code, oldCertificate = "old")
+        assertEquals("0", URI("${server.url}/remove-all").toURL().readText())
+        vault.refuses = true
+        val again = device()
+        again.refresh()
+        assertTrue(again.state.value.removed)
+        assertFalse(again.state.value.locked || tunnel.up)
+        vault.refuses = false
+        again.refresh()
+        val offlinePhone = device(offline)
+        assertFalse(offlinePhone.state.value.locked)
+        assertTrue(offlinePhone.state.value.removed)
+        offlinePhone.startedBySystem()
+        assertFalse(tunnel.up)
+        offlinePhone.leave()
+        assertFalse(offlinePhone.state.value.joined)
+    }
+
+    @Test fun `a late removal for an old token cannot unlock a new membership`() = runBlocking {
+        vault.value = Saved(member)
+        certificates.known += PEM
+        val reading = CountDownLatch(1)
+        val reply = CountDownLatch(1)
+        val client = JoinClient(server.url, local = true)
+        val device = Device(tunnel, certificates, vault, {
+            if (reading.count > 0) {
+                reading.countDown()
+                check(reply.await(15, TimeUnit.SECONDS))
+            }
+            client
+        }, { true })
+        val old = launch(Dispatchers.IO) { device.refresh() }
+        try {
+            assertTrue(reading.await(10, TimeUnit.SECONDS))
+            device.leave()
+            device.join(server.codes[0], "New phone")
+            device.lock("1234")
+        } finally { reply.countDown() }
+        old.join()
+        assertTrue(device.state.value.locked)
+        assertFalse(device.state.value.removed)
     }
 
     @Test fun `removal from the account opens the lock`() = runBlocking {

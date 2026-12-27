@@ -39,7 +39,7 @@ class JoinClient(address: String?, local: Boolean = BuildConfig.DEBUG, private v
     init {
         // Only HTTPS: the answer holds the certificate this device is asked to trust.
         val url = runCatching { URI(address ?: "") }.getOrNull()
-        val allowed = url?.host != null && (url.scheme == "https" || local && url.scheme == "http" && url.host == "127.0.0.1")
+        val allowed = url?.host != null && (url.scheme == "https" || local && url.scheme == "http" && url.host in listOf("127.0.0.1", "10.0.2.2"))
         if (!allowed) throw PurelineException(Problem.NotOpen)
         base = url
     }

@@ -481,3 +481,29 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - An elevated installer stages its signed package in a fresh directory under the protected store. The service accepts
   only a directory identifier and verifies the release with its own key. This avoids impersonating an identification-only pipe client.
   Record an attempt only after launch and preserve every folder still named by the shortcut, sign-in or uninstall entry.
+
+## 2026-12-27: Android families choose ordinary or managed setup
+
+- The owner chose two paths. An ordinary install keeps its in-app code and the limits of Settings.
+  [QR setup](https://developers.google.com/android/management/provision-device#qr_code_method) on a new or reset
+  phone makes Pureline the device owner. Leave system apps enabled. Joining and locking are separate family choices.
+  Unlocking clears Pureline's restrictions. Android keeps its owner until the phone is erased.
+- [Android provisioning](https://source.android.com/docs/devices/admin/provision) and the
+  [DevicePolicyManager contract](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#ACTION_GET_PROVISIONING_MODE)
+  allow the two setup activities from API 29 and require them from 31. One exported activity handles both actions,
+  protected like the receiver by BIND_DEVICE_ADMIN. Return RESULT_OK with EXTRA_PROVISIONING_MODE set to
+  FULLY_MANAGED_DEVICE only when allowed (the list arrived in Android 12). Compliance returns RESULT_OK without
+  extras once ownership is confirmed. Otherwise cancel. Handle the older success intent too.
+- **Rejected** a work profile, which leaves personal traffic outside, developer commands for families, and a
+  hard-coded checksum. Verify the APK and use its signing certificate so a same-key update can reuse the QR.
+- Block adding or switching users, debugging and Settings reset only while locked. Android 10 also needs the
+  work-profile rule. Android 10 already protects an active administrator in App Info. From 11 use the
+  package-specific switch too. **Rejected** disabling all app controls, calls, updates or recovery reset.
+  Correcting the date can restore HTTPS access and cannot change the wait.
+- Count guesses on elapsed time including sleep. On reboot count the penalty from boot. Convert an old wall
+  deadline once, allowing at most one hour. **Rejected** repeatedly clipping a date that could keep moving.
+- Keep the lock and membership together in two authenticated copies under separate Android Keystore keys.
+  Write the other copy first and recover the newest valid generation. **Rejected** treating read failure as
+  permission to join again or clearing restrictions on a network error. A matching removal or correct code
+  releases even if writing fails. Retry from memory until saved. Loss of both copies or both keys can require
+  recovery reset. No remote override or universal code.

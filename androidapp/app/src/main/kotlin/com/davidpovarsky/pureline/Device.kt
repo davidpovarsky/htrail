@@ -27,6 +27,8 @@ data class State(
     val open: Set<String> = emptySet(),
     /** The screen check is running, so a chosen app may be opened. */
     val checking: Boolean = false,
+    val managed: Boolean = false,
+    val unreadable: Boolean = false,
 )
 
 data class Membership(
@@ -37,7 +39,7 @@ data class Membership(
     val wanted: Boolean,
 )
 
-data class Saved(val member: Membership? = null, val oldCertificate: String? = null, val lock: CodeLock? = null, val chosen: Set<String> = emptySet())
+data class Saved(val member: Membership? = null, val oldCertificate: String? = null, val lock: CodeLock? = null, val chosen: Set<String> = emptySet(), val removed: Boolean = false)
 
 interface Tunnel {
     val up: Boolean
@@ -54,11 +56,14 @@ class Device(
     /** Always speaks around the tunnel: a removed or blocked device gets no answer through it. */
     private val service: () -> JoinClient,
     private val health: () -> Boolean,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
+    private val boot: Int = 0,
 ) {
     private val gate = Mutex()
-    private var saved = vault.load()
-    private var removed = false
+    @Volatile private var saved = Saved()
+    private val removed get() = saved.removed
+    private var unreadable = false
+    private var pending = false
     private var busy = false
     private var starting = false
     private var failed = false
@@ -71,7 +76,23 @@ class Device(
     private val shown = MutableStateFlow(State())
     val state: StateFlow<State> = shown
 
-    init { publish() }
+    init { restore(); publish() }
+
+    private fun restore() {
+        try {
+            saved = vault.load()
+            unreadable = false
+            problem = null
+            saved.lock?.let {
+                val lock = it.restored(clock(), boot)
+                if (lock !== it) remember(saved.copy(lock = lock))
+            }
+        } catch (error: Exception) {
+            Log.write(error)
+            unreadable = true
+            problem = Problem.System
+        }
+    }
 
     @Synchronized private fun publish() {
         val member = saved.member
@@ -86,14 +107,20 @@ class Device(
             trusted = member != null && certificates.trusted(member.certificate),
             removed = removed, person = member?.person.orEmpty(), level = member?.level.orEmpty(), busy = busy, problem = problem,
             leftover = saved.oldCertificate?.let(certificates::trusted) == true,
-            locked = locked, chosen = saved.chosen, open = if (tunnel.up) open else emptySet(), checking = checking,
+            locked = locked, unreadable = unreadable, chosen = saved.chosen, open = if (tunnel.up) open else emptySet(), checking = checking,
         )
     }
 
-    private fun save(value: Saved) { vault.save(value); saved = value }
+    private fun save(value: Saved) { vault.save(value); saved = value; pending = false }
+
+    // A verified release must take effect even if both writes fail. Keep wrong attempts too, and retry.
+    private fun remember(value: Saved) {
+        saved = value
+        try { save(value) } catch (error: Exception) { Log.write(error); pending = true; problem = Problem.System }
+    }
 
     /** Removal from the account opens the lock, so a forgotten code can always be solved by whoever manages the account. */
-    private val locked get() = saved.lock != null && saved.member != null && !removed
+    private val locked get() = unreadable || saved.lock != null
     private fun needsUnlocked() { if (locked) throw PurelineException(Problem.LockHeld) }
 
     suspend fun join(code: String, name: String) = work {
@@ -111,26 +138,26 @@ class Device(
             try { client.leave(joined.token) } catch (_: PurelineException) { }
             throw error
         }
-        removed = false
         levelRead = now()
         connect()
     }
 
     suspend fun turnOn() = work {
         val member = saved.member ?: return@work
+        if (removed) return@work
         save(saved.copy(member = member.copy(wanted = true)))
         connect()
     }
 
     suspend fun turnOff() = work {
         needsUnlocked()
-        saved.member?.let { save(saved.copy(member = it.copy(wanted = false))) }
+        saved.member?.let { remember(saved.copy(member = it.copy(wanted = false))) }
         tunnel.stop()
         failed = false
     }
 
     /** Android started the VPN by itself, after a restart or a closed app. */
-    suspend fun startedBySystem() = work { if (saved.member?.wanted == true && !tunnel.up) connect() }
+    suspend fun startedBySystem() = work { if (!removed && saved.member?.wanted == true && !tunnel.up) connect() }
 
     /**
      * Outside the tunnel: the server closes it while removing the device, so an answer through it never arrives.
@@ -141,29 +168,31 @@ class Device(
         needsUnlocked()
         val connected = tunnel.up
         if (connected) tunnel.stop()
-        try { leaveOutside(member.token) } catch (error: PurelineException) {
+        try { if (!removed) leaveOutside(member.token) } catch (error: PurelineException) {
             if (error.problem != Problem.Removed) {
                 if (connected) connect()
                 throw error
             }
         }
-        save(Saved(null, member.certificate.takeIf(certificates::trusted), chosen = saved.chosen))
-        removed = false
+        remember(Saved(null, member.certificate.takeIf(certificates::trusted), chosen = saved.chosen))
         failed = false
     }
 
     suspend fun lock(code: String) = work {
         needsUnlocked()
         // Locking a device that does not filter yet would keep it that way.
-        if (saved.member?.let { tunnel.up && certificates.trusted(it.certificate) } != true) throw PurelineException(Problem.LockNotReady)
+        if (removed || saved.member?.let { tunnel.up && certificates.trusted(it.certificate) } != true) throw PurelineException(Problem.LockNotReady)
         save(saved.copy(lock = CodeLock.create(code)))
     }
 
     suspend fun unlock(code: String) = work {
-        val lock = saved.lock ?: return@work
-        if (lock.until > clock()) throw PurelineException(Problem.LockWait)
+        val original = saved.lock ?: return@work
+        val now = clock()
+        val lock = original.restored(now, boot)
+        if (lock !== original) remember(saved.copy(lock = lock))
+        if (lock.until > now) throw PurelineException(Problem.LockWait)
         val opens = lock.opens(code)
-        save(saved.copy(lock = if (opens) null else lock.afterWrong(clock())))
+        remember(saved.copy(lock = if (opens) null else lock.afterWrong(clock(), boot)))
         if (!opens) throw PurelineException(Problem.LockWrong)
     }
 
@@ -190,7 +219,7 @@ class Device(
         withContext(Dispatchers.IO) {
             gate.withLock {
                 val member = saved.member
-                if (member == null || locked) return@withLock
+                if (member == null || locked || removed) return@withLock
                 // Going back behind the filter comes first, so that a failure below never leaves an app open.
                 if (decision != Decision.Screen && saved.chosen.any(app.packages::contains)) {
                     save(saved.copy(chosen = saved.chosen - app.packages))
@@ -201,7 +230,7 @@ class Device(
         }
         val now = unfiltered() // always read again: the answer to a saved choice can get lost
         kept = !locked && now?.apps?.any { it.id == app.id && it.choice == choice } == true
-        if (kept && decision == Decision.Screen) work(quiet = true) { save(saved.copy(chosen = saved.chosen + app.packages)); reopen() }
+        if (kept && decision == Decision.Screen) work(quiet = true) { needsUnlocked(); save(saved.copy(chosen = saved.chosen + app.packages)); reopen() }
         publish()
         return now to kept
     }
@@ -223,27 +252,42 @@ class Device(
     /** Called every few seconds: the filter's own answer, and now and then the level. */
     suspend fun refresh() = withContext(Dispatchers.IO) {
         if (tunnel.up) {
-            answered = health()
+            answered = try { health() } catch (error: Exception) { Log.write(error); false }
             silent = if (answered) 0 else silent + 1
         } else { answered = false; silent = 0 }
-        if (saved.oldCertificate?.let(certificates::trusted) == false && !busy) save(saved.copy(oldCertificate = null))
+        gate.withLock {
+            if (unreadable) restore()
+            if (pending) remember(saved)
+            if (saved.oldCertificate?.let(certificates::trusted) == false) remember(saved.copy(oldCertificate = null))
+        }
 
-        if (locked && saved.member?.wanted == true && !tunnel.up && !busy) work(quiet = true) { connect() }
         val current = saved.member
-        if (current != null && !busy && now() - levelRead >= 30_000) {
+        if (current != null && !removed && !busy && now() - levelRead >= 30_000) {
             levelRead = now()
             try {
                 val (person, level) = service().read(current.token)
-                removed = false
                 gate.withLock {
                     val latest = saved.member
-                    if (latest?.token == current.token && (person != latest.person || level != latest.level))
-                        save(saved.copy(member = latest.copy(person = person, level = level)))
-                    reopen()
+                    if (latest?.token == current.token && !removed) {
+                        if (person != latest.person || level != latest.level)
+                            remember(saved.copy(member = latest.copy(person = person, level = level)))
+                        reopen()
+                    }
                 }
             } catch (error: PurelineException) {
-                if (error.problem == Problem.Removed) gate.withLock { removed = true; reopen() } // offline: keep the last known level
-            }
+                if (error.problem == Problem.Removed) gate.withLock {
+                    val latest = saved.member
+                    if (latest?.token == current.token) {
+                        remember(saved.copy(member = latest.copy(wanted = false), lock = null, removed = true))
+                        publish()
+                    }
+                }
+            } catch (error: CancellationException) { throw error }
+            catch (error: Exception) { Log.write(error) }
+        }
+        if (!busy && (removed && tunnel.up || locked && !tunnel.up && saved.member != null)) work(quiet = true) {
+            if (removed && tunnel.up) tunnel.stop()
+            if (locked && saved.member?.wanted == true && !tunnel.up) connect()
         }
         publish()
     }
@@ -274,8 +318,10 @@ class Device(
             busy = true
             if (!quiet) problem = null
             publish()
-            try { operation() }
-            catch (error: CancellationException) { throw error }
+            try {
+                if (unreadable) restore()
+                if (!unreadable) operation()
+            } catch (error: CancellationException) { throw error }
             catch (error: PurelineException) { problem = error.problem }
             catch (error: Exception) { Log.write(error); problem = Problem.System }
             finally { busy = false; publish() }
