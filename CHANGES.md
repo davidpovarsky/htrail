@@ -14,6 +14,14 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Must not break** do not widen this to `meta.ai` or `metaaivm.com`. Meta's picture, video, web and chat addresses stay
   filtered. Pictures that Muse sends through these two addresses pass unfiltered. `hatch.metaaivm.com` must not
   also be in `/etc/pureline-approved-addresses.json`: an approval that repeats a listed rule makes the whole file invalid.
+- **Reach** an opening belongs to the device, not to the app. The learning key is the address and the device only, as for
+  every adaptive address, so a browser on that device also gets these two addresses unfiltered: for an hour after a first
+  silent close, for a day after a repeat or a certificate alert, and always while the app's choice is "open".
+- **On activation** revision 2026122702 ends every learned opening at once. Other apps that refuse the certificate may
+  fail once and then reconnect.
+- **Sources** checked 2026-12-27. Android `com.facebook.aura`: Meta names it in `https://muse.ai/.well-known/assetlinks.json`,
+  and Google Play lists it as "Muse from Meta" by Meta Platforms, Inc. iPhone `com.facebook.hatch`: Apple's lookup
+  (`https://itunes.apple.com/lookup?bundleId=com.facebook.hatch`) gives "Muse from Meta", Meta Platforms, Inc., App Store id 6760173601.
 - **Tests** `test_muse_opens_only_its_two_addresses_on_the_device_that_refused` in `test_tls_catalog.py`.
 
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
