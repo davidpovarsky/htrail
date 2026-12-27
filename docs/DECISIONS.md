@@ -687,3 +687,10 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
 - Run each bounded token exchange in a separate process. A thread with a timed wait would
   leave DNS or a trickling response running after the callback had returned. Keep the fixed
   HTTPS destination and pass exchange data through pipes only.
+
+## 2026-12-27: Leaving a supervised device (NOT live)
+
+A device token used to be enough to leave. The parent now removes a connected supervised device
+from the account. Adults can use `free`. Reject a blanket ban because installed apps use DELETE
+to undo an unfinished join. Remember the first observed handshake across restarts. Keep existing
+people `free` until marked and test migration and rollback with v21 at registry version 1.

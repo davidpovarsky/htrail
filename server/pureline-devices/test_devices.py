@@ -1,5 +1,6 @@
 """Registry and joining rules. No network or root needed: python -m unittest."""
 import base64
+import io
 import json
 import os
 import socket
@@ -12,15 +13,17 @@ import time
 import unittest
 import urllib.error
 import urllib.request
-from contextlib import closing
+from contextlib import closing, redirect_stdout
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from types import ModuleType
 from unittest.mock import patch
 
+import manage
 from registry import CODE_SECONDS, Levels, Refused, Registry
 from service import Devices, handler_for
-from tunnel import config
+from tunnel import Tunnel, config
 
 
 def key():
@@ -32,6 +35,12 @@ SERVER_KEY = key()
 
 class FakeTunnel:
     broken, peers = False, []
+
+    def __init__(self):
+        self.connected = set()
+
+    def handshakes(self):
+        return {public: int(public in self.connected) for public, _ in self.peers}
 
     def public_key(self):
         return SERVER_KEY
@@ -294,6 +303,80 @@ class RegistryTest(Case):
             db.execute("DELETE FROM people WHERE id=?", (self.person,))
         self.assertEqual(self.r.read("SELECT * FROM person_app_choices"), [])
 
+    def test_leave_default_and_management(self):
+        with self.r.write() as db:
+            other = db.execute("INSERT INTO people(customer,name,level) SELECT customer,'B','high' FROM people").lastrowid
+        self.assertEqual(self.r.read("SELECT leave FROM people"), [("approval",), ("approval",)])
+        joined = self.join()
+        manage.main(self.db, "leave", str(self.person), "free")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            manage.main(self.db, "list")
+        self.assertEqual(output.getvalue().splitlines(), [
+            f"{self.person}\tדנה\thigh\t{joined['device']}\tMac\tmacos\t{joined['address']}\tfree",
+            f"{other}\tB\thigh\tNone\tNone\tNone\tNone\tapproval"])
+        self.refused("bad_leave", manage.main, self.db, "leave", str(other), "yes")
+        self.refused("unknown_person", manage.main, self.db, "leave", "999", "free")
+        manage.main(self.db, "leave", str(self.person), "approval")
+        self.assertEqual(Registry(self.db).device_by_token(joined["token"])["leave"], "approval")
+
+    def test_v21_upgrade_restart_and_rollback(self):
+        old = ModuleType("v21")
+        old.__file__ = str(Path(__file__).with_name("registry.py"))
+        source = subprocess.check_output(["git", "show", "38ae8e5:server/pureline-devices/registry.py"],
+                                         cwd=Path(__file__).parent)
+        exec(compile(source, old.__file__, "exec"), vars(old))
+        path = self.db.with_name("v21.sqlite3")
+        original = old.Registry(path)
+        customer = original.add_customer()
+        person = original.add_person(customer, "A")
+        first = original.enroll(original.make_code(person), key(), "Mac", "macos", True)
+        original.set_device_choice(first["device"], "signal", "block")
+        readers = [old.Levels(path), Levels(path)]
+
+        def check_readers():
+            for reader in readers:
+                self.assertEqual(reader.refresh(), set())
+                self.assertEqual(reader.get(first["address"]), "high")
+                self.assertEqual(reader.choices[first["address"]], {"signal": "block"})
+
+        check_readers()
+        for reader in readers:
+            self.addCleanup(reader.db.close)
+        upgraded = Registry(path)
+        self.assertEqual(upgraded.read("PRAGMA user_version"), [(1,)])
+        self.assertEqual(upgraded.device_by_token(first["token"])["leave"], "free")
+        self.assertEqual(upgraded.read("SELECT connected FROM devices"), [(1,)])
+        upgraded.set_leave(person, "approval")
+        check_readers()
+        rollback = old.Registry(path)
+        other = rollback.add_person(customer, "B")
+        joined = rollback.enroll(rollback.make_code(other), key(), "PC", "windows")
+        self.assertEqual(rollback.device_by_token(joined["token"])["person"], "B")
+        self.assertEqual(rollback.read("SELECT connected FROM devices WHERE id=?", joined["device"]), [(1,)])
+        self.assertEqual(rollback.device_by_token(first["token"])["level"], "high")
+        rollback.remove_device(joined["device"])
+        self.assertIsNone(rollback.device_by_token(joined["token"]))
+        restarted = Registry(path)
+        self.assertEqual(restarted.read("SELECT leave FROM people"), [("approval",), ("approval",)])
+        check_readers()
+
+    def test_failed_migration_rolls_back_both_columns(self):
+        self.join()
+        with self.r.write() as db:
+            db.execute("ALTER TABLE devices DROP COLUMN connected")
+            db.execute("ALTER TABLE people DROP COLUMN leave")
+            db.execute("CREATE TRIGGER stop BEFORE UPDATE ON people BEGIN SELECT RAISE(ABORT,'stop'); END")
+        with self.assertRaisesRegex(sqlite3.Error, "stop"):
+            Registry(self.db)
+        for table, column in (("people", "leave"), ("devices", "connected")):
+            self.assertNotIn(column, [row[1] for row in self.r.read(f"PRAGMA table_info({table})")])
+        with self.r.write() as db:
+            db.execute("DROP TRIGGER stop")
+            db.execute("ALTER TABLE devices ADD COLUMN connected INTEGER DEFAULT 1")
+        with self.assertRaises(sqlite3.DatabaseError):
+            Registry(self.db)
+
     def test_every_peer_gets_only_its_own_address(self):
         a = self.join()
         text = config("k", 1, self.r.peers())
@@ -306,7 +389,8 @@ class ServiceTest(Case):
         super().setUp()
         self.tunnel = FakeTunnel()
         self.ready = self.enterContext(patch("service.proxy_ready", return_value=True))
-        server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(Devices(self.r, self.tunnel, "host:1", "PEM")))
+        self.devices = Devices(self.r, self.tunnel, "host:1", "PEM")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(self.devices))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
@@ -339,6 +423,102 @@ class ServiceTest(Case):
         self.assertEqual(self.call("DELETE", "/v1/device", token=joined["token"])[0], 200)
         self.assertEqual(self.tunnel.peers, [])
         self.assertEqual(self.call("GET", "/v1/device", token=joined["token"])[0], 401)
+
+    def test_installed_app_cannot_leave_after_first_handshake_between_ticks(self):
+        body = self.body()
+        status, joined = self.call("POST", "/v1/enroll", body)
+        self.assertEqual(status, 200)
+        self.assertEqual(set(joined), {"device", "address", "token", "dns", "endpoint", "server_public_key",
+                                       "allowed_ips", "certificate"})
+        token = joined["token"]
+        self.r.set_device_choice(joined["device"], "signal", "block")
+        self.tunnel.connected.add(body["public_key"])
+        denied = (403, {"error": "needs_approval"})
+        with patch.object(self.tunnel, "sync") as sync:
+            self.assertEqual(self.call("DELETE", "/v1/device", token=token), denied)
+            sync.assert_not_called()
+        self.assertEqual(self.call("GET", "/v1/device", token=token), (200, {
+            "device": joined["device"], "name": "PC", "platform": "windows", "address": joined["address"],
+            "person": "דנה", "level": "high", "leave": "approval"}))
+        self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("block",)])
+        self.tunnel.connected.clear()
+        self.devices.registry = Registry(self.db)
+        self.assertEqual(self.call("DELETE", "/v1/device", token=token), denied)
+        manage.main(self.db, "remove", str(joined["device"]))
+        for method in ("GET", "DELETE"):
+            self.assertEqual(self.call(method, "/v1/device", token=token), (401, {"error": "refused"}))
+
+    def test_unreadable_or_missing_handshake_never_allows_cleanup(self):
+        joined = self.call("POST", "/v1/enroll", self.body())[1]
+        token = joined["token"]
+        public, _ = self.tunnel.peers[0]
+        self.devices.tunnel = Tunnel("test0", "", 1, "custom-wg")
+        with patch.object(self.devices.tunnel, "sync") as sync, patch("tunnel.run") as run:
+            for result in (RuntimeError("offline"), "", f"{key()} 0", f"{public} ?", f"{public} -1",
+                           f"{public} 0\nbad 0", f"{public} 1\n{public} 0", f"{public} 0\ninvalid"):
+                run.side_effect = [result]
+                self.assertEqual(self.call("DELETE", "/v1/device", token=token), (503, {"error": "unavailable"}))
+                self.assertEqual(self.tunnel.peers, self.r.peers())
+            sync.assert_not_called()
+            run.assert_called_with("custom-wg", "show", "test0", "latest-handshakes")
+            run.side_effect = None
+            run.return_value = f"{public}\t0"
+            self.assertEqual(self.call("DELETE", "/v1/device", token=token), (200, {"removed": True}))
+
+    def test_free_device_leaves_when_handshakes_cannot_be_read(self):
+        joined = self.call("POST", "/v1/enroll", self.body())[1]
+        self.r.set_leave(self.person, "free")
+        with patch.object(self.tunnel, "handshakes", side_effect=RuntimeError("offline")):
+            self.assertEqual(self.call("DELETE", "/v1/device", token=joined["token"]), (200, {"removed": True}))
+        self.assertEqual(self.tunnel.peers, [])
+
+    def test_minute_read_survives_interface_restart_and_free_is_per_person(self):
+        other = self.r.add_person(self.r.add_customer(), "Adult")
+        child = self.call("POST", "/v1/enroll", self.body())[1]
+        adult = self.call("POST", "/v1/enroll", dict(self.body(), code=self.r.make_code(other)))[1]
+        manage.main(self.db, "leave", str(other), "free")
+        self.tunnel.connected.update(public for public, _ in self.tunnel.peers)
+        self.devices.sync(observe=True)
+        self.tunnel.connected.clear()
+        self.devices.registry = Registry(self.db)
+        self.assertEqual(self.call("GET", "/v1/device", token=adult["token"])[1]["leave"], "free")
+        self.assertEqual(self.call("DELETE", "/v1/device", {"device": adult["device"]}, child["token"]),
+                         (403, {"error": "needs_approval"}))
+        self.assertEqual(self.call("DELETE", "/v1/device", token=adult["token"]), (200, {"removed": True}))
+        self.assertEqual([address for _, address in self.tunnel.peers], [child["address"]])
+
+    def test_delete_rechecks_policy_and_serializes_the_live_read(self):
+        body = self.body()
+        joined = self.call("POST", "/v1/enroll", body)[1]
+        self.r.set_leave(self.person, "free")
+        lookup = self.r.device_by_token
+
+        def change_after_lookup(token):
+            result = lookup(token)
+            self.r.set_leave(self.person, "approval")
+            return result
+
+        def sample():
+            self.assertTrue(self.devices.lock.locked())
+            writer = sqlite3.connect(self.db, timeout=0)
+            try:
+                with self.assertRaisesRegex(sqlite3.OperationalError, "locked"):
+                    writer.execute("BEGIN IMMEDIATE")
+            finally:
+                writer.close()
+            return {body["public_key"]: 123}
+
+        with patch.object(self.r, "device_by_token", change_after_lookup), patch.object(self.tunnel, "handshakes", sample):
+            self.assertEqual(self.call("DELETE", "/v1/device", token=joined["token"]), (403, {"error": "needs_approval"}))
+        self.assertEqual(self.r.read("SELECT connected FROM devices"), [(1,)])
+
+    def test_only_the_peer_that_connected_needs_approval(self):
+        a, b = [self.call("POST", "/v1/enroll", self.body())[1] for _ in range(2)]
+        public, other = [key for key, _ in self.tunnel.peers]
+        self.devices.tunnel = Tunnel("test0", "", 1)
+        with patch("tunnel.run", return_value=f"{other}\t0\n{public}\t123"):
+            self.assertEqual(self.call("DELETE", "/v1/device", token=b["token"]), (200, {"removed": True}))
+        self.assertEqual(self.r.read("SELECT id,connected FROM devices"), [(a["device"], 1)])
 
     def test_enrollment_capability_is_a_boolean_and_does_not_spend_a_bad_request(self):
         body = self.body()

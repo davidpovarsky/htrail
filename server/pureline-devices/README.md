@@ -9,7 +9,12 @@ The shared base for the apps on every system, live since release `20261225-v13-d
   - `POST /v1/enroll` with `code`, `public_key`, `name`, `platform` returns the tunnel settings, the public certificate and a `token`.
     The optional boolean `app_choices` sets the device's default at enrollment. True means `block`. False, omission
     and existing devices mean `today`. Other values return 400.
-  - `GET /v1/device` and `DELETE /v1/device` with `Authorization: Bearer TOKEN` read the device or remove it.
+  - `GET /v1/device` and `DELETE /v1/device` with `Authorization: Bearer TOKEN` read the device or request removal.
+    GET adds `leave` (NOT live). New people require `approval`. Use `python -B manage.py DATABASE leave PERSON free`
+    for an adult's own devices or `leave PERSON approval` for supervision. `list` shows the rule last.
+    After a handshake, a supervised device gets 403 `needs_approval` and stays connected. The parent removes it
+    with `manage.py DATABASE remove DEVICE` or the accounts branch's `DELETE /v1/account/devices/ID`.
+    The next device request gets 401.
   - `GET /v1/apps` with the same token returns `undecided` and an `apps` array with each effective choice and managed
     flag. A null choice uses `undecided`.
   - `PUT /v1/apps/{id}` with that token and `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}` updates
@@ -291,3 +296,13 @@ when the release does not have it yet.
 
 With the whole release and the real image engine, also in its own network, and only small numbers of pictures because the
 GPU is shared with the live service: `python3 -B check_images.py RELEASE_DIR WG LABELLED_FOLDER RESULTS_JSON`.
+
+## Upgrading device removal (NOT live)
+
+The first upgrade keeps existing people `free` and treats existing devices as connected. Mark supervised
+people explicitly. Both changes commit together. Keep registry version 1 for the proxy and v21 rollback.
+While v21 runs, it allows self-removal and cannot track handshakes. Its new devices count as connected on return.
+
+The service remembers handshakes every minute and at DELETE. A failed join can be undone before the first
+handshake. If WireGuard cannot report the peer, DELETE refuses removal. Run `test_devices` and `test_app_release`
+locally. The two network checks verify refusal, continued filtering and removal after switching to `free`.

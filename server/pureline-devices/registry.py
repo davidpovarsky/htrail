@@ -79,6 +79,19 @@ def upgrade(db):
     db.execute("PRAGMA user_version=1")
 
 
+def upgrade_leave(db):
+    policy = any(row[1] == "leave" for row in db.execute("PRAGMA table_info(people)"))
+    history = any(row[1] == "connected" for row in db.execute("PRAGMA table_info(devices)"))
+    if policy != history:
+        raise sqlite3.DatabaseError("incomplete leave policy")
+    if not policy:
+        db.execute("ALTER TABLE people ADD COLUMN leave TEXT NOT NULL DEFAULT 'approval'"
+                   " CHECK(leave IN ('approval','free'))")
+        # v21 cannot observe handshakes, including for enrollments during rollback.
+        db.execute("ALTER TABLE devices ADD COLUMN connected INTEGER NOT NULL DEFAULT 1 CHECK(connected IN (0,1))")
+        db.execute("UPDATE people SET leave='free'")
+
+
 def save_choice(db, owner, key, app, choice):
     table = owner + "_app_choices"
     if choice is None:
@@ -163,6 +176,7 @@ class Registry:
             elif version != 1:
                 raise sqlite3.DatabaseError("unknown registry version")
             check_schema(db)
+            upgrade_leave(db)
 
     @contextmanager
     def write(self):
@@ -199,6 +213,13 @@ class Registry:
             raise Refused("unknown_level")
         with self.write() as db:
             if not db.execute("UPDATE people SET level=? WHERE id=?", (level, person)).rowcount:
+                raise Refused("unknown_person")
+
+    def set_leave(self, person, leave):
+        if leave not in ("approval", "free"):
+            raise Refused("bad_leave")
+        with self.write() as db:
+            if not db.execute("UPDATE people SET leave=? WHERE id=?", (leave, person)).rowcount:
                 raise Refused("unknown_person")
 
     def apps(self, address):
@@ -271,7 +292,7 @@ class Registry:
             # From the row number, which is never reused: a new device cannot inherit
             # connections or remembered decisions of a removed one.
             address = str(NETWORK[device])
-            db.execute("UPDATE devices SET address=? WHERE id=?", (address, device))
+            db.execute("UPDATE devices SET address=?,connected=0 WHERE id=?", (address, device))
         return {"device": device, "address": address, "token": token}
 
     def follow_accounts(self):
@@ -295,10 +316,33 @@ class Registry:
             if not db.execute("DELETE FROM devices WHERE id=?", (device,)).rowcount:
                 raise Refused("unknown_device")
 
+    def observe_handshakes(self, read, leaving=None):
+        """Remember which tunnels have connected. With `leaving`, remove that device if it may leave by itself."""
+        # One transaction, so a change of policy or another sample cannot come in between.
+        with self.write() as db:
+            if leaving is not None:
+                row = db.execute("SELECT d.public_key,d.connected,p.leave FROM devices d"
+                                 " JOIN people p ON p.id=d.person WHERE d.id=?", (leaving,)).fetchone()
+                if not row:
+                    raise Refused("unknown_device")
+                public, connected, policy = row
+                if policy != "free" and connected:
+                    return False
+            # A device that may leave anyway does not depend on WireGuard being readable.
+            handshakes = {} if leaving is not None and policy == "free" else read()
+            removed = leaving is not None and (policy == "free" or handshakes[public] == 0)
+            if removed:
+                db.execute("DELETE FROM devices WHERE id=?", (leaving,))
+            # Also on a refusal. Zero never erases history.
+            db.executemany("UPDATE devices SET connected=1 WHERE public_key=? AND connected=0",
+                           ((key,) for key, stamp in handshakes.items() if stamp))
+            return removed
+
     def device_by_token(self, token):
-        rows = self.read("SELECT d.id,d.name,d.platform,d.address,p.name,p.level FROM devices d JOIN people p ON p.id=d.person"
+        rows = self.read("SELECT d.id,d.name,d.platform,d.address,p.name,p.level,p.leave FROM devices d"
+                         " JOIN people p ON p.id=d.person"
                          " WHERE d.token=?", digest(token))
-        return dict(zip(("device", "name", "platform", "address", "person", "level"), rows[0])) if rows else None
+        return dict(zip(("device", "name", "platform", "address", "person", "level", "leave"), rows[0])) if rows else None
 
     def peers(self):
         return self.read("SELECT public_key,address FROM devices ORDER BY id")

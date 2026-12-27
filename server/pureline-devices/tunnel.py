@@ -7,7 +7,7 @@ devices is fixed until a restart. The kernel enforces the address of every key.
 import argparse
 import subprocess
 
-from registry import NETWORK
+from registry import NETWORK, clean_key
 
 DNS = "10.0.0.53"  # answered inside the proxy
 TABLE = "7764"
@@ -33,6 +33,19 @@ class Tunnel:
 
     def public_key(self):
         return run(self.wg, "pubkey", text=self.private_key + "\n")
+
+    def handshakes(self):
+        try:
+            output = run(self.wg, "show", self.interface, "latest-handshakes")
+            result = {}
+            for line in output.splitlines():
+                public, stamp = line.split()
+                if clean_key(public) != public or public in result or not stamp.isascii() or not stamp.isdecimal():
+                    raise ValueError
+                result[public] = int(stamp)
+            return result
+        except (OSError, subprocess.SubprocessError, ValueError) as error:
+            raise RuntimeError("cannot read handshakes") from error
 
     def sync(self, peers):
         # syncconf changes only what differs, so connected devices keep their session. It

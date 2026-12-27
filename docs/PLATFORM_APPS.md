@@ -29,7 +29,7 @@ A typed code works too. Only the enrolled device token belongs in app storage.
    Only HTTPS. Current test address: `https://pureline-130-110-238-163.nip.io`; keep it in one build setting.
 4. The answer: `address`, `token`, `dns`, `endpoint`, `server_public_key`, `allowed_ips`, `certificate` (PEM). 400 with `error: bad_code` means a wrong or old code.
 5. Tunnel: address `/32`, MTU 1280, keepalive 25, all `allowed_ips`. IPv6 goes in too and stops there, so it cannot go around the filter.
-6. If any later step fails, call `DELETE /v1/device`, because the code is spent.
+6. If setup fails, try `DELETE /v1/device` because the code is spent. Follow the rules below.
 
 Keep the private key and the token in the system's protected storage, never in a log, a command line or a plain file others can read.
 
@@ -37,7 +37,11 @@ Keep the private key and the token in the system's protected storage, never in a
 
 - `GET /v1/device` with `Authorization: Bearer TOKEN`, about every 30 seconds while the window is open: `name`, `person`, `level`
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
-- Leaving: `DELETE /v1/device` first, then disconnect, remove the certificate and forget everything.
+- Pending server change (NOT live). GET adds `leave`. With `free`, offer to leave. With `approval`, the parent
+  removes the device from the account. Older servers omit the field. Enrollment stays the same.
+- Send `DELETE /v1/device` before leaving. Even with `approval`, a failed join can be undone before the first
+  WireGuard handshake. On 403 `needs_approval`, keep the tunnel, certificate and saved membership.
+- After 200 `{"removed":true}` or a 401 on GET or DELETE, disconnect, remove the certificate and forget the membership.
 - The certificate is trusted only after the person's own approval, and only this one certificate is added or removed.
 
 ## Apps that cannot be filtered
