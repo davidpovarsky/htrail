@@ -36,7 +36,8 @@ Back up both while writes are paused. The proxy only needs the registry.
 
 1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
    `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
-   Activation from v21 leaves accounts off. Do not restage over v21.
+   Activation from v21 leaves accounts off. Do not restage over v21. While the active attempt
+   belongs to v21, leave its plain block in place. It lacks the manual installer's recovery helper.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
    run `python3 server.py owner-register-pureline https://pureline-130-110-238-163.nip.io/account/callback`.
@@ -171,6 +172,15 @@ ITORAH_CHECKOUT=~/projects/pureline-accounts/itorah-signin python3 -B -m unittes
 ## Releasing app choices
 
 Keep `release_names.py` and `release_ops.py` beside the release tools. Use the rendered files from staging.
+For an accounts release, include `server/pureline-devices/site.sha256` in the source archive.
+It pins the eight pages and assets and both Caddy blocks. Regenerate it only after reviewing changes
+to those files, from the root of a clean checkout of the reviewed source commit.
+
+```sh
+( cd server/pureline-devices && sha256sum site/* &&
+  cd ../../deploy/pureline-devices-join && sha256sum Caddyfile*.block ) > server/pureline-devices/site.sha256
+```
+
 From the smart-compat tools directory, run as root in a dedicated transient unit so a killed switch takes its helpers with it.
 
 ```sh
@@ -186,8 +196,18 @@ Loopback and public HTTPS must return 401 for unauthenticated app requests and t
 400 `bad_public_key` for an invalid enrollment. Recheck with
 `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
 
-The proxy, relay and join units must point to `PREVIOUS`. Automatic and manual recovery restore
-the gate, relay and proxy, check the proxy's choice snapshot and resume enrollment before touching Caddy.
+Before the first stop, allow up to 65 seconds for a test picture through the running relay and a gate check.
+A failed warm-up leaves services running. From the first stop the worst-case wait budget is **600 seconds**.
+Activation gets at most 180 seconds, leaving at least 420 for automatic return. A separate manual return
+gets 420 seconds. All waits and retries share the clock. A start that fails in under 5 seconds gets one
+retry after 1 second, with a 10-second client limit on the second candidate start. A slow failure or timeout
+starts the return immediately. Each unit waits only for its own job within its systemd start or stop timeout
+(both for restart), including time already spent waiting for that command. Elapsed seconds appear on stderr.
+Disk stalls, manager jobs that outlive clients and a failed return can extend the actual interruption.
+
+The proxy, relay and join units must point to `PREVIOUS`. Both return paths restore the proxy, relay and
+gate before waiting on enrollment, refresh or Caddy. For each unit, any installed, staged or saved copy
+matching the plan suffices. The proxy must load its choices before enrollment resumes.
 If the shared file is locked, the marked bytes are unknown or the saved block changed, only the public
 step needs repair. While v21 runs behind the accounts block, account pages may fail.
 If nothing was printed, wait for the switch unit to exit. Read `/srv/pureline-poc/rollback/active` as root.
@@ -199,9 +219,11 @@ attempt=$(cat /srv/pureline-poc/rollback/active) && test -f "$attempt/complete.j
 systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec --property=KillMode=control-group /usr/bin/python3 -B "$attempt/rollback.py"
 ```
 
-Check `recovery.json` for full filter health, both join routes and the timer. Retry the same command after fixing
-any failed step. Only an exact interrupted write can be repaired automatically. Resolve foreign edits with the
-other site owners. Never restore an old shared file wholesale or copy the registry backup over new enrollments.
+Check `recovery.json` for full filter health, both join routes and the timer. If the disk is full, read the
+terminal result. A failed report write does not cancel a verified return. After success the pointer may name
+the earlier release's attempt. Check the pair before retrying any failed step.
+Only an exact interrupted write can be repaired automatically. Resolve foreign edits with the other site owners.
+Never restore an old shared file wholesale or copy the registry backup over new enrollments.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.

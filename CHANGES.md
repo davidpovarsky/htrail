@@ -4,6 +4,32 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Bring the filter back before enrollment and refresh (NOT live)
+
+- **Was** a pending catalogue job, a stuck join stop, a damaged spare copy or a full disk could leave
+  the proxy down. The relay could answer from memory while the GPU slept. Slow starts multiplied across retries.
+- **Changed** warm the engine with a checked image through the running relay. Give activation 180 seconds
+  of a shared 600-second budget and retry a quick start failure once. Report elapsed time and account for
+  each unit's own outstanding job. Restore the proxy, relay and gate first from any copy matching the plan.
+  Reserve the recovery marker before switching and report failed progress writes at the end.
+- **Why** the previous filter can serve while a separate repair is still needed.
+- **Must not break** verify health, enrollment, both routes and the timer before finishing. Keep the active
+  attempt available for a retry after any failed service or public step.
+- **Tests** delay a failed proxy start for fourteen polls, hold catalogue and join jobs, lose a join
+  executable, damage different unit copies, exhaust storage and simulate 115-second relay starts in both directions.
+
+## 2026-12-27 — Check persistent paths and reviewed website bytes (NOT live)
+
+- **Was** the saved and loaded proxy could agree on a different state path. Staging accepted stale pages
+  and empty scripts or blocks. The manual installer tried to import a helper missing from a v21 backup.
+- **Changed** require the openings and refused-list paths under `tls-state`. Check the account site's eight
+  files and both Caddy blocks against `site.sha256` before replacing a staged tree and again before sealing it.
+  Explain why a v21 attempt must keep its plain block.
+- **Why** preserve existing address decisions and publish only the reviewed pages and routes.
+- **Must not break** keep the plain block unchanged and allow releases without accounts to stage as before.
+- **Tests** change each state path, remove or alter assets, empty an optional block and run the installer
+  against both generations of rollback folder.
+
 ## 2026-12-27 — Check both releases before stopping enrollment (NOT live)
 
 - **Was** receipts and a release name in a drop-in could hide an unusable fallback, pending unit edits or a

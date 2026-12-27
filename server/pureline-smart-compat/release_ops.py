@@ -1,10 +1,14 @@
 """Small shared operations. A copy travels with each standalone rollback."""
+import base64
+from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
+import sys
 import subprocess
 import tempfile
 import time
@@ -59,9 +63,43 @@ def release_lock(base):
         raise
 
 
+# All commands in this single-process switch draw on the same monotonic clock.
+FORWARD = 180
+RETURN = 420
+_start = _end = None
+_pending = {}
+
+
+@contextmanager
+def budget(start, seconds):
+    global _start, _end
+    _start, _end = start, start + seconds
+    try:
+        yield
+    finally:
+        _start = _end = None
+
+
+def limit(seconds):
+    if _end is None:
+        return seconds
+    left = _end - time.monotonic()
+    if left <= 0:
+        raise TimeoutError("switch time budget exhausted")
+    return min(seconds, left)
+
+
+def progress(message):
+    if _start is not None:
+        try:
+            print(f"+{time.monotonic() - _start:.1f}s {message}", file=sys.stderr, flush=True)
+        except OSError:
+            pass  # Losing the terminal must not prevent a return.
+
+
 def show(unit, *fields, timeout=15):
     out = subprocess.check_output(["systemctl", "show", unit, "--all", *("-p" + f for f in fields)],
-                                  text=True, timeout=timeout)
+                                  text=True, timeout=limit(timeout))
     return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
 
 
@@ -83,39 +121,60 @@ class PendingJob(RuntimeError):
     pass
 
 
+def duration(value):
+    # systemctl prints e.g. "1min 30s" for TimeoutStartUSec.
+    units = {"h": 3600, "min": 60, "s": 1, "ms": .001, "us": .000001}
+    return sum(float(n) * units[u] for n, u in re.findall(r"([0-9.]+)(min|ms|us|s|h)", value))
+
+
 def settle(unit):
-    # A timed-out systemctl client does not cancel the manager's job.
-    for _ in range(6):
-        try:
-            job = show(unit, "Job", timeout=5).get("Job")
-        except subprocess.SubprocessError:
-            job = None
-        if job in ("", "0"):
+    # A timed-out client leaves a manager job. Charge time already spent in that client.
+    action, since = _pending.pop(unit, ("restart", time.monotonic()))
+    state = show(unit, "Job", "TimeoutStartUSec", "TimeoutStopUSec", timeout=5)
+    job = state.get("Job")
+    if job in ("", "0"):
+        return
+    start = duration(state.get("TimeoutStartUSec", "")) or 90
+    stop = duration(state.get("TimeoutStopUSec", "")) or 90
+    wait = {"start": start, "stop": stop, "restart": start + stop}.get(action, stop)
+    progress(f"waiting for {unit} job {job}")
+    for _ in range(int(wait) + 1):
+        left = since + wait - time.monotonic()
+        if left <= 0:
+            break
+        time.sleep(limit(min(1, left)))
+        if show(unit, "Job", timeout=min(5, left)).get("Job") in ("", "0"):
             return
-        time.sleep(1)
-    raise PendingJob("job still pending for " + unit)
+    raise PendingJob(f"{unit} job {job} still pending")
 
 
-def control(*args, timeout=160):
-    starting = args[0] in ("start", "restart")
-    for attempt in range(3):
+def control(*args, timeout=None, forward=False):
+    action, unit = args[0], args[-1]
+    starting = action in ("start", "restart")
+    timeout = timeout or (160 if starting or action == "stop" else 15)
+    for attempt in range(2):
+        progress(" ".join(args))
+        began = time.monotonic()
         try:
             if starting:
-                subprocess.check_call(["systemctl", "reset-failed", args[-1]], timeout=15)
-            subprocess.check_call(["systemctl", *args], timeout=timeout)
+                subprocess.check_call(["systemctl", "reset-failed", unit], timeout=limit(15))
+            subprocess.check_call(["systemctl", *args], timeout=limit(10 if forward and attempt else timeout))
             return
         except subprocess.TimeoutExpired:
-            if args[-1].endswith((".service", ".timer")):
-                settle(args[-1])
+            if unit.endswith((".service", ".timer")):
+                _pending[unit] = action, began
+                # Let recovery deal with late candidate jobs in filter-first order.
+                if not forward:
+                    settle(unit)
             raise
         except (OSError, subprocess.CalledProcessError):
-            if not starting or attempt == 2:
+            if not starting or attempt or time.monotonic() - began >= 5:
                 raise
-            time.sleep(2)
+            time.sleep(limit(1))
 
 
 def flag(unit, key):
-    code = subprocess.run(["systemctl", "is-" + key, "--quiet", unit], timeout=15).returncode
+    code = subprocess.run(["systemctl", "is-" + key, "--quiet", unit], timeout=limit(15)).returncode
     require(code in (0, 3 if key == "active" else 1), "unknown " + key + " state for " + unit)
     return code == 0
 
@@ -196,13 +255,24 @@ def engine_ready(base, app, engine, gate=True):
     from contextlib import closing
     token = (base / "modal-client/relay.token").read_text().strip()
 
-    def get(port, path):
-        with closing(HTTPConnection("127.0.0.1", port, timeout=3)) as conn:
-            conn.request("GET", path, headers={"X-Pureline-Token": token})
+    def request(port, path, data=None):
+        with closing(HTTPConnection("127.0.0.1", port, timeout=limit(60 if data else 3))) as conn:
+            conn.request("POST" if data else "GET", path, data,
+                         headers={"X-Pureline-Token": token, "X-Image-Mime": "image/png"})
             reply = conn.getresponse()
             require(reply.status == 200, f"unhealthy service on {port}")
             return json.loads(reply.read(65536))
 
-    require(get(18220, "/engine") == {"app": app, "engine": engine}, "wrong picture engine")
+    # /engine is cached and /warm is asynchronous. A completed inspection wakes a sleeping worker.
+    image = base64.b64decode(
+        b"iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAyElEQVR42u3RMQEAMAjAsDGXyEMThpABRyqhiax+2utbAACA"
+        b"AAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAA"
+        b"AAgAAAEAIAAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAA"
+        b"AAgAAAEAIAAABACAAAAQAAACcKEBvOECzSoZufsAAAAASUVORK5CYII="
+    )
+    answer = request(18220, "/filter", image)
+    require(answer.get("ok") is True and answer.get("app") == app and answer.get("engine") == engine
+            and answer.get("outcome", {}).get("content_hash") == hashlib.sha256(image).hexdigest(),
+            "wrong picture engine or image")
     if gate:
-        require(get(18240, "/health").get("ready") is True, "video gate unavailable")
+        require(request(18240, "/health").get("ready") is True, "video gate unavailable")

@@ -50,6 +50,9 @@ def caddy(action, data=None):
 active = Path("/srv/pureline-poc/rollback/active")
 attempt = Path(active.read_text()) if active.exists() else None
 if attempt:
+    if not (attempt / "release_ops.py").is_file():
+        raise SystemExit("Active rollback has no release_ops.py. "
+                         "Leave the plain block in place until the accounts release is active.")
     sys.path.insert(0, str(attempt))
     from release_ops import finish_caddy, save_caddy
 

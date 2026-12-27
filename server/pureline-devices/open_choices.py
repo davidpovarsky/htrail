@@ -86,13 +86,13 @@ def checked_caddy(previous_unit, restore=None, back=None):
     return data
 
 
-def install_unit(text, *, restore=False):
+def install_unit(text, *, restore=False, forward=False):
     install_atomic(text.encode(), UNIT)
     control("daemon-reload", timeout=30)
     if restore:
         folder, _ = join_command(text)
         subprocess.check_call(["/usr/bin/python3", "-B", str(folder / "check_app_release.py"), "proxy"])
-    control("restart", UNIT.name, timeout=90)
+    control("restart", UNIT.name, timeout=90, forward=forward)
 
 
 class CaddyChanged(RuntimeError):
@@ -231,7 +231,14 @@ def main(action, host=None, attempt=None):
     if action == "prepare":
         return prepare(back)
     if action in ("check-public", "restore-public"):
-        previous = (back / "rollback-join.service").read_text()
+        plan = back / "complete.json"
+        if action == "restore-public" and plan.exists():
+            data = UNIT.read_bytes()
+            if hashlib.sha256(data).hexdigest() != json.loads(plan.read_text())["files"][UNIT.name][2]:
+                raise RuntimeError("installed join unit differs from rollback plan")
+            previous = data.decode()
+        else:
+            previous = (back / "rollback-join.service").read_text()
         block = (back / "rollback-join.caddy").read_bytes()
         before = checked_caddy(previous, block, back)
         if block != block_for(previous):
@@ -255,7 +262,7 @@ def main(action, host=None, attempt=None):
             or UNIT.read_text() != saved_unit.read_text() or new_block != (back / "proposed-join.caddy").read_bytes()):
         raise RuntimeError("join address changed since preflight")
     try:
-        install_unit(new_unit)
+        install_unit(new_unit, forward=bool(attempt))
         passes("service", None)
         install_caddy(before, new_block, back)
         passes("public", host)

@@ -112,10 +112,15 @@ class Staging(unittest.TestCase):
         with patch("http.client.HTTPConnection") as conn:
             reply = conn.return_value.getresponse.return_value
             reply.status = 200
-            engine = b'{"app":"app","engine":"engine"}'
-            reply.read.side_effect = [b'{}', engine, b'{"ready":false}', engine, b'{"ready":true}']
+            reply.read.return_value = b'{}'
             with self.assertRaisesRegex(RuntimeError, "wrong picture engine"):
                 release_ops.engine_ready(self.root, "app", "engine")
+            method, route, image = conn.return_value.request.call_args.args
+            self.assertEqual((method, route), ("POST", "/filter"))
+            self.assertEqual(conn.return_value.request.call_args.kwargs["headers"]["X-Image-Mime"], "image/png")
+            engine = json.dumps(dict(ok=True, app="app", engine="engine",
+                                     outcome=dict(content_hash=hashlib.sha256(image).hexdigest())))
+            reply.read.side_effect = [engine, b'{"ready":false}', engine, b'{"ready":true}']
             with self.assertRaisesRegex(RuntimeError, "video gate"):
                 release_ops.engine_ready(self.root, "app", "engine")
             release_ops.engine_ready(self.root, "app", "engine")
@@ -135,6 +140,42 @@ class Staging(unittest.TestCase):
             show.return_value = {"Job": "7"}
             with self.assertRaises(release_ops.PendingJob):
                 release_ops.control("stop", "join.service", timeout=30)
+
+    def test_client_timeout_counts_towards_the_manager_job_deadline(self):
+        elapsed = 0
+        def advance(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+
+        def client(args, timeout):
+            advance(timeout)
+            raise subprocess.TimeoutExpired(args, timeout)
+
+        props = dict(Job="75", TimeoutStartUSec="5min", TimeoutStopUSec="1min 30s")
+        with patch.object(release_ops.time, "monotonic", lambda: elapsed), \
+                patch.object(release_ops.time, "sleep", advance), patch.object(subprocess, "check_call", client), \
+                patch.object(release_ops, "show", return_value=props) as show:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                release_ops.control("stop", "join.service", timeout=30, forward=True)
+            show.assert_not_called()
+            with self.assertRaisesRegex(release_ops.PendingJob, "join.service job 75"):
+                release_ops.settle("join.service")
+            self.assertEqual(elapsed, 90)
+
+    def test_retry_is_short_and_cannot_borrow_return_time(self):
+        with patch.object(release_ops.time, "monotonic", return_value=0) as clock, \
+                patch.object(release_ops.time, "sleep"), patch.object(subprocess, "check_call") as call:
+            call.side_effect = [0, subprocess.CalledProcessError(1, "restart"), 0, 0]
+            with release_ops.budget(0, release_ops.FORWARD):
+                release_ops.control("restart", "relay.service", forward=True)
+                self.assertEqual(call.call_args.kwargs["timeout"], 10)
+                clock.return_value = release_ops.FORWARD - 2
+                self.assertEqual(release_ops.limit(90), 2)
+                clock.return_value += 2
+                with self.assertRaises(TimeoutError):
+                    release_ops.control("restart", "relay.service")
+            with release_ops.budget(0, release_ops.FORWARD + release_ops.RETURN):
+                self.assertEqual(release_ops.limit(999), release_ops.RETURN)
 
     def test_start_limit_reset_and_retry_after_lost_process(self):
         for action in ("start", "restart"):
@@ -165,29 +206,28 @@ class Staging(unittest.TestCase):
     def test_accounts_need_all_sources_and_ship_only_the_public_files(self):
         (self.devices / "service.py").write_text("from account_http import configured")
         site = self.devices / "site"
-        if site.exists():
-            shutil.rmtree(site)
-        for name in MODULES:
-            (self.devices / name).write_bytes(b"# new")
-        with self.assertRaises(FileNotFoundError):
-            self.stage()
-        site.mkdir()
         (site / "stand-in.js").touch()
         files = [self.devices / name for name in MODULES] + [site / name for name in ASSETS]
-        for name in ASSETS:
-            (site / name).write_bytes(b"# new")
         for path in files:
             with self.subTest(missing=path.name):
+                original = path.read_bytes()
                 path.unlink()
                 with self.assertRaises(FileNotFoundError):
                     self.stage()
-                path.write_bytes(b"# new")
+                path.write_bytes(original)
         block = self.join / "Caddyfile.accounts.block"
         source = block.read_bytes()
         block.unlink()
         with self.assertRaisesRegex(FileNotFoundError, block.name):
             self.stage()
         block.write_bytes(source)
+        for path, data in ((site / "account.js", b""), (site / "index.html", b"older"), (block, b"")):
+            with self.subTest(changed=path.name):
+                original = path.read_bytes()
+                path.write_bytes(data)
+                with self.assertRaisesRegex(RuntimeError, path.name):
+                    self.stage()
+                path.write_bytes(original)
         release = self.stage()
         for name in ("Caddyfile.block", block.name):
             self.assertEqual((release / name).read_bytes(), (self.join / name).read_bytes())

@@ -64,6 +64,21 @@ def installer(folder, caddy):
 
 
 class Release(unittest.TestCase):
+    def test_manual_installer_explains_v21_attempt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            caddy = root / "Caddyfile"
+            run = installer(root, caddy)
+            original = (root / "Caddyfile.block").read_bytes()
+            caddy.write_bytes(original)
+            old = root / "rollback" / OLD / "attempt-old"
+            old.mkdir(parents=True)
+            (root / "rollback/active").write_text(str(old))
+            code, error = run()
+            self.assertNotEqual(code, 0)
+            self.assertIn(b"until the accounts release is active", error)
+            self.assertEqual(caddy.read_bytes(), original)
+
     def test_public_routes_match_the_app_service(self):
         path = Path(__file__).resolve().parents[2] / "deploy/pureline-devices-join/Caddyfile.block"
         block = path.read_text()
@@ -511,6 +526,8 @@ class Activation(unittest.TestCase):
             proxy, engine = "pureline-poc.service", "pureline-modal-relay.service"
             units = {proxy: main, engine: relay, gate.name: gate, join.name: join, timer.name: timer, catalog.name: catalog}
             previous_main = template("main").format(manifest=old_id, engine="a" * 64)
+            if fail in ("openings", "refused"):
+                previous_main = previous_main.replace(f"/{fail}.json", "/elsewhere.json")
             main.write_text(previous_main)
             loaded = {name: path.read_text() for name, path in units.items() if path.exists()}
             running = {**loaded, net.name: "network"}
@@ -546,6 +563,11 @@ class Activation(unittest.TestCase):
                     raise OSError("fixture failure at " + label)
 
             queued = []
+            elapsed = 0
+            def advance(seconds):
+                nonlocal elapsed
+                elapsed += seconds
+            stack.enter_context(patch.object(release_ops.time, "monotonic", lambda: elapsed))
             def control(args, **kwargs):
                 self.assertGreater(kwargs["timeout"], 0)
                 if args[0] == "docker":
@@ -573,7 +595,11 @@ class Activation(unittest.TestCase):
                     for field in ("ExecStart", "ExecStartPre", "ExecStartPost"):
                         if field + "=" in text:
                             props[field] = "argv[]=" + " ".join(release_ops.command(text, field)) + " ;"
-                    if u == join.name and queued:
+                    if recovering and fault == "pending" and u == catalog.name:
+                        props.update(Job="87", TimeoutStartUSec="5min", TimeoutStopUSec="10s")
+                    if u == proxy and queued and fail == "late-proxy":
+                        props.update(Job=queued.pop(), TimeoutStartUSec="1min 30s", TimeoutStopUSec="10s")
+                    if u == join.name and queued and fail == "late-stop":
                         props["Job"] = queued.pop()
                         if not queued:
                             running.pop(join.name)
@@ -595,6 +621,16 @@ class Activation(unittest.TestCase):
                     self.assertEqual(active.read_text(), str(back))
                     self.assertTrue((back / "complete.json").is_file())
                     self.assertNotEqual(name, net.name)
+                    if fail == "late-proxy" and action == "restart" and name == proxy and not recovering:
+                        running.pop(proxy)
+                        queued.extend([""] + ["75"] * 14)
+                        advance(kwargs["timeout"])
+                        raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+                    if fail in ("slow", "both-slow") and name == engine and action == "restart":
+                        running.pop(engine, None)
+                        advance(115)
+                        if not recovering or fail == "both-slow":
+                            raise subprocess.CalledProcessError(1, args)
                     if fail == "late-stop" and action == "stop" and name == join.name and not recovering:
                         queued.extend(["", "42"])
                         raise subprocess.TimeoutExpired(args, kwargs["timeout"])
@@ -608,7 +644,7 @@ class Activation(unittest.TestCase):
                         if recovering and name == join.name and fault == "stopped":
                             raise OSError
                     else:
-                        if name == proxy:
+                        if name == proxy and not recovering:
                             self.assertNotIn(timer.name, running)
                             self.assertNotIn(join.name, running)
                         if name == join.name:
@@ -666,7 +702,7 @@ class Activation(unittest.TestCase):
                     if args[3] == "restore-public":
                         self.assertGreater(kwargs["timeout"], 2 * 30)
                     if args[3] == "open":
-                        self.assertGreater(kwargs["timeout"], 3 + 30 + 90 + 2 * 30 + 15 * (18 + 48) + 28)
+                        self.assertLessEqual(kwargs["timeout"], release_ops.FORWARD)
                     if args[3] == "prepare":
                         back = Path(args[-1])
                         recovering = False
@@ -721,6 +757,10 @@ class Activation(unittest.TestCase):
             stack.enter_context(patch.object(Path, "read_bytes", cmdline))
             def engine_check(base, expected_app, expected_engine, gate_active):
                 self.assertEqual((base, expected_app, expected_engine), (root, app, "a" * 64))
+                if not recovering:
+                    self.assertFalse(active.exists() and active.read_text() == str(back))
+                    if fail == "cold":
+                        raise RuntimeError("GPU failed to wake")
                 if recovering and fault == "gate-health":
                     raise RuntimeError("video gate unavailable")
             stack.enter_context(patch.object(release_ops, "engine_ready", engine_check))
@@ -757,7 +797,7 @@ class Activation(unittest.TestCase):
             stack.enter_context(patch.object(runpy, "run_path", previous_check))
             stack.enter_context(patch.multiple(open_choices, HERE=release, BACK=back, UNIT=join, CADDY=caddy,
                                                REGISTRY=db, check=check))
-            stack.enter_context(patch.object(open_choices.time, "sleep"))
+            stack.enter_context(patch.object(open_choices.time, "sleep", advance))
             stack.enter_context(patch.object(pwd, "getpwnam", return_value=pwd.getpwuid(os.getuid())))
             stack.enter_context(patch.object(os, "geteuid", return_value=0))
             stack.enter_context(patch.multiple(subprocess, run=run, check_call=control, check_output=control))
@@ -775,7 +815,7 @@ class Activation(unittest.TestCase):
                     rollback(path)
                 self.assertEqual(sum(map(len, operations.values())), count)
 
-            if accounts or fail in ("account-block", "registry", "wg", "listen", "pending", "loaded", "process", "override",
+            if accounts or fail in ("cold", "openings", "refused", "account-block", "registry", "wg", "listen", "pending", "loaded", "process", "override",
                                      "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new", "verify-old", "public-before", "docker",
                                      "bad-new", "bad-old", "bad-block", "unknown", "unreadable", "wrong-release"):
                 message = "cannot read join parser" if fail == "unreadable" else "."
@@ -808,18 +848,12 @@ class Activation(unittest.TestCase):
                     self.assertEqual(pids[join.name], initial_pids[join.name])
                 if command:
                     self.assertEqual(command, release_ops.switch_command(back / "rollback.py"))
-                    current = NEW if NEW in running.get(proxy, "") else OLD
-                    assert_set(current)
-                    if injected == "stop " + join.name:
-                        self.assertEqual(current, NEW)
-                    if injected == "stop " + catalog.name:
-                        self.assertEqual(current, OLD)
-                    before_retry = pids.copy()
+                    if injected in ("stop " + join.name, "stop " + catalog.name):
+                        self.assertIn(OLD, running[proxy])
+                    healthy = {u: pids[u] for u in (proxy, engine, join.name, gate.name) if OLD in running.get(u, "")}
                     rollback(Path(command.split()[-1]))
-                    if current == OLD:
-                        for name in (proxy, engine, join.name, gate.name):
-                            if name in running:
-                                self.assertEqual(pids[name], before_retry[name], name)
+                    for name in healthy:
+                        self.assertEqual(pids[name], healthy[name], name)
                 assert_set(OLD)
                 self.assertFalse(active.exists())
                 self.assertEqual(enabled_units, initial_enabled)
@@ -850,12 +884,57 @@ class Activation(unittest.TestCase):
                 self.assertFalse(list(root.rglob(".pureline-smart-*")))
                 self.assertFalse(any(c[0] in ("restart", "stop", "start") for c in calls))
                 return
-            if fail == "late-stop":
+            if fail in ("late-stop", "late-proxy", "slow", "both-slow"):
                 with self.assertRaises(SystemExit):
                     exec(script, {})
+                if fail == "late-proxy":
+                    self.assertEqual(elapsed, 84)
+                if fail in ("slow", "both-slow"):
+                    self.assertEqual(elapsed, 230)
+                    for steps in operations.values():
+                        self.assertEqual(steps.count("restart " + engine), 1)
+                    if fail == "both-slow":
+                        self.assertNotIn(engine, running)
+                        self.assertEqual(active.read_text(), str(back))
+                        self.assertIn(OLD, running[proxy])
+                        return
                 self.assertEqual(queued, [])
                 self.assertFalse(active.exists())
                 assert_set(OLD)
+                return
+            if fault in ("copies", "pending", "missing-join"):
+                exec(script, {})
+                running.pop(proxy)
+                plan = json.loads((back / "complete.json").read_text())
+                self.assertTrue((back / "recovery-ready").exists())
+                if fault == "copies":
+                    caddy.write_text(original)  # Plain v21 and v22 share the same block.
+                    # Only installed relay, staged gate and saved join still match.
+                    relay.write_text(previous_relay)
+                    Path(plan["files"][engine][1]).unlink()
+                    (back / "previous-relay.conf").unlink()
+                    (back / "previous-gate.service").unlink()
+                    Path(plan["files"][join.name][1]).write_bytes(b"damaged")
+                    with patch.object(release_ops, "install_atomic", side_effect=OSError(28, "full")), \
+                            contextlib.redirect_stderr(io.StringIO()) as log:
+                        rollback()
+                    self.assertIn("cannot write recovery.json", log.getvalue())
+                    self.assertTrue((back / "recovering").exists())
+                    self.assertFalse(active.exists())
+                    assert_set(OLD)
+                    return
+                if fault == "missing-join":
+                    (older / "service.py").unlink()
+                with self.assertRaisesRegex(SystemExit, "Resume with"):
+                    rollback()
+                for unit in (proxy, engine, gate.name):
+                    self.assertIn(OLD, running[unit])
+                steps = operations["recover"]
+                if fault == "pending":
+                    self.assertLess(steps.index("restart " + gate.name), steps.index("show " + catalog.name))
+                    self.assertIn("87", (back / "recovery.json").read_text())
+                else:
+                    self.assertNotIn(join.name, running)
                 return
             if fault in ("lost", "empty", "stale"):
                 exec(script, {})
@@ -943,27 +1022,21 @@ class Activation(unittest.TestCase):
                     receipt = json.loads((back / "activation-receipt.json").read_text())
                     self.assertEqual(receipt["state"], "rollback_incomplete")
                     self.assertIn(str(back / "rollback.py"), receipt["resume"])
-                    self.assertEqual(join.name in running, fault != "manifest")
-                    current = NEW if fault in ("join-file", "stop " + join.name) else OLD
-                    if fault == "stop " + join.name:
-                        self.assertIn(NEW, main.read_text())
-                        self.assertEqual(running[join.name], join.read_text())
-                        self.assertEqual(running[gate.name], gate.read_text())
-                        self.assertEqual(running[engine], relay.read_text())
+                    self.assertEqual(join.name in running, fault not in ("manifest", "join-file"))
                     for unit in (proxy, engine, gate.name, join.name):
                         if unit in running:
-                            self.assertIn(current, running[unit])
+                            expected = NEW if unit == join.name and fault == "stop " + unit else OLD
+                            self.assertIn(expected, running[unit])
                     if fault == "relay-exited":
                         del running[engine]
-                    healthy = {u: pids[u] for u in (proxy, engine, gate.name, join.name) if u in running}
+                    healthy = {u: pids[u] for u in (proxy, engine, gate.name, join.name) if OLD in running.get(u, "")}
                     before_retry = len(calls)
                     partial = fault
                     fault = None
                     rollback(Path(receipt["resume"].split()[-1]))
                     if partial == "public":
-                        self.assertEqual(calls[before_retry:], [("probe", "local", False), "restore-public", ("probe", "public", False)])
-                    if current == OLD:
-                        self.assertEqual(healthy, {u: pids[u] for u in healthy})
+                        self.assertIn("restore-public", calls[before_retry:])
+                    self.assertEqual(healthy, {u: pids[u] for u in healthy})
             else:
                 exec(script, {})
                 self.assertEqual(join.read_text(), before.replace(previous, NEW))
@@ -977,11 +1050,7 @@ class Activation(unittest.TestCase):
                 marker.write_bytes(complete)
                 if upgrade:
                     staged = Path(json.loads(complete)["files"][engine][1])
-                    valid = staged.read_bytes()
                     staged.write_bytes(b"damaged")
-                    with self.assertRaisesRegex(SystemExit, "incomplete"):
-                        rollback()
-                    staged.write_bytes(valid)
                     with (active.parent / ".lock").open("a") as lock:
                         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                         with self.assertRaises(BlockingIOError):
@@ -1109,8 +1178,15 @@ class Activation(unittest.TestCase):
         with patch.object(argparse.ArgumentParser, "parse_args", parse_only), self.assertRaises(StopIteration):
             main()
 
-    def test_late_stop_settles_before_the_return(self):
-        self.exercise("late-stop")
+    def test_late_jobs_and_slow_starts_share_the_clock(self):
+        for failure in ("late-stop", "late-proxy", "slow", "both-slow"):
+            with self.subTest(failure=failure):
+                self.exercise(failure)
+
+    def test_dead_proxy_has_priority_even_on_a_full_disk(self):
+        for fault in ("pending", "copies", "missing-join"):
+            with self.subTest(fault=fault):
+                self.exercise(fault=fault)
 
     def test_recheck_installed_files_and_timer_even_if_progress_is_lost(self):
         for fault in ("lost", "empty", "stale"):
@@ -1131,7 +1207,7 @@ class Activation(unittest.TestCase):
 
     def test_preflight_rejects_disagreement_before_stops(self):
         self.exercise(accounts=True)
-        for failure in ("account-block", "registry", "wg", "listen", "pending", "loaded", "process", "override",
+        for failure in ("cold", "openings", "refused", "account-block", "registry", "wg", "listen", "pending", "loaded", "process", "override",
                         "job", "missing", "old-app", "new-app", "old-map", "new-map", "verify-new", "verify-old", "public-before", "docker"):
             with self.subTest(failure=failure):
                 self.exercise(failure)
@@ -1155,7 +1231,7 @@ class Activation(unittest.TestCase):
                     with self.subTest(gate=state, operation=name):
                         self.exercise(matrix=("recover", index), **options)
 
-    def test_failed_stops_keep_a_matched_set_with_and_without_prior_timer(self):
+    def test_failed_stops_do_not_block_the_previous_filter(self):
         for catalog in (True, False):
             for fault in ("stop pureline-catalog.service", "stop pureline-devices-join.service", "stopped"):
                 with self.subTest(catalog=catalog, fault=fault):

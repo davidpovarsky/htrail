@@ -8,8 +8,9 @@ import runpy
 import subprocess
 import time
 
-from release_ops import (PendingJob, check_unit, command, control, engine_ready, flag, install_atomic,
-                         process_matches, require, require_switch_unit, settle, show, switch_command, sync)
+from release_ops import (FORWARD, RETURN, PendingJob, budget, check_unit, command, control, engine_ready, flag,
+                         install_atomic, limit, process_matches, progress, require, require_switch_unit, settle, show,
+                         switch_command, sync)
 
 back = Path(__file__).resolve().parent
 active = back.parents[1] / "active"
@@ -25,10 +26,9 @@ def step(name, work, *args, tries=1):
             work(*args)
             results[name] = "ok"
             return True
-        except PendingJob:
-            raise
         except Exception as error:
-            results[name] = type(error).__name__
+            results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
+    progress(f"{name} failed ({results[name]})")
     return False
 
 
@@ -36,102 +36,119 @@ saved = {proxy: "previous-pureline.conf", relay: "previous-relay.conf", gate: "p
          join: "rollback-join.service", catalog: catalog, timer: timer}
 
 
+def verified(path, digest):
+    try:
+        if path.is_file() and not path.is_symlink():
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() == digest:
+                return data
+    except OSError:
+        pass  # Another copy may still be usable.
+
+
 def installed(unit):
     target, _, digest = files[unit]
-    path = Path(target)
-    return (path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
-            if digest else not path.exists())
+    return verified(Path(target), digest) is not None if digest else not Path(target).exists()
 
 
-def restore(unit, check=False):
+def restore(unit):
     target, staged, digest = files[unit]
     target, staged = Path(target), Path(staged)
-    if digest:
-        source = back / saved[unit]
-        require(hashlib.sha256(source.read_bytes()).hexdigest() == digest, "rollback file changed")
-        if staged.exists():
-            require(hashlib.sha256(staged.read_bytes()).hexdigest() == digest, "staged unit changed")
-    if check or installed(unit):
+    if installed(unit):
         return
     if not digest:
         target.unlink()
-    elif staged.exists():
+    elif verified(staged, digest) is not None:
         staged.replace(target)
     else:
-        install_atomic(source.read_bytes(), target)
+        source = back / saved[unit]
+        data = verified(source, digest)
+        require(data is not None, "no verified copy of " + unit)
+        try:
+            install_atomic(data, target)
+        except OSError:
+            # Transfer the last good copy if there is no space for another.
+            source.replace(target)
+            sync(source.parent)
     sync(target.parent)
 
 
-def running(unit, release=None):
+def running(unit):
     state = show(unit, "ActiveState", "MainPID")
     if state["ActiveState"] != "active" or state["MainPID"] == "0":
         return False
-    if release == old:
-        return process_matches(state["MainPID"], command((back / saved[unit]).read_text()))
-    return release is None or (str(release) + "/").encode() in Path("/proc", state["MainPID"], "cmdline").read_bytes()
+    target, _, digest = files[unit]
+    data = verified(Path(target), digest)
+    require(data is not None, "installed file changed for " + unit)
+    return process_matches(state["MainPID"], command(data.decode()))
 
 
-def ensure(unit, release):
-    if not running(unit, release):
-        control("start" if unit == join else "restart", unit)
-        if not running(unit, release):
-            raise RuntimeError("unexpected running release")
+def ensure(unit):
+    settle(unit)
+    if not running(unit):
+        try:
+            control("restart", unit)
+        except subprocess.TimeoutExpired:
+            # The manager may have finished successfully after its client left.
+            pass
+        require(running(unit), "unexpected running release for " + unit)
 
 
-def enroll(release):
-    ready = runpy.run_path(str(release / "check_app_release.py"))["proxy_ready"]
+def enroll():
+    settle(join)
+    state = show(join, "ActiveState")
+    if state["ActiveState"] == "active" and not (installed(join) and running(join)):
+        try:
+            control("stop", join)
+        except (OSError, subprocess.SubprocessError):
+            if show(join, "ActiveState")["ActiveState"] != "inactive":
+                raise
+    require(hashlib.sha256((old / "service.py").read_bytes()).hexdigest() == plan["service"],
+            "rollback join service changed")
+    restore(join)
+    control("daemon-reload")
+    ready = runpy.run_path(str(old / "check_app_release.py"))["proxy_ready"]
     for _ in range(15):
-        if running(proxy, release) and ready(choices_only=True):
-            ensure(join, release)
+        if running(proxy) and limit(3) == 3 and ready(choices_only=True):
+            if not running(join):
+                control("start", join)
+            require(running(join), "unexpected join command")
             return
-        time.sleep(1)
+        time.sleep(limit(1))
     raise RuntimeError("proxy has not loaded app choices")
 
 
 def probe(script, *args, timeout=35):
-    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, timeout=timeout)
+    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, timeout=limit(timeout))
     if answer.returncode:
-        time.sleep(1)
+        time.sleep(limit(1))
         raise RuntimeError("route unavailable")
 
 
-def pause_join():
-    # A failed receipt write can leave us without progress even though the switch finished.
-    if running(join, old) and running(proxy, old):
-        return
-    try:
-        control("stop", join)
-    except (OSError, subprocess.SubprocessError):
-        if running(join):
-            raise
+def stop_gate():
+    settle(gate)
+    control("stop", gate)
 
 
 def recover_core():
-    if not step("pause join", pause_join):
+    # Restore each available unit even if another copy is missing or a job is stuck.
+    progress("restoring filter units")
+    core = (proxy, relay, gate) if files[gate][2] else (proxy, relay)
+    restored = [u for u in core if step("restore " + u, restore, u, tries=2)]
+    if not step("reload core", control, "daemon-reload", tries=2):
         return
-    restored = True
-    if not flags[gate]["enabled"] and Path(files[gate][0]).exists():
-        restored = step("disable gate", control, "disable", "--now", gate, tries=2)
-    restored = restored and all(step("restore " + u, restore, u, tries=2) for u in (join, gate, relay, proxy))
-    if not restored or not step("reload core", control, "daemon-reload", tries=2):
-        # No manager reload yet. Reopen the still-running set if it matches.
-        results.pop("pause join")
-        results.pop("resume current join", None)
-        step("resume current join", enroll, old if running(proxy, old) else new, tries=2)
-        return
-    results.pop("resume current join", None)
-    if flags[gate]["enabled"]:
-        step("enable gate", control, "enable", gate)
-    for unit in (gate, relay, proxy):
+    for unit in restored:
         if unit == gate and not flags[gate]["active"]:
             continue
-        step(unit, ensure, unit, old, tries=2)
-    if not flags[gate]["active"] and Path(files[gate][0]).exists():
-        step("stop gate", control, "stop", gate)
-    joined = results[proxy] == "ok" and step(join, enroll, old, tries=2)
-    if joined:
-        step("local routes", probe, routes, "routes", tries=6)
-    return joined
+        step(unit, ensure, unit)
+    if Path(files[gate][0]).exists():
+        if not flags[gate]["active"] and not step("stop gate", stop_gate):
+            return
+        if not step("gate enablement", control, "enable" if flags[gate]["enabled"] else "disable", gate):
+            return
+        if not files[gate][2] and step("remove gate", restore, gate):
+            step("reload without gate", control, "daemon-reload")
+    progress("filter restart steps finished")
 
 
 def restore_public():
@@ -144,14 +161,20 @@ def restore_public():
 def pause_catalog():
     stopped = True
     if Path(files[timer][0]).exists():
+        settle(timer)
         stopped = step("stop timer", control, "stop", timer)
         stopped = step("disable timer", control, "disable", "--now", timer) and stopped
     if Path(files[catalog][0]).exists():
+        settle(catalog)
         stopped = step("stop refresh", control, "stop", catalog) and stopped
     return stopped
 
 
 def restore_catalog():
+    if installed(catalog) and installed(timer) and timer_matches():
+        return
+    if not pause_catalog():
+        return
     for unit in (catalog, timer):
         if not step("restore " + unit, restore, unit):
             return
@@ -172,12 +195,12 @@ def health():
     ready = runpy.run_path(str(old / "check_app_release.py"))["proxy_ready"]
     for _ in range(15):
         try:
-            if ready(choices_only=False):
+            if limit(3) == 3 and ready(choices_only=False):
                 engine_ready(old.parent.parent, plan["app"], plan["engine"], flags[gate]["active"])
                 return
         except (OSError, RuntimeError, ValueError):
             pass
-        time.sleep(1)
+        time.sleep(limit(1))
     raise RuntimeError("full filter health unavailable")
 
 
@@ -203,35 +226,38 @@ def recover():
     if not active.exists() or active.read_text() != str(back):
         raise SystemExit("finished or superseded attempt, no services touched")
     require_switch_unit(back / "rollback.py")
-    if hashlib.sha256((old / "service.py").read_bytes()).hexdigest() != plan["service"]:
-        raise RuntimeError("rollback join service changed")
-    for unit in files:
-        if Path(files[unit][0]).exists() or files[unit][2]:
-            settle(unit)
-    for unit in (proxy, relay, gate, join):
-        restore(unit, check=True)
-    # Progress is a report only. Reconcile with disk and the manager even after a clean previous write.
-    install_atomic(b"", back / "recovering", 0o600)
-    catalog_ok = all(step("check " + u, restore, u, True) for u in (catalog, timer))
-    refresh = not (installed(catalog) and installed(timer) and running(proxy, old))
-    paused = not refresh or pause_catalog()
-    joined = recover_core()
-    if catalog_ok and paused and results.get(proxy) == "ok":
-        if refresh or not timer_matches():
-            restore_catalog()
-    if joined and step("restore public", restore_public, tries=6):
+    # Rename the reserved marker under the release lock. A full disk must not halt a return.
+    warning = None
+    try:
+        (back / "recovery-ready").replace(back / "recovering")
+    except FileNotFoundError:
+        pass  # Already returning.
+    except OSError as error:
+        warning = error
+    recover_core()
+    progress("checking enrollment and refresh")
+    if results.get(proxy) == "ok" and step(join, enroll):
+        step("local routes", probe, routes, "routes", tries=6)
+    step("catalogue", restore_catalog)
+    progress("checking public routes")
+    if results.get(join) == "ok" and step("restore public", restore_public, tries=6):
         step("public routes", probe, routes, "routes", "--host", plan["host"], tries=6)
-    if joined and all(results.get(u) == "ok" for u in (proxy, relay)):
+    if all(results.get(u) == "ok" for u in (proxy, relay, join)):
         step("verify return", verify_return)
-    install_atomic(json.dumps(results).encode(), log, 0o600)
-    if not joined or any(value != "ok" for value in results.values()):
+    if warning:
+        progress(f"cannot mark recovery ({warning})")
+    try:
+        install_atomic(json.dumps(results).encode(), log, 0o600)
+    except OSError as error:
+        progress(f"cannot write recovery.json ({error})")
+    if results.get("verify return") != "ok" or any(value != "ok" for value in results.values()):
         raise RuntimeError("unfinished steps")
     previous = back / "previous-active"
     if previous.exists():
-        install_atomic(previous.read_bytes(), active)
+        previous.replace(active)
     else:
         active.unlink()
-        sync(active.parent)
+    sync(active.parent)
 
 
 if os.geteuid() != 0 or not (back / "complete.json").is_file():
@@ -245,7 +271,10 @@ with (os.fdopen(os.dup(lock_fd), "a") if "lock_fd" in globals() else (active.par
     log = back / "recovery.json"
     results = {}
     try:
-        recover()
+        started = globals().get("switch_start", time.monotonic())
+        with budget(started, RETURN + (FORWARD if "switch_start" in globals() else 0)):
+            recover()
+            progress("previous release verified")
     except Exception as error:
         print(json.dumps(results), flush=True)
         raise SystemExit("rollback incomplete. Resume with " + resume) from error

@@ -79,6 +79,17 @@ with release_lock(B):
     for name in blocks:
         if not (join / name).is_file():
             raise FileNotFoundError(join / name)
+    pinned = {}
+    if ACCOUNT_BLOCK in blocks:
+        # The archive has no .git directory. Check the reviewed list before replacing a staged tree.
+        for line in (src / "pureline-devices/site.sha256").read_text().splitlines():
+            digest, name = line.split()
+            pinned[name] = digest
+        require(set(pinned) == set(blocks) | {"site/" + name for name in SITE}, "incomplete website hashes")
+        for name, digest in pinned.items():
+            path = (join if name in blocks else src / "pureline-devices") / name
+            data = path.read_bytes()
+            require(data and hashlib.sha256(data).hexdigest() == digest, f"empty or changed website file: {name}")
     if REL.exists():
         shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
     shutil.copytree(PREV, REL, ignore=ignore_previous)
@@ -118,6 +129,7 @@ with release_lock(B):
 
     files = {p.relative_to(REL).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(REL.rglob("*")) if p.is_file()}
+    require(pinned.items() <= files.items(), "website changed during staging")
     identity = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     prev = json.loads((PREV / "runtime-manifest.json").read_text())
     policy = json.loads((REL / "tls-compatibility.json").read_text())
