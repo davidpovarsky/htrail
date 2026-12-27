@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Integrate the eight filter repairs with video development (not live)
+
+- The audit inherited a separate movie table cache from `154860d`. Its entry below is historical.
+- Keep the video gateway, index and tests exactly as in `5e775a2` so QuickTime jumps reread the header and retain the development branch’s range checks and timing measurements.
+- Preserve the image, TLS and relay changes from `154860d..6a69ab5` independently of the video changes.
+
 ## 2026-12-27 — Preserve SVG delivery for scripts after type detection (not live)
 
 - Scripts fetching an untyped SVG without a filename extension received binary PNG on replacement because only the initial headers identified SVG.
@@ -63,6 +69,19 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Still open** a new file with the same length and no ETag can't be told apart.
 - **Tests** a QuickTime movie or an MP4 replaced by another MP4: without a tag, with one, and told apart only by it.
 
+## 2026-12-27 — Compare time spent on a video piece with the video it carries (NOT live)
+
+- **Was** the gateway kept how long a reply took, but not when it started or how much video it held.
+- **Changed** add seconds since gateway start and milliseconds of video to the same 256 private rows.
+  Use the playlist for whole TS segments. For plain and fragmented MP4, including MP4 inside YouTube answers,
+  add the durations of whole pictures in the reply. Leave unknown times empty.
+- **Why** overlapping requests and pieces of different lengths can make a slow check look like a playback stop.
+  The gateway cannot see the player's buffer.
+- **Must not break** keep filtering, byte ranges, order, errors and ordinary health unchanged. Count no extra
+  pictures fetched to decode a jump. Keep the rows in memory only. Do not wake the engine.
+- **Tests** compare movie samples with FFmpeg, cut both ends of a range, check playlists and mixed YouTube
+  answers, and force timing errors while checking the bytes sent.
+
 ## 2026-12-27 — Judge the pictures of QuickTime movies (NOT live)
 
 - **Was** every QuickTime movie, such as a .mov from an iPhone, passed the app video gate without a single check.
@@ -72,6 +91,9 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   such a track doesn't stop the movie: players don't show it, and some iPhone movies have one.
 - **Why** QuickTime has a second label of the same name that describes the data source. It overwrote "video", so the
   gate saw a file without pictures.
+- **Read again** the table of a QuickTime movie is not kept. Every jump reads the header anew, a few small reads as
+  before, because another file may have taken the address. A length that changes during one jump is refused.
+- **Must not break** a fragmented QuickTime movie is never taken for the header of a stream in the same folder.
 - **Now refused** QuickTime movies the gate can't filter, which used to pass unchecked: ProRes HQ, Motion JPEG, PNG,
   JPEG 2000, Animation, uncompressed, and movies with two video tracks.
 - **Must not break** sound, timecode and allowed pictures stay byte for byte.

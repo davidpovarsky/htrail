@@ -21,6 +21,7 @@ class Sample:
     dts: float     # seconds
     pts: float
     key: bool
+    ticks: int = 0  # duration in the video track clock
 
 
 @dataclass
@@ -28,6 +29,7 @@ class Track:
     id: int = 0
     kind: bytes = b""
     doubt: bool = False
+    quicktime: bool = False
     codec: bytes = b""
     scale: int = 1
     prefix: int = 4
@@ -35,6 +37,7 @@ class Track:
     extra: bytes = b""
     defaults: tuple = (0, 0, 0)                 # duration, size, flags
     samples: list = field(default_factory=list)
+    has_clock: bool = False
 
 
 def box(data, at, end):
@@ -108,16 +111,20 @@ def read_track(data, at, end):
         for kind, body, stop in children(data, at, end):
             if kind in CONTAINERS:
                 walk(body, stop, kind)
-            elif kind != b"hdlr" or parent == b"mdia":
-                # QuickTime has a second one in minf that names the data source, not the media.
+            elif kind == b"hdlr" and parent != b"mdia":
+                track.quicktime = True  # a second one, in minf, names the data source and not the media
+            else:
                 tables[kind] = (body, stop)
     walk(at, end, b"trak")
     if b"tkhd" in tables:
         at = tables[b"tkhd"][0]
         track.id = number(data, at + (20 if data[at] else 12))
     if b"mdhd" in tables:
-        at = tables[b"mdhd"][0]
-        track.scale = number(data, at + (20 if data[at] else 12)) or 1
+        at, stop = tables[b"mdhd"]
+        clock = at + (20 if data[at] else 12)
+        scale = number(data, clock)
+        track.scale = scale or 1
+        track.has_clock = bool(scale and data[at] in (0, 1) and clock + 4 <= stop)
     if b"hdlr" in tables:
         track.kind = bytes(data[tables[b"hdlr"][0] + 8:tables[b"hdlr"][0] + 12])
     if track.kind != b"vide":
@@ -193,8 +200,9 @@ def read_samples(data, track, tables):
     if len(times) != count or shifts and len(shifts) != count:
         raise Unsupported("bad times")
     scale = track.scale
+    times.append(now)
     return [Sample(places[i], sizes[i], times[i] / scale, (times[i] + (shifts[i] if shifts else 0)) / scale,
-                   keys is None or i in keys) for i in range(count)]
+                   keys is None or i in keys, times[i + 1] - times[i]) for i in range(count)]
 
 
 def read_moov(data, at, end):
@@ -292,7 +300,7 @@ def read_moof(data, start, at, end, tracks):
                     if p > e:
                         raise Unsupported("bad fragment")
                     result.setdefault(track.id, []).append(Sample(
-                        place, size, now / track.scale, (now + shift) / track.scale, not marks & 0x10000))
+                        place, size, now / track.scale, (now + shift) / track.scale, not marks & 0x10000, step))
                     now += step
                     place += size
     return result

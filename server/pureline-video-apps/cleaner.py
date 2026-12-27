@@ -293,7 +293,8 @@ class Mp4Cleaner:
     fragmented file works; pictures must be stored in decoding order, as all do.
     """
 
-    def __init__(self, classify, at=0, tracks=None):
+    def __init__(self, classify, at=0, tracks=None, *, first=0, last=None):
+        self.first, self.last, self.ticks = first, last, 0
         self.classify, self.tracks = classify, tracks or {}
         self.data, self.base, self.next = bytearray(), at, at
         self.gate, self.todo = None, deque()
@@ -306,6 +307,12 @@ class Mp4Cleaner:
 
     def video(self):
         return [t for t in self.tracks.values() if t.kind == b"vide"]
+
+    @property
+    def media_ms(self):
+        video = self.video()
+        if self.ticks and video and video[0].has_clock:
+            return self.ticks * 1000 / video[0].scale
 
     def prepare(self, samples):
         video = self.video()
@@ -362,6 +369,12 @@ class Mp4Cleaner:
             s = self.todo.popleft()
             body = bytes(self.data[s.at - self.base:s.at - self.base + s.size])
             await self.gate.push(Picture(body, s.pts, s.key, s.at))
+            # Only whole pictures in the reply count. Decoding can need bytes on either side.
+            try:
+                if self.ticks is not None and s.at >= self.first and (self.last is None or s.at + s.size <= self.last + 1):
+                    self.ticks = self.ticks + s.ticks if s.ticks else None
+            except Exception:
+                self.ticks = None
         return self.take()
 
     def take(self):
