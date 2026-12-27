@@ -121,6 +121,60 @@ const walks = {
     await page.waitForSelector("#device-done", {state: "visible"});
     assert.match(await page.locator("#device-done").innerText(), /המכשיר השני/);
   },
+  "an expired code is never reported as used": async ({page, add, connect, code, enroll}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    const first = await code(page);
+    await page.keyboard.press("Escape");
+    let expires;
+    await page.route("**/v1/account/codes", async route => {
+      const response = await route.fetch();
+      ({expires} = await response.json());
+      await route.fulfill({response});
+    });
+    // The server's list as it looks when this code ran out just before it was read.
+    await page.route("**/v1/account", async route => {
+      const response = await route.fetch(), value = await response.json();
+      if (expires && value.people[0].devices.length) { value.people[0].codes = []; value.now = expires; }
+      await route.fulfill({response, json: value});
+    });
+    await connect(0).click();
+    await page.waitForFunction(old => { const t = document.getElementById("code").textContent.replace(/\s/g, ""); return t && t !== old; }, first);
+    await enroll(first, "המכשיר הראשון");
+    await page.waitForSelector("#new-code", {state: "visible"});
+    assert(!await page.locator("#device-done").isVisible(), "an unused code was reported as used");
+    assert(!await page.locator("#device-ready").isVisible());
+  },
+  "the keyboard returns to where it was after the list was refreshed": async ({page, add, connect, code, enroll, focus}) => {
+    await add("דנה"); await add("יוסף");
+    const refreshed = () => page.waitForResponse(r => r.url().endsWith("/v1/account") && r.request().method() === "GET");
+    const at = () => page.evaluate(() => document.activeElement.dataset.key || document.activeElement.id || document.activeElement.tagName);
+    await connect(1).focus();
+    const mine = await at();
+    assert.match(mine, /^connect-/);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await page.keyboard.press("Escape");
+    assert.equal(await at(), mine);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await refreshed();
+    await page.waitForTimeout(200);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(100);
+    assert.equal(await at(), mine, "after a refresh");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await enroll(await code(page), "טלפון");
+    await page.waitForSelector("#device-done", {state: "visible"});
+    await page.keyboard.press("Escape");
+    await page.locator(".danger.plain").press("Enter");
+    await page.locator("#remove-yes").press("Enter");
+    await page.locator(".device").waitFor({state: "detached"});
+    await page.waitForTimeout(100);
+    assert.equal(await at(), "add-person", "after the removed device's button is gone");
+  },
   "long names fit, and the keyboard starts on the safe choice": async ({home, context, page, add, connect, code, enroll, focus, fits}) => {
     for (const name of LONG) await add(name);
     await fits(page, "the family");

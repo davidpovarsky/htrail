@@ -100,9 +100,14 @@ class JoinServer(ThreadingHTTPServer):
 
     def process_request(self, request, client_address):
         if len(self.pending) >= MAX_PENDING:
-            oldest = next(iter(self.pending))
-            del self.pending[oldest]
-            self.shutdown_request(oldest)
+            self.service_actions()  # drops what expired and starts what can start
+        if len(self.pending) >= MAX_PENDING:
+            # A complete device request keeps its place. Only an unfinished one makes room, and never for a visitor.
+            unfinished = next((r for r in self.pending if self.state(r) is None), None)
+            if unfinished is None or self.state(request) is False:
+                return self.shutdown_request(request)
+            del self.pending[unfinished]
+            self.shutdown_request(unfinished)
         self.pending[request] = (client_address, monotonic() + RECEIVE_SECONDS)
 
     def serve_forever(self, poll_interval=.05):
@@ -113,17 +118,22 @@ class JoinServer(ThreadingHTTPServer):
                 self.shutdown_request(request)
             self.pending.clear()
 
+    @staticmethod
+    def state(request):
+        """True for a complete device request, None while it may still become one, False for anything else."""
+        try:
+            return ready_device(request)
+        except (OSError, HTTPException, ValueError):
+            return False
+
     def service_actions(self):
         # The listener alone owns admission. A partial request never blocks accept or uses
         # a reserved thread, even if its first bytes look like a device request.
         self.workers = {s: row for s, row in self.workers.items() if row[0].is_alive()}
         for request, (address, deadline) in list(self.pending.items()):
-            try:
-                ready = deadline > monotonic()
-                if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
-                    ready = ready_device(request)
-            except (OSError, HTTPException, ValueError):
-                ready = False
+            ready = deadline > monotonic()
+            if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
+                ready = self.state(request)
             if ready is None or (ready and len(self.workers) >= WORKERS):
                 continue
             del self.pending[request]

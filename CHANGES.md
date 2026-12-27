@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A full queue keeps waiting devices, and an expired code is not called used (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `accounts.py`, `site/account.js`, `README.md`).
+
+- **Was:** with 32 requests waiting, any newcomer pushed out the oldest one, even a complete device request, and a visitor was then refused as well. A code
+  that expired between two refreshes was reported as used if another device had joined. After a refresh, closing a window lost the keyboard's place.
+- **Changed:** expired requests leave first. Only an unfinished request makes room, and never for a visitor. The family list carries the server's time (`now`),
+  so a missing code counts as used only before its expiry. The keyboard returns to the same person's button, or to "add" when that button is gone.
+- **Why:** the second review before release.
+- **Must not break:** a complete device request that was accepted is never dropped for a newcomer. The shipped numbers are 16 places, 4 of them for devices, and
+  32 waiting.
+- **Tests:** `test_shipped_places_and_full_queue` with the real numbers, and two more walks in `check_site.cjs`.
+
 ## 2026-12-27: A late answer cannot show one person's code under another's name (NOT live)
 
 Area: `server/pureline-devices/site/`, `server/pureline-devices/check_site.cjs`.

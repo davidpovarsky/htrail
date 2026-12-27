@@ -65,6 +65,8 @@ Back up both while writes are paused. The proxy only needs the registry.
    verifies and reloads the previous bytes. An intervening edit stops the operation. On a
    conflict or failed recovery, check the shared file and active configuration against the
    reported backup before retrying.
+   The lock works only with programs that also take it. An edit by any other program at the exact
+   moment of writing can be lost, so nobody else may change the shared file during the installation.
    Keep request tracing and debug logging off on every proxy in front of this origin.
 5. Check `python3 -B check_app_release.py public --host pureline-130-110-238-163.nip.io` and open
    the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity
@@ -108,13 +110,13 @@ The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute s
 The join service accepts account cookies only. Every change needs the exact public Origin and
 `Content-Type: application/json`, including DELETE. Times are Unix seconds.
 
-- `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined).
+- `GET /v1/account` returns `now` (the server's time) and people with id, name, level and devices (id, name, platform, joined).
   Each person also has `codes`, the references of unused, unexpired codes for that person.
   Device sessions always see empty `devices` and `codes` lists.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires` and a non-secret `ref`.
   Match this reference when tracking a code. Another device can join with a different code.
-  Expiry also removes a reference. Only the one-use code authorizes enrollment. In a device
+  Expiry also removes a reference: compare `now` with `expires` before calling a missing one used. Only the one-use code authorizes enrollment. In a device
   session this atomically ends the session and clears the cookie on success.
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
@@ -125,7 +127,9 @@ The waiting list retains the newest 256 distinct requests.
 
 The join listener allows 16 request threads. When 12 are busy, only complete device
 requests can start another thread. Up to 32 sockets can wait for more data or a device
-slot. Excess visitors can be disconnected. The ten-second receive deadline starts at
+slot. When that queue is full, an unfinished request makes room for a new one that may be a
+device. A complete device request is never dropped for a newcomer. Excess visitors can be
+disconnected. The ten-second receive deadline starts at
 acceptance and includes the request line, headers and body. JSON bodies allow 4,096 bytes.
 At most three iTorah exchanges can run together. Each has five seconds in total, including
 name lookup, connection and response. A busy or timed-out exchange ends in a failed sign-in.

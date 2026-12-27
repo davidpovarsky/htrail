@@ -14,9 +14,9 @@ const SIGNIN = {
   not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
-let people = [], asked = 0;
+let people = [], serverTime = 0, asked = 0;
 /* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
-let shown = null;
+let shown = null, opener;
 
 class Problem extends Error {}
 
@@ -71,15 +71,24 @@ function named(tag, name, text) {
 
 function open(id) {
   shown = {};
+  opener = document.activeElement.dataset.key;
   $(id).querySelectorAll("button").forEach(item => item.disabled = false);
   $(id).showModal();
 }
 
 document.querySelectorAll("dialog").forEach(item => item.addEventListener("close", () => {
-  if (!document.querySelector("dialog[open]")) shown = null;
+  if (document.querySelector("dialog[open]")) return;
+  shown = null;
+  // The list may have been drawn again behind the window, without the button that opened it.
+  if (document.activeElement === document.body) refocus(opener);
 }));
 
+function refocus(key) {
+  if (key) (document.querySelector(`[data-key="${key}"]`) || $("add-person")).focus();
+}
+
 function draw() {
+  const focused = document.activeElement.dataset.key;
   $("empty").hidden = people.length > 0;
   $("people").replaceChildren(...people.map(person => {
     const card = make("section", "person"), top = make("div", "top"), list = make("ul"), add = make("div", "add");
@@ -92,22 +101,27 @@ function draw() {
       about.append(make("small", "", SYSTEMS[device.platform] || ""));
       const remove = button("plain danger", "הסרה", () => askRemoval(device));
       remove.setAttribute("aria-label", `הסרה של ${device.name}`);
+      remove.dataset.key = "remove-" + device.id;
       row.append(about, remove);
       list.append(row);
     }
     const connect = button("plain", "חיבור מכשיר", () => openDevice(person));
     connect.setAttribute("aria-label", `חיבור מכשיר של ${person.name}`);
+    connect.dataset.key = "connect-" + person.id;
     add.append(connect);
     card.append(top, list, add);
     return card;
   }));
+  refocus(focused);
 }
 
 async function refresh() {
   const turn = ++asked, answer = await ask("GET", "");
-  if (turn !== asked) return;  // a newer list is on its way
+  if (turn !== asked) return false;  // a newer list is on its way
   people = answer.people;
+  serverTime = answer.now;
   draw();
+  return true;
 }
 
 async function load() {
@@ -174,7 +188,7 @@ function newCode(person) {
         $("left").textContent = minutes === 1 ? "הקוד תקף לעוד דקה." : `הקוד תקף לעוד ${minutes} דקות.`;
         await new Promise(done => setTimeout(done, 3000));
         if (mine !== shown) return;
-        try { await refresh(); } catch (problem) {
+        try { if (!await refresh()) continue; } catch (problem) {
           if (problem.message === "signed_out") return;
           continue;  // a short loss of connection; the code is still good
         }
@@ -185,7 +199,8 @@ function newCode(person) {
           before = new Set(now.devices.map(d => d.id));
           continue;
         }
-        if (!added.length) break;
+        // An expired code leaves the list too, so its absence then says nothing about who joined.
+        if (serverTime >= expires || !added.length) break;
         ready.hidden = true;
         $("device-done").textContent = added.length === 1 ? `${apart(added[0].name)} מחובר.` : "המכשיר מחובר.";
         $("device-done").hidden = false;

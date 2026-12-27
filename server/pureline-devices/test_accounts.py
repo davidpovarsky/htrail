@@ -204,7 +204,7 @@ class StoreTest(Case):
         self.assertNotIn(SUBJECT.encode(), self.db.read_bytes())
         session, _ = self.login()
         second, _ = self.login(True)
-        self.assertEqual(self.store.request(session, "family")[0], {"people": []})
+        self.assertEqual(self.store.request(session, "family")[0]["people"], [])
         self.command("move", self.person, customer)
         self.assertEqual(self.r.read("SELECT * FROM devices"), rows)
         self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("open",)])
@@ -450,6 +450,53 @@ class BrowserTest(Case):
             self.assertIn(b"401", extra.recv(100))
         self.assertEqual(waiting.result()[2]["Location"], "/")
 
+    def until(self, ready):
+        end = time.monotonic() + 8
+        while not ready():
+            self.assertLess(time.monotonic(), end)
+            time.sleep(.01)
+
+    def closed(self, client):
+        client.settimeout(5)
+        try:
+            return client.recv(1) == b""
+        except ConnectionResetError:
+            return True
+
+    def test_shipped_places_and_full_queue(self):
+        release = threading.Event()
+        self.addCleanup(release.set)
+
+        def page(site, handler, devices):
+            release.wait(15)
+            handler.answer(200, {})
+
+        def device(*args):
+            release.wait(15)
+
+        visitor, phone = b"GET / HTTP/1.0\r\n\r\n", b"GET /v1/device HTTP/1.0\r\nAuthorization: Bearer " + b"x" * 43 + b"\r\n\r\n"
+        busy = lambda: sum(t.is_alive() for t, _ in list(self.server.workers.values()))
+        with patch.object(Website, "serve", page), patch.object(self.r, "device_by_token", side_effect=device):
+            for _ in range(12):
+                self.socket(visitor)
+            self.until(lambda: busy() == 12)
+            self.assertTrue(self.closed(self.socket(visitor)))
+            for _ in range(4):
+                self.socket(phone)
+            self.until(lambda: busy() == 16)
+            unfinished = [self.socket(b"GE") for _ in range(32)]
+            self.until(lambda: len(self.server.pending) == 32)
+            waiting = [self.socket(phone) for _ in range(32)]
+            for client in unfinished:
+                self.assertTrue(self.closed(client))  # an unfinished request makes room for a device
+            for extra in (visitor, phone, b"GE"):
+                self.assertTrue(self.closed(self.socket(extra)))
+            self.assertEqual((busy(), len(self.server.pending)), (16, 32))
+            release.set()
+            for client in waiting:
+                client.settimeout(10)
+                self.assertIn(b" 401 ", client.recv(100))
+
     def test_total_receive_deadline(self):
         with patch("service.RECEIVE_SECONDS", 1):
             for first in (b"G", b"GET / HTTP/1.0\r\nX: ",
@@ -555,7 +602,7 @@ class BrowserTest(Case):
         auth = dict(Authorization="Bearer " + joined["token"])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["person"], "Child")
         device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now))
-        self.assertEqual(self.api(cookie)[1], {"people": [dict(id=person, name="Child", level="high", devices=[device], codes=[])]})
+        self.assertEqual(self.api(cookie)[1]["people"], [dict(id=person, name="Child", level="high", devices=[device], codes=[])])
         self.assertEqual(self.api(cookie, "DELETE", "/devices/" + str(device["id"]))[1], {"removed": True})
         self.assertEqual(self.devices.tunnel.peers, [])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[0], 401)
@@ -591,7 +638,7 @@ class BrowserTest(Case):
         with patch.object(self.provider, "exchange", return_value=("trial", "second")):
             second = self.login()
             other = self.login(True)
-        self.assertEqual(self.api(second)[1], {"people": []})
+        self.assertEqual(self.api(second)[1]["people"], [])
         for cookie in second, other:
             self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[:2], (404, {"error": "not_found"}))
         self.assertEqual(self.api(second, "DELETE", "/devices/" + str(joined["device"]))[:2],
@@ -815,7 +862,8 @@ class BrowserTest(Case):
             status, _, headers = self.call("GET", callback.path + "?" + callback.query, cookie)
         self.assertEqual((status, headers["Location"]), (303, "/"))
         session = headers.get_all("Set-Cookie")[-1].split(";")[0]
-        self.assertEqual(self.api(session)[:2], (200, {"people": []}))
+        status, answer, _ = self.api(session)
+        self.assertEqual((status, answer["people"]), (200, []))
         with self.store.transaction() as (db, _):
             self.assertIsNotNone(db.execute("SELECT 1 FROM identities WHERE provider='itorah' AND subject=?",
                                             (subject,)).fetchone())

@@ -46,7 +46,7 @@ def code_ref(stored):
 def family(db, customer, device_session, now):
     if device_session:
         rows = db.execute("SELECT id,name,level FROM people WHERE customer=? ORDER BY id", (customer,))
-        return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows]}
+        return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows], "now": now}
     people = {}
     for person, name, level, device, label, platform, joined in db.execute(
             "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created FROM people p"
@@ -58,7 +58,7 @@ def family(db, customer, device_session, now):
             "SELECT person,code FROM codes JOIN people ON people.id=codes.person"
             " WHERE customer=? AND expires>? ORDER BY codes.rowid", (customer, now)):
         people[person]["codes"].append(code_ref(stored))
-    return {"people": list(people.values())}
+    return {"people": list(people.values()), "now": now}
 
 
 class Accounts:
