@@ -652,36 +652,33 @@ class Gateway:
                 raise
         return web.Response(status=origin.status, body=data, headers=self.reply(origin, "ts"))
 
-    async def fragment_range(self, address, headers, head, start, end, total):
-        """Check both edges before streaming. Never start the box parser on arbitrary picture bytes."""
-        at = start
-        probes = 0
-        while at <= end:
-            offset = at - start
-            data = head[offset:offset + 16]
-            if at != start and len(data) < min(16, end - at + 1):
+    async def proven_start(self, address, headers, head, start, end, total):
+        """Never start the box parser on arbitrary picture bytes: walk the headers up to a real fragment.
+
+        Only the start matters. From a real start the cleaner knows every picture, and hides one cut by the end."""
+        at, probes = start, 0
+        while start and at <= end:  # a file always starts with a box
+            need = min(24, end - at + 1)
+            data = head[at - start:at - start + 24]
+            if len(data) < need:
                 if probes == 8:
-                    raise Unsupported("unverified fragment end")
-                data = await self.part(address, headers, at, min(at + 15, end))
+                    raise Unsupported("unverified fragment start")
+                data = await self.part(address, headers, at, at + need - 1)
                 probes += 1
             box = mp4_index.box(data, 0, len(data))
             if not box:
                 raise Unsupported("cut fragment header")
             kind, body, size = box
-            if kind not in MP4_BOXES or size is None or total is not None and at + size > total:
+            if kind not in MP4_BOXES or kind == b"mdat" or size is None or total is not None and at + size > total:
                 raise Unsupported("unmapped fragment range")
-            if kind in (b"moof", b"moov", b"sidx", b"styp", b"ftyp") and size < body + 8:
-                raise Unsupported("short fragment box")
-            if at + size > end + 1:
-                if start == 0 and kind in (b"ftyp", b"moov"):
-                    return  # The initial metadata probe ends before any picture in this box.
-                raise Unsupported("cut fragment box")
-            if at == start:
-                if kind == b"mdat":
-                    raise Unsupported("missing fragment header")
-                if end + 1 == total or any(b == end for _, b in self.parts.get(address, ())):
-                    return
+            if kind == b"moof":
+                # Four letters can appear inside a picture. A fragment always opens with its own 16-byte header.
+                if data[body:body + 8] != b"\0\0\0\x10mfhd" or size < body + 16:
+                    raise Unsupported("unmapped fragment range")
+                return
             at += size
+        if start and at != end + 1:
+            raise Unsupported("cut fragment box")
 
     async def movie(self, request, origin, address, headers, head, wanted, start, first, last, tracks):
         reply = self.reply(origin, "mp4")
@@ -701,7 +698,7 @@ class Gateway:
                 tracks = self.index.get(known) or await self.header(known, plain)
 
         if wanted and not any(t.samples for t in (tracks or {}).values()):
-            await self.fragment_range(address, plain, head, start, end, total)
+            await self.proven_start(address, plain, head, start, end, total)
 
         async def begin(tracks):
             cleaner = Mp4Cleaner(classify, start, tracks)

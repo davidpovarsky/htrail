@@ -155,16 +155,31 @@ def test_fragment_range_never_returns_unjudged_pictures(tmp_path, fragments, mod
                 frames = decode(body[starts[1] - begin:starts[2] - begin])
                 assert len(frames) == 24 and all(len(set(frame)) <= 2 for frame in frames)
                 assert calls
-            if mode in ("nested", "unlisted") and end == last:
+            if mode in ("nested", "unlisted") and begin == first:
                 assert (status, body) == (502, b"")
             else:
                 assert status == 206 and len(body) == end - begin + 1
         if mode in ("nested", "unlisted"):
-            # A range can start correctly yet end partway through its very first picture.
-            cut = packets[0][0] + packets[0][1] // 2
-            for begin, end in [(0, cut), (first, first + 5), (first, len(media) - 1)]:
+            for begin, end in [(first, first + 5), (first, len(media) - 1)]:
                 status, _, body = await get("/parts.mp4", Range=f"bytes={len(prefix) + begin}-{len(prefix) + end}")
                 assert (status, body) == (502, b"")
+            # A real start with any end plays, and a picture cut by the end arrives as zeros, never as itself.
+            edge = [packets[i][0] + d for i in (0, 1, 24, 48) for d in (0, 1, 7, packets[i][1] - 2, packets[i][1] - 1)]
+            for begin in (0, starts[1]):
+                for end in sorted({begin + 30, *edge, *range(starts[1], len(media), len(media) // 40)}):
+                    if end < begin + 8:
+                        continue
+                    status, _, body = await get("/parts.mp4", Range=f"bytes={len(prefix) + begin}-{len(prefix) + end}")
+                    assert status == 206 and len(body) == end - begin + 1
+                    for at, size in packets:
+                        if begin <= at <= end:
+                            got = body[at - begin:at - begin + size]
+                            if len(got) < size:
+                                assert not any(got)
+                            else:
+                                assert got != media[at:at + size]
+            # The first request of many players asks for two bytes only.
+            assert (await get("/parts.mp4", Range="bytes=0-1"))[2] == data[:2]
 
     assert all(len(set(frame)) > 2 for frame in decode(middle))
     drive(tmp_path, work, judge, serve)

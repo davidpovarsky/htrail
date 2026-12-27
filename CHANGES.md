@@ -4,16 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27 — Check both ends of fragmented app video ranges (NOT live)
+## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 
 - **Was** an empty fragment map could make the gateway read compressed picture bytes as a box header.
   Even a judge denying every picture could then receive no calls while a player decoded 24 original frames.
 - **Changed** cache only complete direct lists. Continue past a box ending exactly at the probe boundary.
-  Widen listed ranges before judging. For unlisted ranges, check the opening box and prove the end before
-  sending bytes, walking headers with at most eight extra reads of up to 16 bytes each.
-- **Why** seeing initialization or a previous range does not identify a picture's boundaries.
-- **Must not break** keep whole files, movie sample tables and exact HLS and DASH segments working.
-  Return an empty 502 for unverified ranges, including sequential unlisted reads that split a picture.
+  Widen listed ranges before judging. For unlisted ranges, walk the headers from the start up to a real fragment
+  header before sending bytes, with at most eight extra reads of up to 24 bytes each.
+- **Why** seeing initialization or a previous range does not identify a picture's boundaries. Only the start needs
+  proof: from a real start the cleaner knows every picture and hides one that the end of the range cuts. Checking
+  the end too refused safe requests: six fragments at once and the two-byte probe players send first.
+- **Must not break** keep whole files, movie sample tables, exact HLS and DASH segments, several fragments in one
+  range and short first probes working. Return an empty 502 for a start inside a picture without a list,
+  including sequential unlisted reads that split a picture.
 - **Tests** decode the middle fragment with all pictures denied, including retries, a nested list, no list,
   65,536 bytes of padding and a short read ending between boxes. Refuse a cut first picture without a list.
   Keep the first 1 KB readable when it ends inside a regular movie header.

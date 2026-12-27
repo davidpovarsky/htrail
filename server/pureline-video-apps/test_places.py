@@ -318,23 +318,28 @@ def test_only_a_complete_direct_list_maps_the_address(probe):
     asyncio.run(run())
 
 
-def test_fragment_range_checks_full_headers_and_bounds_the_walk():
+def test_only_a_proven_start_is_served():
     async def run():
         gate = gateway.Gateway(None, "test")
-        for head in (b"\0\0\0\x10abcd", b"\0\0\0\x01moof", b"\0\0\0\x08moof", b"\0\0\0\x10mdat",
-                     b"\0\0\0\0free", b"\0\0\x10\0free"):
+        moof = b"\0\0\0\x40moof\0\0\0\x10mfhd" + bytes(8)
+        for head in (b"\0\0\0\x10abcd", b"\0\0\0\x01moof", b"\0\0\0\x08moof", b"\0\0\0\x10mdat", b"\0\0\0\0free",
+                     b"\0\0\x10\0free", b"\0\0\0\x40moof" + bytes(16), b"\0\0\0\x40moof\0\0\0\x11mfhd" + bytes(8)):
             with pytest.raises(gateway.Unsupported):
-                await gate.fragment_range("file", {}, head, 100, 115, 116)
+                await gate.proven_start("file", {}, head + bytes(24 - len(head)), 100, 123, 1000)
+        await gate.proven_start("file", {}, moof, 100, 5000, 9000)  # any end
+        await gate.proven_start("file", {}, b"x", 0, 1, 9000)  # a file starts with a box
 
-        calls = []
-        free = b"\0\0\0\x10free" + bytes(8)
+        calls, free = [], b"\0\0\0\x10free" + bytes(16)
 
         async def part(address, headers, a, b):
             calls.append((a, b))
-            return free
+            return free if a < 300 else moof
 
         gate.part = part
         with pytest.raises(gateway.Unsupported):
-            await gate.fragment_range("file", {}, free, 0, 159, 1000)
-        assert calls == [(at, at + 15) for at in range(16, 144, 16)]
+            await gate.proven_start("file", {}, free, 100, 5000, 9000)
+        assert calls == [(at, at + 23) for at in range(116, 244, 16)]
+        calls.clear()
+        await gate.proven_start("file", {}, free, 268, 5000, 9000)  # reaches a real fragment in time
+        assert len(calls) == 2
     asyncio.run(run())
