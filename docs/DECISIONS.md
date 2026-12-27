@@ -392,6 +392,16 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected** a date cutoff, which cannot identify a capable client, and a default shared by a whole person,
   whose devices can have different versions. Saving a block for every app would hide which choices are still pending.
 
+## 2026-12-27: Keep the app API in step with enforcement (not live)
+
+- Release the proxy, then enrollment, then the two public routes. Reverse that order on rollback.
+  [Release checks and rollback](../server/pureline-devices/README.md#releasing-app-choices) require a matching
+  runtime manifest and a working choice reader. A healthy v16 proxy alone cannot enforce these settings.
+- Exclude shared sign-in endpoints even when an app has no other eligible host. For mail, remember old addresses
+  only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
+- **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
+  rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
+
 ## 2026-12-27: Linux keeps the filtering lock for the whole computer
 
 - A system service watches NetworkManager while locked. A window or a service tied to one login would leave the next user

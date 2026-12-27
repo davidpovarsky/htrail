@@ -32,7 +32,11 @@ private final class FakeVPN: PurelineVPNManaging {
     var unreadable = false
     var removed = false
     var removalReply: (() -> Void)?
-    func checkRemoval(token: String, confirmed: @escaping () -> Void) { removalReply = confirmed }
+    var removedFromAccount = false
+    func checkRemoval(token: String, confirmed: @escaping () -> Void) {
+        removalReply = confirmed
+        if removedFromAccount { confirmed() }
+    }
     func removeRemote() async throws { removed = true; state.profiles = [] }
     func load() async throws -> PurelineVPNSystemState {
         if unreadable { throw PurelineVPNFailure.message("unreadable") }
@@ -113,7 +117,7 @@ struct LockTests {
             #expect(memory.lock?.wrong == count)
         }
         let device = restart()
-        for second in [1, 10_059] {
+        for second in [8_000, 10_059] {
             now = Date(timeIntervalSince1970: Double(second))
             await device.unlock(code: "1234")
             #expect(device.locked && device.error == PurelineCodeLock.Failure.wait.localizedDescription)
@@ -131,6 +135,22 @@ struct LockTests {
         memory.writeFails = false
         await device.unlock(code: "1234")
         #expect(!device.locked && !restart().locked)
+    }
+
+    @Test func aWrongClockCostsAtMostAnHour() async throws {
+        let memory = Memory()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        var now = Date(timeIntervalSince1970: 3_000_000)
+        var lock = try PurelineCodeLock.create(code: "1234")
+        for _ in 1...5 { lock = lock.afterWrong(at: now) }
+        memory.lock = lock
+        now = Date(timeIntervalSince1970: 1_000)  // the clock was a month ahead, or somebody moves it back to guess freely
+        let device = PurelineDevice(coordinator: owner(FakeVPN()), store: memory, now: { now })
+        await device.unlock(code: "1234")
+        #expect(device.locked && memory.lock?.until == now.addingTimeInterval(3600))
+        now.addTimeInterval(3600)
+        await device.unlock(code: "1234")
+        #expect(!device.locked && memory.lock == nil)
     }
 
     @Test func keychainFailureIsNotAnEmptyKeychain() async throws {
@@ -310,6 +330,28 @@ struct LeaveTests {
         #expect(!asked && device.membership != nil)
         #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
     }
+
+    @Test(arguments: [true, false])
+    func onlyAConfirmedRemovalGivesTheInternetBack(removed: Bool) async throws {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "t", certificate: "", device: nil)
+        vpn.removedFromAccount = removed
+        try await vpn.start(.remote, whileCurrent: { true })
+        let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+        await coordinator.refresh()
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: { try PurelineJoinService(address: "https://127.0.0.1:1") })
+        await device.refreshLevel()
+        for _ in 0..<50 where removed && coordinator.anyActive { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(device.removedElsewhere == removed && coordinator.anyActive == !removed)
+        #expect(device.membership != nil)  // the certificate is still here to clean up
+    }
+}
+
+struct RemovalCheckTests {
+    @Test(arguments: [nil, "", "http://127.0.0.1:1", "https://127.0.0.1:1"])
+    func noAnswerIsNoRemoval(base: String?) async {
+        #expect(await PurelineRemovalCheck(token: "t").answer(base: base, session: .shared) == nil)
+    }
 }
 
 /// Against the real service, started beside the tests; the runner writes its address and codes.
@@ -350,6 +392,14 @@ struct RealServiceTests {
         #expect(await device.apps() == nil)
     }
 
+    @Test func theServiceSaysThatADeviceWasRemoved() async {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "no-such-device-token-000000", certificate: "", device: nil)
+        let device = make(vpn, memory)
+        await device.refreshLevel()
+        #expect(device.removedElsewhere)
+    }
+
     @Test func failedInstallLeavesNoDeviceBehind() async throws {
         let vpn = FakeVPN(), memory = Memory()
         vpn.refuses = true
@@ -366,15 +416,16 @@ struct RealServiceTests {
 @MainActor
 @Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: "/tmp/pureline-mac-shots")))
 struct Pictures {
-    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true), ("apps", "high", true)])
+    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true), ("apps", "high", true), ("locked", "high", true), ("lock", "high", true), ("unlock", "high", true)])
     func draw(name: String, level: String?, trusted: Bool) async throws {
         for dark in [false, true] {
             let vpn = FakeVPN()
             UserDefaults.standard.set(level == nil ? nil : "connected", forKey: "purelineConnectionPreview")
             let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: true)
             let device = PurelineDevice(coordinator: coordinator, store: Memory())
-            device.preview(level: level, trusted: trusted)
+            device.preview(level: level, trusted: trusted, locked: name.hasSuffix("locked") || name == "unlock")
             let content = name == "apps" ? AnyView(PurelineUnfilteredAppsView(device: device).frame(width: 460, height: 560))
+                : name.hasSuffix("lock") ? AnyView(PurelineLockView(device: device, opening: name == "unlock"))
                 : AnyView(MacHomeView(coordinator: coordinator, device: device).frame(width: 420).fixedSize(horizontal: false, vertical: true))
             let view = NSHostingView(rootView: content
                 .background(Color(nsColor: .windowBackgroundColor))

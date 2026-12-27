@@ -8,6 +8,7 @@ struct MacHomeView: View {
     @State private var confirmingOff = false
     @State private var confirmingLeave = false
     @State private var importing = false
+    @State private var askingCode = false
     @Environment(\.openWindow) private var openWindow
 
     private var hasConnection: Bool { coordinator.remoteProfile != nil && (device.membership != nil || coordinator.previewName == nil) }
@@ -104,7 +105,7 @@ struct MacHomeView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("pureline.mac.person")
         }
-        if device.device?.access == .high, !device.removedElsewhere {
+        if device.device?.access == .high, !device.removedElsewhere, !device.locked {
             Button { openWindow(id: "apps") } label: {
                 HStack {
                     Text(PurelineJoinL10n.text("apps.title")).font(.headline)
@@ -118,16 +119,28 @@ struct MacHomeView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("pureline.mac.apps")
         }
-        HStack {
-            if !device.removedElsewhere { toggle(status) }
+        if device.locked {
+            Label(PurelineJoinL10n.text("lock.on"), systemImage: "lock.fill").foregroundStyle(.secondary)
+        }
+        HStack(spacing: 16) {
+            if device.locked {
+                Button(PurelineJoinL10n.text("unlock.action")) { askingCode = true }
+                    .accessibilityIdentifier("pureline.mac.unlock")
+            } else if !device.removedElsewhere { toggle(status) }
             Spacer()
-            if device.membership != nil {
+            if !device.locked, device.certificateTrusted, !device.removedElsewhere, coordinator.phase == .connected {
+                Button(PurelineJoinL10n.text("lock.action")) { askingCode = true }
+                    .buttonStyle(.link).foregroundStyle(PurelineStyle.accent)
+                    .accessibilityIdentifier("pureline.mac.lock")
+            }
+            if device.membership != nil, !device.locked {
                 Button(PurelineJoinL10n.text("leave.action")) { confirmingLeave = true }
                     .buttonStyle(.link).foregroundStyle(PurelineStyle.accent)
                     .accessibilityIdentifier("pureline.mac.leave")
             }
         }
         .controlSize(.large)
+        .sheet(isPresented: $askingCode) { PurelineLockView(device: device, opening: device.locked) }
         .confirmationDialog(PurelineJoinL10n.text("leave.question"), isPresented: $confirmingLeave) {
             Button(PurelineJoinL10n.text("leave.action"), role: .destructive) { Task { await device.leave() } }
         } message: { Text(PurelineJoinL10n.text("leave.message")) }

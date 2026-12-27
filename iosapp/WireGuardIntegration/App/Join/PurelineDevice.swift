@@ -104,7 +104,8 @@ final class PurelineDevice {
         #if DEBUG
         let settings = UserDefaults.standard
         if device.coordinator.previewName != nil {
-            device.preview(level: settings.string(forKey: "purelinePreviewLevel"), trusted: !settings.bool(forKey: "purelinePreviewUntrusted"))
+            device.preview(level: settings.string(forKey: "purelinePreviewLevel"), trusted: !settings.bool(forKey: "purelinePreviewUntrusted"),
+                           locked: settings.bool(forKey: "purelinePreviewLocked"))
         }
         #endif
         return device
@@ -248,7 +249,10 @@ final class PurelineDevice {
         await work {
             if self.storageFailed { throw PurelineCodeLock.Failure.storage }
             guard let current = self.held else { return }
-            if let until = current.until, until > self.now() { throw PurelineCodeLock.Failure.wait }
+            if let waiting = current.waiting(at: self.now()) {
+                if waiting != current { try self.saveLock(waiting) }
+                throw PurelineCodeLock.Failure.wait
+            }
             let opens = try await Task.detached { try current.opens(code) }.value
             guard self.held == current else { return }  // a 401 may have arrived meanwhile
             try self.saveLock(opens ? nil : current.afterWrong(at: self.now()))
@@ -424,16 +428,23 @@ final class PurelineDevice {
         } catch PurelineJoinService.Failure.removed {
             removed(token: current.token)
         } catch PurelineJoinService.Failure.unreachable {
-            guard held != nil, membership?.token == current.token else { return }
+            // The server carries nothing for a removed device, so its 401 never arrives through the tunnel.
             coordinator.checkRemoval(token: current.token) { [weak self] in self?.removed(token: current.token) }
         } catch {}  // offline: the last known level stays on screen
     }
 
+    /// The server no longer filters or carries anything for this device: the lock opens, and a connection left open
+    /// would only cut off its internet.
     private func removed(token: String) {
         guard membership?.token == token else { return }
+        let news = !removedElsewhere
         removedElsewhere = true
-        guard held != nil else { return }
-        do { try saveLock(nil) } catch { self.error = error.localizedDescription }
+        if held != nil {
+            do { try saveLock(nil) } catch { self.error = error.localizedDescription; return }
+            if coordinator.anyActive { coordinator.requestDisconnect() }
+        } else if news, coordinator.anyActive {
+            coordinator.requestDisconnect()
+        }
     }
 
     private func work(_ operation: () async throws -> Void) async {
@@ -445,7 +456,9 @@ final class PurelineDevice {
     }
 
     #if DEBUG
-    func preview(level: String?, trusted: Bool) {
+    func preview(level: String?, trusted: Bool, locked: Bool = false) {
+        held = locked ? try? PurelineCodeLock.create(code: "2468") : nil
+        coordinator.lockFailure = locked ? PurelineCodeLock.Failure.held : nil
         membership = level.map { PurelineMembership(token: "preview", certificate: "",
                                                device: .init(name: "Preview", person: "דנה", level: $0)) }
         certificateTrusted = trusted

@@ -4,14 +4,28 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: A filtering code on Mac, iPad and iPhone (logic only)
+## 2026-12-27: A Mac, iPad or iPhone removed from the account gets its internet back
+
+Area: `iosapp/WireGuardIntegration/`, `macapp/`.
+
+- **Was:** the server stops carrying a removed device, and the 401 never arrived through the dead tunnel. The app said "not confirmed" and the
+  device had no internet until somebody turned filtering off. Reading the answer also hid a 401 that did arrive, because `try?` swallowed it.
+- **Changed:** when the service does not answer, the app asks the tunnel's own process, whose requests go around the tunnel. After a 401 for this
+  device the app says it was removed and disconnects. The certificate stays until the person removes the device there.
+- **Must not break:** only a 401 from the configured HTTPS address counts. No answer, a redirect, a login page or an error never disconnects.
+- **Tests:** `macapp/Tests/PurelineMacTests.swift` (`onlyAConfirmedRemovalGivesTheInternetBack`, `noAnswerIsNoRemoval`, `theServiceSaysThatADeviceWasRemoved`).
+
+## 2026-12-27: A filtering code on Mac, iPad and iPhone (NOT released)
+
+Area: `iosapp/WireGuardIntegration/`, `macapp/`.
 
 - **Was:** profile changes and disconnects could bypass filtering. Decoding the account response hid a removal 401.
 - **Changed:** the shared device and VPN coordinator enforce the code, save waits in the device keychain and restore
   the remote connection and on-demand rule while running. The tunnel provider can check removal when the peer stops answering.
-  The optional child build has a separate app removal rule. See `macapp/README.md` for limits and screen calls.
+  The optional child build has a separate app removal rule. `PurelineLockView` asks for the code. While locked, the screens offer only the code,
+  and the Mac app has no quit command and opens when the Mac starts, because only the running app restores the connection.
 - **Must not break:** a keychain error, offline service or server failure never opens the lock. Preserve waits across restarts.
-  Only a correct code or a verified 401 for this membership opens it. Discard a leftover lock only when membership is absent.
+  Only a correct code or a verified 401 for this membership opens it. A wait never lasts more than an hour, whatever the clock says. Discard a leftover lock only when membership is absent.
 - **Tests:** `macapp/Tests/PurelineMacTests.swift` and `iosapp/WireGuardTests/PurelineVPNLifecycleTests.swift`.
 
 ## 2026-12-27: One filtering lock for everyone on a Linux computer
@@ -80,6 +94,8 @@ Area: `.github/workflows/pureline-mac.yml`, `docs/PLATFORM_APPS.md`.
 - **Was:** the workflow prepared Go, which the Mac app no longer uses, and did not run when only the engine changed.
 - **Changed:** it installs the Rust version the engine names, and runs on changes to the engine and its build script. The
   platform document now says correctly which apps ask around the tunnel, add their own routes and remove the certificate.
+- **Also:** the tests against the real join service were skipped without a word, because its file was not there when they
+  started. The workflow now waits up to 90 seconds and fails if the service is still missing.
 - **Must not break:** a change to `Packages/PurelineTunnelEngine` or `scripts/build_tunnel_engine.sh` runs the Mac checks.
 
 ## 2026-12-27: All systems on one branch
@@ -94,10 +110,17 @@ Area: the whole repository; branch `feature/pureline-unified-20261226`.
   the Windows notes, and Android's newer text about a removed device instead of the older "Known gap".
 - **Must not break:** work done before this file existed has no entry here. Read `docs/DECISIONS.md` and the system's own
   README before changing it.
+## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (NOT live)
+
+- **Changed:** the proxy checks the app choice before counting refusals. It keeps the anonymous counters and
+  the five-drop rule for eligible hosts. The catalog rejects system entries, including app installation.
+- **Why:** repeated drops must never open a blocked app, and a blocked default must never disable system services.
+- **Tests:** `AppChoices` in `server/pureline-smart-compat/test_tls_catalog.py` checks both defaults, explicit
+  blocks, previously learned exceptions and system routes.
 
 ## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
 
-Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pureline-devices-join/`.
 
 - **Was:** the same compatibility rules opened unreadable traffic for everyone, either immediately or after
   certificate failures.
@@ -105,12 +128,54 @@ Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
   that device's choice. Only enrollment with `"app_choices": true` starts unanswered apps blocked. Clearing a choice
   restores the stored device default. A person's choice through `manage.py` takes priority. The proxy ends affected connections
   and keeps the last complete settings if the registry cannot be read.
+- **Installed apps:** the catalog now supplies verified Android packages and iOS bundle IDs through `GET /v1/apps`
+  so Android can offer to open a matching installed app with the screen check. Omit unverified platforms and
+  keep each identifier under one app per platform. These lists do not change traffic rules or choices.
+- **Review fixes:** Caddy forwards only the two app operations with the existing body limit. The enrollment
+  service checks proxy capability and release identity. A read-only check covers proxy, service and public routes.
+  Marked databases refuse missing choice data. Unchanged choices skip writes and only changed owners' choices
+  are reread. Shared sign-in hosts stay outside app control. Mail blocks survive DNS rotation and shared bindings.
 - **Why:** households can refuse unfiltered traffic while older clients without a choice screen remain usable.
 - **Must not break:** existing devices and imported WireGuard routing, level precedence, DNS binding, system services and
   explicit denials. A block must override cached exceptions while keeping adaptive websites filtered.
-- **Tests:** `test_devices` covers migration, enrollment flags, read failures, isolation and HTTP status codes.
-  `test_tls_catalog` covers reviewed rules, system services, binding, cache and streams. `test_app_connections`
+  V16 cannot enforce blocks. Restore the public routes and enrollment service before rolling the proxy back.
+- **Tests:** `test_devices` covers migration, enrollment flags, read failures, isolation, HTTP status codes and
+  both identifier lists in the apps response. `test_tls_catalog` covers identifier uniqueness, reviewed rules,
+  system services, binding, cache and streams. `test_app_connections`
   checks two defaults in one family, manager precedence, resets, disconnects, mail and levels.
+  `test_app_release` checks the public block, mismatched components and credential-free release probes.
+
+## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (NOT live)
+
+Area: `server/pureline-video/image_guard.js`, `video_addon.py`.
+
+- **Was:** Google writes its first 12 pictures into the page and then replaces each with a file. The hiding rule covers
+  only pictures written into the page, so it ended at the replacement, while the browser still painted the old picture.
+  Seen in Safari on an iPad simulator with a file that arrives late.
+- **Changed:** a hidden picture that a file replaces keeps the grey (`data-pureline-waiting`) until the file is loaded,
+  decoded, and still the one the page asks for.
+- **Must not break:**
+  - The mark is set by the page's observer, before the next paint. Setting it later shows the picture again.
+  - A file that fails to load removes the mark, so nothing stays grey for ever.
+- **Tests:** `handover` and `handover-missing` in `server/pureline-video/e2e_images.py`. Both look at the pixels.
+
+## 2026-12-27: Apps that refuse our certificate were not recognised: TestFlight and Gemini (NOT live)
+
+Area: `server/pureline-smart-compat/tls_compatibility.py`, `tls-compatibility.json`, `network_policy.py`.
+
+- **Was:** an app that only drops the connection was ignored for a day if anything on the device, such as Safari, had
+  opened the same address. TestFlight's addresses were not listed at all. In the minute TestFlight failed the server
+  counted 37 dropped connections and opened none of them. The exact addresses are not known, because none are recorded.
+- **Changed:** for one exactly named app address, 5 drops in a row within two minutes count, also after an earlier
+  success. TestFlight and app installation pass unopened, and the rest of Apple's store passes after the app refuses.
+  The anonymous counters now say why a refusal opened nothing, and whether it was Apple, Google or another company.
+- **Why:** Apple's list for networks says that its services fail when inspected. Our owner saw both failures.
+- **Must not break:**
+  - A whole family of addresses, which may carry pictures, still never opens by drops after a success.
+  - Store pictures, film previews and iCloud photos stay filtered.
+  - The counters never hold a host name.
+- **Tests:** `test_testflight_and_the_app_store_can_install`, `test_an_app_is_recognised_although_the_browser_opened_the_same_address`,
+  `test_a_working_browser_that_drops_spare_connections_opens_nothing`, `test_refusals_are_counted_without_host_names`.
 
 ## 2026-12-26: Devices divided between several proxy processes (NOT live)
 

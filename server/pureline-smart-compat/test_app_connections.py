@@ -12,6 +12,7 @@ sys.path.append(str(ROOT / "deploy/pureline-wireguard-20261128"))
 sys.path.insert(0, str(ROOT / "server/pureline-devices"))
 import device_addon
 import network_policy
+import pureline_health
 from registry import Registry
 
 
@@ -44,6 +45,26 @@ class Connections(unittest.TestCase):
         self.devices.client_connected(client)
         self.network.client_connected(client)
         return handler, task
+
+    def test_release_capability_requires_the_reader_and_a_complete_snapshot(self):
+        self.addCleanup(self.devices.levels.db.close)
+        addons = device_addon.ctx.master.addons
+        addons["purelinenetworkpolicy"] = self.network
+        self.assertFalse(pureline_health.compatibility_coverage()["app_choices"])
+        addons["purelinedevices"] = self.devices
+        coverage = pureline_health.compatibility_coverage()
+        self.assertTrue(coverage["app_choices"])
+        self.assertTrue(coverage["choices_loaded"])
+        flow = SimpleNamespace()
+        pureline_health.PurelineHealth._reply(flow, 200, {
+            "coverage": coverage, "ready": True, "schema": 1, "timestamp": 1800000000,
+            "nonce": "a" * 32, "runtime_manifest": "b" * 64,
+        })
+        self.assertLessEqual(len(flow.response.content), 512)
+        with self.db.write() as db:
+            db.execute("DROP TABLE person_app_choices")
+        with self.assertLogs(level="ERROR"):
+            self.assertFalse(pureline_health.compatibility_coverage()["app_choices"])
 
     def test_choice_disconnects_only_affected_clients_and_mail_is_refused_at_accept(self):
         a, b = self.join(1), self.join(2)

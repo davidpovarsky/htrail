@@ -11,7 +11,10 @@ if os.name == "nt":  # the list of apps is read the way the Linux server does, a
     os.O_NOFOLLOW, os.O_NONBLOCK = os.O_BINARY, 0
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server/pureline-devices"))
 from registry import Registry
+import service
 from service import Devices, handler_for
+
+service.proxy_ready = lambda: True  # there is no filter here, so nothing to ask whether it obeys the choices
 
 
 class NoTunnel:

@@ -12,7 +12,8 @@ struct PurelineMacApp: App {
         if coordinator.previewName != nil {
             let settings = UserDefaults.standard
             device.preview(level: settings.string(forKey: "purelinePreviewLevel"),
-                           trusted: !settings.bool(forKey: "purelinePreviewUntrusted"))
+                           trusted: !settings.bool(forKey: "purelinePreviewUntrusted"),
+                           locked: settings.bool(forKey: "purelinePreviewLocked"))
         }
         #endif
         #if DEBUG && PURELINE_LIMITED_ROUTES
@@ -27,9 +28,16 @@ struct PurelineMacApp: App {
             MacHomeView(coordinator: coordinator, device: device)
                 .frame(width: 420)
                 .fixedSize(horizontal: false, vertical: true)
+                .onChange(of: device.locked, initial: true) { _, locked in
+                    if coordinator.previewName == nil { LoginItem.follow(locked: locked) }
+                }
         }
         .windowResizability(.contentSize)
-        .commands { CommandGroup(replacing: .newItem) {} }
+        .commands {
+            CommandGroup(replacing: .newItem) {}
+            // Only the running app brings back a connection somebody stopped.
+            if device.locked { CommandGroup(replacing: .appTermination) {} }
+        }
 
         Window(PurelineJoinL10n.text("apps.title"), id: "apps") {
             PurelineUnfilteredAppsView(device: device).frame(minWidth: 400, minHeight: 420)
@@ -64,8 +72,10 @@ struct MacMenu: View {
             openWindow(id: "main")
             NSApp.activate(ignoringOtherApps: true)
         }
-        Divider()
-        // Quitting only closes this app; the system keeps the connection.
-        Button(PurelineJoinL10n.text("menu.quit")) { NSApp.terminate(nil) }
+        if !device.locked {
+            Divider()
+            // Quitting only closes this app; the system keeps the connection.
+            Button(PurelineJoinL10n.text("menu.quit")) { NSApp.terminate(nil) }
+        }
     }
 }

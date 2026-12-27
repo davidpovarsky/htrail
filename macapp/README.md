@@ -37,19 +37,11 @@ On iPhone and iPad, reinstalling can leave both keychain items intact. Keep the 
 Discard an orphan only after confirming the membership is missing, because there is no account left to release it.
 A missing VPN profile alone never proves removal from the account.
 
-### Screen integration
+`PurelineLockView` asks for the code on Mac, iPad and iPhone. While locked the screens offer only the code, the Mac app has no
+quit command and opens when the Mac starts (`LoginItem`). The parent is told on that screen what an administrator, or the settings of an iPad, still allow.
+Previews: `-purelinePreviewLocked YES`.
 
-Use the existing Mac device or `PurelineDevice.shared` on iOS. Read `locked`, `busy`, `removedElsewhere` and `error`.
-Confirm the new code twice before `await device.lock(code: code)`. Use `await device.unlock(code: code)` to open it.
-Hide the app choices and disable disconnect, leave, join, import and mode changes while locked. Keep remote reconnect available.
-Use `PurelineJoinL10n` in the existing platform tables. The screens need these keys and meanings.
-
-- `lock.action`, `lock.code`, `lock.again`, `lock.mismatch`, `lock.on` for locking, new code, confirmation, mismatch and locked state.
-- `unlock.action`, `unlock.code`, `unlock.message` for unlocking, code and forgotten-code recovery by account removal.
-- `lock.held`, `lock.notReady`, `lock.short` for unlock first, connect and approve first, and the 4–64 limit.
-- `lock.wrong`, `lock.wait`, `lock.storage` for wrong code, retry later, and unavailable secure storage.
-- Only with `PURELINE_SCREEN_TIME` on iOS, check `PurelineDevice.blocksRemovalOfAllApps` before locking.
-  The parent needs a warning that **no app can be deleted** until unlocked and that child authorization is required.
+### The permission to block deleting apps (iPhone and iPad, only with `PURELINE_SCREEN_TIME`)
 
 [Named stores](https://developer.apple.com/videos/play/wwdc2022/110336/) isolate the shield and
 [the deletion rule](https://developer.apple.com/documentation/managedsettings/applicationsettings/denyappremoval-swift.property).

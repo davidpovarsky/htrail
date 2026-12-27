@@ -29,6 +29,15 @@ struct PurelineCodeLock: Codable, Equatable, Sendable {
         try SymmetricKey(data: Self.derive(code, salt)) == SymmetricKey(data: hash)
     }
 
+    /// Nil when the wait is over. A longer wait than the rules allow means the clock was wrong when it began or is wrong now:
+    /// it starts again as the longest allowed one, so a corrected clock costs an hour and a moved one gives no free guesses.
+    func waiting(at now: Date) -> Self? {
+        guard let until, until > now else { return nil }
+        var next = self
+        next.until = min(until, now.addingTimeInterval(3600))
+        return next
+    }
+
     func afterWrong(at now: Date) -> Self {
         var next = self
         next.wrong += 1
