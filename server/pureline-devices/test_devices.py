@@ -472,6 +472,15 @@ class ServiceTest(Case):
             self.assertEqual(self.call("DELETE", "/v1/device", token=joined["token"]), (200, {"removed": True}))
         self.assertEqual(self.tunnel.peers, [])
 
+    def test_removed_device_is_cut_off_when_handshakes_cannot_be_read(self):
+        kept, removed = (self.call("POST", "/v1/enroll", self.body())[1] for _ in range(2))
+        self.r.remove_device(removed["device"])
+        self.assertEqual(len(self.tunnel.peers), 2)
+        with patch.object(self.tunnel, "handshakes", side_effect=RuntimeError("offline")):
+            with self.assertRaisesRegex(RuntimeError, "offline"):
+                self.devices.sync(observe=True)
+        self.assertEqual([address for _, address in self.tunnel.peers], [kept["address"]])
+
     def test_minute_read_survives_interface_restart_and_free_is_per_person(self):
         other = self.r.add_person(self.r.add_customer(), "Adult")
         child = self.call("POST", "/v1/enroll", self.body())[1]

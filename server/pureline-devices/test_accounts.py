@@ -16,6 +16,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stderr, redirect_stdout
 from http.client import HTTPConnection, HTTPException, parse_headers
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import ANY, patch
@@ -31,9 +32,9 @@ import provider
 from account_http import LOGIN, SESSION, Website, configured
 from accounts import Accounts, create_account
 from check_accounts import StandIn, TrialTunnel
-from provider import ITorah, encode
+from provider import Busy, ITorah, encode
 from registry import Refused, Registry, digest
-from service import Devices, JoinServer, handler_for
+from service import Devices, JoinServer, follow_provider, handler_for
 from test_devices import SERVER_KEY, Case, FakeTunnel, key
 
 V21 = "38ae8e5fdaea268995edf8fba28d5f227a95cc26"
@@ -361,7 +362,7 @@ class StoreTest(Case):
         with redirect_stdout(output), redirect_stderr(output):
             first = run(names[:1400])
             self.store.request(token, "family")
-            # A restart repeats the last question, then starts another round immediately.
+            # Room is left even if the last question is repeated and another round starts immediately.
             gone(names[1350:1400])
             self.store = Accounts(self.path, self.r, "open")
             second = run(names[1400:2800])
@@ -374,6 +375,78 @@ class StoreTest(Case):
         with self.assertRaisesRegex(Refused, "signed_out"):
             self.store.request(token, "family")
         self.assertNotIn(names[-1].encode(), self.path.read_bytes())
+
+    def test_restarts_stay_below_the_provider_limit(self):
+        names = [f"account {n:04}" for n in range(5017)]
+        with self.store.transaction(attach=True) as (db, now):
+            for name in names:
+                create_account(db, "test", name, now)
+        start, starts, asked, most = self.now, [], [], 0
+
+        def gone(subjects):
+            nonlocal most
+            starts[:] = [t for t in starts if t > self.now - 60]
+            starts.append(self.now)
+            most = max(most, len(starts))
+            asked.extend(subjects)
+            self.now += .05
+            return []
+
+        # Stopped twice right after a round, then twice more within seconds, then left alone.
+        for stop in 62, 64, 66, 130, 140, 1000:
+            self.store = Accounts(self.path, self.r, "open")  # everything a new process knows
+
+            def wait(seconds):
+                stopped = self.now + seconds > start + stop
+                self.now = start + stop if stopped else self.now + seconds
+                return stopped or len(asked) >= len(names)
+            follow_provider(Website(self.store, PUBLIC, SimpleNamespace(name="test", gone=gone)), wait)
+        self.assertEqual(most, 28)
+        self.assertEqual(asked[:len(names)], names)  # nobody was passed over
+
+    def test_only_an_answer_of_try_later_counts_as_turned_away(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), type("Answer", (BaseHTTPRequestHandler,), dict(
+            do_POST=lambda self: (self.rfile.read(int(self.headers["Content-Length"])), self.send_error(int(self.path[-3:]))),
+            log_message=lambda *_: None)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with local_token_server(server.server_port):
+            for status, kind in (429, Busy), (400, ValueError), (404, ValueError), (503, ValueError):
+                with self.assertRaises(ValueError) as caught:
+                    provider.post(str(status), "text/plain", "")
+                self.assertIs(type(caught.exception), kind)
+            # Without a free worker the question isn't sent at all.
+            with patch("provider.EXCHANGES", threading.BoundedSemaphore(1)):
+                with provider.EXCHANGES, self.assertRaises(Busy):
+                    provider.post("400", "text/plain", "")
+
+    def test_a_batch_turned_away_for_now_comes_first_next_time(self):
+        self.store.signups = "open"
+        names = [f"account {n:03}" for n in range(120)]
+        for name in names:
+            self.store.signin("test", name, False)
+        parts = names[:50], names[50:100], names[100:]
+
+        def busy(subjects):
+            if names[60] in subjects:
+                raise Busy
+            return [name for name in subjects if name == names[49]]
+        with self.assertRaises(Busy):
+            self.round(busy)
+        # The first batch ended at a deleted account. Putting the marker back must not write that account down again.
+        self.assertNotIn(names[49].encode(), self.path.read_bytes())
+        self.store = Accounts(self.path, self.r, "open")
+        self.assertEqual(self.round(lambda _: []), [parts[1], parts[2], parts[0][:49]])
+        # Also when the very first question is turned away, and after the round has gone past the end.
+        def busy_first(subjects):
+            if names[0] in subjects:
+                raise Busy
+            return []
+        for _ in range(2):
+            with self.assertRaises(Busy):
+                self.round(busy_first)
+        self.assertEqual(self.round(lambda _: [])[0][0], names[0])
 
     def test_deleting_the_last_subject_in_a_round_preserves_progress(self):
         self.store.signups = "open"

@@ -7,10 +7,11 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from accounts import Accounts, LOGIN_SECONDS
-from provider import ASK_AT_ONCE, ITorah
+from provider import ASK_AT_ONCE, Busy, ITorah
 from registry import Refused, digest
 
-# iTorah allows 60 questions per rolling minute. Leave room for a restart and a repeated batch.
+# iTorah allows 60 questions per rolling minute. service.follow_provider leaves a minute before every round, also after a
+# start, so any number of restarts stays below this.
 QUESTIONS_PER_ROUND = 28
 LOGIN = "__Host-pureline-login"
 SESSION = "__Host-pureline"
@@ -76,7 +77,7 @@ class Website:
         """One bounded round: ends the management of families whose iTorah account was deleted.
 
         An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
-        keep the others from being asked about.
+        keep the others from being asked about. A batch that was only turned away for now comes first in the next round.
         """
         self.store.expire_waiting()
         self.store.registry.forget_joined()
@@ -86,9 +87,13 @@ class Website:
         for after, last in (start, "\U0010ffff"), ("", start):
             while remaining and (batch := self.store.batch(name, after, last, ASK_AT_ONCE)):
                 remaining -= 1
-                after = max(batch)
+                before, after = self.store.place(name), max(batch)
                 self.store.remember_place(name, after)
-                gone = set(self.provider.gone(list(batch)))
+                try:
+                    gone = set(self.provider.gone(list(batch)))
+                except Busy:
+                    self.store.remember_place(name, before)  # not the previous batch's end: that account may be deleted
+                    raise
                 if gone:
                     self.store.close(name, {subject: batch[subject] for subject in gone})
 

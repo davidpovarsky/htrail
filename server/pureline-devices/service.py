@@ -313,6 +313,21 @@ def handler_for(devices, website=None):
     return Handler
 
 
+def follow_provider(website, wait):
+    # Wait first. A new process doesn't know how many questions the one before it asked in the last minute.
+    failing = False
+    while not wait(60):
+        try:
+            website.follow_provider()
+            if failing:
+                print("account check works again", flush=True)
+            failing = False
+        except Exception as error:
+            if not failing:
+                print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
+            failing = True
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("--db", "--key-file", "--certificate", "--endpoint"):
@@ -342,21 +357,8 @@ def main():
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
 
-    def follow_provider():
-        pause, failing = threading.Event(), False
-        while True:
-            try:
-                website.follow_provider()
-                if failing:
-                    print("account check works again", flush=True)
-                failing = False
-            except Exception as error:
-                if not failing:
-                    print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
-                failing = True
-            pause.wait(60)
     if website:
-        threading.Thread(target=follow_provider, daemon=True).start()
+        threading.Thread(target=follow_provider, args=(website, threading.Event().wait), daemon=True).start()
     JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 

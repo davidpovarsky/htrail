@@ -126,18 +126,19 @@ The new accounts Caddy block forwards POST for `/v1/account/requests/ID` and PUT
 
 ### When an iTorah account is deleted
 
-At startup and 60 seconds after each round ends, the service asks iTorah which accounts were
-deleted (`POST /oauth/pureline/accounts`, up to 50 at a time). Each round stops normally after at most
-28 questions and resumes from its saved place next time. Two rounds and a repeated question around
-a restart fit within iTorah's limit of 60 per rolling minute. Allow three rounds per 3,000 accounts
-(about three minutes plus request time, including the wait for the first round). From startup the
-first pass takes two one-minute waits plus request time, assuming no errors.
+The service asks iTorah which accounts were deleted (`POST /oauth/pureline/accounts`, up to 50 at a
+time), 60 seconds after it starts and 60 seconds after each round ends. Each round stops normally
+after at most 28 questions and resumes from its saved place next time. Because of the wait after
+starting, any number of restarts stays within iTorah's limit of 60 per rolling minute. A service that
+never runs for a whole minute asks nothing. Allow three rounds per 3,000 accounts (about three
+minutes plus request time).
 
 iTorah reports only deletions it recorded.
 An account that is merely missing there, for example after restoring a backup, is not reported. The
 answer is signed with the key above and carries the question's random number. If someone signed in or was
 approved while iTorah answered, that account waits for the next pass. A question that fails ends the
-round, and the next round goes on behind it. For a deleted account Pureline ends all sessions, cancels unused
+round, and the next round goes on behind it. If iTorah only answers 429 (try later), the next round
+starts with the same question. For a deleted account Pureline ends all sessions, cancels unused
 codes and forgets the iTorah identity. People, levels, app settings and devices stay exactly as they
 are, so filtering goes on. The listing shows the family as `closed`.
 

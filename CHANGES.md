@@ -4,6 +4,21 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `account_http.py`, `provider.py`).
+
+- **Was:** every start asked iTorah about deleted accounts at once, with a fresh budget of 28 questions. With about
+  5,000 accounts, three starts in a minute passed iTorah's 60 per minute. The refused batch waited for a later pass,
+  because the saved place had already moved behind it.
+- **Changed:** the first round starts 60 seconds after the service does. A question answered with 429, or not sent because
+  three requests were already running, puts the saved place back, so the next round starts with it.
+- **Why:** a new process can't know how many questions the one before it asked in the last minute.
+- **Must not break:** wait a minute before every round, the first included. Any other failure still moves on, so a
+  batch that always fails can't keep the others waiting. Putting the place back must not write down a deleted account.
+- **Tests:** `test_accounts` restarts five times over 5,017 accounts, and covers the refused batch and the 429 answer.
+  `test_devices` now also checks that a removed device is cut off when reading the handshakes fails; that code was right.
+
 ## 2026-12-27: The iTorah test follows the sign-in page's host
 
 Area: `server/pureline-devices/test_accounts.py`. Test only.
