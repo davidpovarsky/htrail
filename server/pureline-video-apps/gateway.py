@@ -39,6 +39,8 @@ UMP = "application/vnd.yt-ump"
 VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet-stream", "application/x-binary")
 SEGMENT = 24 << 20          # largest transport-stream segment judged whole
 INDEX = 32 << 20
+MP4_BOXES = {b"ftyp", b"styp", b"moov", b"moof", b"sidx", b"mdat", b"free", b"skip", b"wide",
+             b"emsg", b"prft", b"mfra"}
 PARALLEL = 4 if os.environ.get("PURELINE_VIDEO_PLACES", "4") == "4" else 3
 FRAME_SECONDS = 50.0
 TOKEN_HEADER = "X-Pureline-Token"
@@ -80,8 +82,7 @@ def span(value):
 
 
 def kind_of(head):
-    if len(head) >= 8 and head[4:8] in (b"ftyp", b"styp", b"moov", b"moof", b"sidx", b"mdat", b"free", b"skip", b"wide",
-                                        b"emsg", b"prft"):
+    if len(head) >= 8 and head[4:8] in MP4_BOXES:
         return "mp4"
     if len(head) > 376 and head[0] == head[188] == head[376] == 0x47:
         return "ts"
@@ -281,12 +282,15 @@ class Gateway:
         async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
             if eof_ok and r.status == 416 and r.headers.get("Content-Range") == f"bytes */{first}":
                 return b""  # Standalone init file ending exactly at moov.
-            if r.status != 206 or not r.headers.get("Content-Range", "").startswith(f"bytes {first}-"):
+            if r.status != 206:
                 raise Unsupported("origin without ranges")
+            end, _ = self.bounds(r, first)
             # One read returns only what has arrived so far, which cuts a header that comes in pieces.
             out = bytearray()
             while len(out) <= last - first and (piece := await r.content.read(last - first + 1 - len(out))):
                 out += piece
+            if len(out) != end - first + 1:
+                raise Unsupported("cut range")
             return bytes(out)
 
     @staticmethod
@@ -331,44 +335,42 @@ class Gateway:
     def indexed(self, address):
         """A header seen passing by does not say where the fragments are."""
         tracks = self.index.get(address)
-        return bool(tracks) and (address in self.parts or any(t.samples for t in tracks.values()))
+        return bool(tracks) and (bool(self.parts.get(address)) or any(t.samples for t in tracks.values()))
 
     async def fragments(self, address, headers, at):
         """Players may ask for any part of a fragmented file; its own list says where parts start."""
-        # indexed() treats even an empty entry as final. Never publish a pending or cut read.
         try:
             parts = await self.listed(address, headers, at)
         except Unsupported:
             return
-        if parts is not None:
+        if parts:
             self.remember(self.parts, address, parts, 200)
 
     async def listed(self, address, headers, at):
-        """Places of the fragments, () when the file has no usable list, None when the answer was cut."""
+        """A direct list, () at media or confirmed EOF, None for an inconclusive probe."""
         for _ in range(12):
             head, inner = await self.part(address, headers, at, at + 65535, eof_ok=True), 0
+            if not head:
+                return ()
             while (found := mp4_index.box(head, inner, len(head))):
                 kind, body, stop = found
-                if stop is None or kind == b"moof":
+                if kind in (b"moof", b"mdat"):
                     return ()
+                if stop is None:
+                    return None
                 if kind == b"sidx":
                     if stop - inner > INDEX:
                         return None
                     data = head[inner:stop]
                     if stop > len(head):  # hours of video: the list itself is longer than one probe
                         data = await self.part(address, headers, at + inner, at + stop - 1)
-                    if len(data) != stop - inner:
+                    if len(data) != stop - inner or not data.startswith(head[inner:body]):
                         return None
-                    try:
-                        return mp4_index.read_sidx(data, body - inner, stop - inner, at + stop)
-                    except Unsupported:
-                        return ()  # read in full, but it lists other lists: the same as a file without one
+                    return mp4_index.read_sidx(data, body - inner, stop - inner, at + stop)
                 inner = stop
-            if inner == len(head):
-                return ()
             if inner < len(head):
                 return None  # a truncated box header is retried
-            at += inner  # a box longer than the probe stands before the list
+            at += inner  # The next box may start exactly at the probe boundary.
         return None
 
     def start_of(self, address):
@@ -419,7 +421,9 @@ class Gateway:
                                          headers={"Cache-Control": "no-store"})
             return web.json_response({"ready": True, "counts": dict(self.counts)})
         address = request.headers.get("X-Pureline-Origin", "") + request.raw_path
-        headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
+        headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN | {"range"}}
+        if "Range" in request.headers:
+            headers["Range"] = request.headers["Range"]
         timing = PieceTiming()
         request[TIMING] = timing
         try:
@@ -443,15 +447,15 @@ class Gateway:
                 transport = request.transport
                 self.pieces.append(timing.row(transport is None or transport.is_closing()))
 
-    async def media(self, request, address, headers):
+    async def media(self, request, address, headers, tracks=None):
         try:
             wanted = span(headers.get("Range"))
         except Refused:
             headers.pop("Range")  # a whole answer is always allowed
             wanted = None
         first, last = wanted or (0, None)
-        start, stop, tracks = first, last, None
-        if wanted and (first or last is not None) and self.indexed(address):
+        start, stop = first, last
+        if wanted and tracks is None and self.indexed(address):
             tracks = self.index[address]
         if wanted and tracks is not None:
             start, stop = self.widen(tracks, first, last, self.parts.get(address, ()))
@@ -463,14 +467,16 @@ class Gateway:
                 return await self.plain(request, origin, b"", None)
             if origin.status == 200:
                 start, wanted = 0, None
+            elif not wanted:
+                raise Unsupported("unexpected range")
             if origin.headers.get("Content-Type", "").lower().startswith(UMP):
                 return await self.mixed(request, origin)
             head = await self.peek(origin)
             timing = request[TIMING]
             timing.seconds["download"] = time.monotonic() - timing.start
-            total = self.total(origin)
             kind = kind_of(head)
-            if not kind and wanted and start and self.looks_like_video(origin):
+            if wanted and (address in self.index or self.start_of(address) or
+                           not kind and start and self.looks_like_video(origin)):
                 kind = "mp4"  # the middle of a file has no signature
             if kind == "hls":
                 data = head + await self.whole(origin, 8 << 20)
@@ -486,15 +492,15 @@ class Gateway:
                 if kind or self.looks_like_video(origin):
                     self.counts["passed_" + (kind or "unknown_video")] += 1
                 return await self.plain(request, origin, head, None)
-            if tracks is None and wanted and (start or last is not None and last > len(head)) \
-                    and self.start_of(address) in (None, address):
-                # A range may end inside a picture, so its end must be known as well.
-                origin.close()
-                await self.header(address, headers)
-                if not self.indexed(address):
-                    raise Unsupported("no tracks")
-                return await self.media(request, address, headers)
-            return await self.movie(request, origin, address, headers, head, wanted, start, first, last, total, tracks)
+            if tracks is None and wanted and self.start_of(address) in (None, address):
+                # A short initialization can stand alone. Media may need widening at either edge.
+                if start or last is not None and (last >= len(head) or b"mdat" in head):
+                    origin.close()
+                    tracks = await self.header(address, headers)
+                    if not tracks:
+                        raise Unsupported("no tracks")
+                    return await self.media(request, address, headers, tracks)
+            return await self.movie(request, origin, address, headers, head, wanted, start, first, last, tracks)
 
     async def youtube(self, request, address, headers, body):
         async with self.ask(address, headers, {"Accept-Encoding": "identity"}.items(), body) as origin:
@@ -570,9 +576,16 @@ class Gateway:
         return kind.startswith(("video/", "application/mp4", "application/octet-stream", "binary/"))
 
     @staticmethod
-    def total(origin):
-        m = re.fullmatch(r"bytes \d+-\d+/(\d+)", origin.headers.get("Content-Range", ""))
-        return int(m[1]) if m else None
+    def bounds(origin, start):
+        match = re.fullmatch(rf"bytes {start}-(\d+)/(\d+|\*)", origin.headers.get("Content-Range", ""))
+        if not match:
+            raise Unsupported("unexpected range")
+        end, total = int(match[1]), None if match[2] == "*" else int(match[2])
+        if end < start or total is not None and end >= total:
+            raise Unsupported("bad range")
+        if origin.content_length is not None and origin.content_length != end - start + 1:
+            raise Unsupported("wrong range length")
+        return end, total
 
     @staticmethod
     async def peek(origin):
@@ -639,29 +652,56 @@ class Gateway:
                 raise
         return web.Response(status=origin.status, body=data, headers=self.reply(origin, "ts"))
 
-    async def movie(self, request, origin, address, headers, head, wanted, start, first, last, total, tracks):
-        length = origin.headers.get("Content-Length")
-        end = start + int(length) - 1 if length else None
+    async def fragment_range(self, address, headers, head, start, end, total):
+        """Check both edges before streaming. Never start the box parser on arbitrary picture bytes."""
+        at = start
+        probes = 0
+        while at <= end:
+            offset = at - start
+            data = head[offset:offset + 16]
+            if at != start and len(data) < min(16, end - at + 1):
+                if probes == 8:
+                    raise Unsupported("unverified fragment end")
+                data = await self.part(address, headers, at, min(at + 15, end))
+                probes += 1
+            box = mp4_index.box(data, 0, len(data))
+            if not box:
+                raise Unsupported("cut fragment header")
+            kind, body, size = box
+            if kind not in MP4_BOXES or size is None or total is not None and at + size > total:
+                raise Unsupported("unmapped fragment range")
+            if kind in (b"moof", b"moov", b"sidx", b"styp", b"ftyp") and size < body + 8:
+                raise Unsupported("short fragment box")
+            if at + size > end + 1:
+                if start == 0 and kind in (b"ftyp", b"moov"):
+                    return  # The initial metadata probe ends before any picture in this box.
+                raise Unsupported("cut fragment box")
+            if at == start:
+                if kind == b"mdat":
+                    raise Unsupported("missing fragment header")
+                if end + 1 == total or any(b == end for _, b in self.parts.get(address, ())):
+                    return
+            at += size
+
+    async def movie(self, request, origin, address, headers, head, wanted, start, first, last, tracks):
         reply = self.reply(origin, "mp4")
-        size = None
+        size = origin.content_length
         if wanted:
-            final = min(x for x in (last, end) if x is not None) if (last is not None or end is not None) else None
-            if final is None:
-                raise Unsupported("unknown length")
+            end, total = self.bounds(origin, start)
+            final = end if last is None else min(last, end)
+            if final < first:
+                raise Unsupported("short range")
             size = final - first + 1
             reply = [(k, v) for k, v in reply if k.lower() != "content-range"]
             reply.append(("Content-Range", f"bytes {first}-{final}/{total if total is not None else '*'}"))
-        elif length:
-            size = int(length)
         plain = {k: v for k, v in headers.items() if k.lower() != "range"}
         classify = self.judge_for(address, request[TIMING])
         if tracks is None and (known := self.start_of(address)) and known != address:
             with request[TIMING].measure("download"):
-                tracks = await self.header(known, plain)
+                tracks = self.index.get(known) or await self.header(known, plain)
 
-        if wanted and start and len(head) < 8 and any(
-                t.kind == b"vide" and not t.samples for t in (tracks or {}).values()):
-            raise Unsupported("unmapped fragment range")
+        if wanted and not any(t.samples for t in (tracks or {}).values()):
+            await self.fragment_range(address, plain, head, start, end, total)
 
         async def begin(tracks):
             cleaner = Mp4Cleaner(classify, start, tracks)
@@ -683,7 +723,7 @@ class Gateway:
                 near = self.starts.get(urljoin(address, "."))
                 if not near:
                     raise
-                tracks = await self.header(near, plain)
+                tracks = self.index.get(near) or await self.header(near, plain)
                 cleaner, ready = await begin(tracks)
             elif self.can_pass(error) and start == first:
                 self.counts["passed_" + str(error).replace(" ", "_")] += 1

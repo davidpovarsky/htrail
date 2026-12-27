@@ -271,7 +271,7 @@ def sidx(count, nested=False):
     return (len(body) + 8).to_bytes(4, "big") + b"sidx" + body
 
 
-@pytest.mark.parametrize("before", [0, 70_000])
+@pytest.mark.parametrize("before", [0, 65_536, 70_000])
 @pytest.mark.parametrize("count", [3, 5458, 5459, 20_000])
 def test_long_lists_are_read_in_full(count, before):
     """A list over 64 KB was taken for a cut one, so videos of an hour and a half never played."""
@@ -295,13 +295,46 @@ def test_long_lists_are_read_in_full(count, before):
     asyncio.run(run())
 
 
-def test_list_of_lists_counts_as_no_list():
+@pytest.mark.parametrize("probe", [
+    sidx(3, nested=True), sidx(0), sidx(1)[:-12] + bytes(12),
+    (gateway.INDEX + 1).to_bytes(4, "big") + b"sidx", b"\0\0\0\x08free", b"\0\0\0\x10moof", b"",
+])
+def test_only_a_complete_direct_list_maps_the_address(probe):
     async def run():
         gate = gateway.Gateway(None, "test")
+        gate.index["file"] = {1: gateway.mp4_index.Track()}
+
+        answer = probe
 
         async def part(address, headers, a, b, *, eof_ok=False):
-            return (sidx(3, nested=True) + bytes(64))[a:b + 1]
+            return answer  # Repeated free boxes exhaust the probe budget.
         gate.part = part
         await gate.fragments("file", {}, 0)
-        assert gate.parts["file"] == ()
+        assert "file" not in gate.parts and not gate.indexed("file")
+        answer = sidx(3)
+        await gate.fragments("file", {}, 0)
+        assert gate.indexed("file") and len(gate.parts["file"]) == 3
+
+    asyncio.run(run())
+
+
+def test_fragment_range_checks_full_headers_and_bounds_the_walk():
+    async def run():
+        gate = gateway.Gateway(None, "test")
+        for head in (b"\0\0\0\x10abcd", b"\0\0\0\x01moof", b"\0\0\0\x08moof", b"\0\0\0\x10mdat",
+                     b"\0\0\0\0free", b"\0\0\x10\0free"):
+            with pytest.raises(gateway.Unsupported):
+                await gate.fragment_range("file", {}, head, 100, 115, 116)
+
+        calls = []
+        free = b"\0\0\0\x10free" + bytes(8)
+
+        async def part(address, headers, a, b):
+            calls.append((a, b))
+            return free
+
+        gate.part = part
+        with pytest.raises(gateway.Unsupported):
+            await gate.fragment_range("file", {}, free, 0, 159, 1000)
+        assert calls == [(at, at + 15) for at in range(16, 144, 16)]
     asyncio.run(run())

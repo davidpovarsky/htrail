@@ -1,13 +1,16 @@
 """The service against a local origin: whole files, ranges, late index, playlists and errors."""
 import asyncio
+import io
 import json
 import re
 import subprocess
 
+import av
 import pytest
 from aiohttp import ClientSession, web
 
 import gateway
+import mp4_index
 from test_cleaner import FILES, RED, SOURCE, classify, look
 
 FFMPEG = ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", SOURCE, "-f", "lavfi", "-i", "sine=d=10", "-c:v", "libx264",
@@ -87,6 +90,84 @@ def test_whole_and_ranges_agree(site, name):
     for out in (whole, joined, whole[:at] + tail):
         red, green, count = look(out)
         assert not red and count == 250 and [t for t in green if t < 2] and [t for t in green if t > 8.5]
+
+
+def test_first_range_can_end_inside_movie_header(site):
+    data = (site / "a.mp4").read_bytes()
+    assert any(kind == b"moov" and at < 1024 < end for kind, at, end in mp4_index.children(data, 0, len(data)))
+    status, _, body = drive(site, lambda get: get("/a.mp4", Range="bytes=0-1023"))
+    assert status == 206 and body == data[:1024]
+
+
+@pytest.fixture(scope="module")
+def fragments(tmp_path_factory):
+    path = tmp_path_factory.mktemp("ranges") / "parts.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=24:d=3",
+                    "-c:v", "libx264", "-g", "24", "-sc_threshold", "0", "-movflags",
+                    "+frag_keyframe+empty_moov+default_base_moof+global_sidx", path], check=True)
+    data = path.read_bytes()
+    boxes = list(mp4_index.children(data, 0, len(data)))
+    _, body, end = next(box for box in boxes if box[0] == b"sidx")
+    return data[:body - 8], data[body - 8:end], data[end:]
+
+
+@pytest.mark.parametrize("mode", ["nested", "padding", "between", "unlisted", "direct"])
+def test_fragment_range_never_returns_unjudged_pictures(tmp_path, fragments, mode):
+    init, index, media = fragments
+    if mode == "nested":
+        index = index[:-36] + b"\x80" + index[-35:]  # first of three references points to another list
+    if mode == "unlisted":
+        index = b""
+    padding = {"padding": 65536, "between": 52}.get(mode, 0)
+    free = padding.to_bytes(4, "big") + b"free" + bytes(padding - 8) if padding else b""
+    prefix = init + free + index
+    data = prefix + media
+    (tmp_path / "parts.mp4").write_bytes(data)
+    boxes = list(mp4_index.children(media, 0, len(media)))
+    starts = [body - 8 for kind, body, _ in boxes if kind == b"moof"]
+    with av.open(io.BytesIO(init + media)) as movie:
+        packets = [(p.pos - len(init), p.size) for p in movie.demux(video=0) if p.size]
+    # Ordinary compressed bytes can look like a very long box with an alphanumeric type.
+    first = next(i for at, size in packets[:24] for i in range(at + 1, at + size - 8)
+                 if media[i + 4:i + 8].isalnum() and int.from_bytes(media[i:i + 4], "big") > len(media))
+    last = packets[48][0] + packets[48][1] // 2
+    middle = media[starts[1]:starts[2]]
+    calls = []
+
+    async def judge(body):
+        calls.append(1)
+        return "blur"
+
+    async def serve(request, path):
+        if mode == "between" and request.headers.get("Range") == f"bytes={len(init)}-{len(init) + 65535}":
+            return web.Response(status=206, body=free, content_type="video/mp4",
+                                headers={"Content-Range": f"bytes {len(init)}-{len(init) + padding - 1}/{len(data)}"})
+
+    def decode(fragment):
+        with av.open(io.BytesIO(init + fragment)) as movie:
+            return [frame.to_ndarray(format="gray").tobytes() for frame in movie.decode(video=0)]
+
+    async def work(get):
+        assert (await get("/parts.mp4", Range=f"bytes=0-{len(init) - 1}"))[2] == init
+        for begin, end in [(first, last), (first, last), (0, last), (starts[1], starts[2] - 1)]:
+            status, _, body = await get("/parts.mp4", Range=f"bytes={len(prefix) + begin}-{len(prefix) + end}")
+            if status == 206:
+                frames = decode(body[starts[1] - begin:starts[2] - begin])
+                assert len(frames) == 24 and all(len(set(frame)) <= 2 for frame in frames)
+                assert calls
+            if mode in ("nested", "unlisted") and end == last:
+                assert (status, body) == (502, b"")
+            else:
+                assert status == 206 and len(body) == end - begin + 1
+        if mode in ("nested", "unlisted"):
+            # A range can start correctly yet end partway through its very first picture.
+            cut = packets[0][0] + packets[0][1] // 2
+            for begin, end in [(0, cut), (first, first + 5), (first, len(media) - 1)]:
+                status, _, body = await get("/parts.mp4", Range=f"bytes={len(prefix) + begin}-{len(prefix) + end}")
+                assert (status, body) == (502, b"")
+
+    assert all(len(set(frame)) > 2 for frame in decode(middle))
+    drive(tmp_path, work, judge, serve)
 
 
 @pytest.mark.parametrize("name", ["ts.m3u8", "f.m3u8", "ts265.m3u8", "mid.m3u8"])

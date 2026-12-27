@@ -4,14 +4,27 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Check both ends of fragmented app video ranges (NOT live)
+
+- **Was** an empty fragment map could make the gateway read compressed picture bytes as a box header.
+  Even a judge denying every picture could then receive no calls while a player decoded 24 original frames.
+- **Changed** cache only complete direct lists. Continue past a box ending exactly at the probe boundary.
+  Widen listed ranges before judging. For unlisted ranges, check the opening box and prove the end before
+  sending bytes, walking headers with at most eight extra reads of up to 16 bytes each.
+- **Why** seeing initialization or a previous range does not identify a picture's boundaries.
+- **Must not break** keep whole files, movie sample tables and exact HLS and DASH segments working.
+  Return an empty 502 for unverified ranges, including sequential unlisted reads that split a picture.
+- **Tests** decode the middle fragment with all pictures denied, including retries, a nested list, no list,
+  65,536 bytes of padding and a short read ending between boxes. Refuse a cut first picture without a list.
+  Keep the first 1 KB readable when it ends inside a regular movie header.
+
 ## 2026-12-27 — Read long fragment lists in full (NOT live)
 
 - **Was** the fix for cut index reads took every list over 64 KB for a cut one and refused it each time, so fragmented
   videos of about an hour and a half and more stopped playing. A large box before the list, or a list of lists, did the same.
 - **Changed** fetch the whole declared list, up to the 32 MB limit of the movie header, and step over large boxes before it.
-  A list of lists that was read in full counts as no list, as on v22 after the first request.
-- **Why** only a cut answer must stay unpublished. A long one is complete.
-- **Must not break** a list that arrives short is never final and is asked for again.
+- **Why** a long direct list can be complete. A list of lists gives no usable media offsets on its own.
+- **Must not break** a cut, nested or oversized list and an exhausted probe leave the address unmapped and retryable.
 - **Tests** lists of 3, 5,458, 5,459 and 20,000 parts, with and without a 70 KB box before them, cut once and then whole.
 
 ## 2026-12-27 — Test the video switch from the live accounts release (NOT live)
