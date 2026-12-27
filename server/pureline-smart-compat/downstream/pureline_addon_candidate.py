@@ -74,6 +74,13 @@ def as_svg_for_scripts(flow):
     response.headers["content-type"] = "image/svg+xml"
 
 
+def finish_picture(flow):
+    as_svg_for_scripts(flow)
+    # The rewrite adapter sets a length even for chunked messages. Keep the framing and trailers.
+    if "transfer-encoding" in flow.response.headers:
+        flow.response.headers.pop("content-length", None)
+
+
 # Fonts and scripts are often sent without a real type, so they must be read before we know they
 # are no picture. These extra places are for that alone; a real picture still waits for the engine.
 UNTYPED_PLACES = 24
@@ -191,7 +198,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         body, content_type = create_failure_placeholder(b"", text="Image temporarily unavailable")
         apply_replacement(flow.response, body, content_type, reason=reason)
         flow.response.stream = False
-        as_svg_for_scripts(flow)
+        finish_picture(flow)
 
     async def requestheaders(self, flow):
         super().requestheaders(flow)
@@ -321,7 +328,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
                                     ("pureline_cache_state", "x-pureline-cache")]:
                     if key in flow.metadata:
                         flow.response.headers[header] = str(flow.metadata[key])
-            as_svg_for_scripts(flow)
+                finish_picture(flow)
             self._release(flow.id)
 
     def _cancel_flow(self, flow_id):

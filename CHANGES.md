@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep a single length rule on rewritten pictures (not live)
+
+- The HTTP adapter added Content-Length to chunked replacements. Readers could disagree about where the message ends.
+- After the last picture rewrite, including early failures, discard the fixed length when Transfer-Encoding is present. Keep chunking and valid trailers.
+- Preserve fixed-length responses. `test_picture_response.py` covers the gzip limit, truncation, timeouts and an unavailable engine.
+
 ## 2026-12-27 — Keep nonpublic destinations out of TLS exceptions (not live)
 
 - Python 3.12 reported site-local IPv6 and mapped shared or multicast IPv4 destinations as global. A matching DNS answer could then allow uninspected TLS.

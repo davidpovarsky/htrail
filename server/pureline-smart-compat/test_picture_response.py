@@ -148,3 +148,28 @@ class Pictures(unittest.IsolatedAsyncioTestCase):
             response = await self.send(body, {}, status=status)
             self.assertEqual((response.status_code, response.content), (status, body))
             self.assertEqual(response.headers["x-local-image-filter"], "allow")
+
+    async def test_chunked_rewrites_keep_one_length_rule_and_preserve_trailers(self):
+        import gzip
+        self.proxy.runtime.settings.section = lambda section: {"max_body_bytes": 64}
+        self.inspect.side_effect = TimeoutError
+        for reason, body in (("image-decoded-too-large", gzip.compress(b"A" * 65)),
+                             ("image-decode-error", gzip.compress(b"A")[:-1]),
+                             ("model-failure", gzip.compress(b"A" * 64)),
+                             ("runtime-not-ready", b"")):
+            with self.subTest(reason=reason):
+                if reason == "runtime-not-ready":
+                    self.proxy.pool = None
+                response = await self.send(body, {"content-type": "image/png", "transfer-encoding": "chunked",
+                                                  "content-encoding": "gzip", "trailer": "Digest, Server-Timing"})
+                self.assertEqual(response.headers["x-local-image-filter-reason"], reason)
+                self.assertEqual(response.content, b"hidden")
+                self.assertEqual(response.headers["trailer"], "Server-Timing")
+                self.assertEqual(response.headers["transfer-encoding"], "chunked")
+                self.assertNotIn("content-length", response.headers)
+        self.inspect.assert_awaited_once()
+
+    async def test_fixed_length_failure_still_declares_replacement_size(self):
+        self.inspect.side_effect = TimeoutError
+        response = await self.send(b"picture", {"content-type": "image/png", "content-length": "7"})
+        self.assertEqual(response.headers["content-length"], str(len(b"hidden")))
