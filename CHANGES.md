@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Make the family browser walks independent of machine speed (NOT live)
+
+Area: `server/pureline-devices/` (`check_site.cjs`, `check_accounts.py`).
+
+- **Was:** all 17 walks started together. Short codes could expire before enrollment, and fixed sleeps
+  could end before a response was handled, a device was marked as joined or keyboard focus returned.
+- **Changed:** run up to three walks at once. Control the browser and trial registry clocks, hold replies
+  and tunnel completion until released, and wait for refresh, registration and focus events.
+- **Must not break:** use browser requests confined to the trial origin. Check real code lifetimes, device
+  references and enrollment results, including a tunnel failure after the page has shown “connecting”.
+- **Tests:** `check_site.cjs` checks the delayed six-second code just before and at expiry, enrollment in
+  the last second of a three-second code, and the one-minute wait with successful and failed refreshes.
+
 ## 2026-12-27: Resume deletion checks before iTorah's limit (NOT live)
 
 Area: `server/pureline-devices/` (`account_http.py`, `accounts.py`, `test_accounts.py`, `README.md`).

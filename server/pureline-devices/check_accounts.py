@@ -52,10 +52,22 @@ class TrialTunnel:
             seconds = self.broken.read_text()
             if not seconds:
                 raise RuntimeError
-            time.sleep(int(seconds))
+            if seconds == "hold":
+                print("joining", flush=True)
+                if input() != "finish":
+                    raise RuntimeError
+            else:
+                time.sleep(int(seconds))
 
     def public_key(self):
         return base64.b64encode(b"T" * 32).decode()
+
+
+class TrialDevices(Devices):
+    def answered(self, device, code):
+        super().answered(device, code)
+        # The browser can receive the enrollment response before the registry is updated.
+        print("answered", flush=True)
 
 
 def main():
@@ -63,6 +75,7 @@ def main():
     parser.add_argument("--public", default="http://127.0.0.1:18261")
     parser.add_argument("--site", type=Path, default=SITE)
     parser.add_argument("--code-seconds", type=int, default=registry.CODE_SECONDS)
+    parser.add_argument("--clock", type=Path, help="read the trial registry's Unix time from this file")
     parser.add_argument("--broken", type=Path, help="while this file exists, joining fails, or takes the number of seconds written in it")
     args = parser.parse_args()
     registry.CODE_SECONDS = args.code_seconds
@@ -72,7 +85,9 @@ def main():
         parser.error(str(error))
     with tempfile.TemporaryDirectory() as folder:
         store_file = Registry(Path(folder) / "devices.db")
-        devices = Devices(store_file, TrialTunnel(args.broken), "127.0.0.1:1", "trial")
+        if args.clock:
+            store_file.clock = lambda: int(args.clock.read_text())
+        devices = TrialDevices(store_file, TrialTunnel(args.broken), "127.0.0.1:1", "trial")
         store = Accounts(Path(folder) / "accounts.db", store_file, "open")
         site = Website(store, args.public, provider, args.site)
         port = int(args.public.rsplit(":", 1)[1])
