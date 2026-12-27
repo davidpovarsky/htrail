@@ -78,7 +78,7 @@ The Facebook API is also used by other Meta clients, the ChatGPT switch
 includes the OpenAI API, and switching a bank domain affects all clients of that domain.
 
 **The screen**, the same everywhere with each system's own controls: a row on the main screen, only at level `high`, not after removal and not
-while locked. Title, one line of warning, search, then "צריך לבחור" and "כבר נבחר". A row is a coloured first letter, the name, the state and
+while locked, and only after the server really gave the list: an older server has none, and the row would lead to an error. Title, one line of warning, search, then "צריך לבחור" and "כבר נבחר". A row is a coloured first letter, the name, the state and
 the system's own menu with "לחסום" and "לפתוח בלי סינון". The letter's colour is number (sum of the bytes of `id`) mod 8 in
 `linuxapp/pureline/apps_page.py`. The texts are the `apps.*` entries of `linuxapp/pureline/texts`. After a `PUT`, whether or not an answer came,
 read the list again and show that: saving closes the device's connections, so the answer can get lost.

@@ -4,6 +4,54 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The Mac app fits TestFlight, and works on a 10.0.0.x home network (NOT released)
+
+Area: `macapp/project.yml`, `macapp/Resources/Assets.xcassets`, `MacHomeView.swift`, `App/Join/PurelineJoinService.swift`, `App/Join/PurelineDevice.swift`.
+
+- **Was:** the app had no sandbox and no icon, so TestFlight would refuse it. The name server 10.0.0.53 had no route of its own, so on a home network
+  of 10.0.0.x, common with Israeli routers, lookups could go to the home router. The row for apps that cannot be filtered led to an error, because
+  the live server does not have that list yet.
+- **Changed:** a sandbox with only network access and reading a file the person picks, the iPad's icon in the Mac's shape, a route for the name
+  server (iPhone and iPad get it too when they join with a code), and a row that appears once the server gives the list.
+- **Must not break:** a direct download needs a system extension: Apple allows a tunnel inside the app only through TestFlight and the App Store (TN3134).
+  Approving the certificate works inside the sandbox by Apple's own sandbox rules; it was not yet tried on a real screen.
+- **Tests:** `answerBecomesAFullProfile` and `joinReadLevelAndLeave` in `PurelineMacTests.swift`.
+
+## 2026-12-27: No choice of where pictures are checked
+
+Area: `iosapp/WireGuardIntegration/App` (settings, help, device and home pages, `PurelineVPNCoordinator.leaveLocalMode`),
+`iosapp/Sources/PurelineRootConnectionView.swift`.
+
+- **Was:** the connection settings asked whether pictures are checked on the server or on the device, and on-device mode had its
+  own setup sheet, messages and rows.
+- **Changed:** all of it left the interface. Pureline always connects to the server. A device left in on-device mode moves
+  to the server by itself; if it is still filtering and has no connection file, it keeps filtering until it is turned off.
+- **Why:** the owner: everything runs on the server now and the on-device layer is not being worked on, so the choice only
+  confuses. "For now", so the on-device engine and its code stay in the app.
+- **To bring it back:** the settings, setup sheet and messages are in commit 0537146.
+- **Must not break:** the screen check is a separate feature and stays. A device must never be stuck in on-device mode, and
+  filtering that was off must not turn on by the move.
+- **Tests:** `testDeviceLeftInLocalModeMovesToTheServer`, `testLocalFilteringIsNotEndedWhenThereIsNoServerToMoveTo`, and
+  `PurelineConnectionUITests`.
+
+## 2026-12-27: Keep app choices effective through restores and temporary failures (NOT live)
+
+Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+
+- **Was:** Gemini backends could learn exceptions despite a block. Replacing the registry left the proxy on
+  the old file. Image outages refused app operations, and mail history overflow could deny unrelated providers indefinitely.
+- **Changed:** blocked Gemini backends stay inspected. The reader checks the file device and inode and discards
+  cached versions on replacement. The join service checks choice readiness on loopback independently of image
+  health. Mail overflow remembers addresses, expires after a gap and moves back when space opens. The rollback
+  instructions pause enrollment and list devices joined during v16 for owner review.
+- **Why:** an acknowledged choice must take effect even during recovery. V16 silently gives new devices the
+  `today` default, including those requesting `app_choices`.
+- **Must not break:** shared Google services, sign-in, push, installs, updates, captive portals, per-device learning,
+  the last readable snapshot, full release checks or blocks on shared mail addresses.
+- **Tests:** `test_tls_catalog` covers cached and new exceptions, shared hosts and bounded mail history.
+  `test_devices` covers replacement, read failure, recovery and all three app operations. `test_app_connections`
+  checks the loopback probe and full release health during a simulated relay outage.
+
 ## 2026-12-27: The last old pages on the iPad are gone
 
 Area: `iosapp/WireGuardIntegration/App/PurelineConnectionView.swift`, `PurelineHelpView.swift` (new),
@@ -13,17 +61,14 @@ Area: `iosapp/WireGuardIntegration/App/PurelineConnectionView.swift`, `PurelineH
 - **Was:** "Connection settings" was still the old home screen, with a second connect button, IPv4 and IPv6 rows and links to
   developer tools. "Something not working?" was a page of figures. In on-device mode, "On-device filter settings" opened the
   inherited dark developer workspace, also in released builds.
-- **Changed:** the settings hold only where pictures are checked, the connection file and the certificate (or the on-device
-  setup), and are locked while filtering is on. The help page says what to try and what is not filtered; figures for support
-  are one level deeper, under "Technical details". Settings that turned on-device filtering off can be put back to the
-  default from the message itself. The inherited workspace opens only in development builds with `-htInitialTab`, and the
+- **Changed:** the settings hold only the connection file and the certificate, and are locked while filtering is on. The help page says what to try and what is not filtered; figures for support
+  are one level deeper, under "Technical details". The inherited workspace opens only in development builds with `-htInitialTab`, and the
   filtering test browser is compiled only into development builds.
 - **Why:** the owner asked why old screens still appear in a product that moved to a clean, new interface.
 - **Release:** the TestFlight workflow uses the `xcode-27` machine, and stops an upload without the iOS 27 SDK or without
   ScreenCaptureKit in the app. Build 1301 lost the screen check that way.
-- **Must not break:** one on/off button in the app, on the device page. Importing a connection file, the certificate steps,
-  choosing where pictures are checked, and the screen check stay reachable. Neither the mode nor the file can change while
-  filtering is on. Delayed figures are marked as such.
+- **Must not break:** one on/off button in the app, on the device page. Importing a connection file, the certificate steps
+  and the screen check stay reachable. The file cannot change while filtering is on. Delayed figures are marked as such.
 - **Tests:** `iosapp/WireGuardUITests/PurelineConnectionUITests.swift`.
 
 ## 2026-12-27: Android managed setup and recovery of the filtering lock
@@ -164,6 +209,8 @@ Area: `linuxapp/`, `windowsapp/`, `androidapp/`, `macapp/`, `iosapp/WireGuardInt
   iPhone and iPad can now join with a code, which the list needs. The Mac's join code moved to `App/Join/` and serves all three. An imported connection
   file keeps working and is replaced only after a question. Leaving on Apple devices now also removes the VPN profile.
 - **Why:** owner request, with one design and each system's own controls.
+  The row appears only after the server gave the list, so an app may come out before its server. Each app asks at the first check after joining,
+  and then every 30 seconds until it gets the list.
 - **Must not break:** while locked, the choice is refused by the background service (Windows) and by `Device` (Android), not only hidden. After saving, the
   list is always read again, because saving closes the device's connections and the answer can get lost. Only an app that shows this list may send
   `app_choices`, or its person cannot open anything.

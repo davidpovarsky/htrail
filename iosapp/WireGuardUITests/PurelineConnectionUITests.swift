@@ -6,9 +6,9 @@ import XCTest
 class PurelineDevicePagesTestCase: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
-    func launch(_ state: String, mode: String = "remote", hebrew: Bool = true, largeText: Bool = false) -> XCUIApplication {
+    func launch(_ state: String, hebrew: Bool = true, largeText: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-purelineConnectionPreview", state, "-purelinePreviewMode", mode,
+        app.launchArguments = ["-purelineConnectionPreview", state, "-purelinePreviewMode", "remote",
                                "-AppleLanguages", hebrew ? "(he)" : "(en)", "-AppleLocale", hebrew ? "he_IL" : "en_US"]
         if largeText { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
         app.launch()
@@ -70,28 +70,24 @@ final class PurelineConnectionUITests: PurelineDevicePagesTestCase {
         defer { app.terminate() }
         open("pureline.device.settings", in: app)
         XCTAssertTrue(app.navigationBars["הגדרות החיבור"].waitForExistence(timeout: 5))
-        capture(app, "settings-server")
-        XCTAssertTrue(app.staticTexts["תעודת השרת"].exists)
+        capture(app, "settings")
+        XCTAssertTrue(app.staticTexts["תעודה"].exists)
         XCTAssertTrue(app.buttons["pureline.wg.import"].exists)
         for old in ["pureline.connection.toggle", "pureline.connection.advanced", "pureline.connection.local-settings", "pureline.wg.lab"] {
             XCTAssertFalse(app.buttons[old].exists, old)
         }
         XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "IPv")).firstMatch.exists)
-        let local = app.buttons["במכשיר הזה"].firstMatch
-        XCTAssertTrue(local.isEnabled)
-        local.tap()
-        XCTAssertTrue(app.buttons["pureline.wg.import"].waitForNonExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["במצב הזה חלק מהאפליקציות לא מסוננות."].exists)
-        capture(app, "settings-device")
+        // Pictures are always checked on the server, so the app never asks where.
+        XCTAssertFalse(app.staticTexts["איפה התמונות נבדקות"].exists)
+        XCTAssertFalse(app.buttons["במכשיר הזה"].exists)
     }
 
-    /// Changing the mode or the file ends the connection, so neither may be possible while filtering is on.
+    /// Replacing the file ends the connection, so it may not be possible while filtering is on.
     func testSettingsAreLockedWhileFilteringIsOn() {
         let app = launch("connected")
         defer { app.terminate() }
         open("pureline.device.settings", in: app)
         XCTAssertTrue(app.staticTexts["pureline.settings.locked"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["במכשיר הזה"].firstMatch.isEnabled)
         XCTAssertFalse(app.buttons["pureline.wg.import"].isEnabled)
         capture(app, "settings-locked")
     }
@@ -124,14 +120,14 @@ final class PurelineConnectionUITests: PurelineDevicePagesTestCase {
         XCTAssertTrue(stale.label.contains("לא התעדכנו"))
     }
 
-    func testLocalAppliedPolicyDoesNotClaimEveryPictureIsChecked() {
-        let app = launch("local-applied", mode: "local", largeText: true)
+    func testLargeTextKeepsHelpReadable() {
+        let app = launch("connected", largeText: true)
         defer { app.terminate() }
         open("pureline.device.diagnostics", in: app)
         capture(app, "help-large-text")
+        reach(app.staticTexts["pureline.help.limits"], in: app)
         open("pureline.help.technical", in: app)
-        let detail = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "לא מבטיח שכל תמונה")).firstMatch
-        reach(detail, in: app)
+        XCTAssertFalse(app.staticTexts["איפה התמונות נבדקות"].exists)
         capture(app, "technical-large-text")
     }
 }
@@ -172,27 +168,5 @@ final class PurelineUnfilteredAppsUITests: XCTestCase {
         waitForExpectations(timeout: 5)
         shot("unfiltered-chosen")
         app.terminate()
-    }
-}
-
-/// Needs the full application; the focused host has no on-device setup.
-final class PurelineFullAppConnectionUITests: PurelineDevicePagesTestCase {
-    func testHebrewLocalSetupExplainsCertificateAndVPNPrerequisites() throws {
-        let app = launch("disconnected", mode: "local")
-        defer { app.terminate() }
-        open("pureline.device.settings", in: app)
-        let setup = app.buttons["pureline.settings.local-setup"]
-        guard setup.waitForExistence(timeout: 5) else { throw XCTSkip("This assertion requires the full application host.") }
-        setup.tap()
-        XCTAssertTrue(app.navigationBars["הגדרת הסינון במכשיר"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["VPN לסינון במכשיר"].exists)
-        XCTAssertTrue(app.staticTexts["תעודה לסינון במכשיר"].exists)
-        XCTAssertFalse(app.buttons["pureline.local-setup.install"].isEnabled)
-        capture(app, "local-setup")
-        let distinction = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "זו תעודה אחרת מתעודת השרת")).firstMatch
-        reach(distinction, in: app)
-        let recheck = app.buttons["pureline.local-setup.recheck"]
-        reach(recheck, in: app)
-        XCTAssertFalse(recheck.isEnabled)
     }
 }

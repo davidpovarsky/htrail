@@ -33,13 +33,6 @@ final class PurelineVPNCoordinator: ObservableObject {
         true
         #endif
     }
-    static var supportsLocalFiltering: Bool {
-        #if PURELINE_REMOTE_BUILD
-        false
-        #else
-        true
-        #endif
-    }
 
     @Published private(set) var selectedMode: PurelineVPNMode
     @Published private(set) var system = PurelineVPNSystemState()
@@ -80,6 +73,7 @@ final class PurelineVPNCoordinator: ObservableObject {
     private var statisticsWatchdog: Task<Void, Never>?
     private var healthTask: Task<Void, Never>?
     private var minimumLocalHeartbeat: Date?
+    private var triedLeavingLocalMode = false
     private var localEvidence: PurelineFilteringState = .localPending(PurelineL10n.text("Waiting for the local extension's status."))
 
     init(backend: PurelineVPNManaging? = nil,
@@ -135,6 +129,23 @@ final class PurelineVPNCoordinator: ObservableObject {
         // Selecting a new mode first ends the old route. The central Connect
         // action then performs that mode's own setup/trust preflight.
         if shouldSwitch { requestDisconnect() }
+    }
+
+    /// Checking pictures on the device is not offered for now, so a device left
+    /// in that mode by an earlier version would have no way out. If it is still
+    /// filtering and there is no connection file, it is left alone: ending the
+    /// only filtering unasked would show pictures unchecked.
+    func leaveLocalMode() {
+        guard previewName == nil, selectedMode == .local, refreshedAt != nil,
+              intent == nil, !profileMutation else { return }
+        if system.status(.local).purelineActive {
+            // Once: a system that refuses to stop must not be asked in a loop.
+            guard remoteProfile != nil, !triedLeavingLocalMode else { return }
+            triedLeavingLocalMode = true
+            requestConnection(.remote)
+        } else {
+            select(.remote)
+        }
     }
 
     @discardableResult

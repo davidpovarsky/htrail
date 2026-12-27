@@ -13,7 +13,7 @@ public static class Preview
     {
         var folder = Directory.CreateDirectory(arguments.ElementAtOrDefault(1) ?? "preview").FullName;
         var app = new App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        var on = new State(true, Phase.On, true, false, "דנה", "high", false, null);
+        var on = new State(true, Phase.On, true, false, "דנה", "high", false, null, OffersApps: true);
         var states = new (string, State?)[]
         {
             ("setup", null), ("join", on with { Joined = false }), ("badcode", on with { Joined = false, Error = "join.badCode" }),

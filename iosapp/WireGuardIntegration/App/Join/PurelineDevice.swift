@@ -96,6 +96,8 @@ final class PurelineDevice {
     private(set) var certificateTrusted = false
     private(set) var busy = false
     private(set) var removedElsewhere = false
+    /// Whether the server has the list of apps that cannot be filtered. An older one does not, and then no screen should lead to it.
+    private(set) var offersApps = false
     var error: String?
 
     #if os(iOS)
@@ -308,9 +310,11 @@ final class PurelineDevice {
         if let previewApps { return previewApps }
         #endif
         guard let membership else { return nil }
-        do { return try await service().apps(token: membership.token) }
-        catch PurelineJoinService.Failure.removed { removed(token: membership.token) }
-        catch {}
+        do {
+            let list = try await service().apps(token: membership.token)
+            if self.membership?.token == membership.token { offersApps = true }
+            return list
+        } catch PurelineJoinService.Failure.removed { removed(token: membership.token) } catch {}
         return nil
     }
 
@@ -402,6 +406,7 @@ final class PurelineDevice {
             try self.store.save(nil)
             self.membership = nil
             self.certificateTrusted = false
+            self.offersApps = false
         }
     }
 
@@ -419,6 +424,7 @@ final class PurelineDevice {
         lastLevelRead = now()
         do {
             let device = try await service().device(token: current.token)
+            if !offersApps, device.access == .high { _ = await apps() }
             guard membership?.token == current.token, device != current.device else { return }
             membership?.device = device
             try store.save(membership)
@@ -469,6 +475,7 @@ final class PurelineDevice {
             .init(id: "telegram", name: ["he": "טלגרם", "en": "Telegram"], choice: "block", managed: false),
             .init(id: "maccabi", name: ["he": "מכבי", "en": "Maccabi"], choice: "open", managed: true),
         ])
+        offersApps = previewApps != nil
         lastLevelRead = .distantFuture
     }
     #endif

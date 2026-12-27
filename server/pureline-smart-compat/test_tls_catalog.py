@@ -317,6 +317,46 @@ class AppChoices(unittest.TestCase):
             self.assertEqual(self.tls.decision(ctx, host), "inspect")
             self.tls.cache.clear()
 
+    def test_gemini_backend_blocks_override_learning_on_this_device_only(self):
+        for parent in ("googleapis.com", "clients6.google.com"):
+            for label in ("robinfrontend-pa", "proactivebackend-pa"):
+                host = label + "." + parent
+                self.tls.observe(host, [IP])
+                self.a.client.pureline_app_choices = {"gemini": "block"}
+                self.a.client.sni = host
+                data = types.SimpleNamespace(conn=self.a.client, context=self.a)
+                self.tls.successful_inspection(data)
+                for i in range(5):
+                    self.a.client.id = str(i)
+                    self.assertFalse(self.tls.failure(data, tc.DISCONNECT), host)
+                self.assertEqual(self.reject_twice(self.a, host), [False, False], host)
+                self.assertEqual(self.tls.decision(self.a, host), "inspect")
+                self.assertEqual(self.reject_twice(self.b, host), [False, True])
+                self.a.client.pureline_app_choices = {}
+                self.a.client.pureline_block_undecided = True
+                self.assertEqual(self.reject_twice(self.a, host), [False, False])
+                self.a.client.pureline_app_choices = {"gemini": "open"}
+                self.assertEqual(self.tls.decision(self.a, host), "inspect")
+                self.tls.successful_inspection(data)
+                for i in range(5):
+                    self.a.client.id = str(i)
+                    self.assertEqual(self.tls.failure(data, tc.DISCONNECT), i == 4)
+                self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+                for choices in ({}, {"gemini": "block"}):
+                    self.a.client.pureline_app_choices = choices
+                    self.assertEqual(self.tls.decision(self.a, host), "inspect")
+                    self.assertEqual(self.tls.decision(self.b, host), "adaptive_opaque")
+
+    def test_gemini_block_does_not_capture_shared_google_services(self):
+        self.a.client.pureline_block_undecided = True
+        self.a.client.pureline_app_choices = {"gemini": "block"}
+        for host in ("accounts.google.com", "oauth2.googleapis.com", "oauthaccountmanager.googleapis.com",
+                     "content-push.googleapis.com", "push.clients6.google.com", "play.google.com",
+                     "other-pa.googleapis.com", "other-pa.clients6.google.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque")
+
     def test_device_identifiers_belong_to_one_app_per_platform(self):
         for platform in ("android", "ios"):
             with self.subTest(platform=platform):
@@ -432,6 +472,48 @@ class AppChoices(unittest.TestCase):
             self.tls.observe("imap.gmail.com", [OTHER])
             self.assertEqual(len(self.tls.mail_history), 1)
             self.assertFalse(self.tls.stream_allowed(self.a, "mail"))
+
+    def test_mail_overflow_is_address_specific_and_recovers(self):
+        from unittest.mock import patch
+        now = 0
+        self.tls.clock = lambda: now
+        self.a.client.pureline_app_choices = {"gmail": "block", "fastmail": "open"}
+        self.a.server.address = (IP, 993)
+        with patch.object(tc, "MAX_MAIL_HISTORY", 1):
+            self.tls.observe("imap.fastmail.com", [IP])
+            now = 100
+            self.tls.observe("imap.gmail.com", [OTHER])
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "pass")
+            now += tc.OBSERVED_TTL + 1
+            self.tls.observe("imap.fastmail.com", [OTHER])
+            self.a.server.address = (OTHER, 993)
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+            now = tc.MAIL_HISTORY_TTL + 1
+            self.tls.observe("imap.fastmail.com", [OTHER])
+            self.assertFalse(self.tls.mail_overflow)
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+            now += tc.OBSERVED_TTL + 1
+            self.tls.observe("imap.fastmail.com", [OTHER])
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "pass")
+
+    def test_full_mail_overflow_expires_without_affecting_known_addresses(self):
+        from unittest.mock import patch
+        now = 0
+        self.tls.clock = lambda: now
+        self.a.client.pureline_app_choices = {"gmail": "block", "fastmail": "open"}
+        with patch.multiple(tc, MAX_MAIL_HISTORY=1, MAX_MAIL_OVERFLOW=1, MAIL_OVERFLOW_BUCKETS=1):
+            self.tls.observe("imap.fastmail.com", [IP, OTHER])
+            self.tls.observe("imap.gmail.com", [BAD])
+            self.tls.observe("imap.fastmail.com", [BAD])
+            for ip, expected in ((IP, "pass"), (OTHER, "pass"), (BAD, "deny")):
+                self.a.server.address = (ip, 993)
+                self.assertEqual(self.tls.stream_decision(self.a, "mail"), expected)
+            now = tc.OBSERVED_TTL + 1
+            self.tls.observe("imap.fastmail.com", [BAD])
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+            now += tc.MAIL_HISTORY_TTL + 1
+            self.tls.observe("imap.fastmail.com", [BAD])
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "pass")
 
     def test_block_overrides_promotions_and_never_trains_the_cache(self):
         host = "i.instagram.com"

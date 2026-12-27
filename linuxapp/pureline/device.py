@@ -24,6 +24,7 @@ class State:
     busy: bool = False
     error: str | None = None
     locked: bool = False
+    offers_apps: bool = False  # the server has the list of apps that cannot be filtered; an older one does not
 
 
 class Device:
@@ -33,7 +34,7 @@ class Device:
         self.guard = guard
         self.gate = threading.Lock()  # one operation at a time; the regular check never waits for it
         self.member = None
-        self.removed = self.failed = self.answered = self.busy = False
+        self.removed = self.failed = self.answered = self.busy = self.offers_apps = False
         self.silent, self.level_read = 0, float("-inf")
         self.error = None
         try:
@@ -96,7 +97,7 @@ class Device:
             locked, error = True, self.error or problem.key
         return State(member is not None, self.network.exists(), phase,
                      member is not None and self.certificates.trusted(member.certificate), self.removed,
-                     member.person if member else "", member.level if member else "", self.busy, error, locked)
+                     member.person if member else "", member.level if member else "", self.busy, error, locked, self.offers_apps)
 
     def _needs_unlocked(self):
         state = self.guard("state")
@@ -145,7 +146,7 @@ class Device:
                         pass
                 raise Problem("join.rejected") if isinstance(error, Cancelled) else error
             self.member, self.removed, self.failed = member, False, False
-            self.level_read = time.monotonic()
+            self.level_read = float("-inf")  # the next check asks at once whether the server has the list of apps
         self._work(work)
 
     def trust(self):
@@ -218,7 +219,7 @@ class Device:
             self.network.remove()
             self.certificates.remove(self.member.certificate)
             self.vault.save(None)
-            self.member, self.removed, self.failed = None, False, False
+            self.member, self.removed, self.failed, self.offers_apps = None, False, False, False
         self._work(work)
 
     def refresh(self):
@@ -247,6 +248,11 @@ class Device:
         except Problem as problem:  # offline: the last known level stays on screen
             self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
             return
+        if level == "high" and not self.offers_apps:
+            try:
+                self._read_apps(member)
+            except Problem:  # an older server, or offline: asked again next time
+                pass
         new = replace(member, person=person, level=level)
         if new != member and not self.guard("state")["locked"] and self.vault.load() == member:
             self.member = new
@@ -257,10 +263,16 @@ class Device:
         with self.gate:
             try:
                 self._needs_unlocked()
-                return self._ask(self.member, "apps") if self.member else None
+                return self._read_apps(self.member) if self.member else None
             except Problem as problem:
                 self.removed = self.removed or problem.key == "join.removed"
                 return None
+
+    def _read_apps(self, member):
+        """Only while the gate is held."""
+        found = self._ask(member, "apps")
+        self.offers_apps = True
+        return found
 
     def choose(self, app, choice):
         """(the list as it is now or None, whether the choice was kept)."""

@@ -25,7 +25,7 @@ class UnfilteredAppsTest {
         val list = AppList(listOf(instagram, app("facebook", "פייסבוק", "Facebook"), app("whatsapp", "וואטסאפ", "WhatsApp", "open"),
             app("telegram", "טלגרם", "Telegram", "block"), app("maccabi", "מכבי", "Maccabi", "open", true)), true)
         val decided = mutableListOf<Pair<String, Decision>>()
-        val on = State(joined = true, phase = Phase.On, trusted = true, person = "דנה", level = "high")
+        val on = State(joined = true, phase = Phase.On, trusted = true, person = "דנה", level = "high", offersApps = true)
         rule.setContent {
             Home(on, Actions(apps = { emptyList() }, unfiltered = { list }, installed = { it intersect setOf("here") },
                 decide = { app, decision -> decided += app.id to decision; list.copy(apps = list.apps.map { if (it.id == app.id) it.copy(choice = "block") else it }) to true }), false)

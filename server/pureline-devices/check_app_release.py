@@ -7,13 +7,14 @@ from http.client import HTTPConnection, HTTPSConnection, HTTPException
 from pathlib import Path
 
 
-def proxy_ready(*, require_tables=True):
+def proxy_ready(*, require_tables=True, choices_only=False):
     """An older proxy can be healthy while ignoring every app choice."""
     nonce = secrets.token_hex(16)
     try:
         manifest = json.loads(Path(__file__).with_name("runtime-manifest.json").read_text())["identity"]
         with closing(HTTPConnection("127.0.0.1", 18530, timeout=3)) as proxy:
-            proxy.request("GET", "http://192.0.2.2/.well-known/pureline/health?nonce=" + nonce)
+            url = "http://192.0.2.2/.well-known/pureline/health?nonce=" + nonce
+            proxy.request("GET", url + ("&choices=1" if choices_only else ""))
             reply = proxy.getresponse()
             if reply.status != 200:
                 return False

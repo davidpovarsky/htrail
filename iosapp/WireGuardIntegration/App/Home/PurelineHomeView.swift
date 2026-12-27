@@ -8,9 +8,7 @@ struct PurelineHomeView<Settings: View>: View {
     @ObservedObject private var coordinator: PurelineVPNCoordinator
     @State private var household: PurelineHousehold?
     private let device = PurelineDevice.shared
-    private let onLocalConnect: (() -> Void)?
     private let onDisconnect: (() -> Void)?
-    private let localPreflightBusy: Bool
     private let offersDemo: Bool
     private let tools: AnyView?
     private let settings: () -> Settings
@@ -22,14 +20,11 @@ struct PurelineHomeView<Settings: View>: View {
     @State private var newName = ""
 
     init(coordinator: PurelineVPNCoordinator, household: PurelineHousehold?,
-         onLocalConnect: (() -> Void)? = nil, onDisconnect: (() -> Void)? = nil,
-         localPreflightBusy: Bool = false, offersDemo: Bool = false, tools: AnyView? = nil,
+         onDisconnect: (() -> Void)? = nil, offersDemo: Bool = false, tools: AnyView? = nil,
          @ViewBuilder settings: @escaping () -> Settings) {
         self.coordinator = coordinator
         _household = State(initialValue: household)
-        self.onLocalConnect = onLocalConnect
         self.onDisconnect = onDisconnect
-        self.localPreflightBusy = localPreflightBusy
         self.offersDemo = offersDemo
         self.tools = tools
         self.settings = settings
@@ -185,8 +180,7 @@ struct PurelineHomeView<Settings: View>: View {
         case .member(let id):
             if let household { PurelineMemberView(household: household, memberID: id) }
         case .thisDevice, nil:
-            PurelineDeviceView(coordinator: coordinator, onLocalConnect: onLocalConnect,
-                               onDisconnect: onDisconnect, localPreflightBusy: localPreflightBusy, tools: tools,
+            PurelineDeviceView(coordinator: coordinator, onDisconnect: onDisconnect, tools: tools,
                                settings: settings)
         }
     }

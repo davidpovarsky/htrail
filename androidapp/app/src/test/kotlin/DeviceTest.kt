@@ -352,6 +352,9 @@ class DeviceTest {
         assertNull(device.unfiltered())
         device.join(server.codes[0], "Phone")
         certificates.known += PEM
+        assertFalse(device.state.value.offersApps) // the screen shows the row only after the server really gave the list
+        device.refresh()
+        assertTrue(device.state.value.offersApps)
         val list = device.unfiltered()!!
         assertTrue(list.blocked && list.apps.size > 50 && list.apps.none { it.choice != null || it.managed }) // a new phone starts with them blocked
         fun choice(of: AppList?) = of!!.apps.single { it.id == "whatsapp" }.choice

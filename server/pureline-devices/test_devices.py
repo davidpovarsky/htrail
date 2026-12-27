@@ -136,6 +136,37 @@ class RegistryTest(Case):
             Registry(self.db)
         self.assertEqual(upgraded.read("SELECT name FROM sqlite_master WHERE name='device_app_choices'"), [])
 
+    def test_replacement_invalidates_both_versions_and_keeps_last_good_choices(self):
+        device = self.join(app_choices=True)
+        replacement = self.db.with_name("restored.sqlite3")
+        replacement.write_bytes(self.db.read_bytes())
+        self.r.set_device_choice(device["device"], "signal", "open")
+        restored = Registry(replacement)
+        restored.set_device_choice(device["device"], "signal", "block")
+        levels = Levels(self.db)
+        self.addCleanup(lambda: levels.db.close())
+        levels.refresh()
+        self.assertEqual(levels.choices[device["address"]], {"signal": "open"})
+        # The replacement has the same device ID, owner counter and initial data_version.
+        replacement.replace(self.db)
+        self.assertEqual(levels.refresh(), {device["address"]})
+        self.assertEqual(levels.choices[device["address"]], {"signal": "block"})
+        self.db.replace(replacement)
+        with self.assertRaises(OSError):
+            levels.refresh()
+        self.db.write_bytes(b"invalid registry")
+        with self.assertRaises(sqlite3.Error):
+            levels.refresh()
+        self.assertEqual(levels.choices[device["address"]], {"signal": "block"})
+        self.assertEqual(levels.undecided[device["address"]], "block")
+        restored.set_person_choice(self.person, "signal", "open")
+        replacement.replace(self.db)
+        self.assertEqual(levels.refresh(), {device["address"]})
+        self.assertEqual(levels.choices[device["address"]], {"signal": "open"})
+        self.r.set_person_choice(self.person, "signal", None)
+        self.assertEqual(levels.refresh(), {device["address"]})
+        self.assertEqual(levels.choices[device["address"]], {"signal": "block"})
+
     def test_blocked_start_survives_read_failure_and_restart(self):
         a = self.join(app_choices=True)
         b = self.join(app_choices=False)
@@ -346,6 +377,17 @@ class ServiceTest(Case):
         self.ready.return_value = True
         self.assertEqual(self.call("POST", "/v1/enroll", body)[0], 200)
         self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("block",)])
+
+    def test_app_operations_request_only_choice_readiness(self):
+        self.ready.side_effect = lambda *, choices_only=False: choices_only
+        status, joined = self.call("POST", "/v1/enroll", {**self.body(), "app_choices": True})
+        self.assertEqual(status, 200)
+        token = joined["token"]
+        self.assertEqual(self.call("PUT", "/v1/apps/telegram", {"choice": "block"}, token)[0], 200)
+        status, settings = self.call("GET", "/v1/apps", token=token)
+        self.assertEqual(status, 200)
+        self.assertEqual(next(a["choice"] for a in settings["apps"] if a["id"] == "telegram"), "block")
+        self.assertEqual(self.ready.call_count, 3)
 
     def test_failed_tunnel_leaves_no_device(self):
         self.tunnel.broken = True

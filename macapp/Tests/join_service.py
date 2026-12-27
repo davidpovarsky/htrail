@@ -14,7 +14,7 @@ from registry import Registry
 import service
 from service import Devices, handler_for
 
-service.proxy_ready = lambda: True  # there is no filter here, so nothing to ask whether it obeys the choices
+service.proxy_ready = lambda **_: True  # there is no filter here, so nothing to ask whether it obeys the choices
 
 
 class NoTunnel:

@@ -141,7 +141,7 @@ class HomeWindow(Adw.ApplicationWindow):
             known = state.level if state.level in ("high", "none", "blocked") else "unknown"
             row.add_suffix(Gtk.Label(label=level_name(state.level), valign=Gtk.Align.CENTER, css_classes=["pl-level", known]))
             group.add(row)
-        if state.level == "high" and not state.removed and not state.locked:  # at the other levels nothing or everything passes
+        if state.offers_apps and state.level == "high" and not state.removed and not state.locked:  # at the other levels nothing or everything passes
             apps = Adw.ActionRow(title=text("apps.title"), activatable=True)
             apps.add_suffix(Gtk.Image(icon_name="go-next-symbolic", accessible_role=Gtk.AccessibleRole.PRESENTATION))
             apps.connect("activated", lambda _: self.pages.push(AppsPage(self.actions)))

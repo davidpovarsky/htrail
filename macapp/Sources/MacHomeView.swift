@@ -105,7 +105,7 @@ struct MacHomeView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("pureline.mac.person")
         }
-        if device.device?.access == .high, !device.removedElsewhere, !device.locked {
+        if device.offersApps, device.device?.access == .high, !device.removedElsewhere, !device.locked {
             Button { openWindow(id: "apps") } label: {
                 HStack {
                     Text(PurelineJoinL10n.text("apps.title")).font(.headline)

@@ -246,6 +246,8 @@ struct JoinTests {
         let profile = try PurelineWGProfile.parse(PurelineJoinService.profile(Self.joined, privateKey: Self.key))
         #expect(profile.endpoint == "192.0.2.1:51821")
         #expect(profile.routesIPv6)
+        // A home network of 10.0.0.x must not take the name lookups away from the filter.
+        #expect(profile.tunnel.peers[0].allowedIPs.contains { $0.stringRepresentation == "10.0.0.53/32" })
     }
 
     @Test(arguments: [nil, "", "http://example.com", "ftp://example.com", "https://"])
@@ -378,7 +380,9 @@ struct RealServiceTests {
         #expect(device.error == PurelineJoinService.Failure.badCode.errorDescription)
 
         // A new device starts with the apps that cannot be filtered blocked, until somebody chooses.
+        #expect(!device.offersApps)  // the window shows the row only after the server really gave the list
         let list = try #require(await device.apps())
+        #expect(device.offersApps)
         #expect(list.undecided == "block" && list.apps.count > 50 && list.apps.allSatisfy { $0.choice == nil && !$0.managed })
         for choice in ["open", "block"] {
             let (now, kept) = await device.choose(choice, app: "whatsapp")
@@ -387,7 +391,7 @@ struct RealServiceTests {
         #expect(await !device.choose("open", app: "no-such-app").kept)
 
         await device.leave()
-        #expect(device.error == nil && device.membership == nil && memory.value == nil)
+        #expect(device.error == nil && device.membership == nil && memory.value == nil && !device.offersApps)
         #expect(vpn.removed)  // or the window keeps the dead connection and has no place for a new code
         #expect(await device.apps() == nil)
     }

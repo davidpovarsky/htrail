@@ -112,6 +112,8 @@ struct PurelineJoinService {
         _ = try await send("DELETE", "v1/device", token: token)
     }
 
+    /// The name server also gets a route of its own: on a home network of 10.0.0.x the nearer route would send
+    /// every name lookup to the home router, and nothing would open.
     static func profile(_ joined: Joined, privateKey: String) -> String {
         """
         [Interface]
@@ -121,7 +123,7 @@ struct PurelineJoinService {
         MTU = 1280
         [Peer]
         PublicKey = \(joined.server_public_key)
-        AllowedIPs = \(joined.allowed_ips.joined(separator: ", "))
+        AllowedIPs = \((joined.allowed_ips + [joined.dns + "/32"]).joined(separator: ", "))
         Endpoint = \(joined.endpoint)
         PersistentKeepalive = 25
         """

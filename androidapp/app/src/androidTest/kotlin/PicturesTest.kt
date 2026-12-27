@@ -25,7 +25,7 @@ class PicturesTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun all() {
-        val on = State(joined = true, phase = Phase.On, trusted = true, person = "דנה", level = "high")
+        val on = State(joined = true, phase = Phase.On, trusted = true, person = "דנה", level = "high", offersApps = true)
         val apps = Apps(rule.activity).all()
         assertTrue(apps.isNotEmpty() && apps.none { it.id == "com.android.chrome" || it.id == rule.activity.packageName })
         val states = mapOf(
