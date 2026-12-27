@@ -320,3 +320,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
   only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
 - **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
   rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
+
+## 2026-12-27 — Preserve image evidence while reducing repeated work (not live)
+
+- Reuse only exact inputs within a single frame. A body covering the whole frame can use the same successful
+  NudeNet detector boxes. The original adapter still produces distinct IDs and coordinates. Keep the original
+  decoded pixels through rewrite and the same dimensions, resampling, normalization and precision for all models.
+- Keep the fixed single-crop FP32 export by default. Test copies can select per-picture batching or FP16.
+  Both changed scores locally, even though no action changed on the small experimental sample.
+- Rejected stopping after the first blocking reason because later evidence and errors would disappear.
+  Smaller detector resolutions can move boxes. Cross-picture model batches can delay a request behind another
+  picture and complicate cancellation. Leave wake and idle settings alone until measured on a separate T4.

@@ -1,9 +1,12 @@
 """Build the calibrated SigLIP 2 pipeline with complementary person/face detection and policy."""
+from functools import partial
+
 from runtime_contract import RUNTIME, prepare_runtime
 
 prepare_runtime()
 
 from local_image_filter.runtime import container
+from downstream import exact_inputs
 from downstream.animation_pipeline import AnimationInspectingPipeline
 from downstream.siglip2_model import (
     CalibratedSigLIP2Policy,
@@ -41,10 +44,15 @@ def build_verified_runtime(settings):
         base_margin=float(mc_cfg.get("minimum_margin", 0.002)),
         temperature=float(mc_cfg.get("temperature", 100.0)),
     )
+    exact_inputs.install(runtime.pipeline)
+    batch = runtime.manifest.model("mobileCLIP2").get("batchCrops", False)
     processing = settings.section("processing")
     runtime.pipeline = SVGInspectingPipeline(
         AnimationInspectingPipeline(
-            StrongBlurPipeline(runtime.pipeline, processing.get("blur_radius", 32.0)),
+            StrongBlurPipeline(
+                runtime.pipeline, processing.get("blur_radius", 32.0),
+                analyze_with_image=partial(exact_inputs.analyze_with_image, batch=batch),
+            ),
             maximum_bytes=int(settings.section("proxy").get("max_body_bytes", 4_194_304)),
             maximum_seconds=float(settings.section("proxy").get("request_timeout_seconds", 18)),
         )

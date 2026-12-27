@@ -4,6 +4,27 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Reuse exact image work and isolate SigLIP speed experiments (not live)
+
+Area covers `server/pureline-siglip2/` and `server/pureline-image-speed/downstream/strong_blur.py`.
+
+- **Was** — A blur or replacement decoded the same image twice. Each detector made extra RGB copies.
+  NudeNet could inspect the full frame again as a body crop. The SigLIP export only accepted one crop.
+- **Changed** — Reuse the decoded frame for output and successful full-frame NudeNet boxes for identical
+  crops within that frame. Build the same detector tensors with fewer copies. Keep the original single-crop FP32
+  graph by default. Separate test builds can batch all crops of one picture or use FP16. A comparison tool
+  checks two named test copies against the same picture manifest and estimates the cost before any calls.
+- **Why** — Extra crops account for most of the measured increase. Batching and FP16 changed scores in
+  local trials, so both require an explicit test build and switch. Include the selected files in the engine
+  fingerprint to isolate remembered answers. Ignore experimental build directories in Git.
+- **Must not break** — Keep crop order, all body and helper scores including `womanBefore` and `nude`,
+  distinct per-crop detections, the original policy, failure handling, replacement bytes and the CUDA lock.
+  Never share frame data between requests or let an experiment replace the default artifacts.
+- **Tests** — `test_exact_inputs.py` compares pinned tensors, rewrite reuse, crop evidence, failure and cache paths,
+  packaging and fingerprints. `test_batch.py` checks alignment, isolation, invalid outputs, copy removal and
+  export selection. `test_compare_test_copies.py` checks input identity, test-only names, mock transport and
+  detection of score, evidence and action changes. Existing SigLIP, fast decode and blur tests also apply.
+
 ## 2026-12-27: A photo inside an SVG file could be shown without being judged (NOT live)
 
 Area: `server/pureline-siglip2/downstream/svg_worker.py`.
