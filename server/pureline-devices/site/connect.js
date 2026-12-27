@@ -30,6 +30,7 @@ function complain(reason) {
     $("title").textContent = "חיבור ל-Pureline";
     $("choose").hidden = true;
     $("again").hidden = false;
+    $("again").focus();
   }
 }
 
@@ -44,6 +45,7 @@ async function connect(person) {
     $("ready").hidden = false;
     $("code").textContent = code.slice(0, 5) + " " + code.slice(5);
     $("open").href = "pureline://join?code=" + code;
+    $("open").focus();
     location.href = $("open").href;
   } catch (problem) {
     complain(problem.message);
@@ -55,7 +57,9 @@ async function connect(person) {
 function add(person) {
   const item = document.createElement("button");
   item.className = "button soft";
-  item.textContent = person.name;
+  const name = document.createElement("bdi");
+  name.textContent = person.name;
+  item.append(name);
   item.addEventListener("click", () => connect(() => person.id));
   $("people").append(item);
 }
@@ -82,5 +86,6 @@ $("new").addEventListener("submit", event => {
   } catch (problem) {
     complain(problem.message);
     $("again").hidden = false;
+    $("again").focus();
   }
 })();

@@ -4,6 +4,18 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A late answer cannot show one person's code under another's name (NOT live)
+
+Area: `server/pureline-devices/site/`, `server/pureline-devices/check_site.cjs`.
+
+- **Was:** the website checked only that some window was open. After moving quickly from one person to another, the first person's code could appear under
+  the second one's name. Any new device counted as success, long names widened the page, and the removal window started on the confirm button.
+- **Changed:** every window has its own mark, and an answer for an earlier window changes nothing. Success is shown only when this very code was used: the
+  server lists a non-secret `ref` for each open code. Names wrap and keep their own direction. Removal starts on "Cancel".
+- **Why:** a review before release. A wrong code joins a child's device with another person's level.
+- **Must not break:** check the mark after every wait, also on failure and before touching buttons.
+- **Tests:** `node check_site.cjs` with `PLAYWRIGHT` set. Six deliberate faults were each caught.
+
 ## 2026-12-27: Reserve device workers and bound sign-in waits (NOT live)
 
 - Slow visitors and callbacks could tie up unbounded join threads. The listener caps workers before dispatch, keeps four slots for complete device requests and gives each incoming request ten seconds from acceptance.

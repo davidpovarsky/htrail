@@ -14,7 +14,9 @@ const SIGNIN = {
   not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
-let people = [], waiting = null;
+let people = [], asked = 0;
+/* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
+let shown = null;
 
 class Problem extends Error {}
 
@@ -58,16 +60,35 @@ function button(name, text, action) {
   return item;
 }
 
+/* A name in the other direction must not reorder the sentence around it. */
+const apart = name => "\u2068" + name + "\u2069";
+
+function named(tag, name, text) {
+  const item = make(tag, name);
+  item.append(make("bdi", "", text));
+  return item;
+}
+
+function open(id) {
+  shown = {};
+  $(id).querySelectorAll("button").forEach(item => item.disabled = false);
+  $(id).showModal();
+}
+
+document.querySelectorAll("dialog").forEach(item => item.addEventListener("close", () => {
+  if (!document.querySelector("dialog[open]")) shown = null;
+}));
+
 function draw() {
   $("empty").hidden = people.length > 0;
   $("people").replaceChildren(...people.map(person => {
     const card = make("section", "person"), top = make("div", "top"), list = make("ul"), add = make("div", "add");
     const face = make("span", "face", [...person.name][0]);
     face.setAttribute("aria-hidden", "true");
-    top.append(face, make("h2", "", person.name),
+    top.append(face, named("h2", "", person.name),
       make("span", "level " + (person.level === "high" ? "high" : ""), LEVELS[person.level] || "רמה לא מוכרת"));
     for (const device of person.devices) {
-      const row = make("li"), about = make("div", "device", device.name);
+      const row = make("li"), about = named("div", "device", device.name);
       about.append(make("small", "", SYSTEMS[device.platform] || ""));
       const remove = button("plain danger", "הסרה", () => askRemoval(device));
       remove.setAttribute("aria-label", `הסרה של ${device.name}`);
@@ -82,10 +103,16 @@ function draw() {
   }));
 }
 
+async function refresh() {
+  const turn = ++asked, answer = await ask("GET", "");
+  if (turn !== asked) return;  // a newer list is on its way
+  people = answer.people;
+  draw();
+}
+
 async function load() {
   try {
-    people = (await ask("GET", "")).people;
-    draw();
+    await refresh();
     show("family");
   } catch (problem) {
     if (problem.message !== "signed_out") show("offline");
@@ -94,89 +121,93 @@ async function load() {
 
 /* Disables the button while its action runs, so a double press can't add twice. */
 async function busy(item, error, action) {
+  const mine = shown, current = () => mine === shown || !item.closest("dialog");
   item.disabled = true;
   complain(error);
   try { await action(); } catch (problem) {
-    if (problem.message !== "signed_out") complain(error, problem);
-  } finally { item.disabled = false; }
+    if (problem.message !== "signed_out" && current()) complain(error, problem);
+  } finally { if (current()) item.disabled = false; }
 }
 
 $("add-person").addEventListener("click", () => {
   complain("person-error");
   $("person-name").value = "";
-  $("person-dialog").showModal();
+  open("person-dialog");
 });
 $("person-dialog").querySelector("form").addEventListener("submit", event => {
   event.preventDefault();
   busy(event.submitter, "person-error", async () => {
+    const mine = shown;
     await ask("POST", "/people", {name: $("person-name").value.trim()});
-    $("person-dialog").close();
+    if (mine === shown) $("person-dialog").close();
     await load();
   });
 });
 
 function openDevice(person) {
-  $("device-title").textContent = `חיבור מכשיר של ${person.name}`;
-  $("device-dialog").showModal();
+  $("device-title").textContent = `חיבור מכשיר של ${apart(person.name)}`;
+  open("device-dialog");
   newCode(person);
 }
 
 function newCode(person) {
   const ready = $("device-ready"), again = $("new-code");
-  stopWaiting();
+  const mine = shown = {};
   ready.hidden = $("device-done").hidden = true;
   again.hidden = false;
   again.onclick = () => newCode(person);
   busy(again, "device-error", async () => {
-    const before = new Set(person.devices.map(d => d.id)), {code, expires} = await ask("POST", "/codes", {person: person.id});
-    if (!$("device-dialog").open) return;
+    let before = new Set(person.devices.map(d => d.id));
+    const {code, expires, ref} = await ask("POST", "/codes", {person: person.id});
+    // Another person's window, or a newer code, may be open by now.
+    if (mine !== shown) return;
     // After the # it stays in the browser and out of every server log.
     $("qr").replaceChildren(qrImage(location.origin + "/join#" + code, "קוד QR לחיבור המכשיר"));
     $("code").textContent = code.slice(0, 5) + " " + code.slice(5);
     $("here").href = "pureline://join?code=" + code;
     ready.hidden = false;
     again.hidden = true;
-    const mine = waiting = {}, soon = () => new Promise(done => setTimeout(done, 3000));
     (async () => {
-      while (waiting === mine) {
+      while (mine === shown) {
         const minutes = Math.ceil((expires * 1000 - Date.now()) / 60000);
-        if (minutes <= 0) {
-          ready.hidden = true;
-          again.hidden = false;
-          return;
-        }
+        if (minutes <= 0) break;
         $("left").textContent = minutes === 1 ? "הקוד תקף לעוד דקה." : `הקוד תקף לעוד ${minutes} דקות.`;
-        await soon();
-        if (waiting !== mine) return;
-        try { people = (await ask("GET", "")).people; } catch (problem) {
+        await new Promise(done => setTimeout(done, 3000));
+        if (mine !== shown) return;
+        try { await refresh(); } catch (problem) {
           if (problem.message === "signed_out") return;
           continue;  // a short loss of connection; the code is still good
         }
-        const now = people.find(p => p.id === person.id), added = now?.devices.find(d => !before.has(d.id));
-        if (added && waiting === mine) {
-          draw();
-          ready.hidden = true;
-          $("device-done").textContent = `${added.name} מחובר.`;
-          $("device-done").hidden = false;
-          return;
+        if (mine !== shown) return;
+        const now = people.find(p => p.id === person.id), added = now?.devices.filter(d => !before.has(d.id)) ?? [];
+        // A device may also have joined with an earlier code. Only this code's own end counts.
+        if (now?.codes.includes(ref)) {
+          before = new Set(now.devices.map(d => d.id));
+          continue;
         }
+        if (!added.length) break;
+        ready.hidden = true;
+        $("device-done").textContent = added.length === 1 ? `${apart(added[0].name)} מחובר.` : "המכשיר מחובר.";
+        $("device-done").hidden = false;
+        return;
       }
+      if (mine !== shown) return;
+      ready.hidden = true;
+      again.hidden = false;
     })();
   });
 }
 
-function stopWaiting() { waiting = null; }
-$("device-dialog").addEventListener("close", stopWaiting);
-
 function askRemoval(device) {
   complain("remove-error");
-  $("remove-title").textContent = `להסיר את ${device.name}?`;
+  $("remove-title").textContent = `להסיר את ${apart(device.name)}?`;
   $("remove-yes").onclick = event => busy(event.currentTarget, "remove-error", async () => {
+    const mine = shown;
     await ask("DELETE", "/devices/" + device.id);
-    $("remove-dialog").close();
+    if (mine === shown) $("remove-dialog").close();
     await load();
   });
-  $("remove-dialog").showModal();
+  open("remove-dialog");
 }
 
 document.querySelectorAll("[data-close]").forEach(item => item.addEventListener("click", () => item.closest("dialog").close()));
