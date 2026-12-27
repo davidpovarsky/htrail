@@ -4,7 +4,7 @@ public enum Phase { Off, Connecting, Checking, On, Unconfirmed, Failed }
 
 /// <summary>What the window needs to know. It crosses the pipe, so it holds no keys or tokens.</summary>
 public sealed record State(bool Joined, Phase Phase, bool Trusted, bool Removed, string Person, string Level, bool Busy, string? Error,
-    bool Locked = false, string Version = "");
+    bool Locked = false, string Version = "", bool OffersApps = false);
 
 /// <summary>The answer about the apps that cannot be filtered. List is null when it could not be read; Problem is an entry in Texts.</summary>
 public sealed record AppsAnswer(AppList? List, string? Problem = null);
@@ -32,9 +32,10 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     Membership? member = vault.Load();
     CodeLock? held = vault.LoadLock();
     bool removed, busy, answered;
+    bool offersApps;  // the server has the list of apps that cannot be filtered; an older one does not
     int silent;
     string? error;
-    DateTime levelRead = DateTime.MinValue;
+    DateTime levelRead = DateTime.MinValue, appsAsked = DateTime.MinValue;
 
     public State State
     {
@@ -49,7 +50,7 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
                 _ => Phase.Off,
             };
             return new(current != null, phase, current != null && certificates.Trusted(current.Certificate), removed,
-                current?.Person ?? "", current?.Level ?? "", busy, error, Locked, Update.Current.ToString(3));
+                current?.Person ?? "", current?.Level ?? "", busy, error, Locked, Update.Current.ToString(3), offersApps);
         }
     }
 
@@ -92,7 +93,7 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
             var value = new Membership(joined.Token, joined.Certificate, person, level);
             vault.Save(value);
             member = value;
-            (removed, levelRead) = (false, DateTime.UtcNow);
+            (removed, levelRead, appsAsked) = (false, DateTime.UtcNow, DateTime.MinValue);
         }
         catch
         {
@@ -131,13 +132,18 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         certificates.Remove(member.Certificate);
         vault.Save(null);
         vault.SaveLock(null);
-        (member, held, removed) = (null, null, false);
+        (member, held, removed, offersApps) = (null, null, false, false);
     });
 
     public async Task<AppsAnswer> Apps()
     {
         if (member is not { } current) return new(null, "apps.failed");
-        try { return new(await service().Apps(current.Token)); }
+        try
+        {
+            var list = await service().Apps(current.Token);
+            if (member?.Token == current.Token) offersApps = true;
+            return new(list);
+        }
         catch (PurelineException) { return new(null, "apps.failed"); }
     }
 
@@ -170,17 +176,22 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         {
             removed = report.Removed;
             if (!removed) Learn(current, report.Person, report.Level);
-            return;
         }
-        if (DateTime.UtcNow - levelRead < TimeSpan.FromSeconds(30)) return;
-        levelRead = DateTime.UtcNow;
-        try
+        else if (DateTime.UtcNow - levelRead >= TimeSpan.FromSeconds(30))
         {
-            var (person, level) = await service().Read(current.Token);
-            removed = false;
-            Learn(current, person, level);
+            levelRead = DateTime.UtcNow;
+            try
+            {
+                var (person, level) = await service().Read(current.Token);
+                removed = false;
+                Learn(current, person, level);
+            }
+            catch (PurelineException refused) { removed |= refused.Key == "join.removed"; }  // offline: keep the last known level
         }
-        catch (PurelineException refused) { removed |= refused.Key == "join.removed"; }  // offline: keep the last known level
+        // Asked apart from the level, because a level reported from outside the tunnel says nothing about the list.
+        if (offersApps || removed || member is not { Level: "high" } || DateTime.UtcNow - appsAsked < TimeSpan.FromSeconds(30)) return;
+        appsAsked = DateTime.UtcNow;
+        await Apps();
     }
 
     void Learn(Membership current, string person, string level)

@@ -28,6 +28,8 @@ Area: `linuxapp/`, `windowsapp/`, `androidapp/`, `macapp/`, `iosapp/WireGuardInt
   iPhone and iPad can now join with a code, which the list needs. The Mac's join code moved to `App/Join/` and serves all three. An imported connection
   file keeps working and is replaced only after a question. Leaving on Apple devices now also removes the VPN profile.
 - **Why:** owner request, with one design and each system's own controls.
+  The row appears only after the server gave the list, so an app may come out before its server. Each app asks at the first check after joining,
+  and then every 30 seconds until it gets the list.
 - **Must not break:** while locked, the choice is refused by the background service (Windows) and by `Device` (Android), not only hidden. After saving, the
   list is always read again, because saving closes the device's connections and the answer can get lost. Only an app that shows this list may send
   `app_choices`, or its person cannot open anything.

@@ -27,6 +27,8 @@ data class State(
     val open: Set<String> = emptySet(),
     /** The screen check is running, so a chosen app may be opened. */
     val checking: Boolean = false,
+    /** The server has the list of apps that cannot be filtered; an older one does not. */
+    val offersApps: Boolean = false,
 )
 
 data class Membership(
@@ -67,6 +69,7 @@ class Device(
     private var problem: Problem? = null
     private var levelRead = 0L
     private var checking = false
+    @Volatile private var offersApps = false
     private var open = emptySet<String>()
     private val shown = MutableStateFlow(State())
     val state: StateFlow<State> = shown
@@ -86,7 +89,7 @@ class Device(
             trusted = member != null && certificates.trusted(member.certificate),
             removed = removed, person = member?.person.orEmpty(), level = member?.level.orEmpty(), busy = busy, problem = problem,
             leftover = saved.oldCertificate?.let(certificates::trusted) == true,
-            locked = locked, chosen = saved.chosen, open = if (tunnel.up) open else emptySet(), checking = checking,
+            locked = locked, chosen = saved.chosen, open = if (tunnel.up) open else emptySet(), checking = checking, offersApps = offersApps,
         )
     }
 
@@ -112,7 +115,7 @@ class Device(
             throw error
         }
         removed = false
-        levelRead = now()
+        levelRead = 0 // the next check asks at once whether the server has the list of apps
         connect()
     }
 
@@ -149,6 +152,7 @@ class Device(
         }
         save(Saved(null, member.certificate.takeIf(certificates::trusted), chosen = saved.chosen))
         removed = false
+        offersApps = false
         failed = false
     }
 
@@ -177,7 +181,9 @@ class Device(
     /** The apps that cannot be filtered, or null when the list cannot be read now. */
     suspend fun unfiltered(): AppList? = withContext(Dispatchers.IO) {
         val member = saved.member ?: return@withContext null
-        try { service().apps(member.token) } catch (_: PurelineException) { null }
+        try {
+            service().apps(member.token).also { if (saved.member?.token == member.token) offersApps = true }
+        } catch (_: PurelineException) { null }
     }
 
     /**
@@ -235,6 +241,7 @@ class Device(
             try {
                 val (person, level) = service().read(current.token)
                 removed = false
+                if (level == "high" && !offersApps) unfiltered()
                 gate.withLock {
                     val latest = saved.member
                     if (latest?.token == current.token && (person != latest.person || level != latest.level))

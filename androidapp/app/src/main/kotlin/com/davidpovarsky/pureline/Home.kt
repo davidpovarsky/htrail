@@ -123,7 +123,7 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
         }
     }
     Spacer(Modifier.height(16.dp))
-    if (!state.removed && !state.locked && state.level !in listOf("none", "blocked")) {
+    if (state.offersApps && !state.removed && !state.locked && state.level !in listOf("none", "blocked")) {
         Surface({ question = "unfiltered" }, Modifier.fillMaxWidth().testTag("unfiltered"), !state.busy, RoundedCornerShape(16.dp), MaterialTheme.colorScheme.surfaceContainer) {
             Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.unfiltered_title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)

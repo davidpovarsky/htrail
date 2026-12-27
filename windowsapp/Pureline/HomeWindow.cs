@@ -83,8 +83,8 @@ public sealed class HomeWindow : Window
         StateShown?.Invoke(state is { Joined: true } ? Sentence.For(state) : new(state == null ? (installed ? "service" : "setup") : "join", Mark.Plus));
     }
 
-    /// <summary>At the other levels nothing or everything passes, and a locked PC is not changed.</summary>
-    static bool ChoosesApps(State state) => state is { Removed: false, Locked: false } && state.Level is not ("none" or "blocked");
+    /// <summary>An older server has no list. At the other levels nothing or everything passes, and a locked PC is not changed.</summary>
+    static bool ChoosesApps(State state) => state is { OffersApps: true, Removed: false, Locked: false } && state.Level is not ("none" or "blocked");
 
     Button AppsRow()
     {

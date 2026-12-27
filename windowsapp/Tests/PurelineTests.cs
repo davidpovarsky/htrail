@@ -205,6 +205,9 @@ public class DeviceTests
         var device = New(server.Url);
         Assert.Equal("apps.failed", (await device.Apps()).Problem);
         await device.Join(server.Codes[0], "PC");
+        Assert.False(device.State.OffersApps);  // the window shows the row only after the server really gave the list
+        await device.Refresh();
+        Assert.True(device.State.OffersApps);
         var list = (await device.Apps()).List!;
         Assert.Equal("block", list.Undecided);  // a new PC starts with them blocked
         Assert.True(list.Apps.Length > 50 && list.Apps.All(a => a.Choice == null && !a.Managed && a.Names["he"] != ""));

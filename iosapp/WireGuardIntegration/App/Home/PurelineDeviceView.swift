@@ -128,12 +128,12 @@ struct PurelineDeviceView<Settings: View>: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("pureline.device.person")
-                if person.access == .high, !device.removedElsewhere {
+                if device.offersApps, person.access == .high, !device.removedElsewhere {
                     NavigationLink(PurelineJoinL10n.text("apps.title")) { PurelineUnfilteredAppsView(device: device) }
                         .accessibilityIdentifier("pureline.device.apps")
                 }
             } footer: {
-                if person.access == .high { Text(PurelineJoinL10n.text("apps.note")) }
+                if device.offersApps, person.access == .high { Text(PurelineJoinL10n.text("apps.note")) }
             }
         }
     }

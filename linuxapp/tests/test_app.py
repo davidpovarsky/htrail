@@ -3,6 +3,7 @@
 The network, the keyring and the certificate store are stand-ins; the join service is the real one, on loopback.
 """
 import json
+from dataclasses import replace
 import subprocess
 import sys
 import time
@@ -236,6 +237,8 @@ def test_a_blocked_or_removed_computer_still_hears_about_it(server):
             if said[0] == "removed":
                 raise Problem("join.removed")
             return "דנה", said[0]
+
+        def apps(self, *_, **way): raise Problem("join.unreachable")
     device.service = Service
     device.turn_on()
     assert vault.value.server == "203.0.113.9"
@@ -248,10 +251,25 @@ def test_a_blocked_or_removed_computer_still_hears_about_it(server):
     assert device.state().removed and asked == ["203.0.113.9"] * 3
 
 
+class Older:
+    """The join service of a server from before the list of apps."""
+    def __init__(self, real): self.real = real
+
+    def __getattr__(self, name): return getattr(self.real, name)
+
+    def apps(self, *_, **way): raise Problem("join.rejected")
+
+
 def test_choosing_for_apps_that_cannot_be_filtered(server):
     device, network, *_ = make(server)
     assert device.apps() is None  # nobody joined yet
     device.join(server["codes"][0], "x")
+    real, device.service = device.service, lambda: Older(real())
+    device.refresh()
+    assert device.member.level == "high" and not device.state().offers_apps  # no row that leads to an error
+    device.service, device.level_read = real, float("-inf")
+    device.refresh()
+    assert device.state().offers_apps
     found = device.apps()
     assert found.blocked and len(found.apps) > 50 and not any(a.choice or a.managed for a in found.apps)
     device.network.now = "running"  # asked beside the tunnel, or through it where that is the only way
@@ -338,7 +356,7 @@ def texts_in(widget):
 
 CASES = {
     "join": State(), "join-error": State(error="join.badCode"), "off": State(True, True, trusted=True, person="דנה", level="high"),
-    "on": State(True, True, "on", True, person="דנה", level="high"),
+    "on": State(True, True, "on", True, person="דנה", level="high", offers_apps=True),
     "approval": State(True, True, "on", False, person="דנה", level="high"),
     "unfiltered": State(True, True, "on", True, person="אבא", level="none"),
     "blocked": State(True, True, "on", True, person="יוסי", level="blocked"),
@@ -485,6 +503,6 @@ def GLib_string(value):
 
 def test_the_way_to_the_list_exists_only_where_choices_matter(window):
     window.actions = Asked()
-    for name, there in (("on", True), ("off", True), ("unfiltered", False), ("blocked", False), ("removed", False)):
-        window.show(CASES[name])
+    for name, there in (("on", True), ("off", True), ("unfiltered", False), ("blocked", False), ("removed", False), ("older", False)):
+        window.show(CASES["off"] if name == "older" else replace(CASES[name], offers_apps=True))
         assert (sentence.text("apps.title") in texts_in(window.body)) == there, name
