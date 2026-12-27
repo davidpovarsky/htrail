@@ -4,6 +4,13 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Pureline image policy accuracy review
+
+- The five engine presets were liable to be mistaken for the three draft app levels. Recorded the distinction and
+  rejected two margin changes after a missed woman and an additional wrong block on separate checks.
+- Keep strict, its group safeguard and the current nudity margins unchanged. Low and medium still require owner
+  definitions and separate validation. No runtime setting or app behavior changed.
+
 ## 2026-12-27: One script opens the app choices and closes them again (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.

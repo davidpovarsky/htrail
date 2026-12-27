@@ -302,5 +302,17 @@ Append-only. Major product and architecture choices, with the alternatives that 
   runtime manifest and a working choice reader. A healthy v16 proxy alone cannot enforce these settings.
 - Exclude shared sign-in endpoints even when an app has no other eligible host. For mail, remember old addresses
   only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
+
+## 2026-12-27 — Keep strict after the Pureline image accuracy review
+
+- The five presets change leads for evidence of a woman. Medium and light also omit the v13 group safeguard.
+  None tests clothing coverage. In a blind sample the medium preset hid all 14 clearly modest cases and missed
+  two of ten cases meeting the proposed clothing rule. Keep the app's low and medium unavailable pending a decision.
+- Rejected raising the strict upper-body margin from 0.006 to 0.011. It spared two clean pictures in the first
+  two rounds and one in round 3, but it newly missed a woman in a group in the separate calibration corpus.
+- Rejected lowering the unassisted nudity lead from 0.030 to 0.026. It caught three more nudity cases in round 3,
+  but newly hid a clean compressed frame. Test additional art and low-resolution examples before changing the rule.
+- Removing the v13 group safeguard alone would let through three women in crowds and one nudity case.
+  Preserve that protection while testing ways to reduce false blocks on men-only groups.
 - **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
   rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
