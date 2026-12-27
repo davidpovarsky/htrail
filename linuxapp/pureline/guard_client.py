@@ -2,6 +2,7 @@
 import json
 import socket
 import struct
+import time
 
 from . import Problem
 
@@ -21,7 +22,16 @@ def ask(action, **values):
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as link:
             link.settimeout(1 if action == "state" else 20)
-            link.connect(SOCKET)
+            # A full Unix socket queue reports EAGAIN immediately, even with a timeout.
+            deadline = time.monotonic() + 1
+            while True:
+                try:
+                    link.connect(SOCKET)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.01)
             if peer_uid(link) != 0:
                 raise Problem("error.system")
             link.sendall(packet)

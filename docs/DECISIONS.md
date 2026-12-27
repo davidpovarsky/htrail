@@ -409,3 +409,18 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - RPM checks the saved lock even if the service is down. While locked a systemd generator makes the guard a normal
   boot dependency and refuses manual stop. A root-only copy lets NetworkManager restore edits and deletions.
   We leave systemctl's own messages and root's configuration alone. A disable or mask can take effect after unlocking.
+
+## 2026-12-27: Recovery of the Linux filtering lock
+
+- Keep two checksummed, root-only copies. A damaged token could otherwise get a genuine 401 for the wrong
+  membership. Either file protects startup and uninstall. If neither can be read, keep the socket answering
+  and require administrator repair. An old lock can check the code and account without a connection profile.
+- The code can start the return even if the original login vanished halfway through locking. On a full disk
+  the guard can remember the receipt in memory until the receiving login confirms the save. A verified removal
+  releases the lock even if saving the cleanup record has to wait for the space it frees.
+- Count the wait on the Linux boot clock, including sleep. A reboot counts from the new boot. The old date
+  cannot prove how much time passed, so migration can repeat one wait at the current penalty, at most an hour.
+- **Rejected** treating a parse error as permission to unlock, dropping membership before the keyring saves
+  it, and capping a moving wall-clock deadline on every request. Moving the clock could still skip the wait
+  or renew it forever. A fixed pool of socket readers could all be occupied by silent callers, so wait for
+  readable packets together and keep changes to the lock serial.

@@ -3,6 +3,7 @@
 # The container has a network of its own, so its full tunnel never touches this computer.
 # Usage: run_system.sh PACKAGE.rpm    (a join code on standard input adds the live check; use </dev/null without one)
 set -eu
+engine=${ENGINE:-podman}
 package=$(realpath "$1")
 here=$(cd "$(dirname "$0")" && pwd)
 if [ "$#" -eq 1 ]; then
@@ -21,26 +22,39 @@ if [ "$#" -eq 1 ]; then
 fi
 read -r CODE || CODE=
 box=pureline-lock-$2-$$
-trap 'podman rm -f -t 0 "$box" >/dev/null 2>&1' EXIT
+trap '"$engine" rm -f "$box" >/dev/null 2>&1' EXIT
 trap 'exit 1' INT TERM
 network=--network=none
 if [ -n "$CODE" ]; then network=--dns=none; fi
-podman run -d --name "$box" --systemd=always --privileged "$network" "${IMAGE:-pureline-test}" /usr/sbin/init >/dev/null
-inside() { podman exec -i "$box" "$@"; }
-podman cp "$package" "$box:/root/"
-podman cp "$here/check_system.py" "$box:/root/"
+init=--systemd=always
+if [ "${engine##*/}" = docker ]; then
+    # Allow replies beside the tunnel on a multihomed Fedora network.
+    init="--tmpfs /run --tmpfs /tmp -e container=docker --sysctl net.ipv4.conf.default.rp_filter=2"
+fi
+"$engine" run -d --name "$box" $init --privileged "$network" "${IMAGE:-pureline-test}" /usr/sbin/init >/dev/null
+inside() { "$engine" exec -i "$box" "$@"; }
+"$engine" cp "$package" "$box:/root/"
+"$engine" cp "$here/check_system.py" "$box:/root/"
 if [ "$2" = lock ]; then
-    inside mkdir /root/next
-    for part in pureline data pureline.spec build_rpm.sh; do
-        podman cp "$here/../$part" "$box:/root/next/"
-    done
+    # Build the original package unmodified. The supplied RPM is the upgrade.
+    git -C "$here/../.." archive 6c54c8894ffe4d784af77510f179c40b9aea7a88:linuxapp | inside tar -x -C /root
+    inside sh -ec 'mkdir /root/upgrade; mv /root/pureline-*.rpm /root/upgrade/
+      sh /root/build_rpm.sh /root/first; mv /root/first/noarch/*.rpm /root/'
 fi
 # Names as on an ordinary Fedora: systemd-resolved, which first knows only the container's own name server.
 inside env PART="$2" sh -eu -c '
+  timeout 30 sh -c "until test -S /run/systemd/private; do sleep 0.1; done"
   mkdir -p /etc/systemd/resolved.conf.d
   printf "[Resolve]\nDNS=169.254.1.1\n" > /etc/systemd/resolved.conf.d/box.conf
   systemctl restart systemd-resolved
-  ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+  if test -f /.dockerenv; then
+      # Docker bind mounts resolv.conf. Use the same resolver without replacing the mount.
+      cat /run/systemd/resolve/stub-resolv.conf > /etc/resolv.conf
+      mkdir -p /etc/NetworkManager/conf.d
+      printf "[main]\ndns=systemd-resolved\n" > /etc/NetworkManager/conf.d/test.conf
+  else
+      ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+  fi
   systemctl start NetworkManager polkit
   if test "$PART" = lock || test "$PART" = admin; then
       useradd -m child
@@ -52,10 +66,6 @@ inside env PART="$2" sh -eu -c '
   fi
   dnf -y -q --disablerepo=\* install /root/pureline-*.rpm  # refuses when the system lacks something the package needs
   systemctl is-enabled --quiet pureline-guard
-  if test -d /root/next; then
-      sed -i "s/^Release:.*/Release: 999/" /root/next/pureline.spec
-      sh /root/next/build_rpm.sh /root/upgrade
-  fi
   pkaction --action-id com.davidpovarsky.pureline.certificate --verbose | grep -q "implicit active: *auth_admin$"
   desktop-file-validate /usr/share/applications/com.davidpovarsky.Pureline.desktop'
 code=0

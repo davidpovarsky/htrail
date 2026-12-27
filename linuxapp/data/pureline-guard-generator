@@ -1,7 +1,7 @@
 #!/bin/sh
 # A locked guard is a dependency of the normal boot target, even on a headless computer.
 set -eu
-test -f /var/lib/pureline/lock || exit 0
+test -f /var/lib/pureline/lock || test -f /var/lib/pureline/lock.bak || exit 0
 early=$2
 unit=pureline-guard.service
 mkdir -p "$early/multi-user.target.wants"

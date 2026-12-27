@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-if not Path("/run/.containerenv").exists():
+if not (Path("/run/.containerenv").exists() or Path("/.dockerenv").exists()):
     sys.exit("Only inside the throwaway container.")
 sys.path.insert(0, "/usr/share/pureline")
 from pureline import Problem, health, network, sentence
@@ -230,13 +230,6 @@ PY
 def lock_checks(device):
     level, seen = Path("/tmp/level"), Path("/tmp/seen")
     saved = Path("/var/lib/pureline/lock")
-    pem = device.member.certificate
-    def locked():
-        return ask("state")["locked"]
-
-    def restart():
-        subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=TERM", "pureline-guard"], check=True)
-
     level.write_text("high")
     try:
         ask("lock", code="1234", token="i" * 43, server=device.member.server)
@@ -245,11 +238,38 @@ def lock_checks(device):
     else:
         check("unknown_token_refused", False)
     device.lock("1234")
-    check("locked", not device.error and locked(), device.error)
-    if not saved.exists():
-        print(run("journalctl", "-u", "pureline-guard", "-n", "10", "--no-pager"), file=sys.stderr)
-        return
-    check("guard_has_membership", device.member is None and device.state().person == "Test" and device.state().level == "high")
+    check("first_lock", not device.error and ask("state") is True and Keyring().load() == device.member
+          and "profile" not in json.loads(saved.read_text()), device.error)
+    for count in range(1, 6):
+        device.unlock("bad")
+        check(f"wrong_{count}", device.error == "lock.wrong")
+    subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "upgrade",
+                    next(Path("/root/upgrade").glob("*.rpm"))], check=True)
+    # The first app still speaks the old protocol. Open the upgraded app in this keyring session.
+    subprocess.run([sys.executable, "-B", __file__, "migrated"], check=True)
+
+
+def migrated_lock():
+    level, seen = Path("/tmp/level"), Path("/tmp/seen")
+    saved = Path("/var/lib/pureline/lock")
+    pem = Keyring().load().certificate
+
+    def locked():
+        return ask("state")["locked"]
+
+    def restart():
+        subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=TERM", "pureline-guard"], check=True)
+
+    check("upgrade_keeps_lock", eventually(locked, 10) and json.loads(saved.read_text())["wrong"] == 5)
+    device = Device(network.Network(), Certificates(command=(HELPER,)), Keyring(), JoinService, health.ready)
+    record = json.loads(saved.read_text())
+    check("migration", record["profile"] and record["owner"] == os.getuid() and not record["pending"]
+          and Keyring().load() is None)
+    device.unlock("1234")
+    check("upgrade_keeps_wait", device.error == "lock.wait")
+    # The first lock saved no name or level. The first HTTPS check supplies both.
+    check("guard_has_membership", device.member is None and eventually(
+        lambda: device.state().person == "Test" and device.state().level == "high", 10))
     other = run(sys.executable, "-B", "-c", """
 import sys
 sys.path.insert(0, "/usr/share/pureline")
@@ -291,19 +311,18 @@ print("stopped")
 """)
     check("child_stopped", "stopped" == child.strip(), child)
     check("back_up", eventually(lambda: device.network.state() == "running"))
+    backup = saved.with_suffix(".bak")
+    check("private_backup", backup.read_bytes() == saved.read_bytes() and backup.stat().st_mode & 0o777 == 0o600)
+    saved.unlink()
+    subprocess.run(["systemctl", "daemon-reload"], check=True)
+    check("backup_protects_startup", run("systemctl", "is-enabled", "pureline-guard").strip() == "generated")
     refused = subprocess.run(["rpm", "-e", "pureline"], capture_output=True, text=True)
     check("uninstall_refused", refused.returncode != 0 and "Unlock Pureline" in refused.stderr and "הנעילה" in refused.stderr
           and locked() and device.network.exists() and device.certificates.trusted(pem))
     refused = subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "remove", "pureline"], capture_output=True)
     check("dnf_refused", run("rpm", "-q", "pureline").startswith("pureline-") and locked(), refused.returncode)
-    device.unlock("bad")
-    check("wrong", device.error == "lock.wrong")
-    subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "upgrade",
-                    next(Path("/root/upgrade/noarch").glob("*.rpm"))], check=True)
-    check("upgrade_keeps_lock", eventually(locked, 10) and json.loads(saved.read_text())["wrong"] == 1 and Keyring().load() is None)
-    for count in range(2, 6):
-        device.unlock("bad")
-        check(f"wrong_{count}", device.error == "lock.wrong")
+    restart()
+    check("backup_repairs_lock", eventually(lambda: saved.exists() and locked(), 10))
     # Hold the guard still long enough to observe the removal before it can repair it.
     subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=STOP", "pureline-guard"], check=True)
     try:
@@ -318,7 +337,7 @@ print("stopped")
         expected = "handshake" if value == "wrong" else value
         check("asked_" + value, eventually(lambda: seen.read_text() == expected, 15))
         if value == "removed":
-            check("account_opens", eventually(lambda: not locked()) and not saved.exists())
+            check("account_opens", eventually(lambda: not locked()) and not saved.exists() and not backup.exists())
             break
         time.sleep(8.5 if value == "timeout" else 0.3)
         device.unlock("1234")
@@ -503,8 +522,10 @@ def live(code):
 
 if __name__ == "__main__":
     try:
-        make_certificates()
-        if sys.argv[1:] == ["basic"]:
+        if sys.argv[1:] == ["migrated"]:
+            migrated_lock()
+        elif sys.argv[1:] == ["basic"]:
+            make_certificates()
             app_opens()
             certificate_store()
             tunnel_without_server()
@@ -513,6 +534,7 @@ if __name__ == "__main__":
             network.Network().install(Joined("10.64.0.9", "t", "10.0.0.53", "192.0.2.1:51822",
                                              new_keys()[1], "", ("0.0.0.0/0", "::/0")), private)
         else:
+            make_certificates()
             tunnel_with_a_server_here()
             if code := os.environ.get("CODE"):
                 live(code)

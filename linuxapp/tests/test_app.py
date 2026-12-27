@@ -2,12 +2,15 @@
 
 The network, the keyring and the certificate store are stand-ins; the join service is the real one, on loopback.
 """
+import errno
 import json
+import socket
 import subprocess
 import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 
@@ -15,7 +18,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "linuxapp"))
-from pureline import Cancelled, Problem, guard, health, sentence
+from pureline import Cancelled, Problem, guard, guard_client, health, sentence
 from pureline.certificate import Certificates
 from pureline.device import Device, State
 from pureline.join import App, AppList, Joined, JoinService, clean_code, clean_name, new_keys
@@ -287,9 +290,150 @@ def test_guard_checks_for_itself(keeper, monkeypatch):
     assert not keeper.path.exists()
 
 
+@pytest.mark.parametrize("damage", [None, "{", "{}", "token"])
+def test_surviving_lock_copy(keeper, damage, monkeypatch):
+    keeper.request("lock", "1234", "t" * 43)
+    keeper.request("cleared")
+    if damage is None:
+        keeper.path.unlink()
+    elif damage == "token":
+        keeper.path.write_text(keeper.path.read_text().replace("t" * 43, "x" * 43))
+    else:
+        keeper.path.write_text(damage)
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    assert keeper.request("state")["locked"]
+    assert keeper.held["token"] == "t" * 43 and not keeper.held["pending"]
+    assert keeper.path.exists()
+    monkeypatch.setattr(guard, "membership", lambda *_: None)
+    keeper.check_account()
+    assert not reopen(keeper.network, keeper.certificates, keeper.path).request("state")["locked"]
+
+
+def test_no_readable_lock_requires_repair(keeper):
+    keeper.path.write_bytes(b"\xff")
+    keeper.path.with_suffix(".bak").write_text('["checksum"]')
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    keeper.network.stop()
+    keeper.network.activate = keeper.network.start
+    keeper.keep_on()
+    assert keeper.network.state() == "running"
+    keeper.check_account()
+    assert keeper.request("state")["locked"]
+    for action in ("unlock", "lock", "saved", "cancel"):
+        with pytest.raises(Problem):
+            keeper.request(action, "1234", "t" * 43)
+    assert keeper.path.read_bytes() == b"\xff"
+
+
+@pytest.mark.parametrize("removed", [False, True])
+def test_first_lock_without_profile(keeper, monkeypatch, removed):
+    keeper.request("lock", "1234", "t" * 43)
+    old = {k: keeper.held[k] for k in ("salt", "digest", "wrong", "until", "token", "server", "certificate")}
+    keeper.path.with_suffix(".bak").unlink(missing_ok=True)
+    keeper.path.write_text(json.dumps(old))
+    def missing():
+        raise Problem("lock.notReady")
+    keeper.network.profile = missing
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    keeper.keep_on()
+    assert keeper.request("state")["locked"]
+    if removed:
+        monkeypatch.setattr(guard, "membership", lambda *_: None)
+        keeper.check_account()
+        assert not keeper.request("state")["locked"]
+    else:
+        assert not unlocked(keeper, "1234", uid=1001)
+
+
+@pytest.mark.parametrize("removed", [False, True])
+def test_full_guard_disk(keeper, monkeypatch, removed):
+    keeper.request("lock", "1234", "t" * 43)
+    keeper.request("cleared")
+    write = guard.write
+    def full(path, value):
+        if value is not None:
+            raise OSError(errno.ENOSPC, "full")
+        write(path, value)
+    monkeypatch.setattr(guard, "write", full)
+    if removed:
+        monkeypatch.setattr(guard, "membership", lambda *_: None)
+        keeper.check_account()
+        assert keeper.request("state")["removed"]
+    else:
+        device, _, _, vault = make({}, guard_request=keeper.request)
+        device.unlock("1234")
+        assert device.member and device.member == vault.load()
+    assert not keeper.request("state")["locked"]
+    assert not reopen(keeper.network, keeper.certificates, keeper.path).request("state")["locked"]
+
+
+def test_pending_lock_opens_for_other_login(keeper):
+    keeper.request("lock", "1234", "t" * 43)
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    answer = keeper.request("unlock", "1234", uid=1001)
+    with pytest.raises(Problem, match="lock.held"):
+        keeper.request("saved", receipt=answer["receipt"])
+    assert not keeper.request("saved", receipt=answer["receipt"], uid=1001)["locked"]
+
+
+@pytest.mark.parametrize("jump", [-1, 1, "reboot"])
+def test_wait_ignores_clock_changes(keeper, monkeypatch, jump):
+    wall, elapsed = 10_000_000, 1000
+    monkeypatch.setattr(guard.time, "time", lambda: wall)
+    monkeypatch.setattr(guard.time, "clock_gettime", lambda clock: elapsed)
+    keeper.request("lock", "1234", "t" * 43)
+    for _ in range(5):
+        with pytest.raises(Problem, match="lock.wrong"):
+            keeper.request("unlock", "bad")
+    if jump == "reboot":
+        monkeypatch.setattr(guard, "BOOT", "next boot", raising=False)
+        elapsed = 3
+        keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+        elapsed = 59
+    else:
+        wall += jump * 30 * 86400
+        elapsed += 59
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    with pytest.raises(Problem, match="lock.wait"):
+        keeper.request("unlock", "1234")
+    elapsed += 1
+    assert not unlocked(keeper, "1234")
+
+
+def test_silent_connections_cannot_queue_ahead_of_code(keeper, monkeypatch):
+    keeper.request("lock", "1234", "t" * 43)
+    address = str(keeper.path.with_name("socket"))
+    monkeypatch.setattr(guard_client, "SOCKET", address)
+    monkeypatch.setattr(guard_client, "peer_uid", lambda link: 0)  # test service runs as the test user
+    with ExitStack() as stack:
+        def link():
+            return stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET))
+        listener = link()
+        listener.bind(address)
+        listener.listen(299)
+        # Fill even the kernel accept queue before starting the service.
+        for _ in range(300):
+            silent = link()
+            silent.setblocking(False)
+            silent.connect(address)
+        process = subprocess.Popen([sys.executable, "-B", "-c", """
+import socket, sys
+from pathlib import Path
+from pureline.guard import Guard, serve
+serve(Guard(None, None, Path(sys.argv[1])), socket.socket(fileno=int(sys.argv[2])))
+""", str(keeper.path), str(listener.fileno())], pass_fds=(listener.fileno(),), cwd=ROOT / "linuxapp")
+        try:
+            start = time.monotonic()
+            assert "receipt" in guard_client.ask("unlock", code="1234")
+            assert time.monotonic() - start < 2
+        finally:
+            process.terminate()
+            process.wait()
+
+
 def test_code_and_waiting(keeper, monkeypatch):
     now = 1000
-    monkeypatch.setattr(guard.time, "time", lambda: now)
+    monkeypatch.setattr(guard, "uptime", lambda: now)
     for code in ("123", "x" * 65, "😀" * 33):
         with pytest.raises(Problem, match="lock.short"):
             keeper.request("lock", code, "t" * 43)

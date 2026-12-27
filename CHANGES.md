@@ -4,6 +4,20 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Getting out of a Linux filtering lock after an interruption
+
+Area: `linuxapp/`.
+
+- **Was:** a damaged lock or missing connection could stop the guard before it answered. A full disk, an
+  interrupted keyring transfer, a corrected clock or silent callers could keep a family waiting indefinitely.
+- **Changed:** the guard checks two private copies, retries a missing profile and accepts the code from any
+  login during a transfer. A full guard disk allows the receipt in memory and cannot veto a verified removal.
+  Waits use time since boot. The socket reads ready callers together and limits how many silent ones it keeps.
+- **Must not break:** keep the membership until the receiving keyring confirms it. Keep the wait across a
+  restart, and protect startup and removal with either copy. Unreadable files require administrator repair.
+- **Tests:** `linuxapp/tests/test_app.py` covers all five failures. `linuxapp/tests/run_system.sh` now upgrades
+  the first lock from `6c54c88` with a wait in progress and checks recovery with only the second copy.
+
 ## 2026-12-27: One filtering lock for everyone on a Linux computer
 
 Area: `linuxapp/`.

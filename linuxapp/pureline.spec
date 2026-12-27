@@ -1,6 +1,6 @@
 Name:           pureline
 Version:        0.1.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Filters pictures on websites
 # Not published; the licence is the owner's to choose.
 License:        LicenseRef-Proprietary
@@ -44,7 +44,7 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications data/com.davidpo
 
 %post
 systemctl daemon-reload
-if [ -e /var/lib/pureline/lock ]; then
+if [ -e /var/lib/pureline/lock ] || [ -e /var/lib/pureline/lock.bak ]; then
     # A manual restart is refused while locked. Restart=always loads the upgraded code.
     systemctl kill --kill-whom=main --signal=TERM pureline-guard.service || systemctl start pureline-guard.service
 else
@@ -60,10 +60,10 @@ if [ $1 -eq 0 ]; then
         echo 'Unlock Pureline before uninstalling it.' >&2
         exit 1
     }
-    test ! -e /var/lib/pureline/lock || refuse
+    test ! -e /var/lib/pureline/lock && test ! -e /var/lib/pureline/lock.bak || refuse
     systemctl stop pureline-guard.service || exit 1
     # A lock could have been saved between the check and the stop.
-    if [ -e /var/lib/pureline/lock ]; then
+    if [ -e /var/lib/pureline/lock ] || [ -e /var/lib/pureline/lock.bak ]; then
         systemctl start pureline-guard.service
         refuse
     fi
