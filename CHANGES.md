@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep remote error text out of picture diagnostics (not live)
+
+- A failed picture reply could put arbitrary remote text, including private paths, into the relay log.
+- Record a fixed remote category in `modal_relay.py`. Keep validation failures distinct, retain timings and reject the failed picture as before.
+- `RelayPrivacy` in `test_cold_start.py` checks the rejected job and the emitted fields using a synthetic error.
+
 ## 2026-12-27 — Keep a single length rule on rewritten pictures (not live)
 
 - The HTTP adapter added Content-Length to chunked replacements. Readers could disagree about where the message ends.

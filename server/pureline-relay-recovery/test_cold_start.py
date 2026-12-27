@@ -17,6 +17,21 @@ def fake_verify(row, body, mime):
     return {"decision": {"action": "allow"}}
 
 
+class RelayPrivacy(unittest.TestCase):
+    def test_rejected_picture_does_not_log_remote_text(self):
+        marker = "synthetic.invalid/private-path"
+        row = {"ok": False, "error": marker}
+        batch = types.SimpleNamespace(running={}, remote=lambda items: {"backend": relay.BACKEND, "rows": [row]})
+        job = relay.Job(IMAGE, "image/png", time.time() + 5, time.monotonic(), relay.Future())
+        with mock.patch.object(relay, "emit") as emit:
+            relay.Batcher.dispatch(batch, 0, [job])
+        with self.assertRaises(ValueError):
+            job.future.result(timeout=0)
+        self.assertNotIn(marker, str(emit.call_args_list))
+        emit.assert_called_once_with("image_error", reason="ValueError", remote_reason="remote",
+                                     rpc_ms=mock.ANY, batch_size=1)
+
+
 class ColdStart(unittest.TestCase):
     def setUp(self):
         self.calls = []

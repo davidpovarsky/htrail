@@ -226,7 +226,7 @@ class Batcher:
                     emit("image_result",action=out["decision"]["action"],model_ms=model_ms,rpc_ms=rpc_ms,queue_ms=queue_ms,batch_size=len(eligible))
                 except Exception as e:
                     j.future.set_exception(ValueError("remote image failed"))
-                    emit("image_error",reason=type(e).__name__,remote_reason=row.get("error","validation") if isinstance(row,dict) and row.get("ok") is False else "validation",rpc_ms=rpc_ms,batch_size=len(eligible))
+                    emit("image_error",reason=type(e).__name__,remote_reason="remote" if isinstance(row,dict) and row.get("ok") is False else "validation",rpc_ms=rpc_ms,batch_size=len(eligible))
         except Exception as e:
             self.last_ok=float("-inf")  # Recheck readiness before the next image.
             emit("batch_error",reason=type(e).__name__,batch_size=len(eligible),rpc_ms=round((time.monotonic()-started)*1000,2))
