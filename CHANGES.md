@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — v23 is live: app video
+
+- **Was** v22-accounts. **Changed** v23-video serves since 19:42 UTC from `104912a`. The app video entries below that
+  say "NOT live" are live with it. The Caddy rollback fix and v24-family are not.
+- **Why** the owner approved it. It is meant to end the stalls on X, and it hides pictures v22 could return unchecked.
+- **Must not break** the next release starts from `104912a` and keeps the account options, `--signups invited` and
+  both databases. Read the gateway's `unsupported_` and `stopped_` counts before loosening what it refuses.
+
 ## 2026-12-27 — Assemble v24-family after v23-video (NOT live)
 
 - **Was** the switch fixture created a household with the candidate's schema and sign-in behavior.
