@@ -607,3 +607,22 @@ Append-only. Major product and architecture choices, with the alternatives that 
   A journal size limit controls retained space after resets. It cannot cap a live WAL.
   Below 700 MiB free, skip optional cache writes and continue reads. Sample on the worker at
   most once per minute. Reject synchronous disk checks per request or a disruptive full vacuum.
+
+## 2026-12-27 — Use the visible TLS name even when ECH is present (NOT live)
+
+This supersedes the ECH decision in the v21 review. Chrome, Cronet, Electron and WebView
+can send a dummy GREASE extension on an ordinary handshake. The proxy cannot reliably
+distinguish it from real ECH. Reject forcing inspection on every such connection because
+a listed app could keep failing after the device had already refused the certificate.
+
+Apply the existing rules to the visible outer name. Adaptive learning still requires
+that device's own refusal and a destination bound to that name by DNS. The extension
+grants no permission. Keep app blocks and deny rules. Reserve `cloudflare-ech.com` and
+names with a separate `ech` token, including numbered variants, so a shared cover cannot
+inherit permission from a company, catalogue or suffix. This naming convention can miss
+a provider using an unrelated name and can exclude an ordinary service with that token.
+
+On an unopened connection the proxy cannot verify the encrypted inner name or HTTP
+authority. A different HTTP Host header inside TLS presents the same limitation even
+without ECH. The DNS check limits the destination address but cannot distinguish sites
+served by that address.

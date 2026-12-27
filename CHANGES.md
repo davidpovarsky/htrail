@@ -4,6 +4,22 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Apply the outer name policy to TLS connections with ECH (NOT live)
+
+- **Was** the presence of ECH forced inspection even after a listed app refused the certificate.
+- **Changed** v21 uses the visible name with or without ECH. This supersedes the earlier inspection rule below.
+- **Why** ordinary clients can send a dummy GREASE extension that looks like real ECH.
+- **Must not break** keep per-device refusal learning, DNS binding, app blocks and deny rules.
+- **Tests** use a GREASE ClientHello before and after refusal, on another device and at an unrelated address.
+
+## 2026-12-27 — Exclude shared ECH cover names from approvals (NOT live)
+
+- **Was** an owner could approve `cloudflare-ech.com` as a company.
+- **Changed** reserve that domain and ECH-labelled names across approvals, family rules, suffixes and catalogue updates.
+- **Why** many unrelated sites may share one public cover name.
+- **Must not break** deny rules still win. Ordinary names such as `tech` remain eligible.
+- **Tests** check direct and inherited rules, subdomains, case, a final dot and the TLS routing hook.
+
 ## 2026-12-27 — Keep encrypted client names on the inspection path (NOT live)
 
 - **Was** an ECH outer name could reuse an opening for that name.
@@ -310,8 +326,6 @@ Area: `server/pureline-video/` and `server/pureline-video-apps/`.
 - Tests include `e2e_check.py` (recovery), `test_gateway.py` (delayed tail), and `test_blank.py` (H.265
   multi-slice motion and size failure). No change to models, levels, cover appearance or the default whole-video rule.
 
-## 2026-12-27: Never read a video header by halves (NOT live, prepared as 20261227-v20-gateway)
-
 ## 2026-12-27: Never read a video header by halves (live since 2026-12-27, v20)
 
 Area: `server/pureline-video-apps/gateway.py`.
@@ -322,8 +336,6 @@ Area: `server/pureline-video-apps/gateway.py`.
 - **Must not break:** never go back to a single `content.read(n)`. It returns what has arrived, not `n` bytes.
 - **Tests:** `test_header_arriving_in_pieces_still_hides` fails on the old code.
 
-## 2026-12-27: Activation moves the join service too (NOT live, prepared as 20261227-v20-gateway)
-
 ## 2026-12-27: Activation moves the join service too (live since 2026-12-27, v20)
 
 Area: `server/pureline-smart-compat/activate_smart_compat.py`.
@@ -331,7 +343,7 @@ Area: `server/pureline-smart-compat/activate_smart_compat.py`.
 - **Was:** activating v19 left the join service on v18. It works only beside a proxy of its own release, so new devices
   could not join and the app choices were closed until it was moved by hand.
 - **Changed:** `20261227-v20-gateway` introduced moving enrollment with the proxy using `open_choices.py`.
-  `20261227-v21-refused` replaces that mechanism with explicit local and public 401 checks and a saved
+  `20261227-v21-refused` (NOT live) replaces that mechanism with explicit local and public 401 checks and a saved
   rollback unit matching the v20 proxy, even when the original join unit still pointed to v19.
 - **Why:** the join service requires the same manifest as the proxy to expose app choices.
 - **Must not break:** validate the proxy before switching enrollment. Close choices and pause enrollment

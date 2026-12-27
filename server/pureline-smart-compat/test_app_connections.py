@@ -67,8 +67,10 @@ class Connections(unittest.TestCase):
         self.enterContext(patch.object(network_policy.ctx, "options", opts, create=True))
         device_addon.ctx.master.addons["nextlayer"] = NextLayer()
         device_addon.ctx.master.event_loop = SimpleNamespace(time=lambda: 0)
-        host = "appstoreconnect.apple.com"
-        self.network.tls_compat.observe(host, ["8.8.8.8"])
+        listed = ("appstoreconnect.apple.com", "cdn.workos.com", "proactivebackend-pa.googleapis.com")
+        shared = ("cloudflare-ech.com", "ech.provider.example")
+        for name in listed:
+            self.assertTrue(self.network.tls_compat.observe(name, ["8.8.8.8"]))
 
         def route(name, source="10.0.0.2", target="8.8.8.8", *, ech=False, udp=False):
             client = connection.Client(peername=(source, 1234), sockname=("127.0.0.1", 443),
@@ -91,7 +93,7 @@ class Connections(unittest.TestCase):
                     peer.do_handshake()
                 data = peer.bio_read(16384)
                 if ech:
-                    # Append an opaque ECH extension to the real outer ClientHello.
+                    # Model GREASE with an opaque ECH extension on a real ClientHello.
                     raw = bytearray(data)
                     offset = 43 + 1 + raw[43]
                     offset += 2 + int.from_bytes(raw[offset:offset + 2])
@@ -102,11 +104,13 @@ class Connections(unittest.TestCase):
                         length = int.from_bytes(raw[pos:pos + size]) + len(extension)
                         raw[pos:pos + size] = length.to_bytes(size)
                     data = bytes(raw) + extension
+                    hello = NextLayer._get_client_hello(context, data)
+                    self.assertIn((0xfe0d, outer), hello.extensions)
             layer = SimpleNamespace(context=context, layer=None, data_client=lambda: data, data_server=lambda: b"")
             self.network.next_layer(layer)
             return layer.layer
 
-        inspected = route(host)
+        inspected = route(listed[0])
         self.assertIsInstance(inspected, ServerTLSLayer)
         context = inspected.context
         context.client.alpn = b"h2"
@@ -116,17 +120,21 @@ class Connections(unittest.TestCase):
         self.network.next_layer(h2)
         from mitmproxy.proxy.layers.http import HttpLayer
         self.assertIsInstance(h2.layer, HttpLayer)
-        context = route(host).context
-        context.client.sni = host
-        self.assertTrue(self.network.tls_compat.failure(SimpleNamespace(conn=context.client, context=context), "unknown_ca"))
-        for name in (None, "unknown.example", "music.apple.com", host):
+        for name in shared + listed:
+            first = route(name, ech=True)
+            self.assertIsInstance(first, ServerTLSLayer)
+            first.context.client.sni = name
+            refusal = SimpleNamespace(conn=first.context.client, context=first.context)
+            self.assertEqual(self.network.tls_compat.failure(refusal, "unknown_ca"), name in listed)
+        for name in (None, "unknown.example", "music.apple.com", *shared, *listed):
             with self.subTest(name=name):
                 for sni in (name, name.upper() + "." if name else None):
-                    self.assertIsInstance(route(sni), network_policy.TCPLayer if name == host else ServerTLSLayer)
-                    self.assertIsInstance(route(sni, source="10.0.0.3"), ServerTLSLayer)
-                    self.assertIsInstance(route(sni, target="1.1.1.1"), ServerTLSLayer)
+                    for ech in (False, True):
+                        expected = network_policy.TCPLayer if name in listed else ServerTLSLayer
+                        self.assertIsInstance(route(sni, ech=ech), expected)
+                        self.assertIsInstance(route(sni, source="10.0.0.3", ech=ech), ServerTLSLayer)
+                        self.assertIsInstance(route(sni, target="1.1.1.1", ech=ech), ServerTLSLayer)
                     self.assertIsInstance(route(sni, udp=True), network_policy.RefuseQuicLayer)
-                    self.assertIsInstance(route(sni, ech=True), (ServerTLSLayer, network_policy.DeniedStreamLayer))
 
     def test_only_drained_certificate_flight_counts_as_one_silent_refusal(self):
         key, leaf = certs.create_ca("Test", "Local", 2048)

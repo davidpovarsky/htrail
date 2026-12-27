@@ -79,11 +79,13 @@ STREAM_PORTS = {"raw": frozenset((80, 443, 5222)), "mail": frozenset((143, 465, 
 # Shared hosting: a suffix rule here would cover unrelated sites and images.
 SHARED_DOMAINS = frozenset((
     "akadns.net", "akamai.net", "akamaiedge.net", "akamaihd.net", "amazonaws.com",
-    "appspot.com", "azureedge.net", "azurefd.net", "cloudflare.com", "cloudfront.net",
+    "appspot.com", "azureedge.net", "azurefd.net", "cloudflare.com", "cloudflare-ech.com", "cloudfront.net",
     "edgekey.net", "fastly.net", "ggpht.com", "google.com", "googleapis.com",
     "googleusercontent.com", "googlevideo.com", "gstatic.com", "imgix.net",
     "trafficmanager.net", "windows.net", "co.uk", "com.au", "co.il", "co.jp", "com.br",
 ))
+# Reserve names like ech.provider.com and provider-ech.com, without matching "tech".
+PUBLIC_ECH = re.compile(r"(?:^|[.-])ech[0-9]*(?:[.-]|$)")
 
 # ChatGPT file uploads rotate names even between retries.
 ADAPTIVE_FAMILIES = frozenset({"oaiusercontent.com"})
@@ -182,6 +184,12 @@ class Policy:
     def match(self, host):
         """Return the mode and the exact reviewed entry that won."""
         name = host_name(host)
+        mode, entry = self._match(name)
+        if mode in ("adaptive", "opaque") and PUBLIC_ECH.search(name):
+            return "inspect", None
+        return mode, entry
+
+    def _match(self, name):
         if name in self.rules:
             return self.rules[name], name
         label, _, parent = name.partition(".")
@@ -254,7 +262,7 @@ class Policy:
 
 
 def suffix_name(value):
-    if not value or host_name(value) != value or value in SHARED_DOMAINS:
+    if not value or host_name(value) != value or value in SHARED_DOMAINS or PUBLIC_ECH.search(value):
         raise ValueError("reviewed non-shared domain suffix required")
     return value
 
@@ -477,6 +485,8 @@ def media_host(host):
 
 
 def exclusion(host):
+    if PUBLIC_ECH.search(host):
+        return "shared ECH name"
     domain = host
     while domain:
         if domain in SHARED_DOMAINS:

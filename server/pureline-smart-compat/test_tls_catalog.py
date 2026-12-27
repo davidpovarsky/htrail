@@ -1151,6 +1151,27 @@ class RefusedAddresses(unittest.TestCase):
                         self.manage("approve", host)
         self.assertFalse(self.approved.exists())
 
+    def test_public_ech_names_cannot_be_approved_or_inherit_a_rule(self):
+        self.trusted_folder()
+        for domain in ("cloudflare-ech.com", "provider-ech.example"):
+            with self.assertRaises(ValueError):
+                tc.read_families([dict(id="provider", company="Provider", domains=[domain])])
+            with self.assertRaises(ValueError):
+                tc.suffix_name(domain)
+        for name in ("cloudflare-ech.com", "edge.cloudflare-ech.com", "provider-ech.example",
+                     "ech.provider.example", "public-ech.apple.com", "ech.openai.com"):
+            with self.subTest(name=name):
+                self.assertEqual(self.base.match(name), ("inspect", None))
+                self.assertFalse(feed.usable(649, name))
+                with self.assertRaises(ValueError):
+                    self.manage("approve", name.upper() + ".")
+        self.manage("approve", "provider.example")
+        self.tls.reload_approvals()
+        self.assertEqual(self.tls.policy.match("ech.provider.example"), ("inspect", None))
+        self.assertEqual(self.tls.policy.mode("tech.provider.example"), "adaptive")
+        denied = tc.replace(self.base, suffixes={"provider.example": "deny"})
+        self.assertEqual(denied.mode("ech.provider.example"), "deny")
+
     def test_public_and_uncertain_families_removed(self):
         for domain in "deepseek.com mistral.ai 1password.com bitwarden.com todoist.com trello.com evernote.com monday.com surveymonkey.com moovitapp.com southwest.com teslamotors.com uber.com paypal.com squareup.com stripe.com".split():
             self.assertNotIn(domain, self.base.families)
