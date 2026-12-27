@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Compare time spent on a video piece with the video it carries (NOT live)
+
+- **Was** the gateway kept how long a reply took, but not when it started or how much video it held.
+- **Changed** add seconds since gateway start and milliseconds of video to the same 256 private rows.
+  Use the playlist for whole TS segments. For plain and fragmented MP4, including MP4 inside YouTube answers,
+  add the durations of whole pictures in the reply. Leave unknown times empty.
+- **Why** overlapping requests and pieces of different lengths can make a slow check look like a playback stop.
+  The gateway cannot see the player's buffer.
+- **Must not break** keep filtering, byte ranges, order, errors and ordinary health unchanged. Count no extra
+  pictures fetched to decode a jump. Keep the rows in memory only. Do not wake the engine.
+- **Tests** compare movie samples with FFmpeg, cut both ends of a range, check playlists and mixed YouTube
+  answers, and force timing errors while checking the bytes sent.
+
 ## 2026-12-27 — Judge the pictures of QuickTime movies (NOT live)
 
 - **Was** every QuickTime movie, such as a .mov from an iPhone, passed the app video gate without a single check.

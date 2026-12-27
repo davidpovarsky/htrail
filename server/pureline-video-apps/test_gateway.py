@@ -92,6 +92,28 @@ def test_whole_and_ranges_agree(site, name):
         assert not red and count == 250 and [t for t in green if t < 2] and [t for t in green if t > 8.5]
 
 
+async def timings(get):
+    status, _, data = await get("/health?pieces=1", **{"X-Pureline-Origin": None})
+    assert status == 200
+    return json.loads(data)["pieces"]
+
+
+@pytest.mark.parametrize("name", ["a.mp4", "late.mp4", "parts.mp4"])
+def test_only_whole_pictures_inside_the_reply_count(site, name):
+    with av.open(str(site / name)) as movie:
+        packets = [p for p in movie.demux(video=0) if p.size]
+    first, last = packets[62].pos + 1, packets[83].pos
+    expected = sum(p.duration * p.time_base for p in packets[63:83]) * 1000
+
+    async def work(get):
+        assert (await get("/" + name))[0] == 200
+        assert (await get("/" + name, Range=f"bytes={first}-{last}"))[0] == 206
+        assert (await get("/" + name, Range=f"bytes={first}-{first + 1}"))[0] == 206
+        rows = await timings(get)
+        assert [row["media_ms"] for row in rows] == [10000, expected, None]
+    drive(site, work)
+
+
 def test_first_range_can_end_inside_movie_header(site):
     data = (site / "a.mp4").read_bytes()
     assert any(kind == b"moov" and at < 1024 < end for kind, at, end in mp4_index.children(data, 0, len(data)))
@@ -198,9 +220,55 @@ def test_playlists(site, name):
                 status, _, body = await get("/" + line)
                 assert status == 200 and len(body) == (site / line).stat().st_size
                 out += body
+        rows = await timings(get)
+        declared = [float(v) * 1000 for v in re.findall(r"#EXTINF:([0-9.]+)", text)]
+        assert [row["media_ms"] for row in rows] == ([None] if m else []) + declared
         return out
     red, green, count = look(drive(site, work))
     assert not red and count == 250 and [t for t in green if t < 3] and [t for t in green if t > 8.5]
+
+
+def test_ambiguous_playlist_times_are_unknown():
+    gate = gateway.Gateway(classify, "test")
+    gate.read_playlist("list", """#EXTM3U
+#EXTINF:2.375,
+one.ts
+#EXTINF:1.5,
+two.ts
+#EXTINF:2,
+two.ts
+#EXTINF:3,
+#EXT-X-BYTERANGE:188@0
+three.ts
+#EXTINF:NaN,
+four.ts
+five.ts""")
+    assert list(gate.videos.values()) == [("list", 2375)] + [("list", None)] * 4
+    assert all(gate.video_of(part) == "list" for part in gate.videos)
+
+
+def test_unknown_ts_time_and_failed_measurement_leave_answers_alone(site, monkeypatch):
+    async def allow(body):
+        return "allow"
+
+    def fail(*args):
+        raise RuntimeError
+
+    async def work(get):
+        segment = (site / "ts0.ts").read_bytes()
+        assert (await get("/ts0.ts"))[2] == segment
+        assert (await timings(get))[-1]["media_ms"] is None
+        assert (await get("/ts.m3u8"))[0] == 200
+        assert (await get("/ts0.ts", Range=f"bytes=0-{len(segment) - 1}"))[0] == 206
+        assert (await timings(get))[-1]["media_ms"] is None
+        monkeypatch.setattr(gateway.Gateway, "playlist_time", fail)
+        monkeypatch.setattr(gateway.Mp4Cleaner, "media_ms", property(fail))
+        assert (await get("/ts.m3u8"))[2] == (site / "ts.m3u8").read_bytes()
+        assert (await get("/a.mp4"))[2] == (site / "a.mp4").read_bytes()
+        assert (await timings(get))[-1]["media_ms"] is None
+        monkeypatch.setattr(gateway.PieceTiming, "row", fail)
+        assert (await get("/ts0.ts"))[2] == segment
+    drive(site, work, allow)
 
 
 @pytest.mark.parametrize("name,manifest", [("d", True), ("l", True), ("d", False)])
@@ -339,7 +407,9 @@ def test_piece_timings_are_private_bounded_and_count_reuse(moving):
         rows = json.loads(data)["pieces"]
         assert len(rows) == 2 and rows[0]["video"] == rows[1]["video"]
         assert re.fullmatch("[a-f0-9]{16}", rows[0]["video"])
-        assert set(rows[0]) == {"video", "quality", "pictures", "reused", "judged", "client_left",
+        assert 0 <= rows[0]["at_s"] < rows[1]["at_s"]
+        assert rows[0]["media_ms"] == rows[1]["media_ms"] == 5000
+        assert set(rows[0]) == {"at_s", "media_ms", "video", "quality", "pictures", "reused", "judged", "client_left",
                                 "download_ms", "decode_ms", "wait_ms", "judge_ms", "rebuild_ms", "total_ms"}
         assert rows[0]["quality"] == "160x96" and not rows[0]["client_left"]
         assert all(rows[0][k] > 0 for k in ("download_ms", "decode_ms", "judge_ms", "rebuild_ms", "total_ms"))

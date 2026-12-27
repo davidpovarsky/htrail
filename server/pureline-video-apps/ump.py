@@ -84,6 +84,7 @@ class Segment:
 class UmpCleaner:
     def __init__(self, judge_for, formats):
         self.judge_for, self.formats = judge_for, formats
+        self.media_ms = 0
         self.data, self.open, self.queue = bytearray(), {}, deque()  # queue: bytes or [head, segment, size]
 
     def header(self, body):
@@ -125,6 +126,13 @@ class UmpCleaner:
                     segment.clean += await segment.cleaner.feed(body[1:])
                     return
                 segment.clean += await segment.cleaner.end()
+                # An answer can carry several video segments, interleaved with audio.
+                try:
+                    if self.media_ms is not None and (not segment.first or getattr(segment.cleaner, "known", False)):
+                        duration = getattr(segment.cleaner, "media_ms", None)
+                        self.media_ms = self.media_ms + duration if duration else None
+                except Exception:
+                    self.media_ms = None
                 if segment.first:
                     known = segment.cleaner.tracks if isinstance(segment.cleaner, Mp4Cleaner) else segment.cleaner.about
                     self.formats.put(self.formats.starts, segment.key, known)
@@ -168,6 +176,7 @@ class UmpCleaner:
 
     async def end(self):
         if self.data or any(self.open.values()):
+            self.media_ms = None
             COUNTS["youtube_cut"] += 1  # what was not finished is not passed on
         return self.take()
 

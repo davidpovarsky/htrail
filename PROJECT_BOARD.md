@@ -11,6 +11,10 @@ This is the living project record for useful discoveries, decisions and remainin
 
 ## Video follow-up — 27 December 2026
 
+- [ ] Before trying an earlier wake for X, compare visible request headers in the proxy with actual
+  page and app-video submissions from both processes. Count quiet starts with no check too.
+  An opaque API connection exposes no individual requests, and a cached image never reaches the relay.
+
 - [ ] When nine groups of a looping video fail together, the eight retained pictures can
   recover while the ninth stays covered. Resample dropped groups when visible again,
   keeping the eight-picture memory bound and covering each group until judged.

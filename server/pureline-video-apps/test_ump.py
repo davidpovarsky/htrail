@@ -79,7 +79,12 @@ def test_red_never_shows(name, tmp_path):
         c, out = ump.UmpCleaner(lambda video: classify, ump.Formats()), b""
         for i in range(0, len(data), 7001):
             out += await c.feed(data[i:i + 7001])
-        return out + await c.end()
+        out += await c.end()
+        if name == "webm":
+            assert c.media_ms is None
+        else:
+            assert c.media_ms == pytest.approx(10000)
+        return out
     out = asyncio.run(main())
     assert len(out) == len(data)
     (before, others), (after, others_after) = take_apart(data), take_apart(out)
@@ -124,6 +129,10 @@ def test_through_the_service(tmp_path):
             async with client.post(f"http://127.0.0.1:{ports[1]}/videoplayback?sabr=1", data=b"question", headers={
                     "X-Pureline-Token": "t", "X-Pureline-Origin": f"http://127.0.0.1:{ports[0]}"}) as r:
                 out = r.status, r.content_type, await r.read()
+            async with client.get(f"http://127.0.0.1:{ports[1]}/health?pieces=1",
+                                  headers={"X-Pureline-Token": "t"}) as r:
+                row, = (await r.json())["pieces"]
+                assert row["media_ms"] == 10000 and row["at_s"] >= 0
         for runner in runners:
             await runner.cleanup()
         return out

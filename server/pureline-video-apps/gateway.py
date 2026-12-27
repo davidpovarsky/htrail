@@ -16,7 +16,7 @@ import socket
 import sys
 import time
 from collections import Counter, OrderedDict, deque
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import replace
 from pathlib import Path
 from urllib.parse import urljoin
@@ -32,6 +32,7 @@ from h264_blank import Unsupported
 from ts_cleaner import clean_ts, tail
 from ump import Formats, UmpCleaner
 
+STARTED = time.monotonic()
 HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "te", "trailer", "upgrade", "host",
        "content-length", "proxy-authorization", "proxy-authenticate"}
 OWN = {"x-pureline-origin", "x-pureline-token"}
@@ -103,7 +104,7 @@ class PieceTiming:
         self.start = time.monotonic()
         self.seconds = Counter(download=0, decode=0, wait=0, judge=0, rebuild=0)
         self.pending = {}
-        self.video = self.quality = None
+        self.video = self.quality = self.media_ms = None
         self.pictures = self.judged = self.reused = 0
 
     @contextmanager
@@ -121,6 +122,7 @@ class PieceTiming:
         for stage, start in self.pending.values():
             seconds[stage] += now - start
         return dict(video=self.video, quality=self.quality, client_left=left,
+                    at_s=round(self.start - STARTED, 6), media_ms=round(self.media_ms, 3) if self.media_ms else None,
                     pictures=self.pictures, judged=self.judged, reused=self.reused,
                     **{k + "_ms": round(v * 1000, 2) for k, v in seconds.items()})
 
@@ -145,7 +147,7 @@ class Gateway:
         self.earlier = OrderedDict()  # segment address -> address of the one before it
         self.tails = OrderedDict()  # segment address -> its last pictures, for the next one
         self.verdicts = OrderedDict()
-        self.videos = OrderedDict()  # address of a part -> address of the video it belongs to
+        self.videos = OrderedDict()  # part -> (playlist, declared duration in ms)
         self.limit = WholeVideo()
         self.formats = Formats()
         self.counts, self.session = COUNTS, None
@@ -233,9 +235,10 @@ class Gateway:
     def video_of(self, address):
         """One name for all parts and qualities of a video, as far as playlists tell."""
         for _ in range(4):
-            if address not in self.videos or self.videos[address] == address:
+            part = self.videos.get(address)
+            if not part or part[0] == address:
                 break
-            address = self.videos[address]
+            address = part[0]
         else:
             return address
         for manifest, rows in self.manifests.items():
@@ -396,11 +399,17 @@ class Gateway:
             while len(self.index) > 1 and sum(len(t.samples) for x in self.index.values() for t in x.values()) > 400_000:
                 self.index.popitem(last=False)
 
+    def playlist_time(self, part, duration):
+        # A reused URL with different timings cannot identify a single segment.
+        if part not in self.videos or self.videos[part][1] == duration:
+            return duration
+
     def read_playlist(self, address, text):
         """Which header belongs to which segment, straight from the playlist."""
         base, current, before = address, None, None
         for name in re.findall(r'^#EXT-X-(?:MEDIA|I-FRAME-STREAM-INF|MAP):.*?URI="([^"]+)"', text, re.M):
-            self.remember(self.videos, urljoin(base, name), address, 20000)
+            self.remember(self.videos, urljoin(base, name), (address, None), 20000)
+        duration, ranged = None, False
         for line in text.splitlines():
             line = line.strip()
             if line.startswith("#EXT-X-MAP"):
@@ -408,8 +417,21 @@ class Gateway:
                 current = urljoin(base, m[1]) if m else None
             elif line.startswith("#EXT-X-DISCONTINUITY"):
                 before = None
+            elif line.startswith("#EXTINF:"):
+                duration = None
+                with suppress(Exception):
+                    match = re.match(r"#EXTINF:([0-9]{1,10}(?:[.][0-9]{1,12})?)(?:,|$)", line)
+                    if match:
+                        duration = float(match[1]) * 1000
+            elif line.startswith("#EXT-X-BYTERANGE:"):
+                ranged = True
             elif line and not line.startswith("#"):
-                self.remember(self.videos, urljoin(base, line), address, 20000)
+                part = urljoin(base, line)
+                ms = None
+                with suppress(Exception):
+                    ms = self.playlist_time(part, None if ranged else duration)
+                self.remember(self.videos, part, (address, ms), 20000)
+                duration, ranged = None, False
                 if before:
                     self.remember(self.earlier, urljoin(base, line), before, 20000)
                 before = urljoin(base, line)
@@ -447,9 +469,10 @@ class Gateway:
             self.counts["origin_" + type(error).__name__] += 1
             return web.Response(status=502)
         finally:
-            if timing.video:
-                transport = request.transport
-                self.pieces.append(timing.row(transport is None or transport.is_closing()))
+            with suppress(Exception):
+                if timing.video:
+                    transport = request.transport
+                    self.pieces.append(timing.row(transport is None or transport.is_closing()))
 
     async def media(self, request, address, headers, tracks=None, length=None):
         try:
@@ -544,6 +567,9 @@ class Gateway:
             await out.write(ready)
             await out.write_eof()
             self.counts["youtube_answers"] += 1
+            with suppress(Exception):
+                if timing.video != "mixed":
+                    timing.media_ms = cleaner.media_ms
         except Unsupported as error:
             if out is None:
                 raise
@@ -652,6 +678,9 @@ class Gateway:
                 self.remember(self.tails, address, tail(data), 40)
             data = await clean_ts(data, self.judge_for(address, request[TIMING]), before)
             self.counts["ts_segments"] += 1
+            with suppress(Exception):
+                if origin.status == 200 and request[TIMING].quality:
+                    request[TIMING].media_ms = self.videos[address][1]
         except Unsupported as error:
             if "protected" in str(error) or "stream type" in str(error):
                 self.counts["passed_ts_" + str(error).replace(" ", "_")] += 1
@@ -708,7 +737,7 @@ class Gateway:
             await self.proven_start(address, plain, head, start, end, total)
 
         async def begin(tracks):
-            cleaner = Mp4Cleaner(classify, start, tracks)
+            cleaner = Mp4Cleaner(classify, start, tracks, first=first if wanted else 0, last=final if wanted else None)
             try:
                 return cleaner, await cleaner.feed(head)
             except BaseException:
@@ -757,6 +786,8 @@ class Gateway:
                     self.keep(address, cleaner.tracks)
             await send(await cleaner.end(None if classify.thorough else send))
             await out.write_eof()
+            with suppress(Exception):
+                request[TIMING].media_ms = cleaner.media_ms
         except Unsupported as error:
             # The answer has begun, so it can only be cut short. Nothing unjudged was sent.
             self.counts["stopped_" + str(error).replace(" ", "_")[:40]] += 1
