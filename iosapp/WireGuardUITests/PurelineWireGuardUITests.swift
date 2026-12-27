@@ -15,17 +15,14 @@ final class PurelineWireGuardUITests: XCTestCase {
     func test01SimulatorStatusDoesNotPretendToRunVPN() {
         let app = XCUIApplication()
         app.launch()
-        let connect = app.buttons["pureline.connection.toggle"]
-        // The same production components are exercised in the focused host
-        // and in the full app's actual Image Filter tab.
-        if !connect.waitForExistence(timeout: 3) {
-            let imageFilter = app.buttons["Image Filter"].firstMatch
-            XCTAssertTrue(imageFilter.waitForExistence(timeout: 20))
-            imageFilter.tap()
-        }
-        XCTAssertTrue(connect.waitForExistence(timeout: 30))
-        XCTAssertFalse(connect.isEnabled)
-        XCTAssertTrue(app.staticTexts["pureline.connection.simulator"].label.contains("Physical device required for VPN"))
+        let home = app.staticTexts["pureline.home.status"], status = app.staticTexts["pureline.device.status"]
+        XCTAssertTrue(home.waitForExistence(timeout: 30))
+        if !status.waitForExistence(timeout: 3) { home.tap() }
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(status.label, "Filtering is on")
+        let toggle = app.buttons["pureline.device.toggle"]
+        XCTAssertFalse(toggle.exists && toggle.isEnabled)
+        XCTAssertTrue(app.staticTexts["The VPN runs only on a real iPhone or iPad."].exists)
         screenshot("WireGuard-real-simulator-limitation")
         app.terminate()
     }

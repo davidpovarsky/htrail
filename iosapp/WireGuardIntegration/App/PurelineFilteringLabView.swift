@@ -1,3 +1,5 @@
+// Development only: a browser for checking the filter. Never part of a released app.
+#if DEBUG
 #if DEBUG
 import SwiftUI
 import WebKit
@@ -148,4 +150,5 @@ private struct PurelineLabWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView { webView }
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
+#endif
 #endif

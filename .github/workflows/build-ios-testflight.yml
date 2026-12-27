@@ -20,10 +20,10 @@ on:
         type: boolean
         default: true
       mac_runner:
-        description: macos-26-intel is the fallback when GitHub has no Apple silicon Mac free
+        description: Uploads need xcode-27. The macos-26 machines leave the screen check out
         type: choice
-        options: [macos-latest, macos-26-intel]
-        default: macos-latest
+        options: [xcode-27, macos-latest, macos-26-intel]
+        default: xcode-27
 
 permissions:
   actions: read
@@ -125,6 +125,13 @@ jobs:
           sudo xcode-select -s /Applications/Xcode.app
           xcodebuild -version
           swift --version
+          # Without the iOS 27 SDK the screen check drops out of the app without an
+          # error, as happened in build 1301.
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          if [ "${sdk%%.*}" -lt 27 ] && [ "${{ inputs.upload_to_testflight }}" = true ]; then
+            echo "::error::iOS SDK $sdk has no screen check. Choose xcode-27 as mac_runner."
+            exit 1
+          fi
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -516,6 +523,12 @@ jobs:
           test -d "$app"
           test -d "$tunnel"
           codesign --verify --deep --strict --verbose=2 "$app"
+          if [ "${{ inputs.upload_to_testflight }}" = true ]; then
+            executable="$app/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")"
+            otool -L "$executable" > "$BUILD_DIR/logs/app-libraries.txt"
+            grep -F ScreenCaptureKit "$BUILD_DIR/logs/app-libraries.txt"
+            plutil -extract 'Worth trying' raw "$app/he.lproj/Pureline.strings"
+          fi
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = "$APP_BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$tunnel/Info.plist")" = "$TUNNEL_BUNDLE_ID"
