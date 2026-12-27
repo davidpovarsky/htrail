@@ -171,6 +171,10 @@ class Policy:
     system_domains: frozenset = frozenset()
     apps: dict = field(default_factory=dict)
     owners: dict = field(default_factory=dict)
+    families: dict = field(default_factory=dict)
+    additions: dict = field(default_factory=dict)
+    catalog: dict = field(default_factory=dict)
+    catalog_only: frozenset = frozenset()
 
     def mode(self, host):
         return self.match(host)[0]
@@ -184,11 +188,25 @@ class Policy:
         ending = self.label_endings.get(parent)
         if ending and label.endswith(ending) and label != ending:
             return "adaptive", "*" + ending + "." + parent
+        original = name
+        domain = company_domain(name)
         # The most specific reviewed suffix wins, on whole labels only.
         while name:
             if name in self.suffixes:
-                return self.suffixes[name], "*." + name
+                mode = self.suffixes[name]
+                if mode == "adaptive" and domain not in ADAPTIVE_FAMILIES:
+                    if original == domain or original.startswith("www.") or media_host(original):
+                        return "inspect", None
+                if mode == "opaque" and domain in self.families and media_host(original):
+                    return "inspect", None
+                return mode, "*." + name
             name = name.partition(".")[2]
+        if domain in self.families or original in self.additions:
+            if extension_problem(original) or original in self.stream_hosts:
+                return "inspect", None
+            if original in self.additions:
+                return "adaptive", "catalog:" + original
+            return "adaptive", "family:" + domain
         return "inspect", None
 
     @property
@@ -217,7 +235,7 @@ class Policy:
         """One reviewed app address, not a whole family that may also carry pictures."""
         label, _, parent = host.partition(".")
         ending = self.label_endings.get(parent)
-        return host in self.rules or bool(ending and label.endswith(ending) and label != ending)
+        return host in self.rules or host in self.additions or bool(ending and label.endswith(ending) and label != ending)
 
     def needs_address(self, host):
         return self.mode(host) in ("opaque", "adaptive") or host in self.stream_hosts
@@ -332,11 +350,13 @@ def merge_catalog(policy, data):
             if app["id"] in (657, 683, 735, 742):  # Apple, Okta, Duo, Stripe
                 system_domains.add(domain)
             # The curated file wins, so the catalog cannot loosen or tighten it.
-            if policy.mode(domain) == "inspect":
+            if policy.match(domain)[1] is None:
                 suffixes.setdefault(domain, "adaptive")
     if len(policy.rules) + len(suffixes) > MAX_HOSTS:
         raise ValueError("too many hosts")
-    return replace(policy, suffixes=suffixes, system_domains=frozenset(system_domains))
+    return replace(policy, suffixes=suffixes, system_domains=frozenset(system_domains),
+                   catalog={row["id"]: tuple(row["domains"]) for row in data["apps"]},
+                   catalog_only=frozenset(suffixes.keys() - policy.suffixes.keys()))
 
 
 def with_apps(policy, rows):
@@ -388,6 +408,8 @@ def read_policy(path, root_owned=False, catalog=None, apps=None):
     policy = parse_policy(read_json(path, root_owned))
     if catalog is not None:
         policy = merge_catalog(policy, read_json(catalog, root_owned))
+        rows = read_json(Path(catalog).with_name("company-families.json"), root_owned)
+        policy = replace(policy, families=read_families(rows))
     return policy if apps is None else with_apps(policy, read_json(apps, root_owned))
 
 
@@ -426,19 +448,103 @@ PROTECTED = frozenset("""
 """.split())
 
 
-def approval_problem(policy, host):
-    if not host or host_name(host) != host or len(host) > 253:
-        return "exact DNS name required"
-    if policy.match(host)[1] is not None or host in policy.stream_hosts:
-        return "existing policy rule"
+# A reviewed API endpoint never authorizes expansion to its social network, shop or CDN.
+EXCLUDED = PROTECTED | frozenset("""
+    meta.com meta.ai facebook.com fb.com instagram.com whatsapp.com whatsapp.net threads.net
+    x.com x.ai twitter.com twimg.com tiktokcdn.com snapchat.com snap.com pinterest.com reddit.com
+    redditmedia.com redditstatic.com google.net google.co.uk google.co.il googlemail.com gmail.com
+    googlephotos.com googleusercontent.com youtube-nocookie.com youtu.be ytimg.com netflix.net nflxvideo.net
+    spotify.com spotifycdn.com soundcloud.com amazon.com amazon.co.uk amazon.de amazon.in amazon.co.jp
+    amazonvideo.com primevideo.com a2z.com ebay.com ebay.co.uk ebay.de aliexpress.com temu.com shopify.com
+    etsy.com walmart.com wolt.com swiggy.com zomato.com ubereats.com booking.com airbnb.com
+    flickr.com imgur.com unsplash.com vimeo.com twitch.tv disneyplus.com hulu.com linkedin.com
+    discord.com telegram.org signal.org dropbox.com dropboxapi.com outlook.com live.com office365.com
+    yahoo.com microsoft.com bing.com grok.com nest.com ring.com sonos.com waze.com
+    github.io pages.dev vercel.app netlify.app azure.com workers.dev wordpress.com blogspot.com
+    adobedtm.com cookielaw.org ctfassets.net demdex.net digicert.com googletagmanager.com jsdelivr.net unpkg.com
+""".split())
+APPLE_DOMAINS = {"apple.com", "icloud.com", "apple-cloudkit.com", "cdn-apple.com"}
+APPLE_MEDIA = re.compile(r"music|podcast|book|media|video|tv|image|artwork|mzstatic|photo|audio")
+MEDIA = re.compile(r"(?:^|[.-])(?:images?|img|photos?|videos?|music|media|artwork|podcasts?|webmail|mail)\d*(?:[.-]|$)")
+
+
+def company_domain(host):
+    return ".".join(host.rsplit(".", 2)[-2:])
+
+
+def media_host(host):
+    return bool(MEDIA.search(host) or company_domain(host) in APPLE_DOMAINS and APPLE_MEDIA.search(host))
+
+
+def exclusion(host):
     domain = host
     while domain:
         if domain in SHARED_DOMAINS:
             return "shared domain"
-        if domain in PROTECTED:
-            return "protected pictures, video or web client"
+        if domain in EXCLUDED or (domain.count(".") == 1 and domain.partition(".")[0] in
+                                  {"amazon", "google", "ebay", "youtube", "tiktok"}):
+            return "protected pictures, video, music, shop or web client"
         domain = domain.partition(".")[2]
-    return None
+    if media_host(host):
+        return "protected media or webmail"
+
+
+def extension_problem(host):
+    if host.count(".") < 2 or host.startswith("www."):
+        return "bare or www address"
+    return exclusion(host)
+
+
+def family_problem(domain):
+    if not domain or host_name(domain) != domain or domain.count(".") != 1:
+        return "exact company domain required"
+    label, tld = domain.split(".")
+    if len(tld) == 2 and label in {"co", "com", "org", "gov", "net", "ac", "edu", "ne", "or"}:
+        return "shared domain"
+    return exclusion(domain)
+
+
+def read_families(rows):
+    families, ids = {}, set()
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_APPROVED:
+        raise ValueError("invalid company list")
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"id", "company", "domains"}:
+            raise ValueError("invalid company fields")
+        app = row["id"]
+        if (not isinstance(app, str) or not SERVICE_ID_RE.fullmatch(app) or app in ids
+                or not isinstance(row["company"], str) or not row["company"].strip()
+                or not isinstance(row["domains"], list) or not row["domains"]):
+            raise ValueError("invalid company")
+        ids.add(app)
+        for domain in row["domains"]:
+            if family_problem(domain) or domain in families or (app == "apple") != (domain in APPLE_DOMAINS):
+                raise ValueError("invalid family domain")
+            families[domain] = app
+    return families
+
+
+def approval_problem(policy, host):
+    if not host or host_name(host) != host or len(host) > 253:
+        return "exact DNS name required"
+    if (policy.match(host)[1] is not None or host in policy.stream_hosts
+            or company_domain(host) in policy.families or host in policy.suffixes):
+        return "existing policy rule"
+    if host.count(".") == 1:
+        return family_problem(host)
+    return extension_problem(host)
+
+
+def with_approvals(policy, entries):
+    if not entries:
+        return policy
+    rules, families = dict(policy.rules), dict(policy.families)
+    for name, token in entries.items():
+        if token.startswith("family-"):
+            families[name] = None
+        elif name not in policy.additions:
+            rules[name] = "adaptive"
+    return replace(policy, rules=rules, families=families)
 
 
 def read_approved(path, policy):
@@ -454,7 +560,8 @@ def read_approved(path, policy):
             raise ValueError("invalid approval")
         host, token = entry
         if (approval_problem(policy, host) or host in approved or not isinstance(token, str)
-                or not re.fullmatch("[0-9a-f]{32}", token)):
+                or not re.fullmatch("(?:family-)?[0-9a-f]{32}", token)
+                or token.startswith("family-") and family_problem(host)):
             raise ValueError("invalid approval")
         approved[host] = token
     return approved
@@ -462,7 +569,7 @@ def read_approved(path, policy):
 
 class TLSCompatibility:
     def __init__(self, config, clock=time.monotonic, resolver=None, root_owned=False, catalog=None, apps=None,
-                 approved_path=None):
+                 approved_path=None, runtime_path=None):
         self.config_path = Path(config)
         self.catalog_path = Path(catalog) if catalog else None
         self.apps_path = apps
@@ -472,6 +579,8 @@ class TLSCompatibility:
         self.base_policy = self.policy
         self.previous_policy = None
         self.approved_path = approved_path
+        self.runtime_path = runtime_path
+        self.catalog_policy = self.base_policy
         self.approved = {}
         path = os.environ.get("PURELINE_REFUSED_ADDRESSES_PATH")
         self.recorder = Refusals(path, host_name, FAILURES_REQUIRED, DISCONNECT, FAIL_WINDOW, SUCCESS_TTL) if path else None
@@ -619,18 +728,28 @@ class TLSCompatibility:
 
     def reload_approvals(self):
         base = self.base_policy
+        active = base
+        if self.runtime_path and base.catalog:
+            from build_cloudflare_catalog import runtime_policy
+            active = runtime_policy(base, self.runtime_path)
         try:
-            approved = read_approved(self.approved_path, base)
+            approved = read_approved(self.approved_path, base) if self.approved_path else {}
         except Exception:
             approved = {}
         with self.lock:
-            if base is not self.base_policy or approved == self.approved:
+            if base is not self.base_policy:
+                return
+            if active != self.catalog_policy:
+                self.catalog_policy = active
+                self.policy = active
+                self.reset_learning()
+            elif approved == self.approved:
                 return
             # An approval token changes even if withdraw and reapprove occur between polls.
             removed = {h for h, token in self.approved.items() if approved.get(h) != token}
             for entries in (self.cache, self.short, self.pending, self.succeeded):
                 for key in list(entries):
-                    if key[0] in removed:
+                    if key[0] in removed or company_domain(key[0]) in removed:
                         del entries[key]
             if removed and self.store:
                 self.store.dirty.set()
@@ -639,7 +758,7 @@ class TLSCompatibility:
                 self.observed.pop(host, None)
                 self.resolve_queue.pop(host, None)
             self.approved = approved
-            self.policy = replace(base, rules={**base.rules, **dict.fromkeys(approved, "adaptive")}) if approved else base
+            self.policy = with_approvals(active, approved)
             self.refresh_due = True
             self.wakeup.set()
 
@@ -681,6 +800,8 @@ class TLSCompatibility:
                 return
 
     def start(self):
+        if self.runtime_path:
+            self.reload_approvals()
         if self.store:
             self.store.load(self.clock(), self.policy_id)
             self.writer = threading.Thread(target=self.opening_loop, daemon=True, name="pureline-openings")
@@ -702,7 +823,7 @@ class TLSCompatibility:
         self.worker = threading.Thread(target=loop, daemon=True, name="pureline-compatibility-dns")
         self.worker.start()
         # A slow diagnostics disk or owner edit must not delay a withdrawal.
-        if self.approved_path:
+        if self.approved_path or self.runtime_path:
             threading.Thread(target=self.approval_loop, daemon=True, name="pureline-approvals").start()
         if self.recorder:
             threading.Thread(target=self.file_loop, daemon=True, name="pureline-refusals").start()
@@ -719,7 +840,7 @@ class TLSCompatibility:
         self.pending.clear()
         self.cache.clear()
         self.short.clear()
-        self.policy_id = policy_id(self.base_policy)
+        self.policy_id = policy_id(self.policy)
         if self.store:
             self.store.restored.clear()
             self.store.dirty.set()
@@ -735,7 +856,7 @@ class TLSCompatibility:
             if policy.revision <= self.policy.revision:
                 return False
             self.previous_policy = self.base_policy
-            self.policy = self.base_policy = policy
+            self.catalog_policy = self.policy = self.base_policy = policy
             self.reset_learning()
         self.refresh_due = True
         self.wakeup.set()
@@ -751,7 +872,7 @@ class TLSCompatibility:
         with self.lock:
             if self.previous_policy is None:
                 return False
-            self.policy = self.base_policy = self.previous_policy
+            self.catalog_policy = self.policy = self.base_policy = self.previous_policy
             self.previous_policy = None
             self.reset_learning()
         self.refresh_due = True
@@ -834,6 +955,15 @@ class TLSCompatibility:
         return choices.get(app, default)
 
     def tls_choice(self, context, host, entry):
+        if entry and entry.startswith(("family:", "catalog:")):
+            app = (self.policy.families[company_domain(host)] if entry.startswith("family:")
+                   else self.policy.additions[host])
+            if app in ("apple", "stripe", "okta", "duo"):
+                return None
+            # An app choice can veto an extension. Only a refusal can open it.
+            choices = getattr(context.client, "pureline_app_choices", {})
+            default = "block" if getattr(context.client, "pureline_block_undecided", False) else None
+            return "block" if choices.get(app, default) == "block" else None
         if host in self.approved and getattr(context.client, "pureline_block_undecided", False):
             return "block"
         if host in GEMINI_BACKENDS and self.choice(context, "gemini.google.com") == "block":

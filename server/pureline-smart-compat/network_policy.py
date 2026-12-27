@@ -36,6 +36,7 @@ from mitmproxy.proxy.layers.modes import TransparentProxy
 from mitmproxy.proxy.layers.quic import ClientQuicLayer, ServerQuicLayer
 from mitmproxy.net.dns import https_records, types
 from pureline_quic_fallback import RefuseQuicLayer, verify_fallback_source
+from build_cloudflare_catalog import RUNTIME
 from tls_compatibility import APPROVED_PATH, TLSCompatibility, host_name
 from transport_diagnostics_v3 import error_category
 
@@ -98,6 +99,7 @@ class PurelineNetworkPolicy:
         self.tls_compat = TLSCompatibility(
             Path(policy_path) if policy_path else Path(__file__).resolve().parent / "tls-compatibility.json",
             approved_path=None if policy_path else APPROVED_PATH,
+            runtime_path=None if policy_path else RUNTIME,
             apps=None if policy_path else Path(__file__).resolve().parent / "unfiltered-apps.json",
             catalog=None if policy_path else Path(__file__).resolve().parent / "cloudflare-do-not-inspect.json",
         )

@@ -135,6 +135,33 @@ StandardError=journal
 WantedBy=multi-user.target
 """.encode("utf-8")
 
+timer = G.with_name("pureline-catalog.timer")
+catalog = timer.with_suffix(".service")
+saved_catalog = BACK / "catalog-state.json"
+saved_catalog.unlink(missing_ok=True)
+
+
+def install_catalog():
+    state = {}
+    for unit in (catalog, timer):
+        if unit.is_symlink():
+            raise RuntimeError("unexpected catalog unit link")
+        if unit.exists():
+            (BACK / unit.name).write_bytes(unit.read_bytes())
+            state[unit.name] = {kind: subprocess.run(["systemctl", "is-" + kind, "--quiet", unit.name],
+                                                     timeout=15).returncode == 0 for kind in ("active", "enabled")}
+    saved_catalog.write_text(json.dumps(state))
+    if timer.name in state:
+        run(["systemctl", "stop", timer.name], 30)
+    if catalog.name in state:
+        run(["systemctl", "stop", catalog.name], 30)
+    for unit in (catalog, timer):
+        install_atomic((REL / unit.name).read_bytes(), unit)
+    run(["systemctl", "daemon-reload"], 15)
+    run(["systemctl", "enable", "--now", timer.name], 30)
+    run(["systemctl", "is-active", "--quiet", timer.name], 15)
+
+
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
 PREV = B / "releases/20261227-v19-renewal"
@@ -166,7 +193,7 @@ else:
 # Write standalone rollback helper
 rollback_script = """#!/usr/bin/env python3
 \"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
-import os, pathlib, subprocess, tempfile, time
+import json, os, pathlib, subprocess, tempfile, time
 BACK = pathlib.Path("/srv/pureline-poc/rollback/20261227-v20-refused")
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
@@ -178,6 +205,7 @@ def install(src, dst):
     os.chmod(name, 0o644); os.replace(name, dst)
 release = pathlib.Path("/srv/pureline-poc/releases/20261227-v20-refused")
 join = pathlib.Path("/etc/systemd/system/pureline-devices-join.service")
+saved_catalog = BACK / "catalog-state.json"
 if (BACK / "previous-join.caddy").exists():
     subprocess.check_call(["/usr/bin/python3", "-B", str(release / "open_choices.py"), "close"])
 # The saved Caddy block can already expose choices. Hold enrollment closed across the proxy restart.
@@ -206,6 +234,24 @@ for url in ("http://127.0.0.1:18260/v1/apps", "https://PUBLIC_HOST/v1/apps"):
         time.sleep(1)
     else:
         raise SystemExit("rollback app route unavailable")
+if saved_catalog.exists():
+    state = json.loads(saved_catalog.read_text())
+    for name in ("pureline-catalog.timer", "pureline-catalog.service"):
+        unit = join.with_name(name)
+        if unit.exists():
+            subprocess.check_call(["systemctl", "stop", name])
+            if name.endswith(".timer"):
+                subprocess.check_call(["systemctl", "disable", name])
+        if name in state:
+            install(BACK / name, unit)
+        else:
+            unit.unlink(missing_ok=True)
+    subprocess.check_call(["systemctl", "daemon-reload"])
+    for name, flags in state.items():
+        if flags["enabled"]:
+            subprocess.check_call(["systemctl", "enable", name])
+        if flags["active"]:
+            subprocess.check_call(["systemctl", "start", name])
 print("ROLLBACK_COMPLETE")
 """
 rb_path = BACK / "rollback.py"
@@ -271,6 +317,7 @@ try:
                        "public": probe(f"https://{public_host}/v1/apps")}
     if receipt["apps"] != {"local": "401", "public": "401"}:
         raise RuntimeError("app choices unavailable")
+    install_catalog()
     receipt["state"] = "activated"
     save()
 except BaseException as e:

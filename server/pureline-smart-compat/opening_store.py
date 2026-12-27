@@ -18,7 +18,7 @@ def encode(value):
 
 def policy_id(policy):
     return hashlib.sha256(encode([policy.revision, policy.rules, policy.suffixes,
-                                  policy.label_endings, policy.owners])).hexdigest()
+                                  policy.label_endings, policy.owners, policy.families, policy.additions])).hexdigest()
 
 
 class OpeningStore:
@@ -34,7 +34,8 @@ class OpeningStore:
         return hmac.new(self.secret, encode(value), "sha256").hexdigest()
 
     def tag(self, key, policy, approvals):
-        return self.mac(["opening", policy, approvals.get(key[0]), key])
+        domain = ".".join(key[0].rsplit(".", 2)[-2:])
+        return self.mac(["opening", policy, approvals.get(key[0]), approvals.get(domain), key])
 
     def load(self, now, policy):
         self.restored.clear()

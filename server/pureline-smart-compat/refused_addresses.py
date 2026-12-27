@@ -1,4 +1,4 @@
-"""Run in the active release as root: list | approve HOST | dismiss HOST | withdraw HOST."""
+"""Run in the active release as root: list | approve HOST_OR_DOMAIN | dismiss HOST | withdraw HOST."""
 import argparse
 from datetime import datetime, UTC
 import os
@@ -6,26 +6,29 @@ from pathlib import Path
 import secrets
 import sys
 
+from build_cloudflare_catalog import report, runtime_policy
 from refusal_store import directory, read_rows, replace_json
 from tls_compatibility import (APPROVED_PATH, FAILURES_REQUIRED, MAX_APPROVED, approval_problem,
-                               host_name, read_approved, read_policy)
+                               host_name, read_approved, read_policy, with_approvals)
 
 HERE = Path(__file__).resolve().parent
 
 
 def manage(action, host, policy, refused, approved):
+    active = runtime_policy(policy) if action in ("list", "approve") else policy
     if action in ("approve", "withdraw"):
         with directory(approved) as folder:
             entries = read_approved(approved, policy)
             if action == "approve":
-                problem = approval_problem(policy, host)
+                problem = approval_problem(with_approvals(active, entries), host)
                 if problem:
                     raise ValueError(problem)
                 if host in entries:
                     raise ValueError("already approved")
                 if len(entries) >= MAX_APPROVED:
                     raise ValueError("approval limit reached")
-                entries[host] = secrets.token_hex(16)
+                # Never reinterpret older exact approvals as permission for a whole company.
+                entries[host] = ("family-" if host.count(".") == 1 else "") + secrets.token_hex(16)
             elif entries.pop(host, None) is None:
                 raise ValueError("not approved")
             replace_json(folder, approved.name, sorted(entries.items()), 0o644)
@@ -44,12 +47,15 @@ def manage(action, host, policy, refused, approved):
         print("dismissed", host)
         return
     entries = read_approved(approved, policy)
+    policy = with_approvals(active, entries)
     print("Host  First  Last  Refusals  Devices  Kind  Status")
     for name in sorted(rows.keys() | entries.keys()):
         row = rows.get(name)
         values = [row[key] for key in ("first", "last", "count", "devices", "kind")] if row else ["-"] * 5
         available = "pending" if len(entries) < MAX_APPROVED else "approval limit reached"
         status = "approved" if name in entries else approval_problem(policy, name) or available
+        if name in entries and entries[name].startswith("family-"):
+            status = "approved family"
         if row and row["opened"]:
             status += " (also opened successfully, likely a website)"
         print(name, *values, status, sep="  ")
@@ -70,6 +76,8 @@ def main():
                    HERE.parent.parent / "diagnostics" / HERE.name / "refused.json")
     policy = read_policy(HERE / "tls-compatibility.json", root_owned=True,
                          catalog=HERE / "cloudflare-do-not-inspect.json", apps=HERE / "unfiltered-apps.json")
+    if args.action == "list":
+        report()
     manage(args.action, getattr(args, "host", None), policy, refused, APPROVED_PATH)
 
 

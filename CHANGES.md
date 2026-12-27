@@ -4,6 +4,48 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Review company domains once and learn each address separately (NOT live)
+
+Area: `server/pureline-smart-compat/`.
+
+- **Was:** a new App Store Connect address could only enter the private owner queue. Each address
+  required a separate approval.
+- **Changed:** add 22 reviewed companies in `company-families.json`. Allow the owner to approve or
+  withdraw a two-label company domain. Inspect each eligible subdomain until the same device refuses
+  its certificate. Keep existing exact approvals exact.
+- **Why:** apps add and rotate service addresses without changing who operates them.
+- **Must not break:** filter media, bare company domains and www. Keep shared domains and excluded
+  companies out of expansion. Keep app blocks, system services, explicit rules, destination checks
+  and per-device learning. Only ChatGPT file addresses share a refusal across hosts.
+- **Tests:** `test_tls_catalog.py` covers both App Store Connect names, all reviewed domains, exclusions,
+  device isolation, choices and withdrawal. `test_app_connections.py` retains the unlisted privacy check.
+
+## 2026-12-27: Refresh reviewed Cloudflare addresses daily (NOT live)
+
+Area: `server/pureline-smart-compat/`.
+
+- **Was:** a new service address in the Cloudflare list waited for another shipped snapshot.
+- **Changed:** the root updater checks each page and publishes a bounded runtime file atomically.
+  The proxy reloads eligible exact hosts in the background. The owner list reports the result and
+  new, unreviewed applications. Keep the shipped snapshot as fallback.
+- **Why:** follow changes to reviewed apps without giving the proxy the API token.
+- **Must not break:** never add a new app or suffix from the feed. Retain the last good file on a
+  failed, empty or oversized response, a loss over one third or more than 100 new hosts.
+- **Tests:** fake paginated HTTPS responses cover validation, thresholds, unreviewed names, app
+  blocks, live reload, removals, unsafe files and fallback. No live API calls.
+
+## 2026-12-27: Install the catalog timer after release checks (NOT live)
+
+Area: `server/pureline-smart-compat/` and `server/pureline-devices/test_app_release.py`.
+
+- **Was:** activation had no scheduled updater or rollback for its units.
+- **Changed:** stage the updater, company data and systemd units. Install and enable the daily timer
+  after the proxy and both app-choice probes pass. Save previous units and their active and enabled states.
+- **Why:** failed releases must leave the previous installation in control of scheduled work.
+- **Must not break:** preserve enrollment recovery and restore or remove both catalog units on rollback.
+- **Tests:** fake systemctl and curl cover both previous join releases, absent and existing units,
+  early failures, timer failure and standalone rollback. Both units pass local systemd verification.
+
 ## 2026-12-27: Keep learned TLS openings across proxy restarts (NOT live)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.

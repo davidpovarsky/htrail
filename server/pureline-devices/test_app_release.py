@@ -141,6 +141,13 @@ class Activation(unittest.TestCase):
             sqlite3.connect(db).close()
             for path in (release, work, main.parent, relay.parent):
                 path.mkdir(parents=True)
+            catalog = root / "pureline-catalog.service"
+            timer = root / "pureline-catalog.timer"
+            smart = Path(__file__).resolve().parents[1] / "pureline-smart-compat"
+            for unit in (catalog, timer):
+                (release / unit.name).write_bytes((smart / unit.name).read_bytes())
+                if previous == OLD:
+                    unit.write_text("old " + unit.name)
             (release / "runtime-manifest.json").write_text('{"identity":"new"}')
             for name in ("staging", "production"):
                 (work / f"{name}-receipt.json").write_text('{"passed":true,"integration":{"manifest":"new"}}')
@@ -161,6 +168,8 @@ class Activation(unittest.TestCase):
                 if args[0] == "docker":
                     return 0
                 self.assertEqual(args[0], "systemctl")
+                if "pureline-catalog" in args[-1]:
+                    calls.append(("catalog", args[1], args[-1]))
                 if args[1] == "show":
                     return f"ActiveState=active\nMainPID={pids.get(args[2], 1)}\nNRestarts=0\n"
                 if args[1] in ("restart", "stop", "start"):
@@ -173,6 +182,8 @@ class Activation(unittest.TestCase):
                 code, out = 0, ""
                 if args[0] == "systemctl":
                     control(args)
+                    if args[1:3] == ["enable", "--now"] and args[-1] == timer.name and fail == "timer":
+                        code = 1
                 elif args[0] == "curl":
                     url = args[-1]
                     self.assertNotIn("-k", args)
@@ -229,6 +240,8 @@ class Activation(unittest.TestCase):
                 self.assertEqual(caddy.read_text(), "other\n" + block)
                 self.assertIn(("probe", "local", True), calls)
                 self.assertIn(("probe", "public", True), calls)
+                self.assertIn(NEW + "/build_cloudflare_catalog.py", catalog.read_text())
+                self.assertIn("OnCalendar=daily", timer.read_text())
                 rollback()
             receipt = json.loads((back / "activation-receipt.json").read_text())
             self.assertEqual(receipt["state"], "rolled_back" if fail else "activated")
@@ -237,6 +250,19 @@ class Activation(unittest.TestCase):
             self.assertEqual(join.read_text(), before.replace(previous, OLD))
             self.assertEqual((main.read_text(), relay.read_text(), gate.read_text()), (f"releases/{OLD}/", "relay", "gate"))
             self.assertEqual(caddy.read_text(), original)
+            for unit in (catalog, timer):
+                if previous == OLD:
+                    self.assertEqual(unit.read_text(), "old " + unit.name)
+                else:
+                    self.assertFalse(unit.exists())
+            enabled = ("catalog", "enable", timer.name)
+            if fail in (None, "timer"):
+                self.assertLess(calls.index(("probe", "public", True)), calls.index(enabled))
+                self.assertIn(("catalog", "disable", timer.name), calls)
+                if previous == OLD:
+                    self.assertIn(("catalog", "start", timer.name), calls)
+            else:
+                self.assertNotIn(enabled, calls)
             restore = calls.index(("restart", "pureline-poc.service", False))
             if fail == "proxy":
                 self.assertNotIn("open", calls)
@@ -245,7 +271,8 @@ class Activation(unittest.TestCase):
                 self.assertLess(calls.index("close"), restore)
             self.assertLess(calls.index(("stop", join.name, True)), restore)
             self.assertGreater(calls.index(("start", join.name, False)), restore)
-            self.assertEqual(calls[-2:], [("probe", "local", False), ("probe", "public", False)])
+            self.assertEqual([c for c in calls if c[0] == "probe"][-2:],
+                             [("probe", "local", False), ("probe", "public", False)])
 
     def test_activation_and_standalone_rollback(self):
         for previous in (STALE, OLD):
@@ -253,7 +280,7 @@ class Activation(unittest.TestCase):
                 self.exercise(previous)
 
     def test_automatic_rollback(self):
-        for fail in ("proxy", "open", "local", "public"):
+        for fail in ("proxy", "open", "local", "public", "timer"):
             for previous in (STALE, OLD):
                 with self.subTest(fail=fail, previous=previous):
                     self.exercise(previous, fail)

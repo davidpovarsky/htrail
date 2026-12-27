@@ -467,3 +467,48 @@ Append-only. Major product and architecture choices, with the alternatives that 
   pending counts and the memory of an expired hour stay in RAM. A restart drops expired openings, so
   a new silent close after such a restart can receive another hour. A restart also clears the success
   window. An active opening keeps only its remaining time.
+
+## 2026-12-27: Approve companies while learning refusals per address (NOT live)
+
+- The owner now reviews a company domain once. The bundled list covers 22 companies using domains
+  from the existing app, service and Cloudflare lists. Apple covers `apple.com`, `icloud.com`,
+  `apple-cloudkit.com` and `cdn-apple.com`. Do not scrape Apple's published list.
+- Use a whole-label match for unlisted subdomains. Reject deriving ownership from every suffix in
+  a vendor feed. Some entries describe analytics, hosting, sign-in or payment services for many apps.
+  Do not expand shared domains, shops, social networks or media services. Leave mixed-use domains
+  such as GitHub, Dropbox and Notion's hosted pages to their existing rules. Keep existing reviewed
+  endpoints for excluded companies separate from eligibility for new addresses.
+- `refused_addresses.py approve example.com` grants eligibility to subdomains. `approve api.example.com`
+  retains exact-host scope. The explicit family marker prevents old approval files from growing
+  into company-wide approvals. Use two-label company domains only and reject known shared suffixes.
+  The owner must verify company ownership. Withdrawing the domain invalidates learned entries for
+  its subdomains even if the owner approves it again between reloads.
+- Reject opening the company on one refusal. Every new host needs its own destination binding and
+  refusal by that device. Only the reviewed ChatGPT upload family pools refusals. A selectable app's
+  block wins. An explicit app open still requires a refusal for new family addresses. Apple and
+  Stripe follow their system rules. Unknown owner-approved families stay inspected when undecided
+  apps are blocked. No eligible family host needs a new pending entry.
+- Keep bare and www addresses, known media and webmail filtered, including Apple's media labels.
+  An explicit inspect or deny rule wins. This cannot identify the contents of another encrypted
+  endpoint. A picture served on another eligible company host can pass uninspected on a device
+  that refused the certificate for that host. A browser can trigger the same temporary opening.
+
+## 2026-12-27: Separate the root catalog refresh from proxy routing (NOT live)
+
+- A daily systemd timer runs the updater as root with the existing Resource Library configuration.
+  Use one HTTPS origin, no redirects, at most 40 pages and 16 MiB total. Keep credentials out of
+  proxy configuration, errors and status. The proxy reads only the root-owned `hosts.json` under
+  `/var/lib/pureline-catalog`. The owner command also reads the private `status.json` there.
+- Require the reviewed IDs to remain marked. Display other marked apps for review only. Filter
+  candidates before comparing distinct addresses with the previous accepted set or the shipped
+  baseline. Reject incomplete or oversized answers, more than one third missing or over 100 new
+  addresses. Replace the file atomically only on success. An absent or unsafe runtime file uses
+  shipped policy. The proxy reloads in the existing background policy reader.
+- Reject importing new suffixes or letting the API select a routing mode. New addresses are exact,
+  adaptive and subject to the corresponding block even if the owner previously approved the address.
+  Preserve curated entries and suppress withdrawn catalog-only endpoints. Changes to effective policy
+  invalidate prior learning just as a policy replacement does.
+- Reject enabling the timer before the proxy and local and public join checks pass. Back up both
+  units and their states before installation. Rollback restores the prior proxy and join pair and
+  reinstates previous scheduling or removes the new units. Refresh failure leaves the last good
+  addresses in use and is visible to the owner without affecting connections.

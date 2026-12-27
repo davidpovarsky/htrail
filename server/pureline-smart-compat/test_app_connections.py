@@ -163,7 +163,7 @@ class Connections(unittest.TestCase):
 
     def test_refused_address_does_not_enter_diagnostics_or_health(self):
         self.addCleanup(self.devices.levels.db.close)
-        host = "appstoreconnect.apple.com"
+        host = "connect.independent.example"
         with tempfile.TemporaryDirectory() as folder, patch.dict(
                 os.environ, PURELINE_REFUSED_ADDRESSES_PATH=str(Path(folder) / "refused.json")):
             network = network_policy.PurelineNetworkPolicy()
@@ -178,7 +178,7 @@ class Connections(unittest.TestCase):
                 network.tls_failed_client(SimpleNamespace(conn=client, context=context))
             tls = network.tls_compat
             self.assertIn(host, tls.recorder.changes)
-            self.assertEqual(network.counts, {"refusal_unlisted_apple": 5})
+            self.assertEqual(network.counts, {"refusal_unlisted_other": 5})
             self.assertNotIn(host, str((diagnostics.mock_calls, pureline_health.compatibility_coverage())))
 
     def test_loopback_choice_probe_is_independent_of_image_health(self):
