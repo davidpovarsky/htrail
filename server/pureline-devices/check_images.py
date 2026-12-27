@@ -287,6 +287,7 @@ def main(release, wg, folder, results_file, receipt=None):
         variant = (pictures / woman).read_bytes() + b"\0"
         (pictures / "new").write_bytes(variant)
         registry.set_level(people[2], "none")
+        time.sleep(2)  # the proxy reads levels every second or so; without this the last check can race it
         relay.send_signal(signal.SIGTERM)
         until(lambda: not sh("ss", "-ltnH", f"sport = :{RELAY}"))
         lost = get(a, "new", ours, 70)
