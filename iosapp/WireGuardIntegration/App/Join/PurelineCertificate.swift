@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-/// The filter opens encrypted pages with its own certificate. macOS itself asks the
+/// The filter opens encrypted pages with its own certificate. On iOS the person installs it (`PurelineApprovalView`). macOS itself asks the
 /// person for permission before trusting it, only for this user and only for websites.
 enum PurelineCertificate {
     static func read(pem: String) -> SecCertificate? {
@@ -9,6 +9,7 @@ enum PurelineCertificate {
         return Data(base64Encoded: body).flatMap { SecCertificateCreateWithData(nil, $0 as CFData) }
     }
 
+    #if os(macOS)
     static func isTrusted(_ certificate: SecCertificate) -> Bool {
         var settings: CFArray?
         guard SecTrustSettingsCopyTrustSettings(certificate, .user, &settings) == errSecSuccess,
@@ -35,6 +36,7 @@ enum PurelineCertificate {
 
     private static func failure(_ status: OSStatus) -> Error {
         status == errAuthorizationCanceled || status == errSecUserCanceled ? CancellationError()
-            : PurelineVPNFailure.message(MacL10n.text("certificate.failed"))
+            : PurelineVPNFailure.message(PurelineJoinL10n.text("certificate.failed"))
     }
+    #endif
 }

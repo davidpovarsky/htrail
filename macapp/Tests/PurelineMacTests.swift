@@ -4,10 +4,10 @@ import SwiftUI
 import Testing
 @testable import Pureline
 
-private final class Memory: MacMembershipStoring {
-    var value: MacMembership?
-    func load() -> MacMembership? { value }
-    func save(_ value: MacMembership?) throws { self.value = value }
+private final class Memory: PurelineMembershipStoring {
+    var value: PurelineMembership?
+    func load() -> PurelineMembership? { value }
+    func save(_ value: PurelineMembership?) throws { self.value = value }
 }
 
 @MainActor
@@ -17,6 +17,8 @@ private final class FakeVPN: PurelineVPNManaging {
     var installed: String?
     var refuses = false
     var unreadable = false
+    var removed = false
+    func removeRemote() async throws { removed = true; state.profiles = [] }
     func load() async throws -> PurelineVPNSystemState {
         if unreadable { throw PurelineVPNFailure.message("unreadable") }
         return state
@@ -70,27 +72,27 @@ struct StatusTests {
     private func summary(_ state: PurelineDeviceSummary.State) -> PurelineDeviceSummary { .init(state: state, detail: "x") }
 
     @Test func onlyRealFilteringIsShownAsOn() {
-        #expect(MacStatus(summary: summary(.on), access: .high, trusted: true).summary.state == .on)
+        #expect(PurelineDeviceStatus(summary: summary(.on), access: .high, trusted: true).summary.state == .on)
         for (access, trusted, removed) in [(PurelineAppAccess.unfiltered, true, false), (.blocked, true, false),
                                            (.high, false, false), (.high, true, true)] {
-            #expect(MacStatus(summary: summary(.on), access: access, trusted: trusted, removed: removed).summary.state != .on)
+            #expect(PurelineDeviceStatus(summary: summary(.on), access: access, trusted: trusted, removed: removed).summary.state != .on)
         }
     }
 
     @Test func levelDoesNotHideADisconnection() {
-        #expect(MacStatus(summary: summary(.failed), access: .unfiltered, trusted: true).summary.state == .failed)
+        #expect(PurelineDeviceStatus(summary: summary(.failed), access: .unfiltered, trusted: true).summary.state == .failed)
     }
 
-    @Test func everyTextIsTranslated() throws {
+    @Test(arguments: ["PurelineMac", "PurelineApps"]) func everyTextIsTranslated(table: String) throws {
         func keys(_ language: String) throws -> [String: String] {
-            let url = try #require(Bundle.main.url(forResource: "PurelineMac", withExtension: "strings", subdirectory: nil, localization: language))
+            let url = try #require(Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language))
             return try #require(NSDictionary(contentsOf: url) as? [String: String])
         }
         let hebrew = try keys("he"), english = try keys("en")
         #expect(Set(hebrew.keys) == Set(english.keys))
-        for key in ["status.removed", "status.unfiltered", "status.blocked", "status.approval"] {
+        if table == "PurelineMac" { for key in ["status.removed", "status.unfiltered", "status.blocked", "status.approval"] {
             #expect(hebrew[key + ".title"] != nil && hebrew[key + ".detail"] != nil)
-        }
+        } }
     }
 }
 
@@ -98,13 +100,13 @@ struct StatusTests {
 struct LeaveTests {
     @Test func leavingSpeaksToTheServerOutsideTheTunnelAndFilteringReturnsIfItFails() async throws {
         let vpn = FakeVPN(), memory = Memory()
-        memory.value = MacMembership(token: "t", certificate: "", device: nil)
+        memory.value = PurelineMembership(token: "t", certificate: "", device: nil)
         try await vpn.start(.remote, whileCurrent: { true })
         let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
         await coordinator.refresh()
         #expect(coordinator.anyActive)
         var during: [Bool] = []
-        let device = MacDevice(coordinator: coordinator, store: memory, service: {
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: {
             during.append(!vpn.state.active.isEmpty)
             return try PurelineJoinService(address: "https://127.0.0.1:1")
         })
@@ -117,13 +119,13 @@ struct LeaveTests {
 
     @Test func theServerIsNotToldWhileTheTunnelCannotBeRead() async throws {
         let vpn = FakeVPN(), memory = Memory()
-        memory.value = MacMembership(token: "t", certificate: "", device: nil)
+        memory.value = PurelineMembership(token: "t", certificate: "", device: nil)
         try await vpn.start(.remote, whileCurrent: { true })
         let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
         await coordinator.refresh()
         #expect(coordinator.anyActive)
         var asked = false
-        let device = MacDevice(coordinator: coordinator, store: memory, service: {
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: {
             asked = true
             return try PurelineJoinService(address: "https://127.0.0.1:1")
         })
@@ -141,9 +143,9 @@ struct RealServiceTests {
     struct Setup: Decodable { let url: String; let codes: [String] }
     let setup = try! JSONDecoder().decode(Setup.self, from: Data(contentsOf: URL(filePath: "/tmp/pureline-join-test.json")))
 
-    private func make(_ vpn: FakeVPN, _ memory: Memory) -> MacDevice {
+    private func make(_ vpn: FakeVPN, _ memory: Memory) -> PurelineDevice {
         let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
-        return MacDevice(coordinator: coordinator, store: memory, service: { try PurelineJoinService(address: setup.url) })
+        return PurelineDevice(coordinator: coordinator, store: memory, service: { try PurelineJoinService(address: setup.url) })
     }
 
     @Test func joinReadLevelAndLeave() async throws {
@@ -156,8 +158,20 @@ struct RealServiceTests {
         #expect(!device.certificateTrusted)
         await device.join(code: setup.codes[0])
         #expect(device.error == PurelineJoinService.Failure.badCode.errorDescription)
+
+        // A new device starts with the apps that cannot be filtered blocked, until somebody chooses.
+        let list = try #require(await device.apps())
+        #expect(list.undecided == "block" && list.apps.count > 50 && list.apps.allSatisfy { $0.choice == nil && !$0.managed })
+        for choice in ["open", "block"] {
+            let (now, kept) = await device.choose(choice, app: "whatsapp")
+            #expect(kept && now?.apps.first { $0.id == "whatsapp" }?.choice == choice)
+        }
+        #expect(await !device.choose("open", app: "no-such-app").kept)
+
         await device.leave()
         #expect(device.error == nil && device.membership == nil && memory.value == nil)
+        #expect(vpn.removed)  // or the window keeps the dead connection and has no place for a new code
+        #expect(await device.apps() == nil)
     }
 
     @Test func failedInstallLeavesNoDeviceBehind() async throws {
@@ -176,16 +190,17 @@ struct RealServiceTests {
 @MainActor
 @Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: "/tmp/pureline-mac-shots")))
 struct Pictures {
-    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true)])
+    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true), ("apps", "high", true)])
     func draw(name: String, level: String?, trusted: Bool) async throws {
         for dark in [false, true] {
             let vpn = FakeVPN()
             UserDefaults.standard.set(level == nil ? nil : "connected", forKey: "purelineConnectionPreview")
             let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: true)
-            let device = MacDevice(coordinator: coordinator, store: Memory())
+            let device = PurelineDevice(coordinator: coordinator, store: Memory())
             device.preview(level: level, trusted: trusted)
-            let view = NSHostingView(rootView: MacHomeView(coordinator: coordinator, device: device)
-                .frame(width: 420).fixedSize(horizontal: false, vertical: true)
+            let content = name == "apps" ? AnyView(PurelineUnfilteredAppsView(device: device).frame(width: 460, height: 560))
+                : AnyView(MacHomeView(coordinator: coordinator, device: device).frame(width: 420).fixedSize(horizontal: false, vertical: true))
+            let view = NSHostingView(rootView: content
                 .background(Color(nsColor: .windowBackgroundColor))
                 .environment(\.locale, Locale(identifier: "he")).environment(\.layoutDirection, .rightToLeft))
             let window = NSWindow(contentRect: .init(origin: .zero, size: view.fittingSize), styleMask: [.titled], backing: .buffered, defer: false)

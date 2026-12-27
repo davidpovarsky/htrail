@@ -3,8 +3,8 @@
 A small window and a menu bar item around the connection code shared with iPhone (`iosapp/WireGuardIntegration`).
 Pictures are filtered on the server; the Mac only sends its traffic there.
 
-- `Sources/PurelineJoin.swift`: joins with a one-time code through `server/pureline-devices/service.py`.
-- `Sources/MacDevice.swift`: membership, approval of the certificate, leaving.
+- `../iosapp/WireGuardIntegration/App/Join/PurelineJoinService.swift`: joins with a one-time code through `server/pureline-devices/service.py`.
+- `PurelineDevice.swift` beside it: membership, approval of the certificate, leaving.
 - `Sources/MacStatus.swift`: the sentence on screen. "On" only when pictures are really checked.
 - `Extension/`: the packet tunnel.
 

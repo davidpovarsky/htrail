@@ -1,16 +1,16 @@
 import Foundation
 
-/// The one sentence the Mac shows. It starts from the summary shared with iPhone and
+/// The one sentence a joined device shows. It starts from the summary of the connection and
 /// corrects it where the person's level or a missing approval changes what is true.
-struct MacStatus: Equatable {
+struct PurelineDeviceStatus: Equatable {
     let summary: PurelineDeviceSummary
     let title: String
     let detail: String
 
     init(summary: PurelineDeviceSummary, access: PurelineAppAccess?, trusted: Bool, removed: Bool = false) {
         func with(_ state: PurelineDeviceSummary.State, _ key: String) -> (PurelineDeviceSummary, String, String) {
-            let detail = MacL10n.text(key + ".detail")
-            return (.init(state: state, detail: detail), MacL10n.text(key + ".title"), detail)
+            let detail = PurelineJoinL10n.text(key + ".detail")
+            return (.init(state: state, detail: detail), PurelineJoinL10n.text(key + ".title"), detail)
         }
         let connected = [.on, .checking, .unconfirmed].contains(summary.state)
         let value: (PurelineDeviceSummary, String, String)
@@ -28,5 +28,13 @@ struct MacStatus: Equatable {
             value = (summary, summary.title, summary.detail)
         }
         (self.summary, title, detail) = value
+    }
+}
+
+extension PurelineDeviceStatus {
+    @MainActor init(coordinator: PurelineVPNCoordinator, device: PurelineDevice) {
+        self.init(summary: coordinator.deviceSummary, access: device.device?.access,
+                  // A connection file has no certificate here; its approval is handled by hand.
+                  trusted: device.certificateTrusted || device.membership == nil, removed: device.removedElsewhere)
     }
 }

@@ -396,6 +396,10 @@ final class PurelineVPNCoordinator: ObservableObject {
         await installProfile { try await self.backend.installRemote(source) }
     }
 
+    func removeRemote() async {
+        await installProfile { try await self.backend.removeRemote() }
+    }
+
     func installLocal(port: Int) async -> Bool {
         await installProfile { try await self.backend.installLocal(port: port) }
         return system.selected(.local) != nil && error == nil

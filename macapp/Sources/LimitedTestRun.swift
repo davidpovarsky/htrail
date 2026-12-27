@@ -5,7 +5,7 @@ import Foundation
 /// Launch arguments: `-purelineTestCode CODE` joins and connects, `-purelineTestLeave YES` leaves.
 @MainActor
 enum LimitedTestRun {
-    static func start(_ coordinator: PurelineVPNCoordinator, _ device: MacDevice) {
+    static func start(_ coordinator: PurelineVPNCoordinator, _ device: PurelineDevice) {
         let settings = UserDefaults.standard
         Task {
             if let code = settings.string(forKey: "purelineTestCode") {
@@ -15,7 +15,7 @@ enum LimitedTestRun {
                 note("connected \(await coordinator.connect(.remote)) error \(coordinator.error ?? "-")")
                 for _ in 0..<6 {
                     try? await Task.sleep(for: .seconds(5))
-                    note("on screen: \(MacStatus(coordinator: coordinator, device: device).title)")
+                    note("on screen: \(PurelineDeviceStatus(coordinator: coordinator, device: device).title)")
                 }
             } else if settings.bool(forKey: "purelineTestLeave") {
                 await device.leave()

@@ -1,0 +1,14 @@
+"apps.title" = "Apps that cannot be filtered";
+"apps.note" = "Images in these apps are not checked.";
+"apps.untilBlocked" = "Until you choose, they are blocked.";
+"apps.untilToday" = "Until you choose, they work as before.";
+"apps.search" = "Search";
+"apps.toChoose" = "To choose";
+"apps.chosen" = "Chosen";
+"apps.undecided" = "Not chosen yet";
+"apps.block" = "Block";
+"apps.open" = "Open without filtering";
+"apps.managed" = "Set by whoever manages filtering at home";
+"apps.nothing" = "No such app was found.";
+"apps.failed" = "The list could not be loaded";
+"apps.notSaved" = "The choice was not saved. You can try again.";

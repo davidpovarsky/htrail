@@ -3,11 +3,11 @@ import SwiftUI
 @main
 struct PurelineMacApp: App {
     @StateObject private var coordinator: PurelineVPNCoordinator
-    @State private var device: MacDevice
+    @State private var device: PurelineDevice
 
     init() {
         let coordinator = PurelineVPNCoordinator.shared
-        let device = MacDevice(coordinator: coordinator)
+        let device = PurelineDevice(coordinator: coordinator)
         #if DEBUG
         if coordinator.previewName != nil {
             let settings = UserDefaults.standard
@@ -31,10 +31,16 @@ struct PurelineMacApp: App {
         .windowResizability(.contentSize)
         .commands { CommandGroup(replacing: .newItem) {} }
 
+        Window(PurelineJoinL10n.text("apps.title"), id: "apps") {
+            PurelineUnfilteredAppsView(device: device).frame(minWidth: 400, minHeight: 420)
+        }
+        .defaultSize(width: 460, height: 640)
+        .commandsRemoved()  // it is opened from the main window, and only while it means something
+
         MenuBarExtra {
             MacMenu(coordinator: coordinator, device: device)
         } label: {
-            let status = MacStatus(coordinator: coordinator, device: device)
+            let status = PurelineDeviceStatus(coordinator: coordinator, device: device)
             Image(systemName: status.summary.state == .on ? "checkmark.shield.fill"
                   : [.failed, .unconfirmed].contains(status.summary.state) ? "exclamationmark.shield" : "shield")
                 .accessibilityLabel(status.title)
@@ -42,32 +48,24 @@ struct PurelineMacApp: App {
     }
 }
 
-extension MacStatus {
-    @MainActor init(coordinator: PurelineVPNCoordinator, device: MacDevice) {
-        self.init(summary: coordinator.deviceSummary, access: device.device?.access,
-                  // A connection file has no certificate here; its approval is handled by hand.
-                  trusted: device.certificateTrusted || device.membership == nil, removed: device.removedElsewhere)
-    }
-}
-
 struct MacMenu: View {
     @ObservedObject var coordinator: PurelineVPNCoordinator
-    let device: MacDevice
+    let device: PurelineDevice
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Text(MacStatus(coordinator: coordinator, device: device).title)
+        Text(PurelineDeviceStatus(coordinator: coordinator, device: device).title)
         Divider()
         // Turning off asks for confirmation, which belongs in the window.
         if !coordinator.anyActive, !coordinator.busy, coordinator.remoteProfile != nil {
             Button(PurelineL10n.text("Turn filtering on")) { coordinator.requestConnection(.remote) }
         }
-        Button(MacL10n.text("menu.open")) {
+        Button(PurelineJoinL10n.text("menu.open")) {
             openWindow(id: "main")
             NSApp.activate(ignoringOtherApps: true)
         }
         Divider()
         // Quitting only closes this app; the system keeps the connection.
-        Button(MacL10n.text("menu.quit")) { NSApp.terminate(nil) }
+        Button(PurelineJoinL10n.text("menu.quit")) { NSApp.terminate(nil) }
     }
 }

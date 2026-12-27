@@ -114,6 +114,45 @@ final class PurelineConnectionUITests: XCTestCase {
     }
 }
 
+/// A device that joined with a code, with sample data: its person, and the apps that cannot be filtered.
+final class PurelineUnfilteredAppsUITests: XCTestCase {
+    @MainActor
+    func testChoosingWhatToDoWithAnApp() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-purelineHome", "YES", "-purelineConnectionPreview", "connected", "-purelinePreviewMode", "remote",
+                               "-purelinePreviewLevel", "high", "-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        func shot(_ name: String) {
+            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            attachment.name = name; attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        let row = app.descendants(matching: .any)["pureline.home.device"].firstMatch
+        let apps = app.buttons["pureline.device.apps"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20))
+        if !apps.waitForExistence(timeout: 3) { row.tap() }
+        XCTAssertTrue(apps.waitForExistence(timeout: 5))
+        shot("unfiltered-device")
+        for _ in 0..<4 where !apps.isHittable { app.swipeUp() }
+        apps.tap()
+        let instagram = app.buttons["pureline.apps.instagram"]
+        XCTAssertTrue(instagram.waitForExistence(timeout: 5))
+        XCTAssertEqual(instagram.value as? String, "עוד לא נבחר")
+        XCTAssertFalse(app.buttons["pureline.apps.maccabi"].exists, "Chosen elsewhere, so it is not a button")
+        shot("unfiltered-list")
+        instagram.tap()
+        let block = app.buttons["לחסום"]
+        XCTAssertTrue(block.waitForExistence(timeout: 5))
+        shot("unfiltered-menu")
+        block.tap()
+        expectation(for: NSPredicate(format: "value == %@", "חסומה"), evaluatedWith: app.buttons["pureline.apps.instagram"])
+        waitForExpectations(timeout: 5)
+        shot("unfiltered-chosen")
+        app.terminate()
+    }
+}
+
 final class PurelineFullAppConnectionUITests: XCTestCase {
     @MainActor
     func testAdvancedCaptureRemainsSeparateFromPrimaryConnection() throws {

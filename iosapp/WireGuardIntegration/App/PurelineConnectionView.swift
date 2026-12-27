@@ -252,7 +252,7 @@ struct PurelineConnectionView: View {
                     LabeledContent(PurelineL10n.text("Profile requests IPv6"), value: profile.routesIPv6 ? PurelineL10n.text("Yes") : PurelineL10n.text("No"))
                 }
                 Button(PurelineL10n.text("Import WireGuard profile"), systemImage: "square.and.arrow.down") { importing = true }
-                    .disabled(coordinator.busy || coordinator.anyActive || coordinator.previewName != nil)
+                    .disabled(coordinator.busy || coordinator.anyActive || coordinator.previewName != nil || PurelineDevice.shared.membership != nil)
                     .accessibilityIdentifier("pureline.wg.import")
                 Text(PurelineL10n.text("Your private key stays in the existing shared Keychain. Disconnect before replacing a profile."))
                     .font(.footnote).foregroundStyle(.secondary)

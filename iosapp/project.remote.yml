@@ -163,7 +163,8 @@
           },
           "UIFileSharingEnabled": true,
           "LSSupportsOpeningDocumentsInPlace": true,
-          "PurelineBuildMode": "remote-wireguard"
+          "PurelineBuildMode": "remote-wireguard",
+          "PurelineJoinURL": "https://pureline-130-110-238-163.nip.io"
         }
       },
       "entitlements": {

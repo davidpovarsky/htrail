@@ -93,8 +93,13 @@ protocol PurelineVPNManaging: AnyObject {
     func stop(profileIDs: [String])
     func start(_ mode: PurelineVPNMode, whileCurrent: () -> Bool) async throws
     func installRemote(_ source: String) async throws
+    func removeRemote() async throws
     func installLocal(port: Int) async throws
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws
+}
+
+extension PurelineVPNManaging {
+    func removeRemote() async throws {}
 }
 
 @MainActor
@@ -236,6 +241,14 @@ final class PurelineVPNSystem: PurelineVPNManaging {
         if [.invalid, .disconnected].contains(manager.connection.status) {
             try manager.connection.startVPNTunnel()
         }
+    }
+
+    func removeRemote() async throws {
+        _ = try await load()
+        guard let manager = selected[.remote] else { return }
+        let reference = (manager.protocolConfiguration as? NETunnelProviderProtocol)?.passwordReference
+        try await manager.removeFromPreferences()
+        if let reference { PurelineWGKeychain.delete(reference) }
     }
 
     func installRemote(_ source: String) async throws {

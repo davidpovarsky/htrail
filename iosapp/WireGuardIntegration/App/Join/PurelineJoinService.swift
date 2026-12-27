@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 
 /// Talks to the join service (`server/pureline-devices/service.py`): turns a one-time
-/// code into this Mac's own connection, and reads the level chosen for its person.
+/// code into this device's own connection, and reads the level chosen for its person.
 struct PurelineJoinService {
     struct Joined: Decodable, Equatable {
         let address, token, dns, endpoint, server_public_key, certificate: String
@@ -22,15 +22,34 @@ struct PurelineJoinService {
         }
     }
 
+    /// The apps that cannot be filtered. `undecided` is what happens to one nobody chose for.
+    struct AppList: Decodable, Equatable {
+        struct App: Decodable, Equatable, Identifiable {
+            let id: String
+            let name: [String: String]
+            var choice: String?
+            /// Chosen by whoever manages filtering, so this device cannot change it.
+            let managed: Bool
+        }
+        let undecided: String
+        var apps: [App]
+    }
+
+    private struct Enrollment: Encodable {
+        let code, name, platform, public_key: String
+        /// Only an app that shows the list may ask for it: undecided apps then start blocked.
+        let app_choices = true
+    }
+
     enum Failure: LocalizedError, Equatable {
         case notOpen, badCode, rejected, unreachable, removed
         var errorDescription: String? {
             switch self {
-            case .notOpen: MacL10n.text("join.notOpen")
-            case .badCode: MacL10n.text("join.badCode")
-            case .rejected: MacL10n.text("join.rejected")
-            case .unreachable: MacL10n.text("join.unreachable")
-            case .removed: MacL10n.text("join.removed")
+            case .notOpen: PurelineJoinL10n.text("join.notOpen")
+            case .badCode: PurelineJoinL10n.text("join.badCode")
+            case .rejected: PurelineJoinL10n.text("join.rejected")
+            case .unreachable: PurelineJoinL10n.text("join.unreachable")
+            case .removed: PurelineJoinL10n.text("join.removed")
             }
         }
     }
@@ -38,7 +57,7 @@ struct PurelineJoinService {
     let base: URL
     var session = URLSession(configuration: .ephemeral)
 
-    /// Only HTTPS: the answer holds the certificate this Mac is asked to trust.
+    /// Only HTTPS: the answer holds the certificate this device is asked to trust.
     init(address: String?, session: URLSession = URLSession(configuration: .ephemeral)) throws {
         guard let address, let url = URL(string: address), let host = url.host, !host.isEmpty else { throw Failure.notOpen }
         var allowed = url.scheme == "https"
@@ -54,11 +73,16 @@ struct PurelineJoinService {
         try Self(address: Bundle.main.object(forInfoDictionaryKey: "PurelineJoinURL") as? String)
     }
 
-    /// Returns the answer and the full profile. The private key never leaves this Mac.
+    /// Returns the answer and the full profile. The private key never leaves this device.
     func join(code: String, name: String) async throws -> (Joined, profile: String) {
         let key = Curve25519.KeyAgreement.PrivateKey()
-        let body = ["code": Self.clean(code: code), "name": Self.clean(name: name), "platform": "macos",
-                    "public_key": key.publicKey.rawRepresentation.base64EncodedString()]
+        #if os(macOS)
+        let platform = "macos"
+        #else
+        let platform = "ios"
+        #endif
+        let body = Enrollment(code: Self.clean(code: code), name: Self.clean(name: name), platform: platform,
+                              public_key: key.publicKey.rawRepresentation.base64EncodedString())
         let data = try await send("POST", "v1/enroll", body: JSONEncoder().encode(body))
         guard let joined = try? JSONDecoder().decode(Joined.self, from: data) else { throw Failure.rejected }
         return (joined, Self.profile(joined, privateKey: key.rawRepresentation.base64EncodedString()))
@@ -69,6 +93,17 @@ struct PurelineJoinService {
             throw Failure.rejected
         }
         return device
+    }
+
+    func apps(token: String) async throws -> AppList {
+        guard let list = try? JSONDecoder().decode(AppList.self, from: try await send("GET", "v1/apps", token: token)) else {
+            throw Failure.rejected
+        }
+        return list
+    }
+
+    func choose(_ choice: String, app: String, token: String) async throws {
+        _ = try await send("PUT", "v1/apps/" + app, body: JSONEncoder().encode(["choice": choice]), token: token)
     }
 
     func leave(token: String) async throws {
@@ -97,7 +132,12 @@ struct PurelineJoinService {
     static func clean(name: String) -> String {
         let text = String(name.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) })
             .trimmingCharacters(in: .whitespacesAndNewlines).prefix(60)
-        return text.isEmpty ? "Mac" : String(text)
+        #if os(macOS)
+        let fallback = "Mac"
+        #else
+        let fallback = "iPad"
+        #endif
+        return text.isEmpty ? fallback : String(text)
     }
 
     private func send(_ method: String, _ path: String, body: Data? = nil, token: String? = nil) async throws -> Data {

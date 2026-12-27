@@ -8,6 +8,8 @@ struct PurelineDeviceView<Settings: View>: View {
     private let tools: AnyView?
     private let settings: () -> Settings
     @State private var confirmingOff = false
+    @State private var confirmingLeave = false
+    private let device = PurelineDevice.shared
 
     init(coordinator: PurelineVPNCoordinator, onLocalConnect: (() -> Void)?,
          onDisconnect: (() -> Void)?, localPreflightBusy: Bool, tools: AnyView? = nil,
@@ -21,17 +23,18 @@ struct PurelineDeviceView<Settings: View>: View {
     }
 
     var body: some View {
-        let summary = coordinator.deviceSummary
+        let status = PurelineDeviceStatus(coordinator: coordinator, device: device)
+        let summary = status.summary
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     PurelineStatusMark(summary: summary, size: 64)
-                    Text(summary.title)
+                    Text(status.title)
                         .font(.largeTitle.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("pureline.device.status")
-                    if !summary.detail.isEmpty {
-                        Text(summary.detail)
+                    if !status.detail.isEmpty {
+                        Text(status.detail)
                             .font(.body).foregroundStyle(.secondary)
                             .accessibilityIdentifier("pureline.device.detail")
                     }
@@ -40,6 +43,8 @@ struct PurelineDeviceView<Settings: View>: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 8, trailing: 4))
             }
+
+            if device.membership != nil { joined }
 
             Section { action(summary) } footer: {
                 if coordinator.previewName != nil {
@@ -58,7 +63,7 @@ struct PurelineDeviceView<Settings: View>: View {
                         }
                     }
                 } footer: {
-                    if coordinator.selectedMode == .remote {
+                    if coordinator.selectedMode == .remote, device.membership == nil {
                         Text(PurelineL10n.text("Some apps, such as WhatsApp and Mail, work without picture filtering."))
                     }
                 }
@@ -72,19 +77,78 @@ struct PurelineDeviceView<Settings: View>: View {
                 .accessibilityIdentifier("pureline.device.diagnostics")
                 NavigationLink(PurelineL10n.text("Connection settings"), destination: settings)
                     .accessibilityIdentifier("pureline.device.settings")
+                if device.membership == nil, summary.state != .needsSetup, coordinator.selectedMode == .remote { joinLink("join.title") }
+            }
+
+            if device.membership != nil {
+                Section {
+                    Button(PurelineJoinL10n.text("leave.action"), role: .destructive) { confirmingLeave = true }
+                        .disabled(device.busy)
+                        .accessibilityIdentifier("pureline.device.leave")
+                        .confirmationDialog(PurelineJoinL10n.text("leave.question"), isPresented: $confirmingLeave, titleVisibility: .visible) {
+                            Button(PurelineJoinL10n.text("leave.action"), role: .destructive) { Task { await device.leave() } }
+                        } message: { Text(PurelineJoinL10n.text("leave.message")) }
+                } footer: {
+                    if let error = device.error { Text(error).foregroundStyle(.orange) }
+                }
             }
         }
         .navigationTitle(PurelineL10n.text("This device"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    private func joinLink(_ key: String) -> some View {
+        NavigationLink(PurelineJoinL10n.text(key)) { PurelineJoinView(coordinator: coordinator, device: device) }
+            .accessibilityIdentifier("pureline.device.join")
+    }
+
+    /// What only a device that joined with a code knows: its person, the missing approval and the apps to choose.
+    @ViewBuilder
+    private var joined: some View {
+        if device.device?.access == .high, !device.certificateTrusted, !device.removedElsewhere {
+            Section {
+                NavigationLink {
+                    PurelineApprovalView(device: device)
+                } label: {
+                    Label(PurelineJoinL10n.text("approval.title"), systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+                .accessibilityIdentifier("pureline.device.approval")
+            } footer: { Text(PurelineJoinL10n.text("approval.detail")) }
+        }
+        if let person = device.device {
+            Section {
+                HStack(spacing: 14) {
+                    PurelineMemberMark(name: person.person)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(person.person).font(.headline)
+                        Text(PurelineJoinL10n.text("person.level")).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    if let access = person.access { PurelineLevelBadge(access) }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("pureline.device.person")
+                if person.access == .high, !device.removedElsewhere {
+                    NavigationLink(PurelineJoinL10n.text("apps.title")) { PurelineUnfilteredAppsView(device: device) }
+                        .accessibilityIdentifier("pureline.device.apps")
+                }
+            } footer: {
+                if person.access == .high { Text(PurelineJoinL10n.text("apps.note")) }
+            }
+        }
+    }
+
     @ViewBuilder
     private func action(_ summary: PurelineDeviceSummary) -> some View {
-        if summary.state == .needsSetup {
+        if device.removedElsewhere {
+            EmptyView()
+        } else if summary.state == .needsSetup {
+            joinLink("join.withCode")
             NavigationLink(PurelineL10n.text("Set up this device"), destination: settings)
                 .accessibilityIdentifier("pureline.device.setup")
         } else if coordinator.anyActive || coordinator.busy {
-            Button(PurelineL10n.text(summary.state == .connecting ? "Cancel connection" : "Turn filtering off")) {
+            // Without filtering there is nothing to turn off, only a connection to end.
+            Button(PurelineL10n.text(summary.state == .connecting ? "Cancel connection" : summary.state == .off ? "Disconnect" : "Turn filtering off")) {
                 // Stopping an attempt exposes nothing new, so only turning off
                 // a live connection asks first.
                 if summary.state == .connecting { disconnect() } else { confirmingOff = true }

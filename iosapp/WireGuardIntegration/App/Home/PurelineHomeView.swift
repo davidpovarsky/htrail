@@ -7,6 +7,7 @@ struct PurelineHomeView<Settings: View>: View {
 
     @ObservedObject private var coordinator: PurelineVPNCoordinator
     @State private var household: PurelineHousehold?
+    private let device = PurelineDevice.shared
     private let onLocalConnect: (() -> Void)?
     private let onDisconnect: (() -> Void)?
     private let localPreflightBusy: Bool
@@ -72,6 +73,8 @@ struct PurelineHomeView<Settings: View>: View {
             while !Task.isCancelled {
                 await coordinator.refresh()
                 coordinator.refreshTelemetry()
+                await device.refreshLevel()
+                if !device.certificateTrusted { await device.probeCertificate() }
                 do { try await Task.sleep(for: .seconds(3)) } catch { return }
             }
         }
@@ -116,11 +119,11 @@ struct PurelineHomeView<Settings: View>: View {
     }
 
     private var deviceRow: some View {
-        let summary = coordinator.deviceSummary
+        let status = PurelineDeviceStatus(coordinator: coordinator, device: device)
         return HStack(spacing: 14) {
-            PurelineStatusMark(summary: summary, size: 44)
+            PurelineStatusMark(summary: status.summary, size: 44)
             VStack(alignment: .leading, spacing: 2) {
-                Text(summary.title).font(.headline).foregroundStyle(Color(uiColor: .label))
+                Text(status.title).font(.headline).foregroundStyle(Color(uiColor: .label))
                     .accessibilityIdentifier("pureline.home.status")
                 Text(PurelineL10n.text("This device")).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
             }

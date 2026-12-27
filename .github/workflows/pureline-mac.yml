@@ -2,7 +2,7 @@ name: Pureline Mac
 
 on:
   push:
-    paths: ["macapp/**", "iosapp/WireGuardIntegration/**", "Packages/PurelineWireGuard/**", "Packages/PurelineTunnelEngine/**", "scripts/build_tunnel_engine.sh", "server/pureline-devices/**", ".github/workflows/pureline-mac.yml"]
+    paths: ["macapp/**", "iosapp/WireGuardIntegration/**", "Packages/PurelineWireGuard/**", "Packages/PurelineTunnelEngine/**", "scripts/build_tunnel_engine.sh", "server/pureline-devices/**", "server/pureline-smart-compat/*.json", ".github/workflows/pureline-mac.yml"]
 
 permissions:
   contents: read

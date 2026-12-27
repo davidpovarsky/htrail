@@ -47,6 +47,11 @@ targets:
       - path: ../iosapp/WireGuardIntegration/App/PurelineFilterHealth.swift
       - path: ../iosapp/WireGuardIntegration/App/PurelineL10n.swift
       - path: ../iosapp/WireGuardIntegration/App/Localizations
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineCertificate.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineDevice.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineDeviceStatus.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineJoinService.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineUnfilteredAppsView.swift
       - path: ../iosapp/WireGuardIntegration/App/Home/PurelineAppAccess.swift
       - path: ../iosapp/WireGuardIntegration/App/Home/PurelineDeviceSummary.swift
       - path: ../iosapp/WireGuardIntegration/App/Home/PurelineLevelBadge.swift
