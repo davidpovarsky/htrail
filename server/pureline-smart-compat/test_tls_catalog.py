@@ -975,6 +975,26 @@ class AppChoices(unittest.TestCase):
             self.tls.observe("imap.fastmail.com", [BAD])
             self.assertEqual(self.tls.stream_decision(self.a, "mail"), "pass")
 
+    def test_muse_opens_only_its_two_addresses_on_the_device_that_refused(self):
+        # Muse closes silently after our certificate. It stayed broken on 2026-12-27 because neither was listed.
+        for host in ("hatch-api.meta.ai", "hatch.metaaivm.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(self.a, host), "inspect", host)
+            self.a.client.sni, self.a.client.id = host, "first"
+            data = types.SimpleNamespace(conn=self.a.client, context=self.a)
+            self.assertTrue(self.tls.failure(data, tc.DISCONNECT, certificate_sent=True), host)
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
+            self.assertEqual(self.tls.decision(self.b, host), "inspect", host)
+            self.a.client.pureline_app_choices = {"muse": "block"}
+            self.assertEqual(self.tls.decision(self.a, host), "inspect", host)
+            self.a.client.pureline_app_choices = {}
+        # Pictures, pages and every other address of Meta or of someone's Muse computer stay filtered.
+        for host in ("meta.ai", "muse.ai", "gateway.meta.ai", "rupload.meta.ai", "metaaivm.com", "other.metaaivm.com",
+                     "x.scontent.metaaiusercontent.com", "scontent.xx.fbcdn.net", "www.facebook.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.reject_twice(self.a, host), [False, False], host)
+            self.assertEqual(self.tls.decision(self.a, host), "inspect", host)
+
     def test_block_overrides_promotions_and_never_trains_the_cache(self):
         host = "i.instagram.com"
         self.tls.observe(host, [IP])

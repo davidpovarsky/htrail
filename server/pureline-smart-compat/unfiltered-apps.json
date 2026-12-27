@@ -12,6 +12,7 @@
   {"id":"mistral","name":{"he":"לה צ׳אט","en":"Le Chat"},"group":"ai","entries":["chat.mistral.ai"],"android":["ai.mistral.chat"],"ios":["ai.mistral.chat"]},
   {"id":"poe","name":{"he":"פו","en":"Poe"},"group":"ai","entries":["poe.com"],"android":["com.poe.android"],"ios":["com.quora.app.Experts"]},
   {"id":"meta-ai","name":{"he":"מטא AI","en":"Meta AI"},"group":"ai","entries":["www.meta.ai"],"android":["com.facebook.stella"],"ios":["com.facebook.stellaapp"]},
+  {"id":"muse","name":{"he":"מיוז","en":"Muse"},"group":"ai","entries":["hatch-api.meta.ai","hatch.metaaivm.com"],"android":["com.facebook.aura"],"ios":["com.facebook.hatch"]},
   {"id":"facebook","name":{"he":"פייסבוק","en":"Facebook"},"group":"social","entries":["b-graph.facebook.com","api.facebook.com"],"android":["com.facebook.katana","com.facebook.lite"],"ios":["com.facebook.Facebook"]},
   {"id":"instagram","name":{"he":"אינסטגרם","en":"Instagram"},"group":"social","entries":["i.instagram.com","graph.instagram.com"],"android":["com.instagram.android","com.instagram.lite"],"ios":["com.burbn.instagram"]},
   {"id":"reddit","name":{"he":"רדיט","en":"Reddit"},"group":"social","entries":["oauth.reddit.com","gql.reddit.com","gql-fed.reddit.com"],"android":["com.reddit.frontpage"],"ios":["com.reddit.Reddit"]},

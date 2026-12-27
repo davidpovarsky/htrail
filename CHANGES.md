@@ -4,6 +4,46 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Put the family accounts release on top of the live v24-muse (NOT live)
+
+- **Was** the accounts release was prepared as `v24-family` on v23. The Muse fix went live first as v24-muse,
+  since 21:05 UTC from `cbc7861`, so the Muse entry below that says "NOT live" is live.
+- **Changed** the pair is now `20261227-v24-muse` to `20261227-v26-family`, and the switch tests build the previous
+  release from `cbc7861`. The number 25 is kept for the app video fix, which goes out before this one.
+  The README now lists two known limits of a return and a required copy of the shared Caddyfile before a switch.
+- **Why** a return must restore what really serves. The independent review still says HOLD for the two limits. Both need
+  a damaged private state file, and closing them would need another recovery mechanism with its own faults.
+- **Must not break** keep both address lists and policy revision 2026122702, the account options, `--signups invited`
+  and both databases. Do not drop the outside copy of the Caddyfile while the first limit exists.
+
+## 2026-12-27 — Release pair v23-video to v24-muse
+
+- **Was** v23-video, live since 19:42 UTC from `104912a`, so the app video entries below that say "NOT live" are live.
+  **Changed** the release pair and the switch tests now start from v23. Nothing else in the release tools differs.
+- **Why** the Muse fix must go out alone, with a return to v23.
+- **Must not break** keep the account options, `--signups invited`, both databases, the engine and the address lists.
+  The family accounts release comes after this one and must be put on top of it.
+
+## 2026-12-27 — Let the Muse app connect (NOT live)
+
+- **Was** Meta's Muse agent (`com.facebook.hatch`) never connected. It closes silently after our certificate on
+  `hatch-api.meta.ai` (94 refusals in a day) and `hatch.metaaivm.com` (21). Neither was listed. `meta.ai` is also barred
+  from the automatic rule and from owner approval.
+- **Changed** list these two exact addresses as adaptive, under a new app `muse` with its own open and block choice.
+- **Why** a listed address opens on the device that refused the certificate, and nowhere else.
+- **Must not break** do not widen this to `meta.ai` or `metaaivm.com`. Meta's picture, video, web and chat addresses stay
+  filtered. Pictures that Muse sends through these two addresses pass unfiltered. `hatch.metaaivm.com` must not
+  also be in `/etc/pureline-approved-addresses.json`: an approval that repeats a listed rule makes the whole file invalid.
+- **Reach** an opening belongs to the device, not to the app. The learning key is the address and the device only, as for
+  every adaptive address, so a browser on that device also gets these two addresses unfiltered: for an hour after a first
+  silent close, for a day after a repeat or a certificate alert, and always while the app's choice is "open".
+- **On activation** revision 2026122702 ends every learned opening at once. Other apps that refuse the certificate may
+  fail once and then reconnect.
+- **Sources** checked 2026-12-27. Android `com.facebook.aura`: Meta names it in `https://muse.ai/.well-known/assetlinks.json`,
+  and Google Play lists it as "Muse from Meta" by Meta Platforms, Inc. iPhone `com.facebook.hatch`: Apple's lookup
+  (`https://itunes.apple.com/lookup?bundleId=com.facebook.hatch`) gives "Muse from Meta", Meta Platforms, Inc., App Store id 6760173601.
+- **Tests** `test_muse_opens_only_its_two_addresses_on_the_device_that_refused` in `test_tls_catalog.py`.
+
 ## 2026-12-27 — v23 is live: app video
 
 - **Was** v22-accounts. **Changed** v23-video serves since 19:42 UTC from `104912a`. The app video entries below that

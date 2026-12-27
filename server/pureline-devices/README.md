@@ -41,7 +41,7 @@ Back up both while writes are paused. The proxy only needs the registry.
 
 1. Stage a new release with both `Caddyfile.block` and `Caddyfile.accounts.block`. Verify it includes
    `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
-   The switch from `20261227-v22-accounts` to `20261227-v23-video` preserves the installed mode.
+   The switch from `20261227-v24-muse` to `20261227-v26-family` preserves the installed mode.
    With invited sign-in already enabled, keep the existing options and accounts block.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
@@ -266,6 +266,10 @@ Loopback and public HTTPS must return 401 for unauthenticated app requests and t
 400 `bad_public_key` for an invalid enrollment. Recheck with
 `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
 
+**Required before every switch:** save a copy of the whole shared Caddyfile and its SHA-256 on another machine that may
+hold the other sites' settings, and note the time. After any interrupted return, also one that reports success, compare
+the whole live file with that copy and account for every difference before calling the return finished.
+
 Before the first stop, allow up to 65 seconds for a test picture through the running relay and a gate check.
 A failed warm-up leaves services running. From the first stop the worst-case wait budget is **600 seconds**.
 Activation gets at most 180 seconds, leaving at least 420 for automatic return. A separate manual return
@@ -311,6 +315,15 @@ accounted for or the saved images or hashes are damaged or missing, wait for the
    validates again. It saves a private copy and retires the pending write without editing or reloading Caddy.
 4. Once confirmation succeeds, run the printed resume command for that same attempt. Recovery prepares a
    fresh pair if the block must change, validates the full file and reloads Caddy.
+
+Known limits, both only after a private state file was damaged separately:
+
+- If a write was interrupted and `caddy-current` then holds an older name that is still valid, or `original`, a return
+  can report success with another site missing. The copy on the other machine is what shows it. Put the missing
+  part back by hand, validate the whole file and reload Caddy.
+- If `rollback-join.caddy` is damaged, the printed steps are not enough. The return stops and changes nothing, and keeps
+  stopping after confirmation. Restore that file first: it is the marked join block, markers included, from the copy
+  saved before the switch. Its SHA-256 must equal `block` in `complete.json`. Then run the resume command.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.
