@@ -158,6 +158,15 @@ class BoundedProcessPool:
         if deadline_seconds <= 0:
             self.metrics["timed_out"] += 1
             raise InspectionTimeout()
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + deadline_seconds
+
+        def check_deadline():
+            # The timeout callback cannot run during hashing, decoding or copying.
+            if loop.time() >= deadline:
+                self.metrics["subscriber_timeouts"] += 1
+                raise InspectionTimeout()
+
         # Content identity, MIME and this immutable pool/runtime instance form
         # the key. URLs, validators and client-supplied hashes are never trusted.
         key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
@@ -168,22 +177,20 @@ class BoundedProcessPool:
                 self.cache[key] = cached
                 self.metrics["parent_cache_hits"] += 1
                 result = json.loads(value)
+                check_deadline()
                 result["cache_hit"] = True
                 result["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0,
                                                "cache_state": "parent-hit"}
                 return result
             self.cache_bytes -= size
             self.metrics["parent_cache_bytes"] = self.cache_bytes
-        loop = asyncio.get_running_loop()
-        deadline = loop.time() + deadline_seconds
+        check_deadline()
         shared = self.inflight.get(key)
         while shared is not None and shared.subscribers == 0:
             # The last subscriber is reaping this worker. Wait without inheriting
             # its cancellation or spending a second slot on the same image.
             await asyncio.wait((shared.task,), timeout=deadline - loop.time())
-            if loop.time() >= deadline:
-                self.metrics["subscriber_timeouts"] += 1
-                raise InspectionTimeout()
+            check_deadline()
             if self.closed:
                 raise InspectionFailure("worker-pool-closed")
             shared = self.inflight.get(key)
@@ -204,6 +211,7 @@ class BoundedProcessPool:
         try:
             async with asyncio.timeout_at(deadline):
                 result = copy.deepcopy(await asyncio.shield(shared.task))
+                check_deadline()
                 result.setdefault("pureline_timings", {})["cache_state"] = (
                     "coalesced" if coalesced else "worker-hit" if result.get("cache_hit") else "miss")
                 return result

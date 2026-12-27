@@ -1,10 +1,12 @@
 """Offline queue tests using the server pool and the repository's pipe protocol."""
 import asyncio
+import copy
 import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools/filter-quality")]
@@ -17,6 +19,33 @@ def verdict(body):
 
 
 class Queue(unittest.IsolatedAsyncioTestCase):
+    async def test_deadline_includes_delivery_of_worker_and_cache_results(self):
+        pool = BoundedProcessPool((), workers=1)
+        self.addAsyncCleanup(pool.close)
+        worker = pool.workers[0]
+        worker.exchange = AsyncMock(return_value=verdict(b"image"))
+
+        loop = asyncio.get_running_loop()
+        clock = loop.time
+
+        def delayed(function):
+            def run(value):
+                result = function(value)
+                nonlocal elapsed
+                elapsed += 2  # No event-loop turn during synchronous delivery.
+                return result
+            return run
+
+        for module, name in ((copy, "deepcopy"), (json, "loads")):
+            elapsed = 0
+            with self.subTest(name=name), patch.object(loop, "time", lambda: clock() + elapsed):
+                with patch.object(module, name, delayed(getattr(module, name))):
+                    with self.assertRaises(InspectionTimeout):
+                        await pool.inspect(b"image", "image/png", timeout=1)
+            self.assertTrue(pool.cache)
+        self.assertTrue((await pool.inspect(b"image", "image/png"))["cache_hit"])
+        self.assertEqual(worker.exchange.await_count, 1)
+
     async def test_new_subscribers_during_last_cancellation(self):
         pool = BoundedProcessPool((), workers=1, queued=0)
         self.addAsyncCleanup(pool.close)

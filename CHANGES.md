@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Enforce the image subscriber deadline through delivery (not live)
+
+- Hashing ran before the subscriber clock started. A cache decode or a copy of a shared verdict
+  could finish after the deadline because the event loop could not interrupt synchronous work.
+- `server/pureline-image-speed/downstream/process_pool.py` uses one deadline from before hashing
+  through delivery. A late subscriber must not invalidate a timely verdict for others.
+- `test_image_queue.py` advances the clock during both delivery paths and checks timely reuse.
+
 ## 2026-12-27 — Return untyped response places when a connection leaves (not live)
 
 - `server/pureline-smart-compat/downstream/pureline_addon_candidate.py` removed the disconnected
