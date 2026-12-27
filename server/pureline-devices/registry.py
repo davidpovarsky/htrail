@@ -141,6 +141,19 @@ def clean_name(value):
     return value.strip()
 
 
+def save_level(db, person, level):
+    if level not in LEVELS:
+        raise Refused("unknown_level")
+    if not db.execute("UPDATE people SET level=? WHERE id=?", (level, person)).rowcount:
+        raise Refused("unknown_person")
+
+
+def person_apps(db, person):
+    own = dict(db.execute("SELECT app,choice FROM person_app_choices WHERE person=?", (person,)))
+    return {"apps": [{"ios": [], "android": [], **info, "choice": own.get(app)}
+                     for app, info in app_catalog().items()]}
+
+
 def save_leave(db, person, leave, *, customer=None):
     if leave not in ("approval", "free"):
         raise Refused("bad_leave" if customer is None else "bad_request")
@@ -217,11 +230,8 @@ class Registry:
             return db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,?)", (customer, clean_name(name), level)).lastrowid
 
     def set_level(self, person, level):
-        if level not in LEVELS:
-            raise Refused("unknown_level")
         with self.write() as db:
-            if not db.execute("UPDATE people SET level=? WHERE id=?", (level, person)).rowcount:
-                raise Refused("unknown_person")
+            save_level(db, person, level)
 
     def set_leave(self, person, leave):
         with self.write() as db:

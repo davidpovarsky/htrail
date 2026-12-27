@@ -4,11 +4,14 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from provider import SECRET
-from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code, save_leave
+from provider import SECRET, challenge, decode
+from registry import (Refused, check_capacity, clean_name, code_ref, digest, issue_code, person_apps,
+                      save_choice, save_leave, save_level)
 
 LOGIN_SECONDS = 600
 DEVICE_SECONDS = 600
+TICKET_SECONDS = 60
+ONCE_SECONDS = 600
 SESSION_SECONDS = 30 * 86400
 MAX_PENDING = 512
 MAX_WAITING = 256
@@ -28,6 +31,9 @@ END;
 CREATE TABLE IF NOT EXISTS pending(state BLOB PRIMARY KEY, browser BLOB, device INTEGER, expires INTEGER);
 CREATE TABLE IF NOT EXISTS sessions(token BLOB PRIMARY KEY, account TEXT REFERENCES accounts,
   device INTEGER NOT NULL, expires INTEGER);
+CREATE TABLE IF NOT EXISTS app_pending(state BLOB PRIMARY KEY, browser BLOB, proof BLOB, lifetime INTEGER, expires INTEGER);
+CREATE TABLE IF NOT EXISTS app_grants(token BLOB PRIMARY KEY REFERENCES sessions(token) ON DELETE CASCADE,
+  proof BLOB NOT NULL, lifetime INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS asked(provider TEXT PRIMARY KEY, subject TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS session_account ON sessions(account);
 CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
@@ -36,6 +42,37 @@ CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
 
 def secret():
     return secrets.token_urlsafe(32)
+
+
+def app_secret(value):
+    if not isinstance(value, str) or not SECRET.fullmatch(value):
+        return False
+    try:
+        decode(value)  # canonical unpadded base64url
+        return True
+    except ValueError:
+        return False
+
+
+def grant(db, kind, account, proof, lifetime, expires):
+    # Separate digest domains also keep the previous release from accepting these as cookies.
+    token = secret()
+    stored = digest(kind + ":" + token)
+    db.execute("INSERT INTO sessions VALUES(?,?,0,?)", (stored, account, expires))
+    db.execute("INSERT INTO app_grants VALUES(?,?,?)", (stored, proof, lifetime))
+    return token
+
+
+def take_grant(db, kind, token, now):
+    if not isinstance(token, str) or not SECRET.fullmatch(token):
+        return None
+    stored = digest(kind + ":" + token)
+    row = db.execute("SELECT s.account,g.proof,g.lifetime FROM sessions s JOIN app_grants g ON g.token=s.token"
+                     " JOIN accounts a ON a.id=s.account WHERE s.token=? AND s.expires>? AND a.disabled=0",
+                     (stored, now)).fetchone()
+    if row:
+        db.execute("DELETE FROM sessions WHERE token=?", (stored,))
+    return row
 
 
 def create_account(db, provider, subject, now):
@@ -140,26 +177,32 @@ class Accounts:
         with self.transaction() as (db, now):
             db.execute("DELETE FROM waiting WHERE asked<=?", (now - WAIT_SECONDS,))
 
-    def start(self, device):
+    def start(self, device, app_challenge=None, lifetime=None):
         state, verifier = secret(), secret()
         with self.transaction() as (db, now):
-            for table in ("pending", "sessions"):
+            for table in ("pending", "app_pending", "sessions"):
                 db.execute(f"DELETE FROM {table} WHERE expires<=?", (now,))
-            if db.execute("SELECT count(*) FROM pending").fetchone()[0] >= MAX_PENDING:
+            if db.execute("SELECT (SELECT count(*) FROM pending) + (SELECT count(*) FROM app_pending)").fetchone()[0] >= MAX_PENDING:
                 raise Refused("slow_down")
             # The browser cookie itself is the server's PKCE verifier. Only its digest goes to disk.
-            db.execute("INSERT INTO pending VALUES(?,?,?,?)",
-                       (digest(state), digest(verifier), device, now + LOGIN_SECONDS))
+            if app_challenge:
+                db.execute("INSERT INTO app_pending VALUES(?,?,?,?,?)",
+                           (digest(state), digest(verifier), digest(app_challenge), lifetime, now + LOGIN_SECONDS))
+            else:
+                db.execute("INSERT INTO pending VALUES(?,?,?,?)",
+                           (digest(state), digest(verifier), device, now + LOGIN_SECONDS))
         return state, verifier
 
     def consume(self, state, verifier):
         if SECRET.fullmatch(state) and SECRET.fullmatch(verifier):
             with self.transaction() as (db, now):
-                return db.execute("DELETE FROM pending WHERE state=? AND browser=? AND expires>?"
-                                  " RETURNING device",
-                                  (digest(state), digest(verifier), now)).fetchone()
+                values = digest(state), digest(verifier), now
+                return (db.execute("DELETE FROM pending WHERE state=? AND browser=? AND expires>?"
+                                   " RETURNING device,NULL,NULL", values).fetchone()
+                        or db.execute("DELETE FROM app_pending WHERE state=? AND browser=? AND expires>?"
+                                      " RETURNING 0,proof,lifetime", values).fetchone())
 
-    def signin(self, provider, subject, device, previous=""):
+    def signin(self, provider, subject, device, previous="", proof=None, lifetime=None):
         """Return (token, lifetime), a waiting number, or None when disabled or full."""
         with self.transaction(attach=True) as (db, now):
             row = db.execute("SELECT account,disabled FROM identities JOIN accounts ON id=account"
@@ -173,27 +216,49 @@ class Accounts:
             else:
                 account = row[0]
             if SECRET.fullmatch(previous):
-                db.execute("DELETE FROM sessions WHERE token=?", (digest(previous),))
+                db.execute("DELETE FROM sessions WHERE token IN (?,?)", (digest(previous), digest("handoff:" + previous)))
+            if proof is not None:
+                return grant(db, "handoff", account, proof, lifetime, now + LOGIN_SECONDS), LOGIN_SECONDS
             token = secret()
             ttl = DEVICE_SECONDS if device else SESSION_SECONDS
             db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (digest(token), account, device, now + ttl))
             return token, ttl
 
-    def request(self, token, action, value=None):
+    def ticket(self, cookie):
+        with self.transaction() as (db, now):
+            row = take_grant(db, "handoff", cookie, now)
+            if not row:
+                raise Refused("signed_out")
+            return {"ticket": grant(db, "ticket", *row, now + TICKET_SECONDS)}
+
+    def exchange(self, ticket, verifier):
+        with self.transaction() as (db, now):
+            row = take_grant(db, "ticket", ticket, now)
+            if row and app_secret(verifier):
+                account, proof, lifetime = row
+                if secrets.compare_digest(digest(challenge(verifier)), proof):
+                    token = secret()
+                    db.execute("INSERT INTO sessions VALUES(?,?,0,?)", (digest("app:" + token), account, now + lifetime))
+                    return {"token": token, "expires_in": lifetime}
+        # Commit the deletion even when the verifier was wrong.
+        raise Refused("bad_ticket")
+
+    def request(self, token, action, value=None, *, bearer=False):
         deciding = action in ("check_owner", "answer")
         denied = "not_found" if deciding else "signed_out"
         if not SECRET.fullmatch(token):
             raise Refused(denied)
-        with self.transaction(attach=True, read=action in ("family", "check_owner")) as (db, now):
+        stored = digest("app:" + token if bearer else token)
+        with self.transaction(attach=True, read=action in ("family", "check_owner", "apps", "check_person")) as (db, now):
             row = db.execute("SELECT c.id,a.id,s.device,s.expires,o.account IS NOT NULL FROM sessions s"
                              " JOIN accounts a ON a.id=s.account LEFT JOIN owner o ON o.account=a.id"
                              " JOIN customers c ON c.account=a.id WHERE s.token=? AND s.expires>? AND a.disabled=0",
-                             (digest(token), now)).fetchone()
+                             (stored, now)).fetchone()
             if not row:
                 raise Refused(denied)
             customer, account, device_session, expires, owner = row
             if deciding:
-                if not owner or device_session:
+                if not owner or device_session or bearer:
                     raise Refused("not_found")
                 # Ordinary sessions have a fixed lifetime, including those issued before the upgrade.
                 if not 0 <= now - (expires - SESSION_SECONDS) <= APPROVE_SECONDS:
@@ -205,11 +270,11 @@ class Accounts:
                 if approve:
                     create_account(db, *identity, now)
                 return {"approved": approve}, False
-            if device_session and action in ("leave", "remove", "sessions"):
+            if device_session and action not in ("family", "people", "codes", "session"):
                 raise Refused("not_allowed")
             if action == "family":
                 result = family(db, customer, device_session, now)
-                if owner and not device_session:
+                if owner and not device_session and not bearer:
                     rows = db.execute("SELECT id,number,asked FROM waiting WHERE asked>? ORDER BY asked,id",
                                       (now - WAIT_SECONDS,))
                     result["requests"] = [dict(id=key, number=number, asked=asked) for key, number, asked in rows]
@@ -224,16 +289,29 @@ class Accounts:
                 person, leave = value
                 save_leave(db, person, leave, customer=customer)
                 return {}, False
-            if action == "codes":
-                if type(value) is not int or not 0 < value < 2**63:
+            if action in ("codes", "level", "apps", "choice", "check_person"):
+                person = value if action == "codes" else value[0]
+                if type(person) is not int or not 0 < person < 2**63:
                     raise Refused("bad_request")
-                if not db.execute("SELECT 1 FROM people WHERE id=? AND customer=?", (value, customer)).fetchone():
+                if not db.execute("SELECT 1 FROM people WHERE id=? AND customer=?", (person, customer)).fetchone():
                     raise Refused("not_found")
+                if action == "check_person":
+                    return
+                if action == "level":
+                    save_level(db, person, value[1])
+                    return {}, False
+                if action == "apps":
+                    return person_apps(db, person), False
+                if action == "choice":
+                    _, app, choice = value
+                    self.registry.check_choice(app, choice)
+                    save_choice(db, "person", person, app, choice)
+                    return {"choice": choice}, False
                 check_capacity(db, customer, devices=1)
                 result = issue_code(db, value, now)
                 result |= dict(ref=code_ref(digest(result["code"])), left=result["expires"] - now)
                 if device_session:
-                    db.execute("DELETE FROM sessions WHERE token=?", (digest(token),))
+                    db.execute("DELETE FROM sessions WHERE token=?", (stored,))
                 return result, bool(device_session)
             if action == "remove":
                 if not db.execute("DELETE FROM devices WHERE id=? AND person IN"
@@ -241,7 +319,7 @@ class Accounts:
                     raise Refused("not_found")
                 return {"removed": True}, False
             if action == "session":
-                db.execute("DELETE FROM sessions WHERE token=?", (digest(token),))
+                db.execute("DELETE FROM sessions WHERE token=?", (stored,))
             elif action == "sessions":
                 db.execute("DELETE FROM sessions WHERE account=?", (account,))
             else:

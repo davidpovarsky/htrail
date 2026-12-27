@@ -47,7 +47,7 @@ for folder, names in (("pureline-smart-compat", SMART), ("pureline-siglip2", SIG
 site = src / "pureline-devices/site"
 if site.is_dir():
     (REL / "site").mkdir(exist_ok=True)
-    for name in ("index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"):
+    for name in ("index.html", "connect.html", "join.html", "app.html", "app.js", "account.js", "connect.js", "join.js", "account.css", "qr.js"):
         shutil.copyfile(site / name, REL / "site" / name)
 shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
 for block in ("Caddyfile.block", "Caddyfile.accounts.block"):

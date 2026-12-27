@@ -7,7 +7,7 @@ Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxa
 
 Open `{public}/account/signin?for=device` in the system browser. The parent signs in there,
 selects or adds a person and the page opens `pureline://join?code=ABCDEFGHJK`. The ten-minute
-browser session ends when the page makes its one code. Apps never receive an account session,
+browser session ends when the page makes its one code. This flow never gives the app an account session,
 an iTorah token or a provider callback. Use only the configured Pureline HTTPS origin.
 
 For a child's device, sign in on the parent's own device. Give the child only a code or the
@@ -17,7 +17,52 @@ session does not sign the browser out of iTorah.
 
 Accept a single ten-character base32 code on the exact join link, prefill it and ask before
 joining. Do not log the link, accept a server address from it or automatically enroll on open.
-A typed code works too. Only the enrolled device token belongs in app storage.
+A typed code works too. This flow stores only the enrolled device token.
+
+## Family management in the app (NOT live)
+
+Sign in separately for family management, only on the parent's device. The app talks to the
+configured HTTPS origin throughout. Never log sign-in URLs, callbacks, headers, credentials
+or request and response bodies. Keep the device token separate from the account token.
+
+1. Generate 32 random bytes and encode as unpadded base64url (43 characters) for the verifier.
+   Keep it in memory for this attempt. Encode SHA-256 of its ASCII text the same way for the challenge.
+2. Open `{public}/account/signin?for=app&challenge=CHALLENGE` in a private system browser.
+   For ten minutes of access use `for=app-once`. The browser finishes at `/app`. Its ten-minute
+   cookie can only call `POST /v1/account/ticket` with `{}` once. The page does this automatically
+   and opens `pureline://account?ticket=TICKET`, leaving the same link on screen.
+   On error the page waits for a tap and returns `pureline://account?error=not_invited`,
+   `failed` or `cancelled`. The request number stays on the page.
+3. Accept only that exact callback with one parameter during a pending sign-in. Never take a
+   server address from it. Send `POST /v1/account/token` with `{"ticket":"…","verifier":"…"}`,
+   JSON, no redirects, Authorization, Cookie or Origin. A ticket is 43 base64url characters and
+   expires after 60 seconds. A wrong verifier spends it. Discard both values after the attempt.
+   On 400 `bad_ticket`, start over. Sign-in, ticket and exchange each allow 12 attempts per
+   address and 120 total per minute.
+4. Success returns `{"token":"…","expires_in":2592000}` for 30 days or 600 seconds for
+   `app-once`. Keep the short session in memory and a saved token in protected system storage.
+   The 43-character token never renews itself. Send `Authorization: Bearer TOKEN` only to
+   `/v1/account` and its family routes. A Cookie or Origin header alongside it gets 400.
+   Use `Content-Type: application/json` for all changes, including DELETE. Never repeat a JSON key.
+   On 401 `signed_out`, forget the session. Sign-out, disabling and account closure end access.
+
+The following paths are relative to `/v1/account`. Ordinary website sessions have the same family
+operations. Only the website owner session can see or answer waiting requests.
+
+- GET the account for `people`. Each has `id`, `name`, `level`, `leave`, `devices` (id, name,
+  platform, joined, ref) and outstanding `codes` (ref, left). App replies omit `requests`.
+- `POST /people` with `{"name":"Sam"}` adds a person at `high` with `approval`.
+  `POST /codes` with `{"person":1}` gives `code`, `expires`, `left` in seconds and `ref`.
+  Confirm joining when that ref appears on a device. `DELETE /devices/ID` removes the device.
+- `PUT /people/ID` changes exactly one field, `leave` (`approval` or `free`) or `level`
+  (`high`, `none`, `blocked`). Success returns `{}`.
+- `GET /people/ID/apps` returns `apps` with `id`, bilingual `name`, `group`, `ios` and `android`
+  arrays (possibly empty), and the person's own `choice`. `PUT /people/ID/apps/APP` accepts
+  and returns only `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}`.
+  Null restores each device's choice. Handle 400 `bad_choice`, 404 `unknown_app`, 404 `not_found`
+  for a missing or unrelated person, and 503 `unavailable` when the proxy cannot apply choices.
+- `DELETE /session` signs out here. `DELETE /sessions` signs out everywhere, including browsers.
+  Neither operation removes a device or signs out of iTorah.
 
 ## Joining
 
@@ -35,7 +80,8 @@ Keep the private key and the token in the system's protected storage, never in a
 
 ## Staying joined
 
-- `GET /v1/device` with `Authorization: Bearer TOKEN`, about every 30 seconds while the window is open: `name`, `person`, `level`
+- `GET /v1/device` with `Authorization: Bearer TOKEN`, about every 30 seconds while the window is open.
+  Compare the numeric `device` with the device IDs in the family reply to find this device. The reply also has `name`, `person`, `level`
   (`high`, `none`, `blocked`). 401 means the device was removed from the account. Show an unknown level as unknown, not as another one.
 - Pending server change (NOT live). GET adds `leave`. With `free`, offer to leave. With `approval`, the parent
   removes the device from the account. Older servers omit the field. Enrollment stays the same.

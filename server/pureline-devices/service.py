@@ -16,7 +16,7 @@ from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from account_http import FILES, configured
+from account_http import APP_CHOICE, APP_LIST, APP_PAGE, FILES, configured
 from check_app_release import proxy_ready
 from registry import Refused, Registry, clean_key
 from tunnel import DNS, Tunnel
@@ -51,8 +51,12 @@ class Devices:
                 self.tunnel.sync(self.registry.peers())
             return removed
 
+    @staticmethod
+    def choices_ready():
+        return proxy_ready(choices_only=True)
+
     def enroll(self, body):
-        if body.get("app_choices") is True and not proxy_ready(choices_only=True):
+        if body.get("app_choices") is True and not self.choices_ready():
             raise RuntimeError("app choices unavailable")
         if not self.server_key:
             # Before the code is spent: a device that joined must not depend on another program for the answer.
@@ -98,7 +102,11 @@ class RequestInput(io.RawIOBase):
         return self.connection.recv_into(buffer)
 
 
-def ready_device(request):
+APP_REQUEST = re.compile((rf"(GET {APP_PAGE}|POST /v1/account/(ticket|token)"
+                          rf"|GET {APP_LIST}|PUT {APP_CHOICE}) HTTP/1\.[01]\r?").encode())
+
+
+def ready_device(request, accounts=True):
     # Only inspect overflow traffic. Peeking leaves the original request for the HTTP parser.
     try:
         data = request.recv(65537, socket.MSG_PEEK | socket.MSG_DONTWAIT)
@@ -109,8 +117,8 @@ def ready_device(request):
         return False
     if not newline:
         return None
-    if not re.fullmatch(rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+)"
-                        rb" HTTP/1\.[01]\r?", line):
+    if not (accounts and APP_REQUEST.fullmatch(line)) and not re.fullmatch(
+            rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+) HTTP/1\.[01]\r?", line):
         return False
     if not re.search(rb"\n\r?\n", data):
         return None
@@ -150,11 +158,10 @@ class JoinServer(ThreadingHTTPServer):
                 self.shutdown_request(request)
             self.pending.clear()
 
-    @staticmethod
-    def state(request):
+    def state(self, request):
         """True for a complete device request, None while it may still become one, False for anything else."""
         try:
-            return ready_device(request)
+            return ready_device(request, getattr(self.RequestHandlerClass, "accounts_enabled", False))
         except (OSError, HTTPException, ValueError):
             return False
 
@@ -187,6 +194,7 @@ class JoinServer(ThreadingHTTPServer):
 def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
         timeout = RECEIVE_SECONDS
+        accounts_enabled = website is not None
         account_reply = False
 
         def setup(self):
@@ -239,7 +247,7 @@ def handler_for(devices, website=None):
                     self.answer(200, device)
                 return
             try:
-                if device := self.device(self.path == "/v1/apps" and proxy_ready(choices_only=True)):
+                if device := self.device(self.path == "/v1/apps" and devices.choices_ready()):
                     self.answer(200, devices.registry.apps(device["address"]))
             except Exception:
                 self.answer(503, {"error": "unavailable"})
@@ -272,7 +280,7 @@ def handler_for(devices, website=None):
                 return
             try:
                 match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
-                device = self.device(match is not None and proxy_ready(choices_only=True))
+                device = self.device(match is not None and devices.choices_ready())
                 if not device:
                     return
                 body = self.body()

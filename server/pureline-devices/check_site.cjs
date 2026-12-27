@@ -126,6 +126,7 @@ async function wrongClock({page, add, connect, code, enroll, poll}) {
 
 const DAY = 86400000;
 const settings = {
+  "the app receives one ticket or a reason to wait": {owner: true},
   "an expired code is never reported as used": {seconds: 5},
   "joining just before expiry is still reported": {seconds: 3},
   "a code is hidden at its end, also without a connection": {seconds: 6},
@@ -155,6 +156,31 @@ async function holdCode(page, click) {
 }
 
 const walks = {
+  "the app receives one ticket or a reason to wait": async ({home, page, identity, fits, call}) => {
+    const crypto = require("crypto");
+    const verifier = crypto.randomBytes(32).toString("base64url");
+    const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");
+    const enter = async () => {
+      await page.goto(home + "/account/signin?for=app&challenge=" + challenge);
+      await page.locator("#open").waitFor();
+      assert(page.url() === home + "/app");
+      await fits(page, "return to app");
+    };
+    await enter();
+    const link = await page.locator("#open").getAttribute("href");
+    assert(/^pureline:\/\/account\?ticket=[A-Za-z0-9_-]{43}$/.test(link));
+    assert.equal((await call(page, "POST", "/v1/account/ticket", {})).status, 401);
+    assert.equal((await call(page, "GET", "/v1/account")).status, 401);
+    fs.writeFileSync(identity, "stranger");
+    await enter();
+    assert.equal(await page.locator("#open").getAttribute("href"), "pureline://account?error=not_invited");
+    assert(/מספר הבקשה: [0-9]{4}/.test(await page.locator("#error").innerText()));
+    for (const reason of ["cancelled", "failed"]) {
+      await page.goto(home + "/app?error=" + reason);
+      await page.locator("#error").waitFor();
+      assert.equal(await page.locator("#open").getAttribute("href"), "pureline://account?error=" + reason);
+    }
+  },
   "a late code never appears under another person's name": async ({page, add, connect, code}) => {
     await add("דנה"); await add("יוסף");
     const askCode = n => holdCode(page, () => connect(n).click());

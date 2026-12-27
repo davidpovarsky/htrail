@@ -4,6 +4,21 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Manage the family from the Pureline app (NOT live)
+
+Area: `server/pureline-devices/`, the accounts Caddy block, release staging and the app contract.
+
+- **Was:** family management required the website. The operator alone could change levels and per-person app choices.
+- **Changed:** a private sign-in ends on the Hebrew `/app` page. Its cookie makes one 60-second ticket.
+  The initiating app proves it started the sign-in and receives ten minutes or 30 days of family access.
+  Both the website and the app can set levels and app choices through the registry.
+- **Why:** the owner approved managing the family inside the app while keeping one-code device setup.
+- **Must not break:** keep owner approvals on the website, separate families and credentials, spend a ticket
+  on a wrong verifier and revoke all sessions on closure. Keep the accounts file usable by `bc5bfd0`.
+- **Tests:** `test_accounts` covers the local iTorah sign-in, replay, expiry, revocation, family boundaries,
+  registry reads, admission, Caddy routes and rollback. Also ran `test_devices`, `test_app_release`,
+  `check_site.cjs` in Chromium and the accounts block in local Caddy.
+
 ## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
 
 Area: `server/pureline-devices/` (`service.py`, `account_http.py`, `provider.py`).

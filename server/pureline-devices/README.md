@@ -40,7 +40,7 @@ Back up both while writes are paused. The proxy only needs the registry.
 ### Enable on an authorized release
 
 1. Combine the website and server changes before staging a new release. Verify the release includes
-   `accounts.py`, `account_http.py`, `provider.py` and all eight files in `site/` beside `service.py`.
+   `accounts.py`, `account_http.py`, `provider.py` and all ten files in `site/` beside `service.py`.
    The current activation scripts still target the already shipped v21. Do not restage over v21.
    The join and proxy releases must match. Save the original join unit and Caddy block.
 2. In the approved iTorah account release, as its service user with its existing `STATE_DIRECTORY`,
@@ -109,7 +109,7 @@ Accounts allow 12 people and 30 devices, checked again when a device enrolls.
 Only the command line can select an active family as owner. Selecting another replaces the mark.
 `owner none` removes it. Disabling or closing the family clears the mark, even if the family reopens.
 
-In invited mode a waiting sign-in redirects to `/?error=not_invited` or `/connect?error=not_invited` and
+In invited mode a waiting sign-in redirects to `/?error=not_invited`, `/connect?error=not_invited` or `/app?error=not_invited` and
 sets the ten-minute cookie `__Host-pureline-request=4821`, which only the page reads. The number is not in
 the address, where a link could make somebody pass on another person's number. The four-digit number identifies a request for discussion
 and grants no access. Verify the applicant independently. Repeat sign-ins keep the number and time.
@@ -162,8 +162,15 @@ The service discards the access token after verifying the identity. There is no 
 before contacting iTorah. Both cookies use `__Host-`, Path=/, Secure, HttpOnly and SameSite=Lax.
 The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute session at
 `/connect` instead. A new login replaces the browser's current session. Neither lifetime slides.
-The join service accepts account cookies only. Every change needs the exact public Origin and
-`Content-Type: application/json`, including DELETE. Times are Unix seconds.
+Cookie changes require the exact public Origin. All changes require `Content-Type: application/json`,
+including DELETE. Times are Unix seconds.
+
+For app sign-in, ticket exchange, bearer headers and per-person app choices see
+[the app contract](../../docs/PLATFORM_APPS.md#family-management-in-the-app-not-live).
+The new `app_pending` and `app_grants` tables leave the original pending and session layouts intact.
+Each handoff cookie, ticket and app token has a distinct digest prefix before hashing, so the
+previous release cannot read one as a browser cookie. Its sign-out everywhere and disable commands
+still clear them. Keep the accounts file through rollback. Restore the matching site and Caddy block.
 
 - `GET /v1/account` returns people with id, name, level, leave and devices (id, name, platform, joined, ref).
   A device's `ref` names the code it finished joining with, also when that code was made by hand while
@@ -179,8 +186,9 @@ The join service accepts account cookies only. Every change needs the exact publ
   An older session gets 403 `{"error":"sign_in_again"}`. Everyone else, including a device session,
   gets 404 `{"error":"not_found"}`, as does a missing, answered or expired ID.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high` with `leave` set to `approval`.
-- `PUT /v1/account/people/1` with only `{"leave":"free"}` or `{"leave":"approval"}` changes the rule for
-  that person's devices immediately and returns 200 with `{}`. Only an ordinary session of that family can change it.
+- `PUT /v1/account/people/1` sets either `leave` or `level`. Ordinary family cookies and app sessions
+  can also GET `/v1/account/people/1/apps` and PUT `/v1/account/people/1/apps/telegram`.
+  Device sessions cannot read or change these choices.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
   non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
   used, expired or failed on the way. Count down from `left`, not by the visitor's clock.
@@ -189,11 +197,12 @@ The join service accepts account cookies only. Every change needs the exact publ
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
 
-One process limits sign-in starts to 12 per address and 120 total per minute, code requests
+One process limits sign-in starts, app tickets and token exchanges each to 12 per address and 120 total per minute, code requests
 to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
 
-The join listener allows 16 request threads. When 12 are busy, only complete device
-requests can start another thread. Up to 32 sockets can wait for more data or a device
+The join listener allows 16 request threads. When 12 are busy, only complete device requests
+and, with accounts enabled, the app return page and script, ticket, token and per-person app
+routes can start another thread. Up to 32 sockets can wait for more data or a device
 slot. When that queue is full, an unfinished request makes room for a new one that may be a
 device. A complete device request is never dropped for a newcomer. Excess visitors can be
 disconnected. The ten-second receive deadline starts at
@@ -226,7 +235,7 @@ issued, refreshing `/connect` requires another login. Stop the trial with Ctrl-C
 For approval walks, start the trial with `--identity PATH`. Put `owner` or `stranger` in that file
 before each sign-in. Use separate browser contexts to keep the owner signed in while the stranger
 applies and signs in again after approval. Keep the default trial mode for the existing walks.
-Run `python3 -B -m unittest test_accounts` with commits `38ae8e5` and `e56239b` available locally.
+Run `python3 -B -m unittest test_accounts` with commits `38ae8e5`, `e56239b` and `bc5bfd0` available locally.
 
 For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
 `server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips
