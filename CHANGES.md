@@ -4,6 +4,38 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Restore the filter before the public address (NOT live)
+
+- **Was** a changed Caddy block, a held lock or a damaged saved block could leave the failed release running.
+- **Changed** restore the gate, relay, proxy and join first. Check the saved block and shared file in the separate
+  `restore public` step. Record failure in `recovery.json` and resume with the same rollback command after repair.
+  Standalone `close` also restores join before it reads the saved block or takes the shared lock.
+- **Why** v21 can serve enrollment behind either block while the account pages are unavailable.
+- **Must not break** refuse unknown bytes, keep activation preflight and avoid restarting healthy services on retry.
+- **Tests** inject each fault during automatic rollback, manual rollback and close. Check local service recovery,
+  saved progress and unchanged process IDs when the public step resumes.
+
+## 2026-12-27 — Give Caddy time to validate and reload (NOT live)
+
+- **Was** a loaded host could exceed the 12 second Docker limit. The manual installer had no Docker deadline.
+- **Changed** allow 30 seconds per Docker call in both installers, 75 per public restore and 1,300 for opening
+  choices, including both sets of route checks. Bound daemon reload at 30 seconds and join restart at 90.
+- **Why** an outer timeout must leave time for all wrapped operations and retry sleeps.
+- **Must not break** keep lock acquisition nonblocking and verify the previous bytes before a manual recovery reload.
+- **Tests** check the Docker limits and both enclosing budgets. Allow 105 seconds for the manual installer test
+  including its possible third Docker call.
+
+## 2026-12-27 — Assemble v22 accounts after v21 refused addresses (NOT live)
+
+- **Was** the release tools still targeted v21 and allowed a stale join unit from before v20.
+- **Changed** set the release pair in `release_names.py`, require the previous join path and stage the account site
+  and both Caddy blocks together. An ordinary v21 upgrade keeps the plain block and leaves accounts off.
+- **Why** the owner can enable accounts later and return to v21 from either mode without editing the rollback unit.
+- **Must not break** keep the same picture engine, filter and video code, address lists, persisted openings and
+  refused addresses. Keep both databases when returning to v21.
+- **Tests** use the v21 parser and block from `38ae8e5` and the assembled account files. Enable accounts by hand,
+  roll back with them on or after switching them off, and check the previous proxy's address state.
+
 ## 2026-12-27 — Prepare enrollment for a return to v21 (NOT live)
 
 - **Was** activation changed the join path but kept arguments that could prevent the previous service from starting.
@@ -35,6 +67,111 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Why** a partial checkout must fail instead of shipping stale files or using another release's paths.
 - **Must not break** releases without accounts need no website. Recovery uses the names saved with each attempt.
 - **Tests** change the release name, drop each required file, exclude stale and private files and verify manifest hashes.
+
+## 2026-12-27: A full queue keeps waiting devices, and an expired code is not called used (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `accounts.py`, `site/account.js`, `README.md`).
+
+- **Was:** with 32 requests waiting, any newcomer pushed out the oldest one, even a complete device request, and a visitor was then refused as well. A code
+  that expired between two refreshes was reported as used if another device had joined. After a refresh, closing a window lost the keyboard's place.
+- **Changed:** expired requests leave first. Only an unfinished request makes room, and never for a visitor. The family list carries the server's time (`now`),
+  so a missing code counts as used only before its expiry. The keyboard returns to the same person's button, or to "add" when that button is gone.
+- **Why:** the second review before release.
+- **Must not break:** a complete device request that was accepted is never dropped for a newcomer. The shipped numbers are 16 places, 4 of them for devices, and
+  32 waiting.
+- **Tests:** `test_shipped_places_and_full_queue` with the real numbers, and two more walks in `check_site.cjs`.
+
+## 2026-12-27: A late answer cannot show one person's code under another's name (NOT live)
+
+Area: `server/pureline-devices/site/`, `server/pureline-devices/check_site.cjs`.
+
+- **Was:** the website checked only that some window was open. After moving quickly from one person to another, the first person's code could appear under
+  the second one's name. Any new device counted as success, long names widened the page, and the removal window started on the confirm button.
+- **Changed:** every window has its own mark, and an answer for an earlier window changes nothing. Success is shown only when this very code was used: the
+  server lists a non-secret `ref` for each open code. Names wrap and keep their own direction. Removal starts on "Cancel".
+- **Why:** a review before release. A wrong code joins a child's device with another person's level.
+- **Must not break:** check the mark after every wait, also on failure and before touching buttons.
+- **Tests:** `node check_site.cjs` with `PLAYWRIGHT` set. Six deliberate faults were each caught.
+
+## 2026-12-27: Reserve device workers and bound sign-in waits (NOT live)
+
+- Slow visitors and callbacks could tie up unbounded join threads. The listener caps workers before dispatch, keeps four slots for complete device requests and gives each incoming request ten seconds from acceptance.
+- Socket inactivity timeouts allowed slow token replies to run indefinitely. Limit iTorah exchanges to three and stop and reap the exchange process after five seconds including lookup, connection and reads.
+- Preserve v21 device responses, local-only binding, the fixed provider endpoint and the no-logging rule. Loopback tests cover stalled visitors, concurrent device operations, worker admission and elapsed deadlines.
+
+## 2026-12-27: Recover failed join block installations (NOT live)
+
+- A failed Docker command could leave rejected bytes in the shared file. The installer locks the existing inode, validates through stdin, checks for edits and explicitly verifies and reloads the prior bytes on failure.
+- Preserve neighboring sites and edits by other writers. Recovery must never hide an installation failure. Local shell tests inspect reload inputs, file bytes, inode and exit status with a Docker stand-in.
+
+## 2026-12-27: Keep v21 behavior by default and identify outstanding account codes (NOT live)
+
+- The disabled join service changed replies and limited existing customers. It now uses v21 routing, headers and unlimited enrollment until accounts are enabled. Stage both blocks and opt in to account routes with `open_join.sh accounts`.
+- A different enrollment could appear to spend the displayed code. The account API now returns a reference and lists unspent, unexpired references per person for parents.
+- Preserve the v21 block byte for byte, manual households, the transactional last-slot check, device session privacy, registry version 1 and the 4,096-byte JSON boundary. Tests load the deployed v21 reader and writer.
+
+## 2026-12-27: The family's website for the account sign-in (NOT live)
+
+Area: `server/pureline-devices/site/`.
+
+- **Was:** no Pureline website existed. People and codes were made by hand on the server.
+- **Changed:** `/` signs in with an iTorah account, shows the family, adds a person, connects a device with a QR code or a short code, and removes a
+  device. `/connect` is opened by an app and asks whose device it is. `/join` is what a scanned QR code opens.
+- **Why:** owner request: connect with iTorah accounts, end to end.
+- **Must not break:** the code in a QR link stays after the `#`, so it never reaches a server log, and `/join` clears it from the address. A device never
+  stays signed in to the parent's account. No outside scripts, fonts or pictures. A child's device needs no account.
+- **Tests:** walked in Chromium with the real iTorah server code and the real join service, both local with made-up accounts: sign-in, waiting for approval,
+  QR joining, joining through the account, cancelling, two separate families, removal and sign-out. The QR drawing was read back by an independent reader.
+
+## 2026-12-27: Stage the sign-in service and restrict public join routes (NOT live)
+
+Area: `deploy/pureline-devices-join/`, `server/pureline-smart-compat/stage_candidate.py` and device release tests.
+
+- **Was:** staging copied only the v21 join modules. The public block lacked the website and account routes and the installer could only append.
+- **Changed:** stage the account modules and available website, restrict forwarding by method and path, replace the marked block with backup and validation, and suppress access and upstream error logging of callback queries.
+- **Why:** the join service needs the right files and a private callback on its existing origin.
+- **Must not break:** preserve other sites and activation rollback. Enabling accounts still requires explicit join arguments.
+- **Tests:** `RoutingTest`, `test_app_release`, local Caddy validation, loopback route and outage checks and shell syntax. The installer was not run.
+
+## 2026-12-27: Accept the identity-only iTorah token response (NOT live)
+
+Area: `server/pureline-devices/`.
+
+- **Was:** the first integration expected a refresh grant and revocation endpoint, which would reject every valid iTorah Pureline response.
+- **Changed:** accept one identity token response, require matching scope and lifetime, reject any refresh token and make no revocation request. Document the owner registration and browser flow.
+- **Why:** the Pureline service at iTorah commit `90aa9f5` grants sign-in only. This supersedes the refresh handling in the initial provider entry below.
+- **Must not break:** keep the real issuer, resource, subject forms, S256 and optional Ed25519 verification.
+- **Tests:** `ProviderTest` and the opt-in `BrowserTest.test_itorah_loopback` exercise the response rules and a real local approval through session creation.
+
+## 2026-12-27: Add cookie-only parent and device sign-in (NOT live)
+
+Area: `server/pureline-devices/` and `docs/PLATFORM_APPS.md`.
+
+- **Was:** a new device required a manually supplied code.
+- **Changed:** add opt-in parent and one-device browser sign-in, family JSON routes, an allowlist for the three pages and their assets, and a temporary loopback trial.
+- **Why:** a parent can choose a person and hand the app one join code. A child can receive a QR without a parent login.
+- **Must not break:** accounts stay off by default. Only a cookie authorizes family operations. A device session cannot list or remove devices, sign out others or create a second code.
+- **Tests:** `BrowserTest` covers both paths, origin, isolation, expiry, failures, replay, races, rollback and static paths. Chromium exercised the website in a separate worktree.
+
+## 2026-12-27: Link Pureline accounts to existing households (NOT live)
+
+Area: `server/pureline-devices/`.
+
+- **Was:** a person and their devices could only be managed by hand.
+- **Changed:** link an opaque customer account to identities and expiring cookie sessions in separate SQLite storage. Add invitations, moves, disabling and transactional limits for account households.
+- **Why:** a parent can connect one device without leaving family management access behind.
+- **Must not break:** keep manual households unlimited, preserve existing filtering and leave the v21 registry schema alone.
+- **Tests:** `StoreTest` checks concurrent limits, invitation and session handling, moves and the original v21 reader and writer.
+
+## 2026-12-27: Verify iTorah sign-in for Pureline (NOT live)
+
+Area: `server/pureline-devices/provider.py`.
+
+- **Was:** Pureline had no way to verify a parent's iTorah sign-in.
+- **Changed:** exchange the one-use code directly with iTorah, revoke its refresh grant and validate the access claims. Check Ed25519 too when configured.
+- **Why:** only a verified provider and subject belong in the account mapping.
+- **Must not break:** keep the destination fixed and never keep a provider token.
+- **Tests:** `ProviderTest` covers the forms, response limits, refusal, claims and optional signature.
 
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 

@@ -647,3 +647,43 @@ Reject a durable list of successful hosts. A process loss during a disk outage c
 lose a pending deletion. For the optional verdict cache, supplement timed checks with
 write volume, allocation growth including the WAL, and disk-full errors. Sampling on
 the worker avoids a filesystem probe on every request and cannot reserve free space.
+
+## 2026-12-27: Parent sign-in on the join host (NOT live)
+
+- Map the verified provider and subject to a random Pureline account in the existing
+  `customers.account` column. Keep identity and session tables in a second SQLite file.
+  Reject a registry migration or storing provider IDs beside devices. V21 must still open the
+  registry and session traffic must not trigger proxy policy reloads.
+- Consume the browser-bound state before exchange. The temporary HttpOnly cookie supplies
+  the server's S256 verifier. Only digests of that value, state and session tokens go to disk.
+  Accept credentials only from the fixed iTorah HTTPS token endpoint. Check the response
+  scope and lifetime against the access claims. The identity-only service issues no refresh
+  grant and has no revocation endpoint. Refuse any response containing a refresh token.
+  With a configured PEM also verify Ed25519. Otherwise verified TLS authenticates the response.
+  Reject tokens supplied by browsers or apps and long-lived provider credentials. Pureline
+  sessions are local, so provider logout or deletion alone cannot end them.
+- Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
+  connection and an ordinary 30-day cookie for family management. A child receives a code or
+  QR only. A URL fragment keeps the QR code out of HTTP requests. The app must confirm joining.
+- Attach the registry to the account transaction. Serialize session checks, family ownership,
+  capacity checks and changes, including spending a device session with its one code. Checking
+  capacity only at code creation would allow two outstanding codes to claim the last slot.
+  Reject moving people between accounts. An operator may adopt a manual household's person
+  without reissuing device identities. Disable access without disconnecting filtered devices.
+- Keep the site closed by default and require approval by default once configured. Forward
+  only the listed methods and paths. Suppress Caddy access logs and handle upstream failures
+  locally because a default error log can include a callback query even with access logs off.
+
+## 2026-12-27: Bound join traffic and preserve the v21 fallback (NOT live)
+
+- Keep the v21 public block and direct responses when account options are absent. A single
+  expanded block would forward disabled routes and change device method handling. Activation
+  must match the block to the join arguments, including during rollback.
+- Track outstanding codes by a second, domain-separated hash of the stored digest. A new
+  device alone cannot identify which code was spent. Avoid a registry migration so the v21
+  proxy can keep reading the same file.
+- Admit requests before creating threads. Under load, inspect buffered bytes without waiting
+  for a sender. Waiting for a request line on the listener would stall every route.
+- Run each bounded token exchange in a separate process. A thread with a timed wait would
+  leave DNS or a trickling response running after the callback had returned. Keep the fixed
+  HTTPS destination and pass exchange data through pipes only.

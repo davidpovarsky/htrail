@@ -1,20 +1,29 @@
 """What an app calls to join a device and to read its own level.
 
 Listens on loopback only. Opening it to the internet needs HTTPS in front of it and the
-owner's decision. Managing people and levels is not here: that waits for customer login.
+owner's decision. The optional account site uses the same origin.
 """
 import argparse
+import io
 import json
 import re
+import socket
 import threading
+from http.client import HTTPException, parse_headers
+from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from account_http import FILES, configured
 from check_app_release import proxy_ready
 from registry import Refused, Registry
 from tunnel import DNS, Tunnel
 
 MAXIMUM_BODY = 4096
+RECEIVE_SECONDS = 10
+WORKERS = 16
+DEVICE_RESERVE = 4
+MAX_PENDING = 32
 
 
 class Devices:
@@ -42,21 +51,146 @@ class Devices:
                 "certificate": self.certificate}
 
 
-def handler_for(devices):
+class RequestInput(io.RawIOBase):
+    def __init__(self, sock, deadline):
+        self.connection, self.deadline = sock, deadline
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        remaining = self.deadline - monotonic()
+        if remaining <= 0:
+            raise TimeoutError
+        self.connection.settimeout(remaining)
+        return self.connection.recv_into(buffer)
+
+
+def ready_device(request):
+    # Only inspect overflow traffic. Peeking leaves the original request for the HTTP parser.
+    try:
+        data = request.recv(65537, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+    except BlockingIOError:
+        return None
+    line, newline, rest = data.partition(b"\n")
+    if not data or len(data) > 65536:
+        return False
+    if not newline:
+        return None
+    if not re.fullmatch(rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+)"
+                        rb" HTTP/1\.[01]\r?", line):
+        return False
+    if not re.search(rb"\n\r?\n", data):
+        return None
+    stream = io.BytesIO(rest)
+    headers = parse_headers(stream)
+    size = int(headers.get("Content-Length", "0"))
+    if len(rest) - stream.tell() < size <= MAXIMUM_BODY:
+        return None
+    return True
+
+
+class JoinServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+    def __init__(self, *args, **kwargs):
+        self.workers = {}
+        self.pending = {}
+        super().__init__(*args, **kwargs)
+
+    def process_request(self, request, client_address):
+        if len(self.pending) >= MAX_PENDING:
+            self.service_actions()  # drops what expired and starts what can start
+        if len(self.pending) >= MAX_PENDING:
+            # A complete device request keeps its place. Only an unfinished one makes room, and never for a visitor.
+            unfinished = next((r for r in self.pending if self.state(r) is None), None)
+            if unfinished is None or self.state(request) is False:
+                return self.shutdown_request(request)
+            del self.pending[unfinished]
+            self.shutdown_request(unfinished)
+        self.pending[request] = (client_address, monotonic() + RECEIVE_SECONDS)
+
+    def serve_forever(self, poll_interval=.05):
+        try:
+            super().serve_forever(poll_interval)
+        finally:
+            for request in self.pending:
+                self.shutdown_request(request)
+            self.pending.clear()
+
+    @staticmethod
+    def state(request):
+        """True for a complete device request, None while it may still become one, False for anything else."""
+        try:
+            return ready_device(request)
+        except (OSError, HTTPException, ValueError):
+            return False
+
+    def service_actions(self):
+        # The listener alone owns admission. A partial request never blocks accept or uses
+        # a reserved thread, even if its first bytes look like a device request.
+        self.workers = {s: row for s, row in self.workers.items() if row[0].is_alive()}
+        for request, (address, deadline) in list(self.pending.items()):
+            ready = deadline > monotonic()
+            if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
+                ready = self.state(request)
+            if ready is None or (ready and len(self.workers) >= WORKERS):
+                continue
+            del self.pending[request]
+            if ready:
+                thread = threading.Thread(target=self.process_request_thread, args=(request, address), daemon=True)
+                self.workers[request] = thread, deadline
+                try:
+                    thread.start()
+                    continue
+                except RuntimeError:
+                    del self.workers[request]
+            self.shutdown_request(request)
+
+    def handle_error(self, request, client_address):
+        # The default socketserver diagnostic includes the peer and exception text.
+        print("join request failed", flush=True)
+
+
+def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
-        timeout = 10
+        timeout = RECEIVE_SECONDS
+        account_reply = False
+
+        def setup(self):
+            super().setup()
+            if isinstance(self.server, JoinServer):
+                self.rfile.close()
+                deadline = self.server.workers[self.request][1]
+                self.rfile = io.BufferedReader(RequestInput(self.request, deadline))
 
         def log_message(self, *_):
             pass  # addresses of customers do not belong in a log
 
-        def answer(self, status, value):
-            data = json.dumps(value).encode()
+        def send_bytes(self, status, data, content_type, *headers):
             self.send_response(status)
-            for name, content in (("Content-Type", "application/json"), ("Cache-Control", "no-store"),
-                                  ("Content-Length", str(len(data)))):
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-store")
+            if self.account_reply:
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(data)))
+            for name, content in headers:
                 self.send_header(name, content)
             self.end_headers()
             self.wfile.write(data)
+
+        def answer(self, status, value, *headers):
+            self.send_bytes(status, json.dumps(value).encode(), "application/json", *headers)
+
+        def account_request(self):
+            path = self.path.partition("?")[0]
+            if not website or (path not in FILES and path != "/v1/account"
+                               and not path.startswith(("/account/", "/v1/account/"))):
+                return False
+            self.account_reply = True
+            website.serve(self, devices)
+            return True
 
         def device(self, valid_path):
             match = re.fullmatch(r"Bearer ([\w-]{20,100})", self.headers.get("Authorization", ""))
@@ -66,6 +200,8 @@ def handler_for(devices):
             return found
 
         def do_GET(self):
+            if self.account_request():
+                return
             if self.path == "/v1/device":
                 if device := self.device(True):
                     self.answer(200, device)
@@ -77,6 +213,8 @@ def handler_for(devices):
                 self.answer(503, {"error": "unavailable"})
 
         def do_DELETE(self):
+            if self.account_request():
+                return
             if device := self.device(self.path == "/v1/device"):
                 devices.registry.remove_device(device["device"])
                 devices.sync()
@@ -92,6 +230,8 @@ def handler_for(devices):
             return body
 
         def do_PUT(self):
+            if self.account_request():
+                return
             try:
                 match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
                 device = self.device(match is not None and proxy_ready(choices_only=True))
@@ -111,6 +251,8 @@ def handler_for(devices):
                 self.answer(503, {"error": "unavailable"})
 
         def do_POST(self):
+            if self.account_request():
+                return
             try:
                 if self.path != "/v1/enroll":
                     raise Refused("bad_request")
@@ -133,9 +275,15 @@ def main():
     p.add_argument("--port", type=int, default=51821)
     p.add_argument("--listen", type=int, default=18260)
     p.add_argument("--wg", default="wg")
+    p.add_argument("--accounts-db")
+    p.add_argument("--public")
+    p.add_argument("--client-id")
+    p.add_argument("--public-key", help="iTorah Ed25519 public key (PEM)")
+    p.add_argument("--signups", choices=("invited", "open"), default="invited")
     a = p.parse_args()
     tunnel = Tunnel(a.interface, Path(a.key_file).read_text().strip(), a.port, a.wg)
     devices = Devices(Registry(a.db), tunnel, a.endpoint, Path(a.certificate).read_text())
+    website = configured(a, devices.registry)
     devices.sync()
 
     def keep_in_step():
@@ -147,7 +295,7 @@ def main():
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
-    ThreadingHTTPServer(("127.0.0.1", a.listen), handler_for(devices)).serve_forever()
+    JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 
 if __name__ == "__main__":

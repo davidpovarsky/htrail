@@ -74,8 +74,8 @@ def enroll(release):
     raise RuntimeError("proxy has not loaded app choices")
 
 
-def probe(script, *args):
-    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, timeout=35)
+def probe(script, *args, timeout=35):
+    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, timeout=timeout)
     if answer.returncode:
         time.sleep(1)
         raise RuntimeError("route unavailable")
@@ -118,9 +118,14 @@ def recover_core():
     joined = results[proxy] == "ok" and step(join, enroll, old, tries=2)
     if joined:
         step("local routes", probe, routes, "routes", tries=6)
-    step("restore public", probe, "open_choices.py", "restore-public", "-", str(back), tries=6)
-    if joined:
-        step("public routes", probe, routes, "routes", "--host", plan["host"], tries=6)
+    return joined
+
+
+def restore_public():
+    # A locked or edited shared file must never hold the filter on the failed release.
+    if hashlib.sha256((back / "rollback-join.caddy").read_bytes()).hexdigest() != plan["block"]:
+        raise RuntimeError("rollback address changed")
+    probe("open_choices.py", "restore-public", "-", str(back), timeout=75)
 
 
 def pause_catalog():
@@ -149,9 +154,8 @@ def restore_catalog():
 def recover():
     if not active.exists() or active.read_text() != str(back):
         raise SystemExit("finished or superseded attempt, no services touched")
-    for source, digest in ((old / "service.py", plan["service"]), (back / "rollback-join.caddy", plan["block"])):
-        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
-            raise RuntimeError("rollback join inputs changed")
+    if hashlib.sha256((old / "service.py").read_bytes()).hexdigest() != plan["service"]:
+        raise RuntimeError("rollback join service changed")
     for unit in (proxy, relay, gate, join):
         restore(unit, check=True)
         if results.get(unit) == "ok" and not running(unit, old):
@@ -159,12 +163,13 @@ def recover():
             if unit in (proxy, join):
                 for name in ("pause join", join, "local routes", "public routes"):
                     results.pop(name, None)
-    probe("open_choices.py", "check-public", "-", str(back))
     catalog_ok = all(step("check " + u, restore, u, True) for u in (catalog, timer))
     paused = pause_catalog()
-    recover_core()
+    joined = recover_core()
     if catalog_ok and paused and results.get(proxy) == "ok":
         restore_catalog()
+    if joined and step("restore public", restore_public, tries=6):
+        step("public routes", probe, routes, "routes", "--host", plan["host"], tries=6)
     tmp = log.with_suffix(".tmp")
     tmp.write_text(json.dumps(results))
     step("publish progress", tmp.replace, log, tries=2)

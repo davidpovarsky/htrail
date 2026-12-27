@@ -1,8 +1,8 @@
 """Edit this pair for the next release. Recovery keeps the pair saved at activation."""
 import re
 
-NAME = "20261227-v21-refused"
-PREVIOUS = "20261227-v20-gateway"
+NAME = "20261227-v22-accounts"
+PREVIOUS = "20261227-v21-refused"
 
 
 def work_name(name):

@@ -245,7 +245,7 @@ def join_parser(folder):
 def join_units(unit):
     [command] = re.findall(r"^ExecStart=(.*)$", unit, re.M)
     match = re.fullmatch(r"/usr/bin/python3 -B (\S+)/service\.py (.+)", command)
-    if not match or pathlib.Path(match[1]) not in (PREV, B / "releases/20261227-v19-renewal"):
+    if not match or pathlib.Path(match[1]) != PREV:
         raise RuntimeError("unexpected previous join release")
     arguments = match[2]
     current, _ = join_parser(REL)
@@ -419,7 +419,8 @@ with (ACTIVE.parent / ".lock").open("a") as lock:
         assert all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units)
         receipt["state"] = "opening-choices"
         save()
-        run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 600)
+        # Allow both 15-attempt route checks, retry sleeps, systemd and both 30 s Caddy operations.
+        run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 1300)
         receipt["entrance_after"] = entrance()
         if receipt["entrance_after"] != receipt["entrance_before"] or JOIN.read_text() != expected_join:
             raise RuntimeError("unexpected device entrance change")

@@ -96,10 +96,11 @@ class Staging(unittest.TestCase):
                     self.stage()
                 path.write_bytes(b"# new")
         block = self.join / "Caddyfile.accounts.block"
-        block.unlink(missing_ok=True)
+        source = block.read_bytes()
+        block.unlink()
         with self.assertRaisesRegex(FileNotFoundError, block.name):
             self.stage()
-        block.write_bytes(subprocess.check_output(["git", "show", "6871f1d:deploy/pureline-devices-join/" + block.name], cwd=SERVER))
+        block.write_bytes(source)
         release = self.stage()
         for name in ("Caddyfile.block", block.name):
             self.assertEqual((release / name).read_bytes(), (self.join / name).read_bytes())

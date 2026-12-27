@@ -93,11 +93,11 @@ def install_unit(text, *, restore=False):
             tmp.replace(UNIT)
         finally:
             tmp.unlink(missing_ok=True)
-    subprocess.check_call(["systemctl", "daemon-reload"])
+    subprocess.check_call(["systemctl", "daemon-reload"], timeout=30)
     if restore:
         folder, _ = join_command(text)
         subprocess.check_call(["/usr/bin/python3", "-B", str(folder / "check_app_release.py"), "proxy"])
-    subprocess.check_call(["systemctl", "restart", UNIT.name])
+    subprocess.check_call(["systemctl", "restart", UNIT.name], timeout=90)
 
 
 class CaddyChanged(RuntimeError):
@@ -127,7 +127,7 @@ def install_caddy(before, block):
         for action in ("validate", "reload"):
             subprocess.check_call(["docker", "exec", "caddy", "caddy", action, "--config", "/etc/caddy/Caddyfile",
                                    "--adapter", "caddyfile"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                  timeout=12)
+                                  timeout=30)
 
 
 def passes(stage, host, tries=15):
@@ -141,19 +141,20 @@ def passes(stage, host, tries=15):
             time.sleep(1)
 
 
-def close(unit, block):
-    """Reject unknown routes first, then try both restores independently."""
-    before = checked_caddy(unit, block) if block is not None else None
+def close(unit, saved_block):
+    """Restore enrollment even when the shared file or its backup is unavailable."""
     failed = []
 
     def restore_join():
         subprocess.check_call(["systemctl", "stop", UNIT.name])
         install_unit(unit, restore=True)
 
-    actions = [restore_join]
-    if before is not None:
-        actions.append(lambda: install_caddy(before, block))
-    for action in actions:
+    def restore_address():
+        if saved_block is not None:
+            block = saved_block.read_bytes()
+            install_caddy(checked_caddy(unit, block), block)
+
+    for action in (restore_join, restore_address):
         try:
             action()
         except Exception as error:
@@ -206,7 +207,7 @@ def main(action, host=None, attempt=None):
             install_caddy(before, block)
         return
     if action == "close":
-        close(saved_unit.read_text(), saved_block.read_bytes())
+        close(saved_unit.read_text(), saved_block)
         return print("closed")
     if action != "open" or not host:
         raise SystemExit("open HOST | close")
@@ -228,7 +229,7 @@ def main(action, host=None, attempt=None):
     except BaseException as error:
         if attempt:
             raise  # Only the activation helper knows which proxy can resume enrollment.
-        close(saved_unit.read_text(), None if isinstance(error, (BlockingIOError, CaddyChanged)) else saved_block.read_bytes())
+        close(saved_unit.read_text(), None if isinstance(error, (BlockingIOError, CaddyChanged)) else saved_block)
         raise
     print("open")
 
