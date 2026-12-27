@@ -8,14 +8,15 @@ const REASONS = {
   bad_name: "אי אפשר להשתמש בשם הזה.",
   slow_down: "יותר מדי ניסיונות. נסו שוב בעוד דקה.",
   not_found: "זה כבר לא קיים בחשבון.",
+  sign_in_again: "כדי לאשר צריך להיכנס שוב, ואז לאשר בתוך עשר דקות.",
 };
 const SIGNIN = {
   cancelled: "הכניסה בוטלה.",
-  not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
+  not_invited: "החשבון הזה לא מאושר ל-Pureline.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
 const JOINING = 60000;  // longer than the server may need to connect a device
-let people = [], asked = 0;
+let people = [], requests = [], asked = 0;
 /* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
 let shown = null, opener;
 
@@ -91,6 +92,18 @@ function refocus(key) {
 function draw() {
   const focused = document.activeElement.dataset.key;
   $("empty").hidden = people.length > 0;
+  $("requests").hidden = !requests.length;
+  $("requests").querySelector("ul").replaceChildren(...requests.map(request => {
+    const row = make("li"), about = make("div", "device", "בקשה " + request.number);
+    about.append(make("small", "", new Date(request.asked * 1000).toLocaleString("he-IL", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"})));
+    row.append(about, ...[["אישור", true], ["דחייה", false]].map(([text, approve]) => {
+      const item = button(approve ? "plain" : "plain danger", text, () => askAnswer(request, approve));
+      item.setAttribute("aria-label", `${text} של בקשה ${request.number}`);
+      item.dataset.key = (approve ? "approve-" : "dismiss-") + request.id;
+      return item;
+    }));
+    return row;
+  }));
   $("people").replaceChildren(...people.map(person => {
     const card = make("section", "person"), top = make("div", "top"), list = make("ul"), add = make("div", "add");
     const face = make("span", "face", [...person.name][0]);
@@ -120,6 +133,7 @@ async function refresh() {
   const turn = ++asked, answer = await ask("GET", "");
   if (turn !== asked) return false;  // a newer list is on its way
   people = answer.people;
+  requests = answer.requests || [];
   draw();
   return true;
 }
@@ -241,6 +255,30 @@ function newCode(person) {
   }
 }
 
+function askAnswer(request, approve) {
+  const yes = $("approve-yes"), again = $("approve-again");
+  complain("approve-error");
+  $("approve-title").textContent = `${approve ? "לאשר" : "לדחות"} את בקשה ${request.number}?`;
+  $("approve-dialog").querySelector(".quiet").hidden = !approve;
+  yes.textContent = approve ? "אישור" : "דחייה";
+  yes.hidden = false;
+  again.hidden = true;
+  yes.onclick = () => busy(yes, "approve-error", async () => {
+    const mine = shown;
+    try { await ask("POST", "/requests/" + request.id, {approve}); } catch (problem) {
+      if (mine === shown && problem.message === "sign_in_again") {
+        yes.hidden = true;
+        again.hidden = false;
+        again.focus();
+      }
+      throw problem;
+    }
+    if (mine === shown) $("approve-dialog").close();
+    await load();
+  });
+  open("approve-dialog");
+}
+
 function askRemoval(device) {
   complain("remove-error");
   $("remove-title").textContent = `להסיר את ${apart(device.name)}?`;
@@ -262,7 +300,10 @@ $("retry").addEventListener("click", load);
 
 const error = new URLSearchParams(location.search).get("error");
 if (error) {
-  $("signin-error").textContent = SIGNIN[error] || SIGNIN.failed;
+  // From the server's cookie, never from the address, which anybody could have written.
+  const number = error === "not_invited" && document.cookie.match(/(?:^|; )__Host-pureline-request=([0-9]{4})(?:;|$)/)?.[1];
+  $("signin-error").textContent = number ? `הבקשה נרשמה. מספר הבקשה: ${number}. מסרו אותו למי שהזמין אתכם.` : SIGNIN[error] || SIGNIN.failed;
+  $("signin-error").className = number ? "done" : "notice";
   $("signin-error").hidden = false;
   history.replaceState(null, "", "/");
 }

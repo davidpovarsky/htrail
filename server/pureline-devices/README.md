@@ -104,8 +104,9 @@ Accounts allow 12 people and 30 devices, checked again when a device enrolls.
 Only the command line can select an active family as owner. Selecting another replaces the mark.
 `owner none` removes it. Disabling or closing the family clears the mark, even if the family reopens.
 
-In invited mode a waiting sign-in redirects to `/?error=not_invited&request=4821` or
-`/connect?error=not_invited&request=4821`. The four-digit number identifies a request for discussion
+In invited mode a waiting sign-in redirects to `/?error=not_invited` or `/connect?error=not_invited` and
+sets the ten-minute cookie `__Host-pureline-request=4821`, which only the page reads. The number is not in
+the address, where a link could make somebody pass on another person's number. The four-digit number identifies a request for discussion
 and grants no access. Verify the applicant independently. Repeat sign-ins keep the number and time.
 At 256 waiting accounts, newcomers get `not_invited` without a number and can try again later.
 Refusing new entries at capacity keeps memory and storage bounded without evicting earlier requests.

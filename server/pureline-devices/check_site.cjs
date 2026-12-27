@@ -10,14 +10,16 @@ const freePort = () => new Promise(done => {
   const s = net.createServer().listen(0, "127.0.0.1", () => { const {port} = s.address(); s.close(() => done(port)); });
 });
 
-async function trial(browser, walk, {seconds = 900, clock = 0} = {}) {
+async function trial(browser, walk, {seconds = 900, clock = 0, owner = false} = {}) {
   const port = await freePort(), home = `http://127.0.0.1:${port}`;
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "pureline-site-")), broken = path.join(folder, "broken");
   const time = path.join(folder, "time"), start = 1800000000;
   const elapsed = seconds => fs.writeFileSync(time, String(start + seconds));
   elapsed(0);
+  const identity = path.join(folder, "identity");
+  fs.writeFileSync(identity, "owner");
   const server = spawn(process.env.PYTHON || "python3", ["-B", "check_accounts.py", "--public", home,
-    "--code-seconds", String(seconds), "--broken", broken, "--clock", time],
+    "--code-seconds", String(seconds), "--broken", broken, "--clock", time, ...(owner ? ["--identity", identity] : [])],
     {cwd: __dirname, stdio: ["pipe", "pipe", "inherit"], env: {...process.env, TMPDIR: folder}});
   const lines = require("readline").createInterface({input: server.stdout})[Symbol.asyncIterator]();
   const signal = async expected => {
@@ -88,7 +90,7 @@ async function trial(browser, walk, {seconds = 900, clock = 0} = {}) {
       await page.waitForFunction(n => window.polls > n, before);
       assert.equal(await page.evaluate(() => window.refreshed), !offline, "account refresh");
     };
-    await walk({home, broken, context, page, call, enroll, code, focus, fits, add, connect, elapsed, poll, holdJoin});
+    await walk({home, identity, broken, context, page, call, enroll, code, focus, fits, add, connect, elapsed, poll, holdJoin});
     assert.deepEqual(errors, [], "page errors");
   } finally {
     server.kill();
@@ -127,6 +129,7 @@ const settings = {
   "an expired code is never reported as used": {seconds: 5},
   "joining just before expiry is still reported": {seconds: 3},
   "a code is hidden at its end, also without a connection": {seconds: 6},
+  "a stranger's request is approved by its number": {owner: true},
   "a computer whose clock is a day ahead": {clock: DAY},
   "a computer whose clock is a day behind": {clock: -DAY},
 };
@@ -387,6 +390,60 @@ const walks = {
     assert.match(await device.locator("#open").getAttribute("href"), /^pureline:\/\/join\?code=[A-Z2-7]{10}$/);
     await enroll(await code(device), "דרך החשבון");
     assert.equal(await device.evaluate(() => fetch("/v1/account").then(r => r.status)), 401, "the device stayed signed in");
+  },
+  "a stranger's request is approved by its number": async ({home, context, page, identity, elapsed, fits}) => {
+    const stranger = await context.browser().newContext({viewport: {width: 320, height: 568}, locale: "he-IL"});
+    try {
+      await stranger.route("**/*", r => new URL(r.request().url()).origin === home ? r.continue() : r.abort());
+      const other = await stranger.newPage(), told = other.locator("#signin-error");
+      const enter = async where => {
+        fs.writeFileSync(identity, "stranger");
+        await other.goto(home + where);
+        await other.waitForLoadState("networkidle");
+      };
+      await other.goto(home + "/?error=not_invited&request=1234");
+      await told.waitFor();
+      assert(!/[0-9]/.test(await told.innerText()), "a number from the address was shown");
+      await enter("/account/signin");
+      const number = (await told.innerText()).match(/מספר הבקשה: ([0-9]{4})\./)[1];
+      await fits(other, "the request");
+      if (pictures) await other.screenshot({path: pictures + "/request.png"});
+      await enter("/account/signin?for=device");
+      assert((await other.locator("#error").innerText()).includes(number), "the device page shows another number");
+      assert(!await page.locator("#requests").isVisible());
+      await page.reload();
+      const row = page.locator("#requests li");
+      assert((await row.innerText()).includes("בקשה " + number));
+      await fits(page, "the requests");
+      if (pictures) await page.screenshot({path: pictures + "/waiting.png", fullPage: true});
+      // Ten minutes after signing in, the owner must sign in again, and then nothing was lost.
+      elapsed(601);
+      await row.getByText("אישור").click();
+      assert((await page.locator("#approve-title").innerText()).includes(number));
+      await fits(page, "the question");
+      if (pictures) await page.screenshot({path: pictures + "/approve.png"});
+      await page.click("#approve-yes");
+      await page.locator("#approve-again").waitFor();
+      assert(!await page.locator("#approve-yes").isVisible());
+      fs.writeFileSync(identity, "owner");
+      await page.click("#approve-again");
+      await row.waitFor();
+      // Refusing deletes only this request. Asking again makes a new one.
+      await row.getByText("דחייה").click();
+      await page.click("#approve-yes");
+      await row.waitFor({state: "detached"});
+      assert(!await page.locator("#requests").isVisible());
+      await enter("/account/signin");
+      const second = (await told.innerText()).match(/([0-9]{4})/)[1];
+      await page.reload();
+      assert((await row.innerText()).includes(second));
+      await row.getByText("אישור").click();
+      await page.click("#approve-yes");
+      await row.waitFor({state: "detached"});
+      await enter("/account/signin");
+      await other.waitForSelector("#family:not([hidden])");
+      assert.equal(await other.locator(".person:visible").count(), 0, "the stranger sees a family or requests");
+    } finally { await stranger.close(); }
   },
   "removing a device and signing out": async ({home, page, call, add, connect, code, enroll}) => {
     await add("דנה");

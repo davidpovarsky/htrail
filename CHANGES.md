@@ -4,6 +4,18 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The owner approves new accounts on the website (NOT live)
+
+Area: `server/pureline-devices/site/`, `account_http.py`, `check_site.cjs`, `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** somebody had to run a command on the server for every new account, and could not tell who was asking.
+- **Changed:** a person who waits sees the number of the request. The owner's page lists the waiting requests, and approves or refuses each after a question.
+  When the sign-in is older than ten minutes the page asks to sign in again. The proxy lets `POST /v1/account/requests/NUMBER` through.
+- **Must not break:** the page takes the number only from the server's cookie, never from the address. A link with a number could make somebody pass on a
+  stranger's request. Another account's earlier number is cleared. Nobody but the owner gets the list.
+- **Tests:** the walk `a stranger's request is approved by its number`, `test_login_binding_replay_failure_and_cancellation`,
+  `test_exact_proxy_routes_and_staging`.
+
 ## 2026-12-27: Let the family owner answer account requests (NOT live)
 
 Area: `server/pureline-devices/` (accounts, HTTP, management, local trial and tests).

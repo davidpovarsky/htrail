@@ -1298,12 +1298,16 @@ class BrowserTest(Case):
         with patch.object(self.provider, "exchange", return_value=("trial", "unknown")):
             for device, destination in ((True, "/connect"), (False, "/")):
                 reply = self.call("GET", *self.start(device))[2]
-                self.assertRegex(reply["Location"], "^" + re.escape(destination) + r"\?error=not_invited&request=[1-9][0-9]{3}$")
-                self.assertEqual(len(reply.get_all("Set-Cookie")), 1)
+                self.assertEqual(reply["Location"], destination + "?error=not_invited")
+                _, given = reply.get_all("Set-Cookie")
+                self.assertRegex(given, "^__Host-pureline-request=[1-9][0-9]{3}; Path=/; Secure; SameSite=Strict; Max-Age=600$")
                 if device:
-                    number = reply["Location"].split("request=")[1]
-                else:
-                    self.assertTrue(reply["Location"].endswith("request=" + number))
+                    number = given
+                self.assertEqual(given, number)
+            with patch("accounts.MAX_WAITING", 1), patch.object(self.provider, "exchange", return_value=("trial", "another")):
+                reply = self.call("GET", *self.start())[2]
+                self.assertEqual(reply["Location"], "/?error=not_invited")
+                self.assertIn("__Host-pureline-request=; ", reply.get_all("Set-Cookie")[1])
 
     def test_session_expiry_cannot_slide(self):
         ordinary, limited = self.login(), self.login(True)
@@ -1369,7 +1373,7 @@ class BrowserTest(Case):
             self.server.RequestHandlerClass = factory(self.devices)
             results = []
             for method in ("GET", "POST", "PUT", "DELETE"):
-                for path in ("/v1/account", "/v1/account/requests/1", "/account/callback?error=not_invited&request=4821"):
+                for path in ("/v1/account", "/v1/account/requests/1", "/account/callback?error=not_invited"):
                     status, raw, headers = self.call(method, path, body={"approve": True}, raw=True)
                     del headers["Date"]
                     results.append((status, raw, headers.items()))
@@ -1589,7 +1593,11 @@ fi
         paths = set(account_http.FILES) | {"/account/signin", "/account/callback", "/v1/account"}
         self.assertEqual(set(re.findall(r"'(/[^']*)'", route.split(" || ")[0])), paths)
         self.assertIn("method('GET')", route.split(" || ")[0])
-        self.assertIn("method('POST') && path('/v1/account/people', '/v1/account/codes')", route)
+        self.assertIn("method('POST') && (path('/v1/account/people', '/v1/account/codes')", route)
+        pattern = re.search(r"path_regexp\('request_id', '([^']+)'", route)[1]
+        self.assertRegex("/v1/account/requests/12", pattern)
+        for bad in ("/v1/account/requests/0", "/v1/account/requests/1/2", "/v1/account/requests/", "/v1/account/requests"):
+            self.assertNotRegex(bad, pattern)
         self.assertIn("method('DELETE') && (path('/v1/account/session', '/v1/account/sessions')", route)
         pattern = re.search(r"path_regexp\('device_id', '([^']+)'", route)[1]
         self.assertRegex("/v1/account/devices/12", pattern)

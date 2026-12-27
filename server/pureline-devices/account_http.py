@@ -14,6 +14,7 @@ from registry import Refused, digest
 QUESTIONS_PER_ROUND = 28
 LOGIN = "__Host-pureline-login"
 SESSION = "__Host-pureline"
+REQUEST = "__Host-pureline-request"
 SITE = Path(__file__).with_name("site")
 FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
          "/account.js": "account.js", "/connect.js": "connect.js", "/join.js": "join.js",
@@ -113,9 +114,7 @@ class Website:
             return ("cancelled" if cancelled else "failed"), None
         identity = self.provider.exchange(params["code"], verifier)
         session = self.store.signin(*identity, device, previous)
-        if isinstance(session, int):
-            return f"not_invited&request={session}", None
-        return (None if session else "not_invited"), session
+        return ("not_invited" if session is None or isinstance(session, int) else None), session
 
     def callback(self, handler, query):
         destination, error = "/", "failed"
@@ -128,8 +127,13 @@ class Website:
                 cookies.append(cookie(LOGIN))
                 destination = "/connect" if pending[0] else "/"
                 error, session = self.finish(params, verifier, pending[0], read_cookie(handler.headers, SESSION))
-                if session:
+                if isinstance(session, int):
+                    # For the page to show. Not in the address: a link could make somebody pass on another person's number.
+                    cookies.append(("Set-Cookie", f"{REQUEST}={session}; Path=/; Secure; SameSite=Strict; Max-Age={LOGIN_SECONDS}"))
+                elif session:
                     cookies.append(cookie(SESSION, *session))
+                elif error == "not_invited":
+                    cookies.append(cookie(REQUEST))  # an earlier number belongs to another account
         except Exception:
             # No response body, redirect, identity or provider exception belongs in a log.
             error = "failed"

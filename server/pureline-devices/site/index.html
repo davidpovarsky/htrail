@@ -27,6 +27,11 @@
     <button id="signout" class="plain">יציאה</button>
   </header>
   <p id="family-error" class="notice" role="alert" hidden></p>
+  <section id="requests" class="person" aria-labelledby="requests-title" hidden>
+    <h2 id="requests-title">מחכים לאישור</h2>
+    <p class="quiet">מאשרים רק מספר שקיבלתם ישירות ממי שמבקש להצטרף.</p>
+    <ul></ul>
+  </section>
   <p id="empty" class="quiet" hidden>מוסיפים את בני המשפחה, ואז מחברים את המכשירים שלהם.</p>
   <div id="people"></div>
   <button id="add-person" class="button soft">הוספת בן או בת משפחה</button>
@@ -49,6 +54,17 @@
       <button type="button" class="button soft" data-close>ביטול</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="approve-dialog" aria-labelledby="approve-title">
+  <h2 id="approve-title"></h2>
+  <p class="quiet">האישור פותח משפחה חדשה ונפרדת. המשפחה שלכם נשארת פרטית.</p>
+  <p id="approve-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="approve-yes" class="button">אישור</button>
+    <a id="approve-again" class="button" href="/account/signin" hidden>כניסה מחדש</a>
+    <button type="button" class="button soft" data-close>ביטול</button>
+  </div>
 </dialog>
 
 <dialog id="device-dialog" aria-labelledby="device-title">
