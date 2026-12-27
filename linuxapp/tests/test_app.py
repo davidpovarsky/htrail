@@ -604,6 +604,9 @@ CASES = {
     "failed": State(True, True, "failed", True, person="דנה", level="high"),
     "removed": State(True, False, "off", True, True, person="דנה", level="high"),
     "other": State(False, True, "on"),
+    "locked": State(True, True, "on", True, person="דנה", level="high", locked=True),
+    "locked-wrong": State(True, True, "on", True, person="דנה", level="high", locked=True, error="lock.wrong"),
+    "locked-other": State(False, True, "on", locked=True),
 }
 
 
@@ -633,7 +636,8 @@ def test_window_says_what_is_true(window, name):
     said = texts_in(window.body)
     if state.joined or state.profile:
         assert sentence.text(sentence.sentence(state)[0] + ".title") in said
-    assert (sentence.text("status.on.title") in said) == (name == "on")
+    assert (sentence.text("status.on.title") in said) == (name in ("on", "locked", "locked-wrong"))
+    assert (sentence.text("unlock.action") in said) == state.locked
     assert (sentence.text("approval.action") in said) == (name == "approval")
     assert (sentence.text("off.action") in said) == (name in ("on", "approval"))
     folder = ROOT / "linuxapp/.pictures"
@@ -682,6 +686,60 @@ def test_turning_off_asks_first(window):
     dialog.emit("response", "yes")
     assert asked.calls == [("turn_off",)]
     dialog.force_close()
+
+
+def test_a_locked_computer_offers_only_the_code(window):
+    window.actions = asked = Asked()
+    for name in ("locked", "locked-wrong", "locked-other"):
+        window.show(CASES[name])
+        said = texts_in(window.body)
+        for key in ("off.action", "leave.action", "apps.title", "lock.action", "join.again", "on.action"):
+            assert sentence.text(key) not in said, (name, key)
+    find(window.body, sentence.text("unlock.action")).emit("clicked")
+    dialog, (code,) = code_dialog(window)
+    assert not dialog.get_response_enabled("yes")
+    code.set_text("2468")
+    assert dialog.get_response_enabled("yes")
+    dialog.emit("response", "cancel")
+    assert not asked.calls
+    dialog.emit("response", "yes")
+    assert asked.calls == [("unlock", "2468")]
+    dialog.force_close()
+
+
+def test_a_new_code_is_typed_twice(window):
+    window.actions = asked = Asked()
+    for name, there in (("on", True), ("off", False), ("approval", False), ("removed", False)):
+        window.show(CASES[name])
+        assert (sentence.text("lock.action") in texts_in(window.body)) == there, name
+    window._ask_code("lock", asked.lock, twice=True)
+    dialog, (code, again) = code_dialog(window)
+    for first, second, ready in (("246", "246", False), ("2468", "", False), ("2468", "2469", False), ("2468", "2468", True)):
+        code.set_text(first)
+        again.set_text(second)
+        assert dialog.get_response_enabled("yes") == ready
+    folder = ROOT / "linuxapp/.pictures"
+    if folder.is_dir():
+        draw(window, folder / "lock-light.png", "light")
+    dialog.emit("response", "yes")
+    assert asked.calls == [("lock", "2468")]
+    dialog.force_close()
+
+
+def code_dialog(window):
+    from gi.repository import Adw
+    pump(0.3)
+    found, waiting = [], [window.get_visible_dialog().get_extra_child()]
+    while waiting:
+        widget = waiting.pop(0)
+        if isinstance(widget, Adw.PasswordEntryRow):
+            found.append(widget)
+            continue
+        child = widget.get_first_child()
+        while child:
+            waiting.append(child)
+            child = child.get_next_sibling()
+    return window.get_visible_dialog(), found
 
 
 def find(widget, label):

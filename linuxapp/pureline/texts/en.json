@@ -65,5 +65,20 @@
   "apps.managed": "Set by whoever manages filtering at home",
   "apps.nothing": "No such app was found.",
   "apps.failed": "The list could not be loaded",
-  "apps.notSaved": "The choice was not saved. You can try again."
+  "apps.notSaved": "The choice was not saved. You can try again.",
+  "lock.action": "Lock with a code",
+  "lock.question": "Lock filtering?",
+  "lock.message": "Once locked, only someone who knows the code can turn filtering off or remove this computer.",
+  "lock.code": "New code (at least 4 characters)",
+  "lock.again": "The same code again",
+  "lock.on": "Filtering is locked with a code.",
+  "unlock.action": "Unlock",
+  "unlock.question": "Unlock filtering",
+  "unlock.code": "The code",
+  "unlock.message": "Forgot the code? Whoever manages filtering at home can remove this computer from the account, which opens the lock.",
+  "lock.held": "Filtering is locked. Unlock it first.",
+  "lock.short": "The code is too short. It needs at least 4 characters.",
+  "lock.wrong": "The code is wrong.",
+  "lock.wait": "Too many attempts. Try again later.",
+  "lock.notReady": "Filtering can be locked only once it is connected and approved."
 }

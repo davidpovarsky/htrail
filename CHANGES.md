@@ -18,6 +18,8 @@ Area: `linuxapp/`.
   A missing guard never counts as unlocked. Wi-Fi controls stay available.
 - **Tests:** `linuxapp/tests/test_app.py` and `linuxapp/tests/run_system.sh` cover interrupted transfers, two users,
   a second process reading the keyring, administrator commands, upgrades and recovery over local HTTPS.
+- **The window:** "Lock with a code" appears only once filtering is connected and approved. While locked, the window offers
+  nothing but the code, also to another user of the computer, who has no other way to open the lock. A new code is typed twice.
 
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 

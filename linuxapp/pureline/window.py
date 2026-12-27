@@ -48,7 +48,7 @@ def label(content, *classes):
 
 
 class HomeWindow(Adw.ApplicationWindow):
-    """`actions` has join(code), trust(), turn_on(), turn_off() and leave(); each returns at once."""
+    """`actions` has join(code), trust(), turn_on(), turn_off(), leave(), lock(code) and unlock(code); each returns at once."""
 
     def __init__(self, actions, **properties):
         super().__init__(title="Pureline", default_width=420, default_height=560, width_request=340, height_request=360,
@@ -126,7 +126,7 @@ class HomeWindow(Adw.ApplicationWindow):
         if state.error:
             parts.append(label(text(state.error), "error"))
         if not state.joined:
-            parts.append(self._button("join.again", self._join_again))
+            parts += self._unlocking(state) if state.locked else [self._button("join.again", self._join_again)]
             return parts
         group = Adw.PreferencesGroup()
         if not state.trusted and not state.removed:
@@ -141,11 +141,17 @@ class HomeWindow(Adw.ApplicationWindow):
             known = state.level if state.level in ("high", "none", "blocked") else "unknown"
             row.add_suffix(Gtk.Label(label=level_name(state.level), valign=Gtk.Align.CENTER, css_classes=["pl-level", known]))
             group.add(row)
-        if state.level == "high" and not state.removed:  # at the other levels nothing or everything passes
+        if state.level == "high" and not state.removed and not state.locked:  # at the other levels nothing or everything passes
             apps = Adw.ActionRow(title=text("apps.title"), activatable=True)
             apps.add_suffix(Gtk.Image(icon_name="go-next-symbolic", accessible_role=Gtk.AccessibleRole.PRESENTATION))
             apps.connect("activated", lambda _: self.pages.push(AppsPage(self.actions)))
             group.add(apps)
+        if state.locked:
+            return parts + self._unlocking(state) + ([group] if state.person else [])
+        if state.trusted and state.phase in ("on", "checking", "unconfirmed") and not state.removed:
+            lock = Adw.ButtonRow(title=text("lock.action"), sensitive=not state.busy)
+            lock.connect("activated", lambda _: self._ask_code("lock", self.actions.lock, twice=True))
+            group.add(lock)
         remove = Adw.ButtonRow(title=text("leave.action"), sensitive=not state.busy)
         remove.connect("activated", lambda _: self._ask("leave", "leave.action", self.actions.leave))
         group.add(remove)
@@ -165,6 +171,10 @@ class HomeWindow(Adw.ApplicationWindow):
         name = "disconnect.action" if state.level == "blocked" else "off.action"
         return self._button(name, lambda: self._ask("off", "off.action", self.actions.turn_off), sensitive=not state.busy)
 
+    def _unlocking(self, state):
+        return [label(text("lock.on"), "dim-label"),
+                self._button("unlock.action", lambda: self._ask_code("unlock", self.actions.unlock), sensitive=not state.busy)]
+
     def _join_again(self):
         self.joining_again, state, self.shown = True, self.shown, None
         self.show(state)
@@ -177,6 +187,28 @@ class HomeWindow(Adw.ApplicationWindow):
         dialog.set_response_appearance("yes", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.connect("response", lambda _, answer: done() if answer == "yes" else None)
         dialog.present(self)
+
+    def _ask_code(self, about, done, twice=False):
+        """A new code is typed twice, because nobody can read it back."""
+        rows = [Adw.PasswordEntryRow(title=text(key)) for key in ((about + ".code", "lock.again") if twice else (about + ".code",))]
+        group = Adw.PreferencesGroup()
+        dialog = Adw.AlertDialog(heading=text(about + ".question"), body=text(about + ".message"), extra_child=group,
+                                 close_response="cancel", default_response="yes")
+        dialog.add_response("cancel", text("cancel.action"))
+        dialog.add_response("yes", text(about + ".action"))
+        dialog.set_response_appearance("yes", Adw.ResponseAppearance.SUGGESTED)
+
+        def check(*_):
+            code = rows[0].get_text()
+            dialog.set_response_enabled("yes", len(code) >= 4 and all(row.get_text() == code for row in rows))
+        for row in rows:
+            row.set_activates_default(True)
+            row.connect("changed", check)
+            group.add(row)
+        check()
+        dialog.connect("response", lambda _, answer: done(rows[0].get_text()) if answer == "yes" else None)
+        dialog.present(self)
+        rows[0].grab_focus()
 
     # Pieces
 
