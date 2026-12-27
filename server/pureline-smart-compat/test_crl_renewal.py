@@ -80,16 +80,24 @@ class Renewal(unittest.TestCase):
             self.assertIs(self.store.default_crl, self.old)
             sign.assert_called_once()
             release.set()
-            self.renewal.retry_at = 0
-            await self.renewal.refresh(self.store, now)
+            # The late list is in place without another request, so it cannot wait here until it expires.
+            await asyncio.wait({self.renewal.signing}, timeout=10)
             sign.assert_called_once()
+            check_renewal(self, self.old, self.store.default_crl, self.ca)
+            # And the next renewal signs again.
+            clock.datetime.now.return_value = (now + timedelta(days=4)).replace(tzinfo=None)
+            late, self.renewal.retry_at = self.store.default_crl, 0
+            await self.renewal.refresh(self.store, now + timedelta(days=4))
+            self.assertEqual(sign.call_count, 2)
+            check_renewal(self, late, self.store.default_crl, self.ca)
 
-        with patch.object(certs, "dummy_crl", side_effect=stuck) as sign, self.assertLogs(level="ERROR"):
+        with (patch.object(certs, "datetime", wraps=certs.datetime) as clock,
+              patch.object(certs, "dummy_crl", side_effect=stuck) as sign, self.assertLogs(level="ERROR")):
+            clock.datetime.now.return_value = now.replace(tzinfo=None)
             try:
                 asyncio.run(ask())
             finally:
                 release.set()
-        check_renewal(self, self.old, self.store.default_crl, self.ca)
 
     def test_no_tlsconfig_leaves_the_request_alone(self):
         master = SimpleNamespace(addons=SimpleNamespace(get=lambda name: None))
