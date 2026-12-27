@@ -21,7 +21,7 @@ public static class Program
                 // Windows' list of apps starts this without full rights.
                 return Try(async () =>
                 {
-                    if (Setup.Held && !await Setup.Freed())
+                    if (Setup.Held && !Setup.FailedStart())
                     {
                         if (how is not ["--quiet"]) System.Windows.MessageBox.Show(Texts.Get("lock.uninstall"), "Pureline", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information,
                             System.Windows.MessageBoxResult.OK, Texts.Hebrew ? System.Windows.MessageBoxOptions.RtlReading | System.Windows.MessageBoxOptions.RightAlign : 0);

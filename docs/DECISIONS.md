@@ -402,3 +402,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
   change to the user's keyring cannot open the lock. The parent and child need separate logins to keep the parent's token private.
 - An ordinary uninstall checks the saved lock even when the service is down. An administrator can still stop the service
   or force removal. The guard leaves a deleted connection alone.
+
+## 2026-12-27: Windows service permissions while filtering is locked
+
+- Save each service's access rules and remove stop, configuration and deletion rights from the Administrators group.
+  Keep LocalSystem able to update both services. An explicit deny would apply to LocalSystem too.
+  [.NET freezes CanStop at startup](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.ServiceProcess.ServiceController/src/System/ServiceProcess/ServiceBase.cs).
+  Windows [repeats the last recovery action](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/ns-winsvc-service_failure_actionsw), so no second watcher is needed.
+- A manual upgrade brings the same signed package as a download. The running service checks it with its own key
+  before starting the installer. Trusting a version number or a key supplied by the installer would let another build replace it.
+- A stopped service gets a start attempt before administrator recovery. A silent pipe or an update in progress cannot
+  open the lock. Administrators retain control of permissions, Safe Mode and the disk. The parent keeps the administrator account.

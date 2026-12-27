@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.ServiceProcess;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
@@ -196,6 +199,55 @@ public class DeviceTests
         report = new(Report.Mark("t"), DateTime.UtcNow, true, "", "");
         await device.Refresh();
         Assert.Equal((true, false), (device.State.Removed, device.State.Locked));
+        Assert.Null(vault.Code);
+        Assert.False(Fresh().State.Locked);
+        await device.SetLock("1357");
+        Assert.Equal("lock.notReady", device.State.Error);
+    }
+
+    [Fact]
+    public async Task Removal_while_off_opens_the_saved_lock_on_the_first_account_read()
+    {
+        using var server = new JoinServer();
+        var device = New(server.Url);
+        await device.Join(server.Codes[0], "PC");
+        await device.Trust();
+        await device.SetLock("2468");
+        Assert.True(device.State.Locked);
+        using var account = new JoinClient(server.Url);
+        await account.Leave(vault.Value!.Token);
+        var changes = new List<bool>();
+        var restarted = new Device(tunnel, certificates, vault, () => new JoinClient(server.Url), () => Task.FromResult(false),
+            serviceLock: changes.Add);
+        await restarted.Refresh();
+        Assert.Equal([false], changes);
+        Assert.True(restarted.State.Removed);
+        Assert.False(New(server.Url).State.Locked);
+    }
+
+    [Fact]
+    public async Task Permissions_follow_the_code_and_roll_back_a_failed_lock()
+    {
+        var changes = new List<bool>();
+        var fail = true;
+        vault.Value = new("t", "pem", "person", "high");
+        var device = new Device(tunnel, certificates, vault, () => throw new PurelineException("join.unreachable"),
+            () => Task.FromResult(false), () => new(Report.Mark("t"), DateTime.UtcNow.AddMinutes(-5), true, "", ""),
+            locked => { changes.Add(locked); if (locked && fail) throw new IOException(); });
+        await device.TurnOn();
+        await device.Trust();
+        await device.SetLock("2468");
+        Assert.Null(vault.Code);
+        Assert.Equal([true, false], changes);
+        fail = false;
+        await device.SetLock("2468");
+        await device.Unlock("1111");
+        await device.Refresh();
+        Assert.True(device.State.Locked);
+        Assert.Equal([true, false, true], changes);
+        await device.Unlock("2468");
+        Assert.Equal([true, false, true, false], changes);
+        Assert.Null(vault.Code);
     }
 
     [Fact]
@@ -250,6 +302,46 @@ public class DeviceTests
 
 public class UpdateTests
 {
+    [Fact]
+    public void Repair_requires_a_failed_start_and_a_service_that_is_still_down()
+    {
+        foreach (var status in new[] { ServiceControllerStatus.Running, ServiceControllerStatus.StartPending, ServiceControllerStatus.StopPending })
+            Assert.False(Setup.CannotStart(() => status, () => throw new Exception("must not start")));
+        var state = ServiceControllerStatus.Stopped;
+        Assert.False(Setup.CannotStart(() => state, () => { }));
+        Assert.True(Setup.CannotStart(() => state, () => throw new InvalidOperationException()));
+        Assert.False(Setup.CannotStart(() => state, () => { state = ServiceControllerStatus.StartPending; throw new System.ServiceProcess.TimeoutException(); }));
+    }
+
+    sealed class TestPermissions() : ObjectSecurity<int>(false, ResourceType.Service);
+
+    [Fact]
+    public void Administrators_keep_query_start_and_repair_rights_and_System_can_still_update()
+    {
+        var permissions = new TestPermissions();
+        permissions.SetSecurityDescriptorSddlForm("D:(A;;0x201fd;;;SY)(A;;0xf01ff;;;BA)(A;;0x2018d;;;IU)");
+        ServicePermissions.Restrict(permissions);
+        ServicePermissions.Restrict(permissions);
+        int Rights(WellKnownSidType who) => permissions.GetAccessRules(true, false, typeof(SecurityIdentifier))
+            .Cast<AccessRule<int>>().Where(rule => ((SecurityIdentifier)rule.IdentityReference).IsWellKnown(who))
+            .Aggregate(0, (mask, rule) => mask | rule.Rights);
+        Assert.Equal(0xf01ff & ~0x10022, Rights(WellKnownSidType.BuiltinAdministratorsSid));
+        Assert.Equal(0x10022, Rights(WellKnownSidType.LocalSystemSid) & 0x10022);
+        Assert.Equal(0x2018d, Rights(WellKnownSidType.InteractiveSid));
+    }
+
+    [Fact]
+    public async Task The_package_must_match_the_signed_hash_and_is_read_from_the_verified_stream()
+    {
+        byte[] bytes = [1, 2, 3];
+        var release = new Release("1.0.1", "", Convert.ToHexString(SHA256.HashData(bytes)));
+        using var package = new MemoryStream(bytes);
+        await Update.Verify(package, release, default);
+        Assert.Equal(0, package.Position);
+        bytes[1]++;
+        await Assert.ThrowsAsync<InvalidDataException>(() => Update.Verify(package, release, default));
+    }
+
     [Fact]
     public void Only_a_newer_release_with_our_signature_is_taken()
     {

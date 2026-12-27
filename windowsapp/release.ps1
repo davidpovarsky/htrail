@@ -18,7 +18,8 @@ function Sign([string] $File) {
 Sign "$app/Pureline.exe"
 Sign "$app/Pureline.dll"
 Sign "$app/tunnel.dll"
-if ($env:PURELINE_UPDATE_PRIVATE_KEY -and $DownloadFolder) {
+$signed = @()
+if ($env:PURELINE_UPDATE_PRIVATE_KEY) {
     $package = "Pureline-$Version.zip"
     if (Test-Path "$folder/$package") { Remove-Item "$folder/$package" }
     [IO.Compression.ZipFile]::CreateFromDirectory($app, "$folder/$package")
@@ -27,9 +28,10 @@ if ($env:PURELINE_UPDATE_PRIVATE_KEY -and $DownloadFolder) {
     $key.ImportFromPem($env:PURELINE_UPDATE_PRIVATE_KEY)
     $signature = $key.SignData($release, [Security.Cryptography.HashAlgorithmName]::SHA256)
     @{ Release = [Convert]::ToBase64String($release); Signature = [Convert]::ToBase64String($signature) } | ConvertTo-Json -Compress | Set-Content "$folder/latest.json" -NoNewline
+    $signed = @("/DPackage=$folder/$package")
 }
 if (-not $NoInstaller) {
-    & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DVersion=$Version" "/DApp=$app" "/DOut=$folder" "$PSScriptRoot/installer.iss"
+    & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DVersion=$Version" "/DApp=$app" "/DOut=$folder" @signed "$PSScriptRoot/installer.iss"
     if ($LASTEXITCODE) { throw 'installer failed' }
     Sign "$folder/Pureline-Setup.exe"
 }

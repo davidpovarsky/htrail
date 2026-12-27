@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -16,6 +17,8 @@ public static class Update
     sealed record Signed(byte[] Release, byte[] Signature);
     const long Largest = 400L << 20;
     static readonly string Folder = Path.Combine(Store.Folder, "update");
+    internal static readonly string Inbox = Path.Combine(Store.Folder, "installer");
+    static readonly SemaphoreSlim installing = new(1, 1);
 
     public static Version Current => typeof(Update).Assembly.GetName().Version!;
 
@@ -31,8 +34,10 @@ public static class Update
         for (var wait = first; ; wait = every)
         {
             await Task.Delay(wait, stop);
+            if (!await installing.WaitAsync(0, stop)) continue;
             try { await Check(url, Convert.FromBase64String(key), stop); }
             catch (Exception error) when (error is not OperationCanceledException || !stop.IsCancellationRequested) { Log.Write(error); }
+            finally { installing.Release(); }
         }
     }
 
@@ -54,11 +59,42 @@ public static class Update
             await using var file = File.Create(package);
             await answer.Content.CopyToAsync(file, stop);
         }
-        await using (var file = File.OpenRead(package))
-            if (Convert.ToHexString(await SHA256.HashDataAsync(file, stop)) != release.Sha256.ToUpperInvariant()) throw new InvalidDataException("package hash");
+        await Apply(release, package, stop);
+    }
+
+    // The installer can supply a package, never a command or the key that vouches for it.
+    internal static async Task<bool> FromInstaller(string? version, CancellationToken stop)
+    {
+        if (Build.Value("UpdateKey") is not { Length: > 0 } key || !await installing.WaitAsync(TimeSpan.FromSeconds(5), stop)) return false;
+        try
+        {
+            var feed = File.ReadAllBytes(Path.Combine(Inbox, "latest.json"));
+            if (Newer(feed, Convert.FromBase64String(key), Current) is not { } release || release.Version != version) return false;
+            await Apply(release, Path.Combine(Inbox, "package.zip"), stop);
+            return true;
+        }
+        catch (Exception error) { Log.Write(error); return false; }
+        finally { installing.Release(); }
+    }
+
+    internal static async Task Verify(Stream file, Release release, CancellationToken stop)
+    {
+        if (file.Length is not (> 0 and < Largest) ||
+            !Convert.ToHexString(await SHA256.HashDataAsync(file, stop)).Equals(release.Sha256, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("package hash");
+        file.Position = 0;
+    }
+
+    static async Task Apply(Release release, string package, CancellationToken stop)
+    {
+        await using var file = File.OpenRead(package);
+        await Verify(file, release, stop);
         var files = Path.Combine(Folder, "files");
-        ZipFile.ExtractToDirectory(package, files);
-        File.WriteAllText(tried, release.Version);
+        if (Directory.Exists(files)) Directory.Delete(files, true);
+        ZipFile.ExtractToDirectory(file, files);
+        if (AssemblyName.GetAssemblyName(Path.Combine(files, "Pureline.dll")).Version!.ToString(3) != release.Version)
+            throw new InvalidDataException("package version");
+        File.WriteAllText(Path.Combine(Store.Folder, "update-tried"), release.Version);
         // It stops this service, puts itself in its place, and goes back to this version if it does not work.
         Process.Start(new ProcessStartInfo(Path.Combine(files, "Pureline.exe"), "--install") { UseShellExecute = false, CreateNoWindow = true })!.Dispose();
     }

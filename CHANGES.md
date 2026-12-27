@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The Windows filtering lock covers both services
+
+Area: `windowsapp/`.
+
+- **Was:** an administrator could stop, disable or delete the services. Account removal opened the lock only until restart.
+- **Changed:** while locked, Windows restricts both services and retries crashes after two seconds. The installed service
+  checks signed manual upgrades as well as downloads. The code or confirmed account removal restores permissions and clears the saved lock.
+- **Must not break:** shutdown, a running tunnel during upgrades and rollback, and administrator repair or removal if the service cannot start.
+- **Tests:** `Tests/PurelineTests.cs` covers decisions in memory. `Tests/check_local.ps1` exercises Windows on a throwaway GitHub runner.
+
 ## 2026-12-27: One filtering lock for everyone on a Linux computer
 
 Area: `linuxapp/`.
