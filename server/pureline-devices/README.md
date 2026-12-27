@@ -13,7 +13,7 @@ The shared base for the apps on every system, live since release `20261225-v13-d
     GET adds `leave` (NOT live). New people require `approval`. Use `python -B manage.py DATABASE leave PERSON free`
     for an adult's own devices or `leave PERSON approval` for supervision. `list` shows the rule last.
     After a handshake, a supervised device gets 403 `needs_approval` and stays connected. The parent removes it
-    with `manage.py DATABASE remove DEVICE` or the accounts branch's `DELETE /v1/account/devices/ID`.
+    with `DELETE /v1/account/devices/ID`. The operator can use `manage.py DATABASE remove DEVICE`.
     The next device request gets 401.
   - `GET /v1/apps` with the same token returns `undecided` and an `apps` array with each effective choice and managed
     flag. A null choice uses `undecided`.
@@ -27,10 +27,10 @@ the proxy. The first upgrade creates the choice tables, version counters and tri
 An incomplete marked database requires recovery from an intact backup. Never reset its version or create empty
 replacement tables. The proxy can read the original database before that upgrade.
 
-## Parent sign-in (NOT live)
+## Parent sign-in
 
-Accounts require all three options on the loopback join service. Without any one, v21 behavior
-applies even for previously linked customers. There are no household limits. Unknown routes
+Without any one of `--accounts-db`, `--public` and `--client-id`, account routes and household limits
+are off even for previously linked customers. Device removal rules still apply. Unknown routes
 return 404 `refused` on loopback for GET, DELETE and PUT, and 400 `bad_request` for POST.
 The default public block answers unknown paths with 404. Only account responses add
 `Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on
@@ -122,8 +122,7 @@ Opening an `e56239b` accounts file upgrades it in place. Existing waiting rows h
 time, so their 30 days start at upgrade. IDs and sessions survive. The old program can still read
 and write the file. After a rollback, rows added by the old program get numbers and times on return.
 
-Before public use, the accounts Caddy block needs a POST rule for
-`^/v1/account/requests/[1-9][0-9]{0,18}$`. The current block does not forward it.
+The new accounts Caddy block forwards POST for `/v1/account/requests/ID` and PUT for `/v1/account/people/ID`.
 
 ### When an iTorah account is deleted
 
@@ -165,11 +164,11 @@ The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute s
 The join service accepts account cookies only. Every change needs the exact public Origin and
 `Content-Type: application/json`, including DELETE. Times are Unix seconds.
 
-- `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined, ref).
+- `GET /v1/account` returns people with id, name, level, leave and devices (id, name, platform, joined, ref).
   A device's `ref` names the code it finished joining with, also when that code was made by hand while
   accounts were on. It is null while the device is still joining, if it joined before accounts were on,
   if the mark couldn't be written, and about a day after joining, when the mark is deleted. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
-  unexpired code. Device sessions always see empty `devices` and `codes` lists.
+  unexpired code. Device sessions omit `leave` and always see empty `devices` and `codes` lists.
   Only the owner's ordinary session also gets `"requests":[{"id":7,"number":4821,"asked":1800000000}]`,
   oldest first. All three fields are integers. An empty list is `"requests":[]`.
 - `POST /v1/account/requests/7` with `{"approve":true}` creates an empty family and returns
@@ -178,7 +177,9 @@ The join service accepts account cookies only. Every change needs the exact publ
   The owner must have signed in to this ordinary session within 600 seconds, inclusive.
   An older session gets 403 `{"error":"sign_in_again"}`. Everyone else, including a device session,
   gets 404 `{"error":"not_found"}`, as does a missing, answered or expired ID.
-- `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
+- `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high` with `leave` set to `approval`.
+- `PUT /v1/account/people/1` with only `{"leave":"free"}` or `{"leave":"approval"}` changes the rule for
+  that person's devices immediately and returns 200 with `{}`. Only an ordinary session of that family can change it.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
   non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
   used, expired or failed on the way. Count down from `left`, not by the visitor's clock.
@@ -301,8 +302,10 @@ GPU is shared with the live service: `python3 -B check_images.py RELEASE_DIR WG 
 
 The first upgrade keeps existing people `free` and treats existing devices as connected. Mark supervised
 people explicitly. Both changes commit together. Keep registry version 1 for the proxy and v21 rollback.
-While v21 runs, it allows self-removal and cannot track handshakes. Its new devices count as connected on return.
+To return to `e56239b`, restore its join service, website and accounts Caddy block. Keep both databases.
+Like v21, it allows self-removal and cannot track handshakes. On upgrade again, the saved rules still apply
+and devices added during rollback count as connected.
 
 The service remembers handshakes every minute and at DELETE. A failed join can be undone before the first
-handshake. If WireGuard cannot report the peer, DELETE refuses removal. Run `test_devices` and `test_app_release`
+handshake. If WireGuard cannot report the peer, a supervised device cannot remove itself. Run `test_accounts`, `test_devices` and `test_app_release`
 locally. The two network checks verify refusal, continued filtering and removal after switching to `free`.

@@ -3,7 +3,7 @@
 One server filters for all systems. An app joins, connects, shows the truth, and leaves. The reference is `macapp/`.
 Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxapp/`) and uses that system's own interface and VPN mechanism.
 
-## Sign in and connect a device (NOT live)
+## Sign in and connect a device
 
 Open `{public}/account/signin?for=device` in the system browser. The parent signs in there,
 selects or adds a person and the page opens `pureline://join?code=ABCDEFGHJK`. The ten-minute

@@ -5,7 +5,7 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from provider import SECRET
-from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code
+from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code, save_leave
 
 LOGIN_SECONDS = 600
 DEVICE_SECONDS = 600
@@ -93,10 +93,10 @@ def family(db, customer, device_session, now):
         rows = db.execute("SELECT id,name,level FROM people WHERE customer=? ORDER BY id", (customer,))
         return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows]}
     people = {}
-    for person, name, level, device, label, platform, joined, ref in db.execute(
-            "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created,j.ref FROM people p"
+    for person, name, level, leave, device, label, platform, joined, ref in db.execute(
+            "SELECT p.id,p.name,p.level,p.leave,d.id,d.name,d.platform,d.created,j.ref FROM people p"
             " LEFT JOIN devices d ON d.person=p.id LEFT JOIN joined j ON j.device=d.id WHERE p.customer=? ORDER BY p.id,d.id", (customer,)):
-        row = people.setdefault(person, dict(id=person, name=name, level=level, devices=[], codes=[]))
+        row = people.setdefault(person, dict(id=person, name=name, level=level, leave=leave, devices=[], codes=[]))
         if device is not None:
             row["devices"].append(dict(id=device, name=label, platform=platform, joined=joined, ref=ref))
     for person, stored, expires in db.execute(
@@ -205,7 +205,7 @@ class Accounts:
                 if approve:
                     create_account(db, *identity, now)
                 return {"approved": approve}, False
-            if device_session and action in ("remove", "sessions"):
+            if device_session and action in ("leave", "remove", "sessions"):
                 raise Refused("not_allowed")
             if action == "family":
                 result = family(db, customer, device_session, now)
@@ -220,6 +220,10 @@ class Accounts:
                 person = db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,'high')",
                                     (customer, name)).lastrowid
                 return dict(id=person, name=name, level="high"), False
+            if action == "leave":
+                person, leave = value
+                save_leave(db, person, leave, customer=customer)
+                return {}, False
             if action == "codes":
                 if type(value) is not int or not 0 < value < 2**63:
                     raise Refused("bad_request")

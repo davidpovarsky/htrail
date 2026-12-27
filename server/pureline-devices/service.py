@@ -258,11 +258,11 @@ def handler_for(devices, website=None):
                 except Exception:
                     self.answer(503, {"error": "unavailable"})
 
-        def body(self):
+        def body(self, *, object_pairs_hook=None):
             size = int(self.headers.get("Content-Length", ""))
             if not 0 < size <= MAXIMUM_BODY:
                 raise Refused("bad_request")
-            body = json.loads(self.rfile.read(size))
+            body = json.loads(self.rfile.read(size), object_pairs_hook=object_pairs_hook)
             if not isinstance(body, dict):
                 raise Refused("bad_request")
             return body

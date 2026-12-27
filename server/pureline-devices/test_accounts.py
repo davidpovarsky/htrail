@@ -30,7 +30,7 @@ import manage
 import provider
 from account_http import LOGIN, SESSION, Website, configured
 from accounts import Accounts, create_account
-from check_accounts import StandIn
+from check_accounts import StandIn, TrialTunnel
 from provider import ITorah, encode
 from registry import Refused, Registry, digest
 from service import Devices, JoinServer, handler_for
@@ -545,13 +545,12 @@ class StoreTest(Case):
             self.command("reopen", customer, next(self.store.listing())[1])
             self.assertFalse(marked(self.store.signin("test", replacement, False)[0]))
 
-    def test_real_accounts_upgrade_rollback_and_return(self):
+    def old_accounts(self, folder):
         ref = "e56239b2d2a11d4d1baacaa617c918294060252a:server/pureline-devices/"
-        folder = self.db.parent
-        for module in ("accounts.py", "registry.py", "provider.py", "manage.py"):
+        for module in ("accounts.py", "registry.py", "provider.py", "manage.py", "account_http.py",
+                       "service.py", "tunnel.py", "check_app_release.py", "test_devices.py"):
             (folder / module).write_bytes(subprocess.check_output(
                 ["git", "show", ref + module], cwd=Path(__file__).parent))
-        path = folder / "old.db"
 
         def old(code):
             setup = """from accounts import Accounts
@@ -560,7 +559,11 @@ import manage
 store = Accounts("old.db", Registry("devices.sqlite3", clock=lambda: 1000))
 """
             return subprocess.check_output([sys.executable, "-B", "-c", setup + code], cwd=folder, text=True).strip()
+        return old
 
+    def test_real_accounts_upgrade_rollback_and_return(self):
+        old = self.old_accounts(self.db.parent)
+        path = self.db.with_name("old.db")
         token = old("""
 store.signups = "open"
 print(store.signin("test", "original", False)[0])
@@ -596,6 +599,58 @@ print(store.signin("test", "pending", False)[0])
         store.signin("test", "replacement", False)
         store.reopen(original, 5)
         self.assertEqual(store.request(store.signin("test", "replacement", False)[0], "family")[0], {"people": []})
+
+    def test_joined_devices_through_accounts_rollback(self):
+        folder = self.db.parent / "e56239b"
+        folder.mkdir()
+        old = self.old_accounts(folder)
+        setup = """
+import json
+from types import SimpleNamespace
+from service import Devices
+from account_http import Website
+from test_devices import FakeTunnel, key
+devices = Devices(store.registry, FakeTunnel(), "trial", "trial")
+def join(name):
+    token = store.signin("test", name, False)[0]
+    person = store.request(token, "people", name)[0]["id"]
+    code = store.request(token, "codes", person)[0]
+    public = key()
+    joined = devices.enroll(dict(code=code["code"], public_key=public, name="phone", platform="ios"))
+    devices.answered(joined["device"], code["code"])
+    assert store.request(token, "family")[0]["people"][-1]["devices"][0]["ref"] == code["ref"]
+    return token, person, public, joined
+"""
+        rows = json.loads(old(setup + """
+store.signups = "open"
+print(json.dumps([join("first"), join("second")]))
+"""))
+        registry = Registry(folder / "devices.sqlite3", clock=lambda: self.now)
+        store = Accounts(folder / "old.db", registry)
+        devices = Devices(registry, FakeTunnel(), "trial", "trial")
+        for token, person, public, joined in rows:
+            self.assertIn((public, joined["address"]), registry.peers())
+            info = registry.device_by_token(joined["token"])
+            self.assertEqual((info["device"], info["address"], info["leave"]), (joined["device"], joined["address"], "free"))
+            self.assertEqual(store.request(token, "family")[0]["people"][0]["leave"], "free")
+        self.assertTrue(devices.leave(rows[1][3]["device"]))
+        token, person, _, joined = rows[0]
+        store.request(token, "leave", (person, "approval"))
+        self.assertFalse(devices.leave(joined["device"]))
+        old(setup + """
+token, person, public, joined = join("first")
+assert len(store.request(token, "family")[0]["people"]) == 2
+store.request(token, "remove", joined["device"])
+devices.sync()
+assert len(devices.tunnel.peers) == 1 and not store.registry.device_by_token(joined["token"])
+store.registry.clock = lambda: 1000 + 86401
+Website(store, "trial", SimpleNamespace(name="test", gone=lambda subjects: [])).follow_provider()
+assert not store.registry.read("SELECT * FROM joined")
+""")
+        store = Accounts(folder / "old.db", Registry(registry.path, clock=lambda: self.now))
+        self.assertEqual([p["leave"] for p in store.request(token, "family")[0]["people"]], ["approval", "approval"])
+        self.assertEqual(store.registry.device_by_token(joined["token"])["leave"], "approval")
+        self.assertEqual(store.request(rows[1][0], "family")[0]["people"][0]["leave"], "free")
 
     def test_racing_people_and_enrollments(self):
         self.store.signups = "open"
@@ -1041,7 +1096,10 @@ class BrowserTest(Case):
         auth = dict(Authorization="Bearer " + joined["token"])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["person"], "Child")
         device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now), ref=ANY)
-        self.assertEqual(self.api(cookie)[1]["people"], [dict(id=person, name="Child", level="high", devices=[device], codes=[])])
+        self.assertEqual(self.api(cookie)[1]["people"], [
+            dict(id=person, name="Child", level="high", leave="approval", devices=[device], codes=[])])
+        self.devices.tunnel.connected.add(self.r.peers()[0][0])
+        self.assertEqual(self.call("DELETE", "/v1/device", **auth)[:2], (403, {"error": "needs_approval"}))
         self.assertEqual(self.api(cookie, "DELETE", "/devices/" + str(device["id"]))[1], {"removed": True})
         self.assertEqual(self.devices.tunnel.peers, [])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[0], 401)
@@ -1050,16 +1108,56 @@ class BrowserTest(Case):
         self.assertIn("Max-Age=0", headers["Set-Cookie"])
         self.assertEqual(self.api(cookie)[:2], (401, {"error": "signed_out"}))
 
+    def test_change_leave_for_one_person(self):
+        self.devices.tunnel = TrialTunnel(None)
+        cookie = self.login()
+        person = self.add(cookie)
+        self.add(cookie)
+        joined = self.enroll(cookie, person)
+        auth = dict(Authorization="Bearer " + joined["token"])
+        self.idle()
+        self.assertEqual(len(self.r.read("SELECT * FROM joined")), 1)
+        self.assertEqual(self.call("DELETE", "/v1/device", **auth)[:2], (403, {"error": "needs_approval"}))
+        for leave in ("free", "approval", "approval", "free", "free"):
+            self.assertEqual(self.api(cookie, "PUT", f"/people/{person}", {"leave": leave})[:2], (200, {}))
+            self.assertEqual([p["leave"] for p in self.api(cookie)[1]["people"]], [leave, "approval"])
+            self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["leave"], leave)
+            if leave == "approval":
+                self.assertEqual(self.call("DELETE", "/v1/device", **auth)[:2], (403, {"error": "needs_approval"}))
+        self.assertEqual(self.call("DELETE", "/v1/device", **auth)[:2], (200, {"removed": True}))
+        self.assertEqual(self.r.read("SELECT * FROM joined"), [])
+        self.assertEqual(self.devices.tunnel.peers, [])
+
+    def test_leave_requires_exact_person_and_rule(self):
+        cookie = self.login()
+        path = f"/people/{self.add(cookie)}"
+        for body in ({}, [], None, "free", {"free": True}, {"leave": "free", "id": 1},
+                     *({"leave": v} for v in (True, 1, None, [], {}, "Free", "free ", "yes", ""))):
+            self.assertEqual(self.api(cookie, "PUT", path, body)[:2], (400, {"error": "bad_request"}))
+        with closing(HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
+            conn.request("PUT", "/v1/account" + path, b'{"leave":"approval","leave":"free"}',
+                         {"Origin": self.public, "Cookie": cookie, "Content-Type": "application/json"})
+            reply = conn.getresponse()
+            self.assertEqual((reply.status, json.load(reply)), (400, {"error": "bad_request"}))
+        for bad in ("/people", "/people/0", "/people/01", "/people/-1", "/people/999", "/people/9223372036854775808",
+                    path + "/", path + "?x", path + "/2", "/devices/1"):
+            self.assertEqual(self.api(cookie, "PUT", bad, {"leave": "free"})[:2], (404, {"error": "not_found"}))
+        for method in ("GET", "POST", "DELETE"):
+            self.assertEqual(self.api(cookie, method, path, {"leave": "free"})[:2], (404, {"error": "not_found"}))
+        self.assertEqual(self.api(cookie)[1]["people"][0]["leave"], "approval")
+
     def test_device_session_permissions_and_one_code_under_race(self):
         ordinary = self.login()
         person = self.add(ordinary)
         device = self.enroll(ordinary, person)["device"]
         limited = self.login(True)
         self.assertEqual(self.api(limited)[1]["people"], [dict(id=person, name="Child", level="high", devices=[], codes=[])])
+        self.assertEqual(self.api(limited, "PUT", f"/people/{person}", {"leave": "free"})[:2], (403, {"error": "not_allowed"}))
         for path in (f"/devices/{device}", "/sessions"):
             self.assertEqual(self.api(limited, "DELETE", path)[:2], (403, {"error": "not_allowed"}))
         self.assertEqual(self.api(ordinary)[1]["people"][0]["devices"][0]["id"], device)
         new = self.add(limited)
+        self.assertEqual([p["leave"] for p in self.api(ordinary)[1]["people"]], ["approval", "approval"])
         self.assertEqual(self.api(limited, "POST", "/codes", {"person": self.person})[0], 404)
         results = together(lambda p: self.api(limited, "POST", "/codes", {"person": p}), [new, person])
         self.assertEqual(sorted(result[0] for result in results), [200, 401])
@@ -1082,11 +1180,14 @@ class BrowserTest(Case):
             self.assertEqual(self.api(cookie, "POST", "/codes", {"person": person})[:2], (404, {"error": "not_found"}))
         self.assertEqual(self.api(second, "DELETE", "/devices/" + str(joined["device"]))[:2],
                          (404, {"error": "not_found"}))
+        self.assertEqual(self.api(second, "PUT", f"/people/{person}", {"leave": "free"})[:2], (404, {"error": "not_found"}))
+        self.assertEqual(self.api(first)[1]["people"][0]["leave"], "approval")
         self.assertEqual(self.api(second, "POST", "/people", {"name": "X", "customer": 2})[0], 400)
         self.add(second)
         self.assertEqual(len(self.api(first)[1]["people"]), 1)
         auth = {"Authorization": "Bearer " + first.split("=")[1]}
         for method, path, body in (("GET", "", None), ("POST", "/codes", {"person": person}),
+                                    ("PUT", f"/people/{person}", {"leave": "free"}),
                                     ("POST", "/people", {"name": "X"}), ("DELETE", "/devices/1", None),
                                     ("DELETE", "/session", None), ("DELETE", "/sessions", None)):
             self.assertEqual(self.api("", method, path, body, **auth)[0], 401)
@@ -1266,7 +1367,7 @@ class BrowserTest(Case):
     def test_origin_and_json_for_every_change(self):
         cookie = self.login()
         for method, path in (("POST", "/people"), ("POST", "/codes"), ("DELETE", "/devices/1"),
-                             ("DELETE", "/session"), ("DELETE", "/sessions")):
+                             ("PUT", "/people/1"), ("DELETE", "/session"), ("DELETE", "/sessions")):
             for origin in ("", "null", PUBLIC, self.public + "/"):
                 self.assertEqual(self.api(cookie, method, path, {}, Origin=origin)[:2], (403, {"error": "bad_origin"}))
             self.assertEqual(self.api(cookie, method, path, {}, **{"Content-Type": "text/plain"})[0], 400)
@@ -1373,7 +1474,7 @@ class BrowserTest(Case):
             self.server.RequestHandlerClass = factory(self.devices)
             results = []
             for method in ("GET", "POST", "PUT", "DELETE"):
-                for path in ("/v1/account", "/v1/account/requests/1", "/account/callback?error=not_invited"):
+                for path in ("/v1/account", "/v1/account/people/1", "/v1/account/requests/1", "/account/callback?error=not_invited"):
                     status, raw, headers = self.call(method, path, body={"approve": True}, raw=True)
                     del headers["Date"]
                     results.append((status, raw, headers.items()))
@@ -1598,6 +1699,10 @@ fi
         self.assertRegex("/v1/account/requests/12", pattern)
         for bad in ("/v1/account/requests/0", "/v1/account/requests/1/2", "/v1/account/requests/", "/v1/account/requests"):
             self.assertNotRegex(bad, pattern)
+        pattern = re.search(r"method\('PUT'\) && path_regexp\('person_id', '([^']+)'\)", route)[1]
+        self.assertRegex("/v1/account/people/12", pattern)
+        for bad in ("", "/0", "/01", "/-1", "/1/2", "/1/", "/12345678901234567890"):
+            self.assertNotRegex("/v1/account/people" + bad, pattern)
         self.assertIn("method('DELETE') && (path('/v1/account/session', '/v1/account/sessions')", route)
         pattern = re.search(r"path_regexp\('device_id', '([^']+)'", route)[1]
         self.assertRegex("/v1/account/devices/12", pattern)

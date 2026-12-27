@@ -48,6 +48,13 @@ def read_cookie(headers, name):
     return values[0] if len(values) == 1 else ""
 
 
+def leave_body(pairs):
+    # Check before JSON decoding collapses two conflicting leave fields into one.
+    if len(pairs) != 1 or pairs[0][0] != "leave":
+        raise Refused("bad_request")
+    return dict(pairs)
+
+
 def query_params(query):
     pairs = parse_qsl(query, keep_blank_values=True, strict_parsing=True, max_num_fields=10)
     if len(dict(pairs)) != len(pairs):
@@ -173,6 +180,10 @@ class Website:
             action = "family"
         elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes"):
             action = path.rsplit("/", 1)[1]
+        elif method == "PUT" and (match := re.fullmatch(r"/v1/account/people/([1-9][0-9]{0,18})", path)):
+            action, value = "leave", int(match[1])
+            if value >= 2**63:
+                raise Refused("not_found")
         elif method == "POST" and (match := re.fullmatch(r"/v1/account/requests/([1-9][0-9]{0,18})", path)):
             action, value = "answer", int(match[1])
             if value >= 2**63:
@@ -193,6 +204,8 @@ class Website:
                 raise Refused("bad_origin")
             if len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json":
                 raise Refused("bad_request")
+        if method == "PUT":
+            value = (value, handler.body(object_pairs_hook=leave_body)["leave"])
         if method == "POST":
             field = {"people": "name", "codes": "person", "answer": "approve"}[action]
             body = handler.body()

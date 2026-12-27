@@ -52,6 +52,7 @@ class StandIn:
 class TrialTunnel:
     def __init__(self, broken):
         self.broken = broken
+        self.peers = []
 
     def sync(self, peers):
         if self.broken and self.broken.exists():
@@ -64,6 +65,11 @@ class TrialTunnel:
                     raise RuntimeError
             else:
                 time.sleep(int(seconds))
+        self.peers = peers
+
+    def handshakes(self):
+        # In the browser trial every successful join stands in for a connected device.
+        return {public: 1 for public, _ in self.peers}
 
     def public_key(self):
         return base64.b64encode(b"T" * 32).decode()

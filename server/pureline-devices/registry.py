@@ -141,6 +141,14 @@ def clean_name(value):
     return value.strip()
 
 
+def save_leave(db, person, leave, *, customer=None):
+    if leave not in ("approval", "free"):
+        raise Refused("bad_leave" if customer is None else "bad_request")
+    if not db.execute("UPDATE people SET leave=? WHERE id=? AND (? IS NULL OR customer=?)",
+                      (leave, person, customer, customer)).rowcount:
+        raise Refused("unknown_person" if customer is None else "not_found")
+
+
 def check_capacity(db, customer, *, people=0, devices=0):
     if people and db.execute("SELECT count(*) FROM people WHERE customer=?", (customer,)).fetchone()[0] + people > 12:
         raise Refused("too_many_people")
@@ -216,11 +224,8 @@ class Registry:
                 raise Refused("unknown_person")
 
     def set_leave(self, person, leave):
-        if leave not in ("approval", "free"):
-            raise Refused("bad_leave")
         with self.write() as db:
-            if not db.execute("UPDATE people SET leave=? WHERE id=?", (leave, person)).rowcount:
-                raise Refused("unknown_person")
+            save_leave(db, person, leave)
 
     def apps(self, address):
         rows = self.read(f"SELECT * FROM ({CHOICES}) WHERE address=? ORDER BY managed", address)

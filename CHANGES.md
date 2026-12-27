@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Let the family set device removal per person (NOT released)
+
+Area: `server/pureline-devices/` and `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** only the server operator could change the rule.
+- **Changed:** the family website asks before turning on “הסרת מכשירים בלי אישור”. `GET /v1/account` shows
+  each person's `leave`. `PUT /v1/account/people/ID` sets it to `free` or `approval` immediately.
+- **Why:** the family can allow a person to remove their own devices without changing anyone else's rule.
+- **Must not break:** existing people stay `free` on upgrade. New people start with `approval`. A connection
+  session cannot see or change the rule. Keep both databases usable by `e56239b`.
+- **Tests:** `test_accounts` covers the API, connected devices in the local trial, family boundaries, routes
+  and rollback. `test_devices` and `test_app_release` cover removal and release checks.
+
 ## 2026-12-27: The owner approves new accounts on the website (NOT live)
 
 Area: `server/pureline-devices/site/`, `account_http.py`, `check_site.cjs`, `deploy/pureline-devices-join/Caddyfile.accounts.block`.
