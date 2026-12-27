@@ -19,6 +19,7 @@ class Membership:
     person: str
     level: str
     server: str = ""  # where the join service was last found; a blocked computer cannot look names up
+    receipt: str = ""  # confirms a saved unlock across a crash
 
 
 class Keyring:

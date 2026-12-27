@@ -8,13 +8,16 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
 Area: `linuxapp/`.
 
-- **Was:** anyone signed in could stop the tunnel for the rest of the session. Removing the package also removed filtering.
-- **Changed:** the system keeps the code hash and the wait between guesses, restores the connection and approved certificate,
-  and refuses an ordinary uninstall while locked. The app checks the lock before disconnecting, leaving, joining again or changing app choices.
-- **Must not break:** upgrades keep the lock. Only the code or a verified answer that the account removed this computer can open it.
-  A missing guard must never count as unlocked. While locked, the app can read the list but refuses changes with
-  `lock.held` before sending anything to save. Wi-Fi controls stay available.
-- **Tests:** `linuxapp/tests/test_app.py` and `linuxapp/tests/run_system.sh` with a second user and a local HTTPS service.
+- **Was:** anyone signed in could stop the tunnel. Even with the first lock, a program could read the token in that
+  user's keyring and remove the computer from the account.
+- **Changed:** while locked, the guard holds the membership, checks the level and restores the approved certificate
+  and WireGuard profile. The app drops its copy and cannot load the app list or save choices. RPM refuses removal.
+  The locked service is a dependency of normal startup and refuses manual stop.
+- **Must not break:** save the receiving copy before deleting the other. Only the user who supplied the code can
+  confirm the return. Upgrades keep the lock and the wait. A verified account removal lets the original user clean up.
+  A missing guard never counts as unlocked. Wi-Fi controls stay available.
+- **Tests:** `linuxapp/tests/test_app.py` and `linuxapp/tests/run_system.sh` cover interrupted transfers, two users,
+  a second process reading the keyring, administrator commands, upgrades and recovery over local HTTPS.
 
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 

@@ -17,6 +17,7 @@ UUID = "5a1f6f0e-3c0b-4b8e-9d0e-707572656c69"
 _NM = "org.freedesktop.NetworkManager"
 _ROOT = "/org/freedesktop/NetworkManager"
 _ACTIVE = _NM + ".Connection.Active"
+_PROFILE = _NM + ".Settings.Connection"
 _TO_DISK, _BLOCK_AUTOCONNECT = 0x1, 0x20
 
 
@@ -64,6 +65,48 @@ class Network:
                 changed()
         self.bus.signal_subscribe(_NM, "org.freedesktop.DBus.Properties", "PropertiesChanged", _ROOT,
                                   _NM, Gio.DBusSignalFlags.NONE, properties)
+        for signal in ("Updated", "Removed"):
+            self.bus.signal_subscribe(_NM, _PROFILE, signal, None, None, Gio.DBusSignalFlags.NONE,
+                                      lambda *_: changed())
+
+    def profile(self, path=None):
+        path = path or self._find()
+        if not path:
+            raise Problem("lock.notReady")
+        settings = self._settings(path, "GetSettings")
+        secret = self._settings(path, "GetSecrets", GLib.Variant("(s)", ("wireguard",)))
+        settings["wireguard"]["private-key"] = secret["wireguard"]["private-key"]
+        # NetworkManager updates this on every successful activation.
+        settings["connection"].pop("timestamp", None)
+        return GLib.Variant("a{sa{sv}}", settings).print_(True)
+
+    def _settings(self, path, method, values=None):
+        # Keep the D-Bus types so addresses, routes and peer settings round-trip unchanged.
+        groups = self.bus.call_sync(_NM, path, _PROFILE, method, values, None,
+                                    Gio.DBusCallFlags.NONE, 5000).get_child_value(0)
+        result = {}
+        for name in groups.keys():
+            group = groups.lookup_value(name, None)
+            result[name] = {key: group.lookup_value(key, None) for key in group.keys()}
+        return result
+
+    def restore(self, saved):
+        def parse(profile):
+            return GLib.Variant.parse(GLib.VariantType("a{sa{sv}}"), profile, None, None)
+        path = self._find()
+        profile = parse(saved)
+        if path:
+            try:
+                if parse(self.profile(path)).unpack() == profile.unpack():
+                    if self.state() == "stopped":
+                        self.activate()
+                    return
+            except (KeyError, GLib.Error):
+                pass  # the key itself was removed
+            self._call(path, _PROFILE, "Update", GLib.Variant.new_tuple(profile))
+        else:
+            self._call(_ROOT + "/Settings", _NM + ".Settings", "AddConnection", GLib.Variant.new_tuple(profile))
+        self.activate()
 
     def address(self):
         path, state = self._active()

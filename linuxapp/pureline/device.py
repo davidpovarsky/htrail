@@ -37,9 +37,46 @@ class Device:
         self.silent, self.level_read = 0, float("-inf")
         self.error = None
         try:
-            self.member = vault.load()
+            self._recover()
         except Problem as problem:
             self.error = problem.key
+
+    def _recover(self):
+        state = self.guard("state")
+        self.member = self.vault.load()
+        if not state["locked"]:
+            return
+        member = self.member
+        if member and member.receipt:
+            try:
+                self.guard("saved", receipt=member.receipt)
+                return
+            except Problem as problem:
+                if problem.key != "lock.held":
+                    raise
+        if state.get("pending") and member and not state["mine"]:
+            self.guard("claim", token=member.token)
+            state = self.guard("state")
+        if state["mine"] and (state["pending"] or member):
+            self._clear_keyring(state["pending"])
+        self.member = None
+
+    def _clear_keyring(self, pending):
+        try:
+            if self.member:
+                self.vault.save(None)
+                if self.vault.load() is not None:
+                    raise Problem("error.keyring")
+        except Problem:
+            if pending and self.member:
+                if self.vault.load() == self.member:
+                    self.guard("cancel", token=self.member.token)
+                else:
+                    self.member = None
+            raise
+        self.member = None
+        if pending:
+            self.guard("cleared")
 
     def state(self):
         member, tunnel = self.member, self.network.state()
@@ -50,7 +87,11 @@ class Device:
         else:
             phase = "failed" if self.failed else "off"
         try:
-            locked, error = self.guard("state"), self.error
+            status, error = self.guard("state"), self.error
+            locked = status["locked"]
+            if locked or status.get("removed"):
+                return State(status["mine"], self.network.exists(), phase, status["trusted"], status["removed"],
+                             status["person"], status["level"], self.busy, error, locked)
         except Problem as problem:
             locked, error = True, self.error or problem.key
         return State(member is not None, self.network.exists(), phase,
@@ -58,8 +99,10 @@ class Device:
                      member.person if member else "", member.level if member else "", self.busy, error, locked)
 
     def _needs_unlocked(self):
-        if self.guard("state"):
+        state = self.guard("state")
+        if state["locked"]:
             raise Problem("lock.held")
+        return state
 
     def lock(self, code):
         def work():
@@ -67,10 +110,21 @@ class Device:
             if not self.member or self.network.state() != "running" or not self.certificates.trusted(self.member.certificate):
                 raise Problem("lock.notReady")
             self.guard("lock", code=code, token=self.member.token, server=self.member.server)
+            self._clear_keyring(True)
         self._work(work)
 
     def unlock(self, code):
-        self._work(lambda: self.guard("unlock", code=code))
+        def work():
+            answer = self.guard("unlock", code=code)
+            if "receipt" not in answer:
+                return
+            member = Membership(**answer)
+            self.vault.save(member)
+            if self.vault.load() != member:
+                raise Problem("error.keyring")
+            self.guard("saved", receipt=member.receipt)
+            self.member, self.removed = member, False
+        self._work(work)
 
     def join(self, code, name):
         def work():
@@ -113,6 +167,7 @@ class Device:
         # Now, because a computer whose level is "blocked" cannot look names up afterwards.
         if self.member and self.network.state() == "stopped":
             try:
+                self._needs_unlocked()
                 address = self.service().address()
                 if address and address != self.member.server:
                     self.member = replace(self.member, server=address)
@@ -135,7 +190,16 @@ class Device:
     def leave(self):
         """The server is told before anything is forgotten: a device it still knows could not join again cleanly."""
         def work():
-            self._needs_unlocked()
+            state = self._needs_unlocked()
+            if state.get("removed"):
+                pem = self.guard("cleanup")["certificate"]
+                self.network.stop()
+                self.network.remove()
+                self.certificates.remove(pem)
+                self.vault.save(None)
+                self.guard("left")
+                self.member, self.removed, self.failed = None, False, False
+                return
             if self.member is None:
                 return
             # Over the ordinary network: the server closes this computer's tunnel before it answers,
@@ -164,34 +228,39 @@ class Device:
             self.answered, self.silent = answered, 0 if answered else self.silent + 1
         else:
             self.answered, self.silent = False, 0
-        member = self.member
-        if member is None or self.busy or time.monotonic() - self.level_read < LEVEL_EVERY:
+        if self.busy or time.monotonic() - self.level_read < LEVEL_EVERY or not self.gate.acquire(blocking=False):
             return
         self.level_read = time.monotonic()
+        try:
+            # A different session may have moved the membership. Never write a stale token back.
+            self._recover()
+            if self.member:
+                self._read_level(self.member)
+        except Problem:
+            pass
+        finally:
+            self.gate.release()
+
+    def _read_level(self, member):
         try:
             person, level = self._ask(member, "read")
         except Problem as problem:  # offline: the last known level stays on screen
             self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
             return
         new = replace(member, person=person, level=level)
-        if new != member and self.gate.acquire(blocking=False):
-            try:
-                if self.member is member:
-                    self.member = new
-                    self.vault.save(new)
-            except Problem:
-                pass  # shown correctly now, and read again next time
-            finally:
-                self.gate.release()
+        if new != member and not self.guard("state")["locked"] and self.vault.load() == member:
+            self.member = new
+            self.vault.save(new)
 
     def apps(self):
         """The apps that cannot be filtered, or None when the list cannot be read now."""
-        member = self.member
-        try:
-            return self._ask(member, "apps") if member else None
-        except Problem as problem:
-            self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
-            return None
+        with self.gate:
+            try:
+                self._needs_unlocked()
+                return self._ask(self.member, "apps") if self.member else None
+            except Problem as problem:
+                self.removed = self.removed or problem.key == "join.removed"
+                return None
 
     def choose(self, app, choice):
         """(the list as it is now or None, whether the choice was kept)."""
@@ -200,7 +269,7 @@ class Device:
                 self._needs_unlocked()
             except Problem as problem:
                 self.error = problem.key
-                return self.apps(), False
+                return None, False
             self.error = None
             try:
                 self._ask(self.member, "choose", app, choice)

@@ -8,6 +8,7 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from pureline.device import Device, State
 from pureline.join import App, AppList, Joined, JoinService, clean_code, clean_name, new_keys
 from pureline.network import settings_for
 from pureline.outside import networks
+from pureline.vault import Membership
 
 
 class Network:
@@ -82,7 +84,7 @@ def server(certificate):
     process.wait()
 
 
-def make(server, healthy=True, guard_request=lambda action: False):
+def make(server, healthy=True, guard_request=lambda action: {"locked": False}):
     parts = Network(), Store(), Vault()
     return Device(*parts, lambda: JoinService(server["url"], loopback=True), lambda: healthy, guard_request), *parts
 
@@ -92,15 +94,27 @@ def keeper(tmp_path, monkeypatch):
     net, store = Network(), Store()
     net.address = lambda: "10.64.0.9" if net.now == "running" else None
     monkeypatch.setattr(guard, "approved", lambda: "approved")
-    monkeypatch.setattr(guard, "membership", lambda token, server: "10.64.0.9")
+    net.profile = lambda: "wireguard"
+    monkeypatch.setattr(guard, "membership", lambda token, server: dict(address="10.64.0.9", person="Dana", level="high"))
     net.start()
     store.trust("approved")
-    return guard.Guard(net, store, tmp_path / "lock")
+    return reopen(net, store, tmp_path / "lock")
+
+
+def reopen(net, store, path):
+    keeper = guard.Guard(net, store, path, reload=lambda: None)
+    keeper.request = partial(keeper.request, uid=1000)
+    return keeper
+
+
+def unlocked(keeper, code, uid=1000):
+    answer = keeper.request("unlock", code, uid=uid)
+    return keeper.request("saved", receipt=answer["receipt"], uid=uid)["locked"]
 
 
 def test_lock_on_the_whole_computer(server, keeper):
     device, network, store, vault = make(server, guard_request=keeper.request)
-    other, *_ = make(server, guard_request=keeper.request)
+    other, *_ = make(server, guard_request=partial(keeper.request, uid=1001))
     device.join(server["codes"][0], "x")
     device.lock("1234")
     assert device.state().error == "lock.notReady"
@@ -110,33 +124,133 @@ def test_lock_on_the_whole_computer(server, keeper):
     device.trust()
     device.lock("1234")
     assert device.state().locked and other.state().locked and not other.state().joined
-    assert device.member.token == keeper.held["token"]
+    assert device.member is None and device.state().person == "Dana" and other.state().person == ""
     for user in (device, other):
         for operation in (user.turn_off, user.leave, lambda: user.join("x", "x"), lambda: user.lock("5678")):
             operation()
             assert user.state().error == "lock.held"
-    assert network.now == "running" and vault.value and store.ok and devices_on(server) == b"1"
+    assert network.now == "running" and vault.value is None and store.ok and devices_on(server) == b"1"
     other.unlock("1234")
-    assert not device.state().locked
-    device.leave()
-    assert device.state() == State()
+    assert not device.state().locked and not device.state().joined and device.state().person == ""
+    assert other.state().joined and other.vault.load() == other.member
+    other.leave()
+    assert other.state() == State()
 
 
-def test_locked_choices_are_read_only(server, keeper, monkeypatch):
+def test_locked_choices_need_the_membership(server, keeper, monkeypatch):
     device, *_ = make(server, guard_request=keeper.request)
     device.join(server["codes"][0], "x")
     device.trust()
     device.turn_on()
     device.lock("1234")
     assert device.state().locked and device.state().error is None
-    before = device.apps()
-    assert before is not None
+    assert device.apps() is None
     with monkeypatch.context() as patch:
         patch.setattr(JoinService, "choose", lambda *args, **kwargs: pytest.fail("sent a choice while locked"))
-        assert device.choose("whatsapp", "open") == (before, False)
+        assert device.choose("whatsapp", "open") == (None, False)
         assert device.state().error == "lock.held"
     device.unlock("1234")
     assert device.choose("whatsapp", "open")[1] and device.state().error is None
+
+
+@pytest.mark.parametrize("cleared", [False, True])
+def test_resume_lock_after_crash(keeper, cleared):
+    vault = Vault()
+    vault.save(Membership("t" * 43, "approved", "Dana", "high"))
+    keeper.request("lock", "1234", vault.load().token)
+    if cleared:
+        vault.save(None)
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    device = Device(keeper.network, keeper.certificates, vault, None, None, keeper.request)
+    assert device.state().locked and not keeper.held["pending"]
+    assert device.member is None and vault.load() is None
+    assert keeper.held["token"] == "t" * 43
+    with pytest.raises(Problem, match="lock.held"):
+        keeper.request("cancel", token="t" * 43)
+
+
+def test_failed_keyring_clear_rolls_back(keeper):
+    class Stuck(Vault):
+        def save(self, value):
+            raise Problem("error.keyring")
+    vault = Stuck()
+    vault.value = Membership("t" * 43, "approved", "Dana", "high")
+    device = Device(keeper.network, keeper.certificates, vault, None, None, keeper.request)
+    device.lock("1234")
+    assert device.state().error == "error.keyring" and not device.state().locked
+    assert device.member == vault.load() and not keeper.path.exists()
+
+
+def test_failed_keyring_save_keeps_the_lock(keeper):
+    class Full(Vault):
+        def save(self, value):
+            raise Problem("error.keyring")
+    keeper.request("lock", "1234", "t" * 43)
+    keeper.request("cleared")
+    device = Device(keeper.network, keeper.certificates, Full(), None, None, keeper.request)
+    device.unlock("1234")
+    assert device.state().locked and device.state().error == "error.keyring" and device.member is None
+    assert keeper.held["token"] == "t" * 43
+
+
+def test_other_session_does_not_save_an_old_token(keeper):
+    vault = Vault()
+    vault.save(Membership("t" * 43, "approved", "Dana", "high"))
+    class Service:
+        def read(self, token, around):
+            other.lock("1234")
+            return "Dana", "blocked"
+    def session():
+        return Device(keeper.network, keeper.certificates, vault, Service, lambda: True, keeper.request)
+    device, other = session(), session()
+    device.refresh()
+    assert device.state().locked and vault.load() is None
+    device.level_read = float("-inf")
+    device.refresh()
+    assert device.member is None and vault.load() is None
+
+
+@pytest.mark.parametrize("saved", [False, True])
+def test_resume_unlock_after_crash(keeper, saved):
+    keeper.request("lock", "1234", "t" * 43)
+    keeper.request("cleared")
+    answer = keeper.request("unlock", "1234", uid=1001)
+    vault = Vault()
+    if saved:
+        vault.save(Membership(**answer))
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    with pytest.raises(Problem, match="lock.held"):
+        keeper.request("saved", receipt=answer["receipt"], uid=1000)
+    with pytest.raises(Problem, match="lock.held"):
+        keeper.request("saved", receipt="made up", uid=1001)
+    for uid in (1000, 1001):
+        assert not {"token", "receipt", "profile", "certificate"} & keeper.request("state", uid=uid).keys()
+    device = Device(keeper.network, keeper.certificates, vault, None, None, partial(keeper.request, uid=1001))
+    if not saved:
+        assert device.state().locked and device.member is None and keeper.path.exists()
+        device.unlock("1234")
+    assert not device.state().locked and device.member == vault.load()
+    assert device.member.token == "t" * 43 and not keeper.path.exists()
+
+
+def test_guard_updates_level_and_removal_only_for_owner(keeper, monkeypatch):
+    keeper.request("lock", "1234", "t" * 43)
+    keeper.request("cleared")
+    monkeypatch.setattr(guard, "membership", lambda *_: dict(address="10.64.0.9", person="A", level="blocked"))
+    keeper.check_account()
+    assert keeper.request("state")["level"] == "blocked"
+    monkeypatch.setattr(guard, "membership", lambda *_: None)
+    keeper.check_account()
+    keeper = reopen(keeper.network, keeper.certificates, keeper.path)
+    assert not keeper.path.exists() and "token" not in keeper.removed and "profile" not in keeper.removed
+    other = keeper.request("state", uid=1001)
+    assert not other["locked"] and not other["removed"] and not other["person"] and not other["level"]
+    with pytest.raises(Problem):
+        keeper.request("cleanup", uid=1001)
+    device = Device(keeper.network, keeper.certificates, Vault(), None, None, keeper.request)
+    assert device.state().removed and device.state().person == "A"
+    device.leave()
+    assert device.state() == State() and not keeper.removal.exists()
 
 
 def test_guard_unreachable(server):
@@ -147,8 +261,7 @@ def test_guard_unreachable(server):
     def silent(action):
         raise Problem("error.system")
     device.guard = silent
-    before = device.apps()
-    assert before is not None and device.choose("whatsapp", "open") == (before, False)
+    assert device.apps() is None and device.choose("whatsapp", "open") == (None, False)
     assert device.error == "error.system"
     for operation in (device.turn_off, device.leave):
         operation()
@@ -167,7 +280,7 @@ def test_guard_checks_for_itself(keeper, monkeypatch):
     with pytest.raises(Problem, match="lock.notReady"):
         lock()
     keeper.certificates.ok = True
-    for address in (None, "10.64.0.3"):
+    for address in (None, {"address": "10.64.0.3"}):
         monkeypatch.setattr(guard, "membership", lambda *_: address)
         with pytest.raises(Problem, match="lock.notReady"):
             lock()
@@ -190,14 +303,14 @@ def test_code_and_waiting(keeper, monkeypatch):
     for count, minutes in enumerate((0, 0, 0, 0, 1, 2, 4, 8, 16, 32, 60, 60), 1):
         with pytest.raises(Problem, match="lock.wrong"):
             keeper.request("unlock", "bad")
-        keeper = guard.Guard(keeper.network, keeper.certificates, keeper.path)
+        keeper = reopen(keeper.network, keeper.certificates, keeper.path)
         assert keeper.held["wrong"] == count
         if minutes:
             now += minutes * 60 - 1
             with pytest.raises(Problem, match="lock.wait"):
                 keeper.request("unlock", code)
             now += 1
-    assert not keeper.request("unlock", code) and not keeper.path.exists()
+    assert not unlocked(keeper, code) and not keeper.path.exists()
     keeper.request("lock", code, "t" * 43)
     assert keeper.held["salt"] != salt
 
@@ -221,15 +334,15 @@ def test_removal_only_opens_the_lock_that_asked(keeper, monkeypatch):
     original = guard.membership
 
     def late_answer(*_):
-        keeper.request("unlock", "1234")
+        unlocked(keeper, "1234")
         monkeypatch.setattr(guard, "membership", original)
         keeper.request("lock", "5678", "t" * 43)
         return None
 
     monkeypatch.setattr(guard, "membership", late_answer)
     keeper.check_account()
-    assert keeper.request("state")
-    assert not keeper.request("unlock", "5678")
+    assert keeper.request("state")["locked"]
+    assert not unlocked(keeper, "5678")
 
 
 def devices_on(server):

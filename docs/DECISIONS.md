@@ -398,7 +398,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
   unprotected. A polkit ban on network control would take away Wi-Fi controls too. Restoring the tunnel leaves a short gap.
 - The guard checks the caller's token against the active tunnel address and saves only the certificate already approved
   by the administrator. Accepting a certificate from the caller would let any local user add a trusted authority.
-- The guard checks account removal itself over HTTPS outside the tunnel. A window's report, a failed connection or a
-  change to the user's keyring cannot open the lock. The parent and child need separate logins to keep the parent's token private.
-- An ordinary uninstall checks the saved lock even when the service is down. An administrator can still stop the service
-  or force removal. The guard leaves a deleted connection alone.
+- A program in the same login can read the keyring. The guard takes the membership before the app clears it, then
+  reads the level itself. We leave the app list unavailable while locked rather than expose the token or add a second
+  API for the list. A token copied earlier still works until account removal because the server cannot replace it.
+- Only a correct code returns the membership. The receiving keyring saves a receipt with it. The guard checks that
+  receipt and the socket peer's Linux user ID before forgetting its copy. A crash can leave two copies temporarily,
+  but never leaves the app waiting for a token that the guard already discarded.
+- Only a verified HTTPS 401 outside the tunnel counts as account removal. The original user gets the removed state
+  and can finish cleanup. The guard keeps no token or WireGuard key for that step.
+- RPM checks the saved lock even if the service is down. While locked a systemd generator makes the guard a normal
+  boot dependency and refuses manual stop. A root-only copy lets NetworkManager restore edits and deletions.
+  We leave systemctl's own messages and root's configuration alone. A disable or mask can take effect after unlocking.

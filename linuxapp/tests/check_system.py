@@ -164,9 +164,79 @@ def eventually(condition, seconds=5):
     return False
 
 
+def released():
+    for command in ("stop", "disable", "mask"):
+        done = subprocess.run(["systemctl", command, "pureline-guard"], capture_output=True)
+        check("released_" + command, done.returncode == 0 and
+              run("systemctl", "is-active", "pureline-guard").strip() == "inactive")
+    check("mask_effective", run("systemctl", "is-enabled", "pureline-guard").strip() == "masked")
+    subprocess.run(["systemctl", "unmask", "pureline-guard"], check=True)
+    subprocess.run(["systemctl", "enable", "--now", "pureline-guard"], check=True)
+    check("released_restart", eventually(lambda: not ask("state")["locked"]))
+
+
+def admin_checks(device):
+    Path("/tmp/level").write_text("high")
+    device.lock("1234")
+    check("admin_locked", not device.error and ask("state")["locked"], device.error)
+    # Give the receipt, but not the code or token, to a different user.
+    receipt = ask("unlock", code="1234")["receipt"]
+    child = run("runuser", "-u", "child", "--", sys.executable, "-B", "-c", """
+import sys
+sys.path.insert(0, "/usr/share/pureline")
+from pureline import Problem
+from pureline.guard_client import ask
+try:
+    ask("saved", receipt=sys.stdin.read())
+except Problem as error:
+    print(error.key)
+""", given=receipt)
+    check("receipt_bound_to_uid", child.strip() == "lock.held" and ask("state")["locked"])
+    # A regular login can unlock with the code, lock again and read its own level without a token.
+    child = run("runuser", "-u", "child", "--", "dbus-run-session", "sh", "-c", """
+cd "$HOME"
+export XDG_RUNTIME_DIR=$(mktemp -d)
+mkdir -p ~/.cache ~/.local/share/keyrings
+printf test | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+export PYTHONPATH=/usr/share/pureline
+python3 -B - <<'PY'
+import subprocess, sys
+from pureline.certificate import Certificates
+from pureline.device import Device
+from pureline.network import Network
+from pureline.vault import Keyring
+device = Device(Network(), Certificates(), Keyring(), None, None)
+assert device.state().locked and not device.state().person
+device.unlock("1234")
+assert device.member and device.member == Keyring().load() and not device.state().locked
+device.lock("4321")
+assert not device.error and device.member is None and device.state().person == "Test"
+subprocess.run([sys.executable, "-B", "-c", "from pureline.vault import Keyring; assert Keyring().load() is None"], check=True)
+print("private")
+PY
+""")
+    check("regular_user_handoff", "private" in child and not device.state().person, child[-300:])
+    device.unlock("4321")
+    check("code_opens", not device.error and not device.state().locked and device.member == Keyring().load())
+    released()
+    subprocess.run(["nmcli", "connection", "modify", "uuid", network.UUID, "wireguard.mtu", "1380"], check=True)
+    time.sleep(1)
+    check("released_change", run("nmcli", "-g", "wireguard.mtu", "connection", "show", "uuid", network.UUID).strip() == "1380")
+    device.network.remove()
+    time.sleep(1)
+    check("released_delete", not device.network.exists())
+
+
 def lock_checks(device):
     level, seen = Path("/tmp/level"), Path("/tmp/seen")
     saved = Path("/var/lib/pureline/lock")
+    pem = device.member.certificate
+    def locked():
+        return ask("state")["locked"]
+
+    def restart():
+        subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=TERM", "pureline-guard"], check=True)
+
     level.write_text("high")
     try:
         ask("lock", code="1234", token="i" * 43, server=device.member.server)
@@ -175,9 +245,32 @@ def lock_checks(device):
     else:
         check("unknown_token_refused", False)
     device.lock("1234")
-    check("locked", not device.error and ask("state"), device.error)
+    check("locked", not device.error and locked(), device.error)
     if not saved.exists():
+        print(run("journalctl", "-u", "pureline-guard", "-n", "10", "--no-pager"), file=sys.stderr)
         return
+    check("guard_has_membership", device.member is None and device.state().person == "Test" and device.state().level == "high")
+    other = run(sys.executable, "-B", "-c", """
+import sys
+sys.path.insert(0, "/usr/share/pureline")
+from pureline.vault import Keyring
+print(Keyring().load() is None)
+""")
+    check("keyring_empty_in_second_program", other.strip() == "True")
+    for command in ("stop", "disable", "mask"):
+        done = subprocess.run(["systemctl", command, "pureline-guard"], capture_output=True)
+        check("protected_" + command, (command != "stop" or done.returncode != 0) and locked()
+              and run("systemctl", "is-active", "pureline-guard").strip() == "active"
+              and run("systemctl", "is-enabled", "pureline-guard").strip() == "generated", done.returncode)
+    run("systemctl", "unmask", "pureline-guard")
+    subprocess.run(["nmcli", "connection", "modify", "uuid", network.UUID, "wireguard.mtu", "1380"], check=True)
+    check("repair_change", eventually(lambda: run("nmcli", "-g", "wireguard.mtu", "connection", "show",
+                                                 "uuid", network.UUID).strip() == "1280"))
+    device.network.remove()
+    check("repair_deletion", eventually(lambda: device.network.exists() and device.network.state() == "running"))
+    active = device.network._active()[0]
+    time.sleep(1.5)
+    check("stable_after_repair", active and device.network._active()[0] == active)
     check("root_only", saved.stat().st_mode & 0o777 == 0o600 and saved.parent.stat().st_mode & 0o777 == 0o700
           and saved.stat().st_uid == saved.parent.stat().st_uid == 0)
     for operation in (device.turn_off, device.leave):
@@ -188,7 +281,9 @@ import os, sys
 sys.path.insert(0, "/usr/share/pureline")
 from pureline.guard_client import ask
 from pureline.network import Network
-assert os.getuid() != 0 and ask("state") and not os.access("/var/lib/pureline/lock", os.R_OK)
+state = ask("state")
+assert os.getuid() != 0 and state["locked"] and not state["person"] and not state["level"]
+assert "token" not in state and not os.access("/var/lib/pureline/lock", os.R_OK)
 net = Network()
 assert net.state() == "running"
 net.stop()
@@ -198,38 +293,41 @@ print("stopped")
     check("back_up", eventually(lambda: device.network.state() == "running"))
     refused = subprocess.run(["rpm", "-e", "pureline"], capture_output=True, text=True)
     check("uninstall_refused", refused.returncode != 0 and "Unlock Pureline" in refused.stderr and "הנעילה" in refused.stderr
-          and ask("state") and device.network.exists() and device.certificates.trusted(device.member.certificate))
+          and locked() and device.network.exists() and device.certificates.trusted(pem))
+    refused = subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "remove", "pureline"], capture_output=True)
+    check("dnf_refused", run("rpm", "-q", "pureline").startswith("pureline-") and locked(), refused.returncode)
     device.unlock("bad")
     check("wrong", device.error == "lock.wrong")
     subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "upgrade",
                     next(Path("/root/upgrade/noarch").glob("*.rpm"))], check=True)
-    check("upgrade_keeps_lock", eventually(lambda: ask("state")) and json.loads(saved.read_text())["wrong"] == 1)
+    check("upgrade_keeps_lock", eventually(locked, 10) and json.loads(saved.read_text())["wrong"] == 1 and Keyring().load() is None)
     for count in range(2, 6):
         device.unlock("bad")
         check(f"wrong_{count}", device.error == "lock.wrong")
-    device.certificates.remove(device.member.certificate)
-    check("approval_removed", not device.certificates.trusted(device.member.certificate))
+    # Hold the guard still long enough to observe the removal before it can repair it.
+    subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=STOP", "pureline-guard"], check=True)
+    try:
+        device.certificates.remove(pem)
+        check("approval_removed", not device.certificates.trusted(pem))
+    finally:
+        subprocess.run(["systemctl", "kill", "--kill-whom=main", "--signal=CONT", "pureline-guard"], check=True)
     for value in ("error", "timeout", "wrong", "removed"):
         seen.unlink(missing_ok=True)
         level.write_text(value)
-        subprocess.run(["systemctl", "restart", "pureline-guard"], check=True)
+        restart()
         expected = "handshake" if value == "wrong" else value
         check("asked_" + value, eventually(lambda: seen.read_text() == expected, 15))
         if value == "removed":
-            check("account_opens", eventually(lambda: not ask("state")) and not saved.exists())
+            check("account_opens", eventually(lambda: not locked()) and not saved.exists())
             break
         time.sleep(8.5 if value == "timeout" else 0.3)
         device.unlock("1234")
-        check("still_locked_" + value, device.error == "lock.wait" and ask("state"))
-        check("approval_back_" + value, device.certificates.trusted(device.member.certificate))
-    level.write_text("high")
-    device.lock("1234")
-    check("lock_again", ask("state"))
-    device.network.remove()
-    subprocess.run(["systemctl", "restart", "pureline-guard"], check=True)
-    check("respects_deleted_profile", eventually(lambda: ask("state")) and not device.network.exists())
-    device.unlock("1234")
-    check("code_opens", not device.error and not ask("state"))
+        check("still_locked_" + value, device.error == "lock.wait" and locked())
+        check("approval_back_" + value, device.certificates.trusted(pem))
+    released()
+    check("removed_in_app", device.state().removed and device.state().joined)
+    device.leave()
+    check("removed_cleanup", not device.state().joined and not device.network.exists() and not device.certificates.trusted(pem))
 
 
 def news_around_the_tunnel(device, service):
@@ -242,6 +340,8 @@ def news_around_the_tunnel(device, service):
     time.sleep(1)
     ordinary, device.service = device.service, lambda: JoinService("https://203.0.113.9")
     try:
+        if sys.argv[1:] == ["admin"]:
+            return admin_checks(device)
         if sys.argv[1:] == ["lock"]:
             return lock_checks(device)
         Path("/tmp/level").write_text("high")
@@ -306,7 +406,7 @@ def tunnel_with_a_server_here():
     check("local_asks_for_approval", wait_for(device, "status.approval"))
     device.trust()
     check("local_on", wait_for(device, "status.on"))
-    if sys.argv[1:] == ["lock"]:
+    if sys.argv[1:] in (["lock"], ["admin"]):
         news_around_the_tunnel(device, service)
         return far.kill()
     service.level, device.level_read = "blocked", float("-inf")

@@ -5,7 +5,7 @@ After=NetworkManager.service
 [Service]
 Environment=PYTHONPATH=/usr/share/pureline
 ExecStart=/usr/bin/python3 -sP -B -m pureline.guard
-Restart=on-failure
+Restart=always
 RestartSec=2
 StateDirectory=pureline
 StateDirectoryMode=0700

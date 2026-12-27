@@ -1,0 +1,11 @@
+#!/bin/sh
+# A locked guard is a dependency of the normal boot target, even on a headless computer.
+set -eu
+test -f /var/lib/pureline/lock || exit 0
+early=$2
+unit=pureline-guard.service
+mkdir -p "$early/multi-user.target.wants"
+sed -e '/^\[Install\]/,$d' -e '/^\[Unit\]/a RefuseManualStop=yes' \
+    -e 's/^Description=.*/Description=Unlock Pureline before stopping filtering./' \
+    "/usr/lib/systemd/system/$unit" > "$early/$unit"
+ln -s "../$unit" "$early/multi-user.target.wants/$unit"

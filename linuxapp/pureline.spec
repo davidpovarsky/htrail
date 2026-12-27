@@ -1,6 +1,6 @@
 Name:           pureline
 Version:        0.1.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Filters pictures on websites
 # Not published; the licence is the owner's to choose.
 License:        LicenseRef-Proprietary
@@ -36,6 +36,7 @@ cp -a pureline %{buildroot}%{_datadir}/%{name}/
 install -Dpm755 data/pureline %{buildroot}%{_bindir}/pureline
 install -Dpm755 data/pureline-certificate %{buildroot}%{_libexecdir}/pureline-certificate
 install -Dpm644 data/pureline-guard.service -t %{buildroot}%{_unitdir}
+install -Dpm755 data/pureline-guard-generator -t %{buildroot}%{_systemdgeneratordir}
 install -Dpm644 data/com.davidpovarsky.pureline.policy -t %{buildroot}%{_datadir}/polkit-1/actions
 install -Dpm644 data/com.davidpovarsky.Pureline.svg -t %{buildroot}%{_datadir}/icons/hicolor/scalable/apps
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications data/com.davidpovarsky.Pureline.desktop
@@ -43,8 +44,13 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications data/com.davidpo
 
 %post
 systemctl daemon-reload
-systemctl enable pureline-guard.service
-systemctl restart pureline-guard.service
+if [ -e /var/lib/pureline/lock ]; then
+    # A manual restart is refused while locked. Restart=always loads the upgraded code.
+    systemctl kill --kill-whom=main --signal=TERM pureline-guard.service || systemctl start pureline-guard.service
+else
+    systemctl enable pureline-guard.service
+    systemctl restart pureline-guard.service
+fi
 
 %preun
 # Uninstalling must not leave a tunnel or a trusted certificate that no app can remove any more.
@@ -62,7 +68,7 @@ if [ $1 -eq 0 ]; then
         refuse
     fi
     systemctl disable pureline-guard.service
-    rm -f /var/lib/pureline/lock.new
+    rm -f /var/lib/pureline/lock.new /var/lib/pureline/removed /var/lib/pureline/removed.new
     rmdir /var/lib/pureline 2>/dev/null || :
     nmcli connection delete uuid 5a1f6f0e-3c0b-4b8e-9d0e-707572656c69 >/dev/null 2>&1 || :
     %{_libexecdir}/pureline-certificate remove >/dev/null 2>&1 || :
@@ -75,6 +81,7 @@ fi
 
 %files
 %{_unitdir}/pureline-guard.service
+%{_systemdgeneratordir}/pureline-guard-generator
 %{_bindir}/pureline
 %{_libexecdir}/pureline-certificate
 %{_datadir}/%{name}
