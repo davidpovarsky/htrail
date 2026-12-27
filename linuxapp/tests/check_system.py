@@ -18,6 +18,7 @@ sys.path.insert(0, "/usr/share/pureline")
 from pureline import Problem, health, network, sentence
 from pureline.certificate import HELPER, Certificates
 from pureline.device import Device
+from pureline.guard_client import ask
 from pureline.join import Joined, JoinService, new_keys
 from pureline.vault import Keyring
 
@@ -51,12 +52,16 @@ def through_tunnel(address):
     return f"dev {network.INTERFACE} " in run("ip", "route", "get", address)
 
 
-def certificate_store():
+def make_certificates():
     folder = Path("/tmp/certificate")
     folder.mkdir()
     for name, extra in (("root", []), ("leaf", ["-addext", "basicConstraints=critical,CA:FALSE"])):
         run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", f"/CN=Test {name}", "-days", "2", "-addext", "subjectAltName=IP:203.0.113.9",
             "-keyout", str(folder / (name + ".key")), "-out", str(folder / name), *extra)
+
+
+def certificate_store():
+    folder = Path("/tmp/certificate")
     pem, store = (folder / "root").read_text(), Certificates(command=(HELPER,))
     before = store.bundle.read_text()
     store.trust(pem)
@@ -67,7 +72,7 @@ def certificate_store():
     check("certificate_removed", not store.trusted(pem) and store.bundle.read_text() == before)
     for bad in ((folder / "leaf").read_text(), pem + pem, "", (folder / "root.key").read_text(), pem + "x" * 20000):
         check("helper_refuses", results.get("helper_refuses", True) and subprocess.run([HELPER, "add"], input=bad, text=True,
-              capture_output=True).returncode != 0 and not Path("/etc/pki/ca-trust/source/pureline.pem").exists(), bad[:40])
+              capture_output=True).returncode != 0 and not Path("/etc/pki/ca-trust/source/pureline.pem").exists())
 
 
 def tunnel_without_server():
@@ -116,20 +121,115 @@ http.server.HTTPServer(("192.0.2.2", 80), Answer).serve_forever()
 
 # The join service as the internet sees it, not through the tunnel.
 ACCOUNT = """
-import http.server, json, pathlib, ssl
+import http.server, json, pathlib, ssl, time
+level = pathlib.Path("/tmp/level")
+seen = pathlib.Path("/tmp/seen")
 class Answer(http.server.BaseHTTPRequestHandler):
     def log_message(self, *_): pass
     def do_GET(self):
-        level = pathlib.Path("/tmp/level").read_text()
-        data = json.dumps({"person": "Test", "level": level}).encode()
-        self.send_response(401 if level == "removed" else 200)
+        value = level.read_text()
+        if self.path != "/v1/device" or self.headers.get("Authorization") != "Bearer " + "t" * 43:
+            value = "removed"
+        seen.write_text(value)
+        if value == "timeout":
+            time.sleep(10)
+            return
+        data = json.dumps({"person": "Test", "level": value, "address": "10.64.0.9"}).encode()
+        self.send_response(500 if value == "error" else 401 if value in ("removed", "wrong") else 200)
         self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
-server = http.server.HTTPServer(("203.0.113.9", 443), Answer)
+server = http.server.ThreadingHTTPServer(("203.0.113.9", 443), Answer)
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.load_cert_chain("/tmp/certificate/root", "/tmp/certificate/root.key")
+wrong = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+wrong.load_cert_chain("/tmp/certificate/leaf", "/tmp/certificate/leaf.key")
+def choose(link, name, default):
+    if level.read_text() == "wrong":
+        link.context = wrong
+        seen.write_text("handshake")
+context.sni_callback = choose
 server.socket = context.wrap_socket(server.socket, server_side=True)
 server.serve_forever()
 """
+
+
+def eventually(condition, seconds=5):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        try:
+            if condition():
+                return True
+        except (Problem, FileNotFoundError):
+            pass
+        time.sleep(0.1)
+    return False
+
+
+def lock_checks(device):
+    level, seen = Path("/tmp/level"), Path("/tmp/seen")
+    saved = Path("/var/lib/pureline/lock")
+    level.write_text("high")
+    try:
+        ask("lock", code="1234", token="i" * 43, server=device.member.server)
+    except Problem as problem:
+        check("unknown_token_refused", problem.key == "lock.notReady" and seen.read_text() == "removed")
+    else:
+        check("unknown_token_refused", False)
+    device.lock("1234")
+    check("locked", not device.error and ask("state"), device.error)
+    if not saved.exists():
+        return
+    check("root_only", saved.stat().st_mode & 0o777 == 0o600 and saved.parent.stat().st_mode & 0o777 == 0o700
+          and saved.stat().st_uid == saved.parent.stat().st_uid == 0)
+    for operation in (device.turn_off, device.leave):
+        operation()
+        check("held_" + operation.__name__, device.error == "lock.held" and device.network.state() == "running")
+    child = run("runuser", "-u", "child", "--", sys.executable, "-B", "-c", """
+import os, sys
+sys.path.insert(0, "/usr/share/pureline")
+from pureline.guard_client import ask
+from pureline.network import Network
+assert os.getuid() != 0 and ask("state") and not os.access("/var/lib/pureline/lock", os.R_OK)
+net = Network()
+assert net.state() == "running"
+net.stop()
+print("stopped")
+""")
+    check("child_stopped", "stopped" == child.strip(), child)
+    check("back_up", eventually(lambda: device.network.state() == "running"))
+    refused = subprocess.run(["rpm", "-e", "pureline"], capture_output=True, text=True)
+    check("uninstall_refused", refused.returncode != 0 and "Unlock Pureline" in refused.stderr and "הנעילה" in refused.stderr
+          and ask("state") and device.network.exists() and device.certificates.trusted(device.member.certificate))
+    device.unlock("bad")
+    check("wrong", device.error == "lock.wrong")
+    subprocess.run(["dnf", "-y", "-q", "--disablerepo=*", "upgrade",
+                    next(Path("/root/upgrade/noarch").glob("*.rpm"))], check=True)
+    check("upgrade_keeps_lock", eventually(lambda: ask("state")) and json.loads(saved.read_text())["wrong"] == 1)
+    for count in range(2, 6):
+        device.unlock("bad")
+        check(f"wrong_{count}", device.error == "lock.wrong")
+    device.certificates.remove(device.member.certificate)
+    check("approval_removed", not device.certificates.trusted(device.member.certificate))
+    for value in ("error", "timeout", "wrong", "removed"):
+        seen.unlink(missing_ok=True)
+        level.write_text(value)
+        subprocess.run(["systemctl", "restart", "pureline-guard"], check=True)
+        expected = "handshake" if value == "wrong" else value
+        check("asked_" + value, eventually(lambda: seen.read_text() == expected, 15))
+        if value == "removed":
+            check("account_opens", eventually(lambda: not ask("state")) and not saved.exists())
+            break
+        time.sleep(8.5 if value == "timeout" else 0.3)
+        device.unlock("1234")
+        check("still_locked_" + value, device.error == "lock.wait" and ask("state"))
+        check("approval_back_" + value, device.certificates.trusted(device.member.certificate))
+    level.write_text("high")
+    device.lock("1234")
+    check("lock_again", ask("state"))
+    device.network.remove()
+    subprocess.run(["systemctl", "restart", "pureline-guard"], check=True)
+    check("respects_deleted_profile", eventually(lambda: ask("state")) and not device.network.exists())
+    device.unlock("1234")
+    check("code_opens", not device.error and not ask("state"))
 
 
 def news_around_the_tunnel(device, service):
@@ -142,8 +242,11 @@ def news_around_the_tunnel(device, service):
     time.sleep(1)
     ordinary, device.service = device.service, lambda: JoinService("https://203.0.113.9")
     try:
-        check("around_needed", through_tunnel("203.0.113.9") and "200" not in run(
-            "curl", "-sS", "--max-time", "3", "-o", "/dev/null", "-w", "%{http_code}", "https://203.0.113.9/v1/device"))
+        if sys.argv[1:] == ["lock"]:
+            return lock_checks(device)
+        Path("/tmp/level").write_text("high")
+        check("around_needed", through_tunnel("203.0.113.9") and "000" == run(
+            "curl", "-s", "--max-time", "3", "-o", "/dev/null", "-w", "%{http_code}", "https://203.0.113.9/v1/device"))
         for level in ("blocked", "high", "removed"):
             Path("/tmp/level").write_text(level)
             device.level_read = float("-inf")
@@ -175,7 +278,7 @@ def tunnel_with_a_server_here():
 
         def join(self, code, key, name):
             run("nsenter", "--net=/run/netns/far", "wg", "set", "wgfar", "peer", key, "allowed-ips", "10.64.0.9/32")
-            return Joined("10.64.0.9", "token", "10.0.0.53", "198.51.100.2:51822", public, pem, ("0.0.0.0/0", "::/0"))
+            return Joined("10.64.0.9", "t" * 43, "10.0.0.53", "198.51.100.2:51822", public, pem, ("0.0.0.0/0", "::/0"))
 
         def read(self, token, around=None):
             return "Test", self.level
@@ -203,6 +306,9 @@ def tunnel_with_a_server_here():
     check("local_asks_for_approval", wait_for(device, "status.approval"))
     device.trust()
     check("local_on", wait_for(device, "status.on"))
+    if sys.argv[1:] == ["lock"]:
+        news_around_the_tunnel(device, service)
+        return far.kill()
     service.level, device.level_read = "blocked", float("-inf")
     check("local_level_changes", wait_for(device, "status.blocked"))
     service.level, device.level_read = "high", float("-inf")
@@ -297,12 +403,19 @@ def live(code):
 
 if __name__ == "__main__":
     try:
-        app_opens()
-        certificate_store()
-        tunnel_without_server()
-        tunnel_with_a_server_here()
-        if code := os.environ.get("CODE"):
-            live(code)
+        make_certificates()
+        if sys.argv[1:] == ["basic"]:
+            app_opens()
+            certificate_store()
+            tunnel_without_server()
+            # Leave a connection in place for the package to remove.
+            private, _ = new_keys()
+            network.Network().install(Joined("10.64.0.9", "t", "10.0.0.53", "192.0.2.1:51822",
+                                             new_keys()[1], "", ("0.0.0.0/0", "::/0")), private)
+        else:
+            tunnel_with_a_server_here()
+            if code := os.environ.get("CODE"):
+                live(code)
     except Exception as error:
         results["error"] = f"{type(error).__name__} {getattr(error, 'key', '')}"
         raise

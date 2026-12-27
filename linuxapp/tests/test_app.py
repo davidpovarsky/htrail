@@ -7,13 +7,14 @@ import subprocess
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "linuxapp"))
-from pureline import Cancelled, Problem, health, sentence
+from pureline import Cancelled, Problem, guard, health, sentence
 from pureline.certificate import Certificates
 from pureline.device import Device, State
 from pureline.join import App, AppList, Joined, JoinService, clean_code, clean_name, new_keys
@@ -81,9 +82,154 @@ def server(certificate):
     process.wait()
 
 
-def make(server, healthy=True):
+def make(server, healthy=True, guard_request=lambda action: False):
     parts = Network(), Store(), Vault()
-    return Device(*parts, lambda: JoinService(server["url"], loopback=True), lambda: healthy), *parts
+    return Device(*parts, lambda: JoinService(server["url"], loopback=True), lambda: healthy, guard_request), *parts
+
+
+@pytest.fixture
+def keeper(tmp_path, monkeypatch):
+    net, store = Network(), Store()
+    net.address = lambda: "10.64.0.9" if net.now == "running" else None
+    monkeypatch.setattr(guard, "approved", lambda: "approved")
+    monkeypatch.setattr(guard, "membership", lambda token, server: "10.64.0.9")
+    net.start()
+    store.trust("approved")
+    return guard.Guard(net, store, tmp_path / "lock")
+
+
+def test_lock_on_the_whole_computer(server, keeper):
+    device, network, store, vault = make(server, guard_request=keeper.request)
+    other, *_ = make(server, guard_request=keeper.request)
+    device.join(server["codes"][0], "x")
+    device.lock("1234")
+    assert device.state().error == "lock.notReady"
+    device.turn_on()
+    device.lock("1234")
+    assert device.state().error == "lock.notReady"
+    device.trust()
+    device.lock("1234")
+    assert device.state().locked and other.state().locked and not other.state().joined
+    assert device.member.token == keeper.held["token"]
+    for user in (device, other):
+        for operation in (user.turn_off, user.leave, lambda: user.join("x", "x"), lambda: user.lock("5678")):
+            operation()
+            assert user.state().error == "lock.held"
+    assert network.now == "running" and vault.value and store.ok and devices_on(server) == b"1"
+    other.unlock("1234")
+    assert not device.state().locked
+    device.leave()
+    assert device.state() == State()
+
+
+def test_locked_choices_are_read_only(server, keeper, monkeypatch):
+    device, *_ = make(server, guard_request=keeper.request)
+    device.join(server["codes"][0], "x")
+    device.trust()
+    device.turn_on()
+    device.lock("1234")
+    assert device.state().locked and device.state().error is None
+    before = device.apps()
+    assert before is not None
+    with monkeypatch.context() as patch:
+        patch.setattr(JoinService, "choose", lambda *args, **kwargs: pytest.fail("sent a choice while locked"))
+        assert device.choose("whatsapp", "open") == (before, False)
+        assert device.state().error == "lock.held"
+    device.unlock("1234")
+    assert device.choose("whatsapp", "open")[1] and device.state().error is None
+
+
+def test_guard_unreachable(server):
+    device, network, *_ = make(server)
+    device.join(server["codes"][0], "x")
+    device.turn_on()
+
+    def silent(action):
+        raise Problem("error.system")
+    device.guard = silent
+    before = device.apps()
+    assert before is not None and device.choose("whatsapp", "open") == (before, False)
+    assert device.error == "error.system"
+    for operation in (device.turn_off, device.leave):
+        operation()
+        assert device.state().locked and device.state().error == "error.system"
+        assert devices_on(server) == b"1" and network.now == "running"
+
+
+def test_guard_checks_for_itself(keeper, monkeypatch):
+    def lock():
+        keeper.request("lock", "1234", "t" * 43)
+    keeper.network.stop()
+    with pytest.raises(Problem, match="lock.notReady"):
+        lock()
+    keeper.network.start()
+    keeper.certificates.ok = False
+    with pytest.raises(Problem, match="lock.notReady"):
+        lock()
+    keeper.certificates.ok = True
+    for address in (None, "10.64.0.3"):
+        monkeypatch.setattr(guard, "membership", lambda *_: address)
+        with pytest.raises(Problem, match="lock.notReady"):
+            lock()
+    assert not keeper.path.exists()
+
+
+def test_code_and_waiting(keeper, monkeypatch):
+    now = 1000
+    monkeypatch.setattr(guard.time, "time", lambda: now)
+    for code in ("123", "x" * 65, "😀" * 33):
+        with pytest.raises(Problem, match="lock.short"):
+            keeper.request("lock", code, "t" * 43)
+    code = "ג" * 64
+    keeper.request("lock", code, "t" * 43)
+    salt = keeper.held["salt"]
+    assert len(bytes.fromhex(salt)) == 16 and keeper.path.stat().st_mode & 0o777 == 0o600
+    assert code not in json.loads(keeper.path.read_text()).values()
+    with pytest.raises(Problem, match="lock.held"):
+        keeper.request("lock", "5678", "t" * 43)
+    for count, minutes in enumerate((0, 0, 0, 0, 1, 2, 4, 8, 16, 32, 60, 60), 1):
+        with pytest.raises(Problem, match="lock.wrong"):
+            keeper.request("unlock", "bad")
+        keeper = guard.Guard(keeper.network, keeper.certificates, keeper.path)
+        assert keeper.held["wrong"] == count
+        if minutes:
+            now += minutes * 60 - 1
+            with pytest.raises(Problem, match="lock.wait"):
+                keeper.request("unlock", code)
+            now += 1
+    assert not keeper.request("unlock", code) and not keeper.path.exists()
+    keeper.request("lock", code, "t" * 43)
+    assert keeper.held["salt"] != salt
+
+
+def test_simultaneous_guesses_share_one_wait(keeper):
+    keeper.request("lock", "1234", "t" * 43)
+
+    def wrong(_):
+        with pytest.raises(Problem) as caught:
+            keeper.request("unlock", "1235")
+        return caught.value.key
+
+    with ThreadPoolExecutor(8) as pool:
+        errors = list(pool.map(wrong, range(8)))
+    assert errors.count("lock.wrong") == 5 and errors.count("lock.wait") == 3
+    assert json.loads(keeper.path.read_text())["wrong"] == 5
+
+
+def test_removal_only_opens_the_lock_that_asked(keeper, monkeypatch):
+    keeper.request("lock", "1234", "t" * 43)
+    original = guard.membership
+
+    def late_answer(*_):
+        keeper.request("unlock", "1234")
+        monkeypatch.setattr(guard, "membership", original)
+        keeper.request("lock", "5678", "t" * 43)
+        return None
+
+    monkeypatch.setattr(guard, "membership", late_answer)
+    keeper.check_account()
+    assert keeper.request("state")
+    assert not keeper.request("unlock", "5678")
 
 
 def devices_on(server):

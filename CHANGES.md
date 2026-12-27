@@ -4,6 +4,18 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: One filtering lock for everyone on a Linux computer
+
+Area: `linuxapp/`.
+
+- **Was:** anyone signed in could stop the tunnel for the rest of the session. Removing the package also removed filtering.
+- **Changed:** the system keeps the code hash and the wait between guesses, restores the connection and approved certificate,
+  and refuses an ordinary uninstall while locked. The app checks the lock before disconnecting, leaving, joining again or changing app choices.
+- **Must not break:** upgrades keep the lock. Only the code or a verified answer that the account removed this computer can open it.
+  A missing guard must never count as unlocked. While locked, the app can read the list but refuses changes with
+  `lock.held` before sending anything to save. Wi-Fi controls stay available.
+- **Tests:** `linuxapp/tests/test_app.py` and `linuxapp/tests/run_system.sh` with a second user and a local HTTPS service.
+
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 
 Area: `linuxapp/`, `windowsapp/`, `androidapp/`; the service part has its own entry below.

@@ -54,8 +54,25 @@ def settings_for(joined, private_key):
 
 
 class Network:
-    def __init__(self):
+    def __init__(self, interactive=True):
         self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        self.interactive = interactive
+
+    def watch(self, changed):
+        def properties(bus, sender, path, interface, name, parameters):
+            if "ActiveConnections" in parameters.unpack()[1]:
+                changed()
+        self.bus.signal_subscribe(_NM, "org.freedesktop.DBus.Properties", "PropertiesChanged", _ROOT,
+                                  _NM, Gio.DBusSignalFlags.NONE, properties)
+
+    def address(self):
+        path, state = self._active()
+        if state == "running":
+            config = self._property(path, _ACTIVE, "Ip4Config")
+            addresses = self._property(config, _NM + ".IP4Config", "AddressData")
+            if addresses:
+                return addresses[0]["address"]
+        return None
 
     def state(self):
         """"stopped", "starting" or "running"."""
@@ -72,11 +89,14 @@ class Network:
                    GLib.Variant("(a{sa{sv}}ua{sv})", (settings, _TO_DISK | _BLOCK_AUTOCONNECT, {})))
 
     def start(self):
+        self.activate()
+        self._settle("running")
+
+    def activate(self):
         path = self._find()
         if path is None:
             raise Problem("error.system")
         self._call(_ROOT, _NM, "ActivateConnection", GLib.Variant("(ooo)", (path, "/", "/")))
-        self._settle("running")
 
     def stop(self):
         path = self._active()[0]
@@ -129,8 +149,9 @@ class Network:
     def _call(self, path, interface, method, values=None):
         try:
             # Five minutes, because the system may be asking the person for a password.
+            flags = Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION if self.interactive else Gio.DBusCallFlags.NONE
             return self.bus.call_sync(_NM, path, interface, method, values, None,
-                                      Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION, 300_000).unpack()
+                                      flags, 300_000 if self.interactive else 5000).unpack()
         except GLib.Error as error:
             if (Gio.DBusError.get_remote_error(error) or "").endswith("PermissionDenied"):
                 raise Cancelled from None

@@ -5,6 +5,7 @@ import time
 from dataclasses import dataclass, replace
 
 from . import Cancelled, Problem
+from .guard_client import ask
 from .join import new_keys
 from .vault import Membership
 
@@ -22,13 +23,15 @@ class State:
     level: str = ""
     busy: bool = False
     error: str | None = None
+    locked: bool = False
 
 
 class Device:
-    def __init__(self, network, certificates, vault, service, health):
+    def __init__(self, network, certificates, vault, service, health, guard=ask):
         self.network, self.certificates, self.vault = network, certificates, vault
         self.service, self.health = service, health
-        self.lock = threading.Lock()  # one operation at a time; the regular check never waits for it
+        self.guard = guard
+        self.gate = threading.Lock()  # one operation at a time; the regular check never waits for it
         self.member = None
         self.removed = self.failed = self.answered = self.busy = False
         self.silent, self.level_read = 0, float("-inf")
@@ -46,12 +49,32 @@ class Device:
             phase = "connecting"
         else:
             phase = "failed" if self.failed else "off"
+        try:
+            locked, error = self.guard("state"), self.error
+        except Problem as problem:
+            locked, error = True, self.error or problem.key
         return State(member is not None, self.network.exists(), phase,
                      member is not None and self.certificates.trusted(member.certificate), self.removed,
-                     member.person if member else "", member.level if member else "", self.busy, self.error)
+                     member.person if member else "", member.level if member else "", self.busy, error, locked)
+
+    def _needs_unlocked(self):
+        if self.guard("state"):
+            raise Problem("lock.held")
+
+    def lock(self, code):
+        def work():
+            self._needs_unlocked()
+            if not self.member or self.network.state() != "running" or not self.certificates.trusted(self.member.certificate):
+                raise Problem("lock.notReady")
+            self.guard("lock", code=code, token=self.member.token, server=self.member.server)
+        self._work(work)
+
+    def unlock(self, code):
+        self._work(lambda: self.guard("unlock", code=code))
 
     def join(self, code, name):
         def work():
+            self._needs_unlocked()
             service = self.service()
             private, public = new_keys()
             joined = service.join(code, public, name)
@@ -103,12 +126,16 @@ class Device:
             self.failed = True  # the sentence on screen says it; a second message would repeat it
 
     def turn_off(self):
-        self.failed = False
-        self._work(self.network.stop)
+        def work():
+            self._needs_unlocked()
+            self.failed = False
+            self.network.stop()
+        self._work(work)
 
     def leave(self):
         """The server is told before anything is forgotten: a device it still knows could not join again cleanly."""
         def work():
+            self._needs_unlocked()
             if self.member is None:
                 return
             # Over the ordinary network: the server closes this computer's tunnel before it answers,
@@ -147,7 +174,7 @@ class Device:
             self.removed = self.removed or (problem.key == "join.removed" and self.member is member)
             return
         new = replace(member, person=person, level=level)
-        if new != member and self.lock.acquire(blocking=False):
+        if new != member and self.gate.acquire(blocking=False):
             try:
                 if self.member is member:
                     self.member = new
@@ -155,7 +182,7 @@ class Device:
             except Problem:
                 pass  # shown correctly now, and read again next time
             finally:
-                self.lock.release()
+                self.gate.release()
 
     def apps(self):
         """The apps that cannot be filtered, or None when the list cannot be read now."""
@@ -168,10 +195,17 @@ class Device:
 
     def choose(self, app, choice):
         """(the list as it is now or None, whether the choice was kept)."""
-        try:
-            self._ask(self.member, "choose", app, choice)
-        except (Problem, AttributeError):
-            pass
+        with self.gate:
+            try:
+                self._needs_unlocked()
+            except Problem as problem:
+                self.error = problem.key
+                return self.apps(), False
+            self.error = None
+            try:
+                self._ask(self.member, "choose", app, choice)
+            except (Problem, AttributeError):
+                pass
         # Always read again: saving closes this computer's connections, so the answer to it can get lost.
         now = self.apps()
         return now, now is not None and any(a.id == app and a.choice == choice for a in now.apps)
@@ -188,7 +222,7 @@ class Device:
             return ask()  # some networks let only the tunnel out
 
     def _work(self, operation):
-        with self.lock:
+        with self.gate:
             self.busy, self.error = True, None
             try:
                 operation()

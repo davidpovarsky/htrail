@@ -116,11 +116,14 @@ class JoinService:
 
     def read(self, token, around=None):
         """(person, level) as they are now. `around` asks beside the tunnel and is the last known address, or ""."""
-        answer = self._send("GET", "device", token=token, opener=self._way(around))
+        answer = self.device(token, around)
         try:
             return str(answer["person"]), str(answer["level"])
         except (KeyError, TypeError):
             raise Problem("join.rejected") from None
+
+    def device(self, token, around):
+        return self._send("GET", "device", token=token, opener=self._way(around))
 
     def _way(self, around):
         return self.open if around is None else urllib.request.build_opener(

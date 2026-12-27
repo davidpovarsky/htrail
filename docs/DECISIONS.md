@@ -391,3 +391,14 @@ Append-only. Major product and architecture choices, with the alternatives that 
   Without a trusted snapshot the proxy refuses registry devices.
 - **Rejected** a date cutoff, which cannot identify a capable client, and a default shared by a whole person,
   whose devices can have different versions. Saving a block for every app would hide which choices are still pending.
+
+## 2026-12-27: Linux keeps the filtering lock for the whole computer
+
+- A system service watches NetworkManager while locked. A window or a service tied to one login would leave the next user
+  unprotected. A polkit ban on network control would take away Wi-Fi controls too. Restoring the tunnel leaves a short gap.
+- The guard checks the caller's token against the active tunnel address and saves only the certificate already approved
+  by the administrator. Accepting a certificate from the caller would let any local user add a trusted authority.
+- The guard checks account removal itself over HTTPS outside the tunnel. A window's report, a failed connection or a
+  change to the user's keyring cannot open the lock. The parent and child need separate logins to keep the parent's token private.
+- An ordinary uninstall checks the saved lock even when the service is down. An administrator can still stop the service
+  or force removal. The guard leaves a deleted connection alone.

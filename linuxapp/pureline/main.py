@@ -29,7 +29,7 @@ class Actions:
     def __getattr__(self, name):
         if name == "join":
             return lambda code: self._run(self.device.join, code, GLib.get_host_name())
-        return lambda: self._run(getattr(self.device, name))
+        return lambda *values: self._run(getattr(self.device, name), *values)
 
     def apps(self, done):
         self.lists.submit(lambda: GLib.idle_add(done, self.device.apps()))
