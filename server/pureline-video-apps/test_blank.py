@@ -99,3 +99,12 @@ def test_hidden_from_the_start_and_from_the_middle(name, tmp_path):
                 assert (np.maximum(low - a, 0) + np.maximum(a - high, 0)).mean() < slack
             if name != "intra-refresh":
                 assert all(int(a.max()) - int(a.min()) <= 3 for a in hidden[-20:])
+
+
+def test_hevc_never_returns_original_slice_when_replacement_cannot_fit(tmp_path, monkeypatch):
+    extra, packets = encode(CASES["h265"], tmp_path)
+    blanker = learn("h265", extra)
+    sample = packets[0][0]
+    monkeypatch.setattr(blanker, "rows", lambda *_: [b"x" * (len(sample) + 1)])
+    with pytest.raises(h.Unsupported, match="hidden slice too large"):
+        h.hide_sample(blanker, sample)

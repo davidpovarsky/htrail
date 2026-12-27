@@ -554,7 +554,7 @@ class Gateway:
                 await send(await cleaner.feed(piece))
                 if address not in self.index and cleaner.tracks and tracks is None:
                     self.keep(address, cleaner.tracks)
-            await send(await cleaner.end())
+            await send(await cleaner.end(None if classify.thorough else send))
             await out.write_eof()
         except Unsupported as error:
             # The answer has begun, so it can only be cut short. Nothing unjudged was sent.
